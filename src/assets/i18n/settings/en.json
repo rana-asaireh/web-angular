@@ -266,8 +266,6 @@
         "company_types":"Company Types",
         "company_sizes":"Company Sizes",
         "company_classifications":"Company Classifications"
-
-
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -741,7 +739,15 @@
         "contractPeriod_update":"Contract period - Update",
         "contractPeriod_delete":"Contract period - Delete",
         "Officer" : "Officer",
-        "candidateSearch_blacklist":"CandidateSearch - Blacklist"
+        "candidateSearch_blacklist":"CandidateSearch - Blacklist",
+        "MultiEmployer": "Employers",
+        "employers_list": "Employers List",
+        "career_fair_feature_enabled":"Career Fair Feature Enabled",
+        "publish_job_without_approval":"Publish Job Without Approval",
+        "ability_to_search_job_seekers":"Ability To Search Job Seekers",
+        "ability_to_create_tags":"Ability To Create Tags"
+
+
 
     },
     "evaluation_form": {

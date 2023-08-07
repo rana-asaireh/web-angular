@@ -132,13 +132,11 @@ export class LeftNavService {
 				link: '/admin/career-fair-events',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
+					websiteSettings?.career_fair_enabled &&
 					(!this.currentUserService.isEmployerSystem() ||
 						(this.currentUserService.isEmployerSystem() &&
-							(this.currentUserService.getUserData()?.user?.employer_info?.career_fair_feature_enabled ||
-								this.currentUserService.getUserData()?.user?.employer?.employer_info
-									?.career_fair_feature_enabled))) &&
-					this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST) &&
-					websiteSettings?.career_fair_enabled,
+							this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_FEATURE_ENABLED))) &&
+					this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST),
 				children: [],
 			},
 			{
@@ -149,7 +147,10 @@ export class LeftNavService {
 				children: [],
 				link: '/admin/multi-employer',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: websiteSettings?.multi_employer_enabled && this.currentUserService.isSiteMangerSystem(),
+				hasPermission:
+					this.currentUserService.isSiteMangerSystem() &&
+					(this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_LIST) ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_JOBS_LIST)),
 			},
 			{
 				section: 'settings',

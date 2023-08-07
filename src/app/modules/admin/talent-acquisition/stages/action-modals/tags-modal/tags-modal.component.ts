@@ -7,6 +7,7 @@ import { TagsService } from 'src/app/modules/job-seeker/profile/profile-componen
 import { Tag } from '@shared/models/tag.model';
 import { JobSeeker } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-candidate-tags-modal',
@@ -32,9 +33,9 @@ export class TagsModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.initTagsInput();
 		this.isEmployerSystem = this.currentUserService.isEmployerSystem();
-		this.employerUserAbilityToCreateTags =
-			this.currentUserService.getUserData().user.employer_info?.ability_to_create_tags ||
-			this.currentUserService.getUserData().user.employer?.employer_info?.ability_to_create_tags;
+		this.employerUserAbilityToCreateTags = this.currentUserService.hasPermission(
+			ADMIN_ROLES.ABILITY_TO_CREATE_TAGS,
+		);
 	}
 
 	initTagsInput(): void {

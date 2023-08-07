@@ -298,6 +298,12 @@ export const ADMIN_ROLES = {
 	COMPANY_CLASSIFICATION_CREATE: 'companyClassification_create',
 	COMPANY_CLASSIFICATION_UPDATE: 'companyClassification_update',
 	COMPANY_CLASSIFICATION_DELETE: 'companyClassification_delete',
+	EMPLOYERS_LIST: 'employers_list',
+	EMPLOYERS_JOBS_LIST: 'employers_jobs_list',
+	ABILITY_TO_SEARCH_JOB_SEEKERS: 'ability_to_search_job_seekers',
+	ABILITY_TO_CREATE_TAGS: 'ability_to_create_tags',
+	PUBLISH_JOBS_WITHOUT_APPROVAL: 'publish_job_without_approval',
+	CAREER_FAIR_FEATURE_ENABLED: 'career_fair_feature_enabled',
 };
 
 export const FIXED_ROLES = {

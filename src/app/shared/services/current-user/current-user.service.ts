@@ -146,11 +146,11 @@ export class CurrentUserService {
 	}
 
 	isSiteManager(): boolean {
-		return this.getUserData().user?.is_site_manager;
+		return this.getUserData()?.user?.is_site_manager;
 	}
 
 	isSiteEmployer(): boolean {
-		return !!this.getUserData().user?.employer_info;
+		return !!this.getUserData()?.user?.employer_info;
 	}
 
 	isEmployerSystem(): boolean {

@@ -1,5 +1,5 @@
 <div
-	*ngIf="currentUserService.isEmployerSystem() && !employerUserAbilityToSearchJobSeekers"
+	*ngIf="isEmployerSystem && !employerUserAbilityToSearchJobSeekers"
 	class="warning-msg d-flex justify-content-center flex-column align-items-center w-lg-25 text-center m-auto"
 >
 	<img class="service-image" [src]="'/assets/svg/warning.svg'" />
@@ -11,10 +11,7 @@
 </div>
 
 <hyr-candidates-list-v2
-	*ngIf="
-		!currentUserService.isEmployerSystem() ||
-		(currentUserService.isEmployerSystem() && employerUserAbilityToSearchJobSeekers)
-	"
+	*ngIf="!isEmployerSystem || employerUserAbilityToSearchJobSeekers"
 	searchTitle="candidate_search.all_candidates"
 	[candidates]="candidates"
 	[searchData]="searchData"

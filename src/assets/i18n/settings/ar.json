@@ -727,8 +727,14 @@
         "contractPeriod_update":"تعديل مدة العقد",
         "contractPeriod_delete":"حذف مدة العقد",
         "Officer": "ضابط التهيئة",
-        "candidateSearch_blacklist":"قائمة الحجب للمرشح"
-
+        "candidateSearch_blacklist":"قائمة الحجب للمرشح",
+        "MultiEmployer": "أرباب العمل",
+        "employers_list": "قائمة أرباب العمل",
+        "employers_jobs_list": "قائمة وظائف أرباب العمل",
+        "career_fair_feature_enabled":"تنشيط معرض الوظائف",
+        "publish_job_without_approval":"منح القدرة على النشر",
+        "ability_to_search_job_seekers":"منح القدرة على البحث عن الباحثين عن عمل",
+        "ability_to_create_tags":"منح القدرة على إنشاء الاشارات"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
