@@ -9,6 +9,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class IsEmployerGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.isEmployer();
+		return this.currentUserService.isSiteEmployer();
 	}
 }

@@ -30,6 +30,7 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../services/interview.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -53,6 +54,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		private proccessFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
 		private route: ActivatedRoute,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() actions: any[] = [];
@@ -105,22 +107,24 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		this.generateActionsList();
-		// check from settings if we able to apply candidate or invite him to the job
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.actionsList.push({
-				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
-				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'fact_check',
-				title: settings.can_apply_candidate_to_job
-					? 'candidate_search.shortlist_against_a_job'
-					: 'candidate_search.invite_candidate_to_apply',
-				message: settings.can_apply_candidate_to_job
-					? 'supre_to_move_this_candidate_to_applied'
-					: 'invite_candidate_to_apply',
-				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+		if (!this.currentUserService.isSiteMangerSystem()) {
+			// check from settings if we able to apply candidate or invite him to the job
+			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+				this.actionsList.push({
+					actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
+					key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+					icon: 'fact_check',
+					title: settings.can_apply_candidate_to_job
+						? 'candidate_search.shortlist_against_a_job'
+						: 'candidate_search.invite_candidate_to_apply',
+					message: settings.can_apply_candidate_to_job
+						? 'supre_to_move_this_candidate_to_applied'
+						: 'invite_candidate_to_apply',
+					modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
+					isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+				});
 			});
-		});
+		}
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
 			// if no actions were passed all action list will be assigned

@@ -13,7 +13,6 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/ro
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
-
 @Injectable({
 	providedIn: 'root',
 })
@@ -31,6 +30,7 @@ export class CurrentUserService {
 	isDynamicRegistrationForm = false;
 	websiteSettingsService: WebsiteSettingsService | null = null;
 	defaultLanguage = '';
+	isMultiEmployerSystem = false;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -43,6 +43,7 @@ export class CurrentUserService {
 			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
 			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 				this.defaultLanguage = settings.default_language;
+				this.isMultiEmployerSystem = settings.multi_employer_enabled;
 			});
 		});
 	}
@@ -144,12 +145,28 @@ export class CurrentUserService {
 		return this.hasSuperAdminPermission(userPermissions);
 	}
 
-	isEmployer(): boolean {
-		return this.isSuperAdmin() && !!this.getUserData().user?.employer_info;
-	}
-
 	isSiteManager(): boolean {
 		return this.getUserData().user?.is_site_manager;
+	}
+
+	isSiteEmployer(): boolean {
+		return !!this.getUserData().user?.employer_info;
+	}
+
+	isEmployerSystem(): boolean {
+		return this.isMultiEmployerSystem && this.isEmployerUser();
+	}
+
+	isEmployerUser(): boolean {
+		return !!(this.getUserData()?.user?.employer_info || this.getUserData()?.user?.employer);
+	}
+
+	isDefaultSystem(): boolean {
+		return !this.isMultiEmployerSystem;
+	}
+
+	isSiteMangerSystem(): boolean {
+		return this.isMultiEmployerSystem && !this.isEmployerUser();
 	}
 
 	getUserRoles(user?: User): string[] {

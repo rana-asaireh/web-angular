@@ -1,6 +1,6 @@
 {
     "multi_employer": {
-		"multi_employer":"Multi Employer",
+		"employers":"Employers",
 		"deactivate_employer":"Deactivate Employer",
 		"grant_ability_to_publish":"Enable To Publish",
 		"revoke_ability_to_publish":"Disable To Publish",

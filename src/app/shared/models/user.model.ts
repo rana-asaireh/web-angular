@@ -44,6 +44,10 @@ export interface User {
 	employer_info?: Employer;
 	is_site_manager: boolean;
 	uae_pass_profile_id?: string;
+	employer?: {
+		employer_info: Omit<Employer, 'employer_company'>;
+	};
+	system_type: string;
 }
 export interface UsersList {
 	docs?: User[];

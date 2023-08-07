@@ -6,9 +6,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 @Injectable({
 	providedIn: 'root',
 })
-export class IsNotEmployerGuard implements CanActivate {
+export class IsNotEmployerSystemGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return !this.currentUserService.isEmployer();
+		return !this.currentUserService.isEmployerUser();
 	}
 }

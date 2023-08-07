@@ -29,6 +29,7 @@ export class CandidateSearchV2Component implements OnInit {
 	withDynamicFilter = true;
 	// to handle the last checked back button to reload default data
 	wasHaveData = false;
+	employerUserAbilityToSearchJobSeekers = false;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -46,6 +47,10 @@ export class CandidateSearchV2Component implements OnInit {
 			this.numberOfCardsToShow = +(params.get('candidatesNumber') || LIMIT_10);
 			params.get('page') ? this.loadCandidates(true) : this.loadCandidates(false);
 		});
+		this.employerUserAbilityToSearchJobSeekers = !!(
+			this.currentUserService.getUserData().user.employer_info?.ability_to_search_job_seekers ||
+			this.currentUserService.getUserData().user.employer?.employer_info?.ability_to_search_job_seekers
+		);
 	}
 
 	resetEventHandle(value: boolean): void {
