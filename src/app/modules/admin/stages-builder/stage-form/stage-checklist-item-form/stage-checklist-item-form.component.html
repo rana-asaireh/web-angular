@@ -178,7 +178,7 @@
 			*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT"
 			[form]="form"
 			[input]="dynamicDocument"
-			(dropdownScrolledToEnd)="dynamicDocumentsDropdownScrollEnd()"
+			(dropDownSearch)="loadDynamicDocuments($event)"
 		></hyr-form-input>
 		<div class="d-flex my-3" *ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT">
 			<hyr-dynamic-input-painter

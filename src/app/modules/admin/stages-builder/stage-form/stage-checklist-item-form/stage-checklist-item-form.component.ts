@@ -211,6 +211,7 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		validation: {
 			required: false,
 		},
+		config: { isSearchable: true },
 	});
 	recruiterCanConfirm: InputBase<boolean> = new Checkbox({
 		key: 'recruiterCanConfirm',
@@ -1066,37 +1067,17 @@ export class StageChecklistItemFormComponent implements OnInit, OnChanges {
 		this.selectedInputType = $event.id;
 	}
 
-	dynamicDocumentsDropdownScrollEnd(): void {
-		if (this.dynamicDocumentPage >= this.dynamicDocumentLastPage) {
-			return;
-		}
-		this.dynamicDocumentPage++;
-		this.loadDynamicDocuments(true);
-	}
-
-	loadDynamicDocuments(nextPage = false): void {
+	loadDynamicDocuments(event?: { data: { term: string } }): void {
 		this.dynamicDocumentService
-			.getAll({ page: this.dynamicDocumentPage })
+			.getAll({ name: event?.data?.term || '' })
 			.subscribe((data: DynamicDocumentsList) => {
-				let options: {
-					id: number;
-					key: string;
-					value: string;
-				}[] = [];
-				this.dynamicDocumentLastPage = data.totalPages;
-				if (nextPage) {
-					options = this.dynamicDocument.options || [];
-				}
-				options.push(
-					...data.docs.map((document, index) => {
-						return {
-							id: index,
-							key: document._id,
-							value: document.name,
-						};
-					}),
-				);
-				this.dynamicDocument.options = options;
+				this.dynamicDocument.options = data.docs.map((document, index) => {
+					return {
+						id: index,
+						key: document._id,
+						value: document.name,
+					};
+				});
 			});
 	}
 
