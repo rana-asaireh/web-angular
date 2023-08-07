@@ -213,6 +213,9 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
 		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
+		this.interviewStage =
+			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
+		this.checkAndFillInterviewStageActions();
 	}
 
 	getApplicantsList(
@@ -601,7 +604,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			label: 'talent_acquisition.bulk_interview',
 			roles: [FIXED_ROLES.recruiter.key],
 		};
-		if (this.interviewStage && !this.selectionActions.includes(interviewBulkFeedbackObject)) {
+		if (
+			this.interviewStage &&
+			!this.selectionActions.some(action => action.key === interviewBulkFeedbackObject.key)
+		) {
 			this.selectionActions.push(interviewBulkFeedbackObject);
 		}
 	}
