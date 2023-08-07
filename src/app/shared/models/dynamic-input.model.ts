@@ -102,7 +102,6 @@ export interface DynamicInputConfigs {
 	isTagMenu?: boolean;
 	publicActionId?: string;
 	fileMaxSize?: string;
-	hidefileMaxSize?: boolean;
 	uploadButtonLabel?: string;
 	disableResize?: boolean;
 	autoResize?: boolean;

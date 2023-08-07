@@ -337,9 +337,7 @@
 			<span [title]="uploader.fileExtensions.toString()">{{
 				' ' + truncate(uploader.fileExtensions.toString(), 35)
 			}}</span>
-			<span *ngIf="!input?.config?.hidefileMaxSize"
-				>{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
-			></span
+			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
 		>
 	</div>
 </ng-template>

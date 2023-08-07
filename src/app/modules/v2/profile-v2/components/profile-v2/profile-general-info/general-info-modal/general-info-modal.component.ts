@@ -56,7 +56,7 @@ export class GeneralInfoModalComponent implements OnInit {
 		label: 'job_seeker.profile_picture',
 		config: {
 			hideTopLabel: true,
-			hidefileMaxSize: true,
+			fileMaxSize: '3',
 		},
 	};
 	profile_video: DynamicInput = {
@@ -65,7 +65,7 @@ export class GeneralInfoModalComponent implements OnInit {
 		label: 'job_seeker.profile_video',
 		config: {
 			hideTopLabel: true,
-			hidefileMaxSize: true,
+			fileMaxSize: '3',
 		},
 	};
 	cv: DynamicInput = {
@@ -74,7 +74,6 @@ export class GeneralInfoModalComponent implements OnInit {
 		label: 'job_seeker.cv',
 		config: {
 			hideTopLabel: true,
-			hidefileMaxSize: true,
 		},
 		validations: {
 			exists: true,
