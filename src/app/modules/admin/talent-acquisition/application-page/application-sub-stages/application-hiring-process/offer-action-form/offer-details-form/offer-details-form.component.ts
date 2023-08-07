@@ -6,7 +6,7 @@ import { ApplicationDetailService } from '../../../../application-detail.service
 import { TalentAcquisitionService } from '../../../../../services/talent-acquisition.service';
 import { SalaryRange, SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { OfferLetter, OfferLetterVariables } from '@shared/models/offer-letter';
+import { OfferLetter } from '@shared/models/offer-letter';
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -33,7 +33,7 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
 import { City } from '@shared/models/countries-and-cities.model';
-import { DEBOUNCE_TIME, MIN_DATE, OFFER_LETTER_VARIABLE_TYPE } from '@shared/constants/general';
+import { DEBOUNCE_TIME, MIN_DATE } from '@shared/constants/general';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -42,7 +42,6 @@ import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
-import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -57,7 +56,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
-		private offerLetterService: OfferLetterService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -211,7 +209,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		  }
 		| undefined;
 	salaryScaleUnits: string[] = [];
-	hasApplicantNameArVariable = false;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -219,7 +216,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
-		this.getOfferLetterVariables();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 
 		if (this.websiteSettings?.show_routing_docs) {
@@ -1039,16 +1035,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	getOfferLetterVariables(): void {
-		this.offerLetterService
-			.getVariables(OFFER_LETTER_VARIABLE_TYPE.OFFER)
-			.subscribe((offerVariables: OfferLetterVariables[]) => {
-				this.hasApplicantNameArVariable = offerVariables.some((variable: OfferLetterVariables) => {
-					return variable.name === 'Applicant_Name_Ar';
-				});
-			});
-	}
-
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
 		const variablesToReplace = [
@@ -1070,7 +1056,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Highest_Education}',
-				value: 'this.application?.jobseeker?.highest_education?.translations?.[this.LANGUAGE]?.job_seeker,',
+				value: this.application?.jobseeker?.highest_education?.translations?.[this.LANGUAGE]?.job_seeker,
 			},
 			{
 				name: '${Company_Name}',
@@ -1304,16 +1290,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						? ' '
 						: '') +
 					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._last_name_ar_text_input || ''),
-				replace: this.hasApplicantNameArVariable,
 			},
 		];
 
 		if (offer) {
 			// replace offer variables
 			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
-				if (item.replace === undefined || item.replace) {
-					offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
-				}
+				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});
 			return offer;
 		}
