@@ -645,6 +645,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	checkInterviewersAvailability(): Observable<void> {
 		this.inviteBtnDisabled = true;
 		return new Observable(subscriber => {
+			if (!this.websiteSettings.microsoft_settings?.enabled) {
+				return subscriber.next();
+			}
 			const formValue = this.interviewForm.value;
 			const body: UserSchedule = {
 				duration:
