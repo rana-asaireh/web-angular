@@ -35,6 +35,7 @@ export class GeneralInfoModalComponent implements OnInit {
 		isSubmitButtonDisabled: false,
 		isSubmitButtonShown: true,
 		isCloseButtonShown: true,
+		closeLabel: 'others.cancel',
 		title: 'job_seeker.general_information',
 	};
 	email: DynamicInput = {
@@ -54,8 +55,8 @@ export class GeneralInfoModalComponent implements OnInit {
 		key: 'profile_picture',
 		label: 'job_seeker.profile_picture',
 		config: {
-			hideTopLabel: false,
-			fileMaxSize: '3',
+			hideTopLabel: true,
+			hidefileMaxSize: true,
 		},
 	};
 	profile_video: DynamicInput = {
@@ -63,16 +64,17 @@ export class GeneralInfoModalComponent implements OnInit {
 		key: 'profile_video',
 		label: 'job_seeker.profile_video',
 		config: {
-			hideTopLabel: false,
-			fileMaxSize: '3',
+			hideTopLabel: true,
+			hidefileMaxSize: true,
 		},
 	};
 	cv: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		key: 'cv',
-		label: 'job_seeker.cvs',
+		label: 'job_seeker.cv',
 		config: {
-			hideTopLabel: false,
+			hideTopLabel: true,
+			hidefileMaxSize: true,
 		},
 		validations: {
 			exists: true,
@@ -95,9 +97,6 @@ export class GeneralInfoModalComponent implements OnInit {
 		label: 'job_seeker.middle_name',
 		config: {
 			hideTopLabel: false,
-		},
-		validations: {
-			exists: true,
 		},
 	};
 	last_name: DynamicInput = {
@@ -136,7 +135,7 @@ export class GeneralInfoModalComponent implements OnInit {
 	current_country_of_residence: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		key: 'current_country_of_residence',
-		label: 'job_seeker.current_country_of_residence',
+		label: 'job_seeker.country',
 		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 		config: {
 			hideTopLabel: false,
@@ -148,7 +147,7 @@ export class GeneralInfoModalComponent implements OnInit {
 	current_city_of_residence: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		key: 'current_city_of_residence',
-		label: 'job_seeker.current_city_of_residence',
+		label: 'job_seeker.city',
 		dropdown_values_key: DROPDOWN_VALUES.CITIES,
 		config: {
 			hideTopLabel: false,

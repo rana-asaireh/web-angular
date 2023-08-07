@@ -329,7 +329,7 @@
 			>
 		</label>
 		<span class="drag-drop-text drag-drop-title">
-			{{ 'others.drag' | translate }} <span class="text-">{{ 'others.browse' | translate }}</span>
+			{{ 'others.drag' | translate }} <span class="text-primary">{{ 'others.browse' | translate }}</span>
 			{{ 'others.your_files' | translate }}</span
 		>
 		<span class="drag-drop-text drag-drop-hint"
@@ -337,7 +337,9 @@
 			<span [title]="uploader.fileExtensions.toString()">{{
 				' ' + truncate(uploader.fileExtensions.toString(), 35)
 			}}</span>
-			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
+			<span *ngIf="!input?.config?.hidefileMaxSize"
+				>{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
+			></span
 		>
 	</div>
 </ng-template>
