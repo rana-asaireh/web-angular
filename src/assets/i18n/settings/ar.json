@@ -1113,7 +1113,9 @@
             "jobseeker_offer_approval": "موافقة الباحث عن العمل على العرض",
             "recruiter_assignment_email": "البريد الإلكتروني لتعيين مسؤول التوظيف",
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
-            "notification_on_publish": "إشعار عند النشر"
+            "notification_on_publish": "إشعار عند النشر",
+            "share_profile": "نشر البيانات",
+            "sla_reminders": "التنبيهات"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
