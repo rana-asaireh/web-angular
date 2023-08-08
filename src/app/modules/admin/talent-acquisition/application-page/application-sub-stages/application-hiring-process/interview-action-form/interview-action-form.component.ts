@@ -899,18 +899,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			);
 			return;
 		}
-
-		const endTime = dateToTimeZoneUTC(
-			Date.UTC(
-				this.interviewForm.value.toDate.year,
-				this.interviewForm.value.toDate.month - 1,
-				this.interviewForm.value.toDate.day,
-				this.interviewForm.value.toTime.hour,
-				this.interviewForm.value.toTime.minute,
-				0,
-			),
-			this.interviewForm.value.timeZone,
-		);
 		const startTime = dateToTimeZoneUTC(
 			Date.UTC(
 				this.interviewForm.value.date.year,
@@ -918,6 +906,17 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.interviewForm.value.date.day,
 				this.interviewForm.value.time.hour,
 				this.interviewForm.value.time.minute,
+				0,
+			),
+			this.interviewForm.value.timeZone,
+		);
+		const endTime = dateToTimeZoneUTC(
+			Date.UTC(
+				this.interviewForm.value.toDate.year,
+				this.interviewForm.value.toDate.month - 1,
+				this.interviewForm.value.toDate.day,
+				this.interviewForm.value.toTime.hour,
+				this.interviewForm.value.toTime.minute,
 				0,
 			),
 			this.interviewForm.value.timeZone,
