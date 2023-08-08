@@ -532,6 +532,18 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form?.patchValue({
 				[this.inchargeOfficers.key]: itemObject.incharge_officers?.map(user => user._id),
 			});
+			this.level2Incharge = {
+				...this.level2Incharge,
+				options: this.inchargeOptions.filter(
+					(option: Option) => !this.form?.value?.[this.level1Incharge.key]?.includes(option._id),
+				),
+			};
+			this.level1Incharge = {
+				...this.level1Incharge,
+				options: this.inchargeOptions.filter(
+					(option: Option) => !this.form?.value?.[this.level2Incharge.key]?.includes(option._id),
+				),
+			};
 		}
 		this.form?.patchValue({
 			levels,
@@ -654,11 +666,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.form?.get(this.uploadFromCandidate.key)?.setValue(false);
 		this.form?.get(this.uploadFromRecruiter.key)?.setValue(false);
 		this.form?.get(this.uploadFromOfficer.key)?.setValue(false);
+		this.form?.get(this.uploadFromHiringManager.key)?.setValue(false);
 		this.levels.controls.forEach(formGroup => {
 			formGroup?.get(this.candidateCanConfirm.key)?.setValue(false);
 			formGroup?.get(this.agencyCanConfirm.key)?.setValue(false);
 			formGroup?.get(this.officerCanConfirm.key)?.setValue(false);
 			formGroup?.get(this.recruiterCanConfirm.key)?.setValue(false);
+			formGroup?.get(this.hiringManagerCanConfirm.key)?.setValue(false);
 		});
 	}
 	validateTwoWayUpload(formValue: any): void {
@@ -689,10 +703,10 @@ export class StageChecklistItemFormComponent implements OnInit {
 				this.inchargeOfficers.config.hideTopLabel = true;
 			}
 		}
-		this.resetCheckboxes();
 		this.validateTwoWayUpload(formValue);
 		this.ref.detectChanges();
 		this.validateForm();
+		this.resetCheckboxes();
 	}
 
 	inChargeCheckBoxUpdated(): void {
