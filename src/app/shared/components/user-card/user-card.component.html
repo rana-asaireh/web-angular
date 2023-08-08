@@ -5,7 +5,7 @@
 	(click)="isMenuActive = !isMenuActive"
 >
 	<div class="d-flex flex-column position-relative">
-		<ul class="list-container list-unstyled m-0" *ngIf="user">
+		<ul class="list-unstyled m-0" *ngIf="user">
 			<li class="w-100">
 				<a class="menu">
 					<div class="d-flex justify-content-end menu-title align-items-center">
@@ -35,7 +35,7 @@
 						<span class="material-icons fs-22 mx-2"> arrow_drop_down </span>
 					</div>
 					<ul
-						class="position-absolute w-100 z-index-2"
+						class="position-absolute w-100 z-index-2 list-container"
 						[ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white py-1 px-3' : 'd-none'"
 					>
 						<li
