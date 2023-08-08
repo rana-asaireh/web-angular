@@ -177,6 +177,7 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 			this.educationForm.get('university_or_school')?.updateValueAndValidity();
 			this.educationForm.get('field_of_study')?.clearValidators();
 			this.educationForm.get('field_of_study')?.updateValueAndValidity();
+			this.educationForm.get('field_of_study')?.patchValue(null);
 		} else {
 			this.educationForm.get('university_or_school')?.setValidators(Validators.required);
 			this.educationForm.get('university_or_school')?.updateValueAndValidity();
