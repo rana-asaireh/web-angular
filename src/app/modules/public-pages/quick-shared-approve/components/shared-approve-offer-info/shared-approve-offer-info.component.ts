@@ -15,7 +15,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	ngOnInit(): void {
 		this.replaceOfferVariables();
 	}
-	offer_letter_content(offerLetterContent: string): string {
+	replaceOfferLetterVariables(offerLetterContent: string): string {
 		return [
 			'${Candidate_Joining_Date}',
 			'${Long_Candidate_Joining_Date}',
@@ -35,9 +35,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		}
 		const approversReverse = this.offer.approvers.slice().reverse();
 		for (const approver of approversReverse) {
-			console.log('approver?.initial_pad_signature', approver?.initial_pad_signature);
-			console.log('approver', approver);
-
 			if (approver?.initial_pad_signature) {
 				this.offer.offer_letter_content = replaceAllTemplateVariablesOccurrences(
 					this.offer.offer_letter_content,
@@ -51,10 +48,10 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	replaceOfferVariables(): void {
 		this.replaceInitialSignature();
 		if (this.offer.offer_letter_content) {
-			this.offer.offer_letter_content = this.offer_letter_content(this.offer.offer_letter_content);
+			this.offer.offer_letter_content = this.replaceOfferLetterVariables(this.offer.offer_letter_content);
 		}
 		if (this.offerStage?.with_routing_doc && this.offer.routing_doc_content) {
-			this.offer.routing_doc_content = this.offer_letter_content(this.offer.routing_doc_content);
+			this.offer.routing_doc_content = this.replaceOfferLetterVariables(this.offer.routing_doc_content);
 		}
 	}
 }
