@@ -20,14 +20,16 @@
 						>
 							<img
 								(error)="userLogoLoadingError = true"
+								(load)="imageLoaded = true"
+								[hidden]="!imageLoaded"
 								[src]="userLogo"
 								class="rounded-circle"
 								alt="user"
 								*ngIf="userLogo && !userLogoLoadingError"
 							/>
 							<span
-								*ngIf="!userLogo || userLogoLoadingError"
-								class="rounded-circle text-primary fs-26 opacity-4 material-icons"
+								*ngIf="!userLogo || userLogoLoadingError || !imageLoaded"
+								class="position-absolute rounded-circle text-primary fs-26 opacity-4 material-icons"
 							>
 								person_outline
 							</span>
