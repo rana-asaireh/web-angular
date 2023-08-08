@@ -23,7 +23,7 @@
 				[actions]="actions"
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
-				(tagsAdded)="concatenateTags($event)"
+				(tagsAdded)="generateTags($event)"
 				(applicationRated)="reloadApplication.emit()"
 				(applicationRanked)="reloadApplication.emit()"
 				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
@@ -145,7 +145,7 @@
 	<hyr-candidate-tags-modal
 		[isDisabled]="isTagSubmitButtonDisabled"
 		(closeModal)="closeModal()"
-		(submitTags)="concatenateTags($event)"
+		(submitTags)="generateTags($event)"
 		[jobSeekerData]="applicantData.jobseeker"
 	></hyr-candidate-tags-modal>
 </ng-template>
