@@ -413,6 +413,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// make sure that current user is the same user that can do upload
 				return !!this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id);
 			}
+
+			return false
 		}
 		if (
 			this.currentUserService.isSuperAdmin() ||
