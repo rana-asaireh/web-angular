@@ -380,13 +380,13 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				}
 				if (
 					this.currentUserObject?._id === this.lastAction.created_by?._id?._id ||
-					this.currentUserService.isSuperAdmin()
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 				) {
 					return true;
 				}
 			}
 
-			if (this.currentUserService.isSuperAdmin()) {
+			if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)) {
 				return true;
 			}
 
@@ -499,7 +499,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	isCurrentUserCanConfirm(): boolean {
 		let canConfirm = false;
-		if (this.currentUserService.isSuperAdmin()) {
+		if (this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)) {
 			canConfirm = true;
 		}
 		if (this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER && !canConfirm) {
@@ -551,7 +551,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	isSecondUploaderDone(): boolean {
 		if (
-			this.currentUserService.isSuperAdmin(this.lastAction?.created_by?._id) &&
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,this.lastAction?.created_by?._id) &&
 			this.itemValue?.actions?.length &&
 			this.itemValue?.actions?.length >= 2
 		) {
