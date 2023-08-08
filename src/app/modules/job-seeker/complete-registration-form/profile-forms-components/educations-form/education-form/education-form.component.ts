@@ -174,10 +174,11 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 	updateUniversityAndFieldOfStudyValidation(): void {
 		if (this.selectedEducationQualification === 'High School') {
 			this.educationForm.get('university_or_school')?.clearValidators();
+			this.educationForm.get('university_or_school')?.patchValue(null);
 			this.educationForm.get('university_or_school')?.updateValueAndValidity();
 			this.educationForm.get('field_of_study')?.clearValidators();
-			this.educationForm.get('field_of_study')?.updateValueAndValidity();
 			this.educationForm.get('field_of_study')?.patchValue(null);
+			this.educationForm.get('field_of_study')?.updateValueAndValidity();
 		} else {
 			this.educationForm.get('university_or_school')?.setValidators(Validators.required);
 			this.educationForm.get('university_or_school')?.updateValueAndValidity();
