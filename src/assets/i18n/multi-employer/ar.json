@@ -57,6 +57,8 @@
 	    "notify_grant_ability_to_search_job_seekers":"لقد تم منح القدرة على البحث عن الباحثين عن عمل",
         "notify_revoke_ability_to_search_job_seekers":"لقد تم إبطال القدرة على البحث عن عمل",
 		"notify_enable_career_fair_feature":"لقد تم تنشيط معرض الوظائف",
-		"notify_disable_career_fair_feature":"لقد تم تعطيل معرض الوظائف"
+		"notify_disable_career_fair_feature":"لقد تم تعطيل معرض الوظائف",
+		"edit_employer_permission_confirmation":"هل أنت متأكد أنك تريد {{actionName}}؟",
+		"edit_employer_permissions":"تعديل أذونات صاحب العمل"
 	}
 }
