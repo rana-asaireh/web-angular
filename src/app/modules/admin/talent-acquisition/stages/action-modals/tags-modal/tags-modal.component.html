@@ -21,7 +21,7 @@
 		label="talent_acquisition.cancel"
 	></hyr-button>
 	<hyr-button
-		[disabled]="isDisabled"
+		[disabled]="isDisabled || (jobSeekerData?.tags?.length === 0 && formGroup?.getRawValue()?.tags?.length === 0)"
 		(clicked)="submitTags.emit(formGroup.value)"
 		type="button"
 		classes="btn-primary"
