@@ -37,7 +37,6 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
@@ -56,7 +55,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
-		private translateFieldService: TranslateFieldService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -72,7 +70,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() isGeneratingNewOfferLabel = false;
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	numberOfDecimalDigits!: number;
-	unitName = '';
 	editorConfig = {
 		readOnly: false,
 		allowedContent: true,
@@ -1240,21 +1237,44 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Candidate_Highest_Education_Degree}',
 				value: this.application?.jobseeker?.education_information?.length
 					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker || ''
+							?.educational_qualification?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
 			},
 			{
 				name: '${Candidate_Major}',
 				value: this.application?.jobseeker?.education_information?.length
 					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || ''
+							?.field_of_study?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
+			},
+			{
+				name: '${Job_Title_Ar}',
+				value: this.jobPost?.translations?.[LANGUAGE.AR.toUpperCase()]?.title || '',
+			},
+			{
+				name: '${Job_Title_En}',
+				value: this.jobPost?.translations?.[LANGUAGE.EN.toUpperCase()]?.title || '',
+			},
+			{
+				name: '${Job_Unit_Ar}',
+				value: this.getOrgStructureUnit(LANGUAGE.AR) || '',
+			},
+
+			{
+				name: '${Applicant_Name_Ar}',
+				value:
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._first_name_ar_text_input ||
+						'') +
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._first_name_ar_text_input
+						? ' '
+						: '') +
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._last_name_ar_text_input || ''),
 			},
 		];
 
 		if (offer) {
 			// replace offer variables
-			variablesToReplace.forEach((item: { name: string; value: any }) => {
+			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});
 			return offer;
@@ -1279,22 +1299,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return highestEducationalInformation;
 	}
 
-	getOrgStructureUnit(): string {
+	getOrgStructureUnit(language?: string): string {
 		const orgStructureUnit = this.jobPost?.basic_details?.org_structure_units[
 			this.jobPost?.basic_details?.org_structure_units?.length - 1
 		];
-		const unit = this.translateFieldService.translateField(
-			{
-				translations: orgStructureUnit.translations,
-			},
-			'name',
-		);
-		this.unitName = unit
-			? unit
-			: orgStructureUnit.translations?.EN?.name
-			? orgStructureUnit.translations?.EN?.name
-			: orgStructureUnit.name;
-		return this.unitName;
+
+		if (language === LANGUAGE.AR) {
+			return orgStructureUnit.translations?.[language.toUpperCase()].name || '';
+		}
+		return orgStructureUnit.translations?.EN?.name || orgStructureUnit?.name || '';
 	}
 	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[], className: string = ''): string {
 		if (!orgStructureUnits) {
