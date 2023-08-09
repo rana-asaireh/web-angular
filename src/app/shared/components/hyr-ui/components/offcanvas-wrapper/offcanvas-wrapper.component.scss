@@ -17,6 +17,16 @@
 		z-index: $zindex-offCanvas;
 	}
 }
+.backdrop-container {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	&.open {
+		height: 100vh;
+	}
+}
 
 aside {
 	top: 0;

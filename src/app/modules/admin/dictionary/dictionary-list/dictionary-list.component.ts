@@ -68,10 +68,6 @@ export class DictionaryListComponent implements OnInit {
 		this.getAllLanguages();
 	}
 
-	searchSubmitted({ query }: any): void {
-		this.searchQuery = query;
-	}
-
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
 		const modal = this.modalService.open(CreateDictionaryComponent, { centered: true });
 		modal.componentInstance.languages = this.languages;

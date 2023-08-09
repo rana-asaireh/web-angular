@@ -21,6 +21,7 @@ export class AcceptProfileModalComponent implements OnInit {
 	isApproveReasonRequired!: boolean;
 	timezones: Timezone[] = [];
 	websiteSettings!: WebsiteSettings;
+	fromCandidateSite = false;
 	date: DynamicInput = {
 		key: 'date',
 		label: 'talent_acquisition.interview_suggested_date',
@@ -61,6 +62,12 @@ export class AcceptProfileModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.initialComment();
+		this.modalSchema = {
+			submitLabel: !this.fromCandidateSite ? 'talent_acquisition.save' : 'talent_acquisition.request',
+			title: !this.fromCandidateSite
+				? 'talent_acquisition.accept_profile'
+				: 'talent_acquisition.reschedule_interview',
+		};
 	}
 
 	getWebsiteSettings(): void {
@@ -101,15 +108,15 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 	initialComment(): void {
 		this.comment = {
-			key: 'comment',
-			label: 'talent_acquisition.comment',
+			key: !this.fromCandidateSite ? 'comment' : 'reason',
+			label: !this.fromCandidateSite ? 'talent_acquisition.comment' : 'talent_acquisition.reason',
 			type: INPUT_BUILDER_TYPES.FREE_TEXT,
 			config: {
 				rows: 5,
 			},
 			validations: {
 				exists: this.isApproveReasonRequired,
-				min: 10,
+				min: this.isApproveReasonRequired ? 10 : 0,
 				max: 255,
 			},
 		};

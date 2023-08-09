@@ -174,6 +174,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
+	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
 	SALARY_BENEFITS_CREATE: 'jobBenefits_create',
@@ -367,4 +368,6 @@ export const APPLICANT_ACTIONS_KEYS = {
 	SHOW_JOB_DETAILS: 'show_job_details',
 	APPLY_APPLICANT: 'apply_applicant',
 	SHOW_EVALUATION_FORMS: 'show_evaluation_form',
+	MOVE_CANDIDATE_TO_BLACKLIST: 'move_candidate_to_blacklist',
+	REMOVE_CANDIDATE_FROM_BLACKLIST: 'remove_candidate_from_blacklist',
 };

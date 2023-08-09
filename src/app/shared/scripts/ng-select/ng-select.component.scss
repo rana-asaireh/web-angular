@@ -318,11 +318,3 @@
 .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-placeholder {
 	top: inherit !important;
 }
-
-.ng-value-label.single > span {
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap !important;
-	width: 130px;
-	display: block;
-}

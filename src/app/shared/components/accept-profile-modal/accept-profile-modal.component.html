@@ -6,7 +6,7 @@
 				[inputData]="comment"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
-			<ng-container *ngIf="websiteSettings.suggest_interview_date">
+			<ng-container *ngIf="websiteSettings.suggest_interview_date || fromCandidateSite">
 				<div
 					*ngFor="let suggestDate of suggestedDates?.controls; let index = index"
 					class="d-flex flex-column mt-2 border-bottom"

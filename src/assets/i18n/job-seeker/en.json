@@ -1,5 +1,9 @@
 {
     "job_seeker": {
+        "reschedule_interview_successfully" : "Reschedule interview request sent successfully ",
+        "reschedule_interview" : "Request Reschedule Interview",
+        "rejection_reason" : "Rejection reason",
+        "expired": "Expired",
         "offer_signed_on_site" : "The job offer has been approved at the company office",
         "reason_is_required": "Reason is required",
         "change": "Change",
@@ -132,6 +136,7 @@
         "facebook_url": "facebook",
         "twitter_url": "twitter",
         "whatsapp_url": "whatsapp",
+        "copy_link": "copy link",
         "skype": "skype",
         "linkedin_url_placeholder": "https://linkedin.com/in/",
         "facebook_url_placeholder": "https://facebook.com/",
@@ -190,6 +195,7 @@
         "health_certificates": "Health Certificates",
         "preview": "Preview",
         "preview_offer": "Preview Offer",
+        "preview_offer_stage": "Preview {{stageName}}",
         "preview_routing_doc": "Preview Routing Doc",
         "offer_letter": "Offer Letter",
         "accept_offer": "Accept Offer",

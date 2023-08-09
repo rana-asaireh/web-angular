@@ -81,6 +81,7 @@ export class JobsRoutingListComponent {
 				return (
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.isSuperAdmin()
 				);
 			},

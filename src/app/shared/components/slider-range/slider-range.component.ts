@@ -1,12 +1,23 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	ElementRef,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-slider-range',
 	templateUrl: './slider-range.component.html',
 	styleUrls: ['./slider-range.component.scss'],
 })
-export class SliderRangeComponent implements OnInit, OnChanges {
-	constructor() {}
+export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 	@Output() changed = new EventEmitter();
 	@Input() step = 1;
 	@Input() min: undefined | number = 0;
@@ -15,10 +26,23 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 	@Input() toValue: number | undefined;
 	@Input() from: undefined | number = 0;
 	@Input() to: undefined | number = 10000;
+	@ViewChild('tooltipLeft') tooltipLeft!: ElementRef;
+	@ViewChild('tooltipRight') tooltipRight!: ElementRef;
+	@ViewChild('progress') progress!: ElementRef;
+	leftBar = '';
+	rightBar = '';
+	range = 0;
 
 	ngOnInit(): void {
 		this.from = this.fromValue ? this.fromValue : this.min;
 		this.to = this.toValue ? this.toValue : this.max;
+	}
+
+	ngAfterViewInit(): void {
+		if (isNotNullable(this.from) && this.from !== undefined && isNotNullable(this.to) && this.to !== undefined) {
+			this.updateProgressBarAndToolTipPosition({ key: 'from', event: this.from, tooltipType: 'Left' });
+			this.updateProgressBarAndToolTipPosition({ key: 'to', event: this.to, tooltipType: 'Right' });
+		}
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -34,6 +58,7 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 			} else {
 				this.from = this.fromValue;
 			}
+			this.updateProgressBarAndToolTipPosition({ key: 'from', event: this.from, tooltipType: 'Left' });
 		}
 		if (changes.toValue && this.toValue !== null && this.toValue !== undefined && this.max) {
 			if (this.toValue > this.max) {
@@ -41,6 +66,7 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 			} else {
 				this.to = this.toValue;
 			}
+			this.updateProgressBarAndToolTipPosition({ key: 'to', event: this.to, tooltipType: 'Right' });
 		}
 		if (changes.max) {
 			this.from = this.min;
@@ -48,9 +74,27 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 		}
 	}
 
-	sliderChanged(): void {
-		if (this.from && this.to && this.from > this.to) {
-			[this.from, this.to] = [this.to, this.from];
+	sliderChanged(eventUpdated: { key: 'from' | 'to'; tooltipType: 'Right' | 'Left' }): void {
+		const changedSliderValue = this[eventUpdated.key];
+		if (
+			isNotNullable(this.fromValue) &&
+			this.fromValue !== undefined &&
+			this.toValue &&
+			this.to &&
+			isNotNullable(changedSliderValue) &&
+			changedSliderValue !== undefined
+		) {
+			if (eventUpdated.key === 'from' && changedSliderValue > this.toValue) {
+				this[eventUpdated.key] = Number(this.fromValue);
+			}
+			if (eventUpdated.key === 'to' && changedSliderValue < this.fromValue) {
+				this[eventUpdated.key] = Number(this.toValue);
+			}
+			this.updateProgressBarAndToolTipPosition({
+				key: eventUpdated.key,
+				event: Number(this[eventUpdated.key]),
+				tooltipType: eventUpdated.tooltipType,
+			});
 		}
 		let toEqualsMax = false;
 		if (this.to === this.max) {
@@ -65,6 +109,33 @@ export class SliderRangeComponent implements OnInit, OnChanges {
 		const slider = document.querySelector('#years_of_experience .right') as any; // TODO: must be dynamic selector instead of (#years_of_experience)
 		if (slider) {
 			slider.style.right = '0.01%';
+		}
+	}
+
+	updateProgressBarAndToolTipPosition(updatedEvent: {
+		key: 'from' | 'to';
+		event: number;
+		tooltipType: 'Right' | 'Left';
+	}): void {
+		const tooltip = this?.[`tooltip${updatedEvent.tooltipType}`];
+		if (isNotNullable(this?.[updatedEvent.key]) && tooltip) {
+			this[updatedEvent.key] = updatedEvent.event;
+			const min = this.min ?? 0;
+			const max = this.max ?? 100;
+			const position = Math.round(((updatedEvent.event - min) / (max - min)) * 100);
+			const positionOffset = Math.round((16 * position) / 100) - 16 / 2;
+			if (updatedEvent.tooltipType === 'Left') {
+				tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1rem)';
+				this.progress.nativeElement.style.left = 'calc(' + position + '% - ' + positionOffset + 'px )';
+				this.leftBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
+			} else {
+				tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1.1rem)';
+				tooltip.nativeElement.style.right = 'unset';
+				this.rightBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
+			}
+			if (this.rightBar && this.leftBar) {
+				this.progress.nativeElement.style.width = 'calc(' + this.rightBar + ' - ' + this.leftBar + ' )';
+			}
 		}
 	}
 }

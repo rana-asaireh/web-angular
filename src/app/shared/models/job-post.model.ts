@@ -189,6 +189,7 @@ export interface Recruiter {
 	confirmed: boolean;
 	org_structures: any[];
 	reset_password_token: string;
+	full_name: string;
 	updated_at: string;
 }
 

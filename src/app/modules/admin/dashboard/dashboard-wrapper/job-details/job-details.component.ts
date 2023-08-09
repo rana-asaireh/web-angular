@@ -47,7 +47,7 @@ export class JobDetailsComponent implements OnInit {
 		}
 		this.modal = this.modalReferance.open(DashboardModalComponent, { size: 'xl', centered: true });
 		this.modal.componentInstance.title = 'dashboard.' + status + '_jobs';
-		this.modal.componentInstance.searchLabel = 'dashboard.search_by_job_title';
+		this.modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		this.modal.componentInstance.columns = [
 			{
 				header: 'dashboard.job_number',
@@ -58,7 +58,7 @@ export class JobDetailsComponent implements OnInit {
 				key: 'job_title',
 			},
 			{
-				header: 'dashboard.country',
+				header: 'dashboard.country_v2',
 				key: 'country',
 			},
 			{

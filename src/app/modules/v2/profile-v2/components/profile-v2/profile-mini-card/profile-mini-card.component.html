@@ -1,7 +1,10 @@
 <div class="d-flex flex-column flex-md-row">
 	<div class="mr-2 mb-1 mb-md-0 applicant-profile-container d-flex justify-content-center align-items-center rounded">
 		<img *ngIf="applicantAvatar" [src]="applicantAvatar" alt="applicant-photo" />
-		<div class="d-flex align-items-center justify-content-center w-100 h-100 bg-primary-100">
+		<div
+			class="d-flex align-items-center justify-content-center w-100 h-100 bg-primary-100"
+			*ngIf="!applicantAvatar"
+		>
 			<i [class.font-weight-bolder]="true" class="ri-user-2-fill text-primary fs-18"></i>
 		</div>
 	</div>

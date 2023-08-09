@@ -19,6 +19,8 @@ export class ButtonComponent {
 	@Input() buttonType = 'button';
 	@Input() blockOn: buttonBlockOn = 'none';
 	@Input() isCenter = true;
+	@Input() ngbTooltip = '';
+	@Input() img = '';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

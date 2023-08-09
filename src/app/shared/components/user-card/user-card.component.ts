@@ -5,7 +5,11 @@ import { properCase, removeNonWord } from '../../utilities/string';
 import { Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
-
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { AuthService } from 'src/app/modules/auth/auth.service';
+import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
+import { BREAK_POINTS } from '@shared/constants/general';
 @Component({
 	selector: 'hyr-user-card',
 	templateUrl: './user-card.component.html',
@@ -19,7 +23,16 @@ export class UserCardComponent implements OnInit {
 	userLogoLoadingError = false;
 	userTypes = USER_TYPES;
 	location = location;
-	constructor(public currentUserService: CurrentUserService, private router: Router) {}
+	showUserDrawer = false;
+	document = document;
+	websiteSettings!: WebsiteSettings;
+
+	constructor(
+		public currentUserService: CurrentUserService,
+		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
+	) {}
 	ngOnInit(): void {
 		// Todo:: example to be removed
 		const userData = this.currentUserService.getUserData();
@@ -36,8 +49,6 @@ export class UserCardComponent implements OnInit {
 						currentUser.roles.length &&
 						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
 					'';
-				//TODO : role user with ...
-				this.userRole = this.userRole.substr(0, this.userRole.indexOf(','));
 			}
 		});
 
@@ -49,10 +60,29 @@ export class UserCardComponent implements OnInit {
 				this.userLogo = '';
 			}
 		});
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
+		});
 	}
 
 	logout(): void {
+		const user = this.currentUserService.getUserData();
 		this.currentUserService.removeUserData();
-		this.router.navigateByUrl('/auth');
+		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
+			this.authService.uaePassLogout(this.websiteSettings);
+		} else {
+			this.router.navigateByUrl('/auth');
+		}
+	}
+	dropDownButtonClicked(dropdown: NgbDropdown): void {
+		if (document.documentElement.clientWidth > BREAK_POINTS.lg) {
+			dropdown.open();
+		} else {
+			this.showUserDrawer = true;
+		}
 	}
 }

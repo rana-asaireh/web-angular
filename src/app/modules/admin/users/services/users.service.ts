@@ -2,7 +2,14 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
-import { FilterStatusOptions, Role, User, UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
+import {
+	FilterStatusOptions,
+	Role,
+	User,
+	UserEventCalendar,
+	UserSchedule,
+	UserScheduleStatus,
+} from '@shared/models/user.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -78,5 +85,13 @@ export class UsersService {
 
 	getSchedule(body: UserSchedule): Observable<UserScheduleStatus[]> {
 		return this.http.post<UserScheduleStatus[]>(apiPaths.admin.users.getSchedule, body);
+	}
+
+	getCalendarView(params: {
+		start_date: string;
+		end_date: string;
+		'interviewers[]': string[];
+	}): Observable<UserEventCalendar[]> {
+		return this.http.get<UserEventCalendar[]>(apiPaths.admin.users.getCalendarView, { params });
 	}
 }

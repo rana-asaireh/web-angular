@@ -1,4 +1,4 @@
-@import 'src/app/styles/variables';
+@import 'variables.scss';
 
 ::ng-deep {
 	.hyr-pagination {
@@ -38,6 +38,15 @@
 
 		ul {
 			margin: 0;
+		}
+		@media (max-width: $lg) {
+			.page-item {
+				&.active {
+					& ~ .disabled + .page-item:not(.active) {
+						display: none;
+					}
+				}
+			}
 		}
 	}
 }

@@ -197,6 +197,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	canRescheduleInterview: DynamicInput = {
+		key: 'job_seeker_can_reschedule_interview',
+		label: 'technical_settings.can_reschedule_interview',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	performanceMeasurementEnabled: DynamicInput = {
 		key: 'performance_measurement_enabled',
 		label: 'technical_settings.performance_measurement_enabled',
@@ -472,9 +483,11 @@ export class SettingsFormComponent implements OnInit {
 	companyDomain: DynamicInput = {
 		key: 'company_domain',
 		label: 'technical_settings.company_domain',
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		config: {
 			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
 		},
 	};
 	internalDatabase: DynamicInput = {
@@ -1077,6 +1090,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage =
 				websiteSettings.job_seeker_can_see_current_process_stage;
+			formValue.job_seeker_can_reschedule_interview = websiteSettings.job_seeker_can_reschedule_interview;
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
@@ -1095,7 +1109,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = websiteSettings.zoom_settings?.required_fields?.client_secret;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
-			formValue.company_domain = websiteSettings?.company_domain || '';
+			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
@@ -1151,6 +1165,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
 			formValue.microsoft_client_id = websiteSettings.microsoft_settings?.required_fields?.client_id;
 			formValue.microsoft_client_secret = websiteSettings.microsoft_settings?.required_fields?.client_secret;
+			formValue.microsoft_send_interview_time =
+				websiteSettings.microsoft_settings?.required_fields?.send_interview_time;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
@@ -1170,6 +1186,15 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
+			this.companyDomain = {
+				...this.companyDomain,
+				options: websiteSettings?.company_domain?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
 			if (formValue.job_post_country_of_residence) {
 				this.selectedCountryId = formValue.job_post_country_of_residence;
 				this.getCitiesList();
@@ -1349,6 +1374,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage:
 					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
+				job_seeker_can_reschedule_interview: this.formGroup.value.job_seeker_can_reschedule_interview || false,
 				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,
 				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
@@ -1371,7 +1397,14 @@ export class SettingsFormComponent implements OnInit {
 				}),
 				currency_exchange_url: this.formGroup.value.currency_exchange_url,
 				currency_exchange_key: this.formGroup.value.currency_exchange_key,
-				company_domain: this.formGroup.getRawValue().company_domain,
+				company_domain: this.formGroup
+					.getRawValue()
+					.company_domain?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 				filter_by_org: this.formGroup.value.filter_by_org,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,
@@ -1439,6 +1472,7 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
+				microsoft_send_interview_time: this.formGroup.value.microsoft_send_interview_time,
 				enable_expired_system: this.formGroup.value.enable_expired_system,
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
 			};

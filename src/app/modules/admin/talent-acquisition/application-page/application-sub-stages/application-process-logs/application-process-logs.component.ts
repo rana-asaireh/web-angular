@@ -68,8 +68,21 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		return this.application.job_post.stages_clone?.find(stage => stage.name === stageName);
 	}
 
-	downloadProcessLogs(): void {
+	getActionTimeWithNameOfAction(nameAction: any, time: any): any {
 		const processDate = new LocalizedDatePipe(this.translateService);
+		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));
+		const sharedActionTime = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'h:mm a'));
+		if (this.lang === LANGUAGE.AR.toUpperCase()) {
+			nameAction.reverse();
+		}
+		return {
+			action: nameAction.join(' ').toString(),
+			time: sharedActionTime,
+			date: sharedActionDate,
+		};
+	}
+
+	downloadProcessLogs(): void {
 		const processLogs: DownloadProcessLogs[] = [];
 		this.logs?.forEach(stage => {
 			const fullStageComment: string[] = [];
@@ -82,23 +95,20 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			} else {
 				fullStageComment.push(this.translateService.instant('talent_acquisition.moved_to'), stage?.stage?.name);
 			}
-			if (this.lang === LANGUAGE.AR.toUpperCase()) {
-				fullStageComment.reverse();
-			}
-			const stageAction = fullStageComment.join(' ');
-			const stageActionDate = JSON.stringify(
-				processDate.transform(yearMonthDay(stage.created_by?.at), 'd MMM, y'),
+
+			const actionTimeWithNameOfStageAction = this.getActionTimeWithNameOfAction(
+				fullStageComment,
+				stage?.created_by,
 			);
-			const stageActionTime = JSON.stringify(processDate.transform(yearMonthDay(stage.created_by?.at), 'h:mm a'));
-			const stageComment = {
+
+			processLogs.push({
 				is_stage: true,
-				action: stageAction.toString(),
-				time: isNotNullable(stage?.created_by?.at) ? stageActionTime : '',
-				date: isNotNullable(stage?.created_by?.at) ? stageActionDate : '',
+				action: actionTimeWithNameOfStageAction?.action,
+				time: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.time : '',
+				date: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.date : '',
 				file: '',
 				action_by: isNotNullable(stage?.created_by) ? stage?.created_by?.full_name : '',
-			};
-			processLogs.push(stageComment);
+			});
 			stage?.comments?.forEach(comment => {
 				let fullComment: string[] = [];
 				let filePath = '';
@@ -112,25 +122,55 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					}
 					return this.translateService.instant(word);
 				});
-				if (this.lang === LANGUAGE.AR.toUpperCase()) {
-					fullComment.reverse();
-				}
+
 				if (!!comment?.reason && isUploadedDoc) {
 					filePath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment?.reason));
 				}
-				const commentAction = fullComment.join(' ');
-				const commentActionDate = JSON.stringify(processDate.transform(yearMonthDay(comment.at), 'd MMM, y'));
-				const commentActionTime = JSON.stringify(processDate.transform(yearMonthDay(comment.at), 'h:mm a'));
+				const actionTimeWithNameOfstageStageAction = this.getActionTimeWithNameOfAction(fullComment, comment);
 
-				const payloadComment = {
+				processLogs.push({
 					is_stage: false,
-					action: commentAction.toString(),
-					time: isNotNullable(comment?.at) ? commentActionTime : '',
-					date: isNotNullable(comment?.at) ? commentActionDate : '',
+					action: actionTimeWithNameOfstageStageAction?.action,
+					time: isNotNullable(comment?.at) ? actionTimeWithNameOfstageStageAction?.time : '',
+					date: isNotNullable(comment?.at) ? actionTimeWithNameOfstageStageAction?.date : '',
 					file: isNotNullable(filePath) ? filePath : '',
 					action_by: isNotNullable(comment?.by) ? comment?.by?.first_name + ' ' + comment?.by?.last_name : '',
-				};
-				processLogs.push(payloadComment);
+				});
+			});
+			stage?.shared?.shared?.forEach(shared => {
+				const sharedReason: string[] = [];
+				if (shared?.accepted === undefined) {
+					sharedReason.push(
+						this.translateService.instant('talent_acquisition.profile_shared_with_hiring_managers'),
+					);
+				} else if (shared.accepted) {
+					sharedReason.push(this.translateService.instant('talent_acquisition.accepted'));
+					if (shared?.reason) {
+						sharedReason.push(
+							this.translateService.instant('talent_acquisition.reason'),
+							':',
+							shared.reason,
+						);
+					}
+				} else {
+					sharedReason.push(
+						this.translateService.instant('talent_acquisition.rejected'),
+						',',
+						this.translateService.instant('talent_acquisition.reason'),
+						':',
+						shared.reason,
+					);
+				}
+
+				const actionTimeWithNameOfSharedAction = this.getActionTimeWithNameOfAction(sharedReason, shared);
+				processLogs.push({
+					is_stage: false,
+					action: actionTimeWithNameOfSharedAction?.action,
+					time: isNotNullable(shared?.at) ? actionTimeWithNameOfSharedAction?.time : '',
+					date: isNotNullable(shared?.at) ? actionTimeWithNameOfSharedAction?.date : '',
+					file: '',
+					action_by: isNotNullable(shared?.by?.full_name) ? shared.by?.full_name : '',
+				});
 			});
 		});
 		this.talentAcquisitionService.downloadProcessLogs(processLogs).subscribe((data: { file_key: string }) => {

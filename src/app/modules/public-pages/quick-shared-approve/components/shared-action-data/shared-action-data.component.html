@@ -18,7 +18,11 @@
 		</div>
 	</div>
 	<div class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8">
-		<hyr-shared-approve-job-info [approver]="approver" [jobPost]="jobPost"></hyr-shared-approve-job-info>
+		<hyr-shared-approve-job-info
+			[approver]="approver"
+			[jobPost]="jobPost"
+			[recruiters]="recruiters"
+		></hyr-shared-approve-job-info>
 	</div>
 	<div
 		class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8"
@@ -37,6 +41,9 @@
 		class="col-lg-8 px-0"
 		*ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION"
 	>
-		<hyr-shared-approve-offer-info [offer]="offer"></hyr-shared-approve-offer-info>
+		<hyr-shared-approve-offer-info
+			[offer]="offer"
+			[currentStageName]="currentStageName"
+		></hyr-shared-approve-offer-info>
 	</div>
 </div>

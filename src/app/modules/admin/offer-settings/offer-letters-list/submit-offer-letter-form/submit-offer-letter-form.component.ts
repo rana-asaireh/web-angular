@@ -17,6 +17,7 @@ import { Location } from '@angular/common';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { SalaryRangeService } from '../../salary-scale/salary-range/salary-range.service';
+import { OFFER_LETTER_VARIABLE_TYPE } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-submit-offer-letter-form',
@@ -153,15 +154,21 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 	}
 
 	getVariables(): void {
-		this.offerLetterService.getVariables().subscribe((data: OfferLetterVariables[]) => {
-			this.offerLetterVariables = data.map((item: any) => {
-				return {
-					_id: item._id,
-					name: '${' + item.name + '}',
-					description: item.description,
-				} as OfferLetterVariables;
+		this.offerLetterService
+			.getVariables(
+				this.offerType === OFFER_LETTER_TYPES.OFFER_LETTER
+					? OFFER_LETTER_VARIABLE_TYPE.OFFER
+					: OFFER_LETTER_VARIABLE_TYPE.ROUTING_DOC,
+			)
+			.subscribe((data: OfferLetterVariables[]) => {
+				this.offerLetterVariables = data.map((item: any) => {
+					return {
+						_id: item._id,
+						name: '${' + item.name + '}',
+						description: item.description,
+					} as OfferLetterVariables;
+				});
 			});
-		});
 	}
 
 	editorInputChanged(editorContent: string): void {

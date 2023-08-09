@@ -16,6 +16,7 @@ import {
 	MonthlyDataElastic,
 	JobPostDataElastic,
 	JobApplicationDataElastic,
+	DashboardRejectedOffersList,
 } from '@shared/models/dashboard-data.model';
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -23,9 +24,12 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardModalComponent } from '@shared/components/dashboard-modal/dashboard-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, formatDate } from '@angular/common';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { downloadFile } from '@shared/utilities/download-file';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Injectable({
 	providedIn: 'root',
@@ -143,7 +147,7 @@ export class DashboardService {
 				key: 'ref_number',
 			},
 			{
-				header: 'dashboard.candidate_name',
+				header: 'dashboard.candidate_name_v2',
 				key: 'candidate_name',
 			},
 			{
@@ -225,6 +229,7 @@ export class DashboardService {
 			{ params },
 		);
 	}
+
 	getJobPostData(query: any): Observable<JobPostDataElastic> {
 		return this.http.get<JobPostDataElastic>(`${apiPaths.dashboard.getJobPostData}?${query}`).pipe(
 			map(data => {
@@ -261,5 +266,162 @@ export class DashboardService {
 
 	getApplicantsByCountryDetails(query: any): Observable<any> {
 		return this.http.get(`${apiPaths.dashboard.getApplicantsByCountryDetails.replace('/{id}', '')}?${query}`);
+	}
+
+	getRejectedOffersData({
+		dashboardFilterQueryString,
+		params,
+	}: {
+		dashboardFilterQueryString: string;
+		params: { [key: string]: string | number };
+	}): Observable<DashboardRejectedOffersList> {
+		return this.http
+			.get<DashboardRejectedOffersList>(`${apiPaths.dashboard.getRjectedOffers}?${dashboardFilterQueryString}`, {
+				params,
+			})
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
+	openRejectedOffersModal(): NgbModalRef {
+		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
+		modal.componentInstance.title = 'dashboard.rejected_offers';
+		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
+		modal.componentInstance.searchKey = 'job_title';
+		modal.componentInstance.isShowJobTitleInput = true;
+		modal.componentInstance.isShowSearchInput = false;
+
+		modal.componentInstance.inputsFilterSchema = [
+			{
+				config: { hideTopLabel: true },
+				key: 'rejection_date_from',
+				label: 'fields_list.rejection_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'rejection_date_to',
+				label: 'fields_list.rejection_date_to',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				key: 'active',
+				label: 'fields_list.active_offers',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					labelClasses: 'font-weight-bold mx-1',
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+				},
+			},
+		];
+		modal.componentInstance.columns = [
+			{
+				header: 'dashboard.job_number',
+				key: 'job_number',
+			},
+			{
+				header: 'dashboard.job_title',
+				key: 'job_title',
+			},
+			{
+				header: 'dashboard.country_v2',
+				key: 'country',
+			},
+			{
+				header: 'dashboard.city',
+				key: 'city',
+			},
+			{
+				header: 'dashboard.org_structure',
+				key: 'org_structure',
+			},
+			{
+				header: 'dashboard.candidate_name_v2',
+				key: 'candidate_name',
+			},
+			{
+				header: 'dashboard.ref_number',
+				key: 'ref_number',
+			},
+
+			{
+				header: 'dashboard.candidate_email',
+				key: 'candidate_email',
+			},
+			{
+				header: 'dashboard.shared_offer_v2',
+				key: 'shared_offer',
+			},
+			{
+				header: 'dashboard.rejected_by_v2',
+				key: 'rejected_by',
+			},
+			{
+				header: 'dashboard.rejection_date',
+				key: 'rejection_date',
+			},
+			{
+				header: 'dashboard.rejection_reason',
+				key: 'rejection_reason',
+			},
+		];
+		return modal;
+	}
+
+	mapRejectedOffersToDashboardColumns(rejectedOffersData: DashboardRejectedOffersList): DashboardTableRow[] {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+
+		return rejectedOffersData.docs.map(rejectedOfferData => {
+			const isRejectedByApprovers = !rejectedOfferData?.approved_by_approvers;
+
+			return {
+				job_number: rejectedOfferData?.job_number,
+				job_title: rejectedOfferData?.translations?.[currentLang]?.title || rejectedOfferData?.job_title,
+				country: rejectedOfferData?.country?.translations?.[currentLang]?.job_post,
+				city: rejectedOfferData?.city
+					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
+					?.join(','),
+				org_structure: rejectedOfferData?.org_structure,
+				ref_number: rejectedOfferData?.reference_number,
+				candidate_name: rejectedOfferData?.candidate_name,
+				candidate_email: rejectedOfferData?.candidate_email,
+				rejected_by:
+					(isRejectedByApprovers
+						? rejectedOfferData?.approvers?.action_by?.full_name
+						: rejectedOfferData?.candidate_name) || '',
+				rejection_date: formatDate(
+					(isRejectedByApprovers
+						? rejectedOfferData?.approvers?.action_at
+						: rejectedOfferData?.approved_by_jobseeker.action_at) || '',
+					'dd MMM, yyyy',
+					'en-US',
+				),
+				rejection_reason:
+					(isRejectedByApprovers
+						? rejectedOfferData?.approvers?.reason?.slice(
+								rejectedOfferData?.approvers?.reason?.lastIndexOf('reason:') + 7,
+						  )
+						: rejectedOfferData.approved_by_jobseeker?.reason) || '',
+				shared_offer: {
+					isButton: true,
+					icon: 'file_download',
+					clicked: () => {
+						downloadFile(
+							apiPaths.files.getFile.replace(
+								'{file_key}',
+								encodeURIComponent(rejectedOfferData.offer_file),
+							),
+							rejectedOfferData.offer_file,
+						);
+					},
+				},
+			};
+		});
 	}
 }

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
-import { InterviewGETModel, Slot } from '@shared/models/interview.model';
+import { InterviewGETModel, Slot, RescheduleInterviewBody } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { FormGroup } from '@angular/forms';
@@ -19,10 +19,15 @@ import { ReasonForRejectionComponent } from 'src/app/modules/admin/man-power-pla
 import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DAYS_OF_WEEK } from '@shared/constants/general';
-import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE } from '@shared/constants/stages';
+import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
+import { getClickableLink } from '@shared/utilities/interview-utils';
+
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+
 @Component({
 	selector: 'hyr-job-interview-stage',
 	templateUrl: './job-interview-stage.component.html',
@@ -36,6 +41,9 @@ export class JobInterviewStageComponent implements OnInit {
 	@Input() interviewSlot!: InterviewSlotGET;
 	@Input() interview!: InterviewGETModel;
 	@Input() easyApproval = false;
+	@Input() canRescheduleInterview = false;
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
+	isLoading = false;
 	interviewEndTime!: Date;
 	reasonForm: FormGroup = new FormGroup({});
 	slotForm: FormGroup = new FormGroup({});
@@ -64,6 +72,7 @@ export class JobInterviewStageComponent implements OnInit {
 	});
 	localizedDatePipe: LocalizedDatePipe;
 	timeZoneOffset?: string;
+	getClickableLink = getClickableLink;
 
 	constructor(
 		private jobsService: JobsService,
@@ -74,6 +83,7 @@ export class JobInterviewStageComponent implements OnInit {
 		private datePipe: DatePipe,
 		private processFilterService: ProcessFiltersService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private interviewService: InterviewService,
 		public locationsService: LocationsService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
@@ -141,6 +151,7 @@ export class JobInterviewStageComponent implements OnInit {
 				if (this.interview) {
 					this.fillInterviewData();
 				}
+				this.isLoading = false;
 			});
 	}
 
@@ -176,6 +187,21 @@ export class JobInterviewStageComponent implements OnInit {
 				this.interview.details.timezone,
 			);
 		}
+	}
+
+	rescheduleInterview(): void {
+		const modalReference = this.modalService.open(AcceptProfileModalComponent);
+		modalReference.componentInstance.fromCandidateSite = true;
+		modalReference.componentInstance.isApproveReasonRequired = true;
+		modalReference.result.then((data: RescheduleInterviewBody) => {
+			this.isLoading = true;
+			this.interviewService.rescheduleInterview(this.interview._id, data).subscribe(() => {
+				this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
+					classname: 'bg-success text-light',
+				});
+				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+			});
+		});
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {

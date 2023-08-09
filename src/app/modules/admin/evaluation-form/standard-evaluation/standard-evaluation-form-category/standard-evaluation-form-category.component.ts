@@ -85,6 +85,8 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 			config: {
 				rows: 7,
 				isDisabled: this.isPreview,
+				autoResize: true,
+				maxRows: 15,
 			},
 			value: this.category.comment,
 		});

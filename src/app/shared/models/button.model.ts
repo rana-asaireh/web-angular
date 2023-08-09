@@ -20,7 +20,9 @@ export type buttonType =
 	| 'btn-outline-info'
 	| 'btn-outline-light'
 	| 'btn-outline-dark'
-	| 'btn-outline-gold';
+	| 'btn-outline-gold'
+	| 'btn-outline-dark-primary'
+	| 'btn-dark-green';
 
 export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg' | 'btn-xl';
 export type buttonBlockOn = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';

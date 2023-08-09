@@ -19,7 +19,7 @@
 			<div class="d-flex flex-wrap justify-content-end col-lg-8 mt-3 mt-lg-0 px-md-0">
 				<div class="d-flex">
 					<hyr-button
-						label="job_seeker.preview_offer"
+						[label]="'job_seeker.preview_offer_stage' | translate: { stageName }"
 						(clicked)="previewOffer(OFFER_TYPE.OFFER_LETTER)"
 					></hyr-button>
 					<hyr-button
@@ -51,7 +51,7 @@
 				></hyr-button>
 				<div class="d-flex">
 					<hyr-button
-						label="talent_acquisition.re_generate_new_offer"
+						[label]="'talent_acquisition.re_generate_new_offer' | translate: {stageName}"
 						*ngIf="canGenerateNewOffer() && editableMode"
 						(clicked)="regenerateNewOffer()"
 					></hyr-button>

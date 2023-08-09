@@ -83,6 +83,8 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			config: {
 				isReadOnly: this.isPreview,
 				hideTopLabel: true,
+				autoResize: true,
+				maxRows: 10,
 			},
 		});
 		if (this.isPreview) {

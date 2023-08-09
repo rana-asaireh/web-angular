@@ -23,7 +23,7 @@ export class SalaryScaleUnitsSubmitComponent implements OnInit {
 		this.modalSchema.title = this.selectedUnit
 			? 'settings.offer_settings.update_unit'
 			: 'settings.offer_settings.add_new_unit';
-		this.modalSchema.submitLabel = this.selectedUnit ? 'others.update' : 'others.add';
+		this.modalSchema.submitLabel = this.selectedUnit ? 'others.update' : 'others.add_now';
 	}
 
 	submit(): void {

@@ -1,66 +1,146 @@
-<a
-	*ngIf="user"
-	class="d-flex align-items-center user-card-container"
-	(mouseout)="dropdown.close()"
-	(mouseover)="dropdown.open()"
-	(click)="dropdown.open()"
+<hyr-offcanvas-wrapper
+	[isCanvasOpen]="showUserDrawer"
+	[hideOfCanvasHeader]="true"
+	[withPadding]="false"
+	(offcanvasClicked)="showUserDrawer = false"
 >
-	<div class="col text-right">
-		<div class="font-weight-bold text-dark fs-14">{{ user.full_name }}</div>
-		<div class="user-role fs-14 text-secondary">{{ userRole }}</div>
-	</div>
+	<ng-template #itemTemplate>
+		<div class="offCanvas-user-card-background w-100 p-4">
+			<div class="d-flex justify-content-between px-2">
+				<ng-container
+					[ngTemplateOutlet]="userLogo && !userLogoLoadingError ? userCardContainer : defaultImage"
+					[ngTemplateOutletContext]="{ userImageClass: 'offCanvas-user-img d-flex' }"
+				></ng-container>
+				<hyr-button
+					[curve]="true"
+					size="btn-md"
+					type="btn-darkness"
+					icon="ri-close-line"
+					(clicked)="showUserDrawer = false"
+				></hyr-button>
+			</div>
 
-	<div *ngIf="userLogo && !userLogoLoadingError; else elseBlock">
-		<img
-			(error)="userLogoLoadingError = true"
-			[src]="userLogo"
-			class="rounded-circle user-image"
-			alt="user"
-			*ngIf="userLogo && !userLogoLoadingError"
-		/>
-	</div>
-	<ng-template #elseBlock>
-		<div class="d-flex align-items-center justify-content-center rounded-circle user-image">
-			<i class="ri-user-fill fs-24 text-primary"></i>
+			<ng-container
+				[ngTemplateOutlet]="userInfo"
+				[ngTemplateOutletContext]="{
+					containerClass: 'text-left mt-3 d-flex flex-column px-2',
+					nameClass: 'fs-16 text-white',
+					roleClass: 'fs-14 text-white-50'
+				}"
+			></ng-container>
+		</div>
+		<div class="p-4">
+			<ng-container
+				[ngTemplateOutlet]="userActions"
+				[ngTemplateOutletContext]="{ actionsClass: 'mb-4 font-weight-bold', iconClass: 'fs-20' }"
+			></ng-container>
+			<div class="pl-2">
+				<hyr-language-selector
+					selectorType="list"
+					showFullText="true"
+					[withPaddingLeft]="false"
+				></hyr-language-selector>
+			</div>
 		</div>
 	</ng-template>
+</hyr-offcanvas-wrapper>
 
-	<div class="d-inline-block" ngbDropdown #dropdown="ngbDropdown">
+<a
+	*ngIf="user"
+	class="d-flex align-items-center user-card-container mx-2 mx-lg-0"
+	(mouseout)="dropdown.close()"
+	(mouseover)="dropdown.open()"
+	(click)="dropDownButtonClicked(dropdown)"
+>
+	<ng-container
+		[ngTemplateOutlet]="userInfo"
+		[ngTemplateOutletContext]="{
+			containerClass: 'col text-right d-none d-lg-block',
+			nameClass: 'text-dark fs-14',
+			roleClass: 'fs-14 text-secondary'
+		}"
+	></ng-container>
+
+	<ng-container
+		[ngTemplateOutlet]="userLogo && !userLogoLoadingError ? userCardContainer : defaultImage"
+		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
+	></ng-container>
+	<div
+		class="d-lg-inline-block d-none"
+		ngbDropdown
+		#dropdown="ngbDropdown"
+		[placement]="document.dir === 'ltr' ? 'bottom-end' : 'bottom-start'"
+	>
 		<button class="btn btn-link mr-2 drop" id="dropdownManual" ngbDropdownToggle></button>
 		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="dropdownManual">
-			<button
-				ngbDropdownItem
-				class="d-flex flex-row align-items-center px-0 py-2"
-				*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
-				[routerLink]="currentUserService.getUserDefaultPage()"
-			>
-				<i class="ri-home-3-line fs-16 px-2"></i>
-				<span class="fs-16 px-2">{{ 'others.to_the_system' | translate }}</span>
-			</button>
-			<button
-				ngbDropdownItem
-				class="d-flex flex-row align-items-center px-0 py-2"
-				*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
-				[routerLink]="currentUserService.getUserDefaultPage()"
-			>
-				<i class="ri-briefcase-4-fill fs-16 px-2 py-2"></i>
-				<span class="fs-16 px-2">{{ 'others.profile' | translate }}</span>
-			</button>
-			<button
-				ngbDropdownItem
-				class="d-flex flex-row align-items-center px-0 py-2"
-				*ngIf="
-					currentUserService.isProfileCompleted() || currentUserService.getUserType() !== userTypes.JOB_SEEKER
-				"
-				routerLink="/user-settings/change-password"
-			>
-				<i class="ri-settings-4-line fs-16 px-2"></i>
-				<span class="fs-16 text-body px-2">{{ 'others.settings' | translate }}</span>
-			</button>
-			<button ngbDropdownItem class="fs-16 d-flex flex-row align-items-center px-0 py-2" (click)="logout()">
-				<i class="ri-logout-circle-line px-2"></i>
-				<span class="fs-16 text-body px-2">{{ 'others.sign_out' | translate }}</span>
-			</button>
+			<ng-container [ngTemplateOutlet]="userActions"></ng-container>
 		</div>
 	</div>
 </a>
+
+<ng-template #userCardContainer let-userImageClass="userImageClass">
+	<img
+		(error)="userLogoLoadingError = true"
+		[src]="userLogo"
+		class="rounded-circle"
+		[ngClass]="userImageClass"
+		alt="user"
+		*ngIf="userLogo && !userLogoLoadingError"
+	/>
+</ng-template>
+
+<ng-template #defaultImage let-userImageClass="userImageClass">
+	<div class="d-flex align-items-center justify-content-center rounded-circle" [ngClass]="userImageClass">
+		<i class="ri-user-2-fill fs-24 text-primary"></i>
+	</div>
+</ng-template>
+<ng-template #userInfo let-containerClass="containerClass" let-nameClass="nameClass" let-roleClass="roleClass">
+	<div [ngClass]="containerClass">
+		<div class="font-weight-bold" [ngClass]="nameClass">
+			{{ user?.type !== userTypes.AGENCY ? user?.full_name : user?.name }}
+		</div>
+		<div class="user-role text-truncate" [ngClass]="roleClass">{{ userRole }}</div>
+	</div>
+</ng-template>
+
+<ng-template #userActions let-actionsClass="actionsClass" let-iconClass="iconClass">
+	<button
+		ngbDropdownItem
+		class="d-flex flex-row align-items-center px-0 py-2"
+		[ngClass]="actionsClass"
+		*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
+		[routerLink]="currentUserService.getUserDefaultPage()"
+	>
+		<i class="ri-home-3-line fs-16 px-2" [ngClass]="iconClass"></i>
+		<span class="fs-16 px-2">{{ 'others.to_the_system' | translate }}</span>
+	</button>
+	<button
+		ngbDropdownItem
+		class="d-flex flex-row align-items-center px-0 py-2"
+		[ngClass]="actionsClass"
+		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
+		[routerLink]="currentUserService.getUserDefaultPage()"
+	>
+		<i class="ri-briefcase-4-fill fs-16 px-2 py-2" [ngClass]="iconClass"></i>
+		<span class="fs-16 px-2">{{ 'others.profile' | translate }}</span>
+	</button>
+	<button
+		ngbDropdownItem
+		class="d-flex flex-row align-items-center px-0 py-2"
+		[ngClass]="actionsClass"
+		*ngIf="currentUserService.isProfileCompleted() || currentUserService.getUserType() !== userTypes.JOB_SEEKER"
+		routerLink="/user-settings/change-password"
+	>
+		<i class="ri-settings-4-line fs-16 px-2" [ngClass]="iconClass"></i>
+		<span class="fs-16 text-body px-2">{{ 'others.settings' | translate }}</span>
+	</button>
+	<button
+		ngbDropdownItem
+		class="fs-16 d-flex flex-row align-items-center px-0 py-2"
+		[ngClass]="actionsClass"
+		(click)="logout()"
+	>
+		<i class="ri-logout-circle-line px-2" [ngClass]="iconClass"></i>
+		<span class="fs-16 text-body px-2">{{ 'others.sign_out' | translate }}</span>
+	</button>
+</ng-template>

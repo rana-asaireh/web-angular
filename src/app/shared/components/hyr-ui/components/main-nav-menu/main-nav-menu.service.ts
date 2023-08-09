@@ -47,6 +47,8 @@ export class MainNavMenuService {
 				id: '2',
 				icon: 'ri-briefcase-4-fill',
 				link: '/admin/man-power-plan/budget-vacancies',
+				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
+
 				children: [
 					{
 						title: 'fields_list.budget_vacancies',
@@ -879,9 +881,12 @@ export class MainNavMenuService {
 		this.reloadDictionaryCategoriesEvent.emit();
 	}
 
-	triggerMainNavDisplay(): void {
+	triggerMainNavDisplay(showMainNav: boolean): void {
+		this.triggerShowMainNavSubject.next(showMainNav);
+	}
+
+	triggerMainSideBarDisplay(): void {
 		this.showMainNav = !this.showMainNav;
-		this.triggerShowMainNavSubject.next(this.showMainNav);
 	}
 	get displayMainNav$(): Observable<boolean> {
 		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());

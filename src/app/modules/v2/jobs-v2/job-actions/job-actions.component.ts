@@ -10,7 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CloseJobPostModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/close-job-post-modal/close-job-post-modal.component';
 import { AddRecruiterModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-item/add-recruiter-modal/add-recruiter-modal.component';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -26,6 +26,7 @@ import { ExpiryDateModalComponent } from '@shared/components/expiry-date-modal/e
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -55,6 +56,8 @@ export class JobActionsComponent implements OnInit {
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private router: Router,
 		private activeModal: NgbActiveModal,
+		private localStorageService: LocalStorageService,
+		private route: ActivatedRoute,
 	) {}
 
 	init(): void {
@@ -109,6 +112,9 @@ export class JobActionsComponent implements OnInit {
 		}
 	}
 	jobRequisitionsSentShowDetails(): void {
+		const queryParams = this.route.snapshot.queryParams;
+		this.localStorageService.setLocalStorageItem('path', location.pathname);
+		this.localStorageService.setLocalStorageItem('queryParams', JSON.stringify(queryParams));
 		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
 	}
 
@@ -144,10 +150,7 @@ export class JobActionsComponent implements OnInit {
 
 	generateReport(): void {
 		this.jobPostListService.generateJobReport(this.jobPost._id).subscribe((data: { file_key: string }) => {
-			downloadFile(
-				apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)),
-				data.file_key,
-			);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), data.file_key);
 		});
 	}
 
@@ -253,7 +256,7 @@ export class JobActionsComponent implements OnInit {
 		};
 		this.jobPostListService.exportApplications(params).subscribe((data: { file_key: string }) => {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
 		});
 	}
 

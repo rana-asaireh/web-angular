@@ -14,6 +14,7 @@
 	]"
 	class="d-flex align-items-center text-capitalize btn"
 	[disabled]="disabled"
+	[ngbTooltip]="ngbTooltip"
 >
 	<hyr-primary-spinner
 		*ngIf="loading"
@@ -21,7 +22,8 @@
 		size="spinner-xs"
 	></hyr-primary-spinner>
 	<i *ngIf="icon" [ngClass]="[icon]" [class.font-weight-bolder]="isIconBold"></i>
+	<img *ngIf="img" [src]="img" alt="button Image" />
 	<span *ngIf="label">
-		<span [ngClass]="hideLabelOn" [class.ml-1]="icon">{{ label | translate }}</span>
+		<span [ngClass]="hideLabelOn" [class.ml-2]="img" [class.ml-1]="icon">{{ label | translate }}</span>
 	</span>
 </button>

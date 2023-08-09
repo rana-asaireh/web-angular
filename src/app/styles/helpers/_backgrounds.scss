@@ -1,31 +1,41 @@
+@use "sass:map";
 @import '../variables.scss';
+
 .bg-transparent {
 	background-color: transparent;
 }
+
 .bg-primary {
 	background-color: var(--primary) !important;
 }
+
 .bg-primary-100 {
 	background: #ffffff;
 	background-color: var(--primary-100);
 }
+
 .bg-primary-300 {
 	background: #ffffff;
 	background-color: var(--primary-300);
 }
+
 .bg-light {
 	background: #ffffff;
 	background-color: $light-bg !important;
 }
+
 .bg-success-100 {
 	background-color: mix(white, $success-color, 90);
 }
+
 .bg-danger-100 {
 	background-color: mix(white, $danger, 90);
 }
+
 .bg-body {
 	background-color: $gray-100;
 }
+
 .bg-secondary {
 	background-color: var(--secondary) !important;
 }
@@ -33,6 +43,7 @@
 .bg-purple-100 {
 	background-color: mix(white, $purple, 90);
 }
+
 .bg-gold-100 {
 	background-color: mix(white, $gold, 90);
 }
@@ -48,6 +59,7 @@
 .bg-gray-700 {
 	background-color: $gray-700;
 }
+
 .bg-gray-700-light {
 	background-color: $gray-700-light;
 }
@@ -62,4 +74,16 @@
 
 .bg-gold {
 	background-color: $gold;
+}
+.bg-primary-5 {
+	background-color: rgba($primary, 0.05);
+}
+.bg-info-5 {
+	background-color: rgba($blue, 0.05);
+}
+
+@for $i from 1 through 9 {
+	.bg-primary-#{$i*10} {
+		background-color: rgba($primary, calc($i / 10));
+	}
 }

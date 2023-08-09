@@ -1,13 +1,26 @@
-<div class="d-flex flex-wrap align-self-end text-left">
+<div class="d-flex flex-wrap align-self-end text-left gap-1">
 	<hyr-button
+		class="d-md-none"
 		(clicked)="openActionsModal()"
 		icon="ri-more-2-fill"
 		type="btn-outline-dark"
 		[size]="size"
 		[isIconBold]="true"
+		container="body"
 	>
 	</hyr-button>
-
+	<ng-container *ngFor="let item of actions">
+		<hyr-button
+			*ngIf="item.isAllowed"
+			[icon]="item.icon"
+			[disabled]="!item.isAllowed || (item.actionName === 'shareToAgency' && !!applicantData.shared_with)"
+			(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
+			type="btn-outline-dark-primary"
+			[ngbTooltip]="item.label | translate"
+			class="d-none d-md-block"
+		>
+		</hyr-button>
+	</ng-container>
 	<!--Profile video modal-->
 	<ng-template #videoModal>
 		<hyr-profile-video-modal

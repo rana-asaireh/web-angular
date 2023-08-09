@@ -1,78 +1,63 @@
-<div class="d-md-flex flex-wrap justify-content-md-between">
-	<div class="d-md-flex mx-n1 mt-1">
-		<hyr-button
-			type="btn-outline-primary"
-			*ngIf="canViewSuggestedCandidates()"
-			icon="perm_identity"
-			label="talent_acquisition.suggested_Candidates"
-			[routerLink]="['/admin/talent-acquisition/suggested-candidates/' + jobId]"
-		></hyr-button>
-		<!--TODO:: this should be refactored to depend on actions-->
-		<hyr-button
-			type="btn-outline-primary"
-			*ngIf="
-				activeStage?._id &&
-				canBulkFeedback &&
-				(!activeStage?.final_stage || websiteSettings.allow_move_to_previous_stage)
-			"
-			icon="app_registration"
-			label="talent_acquisition.bulk_feedback"
-			(clicked)="showModal(bulkFeedbackModal, 'md')"
-		></hyr-button>
-		<hyr-button
-			type="btn-outline-primary"
-			*ngIf="canUploadCv()"
-			icon="upload_file"
-			label="talent_acquisition.upload_cv"
-			(clicked)="showModal(uploadCvModal, 'xl')"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canViewUploadedByAgency"
-			icon="app_registration"
-			classes="fs-12 bg-white mx-1"
-			label="talent_acquisition.uploaded_by_agency"
-			(clicked)="showModal(agencyCandidateModal, 'xl')"
-		></hyr-button>
-	</div>
-	<div class="d-flex mt-1">
-		<hyr-button
-			*ngIf="interviewStage"
-			label="talent_acquisition.Invitations_details"
-			(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canViewAnalytics()"
-			label="talent_acquisition.applicant_analysis"
-			routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
-		></hyr-button>
-		<hyr-button
-			*ngIf="jobQuestionnaireId"
-			label="talent_acquisition.questionnaire_filtering"
-			(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
-		></hyr-button>
-		<hyr-button
-			*ngIf="canUpdateScoringCriteria"
-			label="settings.sorting_criteria.update_criteria_value"
-			(clicked)="updateScoringCriteria()"
-		></hyr-button>
+<div class="d-flex flex-wrap gap-1 no-gutters justify-content-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
+	<hyr-button
+		type="btn-outline-dark"
+		size="btn-lg"
+		class="col-12 col-lg-3"
+		[block]="true"
+		*ngIf="
+			activeStage?._id &&
+			canBulkFeedback &&
+			(!activeStage?.final_stage || websiteSettings.allow_move_to_previous_stage)
+		"
+		icon="ri-edit-box-line"
+		label="talent_acquisition.bulk_feedback"
+		(clicked)="showModal(bulkFeedbackModal, 'md')"
+	></hyr-button>
+	<hyr-button
+		type="btn-outline-dark"
+		size="btn-lg"
+		class="col-12 col-lg-3"
+		[block]="true"
+		*ngIf="interviewStage"
+		label="talent_acquisition.Invitations_details"
+		icon="ri-article-fill"
+		(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
+	></hyr-button>
 
-		<div class="d-flex">
-			<hyr-dynamic-input-painter
-				class="mr-1"
-				[formGroup]="formGroup"
-				[inputData]="sortApplicantsByList"
-				(dropDownChanged)="sortApplicantsBy($event)"
-			></hyr-dynamic-input-painter>
-			<div class="order-btn-container">
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="sortTypeInput"
-					(checkboxUpdated)="sortTypeChanged($event)"
-				></hyr-dynamic-input-painter>
-			</div>
-		</div>
-	</div>
+	<hyr-button
+		*ngIf="jobQuestionnaireId"
+		label="talent_acquisition.questionnaire_filtering"
+		(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
+		class="col-12 col-lg-3"
+		[block]="true"
+	></hyr-button>
+	<hyr-dynamic-input-painter
+		[formGroup]="formGroup"
+		[inputData]="sortApplicantsByList"
+		(dropDownChanged)="sortApplicantsBy($event)"
+		class="col-12 col-lg-3"
+	></hyr-dynamic-input-painter>
 </div>
+<div class="d-flex flex-wrap flex-lg-nowrap gap-1" *ngIf="buttonsToShow === 'topBarButtons'">
+	<hyr-button
+		*ngIf="canViewSuggestedCandidates()"
+		type="btn-dark-green"
+		img="assets/svg/suggested-candidate.svg"
+		[label]="'talent_acquisition.suggested_Candidates' | translate"
+		[ngbTooltip]="'talent_acquisition.suggested_Candidates' | translate"
+		[block]="true"
+		class="w-lg-100"
+		[routerLink]="['/admin/talent-acquisition/suggested-candidates/' + jobId]"
+	></hyr-button>
+	<hyr-dynamic-input-painter
+		[formGroup]="formGroup"
+		[inputData]="sortTypeInput"
+		(checkboxUpdated)="sortTypeChanged($event)"
+		[block]="true"
+		class="w-lg-100"
+	></hyr-dynamic-input-painter>
+</div>
+
 <div *ngIf="filters.length" class="fs-14 px-2">
 	<div class="my-1">{{ 'settings.job_questions.job_questionnaire_name' | translate }} : {{ questionnaireName }}</div>
 	<div class="d-flex my-1">
@@ -80,6 +65,51 @@
 			{{ filter }}
 		</div>
 	</div>
+</div>
+
+<div *ngIf="buttonsToShow === 'besideBackButton'" class="d-flex flex-wrap gap-1 w-lg-100">
+	<hyr-button
+		*ngIf="canUploadCv()"
+		[block]="true"
+		hideLabelOn="min-lg-d-none"
+		[label]="'talent_acquisition.upload_cv' | translate"
+		icon="ri-file-fill"
+		[ngbTooltip]="'talent_acquisition.upload_cv' | translate"
+		class="w-lg-100"
+		(clicked)="showModal(uploadCvModal, 'xl')"
+	></hyr-button>
+	<hyr-button
+		*ngIf="canViewUploadedByAgency"
+		[block]="true"
+		hideLabelOn="min-lg-d-none"
+		icon="ri-building-fill"
+		class="w-lg-100"
+		[ngbTooltip]="'talent_acquisition.uploaded_by_agency' | translate"
+		[label]="'talent_acquisition.uploaded_by_agency' | translate"
+		class="w-lg-100"
+		(clicked)="showModal(agencyCandidateModal, 'xl')"
+	></hyr-button>
+	<hyr-button
+		*ngIf="canViewAnalytics()"
+		[block]="true"
+		hideLabelOn="min-lg-d-none"
+		icon="ri-pie-chart-fill"
+		class="w-lg-100"
+		[ngbTooltip]="'talent_acquisition.applicant_analysis' | translate"
+		[label]="'talent_acquisition.applicant_analysis' | translate"
+		hideLabelOn=" min-lg-d-none"
+		routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
+	></hyr-button>
+	<hyr-button
+		*ngIf="canUpdateScoringCriteria"
+		[block]="true"
+		hideLabelOn=" min-lg-d-none"
+		[ngbTooltip]="'settings.sorting_criteria.update_criteria_value' | translate"
+		icon="ri-list-check-3"
+		[label]="'settings.sorting_criteria.update_criteria_value' | translate"
+		(clicked)="updateScoringCriteria()"
+		class="w-lg-100"
+	></hyr-button>
 </div>
 
 <!--Questionnaire Filters-->

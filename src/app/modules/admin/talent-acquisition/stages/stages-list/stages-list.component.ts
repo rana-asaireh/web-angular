@@ -1,15 +1,25 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { Stage } from '@shared/models/stages.model';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 
 @Component({
 	selector: 'hyr-stages-list',
 	templateUrl: './stages-list.component.html',
 	styleUrls: ['./stages-list.component.scss'],
 })
-export class StagesListComponent {
-	constructor(private currentUserService: CurrentUserService) {}
+export class StagesListComponent implements OnInit, AfterViewInit {
+	constructor(private currentUserService: CurrentUserService, private mainNavMenu: MainNavMenuService) {}
+
+	ngOnInit(): void {
+		this.mainNavMenu.displayMainNav$.subscribe(navBarStatus => {
+			this.updateContainerWidth(window.outerWidth, navBarStatus);
+		});
+	}
+	ngAfterViewInit(): void {
+		this.updateContainerWidth(window.outerWidth);
+	}
 
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
@@ -28,35 +38,20 @@ export class StagesListComponent {
 		count: 0,
 	};
 	@Output() stageSelected = new EventEmitter();
+	@ViewChild('stagesListContainer') stagesListContainer!: ElementRef;
 
 	APPLICATION_STAGES = APPLICATION_STAGES;
 	CURRENT_LANGUAGE = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 
-	getStageHeadClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.JUNK) {
-			return 'btn-danger';
-		} else if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'btn-primary';
-		} else {
-			return 'bg-light-blue-300';
-		}
+	onResize($event: any): void {
+		this.updateContainerWidth($event.target.outerWidth);
 	}
-
-	getStageClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.JUNK) {
-			return 'bg-light-danger';
-		} else if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'bg-primary';
-		} else {
-			return 'bg-light-blue-200';
-		}
-	}
-
-	getTextClass(stage: string = ''): string {
-		if (stage === APPLICATION_STAGES.APPLICATION) {
-			return 'text-white';
-		} else {
-			return 'text-primary';
+	updateContainerWidth(value: number, navBarStatus?: boolean): void {
+		const isSideBarClosed = navBarStatus || localStorage.getItem('navbarStatus') === 'true';
+		if (this.stagesListContainer) {
+			this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${value}px - ( 5rem + ${
+				isSideBarClosed ? 48 : 202
+			}px))`;
 		}
 	}
 }

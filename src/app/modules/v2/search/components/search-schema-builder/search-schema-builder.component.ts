@@ -70,10 +70,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	) {}
 
 	ngOnChanges(): void {
-		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
-		this.expandedPanelsIds = [];
-		this.formatFilter();
-		this.userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		// To fix reset when there is no elastic search and the fields have data source attribute to it.
+		if (!this.searchData) {
+			this.route.queryParamMap.subscribe(() => {
+				this.prepareSearchData();
+			});
+		} else {
+			this.prepareSearchData();
+		}
 	}
 
 	ngOnDestroy(): void {
@@ -392,5 +396,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.filtersV2Service.latestActiveFilter = '';
 		section.isShowDeleted = !section.isShowDeleted;
 		this.showMoreHandler(section, filter, false);
+	}
+
+	prepareSearchData(): void {
+		this.searchInputValue = this.filtersV2Service.setSearchInputValue();
+		this.expandedPanelsIds = [];
+		this.formatFilter();
+		this.userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 }

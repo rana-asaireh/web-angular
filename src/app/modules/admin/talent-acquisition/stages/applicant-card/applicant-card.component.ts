@@ -68,6 +68,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.canViewApplicantDetails =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
+			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
 			this.hasPendingInterview = true;
@@ -76,7 +77,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
 	}
 
-	canAddtags(): boolean {
+	canAddTags(): boolean {
 		return (
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
@@ -110,8 +111,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		});
 	}
 
-	confirmRemoveTag($event: Tag): void {
-		this.applicantData.jobseeker.tags.splice($event.index as number, 1);
+	confirmRemoveTag(index: number): void {
+		this.applicantData.jobseeker.tags.splice(index as number, 1);
 		this.submitTags(this.applicantData.jobseeker.tags);
 	}
 

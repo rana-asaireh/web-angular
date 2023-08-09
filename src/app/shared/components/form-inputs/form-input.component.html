@@ -74,6 +74,7 @@
 			[input]="input"
 			[form]="form"
 			(inputUpdated)="radioInputUpdated($event)"
+			[block]="block"
 		>
 		</hyr-radio>
 
@@ -145,11 +146,15 @@
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
 			class="invalid-feedback"
 		>
-			{{ input?.key?.split('_')?.join(' ') || '' }}
-			{{
-				input.config?.custom_error_msg || 'validation.should_be_valid_syntax'
-					| translate: { value: input.config?.custom_error_variable }
-			}}
+			<div *ngFor="let custom_error_msg of input.config?.custom_error_msg">
+				<span class="m-1">
+					{{ input?.key?.split('_')?.join(' ') || '' }}
+					{{
+						custom_error_msg || 'validation.should_be_valid_syntax'
+							| translate: { value: input.config?.custom_error_variable }
+					}}
+				</span>
+			</div>
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"
@@ -189,7 +194,7 @@
 			"
 			class="invalid-feedback"
 		>
-			{{ 'validation.should_match' | translate }} {{ input.validation?.shouldMatch | translate }}
+			{{ 'validation.should_match' | translate }} {{ 'validation.' + input.validation?.shouldMatch | translate }}
 		</div>
 
 		<div

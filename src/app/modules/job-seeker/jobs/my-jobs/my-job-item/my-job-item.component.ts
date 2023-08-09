@@ -27,6 +27,7 @@ export class MyJobItemComponent implements OnInit {
 	canSeeStages = true;
 	canSeeCurrentProcessStage = false;
 	canSeeAllUploadedDocuments = true;
+	canRescheduleInterview = false;
 	websiteSettings!: WebsiteSettings;
 	candidateCanUpdateJoiningDate = true;
 	language = '';
@@ -82,6 +83,7 @@ export class MyJobItemComponent implements OnInit {
 			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
 			this.canSeeCurrentProcessStage = settings.job_seeker_can_see_current_process_stage;
 			this.candidateCanUpdateJoiningDate = settings.job_seeker_can_update_joining_date;
+			this.canRescheduleInterview = settings.job_seeker_can_reschedule_interview;
 		});
 	}
 

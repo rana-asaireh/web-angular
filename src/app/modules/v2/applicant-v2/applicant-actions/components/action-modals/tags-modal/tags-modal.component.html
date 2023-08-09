@@ -2,6 +2,7 @@
 	[modalSchema]="modalSchema"
 	(submitClicked)="submitTags.emit(formGroup.value)"
 	(closeButtonClicked)="onClose()"
+	[isLoading]="isDisabled"
 >
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup" class="mb-5">

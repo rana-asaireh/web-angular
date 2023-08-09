@@ -8,12 +8,14 @@ import { map } from 'rxjs/operators';
 import { Profile } from '@shared/models/profile.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
+import { FilesService } from '@shared/services/files.service';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ProfileService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private filesService: FilesService, private sanitizer: DomSanitizer) {}
 
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
@@ -115,5 +117,13 @@ export class ProfileService {
 		} else {
 			downloadFile(fileUrl);
 		}
+	}
+	getUserProfilePicture(profilePictureUrl: string): Observable<SafeUrl> {
+		return this.filesService.getFile(profilePictureUrl).pipe(
+			map(res => {
+				const objectURL = URL.createObjectURL(res);
+				return this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			}),
+		);
 	}
 }

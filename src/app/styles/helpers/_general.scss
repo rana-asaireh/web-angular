@@ -30,6 +30,10 @@
 	cursor: default;
 }
 
+.cursor-default {
+	cursor: default;
+}
+
 //Print
 .print-only {
 	display: none;
@@ -84,4 +88,14 @@
 			width: 100% !important;
 		}
 	}
+}
+
+.h-sm {
+	height: $input-sm;
+}
+.h-md {
+	height: $input-md;
+}
+.h-lg {
+	height: $input-lg;
 }

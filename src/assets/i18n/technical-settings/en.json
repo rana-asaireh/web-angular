@@ -26,6 +26,7 @@
         "session_excepted_users":"Session excepted users",
         "number_of_passwords":"Limit of old passwords",
         "can_see_current_process_stage":"Can see current process stage",
+        "can_reschedule_interview" : "Can request reschedule interview",
         "can_update_joining_date": "Can update joining date",
         "upload_file_complete":"Uploading file completed successfully",
         "at_least_one_row" :"At least one row should be in the file",
@@ -100,7 +101,14 @@
             "app_id": "App id",
             "issuer": "Issuer",
             "login_url": "Login URL",
-            "logout_url": "Logout URL"
+            "logout_url": "Logout URL",
+            "url": "URL",
+            "password": "Password",
+            "username": "Username",
+            "uaepass": "UAE PASS",
+            "linkedin": "LinkedIn",
+            "facebook" :"Facebook",
+            "sso": "Single sign-on"
         },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",
@@ -160,7 +168,10 @@
             "api_link": "API Link",
             "scope": "Scope",
             "client_id": "Client id",
-            "client_secret": "Client Secret"
+            "client_secret": "Client Secret",
+            "send_interview_time": "Send interview time",
+            "after_candidate_acceptance": "After candidate acceptance",
+            "after_interview_creation": "After interview creation"
         },
         "enable_multi_factor_authentication_through_email":"Enable Multi-factor authentication through email",
         "multi_factor_authentication_through_email_excluded_users":"Multi-factor authentication through email excluded users",
