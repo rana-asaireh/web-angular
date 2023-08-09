@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "is_listener" : "مستمع",
         "suggested_date" : "التواريخ المقترحة ({{time}})",
         "candidate_suggested_date" : "التواريخ المقترحة من المرشح ({{time}})",
         "candidate_rescheduled_interview" : "المرشح قدم طلب إعادة تعيين موعد المقابلة",

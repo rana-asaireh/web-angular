@@ -175,6 +175,7 @@
         "system_expiration_date":"System Expiration Date",
         "system_remaining_days":"System Remaining Days",
         "enable_expired_system":"Enable Expired System",
-         "renew_system_remaining_days":"Renew System Remaining Days"
+         "renew_system_remaining_days":"Renew System Remaining Days",
+         "hide_question_weight":"Hide question weight"
     }
 }
