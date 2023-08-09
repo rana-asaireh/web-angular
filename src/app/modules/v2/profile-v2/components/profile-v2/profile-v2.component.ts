@@ -88,7 +88,20 @@ export class ProfileV2Component implements OnInit {
 		},
 		pipe: {
 			age: (data: string) => this.agePipe.transform(data),
-			date: (data: Date) => (data ? this.localizedDate.transform(data, 'mediumDate') : 'others.not_found'),
+			date: (key: string, field: any) => {
+				if (key !== 'end_date') {
+					return field?.[key]
+						? this.localizedDate.transform([field?.[key]], 'mediumDate')
+						: 'others.not_found';
+				} else {
+					if ((field?.currently_working || field.currently_studying) && field.start_date) {
+						return 'others.present';
+					}
+					return field?.[key]
+						? this.localizedDate.transform([field?.[key]], 'mediumDate')
+						: 'others.not_found';
+				}
+			},
 			language: (langs: [string | { language: unknown; level: string }]) => {
 				let text = '';
 				langs?.forEach((lang: any, index: number) => {

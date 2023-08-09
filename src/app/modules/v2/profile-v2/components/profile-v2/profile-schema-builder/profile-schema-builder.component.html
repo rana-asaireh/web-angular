@@ -129,11 +129,29 @@
 											<span
 												class="text-color d-inline-block text-wrap"
 												*ngIf="
-													fields?.formatterKey && !fields.isList && !checkIfHiddenField(field)
+													fields?.formatterKey &&
+													fields?.formatterKey !== 'date' &&
+													!fields.isList &&
+													!checkIfHiddenField(field)
 												"
 											>
 												{{ schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field]) | translate	 }}</span
 											>
+											<span
+												class="text-color d-inline-block text-wrap"
+												*ngIf="
+													fields?.formatterKey &&
+													fields?.formatterKey === 'date' &&
+													!fields.isList &&
+													!checkIfHiddenField(field)
+												"
+											>
+												{{
+													schemaUtils.pipe[fields?.formatterKey || 'text'](field, section)
+														| translate
+												}}</span
+											>
+
 											<span
 												*ngIf="!last && fields.separator"
 												[ngClass]="[fields?.withSpacing??'']"
