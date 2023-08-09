@@ -1252,8 +1252,9 @@
          "static_approvers":"الموافقون الثابتون",
           "number_of_approvers":"عدد الموافقين",
            "approver": "الموافق",
-           "hiring manager":"مدير التوظيف"
-
+           "hiring manager":"مدير التوظيف",
+           "level1_incharge": "المستوى 1",
+           "level2_incharge": "المستوى 2"
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",

@@ -591,6 +591,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.interviewActionFromEditMode = true;
 		this.interviewFormSubmitted = false;
 		this.interviewForm.reset();
+		this.interviewForm.enable();
 		this.hasActiveInterview = false;
 		this.selectedDates = {};
 		this.hasActiveInterview = false;
@@ -707,11 +708,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	submitInviteInterview(formValue: any): void {
-		const interviewers: { evaluation_form: string; interviewer: string }[] = [];
+		const interviewers: { evaluation_form: string; interviewer: string; listener: boolean }[] = [];
 		formValue.interviewers.forEach((interviewer: string) => {
 			interviewers.push({
 				interviewer,
-				evaluation_form: formValue.evaluationForms[`evaluationForm${interviewer}`],
+				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+				listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 			});
 		});
 		this.inviteBtnDisabled = true;
@@ -1049,7 +1051,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.activeInterview?.interviewers.some(
 							interviewer => interviewer.interviewer._id === evaluation.by?._id,
 						),
-				).length >= this.activeInterview?.interviewers?.length
+				).length >= this.activeInterview?.interviewers?.filter(interviewer => !interviewer.listener)?.length
 			);
 		}
 		return false;
