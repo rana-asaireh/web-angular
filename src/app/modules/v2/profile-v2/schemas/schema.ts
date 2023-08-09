@@ -51,6 +51,18 @@ export const schema: Schema[] = [
 				formatterKey: 'text',
 			},
 			{
+				key: 'experience_level',
+				value: '',
+				label: 'job_seeker.experience_level',
+				options: [],
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				validations: {
+					exists: true,
+				},
+				dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+				formatterKey: 'text',
+			},
+			{
 				key: 'highest_education',
 				value: '',
 				label: 'job_seeker.highest_education',
@@ -118,18 +130,6 @@ export const schema: Schema[] = [
 					exists: true,
 				},
 				dropdown_values_key: DROPDOWN_VALUES.NOTICE_PERIODS,
-				formatterKey: 'text',
-			},
-			{
-				key: 'experience_level',
-				value: '',
-				label: 'job_seeker.experience_level',
-				options: [],
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				validations: {
-					exists: true,
-				},
-				dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
 				formatterKey: 'text',
 			},
 		],
