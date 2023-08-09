@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { NotificationsList } from '@shared/models/notification.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -26,6 +27,7 @@ export class HeaderComponent implements OnInit {
 		private notificationsService: NotificationsService,
 		public router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
+		private mainNavService: MainNavMenuService,
 	) {}
 
 	ngOnInit(): void {
@@ -61,5 +63,9 @@ export class HeaderComponent implements OnInit {
 				this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
 				this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
 		});
+	}
+
+	triggerMainSideBar(): void {
+		this.mainNavService.triggerMainSideBarDisplay();
 	}
 }
