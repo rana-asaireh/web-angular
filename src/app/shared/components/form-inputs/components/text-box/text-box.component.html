@@ -26,6 +26,7 @@
 			"
 			aria-label="text-box"
 			(keydown)="keyDown($event)"
+			(keypress)="keypress($event)"
 			(keyup)="keyup()"
 			(change)="onChange()"
 			(blur)="onBlur()"
@@ -37,6 +38,7 @@
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
 			[pattern]="input?.validation?.pattern || '.*'"
+			[maxlength]="input?.validation?.maxlength ? input?.validation?.maxlength : null"
 		/>
 	</div>
 	<ng-container [ngTemplateOutlet]="errorMsg"> </ng-container>

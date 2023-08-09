@@ -32,7 +32,8 @@
 						class="mfa-input"
 						[inputData]="mfaNum"
 						[formGroup]="$any(mfaInput)"
-						(textBoxInputChanged)="mfaInputUpdated($event, i)"
+						(textBoxInputChanged)="focusNext($event, i)"
+						(textBoxInputKeypress)="mfaInputUpdated($event)"
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
@@ -46,7 +47,8 @@
 						[ngClass]="'mfa' + (i + MFA_NUMBER_OF_INPUTS)"
 						[inputData]="mfaNum"
 						[formGroup]="$any(mfaInput)"
-						(textBoxInputChanged)="mfaInputUpdated($event, i + MFA_NUMBER_OF_INPUTS)"
+						(textBoxInputChanged)="focusNext($event, i + MFA_NUMBER_OF_INPUTS)"
+						(textBoxInputKeypress)="mfaInputUpdated($event)"
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
