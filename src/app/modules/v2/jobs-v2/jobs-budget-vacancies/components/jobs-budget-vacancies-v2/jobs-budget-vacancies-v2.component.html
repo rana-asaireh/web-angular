@@ -67,16 +67,15 @@
 				(dropDownChanged)="jobTypeChanged($event)"
 				class="ml-2"
 			></hyr-dynamic-input-painter>
-			<div>
-				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
-			</div>
+			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
 			<hyr-button
 				*ngIf="canCreate"
 				icon="ri-add-circle-fill"
 				label="man_power_plan.add_new_job"
 				(clicked)="addBudgetedVacancies()"
 				size="btn-lg"
-				blockOn="md"
+				class="w-lg-100"
+				[block]="true"
 			></hyr-button>
 			<hyr-button
 				*ngIf="canSuggest"

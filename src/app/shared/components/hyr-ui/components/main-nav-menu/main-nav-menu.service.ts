@@ -884,6 +884,10 @@ export class MainNavMenuService {
 	triggerMainNavDisplay(showMainNav: boolean): void {
 		this.triggerShowMainNavSubject.next(showMainNav);
 	}
+
+	triggerMainSideBarDisplay(): void {
+		this.showMainNav = !this.showMainNav;
+	}
 	get displayMainNav$(): Observable<boolean> {
 		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());
 	}

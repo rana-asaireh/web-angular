@@ -1,10 +1,12 @@
-<div class="d-flex row-gap-1 gap-1 w-100" *ngIf="canImport">
+<div class="d-flex flex-wrap flex-md-nowrap row-gap-1 gap-1 w-100" *ngIf="canImport">
 	<hyr-button
 		label="man_power_plan.download_template_new"
 		icon="ri-download-line"
 		(clicked)="downloadBulkJobPostTemplate()"
 		size="btn-lg"
 		type="btn-secondary"
+		class="w-lg-100"
+		[block]="true"
 		[ngbTooltip]="'man_power_plan.download_template_new' | translate"
 		hideLabelOn="lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none"
 	></hyr-button>
@@ -13,6 +15,8 @@
 		label="man_power_plan.import_jobs_new"
 		(clicked)="openJobPostImportModal()"
 		size="btn-lg"
+		[block]="true"
+		class="w-lg-100"
 		type="btn-secondary"
 		[ngbTooltip]="'man_power_plan.import_jobs_new' | translate"
 		hideLabelOn="lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none"
