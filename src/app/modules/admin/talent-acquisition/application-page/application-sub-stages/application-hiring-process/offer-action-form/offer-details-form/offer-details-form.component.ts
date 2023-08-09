@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -70,6 +70,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isGenerateNewOfferDisabled = true;
 	@Input() isGeneratingNewOfferLabel = false;
+	@Input() isOfferEditModeActive = false;
+	@Output() isGenerateChanged = new EventEmitter<any>();
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	numberOfDecimalDigits!: number;
 	unitName = '';
@@ -86,7 +88,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	selectedOfferId = '';
 	selectedRoutingDocId = '';
 	benefitsList = '';
-	isOfferEditModeActive = false;
+
 	preferredCurrency: string = JOB_CURRENCY.SYSTEM_CURRENCY;
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
@@ -216,16 +218,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.initializeForm();
 		this.getOfferLetters();
 		this.getOfferInformation();
+		this.isOfferWithRoutingDoc();
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
 
-		if (this.websiteSettings?.show_routing_docs) {
-			this.isOfferWithRoutingDoc();
-			if (this.withRoutingDoc) {
-				this.getRoutingDocs();
-			}
-		}
 		this.currentStageName =
 			this.application?.current_stage?.stage?.translations?.[this.LANGUAGE]?.name ||
 			this.application?.current_stage?.stage?.name;
@@ -312,10 +309,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.editorConfig.readOnly = true;
 	}
 
-	ngOnChanges(): void {
-		if (this.websiteSettings?.show_routing_docs) {
-			this.isOfferWithRoutingDoc();
-			if (this.withRoutingDoc) {
+	ngOnChanges(changes: SimpleChanges): void {
+		this.isOfferWithRoutingDoc();
+		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
+			if (!this.routingDocsList?.length || changes?.application?.currentValue) {
 				this.getRoutingDocs();
 			}
 		} else {
@@ -425,7 +422,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				const filterControl = filterQuery.control;
 				const filterControlValidation = filterControl.valid;
 				if (this.websiteSettings.enable_salary_range && (this.salaryScale.from || this.salaryScale.to)) {
-					this.isGenerateNewOfferDisabled = true;
+					this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: true });
 					const isSalaryOutOfRange = this.isOutOfRange(
 						filterControl.value,
 						this.salaryScale.from,
@@ -434,13 +431,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.salaryScale.showSalaryOutOfRangeWarning = isSalaryOutOfRange;
 					isSalaryOutOfRange
 						? ((this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation),
-						  (this.isGenerateNewOfferDisabled = isSalaryOutOfRange))
+						  this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: isSalaryOutOfRange }))
 						: this.calculateBenefits(filterQuery);
 				} else {
 					if (filterQuery.control.valid) {
 						this.calculateBenefits(filterQuery);
 					} else {
-						this.isGenerateNewOfferDisabled = !filterControlValidation;
+						this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !filterControlValidation });
 					}
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
@@ -468,8 +465,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			.subscribe((data: CalculatedBenefitsResponse) => {
 				// to reset form on change salary after replacement
 				if (this.isOfferEditModeActive) {
-					this.isOfferEditModeActive = false;
-					this.isGenerateNewOfferDisabled = true;
+					this.isGenerateChanged.emit({ isOfferEditModeActive: false });
 					this.isThereBenefits = false;
 					this.offerLetterChanged({ id: this.currentOfferLetter._id });
 					if (this.currentRoutingDoc) {
@@ -477,7 +473,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					}
 				}
 				// and to make replacement button disabled before benefit modal is open
-				this.isGenerateNewOfferDisabled = !event.control?.valid;
+				this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !event.control?.valid });
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
@@ -880,6 +876,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettings = settings;
 			this.numberOfDecimalDigits = settings.number_of_decimals_digits_for_benefits;
+			if (settings?.show_routing_docs && this.withRoutingDoc) {
+				this.getRoutingDocs();
+			}
 		});
 	}
 
@@ -887,8 +886,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	// on change of offer letter or routing doc or offer info after replacement
 	resetOfferOnChangeAfterReplacement(): void {
 		if (this.isOfferEditModeActive) {
-			this.isOfferEditModeActive = false;
-			this.isGenerateNewOfferDisabled = true;
+			this.isGenerateChanged.emit({ isOfferEditModeActive: false, isGenerateNewOfferDisabled: true });
 			this.formGroup.get('salaryToBeOffer')?.setValue('');
 			this.isThereBenefits = false;
 			this.offerLetterChanged({ id: this.currentOfferLetter._id });
@@ -969,12 +967,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.salaryToBeOfferUpdated({ control: salaryToBeOfferForm });
 				} else {
 					this.resetSalaryScale();
-					this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
+					this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !salaryToBeOfferForm?.valid });
 				}
 			},
 			() => {
 				this.resetSalaryScale();
-				this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
+				this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !salaryToBeOfferForm?.valid });
 			},
 		);
 	}
@@ -988,7 +986,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	replaceOfferVariablesAndPreview(): void {
-		this.isOfferEditModeActive = true;
+		this.isGenerateChanged.emit({ isOfferEditModeActive: true });
 		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
 		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 	}
@@ -1003,8 +1001,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (this.routingDocEditorContent) {
 				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 			}
-			this.isGeneratingNewOfferLabel = true;
-			this.isGenerateNewOfferDisabled = true;
+			this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: true, isGeneratingNewOfferLabel: true });
 			this.formSubmitted.emit({
 				offer_letter: this.formGroup.value.offerLetters,
 				routing_doc: this.formGroup.value.routingDocs,
