@@ -34,6 +34,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() showComment!: boolean;
 	@Input() layoutVariables: { [key: string]: string } = {};
 	@Input() interviewers: Interviewer[] = [];
+	@Input() isApproverView = false;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
@@ -79,6 +80,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				});
 			}
 			this.hideQuestionWeight =
+				!this.isApproverView &&
 				settings.hide_evaluation_question_weight &&
 				!!this.interviewers.find(
 					interviewer => interviewer.interviewer._id === this.currentUserService.getUserData()?.user?._id,
