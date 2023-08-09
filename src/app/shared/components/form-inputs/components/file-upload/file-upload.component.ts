@@ -1,6 +1,7 @@
 import {
 	AfterViewInit,
 	Component,
+	ElementRef,
 	EventEmitter,
 	Input,
 	OnChanges,
@@ -40,6 +41,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	@Output() uploadFailed = new EventEmitter<void>();
 	// TODO:: add type instead of any
 	@ViewChild('uploader') uploader: any;
+	@ViewChild('dropzoneTemplate', { read: ElementRef }) dropzoneTemplate!: ElementRef;
 	maxFileSize = FILE_MAX_SIZE;
 	ALL_EXTENSIONS = ALL_EXTENSIONS;
 	isButtonDisabled = false;
@@ -198,7 +200,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		this.fileRemoved.emit(this.input);
 	}
 	showUploadFileDialog(): void {
-		document.getElementById('dropzoneTemplate')?.click();
+		this.dropzoneTemplate.nativeElement.click();
 	}
 
 	defaultValidator(): Observable<boolean> {

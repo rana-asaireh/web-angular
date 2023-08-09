@@ -768,7 +768,7 @@ export const schema: Schema[] = [
 							showPreviewContainer: true,
 							accept: '.pdf',
 							extensions: PDF_EXTENSIONS,
-							icon: 'upload_file',
+							icon: 'ri-file-pdf-line',
 						},
 						validations: { exists: true },
 					},

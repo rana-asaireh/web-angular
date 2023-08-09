@@ -44,6 +44,7 @@
 			<div
 				class="dropzoneTemplate"
 				id="dropzoneTemplate"
+				#dropzoneTemplate
 				[ngClass]="
 					input.config?.fileUploadType === 'with-button' && !uploader.files?.length
 						? 'with-buttons-container rounded-lg px-4 pt-3'
@@ -314,7 +315,12 @@
 		class="drag-upload d-flex justify-content-center align-items-center cursor-pointer"
 		*ngIf="!uploader.files?.length"
 	>
-		<span class="drag-drop-icon"><i class="ri-upload-2-line upload-icon text-primary position-absolute"></i></span>
+		<span class="drag-drop-icon"
+			><i
+				[ngClass]="input?.config?.icon ? input?.config?.icon : 'ri-upload-2-line'"
+				class="upload-icon text-primary position-absolute"
+			></i
+		></span>
 		<label *ngIf="input?.label" class="font-weight-bold my-2">
 			{{
 				input?.config?.translationsPrefix
