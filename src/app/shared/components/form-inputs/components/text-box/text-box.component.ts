@@ -31,6 +31,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
 	@Output() inputBlur = new EventEmitter<any>();
+	@Output() inputKeypress = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 	@ViewChild('inputElement') private inputElement: ElementRef | undefined;
@@ -124,6 +125,10 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 			}
 		}
 	};
+
+	keypress(event: any): void {
+		this.inputKeypress.emit(event);
+	}
 
 	keyup = () => {
 		if (this.input?.type === 'number') {

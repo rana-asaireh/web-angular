@@ -10,6 +10,7 @@
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 	(textBoxChange)="textBoxUpdated($event, inputData)"
 	(textBoxUpdated)="textBoxInputUpdated($event, inputData)"
+	(inputKeypress)="textBoxKeypress($event, inputData)"
 	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
