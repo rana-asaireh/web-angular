@@ -38,7 +38,7 @@
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
 			[pattern]="input?.validation?.pattern || '.*'"
-			[maxlength]="input?.validation?.maxlength ? input?.validation?.maxlength : null"
+			[maxlength]="input?.validation?.maxNumberLength ? input?.validation?.maxNumberLength : null"
 		/>
 	</div>
 	<ng-container [ngTemplateOutlet]="errorMsg"> </ng-container>

@@ -21,10 +21,11 @@ export class MultiFactorAuthComponent implements OnInit {
 		key: 'mfaNum',
 		label: '',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		placeholder: ' ',
 		validations: {
 			pattern: /^[0-9]{1}$/,
 			exists: true,
-			maxlength: 1,
+			maxNumberLength: 1,
 		},
 		config: {
 			hideTopLabel: true,
@@ -108,7 +109,7 @@ export class MultiFactorAuthComponent implements OnInit {
 
 	mfaInputUpdated($event: { event: any; input: DynamicInput }): void {
 		const key: number = $event?.event?.keyCode || $event?.event?.which;
-		if (!this.checkInputValue(String.fromCharCode(key))) {
+		if (!this.isValidNumber(String.fromCharCode(key))) {
 			$event.event.preventDefault();
 		}
 	}
@@ -116,11 +117,11 @@ export class MultiFactorAuthComponent implements OnInit {
 	focusNext($event: any, index: number): void {
 		const nextElementSiblingId = 'mfa' + (index + 1);
 		const nextInputToFocusOn = document?.querySelector(`.${nextElementSiblingId} input`);
-		if (this.checkInputValue($event?.event?.control?.value) && nextInputToFocusOn) {
+		if (this.isValidNumber($event?.event?.control?.value) && nextInputToFocusOn) {
 			(nextInputToFocusOn as HTMLElement)?.focus();
 		}
 	}
-	checkInputValue(value: string): boolean {
+	isValidNumber(value: string): boolean {
 		const regex = new RegExp('^[0-9]{1}$');
 		return regex.test(value);
 	}
