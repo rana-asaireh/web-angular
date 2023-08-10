@@ -88,8 +88,10 @@
 					<ng-template #example let-fieldValue>
 						<ng-container *ngIf="fieldValue?.length; else empty">
 							<div *ngFor="let section of fieldValue" class="border-bottom mb-3 custom-view-container">
-								<div class="d-flex w-100 justify-content-between">
-									<h5 class="fs-16 text-wrap">
+								<div
+									class="d-flex w-100 justify-content-between flex-wrap row-gap-2 mb-3 mb-sm-0 align-items-center"
+								>
+									<h5 class="fs-16 text-wrap m-0">
 										{{schemaUtils.pipe[schema.customView.mainTitle.formatterKey || 'text'](section?.[schema.customView.mainTitle.title]) | translate}}
 									</h5>
 									<hyr-button
