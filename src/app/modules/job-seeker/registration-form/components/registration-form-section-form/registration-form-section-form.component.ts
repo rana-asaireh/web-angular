@@ -854,6 +854,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											fieldControl?.patchValue({
 												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? false : true,
+												[fieldControl?.value?.subKey]:
+													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+														? fieldControl?.value?.[fieldControl?.value?.subKey]
+														: '',
 											});
 										}
 									});
@@ -876,6 +880,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												// if subFieldIndex > -1 then field in composite
 												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
+												[fieldControl?.value?.subKey]:
+													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+														? ''
+														: fieldControl?.value?.[fieldControl?.value?.subKey],
 											});
 										}
 									});
