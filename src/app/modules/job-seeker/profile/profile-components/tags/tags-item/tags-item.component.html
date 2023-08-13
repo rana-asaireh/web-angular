@@ -8,7 +8,7 @@
 	<hyr-button
 		*ngIf="enableRemove && tag?.can_remove"
 		(clicked)="tagRemoved.emit({ tag: tag, index: index })"
-		classes="primary-border btn-sm ml-1 p-1 h-100"
+		classes="primary-border border-left-0 btn-sm ml-n1 p-1 h-100"
 		icon="delete"
 	>
 	</hyr-button>
