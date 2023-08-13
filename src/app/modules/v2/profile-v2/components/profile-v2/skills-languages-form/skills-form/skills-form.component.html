@@ -1,5 +1,4 @@
 <label class="w-100">
-	<span class="text-headings">{{ 'job_seeker.add_3_5_skills' | translate }} </span>
 	<span
 		class="text-danger fs-13"
 		*ngIf="skill?.validation?.isRequired"
@@ -8,9 +7,9 @@
 	>
 </label>
 <div class="form-group" *ngFor="let skillControl of skills.controls; let index = index">
-	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" classes="border shadow-none">
 		<ng-template #itemTemplate>
-			<div class="d-flex">
+			<div class="d-flex justify-content-between">
 				<hyr-form-input
 					[controlName]="'skill'"
 					[input]="skill"
@@ -18,9 +17,9 @@
 					(dropdownOpened)="resetSkillsList()"
 					(dropdownCleared)="resetSkillsList()"
 					[form]="skillGroup(index)"
-					class="w-100"
+					class="skills ml-2"
 				></hyr-form-input>
-				<div class="d-flex w-75 align-items-center no-gutters">
+				<div class="d-flex levels align-baseline no-gutters px-2">
 					<hyr-dynamic-input-painter
 						[inputData]="levels"
 						[formGroup]="skillGroup(index)"
@@ -30,8 +29,11 @@
 						type="btn-danger-light"
 						size="btn-sm"
 						[curve]="true"
+						btnStyle="width: 1rem; height: 1rem; color:red; "
 						icon="ri-close-line"
+						[iconPadding]="true"
 						class="col-2"
+						style="padding-top: 14px"
 						(clicked)="removeSkill(index)"
 					></hyr-button>
 				</div>
@@ -43,7 +45,7 @@
 	<hyr-button
 		type="btn-outline-primary"
 		label="job_seeker.add_new"
-		class="w-100"
+		class="w-25"
 		[block]="true"
 		(clicked)="addNewSkill()"
 	>

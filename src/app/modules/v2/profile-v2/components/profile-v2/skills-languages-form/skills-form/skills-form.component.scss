@@ -16,3 +16,20 @@
 		right: 40px;
 	}
 }
+::ng-deep {
+	hyr-skills-form {
+		// px-2 pb-2 m-0 fs-10
+		.invalid-feedback {
+			padding: 0px 8px 8px 8px;
+			margin: 0px;
+			font-size: 10px !important;
+		}
+	}
+}
+.levels {
+	width: 38%;
+}
+
+.skills {
+	width: 33%;
+}

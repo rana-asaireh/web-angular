@@ -13,6 +13,7 @@ export class ButtonComponent {
 	@Input() size: buttonSize = 'btn-md';
 	@Input() type: buttonType = 'btn-primary';
 	@Input() icon = '';
+	@Input() iconPadding = false;
 	@Input() curve = false;
 	@Input() hideLabelOn = '';
 	@Input() isIconBold = false;
@@ -21,6 +22,7 @@ export class ButtonComponent {
 	@Input() isCenter = true;
 	@Input() ngbTooltip = '';
 	@Input() img = '';
+	@Input() btnStyle = '';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

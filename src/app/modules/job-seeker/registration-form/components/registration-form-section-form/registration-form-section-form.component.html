@@ -278,7 +278,7 @@
 						class="composite-section"
 						[ngClass]="{
 							'bg-gray-light p-3 my-3 d-flex flex-wrap': !field.is_card,
-							'col-12 align-items-center justify-content-between shadow-sm mb-3 px-0': field.is_card
+							'col-12 align-items-center justify-content-between border  mb-3 px-0': field.is_card
 						}"
 					>
 						<div
@@ -288,7 +288,7 @@
 							}"
 						>
 							<div
-								class="d-flex flex-column flex-md-row align-items-center w-100"
+								class="d-flex flex-column flex-md-row justify-content-between w-100"
 								[ngClass]="{
 									'flex-wrap': !field.is_card,
 									'px-0': showCompositeWrapper && !field.flat_field,
@@ -298,13 +298,13 @@
 							>
 								<div
 									[ngClass]="{
-										'w-100': field.flat_field || subIndexCard === 0,
-										'd-flex align-items-center dropdown-delete-container': subIndexCard === 1,
+										'd-flex align-baseline dropdown-delete-container': subIndexCard === 1,
 										'mb-3': !field.is_card,
 										'd-none':
 											isCompositeFieldHidden(mainCompositeField.value, subField.key) ||
 											subField.isHidden
 									}"
+									style="width: 30%"
 									*ngFor="let subField of field.children; let subIndexCard = index"
 								>
 									<ng-container
@@ -367,13 +367,17 @@
 															.controls &&
 													  subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls
 															.length > 1
-														? 'col-11 col-md-10 px-0 px-md-2'
-														: 'col-12 px-0 px-md-2'
+														? 'col-11 col-md-10 px-0 '
+														: 'col-12 px-0 '
 													: ''
 											]"
 										></hyr-dynamic-input-painter>
 									</ng-container>
-									<div class="delete-btn col-1 col-md-2 p-0" *ngIf="subIndexCard === 1">
+									<div
+										class="delete-btn col-1 col-md-2 pl-2"
+										style="padding-top: 14px"
+										*ngIf="subIndexCard === 1"
+									>
 										<hyr-button
 											[curve]="true"
 											size="btn-sm"
@@ -387,6 +391,7 @@
 													field.key
 												)
 											"
+											btnStyle="width: 1rem; height: 1rem; color:red; "
 											*ngIf="
 												field.multiple &&
 												subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key).controls &&

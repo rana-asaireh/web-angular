@@ -108,6 +108,7 @@ export interface DynamicInputConfigs {
 	maxRows?: number;
 	setCurrentTimeAsValueForTimePicker?: boolean;
 	customTagHint?: string;
+	dropdownTextTurncate?: boolean;
 }
 
 export interface Validations {
