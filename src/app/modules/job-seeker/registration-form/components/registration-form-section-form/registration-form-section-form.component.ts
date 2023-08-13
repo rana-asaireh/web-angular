@@ -855,6 +855,16 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? false : true,
 											});
+
+											setTimeout(() => {
+												fieldControl?.patchValue({
+													[fieldControl?.value?.subKey]:
+														dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+															? fieldControl?.value?.[fieldControl?.value?.subKey]
+															: null,
+												});
+												// dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ?	'':fieldControl.removeControl(fieldControl?.value?.subKey)
+											}, 1000);
 										}
 									});
 								} else {
@@ -876,6 +886,15 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												// if subFieldIndex > -1 then field in composite
 												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
+											});
+											setTimeout(() => {
+												fieldControl?.patchValue({
+													[fieldControl?.value?.subKey]:
+														dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+															? null
+															: fieldControl?.value?.[fieldControl?.value?.subKey],
+												});
+												// dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ?	fieldControl.removeControl(fieldControl?.value?.subKey) :''
 											});
 										}
 									});
