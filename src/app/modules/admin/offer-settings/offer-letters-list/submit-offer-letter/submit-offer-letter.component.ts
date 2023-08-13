@@ -8,9 +8,10 @@ import { REDIRECT_AFTER_TIME, INPUT_ACTION } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { RoutingDocService } from '../../routing-docs/service/routing-doc.service';
 import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
-import { Location } from '@angular/common';
 import { SalaryScaleService } from '../../salary-scale/service/salary-scale.service';
 import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { Location } from '@angular/common';
+import { convertFromStringToBoolean } from '@shared/utilities/helpers';
 @Component({
 	selector: 'hyr-submit-offer-letter',
 	templateUrl: './submit-offer-letter.component.html',
@@ -30,6 +31,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 		deleted: false,
 	};
 	isPreview = false;
+	shouldNavigateToList = false;
 	OFFER_LETTER_TYPES = OFFER_LETTER_TYPES;
 	offerLetterTypeService = {
 		[this.OFFER_LETTER_TYPES.OFFER_LETTER]: this.offerLetterService,
@@ -44,10 +46,12 @@ export class SubmitOfferLetterComponent implements OnInit {
 		private translateService: TranslateService,
 		private paginationService: PaginationService,
 		private routingDocService: RoutingDocService,
-		private location: Location,
 		private salaryScaleService: SalaryScaleService,
+		private location: Location,
 	) {
-		this.isPreview = this.router?.getCurrentNavigation()?.extras?.state?.isPreview;
+		const queryMap = this.route.snapshot.queryParamMap;
+		this.isPreview = convertFromStringToBoolean(queryMap.get('isPreview'));
+		this.shouldNavigateToList = convertFromStringToBoolean(queryMap.get('NavigateToList'));
 	}
 
 	ngOnInit(): void {
@@ -58,6 +62,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 			this.getOfferLetterDetails();
 		}
 		if (this.isPreview) {
+			console.log(this.isPreview);
 			this.preview();
 		}
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
@@ -80,7 +85,11 @@ export class SubmitOfferLetterComponent implements OnInit {
 	}
 
 	exitPreview(): void {
-		this.mode = 'edit';
+		if (this.shouldNavigateToList) {
+			this.location.back();
+		} else {
+			this.mode = 'edit';
+		}
 	}
 
 	submitOfferLetterForm(offerLetterData: any): void {
@@ -141,13 +150,5 @@ export class SubmitOfferLetterComponent implements OnInit {
 				},
 			);
 		}, REDIRECT_AFTER_TIME);
-	}
-
-	goBack(): void {
-		if (this.mode === 'edit') {
-			this.location.back();
-		} else {
-			this.exitPreview();
-		}
 	}
 }
