@@ -12,12 +12,9 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 		let clonedHttpParams = new HttpParams();
 		params?.keys()?.forEach((key: string) => {
 			params.getAll(key)?.forEach((value: string) => {
-				clonedHttpParams =
-					key === 'email'
-						? clonedHttpParams.append(key, value)
-						: value?.toString()?.includes('%')
-						? clonedHttpParams.append(key, encodeURIComponent(encodeURIComponent(value)))
-						: clonedHttpParams.append(key, encodeURIComponent(value));
+				clonedHttpParams = value?.toString()?.includes('%')
+					? clonedHttpParams.append(key, encodeURIComponent(encodeURIComponent(value)))
+					: clonedHttpParams.append(key, encodeURIComponent(value));
 			});
 		});
 
