@@ -865,6 +865,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 									dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
 										? (registrationFormField.isHidden = false)
 										: (registrationFormField.isHidden = true);
+									if (registrationFormField.answer) {
+										registrationFormField.answer =
+											dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+												? registrationFormField.answer
+												: undefined;
+									}
 								}
 
 								registrationFormField.keyReference = Math.random();
@@ -891,6 +897,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 									dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
 										? (registrationFormField.isHidden = true)
 										: (registrationFormField.isHidden = false);
+									if (registrationFormField.answer) {
+										registrationFormField.answer =
+											dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
+												? undefined
+												: registrationFormField.answer;
+									}
 								}
 								registrationFormField.keyReference = Math.random();
 							}
