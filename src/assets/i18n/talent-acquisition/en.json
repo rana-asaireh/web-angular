@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "candidate_invited_successfully": "Candidate invited successfully",
         "suggested_date" : "Suggested Date ({{time}})",
         "candidate_suggested_date" : "Candidate Suggested Date ({{time}})",
         "candidate_rescheduled_interview" : "Candidate requested reshcedule Interview",
