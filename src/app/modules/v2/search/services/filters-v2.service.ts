@@ -224,7 +224,7 @@ export class FiltersV2Service {
 			page: this.PAGE,
 			limit: this.PAGE_LIMIT,
 			// TODO: convert limit to dynamic
-			totalPages: Math.ceil((hits?.total?.value || 10) / this.PAGE_LIMIT),
+			totalPages: (hits?.total?.value || 10) / this.PAGE_LIMIT,
 			totalDocs: hits?.total?.value,
 		};
 	}

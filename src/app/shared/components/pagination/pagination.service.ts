@@ -24,6 +24,7 @@ export class PaginationService {
 			this.pagination.page = page;
 			this.pagination.collectionSize = collectionSize ?? this.pagination.collectionSize;
 			this.pagination.pageSize = pageSize ?? this.pagination.pageSize;
+			// in case if the selected page is bigger than total pages (change the page from url) , we need to replace the url
 			if (this.pagination.page > Math.ceil(this.pagination.collectionSize / this.pagination.pageSize)) {
 				this.replaceUrl = true;
 			}
