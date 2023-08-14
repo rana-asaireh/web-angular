@@ -116,9 +116,9 @@ export class SalaryBenefitsListComponent implements OnInit {
 		return (
 			benefit?.candidate_nationalities
 				?.map((nationality: any) => {
-					return nationality.job_post;
+					return nationality.translations?.[this.currentLanguage]?.job_post;
 				})
-				.join(', ') || 'All'
+				.join(', ') || 'others.all'
 		);
 	}
 

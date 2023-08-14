@@ -36,16 +36,17 @@
 								>{{ 'settings.offer_settings.project_location' | translate }}:</label
 							>
 							<p class="text-color m-0">
-								{{ benefit.city?.job_post || 'All'
+								{{ (benefit.city?.[currentLanguage]?.job_post || 'others.all') | translate
+
 								}}<span *ngIf="benefit.city && benefit.country">{{ 'others.comma' | translate }}</span>
-								{{ benefit.country?.job_post }}
+								{{ benefit.country?.translations?.[currentLanguage]?.job_post }}
 							</p>
 						</div>
 						<div>
 							<label class="font-weight-bold text-headings">
 								{{ 'settings.offer_settings.candidate_nationality' | translate }}:
 							</label>
-							<p class="text-color m-0">{{ getBenefitNationalities(benefit) }}</p>
+							<p class="text-color m-0">{{ getBenefitNationalities(benefit) | translate }}</p>
 						</div>
 					</div>
 					<div class="d-flex gap-1 fit-height-content align-items-center">
