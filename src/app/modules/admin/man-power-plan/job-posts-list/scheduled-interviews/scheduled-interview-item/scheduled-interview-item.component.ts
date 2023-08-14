@@ -314,9 +314,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				.then((formValue: { evaluation_form: string }) => {
 					const form = this.interview.evaluation.find(
 						(evaluation: Evaluation) => evaluation._id === formValue.evaluation_form,
-					)?.evaluation_form;
+					);
+					this.currentEvaluation = form;
 					this.isApproverView = true;
-					this.viewEvaluationForm(form);
+					this.viewEvaluationForm(form?.evaluation_form);
 				})
 				.catch(() => {});
 		} else {
