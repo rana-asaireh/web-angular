@@ -857,18 +857,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												[fieldControl?.value?.subKey]:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
 														? fieldControl?.value?.[fieldControl?.value?.subKey]
-														: '',
+														: null,
 											});
-
-											setTimeout(() => {
-												fieldControl?.patchValue({
-													[fieldControl?.value?.subKey]:
-														dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-															? fieldControl?.value?.[fieldControl?.value?.subKey]
-															: null,
-												});
-												// dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ?	'':fieldControl.removeControl(fieldControl?.value?.subKey)
-											}, 1000);
 										}
 									});
 								} else {
@@ -892,17 +882,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
 												[fieldControl?.value?.subKey]:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-														? ''
+														? null
 														: fieldControl?.value?.[fieldControl?.value?.subKey],
-											});
-											setTimeout(() => {
-												fieldControl?.patchValue({
-													[fieldControl?.value?.subKey]:
-														dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-															? null
-															: fieldControl?.value?.[fieldControl?.value?.subKey],
-												});
-												// dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ?	fieldControl.removeControl(fieldControl?.value?.subKey) :''
 											});
 										}
 									});
