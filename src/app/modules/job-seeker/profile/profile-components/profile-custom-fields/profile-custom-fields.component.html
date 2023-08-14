@@ -10,14 +10,8 @@
 			[acceptMultiplePhoneControl]="false"
 			class="d-none"
 		></hyr-registration-form-section-form>
-
-		<div
-			class="col-md-6 my-1 px-md-1"
-			[ngClass]="{ 'd-none': !field.value, 'd-flex': field.value }"
-			*ngFor="let field of section.fields; let fieldIndex = index"
-		>
+		<div class="col-md-6 my-1 px-md-1" *ngFor="let field of section.fields; let fieldIndex = index">
 			<div
-				*ngIf="field.value"
 				class="d-flex w-100 p-3 bg-white light-shadow primary-border primary-radius main-info-card justify-content-between"
 			>
 				<div class="pr-2 col-11">
