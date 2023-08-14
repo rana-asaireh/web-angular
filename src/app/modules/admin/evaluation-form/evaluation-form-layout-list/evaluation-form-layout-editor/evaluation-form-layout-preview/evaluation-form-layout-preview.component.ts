@@ -39,6 +39,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
 	hideQuestionWeight = false;
+	evaluationFormGeneralCommentsRequired = false;
 	fullNamePipe = new FullNamePipe();
 
 	constructor(
@@ -103,6 +104,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					evaluationFormScore: this.evaluationFormScore,
 					showComment: this.showComment,
 					hideQuestionWeight: this.hideQuestionWeight,
+					evaluationFormGeneralCommentsRequired: settings.evaluation_form_general_comments_required,
 				},
 			};
 		});
