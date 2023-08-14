@@ -33,7 +33,7 @@
 		[label]="!candidateId ? 'agency.upload_now' : 'agency.convert_candidate'"
 		(clicked)="upload()"
 		[loading]="isLoading"
-		[disabled]="isLoading"
+		[disabled]="isLoading || form.invalid"
 	>
 	</hyr-button>
 </div>

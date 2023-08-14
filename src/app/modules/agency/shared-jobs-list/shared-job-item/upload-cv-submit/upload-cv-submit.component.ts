@@ -4,7 +4,6 @@ import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
 import { AgencyService } from '../../../services/agency.service';
@@ -100,7 +99,6 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	upload(): void {
 		this.form.markAllAsTouched();
-		scrollToFirstInvalidControl();
 		if (this.form.valid) {
 			if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
 				this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
