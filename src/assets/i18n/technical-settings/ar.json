@@ -176,7 +176,7 @@
         "renew_system_remaining_days":"تجديد أيام النظام المتبقية",
         "can_reschedule_interview" : "يستطيع تقديم طلب إعادة تحديد مقابلة",
         "hide_question_weight":"إخفاء وزن السؤال",
-        "upload_cv_educational_qualification_required":"المؤهل التعليمي مطلوب في تحميل السيرة الذاتية",
-        "upload_cv_years_of_experience_required":"سنوات الخبرة مطلوبة في تحميل السيرة الذاتية"
+        "upload_cv_educational_qualification_required":" تحميل السيرة الذاتية - المؤهل التعليمي مطلوب",
+        "upload_cv_years_of_experience_required":"تحميل السيرة الذاتية - سنوات الخبرة مطلوبة"
     }
 }
