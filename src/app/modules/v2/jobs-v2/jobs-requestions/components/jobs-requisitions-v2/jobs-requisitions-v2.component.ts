@@ -105,6 +105,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
