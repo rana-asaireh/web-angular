@@ -89,7 +89,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.loadOrganizationStructures();
 		this.getWebsiteSettings();
 	}
 
@@ -114,6 +113,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			}
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadOrganizationStructures();
 			this.loadPosts();
 		});
 	}
@@ -195,13 +195,13 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 					value: value.name,
 				};
 			}),
-			value: this.selectedOrgStructId || '',
+			value: this.selectedOrgStructId || null,
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
 			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 		);
-		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || '');
+		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || null);
 		this.ref.detectChanges();
 	}
 

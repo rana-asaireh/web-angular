@@ -69,8 +69,9 @@ export class EvaluationResultsComponent implements OnInit {
 			this.averageScore = this.averageScore / this.evaluationResults.length;
 			this.averageScore = (this.averageScore / 100.0) * this.scoreFullMark;
 		}
-		this.interviewers.forEach(interviewer => {
+		this.interviewers?.forEach(interviewer => {
 			if (
+				!interviewer.listener &&
 				!this.evaluationResults.find(
 					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
 				)
@@ -82,7 +83,7 @@ export class EvaluationResultsComponent implements OnInit {
 						middle_name: interviewer.interviewer.middle_name,
 						last_name: interviewer.interviewer.last_name,
 					},
-				} as any);
+				} as Evaluation);
 			}
 		});
 	}

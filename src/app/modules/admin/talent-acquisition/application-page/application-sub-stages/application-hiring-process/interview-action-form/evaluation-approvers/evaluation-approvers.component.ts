@@ -31,7 +31,7 @@ export class EvaluationApproversComponent implements OnChanges {
 					(evaluation: Evaluation) =>
 						evaluation.submitted &&
 						this.isInterviewerSubmittedEvalution(this.activeInterview?.interviewers, evaluation),
-				)?.length >= this.activeInterview?.interviewers?.length
+				)?.length >= this.activeInterview?.interviewers?.filter(interviewer => !interviewer.listener)?.length
 			);
 		}
 	}

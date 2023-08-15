@@ -1,5 +1,8 @@
 {
     "fields_list": {
+        "full_name_in_ar" :"الاسم الكامل بالعربية",
+        "first_name_ar" :"الاسم الأول بالعربية",
+        "last_name_ar" :"الاسم الأخير بالعربية",
         "show_deleted": "اظهار المحذوف",
         "hide_deleted": "اخفاء المحذوف",
         "agency_applications" : "تطبيقات الوكالة",

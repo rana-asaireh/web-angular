@@ -14,6 +14,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -59,6 +60,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private tagsService: TagsService,
 	) {}
 
 	ngOnInit(): void {
@@ -130,27 +132,11 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		}
 		return false;
 	}
-	concatenateTags($event: any): void {
+
+	generateTags($event: any): void {
 		this.isTagSubmitButtonDisabled = true;
-		if ($event.tags.length) {
-			$event.tags = $event.tags.map((tag: any) => {
-				if (typeof tag === 'string') {
-					return { name: tag };
-				}
-				return {
-					name: tag?.label,
-				};
-			});
-		}
-
-		const oldTags = this.applicantData.jobseeker?.tags?.map((tag: Tag) => {
-			return {
-				name: tag.name,
-			};
-		});
-
-		const newTags = $event.tags ? [...$event.tags] : [];
-		this.submitTags([...oldTags, ...newTags]);
+		const tags = this.tagsService.generateTags($event);
+		this.submitTags(tags);
 	}
 
 	submitTags(tags: any): void {

@@ -65,6 +65,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: {
@@ -192,7 +193,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade', isFilterField: true },
+				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade' },
 				key: 'grading_system',
 				label: 'Grading System',
 				options: [
@@ -217,6 +218,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 						label: '100',
 					},
 				],
+				searchable: true,
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 			},
@@ -302,6 +304,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -310,6 +313,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.PHONE,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -319,6 +323,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -328,6 +333,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 		] as DynamicInput[],
 	},
@@ -344,6 +350,7 @@ export const sharedApplicantsSchema: FiltersSchema[] = [
 				validations: { isFloat: true },
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 		] as DynamicInput[],
 	},

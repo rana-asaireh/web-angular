@@ -49,7 +49,7 @@ export class SubmitSalaryStructureFormComponent implements OnInit, OnChanges {
 		key: 'name',
 		label: '',
 		value: '',
-		placeholder: 'Level Name',
+		placeholder: 'settings.org_structure.level_name',
 		validation: {
 			required: true,
 		},

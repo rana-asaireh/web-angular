@@ -52,6 +52,7 @@ import { NgOptionComponent } from './ng-option.component';
 import { SelectionModelFactory } from './selection-model';
 import { NgSelectConfig } from './config.service';
 import { NgDropdownPanelService } from './ng-dropdown-panel.service';
+import { SanitizerService } from '@shared/services/sanitizer/sanitizer.service';
 
 export const SELECTION_MODEL_FACTORY = new InjectionToken<SelectionModelFactory>('ng-select-selection-model');
 export type AddTagFn = (term: string) => any | Promise<any>;
@@ -241,6 +242,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		_elementRef: ElementRef<HTMLElement>,
 		private _cd: ChangeDetectorRef,
 		private _console: ConsoleService,
+		private sanitizer: SanitizerService,
 	) {
 		this._mergeGlobalConfig(config);
 		this.itemsList = new ItemsList(this, newSelectionModel());
@@ -540,10 +542,11 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	selectTag() {
 		let tag;
+		const sanitizedTerm = this.sanitizer.sanitize({ text: this.searchTerm, withEscape: true });
 		if (isFunction(this.addTag)) {
-			tag = (<AddTagFn>this.addTag)(this.searchTerm);
+			tag = (<AddTagFn>this.addTag)(sanitizedTerm);
 		} else {
-			tag = this._primitive ? this.searchTerm : { [this.bindLabel]: this.searchTerm };
+			tag = this._primitive ? sanitizedTerm : { [this.bindLabel]: sanitizedTerm };
 		}
 
 		const handleTag = (item: any) =>
