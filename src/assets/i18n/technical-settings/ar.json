@@ -176,6 +176,6 @@
         "renew_system_remaining_days":"تجديد أيام النظام المتبقية",
         "can_reschedule_interview" : "يستطيع تقديم طلب إعادة تحديد مقابلة",
         "hide_question_weight":"إخفاء وزن السؤال",
-        "evaluation_form_general_comments_required":"استمارة التقييم التعليقات العامة مطلوبة"
+        "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة"
     }
 }
