@@ -10,7 +10,11 @@
 					[alt]="iconPath"
 				/>
 			</div>
-			<div class="label-max-width fs-14 font-weight-bold word-break-all" [innerHTML]="label"></div>
+			<div
+				[ngbTooltip]="label"
+				class="label-width fs-14 font-weight-bold word-break-all text-lg-truncate"
+				[innerHTML]="label"
+			></div>
 			<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
 				- {{ 'settings.theme.active' | translate }}
 			</div>
