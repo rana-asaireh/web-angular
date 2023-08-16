@@ -26,7 +26,7 @@ export class OfferLettersItemComponent {
 				}/update/${this.offerLetterItem._id}`,
 			],
 			{
-				state: { isPreview },
+				queryParams: { NavigateToList: isPreview, isPreview },
 			},
 		);
 	}

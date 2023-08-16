@@ -1,4 +1,4 @@
-<hyr-page-header-wrapper [canShowSearch]="true">
+<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="searchReset($event)">
 	<ng-template #item>
 		<div class="d-flex flex-column flex-sm-row justify-content-between gap-1">
 			<hyr-shared-filters
@@ -6,7 +6,6 @@
 				[form]="formGroup"
 				[filter]="searchQuery.status"
 				[hideInputSearch]="true"
-				(searchReset)="searchReset($event)"
 				class="w-lg-100"
 			></hyr-shared-filters>
 			<hyr-button
@@ -37,16 +36,18 @@
 								>{{ 'settings.offer_settings.project_location' | translate }}:</label
 							>
 							<p class="text-color m-0">
-								{{ benefit.city?.job_post || 'All'
+								{{ (benefit.city?.translations?.[currentLanguage]?.job_post || 'others.all') | translate
+
+
 								}}<span *ngIf="benefit.city && benefit.country">{{ 'others.comma' | translate }}</span>
-								{{ benefit.country?.job_post }}
+								{{ benefit.country?.translations?.[currentLanguage]?.job_post }}
 							</p>
 						</div>
 						<div>
 							<label class="font-weight-bold text-headings">
 								{{ 'settings.offer_settings.candidate_nationality' | translate }}:
 							</label>
-							<p class="text-color m-0">{{ getBenefitNationalities(benefit) }}</p>
+							<p class="text-color m-0">{{ getBenefitNationalities(benefit) | translate }}</p>
 						</div>
 					</div>
 					<div class="d-flex gap-1 fit-height-content align-items-center">
@@ -74,12 +75,12 @@
 				</h6>
 				<div class="d-flex flex-wrap row-gap-2 mx-n2" *ngIf="benefit.salary_scale_units.length">
 					<ng-container *ngFor="let unit of benefit.salary_scale_units">
-						<div class="col-4 px-2">
-							<div class="d-flex flex-column pl-3 py-2 border rounded-lg">
-								<label class="font-weight-bold text-headings">
+						<div class="col-12 col-md-6 col-lg-4 px-2">
+							<div class="d-flex flex-column px-3 py-2 border rounded-lg">
+								<label class="font-weight-bold text-headings break-word">
 									{{ unit.level.name }}
 								</label>
-								<span class="text-color"> {{ unit.name }}</span>
+								<span class="text-color break-word"> {{ unit.name }}</span>
 							</div>
 						</div>
 					</ng-container>
@@ -103,7 +104,7 @@
 									]"
 								>
 									<label
-										class="text-body m-0"
+										class="text-body m-0 break-word col-9 px-0"
 										>{{ jobBenefit?.translations?.[currentLanguage]?.name || jobBenefit.name }}</label
 									>
 									<span class="text-body" *ngIf="jobBenefit.details.amount">
@@ -124,7 +125,7 @@
 										class="d-flex justify-content-between mt-3"
 										*ngFor="let subBenefits of jobBenefit.sub_benefits"
 									>
-										<label class="m-0"
+										<label class="m-0 break-word col-9 px-0"
 											>{{ subBenefits?.translations?.[currentLanguage]?.name || subBenefits.name }}
 										</label>
 										<span>{{ subBenefits.percentage }} %</span>
