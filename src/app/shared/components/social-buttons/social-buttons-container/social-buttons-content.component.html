@@ -26,7 +26,24 @@
 			[ngbTooltip]="'job_seeker.whatsapp_url' | translate"
 			*ngIf="socialMediaSettings.show_whatsapp_icon"
 		></a>
-		<hyr-copy class="mr-3" [ngbTooltip]="'job_seeker.copy_link' | translate" icon="link"></hyr-copy>
 	</div>
 	<span class="fs-16 mt-4">{{ 'others.share_on_social_media' | translate }}</span>
+</div>
+<div class="input-group flex-lg-nowrap mt-4">
+	<hyr-dynamic-input-painter
+		[inputData]="copyLinkInput"
+		[formGroup]="formGroup"
+		class="w-100"
+	></hyr-dynamic-input-painter>
+	<div class="input-group-append w-lg-100 w-25 mt-2 mt-lg-0">
+		<hyr-copy
+			icon="ri-link"
+			label="job_seeker.copy_link_new"
+			[appendedToTextInput]="true"
+			background="light-bg"
+			textColor="text-primary"
+			class="w-100"
+			[valueToCopy]="url"
+		></hyr-copy>
+	</div>
 </div>
