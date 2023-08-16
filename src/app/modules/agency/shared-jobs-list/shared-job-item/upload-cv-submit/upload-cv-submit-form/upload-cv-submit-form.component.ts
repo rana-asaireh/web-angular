@@ -39,8 +39,10 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() certificates: Certificate[] = [];
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() emailDisabled = false;
-	@Input() isEmailRequired: boolean | undefined;
+	@Input() isEmailRequired = true;
 	@Input() currentOptions = {};
+	@Input() candidateId = '';
+
 	schemas: InputBase<string>[] = [];
 
 	fileUploadInputs: FileUpload[] = [
@@ -104,12 +106,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		this.generateInputsSchemas();
 		if (typeof changes.isEmailRequired?.currentValue === 'boolean') {
 			const emailSchema = this.schemas?.find(schema => {
 				return schema.key === 'email';
 			});
 			if (emailSchema) {
-				emailSchema.validation = { ...emailSchema?.validation, required: this.isEmailRequired };
 				this.form
 					.get('email')
 					?.setValidators(this.isEmailRequired ? [Validators.required, Validators.email] : Validators.email);
@@ -139,6 +141,13 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	generateInputsSchemas(): void {
+		const {
+			upload_cv_years_of_experience_required,
+			upload_cv_educational_qualification_required,
+			apply_new_agency_work_flow,
+		} = this.websiteSettings;
+		const candidateIdAndisAgency = this.candidateId && this.isAgency;
+
 		this.schemas = [
 			new TextBox({
 				key: 'first_name',
@@ -160,7 +169,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'email',
 				type: 'email',
 				label: 'agency.email_id',
-				validation: { required: true },
+				validation: { required: this.isEmailRequired },
 			}),
 			new TextBox({
 				key: 'job_title',
@@ -206,7 +215,11 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					currentOption: {},
 				},
 				options: [],
-				validation: { required: !!this.websiteSettings?.upload_cv_educational_qualification_required },
+				validation: {
+					required: apply_new_agency_work_flow
+						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_educational_qualification_required
+						: !!upload_cv_educational_qualification_required,
+				},
 			}),
 			new Dropdown({
 				key: 'current_country_of_residence',
@@ -247,7 +260,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				type: 'number',
 				label: 'agency.years_of_experience',
 				validation: {
-					required: !!this.websiteSettings?.upload_cv_years_of_experience_required,
+					required: apply_new_agency_work_flow
+						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_years_of_experience_required
+						: !!upload_cv_years_of_experience_required,
 					min: 0,
 					max: 60,
 				},

@@ -35,7 +35,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	candidateId = '';
 	currentOptions: any;
 	language = '';
-	isEmailRequired: boolean | undefined = undefined;
+	isEmailRequired = true;
 
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
