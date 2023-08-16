@@ -546,22 +546,18 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	selectTag() {
 		let tag;
+		const sanitizedTerm = this.sanitizer.sanitize({ text: this.searchTerm, withEscape: false });
 		if (
 			this.sanitizer.isHTML(this.searchTerm) ||
-			this.sanitizer.unEscapeHtml(this.searchTerm) !== this.searchTerm
+			this.sanitizer.unEscapeHtml(this.searchTerm) !== this.searchTerm ||
+			!sanitizedTerm
 		) {
 			this.toastService.show(this.translateService.instant('others.data_not_allowed'), {
 				classname: 'bg-danger text-light',
 			});
 			return;
 		}
-		const sanitizedTerm = this.sanitizer.sanitize({ text: this.searchTerm, withEscape: false });
-		if (!sanitizedTerm) {
-			this.toastService.show(this.translateService.instant('others.data_not_allowed'), {
-				classname: 'bg-danger text-light',
-			});
-			return;
-		}
+
 		if (isFunction(this.addTag)) {
 			tag = (<AddTagFn>this.addTag)(sanitizedTerm);
 		} else {
