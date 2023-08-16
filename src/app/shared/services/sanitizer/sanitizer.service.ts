@@ -21,4 +21,18 @@ export class SanitizerService {
 			.replace(/"/g, '&quot;')
 			.replace(/'/g, '&#039;');
 	}
+
+	unEscapeHtml(text: string): string {
+		return text
+			.replace('&amp;', '&')
+			.replace('&lt;', '<')
+			.replace('&gt;', '>')
+			.replace('&quot;', '"')
+			.replace('&#039;', "'");
+	}
+
+	isHTML(str: string): boolean {
+		const doc = new DOMParser().parseFromString(str, 'text/html');
+		return Array.from(doc.body.childNodes).some(node => node.nodeType === 1);
+	}
 }
