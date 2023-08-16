@@ -862,14 +862,14 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										}
 									});
 								} else {
-									dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-										? (registrationFormField.isHidden = false)
-										: (registrationFormField.isHidden = true);
-									if (registrationFormField.answer) {
-										registrationFormField.answer =
-											dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-												? registrationFormField.answer
-												: undefined;
+									if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+										registrationFormField.isHidden = false;
+									} else {
+										registrationFormField.isHidden = true;
+										this.sectionField(
+											targetFieldIndex[0]?.sectionIndex,
+											targetFieldIndex[0].fieldIndex,
+										).controls?.[registrationFormField.key].patchValue(null);
 									}
 								}
 
@@ -894,14 +894,14 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										}
 									});
 								} else {
-									dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-										? (registrationFormField.isHidden = true)
-										: (registrationFormField.isHidden = false);
-									if (registrationFormField.answer) {
-										registrationFormField.answer =
-											dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-												? undefined
-												: registrationFormField.answer;
+									if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+										registrationFormField.isHidden = true;
+										this.sectionField(
+											targetFieldIndex[0]?.sectionIndex,
+											targetFieldIndex[0].fieldIndex,
+										).controls?.[registrationFormField.key].patchValue(null);
+									} else {
+										registrationFormField.isHidden = false;
 									}
 								}
 								registrationFormField.keyReference = Math.random();
