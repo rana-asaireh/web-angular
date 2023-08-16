@@ -36,7 +36,8 @@
 								>{{ 'settings.offer_settings.project_location' | translate }}:</label
 							>
 							<p class="text-color m-0">
-								{{ (benefit.city?.[currentLanguage]?.job_post || 'others.all') | translate
+								{{ (benefit.city?.translations?.[currentLanguage]?.job_post || 'others.all') | translate
+
 
 								}}<span *ngIf="benefit.city && benefit.country">{{ 'others.comma' | translate }}</span>
 								{{ benefit.country?.translations?.[currentLanguage]?.job_post }}
