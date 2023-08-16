@@ -1,0 +1,50 @@
+<div class="d-flex flex-column modal-header">
+	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 text-center">
+		{{ 'talent_acquisition.file_upload_bulk_feedback' | translate }}
+	</h6>
+</div>
+<div class="modal-body">
+	<div *ngIf="!candidatesEmailListCheck?.failed?.length" class="fs-18 mb-2 text-success">
+		<ngb-alert type="success" [dismissible]="false">
+			{{ 'talent_acquisition.bulk_file_upload_success_msg' | translate }}
+		</ngb-alert>
+	</div>
+	<div *ngIf="candidatesEmailListCheck?.success?.length">
+		<ngb-alert type="success" [dismissible]="false">
+			{{
+				'talent_acquisition.file_uploaded_successfully'
+					| translate: { count: candidatesEmailListCheck?.success?.length }
+			}}
+		</ngb-alert>
+	</div>
+
+	<div *ngIf="!candidatesEmailListCheck?.success?.length && candidatesEmailListCheck?.failed?.length">
+		<ngb-alert type="warning" [dismissible]="false">
+			{{ 'talent_acquisition.bulk_file_upload_all_emails_error_msg' | translate }}
+		</ngb-alert>
+	</div>
+
+	<div *ngIf="candidatesEmailListCheck?.failed?.length && candidatesEmailListCheck?.success?.length">
+		<ngb-alert type="warning" [dismissible]="false">
+			{{ 'talent_acquisition.bulk_file_upload_error_msg' | translate }}
+		</ngb-alert>
+	</div>
+	<div *ngFor="let failedEmailsGroup of candidatesEmailListCheck.failed" class="mb-2">
+		<ngb-alert type="warning" [dismissible]="false">
+			<div class="fs-18 mb-1">{{ failedEmailsGroup.message }}</div>
+			<div *ngFor="let email of failedEmailsGroup.emails; let index = index">
+				<span>{{ index + 1 }}- </span>
+				<span class="mx-2 w-25">{{ email }}</span>
+			</div>
+		</ngb-alert>
+	</div>
+</div>
+<div class="modal-footer d-flex justify-content-center">
+	<hyr-button
+		(clicked)="closeModalClick()"
+		type="button"
+		classes="btn-outline-primary"
+		label="others.no"
+	></hyr-button>
+	<hyr-button (clicked)="submitClick()" type="button" classes="btn-primary" label="others.yes"></hyr-button>
+</div>

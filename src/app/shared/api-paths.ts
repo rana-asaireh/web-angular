@@ -461,6 +461,8 @@ export const apiPaths = {
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
 			bulkFeedBack: environment.apiPath + '/job-applications/bulk-feedback',
+			bulkFeedBackDownloadTemplate: `${environment.apiPath}/job-applications/bulk-feedback-template-download`,
+			bulkFeedBackUploadTemplate: `${environment.apiPath}/job-applications/bulk-feedback-check-excel-payload`,
 			acceptApplicant: `${environment.apiPath}/job-applications/{id}/accept`,
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',

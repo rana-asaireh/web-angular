@@ -8,7 +8,11 @@ import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applica
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Stage } from '@shared/models/stages.model';
+import {
+	BulkFeedbackFileUploadCandidatesEmailListCheck,
+	BulkFeedbackUploadTemplatePayload,
+	Stage,
+} from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
@@ -855,5 +859,24 @@ export class TalentAcquisitionService {
 				},
 			);
 		}
+	}
+
+	bulkFeedBackDownloadFile(): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.bulkFeedBackDownloadTemplate).pipe(
+			map(data => {
+				return data;
+			}),
+		);
+	}
+
+	bulkFeedBackUploadTemplateFile({
+		payload,
+	}: {
+		payload: BulkFeedbackUploadTemplatePayload;
+	}): Observable<BulkFeedbackFileUploadCandidatesEmailListCheck> {
+		return this.http.post<BulkFeedbackFileUploadCandidatesEmailListCheck>(
+			apiPaths.admin.talentAcquisition.bulkFeedBackUploadTemplate,
+			payload,
+		);
 	}
 }

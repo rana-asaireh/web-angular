@@ -19,14 +19,39 @@
 				(checkboxUpdated)="selectionCriteriaChanged()"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="col-12 ml-4 mt-2">
+		<div
+			class="col-12 mt-2"
+			*ngIf="formGroup.getRawValue().selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
+		>
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="filter"
 				(checkboxUpdated)="filterChanged()"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="col-12 ml-4 my-3">
+		<div
+			class="col-12 d-flex mt-4"
+			*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD"
+		>
+			<hyr-button
+				type="button"
+				classes="btn-outline-primary"
+				label="talent_acquisition.download_bulk_feedback_template"
+				icon="file_download"
+				(clicked)="downloadBulkFeedBackTemplate()"
+			></hyr-button>
+			<div class="mx-2">
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="bulkFileUpload"
+					(fileUpdated)="validateBulkUploadFile($event)"
+				></hyr-form-input>
+			</div>
+		</div>
+		<div
+			class="col-12 my-3"
+			*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
+		>
 			<hyr-slider-range
 				[min]="0"
 				[max]="sliderRangeMax"
@@ -34,7 +59,7 @@
 				(changed)="sliderRangeChanged($event)"
 			></hyr-slider-range>
 		</div>
-		<div class="col-12 my-2 ml-2">
+		<div class="col-12 my-2">
 			<hyr-dynamic-input-painter
 				*ngIf="showNotifyCandidateInput"
 				[inputData]="notifyCandidate"
@@ -42,6 +67,18 @@
 			></hyr-dynamic-input-painter>
 		</div>
 	</form>
+	<div
+		*ngIf="
+			isFileUploadedSuccessfully &&
+			formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+		"
+		class="text-success"
+	>
+		{{
+			'talent_acquisition.file_uploaded_successfully'
+				| translate: { count: fileUploadCandidatesEmailListCheck?.success?.length }
+		}}
+	</div>
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
@@ -50,5 +87,19 @@
 		classes="btn-outline-primary"
 		label="talent_acquisition.cancel"
 	></hyr-button>
-	<hyr-button (clicked)="onSubmit()" type="button" classes="btn-primary" label="talent_acquisition.send"></hyr-button>
+	<hyr-button
+		(clicked)="onSubmit()"
+		[disabled]="
+			!formGroup.value.stage ||
+			(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
+				!selectedApplicantsIds.length) ||
+			(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY &&
+				!formGroup.value.filter) ||
+			(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD &&
+				!isFileUploadedSuccessfully)
+		"
+		type="button"
+		classes="btn-primary"
+		label="talent_acquisition.send"
+	></hyr-button>
 </div>

@@ -174,3 +174,15 @@ export interface StageDto {
 	all_approvers_signature_required: boolean;
 	salary_to_be_offered: boolean;
 }
+export interface BulkFeedbackUploadTemplatePayload {
+	bulk_back_to_stage: boolean;
+	new_application_stage: string;
+	current_application_stage: string;
+	job_post: string;
+	emails: string[];
+}
+
+export interface BulkFeedbackFileUploadCandidatesEmailListCheck {
+	success: { email: string; message: string; job_application: string }[];
+	failed: { key: string; emails: string[]; message: string }[];
+}

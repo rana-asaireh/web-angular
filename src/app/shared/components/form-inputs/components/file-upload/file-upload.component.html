@@ -24,9 +24,13 @@
 			(uploadSuccess)="fileUploaded($event)"
 			(uploadFail)="uploadFailed.emit()"
 			(validationError)="validationFailed($event)"
-			class="uploader-wrapper d-flex"
+			class="d-flex"
 			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
-			[ngClass]="(input.config?.bottomPreview ? '' : 'flex-column-reverse') + ' ' + input.config?.classes"
+			[ngClass]="[
+				input.config?.bottomPreview ? 'flex-column-reverse' : '',
+				input.config?.classes,
+				 !input?.config?.asButton ?'uploader-wrapper':'',
+			]"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 		>
 			<!--Custom template -->

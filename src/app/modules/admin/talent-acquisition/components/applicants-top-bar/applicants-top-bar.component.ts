@@ -27,7 +27,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		private route: ActivatedRoute,
 		private filtersV2Service: FiltersV2Service,
 	) {}
-
+	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
