@@ -62,7 +62,6 @@ export class SubmitOfferLetterComponent implements OnInit {
 			this.getOfferLetterDetails();
 		}
 		if (this.isPreview) {
-			console.log(this.isPreview);
 			this.preview();
 		}
 		this.salaryScaleService.getSalaryScaleLevels().subscribe(result => {
@@ -82,6 +81,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 
 	preview(): void {
 		this.mode = 'preview';
+		this.updateURL();
 	}
 
 	exitPreview(): void {
@@ -89,6 +89,7 @@ export class SubmitOfferLetterComponent implements OnInit {
 			this.location.back();
 		} else {
 			this.mode = 'edit';
+			this.updateURL();
 		}
 	}
 
@@ -150,5 +151,11 @@ export class SubmitOfferLetterComponent implements OnInit {
 				},
 			);
 		}, REDIRECT_AFTER_TIME);
+	}
+
+	updateURL(): void {
+		this.router.navigate([], {
+			queryParams: { ...this.route.snapshot.queryParams, isPreview: this.mode === 'preview' },
+		});
 	}
 }
