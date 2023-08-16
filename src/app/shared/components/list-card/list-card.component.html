@@ -2,16 +2,19 @@
 	class="d-flex justify-content-between align-items-center list-card px-3 flex-grow-1"
 	[ngClass]="{ 'bg-white': whiteBackGround, 'bg-body': !whiteBackGround }"
 >
-	<div class="d-flex content-max-width" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
+	<div
+		class="d-flex content-max-width"
+		[ngClass]="{ 'align-items-center': isIconCard && iconPath, 'justify-content-between w-100': isCandidate }"
+	>
 		<div class="image-container pr-2" *ngIf="isIconCard && iconPath">
 			<img [src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(iconPath))" [alt]="iconPath" />
 		</div>
 		<div class="label-max-width" [innerHTML]="label"></div>
 		<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
-			- {{ 'settings.theme.active' | translate }}
+			<span *ngIf="!isCandidate">-</span> {{ 'settings.theme.active' | translate }}
 		</div>
 		<div class="text-danger mx-1" *ngIf="showActiveLabel && !isActive">
-			- {{ 'settings.theme.inactive' | translate }}
+			<span *ngIf="!isCandidate">-</span> {{ 'settings.theme.inactive' | translate }}
 		</div>
 	</div>
 	<div>
@@ -41,7 +44,7 @@
 			>
 			</hyr-button>
 			<hyr-button
-				*ngIf="canDownload"
+				*ngIf="canDownload && !isCandidate"
 				(clicked)="download.emit(id || label)"
 				classes="btn-sm p-0 bg-white primary-border"
 				icon="download"
@@ -51,4 +54,13 @@
 			<span class="material-icons mx-1 cursor-move" *ngIf="canReorder"> drag_indicator </span>
 		</div>
 	</div>
+</div>
+<div *ngIf="isCandidate" class="px-3">
+	<hyr-button
+		*ngIf="canDownload"
+		(clicked)="download.emit(id || label)"
+		classes="btn-outline-primary px-4 btn-sm"
+		label="job_seeker.preview_offer"
+	>
+	</hyr-button>
 </div>
