@@ -38,7 +38,9 @@
 
 	<div class="row no-gutters w-100">
 		<div
-			class="col-md-5 p-3 outline-none {{ canViewApplicantDetails ? 'cursor-pointer' : '' }}"
+			class="col-md-5 p-3 outline-none {{
+				canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : ''
+			}}"
 			(click)="openApplication()"
 		>
 			<div *ngIf="showJobTitle">
