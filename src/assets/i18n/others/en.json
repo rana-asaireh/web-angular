@@ -173,7 +173,6 @@
         "crop":"Crop",
         "no_form_found":"No Form Found",
         "proceed_anyway": "Proceed Anyway",
-        "alert": "Alert",
         "no_items_found": "No items found",
         "type_to_search":"Type to search",
         "add_item":"Add item",
@@ -184,6 +183,6 @@
         "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
         "renew":"Renew",
         "warning": "Warning",
-        "comma":","
+        "all":"All"
     }
 }
