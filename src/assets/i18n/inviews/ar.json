@@ -1,5 +1,8 @@
 {
     "inviews": {
+        "candidate_invitation" :"دعوة المرشح",
+        "are_you_sure_to_invite_candidate" :"هل أنت متأكد أنك تريد دعوة المرشح ؟",
+        "choose_target_profile" :"اختيار السمات الخمس الكبرى", 
         "job_name" : "اسم الوظيفة",
         "invited_on" : "تم دعوته بتاريخ",
         "invalid_subscription" : "هذه الوظيفة غير مرتبطة مع انفيوز",

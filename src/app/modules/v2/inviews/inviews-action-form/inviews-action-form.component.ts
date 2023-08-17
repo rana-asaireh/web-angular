@@ -10,6 +10,8 @@ import {
 } from '@shared/models/inviews.model';
 import { InviewsService } from '../services/inviews.service';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-inviews-action-form',
@@ -39,6 +41,7 @@ export class InviewsActionFormComponent implements OnChanges {
 		public modalService: NgbModal,
 		public domSanitizer: DomSanitizer,
 		private inviewsService: InviewsService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -62,7 +65,18 @@ export class InviewsActionFormComponent implements OnChanges {
 	}
 
 	sendInviewsInvitation(resend: boolean): void {
-		this.sendInvitation.emit(resend);
+		if (resend) {
+			this.sendInvitation.emit(resend);
+		} else {
+			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+			modalReference.componentInstance.header = this.translateService.instant('inviews.candidate_invitation');
+			modalReference.componentInstance.body = this.translateService.instant(
+				'inviews.are_you_sure_to_invite_candidate',
+			);
+			modalReference.result.then(() => {
+				this.sendInvitation.emit(resend);
+			});
+		}
 	}
 
 	refreshInviewsStatus(): void {

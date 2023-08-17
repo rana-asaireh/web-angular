@@ -391,7 +391,7 @@
 	>
 		<div class="page-head py-3">
 			<h2 class="fs-16 m-0">
-				{{ 'inviews.inviews_jobs' | translate }}
+				{{ 'inviews.choose_target_profile' | translate }}
 			</h2>
 		</div>
 		<div class="col-md-6 d-flex py-3 align-items-end" *ngFor="let inviewsDropdown of inviewsDropdowns">
@@ -404,14 +404,6 @@
 				[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
 				class="col-md-8"
 			></hyr-dynamic-input-painter>
-			<hyr-button
-				[ngbTooltip]="!canCreateInviewsJobs ? ('inviews.you_need_to_renew' | translate) : ''"
-				label="inviews.create_inviews_job"
-				(clicked)="openInviewsJobCreation('create_' + inviewsDropdown.key)"
-				type="button"
-				classes="btn-primary ml-2 mb-1"
-				[disabled]="!canCreateInviewsJobs || !canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
-			></hyr-button>
 		</div>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">

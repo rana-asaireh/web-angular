@@ -1,5 +1,8 @@
 {
     "inviews": {
+        "candidate_invitation" :"Candidate Invitation",
+        "are_you_sure_to_invite_candidate" :"Are you sure to invite candidate ?",
+        "choose_target_profile" :"Choose the Targeted Profile", 
         "job_name" : "Job Name",
         "invited_on" : "Invited on",
         "invalid_subscription" : "You don't have a valid subscription",
