@@ -9,35 +9,37 @@
 <div class="form-group" *ngFor="let skillControl of skills.controls; let index = index">
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" classes="border shadow-none">
 		<ng-template #itemTemplate>
-			<div class="d-flex justify-content-between">
-				<hyr-form-input
-					[controlName]="'skill'"
-					[input]="skill"
-					(dropDownSearch)="getSkillsList($event)"
-					(dropdownOpened)="resetSkillsList()"
-					(dropdownCleared)="resetSkillsList()"
-					[form]="skillGroup(index)"
-					class="skills ml-2"
-				></hyr-form-input>
-				<div class="d-flex levels align-baseline no-gutters px-2">
-					<hyr-dynamic-input-painter
-						[inputData]="levels"
-						[formGroup]="skillGroup(index)"
-						class="col-10"
-					></hyr-dynamic-input-painter>
-					<hyr-button
-						type="btn-danger-light"
-						size="btn-sm"
-						[curve]="true"
-						btnStyle="width: 1rem; height: 1rem; color:red; "
-						icon="ri-close-line"
-						[iconPadding]="true"
-						class="col-2"
-						style="padding-top: 14px"
-						(clicked)="removeSkill(index)"
-					></hyr-button>
-				</div>
-			</div>
+			<hyr-flat-card-wrapper>
+				<ng-template #flatItemTemplate>
+					<hyr-form-input
+						[controlName]="'skill'"
+						[input]="skill"
+						(dropDownSearch)="getSkillsList($event)"
+						(dropdownOpened)="resetSkillsList()"
+						(dropdownCleared)="resetSkillsList()"
+						[form]="skillGroup(index)"
+						class="skill"
+					></hyr-form-input>
+					<div class="d-flex align-baseline no-gutters level">
+						<hyr-dynamic-input-painter
+							[inputData]="levels"
+							[formGroup]="skillGroup(index)"
+							class="w-100"
+						></hyr-dynamic-input-painter>
+						<hyr-button
+							type="btn-danger-light"
+							size="btn-sm"
+							[curve]="true"
+							btnStyle="width: 1rem; height: 1rem; color:red; "
+							icon="ri-close-line"
+							[iconPadding]="true"
+							class="px-2"
+							style="padding-top: 14px"
+							(clicked)="removeSkill(index)"
+						></hyr-button>
+					</div>
+				</ng-template>
+			</hyr-flat-card-wrapper>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 </div>
