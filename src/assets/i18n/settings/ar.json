@@ -252,7 +252,8 @@
         "hospitals": "المستشفيات",
         "email": "الإيميل",
         "contract_types": "نوع العقود",
-        "contract_periods":"مدة العقود"
+        "contract_periods":"مدة العقود",
+        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",

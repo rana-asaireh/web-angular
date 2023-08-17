@@ -97,6 +97,7 @@
             "upload_document": "Upload document",
             "document_updated_successfully": "Document was updated successfully!",
             "document_uploaded_successfully": "Document was uploaded successfully!"
-        }
+        },
+        "salary_percentage_range":"Salary percentage range"
     }
 }

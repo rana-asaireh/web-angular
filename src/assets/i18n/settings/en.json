@@ -261,7 +261,8 @@
         "hospitals": "Hospitals",
         "email": "Email",
         "contract_types":"Contract Types",
-        "contract_periods":"Contract Periods"
+        "contract_periods":"Contract Periods",
+        "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
