@@ -598,6 +598,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'city',
@@ -605,6 +608,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.CITIES,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'university_or_school',
@@ -619,6 +625,9 @@ export const schema: Schema[] = [
 							submitNewValueOnInsert: true,
 							customTagHint: 'others.press_enter_to_add',
 						},
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'field_of_study',
@@ -626,6 +635,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.STUDY_MAJORS,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'educational_qualification',
@@ -633,6 +645,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'grading_system',
@@ -644,28 +659,41 @@ export const schema: Schema[] = [
 								option: `${grade}`,
 							};
 						}),
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'grade',
 						label: 'job_seeker.grade',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						validations: {
+							isFloat: true,
+							exists: true,
+						},
 					},
 					{
 						key: 'start_date',
 						label: 'job_seeker.start_date',
 						type: INPUT_BUILDER_TYPES.DATE,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'end_date',
 						label: 'job_seeker.end_date',
 						type: INPUT_BUILDER_TYPES.DATE,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'currently_studying',
 						label: 'job_seeker.currently_studying',
 						type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 						validations: {
-							exists: false,
+							exists: true,
 							isFloat: false,
 							isEmail: false,
 							isBoolean: true,
