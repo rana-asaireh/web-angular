@@ -4,17 +4,13 @@
 		.input-group {
 			input {
 				border-radius: 0 !important;
-				border-color: #ced3ea !important;
+				border-color: $bg-light3-border-color !important;
 			}
 
-			.input-group-prepend > .input-group-text {
-				border-color: #ced3ea !important;
-				background-color: white;
-			}
-
+			.input-group-prepend > .input-group-text,
 			.input-group-append > .input-group-text {
-				border-color: #ced3ea !important;
-				background-color: white;
+				border-color: $bg-light3-border-color !important;
+				background-color: #ffffff;
 			}
 		}
 	}

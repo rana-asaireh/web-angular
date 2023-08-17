@@ -59,7 +59,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	ngOnChanges(): void {
 		this.getProfileImage();
 		this.getCurrentWork();
-		this.checkSocialMedia();
+		this.getFilledSocialMedia();
 	}
 
 	getProfileImage(): void {
@@ -145,7 +145,7 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		generalModal.result.then(() => this.profileUpdated.emit());
 	}
 
-	checkSocialMedia(): void {
+	getFilledSocialMedia(): void {
 		this.socialMedia = [];
 		Object.values(PROFILE_SOCIAL_MEDIA).forEach(social => {
 			if (this.profile?.[social.key]) {

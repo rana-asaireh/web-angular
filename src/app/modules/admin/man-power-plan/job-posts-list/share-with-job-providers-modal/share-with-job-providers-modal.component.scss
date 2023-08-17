@@ -30,24 +30,9 @@
 
 ::ng-deep {
 	hyr-share-with-job-providers-modal {
-		.icomoon-facebook:before {
-			position: absolute;
-			top: 50%;
-			left: 16px;
-			transform: translateY(-50%);
-		}
-		.icomoon-whatsapp:before {
-			position: absolute;
-			top: 50%;
-			left: 16px;
-			transform: translateY(-50%);
-		}
-		.icomoon-twitter:before {
-			position: absolute;
-			top: 50%;
-			left: 16px;
-			transform: translateY(-50%);
-		}
+		.icomoon-facebook:before,
+		.icomoon-whatsapp:before,
+		.icomoon-twitter:before,
 		.icomoon-linkedin2:before {
 			position: absolute;
 			top: 50%;
