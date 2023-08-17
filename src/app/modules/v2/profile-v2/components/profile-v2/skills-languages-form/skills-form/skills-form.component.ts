@@ -60,6 +60,9 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 			isFlat: true,
 		},
+		validations: {
+			exists: true,
+		},
 		options: [
 			{ _id: 'beginner', option: 'fields_list.beginner' },
 			{ _id: 'intermediate', option: 'fields_list.intermediate' },
