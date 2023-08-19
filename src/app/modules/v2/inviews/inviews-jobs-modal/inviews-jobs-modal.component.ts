@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -7,6 +7,7 @@ import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { BigFiveMapper, calculationResult } from '@shared/models/inviews.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 
 @Component({
@@ -19,37 +20,12 @@ export class InviewsJobsModalComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() formInitialValue!: any;
 	language = '';
-	country: DynamicInput = {
-		key: 'country',
-		label: 'man_power_plan.country',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		validations: { exists: true },
-	};
 	jobTitle: DynamicInput = {
 		key: 'title',
 		label: 'man_power_plan.job_title',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: { exists: true },
 	};
-	city: DynamicInput = {
-		key: 'city',
-		label: 'inviews.city',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		validations: { exists: true },
-	};
-	sector: DynamicInput = {
-		key: 'sector',
-		label: 'man_power_plan.sector',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		validations: { exists: true },
-	};
-	interviewLanguage: DynamicInput = {
-		key: 'interview_lang',
-		label: 'inviews.interview_languages',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		validations: { exists: true },
-	};
-
 	agreeableness: DynamicInput = {
 		key: 'agreeableness',
 		label: '',
@@ -99,22 +75,20 @@ export class InviewsJobsModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		public inviewsService: InviewsService,
 		public currentUserService: CurrentUserService,
-		private ref: ChangeDetectorRef,
+		public websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.addCultureFitControls();
-		this.loadInviewsBigFiveMapping();
-		this.loadInviewsCountries();
-		this.loadInviewsSectors();
-		this.loadInviewsLanguages();
-		if (this.formInitialValue?.country) {
-			this.loadInviewsCities(this.formInitialValue.country);
-		}
-		this.ref.detectChanges();
+		this.loadWebsiteSettings();
 		this.formGroup.patchValue(this.formInitialValue);
-		this.formGroup.enable();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(() => {
+			this.loadInviewsBigFiveMapping();
+		});
 	}
 
 	addCultureFitControls(): void {
@@ -125,66 +99,6 @@ export class InviewsJobsModalComponent implements OnInit {
 		this.formGroup.addControl('stability', new FormControl());
 		this.formGroup.addControl('supportiveness', new FormControl());
 		this.formGroup.addControl('team_orientation', new FormControl());
-	}
-
-	loadInviewsCountries(): void {
-		this.inviewsService.getCountries().subscribe(countries => {
-			this.country.options = countries.map(country => {
-				return {
-					_id: country._id,
-					option: country.translations?.[this.language]?.name || country.name,
-				};
-			});
-			this.country = { ...this.country, answer: [this.formGroup?.value?.country] };
-		});
-	}
-
-	countryChanged(event: { event: { id: string } }): void {
-		this.formGroup.controls.city.patchValue(null);
-		this.city.options = [];
-		if (event.event.id) {
-			this.loadInviewsCities(event.event.id);
-		} else {
-			this.city = { ...this.city };
-		}
-	}
-
-	loadInviewsCities(countryId: string): void {
-		this.inviewsService.getCities(countryId).subscribe(cities => {
-			this.city.options = cities.map(city => {
-				return {
-					_id: city._id,
-					option: city.translations?.[this.language]?.name || city.name,
-				};
-			});
-			this.city = { ...this.city, answer: [this.formGroup?.value?.city] };
-		});
-	}
-	loadInviewsSectors(): void {
-		this.inviewsService.getSectors().subscribe(sectors => {
-			this.sector.options = sectors.map(sector => {
-				return {
-					_id: sector._id,
-					option: sector.translations?.[this.language]?.name || sector.name,
-				};
-			});
-			this.sector = { ...this.sector, answer: [this.formGroup?.value?.sector] };
-		});
-	}
-	loadInviewsLanguages(): void {
-		this.inviewsService.getLanguages().subscribe(languages => {
-			this.interviewLanguage.options = languages.map(language => {
-				return {
-					_id: language.key as string,
-					option: language.translations?.[this.language]?.name || language.name,
-				};
-			});
-
-			this.interviewLanguage = {
-				...this.interviewLanguage,
-				answer: [this.formGroup?.value?.interview_language],
-			};
-		});
 	}
 
 	get values() {

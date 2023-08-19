@@ -9,23 +9,6 @@
 		[inputData]="jobTitle"
 		[formGroup]="formGroup"
 	></hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter
-		class="col-md-4"
-		[inputData]="country"
-		[formGroup]="formGroup"
-		(dropDownChanged)="countryChanged($event)"
-	></hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter class="col-md-4" [inputData]="city" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter
-		class="col-md-4"
-		[inputData]="sector"
-		[formGroup]="formGroup"
-	></hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter
-		class="col-md-4"
-		[inputData]="interviewLanguage"
-		[formGroup]="formGroup"
-	></hyr-dynamic-input-painter>
 </div>
 <div class="bg-body p-5">
 	<h5>{{ 'inviews.create_target_profile' | translate }}</h5>
@@ -115,8 +98,7 @@
 			></hyr-inviews-slider-card>
 		</div>
 	</div>
-	<div class="modal-footer d-flex justify-content-center">
-		<hyr-button type="button" classes="btn-outline-primary" label="others.cancel" (clicked)="cancel()"></hyr-button>
+	<div class="modal-footer d-flex justify-content-end">
 		<hyr-button type="button" classes="btn-primary" label="others.submit" (clicked)="submit()"></hyr-button>
 	</div>
 </div>

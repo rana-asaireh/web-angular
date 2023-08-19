@@ -77,6 +77,10 @@ const routes: Routes = [
 					import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule),
 			},
 			{
+				path: 'inviews',
+				loadChildren: () => import('./modules/v2/inviews/inviews.module').then(m => m.InviewsModule),
+			},
+			{
 				path: 'survey-builder',
 				loadChildren: () =>
 					import('./modules/admin/survey-builder/survey-builder.module').then(m => m.SurveyBuilderModule),

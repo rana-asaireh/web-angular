@@ -813,6 +813,12 @@ export const apiPaths = {
 			getInterviewResult: `${environment.apiPath}/integrations/inviews/interview-result/{job_application}/{job_id}`,
 			downloadInviewsReport: `${environment.apiPath}/integrations/inviews/pdf-report/{id}`,
 			inviewsJobDetails: `${environment.apiPath}/integrations/inviews/{id}`,
+			getAllTargetedProfiles: `${environment.apiPath}/target-profile/`,
+			createTargetedProfiles: `${environment.apiPath}/target-profile/`,
+			getOneTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
+			updateTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
+			deleteTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
+
 			withdrawInvitation: `${environment.apiPath}/integrations/inviews/invitation/{id}/withdraw`,
 		},
 	},

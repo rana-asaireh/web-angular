@@ -160,3 +160,24 @@ export interface inviewsInvitationStatus {
 export interface InviewsJobDetails {
 	name: string;
 }
+
+export interface InviewsTargetedProfiles {
+	_id: string;
+	name: string;
+	docs: InviewsTargetedProfileGetModel[];
+	totalDocs: number;
+	limit: number;
+}
+
+export interface InviewsTargetedProfileGetModel extends InviewsTargetedProfile {
+	_id: string;
+	deleted: boolean;
+}
+export interface InviewsTargetedProfile {
+	name: string;
+	agreeableness: number;
+	conscientiousness: number;
+	extroversion: number;
+	neuroticism: number;
+	openness: number;
+}
