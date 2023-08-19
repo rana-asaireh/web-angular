@@ -814,7 +814,7 @@ export const apiPaths = {
 			downloadInviewsReport: `${environment.apiPath}/integrations/inviews/pdf-report/{id}`,
 			inviewsJobDetails: `${environment.apiPath}/integrations/inviews/{id}`,
 			getAllTargetedProfiles: `${environment.apiPath}/target-profile/`,
-			createTargetedProfiles: `${environment.apiPath}/target-profile/`,
+			createTargetedProfile: `${environment.apiPath}/target-profile/`,
 			getOneTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
 			updateTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
 			deleteTargetedProfile: `${environment.apiPath}/target-profile/{id}`,

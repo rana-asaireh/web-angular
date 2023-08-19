@@ -1,12 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, WILD_SLIDER } from '@shared/constants/inputs';
 import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { BigFiveMapper, calculationResult } from '@shared/models/inviews.model';
+import { BigFiveMapper, InviewsTargetedProfileGetModel, calculationResult } from '@shared/models/inviews.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 
@@ -20,9 +23,10 @@ export class InviewsJobsModalComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() formInitialValue!: any;
 	language = '';
+	inviewsId = '';
 	jobTitle: DynamicInput = {
-		key: 'title',
-		label: 'man_power_plan.job_title',
+		key: 'name',
+		label: 'inviews.targeted_profile_name',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: { exists: true },
 	};
@@ -76,12 +80,24 @@ export class InviewsJobsModalComponent implements OnInit {
 		public inviewsService: InviewsService,
 		public currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
-	) {}
+		public activatedRoute: ActivatedRoute,
+		private toastService: ToastService,
+		private translationService: TranslateService,
+		private router: Router,
+	) {
+		this.inviewsId = this.activatedRoute.snapshot?.paramMap?.get('id') || '';
+	}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.addCultureFitControls();
 		this.loadWebsiteSettings();
+		if (this.inviewsId) {
+			this.inviewsService
+				.getOneTargetedProfile({ inviewsJobId: this.inviewsId })
+				.subscribe((targetProfile: InviewsTargetedProfileGetModel) => {
+					this.formGroup.patchValue(targetProfile);
+				});
+		}
 		this.formGroup.patchValue(this.formInitialValue);
 	}
 
@@ -89,16 +105,6 @@ export class InviewsJobsModalComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(() => {
 			this.loadInviewsBigFiveMapping();
 		});
-	}
-
-	addCultureFitControls(): void {
-		this.formGroup.addControl('attention_for_detail', new FormControl());
-		this.formGroup.addControl('competition', new FormControl());
-		this.formGroup.addControl('innovation', new FormControl());
-		this.formGroup.addControl('outcome_orientation', new FormControl());
-		this.formGroup.addControl('stability', new FormControl());
-		this.formGroup.addControl('supportiveness', new FormControl());
-		this.formGroup.addControl('team_orientation', new FormControl());
 	}
 
 	get values() {
@@ -132,16 +138,36 @@ export class InviewsJobsModalComponent implements OnInit {
 	submit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.formGroup.patchValue({
-				attention_for_detail: this.calculation.attention_for_detail,
-				competition: this.calculation.competition,
-				innovation: this.calculation.innovation,
-				outcome_orientation: this.calculation.outcome_orientation,
-				stability: this.calculation.stability,
-				supportiveness: this.calculation.supportiveness,
-				team_orientation: this.calculation.team_orientation,
-			});
-			this.activeModal.close(this.formGroup?.value?.title);
+			const formData = this.formGroup.value;
+			const body = {
+				name: formData.name,
+				agreeableness: +formData.agreeableness,
+				conscientiousness: +formData.conscientiousness,
+				extroversion: +formData.extroversion,
+				neuroticism: +formData.neuroticism,
+				openness: +formData.openness,
+			};
+			this.inviewsId
+				? this.inviewsService.updateTargetedProfile({ id: this.inviewsId, body }).subscribe(() => {
+						this.toastService.show(
+							this.translationService.instant('inviews.targeted_profile_updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.router.navigate(['/admin/inviews']);
+				  })
+				: this.inviewsService.createTargetedProfile({ body }).subscribe(() => {
+						this.toastService.show(
+							this.translationService.instant('inviews.targeted_profile_created_successfully'),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.router.navigate(['/admin/inviews']);
+				  });
 		}
 	}
 }

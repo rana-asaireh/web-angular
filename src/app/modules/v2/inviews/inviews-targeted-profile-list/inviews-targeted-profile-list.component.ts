@@ -80,7 +80,7 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 	}
 
 	onEdit(id: string): void {
-		this.router.navigate([`admin/inviews/offer-letter/update/${id}`]);
+		this.router.navigate([`admin/inviews/update/${id}`]);
 	}
 
 	changePage(event: any): void {

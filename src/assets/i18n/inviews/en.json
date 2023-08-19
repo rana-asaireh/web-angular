@@ -1,9 +1,13 @@
 {
     "inviews": {
+        "targeted_profile_created_successfully" : "Targeted profile created successfully",
+        "targeted_profile_updated_successfully" : "Targeted profile updated successfully",
         "candidate_invitation" :"Candidate Invitation",
         "are_you_sure_to_invite_candidate" :"Are you sure to invite candidate ?",
         "inviews_targeted_profile":"Inviews Targeted Profile",
         "create_targeted_profile" : "Create Targeted Profile",
+        "update_targeted_profile" : "Update Targeted Profile",
+        "targeted_profile_name" : "Targeted Profile Name",
         "choose_target_profile" :"Choose the Targeted Profile", 
         "job_name" : "Job Name",
         "invited_on" : "Invited on",

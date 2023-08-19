@@ -1,6 +1,11 @@
 <div class="modal-header">
 	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'inviews.create_inviews_job' | translate }}
+		<ng-container *ngIf="!inviewsId">
+			{{ 'inviews.create_targeted_profile' | translate }}
+		</ng-container>
+		<ng-container *ngIf="inviewsId">
+			{{ 'inviews.update_targeted_profile' | translate }}
+		</ng-container>
 	</h6>
 </div>
 <div class="modal-body row">
@@ -99,6 +104,11 @@
 		</div>
 	</div>
 	<div class="modal-footer d-flex justify-content-end">
-		<hyr-button type="button" classes="btn-primary" label="others.submit" (clicked)="submit()"></hyr-button>
+		<hyr-button
+			type="button"
+			classes="btn-primary"
+			[label]="inviewsId ? 'others.update' : 'others.submit'"
+			(clicked)="submit()"
+		></hyr-button>
 	</div>
 </div>

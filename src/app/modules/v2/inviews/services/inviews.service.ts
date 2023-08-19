@@ -114,16 +114,21 @@ export class InviewsService {
 		);
 	}
 
-	getTargetedProfiles(params: { name: string; page: number; status: string }): Observable<InviewsTargetedProfiles> {
+	getTargetedProfiles(params?: { name: string; page: number; status: string }): Observable<InviewsTargetedProfiles> {
 		return this.http.get<InviewsTargetedProfiles>(apiPaths.integrations.inviews.getAllTargetedProfiles, { params });
 	}
 
-	getOneTargetedProfile(params: { inviewsJobId: string }): Observable<InviewsTargetedProfile> {
-		return this.http.get<InviewsTargetedProfile>(apiPaths.integrations.inviews.getOneTargetedProfile, { params });
+	getOneTargetedProfile(params: { inviewsJobId: string }): Observable<InviewsTargetedProfileGetModel> {
+		return this.http.get<InviewsTargetedProfileGetModel>(
+			apiPaths.integrations.inviews.getOneTargetedProfile.replace('{id}', params.inviewsJobId),
+		);
 	}
 
-	createTargetedProfiles(body: InviewsTargetedProfile): Observable<InviewsTargetedProfileGetModel> {
-		return this.http.post<InviewsTargetedProfileGetModel>(apiPaths.integrations.inviews.createInviewsJob, body);
+	createTargetedProfile(data: { body: InviewsTargetedProfile }): Observable<InviewsTargetedProfileGetModel> {
+		return this.http.post<InviewsTargetedProfileGetModel>(
+			apiPaths.integrations.inviews.createTargetedProfile,
+			data.body,
+		);
 	}
 
 	updateTargetedProfile(data: { id: string; body: InviewsTargetedProfile }): Observable<InviewsJobDetails> {
@@ -135,7 +140,7 @@ export class InviewsService {
 
 	deleteTargetedProfile(data: { id: string; restore: boolean }): Observable<InviewsJobDetails> {
 		return this.http.delete<InviewsJobDetails>(
-			apiPaths.integrations.inviews.inviewsJobDetails.replace('{id}', data.id),
+			apiPaths.integrations.inviews.deleteTargetedProfile.replace('{id}', data.id),
 			{ params: { restore: !!data.restore } },
 		);
 	}
