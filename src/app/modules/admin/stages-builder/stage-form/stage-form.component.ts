@@ -397,6 +397,8 @@ export class StageFormComponent implements OnInit {
 							officer_approvers: item.current_approver?.officer_approvers,
 							document_upload: item.document_upload,
 							is_multi_levels_approvers: item.is_multi_levels_approvers,
+							level1_incharge: item.level1_incharge,
+							level2_incharge: item.level2_incharge,
 						};
 					}),
 				};

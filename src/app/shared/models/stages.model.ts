@@ -109,6 +109,8 @@ export interface CheckListItem {
 	document_upload?: { checked: boolean; file_key: string };
 	is_multi_levels_approvers: boolean;
 	current_approver: Approver;
+	level1_incharge?: string[];
+	level2_incharge?: string[];
 }
 
 export interface ActionCategory {

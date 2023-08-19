@@ -108,6 +108,7 @@ export interface WebsiteSettings {
 	enable_expired_system: boolean;
 	system_remaining_days: number;
 	uae_pass_settings?: ServiceProvider;
+	hide_evaluation_question_weight: boolean;
 	inviews_settings: ActiveService;
 }
 

@@ -5,13 +5,12 @@
 </div>
 <div class="modal-body">
 	<form [formGroup]="formGroup">
-		<hyr-form-input
+		<hyr-dynamic-input-painter
 			*ngIf="tags"
 			(dropDownSearch)="autoTagsSearch($event)"
-			[controlName]="'tags'"
-			[input]="tags"
-			[form]="formGroup"
-		></hyr-form-input>
+			[formGroup]="formGroup"
+			[inputData]="tags"
+		></hyr-dynamic-input-painter>
 	</form>
 </div>
 <div class="modal-footer d-flex justify-content-center">
@@ -22,10 +21,10 @@
 		label="talent_acquisition.cancel"
 	></hyr-button>
 	<hyr-button
-		[disabled]="isDisabled"
+		[disabled]="isDisabled || (jobSeekerData?.tags?.length === 0 && formGroup?.getRawValue()?.tags?.length === 0)"
 		(clicked)="submitTags.emit(formGroup.value)"
 		type="button"
 		classes="btn-primary"
-		label="talent_acquisition.add"
+		[label]="jobSeekerData.tags.length ? 'others.update' : 'others.add'"
 	></hyr-button>
 </div>

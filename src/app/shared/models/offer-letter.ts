@@ -11,8 +11,6 @@ export interface OfferLetter {
 	_id: string;
 	name: string;
 	content?: string;
-	is_document?: boolean;
-	document?: string;
 	salary_scale_units?: SalaryRangeUnit[];
 }
 export interface OfferLetters {

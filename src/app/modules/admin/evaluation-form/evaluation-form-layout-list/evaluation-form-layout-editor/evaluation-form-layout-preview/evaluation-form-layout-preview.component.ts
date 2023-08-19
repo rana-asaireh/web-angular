@@ -4,9 +4,12 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_EVALUATION_FORM_SCORE } from '@shared/constants/general';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
+import { Interviewer } from '@shared/models/interview.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { print } from '@shared/utilities/print';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -22,6 +25,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() totalScore = 0;
 	@Input() content = '';
 	@Input() candidateName = '';
+	@Input() candidate_refrance_no = '';
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] = [];
 	@Input() evaluationFormName = '';
@@ -29,14 +33,19 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() themeContent = '';
 	@Input() showComment!: boolean;
 	@Input() layoutVariables: { [key: string]: string } = {};
-	logoFullPath: any;
+	@Input() interviewers: Interviewer[] = [];
+	@Input() isApproverView = false;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
+	hideQuestionWeight = false;
+	fullNamePipe = new FullNamePipe();
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		public modal: NgbActiveModal,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,6 +63,13 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				.replace(/\$\{company_name\}/g, settings.company_name)
 				.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
 				.replace(/\$\{candidate_name\}/g, this.candidateName)
+				.replace(
+					/\$\{interviewers\}/g,
+					this.interviewers
+						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
+						?.join(this.translateService.instant('others.comma') + ' '),
+				)
+				.replace(/\$\{candidate_refrance_no\}/g, this.candidate_refrance_no)
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template
@@ -63,6 +79,12 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
 				});
 			}
+			this.hideQuestionWeight =
+				!this.isApproverView &&
+				settings.hide_evaluation_question_weight &&
+				!!this.interviewers.find(
+					interviewer => interviewer.interviewer._id === this.currentUserService.getUserData()?.user?._id,
+				);
 			this.contentToBeViewed = {
 				content: this.content,
 				inputs: {
@@ -80,6 +102,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					scoreFullMark: this.scoreFullMark,
 					evaluationFormScore: this.evaluationFormScore,
 					showComment: this.showComment,
+					hideQuestionWeight: this.hideQuestionWeight,
 				},
 			};
 		});

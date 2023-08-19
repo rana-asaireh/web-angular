@@ -461,11 +461,16 @@
 					[inputData]="allowSkipEvaluationQuestion"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="d-flex w-100 my-3">
+			<div class="d-flex w-100 my-3" *ngIf="showEnableLineScoreEvaluationForm">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="enableFivePointsEvaluationQuestionFields"
-					*ngIf="showEnableLineScoreEvaluationForm"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="hideQuestionWeight"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

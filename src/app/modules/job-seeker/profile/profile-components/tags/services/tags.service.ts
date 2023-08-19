@@ -34,4 +34,15 @@ export class TagsService {
 		const newTags = tags ? [...tags] : [];
 		return [...oldTags, ...newTags];
 	}
+
+	generateTags(event: { tags: (string | { label: string })[] }): Tag[] {
+		const tags =
+			event?.tags?.map(tag => {
+				if (typeof tag === 'string') {
+					return { name: tag };
+				}
+				return { name: tag.label };
+			}) || [];
+		return tags as Tag[];
+	}
 }
