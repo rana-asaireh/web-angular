@@ -1,7 +1,7 @@
 <h5 class="text-capitalize fs-16 px-3 mt-3 text-left" *ngIf="showMainTitles">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
-<div class="d-flex flex-wrap">
+<div class="d-flex flex-wrap mx-n3">
 	<div
 		[ngClass]="{
 			'col-lg-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,
@@ -13,7 +13,7 @@
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>
-		<div class="py-2" *ngIf="!field.children?.length && !field.isHidden">
+		<div class="pt-2" *ngIf="!field.children?.length && !field.isHidden">
 			<!-- single fields input -->
 			<hyr-dynamic-input-painter
 				*ngIf="sectionField(sectionIndex, fieldIndex)"
@@ -85,7 +85,7 @@
 			<div
 				*ngIf="field.children?.length && !field.isHidden && !field.flat_field"
 				[ngClass]="{
-					'bg-white my-3': showCompositeWrapper && !field.flat_field && field.multiple,
+					'bg-white ': showCompositeWrapper && !field.flat_field && field.multiple,
 					'col-12 mt-md-3': field.flat_field,
 					'd-flex flex-column': field.is_card
 				}"
