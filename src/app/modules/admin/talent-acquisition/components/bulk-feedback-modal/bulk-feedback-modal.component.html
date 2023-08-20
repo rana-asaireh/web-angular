@@ -12,7 +12,7 @@
 				(dropdownChanged)="stageChanged($event)"
 			></hyr-form-input>
 		</div>
-		<div class="col-12 mt-3">
+		<div class="mx-2 mt-3">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="selectionCriteria"
@@ -20,7 +20,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 		<div
-			class="col-12 mt-2"
+			class="w-100 mx-2 mt-2"
 			*ngIf="formGroup.getRawValue().selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
 		>
 			<hyr-dynamic-input-painter

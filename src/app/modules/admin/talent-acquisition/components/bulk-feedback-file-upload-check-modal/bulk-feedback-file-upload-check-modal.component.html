@@ -31,7 +31,7 @@
 	</div>
 	<div *ngFor="let failedEmailsGroup of candidatesEmailListCheck.failed" class="mb-2">
 		<ngb-alert type="warning" [dismissible]="false">
-			<div class="fs-18 mb-1">{{ failedEmailsGroup.message }}</div>
+			<p class="fs-18 mb-1 text-capitalize">{{ failedEmailsGroup.message }}</p>
 			<div *ngFor="let email of failedEmailsGroup.emails; let index = index">
 				<span>{{ index + 1 }}- </span>
 				<span class="mx-2 w-25">{{ email }}</span>

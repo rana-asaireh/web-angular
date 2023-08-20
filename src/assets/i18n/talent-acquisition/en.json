@@ -671,7 +671,7 @@
          "import_bulk_feedback":"Import filled template",
          "download_bulk_feedback_template":"Download bulk template",
          "bulk_file_upload_success_msg":"All candidates will successfully moved",
-         "bulk_file_upload_error_msg":"These candidates will not be moved",
+         "bulk_file_upload_error_msg":"The following candidates will not be moved",
          "bulk_file_upload_validated_candidates_msg":"the file was uploaded successfully you can send the validated candidates",
          "bulk_file_upload_all_emails_error_msg":"All candidates will not be moved",
         "file_uploaded_successfully": "File uploaded successfully with {{count}} emails",

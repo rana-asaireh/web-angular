@@ -174,7 +174,7 @@ export interface StageDto {
 	all_approvers_signature_required: boolean;
 	salary_to_be_offered: boolean;
 }
-export interface BulkFeedbackUploadTemplatePayload {
+export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;
 	new_application_stage: string;
 	current_application_stage: string;

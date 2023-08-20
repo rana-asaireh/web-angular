@@ -10,7 +10,7 @@ import { SharedApplicationsList } from '@shared/models/shared-application.model'
 import { Evaluation } from '@shared/models/evaluation.model';
 import {
 	BulkFeedbackFileUploadCandidatesEmailListCheck,
-	BulkFeedbackUploadTemplatePayload,
+	BulkFeedbackUploadTemplate,
 	Stage,
 } from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
@@ -872,7 +872,7 @@ export class TalentAcquisitionService {
 	bulkFeedBackUploadTemplateFile({
 		payload,
 	}: {
-		payload: BulkFeedbackUploadTemplatePayload;
+		payload: BulkFeedbackUploadTemplate;
 	}): Observable<BulkFeedbackFileUploadCandidatesEmailListCheck> {
 		return this.http.post<BulkFeedbackFileUploadCandidatesEmailListCheck>(
 			apiPaths.admin.talentAcquisition.bulkFeedBackUploadTemplate,
