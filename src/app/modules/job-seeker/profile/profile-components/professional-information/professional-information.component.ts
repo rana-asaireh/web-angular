@@ -15,19 +15,7 @@ import { PROFILE_FIELD_TYPES } from '@shared/constants/inputs';
 })
 export class ProfessionalInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
 	PROFILE_FIELD_TYPES = PROFILE_FIELD_TYPES;
-	schema = {
-		sector_experience: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
-		functional_area: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
-		years_of_experience: { existed: false, type: PROFILE_FIELD_TYPES.NUMBER },
-		experience_level: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
-		highest_education: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
-		current_job_type: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
-		preferred_currency: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
-		last_month_salary: { existed: false, type: PROFILE_FIELD_TYPES.MONEY },
-		expected_monthly_salary: { existed: false, type: PROFILE_FIELD_TYPES.MONEY },
-		notice_period: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
-		job_by_title: { existed: false, type: PROFILE_FIELD_TYPES.TEXT },
-	};
+	schema = {};
 
 	currency = '';
 
@@ -49,6 +37,7 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 	}
 
 	ngOnInit(): void {
+		this.generateSchema();
 		super.ngOnInit();
 		this.websiteSettings.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
 			this.currency = result.default_currency;
@@ -57,5 +46,24 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 
 	openModal(): void {
 		super.openModal(ProfessionalInformationModalComponent, 'professional_information');
+	}
+
+	generateSchema(): void {
+		this.schema = {
+			sector_experience: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+			functional_area: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+			years_of_experience: { existed: false, type: PROFILE_FIELD_TYPES.NUMBER },
+			experience_level: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+			highest_education: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+			current_job_type: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+			preferred_currency: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+			last_month_salary: { existed: false, type: PROFILE_FIELD_TYPES.MONEY },
+			expected_monthly_salary: { existed: false, type: PROFILE_FIELD_TYPES.MONEY },
+			notice_period: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+			job_by_title: { existed: false, type: PROFILE_FIELD_TYPES.TEXT },
+			...((this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter()) && {
+				expected_monthly_salary_percentage_range: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+			}),
+		};
 	}
 }

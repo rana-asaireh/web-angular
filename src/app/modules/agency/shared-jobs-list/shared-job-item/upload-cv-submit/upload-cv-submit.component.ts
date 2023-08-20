@@ -109,6 +109,7 @@ export class UploadCvSubmitComponent implements OnInit {
 			}
 			this.isLoading = true;
 			const submittedFormValue = this.form.getRawValue();
+			const { expected_monthly_salary_percentage_range } = submittedFormValue;
 			let candidateData: CandidateData = {
 				first_name: submittedFormValue.first_name,
 				last_name: submittedFormValue.last_name,
@@ -134,6 +135,9 @@ export class UploadCvSubmitComponent implements OnInit {
 				sector_experience: submittedFormValue.sector_experience,
 				gender: submittedFormValue.gender,
 				cv_link: submittedFormValue.cv,
+				...(expected_monthly_salary_percentage_range && {
+					expected_monthly_salary_percentage_range,
+				}),
 			};
 
 			// remove nullable object properties
