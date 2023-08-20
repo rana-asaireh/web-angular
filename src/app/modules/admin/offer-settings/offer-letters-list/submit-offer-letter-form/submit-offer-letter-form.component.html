@@ -5,7 +5,12 @@
 			<div class="mt-4">
 				<div class="mb-3">{{ 'settings.offer_settings.list_of_variables' | translate }}</div>
 				<div class="d-flex flex-wrap row-gap-1">
-					<hyr-copy [message]="variable.name" *ngFor="let variable of offerLetterVariables" class="mr-2">
+					<hyr-copy
+						[valueToCopy]="variable.name"
+						[label]="variable.name"
+						*ngFor="let variable of offerLetterVariables"
+						class="mr-2"
+					>
 					</hyr-copy>
 				</div>
 			</div>
