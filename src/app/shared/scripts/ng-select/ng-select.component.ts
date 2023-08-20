@@ -611,7 +611,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (this._isComposing && !this.searchWhileComposing) {
 			return;
 		}
-		console.log('term', term);
 		this.searchTerm = term;
 		if (this._isTypeahead && (this._validTerm || this.minTermLength === 0)) {
 			this.typeahead.next(term);
