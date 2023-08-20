@@ -64,7 +64,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		},
 	};
 	closeListenerSubscription?: Subscription;
-
+	isImgBroken = false;
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,

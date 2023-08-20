@@ -5,7 +5,7 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="d-flex flex-column row-gap-1 flex-wrap pb-4">
-				<div class="w-50 p-3">
+				<div class="col-xl-8 p-3">
 					<hyr-dynamic-input-painter
 						[inputData]="logoUpload"
 						[formGroup]="formGroup"
@@ -16,11 +16,11 @@
 				</div>
 
 				<div class="d-flex flex-wrap row-gap-1">
-					<div class="col-12 col-lg-4">
+					<div class="col-12 col-lg-6 col-xl-4">
 						<hyr-form-input [input]="name" [form]="formGroup" size="lg"></hyr-form-input>
 					</div>
 
-					<div class="col-12 col-lg-4">
+					<div class="col-12 col-lg-6 col-xl-4">
 						<hyr-form-input
 							[input]="orgLevelsCounter"
 							(decrement)="removeLastLevel()"
