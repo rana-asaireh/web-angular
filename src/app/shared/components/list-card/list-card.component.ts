@@ -22,7 +22,7 @@ export class ListCardComponent implements OnInit {
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 	@Output() download = new EventEmitter();
-	@Input() isCandidate = true;
+	@Input() isCandidate = false;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 
