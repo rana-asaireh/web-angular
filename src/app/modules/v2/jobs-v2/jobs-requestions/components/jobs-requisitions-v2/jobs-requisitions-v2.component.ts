@@ -117,7 +117,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.queryParams?.requisitionType || JOB_POST_GENERAL.SENT,
 				);
 			});
-			this.received = false;
+			this.received = this.queryParams?.requisitionType === JOB_POST_GENERAL.RECEIVED;
 		}
 	}
 
