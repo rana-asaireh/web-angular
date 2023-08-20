@@ -39,7 +39,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
 	hideQuestionWeight = false;
-	evaluationFormGeneralCommentsRequired = false;
 	fullNamePipe = new FullNamePipe();
 
 	constructor(
