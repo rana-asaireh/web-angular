@@ -1,7 +1,7 @@
 <div class="d-flex flex-wrap row-gap-1 w-100" *ngIf="selectedTags && selectedTags.length > 0">
 	<div *ngFor="let tag of selectedTags" class="d-flex flex-wrap align-items-center mr-2 bg-primary-100 rounded p-2">
 		<span class="text-primary fs-14 text-capitalize">{{ 'fields_list.' + tag.key | translate }}</span>
-		<span class="mr-2 text-primary fs-14 text-capitalize"> : {{ tag.label }} </span>
+		<span class="mr-2 text-primary fs-14"> : {{ tag.label }} </span>
 		<a (click)="onCancel({ id: tag.id, key: tag.key })" class="d-flex">
 			<i class="ri-close-line text-primary cursor-pointer"></i>
 		</a>

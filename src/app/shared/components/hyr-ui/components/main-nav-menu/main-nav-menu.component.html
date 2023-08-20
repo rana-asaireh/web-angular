@@ -28,7 +28,7 @@
 						*ngIf="section.icon && section.userType === userType && section.hasPermission"
 						(click)="activateSection(section)"
 						class="d-flex align-items-center mt-3 cursor-pointer"
-						[ngbTooltip]="section.title || '' | translate"
+						[ngbTooltip]="isCollapsed && (section.title || '' | translate)"
 					>
 						<a
 							ngbNavLink
