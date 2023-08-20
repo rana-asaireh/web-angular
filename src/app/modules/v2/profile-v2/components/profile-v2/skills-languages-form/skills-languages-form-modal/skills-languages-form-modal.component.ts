@@ -16,6 +16,7 @@ export class SkillsLanguagesFormModalComponent implements OnInit {
 	isLoading = false;
 	modalSchema: ModalWrapper = {
 		title: 'job_seeker.skills',
+		closeLabel: 'others.cancel',
 	};
 	constructor(
 		public modal: NgbActiveModal,
