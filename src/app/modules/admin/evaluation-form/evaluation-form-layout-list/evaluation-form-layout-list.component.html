@@ -26,7 +26,7 @@
 			class="p-1 w-100 d-block"
 			*ngFor="let layout of layoutList.docs"
 			[label]="layout.name"
-			[showActiveLabel]="layout.active"
+			[isActiveDocument]="layout.active"
 			[id]="layout._id"
 			[deleted]="layout.deleted"
 			[canDelete]="canDelete && !layout.active"
