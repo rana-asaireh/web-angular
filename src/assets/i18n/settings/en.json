@@ -736,7 +736,11 @@
         "contractPeriod_update":"Contract period - Update",
         "contractPeriod_delete":"Contract period - Delete",
         "Officer" : "Officer",
-        "candidateSearch_blacklist":"CandidateSearch - Blacklist"
+        "candidateSearch_blacklist":"CandidateSearch - Blacklist",
+         "expectedMonthlySalaryPercentageRanges":"Expected monthly salary percentage ranges",
+        "expectedMonthlySalaryPercentageRanges_create":"Expected monthly salary percentage ranges - Create",
+        "expectedMonthlySalaryPercentageRanges_update":"Expected monthly salary percentage ranges - Update",
+        "expectedMonthlySalaryPercentageRanges_delete":"Expected monthly salary percentage ranges - Delete"
 
     },
     "evaluation_form": {
