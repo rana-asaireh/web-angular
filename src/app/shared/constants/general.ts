@@ -191,3 +191,5 @@ export const CALENDAR_EVENTS_COLORS = [
 	'#C18ADB',
 	'#DB8ABD',
 ];
+
+export const ALPHA_NUM_REGEX = /^[a-zA-Z0-9أ-ي]+$/;

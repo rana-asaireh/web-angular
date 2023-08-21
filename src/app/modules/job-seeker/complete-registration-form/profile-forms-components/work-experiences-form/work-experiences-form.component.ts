@@ -19,6 +19,7 @@ import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropd
 import { combineLatest } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { ALPHA_NUM_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-work-experiences-form',
@@ -41,7 +42,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		'',
 		'',
 		{ custom_hint: 'job_seeker.company_hint' },
-		{ pattern: /^[a-zA-Z0-9أ-ي]+$/, min: 4, max: 100 },
+		{ pattern: ALPHA_NUM_REGEX, min: 4, max: 100 },
 	);
 	job = this.schemaGeneratorService.generateSchema(
 		'job',
@@ -49,7 +50,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		'',
 		'',
 		{ custom_hint: 'job_seeker.job_hint' },
-		{ pattern: /^[a-zA-Z0-9أ-ي]+$/, min: 4, max: 100 },
+		{ pattern: ALPHA_NUM_REGEX, min: 4, max: 100 },
 	);
 	sector = this.schemaGeneratorService.generateSchema('sector');
 	country = this.schemaGeneratorService.generateSchema('country');

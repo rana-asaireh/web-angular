@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ALPHA_NUM_REGEX, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
@@ -115,7 +115,7 @@ export class ListComponent implements OnInit, OnChanges {
 		this.nameValidations = {};
 		if (this.apiPathsObject === apiPaths.admin.dropdownValues.skills) {
 			this.nameValidations = {
-				pattern: /^[a-zA-Z0-9أ-ي]+$/,
+				pattern: ALPHA_NUM_REGEX,
 				min: 2,
 				max: 100,
 			};
