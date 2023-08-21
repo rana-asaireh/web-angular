@@ -38,7 +38,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 		this.historyItem.stages = this.historyItem.stages.map((stage: StageObj) => {
 			return {
 				...stage,
-				comments: stage.comments.map(stageComment => {
+				comments: stage.comments?.map(stageComment => {
 					return {
 						...stageComment,
 						comment: stageComment.comment.map(commentItem => {
