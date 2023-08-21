@@ -160,7 +160,6 @@ export class CreatePopupComponent implements OnInit {
 					break;
 			}
 		});
-		console.log(this.translationInputs.map(inp => JSON.stringify(inp.validation)).join(','));
 		this.form = this.inputsGeneratorService.generateFormGroup(inputsArray);
 		this.form.addControl('translations', this.inputsGeneratorService.generateFormGroup(this.translationInputs));
 		const extraValue = {};
