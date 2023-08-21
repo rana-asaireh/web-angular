@@ -4,9 +4,7 @@
 		[canDelete]="false"
 		[canEdit]="false"
 		[canDownload]="true"
-		[isCandidate]="isCandidate"
-		[isActive]="document?.active_offer??false"
-		[showActiveLabel]="document?.active_offer??false"
+		[showActiveLabel]="document?.active_offer"
 		(download)="downloadFile(document)"
 	></hyr-list-card>
 </div>

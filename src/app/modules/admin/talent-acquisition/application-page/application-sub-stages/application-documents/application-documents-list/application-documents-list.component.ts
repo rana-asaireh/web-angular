@@ -14,44 +14,16 @@ import { USER_TYPES } from '@shared/constants/users';
 })
 export class ApplicationDocumentsListComponent implements OnInit {
 	@Input() documents: ApplicantDocument[] = [];
-	isCandidate = false;
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {
-		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
-	}
+	ngOnInit(): void {}
 
 	downloadFile(document: ApplicantDocument): void {
 		downloadFileUsingUrl(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(document.file)));
 	}
 
-	renderHtml(isCandidate: boolean, document: ApplicantDocument, documentRole?: string): string {
-		return `<div class='fs-16 text-headings'>
-      				${document.name}
-    			</div>
-				<div >
-    				${
-						isCandidate
-							? ''
-							: `<div class=' fs-12 text-body '>
-      					<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span>
-						${document.created_by.name} ${documentRole}
-    				</div>`
-					}
-    				<div class=' fs-12  date-label text-body'>
-					${
-						isCandidate
-							? ''
-							: `<span class='info-label'>${this.translateService.instant(
-									'talent_acquisition.date_of_upload',
-							  )}:</span>`
-					}
-						${formatDate(document.created_at, 'dd MMM, yyyy - HH:mma', 'en-US')}
-    				</div>
-				</div>`;
-	}
-
 	renderLabel(document: ApplicantDocument): string {
+		console.log(document);
 		const documentRole =
 			document?.created_by?.type !== USER_TYPES.JOB_SEEKER
 				? document?.created_by?.roles[0]?.translations
@@ -63,6 +35,18 @@ export class ApplicationDocumentsListComponent implements OnInit {
 					: `(${document?.created_by?.roles[0]?.name})`
 				: '';
 
-		return this.renderHtml(this.isCandidate, document, documentRole);
+		return `<div class='fs-16 text-headings'>
+		${document.name}
+  </div>
+  <div >
+	  <div class=' fs-12 text-body '>
+			<span class='info-label'>${this.translateService.instant('talent_acquisition.uploaded_by')}:</span>
+		  ${document.created_by.name} ${documentRole}
+	  </div>
+	  <div class=' fs-12  date-label text-body'>
+		  <span class='info-label'>${this.translateService.instant('talent_acquisition.date_of_upload')}:</span>
+		  ${formatDate(document.created_at, 'dd MMM, yyyy - HH:mma', 'en-US')}
+	  </div>
+  </div>`;
 	}
 }

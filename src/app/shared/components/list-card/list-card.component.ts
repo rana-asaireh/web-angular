@@ -16,13 +16,11 @@ export class ListCardComponent implements OnInit {
 	@Input() iconPath = '';
 	@Input() deleted = false;
 	@Input() canDownload = false;
-	@Input() isActive = false;
-	@Input() showActiveLabel = false;
+	@Input() showActiveLabel: boolean | undefined;
 	@Input() whiteBackGround = true;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 	@Output() download = new EventEmitter();
-	@Input() isCandidate = false;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 
