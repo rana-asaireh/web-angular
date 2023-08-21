@@ -23,7 +23,6 @@ export class ApplicationDocumentsListComponent implements OnInit {
 	}
 
 	renderLabel(document: ApplicantDocument): string {
-		console.log(document);
 		const documentRole =
 			document?.created_by?.type !== USER_TYPES.JOB_SEEKER
 				? document?.created_by?.roles[0]?.translations
