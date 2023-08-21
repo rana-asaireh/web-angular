@@ -64,8 +64,7 @@ export class InviewsService {
 		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getLanguages.replace('{api}', apiLink));
 	}
 
-	getBigFiveMapping(): Observable<BigFiveMapper> {
-		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
+	getBigFiveMapping(apiLink: string): Observable<BigFiveMapper> {
 		return this.http.get<BigFiveMapper>(apiPaths.integrations.inviews.getBigFiveMappings.replace('{api}', apiLink));
 	}
 

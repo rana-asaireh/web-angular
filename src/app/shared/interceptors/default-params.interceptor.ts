@@ -20,7 +20,6 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 					: clonedHttpParams.append(key, encodeURIComponent(value));
 			});
 		});
-
 		const urlObject = new URL(request.urlWithParams);
 		const defaultParams: { [key: string]: string } = {};
 		const containsLangParam = urlObject.searchParams.get('lang');

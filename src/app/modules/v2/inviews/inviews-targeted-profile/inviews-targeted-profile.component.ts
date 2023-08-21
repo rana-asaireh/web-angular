@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -8,21 +8,19 @@ import { INPUT_BUILDER_TYPES, WILD_SLIDER } from '@shared/constants/inputs';
 import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { BigFiveMapper, InviewsTargetedProfileGetModel, calculationResult } from '@shared/models/inviews.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 
 @Component({
-	selector: 'hyr-inviews-jobs-modal',
-	templateUrl: './inviews-jobs-modal.component.html',
-	styleUrls: ['./inviews-jobs-modal.component.scss'],
+	selector: 'hyr-inviews-targeted-profile',
+	templateUrl: './inviews-targeted-profile.component.html',
+	styleUrls: ['./inviews-targeted-profile.component.scss'],
 })
-export class InviewsJobsModalComponent implements OnInit {
-	@Input() apiLink = '';
-	@Input() formGroup = new FormGroup({});
-	@Input() formInitialValue!: any;
-	language = '';
+export class InviewsTargetedProfileComponent implements OnInit {
+	formGroup = new FormGroup({});
 	inviewsId = '';
 	jobTitle: DynamicInput = {
 		key: 'name',
@@ -73,6 +71,7 @@ export class InviewsJobsModalComponent implements OnInit {
 	bigFive: BigFiveMapper | undefined;
 	calculation!: calculationResult;
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
+	inviewsLoaded = false;
 
 	constructor(
 		public translateService: TranslateService,
@@ -89,21 +88,21 @@ export class InviewsJobsModalComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
 		if (this.inviewsId) {
 			this.inviewsService
 				.getOneTargetedProfile({ inviewsJobId: this.inviewsId })
 				.subscribe((targetProfile: InviewsTargetedProfileGetModel) => {
-					this.formGroup.patchValue(targetProfile);
+					this.formGroup.patchValue(targetProfile, { emitEvent: true });
 				});
 		}
-		this.formGroup.patchValue(this.formInitialValue);
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(() => {
-			this.loadInviewsBigFiveMapping();
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			if (data?.inviews_settings?.required_fields?.api_link) {
+				this.loadInviewsBigFiveMapping(data.inviews_settings.required_fields.api_link);
+			}
 		});
 	}
 
@@ -111,8 +110,8 @@ export class InviewsJobsModalComponent implements OnInit {
 		return this.formGroup.value;
 	}
 
-	loadInviewsBigFiveMapping(): void {
-		this.inviewsService.getBigFiveMapping().subscribe(data => {
+	loadInviewsBigFiveMapping(apiLink: string): void {
+		this.inviewsService.getBigFiveMapping(apiLink).subscribe(data => {
 			this.bigFive = data;
 			this.calculateCultureFitsOnChange();
 		});
@@ -130,11 +129,7 @@ export class InviewsJobsModalComponent implements OnInit {
 			);
 		}
 	}
-	cancel(): void {
-		this.formGroup.reset();
-		this.formGroup.disable();
-		this.activeModal.dismiss();
-	}
+
 	submit(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {

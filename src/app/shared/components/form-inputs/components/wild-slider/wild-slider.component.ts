@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
-import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { Subject, Subscription, debounceTime, distinctUntilChanged } from 'rxjs';
 import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
@@ -17,6 +17,7 @@ export class WildSliderComponent implements AfterViewInit {
 	@ViewChild('tooltip') tooltip: ElementRef | undefined;
 	valueChangedEmitter: Subject<string> = new Subject<string>();
 	document = document;
+	subscription: Subscription | undefined;
 	constructor() {
 		this.input = {
 			value: '',
@@ -32,6 +33,14 @@ export class WildSliderComponent implements AfterViewInit {
 	}
 	ngAfterViewInit(): void {
 		this.initializeEvents();
+		this.changedValueForm();
+	}
+
+	changedValueForm(): void {
+		this.subscription = this.form.get(this.input.key)?.valueChanges.subscribe(() => {
+			this.initializeEvents(false);
+			this.subscription?.unsubscribe();
+		});
 	}
 
 	valueChange(event: any): void {
@@ -43,7 +52,7 @@ export class WildSliderComponent implements AfterViewInit {
 		this.valueChangedEmitter.next(event);
 	}
 
-	initializeEvents(): void {
+	initializeEvents(addListener = true): void {
 		const range = this.slider?.nativeElement;
 		const tooltip = this.tooltip?.nativeElement;
 		const setValue = () => {
@@ -54,6 +63,8 @@ export class WildSliderComponent implements AfterViewInit {
 			range.style.setProperty('--range-progress', `calc(${newValue}% + (${newPosition}px))`);
 		};
 		setValue();
-		range.addEventListener('input', setValue);
+		if (addListener) {
+			range.addEventListener('input', setValue);
+		}
 	}
 }

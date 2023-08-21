@@ -75,7 +75,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { InviewsJobsModalComponent } from '@v2/inviews/inviews-jobs-modal/inviews-jobs-modal.component';
+import { InviewsTargetedProfileComponent } from '@v2/inviews/inviews-targeted-profile/inviews-targeted-profile.component';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -2232,7 +2232,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	openInviewsJobCreation(controlName: string): void {
 		this.form.addControl(controlName, new FormGroup({}));
-		const modalReference = this.modalService.open(InviewsJobsModalComponent, {
+		const modalReference = this.modalService.open(InviewsTargetedProfileComponent, {
 			size: 'xl',
 			backdrop: 'static',
 			keyboard: false,
