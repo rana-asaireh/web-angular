@@ -185,6 +185,22 @@ $types: primary, success, danger, warning, dark, 'gold';
 		box-shadow: none;
 	}
 }
+.btn-outline-dark-danger-text,
+.btn-outline-dark-danger-text:not(:disabled):not(.disabled):active,
+.btn-outline-dark-danger-text:not(:disabled):not(.disabled):active:active,
+.btn-outline-dark-danger-text:not(:disabled):not(.disabled):active:active:focus,
+.btn-outline-dark-danger-text:not(:disabled):not(.disabled):active:not(:disabled):not(.disabled):active {
+	color: red;
+	background-color: white;
+	border-color: $bg-light3-border-color;
+	&:hover {
+		background-color: $bg-light2-background-color;
+		border-color: $bg-light2-border-color;
+	}
+	&:not(:disabled):not(.disabled):active:focus {
+		box-shadow: none;
+	}
+}
 //btn-sizes
 // TODO: to inhance later
 .btn-sm {
