@@ -93,6 +93,7 @@
     "total_number_of_transfer": "Total No. of Transfer",
     "total_number_of_sourcing": "Total No. of Sourcing",
     "total_number_of_published": "Total No. of Published",
+    "total_number_of_vacancies": "Total No. of Vacancies",
     "job_number": "Job Number",
     "job_title": "Job Title",
     "number_of_vacancies": "No. of Vacancies",
@@ -124,6 +125,7 @@
     "rejection_date":"Rejection Date",
     "rejection_reason":"Rejection Reason",
     "rejected_offers":"Rejected Offers",
-    "shared_offer_v2":"Shared Offer"
+    "shared_offer_v2":"Shared Offer",
+    "published-active_jobs":"Jobs Vacancies"
 }
 }
