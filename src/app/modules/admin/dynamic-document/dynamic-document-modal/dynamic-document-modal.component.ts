@@ -66,7 +66,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 		let inputsHasValue = true;
 		document
 			.querySelector('hyr-html-preview')
-			?.querySelector('form')
+			?.shadowRoot?.querySelector('form')
 			?.querySelectorAll('[required]')
 			.forEach((data: any) => {
 				if (data.validity.valueMissing) {
