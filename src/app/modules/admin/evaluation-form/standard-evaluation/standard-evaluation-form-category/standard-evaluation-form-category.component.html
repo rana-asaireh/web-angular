@@ -2,7 +2,7 @@
 	<div class="d-flex evaluation-category-header">
 		<div class="d-flex justify-content-center align-items-center category-header">
 			<h4 class="my-2 category-name">{{ category.name }}</h4>
-			<h5 class="m-2 opacity-3 category-weight">
+			<h5 *ngIf="!hideQuestionWeight" class="m-2 opacity-3 category-weight">
 				({{ category.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}
 				<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
 				)
@@ -26,6 +26,7 @@
 			[themeVariables]="themeVariables"
 			[canSkipQuestion]="canSkipQuestion"
 			[evaluationFormScore]="evaluationFormScore"
+			[hideQuestionWeight]="hideQuestionWeight"
 		>
 		</hyr-standard-evaluation-form-criteria>
 	</div>

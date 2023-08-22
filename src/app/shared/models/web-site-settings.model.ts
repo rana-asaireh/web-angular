@@ -109,6 +109,7 @@ export interface WebsiteSettings {
 	system_remaining_days: number;
 	multi_employer_enabled: boolean;
 	uae_pass_settings?: ServiceProvider;
+	hide_evaluation_question_weight: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

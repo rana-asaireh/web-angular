@@ -904,6 +904,18 @@ export class SettingsFormComponent implements OnInit {
 	};
 	expiredDate: string | undefined;
 
+	hideQuestionWeight: DynamicInput = {
+		key: 'hide_evaluation_question_weight',
+		label: 'technical_settings.hide_question_weight',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	isMultiEmployerEnable: DynamicInput | undefined;
 
 	constructor(
@@ -1206,6 +1218,7 @@ export class SettingsFormComponent implements OnInit {
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
+			formValue.hide_evaluation_question_weight = websiteSettings?.hide_evaluation_question_weight;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1497,6 +1510,7 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_send_interview_time: this.formGroup.value.microsoft_send_interview_time,
 				enable_expired_system: this.formGroup.value.enable_expired_system,
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
+				hide_evaluation_question_weight: this.formGroup.value.hide_evaluation_question_weight,
 				multi_employer_enabled: !!this.formGroup.value.multi_employer_enabled,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {

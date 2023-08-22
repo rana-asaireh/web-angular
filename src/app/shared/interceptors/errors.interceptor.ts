@@ -38,6 +38,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				const isSessionOrExpiredMessage = ['expired_system', 'session_interrupted'].includes(
+					error?.error?.message,
+				);
 				// to handle when user session is interrupted or expired system
 				if (['session_interrupted', 'Invalid token', 'expired_system'].includes(error?.error?.message)) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
@@ -50,7 +53,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						})
 						.then(() => {
 							// because there is a delayed requests and we need to show expired error message one time
-							if (error?.error?.message === 'expired_system') {
+							if (isSessionOrExpiredMessage) {
 								setTimeout(() => {
 									this.isShowErrorMessage = true;
 								}, 5000);
@@ -59,7 +62,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					this.modalService.dismissAll();
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
-				if (error.status !== 401 && !suppressErrors && error?.error?.error !== 'session_interrupted') {
+				if (error.status !== 401 && !suppressErrors) {
 					let errorMessage = error?.error?.message || '';
 					if (errorMessage) {
 						errorMessage =
@@ -103,7 +106,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						});
 					}
 
-					if (error?.error?.message === 'expired_system') {
+					if (isSessionOrExpiredMessage) {
 						this.isShowErrorMessage = false;
 					}
 				}
