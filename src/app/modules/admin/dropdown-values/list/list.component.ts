@@ -101,7 +101,6 @@ export class ListComponent implements OnInit, OnChanges {
 		this.isAgeGroup = this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups;
 		this.isExpectedMonthlySalaryPercentageRanges =
 			this.apiPathsObject === apiPaths.admin.dropdownValues.expected_monthly_salary_percentage_ranges;
-		console.log();
 	}
 
 	initRoles(): void {
