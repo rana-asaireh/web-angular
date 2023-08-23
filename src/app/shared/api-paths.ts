@@ -772,6 +772,9 @@ export const apiPaths = {
 		AverageNumber: `${environment.apiPath}/dashboard/average-number`,
 		JobAnalysis: `${environment.apiPath}/dashboard/job-analysis`,
 		getRjectedOffers: `${environment.apiPath}/dashboard/rejected-offers`,
+		exportJobPostDetailsToExcel: `${environment.apiPath}/dashboard/export-job-post-details/{status}`,
+		exportApplicationsDetailsToExcel: `${environment.apiPath}/dashboard/export-job-applications-details`,
+		exportRjectedOffersToExcel: `${environment.apiPath}/dashboard/export-rejected-offers`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

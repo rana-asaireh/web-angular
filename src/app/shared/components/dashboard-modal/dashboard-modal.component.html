@@ -33,6 +33,14 @@
 			></hyr-button>
 		</div>
 	</div>
+	<div class="px-3 mt-2 ml-auto">
+		{{ formGroup.value.search }}
+		<hyr-dashboard-export
+			[path]="path"
+			[name]="name"
+			[dashboardFilterQueryString]="dashboardFilterQueryString"
+		></hyr-dashboard-export>
+	</div>
 </div>
 <div class="p-3">
 	<table class="w-100 table">

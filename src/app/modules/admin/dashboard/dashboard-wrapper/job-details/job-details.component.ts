@@ -11,6 +11,7 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardService } from '../../service/dashboard.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -83,6 +84,10 @@ export class JobDetailsComponent implements OnInit {
 			},
 		];
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostDetailsToExcel.replace('{status}', status);
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
 		this.loadJobsDetails(status);
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			const [page, name] = event;
@@ -101,6 +106,9 @@ export class JobDetailsComponent implements OnInit {
 		this.modal = this.dashboardService.openJobApplicationsModal('dashboard.transfer_applications');
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ internal: true });
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			this.loadApplications({ page: event?.[0] || 1, internal: true });
 		});

@@ -120,6 +120,7 @@ import { SignatureFormComponent } from '../modules/admin/talent-acquisition/appl
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
 import { CopyComponent } from './components/copy/copy.component';
+import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -207,6 +208,7 @@ const components = [
 	ConvertScorePipe,
 	InfoCardComponent,
 	DashboardModalComponent,
+	DashboardExportComponent,
 	UpdateJoiningDateComponent,
 	RegistrationFormSectionFormComponent,
 	FocusRemoverDirective,

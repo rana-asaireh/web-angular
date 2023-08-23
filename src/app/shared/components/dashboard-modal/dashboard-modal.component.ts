@@ -17,6 +17,8 @@ export class DashboardModalComponent implements OnInit {
 	@Input() title = '';
 	@Input() searchLabel = '';
 	@Input() searchKey = '';
+	@Input() path!: string;
+	@Input() dashboardFilterQueryString!: string;
 	@Input() columns: DashboardTableColumn[] = [];
 	// the rows are type of DashboardTableRow, used any to prevent compilation error
 	@Input() rows: any[] = [];
@@ -32,6 +34,7 @@ export class DashboardModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
+	name = '';
 
 	constructor(public modal: NgbActiveModal, private jobListService: JobPostListService) {}
 
@@ -58,6 +61,7 @@ export class DashboardModalComponent implements OnInit {
 	searchClicked(): void {
 		this.searchChanged.emit(this.formGroup.value.search || '');
 		this.searchButtonClicked.emit(objectWithoutNullableDataV2(this.formGroup.value));
+		this.name = this.formGroup.value.search || '';
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
