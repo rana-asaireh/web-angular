@@ -1,4 +1,4 @@
-import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
@@ -33,6 +33,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
+import { ApplicantHistory } from '@shared/models/applicant-history';
 
 @Injectable({
 	providedIn: 'root',
@@ -366,15 +367,17 @@ export class TalentAcquisitionService {
 	 * get candidate history
 	 * @return Observable
 	 */
-	getCandidateHistory(jobSeekerId: string): Observable<ElasticResponse> {
+	getCandidateHistory(jobSeekerId: string): Observable<ApplicantHistory[]> {
 		return this.http
-			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`)
+			.get<ApplicantHistory[]>(
+				`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`,
+			)
 			.pipe(
-				map((data: ElasticResponse) => {
+				map((data: ApplicantHistory[]) => {
 					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-						data.hits?.hits?.forEach((hit: Hit) => {
-							translateDropDownField(hit._source?.job_post?.extra_details?.job_country);
-							hit._source?.job_post?.extra_details?.job_city?.forEach((jobCity: JobCity) => {
+						data.forEach((applicantHistory: ApplicantHistory) => {
+							translateDropDownField(applicantHistory?.job_post?.extra_details?.job_country);
+							applicantHistory?.job_post?.extra_details?.job_city?.forEach((jobCity: JobCity) => {
 								translateDropDownField(jobCity);
 							});
 						});
