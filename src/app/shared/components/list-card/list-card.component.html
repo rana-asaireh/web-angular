@@ -7,8 +7,10 @@
 			<img [src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(iconPath))" [alt]="iconPath" />
 		</div>
 		<div class="label-max-width" [innerHTML]="label"></div>
-		<div class="text-success mx-1" *ngIf="isActiveDocument">- {{ 'settings.theme.active' | translate }}</div>
-		<div class="text-danger mx-1" *ngIf="!isActiveDocument && isActiveDocument !== undefined">
+		<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
+			- {{ 'settings.theme.active' | translate }}
+		</div>
+		<div class="text-danger mx-1" *ngIf="showActiveLabel && !isActive">
 			- {{ 'settings.theme.inactive' | translate }}
 		</div>
 	</div>

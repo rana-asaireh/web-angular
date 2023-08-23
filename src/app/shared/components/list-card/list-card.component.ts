@@ -16,7 +16,8 @@ export class ListCardComponent implements OnInit {
 	@Input() iconPath = '';
 	@Input() deleted = false;
 	@Input() canDownload = false;
-	@Input() isActiveDocument: boolean | undefined;
+	@Input() isActive = false;
+	@Input() showActiveLabel = false;
 	@Input() whiteBackGround = true;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();

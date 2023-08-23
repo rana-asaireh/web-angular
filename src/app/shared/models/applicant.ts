@@ -327,6 +327,5 @@ export interface ApplicantDocument {
 	created_at: Date;
 	created_by: User;
 	roles: string;
-	active_offer?: boolean;
 	translations: Translation;
 }
