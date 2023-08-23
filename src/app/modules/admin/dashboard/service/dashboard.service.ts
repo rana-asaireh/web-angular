@@ -129,8 +129,6 @@ export class DashboardService {
 		params: { [key: string]: string | number },
 		dashboardFilterQueryString: string,
 	): Observable<ElasticResponse> {
-		console.log(`${apiPaths.dashboard.getJobDetails.replace('{status}', status)}?${dashboardFilterQueryString}`);
-		console.log('params', params);
 		return this.http.get<ElasticResponse>(
 			`${apiPaths.dashboard.getJobDetails.replace('{status}', status)}?${dashboardFilterQueryString}`,
 			{
@@ -138,17 +136,14 @@ export class DashboardService {
 			},
 		);
 	}
-	exportToExcel(path: string, params: any, dashboardFilterQueryString: string): Observable<any> {
-		console.log('params', params);
-		return this.http.get(`${path}?${dashboardFilterQueryString}`, { params });
+	exportToExcel(
+		path: string,
+		params: { [key: string]: string | number },
+		dashboardFilterQueryString: string,
+	): Observable<any> {
+		return this.http.get<any>(`${path}?${dashboardFilterQueryString}`, { params });
 	}
-	// getAllLayouts(params: any): Observable<EvaluationFormLayoutList> {
-	// 	return this.http.get(apiPaths.admin.evaluationFormLayouts.getAll, { params }).pipe(
-	// 		map((data: any) => {
-	// 			return data as EvaluationFormLayoutList;
-	// 		}),
-	// 	);
-	// }
+
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = title;

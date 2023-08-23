@@ -106,6 +106,9 @@ export class JobDetailsComponent implements OnInit {
 	openApplicationsModal(): void {
 		this.modal = this.dashboardService.openJobApplicationsModal('dashboard.transfer_applications');
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
 		this.loadApplications({ internal: true });
 		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
 			.generateQueryString(this.dashboardFormGroup)

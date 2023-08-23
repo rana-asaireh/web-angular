@@ -74,6 +74,10 @@ export class ApplicationDetailsComponent implements OnChanges {
 
 	openApplicationsModal(stage: FunnelAnalytics): void {
 		this.modal = this.dashboardService.openJobApplicationsModal(stage.name as string);
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
+		this.modal.componentInstance.stage = stage._id as string;
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ stage: stage._id as string });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
