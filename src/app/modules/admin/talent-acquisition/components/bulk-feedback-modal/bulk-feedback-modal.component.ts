@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants/general';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
 import { EXCEL_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -370,7 +370,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			if (buffer) {
 				const emalisList: string[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
-					const sheet = workbook.getWorksheet(1);
+					const sheet = workbook.getWorksheet(BULK_FEEDBACK_UPLOAD_SHEET_NAME);
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							emalisList.push(row.getCell(1).text?.toString() || '');
@@ -380,14 +380,16 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 					this.uploadedCandidatesEmailsList = [...emalisList];
 					if (this.progress === sheet?.rowCount) {
 						setTimeout(() => {
-							this.isLoading = false;
 							this.bulkFeedbackCheckExcelPayload();
 						}, 1000);
 					}
 					if (!sheet) {
-						this.toastService.show(this.translateService.instant('man_power_plan.wrong_template'), {
-							classname: 'bg-danger text-light',
-						});
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.wrong_bulk_feedback_template'),
+							{
+								classname: 'bg-danger text-light',
+							},
+						);
 						this.isLoading = false;
 					}
 				});
@@ -405,9 +407,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			emails: [...this.uploadedCandidatesEmailsList],
 		};
 
-		this.talentAcquisitionService
-			.bulkFeedBackUploadTemplateFile({ payload })
-			.subscribe(fileUploadCandidatesEmailListCheck => {
+		this.talentAcquisitionService.bulkFeedBackUploadTemplateFile({ payload }).subscribe(
+			fileUploadCandidatesEmailListCheck => {
 				const modalReference = this.modalService.open(BulkFeedbackFileUploadCheckModalComponent, {
 					size: 'lg',
 					scrollable: true,
@@ -422,6 +423,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 						});
 					}
 				});
-			});
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 }

@@ -1,5 +1,6 @@
 <div
 	class="position-relative file-upload-component break-word"
+	[ngClass]="{ 'cursor-not-allowed ': isCursorNotAllowed }"
 	[id]="input.key"
 	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes || '']"
 	(mouseenter)="showDeleteIcon = true"

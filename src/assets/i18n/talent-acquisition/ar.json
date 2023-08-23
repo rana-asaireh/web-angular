@@ -657,6 +657,7 @@
          "bulk_file_upload_validated_candidates_msg":"تم تحميل الملف بنجاح ، يمكنك إرسال المرشحين المعتمدين",
         "bulk_file_upload_all_emails_error_msg":"جميع المرشحين لن يتم نقلهم",
         "file_uploaded_successfully": "تم رفع الملف بنجاح مع {{count}} ايميل",
-        "file_upload_bulk_feedback":"التعليقات الجماعية باستخدام رفع الملف"
+        "file_upload_bulk_feedback":"التعليقات الجماعية باستخدام رفع الملف",
+         "wrong_bulk_feedback_template": "هذا القالب غير مقبول، الرجاء تحميل قالب التعليقات الجماعية ثم استخدمها"
     }
 }
