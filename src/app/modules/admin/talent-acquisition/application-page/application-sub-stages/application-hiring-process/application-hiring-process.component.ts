@@ -1073,7 +1073,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	viewInterviewerCalendar(interviewers: string[]): void {
+	viewInterviewersCalendarClicked(interviewers: string[]): void {
 		const modal = this.modalService.open(InterviewersCalendarViewModalComponent, {
 			size: 'xl',
 			centered: true,

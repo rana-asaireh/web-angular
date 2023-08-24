@@ -71,7 +71,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
-	@Output() viewInterviewerCalendar = new EventEmitter();
+	@Output() viewInterviewersCalendarClicked = new EventEmitter();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -1014,6 +1014,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	viewCalendar(): void {
-		this.viewInterviewerCalendar.emit(this.interviewForm.value.interviewers || []);
+		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
 	}
 }
