@@ -8,7 +8,6 @@ import {
 	InviewsJob,
 	InviewsJobDetails,
 	InviewsJobResponse,
-	InviewsJobView,
 	InviewsLookup,
 	InviewsStatusResponse,
 	InviewsSubscription,
@@ -20,7 +19,7 @@ import {
 	TargetProfile,
 } from '@shared/models/inviews.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { Observable, map } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,33 +29,6 @@ export class InviewsService {
 
 	createJob(body: InviewsJob[]): Observable<InviewsJobResponse[]> {
 		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body);
-	}
-
-	getJobs(): Observable<{ docs: InviewsJobView[] }> {
-		return this.http.get<InviewsJobView[]>(apiPaths.integrations.inviews.getJobs).pipe(
-			map(data => {
-				return {
-					docs: data,
-				};
-			}),
-		);
-	}
-
-	getCountries(): Observable<InviewsLookup[]> {
-		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
-		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getCountries.replace('{api}', apiLink));
-	}
-
-	getCities(countryId: string): Observable<InviewsLookup[]> {
-		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
-		return this.http.get<InviewsLookup[]>(
-			apiPaths.integrations.inviews.getCities.replace('{api}', apiLink).replace('{countryId}', countryId),
-		);
-	}
-
-	getSectors(): Observable<InviewsLookup[]> {
-		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
-		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getSectors.replace('{api}', apiLink));
 	}
 
 	getLanguages(): Observable<InviewsLookup[]> {

@@ -39,7 +39,12 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SystemLanguage } from '@shared/models/system-languages.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
-import { InviewsJob, InviewsJobForm } from '@shared/models/inviews.model';
+import {
+	BigFiveMapper,
+	InviewsJob,
+	InviewsTargetedProfileGetModel,
+	SelectedInviewsData,
+} from '@shared/models/inviews.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 
 @Component({
@@ -83,6 +88,7 @@ export class JobSubmitComponent implements OnInit {
 	JOB_SUGGESTION_ACTION = JOB_SUGGESTION_ACTION;
 	// This will store the number of in progress uploads (for extra fields)
 	inProgressFileUploads = 0;
+	selectedInviewsData: SelectedInviewsData = { country: '', city: '', sector: '' };
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -185,6 +191,7 @@ export class JobSubmitComponent implements OnInit {
 										websiteSettings,
 										this.activatedRoute?.snapshot?.queryParams,
 										this.defaultLanguage,
+										this.selectedInviewsData,
 									);
 									this.jobHiringManagers = response.basic_details.hiring_managers;
 									this.jobApprovers = response.basic_details.approvers;
@@ -356,60 +363,80 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createInviewsJobs(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
-		const inviewsStages: string[] = formData.stages.filter((stage: string) => {
-			return !!formData[`inviews${stage}`]?.includes('create');
-		}) as string[];
+		this.inviewsService
+			.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link)
+			.subscribe((bigFive: BigFiveMapper) => {
+				const inviewsStages: string[] = formData.stages.filter((stage: string) => {
+					return !!!this.selectedInviewsData?.[`inviews_created${stage}`];
+				}) as string[];
 
-		const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
-			const data = formData[`create_inviews${stage}`] as InviewsJobForm;
-			return {
-				title: data.title,
-				country: data.country,
-				city: data.city,
-				sector: data.sector,
-				interview_lang: data.interview_lang,
-				target_profile: {
-					agreeableness: +data.agreeableness / 100,
-					conscientiousness: +data.conscientiousness / 100,
-					extroversion: +data.extroversion / 100,
-					neuroticism: +data.neuroticism / 100,
-					openness: +data.openness / 100,
-				},
-				culture_fit: {
-					competition: data.competition / 100,
-					attention_for_detail: data.attention_for_detail / 100,
-					innovation: data.innovation / 100,
-					outcome_orientation: data.outcome_orientation / 100,
-					stability: data.stability / 100,
-					supportiveness: data.supportiveness / 100,
-					team_orientation: data.team_orientation / 100,
-				},
-			};
-		});
-		if (inviewsJobsCreation.length) {
-			this.inviewsService.createJob(inviewsJobsCreation).subscribe(
-				data => {
-					inviewsStages.forEach((stage, index) => {
-						formData[`inviews${stage}`] = data[index]._id;
-					});
-					this.toastService.show(this.translateService.instant('inviews.created_inviews_jobs_successfully'), {
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-				},
-				() => {
-					this.toastService.show(this.translateService.instant('inviews.failed_to_create_inviews_jobs'), {
-						classname: 'bg-danger text-light',
-						delay: TOAST_DEFAULT_DELAY,
-					});
-				},
-				() => {
+				const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
+					const tagetedProfile = this.selectedInviewsData?.[
+						`inviews_target_profile${stage}`
+					] as InviewsTargetedProfileGetModel;
+					const data = this.inviewsService.calculateCultureFits(
+						tagetedProfile.agreeableness,
+						tagetedProfile.conscientiousness,
+						tagetedProfile.neuroticism,
+						tagetedProfile.extroversion,
+						tagetedProfile.openness,
+						bigFive,
+					);
+					return {
+						title: formData.title,
+						country: this.selectedInviewsData.country,
+						city: this.selectedInviewsData.city,
+						sector: this.selectedInviewsData.sector,
+						interview_lang: data.interview_lang,
+						target_profile: {
+							agreeableness: +data.agreeableness / 100,
+							conscientiousness: +data.conscientiousness / 100,
+							extroversion: +data.extroversion / 100,
+							neuroticism: +data.neuroticism / 100,
+							openness: +data.openness / 100,
+						},
+						culture_fit: {
+							competition: data.competition / 100,
+							attention_for_detail: data.attention_for_detail / 100,
+							innovation: data.innovation / 100,
+							outcome_orientation: data.outcome_orientation / 100,
+							stability: data.stability / 100,
+							supportiveness: data.supportiveness / 100,
+							team_orientation: data.team_orientation / 100,
+						},
+					};
+				});
+				if (inviewsJobsCreation.length) {
+					this.inviewsService.createJob(inviewsJobsCreation).subscribe(
+						data => {
+							inviewsStages.forEach((stage, index) => {
+								formData[`inviews${stage}`] = data[index]._id;
+							});
+							this.toastService.show(
+								this.translateService.instant('inviews.created_inviews_jobs_successfully'),
+								{
+									classname: 'bg-success text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+						},
+						() => {
+							this.toastService.show(
+								this.translateService.instant('inviews.failed_to_create_inviews_jobs'),
+								{
+									classname: 'bg-danger text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
+						},
+						() => {
+							this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+						},
+					);
+				} else {
 					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-				},
-			);
-		} else {
-			this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
-		}
+				}
+			});
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {

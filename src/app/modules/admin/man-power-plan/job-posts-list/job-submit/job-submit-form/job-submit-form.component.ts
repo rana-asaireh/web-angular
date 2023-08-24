@@ -76,6 +76,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { InviewsTargetedProfileComponent } from '@v2/inviews/inviews-targeted-profile/inviews-targeted-profile.component';
+import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -105,6 +106,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() canEditOnPublish = true;
 	@Input() isPublish = false;
 	@Input() suggestedJob = JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
+	@Input() selectedInviewsData!: SelectedInviewsData;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
@@ -389,6 +391,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			dropdownChanged: (event: any) => {
 				// here we need to load cities for selected country
 				this.selectedCountry = event.id;
+				this.selectedInviewsData.country =
+					this.countryOfTheJobJInfo?.countryOfTheJobList?.docs?.find(country => {
+						country._id === event.id;
+					})?.inviews_id || '';
 				this.form.controls.cityOfTheJob?.patchValue(null);
 				this.loadCountryCities(1, false);
 			},
@@ -417,6 +423,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadCountryCities(1, false, event.data.term);
+			},
+			dropdownChanged: (event: any) => {
+				this.selectedInviewsData.city =
+					this.cityOfTheJobInfo?.cityOfTheJobList?.docs?.find(city => {
+						city._id === event.id;
+					})?.inviews_id || '';
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
 				if (field.lastRequestedPage === this.cityOfTheJobInfo.cityOfTheJobList.nextPage) {
@@ -459,6 +471,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadSectors(1, false, event.data.term);
+			},
+			dropdownChanged: (event: any) => {
+				this.selectedInviewsData.sector =
+					this.sectorsInfo?.sectorList?.docs?.find(sector => {
+						sector._id === event.id;
+					})?.inviews_id || '';
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
 				if (field.lastRequestedPage === this.sectorsInfo.sectorList.nextPage) {
@@ -971,7 +989,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationForms: RegistrationForm[] = [];
 	contractTypesInfo!: { contractTypeList: List; term: string };
 	contractPeriodsInfo!: { contractPeriodList: List; term: string };
-	selectedInviewsJobs = new Map();
+	selectedInviewsTargetedProfile = new Map();
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -1113,6 +1131,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	contratJobTypeId = '';
 	isNomineeShown = true;
 	inviewsDropdowns: DynamicInput[] = [];
+	inviewsLanguageSwitches: DynamicInput[] = [];
 
 	constructor(
 		private modalService: NgbModal,
@@ -1242,17 +1261,19 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 			if (this.websiteSettings?.inviews_settings?.enabled) {
 				this.loadInviewsJobs();
-				this.checkInviewsSubscription();
+				this.loadInviewsLanguages();
 			}
 		});
 	}
+
+	loadInviewsLanguages(): void {}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
 		this.inviewsDropdowns = currentStages.map(stage => {
 			const stageValue = this.form?.value?.[`inviews${stage._id}`];
 
 			if (stageValue) {
-				this.selectedInviewsJobs.set(`inviews${stage._id}`, stageValue);
+				this.selectedInviewsTargetedProfile.set(`inviews${stage._id}`, stageValue);
 				this.modifyInviewsJobsOption(stageValue, true);
 			}
 			return {
@@ -1263,22 +1284,27 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				options: this.inviewsOptions,
 			} as DynamicInput;
 		});
+		this.inviewsLanguageSwitches = currentStages.map(stage => {
+			const languageValue = this.form?.value?.[`inviewsLanguage${stage._id}`];
+			return {
+				key: `inviews${stage._id}`,
+				answer: languageValue,
+				label: 'inviews.interview_language',
+				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+			} as DynamicInput;
+		});
 		this.refreshInviewsDropdownsOptions();
 	}
 
 	// disable/enable to prevent selection again for same job
 	modifyInviewsJobsOption(stageValue: string, disabled: boolean): void {
-		const chosenOption = this.inviewsOptions?.find(option => {
-			return option._id === stageValue;
-		});
-		if (chosenOption) {
-			chosenOption.disabled = disabled;
-		}
-	}
-
-	checkInviewsSubscription(): void {
-		this.inviewsService.checkInviewsSubsicription().subscribe(data => {
-			this.canCreateInviewsJobs = this.inviewsService.checkSubscription(data);
+		this.inviewsDropdowns.forEach(dropdown => {
+			const chosenOption = dropdown.options?.find(option => {
+				return option._id === stageValue;
+			});
+			if (chosenOption) {
+				chosenOption.disabled = disabled;
+			}
 		});
 	}
 
@@ -1729,6 +1755,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes?.formInitialValue?.currentValue?.countryOfTheJobItem) {
 			this.selectedCountry = changes?.formInitialValue?.currentValue?.countryOfTheJobItem?._id;
+			this.selectedInviewsData.country =
+				changes?.formInitialValue?.currentValue?.countryOfTheJobItem?.inviews_id || '';
 			this.loadCountryCities(1, true);
 		}
 
@@ -2838,11 +2866,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadInviewsJobs(): void {
 		let inviewsJobsOptions: DynamicOption[];
-		this.inviewsService.getJobs().subscribe(inviewsJobs => {
+		this.inviewsService.getTargetedProfiles().subscribe(inviewsJobs => {
 			inviewsJobsOptions = inviewsJobs.docs.map(job => {
 				return {
 					_id: job._id,
-					option: job.title,
+					option: job.name,
+					data: job,
 				};
 			});
 			this.inviewsOptions = inviewsJobsOptions;
@@ -2852,33 +2881,31 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	initializeInviewsData(): void {
 		this.inviewsDropdowns?.forEach(dropdown => {
-			if (this.formInitialValue?.[dropdown.key]) {
-				this.selectedInviewsJobs?.set(dropdown.key, this.formInitialValue?.[dropdown.key]);
-				this.modifyInviewsJobsOption(this.formInitialValue?.[dropdown.key], true);
+			if (this.selectedInviewsData?.[dropdown.key]) {
+				this.modifyInviewsJobsOption(
+					(this.selectedInviewsData?.[dropdown.key] as InviewsTargetedProfileGetModel)._id,
+					true,
+				);
 			}
 		});
 		this.refreshInviewsDropdownsOptions();
 	}
 
 	inviewsDropdownChanged(event: { event: { id: string }; input: DynamicInput }, clear = false): void {
-		const restoredOption = this.selectedInviewsJobs?.get(event?.input?.key);
+		const restoredOption = this.selectedInviewsTargetedProfile?.get(event?.input?.key);
+
 		if (restoredOption) {
 			this.modifyInviewsJobsOption(restoredOption, false);
-			this.selectedInviewsJobs.delete(event?.input?.key);
+			this.selectedInviewsTargetedProfile.delete(event?.input?.key);
 		}
-		if (!clear) {
-			this.selectedInviewsJobs.set(event.input.key, event.event.id);
-			this.modifyInviewsJobsOption(event?.event?.id, true);
-		} else {
-			if (event.event?.id?.includes('create')) {
-				const index = this.inviewsOptions?.findIndex(data => {
-					return data._id === event.event?.id;
-				});
-				if (index && index !== -1) {
-					this.inviewsOptions?.splice(index, 1);
-				}
-			}
+		if (clear) {
 			this.form.get(event.input.key)?.patchValue(undefined);
+		} else {
+			this.selectedInviewsTargetedProfile?.set(event?.input?.key, event.event.id);
+			this.selectedInviewsData[event?.input?.key] = event.input?.options?.find(
+				option => option._id === event.event.id,
+			)?.details;
+			this.modifyInviewsJobsOption(event.event.id, true);
 		}
 		this.refreshInviewsDropdownsOptions();
 	}

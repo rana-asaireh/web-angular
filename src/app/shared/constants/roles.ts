@@ -290,6 +290,10 @@ export const ADMIN_ROLES = {
 	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvent_update',
 	CAREER_FAIR_EVENTS_DELETE: 'careerFairEvent_delete',
 	CAREER_FAIR_EVENTS_DETAILS: 'careerFairEvent_details',
+	INVIEWS_TARGETED_PROFILE_LIST: 'inviewsTargetedProfile_list',
+	INVIEWS_TARGETED_PROFILE_CREATE: 'inviewsTargetedProfile_create',
+	INVIEWS_TARGETED_PROFILE_UPDATE: 'inviewsTargetedProfile_update',
+	INVIEWS_TARGETED_PROFILE_DELETE: 'inviewsTargetedProfile_delete',
 };
 
 export const FIXED_ROLES = {

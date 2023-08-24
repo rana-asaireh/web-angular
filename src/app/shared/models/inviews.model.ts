@@ -21,6 +21,7 @@ export interface InviewsJobForm extends TargetProfile, CultureFit {
 export interface InviewsJobIds {
 	stage_id: string;
 	inviews_job_post: string;
+	target_profile: InviewsTargetedProfileGetModel;
 }
 
 export interface InviewsInvitation {
@@ -180,4 +181,11 @@ export interface InviewsTargetedProfile {
 	extroversion: number;
 	neuroticism: number;
 	openness: number;
+}
+
+export interface SelectedInviewsData {
+	country: string;
+	city: string;
+	sector: string;
+	[key: string]: InviewsTargetedProfileGetModel | string;
 }
