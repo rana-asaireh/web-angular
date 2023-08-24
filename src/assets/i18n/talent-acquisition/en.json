@@ -666,6 +666,7 @@
          "removed_from_blacklist_successfully":"removed from blacklist successfully",
          "blacklisted":"Blacklisted",
          "hh":"HH",
-         "mm":"MM"
+         "mm":"MM",
+         "approver_name": "Approver name"
     }
 }

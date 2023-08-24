@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Interviewer } from '@shared/models/interview.model';
+import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
@@ -20,6 +20,7 @@ export class EvaluationResultsService {
 		evaluationFormLayoutContent: string,
 		application: Applicant,
 		interviewers: Interviewer[],
+		interview?: InterviewGETModel,
 	): void {
 		const formValue: any = {
 			general_comments: evaluationResult.evaluation_form.comment || '',
@@ -56,5 +57,6 @@ export class EvaluationResultsService {
 			position: application.job_post.basic_details.title,
 			full_name: `${application.jobseeker.first_name} ${application.jobseeker.last_name}`,
 		};
+		modal.componentInstance.interview = interview;
 	}
 }

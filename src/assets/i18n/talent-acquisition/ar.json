@@ -648,6 +648,7 @@
          "removed_from_blacklist_successfully":"تمت عملية الإزالة من قائمة الحجب",
          "blacklisted":"مدرج في قائمة الحجب",
          "hh":"س س",
-         "mm":"د د"
+         "mm":"د د",
+         "approver_name": "إسم المعتمد"
     }
 }
