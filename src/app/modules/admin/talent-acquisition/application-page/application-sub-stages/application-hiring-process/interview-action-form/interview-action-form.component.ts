@@ -71,6 +71,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
+	@Output() viewInterviewerCalendar = new EventEmitter();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -121,6 +122,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	websiteSettings!: WebsiteSettings;
 	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
 	selectedInterviewees = 0;
+	microsoftSettingsEnabled = false;
 	meetingLinkSource: DynamicInput = {
 		key: 'meetingLinkSource',
 		label: 'talent_acquisition.meeting_link_source',
@@ -210,6 +212,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;
+			this.microsoftSettingsEnabled = data.microsoft_settings?.enabled;
 			if (this.websiteSettings.interview_evaluation_approval_enabled) {
 				this.loadApprovers();
 			}
@@ -1008,5 +1011,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		modal.result.then((result: { accept: boolean; reason?: string }) => {
 			this.rescheduleInterviewRequested.emit(result);
 		});
+	}
+
+	viewCalendar(): void {
+		this.viewInterviewerCalendar.emit(this.interviewForm.value.interviewers || []);
 	}
 }

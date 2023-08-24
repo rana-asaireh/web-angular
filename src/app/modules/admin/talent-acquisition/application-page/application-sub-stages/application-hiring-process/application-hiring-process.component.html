@@ -15,6 +15,7 @@
 		[isLoading]="isLoading"
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
+		(viewInterviewerCalendar)="viewInterviewerCalendar($event)"
 	></hyr-interview-action-form>
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action

@@ -100,13 +100,20 @@
 				(dropdownChanged)="interviewersDropdownChanged()"
 			></hyr-form-input>
 			<div
-				*ngIf="interviewsHistory.length >= 1"
-				class="d-flex justify-content-end align-items-center col-12 col-lg-5 ml-3 p-0"
+				*ngIf="interviewsHistory.length >= 1 || (microsoftSettingsEnabled && evaluationFormInputs?.length)"
+				class="d-flex justify-content-end align-items-center col-12 col-lg-5 ml-3 p-0 mt-2"
 			>
+				<hyr-button
+					*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
+					label="talent_acquisition.view_schedule"
+					classes="btn btn-sm btn-primary"
+					(clicked)="viewCalendar()"
+				></hyr-button>
+
 				<hyr-button
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
-					classes="btn-sm text-capitalize btn-primary mt-2"
+					classes="btn-sm text-capitalize btn-primary mx-2"
 				></hyr-button>
 			</div>
 		</div>
