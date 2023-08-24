@@ -136,12 +136,13 @@ export class DashboardService {
 			},
 		);
 	}
-	exportToExcel(
-		path: string,
-		params: { [key: string]: string | number },
-		dashboardFilterQueryString: string,
-	): Observable<any> {
-		return this.http.get<any>(`${path}?${dashboardFilterQueryString}`, { params });
+	//event: { id: string; input?: Input }
+	exportToExcel(data: {
+		path: string;
+		params: { [key: string]: string | number };
+		dashboardFilterQueryString: string;
+	}): Observable<any> {
+		return this.http.get<any>(`${data.path}?${data.dashboardFilterQueryString}`, { params: data.params });
 	}
 
 	openJobApplicationsModal(title: string): NgbModalRef {

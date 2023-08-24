@@ -32,14 +32,13 @@
 				(clicked)="formGroup.reset(); searchClicked()"
 			></hyr-button>
 		</div>
-	</div>
-	<div class="px-3 mt-2 ml-auto">
-		{{ formGroup.value.search }}
-		<hyr-dashboard-export
-			[path]="path"
-			[params]="params"
-			[dashboardFilterQueryString]="dashboardFilterQueryString"
-		></hyr-dashboard-export>
+		<div class="px-3">
+			<hyr-dashboard-export
+				[path]="path"
+				[params]="params"
+				[dashboardFilterQueryString]="dashboardFilterQueryString"
+			></hyr-dashboard-export>
+		</div>
 	</div>
 </div>
 <div class="p-3">

@@ -66,10 +66,7 @@ export class DashboardModalComponent implements OnInit {
 		this.searchButtonClicked.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
 	}
 
-	searchClicked(): void {
-		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
-		this.searchChanged.emit(this.formGroup.value.search || '');
-		this.searchButtonClicked.emit(searchParams);
+	generateParams(searchParams: any): void {
 		this.params = {
 			...this.params,
 			...(searchParams?.job_title && { job_title: searchParams.job_title }),
@@ -90,6 +87,13 @@ export class DashboardModalComponent implements OnInit {
 				}),
 		};
 		this.params?.search ? delete this.params?.search : null;
+	}
+
+	searchClicked(): void {
+		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
+		this.searchChanged.emit(this.formGroup.value.search || '');
+		this.searchButtonClicked.emit(searchParams);
+		this.generateParams(searchParams);
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
