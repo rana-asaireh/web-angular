@@ -36,7 +36,7 @@
 			<hyr-button
 				type="button"
 				classes="btn-outline-primary"
-				label="talent_acquisition.download_bulk_feedback_template"
+				label="talent_acquisition.download_bulk_feedback_template_v2"
 				icon="file_download"
 				(clicked)="downloadBulkFeedBackTemplate()"
 			></hyr-button>
@@ -92,8 +92,6 @@
 		(clicked)="onSubmit()"
 		[disabled]="
 			!formGroup.value.stage ||
-			(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES &&
-				!selectedApplicantsIds.length) ||
 			(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY &&
 				!formGroup.value.filter) ||
 			(formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD &&

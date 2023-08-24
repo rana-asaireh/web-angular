@@ -179,7 +179,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	setBulkJobPostsInput(): void {
 		this.bulkFileUpload = new FileUpload({
 			key: 'bulkJobPosts',
-			label: 'talent_acquisition.import_bulk_feedback',
+			label: 'talent_acquisition.import_bulk_feedback_v2',
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
