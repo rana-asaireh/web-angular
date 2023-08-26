@@ -41,9 +41,14 @@ export class CandidateHistoryItemComponent implements OnInit {
 				comments: stage.comments.map(stageComment => {
 					return {
 						...stageComment,
-						comment: stageComment.comment.map(commentItem => {
-							return this.getStage(commentItem)?.translations?.[this.currentLanguage].name || commentItem;
-						}),
+						comment: this.isString(stageComment?.comment)
+							? stageComment.comment
+							: stageComment?.comment?.map(commentItem => {
+									return (
+										this.getStage(commentItem)?.translations?.[this.currentLanguage].name ||
+										commentItem
+									);
+							  }),
 					};
 				}),
 			};
@@ -54,5 +59,9 @@ export class CandidateHistoryItemComponent implements OnInit {
 		return this.applicant?.job_post?.stages_clone?.find(
 			stage => stage?.name?.toLowerCase() === stageName?.toLowerCase(),
 		);
+	}
+
+	isString(value: unknown): boolean {
+		return typeof value === 'string';
 	}
 }
