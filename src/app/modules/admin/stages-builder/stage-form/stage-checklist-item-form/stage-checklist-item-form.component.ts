@@ -426,7 +426,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		});
 		this.buildForm();
-		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
 			if (websiteSettings.bayanati_settings?.enabled) {
 				this.additionalInputOptions.push({
 					key: BAYANATI_GRADE,
