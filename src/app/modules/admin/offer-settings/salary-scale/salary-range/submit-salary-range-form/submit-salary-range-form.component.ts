@@ -20,7 +20,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() salaryRange: SalaryRange | null = null;
 	salaryRangeErrorMsg = '';
-	sliderRange = { from: 0, to: 100000 };
+	salarySliderRange = { from: 0, to: 100000 };
 	salaryFrom: InputBase<number> = new TextBox({
 		key: 'salaryFrom',
 		type: 'number',
