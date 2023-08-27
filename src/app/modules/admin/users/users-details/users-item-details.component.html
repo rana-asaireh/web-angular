@@ -1,17 +1,26 @@
 <div class="d-flex flex-column align-items-start">
-	<div class="text-heading font-weight-bold">
+	<div
+		class="text-heading font-weight-bold text-max-width-calculated-based-on-vh text-truncate"
+		[ngbTooltip]="user | fullName"
+	>
 		{{ user | fullName }}
 	</div>
-	<div class="fs-14">
-		<span class="text-heading"> {{ 'settings.job_title' | translate }}: </span>
-		<span class="text-color">{{ user.job_title ? user.job_title : ('others.not_found' | translate) }}</span>
+	<div class="d-flex fs-14 text-max-width-calculated-based-on-vh text-truncate">
+		<span class="text-heading mr-1"> {{ 'settings.job_title' | translate }}: </span>
+		<span class="text-color text-truncate" [ngbTooltip]="user.job_title ? user.job_title : ''">{{
+			user.job_title ? user.job_title : ('others.not_found' | translate)
+		}}</span>
 	</div>
-	<div class="fs-14">
-		<span class="text-heading"> {{ 'settings.email' | translate }}: </span>
-		<span class="text-color">{{ user.email ? user.email : ('others.not_found' | translate) }}</span>
+	<div class="d-flex fs-14 text-max-width-calculated-based-on-vh text-truncate">
+		<span class="text-heading mr-1"> {{ 'settings.email' | translate }}: </span>
+		<span class="text-color text-truncate" [ngbTooltip]="user.email ? user.email : ''">{{
+			user.email ? user.email : ('others.not_found' | translate)
+		}}</span>
 	</div>
-	<div class="fs-14">
-		<span class="text-heading"> {{ 'settings.phone_number' | translate }}: </span>
-		<span class="text-color">{{ user.phone_number ? user.phone_number : ('others.not_found' | translate) }}</span>
+	<div class="d-flex fs-14 text-max-width-calculated-based-on-vh text-truncate">
+		<span class="text-heading mr-1"> {{ 'settings.phone_number' | translate }}: </span>
+		<span class="text-color text-truncate" [ngbTooltip]="user.phone_number ? user.phone_number : ''">{{
+			user.phone_number ? user.phone_number : ('others.not_found' | translate)
+		}}</span>
 	</div>
 </div>

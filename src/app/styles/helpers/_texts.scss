@@ -80,3 +80,6 @@
 .text-transform-none {
 	text-transform: none !important;
 }
+.text-max-width-calculated-based-on-vh {
+	max-width: calc(100vh - 200px);
+}

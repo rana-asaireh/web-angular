@@ -158,7 +158,8 @@
         "users.role": "Select Role",
         "users.can_receive_applicant": "Receive Applicant",
         "users.can_request_job": "Request job",
-        "users.job_title": "User Job Title"
+        "users.job_title": "User Job Title",
+        "users.user_roles_title":"User Roles Title"
     },
     "dropdown_values": {
         "contract_type":"Contract Types",

@@ -40,18 +40,23 @@ export class UserModalComponent implements OnInit {
 		key: 'first_name',
 		type: 'text',
 		label: 'others.input.label.first_name',
+		placeholder: 'others.enter',
 		validation: { required: true },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'others.input.label.last_name',
+		placeholder: 'others.enter',
+
 		validation: { required: true },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
 		label: 'others.input.label.email',
+		placeholder: 'others.enter',
+
 		validation: { required: true },
 		config: {
 			isDisabled: false,
@@ -62,12 +67,17 @@ export class UserModalComponent implements OnInit {
 		type: 'phone-input',
 		label: 'others.input.label.mobile',
 		value: '',
+		validation: {
+			required: true,
+		},
 	});
 
 	roles: InputBase<string> = new Dropdown({
 		key: 'roles',
 		type: 'text',
 		label: 'others.input.label.role_id',
+		placeholder: 'others.select',
+
 		config: {
 			multiple: true,
 			isSearchable: true,
@@ -78,7 +88,7 @@ export class UserModalComponent implements OnInit {
 		key: 'admin_org_structures',
 		type: 'text',
 		label: 'settings.admin.users.org_structure',
-		placeholder: 'settings.admin.users.org_structure',
+		placeholder: 'others.select',
 		config: {
 			multiple: true,
 			isSearchable: true,
@@ -107,7 +117,7 @@ export class UserModalComponent implements OnInit {
 	};
 	jobTitle: DynamicInput = {
 		key: 'job_title',
-		label: 'settings.admin.users.job_title',
+		label: 'settings.job_title',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
 	modalSchema!: ModalWrapper;

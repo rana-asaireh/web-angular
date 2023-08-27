@@ -1,58 +1,64 @@
-<div class="d-flex flex-wrap">
+<div class="d-flex flex-wrap row-gap-1 mx-n1">
 	<div
-		class="d-flex align-items-center rounded px-2 mr-2 mb-2 item"
-		*ngFor="let item of items.slice(0, 5)"
-		[ngClass]="[
-			textColor ? textColor : 'text-primary',
-			bgColor ? bgColor : 'bg-primary-100',
-			item.isClickable ? 'cursor-pointer' : ''
-		]"
+		class="col-12 col-lg-4 rounded item px-1"
+		*ngFor="let item of items.slice(0, 2)"
+		[ngClass]="[item.isClickable ? 'cursor-pointer' : '']"
 	>
-		<div (click)="itemClicked.emit(item)">
-			{{ item.label }}
-		</div>
+		<div
+			class="d-flex align-items-center h-100 align-items-center justify-content-center line-break-auto p-2 rounded"
+			[ngClass]="[
+		bgColor ? bgColor : 'bg-primary-100',
+		textColor ? textColor : 'text-primary',
 
-		<i
-			class="ml-1 cursor-pointer fs-16"
-			[ngClass]="[item.icon]"
-			(click)="iconClicked.emit(item)"
-			*ngIf="item.icon && item.isShowIcon"
-		></i>
+		]"
+			(click)="itemClicked.emit(item)"
+		>
+			<span class="text-lg-truncate" [ngbTooltip]="item.label">{{ item.label }}</span>
+			<i
+				class="ml-1 cursor-pointer fs-16"
+				[ngClass]="[item.icon]"
+				(click)="iconClicked.emit(item)"
+				*ngIf="item.icon && item.isShowIcon"
+			></i>
+		</div>
 	</div>
 
 	<hyr-button
-		*ngIf="items.length > 5"
+		*ngIf="items.length > 2"
 		type="btn-secondary"
 		icon="ri-more-fill"
 		(clicked)="showMoreClicked()"
-		class="fs-22"
+		[block]="true"
+		class="fs-22 col-12 px-1 col-lg-4"
 	>
 	</hyr-button>
 
 	<ng-template #modal>
 		<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModalClicked()">
 			<ng-template #itemTemplate>
-				<div class="d-flex flex-wrap">
+				<div class="d-flex flex-wrap row-gap-1 mx-n1">
 					<div
-						class="d-flex align-items-center rounded px-2 mr-2 mb-2 item"
-						[ngClass]="[
-							textColor ? textColor : 'text-primary',
-							bgColor ? bgColor : 'bg-primary-100',
-							item.isClickable ? 'cursor-pointer' : ''
-						]"
-						*ngFor="let item of items"
+						class="col-12 col-lg-4 rounded item px-1"
+						*ngFor="let item of items.slice(0, 5)"
+						[ngClass]="[item.isClickable ? 'cursor-pointer' : '']"
 					>
-						<div (click)="itemClicked.emit(item)">
-							{{ item.label }}
-						</div>
-
-						<i
-							class="ri-question-fill ml-1 cursor-pointer fs-16"
-							[ngClass]="[item.icon]"
-							(click)="iconClicked.emit(item)"
-							*ngIf="item.icon && item.isShowIcon"
+						<div
+							class="d-flex align-items-center h-100 align-items-center justify-content-center line-break-auto p-2 rounded"
+							[ngClass]="[
+						bgColor ? bgColor : 'bg-primary-100',
+						textColor ? textColor : 'text-primary',
+				
+						]"
+							(click)="itemClicked.emit(item)"
 						>
-						</i>
+							<span class="text-lg-truncate" [ngbTooltip]="item.label">{{ item.label }}</span>
+							<i
+								class="ml-1 cursor-pointer fs-16"
+								[ngClass]="[item.icon]"
+								(click)="iconClicked.emit(item)"
+								*ngIf="item.icon && item.isShowIcon"
+							></i>
+						</div>
 					</div>
 				</div>
 			</ng-template>
