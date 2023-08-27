@@ -54,6 +54,7 @@ import { InterviewService } from '../../../services/interview.service';
 import { UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InterviewerAvailabilityModalComponent } from './interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
+import { ChecklistItemService } from './checklist-with-upload-action-form/checklist-item/checklist-item.service';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -132,6 +133,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private modal: NgbActiveModal,
 		private interviewService: InterviewService,
 		private usersService: UsersService,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -189,7 +191,10 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.requiredItems = [];
 		this.currentStage?.categories?.forEach(category => {
 			category?.check_list?.forEach(checklist => {
-				if (checklist.required_field) {
+				if (
+					checklist.required_field &&
+					this.checklistItemService.showChecklistItem(checklist, this.jobPost, this.application)
+				) {
 					this.requiredItems.push(checklist);
 				}
 			});
