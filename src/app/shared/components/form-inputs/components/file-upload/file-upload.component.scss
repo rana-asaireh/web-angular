@@ -93,7 +93,10 @@
 	height: initial;
 	max-width: none;
 }
-
+.broken-image-container {
+	width: 100px;
+	height: 100px;
+}
 ::ng-deep {
 	hyr-file-upload {
 		ngb-progressbar {
@@ -288,10 +291,7 @@
 		object-fit: contain;
 	}
 
-	@media (max-width: $xl) {
-		.with-button-image-container {
-			width: 100% !important;
-		}
+	@media (max-width: $lg) {
 		.with-buttons-title {
 			top: 4px;
 		}

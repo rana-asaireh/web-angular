@@ -269,12 +269,27 @@
 		<ng-container *ngFor="let fileItem of uploader.files">
 			<div class="d-flex flex-wrap align-items-center gap-3">
 				<img
-					*ngIf="uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image')"
+					*ngIf="
+						!isImgBroken &&
+						(uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image'))
+					"
 					[src]="sanitizeURL(fileItem.file || uploadedFile?.file)"
-					class="p-4 rounded-lg border with-button-image-container"
+					class="p-4 rounded-lg border with-button-image-container w-lg-100"
+					(error)="isImgBroken = true"
 				/>
-				<div class="d-flex flex-column">
+				<div
+					*ngIf="
+						isImgBroken ||
+						!(uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image'))
+					"
+					class="d-flex align-items-center justify-content-center fs-32 bg-danger-100 text-danger broken-image-container rounded-lg w-lg-100"
+				>
+					<i class="ri-file-damage-line"></i>
+				</div>
+				<div class="d-flex flex-column w-lg-100 align-items-center align-items-lg-baseline">
 					<hyr-button
+						[block]="true"
+						class="w-100"
 						(clicked)="showUploadFileDialog()"
 						type="btn-secondary"
 						[label]="
@@ -290,7 +305,7 @@
 						"
 					>
 					</hyr-button>
-					<span class="remove-photo mt-2 fs-14" (click)="removeFiles()">
+					<span class="remove-photo mt-2 fs-14 fit-width-content" (click)="removeFiles()">
 						{{
 							'others.remove_upload_key'
 								| translate
