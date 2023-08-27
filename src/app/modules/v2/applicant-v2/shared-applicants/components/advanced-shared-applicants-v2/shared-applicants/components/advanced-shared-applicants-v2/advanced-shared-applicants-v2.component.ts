@@ -56,7 +56,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		],
 		answer: ['shared_date:-1'],
 	};
-
+	numberOfSkillsToShow = 3;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,

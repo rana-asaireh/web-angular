@@ -80,6 +80,7 @@ export class UserItemComponent implements OnInit {
 	}
 
 	viewRole($event: any): void {
+		console.log($event);
 		const selectedRole = this.user.roles.find((role: Role) => role._id === $event._id);
 		if (selectedRole && !selectedRole.fixed) {
 			this.modalService.dismissAll();
