@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
 import { StageObj } from '@shared/models/process-logs.model';
 import { Stage } from '@shared/models/stages.model';
+import { isString } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -15,6 +16,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 
 	@Input() historyItem: any;
 	@Input() applicant!: Applicant;
+	isString = isString;
 	public isCollapsed = true;
 	dangerStages = ['Junk', 'Unsuccessful'];
 	currentLanguage = 'EN';
@@ -41,7 +43,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 				comments: stage.comments.map(stageComment => {
 					return {
 						...stageComment,
-						comment: this.isString(stageComment?.comment)
+						comment: isString(stageComment?.comment)
 							? stageComment.comment
 							: stageComment?.comment?.map(commentItem => {
 									return (
@@ -59,9 +61,5 @@ export class CandidateHistoryItemComponent implements OnInit {
 		return this.applicant?.job_post?.stages_clone?.find(
 			stage => stage?.name?.toLowerCase() === stageName?.toLowerCase(),
 		);
-	}
-
-	isString(value: unknown): boolean {
-		return typeof value === 'string';
 	}
 }
