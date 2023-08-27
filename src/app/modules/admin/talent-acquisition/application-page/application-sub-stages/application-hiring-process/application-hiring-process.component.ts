@@ -791,7 +791,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	requiredChecklistItemsReady(): boolean {
 		return (
-			!!this.requiredItems.length ||
+			!this.requiredItems.length ||
 			this.requiredItems.every((checklist: CheckListItem) => {
 				return this.checklistValues?.some(
 					checklistValue =>
@@ -819,7 +819,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return false;
 		}
 
-		const requiredChecklistItemsReady = this.checklistValues?.length && this.requiredChecklistItemsReady();
+		const requiredChecklistItemsReady = this.requiredChecklistItemsReady();
 
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
