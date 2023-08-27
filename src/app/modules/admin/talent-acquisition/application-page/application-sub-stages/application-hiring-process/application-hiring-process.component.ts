@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -134,6 +144,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private interviewService: InterviewService,
 		private usersService: UsersService,
 		private checklistItemService: ChecklistItemService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	loadChecklistValues(): void {
@@ -145,6 +156,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
+					this.ref.detectChanges();
 				});
 		}
 	}
