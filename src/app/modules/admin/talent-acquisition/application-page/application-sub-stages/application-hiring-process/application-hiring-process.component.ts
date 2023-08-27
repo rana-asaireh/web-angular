@@ -12,7 +12,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Stage, StageAction } from '@shared/models/stages.model';
+import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -107,8 +107,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
-	notRequiredItemNumber = 0;
-	notRequiredItemsName: string[] = [];
+	requiredItems: CheckListItem[] = [];
 	isAssessmentActionVisible = false;
 	assessmentEditMode = false;
 	hasActiveAssessment = false;
@@ -159,7 +158,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.stageToView = currentStage;
 			}
 			this.canShowAddSurveysButton();
-			this.setNotRequiredItemNumber();
+			this.setRequiredItems();
 		}
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
@@ -186,12 +185,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
-	setNotRequiredItemNumber(): void {
+	setRequiredItems(): void {
+		this.requiredItems = [];
 		this.currentStage?.categories?.forEach(category => {
 			category?.check_list?.forEach(checklist => {
-				if (!checklist.required_field && checklist?.input_definition?.label) {
-					this.notRequiredItemsName.push(checklist.input_definition.label);
-					this.notRequiredItemNumber++;
+				if (checklist.required_field) {
+					this.requiredItems.push(checklist);
 				}
 			});
 		});
@@ -790,17 +789,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.canShowMoveToNextStageButton(this.application.current_stage);
 	}
 
-	prepareItemToCheckIfReady(): number {
-		let numberOfNotRequiredNumber = this.notRequiredItemNumber;
-		this.notRequiredItemsName.forEach(item => {
-			const notRequiredItem = this.checklistValues.find(
-				checklistValue => checklistValue?.actions[0]?.input_definition?.label === item,
-			);
-			if (notRequiredItem?.actions[0]?.input_definition?.answer) {
-				numberOfNotRequiredNumber--;
-			}
-		});
-		return numberOfNotRequiredNumber;
+	requiredChecklistItemsReady(): boolean {
+		return (
+			!!this.requiredItems.length ||
+			this.requiredItems.every((checklist: CheckListItem) => {
+				return this.checklistValues?.some(
+					checklistValue =>
+						checklistValue.checklist?._id === checklist?._id &&
+						(checklistValue?.actions?.[0]?.input_definition?.answer || checklistValue?.actions?.[0]?.file),
+				);
+			})
+		);
 	}
 
 	canShowMoveToPreviousStageButton(currentStage: CurrentStage): boolean {
@@ -820,18 +819,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return false;
 		}
 
-		// the item can be required or optional.
-		// if the item is required then the item should have an answer and approval by the approvers
-		// if the item is optional then the check if the item is ready works only if the item has an answer
-		let numberOfItems = this.getCheckListItems();
-		if (this.checklistValues && !(numberOfItems === this.checklistValues.length)) {
-			numberOfItems = numberOfItems - this.prepareItemToCheckIfReady();
-		}
+		const requiredChecklistItemsReady = this.checklistValues?.length && this.requiredChecklistItemsReady();
+
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
 		if (
 			(this.checklistValues &&
-				numberOfItems === this.checklistValues.length &&
+				requiredChecklistItemsReady &&
 				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
