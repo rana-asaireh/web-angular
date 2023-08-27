@@ -45,46 +45,75 @@
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
 						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
-						<p class="mt-3 mb-0 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
-						</p>
+						<ng-container
+							[ngTemplateOutlet]="commentTemplate"
+							[ngTemplateOutletContext]="{$implicit:{
+							stage
+						}}"
+						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
 						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }} {{ stage.by | fullName }}
-						<p class="mt-3 mb-0 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
-						</p>
+						<ng-container
+							[ngTemplateOutlet]="commentTemplate"
+							[ngTemplateOutletContext]="{$implicit:{
+							stage
+						}}"
+						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
 						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage?.by | fullName }}
-						<p class="mt-3 mb-0 bg-gold-100 p-3 rounded" *ngFor="let comment of stage?.comments">
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
-						</p>
+						<ng-container
+							[ngTemplateOutlet]="commentTemplate"
+							[ngTemplateOutletContext]="{$implicit:{
+							stage
+						}}"
+						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Shared'">
 						{{ 'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate }}
 						{{ stage.by | fullName }}
-						<p class="mt-3 mb-0 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
-						</p>
+						<ng-container
+							[ngTemplateOutlet]="commentTemplate"
+							[ngTemplateOutletContext]="{$implicit:{
+							stage
+						}}"
+						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Junk'">
 						{{ 'talent_acquisition.candidate_has_been_sent_to_junk' | translate }}
-						<p class="mt-3 mb-0 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
-						</p>
+						<ng-container
+							[ngTemplateOutlet]="commentTemplate"
+							[ngTemplateOutletContext]="{$implicit:{
+							stage
+						}}"
+						></ng-container>
 					</div>
 					<div *ngSwitchDefault>
 						{{ 'talent_acquisition.candidate_has_been_sent_to' | translate }}
 						{{ translateField(stage.stage) }}
 						{{ 'talent_acquisition.by' | translate }}
 						{{ stage.by | fullName }}
-						<p class="mt-3 mb-0 bg-gold-100 p-3 rounded" *ngFor="let comment of stage.comments">
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
-						</p>
+						<ng-container
+							[ngTemplateOutlet]="commentTemplate"
+							[ngTemplateOutletContext]="{$implicit:{
+							stage
+						}}"
+						></ng-container>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
 </div>
+
+<ng-template #commentTemplate let-stage>
+	<p *ngIf="stage?.stage?.comments?.length" class="mt-3 mb-0 bg-gold-100 p-3 rounded">
+		<ng-container *ngFor="let comment of stage?.stage?.comments">
+			<span *ngIf="isString(comment?.comment); else arrayOfComments">{{ comment.comment | translate }} </span>
+			<ng-template #arrayOfComments>
+				<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+			</ng-template>
+		</ng-container>
+	</p>
+</ng-template>

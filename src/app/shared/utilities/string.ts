@@ -153,3 +153,7 @@ export function isURL(url: string): boolean {
 	}
 	return false;
 }
+
+export function isString(value: unknown): boolean {
+	return typeof value === 'string';
+}
