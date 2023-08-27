@@ -87,6 +87,7 @@
 		type="button"
 		classes="btn-outline-primary"
 		label="talent_acquisition.cancel"
+		[disabled]="isLoading"
 	></hyr-button>
 	<hyr-button
 		(clicked)="onSubmit()"

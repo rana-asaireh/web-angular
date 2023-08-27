@@ -168,7 +168,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {
-		this.modalService.open(modalRef, { centered: true, size }).result.then(
+		this.modalService.open(modalRef, { centered: true, size, backdrop: 'static' }).result.then(
 			() => {},
 			() => {},
 		);
