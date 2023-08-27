@@ -44,6 +44,14 @@
 			}
 		}
 	}
+	.dropdown-menu.show::after {
+		content: '';
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		top: -9px;
+		z-index: -1;
+	}
 }
 
 .offCanvas-user-card-background {
