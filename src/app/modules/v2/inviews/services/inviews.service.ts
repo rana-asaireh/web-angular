@@ -31,6 +31,10 @@ export class InviewsService {
 		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body);
 	}
 
+	updateJob(data: { body: InviewsJob[] }): Observable<InviewsJobResponse[]> {
+		return this.http.put<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, data.body);
+	}
+
 	getLanguages(): Observable<InviewsLookup[]> {
 		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
 		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getLanguages.replace('{api}', apiLink));

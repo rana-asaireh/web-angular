@@ -25,6 +25,7 @@ import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { SelectedInviewsData } from '@shared/models/inviews.model';
+import { ALL_OPTIONS_ID } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -286,13 +287,17 @@ export class JobPostSubmitService {
 		selectedInviewsData: SelectedInviewsData,
 	): { stage_id: string; inviews_job_post: string; target_profile: string }[] {
 		const inviewsStages: string[] = formData.stages.filter((stage: string) => {
-			return !!formData?.[`inviews${stage}`];
+			return (
+				selectedInviewsData?.[`inviews${stage}`] &&
+				(selectedInviewsData?.[`inviews_target_profile${stage}`] as string)
+			);
 		});
 		return inviewsStages.map(inviewsStage => {
 			return {
 				stage_id: inviewsStage,
-				inviews_job_post: formData?.[`inviews${inviewsStage}`] as string,
+				inviews_job_post: selectedInviewsData?.[`inviews${inviewsStage}`] as string,
 				target_profile: selectedInviewsData[`inviews_target_profile${inviewsStage}`] as string,
+				interview_language: formData[`inviews_language${inviewsStage}`] as string,
 			};
 		});
 	}
@@ -521,17 +526,19 @@ export class JobPostSubmitService {
 			if (jobPost?.extra_details?.job_country?.inviews_id) {
 				selectedInviewsData.country = jobPost?.extra_details?.job_country?.inviews_id;
 			}
-			if (jobPost?.extra_details?.job_city?.inviews_id) {
-				selectedInviewsData.city = jobPost?.extra_details?.job_city?.inviews_id;
+			if (jobPost?.extra_details?.job_city?.[0]) {
+				const city = jobPost.extra_details.job_city[0];
+				selectedInviewsData.city = city._id === ALL_OPTIONS_ID ? city._id : city?.inviews_id || '';
 			}
 			if (jobPost?.extra_details?.sector?.inviews_id) {
 				selectedInviewsData.sector = jobPost?.extra_details?.sector?.inviews_id;
 			}
 			jobPost?.inviews_job?.forEach(job => {
-				selectedInviewsData[`inviews_created${job.stage_id}`] = job.inviews_job_post;
+				selectedInviewsData[`inviews${job.stage_id}`] = job.inviews_job_post;
 				selectedInviewsData[`inviews_target_profile${job.stage_id}`] = job.target_profile;
+				selectedInviewsData[`inviews_language${job.stage_id}`] = job.interview_language;
 
-				(jobPostFormModel as any)[`inviews${job.stage_id}`] = job.target_profile?._id;
+				(jobPostFormModel as any)[`inviews_target_profile${job.stage_id}`] = job.target_profile?._id;
 			});
 		}
 

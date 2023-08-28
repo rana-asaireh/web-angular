@@ -367,10 +367,7 @@ export class JobSubmitComponent implements OnInit {
 			.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link)
 			.subscribe((bigFive: BigFiveMapper) => {
 				const inviewsStages: string[] = formData.stages.filter((stage: string) => {
-					return (
-						!!!this.selectedInviewsData?.[`inviews_created${stage}`] &&
-						!!this.selectedInviewsData?.[`inviews_target_profile${stage}`]
-					);
+					return !!this.selectedInviewsData?.[`inviews_target_profile${stage}`];
 				}) as string[];
 
 				const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
@@ -386,17 +383,18 @@ export class JobSubmitComponent implements OnInit {
 						bigFive,
 					);
 					return {
+						_id: this.selectedInviewsData?.[`inviews${stage}`] as string,
 						title: formData.title,
 						country: this.selectedInviewsData.country,
 						city: this.selectedInviewsData.city,
 						sector: this.selectedInviewsData.sector,
 						interview_lang: formData?.[`inviews_language${stage}`],
 						target_profile: {
-							agreeableness: +data.agreeableness / 100,
-							conscientiousness: +data.conscientiousness / 100,
-							extroversion: +data.extroversion / 100,
-							neuroticism: +data.neuroticism / 100,
-							openness: +data.openness / 100,
+							agreeableness: +tagetedProfile.agreeableness / 100,
+							conscientiousness: +tagetedProfile.conscientiousness / 100,
+							extroversion: +tagetedProfile.extroversion / 100,
+							neuroticism: +tagetedProfile.neuroticism / 100,
+							openness: +tagetedProfile.openness / 100,
 						},
 						culture_fit: {
 							competition: data.competition / 100,
@@ -410,11 +408,29 @@ export class JobSubmitComponent implements OnInit {
 					};
 				});
 				if (inviewsJobsCreation.length) {
-					this.inviewsService.createJob(inviewsJobsCreation).subscribe(
-						data => {
-							inviewsStages.forEach((stage, index) => {
-								formData[`inviews${stage}`] = data[index]._id;
-							});
+					const inviewsJobCreate = inviewsJobsCreation.filter(inviewsJob => {
+						return !!!inviewsJob._id;
+					});
+					const inviewsJobUpdate = inviewsJobsCreation.filter(inviewsJob => {
+						return !!inviewsJob._id;
+					});
+					const inviewsSubscriptions = [];
+					if (inviewsJobCreate.length) {
+						inviewsSubscriptions.push(this.inviewsService.createJob(inviewsJobCreate));
+					}
+					if (inviewsJobUpdate.length) {
+						inviewsSubscriptions.push(this.inviewsService.updateJob({ body: inviewsJobUpdate }));
+					}
+
+					combineLatest(inviewsSubscriptions).subscribe(
+						([createdInviews]) => {
+							inviewsStages
+								.filter(stage => {
+									return !!!this.selectedInviewsData[`inviews${stage}`];
+								})
+								.forEach((stage, index) => {
+									this.selectedInviewsData[`inviews${stage}`] = createdInviews[index]._id;
+								});
 							this.toastService.show(
 								this.translateService.instant('inviews.created_inviews_jobs_successfully'),
 								{
@@ -468,6 +484,7 @@ export class JobSubmitComponent implements OnInit {
 			translations,
 			false,
 			this.websiteSettings?.inviews_settings?.enabled,
+			this.selectedInviewsData,
 		) as JobPost;
 		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
 		data = {
@@ -556,6 +573,7 @@ export class JobSubmitComponent implements OnInit {
 			translations,
 			!!!this.isFullDetails,
 			this.websiteSettings?.inviews_settings?.enabled,
+			this.selectedInviewsData,
 		) as JobPost;
 
 		if (this.jobPost?.publishing_date && this.websiteSettings?.inviews_settings?.enabled) {

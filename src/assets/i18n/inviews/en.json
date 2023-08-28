@@ -2,6 +2,7 @@
     "inviews": {
         "targeted_profile_created_successfully" : "Targeted profile created successfully",
         "targeted_profile_updated_successfully" : "Targeted profile updated successfully",
+        "interview_language" : "Interview Language",
         "candidate_invitation" :"Candidate Invitation",
         "are_you_sure_to_invite_candidate" :"Are you sure to invite candidate ?",
         "inviews_targeted_profile":"Inviews Targeted Profile",

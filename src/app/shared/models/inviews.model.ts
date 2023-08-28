@@ -1,6 +1,7 @@
 import { Translation } from './translations.model';
 
 export interface InviewsJob {
+	_id?: string;
 	title: string;
 	country: string;
 	city: string;
@@ -22,6 +23,7 @@ export interface InviewsJobIds {
 	stage_id: string;
 	inviews_job_post: string;
 	target_profile: InviewsTargetedProfileGetModel;
+	interview_language: string;
 }
 
 export interface InviewsInvitation {

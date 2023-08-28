@@ -393,7 +393,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				this.selectedCountry = event.id;
 				this.selectedInviewsData.country =
 					this.countryOfTheJobJInfo?.countryOfTheJobList?.docs?.find(country => {
-						country._id === event.id;
+						return country._id === event.id;
 					})?.inviews_id || '';
 				this.form.controls.cityOfTheJob?.patchValue(null);
 				this.loadCountryCities(1, false);
@@ -426,9 +426,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 			dropdownChanged: (event: any) => {
 				this.selectedInviewsData.city =
-					this.cityOfTheJobInfo?.cityOfTheJobList?.docs?.find(city => {
-						city._id === event.id;
-					})?.inviews_id || '';
+					event.id?.[0] === ALL_OPTIONS_ID
+						? event.id?.[0]
+						: this.cityOfTheJobInfo?.cityOfTheJobList?.docs?.find(city => {
+								return city._id === event.id?.[0];
+						  })?.inviews_id || '';
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
 				if (field.lastRequestedPage === this.cityOfTheJobInfo.cityOfTheJobList.nextPage) {
@@ -475,7 +477,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			dropdownChanged: (event: any) => {
 				this.selectedInviewsData.sector =
 					this.sectorsInfo?.sectorList?.docs?.find(sector => {
-						sector._id === event.id;
+						return sector._id === event.id;
 					})?.inviews_id || '';
 			},
 			dropdownScrolledToEnd: (field: JobPostField) => {
@@ -1269,46 +1271,55 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	loadInviewsLanguages(): void {
 		this.inviewsService.getLanguages().subscribe(data => {
-			console.log(data);
 			this.inviewsLanguages = data.map(language => {
 				return {
 					value: language.key,
 					label: language.name,
 				};
 			});
+			// if inviewsLanguageSwitches initialized before initializing options
+			if (this.inviewsLanguageSwitches.length) {
+				this.inviewsLanguageSwitches.forEach(input => {
+					if (input.config?.values) {
+						input.config.values = this.inviewsLanguages;
+					}
+				});
+				this.keyReference = Math.random();
+			}
 		});
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
 		this.inviewsDropdowns = currentStages.map(stage => {
-			const stageValue = this.form?.value?.[`inviews${stage._id}`];
+			const stageValue = this.form?.value?.[`inviews_target_profile${stage._id}`];
 
 			if (stageValue) {
 				this.selectedInviewsTargetedProfile.set(`inviews${stage._id}`, stageValue);
 				this.modifyInviewsJobsOption(stageValue, true);
 			}
 			return {
-				key: `inviews${stage._id}`,
-				answer: stageValue,
+				key: `inviews_target_profile${stage._id}`,
+				answer: [stageValue],
 				label: stage.translations?.[this.language].name || stage.name,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				options: this.inviewsOptions,
 			} as DynamicInput;
 		});
 		this.inviewsLanguageSwitches = currentStages.map(stage => {
-			const languageValue = this.form?.value?.[`inviews_language${stage._id}`];
+			const languageValue = this.selectedInviewsData?.[`inviews_language${stage._id}`];
 			return {
 				key: `inviews_language${stage._id}`,
-				answer: languageValue,
+				answer: [languageValue],
 				label: 'inviews.interview_language',
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				config: {
 					isNgbRadio: true,
 					values: this.inviewsLanguages,
 				},
-				validations: { exists: !!this.form?.value?.[`inviews${stage._id}`] },
+				validations: { exists: !!this.form?.value?.[`inviews_target_profile${stage._id}`] },
 			} as DynamicInput;
 		});
+		this.initializeInviewsData();
 		this.refreshInviewsDropdownsOptions();
 	}
 
@@ -1481,6 +1492,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const sector = this.getExtraDetailsFieldSchema('sector');
 				const functionalArea = this.getExtraDetailsFieldSchema('functionalArea');
 
+				if (template.sector) {
+					this.selectedInviewsData.sector = template.sector?.inviews_id || '';
+				}
 				if (template.sector && !sector?.options?.some(option => option.key === template.sector?._id)) {
 					sector?.options?.unshift({
 						id: -1,
@@ -2887,7 +2901,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				return {
 					_id: job._id,
 					option: job.name,
-					data: job,
+					details: job,
 				};
 			});
 			this.inviewsOptions = inviewsJobsOptions;
@@ -2909,7 +2923,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	inviewsDropdownChanged(event: { event: { id: string }; input: DynamicInput }, clear = false): void {
 		const restoredOption = this.selectedInviewsTargetedProfile?.get(event?.input?.key);
-		const inviewsLanguageKey = event.input.key.replace('inviews', 'inviews_language');
+		const inviewsLanguageKey = event.input.key.replace('inviews_target_profile', 'inviews_language');
 		const inviewsLanguage = this.inviewsLanguageSwitches.find(input => {
 			return input.key === inviewsLanguageKey;
 		}) as DynamicInput;
@@ -2922,6 +2936,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.form.get(inviewsLanguageKey)?.patchValue(undefined);
 			inviewsLanguage.validations = { exists: false };
 			this.form.get(event.input.key)?.patchValue(undefined);
+			delete this.selectedInviewsData[event?.input?.key];
 		} else {
 			this.selectedInviewsTargetedProfile?.set(event?.input?.key, event.event.id);
 			this.selectedInviewsData[event?.input?.key] = event.input?.options?.find(
