@@ -685,6 +685,8 @@
          "removed_from_blacklist_successfully":"تمت عملية الإزالة من قائمة الحجب",
          "blacklisted":"مدرج في قائمة الحجب",
          "hh":"س س",
-         "mm":"د د"
+         "mm":"د د",
+         "rank_this_candidate_manually_for_recruiter_preferences":"رتب هذا المرشح يدويًا لتفضيلات المجند",
+         "shortlist_candidate_to_job":"مرشح مباشر للوظيفة"
     }
 }

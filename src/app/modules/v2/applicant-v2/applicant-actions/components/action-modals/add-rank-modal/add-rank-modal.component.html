@@ -1,5 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitRank()">
 	<ng-template #itemTemplate>
+		<p>{{ 'talent_acquisition.rank_this_candidate_manually_for_recruiter_preferences' | translate }}</p>
 		<hyr-form-input [input]="rank" [form]="formGroup"></hyr-form-input>
 		<ng-template #buttonsTemplate>
 			<hyr-button label="others.cancel" (clicked)="closeModal.emit()"></hyr-button>

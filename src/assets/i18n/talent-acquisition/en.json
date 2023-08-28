@@ -702,6 +702,8 @@
          "removed_from_blacklist_successfully":"removed from blacklist successfully",
          "blacklisted":"Blacklisted",
          "hh":"HH",
-         "mm":"MM"
+         "mm":"MM",
+         "rank_this_candidate_manually_for_recruiter_preferences":"Rank this candidate manually for recruiter preferences ",
+         "shortlist_candidate_to_job":"Shortlist Candidate to a Job"
     }
 }
