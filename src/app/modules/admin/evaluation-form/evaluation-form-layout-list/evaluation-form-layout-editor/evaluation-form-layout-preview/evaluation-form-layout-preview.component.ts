@@ -4,7 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_EVALUATION_FORM_SCORE, EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
-import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
+import { InterviewApprover, InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -121,20 +121,25 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			return '';
 		}
 
-		let approversTable = `<table class="table table-bordered"><tr><th>${this.translateService.instant('talent_acquisition.approver_name')}</th><th>${this.translateService.instant('talent_acquisition.date')}</th></tr>`;
+		let approversTable = `<table class="table table-bordered"><tr><th>${this.translateService.instant(
+			'talent_acquisition.approver_name',
+		)}</th><th>${this.translateService.instant('talent_acquisition.date')}</th></tr>`;
 
-		approversTable += this.interview.approvers
-			.filter(approver => approver.status === EVALUATION_APPROVAL_STATUS.ACCEPTED)
-			.map(
-				approver =>
+		approversTable += this.interview.approvers.reduce((table: string, approver: InterviewApprover) => {
+			if (approver.status === EVALUATION_APPROVAL_STATUS.ACCEPTED) {
+				return (
+					table +
 					`<tr><td>${approver.approver?.full_name}</td><td>${this.datePipe.transform(
 						approver.at,
 						'dd MMM y hh:mm a',
 						undefined,
 						this.currentUserService.getCurrentLanguage()?.toLowerCase(),
-					)}</td></tr>`,
-			)
-			.join('');
+					)}</td></tr>`
+				);
+			}
+
+			return table;
+		}, '');
 
 		approversTable += '</table>';
 		return approversTable;
