@@ -304,6 +304,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.editableMode ? this.application.current_stage.stage._id : stageToViewId,
 				);
 			}
+			this.setRequiredItems();
 		}
 	}
 
