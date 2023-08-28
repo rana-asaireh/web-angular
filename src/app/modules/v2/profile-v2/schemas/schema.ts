@@ -741,7 +741,7 @@ export const schema: Schema[] = [
 					{
 						key: 'certificate',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'job_seeker.certificate',
+						label: 'fields_list.Certificate',
 						validations: { exists: true },
 					},
 					{
@@ -753,7 +753,7 @@ export const schema: Schema[] = [
 
 					{
 						key: 'document',
-						label: 'fields_list.document',
+						label: 'fields_list.Document',
 						value: '',
 						type: INPUT_BUILDER_TYPES.UPLOAD,
 						config: {
