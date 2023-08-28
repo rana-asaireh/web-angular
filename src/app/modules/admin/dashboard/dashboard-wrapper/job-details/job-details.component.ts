@@ -86,6 +86,7 @@ export class JobDetailsComponent implements OnInit {
 		];
 		this.modal.componentInstance.pagination = this.pagination;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostDetailsToExcel.replace('{status}', status);
+		this.modal.componentInstance.paramInput = { searchInput: 'name' };
 		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
 			.generateQueryString(this.dashboardFormGroup)
 			.toString();
@@ -106,6 +107,9 @@ export class JobDetailsComponent implements OnInit {
 	openApplicationsModal(): void {
 		this.modal = this.dashboardService.openJobApplicationsModal('dashboard.transfer_applications');
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
+
 		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
 			.generateQueryString(this.dashboardFormGroup)
 			.toString();

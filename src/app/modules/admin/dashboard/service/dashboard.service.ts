@@ -148,7 +148,6 @@ export class DashboardService {
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = title;
-		modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 
 		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
 		modal.componentInstance.columns = [

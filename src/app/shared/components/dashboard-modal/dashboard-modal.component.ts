@@ -20,7 +20,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() searchKey = '';
 	@Input() path!: string;
 	@Input() dashboardFilterQueryString!: string;
-	@Input() stage!: string;
+	@Input() paramInput!: any;
 	@Input() columns: DashboardTableColumn[] = [];
 	// the rows are type of DashboardTableRow, used any to prevent compilation error
 	@Input() rows: any[] = [];
@@ -37,7 +37,6 @@ export class DashboardModalComponent implements OnInit {
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
 	params!: any;
-
 	constructor(public modal: NgbActiveModal, private jobListService: JobPostListService) {}
 
 	ngOnInit(): void {
@@ -54,11 +53,10 @@ export class DashboardModalComponent implements OnInit {
 			this.jobTitleList();
 		}
 
-		if (this.stage) {
-			this.params = {
-				stage: this.stage,
-			};
-		}
+		this.params = {
+			...(this.paramInput?.internal && { internal: this.paramInput.internal }),
+			...(this.paramInput?.stage && { stage: this.paramInput.stage }),
+		};
 	}
 
 	changePage($event: number): void {
@@ -78,11 +76,11 @@ export class DashboardModalComponent implements OnInit {
 				rejection_date_to: yearMonthDay(searchParams.rejection_date_to),
 			}),
 			...(this.formGroup.value.search &&
-				this.stage && {
-					email: this.formGroup.value.search,
+				this.paramInput?.searchInput && {
+					[this.paramInput.searchInput]: this.formGroup.value.search,
 				}),
 			...(this.formGroup.value.search &&
-				!this.stage && {
+				!this.paramInput?.searchInput && {
 					name: this.formGroup.value.search,
 				}),
 		};
