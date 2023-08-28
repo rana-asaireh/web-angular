@@ -416,13 +416,16 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				return !!this.item.incharge_officers?.some(officer => officer._id === this.currentUserObject?._id);
 			}
 
-			return false
+			return false;
 		}
 		if (
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
 			if (this.lastAction) {
+				if (this.item.input_definition?.type === DYNAMIC_DOCUMENT && !this.lastAction?.file) {
+					return true;
+				}
 				// if document upload, check if it not accepted yet, then the user who uploaded the file, can upload another one, if rejected any user can upload new file
 				if (this.item.document || this.item.input_definition?.type === DYNAMIC_DOCUMENT) {
 					if (this.item.can_confirm?.length) {
@@ -456,20 +459,27 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.ACCEPTED &&
 							this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
-						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
+						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+							!this.lastAction?.file &&
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id)
 					);
 				} else {
 					return (
 						(this.lastAction.response?.status !== CHECKLIST_STATUS_CODE.CONFIRMED &&
 							this.lastAction.created_by._id?._id === this.currentUserObject?._id) ||
-						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge)
+						(this.lastAction.response?.status === CHECKLIST_STATUS_CODE.REJECTED && userInCharge) ||
+						(this.item.input_definition?.type === DYNAMIC_DOCUMENT &&
+							!this.lastAction?.file &&
+							this.lastAction.created_by._id?._id === this.currentUserObject?._id)
 					);
 				}
 			} else {
 				// here we need to check if item has value, if yes, then the user who set that value can change it only, if there is no value, then any one can set it
 				return (
 					this.lastAction.created_by._id?._id === this.currentUserObject?._id ||
-					!this.lastAction?.input_definition?.answer?.length
+					!this.lastAction?.input_definition?.answer?.length ||
+					(this.item.input_definition?.type === DYNAMIC_DOCUMENT && !this.lastAction?.file)
 				);
 			}
 		}
@@ -554,7 +564,10 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 
 	isSecondUploaderDone(): boolean {
 		if (
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,this.lastAction?.created_by?._id) &&
+			this.currentUserService.hasPermission(
+				ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS,
+				this.lastAction?.created_by?._id,
+			) &&
 			this.itemValue?.actions?.length &&
 			this.itemValue?.actions?.length >= 2
 		) {
