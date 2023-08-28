@@ -133,9 +133,12 @@
 										"
 									>
 										{{
-											'fields_list.' +
-												profileData.custom_fields[field.key][compositeIndex][compositeField.key]
-												| translate
+											profileData.custom_fields[field.key][compositeIndex][compositeField.key]
+												? ('fields_list.' +
+														profileData.custom_fields[field.key][compositeIndex][
+															compositeField.key
+														] | translate)
+												: ''
 										}}
 									</span>
 									<span
