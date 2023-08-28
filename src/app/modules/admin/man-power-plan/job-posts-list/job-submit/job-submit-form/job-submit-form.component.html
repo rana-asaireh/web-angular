@@ -394,12 +394,22 @@
 				{{ 'inviews.choose_target_profile' | translate }}
 			</h2>
 		</div>
-		<div class="col-md-6 d-flex py-3 align-items-end" *ngFor="let inviewsDropdown of inviewsDropdowns">
+		<div
+			class="col-md-6 d-flex py-3 align-items-end"
+			*ngFor="let inviewsDropdown of inviewsDropdowns; let i = index"
+		>
 			<hyr-dynamic-input-painter
 				[inputData]="inviewsDropdown"
 				[formGroup]="form"
 				(dropDownChanged)="inviewsDropdownChanged($event)"
 				(dropDownCleared)="inviewsDropdownChanged($event, true)"
+				[keyReference]="keyReference"
+				[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
+				class="col-md-8"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				[inputData]="inviewsLanguageSwitches[i]"
+				[formGroup]="form"
 				[keyReference]="keyReference"
 				[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
 				class="col-md-8"

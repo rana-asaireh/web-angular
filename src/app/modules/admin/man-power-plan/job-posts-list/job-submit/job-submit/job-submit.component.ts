@@ -367,7 +367,10 @@ export class JobSubmitComponent implements OnInit {
 			.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link)
 			.subscribe((bigFive: BigFiveMapper) => {
 				const inviewsStages: string[] = formData.stages.filter((stage: string) => {
-					return !!!this.selectedInviewsData?.[`inviews_created${stage}`];
+					return (
+						!!!this.selectedInviewsData?.[`inviews_created${stage}`] &&
+						!!this.selectedInviewsData?.[`inviews_target_profile${stage}`]
+					);
 				}) as string[];
 
 				const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
@@ -387,7 +390,7 @@ export class JobSubmitComponent implements OnInit {
 						country: this.selectedInviewsData.country,
 						city: this.selectedInviewsData.city,
 						sector: this.selectedInviewsData.sector,
-						interview_lang: data.interview_lang,
+						interview_lang: formData?.[`inviews_language${stage}`],
 						target_profile: {
 							agreeableness: +data.agreeableness / 100,
 							conscientiousness: +data.conscientiousness / 100,
