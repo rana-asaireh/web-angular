@@ -73,9 +73,7 @@
 						<span *ngIf="folder?.created_by?.full_name">
 							{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }}
 						</span>
-						<span *ngIf="folder?.created_by?.at">
-							{{ folder?.created_by?.at | localizedDate: 'd MMM, y  h:mm:ss a' }}</span
-						>
+						<hyr-date [date]="folder?.created_by?.at"></hyr-date>
 					</div>
 					<span
 						*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at"
@@ -93,8 +91,8 @@
 							{{ (folder?.updated_by?.full_name ? 'others.on' : '') | translate }}
 						</span>
 						<span *ngIf="folder?.updated_by?.at">
-							{{ folder?.updated_by?.at | localizedDate: 'd MMM, y  h:mm:ss a' }}</span
-						>
+							<hyr-date [date]="folder?.updated_by?.at"></hyr-date
+						></span>
 					</div>
 				</div>
 			</ng-template>

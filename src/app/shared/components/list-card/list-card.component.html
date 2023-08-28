@@ -23,7 +23,7 @@
 			</div>
 		</div>
 		<div class="mt-2 fs-12 text-color" *ngIf="createdOn">
-			{{ 'settings.created_on' | translate }} {{ createdOn | localizedDate: 'd MMM, y' }}
+			{{ 'settings.created_on' | translate }} <hyr-date [date]="createdOn" [withTime]="false"></hyr-date>
 		</div>
 	</div>
 	<div>
