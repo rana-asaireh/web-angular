@@ -96,7 +96,9 @@ export class DynamicDocumentModalComponent implements OnInit {
 				return;
 			}
 			result.document_content = this.dynamicDocumentService.fillInputsWithValues(
-				(document.querySelector('hyr-html-preview')?.shadowRoot as any)?.outerHTML || '',
+				`<div id='dynamic-document'>${
+					(document.querySelector('hyr-html-preview')?.shadowRoot as any)?.innerHTML || ''
+				}</div>`,
 				[value],
 			);
 		}
