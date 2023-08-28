@@ -371,27 +371,35 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				const emalisList: string[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_FEEDBACK_UPLOAD_SHEET_NAME);
+					const firstRow = sheet.findRow(1);
+					if (
+						!firstRow ||
+						!['email', 'البريد الإلكتروني', 'البريد الالكتروني'].includes(
+							firstRow.getCell(1).text?.toString()?.toLowerCase(),
+						)
+					) {
+						this.errorToastMessage();
+						this.isLoading = false;
+						return;
+					}
+
 					sheet?.eachRow((row, index) => {
 						if (index > 1) {
 							emalisList.push(row.getCell(1).text?.toString() || '');
 							this.progress = index;
 						}
 					});
+
 					this.uploadedCandidatesEmailsList = [...emalisList];
 					if (this.progress === sheet?.rowCount) {
 						setTimeout(() => {
 							this.bulkFeedbackCheckExcelPayload();
 						}, 1000);
+						return;
 					}
-					if (!sheet) {
-						this.toastService.show(
-							this.translateService.instant('talent_acquisition.wrong_bulk_feedback_template'),
-							{
-								classname: 'bg-danger text-light',
-							},
-						);
-						this.isLoading = false;
-					}
+
+					this.errorToastMessage();
+					this.isLoading = false;
 				});
 			}
 		};
@@ -429,5 +437,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	errorToastMessage(): void {
+		this.toastService.show(this.translateService.instant('talent_acquisition.wrong_bulk_feedback_template'), {
+			classname: 'bg-danger text-light',
+		});
 	}
 }
