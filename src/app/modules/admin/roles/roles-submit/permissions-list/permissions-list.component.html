@@ -5,7 +5,7 @@
 			ngbNav
 			#nav="ngbNav"
 			[(activeId)]="active"
-			class="nav d-flex flex-column flex-sm-row gap-2 mt-2 p-0"
+			class="nav d-flex flex-xl-nowrap gap-1 mt-2 p-0"
 			[roles]="'tablist'"
 			[animation]="true"
 			[keyboard]="'changeWithArrows'"
@@ -13,21 +13,21 @@
 			<li
 				*ngFor="let category of categories().controls; let catIndex = index"
 				[ngbNavItem]="catIndex"
-				class="h-100"
+				class="h-100 w-100"
 			>
 				<div>
 					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 						<ng-template #itemTemplate>
 							<a
 								ngbNavLink
-								class="text-capitalize p-0 container m-0 heading-color border rounded w-100"
+								class="text-capitalize p-0 card-container m-0 heading-color border rounded w-100"
 								[ngClass]="{
 									border: !category.value.checked,
 									'border-primary': category.value.checked
 								}"
 							>
 								<div
-									class="d-flex flex-column h-100 justify-content-center align-items-center container text-center p-0"
+									class="d-flex flex-column h-100 justify-content-center align-items-center card-container py-4 text-center p-0"
 								>
 									<div class="icon-container d-flex align-items-center rounded">
 										<i id="icon" class="ri-key-fill p-3 rounded bg-light"></i>

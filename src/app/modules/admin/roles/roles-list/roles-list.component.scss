@@ -1,7 +1,7 @@
 @import 'variables.scss';
+
 .card-alignment {
-	width: 294px;
-	height: 275px;
+	min-height: 250px;
 }
 .roles-list-alignment {
 	height: 142px;
@@ -23,6 +23,7 @@
 		transform: translate(50%, -50%);
 	}
 }
-.status-container {
-	width: 294px;
+
+.role-name-container {
+	z-index: 2;
 }

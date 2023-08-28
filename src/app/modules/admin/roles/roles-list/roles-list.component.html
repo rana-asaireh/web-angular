@@ -30,7 +30,7 @@
 		<div class="col-12 col-md-6 col-lg-4 col-xl-3 p-2" *ngFor="let role of roles.docs">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-column w-100">
+					<div class="d-flex flex-column w-100 card-alignment">
 						<div
 							class="position-relative roles-list-alignment mb-4 w-100"
 							[ngClass]="{ 'bg-primary-100': role.fixed }"
@@ -39,11 +39,15 @@
 								<i class="ri-key-fill fs-31 position-absolute text-primary"></i>
 							</div>
 						</div>
-						<p class="text-center" [ngClass]="{ 'mt-n5': !role.fixed, 'pb-5': role.fixed }">
+						<p
+							class="text-center px-2 text-lg-truncate role-name-container"
+							[ngbTooltip]="role.name"
+							[ngClass]="{ 'mt-n5': !role.fixed }"
+						>
 							{{ role.name }}
 						</p>
 
-						<div class="d-flex justify-content-center pb-5" *ngIf="!role.fixed">
+						<div class="d-flex justify-content-center" *ngIf="!role.fixed">
 							<hyr-update-delete-restore
 								[canDelete]="canDelete && !role.deleted"
 								[canUpdate]="canEdit && !role.deleted"
