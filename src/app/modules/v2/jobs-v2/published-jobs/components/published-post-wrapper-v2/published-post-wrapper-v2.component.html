@@ -16,10 +16,10 @@
 		</div>
 		<div class="w-100">
 			<hyr-no-results-found
-				[noResultsFound]="jobPostsList.docs && jobPostsList.docs.length === 0"
+				[noResultsFound]="jobPostsList?.docs && jobPostsList?.docs?.length === 0"
 				wraperClasses="min-vh-100"
 			></hyr-no-results-found>
-			<div *ngFor="let jobPost of jobPostsList.docs">
+			<div *ngFor="let jobPost of jobPostsList?.docs">
 				<hyr-published-post-item
 					[jobPost]="jobPost"
 					[websiteSettings]="websiteSettings"
@@ -29,7 +29,7 @@
 				</hyr-published-post-item>
 			</div>
 			<hyr-pagination
-				*ngIf="jobPostsList && jobPostsList.totalPages > 1"
+				*ngIf="jobPostsList"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"

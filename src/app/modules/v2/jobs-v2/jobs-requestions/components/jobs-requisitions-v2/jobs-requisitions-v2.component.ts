@@ -24,6 +24,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { Option } from '@shared/components/form-inputs/input-base';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -32,7 +33,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any = {};
+	jobPostList: any;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -60,6 +61,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	type = JOBS_TABS.JOB_REQUISITIONS;
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
+	currentOrgStructureOption: Option | undefined;
 	queryParams: any;
 
 	constructor(
@@ -142,7 +144,29 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				} else {
 					this.isOrgStructureLastPage = true;
 				}
-				this.initUserOrgStructuresDropdown();
+				// if current organization structure not is not exist in organization structure dropdown option
+				if (
+					this.selectedOrgStructId &&
+					!this.userOrgStructures.some(orgStructure => {
+						return orgStructure._id === this.selectedOrgStructId;
+					})
+				) {
+					this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
+						orgStructure => {
+							this.currentOrgStructureOption = {
+								id: -1,
+								key: orgStructure._id,
+								value: orgStructure.name,
+							};
+							this.initUserOrgStructuresDropdown();
+						},
+						() => {
+							this.initUserOrgStructuresDropdown();
+						},
+					);
+				} else {
+					this.initUserOrgStructuresDropdown();
+				}
 			});
 		}
 	}
@@ -183,6 +207,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				};
 			}),
 			value: this.selectedOrgStructId || null,
+			config: { currentOption: this.currentOrgStructureOption },
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -244,7 +269,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

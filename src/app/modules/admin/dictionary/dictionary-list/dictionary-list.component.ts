@@ -193,7 +193,6 @@ export class DictionaryListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	syncTranslations(): void {

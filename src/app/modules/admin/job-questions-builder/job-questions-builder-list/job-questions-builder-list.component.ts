@@ -18,7 +18,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./job-questions-builder-list.component.scss'],
 })
 export class JobQuestionsBuilderListComponent implements OnInit {
-	jobQuestionGroupsList: JobQuestions = { docs: [], limit: 0, totalDocs: 0, totalPages: 0 };
+	jobQuestionGroupsList!: JobQuestions;
 	searchQuery: any = {
 		query: '',
 	};
@@ -80,7 +80,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	deleteModal(form: JobQuestionsGroup): void {
