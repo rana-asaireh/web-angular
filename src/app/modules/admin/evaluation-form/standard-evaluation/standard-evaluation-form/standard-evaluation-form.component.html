@@ -1,7 +1,4 @@
-<div
-	class="w-100 bg-white d-flex flex-column justify-content-center align-items-center standard-evaluation-form"
-	*ngIf="!isLoading"
->
+<div class="w-100 bg-white d-flex flex-column justify-content-center standard-evaluation-form" *ngIf="!isLoading">
 	<div class="w-100 d-flex flex-column justify-content-center align-items-center px-5 pb-2">
 		<div class="w-100 mb-2">
 			<hyr-standard-evaluation-form-head
@@ -34,6 +31,12 @@
 		<h5 class="d-flex justify-content-start section-head">
 			{{ 'settings.evaluation_form.general_comments' | translate }}
 			<span> {{ 'settings.evaluation_form.justification' | translate }}</span>
+			<span
+				*ngIf="evaluationFormGeneralCommentsRequired"
+				[ngbTooltip]="'validation.is_required' | translate"
+				class="text-danger fs-13"
+				>*</span
+			>
 		</h5>
 		<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
 	</div>
@@ -57,7 +60,7 @@
 			>{{ totalScore | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark | number: '1.2-2' }}</span
 		>
 	</div>
-	<div class="d-flex justify-content-center align-items-center my-3 hide-on-print" *ngIf="!isPreview && !disableForm">
+	<div class="d-flex justify-content-end align-items-center my-3 hide-on-print" *ngIf="!isPreview && !disableForm">
 		<hyr-button
 			type="button"
 			classes="btn-outline-primary mx-1"

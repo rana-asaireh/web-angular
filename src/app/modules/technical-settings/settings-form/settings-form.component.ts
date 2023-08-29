@@ -925,6 +925,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	evaluationFormGeneralCommentsRequired: DynamicInput = {
+		key: 'evaluation_form_general_comments_required',
+		label: 'technical_settings.evaluation_form_general_comments_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	uploadCvEducationalQualificationRequired: DynamicInput = {
 		key: 'upload_cv_educational_qualification_required',
@@ -1242,7 +1253,8 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings?.upload_cv_educational_qualification_required;
 			formValue.upload_cv_expected_salary_percentage_range_enabled =
 				websiteSettings?.upload_cv_expected_salary_percentage_range_enabled;
-
+			formValue.evaluation_form_general_comments_required =
+				websiteSettings?.evaluation_form_general_comments_required;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1540,6 +1552,8 @@ export class SettingsFormComponent implements OnInit {
 					.upload_cv_educational_qualification_required,
 				upload_cv_expected_salary_percentage_range_enabled: this.formGroup.value
 					.upload_cv_expected_salary_percentage_range_enabled,
+				evaluation_form_general_comments_required: this.formGroup.value
+					.evaluation_form_general_comments_required,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

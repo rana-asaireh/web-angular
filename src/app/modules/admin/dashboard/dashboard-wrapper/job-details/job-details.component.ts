@@ -11,6 +11,7 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardService } from '../../service/dashboard.service';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -73,6 +74,15 @@ export class JobDetailsComponent implements OnInit {
 				header: 'dashboard.number_of_vacancies',
 				key: 'number_of_vacancies',
 			},
+			...(DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE === status
+				? [
+						{
+							header: 'dashboard.number_of_open_vacancies',
+							key: 'number_of_open_vacancies',
+						},
+				  ]
+				: []),
+
 			{
 				header: 'dashboard.salary_range',
 				key: 'salary_range',
@@ -102,7 +112,7 @@ export class JobDetailsComponent implements OnInit {
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ internal: true });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			this.loadApplications({ page: event?.[0] || 1, internal: true });
+			this.loadApplications({ page: event?.[0] || 1, email: event?.[1] || '', internal: true });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadApplications({ page: 1, email: search, internal: true });
@@ -113,7 +123,7 @@ export class JobDetailsComponent implements OnInit {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
-			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
+			.getApplicationsDetails(objectWithoutNullableDataV2(params), dashboardFilterQueryString.toString())
 			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);
@@ -129,10 +139,12 @@ export class JobDetailsComponent implements OnInit {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
-			.getJobsDetails(status, params, dashboardFilterQueryString.toString())
+			.getJobsDetails(status, objectWithoutNullableDataV2(params), dashboardFilterQueryString.toString())
 			.subscribe((elastic: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = elastic.hits.hits.map((data: Hit) => {
+						const numberOfVacancies = data._source.basic_details.number_of_vacancies;
+
 						return {
 							job_number: data._source.job_post_number,
 							job_title: data._source.basic_details.title,
@@ -142,7 +154,8 @@ export class JobDetailsComponent implements OnInit {
 								?.map((city: DropdownItem) => city.translations?.[this.currentLang]?.job_post)
 								?.join(','),
 							org_structure: data._source.basic_details.org_structure?.name,
-							number_of_vacancies: data._source.basic_details.number_of_vacancies,
+							number_of_vacancies: numberOfVacancies,
+							number_of_open_vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
 							salary_range:
 								data._source.extra_details?.expected_monthly_salary_from !== undefined
 									? data._source.extra_details?.expected_monthly_salary_from +
