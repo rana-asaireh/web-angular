@@ -66,6 +66,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		validations: {
 			exists: true,
 		},
+		config: {
+			vertical: true,
+		},
 		options: [
 			{
 				_id: BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES,
@@ -86,6 +89,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		validations: {
 			exists: true,
+		},
+		config: {
+			vertical: true,
 		},
 		options: [
 			{
