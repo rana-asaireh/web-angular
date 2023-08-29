@@ -11,9 +11,6 @@ export class DefaultParamsInterceptor implements HttpInterceptor {
 		const params = request.params;
 		let clonedHttpParams = new HttpParams();
 		params?.keys()?.forEach((key: string) => {
-			if (key === 'email') {
-				return;
-			}
 			params.getAll(key)?.forEach((value: string) => {
 				clonedHttpParams = value?.toString()?.includes('%')
 					? clonedHttpParams.append(key, encodeURIComponent(encodeURIComponent(value)))
