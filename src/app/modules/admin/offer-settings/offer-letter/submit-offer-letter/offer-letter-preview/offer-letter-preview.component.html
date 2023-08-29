@@ -4,7 +4,9 @@
 	</div>
 	<div class="col-12 col-lg-8 mb-5 offer-preview">
 		<h4 class="text-center my-5 fs-18">{{ offerLetterItemDetails.name }}</h4>
-		<div class="offer-letter-container" [innerHTML]="offerLetterItemDetails.content | safeHtml"></div>
+		<div class="offer-letter-container">
+			<hyr-html-preview [HTML]="offerLetterItemDetails.content | safeHtml"></hyr-html-preview>
+		</div>
 	</div>
 
 	<div class="d-flex col-12 mt-5 p-5">
