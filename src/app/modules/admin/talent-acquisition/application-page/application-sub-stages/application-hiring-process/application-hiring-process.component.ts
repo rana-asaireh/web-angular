@@ -54,6 +54,7 @@ import { InterviewService } from '../../../services/interview.service';
 import { UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InterviewerAvailabilityModalComponent } from './interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
+import { InterviewersCalendarViewModalComponent } from './interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -1070,5 +1071,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.isLoading = false;
 			},
 		);
+	}
+
+	viewInterviewersCalendarClicked(interviewers: string[]): void {
+		const modal = this.modalService.open(InterviewersCalendarViewModalComponent, {
+			size: 'xl',
+			centered: true,
+		});
+		modal.componentInstance.interviewers = interviewers;
 	}
 }

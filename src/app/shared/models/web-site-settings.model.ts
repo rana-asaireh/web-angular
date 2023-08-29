@@ -111,6 +111,7 @@ export interface WebsiteSettings {
 	hide_evaluation_question_weight: boolean;
 	upload_cv_years_of_experience_required: boolean;
 	upload_cv_educational_qualification_required: boolean;
+	evaluation_form_general_comments_required: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
