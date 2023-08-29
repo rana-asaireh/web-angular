@@ -117,6 +117,9 @@
 			</p>
 			<p class="w-50 font-weight-bold px-0">
 				{{ 'talent_acquisition.evaluation_form' | translate }}
+				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger cursor-default fs-13"
+					>*</span
+				>
 			</p>
 			<p *ngIf="!evaluationFormInputs?.length" class="text-left w-100">
 				{{ 'interview.no_interviewers_selected' | translate }}
