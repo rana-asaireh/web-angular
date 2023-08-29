@@ -252,7 +252,8 @@
         "hospitals": "المستشفيات",
         "email": "الإيميل",
         "contract_types": "نوع العقود",
-        "contract_periods":"مدة العقود"
+        "contract_periods":"مدة العقود",
+        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
@@ -723,7 +724,11 @@
         "contractPeriod_update":"تعديل مدة العقد",
         "contractPeriod_delete":"حذف مدة العقد",
         "Officer": "ضابط التهيئة",
-        "candidateSearch_blacklist":"قائمة الحجب للمرشح"
+        "candidateSearch_blacklist":"قائمة الحجب للمرشح",
+        "expectedMonthlySalaryPercentageRanges":"نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_create":"انشاء نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_update":"تعديل نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع"
 
     },
         "survey": {

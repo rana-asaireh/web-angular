@@ -925,7 +925,53 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	evaluationFormGeneralCommentsRequired: DynamicInput = {
+		key: 'evaluation_form_general_comments_required',
+		label: 'technical_settings.evaluation_form_general_comments_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
+	uploadCvEducationalQualificationRequired: DynamicInput = {
+		key: 'upload_cv_educational_qualification_required',
+		label: 'technical_settings.upload_cv_educational_qualification_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	uploadCvYearsOfExperienceRequired: DynamicInput = {
+		key: 'upload_cv_years_of_experience_required',
+		label: 'technical_settings.upload_cv_years_of_experience_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	uploadCvExpectedSalaryPercentageRangeEnabled: DynamicInput = {
+		key: 'upload_cv_expected_salary_percentage_range_enabled',
+		label: 'technical_settings.upload_cv_expected_salary_percentage_range_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1202,6 +1248,13 @@ export class SettingsFormComponent implements OnInit {
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
 			formValue.hide_evaluation_question_weight = websiteSettings?.hide_evaluation_question_weight;
+			formValue.upload_cv_years_of_experience_required = websiteSettings?.upload_cv_years_of_experience_required;
+			formValue.upload_cv_educational_qualification_required =
+				websiteSettings?.upload_cv_educational_qualification_required;
+			formValue.upload_cv_expected_salary_percentage_range_enabled =
+				websiteSettings?.upload_cv_expected_salary_percentage_range_enabled;
+			formValue.evaluation_form_general_comments_required =
+				websiteSettings?.evaluation_form_general_comments_required;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1494,6 +1547,13 @@ export class SettingsFormComponent implements OnInit {
 				enable_expired_system: this.formGroup.value.enable_expired_system,
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
 				hide_evaluation_question_weight: this.formGroup.value.hide_evaluation_question_weight,
+				upload_cv_years_of_experience_required: this.formGroup.value.upload_cv_years_of_experience_required,
+				upload_cv_educational_qualification_required: this.formGroup.value
+					.upload_cv_educational_qualification_required,
+				upload_cv_expected_salary_percentage_range_enabled: this.formGroup.value
+					.upload_cv_expected_salary_percentage_range_enabled,
+				evaluation_form_general_comments_required: this.formGroup.value
+					.evaluation_form_general_comments_required,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

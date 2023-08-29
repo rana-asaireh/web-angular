@@ -27,7 +27,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		private route: ActivatedRoute,
 		private filtersV2Service: FiltersV2Service,
 	) {}
-
+	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
@@ -168,7 +168,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {
-		this.modalService.open(modalRef, { centered: true, size }).result.then(
+		this.modalService.open(modalRef, { centered: true, size, backdrop: 'static' }).result.then(
 			() => {},
 			() => {},
 		);

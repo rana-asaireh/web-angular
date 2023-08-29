@@ -86,4 +86,5 @@ export const DASHBOARD_JOB_STATUS = {
 	TRANSFER: 'transfer',
 	SOURCING: 'sourcing',
 	BALANCE: 'balance',
+	PUBLISHED_ACTIVE: 'published-active',
 };

@@ -358,6 +358,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		caused_by?: string;
 		notify_candidate?: boolean;
 		bulk_back_to_stage: boolean;
+		file_upload_selected_applicantsIds?: string[];
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -385,7 +386,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
 			selection_criteria: $event.selectionCriteria,
-			selected_applications: this.selectedApplicantsIds,
+			selected_applications:
+				$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+					? $event.file_upload_selected_applicantsIds
+					: this.selectedApplicantsIds,
 			all_applications: !!this.selectedAll,
 			search_query: this.searchQuery,
 			rejection_reason: $event.rejection_reason,

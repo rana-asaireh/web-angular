@@ -175,6 +175,10 @@
        "enable_expired_system":"تمكين النظام منتهي الصلاحية",
         "renew_system_remaining_days":"تجديد أيام النظام المتبقية",
         "can_reschedule_interview" : "يستطيع تقديم طلب إعادة تحديد مقابلة",
-        "hide_question_weight":"إخفاء وزن السؤال"
+        "hide_question_weight":"إخفاء وزن السؤال",
+        "upload_cv_educational_qualification_required":" تحميل السيرة الذاتية - المؤهل التعليمي مطلوب",
+        "upload_cv_years_of_experience_required":"تحميل السيرة الذاتية - سنوات الخبرة مطلوبة",
+        "upload_cv_expected_salary_percentage_range_enabled":"تحميل السيرة الذاتية - تفعيل نطاق نسبة الراتب الشهري المتوقع",
+        "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة"
     }
 }
