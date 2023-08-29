@@ -89,7 +89,11 @@ export class InviewsService {
 		);
 	}
 
-	getTargetedProfiles(params?: { name: string; page: number; status: string }): Observable<InviewsTargetedProfiles> {
+	getTargetedProfiles(params?: {
+		name?: string;
+		page?: number;
+		status?: string;
+	}): Observable<InviewsTargetedProfiles> {
 		return this.http.get<InviewsTargetedProfiles>(apiPaths.integrations.inviews.getAllTargetedProfiles, { params });
 	}
 

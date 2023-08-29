@@ -403,6 +403,7 @@
 				[formGroup]="form"
 				(dropDownChanged)="inviewsDropdownChanged($event)"
 				(dropDownCleared)="inviewsDropdownChanged($event, true)"
+				(dropDownSearch)="loadInviewsJobs($event)"
 				[keyReference]="keyReference"
 				[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
 				class="col-md-8"

@@ -2894,9 +2894,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
-	loadInviewsJobs(): void {
+	loadInviewsJobs(event?: any): void {
 		let inviewsJobsOptions: DynamicOption[];
-		this.inviewsService.getTargetedProfiles().subscribe(inviewsJobs => {
+		this.inviewsService.getTargetedProfiles({ name: event?.data?.term || '' }).subscribe(inviewsJobs => {
 			inviewsJobsOptions = inviewsJobs.docs.map(job => {
 				return {
 					_id: job._id,
@@ -2904,18 +2904,25 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					details: job,
 				};
 			});
-			this.inviewsOptions = inviewsJobsOptions;
+			if (event) {
+				event.input.options = inviewsJobsOptions;
+			} else {
+				this.inviewsOptions = inviewsJobsOptions;
+			}
 			this.initializeInviewsData();
 		});
 	}
 
 	initializeInviewsData(): void {
-		this.inviewsDropdowns?.forEach(dropdown => {
+		this.inviewsDropdowns?.forEach((dropdown, index) => {
 			if (this.selectedInviewsData?.[dropdown.key]) {
 				this.modifyInviewsJobsOption(
 					(this.selectedInviewsData?.[dropdown.key] as InviewsTargetedProfileGetModel)._id,
 					true,
 				);
+				if (this.inviewsLanguageSwitches?.[index]?.validations) {
+					this.inviewsLanguageSwitches[index].validations = { exists: true };
+				}
 			}
 		});
 		this.refreshInviewsDropdownsOptions();
