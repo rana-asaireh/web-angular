@@ -16,6 +16,7 @@ import { UniversitiesComponent } from '../universities/universities.component';
 import { VisaManagementComponent } from '../visa-management/visa-management.component';
 import { VisaStatusesComponent } from '../visa-status/visa-statuses.component';
 import { NoticePeriodsComponent } from '../notice-periods/notice-periods.component';
+import { ExpectedSalaryPercentageRangesComponent } from '../expected-salary-percentage-ranges/expected-salary-percentage-ranges.component';
 
 const routes: Routes = [
 	{ path: 'sectors', component: SectorsComponent },
@@ -35,6 +36,7 @@ const routes: Routes = [
 	{ path: 'visa-management', component: VisaManagementComponent },
 	{ path: 'locations', component: LocationsComponent },
 	{ path: 'notice-periods', component: NoticePeriodsComponent },
+	{ path: 'expected-salary-percentage-ranges', component: ExpectedSalaryPercentageRangesComponent },
 ];
 
 export default routes;

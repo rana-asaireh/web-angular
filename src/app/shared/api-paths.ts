@@ -317,6 +317,14 @@ export const apiPaths = {
 				delete: environment.apiPath + '/contract-periods/{id}?type={type}',
 				update: environment.apiPath + '/contract-periods/{id}?type={type}',
 			},
+			expected_monthly_salary_percentage_ranges: {
+				get: environment.apiPath + '/expected-salary-percentage-ranges/{id}?type={type}',
+				list: environment.apiPath + '/expected-salary-percentage-ranges?type={type}',
+				find: environment.apiPath + '/expected-salary-percentage-ranges?type={type}',
+				create: environment.apiPath + '/expected-salary-percentage-ranges?type={type}',
+				delete: environment.apiPath + '/expected-salary-percentage-ranges/{id}?type={type}',
+				update: environment.apiPath + '/expected-salary-percentage-ranges/{id}?type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,

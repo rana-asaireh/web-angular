@@ -254,6 +254,7 @@
         "remark": "ملاحظة",
         "agency": "الوكالة",
         "agencies": "الوكالات",
-        "preferred_currency": "العملة المفضلة"
+        "preferred_currency": "العملة المفضلة",
+        "expected_monthly_salary_percentage_range":"نطاق نسبة الراتب الشهري المتوقع"
     }
 }

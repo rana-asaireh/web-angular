@@ -103,6 +103,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		this.loadVisaStatus(1, '', true);
 		this.loadExperienceSector(1);
 		this.loadGenders(1);
+		this.loadExpectedMonthlySalaryRange(1);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -145,6 +146,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			upload_cv_years_of_experience_required,
 			upload_cv_educational_qualification_required,
 			apply_new_agency_work_flow,
+			upload_cv_expected_salary_percentage_range_enabled,
 		} = this.websiteSettings;
 		const candidateIdAndisAgency = this.candidateId && this.isAgency;
 
@@ -274,13 +276,26 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				validation: { required: false, min: 0, max: 10000000 },
 				config: { hideField: true },
 			}),
-			new TextBox({
-				key: 'expected_monthly_salary',
-				type: 'number',
-				label: 'agency.expected_salary',
-				validation: { required: false, min: 0, max: 10000000 },
-				config: { hideField: true },
-			}),
+			upload_cv_expected_salary_percentage_range_enabled
+				? new Dropdown({
+						key: 'expected_monthly_salary_percentage_range',
+						label: 'agency.salary_percentage_range',
+						config: {
+							isSearchable: true,
+							currentOption: {},
+							hideField: true,
+						},
+						options: [],
+						validation: { required: false },
+				  })
+				: new TextBox({
+						key: 'expected_monthly_salary',
+						type: 'number',
+						label: 'agency.expected_salary',
+						validation: { required: false, min: 0, max: 10000000 },
+						config: { hideField: true },
+				  }),
+
 			new Datepicker({
 				key: 'availability',
 				label: 'agency.availability',
@@ -476,6 +491,18 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	loadExpectedMonthlySalaryRange(page: number, term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.expected_monthly_salary_percentage_ranges,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((response: any) => {
+				this.populateDropdownValues(response, 'expected_monthly_salary_percentage_range');
+			});
+	}
+
 	populateDropdownValues(response: any, fieldName: string): void {
 		const currentLang = this.translateService.currentLang.toUpperCase();
 		const fieldIndex = this.schemas.findIndex(field => {
@@ -518,6 +545,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				this.loadExperienceSector(1, event.data.term);
 				break;
 			case 'gender':
+				this.loadGenders(1, event.data.term);
+				break;
+			case 'expected_monthly_salary_percentage_range':
 				this.loadGenders(1, event.data.term);
 				break;
 			default:
