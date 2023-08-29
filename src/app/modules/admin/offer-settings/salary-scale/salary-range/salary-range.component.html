@@ -30,7 +30,7 @@
 			{{ 'settings.offer_settings.no_results_found' | translate }}
 		</div>
 		<hyr-pagination
-			*ngIf="salaryRangesList && salaryRangesList.totalPages > 1"
+			*ngIf="salaryRangesList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

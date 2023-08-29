@@ -153,6 +153,7 @@
         "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
         "renew":"Renew",
         "warning": "Warning",
-        "comma":","
+        "comma":",",
+        "data_not_allowed": "The data you are trying to enter is not allowed"
     }
 }

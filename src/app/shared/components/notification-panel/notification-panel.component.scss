@@ -1,3 +1,4 @@
+@import '/src/app/styles/variables.scss';
 .notification-panel-container {
 	background: none;
 	width: 0;
@@ -52,5 +53,12 @@ aside {
 		right: auto;
 		left: 0;
 		overflow: hidden;
+	}
+}
+@media (max-width: map-get($grid-breakpoints, 'lg')) {
+	aside {
+		&.open {
+			width: 100%;
+		}
 	}
 }

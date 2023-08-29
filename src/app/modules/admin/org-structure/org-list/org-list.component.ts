@@ -90,7 +90,6 @@ export class OrgListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	deleteModal(orgItem: OrgStructure): void {

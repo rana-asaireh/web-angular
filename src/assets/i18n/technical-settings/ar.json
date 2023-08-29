@@ -174,7 +174,7 @@
        "system_remaining_days":"الايام المتبقية للنظام",
        "enable_expired_system":"تمكين النظام منتهي الصلاحية",
         "renew_system_remaining_days":"تجديد أيام النظام المتبقية",
-        "can_reschedule_interview" : "يستطيع تقديم طلب إعادة تحديد مقابلة"
-
+        "can_reschedule_interview" : "يستطيع تقديم طلب إعادة تحديد مقابلة",
+        "hide_question_weight":"إخفاء وزن السؤال"
     }
 }

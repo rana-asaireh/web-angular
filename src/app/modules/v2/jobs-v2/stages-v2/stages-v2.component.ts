@@ -276,7 +276,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

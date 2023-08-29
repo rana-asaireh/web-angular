@@ -22,6 +22,7 @@ import { Location } from '@angular/common';
 import { ApplicationDetailService } from '../../application-page/application-detail.service';
 import { Admin } from '@shared/models/job-post.model';
 import { PublicAction } from '@shared/models/public-action-modal';
+import { Tag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-candidate-profile',
@@ -106,16 +107,8 @@ export class CandidateProfileComponent implements OnInit {
 	}
 
 	addTags(event: { tags: (string | { label: string })[] }): void {
-		if (event.tags.length) {
-			event.tags = event.tags.map(tag => {
-				if (typeof tag === 'string') {
-					return { label: tag };
-				}
-				return tag;
-			});
-		}
-		const tags = this.tagsService.concatenateTags(event, this.profile);
-		this.profile.tags = [...tags];
+		const tags = this.tagsService.generateTags(event);
+		this.profile.tags = tags as Tag[];
 		this.submitTags(tags, this.profile._id);
 	}
 

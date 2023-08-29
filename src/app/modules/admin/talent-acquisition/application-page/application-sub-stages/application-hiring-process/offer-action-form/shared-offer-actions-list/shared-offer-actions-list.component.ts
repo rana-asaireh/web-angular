@@ -95,7 +95,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		this.param = { ...this.param, page: this.paginationService.pagination.page };
-		this.paginationService.updateURL();
 	}
 
 	viewMoreClicked($event: { offer: JobOffers; page: number }): void {
