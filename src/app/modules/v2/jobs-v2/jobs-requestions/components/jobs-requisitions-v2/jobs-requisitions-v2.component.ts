@@ -82,7 +82,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('posts', this.postsFormGroup);
-		this.checkPermissions();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedOrgStructId = this.queryParams?.org;
@@ -91,7 +90,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					? false
 					: true;
 			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
-
+			this.checkPermissions();
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadOrganizationStructures();
 			this.loadPosts();
@@ -108,9 +107,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
-				this.form.controls.jobRequisitionType.setValue(
-					this.queryParams?.requisitionType || JOB_POST_GENERAL.RECEIVED,
-				);
+				this.form.controls.jobRequisitionType.setValue(JOB_POST_GENERAL.RECEIVED);
 			});
 			this.form.controls.jobRequisitionType.disable();
 			this.received = true;
@@ -120,7 +117,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.queryParams?.requisitionType || JOB_POST_GENERAL.SENT,
 				);
 			});
-			this.received = false;
+			this.received = this.queryParams?.requisitionType === JOB_POST_GENERAL.RECEIVED;
 		}
 	}
 
