@@ -12,10 +12,10 @@
 				<div class="fs-14" *ngIf="jobDetails?.basic_details?.org_structure_units?.length">
 					<span>{{ 'man_power_plan.units' | translate }}:</span>
 					<span class="mr-2" *ngFor="let unit of jobDetails?.basic_details?.org_structure_units; let last">
-						{{ unit?.translations?.[lang]?.name ||  unit.name
-
-
-						}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
+						{{ 
+							unit?.translations?.[lang]?.name ||  unit.name
+						}}
+						<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 					</span>
 				</div>
 			</div>
@@ -63,6 +63,7 @@
 				(sortingCriteriaUpdated)="getJobDetails(jobId)"
 				[stagesList]="stagesList"
 				[websiteSettings]="websiteSettings"
+				[selectedApplicantsIds]="selectedApplicantsIds"
 			></hyr-applicants-top-bar>
 		</div>
 		<div class="mb-3" *ngIf="selectionActions?.length || activeStage?._id">
