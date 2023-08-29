@@ -11,6 +11,7 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardService } from '../../service/dashboard.service';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -102,7 +103,7 @@ export class JobDetailsComponent implements OnInit {
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ internal: true });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			this.loadApplications({ page: event?.[0] || 1, internal: true });
+			this.loadApplications({ page: event?.[0] || 1, email: event?.[1] || '', internal: true });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadApplications({ page: 1, email: search, internal: true });
@@ -113,7 +114,7 @@ export class JobDetailsComponent implements OnInit {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
-			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
+			.getApplicationsDetails(objectWithoutNullableDataV2(params), dashboardFilterQueryString.toString())
 			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);
@@ -129,7 +130,7 @@ export class JobDetailsComponent implements OnInit {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
-			.getJobsDetails(status, params, dashboardFilterQueryString.toString())
+			.getJobsDetails(status, objectWithoutNullableDataV2(params), dashboardFilterQueryString.toString())
 			.subscribe((elastic: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = elastic.hits.hits.map((data: Hit) => {
