@@ -25,7 +25,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() totalScore = 0;
 	@Input() content = '';
 	@Input() candidateName = '';
-	@Input() candidate_refrance_no = '';
+	@Input() candidate_reference_no = '';
 	@Input() markingCriteria: EvaluationMarkingCriterion[] = [];
 	@Input() recommendationOptions: RecommendationOption[] = [];
 	@Input() evaluationFormName = '';
@@ -69,7 +69,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
 						?.join(this.translateService.instant('others.comma') + ' '),
 				)
-				.replace(/\$\{candidate_refrance_no\}/g, this.candidate_refrance_no)
+				.replace(/\$\{candidate_reference_no\}/g, this.candidate_reference_no)
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template
@@ -103,6 +103,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					evaluationFormScore: this.evaluationFormScore,
 					showComment: this.showComment,
 					hideQuestionWeight: this.hideQuestionWeight,
+					evaluationFormGeneralCommentsRequired: settings.evaluation_form_general_comments_required,
 				},
 			};
 		});

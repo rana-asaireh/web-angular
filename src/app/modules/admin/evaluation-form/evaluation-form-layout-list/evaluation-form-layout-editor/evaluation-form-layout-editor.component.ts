@@ -26,7 +26,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		'${company_name}',
 		'${content}',
 		'${candidate_name}',
-		'${candidate_refrance_no}',
+		'${candidate_reference_no}',
 		'${interviewers}',
 	];
 	editorContent = '';
