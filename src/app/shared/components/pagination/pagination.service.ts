@@ -11,6 +11,7 @@ export class PaginationService {
 	PAGE = 1;
 	PAGE_LIMIT = 10;
 	pagination: Pagination = getPaginationInitials();
+	replaceUrl = false;
 
 	constructor(private route: ActivatedRoute, private router: Router) {}
 
@@ -21,15 +22,19 @@ export class PaginationService {
 	setPagination(page: number = 1, collectionSize?: number, pageSize?: number): void {
 		if (this.pagination) {
 			this.pagination.page = page;
-			this.pagination.collectionSize = collectionSize || this.pagination.collectionSize;
-			this.pagination.pageSize = pageSize || this.pagination.pageSize;
+			this.pagination.collectionSize = collectionSize ?? this.pagination.collectionSize;
+			this.pagination.pageSize = pageSize ?? this.pagination.pageSize;
+			// in case if the selected page is bigger than total pages (change the page from url) , we need to replace the url
+			if (this.pagination.page > Math.ceil(this.pagination.collectionSize / this.pagination.pageSize)) {
+				this.replaceUrl = true;
+			}
 		}
-		this.updateURL(this.pagination.page);
 	}
 
 	changePage(page: number): void {
 		this.selectedPage = page;
 		this.setPagination(page, this.pagination.collectionSize, this.pagination.pageSize);
+		this.updateURL(page);
 	}
 
 	updateURL(page?: number): void {
@@ -39,7 +44,9 @@ export class PaginationService {
 				...this.route.snapshot.queryParams,
 				page: page ? page : this.pagination.page,
 			},
+			replaceUrl: this.replaceUrl,
 		});
+		this.replaceUrl = false;
 	}
 
 	resetPage(): void {

@@ -89,6 +89,7 @@ export const INPUT_ACTION = {
 	UPDATE: 'update',
 };
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
+export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const WILD_REGEX = /.*/;
@@ -111,6 +112,7 @@ export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
 	LINKEDIN: 'linkedin',
 	SSO: 'sso',
+	UAE_PASS: 'uaepass',
 };
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const EXPORTABLE_FIELD_TYPE = {

@@ -115,15 +115,6 @@ export class FoldersComponent implements OnInit {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					// load data from the previous page if the deleted element was the last one in the current page
-					if (
-						this.paginationService.pagination.page > 1 &&
-						this.paginationService.pagination.collectionSize ===
-							this.paginationService.pagination.pageSize * this.paginationService.pagination.page -
-								(this.paginationService.pagination.pageSize - 1)
-					) {
-						this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
-					}
 					this.getFolders();
 				});
 			})
@@ -170,6 +161,5 @@ export class FoldersComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

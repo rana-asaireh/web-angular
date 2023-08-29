@@ -1,5 +1,9 @@
+import { ApprovedByJobSeeker } from './applicant';
 import { AggregationBucket, Aggregations } from './elastic.model';
+import { PaginatedResponse } from './paginated.model';
 import { Translation } from './translations.model';
+import { ApproversData } from '@shared/models/hiring-offer.model';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 
 export interface ApplicantsByLocation {
 	country: string;
@@ -115,6 +119,7 @@ export interface AverageNumbers {
 	days_to_hire?: string;
 	total_job_applications?: number;
 	total_number_of_views?: number;
+	total_number_of_rejected_offers?: number;
 }
 
 export interface Percentage {
@@ -168,6 +173,7 @@ export interface JobApplicationDataElastic {
 	jobAnalysis: JobAnalysis;
 	jobPostCount: JobPostsCount;
 	jobPostingStats: MonthlyDataElastic;
+	total_number_of_rejected_offers?: number;
 }
 
 export interface StagesElasticResponse {
@@ -199,4 +205,26 @@ export interface DashboardTableButton {
 	isButton: boolean;
 	icon: string;
 	clicked: () => void;
+}
+
+export interface DashboardRejectedOffer {
+	_id: string;
+	org_structure: string;
+	candidate_name: string;
+	candidate_email: string;
+	reference_number: number;
+	job_number: number;
+	job_title: string;
+	approved_by_approvers: number;
+	offer_file: string;
+	created_at: Date;
+	translations: Translation;
+	approvers: ApproversData;
+	approved_by_jobseeker: ApprovedByJobSeeker;
+	country: DropdownItem;
+	city: DropdownItem[];
+}
+
+export interface DashboardRejectedOffersList extends PaginatedResponse {
+	docs: DashboardRejectedOffer[];
 }

@@ -94,6 +94,11 @@ export class LoginComponent implements OnInit {
 			if (ssoProvider) {
 				this.initializeSSO(ssoProvider);
 			}
+
+			const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
+			if (uaePassProvider) {
+				this.initUaePass();
+			}
 			this.loginProviders = data;
 		});
 	}
@@ -135,6 +140,28 @@ export class LoginComponent implements OnInit {
 				);
 			}
 		});
+	}
+
+	initUaePass(): void {
+		if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			if (queryParams.code) {
+				this.isLoading = true;
+				this.authService.uaePassLogin(queryParams.code).subscribe(
+					() => {
+						this.onLoginPassed();
+						this.isLoading = false;
+					},
+					() => {
+						this.authService.uaePassLogout(this.websiteSettings);
+					},
+				);
+			} else if (queryParams.error_description) {
+				this.toastService.show(queryParams.error_description, {
+					classname: 'bg-danger text-light',
+				});
+			}
+		}
 	}
 
 	submitLogin = (loginData: any) => {

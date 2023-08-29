@@ -1,5 +1,8 @@
 {
     "fields_list": {
+        "full_name_in_ar" :"Arabic Full Name",
+        "first_name_ar" :"Arabic First Name",
+        "last_name_ar" :"Arabic Last Name",
         "show_deleted": "Show deleted",
         "hide_deleted": "Hide deleted",
         "agency_applications" : "Applications",
@@ -17,6 +20,7 @@
         "profile_pic": "Profile Picture",
         "elevator_pitch": "Elevator Pitch",
         "other_search": "Others",
+        "universities":"Universities",
         "shared_jobs": "Shared Jobs",
         "shared_applications": "Shared Applications",
         "employees": "Employees",
@@ -252,6 +256,10 @@
         "registration_date_from": "Registration Date From",
         "sign_up_date": "Sign Up Date",
         "basic information": "Basic Information",
-        "Enter Your Employment Number": "Enter Your Employment Number "
+        "Enter Your Employment Number": "Enter Your Employment Number ",
+        "active_offers":"Active offers",
+        "rejection_date_to":"Rejection date to",
+        "rejection_date_from":"Rejection date from",
+        "blacklisted":"Blacklisted"
     }
 }

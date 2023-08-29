@@ -14,9 +14,8 @@
 					class="mr-2 text-body fs-14"
 					*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
 				>
-					{{ unit?.translations?.[lang]?.name || unit.name
-
-					}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
+					{{ unit?.translations?.[lang]?.name || unit.name}}
+					<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 				</span>
 			</div>
 			<div *ngIf="hiringMgrsStr !== ''">
@@ -49,6 +48,7 @@
 				*ngIf="isAdmin && jobPost"
 				[actions]="actions"
 				(tagsAdded)="addTags($event)"
+				(loadCandidateData)="loadApplication()"
 			></hyr-applicant-actions-list>
 		</div>
 	</div>
@@ -62,7 +62,7 @@
 		<div *ngIf="!application" class="col-12">
 			<hyr-spinner></hyr-spinner>
 		</div>
-		<div class="col-12 col-md-9 px-1" *ngIf="application">
+		<div class="col-12 col-lg-9 px-1" *ngIf="application">
 			<hyr-application-stages
 				[application]="application"
 				[stages]="stages"

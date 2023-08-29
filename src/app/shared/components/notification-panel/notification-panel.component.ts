@@ -10,6 +10,7 @@ import { ModalComponent } from '../modal/modal.component';
 })
 export class NotificationPanelComponent implements OnInit {
 	@Input() isNotificationPanelShown = false;
+	@Input() unseenNotificationsCount!: number;
 	@Output() showNotificationPanelClicked = new EventEmitter();
 	notifications!: NotificationsList;
 
@@ -54,6 +55,9 @@ export class NotificationPanelComponent implements OnInit {
 			});
 		}
 	}
+	clickedOutside(): void {
+		this.showNotificationPanelClicked.emit();
+	}
 
 	onNotificationsScroll($event: { target: EventTarget | null }): void {
 		if ($event?.target) {
@@ -65,5 +69,11 @@ export class NotificationPanelComponent implements OnInit {
 				this.loadNextPage();
 			}
 		}
+	}
+
+	onMarkAllRead(): void {
+		this.notificationsService.markAllAsSeen().subscribe(() => {
+			this.loadNotifications();
+		});
 	}
 }

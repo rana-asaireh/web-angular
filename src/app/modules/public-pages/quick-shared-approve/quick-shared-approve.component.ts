@@ -45,6 +45,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	actionStatus!: ActionStatus;
 	interviews?: InterviewGETModel[];
 	documents?: ApplicantDocument[];
+	offerStage?: Stage;
 	showPublicAction = false;
 	actionType = '';
 	actionToken = '';
@@ -114,6 +115,9 @@ export class QuickSharedApproveComponent implements OnInit {
 						this.jobPost = data?.job_application?.job_post;
 						this.interviews = data.interviews;
 						this.documents = data.documents;
+						this.offerStage = this.application?.job_post.stages_clone?.find((stage: Stage) => {
+							return stage._id === this.application?.current_stage.stage._id;
+						});
 					} else if (data?.job_post) {
 						this.jobPost = data.job_post;
 					}
@@ -131,7 +135,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.actionType = data?.action;
 					this.showPublicAction = !!!data.action_status;
 					const currentStage = this.jobPost.stages_clone?.find(
-						(stageClone: Stage) => stageClone._id === this.offer.stage,
+						(stageClone: Stage) => stageClone._id === this.offer?.stage,
 					);
 					this.currentStageName =
 						currentStage?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]

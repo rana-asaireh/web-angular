@@ -5,7 +5,7 @@ export interface ChecklistAction {
 	checked?: boolean;
 	file?: string;
 	created_by: {
-		_id: string;
+		_id: User;
 		name: string;
 		type: string;
 		at: string;

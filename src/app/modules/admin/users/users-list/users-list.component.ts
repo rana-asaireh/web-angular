@@ -23,7 +23,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
-	usersList: UsersList = { page: 0, limit: 0, totalDocs: 0 };
+	usersList!: UsersList;
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
 	loading = false;
@@ -91,9 +91,9 @@ export class UsersListComponent implements OnInit {
 			this.setExtraFiltersValues(queryParams);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadUsers();
+			this.initFilters(this.route.snapshot.queryParams);
 		});
 		this.initRoles();
-		this.initFilters(this.route.snapshot.queryParams);
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
@@ -101,12 +101,18 @@ export class UsersListComponent implements OnInit {
 		if (param?.roles) {
 			this.searchQuery = { ...this.searchQuery, roles: param?.roles };
 			this.extraFilters[0].answer = Array.isArray(param?.roles) ? param?.roles : [param?.roles];
+		} else {
+			//reset role input
+			this.extraFilters[0].answer = [];
 		}
 		if (param?.org_structures) {
 			this.searchQuery = { ...this.searchQuery, org_structures: param?.org_structures };
 			this.extraFilters[1].answer = Array.isArray(param?.org_structures)
 				? param?.org_structures
 				: [param?.org_structures];
+		} else {
+			//reset organization input
+			this.extraFilters[1].answer = [];
 		}
 	}
 
@@ -142,8 +148,8 @@ export class UsersListComponent implements OnInit {
 					options: roles.docs?.map((role: Role) => {
 						return {
 							_id: role._id,
-							option: role.translations?.[userLanguage]?.name,
-							label: role.translations?.[userLanguage]?.name,
+							option:
+								role?.fixed && role?.translations ? role.translations?.[userLanguage]?.name : role.name,
 						};
 					}),
 				};
@@ -244,7 +250,6 @@ export class UsersListComponent implements OnInit {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		this.searchQuery.page = this.paginationService.pagination.page;
-		this.paginationService.updateURL();
 	}
 
 	showFixedRoleDescription(role: Role): void {
@@ -275,9 +280,10 @@ export class UsersListComponent implements OnInit {
 					return {
 						id: index,
 						key: role?._id,
-						value: role?.translations
-							? role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name
-							: role?.name,
+						value:
+							role?.fixed && role?.translations
+								? role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name
+								: role?.name,
 					};
 				});
 			});

@@ -26,6 +26,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Option } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -35,11 +36,12 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any = {};
+	jobPostList: any;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
 	selectedOrgStructId = '';
+	currentOrgStructureOption: Option | undefined;
 	received = false;
 	params: any = {};
 	selectedJobs: string[] = [];
@@ -89,7 +91,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.loadOrganizationStructures();
 		this.getWebsiteSettings();
 	}
 
@@ -114,6 +115,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			}
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadOrganizationStructures();
 			this.loadPosts();
 		});
 	}
@@ -133,7 +135,28 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 				} else {
 					this.isOrgStructureLastPage = true;
 				}
-				this.initUserOrgStructuresDropdown();
+				if (
+					this.selectedOrgStructId &&
+					!this.userOrgStructures.some(orgStructure => {
+						return orgStructure._id === this.selectedOrgStructId;
+					})
+				) {
+					this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
+						orgStructure => {
+							this.currentOrgStructureOption = {
+								id: -1,
+								key: orgStructure._id,
+								value: orgStructure.name,
+							};
+							this.initUserOrgStructuresDropdown();
+						},
+						() => {
+							this.initUserOrgStructuresDropdown();
+						},
+					);
+				} else {
+					this.initUserOrgStructuresDropdown();
+				}
 			});
 		}
 	}
@@ -195,13 +218,14 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 					value: value.name,
 				};
 			}),
-			value: this.selectedOrgStructId || '',
+			value: this.selectedOrgStructId || null,
+			config: { currentOption: this.currentOrgStructureOption },
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
 			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 		);
-		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || '');
+		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || null);
 		this.ref.detectChanges();
 	}
 
@@ -255,7 +279,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

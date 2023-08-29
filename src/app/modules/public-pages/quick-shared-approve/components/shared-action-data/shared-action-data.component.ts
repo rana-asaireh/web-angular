@@ -1,9 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Admin, JobPostGETModel } from '@shared/models/job-post.model';
+import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
@@ -22,6 +24,7 @@ export class SharedActionDataComponent implements OnInit {
 	@Input() approver!: Admin | JobSeeker;
 	@Input() interviews?: InterviewGETModel[];
 	@Input() documents?: ApplicantDocument[];
+	@Input() offerStage?: Stage;
 	@Input() pageActions!: {
 		PROFILE_ACTION: string;
 		APPROVER_OFFER_ACTION: string;
@@ -31,17 +34,35 @@ export class SharedActionDataComponent implements OnInit {
 	};
 	@Input() currentStageName!: string;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
+	recruiters = '';
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;
+	language = '';
 
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.showCandidateDetails = this.canShowCandidateDetails();
-		this.translateService.getTranslation(this.currentUserService.getCurrentLanguage()).subscribe(() => {
+		this.language = this.currentUserService.getCurrentLanguage();
+		this.translateService.getTranslation(this.language).subscribe(() => {
 			this.setPageDetails();
 		});
+		this.fillRecruiters();
+	}
+
+	fillRecruiters(): void {
+		const recruitersObject =
+			this.actionType === this.pageActions.JOB_REQUISITION_ACTION
+				? this.jobPost?.basic_details?.recruiters
+				: this.actionType === this.pageActions.APPROVER_OFFER_ACTION
+				? this.jobItem?.job_post?.basic_details?.recruiters
+				: undefined;
+		if (recruitersObject) {
+			this.recruiters = recruitersObject
+				.map(recruiter => recruiter.full_name)
+				.join(this.language === LANGUAGE.AR ? ' ، ' : ' , ');
+		}
 	}
 
 	actionClickedEvent(): void {

@@ -1,12 +1,20 @@
-<div
-	class="notification-panel-container"
-	(click)="showNotificationPanelClicked.emit()"
-	[ngClass]="isNotificationPanelShown ? 'open' : ''"
->
+<div class="notification-panel-container" [ngClass]="isNotificationPanelShown ? 'open' : ''">
+	<div class="left-side" [ngClass]="isNotificationPanelShown ? 'open' : ''" (click)="clickedOutside()"></div>
 	<aside class="position-fixed bg-white h-100 d-flex flex-column" [ngClass]="isNotificationPanelShown ? 'open' : ''">
 		<div class="p-3 d-flex justify-content-between border-bottom">
-			<h2 class="fs-18">Notification</h2>
-			<a class="cursor-pointer">
+			<h2 class="fs-18" [ngClass]="unseenNotificationsCount ? ' d-none d-md-block' : ''">
+				{{ 'settings.notifications' | translate }}
+			</h2>
+			<a class="cursor-pointer" (click)="onMarkAllRead()" *ngIf="unseenNotificationsCount">
+				<span class="text-blue fs-12">
+					{{ 'settings.mark_all_as_read' | translate }}
+				</span>
+			</a>
+			<a
+				class="cursor-pointer"
+				[ngClass]="unseenNotificationsCount ? 'd-block   d-md-none  ' : ''"
+				(click)="showNotificationPanelClicked.emit()"
+			>
 				<span class="icon material-icons"> close </span>
 			</a>
 		</div>

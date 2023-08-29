@@ -9,7 +9,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CONTROLLER_TYPES, INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
-
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
@@ -124,15 +123,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 	}
 
 	addTags(event: { tags: (string | { label: string })[] }, candidate: JobSeeker): void {
-		if (event.tags.length) {
-			event.tags = event.tags.map(tag => {
-				if (typeof tag === 'string') {
-					return { label: tag };
-				}
-				return tag;
-			});
-		}
-		const tags = this.tagsService.concatenateTags(event, candidate);
+		const tags = this.tagsService.generateTags(event);
 		this.submitTags(tags, candidate._id);
 	}
 

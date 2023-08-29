@@ -25,9 +25,6 @@ export class LoginProvidersComponent implements OnInit {
 			hideTopLabel: true,
 			isSwitch: true,
 		},
-		validation: {
-			required: true,
-		},
 	});
 
 	// This map will contain the inputs for each login provider
@@ -53,14 +50,15 @@ export class LoginProvidersComponent implements OnInit {
 			const inputs: { [param: string]: InputBase } = {};
 			const providerGroup = new FormGroup({});
 			inputs.enabled = this.enabledInput;
-			this.enabledInput.value = !!loginProvider.enabled;
 			providerGroup.addControl('enabled', this.inputGeneratorService.generateFormControl(this.enabledInput));
+			providerGroup.get('enabled')?.patchValue(!!loginProvider.enabled);
 			const requiredFieldsGroup = new FormGroup({});
 			Object.keys(loginProvider.required_fields).forEach(field => {
 				const input = new TextBox({
 					key: field,
 					label: `technical_settings.login_providers.${field}`,
 					value: loginProvider.required_fields[field],
+					type: field === 'password' ? 'password' : 'text',
 					validation: {
 						required: true,
 					},

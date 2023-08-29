@@ -178,7 +178,10 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 		modalReference.result
 			.then(() => {
 				this.fieldsBuilderService.deleteCustomField(field).subscribe(() => {
-					this.getJobSeekerFieldsList({ page: 1, filter: this.filterStatus });
+					this.getJobSeekerFieldsList({
+						page: this.paginationService.pagination.page,
+						filter: this.filterStatus,
+					});
 					this.toastService.show(
 						this.translateService.instant(
 							field.deleted
@@ -197,6 +200,5 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

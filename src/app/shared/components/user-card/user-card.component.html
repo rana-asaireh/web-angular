@@ -5,12 +5,14 @@
 	(click)="isMenuActive = !isMenuActive"
 >
 	<div class="d-flex flex-column position-relative">
-		<ul class="list-container list-unstyled m-0" *ngIf="user">
+		<ul class="list-unstyled m-0" *ngIf="user">
 			<li class="w-100">
 				<a class="menu">
 					<div class="d-flex justify-content-end menu-title align-items-center">
 						<div class="px-3 font-weight-bold d-none d-md-block">
-							<div class="font-weight-bold gray-text fs-14">{{ user.full_name }}</div>
+							<div class="font-weight-bold gray-text fs-14">
+								{{ user?.type !== userTypes.AGENCY ? user.full_name : user.name }}
+							</div>
 							<div class="user-role fs-12 text-body">{{ userRole }}</div>
 						</div>
 						<div
@@ -18,14 +20,16 @@
 						>
 							<img
 								(error)="userLogoLoadingError = true"
+								(load)="imageLoaded = true"
+								[hidden]="!imageLoaded"
 								[src]="userLogo"
 								class="rounded-circle"
 								alt="user"
 								*ngIf="userLogo && !userLogoLoadingError"
 							/>
 							<span
-								*ngIf="!userLogo || userLogoLoadingError"
-								class="rounded-circle text-primary fs-26 opacity-4 material-icons"
+								*ngIf="!userLogo || userLogoLoadingError || !imageLoaded"
+								class="position-absolute rounded-circle text-primary fs-26 opacity-4 material-icons"
 							>
 								person_outline
 							</span>
@@ -33,7 +37,7 @@
 						<span class="material-icons fs-22 mx-2"> arrow_drop_down </span>
 					</div>
 					<ul
-						class="position-absolute w-100 z-index-2"
+						class="position-absolute w-100 z-index-2 list-container"
 						[ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white py-1 px-3' : 'd-none'"
 					>
 						<li

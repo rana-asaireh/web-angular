@@ -108,6 +108,8 @@ import { AssessmentHistoryModalComponent } from './application-page/application-
 import { ChecklistItemApproversModalComponent } from './application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-form/checklist-item/checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { InterviewersCalendarViewModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
+import { InterviewSuggestedDatesComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-suggested-dates/interview-suggested-dates.component';
+import { RescheduleInterviewRequestModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -215,6 +217,8 @@ const declarations = [
 		AssessmentProcessLogComponent,
 		AssessmentHistoryModalComponent,
 		InterviewersCalendarViewModalComponent,
+		InterviewSuggestedDatesComponent,
+		RescheduleInterviewRequestModalComponent,
 	],
 	imports: [
 		CommonModule,

@@ -116,6 +116,14 @@
 						<span class="font-italic opacity-4" *ngIf="comment.reason">
 							{{ 'talent_acquisition.reason' | translate }}: "{{ comment.reason }}"
 						</span>
+						<div class="mt-2" *ngIf="comment?.suggested_dates?.length">
+							<span class="text-capitalize font-weight-bold">{{
+								'talent_acquisition.interview_suggested_date' | translate
+							}}</span>
+							<span *ngFor="let date of comment.suggested_dates" class="font-italic opacity-4 d-block">
+								{{ date | localizedDate: 'd MMM, y h:mm a' }}
+							</span>
+						</div>
 					</ng-template>
 				</div>
 			</div>

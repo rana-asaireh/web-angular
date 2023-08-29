@@ -25,7 +25,7 @@
 		</ng-container>
 	</div>
 	<hyr-pagination
-		*ngIf="employees && employees.totalPages && employees.totalPages > 1"
+		*ngIf="employees"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

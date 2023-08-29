@@ -18,7 +18,11 @@
 		</div>
 	</div>
 	<div class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8">
-		<hyr-shared-approve-job-info [approver]="approver" [jobPost]="jobPost"></hyr-shared-approve-job-info>
+		<hyr-shared-approve-job-info
+			[approver]="approver"
+			[jobPost]="jobPost"
+			[recruiters]="recruiters"
+		></hyr-shared-approve-job-info>
 	</div>
 	<div
 		class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8"
@@ -40,6 +44,7 @@
 		<hyr-shared-approve-offer-info
 			[offer]="offer"
 			[currentStageName]="currentStageName"
+			[offerStage]="offerStage"
 		></hyr-shared-approve-offer-info>
 	</div>
 </div>

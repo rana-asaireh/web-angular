@@ -17,6 +17,7 @@ export interface Comment {
 	caused_by?: string;
 	rejection_reason?: DropdownItem;
 	type?: string;
+	suggested_dates: string[];
 }
 
 export interface TeamFeed {

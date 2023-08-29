@@ -38,7 +38,7 @@ export class SubmitHospitalModalComponent implements OnInit {
 	showOnMap: DynamicInput = {
 		key: 'showOnMap',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		label: 'settings.dropdown_values.locations.show_on_map',
+		label: 'settings.dropdown_values.locations.show_the_address_on_the_map',
 		value: false,
 		config: {
 			hideTopLabel: true,

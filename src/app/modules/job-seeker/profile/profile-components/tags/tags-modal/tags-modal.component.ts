@@ -36,14 +36,15 @@ export class TagsModalComponent implements OnInit {
 							name: item.name,
 						};
 					});
-				this.formGroup.value.tags = this.formGroup.value.tags
+
+				const allTags = this.formGroup.value.tags
 					.map((item: any) => {
 						return {
 							name: item.label || item,
 						};
 					})
 					.concat(adminTags);
-				this.profileService.submitTags(this.formGroup.value).subscribe(
+				this.profileService.submitTags({ tags: allTags }).subscribe(
 					() => {
 						this.toastService.show('job_seeker.tags_update_success', {
 							classname: 'bg-success text-light',
