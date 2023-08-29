@@ -968,7 +968,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 	isInChargeValid(): boolean {
 		const incharge = this.getInCharge(this.form?.getRawValue());
 		// if we have two way upload checked, then we need it to be exactly two incharge
-		if (incharge && this.form?.getRawValue()[this.documentUpload.key] && this.form?.getRawValue()[this.twoWayUpload.key]) {
+		if (
+			incharge &&
+			this.form?.getRawValue()[this.documentUpload.key] &&
+			this.form?.getRawValue()[this.twoWayUpload.key]
+		) {
 			return (
 				this.form?.getRawValue()[this.level1Incharge.key]?.length +
 					this.form?.getRawValue()[this.level2Incharge.key]?.length >=

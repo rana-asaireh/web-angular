@@ -1,5 +1,6 @@
 {
     "candidate_search": {
+        "invite_candidate_to_apply" :"Invite Candidate to Apply",
         "show_job_details": "Show job details",
         "all_candidates": "All candidates",
         "search_by": "Search by Reference ID, Mobile ...",
