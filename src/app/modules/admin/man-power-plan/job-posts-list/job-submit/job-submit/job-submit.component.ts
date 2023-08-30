@@ -304,7 +304,9 @@ export class JobSubmitComponent implements OnInit {
 			this.fillExtraFieldsValuesFromForm();
 			if (!this.isCopy) {
 				if (this.isPublish) {
+					this.loading = false;
 					this.openConfirmationModal('man_power_plan.publish_job_post_confirmation').subscribe(() => {
+						this.loading = true;
 						this.updateJobPost(
 							formData,
 							levelsApprovers,
@@ -363,9 +365,8 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createInviewsJobs(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
-		this.inviewsService
-			.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link)
-			.subscribe((bigFive: BigFiveMapper) => {
+		this.inviewsService.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link).subscribe(
+			(bigFive: BigFiveMapper) => {
 				const inviewsStages: string[] = formData.stages.filter((stage: string) => {
 					return !!this.selectedInviewsData?.[`inviews_target_profile${stage}`];
 				}) as string[];
@@ -455,7 +456,11 @@ export class JobSubmitComponent implements OnInit {
 				} else {
 					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 				}
-			});
+			},
+			() => {
+				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+			},
+		);
 	}
 
 	allNominatedCandidatesCVsUploaded(): boolean {

@@ -1,5 +1,7 @@
 {
     "inviews": {
+        "invited_inviews" : "تم دعوة المرشح لمقابلة انفيوز ",
+        "withdrawed_inviews":"تم الغاء مقابلة انفيوز",
         "candidate_invitation" :"دعوة المرشح",
         "targeted_profile_created_successfully" : "تم إنشاء السمات الخمس الكبرى بنجاح",
         "targeted_profile_updated_successfully" : "تم تحديث السمات الخمس الكبرى بنجاح",

@@ -557,7 +557,9 @@ export class LeftNavService {
 					{
 						title: 'inviews.inviews_targeted_profile',
 						link: '/admin/inviews',
-						hasPermission: websiteSettings?.inviews_settings?.enabled,
+						hasPermission:
+							websiteSettings?.inviews_settings?.enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST),
 					},
 					{
 						title: 'settings.survey.survey_builder',

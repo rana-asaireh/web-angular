@@ -1,5 +1,7 @@
 {
     "inviews": {
+        "invited_inviews" : "candidate had been invited to inviews interview",
+        "withdrawed_inviews":"inviews interview withdrawed",
         "targeted_profile_created_successfully" : "Targeted profile created successfully",
         "targeted_profile_updated_successfully" : "Targeted profile updated successfully",
         "interview_language" : "Interview Language",

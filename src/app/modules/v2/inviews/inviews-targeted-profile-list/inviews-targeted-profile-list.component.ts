@@ -54,9 +54,9 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 			this.getAllList();
 		});
 
-		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_CREATE);
-		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_UPDATE);
-		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_DELETE);
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_CREATE);
+		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_UPDATE);
+		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_DELETE);
 	}
 
 	getAllList(): any {

@@ -996,7 +996,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationForms: RegistrationForm[] = [];
 	contractTypesInfo!: { contractTypeList: List; term: string };
 	contractPeriodsInfo!: { contractPeriodList: List; term: string };
-	selectedInviewsTargetedProfile = new Map();
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
@@ -1295,11 +1294,26 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
+		if (currentStages.length < this.inviewsDropdowns.length) {
+			const deletedDropdowns = this.inviewsDropdowns.filter((dropdown: DynamicInput) => {
+				return !currentStages.some((currentStage: Stage) => {
+					return currentStage._id === dropdown.key.replace('inviews_target_profile', '');
+				});
+			});
+			deletedDropdowns.forEach((dropdown: DynamicInput) => {
+				if (this.form.value?.[dropdown.key]) {
+					console.log(this.form.value?.[dropdown.key]);
+					this.inviewsDropdownChanged(
+						{ event: { id: this.form.value?.[dropdown.key] }, input: dropdown },
+						true,
+					);
+				}
+			});
+		}
 		this.inviewsDropdowns = currentStages.map(stage => {
 			const stageValue = this.form?.value?.[`inviews_target_profile${stage._id}`];
 
 			if (stageValue) {
-				this.selectedInviewsTargetedProfile.set(`inviews${stage._id}`, stageValue);
 				this.modifyInviewsJobsOption(stageValue, true);
 			}
 			return {
@@ -2934,15 +2948,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	inviewsDropdownChanged(event: { event: { id: string }; input: DynamicInput }, clear = false): void {
-		const restoredOption = this.selectedInviewsTargetedProfile?.get(event?.input?.key);
+		const restoredOption = (this.selectedInviewsData?.[`${event?.input?.key}`] as InviewsTargetedProfileGetModel)
+			?._id;
 		const inviewsLanguageKey = event.input.key.replace('inviews_target_profile', 'inviews_language');
 		const inviewsLanguage = this.inviewsLanguageSwitches.find(input => {
 			return input.key === inviewsLanguageKey;
 		}) as DynamicInput;
-
 		if (restoredOption) {
 			this.modifyInviewsJobsOption(restoredOption, false);
-			this.selectedInviewsTargetedProfile.delete(event?.input?.key);
 		}
 		if (clear) {
 			this.form.get(inviewsLanguageKey)?.patchValue(undefined);
@@ -2950,7 +2963,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.form.get(event.input.key)?.patchValue(undefined);
 			delete this.selectedInviewsData[event?.input?.key];
 		} else {
-			this.selectedInviewsTargetedProfile?.set(event?.input?.key, event.event.id);
 			this.selectedInviewsData[event?.input?.key] = event.input?.options?.find(
 				option => option._id === event.event.id,
 			)?.details;
