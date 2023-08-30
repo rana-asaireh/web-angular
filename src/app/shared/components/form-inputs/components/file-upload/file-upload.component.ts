@@ -140,6 +140,15 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 				document.body.appendChild(cropper);
 				document.body.appendChild(cropperCSS);
 			}
+			if (
+				this.input?.config?.extensions &&
+				Array.isArray(this.input?.config?.extensions) &&
+				this.input?.config?.extensions.includes('jfif')
+			) {
+				this.input.config.extensions = this.input.config.extensions.filter(extension => extension !== 'jfif');
+			} else if (this.ALL_EXTENSIONS.includes('jfif')) {
+				this.ALL_EXTENSIONS = this.ALL_EXTENSIONS.filter(extension => extension !== 'jfif');
+			}
 		}
 	}
 
@@ -168,6 +177,9 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	validationFailed(validationError: ValidationError): void {
 		if (this.input.config?.showValidationMsg !== false) {
 			if (validationError.error === 'UPLOAD_TYPE' && !this.input.config?.multiple) {
+				if (!this.uploader.isValidExtension(validationError.file, validationError.file.name)) {
+					return;
+				}
 				const previousFile = this.getFiles();
 				this.removeFiles();
 				this.uploader?.handleInputFile(validationError.file, 0);
