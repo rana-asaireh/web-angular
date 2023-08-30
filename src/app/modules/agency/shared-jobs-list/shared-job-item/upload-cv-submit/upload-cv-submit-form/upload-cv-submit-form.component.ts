@@ -39,161 +39,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() certificates: Certificate[] = [];
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() emailDisabled = false;
-	@Input() isEmailRequired: boolean | undefined;
+	@Input() isEmailRequired = true;
 	@Input() currentOptions = {};
-	schemas: InputBase<string>[] = [
-		new TextBox({
-			key: 'first_name',
-			value: '',
-			label: 'agency.first_name',
-			validation: {
-				required: true,
-			},
-		}),
-		new TextBox({
-			key: 'last_name',
-			value: '',
-			label: 'agency.last_name',
-			validation: {
-				required: true,
-			},
-		}),
-		new TextBox({
-			key: 'email',
-			type: 'email',
-			label: 'agency.email_id',
-			validation: { required: true },
-		}),
-		new TextBox({
-			key: 'job_title',
-			value: '',
-			label: 'agency.title',
-			validation: {
-				required: false,
-			},
-		}),
-		new Datepicker({
-			key: 'date_of_birth',
-			label: 'agency.date_of_birth',
-			validation: { required: false },
-			config: {
-				hideField: true,
-			},
-		}),
-		new Dropdown({
-			key: 'gender',
-			label: 'agency.gender',
-			config: {
-				isSearchable: true,
-				currentOption: {},
-			},
-			options: [],
-			validation: { required: false },
-		}),
-		new Dropdown({
-			key: 'nationality',
-			label: 'agency.nationality',
-			config: {
-				isSearchable: true,
-				currentOption: {},
-			},
-			options: [],
-			validation: { required: false },
-		}),
-		new Dropdown({
-			key: 'highest_education',
-			label: 'agency.educational_qualification',
-			config: {
-				isSearchable: true,
-				currentOption: {},
-			},
-			options: [],
-			validation: { required: false },
-		}),
-		new Dropdown({
-			key: 'current_country_of_residence',
-			label: 'agency.current_location',
-			placeholder: 'agency.country',
-			config: {
-				isSearchable: true,
-				currentOption: {},
-				hideField: true,
-			},
-			options: [],
-			validation: { required: false },
-		}),
-		new Dropdown({
-			key: 'current_city_of_residence',
-			label: 'agency.city',
-			config: {
-				isSearchable: true,
-				currentOption: {},
-				hideField: true,
-			},
-			options: [],
-			validation: { required: false },
-		}),
-		new Dropdown({
-			key: 'sector_experience',
-			label: 'agency.experience',
-			config: {
-				isSearchable: true,
-				currentOption: {},
-				hideField: true,
-			},
-			options: [],
-			validation: { required: false },
-		}),
-		new TextBox({
-			key: 'years_of_experience',
-			type: 'number',
-			label: 'agency.years_of_experience',
-			validation: { required: false, min: 0, max: 60 },
-		}),
-		new TextBox({
-			key: 'current_salary',
-			type: 'number',
-			label: 'agency.current_salary',
-			validation: { required: false, min: 0, max: 10000000 },
-			config: { hideField: true },
-		}),
-		new TextBox({
-			key: 'expected_monthly_salary',
-			type: 'number',
-			label: 'agency.expected_salary',
-			validation: { required: false, min: 0, max: 10000000 },
-			config: { hideField: true },
-		}),
-		new Datepicker({
-			key: 'availability',
-			label: 'agency.availability',
-			validation: { required: false },
-			config: { hideField: true },
-		}),
-		new PhoneInput({
-			key: 'mobile_number',
-			type: 'phone-input',
-			label: 'agency.phone',
-			value: '',
-			validation: { required: false },
-		}),
-		new Dropdown({
-			key: 'visa_status',
-			label: 'agency.visa_status',
-			config: {
-				isSearchable: true,
-				currentOption: {},
-				hideField: true,
-			},
-			options: [],
-			validation: { required: false },
-		}),
-		new Datepicker({
-			key: 'visa_expiry_date',
-			label: 'agency.visa_expiry_date_if_any',
-			config: { defaultEmpty: true, hideField: true },
-		}),
-	];
+	@Input() candidateId = '';
+
+	schemas: InputBase<string>[] = [];
+
 	fileUploadInputs: FileUpload[] = [
 		new FileUpload({
 			key: 'profile_picture',
@@ -243,6 +94,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.generateInputsSchemas();
 		this.convertHiddenFieldsIntoOptional();
 		this.initializeForm();
 		this.loadCountries(1, 'current_country_of_residence');
@@ -251,15 +103,16 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		this.loadVisaStatus(1, '', true);
 		this.loadExperienceSector(1);
 		this.loadGenders(1);
+		this.loadExpectedMonthlySalaryRange(1);
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		this.generateInputsSchemas();
 		if (typeof changes.isEmailRequired?.currentValue === 'boolean') {
 			const emailSchema = this.schemas?.find(schema => {
 				return schema.key === 'email';
 			});
 			if (emailSchema) {
-				emailSchema.validation = { ...emailSchema?.validation, required: this.isEmailRequired };
 				this.form
 					.get('email')
 					?.setValidators(this.isEmailRequired ? [Validators.required, Validators.email] : Validators.email);
@@ -288,6 +141,192 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
+	generateInputsSchemas(): void {
+		const {
+			upload_cv_years_of_experience_required,
+			upload_cv_educational_qualification_required,
+			apply_new_agency_work_flow,
+			upload_cv_expected_salary_percentage_range_enabled,
+		} = this.websiteSettings;
+		const candidateIdAndisAgency = this.candidateId && this.isAgency;
+
+		this.schemas = [
+			new TextBox({
+				key: 'first_name',
+				value: '',
+				label: 'agency.first_name',
+				validation: {
+					required: true,
+				},
+			}),
+			new TextBox({
+				key: 'last_name',
+				value: '',
+				label: 'agency.last_name',
+				validation: {
+					required: true,
+				},
+			}),
+			new TextBox({
+				key: 'email',
+				type: 'email',
+				label: 'agency.email_id',
+				validation: { required: this.isEmailRequired },
+			}),
+			new TextBox({
+				key: 'job_title',
+				value: '',
+				label: 'agency.title',
+				validation: {
+					required: false,
+				},
+			}),
+			new Datepicker({
+				key: 'date_of_birth',
+				label: 'agency.date_of_birth',
+				validation: { required: false },
+				config: {
+					hideField: true,
+				},
+			}),
+			new Dropdown({
+				key: 'gender',
+				label: 'agency.gender',
+				config: {
+					isSearchable: true,
+					currentOption: {},
+				},
+				options: [],
+				validation: { required: false },
+			}),
+			new Dropdown({
+				key: 'nationality',
+				label: 'agency.nationality',
+				config: {
+					isSearchable: true,
+					currentOption: {},
+				},
+				options: [],
+				validation: { required: false },
+			}),
+			new Dropdown({
+				key: 'highest_education',
+				label: 'agency.educational_qualification',
+				config: {
+					isSearchable: true,
+					currentOption: {},
+				},
+				options: [],
+				validation: {
+					required: apply_new_agency_work_flow
+						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_educational_qualification_required
+						: !!upload_cv_educational_qualification_required,
+				},
+			}),
+			new Dropdown({
+				key: 'current_country_of_residence',
+				label: 'agency.current_location',
+				placeholder: 'agency.country',
+				config: {
+					isSearchable: true,
+					currentOption: {},
+					hideField: true,
+				},
+				options: [],
+				validation: { required: false },
+			}),
+			new Dropdown({
+				key: 'current_city_of_residence',
+				label: 'agency.city',
+				config: {
+					isSearchable: true,
+					currentOption: {},
+					hideField: true,
+				},
+				options: [],
+				validation: { required: false },
+			}),
+			new Dropdown({
+				key: 'sector_experience',
+				label: 'agency.experience',
+				config: {
+					isSearchable: true,
+					currentOption: {},
+					hideField: true,
+				},
+				options: [],
+				validation: { required: false },
+			}),
+			new TextBox({
+				key: 'years_of_experience',
+				type: 'number',
+				label: 'agency.years_of_experience',
+				validation: {
+					required: apply_new_agency_work_flow
+						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_years_of_experience_required
+						: !!upload_cv_years_of_experience_required,
+					min: 0,
+					max: 60,
+				},
+			}),
+			new TextBox({
+				key: 'current_salary',
+				type: 'number',
+				label: 'agency.current_salary',
+				validation: { required: false, min: 0, max: 10000000 },
+				config: { hideField: true },
+			}),
+			upload_cv_expected_salary_percentage_range_enabled
+				? new Dropdown({
+						key: 'expected_monthly_salary_percentage_range',
+						label: 'agency.salary_percentage_range',
+						config: {
+							isSearchable: true,
+							currentOption: {},
+							hideField: true,
+						},
+						options: [],
+						validation: { required: false },
+				  })
+				: new TextBox({
+						key: 'expected_monthly_salary',
+						type: 'number',
+						label: 'agency.expected_salary',
+						validation: { required: false, min: 0, max: 10000000 },
+						config: { hideField: true },
+				  }),
+
+			new Datepicker({
+				key: 'availability',
+				label: 'agency.availability',
+				validation: { required: false },
+				config: { hideField: true },
+			}),
+			new PhoneInput({
+				key: 'mobile_number',
+				type: 'phone-input',
+				label: 'agency.phone',
+				value: '',
+				validation: { required: false },
+			}),
+			new Dropdown({
+				key: 'visa_status',
+				label: 'agency.visa_status',
+				config: {
+					isSearchable: true,
+					currentOption: {},
+					hideField: true,
+				},
+				options: [],
+				validation: { required: false },
+			}),
+			new Datepicker({
+				key: 'visa_expiry_date',
+				label: 'agency.visa_expiry_date_if_any',
+				config: { defaultEmpty: true, hideField: true },
+			}),
+		];
+	}
 	convertHiddenFieldsIntoOptional(): void {
 		this.schemas.forEach((schema: InputBase<string>, index: number) => {
 			if (this.websiteSettingsService.isHiddenField(schema.key)) {
@@ -452,6 +491,18 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	loadExpectedMonthlySalaryRange(page: number, term?: string): void {
+		this.listService
+			.getList(
+				apiPaths.admin.dropdownValues.expected_monthly_salary_percentage_ranges,
+				{ name: term, page },
+				DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+			)
+			.subscribe((response: any) => {
+				this.populateDropdownValues(response, 'expected_monthly_salary_percentage_range');
+			});
+	}
+
 	populateDropdownValues(response: any, fieldName: string): void {
 		const currentLang = this.translateService.currentLang.toUpperCase();
 		const fieldIndex = this.schemas.findIndex(field => {
@@ -494,6 +545,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				this.loadExperienceSector(1, event.data.term);
 				break;
 			case 'gender':
+				this.loadGenders(1, event.data.term);
+				break;
+			case 'expected_monthly_salary_percentage_range':
 				this.loadGenders(1, event.data.term);
 				break;
 			default:

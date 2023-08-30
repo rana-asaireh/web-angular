@@ -278,6 +278,8 @@
         "comment": "تعليق",
         "by": "من قبل؟",
         "stage_template": "قالب المراحل",
+        "the_application_list_report_will_be_sent_to_your_email":"سيتم إرسال تقرير قائمة الطلبات إلى بريدك الإلكتروني",
+        "the_application_list_report_failed":"فشل إنشاء تقرير قائمة الطلبات",
         "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع"
     }
 }

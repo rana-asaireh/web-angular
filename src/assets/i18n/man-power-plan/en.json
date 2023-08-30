@@ -332,6 +332,8 @@
         "job_post_published_successfully": "Job post was published successfully!",
         "contract_type": "Contract Type",
         "stage_template": "Stage Template",
+        "the_application_list_report_will_be_sent_to_your_email":"The application list report will be sent to your email",
+        "the_application_list_report_failed":"The application list report failed",
         "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes"
     }
 }

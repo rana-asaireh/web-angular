@@ -97,6 +97,7 @@
 			"upload_document": "رفع ملف",
 			"document_updated_successfully": "تم تعديل الملف بنجاح",
 			"document_uploaded_successfully": "تم رفع الملف بنجاح"
-		}
+		},
+		"salary_percentage_range":"نسبة الراتب الشهري"
 	}
 }

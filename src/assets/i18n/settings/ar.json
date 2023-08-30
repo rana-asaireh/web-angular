@@ -252,7 +252,8 @@
         "hospitals": "المستشفيات",
         "email": "الإيميل",
         "contract_types": "نوع العقود",
-        "contract_periods":"مدة العقود"
+        "contract_periods":"مدة العقود",
+        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
@@ -724,7 +725,11 @@
         "contractPeriod_update":"تعديل مدة العقد",
         "contractPeriod_delete":"حذف مدة العقد",
         "Officer": "ضابط التهيئة",
-        "candidateSearch_blacklist":"قائمة الحجب للمرشح"
+        "candidateSearch_blacklist":"قائمة الحجب للمرشح",
+        "expectedMonthlySalaryPercentageRanges":"نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_create":"انشاء نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_update":"تعديل نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع"
 
     },
         "survey": {
@@ -1115,7 +1120,9 @@
             "jobseeker_offer_approval": "موافقة الباحث عن العمل على العرض",
             "recruiter_assignment_email": "البريد الإلكتروني لتعيين مسؤول التوظيف",
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
-            "notification_on_publish": "إشعار عند النشر"
+            "notification_on_publish": "إشعار عند النشر",
+            "share_profile": "نشر البيانات",
+            "sla_reminders": "التنبيهات"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",

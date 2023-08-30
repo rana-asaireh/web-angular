@@ -155,7 +155,7 @@ export interface JobPostField {
 	validation?: {
 		[key: string]: any;
 	};
-	values?: { value: any; label: string }[];
+	values?: { value: any; label: string; classes?: string }[];
 	disabled?: boolean;
 	lastRequestedPage?: number;
 	lastScroll?: number;

@@ -133,6 +133,7 @@ export enum DROPDOWN_VALUES {
 	NOTICE_PERIODS = 'noticePeriods',
 	HOSPITAL = 'hospital',
 	CONTRACT_TYPES = 'contract_type',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
 	INVIEWS_JOBS = 'inviews_jobs',
 }
 

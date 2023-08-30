@@ -203,8 +203,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		label: 'man_power_plan.budgeted',
 		config: {
 			values: [
-				{ value: true, label: '.yes' },
-				{ value: false, label: '.no' },
+				{ value: true, label: '.yes', classes: 'flex-grow-1' },
+				{ value: false, label: '.no', classes: 'flex-grow-1' },
 			],
 			classes: 'flex-grow-0',
 		},
@@ -833,14 +833,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					value: 'yes',
 					label: 'yes',
+					classes: 'flex-grow-1',
 				},
 				{
 					value: 'no',
 					label: 'no',
+					classes: 'flex-grow-1',
 				},
 				{
 					value: 'both',
 					label: 'both',
+					classes: 'flex-grow-1',
 				},
 			],
 			classes: 'w-100',
@@ -856,10 +859,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			{
 				value: true,
 				label: 'yes',
+				classes: 'flex-grow-1',
 			},
 			{
 				value: false,
 				label: 'no',
+				classes: 'flex-grow-1',
 			},
 		],
 		validation: { required: true },

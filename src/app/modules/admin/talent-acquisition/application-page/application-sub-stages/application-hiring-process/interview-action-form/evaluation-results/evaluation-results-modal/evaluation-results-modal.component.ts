@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Interviewer } from '@shared/models/interview.model';
+import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
@@ -15,6 +15,7 @@ export class EvaluationResultsModalComponent {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
+	@Input() interview?: InterviewGETModel;
 
 	constructor(public modal: NgbActiveModal) {}
 }
