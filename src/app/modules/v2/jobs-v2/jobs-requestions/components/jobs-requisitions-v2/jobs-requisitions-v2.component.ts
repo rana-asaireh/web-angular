@@ -92,6 +92,8 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					? false
 					: true;
 			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
+			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
+
 			this.checkPermissions();
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadOrganizationStructures();
