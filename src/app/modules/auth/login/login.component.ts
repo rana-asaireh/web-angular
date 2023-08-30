@@ -9,19 +9,18 @@ import { ServiceProviderService } from '@shared/services/service-provider/servic
 import { ServiceProvider } from '@shared/models/service-provider.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
-import { UserData } from '@shared/models/user.model';
+import { UaePassUser, UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
-import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	MultiFactorAuthenticationModalComponent,
 	actions,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
-import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -36,6 +35,8 @@ export class LoginComponent implements OnInit {
 	isPasswordExpired = false;
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
+	uaePassAccessToken?: string;
+
 	constructor(
 		private authService: AuthService,
 		private router: Router,
@@ -46,9 +47,7 @@ export class LoginComponent implements OnInit {
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
-		private localStorageService: LocalStorageService,
 		private currentUser: CurrentUserService,
-		private notificationService: NotificationsService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -130,7 +129,7 @@ export class LoginComponent implements OnInit {
 					(userData: UserData) => {
 						if (userData) {
 							this.isLoading = false;
-							this.onLoginPassed();
+							this.authService.onLoginPassed(this.returnUrl);
 						}
 					},
 					error => {
@@ -144,33 +143,52 @@ export class LoginComponent implements OnInit {
 
 	initUaePass(): void {
 		if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
-			const queryParams = this.activatedRoute.snapshot.queryParams;
-			if (queryParams.code) {
-				this.isLoading = true;
-				this.authService.uaePassLogin(queryParams.code).subscribe(
-					() => {
-						this.onLoginPassed();
-						this.isLoading = false;
-					},
-					() => {
-						this.authService.uaePassLogout(this.websiteSettings);
-					},
-				);
-			} else if (queryParams.error_description) {
-				this.toastService.show(queryParams.error_description, {
-					classname: 'bg-danger text-light',
-				});
-			}
+			this.uaePassAccessToken = undefined;
+			this.activatedRoute.queryParams.subscribe(queryParams => {
+				if (queryParams.code) {
+					this.isLoading = true;
+					this.authService.uaePassLogin(queryParams.code).subscribe(
+						(userData: UserData | UaePassUser) => {
+							if ((userData as UserData)?.user) {
+								this.authService.onLoginPassed(this.returnUrl);
+							} else {
+								const modal = this.modalService.open(UaePassModalComponent, {
+									size: 'lg',
+									centered: true,
+									backdrop: 'static',
+								});
+								modal.componentInstance.user = userData as UaePassUser;
+							}
+							this.isLoading = false;
+						},
+						() => {
+							this.authService.uaePassLogout(this.websiteSettings);
+						},
+					);
+				} else if (queryParams.error_description) {
+					this.toastService.show(queryParams.error_description, {
+						classname: 'bg-danger text-light',
+					});
+				} else if (queryParams.token) {
+					this.uaePassAccessToken = queryParams.token;
+				}
+			});
 		}
 	}
 
 	submitLogin = (loginData: any) => {
 		this.isLoading = true;
 		this.errorMsg = '';
+		loginData.uae_pass_token = this.uaePassAccessToken;
 		this.authService.login(loginData).subscribe(
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {
+					if(loginData.uae_pass_token) {
+						this.toastService.show(this.translateService.instant('login.account_linked_with_uae_pass'),{
+							classname: 'bg-success text-light'
+						})
+					}
 					this.setUserData(data.userData, data.rememberMe);
 				}
 			},
@@ -183,29 +201,6 @@ export class LoginComponent implements OnInit {
 				}
 			},
 		);
-	};
-
-	onLoginPassed = (): void => {
-		this.notificationService.initializeSocket();
-		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
-		if (this.returnUrl) {
-			this.router.navigate([this.returnUrl]).then(
-				success => {
-					if (!success) {
-						this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-					}
-				},
-				() => {
-					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-				},
-			);
-		} else {
-			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-		}
-		if (routeToRedirect) {
-			this.localStorageService.removeSessionStorageItem('routeToRedirect');
-			this.router.navigateByUrl(routeToRedirect);
-		}
 	};
 
 	loginFormSubmitted = (loginData: any) => {
@@ -224,7 +219,7 @@ export class LoginComponent implements OnInit {
 		this.isLoading = true;
 		this.authService.linkedinLogin(code).subscribe(
 			() => {
-				this.onLoginPassed();
+				this.authService.onLoginPassed(this.returnUrl);
 			},
 			error => {
 				this.isLoading = false;
@@ -288,7 +283,7 @@ export class LoginComponent implements OnInit {
 			(userData: UserData) => {
 				// If user is confirmed continue with login
 				if (userData.user.confirmed) {
-					this.onLoginPassed();
+					this.authService.onLoginPassed(this.returnUrl);
 				} else {
 					this.toastService.show(this.translateService.instant('validation.please_confirm_your_account'), {
 						classname: 'bg-warning text-light',
@@ -355,7 +350,7 @@ export class LoginComponent implements OnInit {
 	}
 	setUserData(data: any, rememberMe: boolean): void {
 		this.currentUser.setUserData(data, rememberMe);
-		this.onLoginPassed();
+		this.authService.onLoginPassed(this.returnUrl);
 	}
 
 	onResetLinkClicked(event: string): void {

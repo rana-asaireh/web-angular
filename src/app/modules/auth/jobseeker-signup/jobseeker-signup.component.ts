@@ -7,6 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { environment } from 'src/environments/environment';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { User, UserData } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-jobseeker-signup',
@@ -54,17 +55,26 @@ export class JobseekerSignupComponent implements OnInit {
 		if (this.registrationFormId) {
 			signupData.registration_form = this.registrationFormId;
 		}
+		signupData.uae_pass_token = this.route.snapshot.queryParams?.token;
 		this.authService.signupJobseeker(signupData).subscribe(
-			() => {
-				this.toastService.show(this.translationService.instant('signup.created_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				// redirect to login after success
-				setTimeout(() => {
-					this.isLoading = false;
-					this.router.navigate(['/auth']);
-				}, REDIRECT_AFTER_TIME);
+			(userData: UserData | User) => {
+				if ((userData as UserData)?.token) {
+					this.toastService.show(this.translationService.instant('signup.account_created_and_linked_with_uae_pass'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});					
+					this.authService.onLoginPassed();
+				} else {
+					this.toastService.show(this.translationService.instant('signup.created_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					// redirect to login after success
+					setTimeout(() => {
+						this.isLoading = false;
+						this.router.navigate(['/auth']);
+					}, REDIRECT_AFTER_TIME);
+				}
 			},
 			error => {
 				this.isLoading = false;
