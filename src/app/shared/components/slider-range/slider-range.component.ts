@@ -119,20 +119,33 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 	}): void {
 		const tooltip = this?.[`tooltip${updatedEvent.tooltipType}`];
 		if (isNotNullable(this?.[updatedEvent.key]) && tooltip) {
+			const isLtr = document.dir === 'ltr';
 			this[updatedEvent.key] = updatedEvent.event;
 			const min = this.min ?? 0;
 			const max = this.max ?? 100;
 			const position = Math.round(((updatedEvent.event - min) / (max - min)) * 100);
 			const positionOffset = Math.round((16 * position) / 100) - 16 / 2;
 			if (updatedEvent.tooltipType === 'Left') {
-				tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1rem)';
-				this.progress.nativeElement.style.left = 'calc(' + position + '% - ' + positionOffset + 'px )';
+				if (isLtr) {
+					tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1rem)';
+					this.progress.nativeElement.style.left = 'calc(' + position + '% - ' + positionOffset + 'px )';
+				} else {
+					tooltip.nativeElement.style.right = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1rem)';
+					tooltip.nativeElement.style.left = 'unset';
+					this.progress.nativeElement.style.right = 'calc(' + position + '% - ' + positionOffset + 'px )';
+				}
 				this.leftBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
 			} else {
-				tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1.1rem)';
-				tooltip.nativeElement.style.right = 'unset';
+				if (isLtr) {
+					tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1.1rem)';
+					tooltip.nativeElement.style.right = 'unset';
+				} else {
+					tooltip.nativeElement.style.right =
+						'calc((' + position + '% - ' + positionOffset + 'px ) - 1.1rem)';
+				}
 				this.rightBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
 			}
+
 			if (this.rightBar && this.leftBar) {
 				this.progress.nativeElement.style.width = 'calc(' + this.rightBar + ' - ' + this.leftBar + ' )';
 			}
