@@ -384,12 +384,18 @@ export const schema: Schema[] = [
 						label: 'job_seeker.company',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						formatterKey: 'text',
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'job',
 						label: 'job_seeker.job_title',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						formatterKey: 'text',
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'sector',
@@ -397,6 +403,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.SECTORS,
 						formatterKey: 'text',
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'country',
@@ -404,6 +413,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 						formatterKey: 'text',
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'city',
@@ -411,18 +423,27 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.CITIES,
 						formatterKey: 'text',
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'start_date',
 						label: 'job_seeker.start_date',
 						type: INPUT_BUILDER_TYPES.DATE,
 						formatterKey: 'date',
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'end_date',
 						label: 'job_seeker.end_date',
 						type: INPUT_BUILDER_TYPES.DATE,
 						formatterKey: 'date',
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'currently_working',
@@ -459,6 +480,12 @@ export const schema: Schema[] = [
 						key: 'roles_and_responsibilities',
 						label: 'job_seeker.roles_and_responsibilities',
 						type: INPUT_BUILDER_TYPES.FREE_TEXT,
+						schemaConfig: {
+							fullWidth: true,
+						},
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'project_field',
@@ -521,6 +548,7 @@ export const schema: Schema[] = [
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
 							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							fullWidth: true,
 						},
 					},
 				],

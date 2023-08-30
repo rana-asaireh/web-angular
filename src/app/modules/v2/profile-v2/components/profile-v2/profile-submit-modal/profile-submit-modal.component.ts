@@ -44,6 +44,7 @@ export class ProfileSubmitModalComponent implements OnInit {
 	submitSection(): void {
 		this.isLoading = true;
 		const formattedResponse = {};
+		this.sectionFormArray.markAllAsTouched();
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: DynamicInput) => {
 			if (field.type === 'composite') {
 				if (field?.[field?.key]?.length) {
