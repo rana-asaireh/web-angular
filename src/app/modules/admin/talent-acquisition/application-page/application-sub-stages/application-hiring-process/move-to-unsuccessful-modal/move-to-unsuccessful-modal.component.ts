@@ -38,8 +38,8 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 			exists: true,
 		},
 	};
-	causedBy: DynamicInput = {
-		label: 'talent_acquisition.reason',
+	rejectedBy: DynamicInput = {
+		label: 'talent_acquisition.rejected_by',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		key: 'caused_by',
 		config: {
@@ -94,7 +94,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		};
 		this.ref.detectChanges();
 		this.formGroup.patchValue({
-			[this.causedBy.key]: CAUSED_BY.APPLICANT,
+			[this.rejectedBy.key]: CAUSED_BY.APPLICANT,
 		});
 		this.getEmailTemplate();
 		if (this.notifyCandidateWebsiteSettings) {
