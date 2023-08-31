@@ -126,7 +126,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 			const positionOffset = Math.round((16 * position) / 100) - 16 / 2;
 			if (updatedEvent.tooltipType === 'Left') {
 				tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1rem)';
-				this.progress.nativeElement.style.left = 'calc(' + position + '% - ' + positionOffset + 'px )';
+				this.progress.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) + 5px)';
 				this.leftBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
 			} else {
 				tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1.1rem)';
@@ -134,7 +134,8 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 				this.rightBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
 			}
 			if (this.rightBar && this.leftBar) {
-				this.progress.nativeElement.style.width = 'calc(' + this.rightBar + ' - ' + this.leftBar + ' )';
+				this.progress.nativeElement.style.width =
+					'calc((' + this.rightBar + ' - ' + this.leftBar + ' ) - 9px )';
 			}
 		}
 	}
