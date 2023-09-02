@@ -1,7 +1,12 @@
 {
     "inviews": {
-        "invited_inviews" : "candidate had been invited to inviews interview",
-        "withdrawed_inviews":"inviews interview withdrawed",
+        "invited_inviews" : "Candidate had been invited to inviews interview",
+        "withdrawed_inviews":"Cnviews interview withdrawed",
+        "accepted_inviews" : "The inviews interview has been accepted by the candidate",
+        "rejected_inviews" : "The inviews interview has been rejected by the candidate",
+        "in_progress_inviews" : "",
+        "submitted_inviews": "The inviews interview has been submitted by the candidate",
+        "incomplete_inviews" : "Incomplete inviews interview",
         "targeted_profile_created_successfully" : "Targeted profile created successfully",
         "targeted_profile_updated_successfully" : "Targeted profile updated successfully",
         "interview_language" : "Interview Language",

@@ -74,8 +74,6 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { InviewsTargetedProfileComponent } from '@v2/inviews/inviews-targeted-profile/inviews-targeted-profile.component';
 import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
 
 @Component({
@@ -1141,7 +1139,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsLanguages: { value?: string; label?: string }[] = [];
 
 	constructor(
-		private modalService: NgbModal,
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
 		private fullNamePipe: FullNamePipe,
@@ -1302,7 +1299,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 			deletedDropdowns.forEach((dropdown: DynamicInput) => {
 				if (this.form.value?.[dropdown.key]) {
-					console.log(this.form.value?.[dropdown.key]);
 					this.inviewsDropdownChanged(
 						{ event: { id: this.form.value?.[dropdown.key] }, input: dropdown },
 						true,
@@ -2307,23 +2303,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		return this.form.controls.orgStructureVisibilityLevels as FormGroup;
 	}
 
-	openInviewsJobCreation(controlName: string): void {
-		this.form.addControl(controlName, new FormGroup({}));
-		const modalReference = this.modalService.open(InviewsTargetedProfileComponent, {
-			size: 'xl',
-			backdrop: 'static',
-			keyboard: false,
-		});
-		modalReference.componentInstance.apiLink = this.inviewsApiLink;
-		modalReference.componentInstance.formGroup = this.form.controls?.[controlName];
-		modalReference.componentInstance.formInitialValue = { ...this.form.controls?.[controlName]?.value };
-		modalReference.result.then((title: string) => {
-			this.inviewsOptions?.push({ _id: controlName, option: title, disabled: true });
-			this.refreshInviewsDropdownsOptions();
-			this.form.get(controlName.replace('create_', ''))?.patchValue(controlName);
-		});
-	}
-
 	refreshInviewsDropdownsOptions(): void {
 		this.keyReference = Math.random();
 		this.inviewsDropdowns.forEach(dropdown => {
@@ -2959,6 +2938,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (clear) {
 			this.form.get(inviewsLanguageKey)?.patchValue(undefined);
+			this.form.get(inviewsLanguageKey)?.clearValidators();
 			inviewsLanguage.validations = { exists: false };
 			this.form.get(event.input.key)?.patchValue(undefined);
 			delete this.selectedInviewsData[event?.input?.key];
@@ -2966,6 +2946,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.selectedInviewsData[event?.input?.key] = event.input?.options?.find(
 				option => option._id === event.event.id,
 			)?.details;
+			this.form.get(inviewsLanguageKey)?.setValidators(Validators.required);
 			inviewsLanguage.validations = { exists: true };
 			this.modifyInviewsJobsOption(event.event.id, true);
 		}
