@@ -125,25 +125,26 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 			const max = this.max ?? 100;
 			const position = Math.round(((updatedEvent.event - min) / (max - min)) * 100);
 			const positionOffset = Math.round((16 * position) / 100) - 16 / 2;
+			const precisePosition = `${position}%  -  ${positionOffset}px `;
 			if (updatedEvent.tooltipType === 'Left') {
 				if (isLtr) {
-					tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1rem)';
-					this.progress.nativeElement.style.left = 'calc(' + position + '% - ' + positionOffset + 'px )';
+					tooltip.nativeElement.style.left = 'calc((' + precisePosition + ') - 1rem)';
+
+					this.progress.nativeElement.style.left = 'calc(' + precisePosition + ')';
 				} else {
-					tooltip.nativeElement.style.right = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1rem)';
+					tooltip.nativeElement.style.right = 'calc((' + precisePosition + ') - 1rem)';
 					tooltip.nativeElement.style.left = 'unset';
-					this.progress.nativeElement.style.right = 'calc(' + position + '% - ' + positionOffset + 'px )';
+					this.progress.nativeElement.style.right = 'calc(' + precisePosition + ')';
 				}
-				this.leftBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
+				this.leftBar = 'calc(' + precisePosition + ')';
 			} else {
 				if (isLtr) {
-					tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1.1rem)';
+					tooltip.nativeElement.style.left = 'calc((' + precisePosition + ') - 1.1rem)';
 					tooltip.nativeElement.style.right = 'unset';
 				} else {
-					tooltip.nativeElement.style.right =
-						'calc((' + position + '% - ' + positionOffset + 'px ) - 1.1rem)';
+					tooltip.nativeElement.style.right = 'calc((' + precisePosition + ') - 1.1rem)';
 				}
-				this.rightBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
+				this.rightBar = 'calc(' + precisePosition + ')';
 			}
 
 			if (this.rightBar && this.leftBar) {
