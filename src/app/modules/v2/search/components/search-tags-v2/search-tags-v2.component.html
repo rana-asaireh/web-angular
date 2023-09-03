@@ -1,11 +1,9 @@
 <div class="d-flex flex-wrap row-gap-1 w-100" *ngIf="selectedTags && selectedTags.length > 0">
-	<div *ngFor="let tag of selectedTags" class="d-flex flex-wrap align-items-center mr-2 bg-primary-100 rounded p-2">
+	<div *ngFor="let tag of selectedTags" class="d-flex flex-wrap align-items-center mx-1 bg-primary-100 rounded p-2">
 		<span class="text-primary fs-14 text-capitalize">{{ 'fields_list.' + tag.key | translate }} :</span>
-		<span class="d-flex mr-2 text-primary fs-14 text-capitalize text-wrap">
-			{{ tag.label }}
-			<a (click)="onCancel({ id: tag.id, key: tag.key })">
-				<i class="ri-close-line text-primary cursor-pointer"></i>
-			</a>
-		</span>
+		<div class="d-flex mx-1 text-primary fs-14 text-capitalize text-wrap">
+			<span>{{ tag.label }}</span>
+			<a class="ri-close-line text-primary cursor-pointer" (click)="onCancel({ id: tag.id, key: tag.key })"> </a>
+		</div>
 	</div>
 </div>
