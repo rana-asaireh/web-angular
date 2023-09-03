@@ -7,7 +7,13 @@
 			'inviews.update_targeted_profile' | translate
 		}}</span>
 	</div>
-	<hyr-button type="button" classes="btn-primary btn-sm mt-3 mt-md-0" label="talent_acquisition.back"> </hyr-button>
+	<hyr-button
+		type="button"
+		classes="btn-primary btn-sm mt-3 mt-md-0"
+		label="talent_acquisition.back"
+		(clicked)="goBack()"
+	>
+	</hyr-button>
 </header>
 <div class="modal-body row">
 	<hyr-dynamic-input-painter

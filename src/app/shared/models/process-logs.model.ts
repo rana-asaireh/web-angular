@@ -48,6 +48,7 @@ export interface ProcessLog {
 		shared_status: Shared[];
 		interview_suggested_dates: InterviewSuggestedDate[];
 	};
+	inviews: { ar_report: string; en_report: string; at: Date }[];
 	assessment_submissions: AssessmentSubmission[];
 	created_by: By;
 	updated_by: By;

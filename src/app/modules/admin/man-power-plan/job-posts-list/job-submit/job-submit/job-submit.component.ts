@@ -290,7 +290,11 @@ export class JobSubmitComponent implements OnInit {
 					}
 				});
 				this.loading = true;
-				if (this.websiteSettings?.inviews_settings?.enabled && formData?.stages) {
+				if (
+					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
+					this.websiteSettings?.inviews_settings?.enabled &&
+					formData?.stages
+				) {
 					this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
 				} else {
 					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);

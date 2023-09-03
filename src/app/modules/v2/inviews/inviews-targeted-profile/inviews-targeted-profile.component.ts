@@ -165,4 +165,8 @@ export class InviewsTargetedProfileComponent implements OnInit {
 				  });
 		}
 	}
+
+	goBack(): void {
+		this.router.navigate(['/admin/inviews']);
+	}
 }
