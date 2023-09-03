@@ -140,7 +140,16 @@
 					></hyr-form-input>
 				</div>
 				<hyr-button
-					*ngIf="!isOfferEditModeActive && editableMode"
+					*ngIf="editableMode"
+					label="talent_acquisition.get_matched_benefits"
+					class="w-100"
+					classes="btn-outline-primary mt-2 px-3 w-100"
+					type="button"
+					(clicked)="getMatchedBenefits()"
+				>
+				</hyr-button>
+				<hyr-button
+					*ngIf="!isOfferEditModeActive && editableMode && getBenefitsClicked"
 					label="talent_acquisition.replace_variables_preview"
 					class="w-100"
 					classes="btn-outline-primary mt-2 px-3 w-100"
@@ -150,7 +159,7 @@
 				>
 				</hyr-button>
 				<hyr-button
-					*ngIf="editableMode"
+					*ngIf="editableMode && getBenefitsClicked"
 					[label]="
 						isGeneratingNewOfferLabel ? 'talent_acquisition.generating' : 'talent_acquisition.generate'
 					"

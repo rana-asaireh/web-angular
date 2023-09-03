@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "get_matched_benefits" : "Check Matched Benefits",
         "is_listener" : "is listener",
         "candidate_invited_successfully": "Candidate invited successfully",
         "suggested_date" : "Suggested Date ({{time}})",

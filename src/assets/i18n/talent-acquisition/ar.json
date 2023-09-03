@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "get_matched_benefits" : "التحقق من الفوائد المطابقة",
         "is_listener" : "مستمع",
         "suggested_date" : "التواريخ المقترحة ({{time}})",
         "candidate_suggested_date" : "التواريخ المقترحة من المرشح ({{time}})",
