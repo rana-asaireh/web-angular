@@ -11,10 +11,8 @@ export class DateComponent implements OnChanges {
 	format = 'd MMMM, y  h:mm a';
 	constructor() {}
 	ngOnChanges(change: SimpleChanges) {
-		if (change.withTime) {
-			if (!change.withTime.currentValue) {
-				this.format = 'd MMMM, y';
-			}
+		if (change.withTime && !change.withTime.currentValue) {
+			this.format = 'd MMMM, y';
 		}
 	}
 }

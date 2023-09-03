@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Pipe, PipeTransform } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Pipe({
@@ -17,7 +18,7 @@ export class LocalizedDatePipe implements PipeTransform {
 			timezone,
 			dateLanguage ? dateLanguage : this.translateService.currentLang,
 		);
-		if (formattedDate && this.translateService.currentLang === 'ar' && !dateLanguage) {
+		if (formattedDate && this.translateService.currentLang === LANGUAGE.AR && !dateLanguage) {
 			formattedDate = formattedDate?.replace(',', '،');
 			formattedDate = formattedDate
 				.split('')
