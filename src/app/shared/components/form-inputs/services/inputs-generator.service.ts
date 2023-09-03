@@ -13,6 +13,7 @@ import { FileUpload } from '../components/file-upload/file-upload';
 import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { TextBox } from '../components/text-box/text-box';
 import { PhoneInput } from '../components/phone-input/phone-input';
+import { NAME_REGEX } from '@shared/constants/general';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
@@ -80,6 +81,9 @@ export class InputsGeneratorService extends InputBase<string> {
 				label: 'man_power_plan.first_name',
 				validation: {
 					required: true,
+					min: 2,
+					max: 50,
+					pattern: NAME_REGEX,
 				},
 			}),
 			new TextBox({
@@ -88,6 +92,9 @@ export class InputsGeneratorService extends InputBase<string> {
 				label: 'man_power_plan.last_name',
 				validation: {
 					required: true,
+					min: 2,
+					max: 50,
+					pattern: NAME_REGEX,
 				},
 			}),
 			new PhoneInput({

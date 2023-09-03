@@ -37,14 +37,14 @@ export class SignupFormComponent implements OnInit {
 		type: 'text',
 		label: 'signup.first_name',
 		placeholder: 'signup.first_name_placeholder',
-		validation: { required: true, pattern: ALPHA_REGEX },
+		validation: { required: true, pattern: ALPHA_REGEX, min: 2, max: 50 },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'signup.last_name',
 		placeholder: 'signup.last_name_placeholder',
-		validation: { required: true, pattern: ALPHA_REGEX },
+		validation: { required: true, pattern: ALPHA_REGEX, min: 2, max: 50 },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
