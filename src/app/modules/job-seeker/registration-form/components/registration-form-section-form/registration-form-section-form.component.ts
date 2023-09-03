@@ -506,7 +506,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				isHiddenByCompoField: new FormControl(subGroupItem.isHiddenByCompoField),
 				min: new FormControl(null),
 				max: new FormControl(null),
-				isNew: new FormControl(null),
+				isNew: new FormControl(subGroupItem.isNew ?? null),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
@@ -573,6 +573,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			const fieldGroup: FormGroup = fieldControl.controls?.[fieldControl.controls.length - 1] as FormGroup;
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
+			compositeField.isNew = true;
 		});
 		if (fieldSchema) {
 			fieldControl?.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
@@ -854,10 +855,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											fieldControl?.patchValue({
 												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? false : true,
-												[fieldControl?.value?.subKey]:
-													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-														? fieldControl?.value?.[fieldControl?.value?.subKey]
-														: null,
+												...(dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW && {
+													[fieldControl?.value?.subKey]: null,
+												}),
+												...(dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW && {
+													isNew: true,
+												}),
 											});
 										}
 									});
@@ -887,10 +890,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												// if subFieldIndex > -1 then field in composite
 												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
-												[fieldControl?.value?.subKey]:
-													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-														? null
-														: fieldControl?.value?.[fieldControl?.value?.subKey],
+												...(dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW && {
+													[fieldControl?.value?.subKey]: null,
+												}),
+												...(dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW && {
+													isNew: true,
+												}),
 											});
 										}
 									});
