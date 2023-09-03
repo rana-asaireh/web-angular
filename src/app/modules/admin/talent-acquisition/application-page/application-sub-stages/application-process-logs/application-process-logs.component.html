@@ -111,9 +111,11 @@
 								<ng-container
 									*ngIf="index===log.comments.length-1 && last && log?.inviews?.length && log.inviews?.[log.inviews.length-1]?.ar_report"
 								>
-									<a [href]="log.inviews?.[log.inviews.length-1]?.[lang.toLowerCase()+'_report']">{{
-										'inviews.click_here_to_download' | translate
-									}}</a>
+									<a
+										[href]="log.inviews?.[log.inviews.length-1]?.[lang.toLowerCase()+'_report']"
+										target="_blank"
+										>{{ 'inviews.click_here_to_download' | translate }}</a
+									>
 								</ng-container>
 							</span>
 							<span>"</span>
