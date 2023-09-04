@@ -4,7 +4,7 @@
 </div>
 <div [ngClass]="{ 'd-flex': !inputsFilterSchema.length }">
 	<div class="d-flex flex-wrap align-items-center mt-2">
-		<div class="col-md-6 col-lg-3" *ngIf="isShowSearchInput">
+		<div *ngIf="isShowSearchInput" [ngClass]="[!inputsFilterSchema.length ? 'mx-2' : 'col-md-6 col-lg-3 mb-2']">
 			<hyr-dynamic-input-painter
 				*ngIf="searchInput"
 				[formGroup]="formGroup"
