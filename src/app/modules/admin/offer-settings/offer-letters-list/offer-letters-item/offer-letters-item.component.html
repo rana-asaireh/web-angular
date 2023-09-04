@@ -13,10 +13,9 @@
 				<div class="d-flex flex-column mb-3">
 					<span class="text-heading font-weight-bold mb-2">{{ offerLetterItem.name }}</span>
 					<div class="mb-1 fs-14">
-						<span class="text-color"> {{ 'settings.created_on' | translate }}</span>
-						<span class="text-heading">
-							{{ offerLetterItem.created_at | localizedDate: 'd MMMM, y' }}
-						</span>
+						<span class="text-color mr-1"> {{ 'settings.created_on' | translate }}</span>
+						<hyr-date class="text-heading" [date]="offerLetterItem.created_at" [withTime]="false">
+						</hyr-date>
 					</div>
 
 					<div class="fs-14">

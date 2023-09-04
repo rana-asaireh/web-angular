@@ -136,6 +136,7 @@ import { SignatureFormComponent } from '../modules/admin/talent-acquisition/appl
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
 import { ScrollableContainerWrapperComponent } from './components/hyr-ui/components/scrollable-container-wrapper/scrollable-container-wrapper.component';
+import { DateComponent } from './components/date/date.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -260,6 +261,7 @@ const components = [
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
 	ScrollableContainerWrapperComponent,
+	DateComponent,
 ];
 
 @NgModule({

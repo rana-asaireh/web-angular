@@ -44,7 +44,7 @@
 				>
 					<div class="mb-1 text-color">
 						{{ 'man_power_plan.posted_on' | translate }}
-						{{ jobPost?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
+						<hyr-date [date]="jobPost?.publishing_date"></hyr-date>
 					</div>
 
 					<div class="d-flex align-items-center text-capitalize">
@@ -60,7 +60,7 @@
 					</div>
 					<div class="text-color">
 						{{ 'man_power_plan.expires_on' | translate }}
-						{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y  h:mm a' }}
+						<hyr-date [date]="jobPost?.extra_details?.expiry_date"></hyr-date>
 					</div>
 				</div>
 				<div>

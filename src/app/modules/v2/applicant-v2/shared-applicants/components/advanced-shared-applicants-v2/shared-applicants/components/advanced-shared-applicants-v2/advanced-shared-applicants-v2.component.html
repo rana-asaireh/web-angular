@@ -44,7 +44,7 @@
 					</p>
 					<p class="mb-2 text-color">
 						{{ 'talent_acquisition.posted_on' | translate }} :
-						<span> {{ applicantData.job_post.publishing_date | localizedDate: 'd MMM, y' }}</span>
+						<hyr-date [date]="applicantData.job_post.publishing_date" [withTime]="false"></hyr-date>
 					</p>
 					<p class="mb-2 mb-sm-0 text-color">
 						{{ 'talent_acquisition.rank' | translate }} :
@@ -72,7 +72,7 @@
 									{{ 'talent_acquisition.application_date' | translate }}
 								</p>
 								<p *ngIf="applicantData?.created_at; else empty" class="text-color">
-									{{ applicantData?.created_at | localizedDate: 'd MMM, y' }}
+									<hyr-date [date]="applicantData?.created_at" [withTime]="false"></hyr-date>
 								</p>
 							</div>
 							<div class="mb-3">
@@ -80,13 +80,19 @@
 									{{ 'talent_acquisition.registration_date' | translate }}
 								</p>
 								<p *ngIf="applicantData?.jobseeker?.created_at; else empty" class="text-color">
-									{{ applicantData?.jobseeker?.created_at | localizedDate: 'd MMM, y' }}
+									<hyr-date
+										[date]="applicantData?.jobseeker?.created_at"
+										[withTime]="false"
+									></hyr-date>
 								</p>
 							</div>
 							<div class="mb-3">
 								<p class="mb-2 font-weight-bold">{{ 'talent_acquisition.last_seen' | translate }}</p>
 								<p *ngIf="applicantData?.jobseeker?.last_login_date; else empty" class="text-color">
-									{{ applicantData?.jobseeker?.last_login_date | localizedDate: 'd MMM, y' }}
+									<hyr-date
+										[date]="applicantData?.jobseeker?.last_login_date"
+										[withTime]="false"
+									></hyr-date>
 								</p>
 							</div>
 							<hyr-user-tag [profile]="applicantData?.jobseeker"></hyr-user-tag>

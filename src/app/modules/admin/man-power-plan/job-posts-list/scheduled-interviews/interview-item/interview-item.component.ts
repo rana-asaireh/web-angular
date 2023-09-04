@@ -34,6 +34,7 @@ import { ReminderFormModalComponent } from '@v2/reminder-v2/components/reminder-
 import { REMINDERS_CATEGORY } from '@shared/constants/reminders';
 import { Reminder } from '@shared/models/reminders.model';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -99,7 +100,7 @@ export class InterviewItemComponent implements OnInit {
 	INTERVIEW_TYPES = INTERVIEW_TYPES;
 	currentUserLanguage = '';
 	constructor(
-		private datePipe: DatePipe,
+		private datePipe: LocalizedDatePipe,
 		public translate: TranslateService,
 		private evaluationFormService: EvaluationFormService,
 		public modalService: NgbModal,
@@ -151,7 +152,7 @@ export class InterviewItemComponent implements OnInit {
 		const endTimeDateObj = new Date(time);
 		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + duration);
 		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a', 'GMT' + this.timeZoneOffset);
-		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y', 'GMT' + this.timeZoneOffset);
+		const date = this.datePipe.transform(endTimeDateObj, 'd MMMM, y', 'GMT' + this.timeZoneOffset);
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		const atKeyWord = this.translate.instant('others.at');
 		let slotStr = '';
