@@ -130,16 +130,13 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 				if (isLtr) {
 					tooltip.nativeElement.style.left = 'calc((' + precisePosition + ') - 1rem)';
 
-					this.progress.nativeElement.style.left = 'calc(' + precisePosition + ')';
+					this.progress.nativeElement.style.left = 'calc(' + precisePosition + ' + 5px)';
 				} else {
 					tooltip.nativeElement.style.right = 'calc((' + precisePosition + ') - 1rem)';
 					tooltip.nativeElement.style.left = 'unset';
-					this.progress.nativeElement.style.right = 'calc(' + precisePosition + ')';
+					this.progress.nativeElement.style.right = 'calc(' + precisePosition + ' + 5px)';
 				}
 				this.leftBar = 'calc(' + precisePosition + ')';
-				tooltip.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) - 1rem)';
-				this.progress.nativeElement.style.left = 'calc((' + position + '% - ' + positionOffset + 'px ) + 5px)';
-				this.leftBar = 'calc(' + position + '% - ' + positionOffset + 'px )';
 			} else {
 				if (isLtr) {
 					tooltip.nativeElement.style.left = 'calc((' + precisePosition + ') - 1.1rem)';
