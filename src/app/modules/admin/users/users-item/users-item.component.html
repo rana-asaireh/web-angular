@@ -51,9 +51,9 @@
 							*ngFor="let item of formattedRoles.slice(0, 5)"
 							[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
 						>
-							<div (click)="viewRole(item)">
+							<a (click)="viewRole(item)">
 								{{ item.label }}
-							</div>
+							</a>
 
 							<i
 								class="ml-1 cursor-pointer fs-16"
@@ -70,9 +70,9 @@
 								[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
 								*ngFor="let item of formattedRoles"
 							>
-								<div (click)="viewRole($event)">
+								<a (click)="viewRole($event)">
 									{{ item.label }}
-								</div>
+								</a>
 
 								<i
 									class="ri-question-fill ml-1 cursor-pointer fs-16"
@@ -110,9 +110,9 @@
 							*ngFor="let item of formattedOrgStructures.slice(0, 5)"
 							[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
 						>
-							<div>
+							<label class="m-0">
 								{{ item.label }}
-							</div>
+							</label>
 
 							<i
 								class="ml-1 cursor-pointer fs-16"
@@ -128,9 +128,9 @@
 								[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
 								*ngFor="let item of formattedOrgStructures"
 							>
-								<div (click)="viewRole($event)">
+								<a (click)="viewRole($event)">
 									{{ item.label }}
-								</div>
+								</a>
 
 								<i
 									class="ri-question-fill ml-1 cursor-pointer fs-16"

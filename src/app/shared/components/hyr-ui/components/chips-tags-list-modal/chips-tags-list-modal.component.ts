@@ -2,7 +2,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { Component, ContentChild, Input, OnInit, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-// import { ChipsTagsList } from '@shared/models/chips-tags-list-modal-model';
 
 @Component({
 	selector: 'hyr-chips-tags-list-modal',
