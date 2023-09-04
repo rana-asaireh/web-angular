@@ -26,7 +26,7 @@
 					<span *ngIf="comment.by" class="text-capitalize font-weight-bold">{{
 						comment.by.first_name + ' ' + comment.by.last_name
 					}}</span>
-					<span class="fs-13 opacity-2">{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+					<hyr-date class="fs-13 opacity-2" [date]="comment.at"></hyr-date>
 					<span class="font-italic opacity-4">"{{ comment.comment }}"</span>
 				</div>
 			</div>

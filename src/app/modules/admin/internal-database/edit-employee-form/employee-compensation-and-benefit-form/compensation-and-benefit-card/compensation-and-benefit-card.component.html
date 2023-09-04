@@ -15,7 +15,7 @@
 				compensationAndBenefitItem.benefit_time_frame_from || compensationAndBenefitItem.benefit_time_frame_to
 			"
 		>
-			{{ compensationAndBenefitItem.benefit_time_frame_from | localizedDate: 'd MMMM, y' }}
+			<hyr-date [date]="compensationAndBenefitItem.benefit_time_frame_from" withTime="date"></hyr-date>
 			<span
 				*ngIf="
 					compensationAndBenefitItem.benefit_time_frame_from &&
@@ -23,7 +23,7 @@
 				"
 				>-</span
 			>
-			{{ compensationAndBenefitItem.benefit_time_frame_to | localizedDate: 'd MMMM, y' }}
+			<hyr-date [date]="compensationAndBenefitItem.benefit_time_frame_to" withTime="date"></hyr-date>
 		</div>
 		<div class="d-flex" *ngIf="isEditMode">
 			<hyr-button type="btn-outline-primary" icon="edit" (clicked)="edit.emit()"></hyr-button>

@@ -17,7 +17,8 @@
 		</span>
 		<div class="d-flex fs-14">
 			<span class="text-color"
-				>{{ jobPost.created_at | localizedDate: 'd MMMM, y' }} {{ 'others.by' | translate }} &nbsp;
+				><hyr-date [date]="jobPost.created_at" formatType="date"></hyr-date>
+				{{ 'others.by' | translate }} &nbsp;
 			</span>
 			<span class="text-primary"> {{ jobPost?.created_by?.full_name }}</span>
 		</div>
@@ -27,7 +28,7 @@
 			{{ 'man_power_plan.date_requested' | translate }}
 		</span>
 		<div class="text-color" *ngIf="jobPost.requisition_date; else notRequested">
-			{{ jobPost.publishing_date | localizedDate: 'd MMMM, y' }}
+			<hyr-date [date]="jobPost.publishing_date" formatType="date"></hyr-date>
 		</div>
 		<ng-template #notRequested
 			><div class="text-danger mt-1">{{ 'man_power_plan.job_not_requested' | translate }}</div>
@@ -38,7 +39,7 @@
 			{{ 'man_power_plan.date_published' | translate }}
 		</span>
 		<div class="text-color" *ngIf="jobPost.publishing_date; else notPublished">
-			<hyr-date [date]="jobPost.publishing_date" [withTime]="false"></hyr-date>
+			<hyr-date [date]="jobPost.publishing_date" withTime="date"></hyr-date>
 		</div>
 		<ng-template #notPublished
 			><div class="text-danger mt-1">{{ 'man_power_plan.job_not_published' | translate }}</div>

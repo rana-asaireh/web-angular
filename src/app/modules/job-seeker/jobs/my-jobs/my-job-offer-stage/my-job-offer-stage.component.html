@@ -21,9 +21,7 @@
 						<hyr-button label="job_seeker.preview" (clicked)="previewOffer()"></hyr-button>
 						<div class="fs-13">
 							<span>{{ 'job_seeker.shared_at' | translate }}: </span>
-							<span>
-								{{ activeOffer.approved_by_jobseeker.shared_at | localizedDate: 'd MMM, y h:mm a' }}
-							</span>
+							<hyr-date [date]="activeOffer.approved_by_jobseeker.shared_at"></hyr-date>
 						</div>
 					</div>
 				</div>

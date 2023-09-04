@@ -48,7 +48,7 @@
 					>{{ 'talent_acquisition.reason' | translate }}</span
 				>
 			</label>
-			<p *ngIf="approver?.at">{{ approver?.at | localizedDate: 'd MMMM, y' }}</p>
+			<p *ngIf="approver?.at"><hyr-date [date]="approver?.at" formatType="date"></hyr-date></p>
 			<div class="d-flex flex-column" *ngIf="approver.status === EVALUATION_APPROVAL_STATUS.PENDING">
 				<label class="d-flex align-items-center mx-1 text-warning">
 					<span class="material-icons fs-18"> pending_actions </span>

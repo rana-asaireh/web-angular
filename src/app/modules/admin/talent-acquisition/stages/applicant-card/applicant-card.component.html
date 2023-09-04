@@ -214,9 +214,10 @@
 					<span class="font-weight-bold">{{ card.header | translate }}</span>
 					<span *ngIf="card.type === 'string'" class="text-color">{{card.value ??
 						('others.not_found'|translate) }}</span>
-					<span *ngIf="card.type === 'date'" class="text-color">{{
-						card.value ? (card.value | localizedDate: 'd MMM, y') : ('others.not_found' | translate)
-					}}</span>
+					<span *ngIf="card.type === 'date'" class="text-color"
+						>{{ card.value ? <hyr-date [date]="card.value" formatType="date"></hyr-date> :
+						('others.not_found' | translate) }}</span
+					>
 				</div>
 			</div>
 		</ng-template>

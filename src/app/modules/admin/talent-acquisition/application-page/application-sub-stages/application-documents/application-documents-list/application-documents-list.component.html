@@ -12,14 +12,15 @@
 
 
 
+
 			}})</span
 		>
 	</div>
 	<div class="font-italic text-gray-light2 mb-3">
 		<span>{{ 'talent_acquisition.date_of_upload' | translate }}: </span>
-		<span>{{ document.created_at | localizedDate: 'dd MMM, yyyy' }} </span>
+		<span> <hyr-date [date]="document.created_at" formatType="date"></hyr-date> </span>
 		<span>{{ 'others.at' | translate }} </span>
-		<span>{{ document.created_at | localizedDate: 'HH:mma' }} </span>
+		<span> <hyr-date [date]="document.created_at" formatType="time"></hyr-date> </span>
 	</div>
 
 	<hyr-button icon="ri-download-cloud-line" label="others.download" (clicked)="downloadFile(document)"> </hyr-button>

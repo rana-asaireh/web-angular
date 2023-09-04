@@ -8,7 +8,7 @@
 			<div class="d-flex justify-content-between w-100 align-items-start">
 				<div class="w-100 mb-2">
 					<div class="d-flex justify-content-between">
-						<h6 class="mb-0">{{ interview.created_at | localizedDate: 'd MMM, y h:mm' }}</h6>
+						<h6 class="mb-0"><hyr-date [date]="interview.created_at"></hyr-date></h6>
 						<label *ngIf="interview.active" class="fs-14 font-weight-bold text-success">
 							{{ 'talent_acquisition.active' | translate }}
 						</label>

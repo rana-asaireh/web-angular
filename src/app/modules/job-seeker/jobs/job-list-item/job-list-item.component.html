@@ -38,8 +38,8 @@
 			>
 			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y' }}</span
-			>
+				<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
+			</span>
 		</div>
 	</div>
 	<div class="col-lg-3 d-flex align-items-center justify-content-lg-end mt-2 mt-lg-0 px-0">

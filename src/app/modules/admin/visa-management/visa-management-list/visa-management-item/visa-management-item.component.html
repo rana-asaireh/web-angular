@@ -23,11 +23,11 @@
 			</div>
 			<div class="d-flex align-items-center">
 				<span class="fs-15 font-weight-bold">{{ 'settings.visa_management.issue_date' | translate }}:</span>
-				<span class="fs-15 mx-1">{{ visa.visa_issue_date | localizedDate: 'd MMMM, y' }}</span>
+				<hyr-date class="fs-15 mx-1" [date]="visa.visa_issue_date" formatType="date"></hyr-date>
 			</div>
 			<div class="d-flex align-items-center">
 				<span class="fs-15 font-weight-bold">{{ 'settings.visa_management.end_date' | translate }}:</span>
-				<span class="fs-15 mx-1">{{ visa.visa_end_date | localizedDate: 'd MMMM, y' }}</span>
+				<hyr-date class="fs-15 mx-1" [date]="visa.visa_end_date" formatType="date"></hyr-date>
 			</div>
 		</div>
 		<hyr-button label="settings.visa_management.details" (clicked)="openVisaDetailsModal()"></hyr-button>

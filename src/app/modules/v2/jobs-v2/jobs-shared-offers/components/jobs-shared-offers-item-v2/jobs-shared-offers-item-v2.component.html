@@ -122,10 +122,7 @@
 							{{ 'talent_acquisition.application_date' | translate }}
 						</span>
 						<span class="text-color" *ngIf="sharedOffersItem?.job_application?.created_at">
-							<hyr-date
-								[date]="sharedOffersItem?.job_application?.created_at"
-								[withTime]="false"
-							></hyr-date>
+							<hyr-date [date]="sharedOffersItem?.job_application?.created_at" withTime="date"></hyr-date>
 						</span>
 					</div>
 

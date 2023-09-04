@@ -127,7 +127,7 @@
 							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_created' | translate }}</div>
 							<div class="text-color">
 								<span class="text-color">
-									{{ jobDetails?.created_at | localizedDate: 'd MMMM, y' }}
+									<hyr-date [date]="jobDetails?.created_at" formatType="date"></hyr-date>
 									{{ 'others.by' | translate }}
 								</span>
 								<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
@@ -150,7 +150,7 @@
 							</div>
 							<div>
 								<span class="text-color">
-									{{ jobDetails?.publishing_date | localizedDate: 'd MMMM, y' }}
+									<hyr-date [date]="jobDetails?.publishing_date" formatType="date"></hyr-date>
 									{{ 'others.by' | translate }}
 								</span>
 								<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
@@ -187,7 +187,7 @@
 								{{ 'man_power_plan.date_closed_new' | translate }}
 							</div>
 							<div class="text-color">
-								{{ jobDetails?.extra_details?.expiry_date | localizedDate: 'd MMMM, y' }}
+								<hyr-date [date]="jobDetails?.extra_details?.expiry_date" formatType="date"></hyr-date>
 							</div>
 						</div>
 					</div>
@@ -423,11 +423,10 @@
 									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
 									>{{ item.value }}</span
 								>
-								<span *ngIf="item.label === 'joining_date'">{{
-									item.value
-										? (item.value | localizedDate: 'd MMM, y')
-										: ('man_power_plan.immediately' | translate)
-								}}</span>
+								<span *ngIf="item.label === 'joining_date'"
+									>{{ item.value ? <hyr-date [date]="item.value" formatType="date"></hyr-date> :
+									('man_power_plan.immediately' | translate) }}</span
+								>
 								<span *ngIf="item.label === 'driving_license'">
 									{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
 								</span>

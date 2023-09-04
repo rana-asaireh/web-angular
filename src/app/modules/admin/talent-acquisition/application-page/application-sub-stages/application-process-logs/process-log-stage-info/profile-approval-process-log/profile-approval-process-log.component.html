@@ -1,7 +1,7 @@
 <div *ngFor="let shared of processLog.shared?.shared || []">
 	<div class="d-flex flex-column mt-2 ml-3">
 		<span class="text-capitalize font-weight-bold"> {{ shared.by?.full_name }}</span>
-		<span class="fs-13 opacity-2">{{ shared.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+		<hyr-date class="fs-13 opacity-2" [date]="shared.at"></hyr-date>
 		<span *ngIf="shared.accepted === undefined" class="font-italic opacity-4">
 			"{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }}"</span
 		>
@@ -21,8 +21,10 @@
 		'talent_acquisition.interview_suggested_date' | translate
 	}}</span>
 	<span *ngFor="let interview_suggested_date of processLog.shared.interview_suggested_dates">
-		<span *ngFor="let date of interview_suggested_date.dates" class="font-italic opacity-4 d-block">
-			{{ date | localizedDate: 'd MMM, y h:mm a' }}
-		</span>
+		<hyr-date
+			*ngFor="let date of interview_suggested_date.dates"
+			class="font-italic opacity-4 d-block"
+			[date]="date"
+		></hyr-date>
 	</span>
 </div>

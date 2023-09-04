@@ -23,13 +23,13 @@
 				<span class="col-md-5 font-weight-bold fs-15"
 					>{{ 'settings.visa_management.issue_date' | translate }}:</span
 				>
-				<span class="col-md-7 fs-15">{{ visa.visa_issue_date | localizedDate: 'd MMMM, y' }}</span>
+				<hyr-date class="col-md-7 fs-15" [date]="visa.visa_issue_date" formatType="date"></hyr-date>
 			</div>
 			<div class="row my-1">
 				<span class="col-md-5 font-weight-bold fs-15"
 					>{{ 'settings.visa_management.end_date' | translate }}:</span
 				>
-				<span class="col-md-7 fs-15">{{ visa.visa_end_date | localizedDate: 'd MMMM, y' }}</span>
+				<hyr-date class="col-md-7 fs-15" [date]="visa.visa_end_date" formatType="date"></hyr-date>
 			</div>
 			<div class="row my-1">
 				<span class="col-md-5 font-weight-bold fs-15"

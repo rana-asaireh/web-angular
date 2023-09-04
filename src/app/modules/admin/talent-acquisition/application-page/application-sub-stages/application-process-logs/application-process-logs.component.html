@@ -43,7 +43,7 @@
 					<span class="text-capitalize font-weight-bold">
 						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
 					>
-					<span class="fs-13 opacity-2">{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+					<hyr-date class="fs-13 opacity-2" [date]="comment.at"></hyr-date>
 					<div *ngIf="comment.comment.includes('talent_acquisition.uploaded_document'); else shareOffer">
 						<span>"</span>
 						<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
@@ -120,7 +120,7 @@
 								'talent_acquisition.interview_suggested_date' | translate
 							}}</span>
 							<span *ngFor="let date of comment.suggested_dates" class="font-italic opacity-4 d-block">
-								{{ date | localizedDate: 'd MMM, y h:mm a' }}
+								<hyr-date [date]="date"></hyr-date>
 							</span>
 						</div>
 					</ng-template>
