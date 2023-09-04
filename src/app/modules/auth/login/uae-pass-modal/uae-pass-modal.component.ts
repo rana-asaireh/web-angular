@@ -2,8 +2,6 @@ import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { UaePassUser } from '@shared/models/user.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-uae-pass-modal',
@@ -12,17 +10,9 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class UaePassModalComponent {
 	@Input() user!: UaePassUser;
-	companyName = '';
+	@Input() companyName!: string;
 
-	constructor(
-		public modal: NgbActiveModal,
-		private router: Router,
-		private websiteSettingsService: WebsiteSettingsService,
-	) {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.companyName = websiteSettings.company_name;
-		});
-	}
+	constructor(public modal: NgbActiveModal, private router: Router) {}
 
 	goToLogin(): void {
 		this.modal.close();

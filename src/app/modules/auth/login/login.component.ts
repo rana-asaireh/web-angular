@@ -94,9 +94,11 @@ export class LoginComponent implements OnInit {
 				this.initializeSSO(ssoProvider);
 			}
 
-			const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-			if (uaePassProvider) {
-				this.initUaePass();
+			if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
+				const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
+				if (uaePassProvider) {
+					this.initUaePass();
+				}
 			}
 			this.loginProviders = data;
 		});
@@ -142,38 +144,37 @@ export class LoginComponent implements OnInit {
 	}
 
 	initUaePass(): void {
-		if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
-			this.uaePassAccessToken = undefined;
-			this.activatedRoute.queryParams.subscribe(queryParams => {
-				if (queryParams.code) {
-					this.isLoading = true;
-					this.authService.uaePassLogin(queryParams.code).subscribe(
-						(userData: UserData | UaePassUser) => {
-							if ((userData as UserData)?.user) {
-								this.authService.onLoginPassed(this.returnUrl);
-							} else {
-								const modal = this.modalService.open(UaePassModalComponent, {
-									size: 'lg',
-									centered: true,
-									backdrop: 'static',
-								});
-								modal.componentInstance.user = userData as UaePassUser;
-							}
-							this.isLoading = false;
-						},
-						() => {
-							this.authService.uaePassLogout(this.websiteSettings);
-						},
-					);
-				} else if (queryParams.error_description) {
-					this.toastService.show(queryParams.error_description, {
-						classname: 'bg-danger text-light',
-					});
-				} else if (queryParams.token) {
-					this.uaePassAccessToken = queryParams.token;
-				}
-			});
-		}
+		this.uaePassAccessToken = undefined;
+		this.activatedRoute.queryParams.subscribe(queryParams => {
+			if (queryParams.code) {
+				this.isLoading = true;
+				this.authService.uaePassLogin(queryParams.code).subscribe(
+					(userData: UserData | UaePassUser) => {
+						if ((userData as UserData)?.user) {
+							this.authService.onLoginPassed(this.returnUrl);
+						} else {
+							const modal = this.modalService.open(UaePassModalComponent, {
+								size: 'lg',
+								centered: true,
+								backdrop: 'static',
+							});
+							modal.componentInstance.user = userData as UaePassUser;
+							modal.componentInstance.companyName = this.websiteSettings.company_name;
+						}
+						this.isLoading = false;
+					},
+					() => {
+						this.authService.uaePassLogout(this.websiteSettings);
+					},
+				);
+			} else if (queryParams.error_description) {
+				this.toastService.show(queryParams.error_description, {
+					classname: 'bg-danger text-light',
+				});
+			} else if (queryParams.token) {
+				this.uaePassAccessToken = queryParams.token;
+			}
+		});
 	}
 
 	submitLogin = (loginData: any) => {
@@ -184,10 +185,10 @@ export class LoginComponent implements OnInit {
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {
-					if(loginData.uae_pass_token) {
-						this.toastService.show(this.translateService.instant('login.account_linked_with_uae_pass'),{
-							classname: 'bg-success text-light'
-						})
+					if (loginData.uae_pass_token) {
+						this.toastService.show(this.translateService.instant('login.account_linked_with_uae_pass'), {
+							classname: 'bg-success text-light',
+						});
 					}
 					this.setUserData(data.userData, data.rememberMe);
 				}
