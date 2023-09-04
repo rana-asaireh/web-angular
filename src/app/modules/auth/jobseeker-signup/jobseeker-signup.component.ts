@@ -58,7 +58,7 @@ export class JobseekerSignupComponent implements OnInit {
 		signupData.uae_pass_token = this.route.snapshot.queryParams?.token;
 		this.authService.signupJobseeker(signupData).subscribe(
 			(userData: UserData | User) => {
-				if ((userData as UserData)?.token) {
+				if ('token' in userData && userData?.token) {
 					this.toastService.show(this.translationService.instant('signup.account_created_and_linked_with_uae_pass'), {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,

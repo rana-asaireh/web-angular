@@ -136,7 +136,7 @@ export class AuthService {
 	signupJobseeker(params: any): Observable<User | UserData> {
 		return this.http.post<User | EncryptedUserData>(apiPaths.auth.signupJobseeker, params).pipe(
 			map((user: User | EncryptedUserData) => {
-				if ((user as EncryptedUserData).token) {
+				if ('token' in user && user.token) {
 					const userData = this.prepareUserData(user);
 					this.currentUser.setUserData(userData, true);
 					return userData;
@@ -508,7 +508,7 @@ export class AuthService {
 			.post<EncryptedUserData | UaePassUser>(apiPaths.auth.uaePassLogin, { code })
 			.pipe(
 				map((encryptedUserData?: EncryptedUserData | UaePassUser) => {
-					if ((encryptedUserData as EncryptedUserData)?.user) {
+					if (encryptedUserData && 'user' in encryptedUserData && encryptedUserData.user) {
 						const userData = this.prepareUserData(encryptedUserData);
 						this.currentUser.setUserData(userData, true);
 						return userData;
@@ -530,19 +530,23 @@ export class AuthService {
 			this.router.navigate([returnUrl]).then(
 				success => {
 					if (!success) {
-						this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+						this.navigateToDefaultPage();
 					}
 				},
 				() => {
-					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+					this.navigateToDefaultPage();
 				},
 			);
 		} else {
-			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+			this.navigateToDefaultPage();
 		}
 		if (routeToRedirect) {
 			this.localStorageService.removeSessionStorageItem('routeToRedirect');
 			this.router.navigateByUrl(routeToRedirect);
 		}
+	}
+
+	navigateToDefaultPage(): void {
+		this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 	}
 }

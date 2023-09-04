@@ -150,7 +150,7 @@ export class LoginComponent implements OnInit {
 				this.isLoading = true;
 				this.authService.uaePassLogin(queryParams.code).subscribe(
 					(userData: UserData | UaePassUser) => {
-						if ((userData as UserData)?.user) {
+						if ('user' in userData && userData.user) {
 							this.authService.onLoginPassed(this.returnUrl);
 						} else {
 							const modal = this.modalService.open(UaePassModalComponent, {
