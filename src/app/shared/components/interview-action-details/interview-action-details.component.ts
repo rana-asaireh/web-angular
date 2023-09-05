@@ -17,7 +17,10 @@ export class InterviewActionDetailsComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService, private translate: TranslateService) {}
 
 	ngOnInit(): void {
-		this.isAdmin = this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter();
+		this.isAdmin =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isRecruiter() ||
+			this.currentUserService.isSiteEmployer();
 		this.setupMessages();
 	}
 

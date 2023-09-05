@@ -299,7 +299,7 @@ export class JobPostListService {
 	}
 
 	getActionsBasedOnRole(): any[] {
-		if (this.currentUserService.isSuperAdmin()) {
+		if (this.currentUserService.isSuperAdmin() || this.currentUserService.isSiteEmployer()) {
 			return this.allJobPostActions;
 		}
 		const roles = this.currentUserService.getUserRoles();
@@ -429,11 +429,13 @@ export class JobPostListService {
 
 	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
 		const superAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const jobPostApproved = this.isJobPostApproved(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
 		const currentUserActionTurn =
 			superAdmin ||
+			isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
 			this.isCurrentUserActionTurn(jobPost);
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
@@ -443,6 +445,7 @@ export class JobPostListService {
 			!jobPostApproved &&
 			currentUserActionTurn &&
 			(superAdmin ||
+				isSiteEmployer ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
 				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
 				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
@@ -459,6 +462,7 @@ export class JobPostListService {
 		else if (
 			jobPostApproved &&
 			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
 				jobPost.basic_details.recruiters.some(recruiter => {
 					return recruiter._id === this.currentUserService.getUserData().user._id;
 				}) ||

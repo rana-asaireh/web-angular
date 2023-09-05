@@ -145,12 +145,12 @@ export class CurrentUserService {
 		return this.hasSuperAdminPermission(userPermissions);
 	}
 
-	isSiteManager(): boolean {
-		return this.getUserData()?.user?.is_site_manager;
+	isSiteManager(user?: User): boolean {
+		return this.getUserData()?.user?.is_site_manager || this.hasPermission(ADMIN_ROLES.SITE_MANAGER_ADMIN, user);
 	}
 
-	isSiteEmployer(): boolean {
-		return !!this.getUserData()?.user?.employer_info;
+	isSiteEmployer(user?: User): boolean {
+		return !!this.getUserData()?.user?.employer_info || this.hasPermission(ADMIN_ROLES.EMPLOYER_ADMIN, user);
 	}
 
 	isEmployerSystem(): boolean {

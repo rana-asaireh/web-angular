@@ -38,6 +38,8 @@ export class LeftNavService {
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isSiteEmployer() ||
+					this.currentUserService.isSiteManager() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS),
 			},
@@ -58,6 +60,7 @@ export class LeftNavService {
 						this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
 						this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 						this.currentUserService.isSuperAdmin() ||
+						this.currentUserService.isSiteEmployer() ||
 						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
 			},
 			{
@@ -564,7 +567,9 @@ export class LeftNavService {
 					{
 						title: 'settings.job_templates.job_templates',
 						link: '/admin/job-templates',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
+						hasPermission:
+							!this.currentUserService.isSiteMangerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
 					},
 					{
 						title: 'settings.dynamic_document.header_text',
@@ -577,6 +582,7 @@ export class LeftNavService {
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.isSiteManager() ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE) ||

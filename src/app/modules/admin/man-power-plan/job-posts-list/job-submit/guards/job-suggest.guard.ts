@@ -22,7 +22,8 @@ export class JobSuggestGuard implements CanActivate {
 					return subject.next(
 						!!websiteSettings.hiring_manager_suggesting_job &&
 							(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-								this.currentUserService.isSuperAdmin()),
+								this.currentUserService.isSuperAdmin() ||
+								this.currentUserService.isSiteManager()),
 					);
 				},
 				() => {

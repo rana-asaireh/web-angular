@@ -16,6 +16,8 @@ export const ADMIN_ROLES = {
 	ROLES_CREATE: 'roles_create',
 	ROLES_UPDATE: 'roles_update',
 	SUPER_ADMIN: 'super_admin',
+	SITE_MANAGER_ADMIN: 'site_manager_admin',
+	EMPLOYER_ADMIN: 'employer_admin',
 	ORG_STRUCTURE_LIST: 'orgStructures_list',
 	ORG_STRUCTURE_GET: 'orgStructures_get',
 	ORG_STRUCTURE_CREATE: 'orgStructures_create',

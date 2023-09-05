@@ -59,6 +59,7 @@ export class PermissionsService {
 			return (
 				this.isApplicationPages() &&
 				(this.currentUserService.isSuperAdmin() ||
+					this.userService.isSiteEmployer() ||
 					this.currentUserService.isRecruiter() ||
 					this.currentUserService.hasPermission(action)) &&
 				!!(checklistWithUploadAction && inChargeAgency)
@@ -76,6 +77,7 @@ export class PermissionsService {
 			// if we're in candidate search, show this action only for users with apply permission
 			return (
 				this.currentUserService.isSuperAdmin() ||
+				this.userService.isSiteEmployer() ||
 				this.currentUserService.isRecruiter() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_APPLY)
 			);
@@ -99,6 +101,7 @@ export class PermissionsService {
 			return (
 				this.isApplicationPages() &&
 				(this.currentUserService.isSuperAdmin() ||
+					this.userService.isSiteEmployer() ||
 					this.currentUserService.isRecruiter() ||
 					this.currentUserService.hasPermission(action) ||
 					this.currentUserService.isHiringManager() ||
@@ -114,12 +117,15 @@ export class PermissionsService {
 			return (
 				this.isApplicationPages() &&
 				(this.currentUserService.isSuperAdmin() ||
+					this.userService.isSiteEmployer() ||
 					this.currentUserService.isRecruiter() ||
 					this.currentUserService.hasPermission(action))
 			);
 		} else if (ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS === action) {
 			return (
 				this.currentUserService.isSuperAdmin() ||
+				this.userService.isSiteEmployer() ||
+				this.userService.isSiteManager() ||
 				this.currentUserService.isRecruiter() ||
 				this.currentUserService.hasPermission(action)
 			);
@@ -127,11 +133,15 @@ export class PermissionsService {
 			return (
 				this.isApplicationPages() &&
 				(additionalData as CurrentStage).stage?.order !== STAGE_ORDER.UNSUCCESSFUL &&
-				(this.currentUserService.isSuperAdmin() || this.currentUserService.hasPermission(action))
+				(this.currentUserService.isSuperAdmin() ||
+					this.userService.isSiteEmployer() ||
+					this.currentUserService.hasPermission(action))
 			);
 		} else if (action === ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) {
 			return (
 				this.currentUserService.isSuperAdmin() ||
+				this.userService.isSiteEmployer() ||
+				this.userService.isSiteEmployer() ||
 				this.currentUserService.isRecruiter() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_LIST)
@@ -139,17 +149,20 @@ export class PermissionsService {
 		} else if (action === ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM) {
 			return (
 				this.currentUserService.isSuperAdmin() ||
+				this.userService.isSiteEmployer() ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM)
 			);
 		} else if (action === APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST) {
 			return (
 				(this.currentUserService.isSuperAdmin() ||
+					this.userService.isSiteEmployer() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
 				!additionalData?.applicationData?.jobseeker?.blacklisted
 			);
 		} else if (action === APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST) {
 			return (
 				(this.currentUserService.isSuperAdmin() ||
+					this.userService.isSiteEmployer() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.CANDIDATE_SEARCH_BLACKLIST)) &&
 				additionalData?.applicationData?.jobseeker?.blacklisted
 			);
@@ -157,6 +170,7 @@ export class PermissionsService {
 			if (this.actionsListForRecruiter.indexOf(action) > -1) {
 				return (
 					this.currentUserService.isSuperAdmin() ||
+					this.userService.isSiteEmployer() ||
 					this.currentUserService.isRecruiter() ||
 					this.currentUserService.hasPermission(action)
 				);
@@ -168,6 +182,7 @@ export class PermissionsService {
 	hasAccessToAllStages(recruiters: Admin[]): boolean {
 		return (
 			this.userService.isSuperAdmin() ||
+			this.userService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
 			this.isRecruiterForJob(recruiters)
 		);

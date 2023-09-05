@@ -112,6 +112,7 @@ export class JobSubmitComponent implements OnInit {
 			this.currentUserService.isHiringManager() &&
 			!this.currentUserService.isRecruiter() &&
 			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isSiteEmployer() &&
 			!this.websiteSettings?.edit_job_on_request &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
 			(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish);

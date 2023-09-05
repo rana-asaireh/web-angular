@@ -128,6 +128,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
 	cuurentLanguage = '';
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -164,6 +166,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			this.previousStage = this.getPreviousStage(this.application, this.stages);
@@ -766,7 +770,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	isCurrentUseAJobPostRecruiter(): boolean {
 		return (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			// if there is no recruiters, allow any one
 			!this.jobPost.basic_details.recruiters.length ||
@@ -849,7 +854,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
 				this.offerReadyAndApproved) ||
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			currentStage.stage.skippable ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES) ||
 			!currentStage.actions.length

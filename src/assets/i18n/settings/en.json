@@ -376,6 +376,8 @@
         "role_update": "Role update",
         "role_delete": "role delete",
         "super_admin": "super admin",
+        "site_manager_admin":"site manager admin",
+        "employer_admin":"employer admin",
         "add_role": "Add new role",
         "edit_role": "Update User Role",
         "view_role": "View User Role",

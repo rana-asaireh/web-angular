@@ -37,6 +37,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 	};
 	currentUserId = '';
 	isSuperAdmin = false;
+	isSiteEmployer = false;
 	canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
 	page = 1;
@@ -56,6 +57,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 	loadPermissions(): void {
 		this.currentUserId = this.currentUserService.getUserData().user?._id;
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.canViewEvaluationForms = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_OFFER_VIEW_EVALUATION_FORMS,
 		);

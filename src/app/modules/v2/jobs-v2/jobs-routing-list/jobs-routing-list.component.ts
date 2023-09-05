@@ -59,12 +59,15 @@ export class JobsRoutingListComponent {
 	}
 
 	isRouteVisible(routeName: string): boolean {
+		const isSuperAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteManager = this.currentUserService.isSiteManager();
 		const canSeeRoute = {
 			publishedJobs: () => {
 				return (
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.currentUserService.isSuperAdmin() ||
+					isSuperAdmin ||
+					isSiteManager ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 				);
 			},
@@ -72,7 +75,8 @@ export class JobsRoutingListComponent {
 				return (
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.currentUserService.isSuperAdmin() ||
+					isSuperAdmin ||
+					isSiteManager ||
 					this.currentUserService.isOnBoarding() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 				);
@@ -82,12 +86,14 @@ export class JobsRoutingListComponent {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-					this.currentUserService.isSuperAdmin()
+					isSuperAdmin ||
+					isSiteManager
 				);
 			},
 			jobsRequisitions: () => {
 				return (
-					this.currentUserService.isSuperAdmin() ||
+					isSuperAdmin ||
+					isSiteManager ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
@@ -97,15 +103,15 @@ export class JobsRoutingListComponent {
 			},
 			interviews: () => {
 				return (
-					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					this.currentUserService.isSuperAdmin()
+					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || isSuperAdmin || isSiteManager
 				);
 			},
 			sharedProfiles: () => {
 				return (
 					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 						this.currentUserService.getUserData().user.can_receive_applicant) ||
-					this.currentUserService.isSuperAdmin() ||
+					isSuperAdmin ||
+					isSiteManager ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 				);
 			},

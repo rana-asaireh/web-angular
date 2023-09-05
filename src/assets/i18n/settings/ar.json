@@ -380,6 +380,8 @@
         "role_update": "تحديث الدور",
         "role_delete": "حذف الدور",
         "super_admin": "المشرف العام",
+        "site_manager_admin":"مدير الموقع",
+        "employer_admin":"المشغل",
         "super": "العام",
         "add_role": "أضف دورًا جديدًا",
         "edit_role": "تعديل دور المستخدم",

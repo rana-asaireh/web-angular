@@ -102,6 +102,7 @@ const routes: Routes = [
 				path: 'job-templates',
 				loadChildren: () =>
 					import('./modules/admin/job-templates/job-templates.module').then(m => m.JobTemplatesModule),
+				canActivate: [IsNotSiteManagerSystemGuard],
 			},
 			{
 				path: 'stages-builder',
