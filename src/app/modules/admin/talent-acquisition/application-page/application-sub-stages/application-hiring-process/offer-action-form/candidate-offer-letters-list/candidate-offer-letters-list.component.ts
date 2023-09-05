@@ -34,6 +34,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
+	@Input() stageName = '';
+
 	canUpdateApprovers = false;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
 	currentStageClone?: Stage;
@@ -44,7 +46,6 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		OFFER_LETTER: 'offer_file',
 		ROUTING_DOC: 'routing_doc_file',
 	};
-	stageName!: string;
 
 	constructor(
 		public modalService: NgbModal,
@@ -58,13 +59,6 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
-		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
-			return stage._id === this.application?.current_stage.stage._id;
-		});
-		this.stageName =
-			this.currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()].name ||
-			this.currentStageClone?.name ||
-			'';
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.showStageToView();
 	}

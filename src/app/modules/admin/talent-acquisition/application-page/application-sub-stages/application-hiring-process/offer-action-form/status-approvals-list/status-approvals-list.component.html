@@ -59,7 +59,7 @@
 				<label class="d-flex align-items-center mx-1 text-black" *ngIf="approver.approved === 3">
 					<span class="material-icons fs-18"> hourglass_top </span>
 					<span class="font-weight-bold">
-						{{ 'talent_acquisition.waiting_to_offer_to_be_shared' | translate }}
+						{{ 'talent_acquisition.waiting_to_offer_stage_name_to_be_shared' | translate: { stageName }  }}
 					</span>
 				</label>
 			</div>

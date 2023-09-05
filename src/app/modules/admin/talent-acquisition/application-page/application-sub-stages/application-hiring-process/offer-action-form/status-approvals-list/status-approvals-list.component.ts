@@ -11,6 +11,7 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 })
 export class StatusApprovalsListComponent implements OnInit {
 	@Input() activeOffer!: HireOfferModel;
+	@Input() stageName = '';
 	document = document;
 	approverOrRejector: string[] = [];
 	constructor(public translateService: TranslateService) {}

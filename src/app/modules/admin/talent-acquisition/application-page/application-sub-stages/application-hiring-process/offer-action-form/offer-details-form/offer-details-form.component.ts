@@ -69,6 +69,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() isGenerateNewOfferDisabled = true;
 	@Input() isGeneratingNewOfferLabel = false;
 	@Input() isOfferEditModeActive = false;
+	@Input() stageName = '';
+
 	@Output() isGenerateChanged = new EventEmitter<any>();
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	numberOfDecimalDigits!: number;
@@ -185,7 +187,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	isThereBenefits = false;
 	withRoutingDoc = false;
 	LANGUAGE = '';
-	currentStageName = '';
 
 	generateInJobCurrency: DynamicInput = {
 		key: JOB_CURRENCY.JOB_POST_CURRENCY,
@@ -219,12 +220,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getWebsiteSettings();
 		this.getCurrentUserData();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
-
-		this.currentStageName =
-			this.application?.current_stage?.stage?.translations?.[this.LANGUAGE]?.name ||
-			this.application?.current_stage?.stage?.name;
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
-			stageName: this.currentStageName,
+			stageName: this.stageName,
 		});
 		if (this.editableMode === false) {
 			this.setupOfferFormForView();

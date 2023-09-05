@@ -262,6 +262,8 @@ export class QuickSharedApproveComponent implements OnInit {
 					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 					modal.componentInstance.publicActionId = this.actionToken;
+					modal.componentInstance.stageName = this.getCurrentStageName();
+
 					modal.result.then(
 						result => {
 							this.isActionButtonDisabled = true;
@@ -425,7 +427,14 @@ export class QuickSharedApproveComponent implements OnInit {
 			},
 		);
 	}
-
+	getCurrentStageName(): string {
+		const currentStageClone = this.jobPost?.stages_clone.find(stage => stage._id === this.offer.stage);
+		return (
+			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			currentStageClone?.name ||
+			this.translateService.instant('job_seeker.offer')
+		);
+	}
 	openAcceptOfferModal(offerId: string): void {
 		this.applicationDetailService
 			.requiredApproveOfferFields({
@@ -439,6 +448,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 				modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 				modal.componentInstance.publicActionId = this.actionToken;
+				modal.componentInstance.stageName = this.getCurrentStageName();
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
 				}

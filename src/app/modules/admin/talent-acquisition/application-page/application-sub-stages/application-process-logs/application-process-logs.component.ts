@@ -13,6 +13,7 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Stage } from '@shared/models/stages.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -21,6 +22,7 @@ import { Stage } from '@shared/models/stages.model';
 })
 export class ApplicationProcessLogsComponent implements OnInit {
 	@Input() application!: Applicant;
+	@Input() jobPost!: JobPostGETModel;
 	logs!: ProcessLog[];
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	apiPaths = apiPaths;
@@ -68,6 +70,15 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		return this.application.job_post.stages_clone?.find(stage => stage.name === stageName);
 	}
 
+	getCurrentStageName(log: any): string {
+		const currentStageClone = this.jobPost?.stages_clone.find(stage => stage._id === log.stage._id);
+
+		return (
+			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			currentStageClone?.name ||
+			this.translateService.instant('job_seeker.offer')
+		);
+	}
 	getActionTimeWithNameOfAction(nameAction: any, time: any): any {
 		const processDate = new LocalizedDatePipe(this.translateService);
 		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));

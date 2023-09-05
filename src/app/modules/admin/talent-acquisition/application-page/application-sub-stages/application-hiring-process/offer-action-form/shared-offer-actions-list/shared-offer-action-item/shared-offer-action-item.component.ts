@@ -40,7 +40,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 	canViewEvaluationForms = false;
 	canViewApplicationDocuments = false;
 	page = 1;
-
+	stageName = '';
 	constructor(
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
@@ -52,7 +52,14 @@ export class SharedOfferActionItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.loadPermissions();
 	}
-
+	getCurrentStageName(sharedOffer: SharedOffersModel): string {
+		const currentStageClone = sharedOffer?.job_post?.stages_clone.find(stage => stage._id === sharedOffer.stage);
+		return (
+			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			currentStageClone?.name ||
+			this.translateService.instant('job_seeker.offer')
+		);
+	}
 	loadPermissions(): void {
 		this.currentUserId = this.currentUserService.getUserData().user?._id;
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
@@ -110,7 +117,8 @@ export class SharedOfferActionItemComponent implements OnInit {
 		);
 	}
 
-	openAcceptOfferModal(offerId: string): void {
+	openAcceptOfferModal(sharedOffer: SharedOffersModel): void {
+		const offerId = sharedOffer._id;
 		this.applicationDetailService
 			.requiredApproveOfferFields({ offerId, query: 'signature=true' })
 			.subscribe(data => {
@@ -118,6 +126,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+				modal.componentInstance.stageName = this.getCurrentStageName(sharedOffer);
 				modal.result.then(
 					result => {
 						if (result) {

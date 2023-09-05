@@ -11,6 +11,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Stage } from '@shared/models/stages.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -23,6 +24,7 @@ export class MyJobOfferStageComponent implements OnInit {
 		private toastService: ToastService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() jobItem!: Applicant;
@@ -33,6 +35,7 @@ export class MyJobOfferStageComponent implements OnInit {
 	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
+	stageName = '';
 	acceptOfferModalReference: NgbModalRef | null = null;
 	modalConfigInput = {
 		labels: {
@@ -55,6 +58,10 @@ export class MyJobOfferStageComponent implements OnInit {
 				return offer.active_offer && offer.stage === this.currentStage?._id;
 			});
 		}
+		this.stageName =
+			this.currentStage?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			this.currentStage?.name ||
+			this.translateService.instant('job_seeker.offer');
 	}
 
 	previewOffer(): void {
@@ -130,7 +137,9 @@ export class MyJobOfferStageComponent implements OnInit {
 	}
 
 	openRejectModal(): void {
-		this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_offer';
+		this.modalConfigInput.labels.modalTitle =
+			this.translateService.instant('job_seeker.stage_name_reject_offer', { stageName: this.stageName }) ||
+			'talent_acquisition.reject_offer';
 		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
 		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
 		this.modalConfigInput.validation.required = true;
@@ -150,6 +159,8 @@ export class MyJobOfferStageComponent implements OnInit {
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+				modal.componentInstance.stageName = this.stageName;
+
 				this.isActionButtonDisabled = true;
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.currentStage?.allowed_joining_days;

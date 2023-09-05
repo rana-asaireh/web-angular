@@ -41,6 +41,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	isOfferApprovedByJobseeker = false;
 	isOfferEditModeActive = false;
 	stageToView!: Stage;
+	currentStageName = '';
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -53,6 +54,16 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.getStageToView();
+		this.getCurrentStageName();
+	}
+	getCurrentStageName(): void {
+		const currentStageClone = this.jobPost?.stages_clone.find(
+			stage => stage._id === this.application?.current_stage?.stage._id,
+		);
+		this.currentStageName =
+			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			currentStageClone?.name ||
+			this.translationService.instant('job_seeker.offer');
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

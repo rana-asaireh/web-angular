@@ -4,7 +4,7 @@
 			<div class="mx-3">
 				<div class="font-weight-bold">
 					<h5 class="fs-16">
-						{{ 'talent_acquisition.offer_information_stage' | translate: { stageName: currentStageName } }}
+						{{ 'talent_acquisition.offer_information_stage' | translate: { stageName } }}
 					</h5>
 					<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
 						<div class="form-group" *ngIf="salaryScaleLevelInputs && salaryScaleLevelInputs[index]">
@@ -28,7 +28,7 @@
 
 					<div>
 						<h5 class="fs-16">
-							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName: currentStageName } }}
+							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName } }}
 						</h5>
 						<hyr-form-input
 							[input]="offerLettersInput"
@@ -161,7 +161,7 @@
 				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
 					{{
 						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_stage_mode'
-							| translate: { stageName: currentStageName }
+							| translate: { stageName }
 					}}
 				</label>
 			</div>
@@ -182,7 +182,7 @@
 						<ng-template ngbNavContent>
 							<h4 class="text-center my-3 mx-2 fs-18">
 								{{
-									'talent_acquisition.offer_letter_stage' | translate: { stageName: currentStageName }
+									'talent_acquisition.offer_letter_stage' | translate: { stageName }
 								}}
 							</h4>
 							<div *ngIf="!currentOfferLetter?.is_document">

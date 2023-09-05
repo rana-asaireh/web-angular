@@ -17,7 +17,7 @@
 						<span class="material-icons fs-64 text-primary"> description </span>
 					</div>
 					<div class="d-flex flex-column justify-content-center mx-2 mx-md-4">
-						<h6>{{ 'job_seeker.offer_letter' | translate }}</h6>
+						<h6>{{ stageName }}</h6>
 						<hyr-button
 							type="button"
 							classes="btn-primary px-3 mb-2"
@@ -77,7 +77,7 @@
 			<hyr-button
 				type="button"
 				classes="btn-outline-primary"
-				label="job_seeker.reject_offer"
+				[label]="'job_seeker.stage_name_reject_offer' |translate:{ stageName }"
 				(clicked)="openRejectModal()"
 				*ngIf="isOfferActionButtonShown"
 				[disabled]="isActionButtonDisabled"
@@ -85,7 +85,7 @@
 			<hyr-button
 				type="button"
 				classes="mx-3 btn-primary"
-				label="job_seeker.accept_offer"
+				[label]="'job_seeker.stage_name_accept_offer'  |translate:{ stageName }"
 				(clicked)="openAcceptOfferModal(activeOffer._id)"
 				*ngIf="isOfferActionButtonShown"
 				[disabled]="isActionButtonDisabled"
