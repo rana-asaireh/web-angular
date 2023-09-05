@@ -134,6 +134,7 @@ export enum DROPDOWN_VALUES {
 	COMPANY_SIZE = 'companySize',
 	COMPANY_ClASSIFICATION = 'companyClassification',
 	COMPANY_TYPE = 'companyType',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
 }
 
 export const REMINDERS_LIST = [

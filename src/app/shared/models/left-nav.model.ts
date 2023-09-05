@@ -20,4 +20,5 @@ export interface LeftNavItem {
 	hasPermission?: boolean;
 	title?: string;
 	otherIncludedLinksInsideSection?: string[];
+	linksNotToInclude?: string[];
 }

@@ -25,6 +25,24 @@
     "access_update_and_removal_of_information_content": "لديك الحق في طلب الوصول إلى معلوماتك الشخصية أو تصحيحها أو حذفها. لممارسة هذه الحقوق، يمكنك الاتصال بنا على [hello@kabi.ai].",
     "policy_updates": "تحديثات السياسة: ",
     "policy_updates_content": "نحتفظ بالحق في تعديل سياسة الخصوصية هذه في أي وقت. سيتم نشر أي تغييرات تطرأ على سياسة الخصوصية هذه على هذه الصفحة.",
-    "if_you_have_any_questions_regarding_this_privacy_policy_please_contact_us_at_company_contact_information": "إذا كان لديك أي أسئلة بخصوص سياسة الخصوصية هذه ، يرجى التواصل معنا على [hello@kabi.ai]."
+    "if_you_have_any_questions_regarding_this_privacy_policy_please_contact_us_at_company_contact_information": "إذا كان لديك أي أسئلة بخصوص سياسة الخصوصية هذه ، يرجى التواصل معنا على [hello@kabi.ai].",
+    "rights_of_data_owner_and_how_to_exercise_these_rights":"حقوق مالك البيانات وكيفية ممارسة هذه الحقوق",
+    "right_to_access": "الحق في الوصول: ",
+    "right_to_access_content": "يحق للأفراد طلب الوصول إلى بياناتهم الشخصية، ويمكن للأفراد الوصول إلى البيانات من خلال بوابة الويب .",
+    "right_to_rectification": "حق التصحيح: ",
+    "right_to_rectification_content": "إذا كانت البيانات الشخصية غير دقيقة أو غير كاملة، يحق للأفراد تصحيحها. من خلال الوصول إلى بوابة الويب، يمكن لموضوع البيانات تحديث بياناته.",
+    "right_to_erasure": "الحق في المحو (‘الحق في أن يُنسى’): ",
+    "right_to_erasure_content": "يمكن للأفراد طلب حذف بياناتهم عن طريق الاتصال بنا على [hello@kabi.ai].",
+    "right_to_restrict_processing": "الحق في تقييد المعالجة: ",
+    "right_to_restrict_processing_content": "إذا كان هناك نزاع حول دقة البيانات الشخصية أو معالجتها، فقد يكون للأفراد الحق في طلب تقييد لمزيد من المعالجة أثناء حل المشكلة عن طريق الاتصال بنا على [hello@kabi.ai].",
+    "right_to_object": "الحق في الاعتراض: ",
+    "right_to_object_content": "معالجة Kabi للبيانات بناءً على أغراض واضحة ومحددة، يحق للأفراد الاعتراض على معالجة بياناتهم الشخصية لأغراض معينة عن طريق الاتصال بنا على [hello@kabi.ai].",
+    "right_to_withdraw_consent": "الحق في سحب الموافقة: ",
+    "right_to_withdraw_consent_content": "يحق للأفراد سحب هذه الموافقة في أي وقت عن طريق الاتصال بنا على [hello@kabi.ai].",
+    "right_to_complain": "الحق في الشكوى: ",
+    "right_to_complain_content": "إذا اعتقد أحد الأفراد أن حقوق حماية البيانات الخاصة به قد تم انتهاكها، فيحق له تقديم شكوى عن طريق الاتصال بنا على [hello@kabi.ai].",
+    "right_to_not_be_subject_to_automated_decision_making": "الحق في عدم الخضوع لاتخاذ القرار الآلي: ",
+    "right_to_not_be_subject_to_automated_decision_making_content": "يسمح هذا الحق للأفراد بتجنب التعرض لقرارات تستند فقط إلى المعالجة الآلية، بما في ذلك التنميط، والتي لها آثار قانونية أو كبيرة."
+
     }
 }

@@ -221,10 +221,23 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		const params = {
 			job_post: this.jobPost._id,
 		};
-		this.talentAcquisitionService.exportApplications(params).subscribe((data: { file_key: string }) => {
-			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
-		});
+		this.talentAcquisitionService.exportApplications(params).subscribe(
+			() => {
+				this.toastService.show(
+					this.translate.instant('man_power_plan.the_application_list_report_will_be_sent_to_your_email'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			},
+			() => {
+				this.toastService.show(this.translate.instant('man_power_plan.the_application_list_report_failed'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
 	}
 
 	generateReport(): void {

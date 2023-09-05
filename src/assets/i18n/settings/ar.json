@@ -256,7 +256,8 @@
         "multi_employer":"متعدد اصحاب العمل",
         "company_types":"انواع الشركة",
         "company_sizes":"احجام الشركة",
-        "company_classifications":"اصناف الشركة"
+        "company_classifications":"اصناف الشركة",
+        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
@@ -734,7 +735,11 @@
         "career_fair_feature_enabled":"تنشيط معرض الوظائف",
         "publish_job_without_approval":"منح القدرة على النشر",
         "ability_to_search_job_seekers":"منح القدرة على البحث عن الباحثين عن عمل",
-        "ability_to_create_tags":"منح القدرة على إنشاء الاشارات"
+        "ability_to_create_tags":"منح القدرة على إنشاء الاشارات",
+        "expectedMonthlySalaryPercentageRanges":"نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_create":"انشاء نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_update":"تعديل نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع"
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1108,6 +1113,7 @@
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
+            "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
             "email_templates": "قوالب البريد الإلكتروني",
             "alert_templates": "قوالب الإشعارات",
             "template_editor": "محرر القوالب",
@@ -1123,7 +1129,9 @@
             "jobseeker_offer_approval": "موافقة الباحث عن العمل على العرض",
             "recruiter_assignment_email": "البريد الإلكتروني لتعيين مسؤول التوظيف",
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
-            "notification_on_publish": "إشعار عند النشر"
+            "notification_on_publish": "إشعار عند النشر",
+            "share_profile": "نشر البيانات",
+            "sla_reminders": "التنبيهات"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1261,8 +1269,9 @@
          "static_approvers":"الموافقون الثابتون",
           "number_of_approvers":"عدد الموافقين",
            "approver": "الموافق",
-           "hiring manager":"مدير التوظيف"
-
+           "hiring manager":"مدير التوظيف",
+           "level1_incharge": "المستوى 1",
+           "level2_incharge": "المستوى 2"
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
@@ -1417,7 +1426,7 @@
             "icon": "الايقونة",
             "accepted_types": "الانواع المقبولة",
             "with_bar": "مع شريط",
-            "vertical": "أفقي",
+            "vertical_key": "عمودي",
             "is_unique": "فريد",
             "set_as_background": "وضع كخلفية",
             "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",

@@ -85,14 +85,14 @@
 				</span>
 			</div>
 		</div>
-		<hyr-pagination
-			*ngIf="list.docs && list.totalDocs && !isDragAndDrop"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="5"
-		></hyr-pagination>
 	</div>
+	<hyr-pagination
+		*ngIf="list && !isDragAndDrop"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

@@ -1,20 +1,22 @@
-<div class="d-flex flex-row gap mt-n4">
+<div class="d-flex flex-row gap align-items-baseline">
 	<hyr-dynamic-input-painter
 		[inputData]="hours"
 		(textBoxChanged)="timeUpdated('hour')"
 		[formGroup]="timePickerFormGroup"
 		(focusout)="onBlur(hours.key)"
 		[disabled]="this.input.config?.isReadOnly"
+		class="w-100"
 	></hyr-dynamic-input-painter>
-	<div class="colon-top-margin">:</div>
+	<div>:</div>
 	<hyr-dynamic-input-painter
 		[inputData]="minutes"
 		[formGroup]="timePickerFormGroup"
 		(focusout)="onBlur(minutes.key)"
 		(textBoxChanged)="timeUpdated('minute')"
 		[disabled]="this.input.config?.isReadOnly"
+		class="w-100"
 	></hyr-dynamic-input-painter>
-	<div class="pt-4 px-1">
+	<div>
 		<hyr-button
 			[label]="!isPM ? 'others.am' : 'others.pm'"
 			type="button"

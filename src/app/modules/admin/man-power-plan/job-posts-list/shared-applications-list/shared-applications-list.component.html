@@ -13,7 +13,6 @@
 			</div>
 		</div>
 		<hyr-pagination
-			*ngIf="sharedApplicationsList && sharedApplicationsList.totalPages > 1"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

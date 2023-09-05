@@ -74,6 +74,5 @@ export class SharedApplicationsListComponent implements OnInit {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		scrollTo();
-		this.paginationService.updateURL();
 	}
 }

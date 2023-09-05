@@ -304,6 +304,9 @@ export const ADMIN_ROLES = {
 	ABILITY_TO_CREATE_TAGS: 'ability_to_create_tags',
 	PUBLISH_JOBS_WITHOUT_APPROVAL: 'publish_job_without_approval',
 	CAREER_FAIR_FEATURE_ENABLED: 'career_fair_feature_enabled',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_CREATE: 'expectedMonthlySalaryPercentageRanges_create',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_UPDATE: 'expectedMonthlySalaryPercentageRanges_update',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_DELETE: 'expectedMonthlySalaryPercentageRanges_delete',
 };
 
 export const FIXED_ROLES = {

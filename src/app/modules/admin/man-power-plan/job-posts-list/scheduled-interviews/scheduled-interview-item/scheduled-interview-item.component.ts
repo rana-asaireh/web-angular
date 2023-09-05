@@ -57,6 +57,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	timeZoneOffset?: string;
 	currentUserLanguage = '';
 	getClickableLink = getClickableLink;
+	isApproverView = false;
+
 	constructor(
 		private datePipe: DatePipe,
 		public translate: TranslateService,
@@ -123,9 +125,18 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
+		const canInterviewerCheckEvaluation =
+			this.currentUserService.isSuperAdmin() ||
+			this.interview.interviewers.some(interviewer => {
+				return (
+					interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
+					!interviewer?.listener
+				);
+			});
 		if (
 			(this.websiteSettings.can_fill_evaluation_before_time || this.interviewDate < now) &&
-			!this.evaluationFilled
+			!this.evaluationFilled &&
+			canInterviewerCheckEvaluation
 		) {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
@@ -161,20 +172,26 @@ export class ScheduledInterviewItemComponent implements OnInit {
 						interviewerObject =>
 							interviewerObject.interviewer._id === this.currentUserService.getUserData().user._id,
 					);
-					if (interviewer) {
+					if (interviewer?.evaluation_form) {
 						this.loadEvaluationFormDetails(interviewer.evaluation_form._id);
 					}
 				} else {
 					const availableEvaluationForms: { [key: string]: Option } = {};
 					this.interview.interviewers.forEach((interviewer: Interviewer) => {
-						availableEvaluationForms[interviewer.evaluation_form._id] = {
-							_id: interviewer.evaluation_form._id,
-							option: interviewer.evaluation_form.name,
-						};
+						// In case if the interviewer is listener
+						if (interviewer.evaluation_form) {
+							availableEvaluationForms[interviewer.evaluation_form._id] = {
+								_id: interviewer.evaluation_form._id,
+								option: interviewer.evaluation_form.name,
+							};
+						}
 					});
-					// If super admin show list of available forms
-					if (Object.keys(availableEvaluationForms).length === 1) {
-						this.loadEvaluationFormDetails(this.interview.interviewers[0].evaluation_form._id);
+					// If super admin show list of available forms. Note : the First evaluation form is for non listener interviewer
+					const firstEvaluationForm = this.interview.interviewers?.find(
+						interviewer => !interviewer?.listener,
+					);
+					if (Object.keys(availableEvaluationForms).length === 1 && firstEvaluationForm?.evaluation_form) {
+						this.loadEvaluationFormDetails(firstEvaluationForm.evaluation_form._id);
 					} else {
 						const modal = this.modalService.open(ModalComponent);
 						modal.componentInstance.header = this.translateService.instant(
@@ -230,6 +247,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.recommendationOptions = evaluationForm?.recommendation_options;
 		modal.componentInstance.form = form;
 		modal.componentInstance.candidateName = `${this.interview.job_application.jobseeker.first_name} ${this.interview.job_application.jobseeker.last_name}`;
+		modal.componentInstance.candidate_reference_no = `${this.interview.job_application.jobseeker.job_seeker_sequential_id}`;
 		modal.componentInstance.layoutVariables = {
 			full_name:
 				this.interview.job_application.jobseeker.first_name +
@@ -242,6 +260,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.evaluationFormName = evaluationForm?.name;
 		modal.componentInstance.interviewId = this.interview._id;
 		modal.componentInstance.showComment = !!evaluationForm?.show_comment;
+		modal.componentInstance.interviewers = this.interview.interviewers;
+		modal.componentInstance.isApproverView = this.isApproverView;
+		modal.componentInstance.interview = this.interview;
+
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
 		}
@@ -261,7 +283,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	viewEvaluation(): void {
-		if (this.currentApprover) {
+		if (this.currentApprover && this.interview.shared_with_approvers) {
 			// If user approver
 			const modalReference = this.modalService.open(ModalComponent);
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
@@ -293,8 +315,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				.then((formValue: { evaluation_form: string }) => {
 					const form = this.interview.evaluation.find(
 						(evaluation: Evaluation) => evaluation._id === formValue.evaluation_form,
-					)?.evaluation_form;
-					this.viewEvaluationForm(form);
+					);
+					this.currentEvaluation = form;
+					this.isApproverView = true;
+					this.viewEvaluationForm(form?.evaluation_form);
 				})
 				.catch(() => {});
 		} else {
@@ -328,7 +352,9 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.hasPermission =
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) &&
 				!!this.interview.interviewers.find(
-					interviewer => interviewer.interviewer._id === this.currentUserService.getUserData().user._id,
+					interviewer =>
+						interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
+						!interviewer.listener,
 				)) ||
 			this.currentUserService.isSuperAdmin();
 	}
@@ -345,7 +371,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 					evaluation =>
 						evaluation.submitted &&
 						this.isInterviewerSubmittedEvalution(this.interview.interviewers, evaluation),
-				).length >= this.interview?.interviewers?.length;
+				).length >= this.interview?.interviewers?.filter(interviewers => !interviewers.listener)?.length;
 		}
 	}
 

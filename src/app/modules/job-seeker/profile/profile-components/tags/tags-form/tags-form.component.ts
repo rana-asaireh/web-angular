@@ -20,9 +20,6 @@ export class TagsFormComponent implements OnInit {
 		label: 'job_seeker.tags_label',
 		value: '',
 		placeholder: 'job_seeker.tags_placeholder',
-		validation: {
-			required: true,
-		},
 		options: [],
 		config: {
 			multiple: true,

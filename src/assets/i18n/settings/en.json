@@ -265,7 +265,8 @@
         "multi_employer":"Multi Employer",
         "company_types":"Company Types",
         "company_sizes":"Company Sizes",
-        "company_classifications":"Company Classifications"
+        "company_classifications":"Company Classifications",
+        "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -745,9 +746,11 @@
         "career_fair_feature_enabled":"Career Fair Feature Enabled",
         "publish_job_without_approval":"Publish Job Without Approval",
         "ability_to_search_job_seekers":"Ability To Search Job Seekers",
-        "ability_to_create_tags":"Ability To Create Tags"
-
-
+        "ability_to_create_tags":"Ability To Create Tags",
+         "expectedMonthlySalaryPercentageRanges":"Expected monthly salary percentage ranges",
+        "expectedMonthlySalaryPercentageRanges_create":"Expected salary percentage ranges - Create",
+        "expectedMonthlySalaryPercentageRanges_update":"Expected salary percentage ranges - Update",
+        "expectedMonthlySalaryPercentageRanges_delete":"Expected salary percentage ranges - Delete"
 
     },
     "evaluation_form": {
@@ -1300,7 +1303,9 @@
         "static_approvers":"Static Approvers",
          "number_of_approvers":"Number Of Approvers",
          "approver": "Approver",
-         "hiring manager":"Hiring Manager"
+         "hiring manager":"Hiring Manager",
+         "level1_incharge": "Level 1",
+         "level2_incharge": "Level 2"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",
@@ -1456,7 +1461,7 @@
         "icon": "Icon",
         "accepted_types": "Accepted Types",
         "with_bar": "With Bar",
-        "vertical": "Vertical",
+        "vertical_key": "Vertical",
         "is_unique": "Is Unique",
         "set_as_background": "Set As Background",
         "same_field_already_added": "Composite Contains Same Field Already Added",

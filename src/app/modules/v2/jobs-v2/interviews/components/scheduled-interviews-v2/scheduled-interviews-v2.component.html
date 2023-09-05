@@ -28,7 +28,7 @@
 		</div>
 
 		<hyr-pagination
-			*ngIf="interviewList && interviewList.totalPages && interviewList.totalPages > 1"
+			*ngIf="interviewList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

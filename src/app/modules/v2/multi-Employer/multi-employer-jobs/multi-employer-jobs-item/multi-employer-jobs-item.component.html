@@ -74,7 +74,7 @@
 			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
 		>
 			<div class="font-weight-bold text-headings f-16">
-				{{ jobPostItem.basic_details.number_of_vacancies }}
+				{{ jobPostItem.basic_details.number_of_vacancies || 0 }}
 			</div>
 			<div class="fs-14 text-body">
 				{{ 'multi_employer.number_vacancies' | translate }}
@@ -84,47 +84,43 @@
 		<div
 			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
 		>
-			<div class="font-weight-bold text-headings f-16">{{ jobPostItem?.applicants_count }}</div>
+			<div class="font-weight-bold text-headings f-16">{{ jobPostItem?.applicants_count || 0 }}</div>
 			<div class="fs-14 text-body">
 				{{ 'multi_employer.number_applications' | translate }}
 			</div>
 		</div>
 
 		<div
-			*ngIf="stats?.reviewed !== undefined"
 			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
 		>
-			<div class="font-weight-bold text-headings f-16">{{ stats?.reviewed }}</div>
+			<div class="font-weight-bold text-headings f-16">{{ stats?.reviewed || 0 }}</div>
 			<div class="fs-14 text-body">
 				{{ 'multi_employer.number_reviewed' | translate }}
 			</div>
 		</div>
 
 		<div
-			*ngIf="stats?.interview !== undefined"
 			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
 		>
-			<div class="font-weight-bold text-headings f-16">{{ stats?.interview }}</div>
+			<div class="font-weight-bold text-headings f-16">{{ stats?.interview || 0 }}</div>
 			<div class="fs-14 text-body">
 				{{ 'multi_employer.number_interviewed' | translate }}
 			</div>
 		</div>
 
 		<div
-			*ngIf="stats?.selectd !== undefined"
 			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
 		>
-			<div class="font-weight-bold text-headings f-16">{{ stats?.selectd }}</div>
+			<div class="font-weight-bold text-headings f-16">{{ stats?.selectd || 0 }}</div>
 			<div class="fs-14 text-body">
 				{{ 'multi_employer.number_selected' | translate }}
 			</div>
 		</div>
 
 		<div
-			*ngIf="stats?.successful !== undefined"
 			class="w-100 stats-card primary-border mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
 		>
-			<div class="font-weight-bold text-headings f-16">{{ stats?.successful }}</div>
+			<div class="font-weight-bold text-headings f-16">{{ stats?.successful || 0 }}</div>
 			<div class="fs-14 text-body">
 				{{ 'multi_employer.number_hired' | translate }}
 			</div>

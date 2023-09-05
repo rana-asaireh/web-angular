@@ -71,6 +71,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
+	@Output() viewInterviewersCalendarClicked = new EventEmitter();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -121,6 +122,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	websiteSettings!: WebsiteSettings;
 	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
 	selectedInterviewees = 0;
+	microsoftSettingsEnabled = false;
 	meetingLinkSource: DynamicInput = {
 		key: 'meetingLinkSource',
 		label: 'talent_acquisition.meeting_link_source',
@@ -148,6 +150,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormsFormGroup = new FormGroup({});
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
+	interviewListenersFormInputs: DynamicInput[] = [];
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
@@ -209,6 +212,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;
+			this.microsoftSettingsEnabled = data.microsoft_settings?.enabled;
 			if (this.websiteSettings.interview_evaluation_approval_enabled) {
 				this.loadApprovers();
 			}
@@ -843,6 +847,16 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				classes: 'w-100',
 			},
 		};
+		const interviewListener: DynamicInput = {
+			key: '',
+			label: '',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+				classes: 'w-100',
+				isSwitch: true,
+			},
+		};
 		const oldSelectedInterviewers = this.evaluationFormInputs.map(input => input.key.replace('evaluationForm', ''));
 		const currentInterviewers = (this.interviewForm.value.interviewers as string[]) || [];
 		const addedInterviewers = currentInterviewers.filter(id => !oldSelectedInterviewers.includes(id));
@@ -854,15 +868,23 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				key: `evaluationForm${interviewerId}`,
 				label: 'talent_acquisition.evaluation_form',
 			});
+			this.interviewListenersFormInputs.push({
+				...interviewListener,
+				key: `listener${interviewerId}`,
+				label: 'talent_acquisition.is_listener',
+			});
 		});
 
 		removedInterviewers.forEach(interviewerId => {
 			const inputKey = `evaluationForm${interviewerId}`;
+			const listenerInputKey = `listener${interviewerId}`;
 			const evaluationFormInputIndex = this.evaluationFormInputs.findIndex(input => input.key === inputKey);
 			if (evaluationFormInputIndex !== -1) {
 				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewersLabels.splice(evaluationFormInputIndex, 1);
+				this.interviewListenersFormInputs.splice(evaluationFormInputIndex, 1);
 				this.evaluationFormsFormGroup.removeControl(inputKey);
+				this.evaluationFormsFormGroup.removeControl(listenerInputKey);
 			}
 		});
 		addedInterviewers.forEach(interviewerId => {
@@ -871,6 +893,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.interviewersLabels.push(interviewerObject.value);
 			}
 		});
+	}
+
+	interviewListenerChanged($event: any, index: number): void {
+		const evaluationFormControl = this.evaluationFormsFormGroup.get(this.evaluationFormInputs[index].key);
+		$event.event?.control?.value
+			? (evaluationFormControl?.disable(), evaluationFormControl?.patchValue(undefined))
+			: (evaluationFormControl?.enable(), evaluationFormControl?.reset());
 	}
 
 	loadLocations(name = ''): Observable<LocationList> {
@@ -909,11 +938,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 		if (this.interviewForm.valid) {
 			const formValue = this.interviewForm.value;
-			const interviewers: { interviewer: string; evaluation_form: string }[] = [];
+			const interviewers: { interviewer: string; evaluation_form: string; listener: boolean }[] = [];
 			formValue.interviewers.forEach((interviewer: string) => {
 				interviewers.push({
 					interviewer,
-					evaluation_form: formValue.evaluationForms[`evaluationForm${interviewer}`],
+					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 				});
 			});
 			formValue.interviewers = interviewers;
@@ -981,5 +1011,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		modal.result.then((result: { accept: boolean; reason?: string }) => {
 			this.rescheduleInterviewRequested.emit(result);
 		});
+	}
+
+	viewCalendar(): void {
+		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
 	}
 }

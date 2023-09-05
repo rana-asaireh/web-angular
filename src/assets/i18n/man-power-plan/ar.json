@@ -281,6 +281,8 @@
         "by":"من قبل؟",
         "stage_template": "قالب المراحل",
         "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع",
-        "pending_admin_approval":"في انتظار موافقة المسؤول"
+        "pending_admin_approval":"في انتظار موافقة المسؤول",
+        "the_application_list_report_will_be_sent_to_your_email":"سيتم إرسال تقرير قائمة الطلبات إلى بريدك الإلكتروني",
+        "the_application_list_report_failed":"فشل إنشاء تقرير قائمة الطلبات"
     }
 }

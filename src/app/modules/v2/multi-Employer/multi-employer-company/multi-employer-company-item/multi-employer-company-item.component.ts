@@ -1,5 +1,8 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
 import { Employer } from '@shared/models/employer.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -26,6 +29,8 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 		private multiEmployerService: MultiEmployerService,
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
+		private translateService: TranslateService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnChanges(): void {
@@ -116,6 +121,25 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 				});
 		}
 	}
+
+	openActionsModal({ actionKey }: { actionKey: string }): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant(
+			'multi_employer.edit_employer_permissions',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'multi_employer.edit_employer_permission_confirmation',
+			{ actionName: this.translateService.instant(`multi_employer.${actionKey}`) },
+		);
+
+		modalReference.result.then(
+			() => {
+				this.takeActionClicked({ actionKey });
+			},
+			() => {},
+		);
+	}
+
 	takeActionClicked({ actionKey }: { actionKey: string }): void {
 		this.isLoading = true;
 		this.multiEmployerService.employerAction({ employerId: this.employerData._id, action: actionKey }).subscribe(

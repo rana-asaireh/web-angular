@@ -59,7 +59,11 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
 			.subscribe(data => {
 				this.themeList = data;
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page || 1,
+					data.totalDocs,
+					data.limit,
+				);
 			});
 	}
 
@@ -136,7 +140,6 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {

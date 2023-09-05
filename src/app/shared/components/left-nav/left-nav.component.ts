@@ -91,7 +91,8 @@ export class LeftNavComponent implements OnInit {
 		return leftNav.find((section: LeftNavItem) => {
 			if (
 				(section.link && currentRout.includes(section?.link) && currentRout.includes(section?.section)) ||
-				section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection))
+				(section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection)) &&
+					!section.linksNotToInclude?.some(otherSection => currentRout.includes(otherSection)))
 			) {
 				return true;
 			} else if (section.children && section.children.length) {

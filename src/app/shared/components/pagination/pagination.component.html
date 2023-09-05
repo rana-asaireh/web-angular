@@ -1,4 +1,4 @@
-<div class="pagination-container mt-3" *ngIf="collectionSize > pageSize">
+<div class="pagination-container mt-3">
 	<ngb-pagination
 		(pageChange)="pageChange($event)"
 		[pageSize]="pageSize"
@@ -6,6 +6,7 @@
 		[(page)]="page"
 		aria-label="Custom pagination"
 		[maxSize]="maxSize"
+		[hidden]="!!!(collectionSize > pageSize)"
 		[boundaryLinks]="true"
 		[rotate]="true"
 		[size]="size"

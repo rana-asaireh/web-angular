@@ -129,8 +129,8 @@ export class CurrentUserService {
 		return userPermissions.indexOf(ADMIN_ROLES.SUPER_ADMIN) > -1;
 	}
 
-	hasPermission(permission: string): boolean {
-		const userPermissions = this.getUserPermissions();
+	hasPermission(permission: string, user?: User): boolean {
+		const userPermissions = this.getUserPermissions(user);
 		if (userPermissions && permission) {
 			return (
 				userPermissions.indexOf(permission.toLocaleLowerCase()) > -1 ||

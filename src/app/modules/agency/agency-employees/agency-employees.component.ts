@@ -19,7 +19,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 })
 export class AgencyEmployeesComponent implements OnInit {
 	agencyId = '';
-	employees: Partial<PaginatedEmployeesResponse> = { docs: [], limit: 10 };
+	employees!: Partial<PaginatedEmployeesResponse>;
 	searchQuery: AgencyEmployeeFilter = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -58,7 +58,6 @@ export class AgencyEmployeesComponent implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 	}
 
 	showEmployeeModal(employee: AgencyEmployee | any = null): void {

@@ -66,6 +66,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 		type: undefined,
 		validation: undefined,
 		value: undefined,
+		searchable: undefined,
 	};
 	countrySchema: InputBase<any> | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
@@ -115,6 +116,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	}
 
 	generateInputSchema(): void {
+		const searchable = !!this.inputData?.searchable;
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.TEXT_INPUT:
 			case this.inputBuilderTypes.FREE_TEXT:
@@ -132,6 +134,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isReadOnly: this.disabled,
 						...this.inputData?.config,
 					},
+					...(searchable && {
+						searchable,
+					}),
 					type: this.inputData?.validations?.isFloat
 						? 'number'
 						: this.inputData?.validations?.isEmail
@@ -168,14 +173,17 @@ export class DynamicInputPainterComponent implements OnChanges {
 						mainRadioLabel: this.inputData.label,
 						hideTopLabel: this.inputData?.config?.hideTopLabel,
 						radioListClasses:
-							this.inputData?.config?.with_bar || this.inputData?.config?.vertical
-								? 'flex-row'
-								: 'flex-column',
+							this.inputData?.config?.vertical && !this.inputData?.config?.with_bar
+								? 'flex-column'
+								: 'flex-row',
 						values: this.inputData.options?.map((inputOption: Option) => {
 							return { value: inputOption.option, label: inputOption?.label || inputOption.option };
 						}),
 						...this.inputData?.config,
 					},
+					...(searchable && {
+						searchable,
+					}),
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
@@ -188,7 +196,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 					label: this.inputData.label,
 					value: this.inputData.value ? this.inputData.value : false,
 					config: {
-						checkboxListClasses: this.inputData?.config?.vertical ? 'flex-row' : 'flex-column',
+						checkboxListClasses: this.inputData?.config?.vertical ? 'flex-column' : 'flex-row',
 						isReadOnly: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
@@ -203,6 +211,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						}),
 						...this.inputData?.config,
 					},
+					...(searchable && {
+						searchable,
+					}),
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
@@ -258,6 +269,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isSearchable: true,
 						...this.inputData?.config,
 					},
+					...(searchable && {
+						searchable,
+					}),
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
@@ -294,6 +308,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 						canClearAll: this.inputData.multiple ? false : true,
 						...this.inputData?.config,
 					},
+					...(searchable && {
+						searchable,
+					}),
 					validation: {
 						required: this.inputData?.validations?.exists,
 					},
@@ -370,6 +387,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 							? this.inputData.answer?.[0]
 							: this.inputData.answer?.toString()
 						: '',
+					...(searchable && {
+						searchable,
+					}),
 					validation: { required: this.inputData?.validations?.exists },
 				});
 				this.addSchemaControl();

@@ -66,7 +66,6 @@ export class LocationsComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	openAddNewLocationModal(location?: LocationGetModel): void {
