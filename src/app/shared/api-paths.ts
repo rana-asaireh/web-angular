@@ -343,6 +343,14 @@ export const apiPaths = {
 				delete: environment.apiPath + '/company-sizes/{id}?type={type}',
 				update: environment.apiPath + '/company-sizes/{id}?type={type}',
 			},
+			expected_monthly_salary_percentage_ranges: {
+				get: environment.apiPath + '/expected-salary-percentage-ranges/{id}?type={type}',
+				list: environment.apiPath + '/expected-salary-percentage-ranges?type={type}',
+				find: environment.apiPath + '/expected-salary-percentage-ranges?type={type}',
+				create: environment.apiPath + '/expected-salary-percentage-ranges?type={type}',
+				delete: environment.apiPath + '/expected-salary-percentage-ranges/{id}?type={type}',
+				update: environment.apiPath + '/expected-salary-percentage-ranges/{id}?type={type}',
+			},
 		},
 		jobTemplates: {
 			get: `${environment.apiPath}/job-templates/`,
@@ -487,6 +495,8 @@ export const apiPaths = {
 			uploadCandidateCV: `${environment.apiPath}/job-applications/apply-for-jobseeker`,
 			getApplicantAnalysis: environment.apiPath + '/job-post/{id}/statistics',
 			bulkFeedBack: environment.apiPath + '/job-applications/bulk-feedback',
+			bulkFeedBackDownloadTemplate: `${environment.apiPath}/job-applications/bulk-feedback-template-download`,
+			bulkFeedBackUploadTemplate: `${environment.apiPath}/job-applications/bulk-feedback-check-excel-payload`,
 			acceptApplicant: `${environment.apiPath}/job-applications/{id}/accept`,
 			rejectApplicant: `${environment.apiPath}/job-applications/{id}/reject`,
 			sharedJobApplications: environment.apiPath + '/job-applications/current-user/shared',

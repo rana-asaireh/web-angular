@@ -298,6 +298,9 @@ export const ADMIN_ROLES = {
 	COMPANY_CLASSIFICATION_CREATE: 'companyClassification_create',
 	COMPANY_CLASSIFICATION_UPDATE: 'companyClassification_update',
 	COMPANY_CLASSIFICATION_DELETE: 'companyClassification_delete',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_CREATE: 'expectedMonthlySalaryPercentageRanges_create',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_UPDATE: 'expectedMonthlySalaryPercentageRanges_update',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_DELETE: 'expectedMonthlySalaryPercentageRanges_delete',
 };
 
 export const FIXED_ROLES = {

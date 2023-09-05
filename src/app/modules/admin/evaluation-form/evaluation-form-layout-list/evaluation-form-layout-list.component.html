@@ -39,7 +39,7 @@
 	</div>
 	<hyr-no-results-found [noResultsFound]="!layoutList || !layoutList.docs.length"></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="layoutList && layoutList.totalPages > 1"
+		*ngIf="layoutList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

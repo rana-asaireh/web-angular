@@ -108,10 +108,10 @@ export class TimePickerComponent implements OnInit {
 				this.timeModel[TIME_PICKER_KEYS.HOUR_IN_12H] = Number(
 					this.timePickerControls?.[TIME_PICKER_KEYS.HOUR_IN_12H].value,
 				);
-				this.timeModel[key] = !this.isPM
+				this.timeModel[key] = this.isPM
 					? Number(this.timePickerControls?.[TIME_PICKER_KEYS.HOUR_IN_12H].value) + 12
 					: Number(this.timePickerControls?.[TIME_PICKER_KEYS.HOUR_IN_12H].value);
-				if (Number(this.timeModel?.[key]) !== 12 && Number(this.timeModel?.[key]) !== 0) {
+				if (Number(this.timeModel?.[key]) % 12 === 0) {
 					this.handle12Case(Number(this.timeModel?.[key]));
 				}
 			} else {
@@ -132,7 +132,7 @@ export class TimePickerComponent implements OnInit {
 	}
 
 	convertTime(): void {
-		if (Number(this.timeModel.hour) !== 12 && Number(this.timeModel.hour) !== 0) {
+		if (Number(this.timeModel.hour) % 12 !== 0) {
 			this.timeModel.hour = this.isPM ? Number(this.timeModel.hour) + 12 : Number(this.timeModel.hourIn12Format);
 		} else {
 			this.handle12Case();
@@ -141,7 +141,8 @@ export class TimePickerComponent implements OnInit {
 
 	handle12Case(hour?: number): void {
 		// 12 has a special case that when it's pm it stays 12 and am will have a value of 0.
-		this.timeModel.hour = !this.isPM ? 0 : Number(hour) || Number(this.timeModel.hourIn12Format);
+		const currentHour = Number(hour) || Number(this.timeModel.hourIn12Format);
+		this.timeModel.hour = !this.isPM ? 0 : currentHour > 12 ? currentHour - 12 : currentHour;
 	}
 
 	initializeTimeModel(): void {

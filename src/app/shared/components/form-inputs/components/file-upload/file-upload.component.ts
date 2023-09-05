@@ -30,6 +30,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() input: InputBase<any>;
+	@Input() isLoading = false;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
@@ -41,6 +42,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	isButtonDisabled = false;
 	showDeleteIcon = false;
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
+	isCursorNotAllowed = false;
 
 	constructor(
 		public httpClient: HttpClient,
@@ -72,8 +74,12 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
-		if (changes.input.currentValue.value && this.input.config?.showPreviewContainer) {
+		this.isButtonDisabled =
+			this.form?.controls[this.input?.key]?.disabled || this.input?.config?.disabled || this.isLoading;
+		this.isCursorNotAllowed =
+			this.input?.config?.asButton && (this.isButtonDisabled || this.input?.config?.isReadOnly);
+
+		if (changes?.input?.currentValue?.value && this.input?.config?.showPreviewContainer) {
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
 					const files = [

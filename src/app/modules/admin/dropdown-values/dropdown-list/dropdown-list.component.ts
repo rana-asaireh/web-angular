@@ -75,8 +75,8 @@ export class DropdownListComponent implements OnInit {
 				status: this.searchQuery.status,
 			})
 			.subscribe(data => {
-				this.list = data;
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.list = data;
 			});
 	}
 
@@ -173,6 +173,5 @@ export class DropdownListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

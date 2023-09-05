@@ -1,6 +1,7 @@
 {
     "talent_acquisition": {
         "is_listener" : "is listener",
+        "candidate_invited_successfully": "Candidate invited successfully",
         "suggested_date" : "Suggested Date ({{time}})",
         "candidate_suggested_date" : "Candidate Suggested Date ({{time}})",
         "candidate_rescheduled_interview" : "Candidate requested reshcedule Interview",
@@ -667,6 +668,17 @@
          "removed_from_blacklist_successfully":"removed from blacklist successfully",
          "blacklisted":"Blacklisted",
          "hh":"HH",
-         "mm":"MM"
+         "mm":"MM",
+         "file_upload":"File Upload",
+         "import_bulk_feedback_v2":"Import filled template",
+         "download_bulk_feedback_template_v2":"Download bulk template",
+         "bulk_file_upload_success_msg":"All candidates will successfully moved",
+         "bulk_file_upload_error_msg":"The following candidates will not be moved",
+         "bulk_file_upload_validated_candidates_msg":"The file was uploaded successfully you can send the validated candidates",
+         "bulk_file_upload_all_emails_error_msg":"All candidates will not be moved",
+        "file_uploaded_successfully": "File uploaded successfully with {{count}} emails",
+        "file_upload_bulk_feedback":"File upload bulk feedback",
+        "wrong_bulk_feedback_template": "This is a wrong template to use, please download bulk feedback template then use it",
+         "approver_name": "Approver name"
     }
 }

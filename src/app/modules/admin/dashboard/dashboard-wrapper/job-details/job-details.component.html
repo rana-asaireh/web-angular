@@ -23,6 +23,16 @@
 			[count]="analytics.total_published_jobs"
 		></hyr-info-card>
 	</div>
+	<div
+		class="col-lg-3 col-md-4 col-sm-12 mb-2 cursor-pointer"
+		(click)="openModal(DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE)"
+	>
+		<hyr-info-card
+			icon="work"
+			[title]="'dashboard.total_number_of_open_vacancies' | translate"
+			[count]="analytics.total_number_of_vacancies"
+		></hyr-info-card>
+	</div>
 	<div class="col-lg-3 col-md-4 col-sm-12 mb-2 cursor-pointer" (click)="openModal(DASHBOARD_JOB_STATUS.BALANCE)">
 		<hyr-info-card
 			icon="pie_chart"

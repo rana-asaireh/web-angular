@@ -19,7 +19,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./evaluation-forms-list.component.scss'],
 })
 export class EvaluationFormsListComponent implements OnInit {
-	forms: EvaluationForms = { docs: [], totalDocs: 0, limit: 0 };
+	forms!: EvaluationForms;
 	loading = false;
 	searchQuery: any = {
 		name: '',
@@ -102,7 +102,6 @@ export class EvaluationFormsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		this.loading = true;
 	}
 

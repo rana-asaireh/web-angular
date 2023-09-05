@@ -650,6 +650,17 @@
          "removed_from_blacklist_successfully":"تمت عملية الإزالة من قائمة الحجب",
          "blacklisted":"مدرج في قائمة الحجب",
          "hh":"س س",
-         "mm":"د د"
+         "mm":"د د",
+         "file_upload":"رفع ملف",
+         "import_bulk_feedback_v2":"رفع النموذج المعبأ",
+         "download_bulk_feedback_template_v2":"تحميل النموذج",
+         "bulk_file_upload_success_msg":"سيتم نقل جميع المرشحين بنجاح",
+         "bulk_file_upload_error_msg":"لن يتم نقل المرشحين التاليين",
+         "bulk_file_upload_validated_candidates_msg":"تم تحميل الملف بنجاح ، يمكنك إرسال المرشحين المعتمدين",
+        "bulk_file_upload_all_emails_error_msg":"جميع المرشحين لن يتم نقلهم",
+        "file_uploaded_successfully": "تم رفع الملف بنجاح مع {{count}} ايميل",
+        "file_upload_bulk_feedback":"التعليقات الجماعية باستخدام رفع الملف",
+         "wrong_bulk_feedback_template": "هذا القالب غير مقبول، الرجاء تحميل قالب التعليقات الجماعية ثم استخدمها",
+         "approver_name": "اسم المعتمد"
     }
 }
