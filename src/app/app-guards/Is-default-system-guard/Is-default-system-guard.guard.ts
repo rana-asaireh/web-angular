@@ -10,7 +10,7 @@ export class IsDefaultSystemGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean> {
 		return this.websiteSettingsService.callGetWebsiteSettingsAPI().pipe(
-			map((websiteSettings: any) => {
+			map(websiteSettings => {
 				return !websiteSettings.multi_employer_enabled;
 			}),
 		);

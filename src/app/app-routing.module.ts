@@ -18,7 +18,7 @@ import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-
 import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
 import { IsNotEmployerSystemGuard } from './modules/admin/guards/is-not-employer-system.guard';
 import { IsSiteManagerGuard } from './app-guards/is-site-manager-guard/is-site-manager-guard.guard';
-import { IsDefaultSystemGuard } from './app-guards/Is-default-system-guard/Is-default-system-guard.guard';
+import { IsDefaultSystemGuard } from './app-guards/is-default-system-guard/is-default-system-guard.guard';
 import { CareerFairGuard } from './app-guards/career-fair-guard/career-fair-guard.guard';
 import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
 import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';

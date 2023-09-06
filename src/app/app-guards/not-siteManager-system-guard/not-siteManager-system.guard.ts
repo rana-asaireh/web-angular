@@ -14,7 +14,7 @@ export class IsNotSiteManagerSystemGuard implements CanActivate {
 	) {}
 	canActivate(): Observable<boolean> {
 		return this.websiteSettingsService.callGetWebsiteSettingsAPI().pipe(
-			map((websiteSettings: any) => {
+			map(websiteSettings => {
 				return !websiteSettings.multi_employer_enabled || this.currentUserService.isEmployerUser();
 			}),
 		);
