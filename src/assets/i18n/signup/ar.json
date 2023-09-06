@@ -18,6 +18,7 @@
     "created_successfully": "تم إنشاء حسابك بنجاح ، يرجى التحقق من بريدك الإلكتروني للحصول على رابط التأكيد",
     "national_id": "الرقم الوطني",
     "national_id_placeholder": "أدخل الرقم الوطني",
-    "by_clicking_signup_you_agree_to_our":"بالنقر على تسجيل ، فإنك توافق على"
+    "by_clicking_signup_you_agree_to_our":"بالنقر على تسجيل ، فإنك توافق على",
+    "account_created_and_linked_with_uae_pass": "تم إنشاء حسابك بنجاح، وربطه بالهوية الرقمية الخاصة بك"
 }
 }
