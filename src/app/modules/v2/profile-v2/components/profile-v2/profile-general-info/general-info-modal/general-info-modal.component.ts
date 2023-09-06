@@ -72,7 +72,7 @@ export class GeneralInfoModalComponent implements OnInit {
 	profile_video: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		key: 'profile_video',
-		label: 'job_seeker.thirty_second_elevator_video',
+		label: 'job_seeker.thirty_second_upload_video',
 		config: {
 			hideTopLabel: true,
 			fileMaxSize: '3',
