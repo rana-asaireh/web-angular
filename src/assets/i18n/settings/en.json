@@ -26,7 +26,8 @@
         "job_title": "Job Title",
         "study_major": "Study Major",
         "driving_license": "Driving Licence",
-        "age": "Age"
+        "age": "Age",
+        "add_items":"Add Items"
     },
     "exportable_fields": {
         "extra": "Extra Field",

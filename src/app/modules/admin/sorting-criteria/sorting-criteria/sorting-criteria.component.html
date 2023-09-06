@@ -1,17 +1,9 @@
-<div class="page-head mb-1">
-	<h2 class="fs-20 text-capitalize m-0">
-		{{ 'settings.sorting_criteria.sorting_criteria' | translate }}
-	</h2>
-	<hyr-back></hyr-back>
-</div>
-<div class="d-flex flex-column justify-content-between align-items-center w-100 p-3 bg-white">
-	<div class="w-100">
-		<hyr-sorting-criteria-form
-			[formGroup]="formGroup"
-			[selectedCriteriasList]="selectedCriteriasList"
-		></hyr-sorting-criteria-form>
-	</div>
-	<div class="w-100 d-flex justify-content-end mt-3 px-3">
-		<hyr-button label="others.save" [disabled]="isSubmitDisabled" (clicked)="submitSortingCriteria()"> </hyr-button>
-	</div>
+<div class="w-100 h-100">
+	<hyr-sorting-criteria-form
+		[formGroup]="formGroup"
+		[selectedCriteriasList]="selectedCriteriasList"
+		(submitClicked)="submitSortingCriteria()"
+		[isSubmitDisabled]="isSubmitDisabled"
+		class="h-100"
+	></hyr-sorting-criteria-form>
 </div>
