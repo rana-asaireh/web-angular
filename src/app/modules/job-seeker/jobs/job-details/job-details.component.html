@@ -79,7 +79,7 @@
 					<span class="fs-14" *ngIf="item.label === 'joining_date'">{{
 						item.value
 							? (item.value | localizedDate: 'd MMM, y')
-							: ('man_power_plan.immediately' | translate)
+							: ('settings.extra_fields.immediately' | translate)
 					}}</span>
 					<span class="fs-14" *ngIf="item.label === 'driving_license'">
 						{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
