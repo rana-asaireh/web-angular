@@ -43,6 +43,7 @@
 	</div>
 
 	<hyr-pagination
+		*ngIf="jobExtraFieldsList && jobExtraFieldsList.totalPages > 1"
 		class="d-flex align-items-end justify-content-end text-capitalize"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

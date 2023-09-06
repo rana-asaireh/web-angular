@@ -559,6 +559,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	inputTypesChanged($event: any): void {
 		this.selectedInputTypeValue = $event.id;
+		this.formGroup.reset({ inputTypes: this.selectedInputTypeValue });
 		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else {

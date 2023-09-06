@@ -239,10 +239,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 						this.countrySchema = new Dropdown({
 							key: 'countryForCityOrUniversity',
 							label: 'talent_acquisition.country',
-							placeholder:
-								this.inputData.placeholder || this.inputData.config?.translationsPrefix
-									? 'select'
-									: 'others.select',
+							placeholder: this.inputData.placeholder
+								? this.inputData.placeholder
+								: this.inputData.config?.translationsPrefix
+								? 'select'
+								: 'others.select',
 							value: this.selectedCountry,
 							config: {
 								isDisabled: this.disabled,
@@ -257,10 +258,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					placeholder:
-						this.inputData.placeholder || this.inputData.config?.translationsPrefix
-							? 'select'
-							: 'others.select',
+					placeholder: this.inputData.placeholder
+						? this.inputData.placeholder
+						: this.inputData.config?.translationsPrefix
+						? 'select'
+						: 'others.select',
 					value: this.inputData?.config?.multiple || this.inputData.multiple ? this.inputData.answer : answer,
 					config: {
 						multiple: this.inputData.multiple,
@@ -355,10 +357,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 					key: this.inputData.key || this.inputData.label,
 					value: this.generateDateValue(this.inputData.answer),
 					label: this.inputData.label,
-					placeholder:
-						this.inputData.placeholder || this.inputData.config?.translationsPrefix
-							? 'select'
-							: 'others.select',
+					placeholder: this.inputData.placeholder
+						? this.inputData.placeholder
+						: this.inputData.config?.translationsPrefix
+						? 'select'
+						: 'others.select',
 					config: {
 						isDisabled: this.disabled,
 						defaultEmpty: this.inputData.config?.defaultEmpty ? this.inputData.config.defaultEmpty : true,

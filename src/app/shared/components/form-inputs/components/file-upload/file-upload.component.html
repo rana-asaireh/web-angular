@@ -10,7 +10,10 @@
 >
 	<div
 		class="row flex-row mx-0 position-relative"
-		[ngClass]="{ 'read-only': isButtonDisabled, 'no-dropzone': input.config?.fileUploadType === 'with-button' }"
+		[ngClass]="{
+			'pointer-events-none': isButtonDisabled,
+			'no-dropzone': input.config?.fileUploadType === 'with-button'
+		}"
 	>
 		<div
 			class="z-index-10 position-absolute w-100 h-100"
