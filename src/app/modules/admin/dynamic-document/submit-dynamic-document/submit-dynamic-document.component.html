@@ -1,55 +1,47 @@
-<div class="light-shadow bg-white">
-	<header class="page-head d-flex justify-content-between">
-		<div>
-			<span class="text-headings fs-20 font-weight-bold" *ngIf="!dynamicDocument?._id">
-				{{ 'settings.dynamic_document.create_new' | translate }}
-			</span>
-			<span class="text-headings fs-20 font-weight-bold" *ngIf="dynamicDocument?._id">
-				{{ 'settings.dynamic_document.update' | translate }}
-			</span>
-		</div>
-		<hyr-button label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
-	</header>
+<header class="page-head d-flex justify-content-between align-items-center mb-3 flex-wrap row-gap-1">
+	<div>
+		<span class="text-headings fs-20 font-weight-bold" *ngIf="!dynamicDocument?._id">
+			{{ 'settings.dynamic_document.create_new_key' | translate }}
+		</span>
+		<span class="text-headings fs-20 font-weight-bold" *ngIf="dynamicDocument?._id">
+			{{ 'settings.dynamic_document.edit' | translate }}
+		</span>
+	</div>
+	<hyr-back class="w-lg-100"></hyr-back>
+</header>
 
-	<section class="bg-white p-4 border-top h-100">
-		<form [formGroup]="formGroup" class="h-100">
-			<div class="row justify-content-between h-100">
-				<div class="col-12 col-md-4 border-right">
-					<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
-					<div class="mt-5">
-						<label>{{ 'settings.dynamic_document.list_of_variables' | translate }}</label>
-						<div
-							class="variable-wrapper text-headings p-3 primary-border primary-radius mb-2"
-							*ngFor="let variable of dynamicDocumentVariables"
-						>
-							<span>{{ '${' + variable.name + '}' }}</span>
-						</div>
-					</div>
-				</div>
-				<div class="col-12 col-md-8 pt-3">
-					<h4 class="text-center my-5 fs-18">
-						{{ 'settings.dynamic_document.dynamic_document' | translate }}
-					</h4>
-					<div class="my-5">
-						<hyr-editor
-							(changed)="editorInputChanged($event)"
-							[editorData]="dynamicDocument?.content || ''"
-						></hyr-editor>
-					</div>
-				</div>
-
-				<div class="d-flex col-12 justify-content-end border-top mt-4">
-					<hyr-button
-						[label]="
-							!dynamicDocument?._id ? 'settings.offer_settings.save' : 'settings.offer_settings.update'
-						"
-						[loading]="isLoading"
-						[disabled]="formGroup.invalid || !editorContent || isLoading"
-						(clicked)="submitForm()"
-					>
-					</hyr-button>
+<section class="bg-white p-4 rounded text-left">
+	<form [formGroup]="formGroup">
+		<div class="h-100 w-100">
+			<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
+			<div class="mt-4">
+				<label>{{ 'settings.dynamic_document.list_of_variables' | translate }}</label>
+				<div class="d-flex flex-wrap flex-column flex-md-row gap-1">
+					<hyr-copy
+						*ngFor="let variable of dynamicDocumentVariables"
+						[valueToCopy]="'${' + variable.name + '}'"
+						[label]="'${' + variable.name + '}'"
+					></hyr-copy>
 				</div>
 			</div>
-		</form>
-	</section>
-</div>
+			<div class="my-4">
+				<hyr-editor
+					(changed)="editorInputChanged($event)"
+					[editorData]="dynamicDocument?.content || ''"
+				></hyr-editor>
+			</div>
+
+			<div class="d-flex justify-content-end mt-4">
+				<hyr-button
+					[block]="true"
+					class="w-lg-100"
+					[label]="!dynamicDocument?._id ? 'settings.offer_settings.save' : 'settings.offer_settings.update'"
+					[loading]="isLoading"
+					[disabled]="formGroup.invalid || !editorContent || isLoading"
+					(clicked)="submitForm()"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</form>
+</section>
