@@ -17,7 +17,7 @@
         "event_restored_successfully": "تم استعادة معرض الوظائف",
         "restore_confirmation_msg": "هل أنت متأكد أنك تريد استعادة المعرض؟",
         "delete_confirmation_msg": "هل أنت متأكد أنك تريد حذف المعرض؟",
-        "new": "معرض جديد",
+        "add_new_event": "إضافة معرض جديد",
         "create": "إنشاء معرض",
         "update": "تعديل المعرض",
         "inactive": "غير فعال",
@@ -38,6 +38,8 @@
         "Career fair event has expired": "معرض الوظائف منتهي",
         "Career fair event not started yet": "معرض الوظائف لم يبدأ بعد",
         "Career fair disabeld": "معرض الوظائف غير مفعل",
-        "registered_date": "تاريخ التسجيل"
+        "registered_date": "تاريخ التسجيل",
+        "qr_code":"رمز الاستجابة السريعة",
+        "copy_qr_code":"انسخ رمز الاستجابة السريع"
     }
 }

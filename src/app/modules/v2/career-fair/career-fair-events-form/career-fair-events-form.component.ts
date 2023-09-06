@@ -20,14 +20,14 @@ export class CareerFairEventsFormComponent implements OnInit {
 	id?: string;
 	imageInput: DynamicInput = {
 		key: 'image',
-		label: '',
+		label: 'career_fair_events.job_image',
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		config: {
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 			hideTopLabel: true,
-			icon: 'school',
+			icon: 'ri-user-line',
 			classes: 'text-primary fs-40',
 		},
 	};
@@ -63,6 +63,9 @@ export class CareerFairEventsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		validations: {
 			exists: true,
+		},
+		config: {
+			rows: 6,
 		},
 	};
 	genderInput: DynamicInput = {

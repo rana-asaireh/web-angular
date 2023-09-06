@@ -10,6 +10,7 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CareerFairEventsService } from '../services/career-fair-events.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-career-fair-events-list',
@@ -23,6 +24,13 @@ export class CareerFairEventsListComponent implements OnInit {
 	canDelete = false;
 	canViewDetails = false;
 	filter: { status?: string; query?: string } = {};
+	searchInputValue = '';
+	selectedFilter = FilterStatusOptions.ACTIVE;
+	searchQuery = {
+		term: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
+	isLoading = false;
 
 	constructor(
 		private careerFairEventsService: CareerFairEventsService,
@@ -41,9 +49,8 @@ export class CareerFairEventsListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.filter = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				query: queryParams?.query || '',
+				query: queryParams?.term || '',
 			};
-
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadData();
 		});
@@ -57,14 +64,19 @@ export class CareerFairEventsListComponent implements OnInit {
 	}
 
 	loadData(): void {
-		this.careerFairEventsService
-			.getAll({ ...this.filter, page: this.paginationService.pagination.page })
-			.subscribe((data: CareerFairEventList) => {
+		this.isLoading = true;
+		this.careerFairEventsService.getAll({ ...this.filter, page: this.paginationService.pagination.page }).subscribe(
+			(data: CareerFairEventList) => {
 				this.careerFairEventList = data;
 				this.paginationService.pagination.page = data.page || 1;
 				this.paginationService.pagination.pageSize = data.limit;
 				this.paginationService.pagination.collectionSize = data.totalDocs;
-			});
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	changePage(event: number): void {
@@ -98,5 +110,11 @@ export class CareerFairEventsListComponent implements OnInit {
 				this.loadData();
 			});
 		});
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

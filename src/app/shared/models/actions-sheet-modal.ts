@@ -1,4 +1,4 @@
-interface SheetModalActionItem {
+export interface SheetModalActionItem {
 	icon: string;
 	label: string;
 	key: string;

@@ -11,6 +11,7 @@ import { QRCodeModule } from 'angularx-qrcode';
 import { CareerFairEventDetailsComponent } from './career-fair-event-details/career-fair-event-details.component';
 import { CareerFairEventCandidatesComponent } from './career-fair-event-details/career-fair-event-candidates/career-fair-event-candidates.component';
 import { CareerFairEventCandidateItemComponent } from './career-fair-event-details/career-fair-event-candidates/career-fair-event-candidate-item/career-fair-event-candidate-item.component';
+import { QrCodeModalComponent } from './qr-code-modal/qr-code-modal.component';
 
 @NgModule({
 	declarations: [
@@ -20,6 +21,7 @@ import { CareerFairEventCandidateItemComponent } from './career-fair-event-detai
 		CareerFairEventDetailsComponent,
 		CareerFairEventCandidatesComponent,
 		CareerFairEventCandidateItemComponent,
+		QrCodeModalComponent,
 	],
 	imports: [CommonModule, CareerFairRoutingModule, SharedModule, ReactiveFormsModule, QRCodeModule, SearchV2Module],
 	exports: [],

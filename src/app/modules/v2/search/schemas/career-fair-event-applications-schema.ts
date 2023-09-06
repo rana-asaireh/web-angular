@@ -8,7 +8,7 @@ export const careerFairEventApplicationsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				key: 'experience_level',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				label: 'experience_level',
 				placeholder: 'fields_list.experience_level',
 				dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
@@ -24,7 +24,7 @@ export const careerFairEventApplicationsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				key: 'gender',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				label: 'gender',
 				placeholder: 'fields_list.gender',
 				dropdown_values_key: DROPDOWN_VALUES.GENDERS,
@@ -40,7 +40,7 @@ export const careerFairEventApplicationsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				key: 'nationality',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				label: 'nationality',
 				placeholder: 'fields_list.nationality',
 				dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,

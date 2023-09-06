@@ -1,8 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { JobSeeker } from '@shared/models/applicant';
 import { Education } from '@shared/models/education.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-career-fair-event-candidate-item',
@@ -13,8 +15,14 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 	@Input() jobseeker!: JobSeeker;
 	currentLanguage!: string;
 	fieldsValues: { label: string; value: string }[] = [];
+	profileImage: SafeUrl | undefined = undefined;
+	profileImageError = false;
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+	) {}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
@@ -70,5 +78,14 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 
 	viewCandidateProfile(): void {
 		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.jobseeker._id}`);
+	}
+
+	getProfileImage(): void {
+		if (this.jobseeker?.profile_picture) {
+			this.filesService.getFile(this.jobseeker?.profile_picture).subscribe(res => {
+				const objectURL = URL.createObjectURL(res);
+				this.profileImage = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+			});
+		}
 	}
 }

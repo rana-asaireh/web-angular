@@ -17,7 +17,7 @@
         "event_restored_successfully": "Event was restored successfully!",
         "restore_confirmation_msg": "Are you sure you want to restore this event?",
         "delete_confirmation_msg": "Are you sure you want to delete this event?",
-        "new": "New event",
+        "add_new_event": "Add New Event",
         "create": "Create event",
         "update": "Update event",
         "inactive": "Inactive",
@@ -38,6 +38,8 @@
         "Career fair event has expired": "Career fair event has expired",
         "Career fair event not started yet": "Career fair event not started yet",
         "Career fair disabeld": "Career fair disabeld",
-        "registered_date": "Registered Date"
+        "registered_date": "Registered Date",
+        "qr_code":"QR Code",
+        "copy_qr_code":"Copy QR Code"
     }
 }

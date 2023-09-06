@@ -1,0 +1,15 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column justify-content-center align-items-center">
+			<qrcode [qrdata]="qrdata" [width]="180" [errorCorrectionLevel]="'M'" [scale]="30"></qrcode>
+
+			<hyr-copy
+				[valueToCopy]="qrdata"
+				label="career_fair_events.copy_qr_code"
+				icon="ri-file-copy-line"
+				background="bg-primary"
+			>
+			</hyr-copy>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

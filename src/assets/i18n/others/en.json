@@ -183,6 +183,9 @@
         "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
         "renew":"Renew",
         "warning": "Warning",
-        "all":"All"
+        "all":"All",
+        "restore": "restore",
+        "view_details":"View Details",
+        "copy_link": "copy link"
     }
 }

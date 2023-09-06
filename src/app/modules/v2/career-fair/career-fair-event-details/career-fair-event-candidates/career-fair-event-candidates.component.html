@@ -1,10 +1,9 @@
-<hyr-no-results-found [noResultsFound]="!candidates?.docs?.length"></hyr-no-results-found>
-<div *ngIf="candidates?.docs?.length">
-	<p class="text-primary fs-18">
-		{{ 'career_fair_events.applied_candidates' | translate }}
-	</p>
+<hyr-no-results-found [noResultsFound]="!isLoading && !candidates?.docs?.length"></hyr-no-results-found>
+<div *ngIf="candidates?.docs?.length" class="d-md-flex flex-md-wrap align-items-stretch row-cols-xxxl-2 mx-n2">
 	<hyr-career-fair-event-candidate-item
-		*ngFor="let jobseeker of candidates.docs"
+		*ngFor="let jobseeker of candidates.docs; let first = first"
 		[jobseeker]="jobseeker"
+		class="w-100 d-block"
+		[ngClass]="[first ? ' px-2 pb-2  pt-xxl-2' : 'p-2']"
 	></hyr-career-fair-event-candidate-item>
 </div>

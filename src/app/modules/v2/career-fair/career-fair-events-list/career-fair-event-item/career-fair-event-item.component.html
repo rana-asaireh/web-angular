@@ -1,56 +1,100 @@
-<div class="bg-white p-2 mb-2">
-	<div class="d-flex justify-content-end mb-1">
-		<hyr-button
-			*ngIf="!event.deleted && canUpdate"
-			icon="edit"
-			classes="primary-border px-1 fs-16 btn-sm text-primary mr-2"
-			(clicked)="updateEvent()"
-		></hyr-button>
-		<hyr-button
-			*ngIf="!event.deleted && canViewDetails"
-			icon="visibility"
-			classes="primary-border px-1 fs-16 btn-sm text-primary mr-2"
-			(clicked)="openDetails()"
-		>
-		</hyr-button>
-		<hyr-button
-			*ngIf="canDelete"
-			[icon]="event.deleted ? 'history' : 'delete'"
-			classes="primary-border px-1 fs-16 btn-sm text-danger"
-			(clicked)="deleteEvent()"
-		></hyr-button>
-	</div>
-	<div class="d-flex justify-content-between">
-		<div class="d-flex">
-			<div class="event-image mr-2" *ngIf="event.image_link">
-				<img [src]="event.image_link" />
-			</div>
-			<div
-				*ngIf="!event.image_link"
-				class="event-image d-flex align-items-center justify-content-center bg-body primary-radius primary-border py-2 px-4 mr-2"
-			>
-				<span class="material-icons fs-35"> business </span>
-			</div>
-			<div>
-				<div class="fs-20 font-weight-bold">
-					{{ event.job_title }}
+<div>
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-between p-2 p-md-3">
+				<div class="d-flex justify-content-between">
+					<div class="d-flex">
+						<div class="mr-2 mr-md-3 border-primary rounded">
+							<div *ngIf="!eventImageError && eventImage" class="event-image h-100">
+								<img class="w-100 h-100 rounded" (error)="eventImageError = true" [src]="eventImage" />
+							</div>
+							<div
+								*ngIf="eventImageError || !eventImage"
+								class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded event-image h-100"
+								[ngClass]="{ 'p-2  ': eventImageError || !eventImage }"
+							>
+								<i
+									[ngClass]="['ri-graduation-cap-fill']"
+									[class.font-weight-bolder]="true"
+									class="fs-40"
+								></i>
+							</div>
+						</div>
+
+						<div>
+							<div class="fs-14 mb-1 text-heading text-capitalize font-weight-bold">
+								{{ event?.job_title }}
+							</div>
+							<div class="fs-14 mb-1 text-color">
+								{{ event?.country?.job_post }},
+								{{ event?.city?.job_post }}
+							</div>
+							<div class="fs-14 mb-1 text-color">
+								{{ 'career_fair_events.address' | translate }}: {{ event?.address }}
+							</div>
+							<div class="fs-14 mb-1 text-color">
+								{{ 'career_fair_events.gender' | translate }}: {{ event?.gender?.job_post }}
+							</div>
+							<div class="fs-14 mb-1 text-color">
+								{{ 'career_fair_events.start_date' | translate }}: {{ event?.start_date | date }}
+							</div>
+							<div class="fs-14 text-color">
+								{{ 'career_fair_events.end_date' | translate }}: {{ event?.end_date | date }}
+							</div>
+						</div>
+					</div>
 				</div>
-				<div>
-					{{ 'career_fair_events.location' | translate }}: {{ event.country?.job_post }} -
-					{{ event.city?.job_post }}
+				<div class="d-none d-md-flex">
+					<hyr-button
+						*ngIf="showQRCode && event?.link"
+						icon="ri-qr-code-line"
+						type="btn-outline-dark"
+						(clicked)="openQrCodeModal()"
+						class="mr-2"
+					>
+					</hyr-button>
+					<hyr-button
+						*ngIf="canDelete"
+						icon="ri-link"
+						type="btn-outline-dark"
+						(clicked)="copyLink()"
+						class="mr-2"
+					>
+					</hyr-button>
+					<hyr-button
+						*ngIf="!event.deleted && canUpdate"
+						icon="ri-pencil-fill"
+						type="btn-outline-dark"
+						(clicked)="updateEvent()"
+						class="mr-2"
+					>
+					</hyr-button>
+					<hyr-button
+						*ngIf="!event.deleted && canViewDetails"
+						icon="ri-eye-fill"
+						type="btn-outline-dark"
+						(clicked)="openDetails()"
+						class="mr-2"
+					>
+					</hyr-button>
+					<hyr-button
+						*ngIf="canDelete"
+						[icon]="event.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill'"
+						[type]="event.deleted ? 'btn-outline-dark' : 'btn-outline-danger'"
+						(clicked)="deleteEvent()"
+					></hyr-button>
 				</div>
-				<div>{{ 'career_fair_events.address' | translate }}: {{ event.address }}</div>
-				<div>{{ 'career_fair_events.gender' | translate }}: {{ event.gender?.job_post }}</div>
-				<div>{{ 'career_fair_events.start_date' | translate }}: {{ event.start_date | date }}</div>
-				<div>{{ 'career_fair_events.end_date' | translate }}: {{ event.end_date | date }}</div>
-				<span *ngIf="showQRCode"
-					>{{ 'career_fair_events.link' | translate }}:
-					<a [href]="event.link" target="_blank">{{ event.link }}</a></span
-				>
+				<div class="d-md-none">
+					<hyr-button
+						(clicked)="openActionsModal()"
+						icon="ri-more-2-fill"
+						type="btn-outline-dark"
+						[isIconBold]="true"
+						container="body"
+					>
+					</hyr-button>
+				</div>
 			</div>
-		</div>
-		<div *ngIf="showQRCode">
-			<qrcode [qrdata]="event.link || ''" [width]="180" [errorCorrectionLevel]="'M'" [scale]="30"></qrcode>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>
