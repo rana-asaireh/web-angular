@@ -588,7 +588,7 @@ export const schema: Schema[] = [
 		fields: [
 			{
 				key: 'education_information',
-				label: 'education_information',
+				label: 'education',
 				type: 'composite',
 				multiple: true,
 				children: [
