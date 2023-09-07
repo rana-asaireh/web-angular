@@ -1568,6 +1568,7 @@
             "actions": "أجراءات",
             "add_new_dictionary": "أضف قاموسًا جديدًا",
             "edit_dictionary": "تحرير القاموس",
+            "update_dictionary": "تحديث القاموس",
             "submit": "حفظ",
             "cancel": "الفاء",
             "dictionary_entry_created_successfully": "تم إنشاء إدخال القاموس بنجاح",
