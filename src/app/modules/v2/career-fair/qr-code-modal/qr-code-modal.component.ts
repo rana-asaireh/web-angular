@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { SafeUrl } from '@angular/platform-browser';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -9,6 +10,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class QrCodeModalComponent implements OnInit {
 	@Input() qrdata = '';
 	modalSchema!: ModalWrapper;
+	qrCodeDownloadLink: SafeUrl = '';
 
 	ngOnInit(): void {
 		this.modalSchema = {
@@ -16,5 +18,9 @@ export class QrCodeModalComponent implements OnInit {
 			type: 'submit',
 			isSubmitButtonShown: false,
 		};
+	}
+
+	onChangeURL(url: SafeUrl) {
+		this.qrCodeDownloadLink = url;
 	}
 }

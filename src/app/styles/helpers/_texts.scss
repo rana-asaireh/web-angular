@@ -52,6 +52,9 @@
 .text-color {
 	color: var(--body-color) !important;
 }
+.text-decoration-none {
+	text-decoration: none !important;
+}
 
 @each $name, $value in $break-points {
 	@media (min-width: $value) {

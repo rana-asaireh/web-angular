@@ -40,7 +40,7 @@
         "Career fair disabeld": "Career fair disabeld",
         "registered_date": "Registered Date",
         "qr_code":"QR Code",
-        "copy_qr_code":"Copy QR Code",
+        "download_qr_code":"Download QR Code",
         "applicant_photo":"applicant-photo"
     }
 }

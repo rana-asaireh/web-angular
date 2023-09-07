@@ -115,7 +115,7 @@ export class CareerFairEventItemComponent implements OnInit {
 		this.actions = [
 			{
 				key: 'openQrCodeModal',
-				label: 'career_fair_events.copy_qr_code',
+				label: 'career_fair_events.download_qr_code',
 				icon: 'ri-qr-code-line',
 				isAllowed: !!this.showQRCode && !!this.event?.link,
 			},

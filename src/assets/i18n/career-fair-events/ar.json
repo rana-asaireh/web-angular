@@ -40,7 +40,7 @@
         "Career fair disabeld": "معرض الوظائف غير مفعل",
         "registered_date": "تاريخ التسجيل",
         "qr_code":"رمز الاستجابة السريعة",
-        "copy_qr_code":"انسخ رمز الاستجابة السريع",
+        "download_qr_code":"تحميل رمز الاستجابة السريع",
         "applicant_photo":"صورة المتقدم"
     }
 }
