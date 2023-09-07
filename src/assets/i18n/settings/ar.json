@@ -259,6 +259,7 @@
     "roles.list.header_text": "قائمة الأدوار",
     "theme": {
         "branding_theme": "العلامة التجارية والموضوع",
+        "you_should_upload" : "الشعار للغة المعتمدة مطلوب",
         "logo_branding": "الشعار و العلامه التجارية",
         "logo_theme": "الشعار و القالب",
         "website_social_media": "الموقع و وسائل التواصل الاجتماعي",

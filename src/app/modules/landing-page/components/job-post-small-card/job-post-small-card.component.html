@@ -23,7 +23,9 @@
 				class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo"
 				*ngIf="!isFlatCard"
 			>
-				<hyr-logo [logoUrl]="jobPost?.basic_details?.org_structure?.logo"></hyr-logo>
+				<hyr-logo
+					[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPost?.basic_details?.org_structure?.logo?.logo"
+				></hyr-logo>
 			</div>
 			<div class="line m-3" *ngIf="isFlatCard"></div>
 			<div class="text-truncate job-information m-3">

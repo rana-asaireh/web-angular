@@ -4,7 +4,9 @@
 		<div
 			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 mb-2 mb-md-0 campany-avatar"
 		>
-			<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
+			<hyr-logo
+				[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
+			></hyr-logo>
 		</div>
 		<div class="d-flex flex-column mx-md-3">
 			<h6 class="font-weight-bold fs-15">

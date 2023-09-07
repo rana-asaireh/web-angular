@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -8,7 +8,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -23,12 +23,14 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Input() isLoading = false;
 	@Input() action = 'create';
+	@Input() selectedLanguage = '';
+	defaultLanguage = '';
 	@Input() orgItemDetails: OrgStructure = {
 		name: '',
 		levels: [],
 		final_approvers: [],
 		_id: '',
-		logo: '',
+		logo: { logo: '', translations: {} },
 	};
 	isUploading = false;
 	websiteSetting!: WebsiteSettings;
@@ -65,8 +67,9 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
-
-	logoUpload: DynamicInput | undefined;
+	language = '';
+	logoUpload!: DynamicInput;
+	logoData: LogoTheme = { logo: '', translations: {} };
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -76,6 +79,8 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		this.defaultLanguage = this.selectedLanguage;
+		this.changeLanguage(this.selectedLanguage);
 		this.loadWebsiteSettings();
 	}
 
@@ -125,6 +130,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
 			this.levels.patchValue(this.orgItemDetails.levels);
 		}
+		this.logoData = this.orgItemDetails.logo;
 		this.initializeUploadLogo(true);
 	}
 
@@ -158,6 +164,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 					level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]?._id;
 				}
 			});
+			this.formGroup.value.logo = this.logoData;
 			this.formGroup.value.main = false;
 			this.formSubmitted.emit(this.formGroup.value);
 		}
@@ -179,8 +186,14 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		};
 		if (patchValue) {
 			this.logoUpload.answer = [
-				this.orgItemDetails?.logo?.length ? this.orgItemDetails?.logo : this.websiteSetting?.logo,
+				this.logoData?.translations?.[this.selectedLanguage] ||
+					this.logoData?.logo ||
+					this.websiteSetting?.logo.logo,
 			];
+			if (!this.logoData.logo) {
+				this.logoData.logo = this.websiteSetting?.logo.logo;
+				this.logoData.translations[this.selectedLanguage] = this.websiteSetting?.logo.logo;
+			}
 		}
 	}
 
@@ -192,5 +205,35 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 
 	uploadStatus($event: { isUploading: boolean }): void {
 		this.isUploading = $event.isUploading;
+	}
+
+	get logoForm(): AbstractControl {
+		return this.formGroup?.controls?.logo;
+	}
+
+	changeLanguage(language: string) {
+		this.selectedLanguage = language;
+
+		this.logoUpload = {
+			...this.logoUpload,
+			answer: [this.logoData.translations?.[language]],
+			validations: { exists: this.selectedLanguage === this.defaultLanguage },
+		};
+		this.logoForm?.patchValue(this.logoData?.translations?.[language]);
+	}
+
+	updateLogo($event: any): void {
+		const fileKey = $event.uploadResponse.file_key;
+		if (this.selectedLanguage === this.defaultLanguage) {
+			this.logoData.logo = fileKey;
+		}
+		this.logoData.translations[this.selectedLanguage] = fileKey;
+	}
+
+	removeLogo(): void {
+		if (this.selectedLanguage === this.defaultLanguage) {
+			this.logoData.logo = '';
+		}
+		delete this.logoData?.translations?.[this.selectedLanguage];
 	}
 }

@@ -5,11 +5,17 @@
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="row flex-column no-gutters">
 		<div class="col-md-6 col-lg-3">
+			<hyr-languages-tabs
+				(changeLanguage)="changeLanguage($event)"
+				[selectedLanguage]="selectedLanguage"
+			></hyr-languages-tabs>
 			<hyr-dynamic-input-painter
 				[inputData]="logoUpload"
 				[formGroup]="formGroup"
 				(uploadStarted)="uploadStatus({ isUploading: true })"
 				(uploadEnded)="uploadStatus({ isUploading: false })"
+				(fileRemoved)="removeLogo()"
+				(fileUpdated)="updateLogo($event)"
 			>
 			</hyr-dynamic-input-painter>
 		</div>
