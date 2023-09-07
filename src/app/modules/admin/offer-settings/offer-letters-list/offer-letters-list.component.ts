@@ -87,7 +87,7 @@ export class OfferLettersListComponent implements OnInit {
 				status: this.searchQuery.status,
 				name: this.searchQuery.name || '',
 				limit: '12',
-				sort: 'created_at:asc',
+				sort: 'created_at:desc',
 			})
 			.subscribe(
 				data => {
