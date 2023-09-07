@@ -49,7 +49,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.facebook_url',
-		placeholder: 'others.enter',
+		placeholder: 'job_seeker.url_placeholder_facebook',
 		validation: {
 			required: false,
 		},
@@ -63,7 +63,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.linkedin_url',
-		placeholder: 'others.enter',
+		placeholder: 'job_seeker.url_placeholder_linkedin',
 		validation: {
 			required: false,
 		},
@@ -77,7 +77,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.twitter_url',
-		placeholder: 'others.enter',
+		placeholder: 'job_seeker.url_placeholder_twitter',
 		validation: {
 			required: false,
 		},
@@ -90,7 +90,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.skype',
-		placeholder: 'others.enter',
+		placeholder: 'job_seeker.url_placeholder_skype',
 		validation: {
 			required: false,
 		},
