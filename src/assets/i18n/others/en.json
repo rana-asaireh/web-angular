@@ -186,6 +186,6 @@
         "all":"All",
         "restore": "restore",
         "view_details":"View Details",
-        "copy_link": "copy link"
+        "copy_url": "Copy URL"
     }
 }

@@ -5,9 +5,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
 import { CareerFairEvent } from '@shared/models/career-fair-event.model';
 import { FilesService } from '@shared/services/files.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { QrCodeModalComponent } from '@v2/career-fair/qr-code-modal/qr-code-modal.component';
 import { SheetModalActionItem } from '@shared/models/actions-sheet-modal';
+import { CopyUrlModalComponent } from '@v2/career-fair/copy-url-modal/copy-url-modal.component';
 
 @Component({
 	selector: 'hyr-career-fair-event-item',
@@ -38,7 +38,6 @@ export class CareerFairEventItemComponent implements OnInit {
 		private router: Router,
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
-		private toastService: ToastService,
 		public modalService: NgbModal,
 	) {}
 
@@ -69,31 +68,10 @@ export class CareerFairEventItemComponent implements OnInit {
 	}
 
 	copyLink(): void {
-		if (this.isCopied) {
-			return;
-		}
-		if (!this.event.link) {
-			this.toastMessage({ message: 'others.unable_to_copy_text', type: 'bg-danger' });
-			return;
-		}
-		navigator.clipboard
-			.writeText(this.event.link)
-			.then(() => {
-				this.isCopied = true;
-				this.toastMessage({ message: 'others.copied', type: 'bg-success' });
-				setTimeout(() => {
-					this.isCopied = false;
-				}, 2000);
-			})
-			.catch(() => {
-				this.toastMessage({ message: 'others.unable_to_copy_text', type: 'bg-danger' });
-			});
-	}
-
-	toastMessage({ message, type = '' }: { message: string; type?: string }): void {
-		this.toastService.show(message, {
-			classname: `text-light ${type}`,
+		const modalReference = this.modalService.open(CopyUrlModalComponent, {
+			centered: true,
 		});
+		modalReference.componentInstance.url = this.event?.link;
 	}
 
 	openQrCodeModal(): void {
