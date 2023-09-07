@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CareerFairEventsService } from '../services/career-fair-events.service';
 import { FormGroup } from '@angular/forms';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-career-fair-events-list',
@@ -51,6 +52,7 @@ export class CareerFairEventsListComponent implements OnInit {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
 				query: queryParams?.term || '',
 			};
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadData();
 		});

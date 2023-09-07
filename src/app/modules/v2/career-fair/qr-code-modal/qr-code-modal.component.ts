@@ -10,8 +10,6 @@ export class QrCodeModalComponent implements OnInit {
 	@Input() qrdata = '';
 	modalSchema!: ModalWrapper;
 
-	constructor() {}
-
 	ngOnInit(): void {
 		this.modalSchema = {
 			title: 'career_fair_events.qr_code',

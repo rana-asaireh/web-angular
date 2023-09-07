@@ -7,7 +7,7 @@ import { CareerFairEvent } from '@shared/models/career-fair-event.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { QrCodeModalComponent } from '@v2/career-fair/qr-code-modal/qr-code-modal.component';
-import { SheetModalActionItem, SheetModalActionsList } from '@shared/models/actions-sheet-modal';
+import { SheetModalActionItem } from '@shared/models/actions-sheet-modal';
 
 @Component({
 	selector: 'hyr-career-fair-event-item',
@@ -24,9 +24,9 @@ export class CareerFairEventItemComponent implements OnInit {
 	eventImage: SafeUrl | undefined = undefined;
 	eventImageError = false;
 	isCopied = false;
-	actions!: SheetModalActionsList;
+	actions!: SheetModalActionItem[];
 
-	nominatedCandidateActions = {
+	CareerFairEventActions = {
 		openQrCodeModal: () => this.openQrCodeModal(),
 		copyLink: () => this.copyLink(),
 		updateEvent: () => this.updateEvent(),
@@ -105,59 +105,45 @@ export class CareerFairEventItemComponent implements OnInit {
 
 	openActionsModal(): void {
 		const modalReference = this.modalService.open(ActionsSheetModalComponent);
-		modalReference.componentInstance.actionsList = [...this.actions];
+		modalReference.componentInstance.actionsList = this.actions.filter(action => action.isAllowed);
 		modalReference.componentInstance.actionClicked.subscribe(({ action }: { action: SheetModalActionItem }) => {
-			this.nominatedCandidateActions[action.key]?.();
+			this.CareerFairEventActions[action.key]?.();
 		});
 	}
 
 	generateActions(): void {
 		this.actions = [
-			...(this.showQRCode && this.event?.link
-				? [
-						{
-							key: 'openQrCodeModal',
-							label: 'career_fair_events.copy_qr_code',
-							icon: 'ri-qr-code-line',
-						},
-				  ]
-				: []),
-			...(this.canDelete
-				? [
-						{
-							key: 'copyLink',
-							label: 'others.copy_link',
-							icon: 'ri-link',
-						},
-				  ]
-				: []),
-			...(!this.event.deleted && this.canUpdate
-				? [
-						{
-							key: 'updateEvent',
-							label: 'others.update',
-							icon: 'ri-pencil-fill',
-						},
-				  ]
-				: []),
-			...(!this.event.deleted && this.canViewDetails
-				? [
-						{
-							key: 'openDetails',
-							label: 'others.view_details',
-							icon: 'ri-eye-fill',
-						},
-				  ]
-				: []),
-			...(this.canDelete
-				? [
-						{
-							key: 'deleteEvent',
-							label: this.event.deleted ? 'others.restore' : 'others.delete',
-							icon: this.event.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill',
-						},
-				  ]
-				: []),
+			{
+				key: 'openQrCodeModal',
+				label: 'career_fair_events.copy_qr_code',
+				icon: 'ri-qr-code-line',
+				isAllowed: !!this.showQRCode && !!this.event?.link,
+			},
+			{
+				key: 'copyLink',
+				label: 'others.copy_link',
+				icon: 'ri-link',
+				isAllowed: this.canDelete,
+			},
+			{
+				key: 'updateEvent',
+				label: 'others.update',
+				icon: 'ri-pencil-fill',
+				isAllowed: !this.event.deleted && this.canUpdate,
+			},
+			{
+				key: 'openDetails',
+				label: 'others.view_details',
+				icon: 'ri-eye-fill',
+				isAllowed: !this.event.deleted && this.canViewDetails,
+			},
+			{
+				key: 'deleteEvent',
+				label: this.event.deleted ? 'others.restore' : 'others.delete',
+				icon: this.event.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill',
+				isAllowed: this.canDelete,
+				buttonType: this.event.deleted ? 'btn-outline-dark' : 'btn-outline-danger',
+			},
 		];
 	}
 }

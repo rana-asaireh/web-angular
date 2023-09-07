@@ -4,20 +4,20 @@
 			<div class="d-flex justify-content-between p-2 p-md-3">
 				<div class="d-flex justify-content-between">
 					<div class="d-flex">
-						<div class="mr-2 mr-md-3 border-primary rounded">
+						<div class="mr-2 mr-md-3 border-gray-light rounded">
 							<div *ngIf="!eventImageError && eventImage" class="event-image h-100">
 								<img class="w-100 h-100 rounded" (error)="eventImageError = true" [src]="eventImage" />
 							</div>
-							<div
-								*ngIf="eventImageError || !eventImage"
-								class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded event-image h-100"
-								[ngClass]="{ 'p-2  ': eventImageError || !eventImage }"
-							>
-								<i
-									[ngClass]="['ri-graduation-cap-fill']"
-									[class.font-weight-bolder]="true"
-									class="fs-40"
-								></i>
+							<div *ngIf="eventImageError || !eventImage" class="p-2 bg-white event-image rounded">
+								<div
+									class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded h-100"
+								>
+									<i
+										[ngClass]="['ri-graduation-cap-fill']"
+										[class.font-weight-bolder]="true"
+										class="fs-40"
+									></i>
+								</div>
 							</div>
 						</div>
 
@@ -45,44 +45,18 @@
 					</div>
 				</div>
 				<div class="d-none d-md-flex">
-					<hyr-button
-						*ngIf="showQRCode && event?.link"
-						icon="ri-qr-code-line"
-						type="btn-outline-dark"
-						(clicked)="openQrCodeModal()"
-						class="mr-2"
+					<div
+						*ngFor="let action of actions; let last = last"
+						[ngClass]="[!last ? 'mr-2' : '', !action.isAllowed ? 'd-none' : '']"
 					>
-					</hyr-button>
-					<hyr-button
-						*ngIf="canDelete"
-						icon="ri-link"
-						type="btn-outline-dark"
-						(clicked)="copyLink()"
-						class="mr-2"
-					>
-					</hyr-button>
-					<hyr-button
-						*ngIf="!event.deleted && canUpdate"
-						icon="ri-pencil-fill"
-						type="btn-outline-dark"
-						(clicked)="updateEvent()"
-						class="mr-2"
-					>
-					</hyr-button>
-					<hyr-button
-						*ngIf="!event.deleted && canViewDetails"
-						icon="ri-eye-fill"
-						type="btn-outline-dark"
-						(clicked)="openDetails()"
-						class="mr-2"
-					>
-					</hyr-button>
-					<hyr-button
-						*ngIf="canDelete"
-						[icon]="event.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill'"
-						[type]="event.deleted ? 'btn-outline-dark' : 'btn-outline-danger'"
-						(clicked)="deleteEvent()"
-					></hyr-button>
+						<hyr-button
+							*ngIf="action.isAllowed"
+							[icon]="action.icon"
+							[type]="action.buttonType || 'btn-outline-dark'"
+							(clicked)="CareerFairEventActions[action.key]?.()"
+						>
+						</hyr-button>
+					</div>
 				</div>
 				<div class="d-md-none">
 					<hyr-button
