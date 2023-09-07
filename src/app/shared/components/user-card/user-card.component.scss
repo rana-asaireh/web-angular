@@ -20,7 +20,7 @@
 }
 .user-card-container::after {
 	content: '';
-	width: 242px;
+	width: 100%;
 	height: 81px;
 	z-index: 1;
 	position: absolute;
@@ -49,6 +49,7 @@
 		position: absolute;
 		width: 100%;
 		height: 100%;
+		left: 0;
 		top: -9px;
 		z-index: -1;
 	}
