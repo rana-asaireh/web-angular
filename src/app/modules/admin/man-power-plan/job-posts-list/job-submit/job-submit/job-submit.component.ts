@@ -436,13 +436,10 @@ export class JobSubmitComponent implements OnInit {
 								.forEach((stage, index) => {
 									this.selectedInviewsData[`inviews${stage}`] = createdInviews[index]._id;
 								});
-							this.toastService.show(
-								this.translateService.instant('inviews.created_inviews_jobs_successfully'),
-								{
-									classname: 'bg-success text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
+							this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
 						},
 						() => {
 							this.toastService.show(

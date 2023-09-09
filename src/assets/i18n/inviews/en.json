@@ -32,7 +32,7 @@
         "you_need_to_renew": "Your subscription is not active",
         "move_back_header": "Move Back to Previous Stage",
         "move_back_body": "Are you sure you want to move candidates to {{stage}}",
-        "created_inviews_jobs_successfully": "Created inviews jobs successfully",
+        "inviews_data_saved": "Inviews data has beed saved successfully",
         "failed_to_create_inviews_jobs": "Failed to create inviews jobs",
         "based_on_your_target": "Based On Your Target Profile, You Would Expect The Following Cultural Fit Traits",
         "city": "City",
