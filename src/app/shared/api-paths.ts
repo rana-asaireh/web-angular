@@ -828,7 +828,6 @@ export const apiPaths = {
 			getOneTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
 			updateTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
 			deleteTargetedProfile: `${environment.apiPath}/target-profile/{id}`,
-
 			withdrawInvitation: `${environment.apiPath}/integrations/inviews/invitation/{id}/withdraw`,
 		},
 	},

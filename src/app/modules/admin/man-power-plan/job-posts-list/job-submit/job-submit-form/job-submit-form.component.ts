@@ -1134,8 +1134,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	contratJobTypeId = '';
 	isNomineeShown = true;
 	inviewsDropdowns: DynamicInput[] = [];
-	inviewsLanguageSwitches: DynamicInput[] = [];
-	inviewsLanguages: { value?: string; label?: string }[] = [];
+	inviewsLanguageDropdowns: DynamicInput[] = [];
+	inviewsLanguages: DynamicOption[] = [];
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -1273,16 +1273,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.inviewsService.getLanguages().subscribe(data => {
 			this.inviewsLanguages = data.map(language => {
 				return {
-					value: language.key,
-					label: language.name,
+					_id: language.key || '',
+					option: language.name,
 				};
 			});
-			// if inviewsLanguageSwitches initialized before initializing options
-			if (this.inviewsLanguageSwitches.length) {
-				this.inviewsLanguageSwitches.forEach(input => {
-					if (input.config?.values) {
-						input.config.values = this.inviewsLanguages;
-					}
+			// if inviewsLanguageDropdowns initialized before initializing options
+			if (this.inviewsLanguageDropdowns.length) {
+				this.inviewsLanguageDropdowns.forEach(input => {
+					input.options = this.inviewsLanguages;
 				});
 				this.keyReference = Math.random();
 			}
@@ -1319,17 +1317,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				options: this.inviewsOptions,
 			} as DynamicInput;
 		});
-		this.inviewsLanguageSwitches = currentStages.map(stage => {
+		this.inviewsLanguageDropdowns = currentStages.map(stage => {
 			const languageValue = this.selectedInviewsData?.[`inviews_language${stage._id}`];
 			return {
 				key: `inviews_language${stage._id}`,
 				answer: [languageValue],
 				label: 'inviews.interview_language',
-				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-				config: {
-					isNgbRadio: true,
-					values: this.inviewsLanguages,
-				},
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: this.inviewsLanguages,
 				validations: { exists: !!this.form?.value?.[`inviews_target_profile${stage._id}`] },
 			} as DynamicInput;
 		});
@@ -2917,8 +2912,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					(this.selectedInviewsData?.[dropdown.key] as InviewsTargetedProfileGetModel)._id,
 					true,
 				);
-				if (this.inviewsLanguageSwitches?.[index]?.validations) {
-					this.inviewsLanguageSwitches[index].validations = { exists: true };
+				if (this.inviewsLanguageDropdowns?.[index]?.validations) {
+					this.inviewsLanguageDropdowns[index].validations = { exists: true };
 				}
 			}
 		});
@@ -2929,7 +2924,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const restoredOption = (this.selectedInviewsData?.[`${event?.input?.key}`] as InviewsTargetedProfileGetModel)
 			?._id;
 		const inviewsLanguageKey = event.input.key.replace('inviews_target_profile', 'inviews_language');
-		const inviewsLanguage = this.inviewsLanguageSwitches.find(input => {
+		const inviewsLanguage = this.inviewsLanguageDropdowns.find(input => {
 			return input.key === inviewsLanguageKey;
 		}) as DynamicInput;
 		if (restoredOption) {

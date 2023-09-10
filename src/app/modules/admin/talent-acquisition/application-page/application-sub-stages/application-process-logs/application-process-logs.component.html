@@ -109,10 +109,11 @@
 							<span *ngFor="let item of comment.comment; let last; as: isLast"
 								>{{ item | translate }}
 								<ng-container
-									*ngIf="index===log.comments.length-1 && last && log?.inviews?.length && log.inviews?.[log.inviews.length-1]?.ar_report"
+									*ngIf="index===log.comments.length-1 && last && log?.inviews?.length && log.inviews?.[log.inviews.length-1]?.report_done &&log.inviews?.[log.inviews.length-1]?.invitation_id"
 								>
 									<a
-										[href]="log.inviews?.[log.inviews.length-1]?.[lang.toLowerCase()+'_report']"
+										class="cursor-pointer text-primary"
+										(click)="getInviewsReport(log.inviews?.[log.inviews.length-1])"
 										target="_blank"
 										>{{ 'inviews.click_here_to_download' | translate }}</a
 									>

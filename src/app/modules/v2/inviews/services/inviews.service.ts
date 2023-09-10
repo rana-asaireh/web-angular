@@ -252,7 +252,7 @@ export class InviewsService {
 				conscientiousness,
 				extroversion,
 				openness,
-			}).reduce((acc, curr) => acc + curr, 0);
+			}).reduce((totalValue: number, currentValue: number) => totalValue + currentValue, 0);
 			let obj: any = {
 				..._levels,
 				team_orientation:

@@ -409,18 +409,13 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	}
 
 	handleClearClick() {
-		const selected = this.selectedItems?.map(x => x.value);
 		if (this.hasValue) {
 			this.itemsList.clearSelected(true);
 			this._updateNgModel();
 		}
 		this._clearSearch();
 		this.focus();
-		if (this.multiple) {
-			this.clearEvent.emit({ id: selected });
-		} else {
-			this.clearEvent.emit({ id: selected?.[0] });
-		}
+		this.clearEvent.emit();
 
 		this._onSelectionChanged();
 	}

@@ -31,6 +31,7 @@ export class WildSliderComponent implements AfterViewInit {
 			config: {},
 		};
 	}
+
 	ngAfterViewInit(): void {
 		this.initializeEvents();
 		this.changedValueForm();
