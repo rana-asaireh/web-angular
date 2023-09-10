@@ -708,6 +708,8 @@
          "mm":"MM",
         "cv":"CV",
         "creation_date":"Creation Date",
-        "evaluation":"Evaluation"
+        "evaluation":"Evaluation",
+         "rank_this_candidate_manually_for_recruiter_preferences":"Rank this candidate manually for recruiter preferences ",
+         "shortlist_candidate_to_job":"Shortlist Candidate to a Job"
     }
 }

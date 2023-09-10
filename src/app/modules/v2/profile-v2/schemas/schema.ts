@@ -51,6 +51,18 @@ export const schema: Schema[] = [
 				formatterKey: 'text',
 			},
 			{
+				key: 'experience_level',
+				value: '',
+				label: 'job_seeker.experience_level',
+				options: [],
+				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+				validations: {
+					exists: true,
+				},
+				dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+				formatterKey: 'text',
+			},
+			{
 				key: 'highest_education',
 				value: '',
 				label: 'job_seeker.highest_education',
@@ -118,18 +130,6 @@ export const schema: Schema[] = [
 					exists: true,
 				},
 				dropdown_values_key: DROPDOWN_VALUES.NOTICE_PERIODS,
-				formatterKey: 'text',
-			},
-			{
-				key: 'experience_level',
-				value: '',
-				label: 'job_seeker.experience_level',
-				options: [],
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				validations: {
-					exists: true,
-				},
-				dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
 				formatterKey: 'text',
 			},
 		],
@@ -588,7 +588,7 @@ export const schema: Schema[] = [
 		fields: [
 			{
 				key: 'education_information',
-				label: 'education_information',
+				label: 'education',
 				type: 'composite',
 				multiple: true,
 				children: [
@@ -598,6 +598,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'city',
@@ -605,6 +608,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.CITIES,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'university_or_school',
@@ -619,6 +625,9 @@ export const schema: Schema[] = [
 							submitNewValueOnInsert: true,
 							customTagHint: 'others.press_enter_to_add',
 						},
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'field_of_study',
@@ -626,6 +635,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.STUDY_MAJORS,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'educational_qualification',
@@ -633,6 +645,9 @@ export const schema: Schema[] = [
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'grading_system',
@@ -644,28 +659,41 @@ export const schema: Schema[] = [
 								option: `${grade}`,
 							};
 						}),
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'grade',
 						label: 'job_seeker.grade',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						validations: {
+							isFloat: true,
+							exists: true,
+						},
 					},
 					{
 						key: 'start_date',
 						label: 'job_seeker.start_date',
 						type: INPUT_BUILDER_TYPES.DATE,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'end_date',
 						label: 'job_seeker.end_date',
 						type: INPUT_BUILDER_TYPES.DATE,
+						validations: {
+							exists: true,
+						},
 					},
 					{
 						key: 'currently_studying',
 						label: 'job_seeker.currently_studying',
 						type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 						validations: {
-							exists: false,
+							exists: true,
 							isFloat: false,
 							isEmail: false,
 							isBoolean: true,
@@ -756,9 +784,23 @@ export const schema: Schema[] = [
 							exists: true,
 						},
 					},
+
+					{
+						key: 'certificate',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						label: 'fields_list.Certificate',
+						validations: { exists: true },
+					},
+					{
+						key: 'institute_name',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						label: 'job_seeker.institute_name',
+						validations: { exists: true },
+					},
+
 					{
 						key: 'document',
-						label: 'fields_list.document',
+						label: 'fields_list.Document',
 						value: '',
 						type: INPUT_BUILDER_TYPES.UPLOAD,
 						config: {
@@ -767,6 +809,10 @@ export const schema: Schema[] = [
 							accept: '.pdf',
 							extensions: PDF_EXTENSIONS,
 							icon: 'ri-file-pdf-line',
+							fileMaxSize: '3',
+						},
+						schemaConfig: {
+							fullWidth: true,
 						},
 						validations: { exists: true },
 					},

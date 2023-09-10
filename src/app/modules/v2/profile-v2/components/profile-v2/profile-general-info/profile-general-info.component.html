@@ -3,7 +3,9 @@
 		<div
 			class="w-100 position-absolute h-100 p-4 text-white d-flex flex-column justify-content-end profile-pic-overlay"
 		>
-			<p class="fs-20 mb-2 font-weight-bold">{{ profile?.full_name }}</p>
+			<p class="fs-20 mb-2 font-weight-bold text-truncate" [ngbTooltip]="profile?.full_name">
+				{{ profile?.full_name }}
+			</p>
 			<p class="mb-2 fs-20">{{ currentWorkExperience?.job }}</p>
 			<p class="m-0 fs-20">{{ 'job_seeker.reference' | translate }} {{ profile?.job_seeker_sequential_id }}</p>
 			<span
@@ -76,6 +78,16 @@
 					profile?.mobile_number
 				}}</span>
 			</p>
+			<div class="d-flex mt-3">
+				<ng-container *ngFor="let social of socialMedia">
+					<a
+						class="mr-2 text-primary border rounded-lg p-2 fs-18 social-media-icon"
+						[ngClass]="social.icon"
+						[href]="getClickableLink(social.value)"
+						target="_blank"
+					></a>
+				</ng-container>
+			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">

@@ -23,7 +23,7 @@ import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } f
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
-import { getClickableLink } from '@shared/utilities/interview-utils';
+import { getClickableLink } from '@shared/utilities/url';
 
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';

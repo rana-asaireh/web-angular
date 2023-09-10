@@ -9,10 +9,11 @@ import { LocationGetModel } from '@shared/models/locations.model';
 import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
-import { getClickableLink } from '@shared/utilities/interview-utils';
+import { getClickableLink } from '@shared/utilities/url';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
 import { SVG_PATH } from '@shared/constants/general';
 import { InterviewDateTimePopUpComponent } from './interview-date-time-pop-up/interview-date-time-pop-up.component';
+
 @Component({
 	selector: 'hyr-interview-slot-details',
 	templateUrl: './interview-slot-details.component.html',

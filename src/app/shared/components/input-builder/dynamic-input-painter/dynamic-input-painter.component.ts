@@ -55,6 +55,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
 	@Output() textBoxChanged: EventEmitter<any> = new EventEmitter();
 	@Output() textBoxInputChanged: EventEmitter<any> = new EventEmitter();
+	@Output() textBoxInputKeypress: EventEmitter<any> = new EventEmitter();
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
@@ -487,6 +488,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 	textBoxInputUpdated($event: any, inputData: DynamicInput): void {
 		this.textBoxInputChanged.emit({ event: $event, input: inputData });
 	}
+
+	textBoxKeypress($event: any, inputData: DynamicInput): void {
+		this.textBoxInputKeypress.emit({ event: $event, input: inputData });
+	}
+
 	phoneUpdated($event: any, inputData: DynamicInput): void {
 		this.phoneChanged.emit({ event: $event, input: inputData });
 	}

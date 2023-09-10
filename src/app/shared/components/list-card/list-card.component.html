@@ -1,5 +1,5 @@
 <div
-	class="d-flex justify-content-between list-card align-items-center px-3 rounded w-100"
+	class="d-flex justify-content-between list-card align-items-center p-4 rounded w-100"
 	[ngClass]="{ 'bg-white': whiteBackGround, 'bg-body': !whiteBackGround }"
 >
 	<div class="content-max-width text-left" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
@@ -10,7 +10,11 @@
 					[alt]="iconPath"
 				/>
 			</div>
-			<div class="label-max-width fs-14 font-weight-bold word-break-all" [innerHTML]="label"></div>
+			<div
+				[ngbTooltip]="label"
+				class="label-width fs-14 font-weight-bold word-break-all text-lg-truncate"
+				[innerHTML]="label"
+			></div>
 			<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
 				- {{ 'settings.theme.active' | translate }}
 			</div>
@@ -19,7 +23,7 @@
 			</div>
 		</div>
 		<div class="mt-2 fs-12 text-color" *ngIf="createdOn">
-			{{ 'settings.created_on' | translate }} {{ createdOn | localizedDate: 'd MMM, y' }}
+			{{ 'settings.created_on' | translate }} <hyr-date [date]="createdOn" [withTime]="false"></hyr-date>
 		</div>
 	</div>
 	<div>

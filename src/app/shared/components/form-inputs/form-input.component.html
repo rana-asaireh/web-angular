@@ -39,6 +39,7 @@
 			(inputUpdated)="textBoxInputUpdated($event)"
 			(inputChange)="textBoxInputChange($event)"
 			(inputBlur)="textBoxInputBlur($event)"
+			(inputKeypress)="inputKeypress.emit($event)"
 			[size]="size"
 		>
 		</hyr-text-box>

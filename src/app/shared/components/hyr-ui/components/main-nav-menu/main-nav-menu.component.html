@@ -1,12 +1,18 @@
 <div class="d-flex h-100 navbar-container">
 	<nav
-		class="sidebar bg-white position-relative border-right mr-3"
+		class="sidebar bg-white position-relative border-right"
 		#sidebar
 		[ngClass]="{
-			close: isCollapsed
+			close: isCollapsed,
+			'hide-main-nav-bar': !mainNavService.showMainNav
 		}"
 	>
-		<div class="menu-bar position-sticky top-main-sidebar">
+		<div
+			class="menu-bar position-sticky top-main-sidebar"
+			[ngClass]="{
+				'd-none d-lg-block': !mainNavService.showMainNav
+			}"
+		>
 			<i
 				(click)="handleMenuToggle()"
 				class="ri-arrow-right-s-line toggle sidebar-arrow position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer align-items-center justify-content-center"
@@ -50,9 +56,12 @@
 
 	<div
 		*ngIf="!isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
-		class="slider bg-white shadow-sm mr-3 my-3"
+		class="slider bg-white shadow-sm mx-3 my-3"
 		[ngClass]="isMenuCollapsed ? 'slide-in' : 'slide-out'"
 		id="slider"
+		[ngClass]="{
+			'd-none d-lg-block': !mainNavService.showMainNav
+		}"
 	>
 		<div class="d-inline d-lg-none p-1">
 			<hyr-button [curve]="true" type="btn-light" icon="ri-close-line" (clicked)="toggleSlider()"></hyr-button>

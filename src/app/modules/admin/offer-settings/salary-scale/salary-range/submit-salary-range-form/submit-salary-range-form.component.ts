@@ -20,7 +20,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() salaryRange: SalaryRange | null = null;
 	salaryRangeErrorMsg = '';
-
+	salarySliderRange = { from: 0, to: 100000 };
 	salaryFrom: InputBase<number> = new TextBox({
 		key: 'salaryFrom',
 		type: 'number',
@@ -138,6 +138,12 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		});
 
 		this.form.patchValue(formData);
+		this.salaryTo.value = formData.salaryTo;
+		this.salaryFrom.value = formData.salaryFrom;
+		this.salaryFrom.validation = { max: this.salaryTo.value };
+		this.salaryTo.validation = {
+			min: this.salaryFrom.value,
+		};
 	}
 	getLevelFormInput(level: SalaryScaleLevel): FormControl {
 		const schema = new Dropdown({
@@ -166,5 +172,15 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				(this.levelSchemas[index + 1].config || {}).isDisabled = true;
 			}
 		}
+	}
+	lengthSliderRangeChanged($event: any): void {
+		this.form.get('salaryFrom')?.patchValue($event.from);
+		this.form.get('salaryTo')?.patchValue($event.to);
+		this.salaryFrom.value = $event.from;
+		this.salaryTo.value = $event.to;
+		this.salaryTo.validation = {
+			min: this.salaryFrom.value,
+		};
+		this.salaryFrom.validation = { max: this.salaryTo.value };
 	}
 }

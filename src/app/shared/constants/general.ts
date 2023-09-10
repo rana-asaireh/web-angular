@@ -226,6 +226,13 @@ export const CALENDAR_EVENTS_COLORS = [
 ];
 
 export const BREAK_POINTS = {
-	lg: 992,
+	sm: 576,
 	md: 768,
+	lg: 992,
+};
+export const PROFILE_SOCIAL_MEDIA = {
+	FACEBOOK: { key: 'facebook_url', icon: 'icomoon-facebook' },
+	LINKEDIN: { key: 'linkedin_url', icon: 'icomoon-linkedin2' },
+	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter' },
+	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
 };

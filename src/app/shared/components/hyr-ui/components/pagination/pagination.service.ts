@@ -20,9 +20,9 @@ export class PaginationService {
 
 	setPagination(page: number = 1, collectionSize?: number, pageSize?: number): void {
 		if (
-			this.pagination.page > 1 &&
-			this.pagination.collectionSize ===
-				this.pagination.pageSize * this.pagination.page - (this.pagination.pageSize - 1)
+			page > 1 &&
+			(collectionSize ?? this.pagination.collectionSize) - (pageSize ?? this.pagination.pageSize) * (page - 1) ===
+				0
 		) {
 			this.pagination.page = this.pagination.page - 1;
 		} else if (this.pagination) {

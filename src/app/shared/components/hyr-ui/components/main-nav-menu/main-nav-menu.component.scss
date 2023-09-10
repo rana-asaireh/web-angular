@@ -160,4 +160,8 @@
 			transform: translateY(-50%) rotate(180deg) !important;
 		}
 	}
+	.hide-main-nav-bar {
+		width: 0 !important;
+		padding: 0 !important;
+	}
 }

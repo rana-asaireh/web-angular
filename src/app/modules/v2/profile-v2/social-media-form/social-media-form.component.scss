@@ -1,0 +1,17 @@
+@import 'variables.scss';
+::ng-deep {
+	hyr-social-media-form {
+		.input-group {
+			input {
+				border-radius: 0 !important;
+				border-color: $bg-light3-border-color !important;
+			}
+
+			.input-group-prepend > .input-group-text,
+			.input-group-append > .input-group-text {
+				border-color: $bg-light3-border-color !important;
+				background-color: #ffffff;
+			}
+		}
+	}
+}

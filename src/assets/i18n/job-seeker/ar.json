@@ -138,6 +138,7 @@
         "twitter_url": "تويتر",
         "whatsapp_url": "واتس اب",
         "copy_link": "نسخ الرابط",
+        "copy_link_new": "نسخ الرابط",
         "skype": "سكايب",
         "linkedin_url_placeholder": "https://linkedin.com/in/",
         "facebook_url_placeholder": "https://facebook.com/",
@@ -258,11 +259,13 @@
         "agency": "الوكالة",
         "agencies": "الوكالات",
         "preferred_currency": "العملة المفضلة",
-        "profile_video": "فيديو الملف الشخصي",
+        "thirty_second_upload_video": "تحميل فيديو مدته 30 ثانية",
         "profile_video_new": "فيديو",
         "other_information": "معلومات أخرى",
         "other_information_update_success": "تم تحديث المعلومات الأخرى بنجاح !",    
         "candidate_details":"تفاصيل المرشح",
-        "create_tags":"انشاء #العلامات"
+        "create_tags":"انشاء #العلامات",
+        "social_media":"وسائل التواصل الاجتماعي",
+        "select_social_media":"اختر وسائل التواصل الاجتماعي"
     }
 }

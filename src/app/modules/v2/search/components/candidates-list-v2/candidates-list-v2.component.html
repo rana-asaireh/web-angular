@@ -70,19 +70,20 @@
 				</div>
 
 				<div
-					class="d-flex flex-wrap row-gap-1 justify-content-between mt-3"
+					class="d-flex flex-wrap row-gap-1 justify-content-between mt-3 no-gutters align-items-end"
 					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
 				>
 					<hyr-dynamic-input-painter
 						[formGroup]="searchBarForm"
 						[inputData]="numberOfApplications"
 						(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
+						class="col-12 col-md-2"
 					></hyr-dynamic-input-painter>
 					<hyr-pagination
 						[page]="paginationService.pagination.page || 1"
 						[collectionSize]="candidates.totalDocs || 1"
 						[pageSize]="numberOfSelectedCards || 1"
-						class="d-flex justify-content-end text-capitalize"
+						class="d-flex justify-content-center justify-content-md-end text-capitalize col-12 col-md-10"
 						[maxSize]="5"
 						(valueChange)="pageChanged.emit($event)"
 					>

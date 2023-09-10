@@ -6,5 +6,6 @@ import { Component } from '@angular/core';
 	styleUrls: ['./auth-layout.component.scss'],
 })
 export class AuthLayoutComponent {
+	copyRightDate: number = new Date().getFullYear();
 	constructor() {}
 }

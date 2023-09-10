@@ -88,7 +88,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.jobPost.currentValue) {
+		if (simpleChanges?.jobPost?.currentValue) {
 			this.lastStage =
 				simpleChanges.jobPost.currentValue.stages_clone?.find(
 					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,

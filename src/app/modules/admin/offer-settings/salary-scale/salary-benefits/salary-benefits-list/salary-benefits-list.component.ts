@@ -6,7 +6,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { JobBenefit } from '@shared/models/job-benefit.model';
+import { BenefitItem, JobBenefit } from '@shared/models/job-benefit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { SALARY_BENEFITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
@@ -14,6 +14,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -112,13 +113,13 @@ export class SalaryBenefitsListComponent implements OnInit {
 			.catch(() => {})
 			.finally();
 	}
-	getBenefitNationalities(benefit: any): string {
+	getBenefitNationalities(benefit: BenefitItem): string {
 		return (
 			benefit?.candidate_nationalities
-				?.map((nationality: any) => {
-					return nationality.job_post;
+				?.map((nationality: DropdownListItem) => {
+					return nationality.translations?.[this.currentLanguage]?.job_post;
 				})
-				.join(', ') || 'All'
+				.join(', ') || 'others.all'
 		);
 	}
 

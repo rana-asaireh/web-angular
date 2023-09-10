@@ -124,6 +124,7 @@ export interface Validations {
 	pattern?: RegExp;
 	minAge?: number;
 	isInteger?: boolean;
+	maxNumberLength?: number;
 }
 
 export interface Option {

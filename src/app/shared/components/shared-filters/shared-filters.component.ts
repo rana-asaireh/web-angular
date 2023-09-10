@@ -39,7 +39,6 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Output() filterChange = new EventEmitter();
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() queryFieldChange = new EventEmitter<any>();
-	@Output() searchReset = new EventEmitter<any>();
 	@Output() extraFilterSearch = new EventEmitter<any>();
 	@Input() form: FormGroup = new FormGroup({});
 	formData: any = {};
@@ -129,6 +128,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			label: 'Search',
 			config: {
 				hideTopLabel: true,
+				canClearAll: false,
 			},
 			options: this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS,
 			validation: { required: false },
@@ -204,11 +204,6 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		if (this.showRangeTo) {
 			this.form.addControl('rangeTo', this.inputsGenerator.generateFormControl(this.rangeTo));
 		}
-	}
-
-	reset(): void {
-		this.form.reset();
-		this.searchReset.emit();
 	}
 
 	dropdownChanged($event: any): void {

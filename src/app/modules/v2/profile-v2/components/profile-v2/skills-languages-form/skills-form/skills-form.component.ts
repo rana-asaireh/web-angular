@@ -49,6 +49,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			addTag: true,
 			customTagHint: 'others.press_enter_to_add',
 			isFlat: true,
+			withDeleted: true,
 		},
 	});
 
@@ -59,6 +60,9 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			isFlat: true,
+		},
+		validations: {
+			exists: true,
 		},
 		options: [
 			{ _id: 'beginner', option: 'fields_list.beginner' },

@@ -694,6 +694,8 @@
         "evaluation":"تقييم"
 
 
-
+,
+         "rank_this_candidate_manually_for_recruiter_preferences":"رتب هذا المرشح يدويًا لتفضيلات المجند",
+         "shortlist_candidate_to_job":"مرشح مباشر للوظيفة"
     }
 }

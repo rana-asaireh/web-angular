@@ -139,6 +139,7 @@ import { FolderShapedButtonComponent } from './components/folder-shaped-button/f
 import { IconCardComponent } from './components/icon-card/icon-card.component';
 import { ProfileImageComponent } from '@v2/profile-v2/components/profile-v2/profile-image/profile-image.component';
 import { InterviewDateTimePopUpComponent } from './components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
+import { DateComponent } from './components/date/date.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -265,6 +266,7 @@ const components = [
 	ScrollableContainerWrapperComponent,
 	FolderShapedButtonComponent,
 	IconCardComponent,
+	DateComponent,
 ];
 
 @NgModule({

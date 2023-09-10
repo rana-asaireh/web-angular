@@ -7,11 +7,16 @@ import { ToastService } from '@shared/services/toast/toast.service';
 	styleUrls: ['./copy.component.scss'],
 })
 export class CopyComponent {
-	@Input() message = '';
+	@Input() valueToCopy = '';
+	@Input() label = '';
+	@Input() icon = '';
+	@Input() background = 'bg-border';
+	@Input() appendedToTextInput = false;
+	@Input() textColor = 'text-color';
 	@Output() copyClicked = new EventEmitter();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	isCopied = false;
-
+	document = document;
 	constructor(private toastService: ToastService) {}
 
 	copyText(): void {
@@ -20,7 +25,7 @@ export class CopyComponent {
 		}
 
 		navigator.clipboard
-			.writeText(this.message)
+			.writeText(this.valueToCopy)
 			.then(() => {
 				this.isCopied = true;
 				setTimeout(() => {
