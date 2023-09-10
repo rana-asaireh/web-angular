@@ -327,12 +327,12 @@
 <!-- drag template -->
 <ng-template #dragDropTemplate>
 	<div
-		class="drag-upload d-flex justify-content-center align-items-center cursor-pointer"
+		class="drag-upload d-flex justify-content-center align-items-center cursor-pointer row-gap-1"
 		*ngIf="!uploader.files?.length"
 	>
 		<span class="drag-drop-icon"
 			><i
-				[ngClass]="input?.config?.icon ? input?.config?.icon : 'ri-upload-2-line'"
+				[ngClass]="[input?.config?.icon ??'ri-upload-2-line' ]"
 				class="upload-icon text-primary position-absolute"
 			></i
 		></span>
@@ -357,7 +357,7 @@
 		<span class="drag-drop-text drag-drop-hint"
 			>{{ 'others.only' | translate }}
 			<span [title]="uploader.fileExtensions.toString()">{{
-				' ' + truncate(uploader.fileExtensions.toString(), 35)
+				' ' + truncate(uploader.fileExtensions.join(', '), 35)
 			}}</span>
 			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
 		>

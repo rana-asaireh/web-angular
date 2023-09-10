@@ -6,6 +6,6 @@
 	(dropdownCleared)="dropDownCleared.emit($event)"
 	(dropDownSearch)="loadList($event.data.term)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
-	size="lg"
+	[size]="size"
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoad.emit($event)"
 ></hyr-form-input>

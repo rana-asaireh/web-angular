@@ -23,8 +23,9 @@ export class TagsModalComponent implements OnInit {
 	@Input() isDisabled = false;
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.create_tags',
-		submitLabel: 'talent_acquisition.add',
+		submitLabel: 'others.update',
 		isSubmitButtonDisabled: this.isDisabled,
+		closeLabel: 'others.cancel',
 	};
 	tags: InputBase<string> | undefined;
 

@@ -19,7 +19,8 @@ export class ApplicationDocumentsComponent implements OnInit {
 	documents: ApplicantDocument[] = [];
 	isLoading = false;
 	schema: ModalWrapper = {
-		title: 'others.all_documents',
+		title: 'talent_acquisition.view_documents',
+		isSubmitButtonShown: false,
 	};
 
 	constructor(

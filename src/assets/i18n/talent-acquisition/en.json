@@ -77,9 +77,12 @@
         "no_offer_file" : "There is no active offer file",
         "candidates": "Candidates",
         "time_slots": "Time slots",
+        "time_slots_key": "Time Slots",
         "bulk_interview": "Bulk interview",
+        "bulk_interview_scheduling": "Bulk Interview Scheduling",
         "cant_bulk_interview_msg": "All selected applications already have interviews",
         "number_of_selected_interviewees": "Number of selected interviewees : ",
+        "number_of_selected_interviewees_key": "Number of selected interviewees",
         "timezone": "Timezone",
         "Invitations_details": "Invitations details",
         "ends_must_greator_start": "Ends time must be greator than starts time",
@@ -703,6 +706,9 @@
          "blacklisted":"Blacklisted",
          "hh":"HH",
          "mm":"MM",
+        "cv":"CV",
+        "creation_date":"Creation Date",
+        "evaluation":"Evaluation",
          "rank_this_candidate_manually_for_recruiter_preferences":"Rank this candidate manually for recruiter preferences ",
          "shortlist_candidate_to_job":"Shortlist Candidate to a Job"
     }

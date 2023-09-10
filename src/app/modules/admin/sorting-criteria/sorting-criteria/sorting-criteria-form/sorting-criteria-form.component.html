@@ -1,52 +1,55 @@
-<form class="row form-control-md">
-	<div class="d-flex col-md-8 px-0 pb-4" *ngIf="selectCriteria.options?.length">
+<div class="d-flex flex-wrap flex-lg-nowrap gap-1 pb-2 w-100" *ngIf="selectCriteria.options?.length">
+	<div class="w-100">
+		<hyr-dynamic-input-painter
+			[formGroup]="formGroup"
+			[inputData]="selectCriteria"
+			[keyReference]="keyReference"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="w-100">
+		<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="mainPercent"></hyr-dynamic-input-painter>
+	</div>
+</div>
+<hyr-button
+	label="others.add"
+	(clicked)="addNewSortCriteria()"
+	[disabled]="!formGroup.value.main_percent || !formGroup.value.select_criteria"
+	[block]="true"
+>
+</hyr-button>
+<div *ngIf="selectedCriterias?.controls?.length">
+	<div class="d-flex py-3 no-gutters border-bottom">
+		<div class="col-md-6 py-2 font-weight-bold">
+			{{ 'settings.sorting_criteria.selected_criterias' | translate }}
+		</div>
+		<div class="col-md-6 py-2 font-weight-bold">{{ 'settings.sorting_criteria.percentage' | translate }}</div>
+	</div>
+	<div
+		class="d-flex align-items-center pt-2 pb-3 mt-2 border-bottom no-gutters"
+		*ngFor="let selectedCriteria of selectedCriterias.controls; let index = index"
+	>
 		<div class="col-md-6">
-			<hyr-dynamic-input-painter
-				[formGroup]="formGroup"
-				[inputData]="selectCriteria"
-				[keyReference]="keyReference"
-			></hyr-dynamic-input-painter>
+			{{ selectedCriteriaGroup(index)?.value?.label }}
 		</div>
-		<div class="col-md-5">
-			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="mainPercent"></hyr-dynamic-input-painter>
-		</div>
-		<div class="mt-md-4 pt-1">
+		<div class="d-flex w-100 gap-1 justify-content-between">
+			<hyr-form-input
+				controlName="percent"
+				[input]="subPercent"
+				[form]="selectedCriteriaGroup(index)"
+				(textBoxUpdated)="subPercentUpdated($event)"
+				class="w-100"
+			></hyr-form-input>
 			<hyr-button
-				label="others.add"
-				(clicked)="addNewSortCriteria()"
-				[disabled]="!formGroup.value.main_percent || !formGroup.value.select_criteria"
+				size="btn-lg"
+				type="btn-outline-danger"
+				icon="ri-delete-bin-5-line"
+				class="fs-24"
+				(clicked)="removeCriteria(index)"
 			>
 			</hyr-button>
 		</div>
 	</div>
-	<div class="col-md-8" *ngIf="selectedCriterias?.controls?.length">
-		<div class="d-flex pt-4">
-			<div class="col-md-6 py-2 font-weight-bold">
-				{{ 'settings.sorting_criteria.selected_criterias' | translate }}
-			</div>
-			<div class="col-md-6 py-2 font-weight-bold">{{ 'settings.sorting_criteria.percent' | translate }}</div>
-		</div>
-		<div
-			class="d-flex pt-2 pb-3 mt-2 border-top"
-			*ngFor="let selectedCriteria of selectedCriterias.controls; let index = index"
-		>
-			<div class="col-md-6">
-				{{ selectedCriteriaGroup(index)?.value?.label }}
-			</div>
-			<div class="col-md-4">
-				<hyr-form-input
-					controlName="percent"
-					[input]="subPercent"
-					[form]="selectedCriteriaGroup(index)"
-					(textBoxUpdated)="subPercentUpdated($event)"
-				></hyr-form-input>
-			</div>
-			<div class="mx-1">
-				<hyr-button type="btn-outline-primary" icon="delete" (clicked)="removeCriteria(index)"> </hyr-button>
-			</div>
-		</div>
-		<div class="text-warning fs-12 col-md-8" *ngIf="subPercentagesSum !== 100">
-			{{ 'settings.sorting_criteria.total_percentage_should_equal_100' | translate }}
-		</div>
+	<div class="text-warning fs-12 mt-4" *ngIf="subPercentagesSum !== 100">
+		{{ 'settings.sorting_criteria.total_percentage_should_equal_100' | translate }}
 	</div>
-</form>
+</div>

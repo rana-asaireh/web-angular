@@ -1,12 +1,17 @@
 <div class="d-flex">
 	<div class="d-flex flex-column justify-content-center align-items-center">
-		<hyr-profile-image [profileLink]="applicant?.profile_picture"></hyr-profile-image>
+		<hyr-profile-image
+			[profileLink]="applicant?.profile_picture"
+			[width]="115"
+			[height]="115"
+			[defaultUserImageFont]="37"
+		></hyr-profile-image>
 		<ng-container *ngIf="!hideRating">
 			<hyr-rating class="w-100" [rate]="applicant.total_rating"></hyr-rating>
 		</ng-container>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">
-		<h6 class="fs-16 mb-0">{{ applicant | fullName }}</h6>
+		<h6 class="fs-16 mb-1">{{ applicant | fullName }}</h6>
 		<span
 			class="fs-14"
 			*ngIf="applicant.current_city_of_residence?.job_post || applicant.current_country_of_residence?.job_post"
@@ -47,7 +52,7 @@
 					<span class="text-success"> {{ 'talent_acquisition.accepted' | translate }}</span>
 				</ng-container>
 				<ng-container *ngIf="applicant.recruiter_response?.status === STATUS.PENDING">
-					<span class="text-warning"> {{ 'talent_acquisition.pending' | translate }}</span>
+					<span> {{ 'talent_acquisition.pending' | translate }}</span>
 				</ng-container>
 
 				<ng-container *ngIf="applicant.recruiter_response?.status === STATUS.REJECTED">
@@ -60,7 +65,7 @@
 			{{ 'talent_acquisition.reason' | translate }}: {{ applicant.recruiter_response?.reason }}
 		</span>
 		<span
-			class="fs-14 primary-radius text-primary text-capitalize"
+			class="fs-14 primary-radius text-capitalize"
 			*ngIf="applicant.job_seeker_sequential_id || applicant?.sequential_id"
 		>
 			{{ 'talent_acquisition.reference_id' | translate }}:

@@ -267,7 +267,7 @@ export class MainNavMenuService {
 				section: 'career-fair-events',
 				title: 'career_fair_events.career_fair_events',
 				id: '9',
-				icon: '<span class="material-icons">school</span>',
+				icon: 'ri-graduation-cap-fill',
 				link: '/admin/career-fair-events',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:

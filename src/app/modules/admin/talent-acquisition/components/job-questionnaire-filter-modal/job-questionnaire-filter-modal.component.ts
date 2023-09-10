@@ -31,7 +31,8 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 	questionnaireName = '';
 	modalSchema: ModalWrapper = {
 		title: 'settings.job_questions.questionnaire_form',
-		isCloseButtonShown: false,
+		submitLabel: 'others.submit',
+		closeLabel: 'others.cancel',
 	};
 
 	constructor(
@@ -67,6 +68,7 @@ export class JobQuestionnaireFilterModalComponent implements OnInit, OnChanges {
 							};
 						}
 						question.type = 'multiple_choices';
+						question.config = { ...question.config, boldLabel: true };
 						this.questionsList.push(question);
 					}
 				});

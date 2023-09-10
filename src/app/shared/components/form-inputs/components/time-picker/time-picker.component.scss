@@ -1,15 +1,9 @@
 @import 'src/app/styles/variables.scss';
 
-.input-group-append {
-	right: 0;
-	font-size: $font-size-xl;
-}
-
 #timePicker {
 	margin-top: 0.5rem;
 	border-radius: $border-radius-lg;
 	border-style: none !important;
-	height: 84px;
 }
 
 ::ng-deep {
@@ -62,8 +56,14 @@
 	}
 }
 .colon-top-margin {
-	margin-top: 34px;
+	margin-top: 30px;
 }
+
 .gap {
 	column-gap: 10px;
+}
+
+.icon-container {
+	right: 0;
+	top: 37px;
 }

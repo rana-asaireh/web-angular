@@ -1,14 +1,21 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
 		<div
-			class="d-flex justify-content-between w-100 border-bottom mb-3 pb-2"
-			[ngClass]="{ 'border-bottom': !last }"
+			class="d-flex justify-content-between w-100 border-bottom"
+			[ngClass]="{ 'border-bottom mb-3 pb-2': !last }"
 			*ngFor="let interview of interviewsHistory; let last = last"
 		>
 			<div class="d-flex justify-content-between w-100 align-items-start">
 				<div class="w-100 mb-2">
-					<div class="d-flex justify-content-between">
-						<h6 class="mb-0">{{ interview.created_at | localizedDate: 'd MMM, y h:mm' }}</h6>
+					<div class="d-flex justify-content-between mb-3">
+						<div class="d-flex flex-column">
+							<label class="font-weight-bolder">{{
+								'talent_acquisition.creation_date' | translate
+							}}</label>
+							<div class="mb-0 text-color">
+								{{ interview.created_at | localizedDate: 'd MMM, y h:mm a' }}
+							</div>
+						</div>
 						<label *ngIf="interview.active" class="fs-14 font-weight-bold text-success">
 							{{ 'talent_acquisition.active' | translate }}
 						</label>
@@ -20,16 +27,18 @@
 						[interview]="interview"
 						[stage]="getStageName(interview)"
 					></hyr-interview-details>
-					<div class="row">
+					<div class="d-flex gap-1 mx-n1 mt-3">
 						<div class="d-inline-block">
 							<hyr-button
 								label="talent_acquisition.view_evaluation_forms"
+								type="btn-secondary"
 								(clicked)="viewEvaluationForms(interview)"
 							></hyr-button>
 						</div>
 						<div *ngIf="interview?.approvers?.length" class="d-inline-block">
 							<hyr-button
 								label="talent_acquisition.view_approvers"
+								type="btn-secondary"
 								(clicked)="viewApprovers(interview)"
 							></hyr-button>
 						</div>

@@ -1,4 +1,4 @@
-<div class="input-group" [formGroup]="form">
+<div class="d-flex flex-column" [formGroup]="form">
 	<input
 		class="form-control shadow-none position-relative"
 		type="text"
@@ -8,35 +8,37 @@
 		[placeholder]="'job_seeker.select_time' | translate"
 		readonly
 		onfocus="this.blur()"
-		(click)="showTimePicker()"
+		(click)="showHideTimePicker()"
 	/>
-	<div *ngIf="show" id="timePicker" class="shadow-lg border p-1">
-		<ng-container [ngTemplateOutlet]="timePicker"> </ng-container>
-	</div>
-	<div class="input-group-append h-100 top-0 pr-1 d-flex justify-content-center align-items-center position-absolute">
+	<div class="icon-container position-absolute px-4">
 		<span>
-			<i (click)="showTimePicker()" class="ri-time-line"></i>
+			<i (click)="showHideTimePicker()" class="ri-time-line"></i>
 		</span>
+	</div>
+	<div *ngIf="show" id="timePicker" class="shadow-lg border p-3">
+		<ng-container [ngTemplateOutlet]="timePicker"> </ng-container>
 	</div>
 
 	<ng-template #timePicker>
-		<div class="d-flex flex-row gap mt-n4">
+		<div class="d-flex gap align-items-center">
 			<hyr-dynamic-input-painter
 				[inputData]="hours"
 				(textBoxChanged)="timeUpdated('hour')"
 				[formGroup]="timePickerFormGroup"
 				[disabled]="this.input.config?.isReadOnly"
 				(focusout)="onBlur(hours.key)"
+				class="w-100"
 			></hyr-dynamic-input-painter>
-			<div class="colon-top-margin">:</div>
+			<div>:</div>
 			<hyr-dynamic-input-painter
 				[inputData]="minutes"
 				[formGroup]="timePickerFormGroup"
 				(textBoxChanged)="timeUpdated('minute')"
 				[disabled]="this.input.config?.isReadOnly"
 				(focusout)="onBlur(minutes.key)"
+				class="w-100"
 			></hyr-dynamic-input-painter>
-			<div class="pt-4 px-1">
+			<div>
 				<hyr-button
 					[label]="!isPM ? 'others.am' : 'others.pm'"
 					type="btn-outline-primary"
