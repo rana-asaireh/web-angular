@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { TranslateService } from '@ngx-translate/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { JobSeeker } from '@shared/models/applicant';
 import { Education } from '@shared/models/education.model';
@@ -22,6 +23,7 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -71,7 +73,7 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 							''
 						);
 					})
-					.join(', '),
+					.join(`${this.translateService.instant('others.comma')} `),
 			},
 		];
 	}

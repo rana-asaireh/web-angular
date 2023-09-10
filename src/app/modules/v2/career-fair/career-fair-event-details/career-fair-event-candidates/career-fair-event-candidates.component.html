@@ -1,12 +1,4 @@
-<hyr-no-results-found [noResultsFound]="!isLoading && !candidates?.docs?.length">
-	<ng-template #customTemplate>
-		<div>
-			<img
-				src="/assets/svg/no-found-result/career-fair-events-list.svg"
-				alt="{{ 'others.no_results_found' | translate }}"
-			/>
-		</div>
-	</ng-template>
+<hyr-no-results-found [noResultsFound]="!isLoading && !candidates?.docs?.length" wraperClasses="mt-5">
 </hyr-no-results-found>
 <div *ngIf="candidates?.docs?.length" class="d-md-flex flex-md-wrap align-items-stretch row-cols-xxxl-2 mx-n2">
 	<hyr-career-fair-event-candidate-item

@@ -7,7 +7,7 @@
         "address": "Address",
         "gender": "Gender",
         "start_date": "Start Date",
-        "end_date": "End Date",
+        "end_date_v2": "End Date",
         "active": "Active",
         "location": "Location",
         "link": "Link",

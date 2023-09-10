@@ -88,7 +88,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	};
 	endDateInput: DynamicInput = {
 		key: 'end_date',
-		label: 'career_fair_events.end_date',
+		label: 'career_fair_events.end_date_v2',
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
 			exists: true,

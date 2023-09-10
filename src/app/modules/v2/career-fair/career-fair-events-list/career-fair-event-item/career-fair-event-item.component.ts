@@ -8,6 +8,7 @@ import { FilesService } from '@shared/services/files.service';
 import { QrCodeModalComponent } from '@v2/career-fair/qr-code-modal/qr-code-modal.component';
 import { SheetModalActionItem } from '@shared/models/actions-sheet-modal';
 import { CopyUrlModalComponent } from '@v2/career-fair/copy-url-modal/copy-url-modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-career-fair-event-item',
@@ -25,6 +26,7 @@ export class CareerFairEventItemComponent implements OnInit {
 	eventImageError = false;
 	isCopied = false;
 	actions!: SheetModalActionItem[];
+	countryAndCity = '';
 
 	CareerFairEventActions = {
 		openQrCodeModal: () => this.openQrCodeModal(),
@@ -39,11 +41,14 @@ export class CareerFairEventItemComponent implements OnInit {
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
 		public modalService: NgbModal,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
 		this.getProfileImage();
 		this.generateActions();
+		this.countryAndCity = `${this.event?.country?.job_post}${this.translateService.instant('others.comma')}
+								${this.event?.city?.job_post}`;
 	}
 
 	updateEvent(): void {
@@ -99,7 +104,7 @@ export class CareerFairEventItemComponent implements OnInit {
 			},
 			{
 				key: 'copyLink',
-				label: 'others.copy_link',
+				label: 'others.copy_url',
 				icon: 'ri-link',
 				isAllowed: this.canDelete,
 			},
