@@ -6,6 +6,7 @@
 				(checkboxUpdated)="checkboxUpdated($event)"
 				[input]="selectFirstPage"
 				[form]="form"
+				*ngIf="showSelectFirstPage"
 				[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
 			>
 			</hyr-form-input>

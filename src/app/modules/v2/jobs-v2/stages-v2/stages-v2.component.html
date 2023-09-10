@@ -107,6 +107,7 @@
 		<div class="d-flex flex-wrap justify-content-between row-gap-1 align-items-center mb-3 no-gutters">
 			<hyr-selection-bar
 				[activeStage]="activeStage"
+				[showSelectFirstPage]="applicantsList.docs.length > 0"
 				[showSelectAllPages]="applicantsList.totalPages > 1"
 				[selectedItems]="selectedApplicantsIds"
 				[actions]="selectionActions"

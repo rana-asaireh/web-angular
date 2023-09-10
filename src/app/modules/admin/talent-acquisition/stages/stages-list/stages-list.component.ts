@@ -58,7 +58,7 @@ export class StagesListComponent implements OnInit, AfterViewInit {
 		if (this.stagesListContainer) {
 			this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${value}px - ( 5rem + ${
 				isSideBarClosed ? 48 : 202
-			}px + ${window.innerWidth > BREAK_POINTS.lg ? 289 : 0}px))`;
+			}px + ${window.innerWidth > BREAK_POINTS.lg ? 316 : 0}px))`;
 		}
 	}
 
