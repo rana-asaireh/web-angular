@@ -54,7 +54,7 @@
 		// vendor prefix exceptions - must be kept seperate to work
 		&::-webkit-slider-runnable-track {
 			width: 100%;
-			height: 2px;
+			height: 4px;
 			cursor: pointer;
 			animation: 0.2s;
 			background-color: rgba($primary, 0.1) !important;
@@ -73,7 +73,7 @@
 			z-index: 2;
 			position: relative;
 			background: var(--primary);
-			cursor: pointer;
+			cursor: grab;
 			-webkit-appearance: none;
 			margin-top: -7px;
 		}
@@ -107,7 +107,7 @@
 			z-index: 2;
 			position: relative;
 			background: var(--primary);
-			cursor: pointer;
+			cursor: grab;
 			margin-top: -7px;
 		}
 
@@ -139,11 +139,11 @@
 			z-index: 2;
 			position: relative;
 			background: var(--primary);
-			cursor: pointer;
+			cursor: grab;
 		}
 	}
 	.progress {
-		height: 2px;
+		height: 4px;
 		bottom: 0;
 	}
 }
@@ -151,6 +151,7 @@
 	.range-group {
 		.form-control-range {
 			height: 0 !important;
+			z-index: 2;
 
 			&:focus {
 				outline: 0;
@@ -158,7 +159,6 @@
 		}
 		.progress {
 			bottom: -2px !important;
-			height: 4px !important;
 		}
 	}
 }
