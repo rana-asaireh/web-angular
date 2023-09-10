@@ -14,6 +14,7 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Stage } from '@shared/models/stages.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ApplicationDetailService } from '../../application-detail.service';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -34,6 +35,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private applicationDetailService: ApplicationDetailService,
 	) {}
 
 	ngOnInit(): void {
@@ -71,13 +73,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	}
 
 	getCurrentStageName(log: any): string {
-		const currentStageClone = this.jobPost?.stages_clone.find(stage => stage._id === log.stage._id);
-
-		return (
-			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
-			currentStageClone?.name ||
-			this.translateService.instant('job_seeker.offer')
-		);
+		return this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, log.stage._id);
 	}
 	getActionTimeWithNameOfAction(nameAction: any, time: any): any {
 		const processDate = new LocalizedDatePipe(this.translateService);

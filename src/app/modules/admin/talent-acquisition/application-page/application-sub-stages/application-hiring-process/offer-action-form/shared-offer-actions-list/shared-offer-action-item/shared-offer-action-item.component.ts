@@ -53,11 +53,9 @@ export class SharedOfferActionItemComponent implements OnInit {
 		this.loadPermissions();
 	}
 	getCurrentStageName(sharedOffer: SharedOffersModel): string {
-		const currentStageClone = sharedOffer?.job_post?.stages_clone.find(stage => stage._id === sharedOffer.stage);
-		return (
-			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
-			currentStageClone?.name ||
-			this.translateService.instant('job_seeker.offer')
+		return this.applicationDetailService.getCurrentStageName(
+			sharedOffer?.job_post?.stages_clone,
+			sharedOffer.stage,
 		);
 	}
 	loadPermissions(): void {

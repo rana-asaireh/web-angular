@@ -428,12 +428,9 @@ export class QuickSharedApproveComponent implements OnInit {
 		);
 	}
 	getCurrentStageName(): string {
-		const currentStageClone = this.jobPost?.stages_clone.find(stage => stage._id === this.offer.stage);
-		return (
-			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
-			currentStageClone?.name ||
-			this.translateService.instant('job_seeker.offer')
-		);
+		return this.offer.stage
+			? this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, this.offer.stage)
+			: this.translateService.instant('job_seeker.offer');
 	}
 	openAcceptOfferModal(offerId: string): void {
 		this.applicationDetailService
