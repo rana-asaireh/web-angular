@@ -151,6 +151,7 @@ export class GeneralInfoModalComponent implements OnInit {
 		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 		config: {
 			hideTopLabel: false,
+			withDeleted: true,
 		},
 		validations: {
 			exists: true,
@@ -163,6 +164,7 @@ export class GeneralInfoModalComponent implements OnInit {
 		dropdown_values_key: DROPDOWN_VALUES.CITIES,
 		config: {
 			hideTopLabel: false,
+			withDeleted: true,
 		},
 		validations: {
 			exists: true,

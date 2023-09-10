@@ -49,6 +49,7 @@ export class SkillsFormComponent implements OnInit, OnChanges {
 			addTag: true,
 			customTagHint: 'others.press_enter_to_add',
 			isFlat: true,
+			withDeleted: true,
 		},
 	});
 
