@@ -390,11 +390,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 			this.focus();
 		}
 
-		if (this.searchable) {
-			this.open();
-		} else {
-			this.toggle();
-		}
+		this.toggle();
 	}
 
 	handleArrowClick() {
