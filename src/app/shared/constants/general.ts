@@ -233,6 +233,6 @@ export const BREAK_POINTS = {
 export const PROFILE_SOCIAL_MEDIA = {
 	FACEBOOK: { key: 'facebook_url', icon: 'icomoon-facebook' },
 	LINKEDIN: { key: 'linkedin_url', icon: 'icomoon-linkedin2' },
-	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter' },
+	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter-x' },
 	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
 };
