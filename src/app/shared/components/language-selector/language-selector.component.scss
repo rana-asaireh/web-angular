@@ -10,10 +10,11 @@
 
 .dropdown-container::after {
 	content: '';
-	width: 242px;
+	width: 100%;
 	height: 10px;
 	z-index: 1;
 	position: absolute;
+	left: 0;
 }
 
 ::ng-deep {

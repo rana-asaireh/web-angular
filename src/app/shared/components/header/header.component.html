@@ -9,6 +9,7 @@
 				type="btn-outline-dark"
 				icon="ri-menu-line"
 				(clicked)="triggerMainSideBar()"
+				*ngIf="isAuthenticated"
 			></hyr-button>
 			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>
 		</div>
