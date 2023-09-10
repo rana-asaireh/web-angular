@@ -31,7 +31,7 @@
         "you_need_to_renew": "الاشتراك ليس فعال",
         "move_back_header": "الرجوع إلى المرحلة السابفة",
         "move_back_body": "هل أنت متأكد أنك تريد إرجاع المتقدمين الى {{stage}}",
-        "created_inviews_jobs_successfully": "تم إنشاء وظائف إنفيوز بنجاح",
+        "inviews_data_saved": "تم حفظ بيانات إنفيوز بنجاح",
         "failed_to_create_inviews_jobs": "تعذر انشاء وظائف إنفيوز",
         "based_on_your_target": "بناءً على ملفك الشخصي المستهدف، قد تتوقع مقاييس الانسجام المؤسسي التالية",
         "city": "المدينة",
