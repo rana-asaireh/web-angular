@@ -50,7 +50,7 @@
 				#searchInput
 				[attr.id]="labelForId"
 				[attr.tabindex]="tabIndex"
-				[readOnly]="true || !searchable || itemsList.maxItemsSelected"
+				[readOnly]="true"
 				[value]="searchTerm ? searchTerm : ''"
 				(input)="filter(searchInput.value)"
 				(compositionstart)="onCompositionStart()"
