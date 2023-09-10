@@ -17,6 +17,7 @@ export class VisaManagementItemComponent implements OnInit {
 	@Input() canDelete = false;
 	@Input() canUpdate = false;
 	@Output() visaDeleted = new EventEmitter<any>();
+	primaryColor = '';
 
 	constructor(
 		private modalService: NgbModal,
@@ -25,7 +26,9 @@ export class VisaManagementItemComponent implements OnInit {
 		private visaManagementService: VisaManagementService,
 	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
+	}
 
 	onDelete(restore: boolean): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
@@ -71,6 +74,8 @@ export class VisaManagementItemComponent implements OnInit {
 	openVisaDetailsModal(): void {
 		const modal = this.modalService.open(VisaDetailsComponent, { centered: true });
 		modal.componentInstance.visa = this.visa;
+		modal.componentInstance.primaryColor = this.primaryColor;
+
 		modal.result
 			.then(
 				() => {},
