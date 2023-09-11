@@ -61,7 +61,7 @@ export class ListComponent implements OnInit, OnChanges {
 	languages: any[] = [];
 	isAgeGroup = false;
 	language = '';
-
+	isExpectedMonthlySalaryPercentageRanges = false;
 	constructor(
 		private listService: ListService,
 		private route: Router,
@@ -99,6 +99,8 @@ export class ListComponent implements OnInit, OnChanges {
 			this.languages = result;
 		});
 		this.isAgeGroup = this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups;
+		this.isExpectedMonthlySalaryPercentageRanges =
+			this.apiPathsObject === apiPaths.admin.dropdownValues.expected_monthly_salary_percentage_ranges;
 	}
 
 	initRoles(): void {
@@ -163,7 +165,7 @@ export class ListComponent implements OnInit, OnChanges {
 					  ]
 					: [];
 			let nameFields: any = {};
-			if (!this.isAgeGroup) {
+			if (!this.isAgeGroup && !this.isExpectedMonthlySalaryPercentageRanges) {
 				const translationFields = this.languages?.map((language: any) => {
 					return {
 						inputName: language.abbreviation,
@@ -262,7 +264,7 @@ export class ListComponent implements OnInit, OnChanges {
 					  ]
 					: [];
 			let nameFields: any = {};
-			if (!this.isAgeGroup) {
+			if (!this.isAgeGroup && !this.isExpectedMonthlySalaryPercentageRanges) {
 				const translationFields = this.languages?.map((language: any) => {
 					return {
 						inputName: language.abbreviation,

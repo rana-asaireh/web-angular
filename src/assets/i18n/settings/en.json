@@ -261,7 +261,8 @@
         "hospitals": "Hospitals",
         "email": "Email",
         "contract_types":"Contract Types",
-        "contract_periods":"Contract Periods"
+        "contract_periods":"Contract Periods",
+        "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -735,7 +736,11 @@
         "contractPeriod_update":"Contract period - Update",
         "contractPeriod_delete":"Contract period - Delete",
         "Officer" : "Officer",
-        "candidateSearch_blacklist":"CandidateSearch - Blacklist"
+        "candidateSearch_blacklist":"CandidateSearch - Blacklist",
+         "expectedMonthlySalaryPercentageRanges":"Expected monthly salary percentage ranges",
+        "expectedMonthlySalaryPercentageRanges_create":"Expected salary percentage ranges - Create",
+        "expectedMonthlySalaryPercentageRanges_update":"Expected salary percentage ranges - Update",
+        "expectedMonthlySalaryPercentageRanges_delete":"Expected salary percentage ranges - Delete"
 
     },
     "evaluation_form": {

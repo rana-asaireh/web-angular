@@ -253,6 +253,12 @@ export class LeftNavService {
 										link: '/admin/dropdown-values/job-seeker/notice-periods',
 										hasPermission: true,
 									},
+									{
+										title: 'settings.dropdown_values.expected_monthly_salary_percentage_ranges',
+										link: '/admin/dropdown-values/job-seeker/expected-salary-percentage-ranges',
+										hasPermission:
+											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
+									},
 								],
 							},
 							{

@@ -75,6 +75,15 @@ export class JobDetailsComponent implements OnInit {
 				header: 'dashboard.number_of_vacancies',
 				key: 'number_of_vacancies',
 			},
+			...(DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE === status
+				? [
+						{
+							header: 'dashboard.number_of_open_vacancies',
+							key: 'number_of_open_vacancies',
+						},
+				  ]
+				: []),
+
 			{
 				header: 'dashboard.salary_range',
 				key: 'salary_range',
@@ -149,6 +158,8 @@ export class JobDetailsComponent implements OnInit {
 			.subscribe((elastic: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = elastic.hits.hits.map((data: Hit) => {
+						const numberOfVacancies = data._source.basic_details.number_of_vacancies;
+
 						return {
 							job_number: data._source.job_post_number,
 							job_title: data._source.basic_details.title,
@@ -158,7 +169,8 @@ export class JobDetailsComponent implements OnInit {
 								?.map((city: DropdownItem) => city.translations?.[this.currentLang]?.job_post)
 								?.join(','),
 							org_structure: data._source.basic_details.org_structure?.name,
-							number_of_vacancies: data._source.basic_details.number_of_vacancies,
+							number_of_vacancies: numberOfVacancies,
+							number_of_open_vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
 							salary_range:
 								data._source.extra_details?.expected_monthly_salary_from !== undefined
 									? data._source.extra_details?.expected_monthly_salary_from +
