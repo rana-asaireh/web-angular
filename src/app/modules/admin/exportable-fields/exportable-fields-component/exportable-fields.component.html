@@ -3,19 +3,16 @@
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ 'settings.exportable_fields.' + type + '_exportable_fields' | translate }}
 		</h2>
-		<div class="d-flex flex-column flex-md-row form-control-md w-100 w-sm-auto">
-			<hyr-button label="settings.exportable_fields.update" (click)="onUpdate()" *ngIf="canUpdate"> </hyr-button>
-		</div>
 	</div>
 	<hyr-spinner *ngIf="!includedList.length && !excludeList.length"></hyr-spinner>
-	<div *ngIf="includedList.length || excludeList.length" class="row d-flex justify-content-between p-4">
-		<div class="col-12 col-md-6 justify-content-between bg-white p-0">
-			<div class="page-head mb-2 justify-content-center">
+	<div *ngIf="includedList.length || excludeList.length" class="row d-flex justify-content-between py-4">
+		<div class="col-12 col-md-6 px-0">
+			<div class="page-head mb-1 justify-content-center bg-white rounded-top p-3 font-weight-bold fs-18 mb-2">
 				{{ 'settings.exportable_fields.exportable_fields' | translate }}
 			</div>
 			<div
 				*ngIf="includedList?.length"
-				class="w-100 scroll"
+				class="scroll custom-scroll-bar"
 				[dndDropzone]
 				[dndHorizontal]="false"
 				dndEffectAllowed="move"
@@ -27,67 +24,67 @@
 					dndEffectAllowed="move"
 					[dndDraggable]="item"
 					(dndMoved)="onDragMoved(item, includedList)"
-					class="d-flex col-12 p-0 mb-1 pb-1 align-items-center border-bottom"
+					class="col-12 p-2 mb-1 align-items-center bg-white rounded"
 				>
-					<span class="col-1 border-right text-center">{{ i + 1 }}</span>
 					<hyr-exportable-field-card
 						[field]="item"
 						[type]="type"
-						class="d-flex col-11 px-2"
+						class="d-flex col-12 px-2"
 						[canReorder]="true"
 						(moveUp)="onMoveUp(item)"
 						(moveDown)="onMoveDown(item)"
 						(moveFirst)="onMoveFirst(item)"
 						(moveLast)="onMoveLast(item)"
+						[index]="i + 1"
 					></hyr-exportable-field-card>
 				</div>
 			</div>
 		</div>
 
-		<div class="d-flex flex-column col-12 col-md-1 justify-content-center p-2">
+		<div class="d-flex flex-column col-12 col-md-1 justify-content-center align-items-center gap-1">
 			<hyr-button
-				type="btn-outline-primary"
-				icon="double_arrow"
+				type="btn-secondary"
+				icon="ri-arrow-right-double-line"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.exclude_all' | translate"
 				(clicked)="onExclude(true)"
 			></hyr-button>
 			<hyr-button
-				type="btn-outline-primary"
-				icon="keyboard_arrow_right"
+				type="btn-primary"
+				icon="ri-arrow-right-s-line"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.exclude_selected' | translate"
 				(clicked)="onExclude()"
 			></hyr-button>
 			<hyr-button
-				type="btn-outline-primary"
-				icon="keyboard_arrow_left"
+				type="btn-primary"
+				icon="ri-arrow-left-s-line"
 				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_selected' | translate"
 				(clicked)="onInclude()"
 			></hyr-button>
 			<hyr-button
-				type="btn-outline-primary"
-				icon="double_arrow"
+				type="btn-secondary"
+				icon="ri-arrow-left-double-line"
 				[ngClass]="{ flip: document.dir !== 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_all' | translate"
 				(clicked)="onInclude(true)"
 			></hyr-button>
 		</div>
 
-		<div class="col-12 col-md-5 p-0 justify-content-between bg-white">
-			<div class="page-head mb-2 justify-content-center">
+		<div class="col-12 col-md-5 px-0 justify-content-between">
+			<div class="page-head mb-1 justify-content-center bg-white rounded-top p-3 font-weight-bold fs-18 mb-2">
 				{{ 'settings.exportable_fields.not_exportable_fields' | translate }}
 			</div>
 			<div class="mb-1 scroll">
 				<div
 					*ngFor="let item of excludeList; index as i"
-					class="d-flex align-items-center mb-1 pb-1 border-bottom"
+					class="d-flex align-items-center p-3 mb-1 align-items-center bg-white rounded"
 				>
 					<hyr-exportable-field-card
 						[field]="item"
 						[type]="type"
-						class="d-flex w-100 px-4"
+						class="d-flex w-100 px-2"
 						[canReorder]="false"
 					></hyr-exportable-field-card>
 				</div>
@@ -103,4 +100,8 @@
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		[maxSize]="5"
 	></hyr-pagination>
+	<div class="d-flex flex-column flex-md-row form-control-md w-100 w-sm-auto">
+		<hyr-button label="settings.exportable_fields.update_changes" (click)="onUpdate()" *ngIf="canUpdate">
+		</hyr-button>
+	</div>
 </div>

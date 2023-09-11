@@ -14,6 +14,7 @@ export class ExportableFieldCardComponent implements OnInit {
 	@Input() field!: ExportableField;
 	@Input() canReorder = false;
 	@Input() type!: string;
+	@Input() index = 0;
 	@Output() moveUp = new EventEmitter();
 	@Output() moveDown = new EventEmitter();
 	@Output() moveFirst = new EventEmitter();

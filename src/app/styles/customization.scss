@@ -26,3 +26,25 @@ hyr-job-templates-submit {
 .form-control::-ms-input-placeholder {
 	color: var(--placeholder-color);
 }
+
+.custom-scroll-bar {
+	/* Change the width and color of the scrollbar track */
+	&::-webkit-scrollbar {
+		width: 4px; /* You can adjust the width as per your preference */
+	}
+
+	/* Change the color of the scrollbar track */
+	&::-webkit-scrollbar-track {
+		background: var(--primary-100); /* Change this color to your desired background color */
+	}
+
+	/* Change the appearance of the scrollbar thumb (the draggable part) */
+	&::-webkit-scrollbar-thumb {
+		background: var(--primary); /* Change this color to your desired thumb color */
+	}
+
+	/* Change the appearance of the scrollbar thumb on hover */
+	&::-webkit-scrollbar-thumb:hover {
+		background: var(--primary); /* Change this color to your desired hover color */
+	}
+}
