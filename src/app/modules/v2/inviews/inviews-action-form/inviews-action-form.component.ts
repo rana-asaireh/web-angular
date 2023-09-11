@@ -25,6 +25,7 @@ export class InviewsActionFormComponent implements OnChanges {
 	@Input() inviewsInterviewResult: InviewsInterviewResult | undefined;
 	@Input() inviewsInvitationStatus!: inviewsInvitationStatus;
 	@Input() isInviewsLoading = true;
+	@Input() isLoading = false;
 	@Input() subscription: InviewsSubscription | undefined;
 	@Output() sendInvitation = new EventEmitter();
 	@Output() invitationWithdrawed = new EventEmitter();

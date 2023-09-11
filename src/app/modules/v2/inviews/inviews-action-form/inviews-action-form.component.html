@@ -36,6 +36,7 @@
 								? sendInviewsInvitation(false)
 								: sendInviewsInvitation(true)
 						"
+						[disabled]="isLoading"
 					></hyr-button>
 
 					<hyr-copy
@@ -56,6 +57,7 @@
 						label="inviews.withdraw_the_invitation"
 						classes="ml-2 btn-outline-primary btn-sm"
 						(clicked)="invitationWithdrawed.emit()"
+						[disabled]="isLoading"
 					></hyr-button>
 				</div>
 			</div>

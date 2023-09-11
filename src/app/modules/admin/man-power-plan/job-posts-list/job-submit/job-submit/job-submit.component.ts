@@ -440,6 +440,7 @@ export class JobSubmitComponent implements OnInit {
 								classname: 'bg-success text-light',
 								delay: TOAST_DEFAULT_DELAY,
 							});
+							this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 						},
 						() => {
 							this.toastService.show(
@@ -449,8 +450,6 @@ export class JobSubmitComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-						},
-						() => {
 							this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
 						},
 					);

@@ -447,9 +447,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	withdrawInviewsInvitation(currentInviewsInvitation: InviewsInvitation | undefined): void {
 		if (currentInviewsInvitation?.invitation_id) {
-			this.inviewsService
-				.withdrawInvitation({ invitationId: currentInviewsInvitation.invitation_id })
-				.subscribe(() => {
+			this.isLoading = true;
+			this.inviewsService.withdrawInvitation({ invitationId: currentInviewsInvitation.invitation_id }).subscribe(
+				() => {
 					this.toastService.show(
 						this.translateService.instant('inviews.withdrawed_invitation_successfully'),
 						{
@@ -457,11 +457,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						},
 					);
 					this.refreshApplicant.emit();
-				});
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		}
 	}
 
 	sendInvitation(resendInvitation: boolean): void {
+		this.isLoading = true;
 		const jobSeeker = this.application?.jobseeker;
 		const invitationBody: InvitationBody = {
 			job_post: this.application?.current_stage?.inviews_job,
@@ -475,22 +480,32 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			},
 		};
 		if (!resendInvitation) {
-			this.inviewsService.sendInvitation(invitationBody).subscribe(() => {
-				this.toastService.show(this.translateService.instant('inviews.invitation_generated_successfully'), {
-					classname: 'bg-success text-light',
-				});
-				this.refreshApplicant.emit();
-			});
+			this.inviewsService.sendInvitation(invitationBody).subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('inviews.invitation_generated_successfully'), {
+						classname: 'bg-success text-light',
+					});
+					this.refreshApplicant.emit();
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		} else {
 			if (this.currentInviewsInvitation?.invitation_id) {
 				this.inviewsService
 					.resendInvitation(this.currentInviewsInvitation?.invitation_id, invitationBody)
-					.subscribe(() => {
-						this.toastService.show(this.translateService.instant('inviews.re_invited_successfully'), {
-							classname: 'bg-success text-light',
-						});
-						this.refreshApplicant.emit();
-					});
+					.subscribe(
+						() => {
+							this.toastService.show(this.translateService.instant('inviews.re_invited_successfully'), {
+								classname: 'bg-success text-light',
+							});
+							this.refreshApplicant.emit();
+						},
+						() => {
+							this.isLoading = false;
+						},
+					);
 			}
 		}
 	}
