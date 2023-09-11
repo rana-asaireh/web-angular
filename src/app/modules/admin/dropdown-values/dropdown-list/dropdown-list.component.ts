@@ -11,6 +11,7 @@ import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -174,7 +175,7 @@ export class DropdownListComponent implements OnInit {
 		this.paginationService.updateURL();
 	}
 
-	reset(e: any): void {
+	reset(e: FormGroup): void {
 		e.reset();
 		this.router.navigate([], {
 			relativeTo: this.activatedRoute,
