@@ -1,8 +1,4 @@
-<h5
-	class="text-capitalize fs-16 px-3 mt-3"
-	[ngClass]="[isCareerFair ? 'text-center mb-4' : 'text-left']"
-	*ngIf="showMainTitles"
->
+<h5 class="text-capitalize fs-16 mt-3 text-left" *ngIf="showMainTitles">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
 <div class="d-flex flex-wrap mx-n3">
@@ -46,13 +42,10 @@
 				"
 			>
 				<hyr-dynamic-input-painter
-					[ngClass]="[
-						isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
-							? 'd-none'
-							: '',
-						isCareerFair ? 'pt-2' : 'p-3'
-					]"
-					class="col-lg-6"
+					[ngClass]="{
+						'd-none': isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
+					}"
+					class="col-lg-6 p-3"
 					*ngFor="let subField of field.children; let subIndex = index"
 					[formGroup]="
 						subFieldGroup(

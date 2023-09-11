@@ -40,7 +40,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() acceptMultiplePhoneControl = true;
 	@Input() websiteSettings: any;
 	@Input() withTranslationPrefix = true;
-	@Input() isCareerFair = false;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
 
