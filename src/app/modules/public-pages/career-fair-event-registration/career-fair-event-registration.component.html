@@ -1,31 +1,31 @@
-<div class="bg-white h-100 d-flex justify-content-center">
-	<div
-		*ngIf="careerFairEvent && !regitrationResultMessage"
-		class="w-100 col-lg-9 col-xl-8 d-flex flex-column align-items-center"
-	>
-		<div *ngFor="let step of registrationForm.steps">
-			<div
-				class="d-flex flex-column p-4 bg-white light-shadow primary-radius"
-				*ngFor="let section of step.sections; let sectionIndex = index"
-			>
-				<hyr-registration-form-section-form
-					[registrationSection]="section"
-					[sectionIndex]="sectionIndex"
-					[formSections]="step.sections || []"
-					[profileData]="profileData || {}"
-					[registrationFormStep]="step"
-					[sectionsFormArray]="sectionsFormArray"
-					[websiteSettings]="websiteSettings"
-				></hyr-registration-form-section-form>
+<div class="bg-white h-100 d-flex">
+	<div class="container-lg">
+		<div
+			*ngIf="careerFairEvent && !regitrationResultMessage"
+			class="col-lg-9 col-xl-8 d-flex flex-column px-0 pt-5 mt-5"
+		>
+			<div *ngFor="let step of registrationForm.steps" class="border-bottom mb-4">
+				<div class="d-flex flex-column p-3" *ngFor="let section of step.sections; let sectionIndex = index">
+					<hyr-registration-form-section-form
+						[registrationSection]="section"
+						[sectionIndex]="sectionIndex"
+						[formSections]="step.sections || []"
+						[profileData]="profileData || {}"
+						[registrationFormStep]="step"
+						[sectionsFormArray]="sectionsFormArray"
+						[websiteSettings]="websiteSettings"
+					></hyr-registration-form-section-form>
+				</div>
 			</div>
-		</div>
-		<div class="w-100 col-sm-6 col-md-3 col-2-xxl">
-			<hyr-button
-				[block]="true"
-				(clicked)="saveProfile()"
-				[disabled]="isSubmitDisabled"
-				label="others.submit"
-			></hyr-button>
+			<div class="w-100 col-sm-6 col-md-3 col-2-xxl">
+				<hyr-button
+					[block]="true"
+					(clicked)="saveProfile()"
+					size="btn-lg"
+					[disabled]="isSubmitDisabled"
+					label="others.submit"
+				></hyr-button>
+			</div>
 		</div>
 	</div>
 
