@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,7 +22,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Stage, StageAction } from '@shared/models/stages.model';
+import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
@@ -55,6 +65,7 @@ import { UserSchedule, UserScheduleStatus } from '@shared/models/user.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { InterviewerAvailabilityModalComponent } from './interview-action-form/interviewer-availability-modal/interviewer-availability-modal.component';
 import { InterviewersCalendarViewModalComponent } from './interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
+import { ChecklistItemService } from './checklist-with-upload-action-form/checklist-item/checklist-item.service';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -108,8 +119,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviteBtnDisabled = false;
 	offerReadyAndApproved = false;
 	isLoading = false;
-	notRequiredItemNumber = 0;
-	notRequiredItemsName: string[] = [];
+	requiredItems: CheckListItem[] = [];
 	isAssessmentActionVisible = false;
 	assessmentEditMode = false;
 	hasActiveAssessment = false;
@@ -134,6 +144,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private modal: NgbActiveModal,
 		private interviewService: InterviewService,
 		private usersService: UsersService,
+		private checklistItemService: ChecklistItemService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	loadChecklistValues(): void {
@@ -145,6 +157,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				.getChecklistValues(this.application._id, this?.currentStage?._id || '')
 				.subscribe((responseList: ChecklistResponse[]) => {
 					this.checklistValues = responseList;
+					this.ref.detectChanges();
 				});
 		}
 	}
@@ -160,7 +173,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.stageToView = currentStage;
 			}
 			this.canShowAddSurveysButton();
-			this.setNotRequiredItemNumber();
+			this.setRequiredItems();
 		}
 		this.loadWebsiteSettings();
 		if (this.application._id && this.currentStage._id) {
@@ -187,12 +200,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		}
 	}
 
-	setNotRequiredItemNumber(): void {
+	setRequiredItems(): void {
+		this.requiredItems = [];
 		this.currentStage?.categories?.forEach(category => {
 			category?.check_list?.forEach(checklist => {
-				if (!checklist.required_field && checklist?.input_definition?.label) {
-					this.notRequiredItemsName.push(checklist.input_definition.label);
-					this.notRequiredItemNumber++;
+				if (
+					checklist.required_field &&
+					this.checklistItemService.showChecklistItem(checklist, this.jobPost, this.application)
+				) {
+					this.requiredItems.push(checklist);
 				}
 			});
 		});
@@ -289,6 +305,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.editableMode ? this.application.current_stage.stage._id : stageToViewId,
 				);
 			}
+			this.setRequiredItems();
 		}
 	}
 
@@ -791,17 +808,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.canShowMoveToNextStageButton(this.application.current_stage);
 	}
 
-	prepareItemToCheckIfReady(): number {
-		let numberOfNotRequiredNumber = this.notRequiredItemNumber;
-		this.notRequiredItemsName.forEach(item => {
-			const notRequiredItem = this.checklistValues.find(
-				checklistValue => checklistValue?.actions[0]?.input_definition?.label === item,
-			);
-			if (notRequiredItem?.actions[0]?.input_definition?.answer) {
-				numberOfNotRequiredNumber--;
-			}
-		});
-		return numberOfNotRequiredNumber;
+	requiredChecklistItemsReady(): boolean {
+		return (
+			!this.requiredItems.length ||
+			this.requiredItems.every((checklist: CheckListItem) => {
+				return this.checklistValues?.some(
+					checklistValue =>
+						checklistValue.checklist?._id === checklist?._id &&
+						(checklistValue?.actions?.[0]?.input_definition?.answer || checklistValue?.actions?.[0]?.file),
+				);
+			})
+		);
 	}
 
 	canShowMoveToPreviousStageButton(currentStage: CurrentStage): boolean {
@@ -821,18 +838,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			return false;
 		}
 
-		// the item can be required or optional.
-		// if the item is required then the item should have an answer and approval by the approvers
-		// if the item is optional then the check if the item is ready works only if the item has an answer
-		let numberOfItems = this.getCheckListItems();
-		if (this.checklistValues && !(numberOfItems === this.checklistValues.length)) {
-			numberOfItems = numberOfItems - this.prepareItemToCheckIfReady();
-		}
+		const requiredChecklistItemsReady = this.requiredChecklistItemsReady();
+
 		// if in Checklist with upload stage, show move to next stage button only if the all checklist items is ready and confirmed
 		// if in Offer stage, show move to next stage button only if the offer is accepted from the approvers and candidate
 		if (
 			(this.checklistValues &&
-				numberOfItems === this.checklistValues.length &&
+				requiredChecklistItemsReady &&
 				this.checkActionVisible(this.ACTIONS.CHECKLIST_WITH_UPLOAD, this.application.current_stage) &&
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&

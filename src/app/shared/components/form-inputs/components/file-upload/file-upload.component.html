@@ -1,8 +1,11 @@
 <div
 	class="position-relative file-upload-component break-word"
-	[ngClass]="{ 'cursor-not-allowed ': isCursorNotAllowed }"
 	[id]="input.key"
-	[ngClass]="[input.config?.multiple ? 'multi' : 'single', input.config?.classes || '']"
+	[ngClass]="[
+		input.config?.multiple ? 'multi' : 'single',
+		input.config?.classes || '',
+		isCursorNotAllowed ? 'cursor-not-allowed' : ''
+	]"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
 >
@@ -29,8 +32,8 @@
 			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
 			[ngClass]="[
 				input.config?.bottomPreview ? 'flex-column-reverse' : '',
-				input.config?.classes,
-				 !input?.config?.asButton ?'uploader-wrapper':'',
+				input.config?.classes ? input.config?.classes : '',
+				 !input?.config?.asButton ? 'uploader-wrapper' : '',
 			]"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 		>

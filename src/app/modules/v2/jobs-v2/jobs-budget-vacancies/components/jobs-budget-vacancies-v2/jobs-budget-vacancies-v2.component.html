@@ -46,7 +46,7 @@
 			</div>
 		</div>
 		<hyr-job-post-selection
-			*ngIf="received && jobPostList.docs?.length"
+			*ngIf="received && jobPostList?.docs?.length"
 			[websiteSettings]="websiteSettings"
 			[totalPages]="jobPostList.totalPages"
 			[selectedJobs]="selectedJobs"
@@ -64,7 +64,7 @@
 				label="man_power_plan.no_budgeted_vacancies_found"
 			>
 			</hyr-no-results-found>
-			<div *ngFor="let jobPost of jobPostList.docs">
+			<div *ngFor="let jobPost of jobPostList?.docs">
 				<hyr-job-post-item
 					*ngIf="userOrgStructures"
 					[jobPost]="jobPost"
@@ -82,7 +82,7 @@
 				></hyr-job-post-item>
 			</div>
 			<hyr-pagination
-				*ngIf="jobPostList && jobPostList.totalPages > 1"
+				*ngIf="jobPostList"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"

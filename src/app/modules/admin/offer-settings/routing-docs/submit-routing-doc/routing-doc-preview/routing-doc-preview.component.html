@@ -4,7 +4,9 @@
 	</div>
 	<div class="col-12 col-lg-8 mb-5">
 		<h4 class="text-center my-5 fs-18">{{ routingDocItemDetails.name }}</h4>
-		<div class="routing-doc-container" [innerHTML]="routingDocItemDetails.content | safeHtml"></div>
+		<div class="routing-doc-container">
+			<hyr-html-preview [HTML]="routingDocItemDetails.content | safeHtml"></hyr-html-preview>
+		</div>
 	</div>
 
 	<div class="d-flex col-12 mt-5 p-5">

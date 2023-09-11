@@ -262,6 +262,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.showComment = !!evaluationForm?.show_comment;
 		modal.componentInstance.interviewers = this.interview.interviewers;
 		modal.componentInstance.isApproverView = this.isApproverView;
+		modal.componentInstance.interview = this.interview;
 
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
@@ -314,9 +315,10 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				.then((formValue: { evaluation_form: string }) => {
 					const form = this.interview.evaluation.find(
 						(evaluation: Evaluation) => evaluation._id === formValue.evaluation_form,
-					)?.evaluation_form;
+					);
+					this.currentEvaluation = form;
 					this.isApproverView = true;
-					this.viewEvaluationForm(form);
+					this.viewEvaluationForm(form?.evaluation_form);
 				})
 				.catch(() => {});
 		} else {

@@ -144,7 +144,6 @@ export class JobTemplatesListComponent implements OnInit {
 
 	changePage(page: any): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 	}
 
 	deleteModal(template: any): void {

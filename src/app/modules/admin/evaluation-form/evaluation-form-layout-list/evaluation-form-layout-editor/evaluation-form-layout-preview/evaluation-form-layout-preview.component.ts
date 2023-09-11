@@ -2,19 +2,21 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { DEFAULT_EVALUATION_FORM_SCORE } from '@shared/constants/general';
+import { DEFAULT_EVALUATION_FORM_SCORE, EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
-import { Interviewer } from '@shared/models/interview.model';
+import { InterviewApprover, InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { print } from '@shared/utilities/print';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { DatePipe } from '@angular/common';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
 	templateUrl: './evaluation-form-layout-preview.component.html',
 	styleUrls: ['./evaluation-form-layout-preview.component.scss'],
+	providers: [DatePipe],
 })
 export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() categories: Category[] = [];
@@ -35,6 +37,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() layoutVariables: { [key: string]: string } = {};
 	@Input() interviewers: Interviewer[] = [];
 	@Input() isApproverView = false;
+	@Input() interview?: InterviewGETModel;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
@@ -46,6 +49,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		public modal: NgbActiveModal,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private datePipe: DatePipe,
 	) {}
 
 	ngOnInit(): void {
@@ -69,6 +73,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
 						?.join(this.translateService.instant('others.comma') + ' '),
 				)
+				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
 				.replace(/\$\{candidate_reference_no\}/g, this.candidate_reference_no)
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
@@ -107,6 +112,38 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				},
 			};
 		});
+	}
+
+	generateApproversTable(): string {
+		if (
+			!this.interview?.approvers?.length ||
+			!this.interview?.approvers?.some(approver => approver.status === EVALUATION_APPROVAL_STATUS.ACCEPTED)
+		) {
+			return '';
+		}
+
+		let approversTable = `<table class="table table-bordered"><tr><th>${this.translateService.instant(
+			'talent_acquisition.approver_name',
+		)}</th><th>${this.translateService.instant('talent_acquisition.date')}</th></tr>`;
+
+		approversTable += this.interview.approvers.reduce((table: string, approver: InterviewApprover) => {
+			if (approver.status === EVALUATION_APPROVAL_STATUS.ACCEPTED) {
+				return (
+					table +
+					`<tr><td>${approver.approver?.full_name}</td><td>${this.datePipe.transform(
+						approver.at,
+						'dd MMM y hh:mm a',
+						undefined,
+						this.currentUserService.getCurrentLanguage()?.toLowerCase(),
+					)}</td></tr>`
+				);
+			}
+
+			return table;
+		}, '');
+
+		approversTable += '</table>';
+		return approversTable;
 	}
 
 	print(): void {

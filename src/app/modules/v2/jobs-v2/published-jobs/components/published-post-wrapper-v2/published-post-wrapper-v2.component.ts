@@ -23,7 +23,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 })
 export class PublishedPostWrapperV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
-	jobPostsList: any = {};
+	jobPostsList: any;
 	postCount = 0;
 	params = [];
 	searchData!: ElasticResponse;
@@ -88,7 +88,6 @@ export class PublishedPostWrapperV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

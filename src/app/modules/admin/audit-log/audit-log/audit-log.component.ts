@@ -7,6 +7,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { AuditLogChangesModalComponent } from '../audit-log-changes-modal/audit-log-changes-modal.component';
 import { AuditLogService } from '../services/audit-log.service';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
 	selector: 'hyr-audit-log',
@@ -39,18 +40,22 @@ export class AuditLogComponent implements OnInit {
 		private auditLogService: AuditLogService,
 		private modalService: NgbModal,
 		public paginationService: PaginationService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
-		this.loadData();
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadData();
+		});
 	}
 
 	loadData(): void {
 		this.auditLogService
 			.getLogsList({ page: this.paginationService.pagination.page, sort: 'created_at:-1', ...this.searchParams })
 			.subscribe((data: AuditLogList) => {
+				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 				this.auditLogList = data;
-				this.setPagination(data.page, data.totalDocs, data.limit);
 			});
 	}
 
@@ -73,15 +78,6 @@ export class AuditLogComponent implements OnInit {
 	}
 
 	changePage(event: number): void {
-		this.paginationService.pagination.page = event;
-		this.loadData();
-	}
-
-	setPagination(page: number, collectionSize: number, pageSize: number): void {
-		if (this.paginationService.pagination) {
-			this.paginationService.pagination.page = page;
-			this.paginationService.pagination.collectionSize = collectionSize;
-			this.paginationService.pagination.pageSize = pageSize;
-		}
+		this.paginationService.changePage(event);
 	}
 }
