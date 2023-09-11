@@ -2959,6 +2959,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			inviewsLanguage.validations = { exists: true };
 			this.modifyInviewsJobsOption(event.event.id, true);
 		}
+		this.form.get(inviewsLanguageKey)?.updateValueAndValidity();
 		this.refreshInviewsDropdownsOptions(false);
 	}
 
