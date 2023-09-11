@@ -23,6 +23,7 @@
 	</hyr-page-header-wrapper>
 
 	<hyr-no-results-found
+		*ngIf="!isLoading && !careerFairEventList?.docs?.length"
 		class="flex-grow-1"
 		[noResultsFound]="!isLoading && !careerFairEventList?.docs?.length"
 		wraperClasses="h-100"

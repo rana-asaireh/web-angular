@@ -20,7 +20,7 @@ export class CareerFairEventItemComponent implements OnInit {
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 	@Input() canViewDetails = false;
-	@Input() showQRCode = true;
+	@Input() isShowDetails = false;
 	@Output() deleteClicked: EventEmitter<CareerFairEvent> = new EventEmitter();
 	eventImage: SafeUrl | undefined = undefined;
 	eventImageError = false;
@@ -100,13 +100,13 @@ export class CareerFairEventItemComponent implements OnInit {
 				key: 'openQrCodeModal',
 				label: 'career_fair_events.download_qr_code',
 				icon: 'ri-qr-code-line',
-				isAllowed: !!this.showQRCode && !!this.event?.link,
+				isAllowed: !this.isShowDetails && !!this.event?.link,
 			},
 			{
 				key: 'copyLink',
 				label: 'others.copy_url',
 				icon: 'ri-link',
-				isAllowed: this.canDelete,
+				isAllowed: !this.isShowDetails && !!this.event?.link,
 			},
 			{
 				key: 'updateEvent',
@@ -124,7 +124,7 @@ export class CareerFairEventItemComponent implements OnInit {
 				key: 'deleteEvent',
 				label: this.event.deleted ? 'others.restore' : 'others.delete',
 				icon: this.event.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill',
-				isAllowed: this.canDelete,
+				isAllowed: !this.isShowDetails && this.canDelete,
 				buttonType: this.event.deleted ? 'btn-outline-dark' : 'btn-outline-danger',
 			},
 		];
