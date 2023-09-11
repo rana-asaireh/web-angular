@@ -33,7 +33,10 @@
                 "title": "Title",
                 "time": "Time (Min)",
                 "weight": "Weight"
-            }
+            },
+            "create_new":"Create New",
+            "questions":"Questions",
+            "question_num":"Question {{num}}"
         }
     }
 }

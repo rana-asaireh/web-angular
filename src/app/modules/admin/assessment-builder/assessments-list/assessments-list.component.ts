@@ -11,6 +11,7 @@ import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-assessments-list',
@@ -123,5 +124,11 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
+	}
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filter.query = 'active';
+		this.filter = { ...this.filter };
+		this.router.navigate([], { queryParams: {} });
 	}
 }

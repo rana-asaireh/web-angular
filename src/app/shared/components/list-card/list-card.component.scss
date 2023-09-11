@@ -12,6 +12,11 @@
 }
 @media (min-width: $lg) {
 	.label-width {
-		width: 500px;
+		max-width: 200px;
 	}
+}
+
+.icon-container {
+	height: 40px;
+	width: 40px;
 }

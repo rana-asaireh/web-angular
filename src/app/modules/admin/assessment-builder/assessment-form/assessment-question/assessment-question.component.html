@@ -1,34 +1,40 @@
-<div class="row">
-	<div class="col-12 d-flex justify-content-end">
-		<hyr-button type="btn-outline-primary" icon="delete" (clicked)="deleteClicked.emit(index)"></hyr-button>
-	</div>
-	<hyr-dynamic-input-painter
-		class="col-md-4"
-		[formGroup]="questionsFormGroup"
-		[inputData]="nameInput"
-	></hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter
-		class="col-md-4"
-		[formGroup]="questionsFormGroup"
-		[inputData]="timeInput"
-	></hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter
-		class="col-md-4"
-		[formGroup]="questionsFormGroup"
-		[inputData]="weightInput"
-	></hyr-dynamic-input-painter>
+<div class="d-flex justify-content-between mb-2 pb-2 align-items-baseline">
+	<h6 class="text-color">{{ 'assessment_builder.assessment.question_num' | translate: { num: index } }}</h6>
+
+	<hyr-button type="btn-outline-danger" (clicked)="deleteClicked.emit(index)" icon="ri-delete-bin-fill"></hyr-button>
 </div>
-<div class="row mt-2">
-	<hyr-input-builder-form
-		class="col-12"
-		[formGroup]="questionsFormGroup"
-		[inputData]="questionData?.input_definition"
-		[availableInputTypes]="availableInputTypes"
-		[fullWidth]="true"
-		[showWithComment]="false"
-		[showLabel]="false"
-		[showVertical]="false"
-		[showWithCheckbox]="true"
-		defaultCheckboxLabel="assessment_builder.assessment.default_checkbox_label"
-	></hyr-input-builder-form>
-</div>
+<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-wrap bg-white row-gap-2 pt-4 rounded">
+			<hyr-dynamic-input-painter
+				class="col-12 col-lg-6"
+				[formGroup]="questionsFormGroup"
+				[inputData]="nameInput"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-12 col-lg-6"
+				[formGroup]="questionsFormGroup"
+				[inputData]="timeInput"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-12 col-lg-6"
+				[formGroup]="questionsFormGroup"
+				[inputData]="weightInput"
+			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex bg-white pt-3 rounded">
+			<hyr-input-builder-form
+				class="col-12 col-lg-6"
+				[formGroup]="questionsFormGroup"
+				[inputData]="questionData?.input_definition"
+				[availableInputTypes]="availableInputTypes"
+				[fullWidth]="true"
+				[showWithComment]="false"
+				[showLabel]="false"
+				[showVertical]="false"
+				[showWithCheckbox]="true"
+				defaultCheckboxLabel="assessment_builder.assessment.default_checkbox_label"
+			></hyr-input-builder-form>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
