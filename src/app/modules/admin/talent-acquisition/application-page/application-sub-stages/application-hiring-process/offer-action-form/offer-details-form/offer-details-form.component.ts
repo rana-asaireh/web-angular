@@ -217,8 +217,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.isOfferWithRoutingDoc();
 		this.getWebsiteSettings();
-		this.getCurrentUserData();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
+		this.getCurrentUserData();
 
 		this.currentStageName =
 			this.application?.current_stage?.stage?.translations?.[this.LANGUAGE]?.name ||
@@ -340,7 +340,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	getCurrentUserData(): void {
 		this.themeService.themeObservable$.subscribe(theme => {
 			if (theme && theme.logo) {
-				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
+				this.logoFullPath = apiPaths.files.getFile.replace(
+					'{file_key}',
+					encodeURIComponent(theme.logo?.translations?.[this.LANGUAGE] || theme.logo?.logo),
+				);
 			}
 		});
 	}

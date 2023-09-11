@@ -136,7 +136,10 @@ export class DynamicDocumentService {
 						socialMediaTable += '</tbody></table>';
 						let logoFullPath = '';
 						if (theme?.logo) {
-							logoFullPath = apiPaths.files.getFile.replace('{file_key}', theme.logo);
+							logoFullPath = apiPaths.files.getFile.replace(
+								'{file_key}',
+								theme?.logo?.translations?.[lang] || theme?.logo?.logo,
+							);
 						}
 
 						const variablesToReplace = [
