@@ -89,4 +89,6 @@ export class ScheduledInterviewsV2Component implements OnInit {
 			this.loadInterviews();
 		}
 	}
+
+	exportExcel(): void {}
 }

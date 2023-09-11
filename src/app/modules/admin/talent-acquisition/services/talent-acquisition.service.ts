@@ -879,4 +879,16 @@ export class TalentAcquisitionService {
 			payload,
 		);
 	}
+
+	exportExcelSharedOffer(params: { status?: number; job_title?: string }): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.exportSharedOffer, { params });
+	}
+
+	exportExcelSharedProfile(params: { status?: number; job_title?: string }): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.exportSharedProfile, { params });
+	}
+
+	exportExcelInterview(params: { status?: number; job_title?: string }): Observable<any> {
+		return this.http.get(apiPaths.admin.talentAcquisition.exportInterviews, { params });
+	}
 }

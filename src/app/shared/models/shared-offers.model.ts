@@ -44,3 +44,11 @@ export interface JobOffers {
 	_id: string;
 	isLoading?: boolean;
 }
+
+export interface SharedFilter {
+	page: number;
+	status: number;
+	job_title?: string;
+	date_from?: string;
+	date_to?: string;
+}
