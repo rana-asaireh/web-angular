@@ -1,7 +1,7 @@
 <div>
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex justify-content-between p-2 p-md-3">
+			<div class="d-flex justify-content-between p-2 p-lg-3">
 				<div class="d-flex justify-content-between">
 					<div class="d-flex">
 						<div class="mr-2 mr-md-3 border-gray-light rounded">
@@ -46,7 +46,7 @@
 				<div class="d-none d-md-flex">
 					<div
 						*ngFor="let action of actions; let last = last"
-						[ngClass]="[!last ? 'mr-2' : '', !action.isAllowed ? 'd-none' : '']"
+						[ngClass]="[!last && !isShowDetails ? 'mr-2' : '', !action.isAllowed ? 'd-none' : '']"
 					>
 						<hyr-button
 							*ngIf="action.isAllowed"
