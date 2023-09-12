@@ -1,9 +1,6 @@
 <div class="bg-white h-100 d-flex">
-	<div class="container-lg">
-		<div
-			*ngIf="careerFairEvent && !regitrationResultMessage"
-			class="col-lg-9 col-xl-8 d-flex flex-column px-0 pt-5 mt-5"
-		>
+	<div class="container-lg" *ngIf="careerFairEvent && !regitrationResultMessage">
+		<div class="col-lg-9 col-xl-8 d-flex flex-column px-0 pt-5 mt-5">
 			<div *ngFor="let step of registrationForm.steps" class="border-bottom mb-4">
 				<div class="d-flex flex-column p-3" *ngFor="let section of step.sections; let sectionIndex = index">
 					<hyr-registration-form-section-form
