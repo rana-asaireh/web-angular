@@ -12,7 +12,7 @@ export class EvaluationApproversModalComponent {
 	@Input() editableMode = true;
 	@Input() interview?: InterviewGETModel;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.approvers', isSubmitButtonShown: false, type: 'info' };
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.approvers', isSubmitButtonShown: false };
 
 	constructor(public modal: NgbActiveModal) {}
 }

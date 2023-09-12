@@ -1,8 +1,9 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closeModal.emit()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
 		<hyr-interview-slot-details
-			*ngFor="let interview of interviewSlotList"
+			*ngFor="let interview of interviewSlotList; let last = last"
 			[interviewForm]="interviewForm"
+			[isLast]="last"
 			[activeInterview]="interview"
 		></hyr-interview-slot-details>
 		<hyr-no-results-found

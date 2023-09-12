@@ -23,6 +23,8 @@ import {
 	PDF_EXTENSIONS,
 	VISA_STATUSES_KEYS,
 } from '@shared/constants/inputs';
+import { CertificatesModalComponent } from '../../certificates-modal/certificates-modal.component';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',
@@ -195,13 +197,13 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	fileUploadInputs: FileUpload[] = [
 		new FileUpload({
 			key: 'profile_picture',
-			label: '',
+			label: 'talent_acquisition.profile_picture',
 			value: '',
 			config: {
 				hideTopLabel: true,
 				accept: 'image/*',
 				extensions: IMAGE_EXTENSIONS,
-				icon: 'portrait',
+				icon: 'ri-user-line',
 				mainHint: 'agency.profile_picture',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
@@ -210,13 +212,13 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		}),
 		new FileUpload({
 			key: 'cv',
-			label: '',
+			label: 'talent_acquisition.cv',
 			value: '',
 			config: {
 				hideTopLabel: true,
 				accept: '.pdf,.doc,.docx',
 				extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
-				icon: 'upload_file',
+				icon: 'ri-file-pdf-line',
 				mainHint: 'agency.upload_cv',
 				subHint: 'job_seeker.maximum_upload_3_mb',
 				fileMaxSize: 3,
@@ -532,24 +534,26 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	// openCertificatesModal(): void {
-	// 	const modal = this.modalService.open(CertificatesModalComponent, {
-	// 		ariaLabelledBy: 'modal-basic-title',
-	// 		centered: true,
-	// 		scrollable: true,
-	// 		size: 'xl',
-	// 		animation: true,
-	// 		windowClass: 'modal-dialog-scrollable w-100 text-capitalize',
-	// 	});
-	// 	modal.componentInstance.submitCertificates = false;
-	// 	modal.componentInstance.sectionData = { value: this.certificates };
-	// 	modal.result.then(
-	// 		certificates => {
-	// 			this.certificates.splice(0, this.certificates.length, ...certificates);
-	// 		},
-	// 		() => {},
-	// 	);
-	// }
+	openCertificatesModal(index?: number): void {
+		const modal = this.modalService.open(CertificatesModalComponent, {
+			size: 'xl',
+		});
+		if (isNotNullable(index) && index !== undefined) {
+			modal.componentInstance.sectionData = this.certificates[index];
+		}
+		modal.result.then(
+			({ certificate, isEdit }) => {
+				if (isEdit && index && this.certificates?.[index]) {
+					this.certificates[index] = certificate;
+				} else {
+					this.certificates.push(certificate);
+				}
+			},
+			() => {
+				console.log(this.certificates);
+			},
+		);
+	}
 
 	checkCountryAndNationality(): void {
 		if (this.citizenVisaStatusObj && this.form.value.nationality === this.form.value.current_country_of_residence) {
@@ -562,5 +566,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		} else {
 			this.form.get('visa_status')?.enable();
 		}
+	}
+
+	certificateDeleted($event: { index: number }): void {
+		this.certificates.splice($event.index, 1);
 	}
 }

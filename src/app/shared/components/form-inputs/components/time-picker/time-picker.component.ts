@@ -34,6 +34,9 @@ export class TimePickerComponent implements OnInit {
 			isFloat: true,
 			exists: true,
 		},
+		config: {
+			hideTopLabel: true,
+		},
 	};
 
 	minutes: DynamicInput = {
@@ -46,6 +49,9 @@ export class TimePickerComponent implements OnInit {
 			max: 59,
 			isFloat: true,
 			exists: true,
+		},
+		config: {
+			hideTopLabel: true,
 		},
 	};
 
@@ -176,12 +182,10 @@ export class TimePickerComponent implements OnInit {
 			}
 		}
 	}
-	showTimePicker(): boolean {
-		return (this.show = true);
+	showHideTimePicker(): boolean {
+		return (this.show = !this.show);
 	}
-	hideTimePicker(): boolean {
-		return (this.show = false);
-	}
+
 	onBlur(key: string): void {
 		const keyToPatch = key === this.hours.key ? this.timeModel.hourIn12Format : this.timeModel?.[key];
 		this.form.controls?.[this.input.key].patchValue({ [key]: `${keyToPatch}`.padStart(2, '0') });

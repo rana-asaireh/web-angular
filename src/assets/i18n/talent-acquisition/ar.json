@@ -72,9 +72,12 @@
         "routing_doc_file" : "لا يوجد مستند توجيه فعال",
         "candidates": "المرشحون",
         "time_slots": "الفترات الزمنية",
+        "time_slots_key": "الفترات الزمنية",
         "bulk_interview": "مقابلة جماعية",
+        "bulk_interview_scheduling": "جدولة المقابلة الجماعية",
         "cant_bulk_interview_msg": "جميع المرشحين المختارين لديهم بالفعل مقابلات",
         "number_of_selected_interviewees": "عدد من تم اختيارهم من المقابلات :",
+        "number_of_selected_interviewees_key": "عدد من تم اختيارهم من المقابلات",
         "timezone": "المنطقة الزمنية",
         "Invitations_details": "تفاصيل الدعوات",
         "ends_must_greator_start": "وقت الانتهاء يجب ان يكون اكبر من وقت البداية",
@@ -686,6 +689,12 @@
          "blacklisted":"مدرج في قائمة الحجب",
          "hh":"س س",
          "mm":"د د",
+        "cv": "السيرة الذاتية",
+        "creation_date":"تاريخ الإنشاء",
+        "evaluation":"تقييم"
+
+
+,
          "rank_this_candidate_manually_for_recruiter_preferences":"رتب هذا المرشح يدويًا لتفضيلات المجند",
          "shortlist_candidate_to_job":"مرشح مباشر للوظيفة"
     }

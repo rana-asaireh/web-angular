@@ -41,11 +41,7 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
-	modalSchema: ModalWrapper = {
-		title: this.isAgency ? 'agency.upload_cv' : '',
-		submitLabel: 'agency.upload_now',
-		isCloseButtonShown: false,
-	};
+	modalSchema!: ModalWrapper;
 
 	constructor(
 		private location: Location,
@@ -69,6 +65,11 @@ export class UploadCvSubmitComponent implements OnInit {
 			this.filesUploaded.cvUploaded = true;
 		}
 		this.getWebsiteSettings();
+		this.modalSchema = {
+			title: this.isAgency ? 'agency.upload_cv' : '',
+			submitLabel: !this.candidateId ? 'agency.upload_now' : 'agency.convert_candidate',
+			isCloseButtonShown: false,
+		};
 	}
 
 	loadCandidateInitialValues(): void {

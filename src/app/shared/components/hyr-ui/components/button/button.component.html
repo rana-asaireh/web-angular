@@ -21,7 +21,7 @@
 		class="d-flex align-items-center justify-content-center mr-1"
 		size="spinner-xs"
 	></hyr-primary-spinner>
-	<i *ngIf="icon" [ngClass]="[icon]" [class.font-weight-bolder]="isIconBold"></i>
+	<i class="btn-icon" *ngIf="icon" [ngClass]="[icon]" [class.font-weight-bolder]="isIconBold"></i>
 	<img *ngIf="img" [src]="img" alt="button Image" />
 	<span *ngIf="label">
 		<span [ngClass]="hideLabelOn" [class.ml-2]="img" [class.ml-1]="icon">{{ label | translate }}</span>

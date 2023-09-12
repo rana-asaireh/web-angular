@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
 		<form class="row" [formGroup]="formGroup">
 			<div class="col-12">
@@ -8,21 +8,21 @@
 					(dropdownChanged)="stageChanged($event)"
 				></hyr-form-input>
 			</div>
-			<div class="col-12 mt-3">
+			<div class="col-12 pb-3">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="selectionCriteria"
 					(checkboxUpdated)="selectionCriteriaChanged()"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="col-12 ml-4 mt-2">
+			<div class="col-12 mt-2 border-top">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="filter"
 					(checkboxUpdated)="filterChanged()"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="col-12 ml-4 my-3">
+			<div class="col-12 my-3">
 				<hyr-slider-range
 					[min]="0"
 					[max]="sliderRangeMax"
@@ -30,7 +30,7 @@
 					(changed)="sliderRangeChanged($event)"
 				></hyr-slider-range>
 			</div>
-			<div class="col-12 my-2 ml-2">
+			<div class="col-12 my-2 pt-3 border-top">
 				<hyr-dynamic-input-painter
 					*ngIf="showNotifyCandidateInput"
 					[inputData]="notifyCandidate"

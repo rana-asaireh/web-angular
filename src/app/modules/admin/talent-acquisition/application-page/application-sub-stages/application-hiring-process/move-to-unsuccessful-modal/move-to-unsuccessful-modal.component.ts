@@ -20,10 +20,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	@Input() notifyCandidateWebsiteSettings!: boolean;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
-	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.move_to_stage',
-		submitLabel: 'talent_acquisition.move',
-	};
+	modalSchema!: ModalWrapper;
 	emailTemplate: AlertTemplate = {
 		_id: '',
 		content: '',
@@ -41,8 +38,8 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 			exists: true,
 		},
 	};
-	causedBy: DynamicInput = {
-		label: 'talent_acquisition.caused_by',
+	rejectedBy: DynamicInput = {
+		label: 'talent_acquisition.rejected_by',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		key: 'caused_by',
 		config: {
@@ -90,9 +87,14 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.modalSchema = {
+			title: this.translateService.instant('talent_acquisition.move_to_stage', { stage: this.stage }),
+			submitLabel: 'talent_acquisition.move',
+			closeLabel: 'others.cancel',
+		};
 		this.ref.detectChanges();
 		this.formGroup.patchValue({
-			[this.causedBy.key]: CAUSED_BY.APPLICANT,
+			[this.rejectedBy.key]: CAUSED_BY.APPLICANT,
 		});
 		this.getEmailTemplate();
 		if (this.notifyCandidateWebsiteSettings) {

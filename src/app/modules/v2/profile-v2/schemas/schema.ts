@@ -588,7 +588,7 @@ export const schema: Schema[] = [
 		fields: [
 			{
 				key: 'education_information',
-				label: 'education_information',
+				label: 'education',
 				type: 'composite',
 				multiple: true,
 				children: [
@@ -754,6 +754,18 @@ export const schema: Schema[] = [
 				type: 'composite',
 				multiple: true,
 				children: [
+					{
+						key: 'certificate',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						label: 'job_seeker.certificate',
+						validations: { exists: true },
+					},
+					{
+						key: 'institute_name',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						label: 'job_seeker.institute_name',
+						validations: { exists: true },
+					},
 					{
 						key: 'start_date',
 						label: 'job_seeker.start_date',
