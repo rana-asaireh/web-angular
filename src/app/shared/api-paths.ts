@@ -511,7 +511,7 @@ export const apiPaths = {
 			updateNominee: `${environment.apiPath}/job-post/{jobPostId}/nominated-candidate/{nominateId}`,
 			exportSharedProfile: `${environment.apiPath}/job-applications/export-shared-profile`,
 			exportSharedOffer: `${environment.apiPath}/job-offer/export-shared-offer`,
-			exportInterviews: `${environment.apiPath}/interviews/exportInterviews`,
+			exportInterviews: `${environment.apiPath}/interviews/export-interviews`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
