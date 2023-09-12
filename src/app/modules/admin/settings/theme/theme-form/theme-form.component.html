@@ -17,11 +17,12 @@
 							(fileRemoved)="removeLogo()"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="col-md-5 px-0 mb-3 mx-1">
+					<div class="col-md-5 px-0 mb-3 mx-1" *ngIf="selectedLanguage === defaultLanguage">
 						<hyr-form-input [input]="favIcon" [form]="formGroup"></hyr-form-input>
 					</div>
 				</div>
-				<div class="row no-gutters my-2 fs-14">
+
+				<div class="row no-gutters my-2 fs-14" *ngIf="selectedLanguage === defaultLanguage">
 					<div class="col-md-5 mb-3">
 						<hyr-input-color [colorInput]="primaryColor" [form]="formGroup"></hyr-input-color>
 					</div>

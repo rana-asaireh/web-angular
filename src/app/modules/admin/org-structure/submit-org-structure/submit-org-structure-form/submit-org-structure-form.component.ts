@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -84,12 +84,11 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		this.loadWebsiteSettings();
 	}
 
-	ngOnChanges(): void {
+	ngOnChanges(change: SimpleChanges): void {
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
 		this.formGroup.addControl('orgLevelsCounter', this.inputsGenerator.generateFormControl(this.orgLevelsCounter));
-
 		// generate and populate update form when org item details available
-		if (this.action === 'update') {
+		if (this.action === 'update' && change.orgItemDetails) {
 			this.populateOrgStructureFormData();
 		} else {
 			this.formGroup.addControl(
@@ -217,7 +216,6 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		this.logoUpload = {
 			...this.logoUpload,
 			answer: [this.logoData.translations?.[language]],
-			validations: { exists: this.selectedLanguage === this.defaultLanguage },
 		};
 		this.logoForm?.patchValue(this.logoData?.translations?.[language]);
 	}

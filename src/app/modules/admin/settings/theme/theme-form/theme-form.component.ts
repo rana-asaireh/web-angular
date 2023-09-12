@@ -48,7 +48,6 @@ export class ThemeFormComponent implements OnInit {
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 		},
-		validation: { required: true },
 	});
 	primaryColor: InputBase<string> = new TextBox({
 		key: 'primaryColor',
