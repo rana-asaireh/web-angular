@@ -27,7 +27,7 @@ export interface SharedOffersModel {
 	updated_at: Date;
 	current_approver: string[];
 	job_post: JobPost;
-	job_seeker: JobSeeker;
+	jobseeker: JobSeeker;
 	job_application: Applicant;
 	org_structure: string;
 	recruiter: string[];

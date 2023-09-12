@@ -17,6 +17,7 @@ import { OrgStructureService } from 'src/app/modules/admin/org-structure/service
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -59,6 +60,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private orgStructureService: OrgStructureService,
+		private jobListService: JobPostListService,
 		private route: ActivatedRoute,
 	) {}
 
@@ -262,6 +264,21 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					});
 					filterInput.keyReference = Math.random();
 				});
+			},
+			interviewJobTitle: () => {
+				return this.jobListService
+					.getInterviewJobTitles({ term: '' })
+					.subscribe((data: { title: string }[]) => {
+						filterInput.options = data.map((option: { title: string }) => {
+							console.log(option.title);
+							return {
+								_id: option.title,
+								label: option.title,
+								option: option.title,
+							};
+						});
+						filterInput.keyReference = Math.random();
+					});
 			},
 			keyTalent: () => {
 				return this.filtersV2Service.getInternalData('key_talent').subscribe(data => {

@@ -2,7 +2,7 @@
 	<div class="d-md-flex flex-wrap flex-md-row justify-content-md-between primary-radius p-3 pb-md-0 bg-white">
 		<div class="d-flex flex-column align-items-start flex-wrap mb-3 border-bottom-1 col-12 col-md-4 pl-0">
 			<hyr-applicant-main-info
-				[jobSeekerData]="application.job_seeker"
+				[jobSeekerData]="application.jobseeker"
 				[applicationDate]="application.created_at"
 			></hyr-applicant-main-info>
 		</div>
@@ -124,7 +124,7 @@
 			class="d-flex flex-wrap mt-2 col-12 p-0 py-2 border-top"
 			[jobPost]="application.job_post"
 			[jobApplication]="application"
-			[jobSeeker]="application.job_seeker"
+			[jobSeeker]="application.jobseeker"
 			[isSharedProfile]="true"
 			[canViewEvaluationForms]="!!(shared.length <= 1 && isActionButtonsShown && !actionSubmitted)"
 		></hyr-shared-buttons>

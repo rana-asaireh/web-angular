@@ -601,4 +601,8 @@ export class JobPostListService {
 	getProfileJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
 		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
+
+	getInterviewJobTitles(params: any): Observable<{ title: string }[]> {
+		return this.http.get<{ title: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, { params });
+	}
 }

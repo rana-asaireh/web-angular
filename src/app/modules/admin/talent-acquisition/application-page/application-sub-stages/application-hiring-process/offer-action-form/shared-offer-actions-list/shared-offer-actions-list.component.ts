@@ -149,8 +149,8 @@ export class SharedOfferActionsListComponent implements OnInit {
 					status: this.param.status,
 				}),
 			)
-			.subscribe(data => {
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)));
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
 			});
 	}
 }

@@ -235,7 +235,6 @@ export interface Applicant {
 	recruiter?: string[];
 	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: Stage[]; reason?: string; by: string };
 	uploaded_by_agency?: UploadedByAgency;
-	job_seeker: JobSeeker;
 }
 
 export interface UploadedBy {

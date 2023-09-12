@@ -87,9 +87,8 @@ export class SharedApplicationsListComponent implements OnInit {
 					status: this.params.status,
 				}),
 			)
-			.subscribe(data => {
-				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)));
-				console.log(data);
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
 			});
 	}
 }

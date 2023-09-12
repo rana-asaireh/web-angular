@@ -880,15 +880,15 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	exportExcelSharedOffer(params: { status?: number; job_title?: string }): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.exportSharedOffer, { params });
+	exportExcelSharedOffer(params: { status?: number; job_title?: string }): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportSharedOffer, { params });
 	}
 
-	exportExcelSharedProfile(params: { status?: number; job_title?: string }): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.exportSharedProfile, { params });
+	exportExcelSharedProfile(params: { status?: number; job_title?: string }): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportSharedProfile, { params });
 	}
 
-	exportExcelInterview(params: { status?: number; job_title?: string }): Observable<any> {
-		return this.http.get(apiPaths.admin.talentAcquisition.exportInterviews, { params });
+	exportExcelInterview(params: { status?: number; job_title?: string }): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportInterviews, { params });
 	}
 }

@@ -12,6 +12,9 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { FormGroup } from '@angular/forms';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-scheduled-interviews-v2',
@@ -90,5 +93,12 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		}
 	}
 
-	exportExcel(): void {}
+	exportExcel(): void {
+		const params = this.route.snapshot.queryParams;
+		this.talentAcquisitionService
+			.exportExcelInterview(objectWithoutNullableDataV2({ job_title: params?.job_title, status: params?.status }))
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
+	}
 }
