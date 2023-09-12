@@ -100,7 +100,9 @@ export class ListComponent implements OnInit, OnChanges {
 			this.languages = result;
 		});
 		this.isAgeGroup = this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups;
-		this.initValidations();
+		if (this.apiPathsObject === apiPaths.admin.dropdownValues.skills) {
+			this.initValidations();
+		}
 	}
 
 	initRoles(): void {
@@ -112,14 +114,11 @@ export class ListComponent implements OnInit, OnChanges {
 	}
 
 	initValidations(): void {
-		this.nameValidations = {};
-		if (this.apiPathsObject === apiPaths.admin.dropdownValues.skills) {
-			this.nameValidations = {
-				pattern: ALPHA_NUM_REGEX,
-				min: 2,
-				max: 100,
-			};
-		}
+		this.nameValidations = {
+			pattern: ALPHA_NUM_REGEX,
+			min: 2,
+			max: 100,
+		};
 	}
 
 	loadItems(): void {

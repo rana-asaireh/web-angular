@@ -107,6 +107,7 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
 
+// Regex will allow letters numbers and dashes only and up to one space only
 export const NAME_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-]+\s?[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-]+$/;
 export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const LOGIN_PROVIDERS = {
