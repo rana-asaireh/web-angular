@@ -543,7 +543,7 @@ export const apiPaths = {
 			exportApplications: `${environment.apiPath}/job-post/export`,
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
 			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
-			getInterviewsJobTitle: `${environment.apiPath}/interviews/job-title`,
+			getInterviewsJobTitle: `${environment.apiPath}/interviews/job-titles`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths
