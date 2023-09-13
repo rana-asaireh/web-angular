@@ -80,6 +80,11 @@
 			width: auto !important;
 		}
 	}
+	.h-#{$breakPoint}-100 {
+		@media (min-width: $value) {
+			height: 100%;
+		}
+	}
 }
 
 @each $name, $value in $break-points {

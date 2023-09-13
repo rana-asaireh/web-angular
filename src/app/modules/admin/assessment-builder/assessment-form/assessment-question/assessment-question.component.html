@@ -1,11 +1,19 @@
 <div class="d-flex justify-content-between mb-2 pb-2 align-items-baseline">
-	<h6 class="text-color">{{ 'assessment_builder.assessment.question_num' | translate: { num: index } }}</h6>
+	<h6 class="text-color">
+		{{ 'assessment_builder.assessment.question_num' | translate: { num: index + 1 | trailingZeros: 2 } }}
+	</h6>
 
-	<hyr-button type="btn-outline-danger" (clicked)="deleteClicked.emit(index)" icon="ri-delete-bin-fill"></hyr-button>
+	<hyr-button
+		type="btn-outline-danger"
+		(clicked)="deleteClicked.emit(index)"
+		icon="ri-delete-bin-fill"
+		label="others.delete"
+		hideLabelOn="min-lg-d-none"
+	></hyr-button>
 </div>
 <hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-wrap bg-white row-gap-2 pt-4 rounded">
+		<div class="d-flex flex-wrap bg-white row-gap-2 py-4 rounded px-2">
 			<hyr-dynamic-input-painter
 				class="col-12 col-lg-6"
 				[formGroup]="questionsFormGroup"
@@ -22,9 +30,9 @@
 				[inputData]="weightInput"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="d-flex bg-white pt-3 rounded">
+		<div class="d-flex bg-white py-4 rounded border-top px-2">
 			<hyr-input-builder-form
-				class="col-12 col-lg-6"
+				class="col-12"
 				[formGroup]="questionsFormGroup"
 				[inputData]="questionData?.input_definition"
 				[availableInputTypes]="availableInputTypes"
