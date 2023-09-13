@@ -10,6 +10,7 @@ import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
 import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-survey-builder-theme-list',
@@ -22,6 +23,7 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	canEdit = false;
 	themeList!: SurveyThemeList;
 	query = '';
+	isLoading = true;
 
 	constructor(
 		private router: Router,
@@ -54,12 +56,17 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	}
 
 	getAllThemes(page = 1): void {
-		this.surveyThemeService
-			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
-			.subscribe(data => {
+		this.surveyThemeService.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE }).subscribe(
+			data => {
 				this.themeList = data;
+				this.themeList.docs = [...data.docs, ...data.docs, { ...data.docs[0], active: false }];
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
-			});
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	onEditTheme(theme: SurveyTheme): void {
@@ -138,7 +145,9 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		this.paginationService.updateURL();
 	}
 
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.query = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

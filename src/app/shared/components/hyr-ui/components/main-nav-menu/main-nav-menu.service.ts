@@ -691,11 +691,28 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'settings.survey.survey_builder',
-						link: '/admin/survey-builder',
+						link: '/admin/survey-builder/',
 						hasPermission:
 							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_LIST),
+						children: [
+							{
+								title: 'settings.survey.survey_builder_list',
+								link: '/admin/survey-builder/survey-builder-list',
+								hasPermission: true,
+							},
+							{
+								title: 'settings.survey.surveys_layouts',
+								link: '/admin/survey-builder/layout',
+								hasPermission: true,
+							},
+							{
+								title: 'settings.survey.surveys_themes',
+								link: '/admin/survey-builder/theme',
+								hasPermission: true,
+							},
+						],
 					},
 					{
 						title: 'settings.visa_management.visa_management',

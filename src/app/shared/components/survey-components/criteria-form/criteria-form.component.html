@@ -1,109 +1,130 @@
-<div class="border-bottom pb-2 mb-3">
-	<header class="row no-gutters align-items-center fs-14 mb-3 px-3 py-3 py-md-2 mt-2">
-		<div class="col-md-2">
-			<hyr-form-input
-				[input]="totalCriteriaWeight"
-				[form]="criteriaForms"
-				[fGroupName]="removeSpaces(criteriaFormItem.name)"
-				(textBoxUpdated)="totalCriteriaWeightUpdated()"
-			></hyr-form-input>
-		</div>
-		<div class="col-md-5">
-			<h6 class="fs-14 font-weight-bold criteria-title ml-md-3 py-3 py-md-0 m-0">
-				{{ criteriaFormItem.name }}
-			</h6>
-		</div>
-		<div class="col-md-5">
-			<div class="d-flex justify-content-end">
-				<hyr-form-input
-					[input]="criteriaCount"
-					(decrement)="removeLatestCriteria()"
-					(increment)="addCriteria()"
-					[form]="criteriaForms"
-					[fGroupName]="removeSpaces(criteriaFormItem.name)"
-				></hyr-form-input>
+<div class="d-flex flex-column text-left">
+	<span class="gray-text-600 font-weight-bold p-3 mb-3 border-bottom">
+		{{ criteriaFormItem.name }}
+	</span>
 
-				<hyr-button
-					icon="vertical_align_top"
-					[ngbTooltip]="'settings.form_builder.move_up' | translate"
-					*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== 0"
-					(clicked)="moveUpSectionClicked.emit(criteriaFormIndex)"
-				></hyr-button>
-				<hyr-button
-					icon="vertical_align_bottom"
-					[ngbTooltip]="'settings.form_builder.move_below' | translate"
-					(clicked)="moveDownSectionClicked.emit(criteriaFormIndex)"
-					*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== criteriaFormLength - 1"
-				></hyr-button>
-				<hyr-button
-					icon="delete"
-					[ngbTooltip]="'settings.form_builder.delete_section' | translate"
-					(clicked)="removeSectionClicked.emit(criteriaFormIndex)"
-				></hyr-button>
-			</div>
-		</div>
-	</header>
+	<div class="px-3 col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4">
+		<hyr-form-input
+			[input]="totalCriteriaWeight"
+			[form]="criteriaForms"
+			[fGroupName]="removeSpaces(criteriaFormItem.name)"
+			(textBoxUpdated)="totalCriteriaWeightUpdated()"
+		></hyr-form-input>
+	</div>
+	<div class="px-3 border-top mt-4 pt-4">
+		<div *ngFor="let criteria of criterias.controls; let index = index; let last = last">
+			<div [ngClass]="{ 'border-bottom mb-3 pb-3': !last }">
+				<div class="d-flex flex-column no-gutters">
+					<div class="d-flex no-gutters">
+						<div
+							*ngIf="criteria.get(criteriaName.key)"
+							class="col-12 col-sm-10 col-md-8 col-lg-10 col-xl-8"
+						>
+							<hyr-form-input
+								controlName="name"
+								[input]="criteriaName"
+								[form]="criteria"
+							></hyr-form-input>
+						</div>
+						<div *ngIf="criterias.controls.length > 1" class="d-none d-sm-flex ml-3">
+							<hyr-button
+								type="btn-outline-danger"
+								icon="ri-delete-bin-fill"
+								size="btn-lg"
+								(clicked)="removeCriteria(index)"
+							>
+							</hyr-button>
+						</div>
+					</div>
 
-	<div class="criteria-form-body">
-		<div *ngFor="let criteria of criterias.controls; let index = index">
-			<div class="form-group">
-				<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
-					<div
-						*ngIf="criteria.get(criteriaName.key)"
-						[ngClass]="{
-							'col-lg-4': criteria.get(criteriaWeight.key),
-							'col-lg-7': !criteria.get(criteriaWeight.key)
-						}"
-					>
-						<hyr-form-input controlName="name" [input]="criteriaName" [form]="criteria"></hyr-form-input>
+					<div class="d-flex flex-wrap no-gutters mt-4 row-gap-2">
+						<div
+							class="col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4 pr-sm-2"
+							*ngIf="criteria.get(criteriaWeight.key)"
+						>
+							<hyr-form-input
+								controlName="weight"
+								[input]="criteriaWeight"
+								[form]="criteria"
+								(textBoxUpdated)="validateInnerWeights()"
+							></hyr-form-input>
+						</div>
+						<div class="col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4 pl-sm-2">
+							<hyr-form-input
+								controlName="type"
+								[input]="criterionType"
+								[form]="criteria"
+								(dropdownChanged)="criterionTypeChanged($event, criteria)"
+							></hyr-form-input>
+						</div>
 					</div>
-					<div class="col-lg-3 mt-2 mt-lg-0" *ngIf="criteria.get(criteriaWeight.key)">
-						<hyr-form-input
-							controlName="weight"
-							[input]="criteriaWeight"
-							[form]="criteria"
-							(textBoxUpdated)="validateInnerWeights()"
-						></hyr-form-input>
-					</div>
+
 					<div
-						class="mt-2 mt-lg-0"
-						[ngClass]="{
-							'col-lg-3': criteria.value.type !== questionTypes.FREE_QUESTION,
-							'col-lg-8': criteria.value.type === questionTypes.FREE_QUESTION
-						}"
+						class="w-100 mt-4 d-flex justify-content-between"
+						*ngIf="type === evaluationTypes.EVALUATION_FORM || criterias.controls.length > 1 || true"
 					>
 						<hyr-form-input
-							controlName="type"
-							[input]="criterionType"
-							[form]="criteria"
-							(dropdownChanged)="criterionTypeChanged($event, criteria)"
-						></hyr-form-input>
-					</div>
-					<div class="mt-2 mt-lg-0" *ngIf="criterias.controls.length > 1">
-						<hyr-button type="btn-outline-primary" icon="delete" (clicked)="removeCriteria(index)">
-						</hyr-button>
-					</div>
-					<div class="mt-2 ml-2 mt-lg-4">
-						<hyr-form-input
-							*ngIf="type === evaluationTypes.EVALUATION_FORM"
 							controlName="optional"
+							*ngIf="type === evaluationTypes.EVALUATION_FORM"
 							[input]="optional"
 							[form]="criteria"
 						></hyr-form-input>
+						<div *ngIf="criterias.controls.length > 1" class="d-flex d-sm-none">
+							<hyr-button
+								type="btn-outline-danger"
+								icon="ri-delete-bin-fill"
+								size="btn-lg"
+								(clicked)="removeCriteria(index)"
+							>
+							</hyr-button>
+						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-		<div class="text-warning fs-12" *ngIf="showWeightShouldBe100">
+		<div class="text-warning fs-14 mt-4" *ngIf="showWeightShouldBe100">
 			{{ 'settings.evaluation_form.inner_weights_should_equal' | translate: { score: evaluationFormScore } }}
 		</div>
-		<div class="text-warning fs-12" *ngIf="showWeightShouldBeLessThan100">
+		<div class="text-warning fs-14 mt-4" *ngIf="showWeightShouldBeLessThan100">
 			{{
 				'settings.evaluation_form.inner_weights_should_be_less_than' | translate: { score: evaluationFormScore }
 			}}
 		</div>
-		<div class="text-warning fs-12" *ngIf="showCategoryWeightShouldBeZero">
+		<div class="text-warning fs-14 mt-4" *ngIf="showCategoryWeightShouldBeZero">
 			{{ 'settings.evaluation_form.category_with_yes_no_questions_only_weight_error' | translate }}
+		</div>
+	</div>
+	<div>
+		<div class="d-flex px-3 pb-3 border-top mt-4 pt-4 justify-content-between align-items-center">
+			<hyr-button
+				icon="ri-add-circle-fill"
+				type="btn-secondary"
+				blockOn="sm"
+				size="btn-lg"
+				label="settings.evaluation_form.add_more"
+				(clicked)="addCriteria()"
+			>
+			</hyr-button>
+
+			<hyr-button
+				icon="vertical_align_top"
+				[ngbTooltip]="'settings.form_builder.move_up' | translate"
+				*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== 0"
+				(clicked)="moveUpSectionClicked.emit(criteriaFormIndex)"
+			></hyr-button>
+			<hyr-button
+				icon="vertical_align_bottom"
+				[ngbTooltip]="'settings.form_builder.move_below' | translate"
+				(clicked)="moveDownSectionClicked.emit(criteriaFormIndex)"
+				*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== criteriaFormLength - 1"
+			></hyr-button>
+			<hyr-button
+				type="btn-outline-danger"
+				icon="ri-delete-bin-fill"
+				size="btn-lg"
+				[ngbTooltip]="'settings.form_builder.delete_section' | translate"
+				(clicked)="removeSectionClicked.emit(criteriaFormIndex)"
+			></hyr-button>
 		</div>
 	</div>
 </div>

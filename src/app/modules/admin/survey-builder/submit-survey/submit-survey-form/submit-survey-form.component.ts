@@ -17,6 +17,7 @@ import { CategoriesService } from '@shared/components/survey-components/select-c
 import { removeSpaces } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-submit-survey-form',
@@ -60,6 +61,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	ngOnChanges(): void {
 		// for update case
 		if (this.surveyDetails) {
+			console.log(this.surveyDetails);
 			this.criteriaFormsList.categories = this.surveyDetails.categories.map((criteriaForm: any) => {
 				return {
 					_id: this.removeSpaces(criteriaForm.name),
@@ -104,7 +106,15 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	getCategories(): void {
 		this.categoriesService.getCategories().subscribe(
 			data => {
-				this.categoriesList = data;
+				this.categoriesList = data.map((x: any) => {
+					return {
+						...x,
+						config: {
+							...x.config,
+							classes: 'mb-2',
+						},
+					};
+				});
 			},
 			() => {},
 		);
@@ -290,5 +300,33 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		modal.componentInstance.content = this.surveyLayoutContent;
 		modal.componentInstance.markingCriteria = this.formGroup.value.survey_marking_criteria;
 		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
+	}
+
+	removeCategory(key: string): void {
+		const index = this.criteriaFormsList.categories.findIndex((element: any) => {
+			return this.removeSpaces(element?.name) === this.removeSpaces(key);
+		});
+		this.criteriaFormsList.categories.splice(index, 1);
+		// this.evaluationFormDetails?.categories.splice(index, 1);
+		this.criteriaForms.removeControl(key);
+		this.categoriesList = [...this.categoriesList];
+	}
+
+	removeSection(index: number): void {
+		const removeSectionModalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		removeSectionModalReference.componentInstance.body = this.translate.instant(
+			'settings.form_builder.are_you_sure_want_to_delete_this_section',
+		);
+		removeSectionModalReference.result
+			.then(() => {
+				this.removeCategory(this.criteriaFormsList.categories[index].name);
+				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
+					classname: 'bg-success text-light',
+				});
+			})
+			.catch(() => {});
 	}
 }

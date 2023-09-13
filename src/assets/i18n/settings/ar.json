@@ -814,7 +814,11 @@
             "role": "الدور",
             "candidate_name": "اسم المرشح",
             "job_title": "عنوان الوظيفة",
-            "failed_to_load_form": "تعذر تحميل الملف"
+            "failed_to_load_form": "تعذر تحميل الملف",
+            "survey_builder_list": "قائمة منشئ الاستبيانات",
+            "update_survey": "تعديل استبيان",
+			"create_survey": "إنشاء استبيان"
+
         },
         "evaluation_form": {
             "skip": "تخطي",

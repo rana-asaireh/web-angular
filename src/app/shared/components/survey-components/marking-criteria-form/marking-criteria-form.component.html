@@ -1,31 +1,51 @@
-<div class="mb-3">
-	<div class="gray-text-600 font-weight-bold my-3 mt-md-0 mb-md-1 d-flex justify-content-between align-items-center">
+<div class="text-left">
+	<div class="gray-text-600 font-weight-bold p-3 mb-3 border-bottom">
 		{{ 'settings.evaluation_form.marking_criteria' | translate }}
+	</div>
+	<div class="px-3">
+		<div *ngFor="let markingCriterionForm of markingCriteria.controls; index as i; let last = last">
+			<div
+				class="d-flex flex-column flex-sm-row align-items-sm-end no-gutters row-gap-2"
+				[ngClass]="{ 'mb-4 mb-sm-3': !last }"
+			>
+				<div class="col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4 pr-sm-2">
+					<hyr-form-input [input]="markingCriterionName" [form]="$any(markingCriterionForm)"></hyr-form-input>
+				</div>
+				<div class="col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4 pl-sm-2">
+					<hyr-form-input
+						[input]="markingCriterionValue"
+						[form]="$any(markingCriterionForm)"
+					></hyr-form-input>
+				</div>
+				<div *ngIf="markingCriteria.controls.length > 1" class="ml-sm-3">
+					<hyr-button
+						type="btn-outline-danger"
+						icon="ri-delete-bin-fill"
+						size="btn-lg"
+						(clicked)="removeMarkingCriterionForm(i)"
+					>
+					</hyr-button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="text-danger fs-14 mt-4 px-3" *ngIf="namesDuplicated">
+		{{ 'settings.evaluation_form.marking_criteria_names_should_be_unique' | translate }}
+	</div>
+	<div class="text-danger fs-14 mt-4 px-3" *ngIf="valuesDuplicated">
+		{{ 'settings.evaluation_form.marking_criteria_values_should_be_unique' | translate }}
+	</div>
+
+	<div class="px-3 pb-3 pt-4 mt-4 border-top">
 		<hyr-button
+			icon="ri-add-circle-fill"
+			blockOn="sm"
+			type="btn-secondary"
+			size="btn-lg"
 			[label]="markingCriteria.length ? 'settings.evaluation_form.add_more' : 'settings.evaluation_form.add'"
 			(clicked)="addNewMarkingCriterionForm()"
 		>
 		</hyr-button>
-	</div>
-
-	<div class="form-group mb-2" *ngFor="let markingCriterionForm of markingCriteria.controls; index as i">
-		<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
-			<div class="col-lg-5">
-				<hyr-form-input [input]="markingCriterionName" [form]="$any(markingCriterionForm)"></hyr-form-input>
-			</div>
-			<div class="col-lg-4 mt-2 mt-lg-0">
-				<hyr-form-input [input]="markingCriterionValue" [form]="$any(markingCriterionForm)"></hyr-form-input>
-			</div>
-			<div class="col-lg-2 survey-delete-btn" *ngIf="markingCriteria.controls.length > 1">
-				<hyr-button type="btn-outline-primary" icon="delete" (clicked)="removeMarkingCriterionForm(i)">
-				</hyr-button>
-			</div>
-		</div>
-	</div>
-	<div class="text-danger fs-11 my-1" *ngIf="namesDuplicated">
-		{{ 'settings.evaluation_form.marking_criteria_names_should_be_unique' | translate }}
-	</div>
-	<div class="text-danger fs-11 my-1" *ngIf="valuesDuplicated">
-		{{ 'settings.evaluation_form.marking_criteria_values_should_be_unique' | translate }}
 	</div>
 </div>

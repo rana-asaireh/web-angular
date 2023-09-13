@@ -1,7 +1,5 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-
-import { SurveyBuilderWrapperComponent } from './survey-builder-wrapper.component';
 import { SurveyBuilderListComponent } from './survey-builder-list/survey-builder-list.component';
 import { SurveyListGuard } from './guards/list.guard';
 import { SurveyBuilderLayoutListComponent } from './survey-builder-layout-list/survey-builder-layout-list.component';
@@ -14,13 +12,12 @@ import { SurveyLayoutCreateGuard } from './guards/survey-layout-create.guard';
 import { SurveyThemeSubmitComponent } from './survey-theme/survey-theme-submit/survey-theme-submit.component';
 
 const routes: Routes = [
-	{ path: 'create', component: SubmitSurveyComponent, canActivate: [SurveyListGuard] },
+	{ path: 'survey-builder-list/create', component: SubmitSurveyComponent, canActivate: [SurveyListGuard] },
 	{
 		path: '',
-		component: SurveyBuilderWrapperComponent,
 		children: [
 			{
-				path: '',
+				path: 'survey-builder-list',
 				component: SurveyBuilderListComponent,
 				canActivate: [SurveyListGuard],
 			},
@@ -36,7 +33,7 @@ const routes: Routes = [
 		],
 	},
 	{ path: 'standard', component: StandardSurveyComponent, canActivate: [SurveyListGuard] },
-	{ path: 'update/:id', component: SubmitSurveyComponent, canActivate: [SurveyListGuard] },
+	{ path: 'survey-builder-list/update/:id', component: SubmitSurveyComponent, canActivate: [SurveyListGuard] },
 	{
 		path: 'layout/create',
 		component: SurveyLayoutEditorComponent,
