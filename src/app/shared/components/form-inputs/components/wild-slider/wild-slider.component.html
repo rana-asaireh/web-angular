@@ -1,4 +1,4 @@
-<div class="range-slider rtl" [formGroup]="form">
+<div class="range-slider" [formGroup]="form">
 	<div #tooltip id="tooltip"></div>
 	<input
 		#slider
@@ -13,7 +13,7 @@
 		(input)="valueChange($event)"
 	/>
 </div>
-<div class="d-flex justify-content-between rtl">
+<div class="d-flex justify-content-between">
 	<span>{{ input.config?.min || 0 }}%</span>
 	<span>{{ input.config?.max || 100 }}%</span>
 </div>
