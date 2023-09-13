@@ -12,6 +12,7 @@ import { Stage } from '@shared/models/stages.model';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-my-job-offer-stage',
@@ -82,7 +83,9 @@ export class MyJobOfferStageComponent implements OnInit {
 					this.isOfferActionButtonShown = false;
 					this.offerUpdated.emit();
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						this.translateService.instant('talent_acquisition.stage_name_approved_successfully', {
+							stageName: capitalizeSentences(this.stageName),
+						}),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
@@ -119,7 +122,9 @@ export class MyJobOfferStageComponent implements OnInit {
 				() => {
 					this.isOfferActionButtonShown = false;
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
+							stageName: capitalizeSentences(this.stageName),
+						}),
 						{
 							classname: 'bg-success text-light',
 							delay: TOAST_DEFAULT_DELAY,
@@ -138,8 +143,9 @@ export class MyJobOfferStageComponent implements OnInit {
 
 	openRejectModal(): void {
 		this.modalConfigInput.labels.modalTitle =
-			this.translateService.instant('job_seeker.stage_name_reject_offer', { stageName: this.stageName }) ||
-			'talent_acquisition.reject_offer';
+			this.translateService.instant('job_seeker.stage_name_reject_offer', {
+				stageName: capitalizeSentences(this.stageName),
+			}) || 'talent_acquisition.reject_offer';
 		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
 		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
 		this.modalConfigInput.validation.required = true;

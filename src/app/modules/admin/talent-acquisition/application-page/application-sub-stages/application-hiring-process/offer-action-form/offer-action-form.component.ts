@@ -19,6 +19,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Stage } from '@shared/models/stages.model';
 import { JOB_OFFER_LINK_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -173,10 +174,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService.shareOfferLetter($event).subscribe((response: { data: any; type: string }) => {
 			this.getApplicationOffers(true);
 			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS && $event.approvers?.length) {
-				this.toastMessage('talent_acquisition.offer_shared_with_approver');
+				this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
 			}
 			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE) {
-				this.toastMessage('talent_acquisition.offer_shared_with_candidate');
+				this.toastMessage('talent_acquisition.stage_name_shared_with_candidate');
 			}
 		});
 	}
@@ -203,11 +204,11 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		if (canUpdateApprovers && !$event.approversUpdated) {
 			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
-				this.toastMessage('talent_acquisition.offer_approvers_updated_successfully');
+				this.toastMessage('talent_acquisition.stage_name_approvers_updated_successfully'); //
 				if ($event.updatedApproversThroughShareWithCandidateModal) {
 					this.getApplicationOffers(true);
 					if (this.activeOffer?.approvers_first && $event.approvers?.length) {
-						this.toastMessage('talent_acquisition.offer_shared_with_approver');
+						this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
 					}
 				} else {
 					this.offerShared({
@@ -231,9 +232,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	toastMessage(message: string): void {
-		this.toastService.show(this.translationService.instant(message), {
-			classname: 'bg-success text-light',
-			delay: TOAST_DEFAULT_DELAY,
-		});
+		this.toastService.show(
+			this.translationService.instant(message, { stageName: capitalizeSentences(this.currentStageName) }),
+			{
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			},
+		);
 	}
 }

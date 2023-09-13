@@ -33,7 +33,7 @@
 				></hyr-button>
 				<hyr-button
 					*ngIf="offerHistory?.length"
-					label="talent_acquisition.offers_history"
+					[label]="'talent_acquisition.stage_name_offers_history' | translate: {stageName}"
 					(clicked)="showOffersHistoryModal()"
 					classes="btn-sm btn-outline-primary mt-2 mx-1"
 				></hyr-button>

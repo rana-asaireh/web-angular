@@ -3,7 +3,7 @@
 		<div class="col-12 col-xl-3 py-3 border-right border-bottom">
 			<div class="mx-3">
 				<div class="font-weight-bold">
-					<h5 class="fs-16">
+					<h5 class="fs-16 text-capitalize">
 						{{ 'talent_acquisition.offer_information_stage' | translate: { stageName } }}
 					</h5>
 					<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
@@ -27,7 +27,7 @@
 					</div>
 
 					<div>
-						<h5 class="fs-16">
+						<h5 class="fs-16 text-capitalize">
 							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName } }}
 						</h5>
 						<hyr-form-input
@@ -178,9 +178,11 @@
 			<div class="my-3 mx-4 d-flex flex-column h-100">
 				<ul ngbNav #nav="ngbNav" activeId="offer_letter" class="nav-tabs mb-4 border-bottom">
 					<li ngbNavItem="offer_letter">
-						<a ngbNavLink *ngIf="withRoutingDoc">{{ 'talent_acquisition.offer_letter' | translate }}</a>
+						<a ngbNavLink *ngIf="withRoutingDoc" class="text-capitalize">{{
+							'talent_acquisition.offer_letter_stage' | translate: { stageName }
+						}}</a>
 						<ng-template ngbNavContent>
-							<h4 class="text-center my-3 mx-2 fs-18">
+							<h4 class="text-center my-3 mx-2 fs-18 text-capitalize">
 								{{
 									'talent_acquisition.offer_letter_stage' | translate: { stageName }
 								}}

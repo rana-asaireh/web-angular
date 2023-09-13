@@ -11,6 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../../../../application-detail.service';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-shared-offer-action-item',
@@ -85,7 +86,9 @@ export class SharedOfferActionItemComponent implements OnInit {
 			() => {
 				this.offerUpdated.emit({ offer: this.sharedOffers, limit: this.page * 10 });
 				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					this.translateService.instant('talent_acquisition.stage_name_approved_successfully', {
+						stageName: capitalizeSentences(this.stageName),
+					}),
 					{
 						classname: 'bg-success text-light',
 					},
@@ -148,7 +151,9 @@ export class SharedOfferActionItemComponent implements OnInit {
 				() => {
 					this.offerUpdated.emit({ offer: this.sharedOffers, limit: this.page * 10 });
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
+							stageName: capitalizeSentences(this.stageName),
+						}),
 						{
 							classname: 'bg-success text-light',
 						},
