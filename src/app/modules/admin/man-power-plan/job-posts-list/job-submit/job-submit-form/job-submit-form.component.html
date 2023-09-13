@@ -398,23 +398,25 @@
 			class="col-md-6 d-flex py-3 align-items-end"
 			*ngFor="let inviewsDropdown of inviewsDropdowns; let i = index"
 		>
-			<hyr-dynamic-input-painter
-				[inputData]="inviewsDropdown"
-				[formGroup]="form"
-				(dropDownChanged)="inviewsDropdownChanged($event)"
-				(dropDownCleared)="inviewsDropdownChanged($event, true)"
-				(dropDownSearch)="loadInviewsJobs($event)"
-				[keyReference]="keyReference"
-				[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
-				class="col-md-8"
-			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				[inputData]="inviewsLanguageDropdowns[i]"
-				[formGroup]="form"
-				[keyReference]="keyReference"
-				[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
-				class="col-md-8"
-			></hyr-dynamic-input-painter>
+			<div class="w-100 d-flex">
+				<hyr-dynamic-input-painter
+					[inputData]="inviewsDropdown"
+					[formGroup]="form"
+					(dropDownChanged)="inviewsDropdownChanged($event)"
+					(dropDownCleared)="inviewsDropdownChanged($event, true)"
+					(dropDownSearch)="loadInviewsJobs($event)"
+					[keyReference]="keyReference"
+					[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
+					class="col-md-6"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="inviewsLanguageDropdowns[i]"
+					[formGroup]="form"
+					[keyReference]="keyReference"
+					[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
+					class="col-md-6"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">

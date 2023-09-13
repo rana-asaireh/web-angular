@@ -60,8 +60,13 @@ export class WildSliderComponent implements AfterViewInit {
 			const newValue = Number(((range?.value - range?.min) * 100) / (range.max - range.min));
 			const newPosition = 16 - newValue * 0.32;
 			tooltip.innerHTML = `<span>${range.value}</span>`;
-			tooltip.style.left = `calc(${newValue}% + (${newPosition}px))`;
+			document.dir === 'ltr'
+				? (tooltip.style.left = `calc(${newValue}% + (${newPosition}px))`)
+				: (tooltip.style.right = `calc(${newValue}% + (${newPosition}px))`);
 			range.style.setProperty('--range-progress', `calc(${newValue}% + (${newPosition}px))`);
+			if (document.dir === 'rtl') {
+				range.style.setProperty('transform', `rotate(180deg)`);
+			}
 		};
 		setValue();
 		if (addListener) {

@@ -1,5 +1,8 @@
 {
     "inviews": {
+        "current_subscription_suspended" : "الاشتراك الحالي غير فعال",
+        "and" : "و",
+        "no_remaining_credits" : "لا يوجد رصيد متبقي",
         "invited_inviews" : "تم دعوة المرشح لمقابلة انفيوز ",
         "withdrawed_inviews":"تم الغاء مقابلة انفيوز",
         "accepted_inviews" : "تم قبول دعوة مقابلة انفيوز من طرف المرشح",
@@ -22,7 +25,7 @@
         "targeted_profile_name" : "اسم السمات الخمس الكبرى",
         "job_name" : "اسم الوظيفة",
         "invited_on" : "تم دعوته بتاريخ",
-        "invalid_subscription" : "هذه الوظيفة غير مرتبطة مع انفيوز",
+        "invalid_subscription" : "ليس لديك اشتراك صالح",
         "copy_link" : "نسخ رابط الدعوة",
         "withdraw_the_invitation" : "سحب الدعوة",
         "withdrawed_invitation_successfully" : "تم سحب دعوة إنفيوز بنجاح",

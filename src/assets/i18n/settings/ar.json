@@ -309,6 +309,11 @@
     "templates": "القوالب",
     "roles": {
         "jobPost_inviews_jobs" : "وظائف إنفيوز",
+        "inviewsTargetedProfile" : "السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_create" : "إنشاء السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_list" : "قائمة السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_update" : "تعديل السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_delete" : "حذف السمات الخمس الكبرى لإنفيوز",
         "scoringCriteria": "معيار الترتيب",
         "jobApplication_update_approvers": "تحديث المعتمدين لطلب التوظيف",
         "agencies_employees_create": "انشاء موظفي الوكالات",
