@@ -59,6 +59,7 @@ export interface CandidateData {
 	gender: string;
 	job_post?: string;
 	cv_link?: string;
+	expected_monthly_salary_percentage_range?: string;
 }
 
 export interface AgencyModel extends PaginatedResponse {

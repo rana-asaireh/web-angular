@@ -22,7 +22,7 @@ import { usersSchema } from '@v2/search/schemas/users-schema';
 	styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
-	usersList: UsersList = { page: 0, limit: 0, totalDocs: 0 };
+	usersList!: UsersList;
 	websiteSettings!: WebsiteSettings;
 	searchLoading = false;
 	canCreate = false;
@@ -151,7 +151,6 @@ export class UsersListComponent implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	reset(event: FormGroup): void {

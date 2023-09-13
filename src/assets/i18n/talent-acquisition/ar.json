@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "is_listener" : "مستمع",
         "suggested_date" : "التواريخ المقترحة ({{time}})",
         "candidate_suggested_date" : "التواريخ المقترحة من المرشح ({{time}})",
         "candidate_rescheduled_interview" : "المرشح قدم طلب إعادة تعيين موعد المقابلة",
@@ -92,7 +93,6 @@
         "start_date": "تاريخ البدء",
         "end_date": "تاريخ الانتهاء",
         "s": "",
-        "word_document_hint": "صيغة العرض المرفق هي ملف وورد، لمراجعة العرض اضغط على مراجعة في الاسفل",
         "location": "موقع",
         "active": "نشيط",
         "professional_information": "معلومات مهنية",
@@ -624,6 +624,8 @@
         "experience_level_mismatch":"مستوى الخبرة للمتقدّم لطلب الوظيفة لا يتطابق مع مستوى الخبرة المطلوب لهذه الوظيفة، ",
         "age_group_mismatch":"الفئة العمريّة للمتقدّم لطلب الوظيفة لا تتطابق مع الفئة العمريّة المطلوبة لهذه الوظيفة، ",
         "gender_mismatch":"النّوع الاجتماعي للمتقدّم لطلب الوظيفة لا يتطابق مع النّوع الاجتماعي المطلوب لهذه الوظيفة، ",
+        "sector_mismatch":"قطاع هذا المرشح لا يتناسب مع القطاع المطلوب لهذه الوظيفة، ",
+        "functional_area_mismatch":"المجال الوظيفي لهذا المرشح لا يتطابق مع المجال الوظيفي المطلوب لهذه الوظيفة، ",
         "registration_form_mismatch":"نموذج التّسجيل للمتقدّم لطلب الوظيفة لا يتطابق مع نموذج التّسجيل المطلوب لهذه الوظيفة، ",
         "languages_mismatch":"لا يمتلك هذا المتقدّم لطلب الوظيفة أي لغة، ",
         "education_level_mismatch":"المستوى التّعليمي للمتقدّم لطلب الوظيفة لا يتطابق مع المستوى التّعليمي المطلوب لهذه الوظيفة، ",
@@ -691,11 +693,19 @@
          "mm":"د د",
         "cv": "السيرة الذاتية",
         "creation_date":"تاريخ الإنشاء",
-        "evaluation":"تقييم"
-
-
-,
+        "evaluation":"تقييم",
          "rank_this_candidate_manually_for_recruiter_preferences":"رتب هذا المرشح يدويًا لتفضيلات المجند",
-         "shortlist_candidate_to_job":"مرشح مباشر للوظيفة"
+         "shortlist_candidate_to_job":"مرشح مباشر للوظيفة",
+         "file_upload":"رفع ملف",
+         "import_bulk_feedback_v2":"رفع النموذج المعبأ",
+         "download_bulk_feedback_template_v2":"تحميل النموذج",
+         "bulk_file_upload_success_msg":"سيتم نقل جميع المرشحين بنجاح",
+         "bulk_file_upload_error_msg":"لن يتم نقل المرشحين التاليين",
+         "bulk_file_upload_validated_candidates_msg":"تم تحميل الملف بنجاح ، يمكنك إرسال المرشحين المعتمدين",
+        "bulk_file_upload_all_emails_error_msg":"جميع المرشحين لن يتم نقلهم",
+        "file_uploaded_successfully": "تم رفع الملف بنجاح مع {{count}} ايميل",
+        "file_upload_bulk_feedback":"التعليقات الجماعية باستخدام رفع الملف",
+         "wrong_bulk_feedback_template": "هذا القالب غير مقبول، الرجاء تحميل قالب التعليقات الجماعية ثم استخدمها",
+         "approver_name": "اسم المعتمد"
     }
 }

@@ -10,6 +10,8 @@ import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { StagesBuilderService } from '../../../stages-builder/stages-builder.service';
 import { DashboardService } from '../../service/dashboard.service';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-application-details',
@@ -73,10 +75,15 @@ export class ApplicationDetailsComponent implements OnChanges {
 
 	openApplicationsModal(stage: FunnelAnalytics): void {
 		this.modal = this.dashboardService.openJobApplicationsModal(stage.name as string);
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { stage: stage._id as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ stage: stage._id as string });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			this.loadApplications({ stage: stage._id as string, page: event?.[0] || 1 });
+			this.loadApplications({ stage: stage._id as string, page: event?.[0] || 1, email: event?.[1] || '' });
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
 			this.loadApplications({ stage: stage._id as string, page: 1, email: search });
@@ -87,7 +94,7 @@ export class ApplicationDetailsComponent implements OnChanges {
 		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
-			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
+			.getApplicationsDetails(objectWithoutNullableDataV2(params), dashboardFilterQueryString.toString())
 			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);

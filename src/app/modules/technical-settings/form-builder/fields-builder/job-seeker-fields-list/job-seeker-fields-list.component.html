@@ -49,7 +49,7 @@
 		</div>
 		<div class="col-12">
 			<hyr-pagination
-				*ngIf="jobSeekerFieldsList && jobSeekerFieldsList.totalPages > 1"
+				*ngIf="jobSeekerFieldsList"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"

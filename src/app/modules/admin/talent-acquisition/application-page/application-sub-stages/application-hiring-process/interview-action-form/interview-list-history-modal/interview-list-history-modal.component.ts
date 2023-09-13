@@ -42,6 +42,7 @@ export class InterviewListHistoryModalComponent implements OnInit {
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.application = this.application;
+		modal.componentInstance.interview = interview;
 		modal.result.then(
 			() => {},
 			() => {},

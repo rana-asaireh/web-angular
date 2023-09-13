@@ -28,12 +28,15 @@ export class SuggestedJobsComponent implements OnInit {
 	getSuggestedJobs(page = 1): void {
 		this.jobsService.getSuggestedJobs(page).subscribe(response => {
 			this.suggestedJobs = response;
-			this.paginationService.setPagination(response.page || 1, response.totalDocs || 0, response.limit || 10);
+			this.paginationService.setPagination(
+				this.paginationService.pagination.page,
+				response.totalDocs || 0,
+				response.limit || 10,
+			);
 		});
 	}
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

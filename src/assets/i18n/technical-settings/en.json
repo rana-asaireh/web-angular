@@ -178,6 +178,11 @@
         "system_expiration_date":"System Expiration Date",
         "system_remaining_days":"System Remaining Days",
         "enable_expired_system":"Enable Expired System",
-         "renew_system_remaining_days":"Renew System Remaining Days"
+         "renew_system_remaining_days":"Renew System Remaining Days",
+         "hide_question_weight":"Hide question weight",
+         "upload_cv_educational_qualification_required":"Upload cv - educational qualification required",
+         "upload_cv_years_of_experience_required":"Upload cv - years of experience required",
+        "upload_cv_expected_salary_percentage_range_enabled":"Upload cv - expected salary percentage range enabled",
+         "evaluation_form_general_comments_required":"Evaluation form general comments is required"
     }
 }

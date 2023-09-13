@@ -6,7 +6,7 @@
 					[actions]="actions"
 					[applicantData]="applicantData"
 					[jobDetails]="jobDetails"
-					(tagsAdded)="concatenateTags($event)"
+					(tagsAdded)="generateTags($event)"
 					(applicationRated)="reloadApplication.emit()"
 					(applicationRanked)="reloadApplication.emit()"
 					(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
@@ -20,7 +20,7 @@
 		<ng-template #itemTemplate>
 			<div
 				class="d-flex flex-wrap p-3 justify-content-between row-gap-2 no-gutters"
-				[ngClass]="[canViewApplicantDetails ? 'cursor-pointer' : '']"
+				[ngClass]="[canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : '']"
 			>
 				<div class="d-flex col-12 col-lg-5">
 					<hyr-form-input
@@ -175,7 +175,7 @@
 		<hyr-candidate-tags-modal
 			[isDisabled]="isTagSubmitButtonDisabled"
 			(closeModal)="closeModal()"
-			(submitTags)="concatenateTags($event)"
+			(submitTags)="generateTags($event)"
 			[jobSeekerData]="applicantData.jobseeker"
 		></hyr-candidate-tags-modal>
 	</ng-template>

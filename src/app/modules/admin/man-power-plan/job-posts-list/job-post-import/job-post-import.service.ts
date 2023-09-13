@@ -25,7 +25,14 @@ export class JobPostImportService {
 				values.push(cell?.value?.toString() || '');
 			}
 		});
-		const headers: string[] = (header?.values as string[]) || [];
+		let headers: string[] = [];
+		if (Array.isArray(header.values)) {
+			headers = header.values?.map((value: Excel.CellRichTextValue | Excel.CellValue) =>
+				(value as Excel.CellRichTextValue)?.richText
+					? (value as Excel.CellRichTextValue)?.richText?.map((item: Excel.RichText) => item.text).join('')
+					: value?.toString() || '',
+			);
+		}
 		const orgStructureColIndex = headers.findIndex(col => ['Org Structure', 'الهيكل التنظيمي'].includes(col));
 		const recruiterColIndex = headers.findIndex(col => ['Recruiters', 'مسؤول التوظيف'].includes(col));
 		const orgStructColsCount = recruiterColIndex - orgStructureColIndex - 1;

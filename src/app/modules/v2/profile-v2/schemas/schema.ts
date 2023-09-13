@@ -364,6 +364,18 @@ export const schema: Schema[] = [
 						},
 						dependency: [],
 					},
+					{
+						key: 'expected_monthly_salary_percentage_range',
+						label: 'expected_monthly_salary_percentage_range',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+						config: {
+							translationsPrefix: 'fields_list',
+						},
+					},
+					//TODO:: implement expected_monthly_salary_percentage new requirement
+					// ...((this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter()) && {
+					// 	expected_monthly_salary_percentage_range: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+					// }),
 				],
 			},
 		],
@@ -847,9 +859,6 @@ export const schema: Schema[] = [
 				label: 'job_seeker.tags_label',
 				value: '',
 				dataSource: 'tags',
-				validations: {
-					exists: true,
-				},
 				config: {
 					isSearchable: true,
 					addTag: true,
