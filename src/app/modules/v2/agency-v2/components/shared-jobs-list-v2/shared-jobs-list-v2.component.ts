@@ -91,6 +91,5 @@ export class SharedJobsListV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

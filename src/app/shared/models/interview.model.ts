@@ -67,8 +67,9 @@ export interface By {
 }
 
 export interface Interviewer {
-	evaluation_form: EvaluationFormGetModel;
+	evaluation_form?: EvaluationFormGetModel;
 	interviewer: Admin;
+	listener: boolean;
 }
 
 export interface InterviewApprover {

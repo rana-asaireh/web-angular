@@ -83,12 +83,12 @@
 
 					<hyr-pagination
 						(valueChange)="changeCountriesPage($event)"
-						[page]="countriesPagination.page"
-						[collectionSize]="countriesPagination.collectionSize"
-						[pageSize]="countriesPagination.pageSize"
+						[page]="paginationService.pagination.page"
+						[collectionSize]="paginationService.pagination.collectionSize"
+						[pageSize]="paginationService.pagination.pageSize"
 						class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
 						[maxSize]="2"
-						*ngIf="countriesList && countriesList.totalPages > 1"
+						*ngIf="countriesList"
 					></hyr-pagination>
 				</div>
 			</ng-template>

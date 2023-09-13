@@ -140,6 +140,8 @@ import { IconCardComponent } from './components/icon-card/icon-card.component';
 import { ProfileImageComponent } from '@v2/profile-v2/components/profile-v2/profile-image/profile-image.component';
 import { InterviewDateTimePopUpComponent } from './components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { DateComponent } from './components/date/date.component';
+import { HtmlPreviewComponent } from './components/html-preview/html-preview.component';
+import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -237,6 +239,7 @@ const components = [
 	ConvertScorePipe,
 	InfoCardComponent,
 	DashboardModalComponent,
+	DashboardExportComponent,
 	UpdateJoiningDateComponent,
 	CountdownTimerComponent,
 	NameContainerComponent,
@@ -267,6 +270,7 @@ const components = [
 	FolderShapedButtonComponent,
 	IconCardComponent,
 	DateComponent,
+	HtmlPreviewComponent,
 ];
 
 @NgModule({

@@ -112,6 +112,5 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		scrollTo();
-		this.paginationService.updateURL();
 	}
 }

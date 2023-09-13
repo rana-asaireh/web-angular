@@ -273,7 +273,8 @@
         "email": "Email",
         "contract_types":"Contract Types",
         "countries_and_cities_are_ranked_alphabetically":"Countries & Cities are ranked alphabetically",
-        "contract_periods":"Contract Periods"
+        "contract_periods":"Contract Periods",
+        "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -751,7 +752,11 @@
         "contractPeriod_update":"Contract period - Update",
         "contractPeriod_delete":"Contract period - Delete",
         "Officer" : "Officer",
-        "candidateSearch_blacklist":"CandidateSearch - Blacklist"
+        "candidateSearch_blacklist":"CandidateSearch - Blacklist",
+         "expectedMonthlySalaryPercentageRanges":"Expected monthly salary percentage ranges",
+        "expectedMonthlySalaryPercentageRanges_create":"Expected salary percentage ranges - Create",
+        "expectedMonthlySalaryPercentageRanges_update":"Expected salary percentage ranges - Update",
+        "expectedMonthlySalaryPercentageRanges_delete":"Expected salary percentage ranges - Delete"
 
     },
     "evaluation_form": {
@@ -1312,7 +1317,9 @@
         "static_approvers":"Static Approvers",
          "number_of_approvers":"Number Of Approvers",
          "approver": "Approver",
-         "hiring manager":"Hiring Manager"
+         "hiring manager":"Hiring Manager",
+         "level1_incharge": "Level 1",
+         "level2_incharge": "Level 2"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",
@@ -1469,7 +1476,7 @@
         "icon": "Icon",
         "accepted_types": "Accepted Types",
         "with_bar": "With Bar",
-        "vertical": "Vertical",
+        "vertical_key": "Vertical",
         "is_unique": "Is Unique",
         "set_as_background": "Set As Background",
         "same_field_already_added": "Composite Contains Same Field Already Added",

@@ -110,9 +110,11 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
 	FILTER_BY: 'filter_by',
+	FILE_UPLOAD: 'file_upload',
 };
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
+export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
 
 export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const LOGIN_PROVIDERS = {

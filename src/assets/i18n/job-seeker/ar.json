@@ -260,6 +260,7 @@
         "agency": "الوكالة",
         "agencies": "الوكالات",
         "preferred_currency": "العملة المفضلة",
+        "expected_monthly_salary_percentage_range":"نطاق نسبة الراتب الشهري المتوقع",
         "thirty_second_upload_video": "تحميل فيديو مدته 30 ثانية",
         "profile_video_new": "فيديو",
         "other_information": "معلومات أخرى",

@@ -35,6 +35,7 @@
 					(sortingCriteriaUpdated)="getJobDetails(jobId)"
 					[stagesList]="stagesList"
 					[websiteSettings]="websiteSettings"
+					[selectedApplicantsIds]="selectedApplicantsIds"
 					class="w-lg-100"
 				></hyr-applicants-top-bar>
 				<hyr-back
@@ -97,6 +98,7 @@
 							(sortingCriteriaUpdated)="getJobDetails(jobId)"
 							[stagesList]="stagesList"
 							[websiteSettings]="websiteSettings"
+							[selectedApplicantsIds]="selectedApplicantsIds"
 							*ngIf="jobDetails"
 							class="w-100"
 						></hyr-applicants-top-bar>
@@ -132,6 +134,7 @@
 				(sortingCriteriaUpdated)="getJobDetails(jobId)"
 				[stagesList]="stagesList"
 				[websiteSettings]="websiteSettings"
+				[selectedApplicantsIds]="selectedApplicantsIds"
 			></hyr-applicants-top-bar>
 		</div>
 		<div class="bg-white p-4" *ngIf="questionnaireFilters?.filters?.length">

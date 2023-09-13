@@ -69,8 +69,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	}
 
 	changePage(page: number): void {
-		this.paginationService.pagination.page = page;
-		this.paginationService.updateURL();
+		this.paginationService.changePage(page);
 	}
 
 	loadCandidates(): void {
@@ -83,8 +82,11 @@ export class CareerFairEventDetailsComponent implements OnInit {
 			.subscribe((data: ElasticResponse) => {
 				this.elasticData = data;
 				this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
-				this.paginationService.pagination.collectionSize = this.candidates.totalDocs;
-				this.paginationService.pagination.pageSize = this.candidates.limit;
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					this.candidates.totalDocs,
+					this.candidates.limit,
+				);
 			});
 	}
 

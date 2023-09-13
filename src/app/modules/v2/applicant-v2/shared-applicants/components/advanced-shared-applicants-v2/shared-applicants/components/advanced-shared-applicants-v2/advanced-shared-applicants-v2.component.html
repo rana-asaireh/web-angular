@@ -26,7 +26,11 @@
 			<span class="font-weight-bold mr-2">{{ numberOfSharedOffer }} </span
 			><span class="text-color">{{ 'talent_acquisition.shared_applicants' | translate }}</span>
 		</p>
-		<hyr-dynamic-input-painter [inputData]="sortInput" (checkboxUpdated)="addSortToUrl($event)">
+		<hyr-dynamic-input-painter
+			[inputData]="sortInput"
+			[formGroup]="formGroup"
+			(checkboxUpdated)="addSortToUrl($event)"
+		>
 		</hyr-dynamic-input-painter>
 	</div>
 	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
@@ -220,7 +224,6 @@
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="applicantsList && applicantsList.totalPages > 1"
 		class="d-flex align-items-end justify-content-end flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

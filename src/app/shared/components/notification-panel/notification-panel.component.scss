@@ -15,3 +15,10 @@ ul {
 .notification-seen {
 	opacity: 0.6;
 }
+@media (max-width: map-get($grid-breakpoints, 'lg')) {
+	aside {
+		&.open {
+			width: 100%;
+		}
+	}
+}

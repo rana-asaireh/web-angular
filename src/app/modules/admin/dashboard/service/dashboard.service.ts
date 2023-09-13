@@ -136,10 +136,19 @@ export class DashboardService {
 			},
 		);
 	}
+	//event: { id: string; input?: Input }
+	exportToExcel(data: {
+		path: string;
+		params: { [key: string]: string | number };
+		dashboardFilterQueryString: string;
+	}): Observable<any> {
+		return this.http.get<any>(`${data.path}?${data.dashboardFilterQueryString}`, { params: data.params });
+	}
 
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = title;
+
 		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
 		modal.componentInstance.columns = [
 			{
@@ -292,6 +301,7 @@ export class DashboardService {
 		modal.componentInstance.searchKey = 'job_title';
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
+		modal.componentInstance.path = apiPaths.dashboard.exportRjectedOffersToExcel;
 
 		modal.componentInstance.inputsFilterSchema = [
 			{

@@ -310,8 +310,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.options = data.docs?.map((role: Role) => {
 						return {
 							_id: role._id,
-							option: role.translations?.[this.userLanguage]?.name || role.name,
-							label: role.translations?.[this.userLanguage]?.name || role.name,
+							option:
+								role?.fixed && role?.translations
+									? role.translations?.[this.userLanguage]?.name
+									: role.name,
+							label:
+								role?.fixed && role?.translations
+									? role.translations?.[this.userLanguage]?.name
+									: role.name,
 						};
 					});
 					this.loadDataScroll(filterInput, param.page, loadMoreContent, data.nextPage, filterOptions);

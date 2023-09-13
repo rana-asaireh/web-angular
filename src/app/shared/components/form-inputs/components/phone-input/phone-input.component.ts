@@ -1,4 +1,14 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	ElementRef,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	ViewChild,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
@@ -8,7 +18,7 @@ import * as intlTelInput from 'intl-tel-input';
 	templateUrl: './phone-input.component.html',
 	styleUrls: ['./phone-input.component.scss'],
 })
-export class PhoneInputComponent implements OnInit, AfterViewInit {
+export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() public options: intlTelInput.Options = {
@@ -36,6 +46,11 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 			config: {},
 			placeholder: '',
 		};
+	}
+	ngOnChanges(): void {
+		if (this.input?.searchable) {
+			this.form.patchValue({ [this.input.key]: this.input.value });
+		}
 	}
 
 	ngOnInit(): void {}

@@ -107,7 +107,6 @@ export class InterviewsV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 	reset($event: FormGroup): void {
