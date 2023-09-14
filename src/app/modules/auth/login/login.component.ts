@@ -173,6 +173,10 @@ export class LoginComponent implements OnInit {
 				});
 			} else if (queryParams.token) {
 				this.uaePassAccessToken = queryParams.token;
+			} else if (queryParams.error) {
+				this.toastService.show(this.translateService.instant(`login.user_cancelled_login`), {
+					classname: 'bg-danger text-light',
+				});
 			}
 		});
 	}
