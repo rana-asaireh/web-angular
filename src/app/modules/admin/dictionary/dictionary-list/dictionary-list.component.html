@@ -1,51 +1,67 @@
-<div class="w-100 h-100 bg-white">
-	<div class="page-head">
-		<span class="font-weight-bold text-capitalize">{{ category }}</span>
-		<div class="d-flex align-items-center">
+<div class="w-100 h-100">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<ng-template #item>
+			<hyr-button
+				*ngIf="canSync"
+				label="settings.dictionary.sync_translations"
+				icon="ri-refresh-line"
+				(clicked)="syncTranslations()"
+				size="btn-lg"
+				type="btn-secondary"
+				[block]="true"
+				class="w-lg-100"
+			>
+			</hyr-button>
 			<hyr-button
 				*ngIf="canCreate"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
 				label="settings.dictionary.create_new"
+				[block]="true"
+				class="w-lg-100"
 				(clicked)="openCreateDictionaryModal()"
 			>
 			</hyr-button>
-			<hyr-button *ngIf="canSync" label="settings.dictionary.sync_translations" (clicked)="syncTranslations()">
-			</hyr-button>
-		</div>
-	</div>
-	<div class="p-3 col-4">
-		<hyr-shared-filters [hideFilter]="true" [form]="form"></hyr-shared-filters>
-	</div>
-	<div class="p-3 border-top">
+		</ng-template>
+	</hyr-page-header-wrapper>
+	<div class="mt-3">
 		<hyr-spinner *ngIf="!dictionaryItemsList"></hyr-spinner>
-		<table class="table" *ngIf="dictionaryItemsList">
+		<table class="table text-left" *ngIf="dictionaryItemsList">
 			<tr>
-				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
+				<th scope="col" class="text-headings table-header-item">
 					{{ 'settings.dictionary.key' | translate }}
 				</th>
-				<th
-					scope="col"
-					*ngFor="let lang of languages"
-					class="text-headings border-bottom border-primary border-top-0"
-				>
+				<th scope="col" *ngFor="let lang of languages" class="text-headings table-header-item">
 					{{ lang.name }}
 				</th>
-				<th scope="col" class="text-headings border-bottom border-primary border-top-0 text-right">
+				<th scope="col" class="text-headings text-right table-header-item">
 					{{ 'settings.dictionary.actions' | translate }}
 				</th>
 			</tr>
 			<tbody>
-				<tr class="border-bottom" *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i">
-					<td class="text-headings break-word-all fs-16">{{ dictionaryItem.key }}</td>
-					<td class="text-body fs-16" *ngFor="let lang of languages; index as i">
+				<tr *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i" class="table-row">
+					<td class="text-headings break-word-all fs-16 table-truncate-cell" [title]="dictionaryItem.key">
+						{{ dictionaryItem.key }}
+					</td>
+					<td
+						class="text-body fs-16 table-truncate-cell"
+						*ngFor="let lang of languages; index as i"
+						[title]="getLanguageValue(lang, dictionaryItem)"
+					>
 						{{ getLanguageValue(lang, dictionaryItem) }}
 					</td>
-					<td class="d-flex justify-content-end">
-						<hyr-button *ngIf="canEdit" icon="edit" (clicked)="openEditDictionaryModal(dictionaryItem)">
+					<td class="d-flex gap-1 justify-content-end">
+						<hyr-button
+							type="btn-outline-dark"
+							*ngIf="canEdit"
+							icon="ri-pencil-fill"
+							(clicked)="openEditDictionaryModal(dictionaryItem)"
+						>
 						</hyr-button>
 						<hyr-button
 							*ngIf="canDelete"
-							type="btn-outline-primary"
-							icon="delete"
+							type="btn-outline-danger"
+							icon="ri-delete-bin-fill"
 							(clicked)="deleteDictionaryItem(dictionaryItem)"
 						></hyr-button>
 					</td>

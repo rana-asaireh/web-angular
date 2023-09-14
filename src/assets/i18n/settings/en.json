@@ -1603,6 +1603,7 @@
         "actions": "Actions",
         "add_new_dictionary": "Add New Dictionary",
         "edit_dictionary": "Edit Dictionary",
+        "update_dictionary": "Update Dictionary",
         "submit": "Submit",
         "cancel": "Cancel",
         "dictionary_entry_created_successfully": "Dictionary entry created successfully",
