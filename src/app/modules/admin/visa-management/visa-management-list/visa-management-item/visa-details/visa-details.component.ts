@@ -12,7 +12,6 @@ import { VisaManagementItemGetModel } from '@shared/models/visa-management.model
 })
 export class VisaDetailsComponent implements OnInit {
 	@Input() visa!: VisaManagementItemGetModel;
-	@Input() primaryColor = '';
 	formattedAllowedNationalities = '';
 	modalSchema: ModalWrapper = {
 		title: 'settings.visa_management.visa_details',
