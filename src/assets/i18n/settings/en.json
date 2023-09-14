@@ -1682,7 +1682,9 @@
     "dynamic_document": {
         "header_text": "Dynamic Documents",
         "create_new": "Create new dynamic document",
+        "create_new_key": "Create New Dynamic Document",
         "update": "Update dynamic document",
+        "edit": "Edit Dynamic Document",
         "name": "Name",
         "content": "Content",
         "dynamic_document_created_successfully": "Dynamic document created successfully",

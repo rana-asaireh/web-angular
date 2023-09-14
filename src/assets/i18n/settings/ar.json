@@ -1653,7 +1653,9 @@
         "dynamic_document": {
             "header_text": "المستند الديناميكي",
             "create_new": "إنشاء مستند جديد",
+            "create_new_key": "إنشاء مستند جديد",
             "update": "تحديث المستند",
+            "edit": "تحرير المستند",
             "name": "إسم المستند",
             "content": "المحتوى",
             "dynamic_document_created_successfully": "تم إنشاء مستند ديناميكي بنجاح!",

@@ -2,30 +2,40 @@
 	class="d-flex justify-content-between list-card align-items-center p-3 rounded w-100"
 	[ngClass]="{ 'bg-white': whiteBackGround, 'bg-body': !whiteBackGround }"
 >
-	<div class="content-max-width text-left" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
+	<div class="text-left" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
 		<div class="d-flex">
-			<div class="image-container pr-2" *ngIf="isIconCard && iconPath">
-				<img
-					[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(iconPath))"
-					[alt]="iconPath"
-				/>
+			<i
+				*ngIf="iconClass"
+				[ngClass]="iconClass"
+				class="d-flex align-items-center justify-content-center icon-container mr-2 bg-primary-100 p-3 text-primary rounded-lg"
+			></i>
+			<div>
+				<div class="d-flex">
+					<div class="image-container pr-2" *ngIf="isIconCard && iconPath">
+						<img
+							[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(iconPath))"
+							[alt]="iconPath"
+						/>
+					</div>
+					<div
+						[title]="label"
+						class="text-truncate-lg-one-line fs-14 font-weight-bold word-break-all mr-4"
+						[innerHTML]="label"
+					></div>
+					<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
+						- {{ 'settings.theme.active' | translate }}
+					</div>
+					<div class="text-danger mx-1" *ngIf="showActiveLabel && !isActive">
+						- {{ 'settings.theme.inactive' | translate }}
+					</div>
+				</div>
+				<div class="mt-1 fs-12 text-color" *ngIf="createdOn">
+					{{ 'settings.created_on' | translate }} <hyr-date [date]="createdOn" [withTime]="false"></hyr-date>
+				</div>
 			</div>
-			<div
-				[ngbTooltip]="label"
-				class="label-width fs-14 font-weight-bold word-break-all text-lg-truncate"
-				[innerHTML]="label"
-			></div>
-			<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
-				- {{ 'settings.theme.active' | translate }}
-			</div>
-			<div class="text-danger mx-1" *ngIf="showActiveLabel && !isActive">
-				- {{ 'settings.theme.inactive' | translate }}
-			</div>
-		</div>
-		<div class="mt-2 fs-12 text-color" *ngIf="createdOn">
-			{{ 'settings.created_on' | translate }} <hyr-date [date]="createdOn" [withTime]="false"></hyr-date>
 		</div>
 	</div>
+
 	<div>
 		<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-center gap-1">
 			<hyr-button
