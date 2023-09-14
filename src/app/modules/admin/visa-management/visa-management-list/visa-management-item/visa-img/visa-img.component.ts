@@ -10,7 +10,6 @@ export class VisaImgComponent implements OnInit {
 	primaryColor = '';
 
 	ngOnInit(): void {
-		console.log(this.isVisaItem);
 		this.primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary');
 	}
 }
