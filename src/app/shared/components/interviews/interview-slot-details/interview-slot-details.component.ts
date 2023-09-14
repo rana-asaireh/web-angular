@@ -60,7 +60,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 			?.map(
 				interviewer =>
 					this.fullNamePipe.transform(interviewer.interviewer) +
-					(this.jobSeekerView
+					(this.jobSeekerView || !interviewer?.evaluation_form
 						? ''
 						: '<span class="text-primary"> (' + interviewer.evaluation_form?.name + ')</span>'),
 			)

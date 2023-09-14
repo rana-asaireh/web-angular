@@ -3,13 +3,11 @@
 		<a
 			class="p-4 text-white icomoon-facebook facebook-bg primary-radius d-block overflow-hidden position-relative mx-2 social-media-icons-container cursor-pointer"
 			(click)="onSocialIconClicked('https://www.facebook.com/sharer/sharer.php?u=')"
-			[ngbTooltip]="'job_seeker.facebook_url' | translate"
 			*ngIf="socialMediaSettings.show_facebook_icon"
 		></a>
 		<a
-			class="p-4 text-white icomoon-twitter twitter-bg primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
-			(click)="onSocialIconClicked('https://twitter.com/intent/tweet?url=')"
-			[ngbTooltip]="'job_seeker.twitter_url' | translate"
+			class="p-3 text-white icomoon-twitter-x bg-dark primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
+			(click)="onSocialIconClicked('https://x.com/intent/tweet?url=')"
 			*ngIf="socialMediaSettings.show_twitter_icon"
 		></a>
 	</div>
@@ -17,13 +15,11 @@
 		<a
 			class="p-4 text-white icomoon-linkedin2 linkedin-bg primary-radius d-block overflow-hidden position-relative mx-2 social-media-icons-container cursor-pointer"
 			(click)="onSocialIconClicked('https://www.linkedin.com/sharing/share-offsite/?url=')"
-			[ngbTooltip]="'job_seeker.linkedin_url' | translate"
 			*ngIf="socialMediaSettings.show_linkedIn_icon"
 		></a>
 		<a
 			class="p-4 text-white icomoon-whatsapp whatsapp-bg primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
 			(click)="onSocialIconClicked('https://api.whatsapp.com/send?text=')"
-			[ngbTooltip]="'job_seeker.whatsapp_url' | translate"
 			*ngIf="socialMediaSettings.show_whatsapp_icon"
 		></a>
 	</div>

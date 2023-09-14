@@ -15,6 +15,7 @@ export class FormInputComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
 	@Input() block = false;
+	@Input() isLoading = false;
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() textBoxChange = new EventEmitter<any>();
 	@Output() textBoxBlur = new EventEmitter<any>();

@@ -90,7 +90,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.skype',
-		placeholder: 'job_seeker.url_placeholder_skype',
+		placeholder: 'job_seeker.skype_id_placeholder',
 		validation: {
 			required: false,
 		},

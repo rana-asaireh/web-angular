@@ -50,6 +50,7 @@ import { HospitalsComponent } from './hospitals/hospitals.component';
 import { ContractTypesComponent } from './contract-types/contract-types.component';
 import { SubmitHospitalModalComponent } from './submit-hospital-modal/submit-hospital-modal.component';
 import { ContractPeriodsComponent } from './contract-periods/contract-periods.component';
+import { ExpectedSalaryPercentageRangesComponent } from './expected-salary-percentage-ranges/expected-salary-percentage-ranges.component';
 
 @NgModule({
 	declarations: [
@@ -97,6 +98,7 @@ import { ContractPeriodsComponent } from './contract-periods/contract-periods.co
 		ContractTypesComponent,
 		SubmitHospitalModalComponent,
 		ContractPeriodsComponent,
+		ExpectedSalaryPercentageRangesComponent,
 	],
 	imports: [
 		CommonModule,

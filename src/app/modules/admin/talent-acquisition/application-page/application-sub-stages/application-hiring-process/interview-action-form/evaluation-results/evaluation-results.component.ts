@@ -26,6 +26,7 @@ export class EvaluationResultsComponent implements OnInit {
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
 	@Output() averageScoreCalculated = new EventEmitter();
+	@Input() interview?: InterviewGETModel;
 	canViewEvaluation = false;
 	allEvaluationResults: Evaluation[] = [];
 	averageScore = 0;
@@ -71,8 +72,9 @@ export class EvaluationResultsComponent implements OnInit {
 			this.averageScore = (this.averageScore / 100.0) * this.scoreFullMark;
 		}
 		this.averageScoreCalculated.emit({ score: this.averageScore, scoreFullMark: this.scoreFullMark });
-		this.interviewers.forEach(interviewer => {
+		this.interviewers?.forEach(interviewer => {
 			if (
+				!interviewer.listener &&
 				!this.evaluationResults.find(
 					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
 				)
@@ -84,7 +86,7 @@ export class EvaluationResultsComponent implements OnInit {
 						middle_name: interviewer.interviewer.middle_name,
 						last_name: interviewer.interviewer.last_name,
 					},
-				} as any);
+				} as Evaluation);
 			}
 		});
 	}

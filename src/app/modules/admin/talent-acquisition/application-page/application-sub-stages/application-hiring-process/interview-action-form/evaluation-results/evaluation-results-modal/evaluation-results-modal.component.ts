@@ -3,7 +3,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Interviewer } from '@shared/models/interview.model';
+import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
@@ -24,6 +24,8 @@ export class EvaluationResultsModalComponent {
 		title: 'talent_acquisition.evaluation_details',
 		isSubmitButtonShown: false,
 	};
+	@Input() interview?: InterviewGETModel;
+
 	constructor(public modal: NgbActiveModal) {}
 	averageScoreCalculated($event: { score: number; scoreFullMark: number }): void {
 		[this.calculatedAverageScore, this.scoreFullMark] = [$event.score, $event.scoreFullMark];

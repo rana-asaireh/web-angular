@@ -50,7 +50,8 @@
 
 <!--for group pf related set of checkboxes -->
 <div
-	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
+	[ngClass]="[input.config?.direction || '', input?.config?.vertical ? 'flex-column' : 'flex-row']"
+	class="d-flex"
 	*ngIf="input.config?.values && input.config?.values.length"
 >
 	<ng-container *ngFor="let checkBox of input.config?.values">

@@ -27,6 +27,7 @@ import { Datepicker } from '@shared/components/form-inputs/components/datepicker
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -58,6 +59,7 @@ export class JobActionsComponent implements OnInit {
 		private activeModal: NgbActiveModal,
 		private localStorageService: LocalStorageService,
 		private route: ActivatedRoute,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	init(): void {
@@ -254,10 +256,21 @@ export class JobActionsComponent implements OnInit {
 		const params = {
 			job_post: this.jobPost._id,
 		};
-		this.jobPostListService.exportApplications(params).subscribe((data: { file_key: string }) => {
-			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
-		});
+		this.talentAcquisitionService.exportApplications(params).subscribe(
+			() => {
+				this.toastService.show(
+					this.translate.instant('man_power_plan.the_application_list_report_will_be_sent_to_your_email'),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+			},
+			() => {
+				this.toastService.show(this.translate.instant('man_power_plan.the_application_list_report_failed'), {
+					classname: 'bg-danger text-light',
+				});
+			},
+		);
 	}
 
 	openConfirmation(action: any): void {

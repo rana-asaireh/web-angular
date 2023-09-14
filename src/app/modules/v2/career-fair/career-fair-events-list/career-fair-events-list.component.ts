@@ -70,9 +70,11 @@ export class CareerFairEventsListComponent implements OnInit {
 		this.careerFairEventsService.getAll({ ...this.filter, page: this.paginationService.pagination.page }).subscribe(
 			(data: CareerFairEventList) => {
 				this.careerFairEventList = data;
-				this.paginationService.pagination.page = data.page || 1;
-				this.paginationService.pagination.pageSize = data.limit;
-				this.paginationService.pagination.collectionSize = data.totalDocs;
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					data.totalDocs,
+					data.limit,
+				);
 				this.isLoading = false;
 			},
 			() => {
@@ -83,7 +85,6 @@ export class CareerFairEventsListComponent implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	createEvent(): void {

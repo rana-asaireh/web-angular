@@ -187,8 +187,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
-		this.checkIfInterviewStage();
-		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
+		this.checkAndFillInterviewStageActions();
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -205,6 +204,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	}
 
 	stageSelected(stage: Stage): void {
+		// if it's the same stage don't do anything as it's not new.
 		if (this.activeStage === stage) {
 			return;
 		}
@@ -214,9 +214,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
+		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
-		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
+		this.checkAndFillInterviewStageActions();
 	}
 
 	getApplicantsList(
@@ -276,7 +277,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 
@@ -360,6 +360,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		caused_by?: string;
 		notify_candidate?: boolean;
 		bulk_back_to_stage: boolean;
+		file_upload_selected_applicantsIds?: string[];
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -386,7 +387,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
 			selection_criteria: $event.selectionCriteria,
-			selected_applications: this.selectedApplicantsIds,
+			selected_applications:
+				$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+					? $event.file_upload_selected_applicantsIds
+					: this.selectedApplicantsIds,
 			all_applications: !!this.selectedAll,
 			search_query: this.searchQuery,
 			rejection_reason: $event.rejection_reason,
@@ -594,6 +598,20 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			});
 			this.reset();
 		});
+	}
+
+	checkAndFillInterviewStageActions(): void {
+		const interviewBulkFeedbackObject = {
+			key: BULK_ACTIONS.INTERVIEW,
+			label: 'talent_acquisition.bulk_interview',
+			roles: [FIXED_ROLES.recruiter.key],
+		};
+		if (
+			this.interviewStage &&
+			!this.selectionActions.some(action => action.key === interviewBulkFeedbackObject.key)
+		) {
+			this.selectionActions.push(interviewBulkFeedbackObject);
+		}
 	}
 
 	ngOnDestroy(): void {

@@ -122,6 +122,5 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

@@ -53,13 +53,16 @@ export class VisaManagementListComponent implements OnInit {
 			.getAllVisas({ page, visa_number: this.searchQuery, status: this.searchFilter })
 			.subscribe(response => {
 				this.visaList = response;
-				this.paginationService.setPagination(response.page || 1, response.totalDocs, response.limit);
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					response.totalDocs,
+					response.limit,
+				);
 			});
 	}
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	searchSubmitted({ query, filter }: any): void {

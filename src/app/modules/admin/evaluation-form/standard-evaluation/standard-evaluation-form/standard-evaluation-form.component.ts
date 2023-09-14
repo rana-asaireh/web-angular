@@ -44,6 +44,9 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() themeContent = '';
 	@Input() scoreFullMark = 5;
 	@Input() evaluationFormScore!: number;
+	@Input() hideQuestionWeight = false;
+	@Input() evaluationFormGeneralCommentsRequired!: boolean;
+
 	disableWhenSubmitting = false;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
@@ -192,6 +195,11 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	initializeFormGroup(): void {
+		this.generalComments = {
+			...this.generalComments,
+			validation: { required: this.evaluationFormGeneralCommentsRequired },
+		};
+
 		this.form.addControl(
 			this.generalComments.key,
 			this.inputsGeneratorService.generateFormControl(this.generalComments),

@@ -13,7 +13,7 @@
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="suggestedJobs && suggestedJobs.totalPages > 1"
+		*ngIf="suggestedJobs"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

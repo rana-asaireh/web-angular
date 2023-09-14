@@ -20,7 +20,7 @@ export class CreateDictionaryComponent implements OnInit {
 	key = new TextBox({
 		key: 'key',
 		label: 'settings.dictionary.key',
-		placeholder: '',
+		placeholder: 'others.enter',
 		config: { isDisabled: false },
 		validation: { required: true },
 	});
@@ -30,8 +30,9 @@ export class CreateDictionaryComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema.title = this.formValue
-			? 'settings.dictionary.edit_dictionary'
+			? 'settings.dictionary.update_dictionary'
 			: 'settings.dictionary.add_new_dictionary';
+		this.modalSchema.submitLabel = this.formValue ? 'others.update' : 'others.submit';
 		this.generateForm();
 		if (this.formValue && this.key.config) {
 			this.form.patchValue(this.formValue);
@@ -44,7 +45,7 @@ export class CreateDictionaryComponent implements OnInit {
 			const textBox = new TextArea({
 				key: language._id,
 				label: language.name,
-				placeholder: '',
+				placeholder: 'others.enter',
 				validation: { required: true },
 			});
 			this.languageSchemas.push(textBox);

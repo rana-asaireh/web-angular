@@ -131,7 +131,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	};
 	vertical: DynamicInput = {
 		key: 'vertical',
-		label: 'settings.form_builder.vertical',
+		label: 'settings.form_builder.vertical_key',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {

@@ -83,7 +83,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	showConfirmDeleteRestoreModal(benefit: any, index: number): void {

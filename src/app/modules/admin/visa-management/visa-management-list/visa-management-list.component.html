@@ -32,7 +32,7 @@
 		</div>
 		<hyr-no-results-found [noResultsFound]="!visaList || !visaList.docs.length"></hyr-no-results-found>
 		<hyr-pagination
-			*ngIf="visaList && visaList.totalPages > 1"
+			*ngIf="visaList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"
