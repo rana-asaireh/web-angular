@@ -27,7 +27,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		private route: ActivatedRoute,
 		private filtersV2Service: FiltersV2Service,
 	) {}
-
+	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
 	@Input() stagesList: Stage[] = [];
 	@Input() activeStage: Stage = {
@@ -75,6 +75,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	canBulkFeedback = false;
 	canAccessApplicantAnalysis = false;
 	canUpdateScoringCriteria = false;
+	canShowBulkFeedBack = false;
 	sortApplicantsByList: DynamicInput = {
 		key: 'sort_applicants_by',
 		label: '',
@@ -126,6 +127,12 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.interviewStage = !!this.activeStage?.actions?.filter(
 				action => action.name === APPLICATION_STAGES.INTERVIEW,
 			)?.length;
+			this.initRoles();
+			this.canShowBulkFeedBack = !!(
+				this.activeStage?._id &&
+				this.canBulkFeedback &&
+				(!this.activeStage?.final_stage || this.websiteSettings.allow_move_to_previous_stage)
+			);
 		}
 
 		if (changes?.websiteSettings?.currentValue) {
@@ -165,11 +172,11 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	updateScoringCriteria(): void {
-		this.showModal(this.sortingCriteriaModal, 'xl');
+		this.showModal(this.sortingCriteriaModal, 'md');
 	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {
-		this.modalService.open(modalRef, { centered: true, size }).result.then(
+		this.modalService.open(modalRef, { centered: true, size, backdrop: 'static' }).result.then(
 			() => {},
 			() => {},
 		);
@@ -208,7 +215,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	// this used to customize the data which will be sent through request query.
 	// remove not needed params.
 	formatData(data: JobQuestionsFilterResult): JobQuestionsFilterResult {
-		delete data.name;
 		data.filters = data.filters.map(filter => {
 			return { label: filter.label, answer: filter.answer };
 		});

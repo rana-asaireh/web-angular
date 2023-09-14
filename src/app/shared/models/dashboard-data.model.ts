@@ -158,6 +158,7 @@ export interface JobPostsCount {
 	total_on_hold_count?: number;
 	total_published_jobs?: number;
 	cancelled_job?: number;
+	total_number_of_vacancies?: number;
 }
 
 export interface JobPostDataElastic extends AverageNumbers, JobPostsCount {

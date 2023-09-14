@@ -20,4 +20,5 @@ export interface MainNavItem {
 	hasPermission?: boolean;
 	title?: string;
 	otherIncludedLinksInsideSection?: string[];
+	linksNotToInclude?: string[];
 }

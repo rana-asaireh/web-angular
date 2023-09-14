@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 import { FilesService } from '@shared/services/files.service';
 
 @Component({
@@ -10,8 +9,10 @@ import { FilesService } from '@shared/services/files.service';
 })
 export class ProfileImageComponent implements OnInit {
 	@Input() profileLink: string | undefined;
+	@Input() height = 40;
+	@Input() width = 40;
+	@Input() defaultUserImageFont = 18;
 	profileImage!: SafeUrl;
-	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 
 	constructor(private sanitizer: DomSanitizer, private filesService: FilesService) {}
 

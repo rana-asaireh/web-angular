@@ -30,11 +30,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplate?: AlertTemplate;
-	modalSchema: ModalWrapper = {
-		title: this.modalHeader,
-		submitLabel: 'others.yes',
-		isCloseButtonShown: false,
-	};
+	modalSchema!: ModalWrapper;
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
@@ -60,6 +56,11 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.getModalData();
 		this.getEmailTemplate();
 		this.getWebsiteSettings();
+		this.modalSchema = {
+			title: this.modalHeader,
+			submitLabel: 'others.yes',
+			isCloseButtonShown: false,
+		};
 	}
 
 	getEmailTemplate(): void {
@@ -146,7 +147,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.initNotifyCandidateInput(!data.notify_candidate);
 			this.notifyCandidateOnceMoved = data?.notify_candidate_once_moved;
 		});

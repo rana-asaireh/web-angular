@@ -36,11 +36,11 @@
 
 	<div class="w-100">
 		<hyr-pagination
-			*ngIf="sharedOffersList && sharedOffersList.totalPages > 1"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
+			[maxSize]="5"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		></hyr-pagination>
 	</div>

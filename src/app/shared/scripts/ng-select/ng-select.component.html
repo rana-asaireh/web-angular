@@ -50,8 +50,7 @@
 				#searchInput
 				[attr.id]="labelForId"
 				[attr.tabindex]="tabIndex"
-				[readOnly]="!searchable || itemsList.maxItemsSelected"
-				[disabled]="disabled"
+				[readOnly]="true"
 				[value]="searchTerm ? searchTerm : ''"
 				(input)="filter(searchInput.value)"
 				(compositionstart)="onCompositionStart()"
@@ -62,7 +61,6 @@
 				[attr.aria-activedescendant]="isOpen ? itemsList?.markedItem?.htmlId : null"
 				aria-autocomplete="list"
 				[attr.aria-controls]="isOpen ? dropdownId : null"
-				[disabled]="true"
 			/>
 		</div>
 	</div>

@@ -8,7 +8,9 @@
 		<div class="offCanvas-user-card-background w-100 p-4">
 			<div class="d-flex justify-content-between px-2">
 				<ng-container
-					[ngTemplateOutlet]="userLogo && !userLogoLoadingError ? userCardContainer : defaultImage"
+					[ngTemplateOutlet]="
+						userLogo && !userLogoLoadingError && imageLoaded ? userCardContainer : defaultImage
+					"
 					[ngTemplateOutletContext]="{ userImageClass: 'offCanvas-user-img d-flex' }"
 				></ng-container>
 				<hyr-button
@@ -62,9 +64,10 @@
 	></ng-container>
 
 	<ng-container
-		[ngTemplateOutlet]="userLogo && !userLogoLoadingError ? userCardContainer : defaultImage"
+		[ngTemplateOutlet]="userLogo && !userLogoLoadingError && imageLoaded ? userCardContainer : defaultImage"
 		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
 	></ng-container>
+
 	<div
 		class="d-lg-inline-block d-none"
 		ngbDropdown
@@ -82,6 +85,8 @@
 	<img
 		(error)="userLogoLoadingError = true"
 		[src]="userLogo"
+		(load)="imageLoaded = true"
+		[hidden]="!imageLoaded"
 		class="rounded-circle"
 		[ngClass]="userImageClass"
 		alt="user"

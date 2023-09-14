@@ -172,15 +172,7 @@ export class ApplicationPageComponent implements OnInit {
 	}
 
 	addTags(event: { tags: (string | { label: string })[] }): void {
-		if (event.tags.length) {
-			event.tags = event.tags.map(tag => {
-				if (typeof tag === 'string') {
-					return { label: tag };
-				}
-				return tag;
-			});
-		}
-		const tags = this.tagsService.concatenateTags(event, this.profile);
+		const tags = this.tagsService.generateTags(event);
 		this.submitTags(tags, this.profile._id);
 	}
 

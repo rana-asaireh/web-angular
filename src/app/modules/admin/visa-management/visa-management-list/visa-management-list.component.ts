@@ -57,7 +57,11 @@ export class VisaManagementListComponent implements OnInit {
 			.subscribe(
 				response => {
 					this.visaList = response;
-					this.paginationService.setPagination(response.page || 1, response.totalDocs, response.limit);
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
+						response.totalDocs,
+						response.limit,
+					);
 					this.isLoading = false;
 				},
 				() => {
@@ -68,7 +72,6 @@ export class VisaManagementListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	searchSubmitted({ query, filter }: any): void {

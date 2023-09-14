@@ -24,6 +24,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
 	@Output() categoryScoreChanged = new EventEmitter<any>();
 	@Input() evaluationFormScore!: number;
+	@Input() hideQuestionWeight = false;
 	canSkipQuestion!: boolean;
 	comments!: InputBase<string>;
 	categoryInformation: {

@@ -1,9 +1,12 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitQuestionnaireFilter()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="submitQuestionnaireFilter()"
+	(closeButtonClicked)="closeModal.emit()"
+>
 	<ng-template #itemTemplate>
-		<div class="d-flex border-bottom">
-			<div>{{ 'settings.job_questions.questionnaire' | translate }}</div>
-			:
-			<div class="mx-2">
+		<div class="d-flex flex-column">
+			<div>{{ 'settings.job_questions.job_questionnaire_name' | translate }}</div>
+			<div class="font-weight-bolder">
 				{{ questionnaireName }}
 			</div>
 		</div>
@@ -16,8 +19,5 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</form>
-		<ng-template #buttonsTemplate>
-			<hyr-button (clicked)="closeModal.emit()" label="others.cancel"></hyr-button>
-		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

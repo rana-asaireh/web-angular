@@ -45,7 +45,6 @@ export class CustomDatepickerI18nService extends NgbDatepickerI18n {
 	}
 
 	getWeekdayLabel(weekday: number): string {
-		console.log(I18N_VALUES?.[this.userService.getCurrentLanguage()].weekdays?.[weekday - 1]);
 		return I18N_VALUES?.[this.userService.getCurrentLanguage()].weekdays?.[weekday - 1];
 	}
 }

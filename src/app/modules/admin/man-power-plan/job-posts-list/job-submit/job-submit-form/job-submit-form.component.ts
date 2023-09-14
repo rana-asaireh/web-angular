@@ -190,8 +190,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		label: 'man_power_plan.budgeted',
 		config: {
 			values: [
-				{ value: true, label: '.yes' },
-				{ value: false, label: '.no' },
+				{ value: true, label: '.yes', spaceBetweenRadioValues: true },
+				{ value: false, label: '.no', spaceBetweenRadioValues: true },
 			],
 			classes: 'flex-grow-0',
 		},
@@ -802,14 +802,17 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					value: 'yes',
 					label: 'yes',
+					spaceBetweenRadioValues: true,
 				},
 				{
 					value: 'no',
 					label: 'no',
+					spaceBetweenRadioValues: true,
 				},
 				{
 					value: 'both',
 					label: 'both',
+					spaceBetweenRadioValues: true,
 				},
 			],
 			classes: 'w-100',
@@ -825,10 +828,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			{
 				value: true,
 				label: 'yes',
+				spaceBetweenRadioValues: true,
 			},
 			{
 				value: false,
 				label: 'no',
+				spaceBetweenRadioValues: true,
 			},
 		],
 		validation: { required: true },

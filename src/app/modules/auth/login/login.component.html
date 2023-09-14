@@ -73,12 +73,18 @@
 				(clicked)="onResetLinkClicked(form?.value?.email)"
 			></hyr-button>
 
-			<div *ngIf="loginProviders.length" class="line-with-text w-100 text-center border-bottom mt-5">
+			<div
+				*ngIf="!uaePassAccessToken && loginProviders.length"
+				class="line-with-text w-100 text-center border-bottom mt-5"
+			>
 				<span class="px-3 bg-white">
 					{{ 'login.or_continue_with' | translate }}
 				</span>
 			</div>
-			<div class="social-buttons d-flex justify-content-between mt-5" *ngIf="loginProviders.length">
+			<div
+				class="social-buttons d-flex justify-content-between mt-5"
+				*ngIf="!uaePassAccessToken && loginProviders.length"
+			>
 				<button
 					*ngFor="let loginProvider of loginProviders"
 					[ngClass]="[
