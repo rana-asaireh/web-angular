@@ -63,7 +63,14 @@
 			text-overflow: ellipsis;
 			white-space: nowrap;
 			white-space-collapse: collapse;
-			text-wrap: nowrap;
+			//text-wrap: nowrap;
+		}
+
+		.text-truncate-#{$name}-one-line {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 1;
+			overflow: hidden;
 		}
 	}
 }
