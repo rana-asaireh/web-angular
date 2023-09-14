@@ -174,8 +174,21 @@ export class LoginComponent implements OnInit {
 			} else if (queryParams.token) {
 				this.uaePassAccessToken = queryParams.token;
 			} else if (queryParams.error) {
-				this.toastService.show(this.translateService.instant(`login.user_cancelled_login`), {
-					classname: 'bg-danger text-light',
+				const currentLanguage = this.currentUserService.getCurrentLanguage();
+				// wait translations till available
+				this.translateService.use(currentLanguage).subscribe(() => {
+					this.toastService.show(this.translateService.instant(`login.user_cancelled_login`), {
+						classname: 'bg-danger text-light',
+					});
+					this.router.navigate([], {
+						queryParams: {
+							error: null,
+							state: null,
+							sp: null,
+							tenantDomain: null,
+						},
+						queryParamsHandling: 'merge',
+					});
 				});
 			}
 		});
