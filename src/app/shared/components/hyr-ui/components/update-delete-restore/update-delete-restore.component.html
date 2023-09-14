@@ -1,5 +1,12 @@
 <div class="d-flex fit-width-content">
-	<hyr-button *ngIf="canUpdate" icon="ri-pencil-fill" type="btn-outline-dark" (clicked)="onUpdate()" class="mr-2">
+	<hyr-button
+		*ngIf="canUpdate"
+		icon="ri-pencil-fill"
+		type="btn-outline-dark"
+		(clicked)="onUpdate()"
+		[routerLink]="updateRouterLink"
+		class="mr-2"
+	>
 	</hyr-button>
 	<hyr-button *ngIf="canDelete" icon="ri-delete-bin-fill" type="btn-outline-danger" (clicked)="onDelete()">
 	</hyr-button>

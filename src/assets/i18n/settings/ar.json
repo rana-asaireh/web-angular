@@ -1629,10 +1629,10 @@
             "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",
-            "create_new": "إنشاء جديد",
+            "add_new_visa": "إنشاء تأشيرة جديدة",
             "visa_number": "رقم التأشيرة",
             "end_date": "تاريخ الانتهاء",
-            "update": "تحديث",
+            "update_visa": "تحديث التأشيرة",
             "visa_job": "وظيفة تأشيرة",
             "allowed_nationalities": "الجنسيات المسموح بها",
             "visa_status": "حالة التأشيرة",
@@ -1649,7 +1649,9 @@
             "visa_details": "تفاصيل التأشيرة",
             "no_suitable_visas_for_application": "لا توجد تأشيرات مناسبة لهذا الطلب، يرجى إنشاء تأشيرة مناسبة",
             "no_visa_needed_for_application": "لا حاجة لتأشيرة لهذا الطلب",
-            "selected_visa": "التأشيرة المختارة"
+            "selected_visa": "التأشيرة المختارة",
+            "create_visa":"إنشاء تأشيرة",
+            "visa_details_view":"عرض تفاصيل التأشيرة"
         },
         "dynamic_document": {
             "header_text": "المستند الديناميكي",
