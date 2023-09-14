@@ -1,6 +1,6 @@
-<div class="bg-white d-md-flex justify-content-md-between align-items-center p-3 mb-2 fs-15">
+<div class="d-flex flex-column flex-sm-row justify-content-md-between align-items-center mb-2 fs-15 no-gutters p-3">
 	<div
-		class="d-flex justify-content-between align-items-center cursor-pointer mb-2 mb-md-0"
+		class="d-flex col-12 col-sm-5 justify-content-between align-items-center cursor-pointer mb-2 mb-md-0"
 		[routerLink]="
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
@@ -12,33 +12,30 @@
 		"
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
 	>
-		<div class="bg-body fixed-square mr-2 d-flex justify-content-center align-items-center">
-			<span class="material-icons opacity-3"> work_outline </span>
-		</div>
-		<div>
-			<div class="font-weight-bold text-capitalize text-headings">
+		<div class="text-left">
+			<div class="font-weight-bold text-capitalize text-black mb-1">
 				{{
 					sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
 						sharedJob?.job_post?.basic_details?.title
 				}}
 			</div>
-			<div class="text-capitalize fs-14">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
-			<div class="fs-14">
+			<div class="text-capitalize fs-14 mb-1">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
+			<div class="fs-14 mb-1">
 				{{ sharedJob.job_post.extra_details.job_city | joinArray }}{{ 'others.comma' | translate }}
 				{{ sharedJob.job_post.extra_details.job_country.job_post }}
 			</div>
-			<div class="fs-14">
+			<div class="fs-14 mb-1">
 				{{ 'agency.assigned_on' | translate }}
 				{{ sharedJob.created_at | localizedDate: 'd MMMM, y' }}
 			</div>
 		</div>
 	</div>
-	<div class="d-md-flex justify-content-md-between align-items-center">
+	<div class="d-flex col-12 col-sm-7 justify-content-sm-end align-items-center">
 		<div
-			class="fixed-rectangle bg-body mr-3 px-3 mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
+			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg"
 		>
-			<div class="font-weight-bold text-headings fs-16">{{ sharedJob.cvs_uploaded }}</div>
-			<div class="opacity-4 fs-14">{{ 'agency.no_of_uploaded_cvs' | translate }}</div>
+			<span class="text-heading fs-20 font-weight-bold">{{ sharedJob.cvs_uploaded }}</span>
+			<label class="fs-14 m-0 text-heading">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
 		</div>
 
 		<div class="d-flex flex-column" *ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY">

@@ -85,7 +85,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 		}
 		if (this.formGroup.valid) {
 			const data = {
-				file_key: this.formGroup.value.file_key,
+				file_key: this.document?.file_key as string,
 				file_name: this.formGroup.value.file_name,
 				description: this.formGroup.value.description,
 				agency: this.agencyId,
