@@ -1,25 +1,27 @@
 <div class="w-100 h-100">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
-			<div class="d-flex align-items-center gap-1">
-				<hyr-button
-					*ngIf="canSync"
-					label="settings.dictionary.sync_translations"
-					icon="ri-refresh-line"
-					(clicked)="syncTranslations()"
-					size="btn-lg"
-					type="btn-secondary"
-				>
-				</hyr-button>
-				<hyr-button
-					*ngIf="canCreate"
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					label="settings.dictionary.create_new"
-					(clicked)="openCreateDictionaryModal()"
-				>
-				</hyr-button>
-			</div>
+			<hyr-button
+				*ngIf="canSync"
+				label="settings.dictionary.sync_translations"
+				icon="ri-refresh-line"
+				(clicked)="syncTranslations()"
+				size="btn-lg"
+				type="btn-secondary"
+				[block]="true"
+				class="w-lg-100"
+			>
+			</hyr-button>
+			<hyr-button
+				*ngIf="canCreate"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				label="settings.dictionary.create_new"
+				[block]="true"
+				class="w-lg-100"
+				(clicked)="openCreateDictionaryModal()"
+			>
+			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 	<div class="mt-3">

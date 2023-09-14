@@ -30,6 +30,7 @@
 	@media (min-width: $lg) {
 		padding: 16px;
 	}
+	border: 0;
 }
 
 :host-context([dir='rtl']) {
