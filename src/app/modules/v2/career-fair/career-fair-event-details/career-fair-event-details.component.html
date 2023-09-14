@@ -1,4 +1,20 @@
-<div class="text-left">
+<div class="text-left text-wrap">
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[searchData]="elasticData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="careerFairEventApplicationsSchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			>
+			</hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
 	<div class="d-flex flex-column row-gap-2 w-100">
 		<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center row-gap-1">
 			<span class="fs-18 text-capitalize d-flex align-items-center font-weight-bold">
@@ -40,30 +56,14 @@
 			<hyr-career-fair-event-candidates [candidates]="candidates" [isLoading]="isLoading">
 			</hyr-career-fair-event-candidates>
 		</div>
-		<hyr-offcanvas-wrapper
-			[offcanvasSchema]="offcanvasSchema"
-			(offcanvasClicked)="isFilterShown = false"
-			[isCanvasOpen]="isFilterShown"
-		>
-			<ng-template #itemTemplate>
-				<hyr-search-schema-builder
-					[searchData]="elasticData"
-					[withDynamicFilter]="withDynamicFilter"
-					[searchSchema]="careerFairEventApplicationsSchema"
-					(resetSearch)="reset($event)"
-					[websiteSettings]="websiteSettings"
-				>
-				</hyr-search-schema-builder>
-			</ng-template>
-		</hyr-offcanvas-wrapper>
-		<hyr-pagination
-			*ngIf="candidates"
-			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			[maxSize]="5"
-		></hyr-pagination>
 	</div>
+	<hyr-pagination
+		*ngIf="candidates"
+		class="d-flex justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

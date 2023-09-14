@@ -118,7 +118,6 @@ export const careerFairEventApplicationsSchema: FiltersSchema[] = [
 				key: 'registration_date_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				label: 'registration_date_from',
-				placeholder: 'fields_list.registration_date_from',
 				config: {
 					hideTopLabel: true,
 				},
@@ -133,7 +132,6 @@ export const careerFairEventApplicationsSchema: FiltersSchema[] = [
 				key: 'registration_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				label: 'registration_date_to',
-				placeholder: 'fields_list.registration_date_to',
 				config: {
 					hideTopLabel: true,
 				},

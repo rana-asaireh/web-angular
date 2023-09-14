@@ -43,7 +43,7 @@
 	</div>
 	<hyr-pagination
 		*ngIf="careerFairEventList"
-		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		class="d-flex justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
