@@ -1,5 +1,6 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Translation } from '@shared/models/translations.model';
+import { CreatedBy } from './created-by.model';
 
 export interface SalaryScaleUnit {
 	deleted: boolean;
@@ -9,7 +10,7 @@ export interface SalaryScaleUnit {
 	__v: number;
 	translations?: Translation;
 	created_at: string;
-	created_by: { at: string; first_name: string; last_name: string; full_name: string };
+	created_by: CreatedBy;
 }
 
 export interface SalaryScaleUnitsModel extends PaginatedResponse {

@@ -1,17 +1,11 @@
+import { CreatedBy } from './created-by.model';
+
 export interface DynamicDocument {
 	_id: string;
 	name: string;
 	content: string;
 	deleted: boolean;
-	created_by: {
-		at: string;
-		type: string;
-		_id: string;
-		first_name: string;
-		middle_name: string;
-		last_name: string;
-		full_name: string;
-	};
+	created_by: CreatedBy;
 }
 
 export interface DynamicDocumentsList {

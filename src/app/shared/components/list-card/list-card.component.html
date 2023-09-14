@@ -2,7 +2,7 @@
 	class="d-flex justify-content-between list-card align-items-center p-3 rounded w-100"
 	[ngClass]="{ 'bg-white': whiteBackGround, 'bg-body': !whiteBackGround }"
 >
-	<div class="content-max-width text-left" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
+	<div class="text-left" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
 		<div class="d-flex">
 			<i
 				*ngIf="iconClass"
@@ -18,8 +18,8 @@
 						/>
 					</div>
 					<div
-						[ngbTooltip]="label"
-						class="label-width fs-14 font-weight-bold word-break-all text-lg-truncate"
+						[title]="label"
+						class="text-truncate-lg-one-line fs-14 font-weight-bold word-break-all mr-4"
 						[innerHTML]="label"
 					></div>
 					<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">

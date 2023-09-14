@@ -19,6 +19,7 @@ import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
+import { CreatedBy } from './created-by.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -343,14 +344,7 @@ export interface JobPostGETModel {
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
 	selection_criteria: SelectionCriteriaPopulated;
-	created_by: {
-		first_name: string;
-		full_name: string;
-		last_name: string;
-		middle_name: string;
-		type: string;
-		_id: string;
-	};
+	created_by: CreatedBy;
 	status_history: any[];
 	created_at: string;
 	updated_at: string;

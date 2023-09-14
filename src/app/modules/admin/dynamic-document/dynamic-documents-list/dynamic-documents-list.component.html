@@ -1,23 +1,21 @@
 <div class="h-100 d-flex flex-column">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
-			<div class="d-flex justify-content-end align-items-center form-control-md flex-wrap row-gap-1">
-				<hyr-shared-filters
-					class="mr-lg-1 w-lg-100"
-					[filter]="selectedFilter"
-					(formSubmitted)="searchSubmitted($event)"
-				></hyr-shared-filters>
-				<hyr-button
-					*ngIf="canCreate"
-					size="btn-lg"
-					label="others.add_new"
-					[block]="true"
-					class="w-lg-100"
-					icon="ri-add-circle-fill"
-					routerLink="./create"
-				>
-				</hyr-button>
-			</div>
+			<hyr-shared-filters
+				class="mr-lg-1 w-lg-100"
+				[filter]="selectedFilter"
+				(formSubmitted)="searchSubmitted($event)"
+			></hyr-shared-filters>
+			<hyr-button
+				*ngIf="canCreate"
+				size="btn-lg"
+				label="others.add_new"
+				[block]="true"
+				class="w-lg-100"
+				icon="ri-add-circle-fill"
+				routerLink="./create"
+			>
+			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="dynamicDocumentsList && dynamicDocumentsList.docs.length">
