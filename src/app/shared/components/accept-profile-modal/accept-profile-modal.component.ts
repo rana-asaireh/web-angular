@@ -10,6 +10,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -57,6 +58,7 @@ export class AcceptProfileModalComponent implements OnInit {
 		private timezonesService: TimezonesService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -89,7 +91,7 @@ export class AcceptProfileModalComponent implements OnInit {
 			options: this.timezones.map((timezone, index) => {
 				return {
 					_id: timezone.name || '',
-					option: timezone.translations?.[this.language]?.name || timezone.name,
+					option: this.translateService.instant(`interview.timezone.${timezone.name}`),
 					id: index,
 				};
 			}),

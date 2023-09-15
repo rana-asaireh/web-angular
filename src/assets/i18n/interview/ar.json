@@ -3,6 +3,14 @@
         "select_evaluation_form": "اختر اختبار التقييم",
         "multipe_forms_found_please_select": "الرجاء اختيار اختبار التقييم الذي تريد ملؤه",
         "no_interviewers_selected": "لا يوجد مقابلين مختارين",
-        "there_is_a_problem_with_zoom_code":"هناك مشكلة في كوود الزووم"
+        "there_is_a_problem_with_zoom_code":"هناك مشكلة في كوود الزووم",
+        "timezone": {
+            "Asia/Jerusalem" : "آسيا/ القدس",
+            "Asia/Dubai" : "آسيا/ دبي",
+            "Asia/Riyadh" : "آسيا/ الرياض",
+            "Asia/Kuwait" :"آسيا/ الكويت",
+            "Africa/Cairo" : "أفريقيا/ القاهرة",
+            "America/New_York" : "أمريكا/ نيويورك"
+        }
     }
 }

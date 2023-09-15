@@ -1337,7 +1337,7 @@ export class SettingsFormComponent implements OnInit {
 				return {
 					id: index,
 					key: timezone._id,
-					value: timezone.translations?.[this.language]?.name || timezone.name,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
 				};
 			});
 		});

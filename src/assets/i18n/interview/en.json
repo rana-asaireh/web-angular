@@ -3,6 +3,14 @@
         "select_evaluation_form": "Select Evaluation Form",
         "multipe_forms_found_please_select": "Please select evaluation form to fill",
         "no_interviewers_selected": "No Interviewers Selected",
-        "there_is_a_problem_with_zoom_code":"There is a problem with the zoom code"
+        "there_is_a_problem_with_zoom_code":"There is a problem with the zoom code",
+        "timezone": {
+            "Asia/Jerusalem" : "Asia/Jerusalem",
+            "Asia/Dubai" : "Asia/Dubai",
+            "Asia/Riyadh" : "Asia/Riyadh",
+            "Asia/Kuwait" :"Asia/Kuwait",
+            "Africa/Cairo" : "Africa/Cairo",
+            "America/New_York" : "America/New_York"
+        }
     }
 }
