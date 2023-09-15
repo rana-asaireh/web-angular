@@ -9,6 +9,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { generateDateObject } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -48,17 +49,20 @@ export class AcceptProfileModalComponent implements OnInit {
 			exists: true,
 		},
 	};
+	language = '';
 
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
 		private timezonesService: TimezonesService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.initialComment();
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getWebsiteSettings(): void {
@@ -85,7 +89,7 @@ export class AcceptProfileModalComponent implements OnInit {
 			options: this.timezones.map((timezone, index) => {
 				return {
 					_id: timezone.name || '',
-					option: timezone.name,
+					option: timezone.translations?.[this.language]?.name || timezone.name,
 					id: index,
 				};
 			}),

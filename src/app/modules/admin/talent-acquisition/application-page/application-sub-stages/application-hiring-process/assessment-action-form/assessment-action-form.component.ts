@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -13,13 +13,14 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { combineLatest } from 'rxjs';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-assessment-action-form',
 	templateUrl: './assessment-action-form.component.html',
 	styleUrls: ['./assessment-action-form.component.scss'],
 })
-export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
+export class AssessmentActionFormComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() editableMode = true;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
@@ -49,12 +50,17 @@ export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 	});
 	timeZone: DynamicInput | undefined;
 	timezones: Timezone[] = [];
+	language = '';
 
 	constructor(
 		private assessmentService: AssessmentsService,
 		private timezonesService: TimezonesService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private currentUserService: CurrentUserService,
 	) {}
+	ngOnInit(): void {
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.editMode?.currentValue) {
@@ -90,7 +96,7 @@ export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 			options: this.timezones.map((timezone, index) => {
 				return {
 					_id: timezone.name || '',
-					option: timezone.name,
+					option: timezone.translations?.[this.language]?.name || timezone.name,
 					id: index,
 				};
 			}),
