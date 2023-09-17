@@ -1,4 +1,4 @@
-<div class="d-flex flex-column flex-sm-row no-gutters">
+<div class="d-flex flex-column flex-sm-row">
 	<div class="d-flex justify-content-center align-items-center">
 		<hyr-profile-image
 			[profileLink]="applicant?.profile_picture"
@@ -10,12 +10,10 @@
 	<div class="d-flex flex-column mx-2 text-capitalize text-left pt-2 pt-sm-0">
 		<span class="fs-13 text-capitalize mb-1" *ngIf="applicant.job_seeker_sequential_id || applicant?.sequential_id">
 			{{ 'talent_acquisition.ref_id' | translate }}:
-			<ng-container *ngIf="applicant.job_seeker_sequential_id">
-				<span class="text-primary">{{ applicant.job_seeker_sequential_id }}</span>
-			</ng-container>
-			<ng-container *ngIf="applicant?.sequential_id">
-				<span class="text-primary">{{ applicant?.sequential_id }}</span>
-			</ng-container>
+			<span class="text-primary" *ngIf="applicant.job_seeker_sequential_id">{{
+				applicant.job_seeker_sequential_id
+			}}</span>
+			<span *ngIf="applicant?.sequential_id" class="text-primary">{{ applicant?.sequential_id }}</span>
 		</span>
 		<h6 class="fs-15 mb-1">{{ applicant | fullName }}</h6>
 		<span

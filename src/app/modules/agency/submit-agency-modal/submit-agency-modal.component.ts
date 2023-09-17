@@ -29,6 +29,8 @@ export class SubmitAgencyModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'agency.add_new_agency',
 		submitLabel: 'others.add',
+		size: 'lg',
+		isSubmitButtonShown: true,
 	};
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
@@ -114,7 +116,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		this.getCountriesList();
 		if (this.agency) {
 			this.action = 'update';
-			this.modalSchema.title = 'agency.update_agency';
+			this.modalSchema.title = 'agency.edit_agency';
 			this.modalSchema.submitLabel = 'others.update';
 			this.fillFormValues();
 			if (this.email.config) {
@@ -236,12 +238,16 @@ export class SubmitAgencyModalComponent implements OnInit {
 	}
 
 	createOrUpdateAgency(): void {
+		if (this.formGroup.valid) {
+			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: true };
+		}
 		if (this.action === 'create') {
 			this.agencyService.addNewAgency(this.formGroup.value).subscribe(() => {
 				this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
 					classname: 'bg-success text-light',
 				});
 				this.activeModal.close();
+				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false };
 			});
 		} else if (this.agency) {
 			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(() => {
@@ -249,6 +255,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 					classname: 'bg-success text-light',
 				});
 				this.activeModal.close();
+				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false };
 			});
 		}
 	}

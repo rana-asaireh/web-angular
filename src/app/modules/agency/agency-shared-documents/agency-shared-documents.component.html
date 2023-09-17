@@ -1,20 +1,19 @@
-<div class="d-flex flex-column px-2">
-	<div class="mt-2">
-		<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="false">
-			<ng-template #item>
-				<div class="d-flex flex-column flex-md-row align-content-start align-items-md-center gap-1">
-					<hyr-button
-						icon="ri-add-circle-fill"
-						size="btn-lg"
-						label="agency.documents.upload_new"
-						(clicked)="showDocumentModal()"
-						[block]="true"
-					>
-					</hyr-button>
-				</div>
-			</ng-template>
-		</hyr-page-header-wrapper>
-	</div>
+<div class="d-flex flex-column px-2 mt-2">
+	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="false">
+		<ng-template #item>
+			<div class="d-flex flex-column flex-md-row align-content-start align-items-md-center gap-1">
+				<hyr-button
+					*ngIf="canCreate"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					label="agency.documents.upload_new"
+					(clicked)="showDocumentModal()"
+					[block]="true"
+				>
+				</hyr-button>
+			</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
 	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<div
 		*ngIf="documents?.length"
