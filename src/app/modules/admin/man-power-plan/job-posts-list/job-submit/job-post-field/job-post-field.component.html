@@ -1,31 +1,42 @@
-<hyr-form-input
-	*ngIf="!inputSchemas.length"
-	[input]="inputSchema"
-	[form]="formGroup"
-	(dropDownSearch)="dropDownSearch.emit($event)"
-	(dropdownChanged)="dropdownChanged.emit($event)"
-	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
-	(dropdownScrolled)="dropdownScrolled.emit($event)"
-	(radioUpdated)="radioUpdated.emit($event)"
-	(textBoxUpdated)="textBoxChanged($event, inputSchema)"
-	(textBoxChange)="textBoxChanged($event, inputSchema)"
-	(dateUpdated)="dateUpdated.emit($event)"
->
-</hyr-form-input>
+<div *ngIf="!inputSchemas.length">
+	<div *ngIf="visibilityField" class="d-flex justify-content-between">
+		<label>
+			{{ inputSchema.label | translate }}
+			<span *ngIf="inputSchema?.validation?.required" class="text-danger fs-13">*</span>
+		</label>
+		<hyr-form-input [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+	</div>
+	<hyr-form-input
+		[input]="inputSchema"
+		[form]="formGroup"
+		(dropDownSearch)="dropDownSearch.emit($event)"
+		(dropdownChanged)="dropdownChanged.emit($event)"
+		(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
+		(dropdownScrolled)="dropdownScrolled.emit($event)"
+		(radioUpdated)="radioUpdated.emit($event)"
+		(textBoxUpdated)="textBoxChanged($event, inputSchema)"
+		(textBoxChange)="textBoxChanged($event, inputSchema)"
+		(dateUpdated)="dateUpdated.emit($event)"
+	>
+	</hyr-form-input>
+</div>
 
 <ng-container *ngIf="inputSchemas.length">
-	<div *ngIf="field && field.groupLabel">
-		<label [for]="inputSchemas[0].key">
-			{{ 'man_power_plan.' + field.groupLabel | translate }}
-			<span
-				*ngIf="field?.validation?.required"
-				[ngbTooltip]="'validation.is_required' | translate"
-				class="text-danger fs-13"
-				>*</span
-			>
-		</label>
+	<div class="d-flex justify-content-between" [ngClass]="{ 'col-md-7 px-0': field?.key === 'joining_date' }">
+		<div *ngIf="field && field.groupLabel">
+			<label [for]="inputSchemas[0].key">
+				{{ 'man_power_plan.' + field.groupLabel | translate }}
+				<span
+					*ngIf="field?.validation?.required"
+					[ngbTooltip]="'validation.is_required' | translate"
+					class="text-danger fs-13"
+					>*</span
+				>
+			</label>
+		</div>
+		<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
 	</div>
-	<div class="row">
+	<div class="row align-items-center">
 		<hyr-form-input
 			*ngFor="let schema of inputSchemas; let index = index"
 			[input]="schema"

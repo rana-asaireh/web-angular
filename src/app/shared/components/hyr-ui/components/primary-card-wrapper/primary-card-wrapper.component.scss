@@ -1,6 +1,6 @@
 ::ng-deep {
 	hyr-primary-card-wrapper {
-		#card-body-container > :not([class*='border']) {
+		#card-body-container > :not([class*='border'], .languages-tabs-container) {
 			border-radius: 0.5rem !important;
 		}
 	}
