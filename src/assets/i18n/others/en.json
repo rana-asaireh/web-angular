@@ -185,6 +185,9 @@
         "renew":"Renew",
         "warning": "Warning",
         "all":"All",
+        "restore": "restore",
+        "view_details":"View Details",
+        "copy_url": "Copy URL",
         "data_not_allowed": "The data you are trying to enter is not allowed"
     }
 }
