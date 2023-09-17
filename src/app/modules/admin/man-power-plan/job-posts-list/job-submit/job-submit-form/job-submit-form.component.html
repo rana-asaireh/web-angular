@@ -406,14 +406,22 @@
 					(dropDownCleared)="inviewsDropdownChanged($event, true)"
 					(dropDownSearch)="loadInviewsJobs($event)"
 					[keyReference]="keyReference"
-					[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
+					[disabled]="
+						!canEditInviewsJobs ||
+						(!!numberOfApplications && !!!isCopy) ||
+						isDisabled || (isPublish && !canEditOnPublish)
+					"
 					class="col-md-6"
 				></hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter
 					[inputData]="inviewsLanguageDropdowns[i]"
 					[formGroup]="form"
 					[keyReference]="keyReference"
-					[disabled]="!canEditInviewsJobs || (!!numberOfApplications && !!!isCopy)"
+					[disabled]="
+						!canEditInviewsJobs ||
+						(!!numberOfApplications && !!!isCopy) ||
+						isDisabled || (isPublish && !canEditOnPublish)
+					"
 					class="col-md-6"
 				></hyr-dynamic-input-painter>
 			</div>

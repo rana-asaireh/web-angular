@@ -66,18 +66,19 @@ export class InviewsActionFormComponent implements OnChanges {
 	}
 
 	sendInviewsInvitation(resend: boolean): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		if (resend) {
-			this.sendInvitation.emit(resend);
+			modalReference.componentInstance.header = this.translateService.instant('inviews.re_invite_header');
+			modalReference.componentInstance.body = this.translateService.instant('inviews.re_invite_body');
 		} else {
-			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 			modalReference.componentInstance.header = this.translateService.instant('inviews.candidate_invitation');
 			modalReference.componentInstance.body = this.translateService.instant(
 				'inviews.are_you_sure_to_invite_candidate',
 			);
-			modalReference.result.then(() => {
-				this.sendInvitation.emit(resend);
-			});
 		}
+		modalReference.result.then(() => {
+			this.sendInvitation.emit(resend);
+		});
 	}
 
 	refreshInviewsStatus(): void {
@@ -94,5 +95,16 @@ export class InviewsActionFormComponent implements OnChanges {
 		if (this.inviewsInterviewResult?.report_link) {
 			this.safeUrl = this.domSanitizer.bypassSecurityTrustResourceUrl(this.inviewsInterviewResult?.report_link);
 		}
+	}
+
+	withdrawInvitation(): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+
+		modalReference.componentInstance.header = this.translateService.instant('inviews.withdraw_header');
+		modalReference.componentInstance.body = this.translateService.instant('inviews.withdraw_body');
+
+		modalReference.result.then(() => {
+			this.invitationWithdrawed.emit();
+		});
 	}
 }

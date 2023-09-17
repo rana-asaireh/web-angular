@@ -42,6 +42,7 @@ import { LocalStorageService } from '@shared/services/local-storage/local-storag
 import {
 	BigFiveMapper,
 	InviewsJob,
+	InviewsSubscription,
 	InviewsTargetedProfileGetModel,
 	SelectedInviewsData,
 } from '@shared/models/inviews.model';
@@ -89,6 +90,8 @@ export class JobSubmitComponent implements OnInit {
 	// This will store the number of in progress uploads (for extra fields)
 	inProgressFileUploads = 0;
 	selectedInviewsData: SelectedInviewsData = { country: '', city: '', sector: '' };
+	isInviewsExpired = false;
+	isInviewsSuspended = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -193,6 +196,13 @@ export class JobSubmitComponent implements OnInit {
 										this.defaultLanguage,
 										this.selectedInviewsData,
 									);
+									if (websiteSettings?.inviews_settings?.enabled) {
+										this.inviewsService
+											.checkInviewsSubsicription()
+											.subscribe((subscription: InviewsSubscription) => {
+												this.checkInviewsSubscription(subscription);
+											});
+									}
 									this.jobHiringManagers = response.basic_details.hiring_managers;
 									this.jobApprovers = response.basic_details.approvers;
 									this.numberOfApplications = response.applicants_count;
@@ -213,6 +223,16 @@ export class JobSubmitComponent implements OnInit {
 				});
 			}
 		});
+	}
+
+	checkInviewsSubscription(subscription: InviewsSubscription): void {
+		const currentDate = new Date();
+		currentDate.setHours(3, 0, 0, 0);
+		this.isInviewsExpired = !!!(
+			!subscription.end_date ||
+			(subscription.end_date && new Date(subscription.end_date) >= currentDate)
+		);
+		this.isInviewsSuspended = !!subscription.suspend;
 	}
 
 	canEditOnPublishChanged($event: boolean): void {
@@ -388,7 +408,7 @@ export class JobSubmitComponent implements OnInit {
 						bigFive,
 					);
 					return {
-						_id: this.selectedInviewsData?.[`inviews${stage}`] as string,
+						...(!!!this.isCopy && { _id: this.selectedInviewsData?.[`inviews${stage}`] as string }),
 						title: formData.title,
 						country: this.selectedInviewsData.country,
 						city: this.selectedInviewsData.city,
@@ -413,6 +433,22 @@ export class JobSubmitComponent implements OnInit {
 					};
 				});
 				if (inviewsJobsCreation.length) {
+					if (this.isInviewsExpired || this.isInviewsSuspended) {
+						this.toastService.show(
+							this.translateService.instant('inviews.your_account_is') +
+								(this.isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
+								(this.isInviewsExpired && this.isInviewsSuspended
+									? this.translateService.instant('inviews.and')
+									: '') +
+								(this.isInviewsSuspended ? this.translateService.instant('inviews.suspended') : ''),
+							{
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+						this.loading = false;
+						return;
+					}
 					const inviewsJobCreate = inviewsJobsCreation.filter(inviewsJob => {
 						return !!!inviewsJob._id;
 					});
@@ -450,7 +486,7 @@ export class JobSubmitComponent implements OnInit {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
-							this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+							this.loading = false;
 						},
 					);
 				} else {
@@ -458,7 +494,7 @@ export class JobSubmitComponent implements OnInit {
 				}
 			},
 			() => {
-				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+				this.loading = false;
 			},
 		);
 	}
