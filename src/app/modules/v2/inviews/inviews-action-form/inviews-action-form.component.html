@@ -79,31 +79,9 @@
 		</div>
 	</ng-container>
 	<div
-		*ngIf="!inviewsJobDetails && isThereCredits && !isSubscriptionSuspended"
+		*ngIf="!inviewsJobDetails"
 		class="d-flex justify-content-center align-items-center mt-2 bg-white rounded min-vh-50"
 	>
 		{{ 'inviews.no_job' | translate }}
-	</div>
-
-	<div
-		*ngIf="subscription && (!isThereCredits || isSubscriptionSuspended)"
-		class="d-flex justify-content-center align-items-center mt-2 bg-white rounded min-vh-50"
-	>
-		<div>
-			<div class="d-flex justify-content-center">
-				<span class="material-icons text-danger fs-39"> report </span>
-			</div>
-			<div>
-				<ng-container *ngIf="!isThereCredits">
-					{{ 'inviews.no_remaining_credits' | translate }}
-				</ng-container>
-				<ng-container *ngIf="!isThereCredits && isSubscriptionSuspended">
-					{{ 'inviews.and' | translate }}
-				</ng-container>
-				<ng-container *ngIf="isSubscriptionSuspended">
-					{{ 'inviews.current_subscription_suspended' | translate }}
-				</ng-container>
-			</div>
-		</div>
 	</div>
 </div>

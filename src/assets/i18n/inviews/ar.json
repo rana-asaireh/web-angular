@@ -1,8 +1,5 @@
 {
     "inviews": {
-        "current_subscription_suspended" : "الاشتراك الحالي غير فعال",
-        "and" : "و",
-        "no_remaining_credits" : "لا يوجد رصيد متبقي",
         "invited_inviews" : "تم دعوة المرشح لمقابلة انفيوز ",
         "withdrawed_inviews":"تم الغاء مقابلة انفيوز",
         "accepted_inviews" : "تم قبول دعوة مقابلة انفيوز من طرف المرشح",

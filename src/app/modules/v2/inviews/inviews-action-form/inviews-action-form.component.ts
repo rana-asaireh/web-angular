@@ -38,8 +38,6 @@ export class InviewsActionFormComponent implements OnChanges {
 	canSendInvitation = false;
 	isSubscriptionActive = false;
 	showInvitationDate = false;
-	isThereCredits = false;
-	isSubscriptionSuspended = false;
 	constructor(
 		public modalService: NgbModal,
 		public domSanitizer: DomSanitizer,
@@ -53,10 +51,6 @@ export class InviewsActionFormComponent implements OnChanges {
 		}
 		if (changes?.subscription?.currentValue && this.subscription) {
 			this.isSubscriptionActive = this.inviewsService.checkSubscription(this.subscription as InviewsSubscription);
-			this.isThereCredits =
-				this.subscription.no_of_credits > this.subscription.used_credits ||
-				this.subscription.no_of_credits === 0;
-			this.isSubscriptionSuspended = this.subscription.suspend;
 		}
 		if (changes?.inviewsInvitationStatus) {
 			this.canSendInvitation = [

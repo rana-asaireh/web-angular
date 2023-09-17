@@ -1,8 +1,5 @@
 {
     "inviews": {
-        "current_subscription_suspended" : "The current Subscription is suspended",
-        "and" : "&",
-        "no_remaining_credits" : "There are no remaining credits",
         "invited_inviews" : "Candidate had been invited to inviews interview",
         "withdrawed_inviews":"Cnviews interview withdrawed",
         "accepted_inviews" : "The inviews interview has been accepted by the candidate",
