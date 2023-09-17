@@ -4,7 +4,7 @@
 			<hyr-form-input [input]="selectCard" (checkboxUpdated)="onSelect($event)" [form]="form"></hyr-form-input>
 			<span *ngIf="index > 0" class="text-center mr-3">{{ index }}</span>
 			<div
-				class="d-flex align-items-center"
+				class="d-flex align-items-center word-break-all"
 				*ngIf="field?.extra && type === JOP_APPLICATION; else predefineField"
 			>
 				{{ 'fields_list.' + field.translations[language].name | translate }}
@@ -16,7 +16,7 @@
 							'text-truncate-lg word-break-all': canReorder
 						}"
 					>
-						{{ field.translations[lang]?.name || field.name }}</span
+						{{ field.translations[language]?.name || field.name }}</span
 					>
 				</ng-template>
 			</div>

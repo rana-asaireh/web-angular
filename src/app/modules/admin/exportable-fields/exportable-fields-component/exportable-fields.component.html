@@ -1,5 +1,5 @@
 <div class="w-100">
-	<div class="page-head">
+	<div>
 		<h2 class="fs-20 text-capitalize px-0 mb-2 mb-md-0 text-left">
 			{{ 'settings.exportable_fields.' + type + '_exportable_fields' | translate }}
 		</h2>
@@ -7,9 +7,7 @@
 	<hyr-spinner *ngIf="!includedList.length && !excludeList.length"></hyr-spinner>
 	<div *ngIf="includedList.length || excludeList.length" class="row d-flex justify-content-between py-4">
 		<div class="col-12 col-md-6 px-3 px-md-2">
-			<div
-				class="page-head mb-1 justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2"
-			>
+			<div class="justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2">
 				{{ 'settings.exportable_fields.exportable_fields' | translate }}
 			</div>
 			<hyr-scrollable-container-wrapper>
@@ -71,16 +69,13 @@
 			<hyr-button
 				type="btn-secondary"
 				icon="ri-arrow-left-double-line"
-				[ngClass]="{ flip: document.dir !== 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_all' | translate"
 				(clicked)="onInclude(true)"
 			></hyr-button>
 		</div>
 
 		<div class="col-12 col-md-5 px-3 px-md-2 justify-content-between">
-			<div
-				class="page-head mb-1 justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2"
-			>
+			<div class="justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2">
 				{{ 'settings.exportable_fields.not_exportable_fields' | translate }}
 			</div>
 			<hyr-scrollable-container-wrapper>
@@ -112,7 +107,7 @@
 		[maxSize]="5"
 	></hyr-pagination>
 	<div class="d-flex flex-column flex-md-row form-control-md w-100 w-sm-auto">
-		<hyr-button label="settings.exportable_fields.update_changes" (click)="onUpdate()" *ngIf="canUpdate">
+		<hyr-button label="settings.exportable_fields.update_changes" (clicked)="onUpdate()" *ngIf="canUpdate">
 		</hyr-button>
 	</div>
 </div>
