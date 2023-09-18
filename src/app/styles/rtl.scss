@@ -212,4 +212,14 @@
 		border-top-left-radius: 0;
 		border-bottom-left-radius: 0;
 	}
+
+	.languages-tabs-container {
+		.nav-tabs {
+			.nav-link,
+			.nav-link.active {
+				margin-left: 20px !important;
+				margin-right: 0 !important;
+			}
+		}
+	}
 }
