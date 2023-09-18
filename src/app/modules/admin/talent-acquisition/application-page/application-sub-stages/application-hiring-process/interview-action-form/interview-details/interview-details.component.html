@@ -1,83 +1,67 @@
-<div class="row">
-	<label
-		class="col-sm-6 col-xl-4"
-		[ngClass]="{
-			'mb-4':
-				(interview &&
-					interview.slots &&
-					interview.slots.length > 1 &&
-					!interview?.details?.response?.accepted) ||
-				false
-		}"
-	>
-		{{ 'talent_acquisition.interview_date_and_time' | translate }}:
-	</label>
-	<hyr-button
-		*ngIf="!interview?.details?.response?.accepted && interview.slots.length > 1"
-		(clicked)="openTimeDetailsForInterview(interview)"
-		label="talent_acquisition.open_interview_date_time"
-	></hyr-button>
-	<div class="col-sm-6 mb-2" *ngIf="interview?.details?.response?.accepted || interview?.slots?.length === 1">
-		{{ interview.details.time | localizedDate: 'd MMM, y  h:mm a':'GMT' + timeZoneOffset }}
-	</div>
-</div>
-<div class="row" *ngIf="stage">
-	<label class="col-sm-6 col-xl-4"> {{ 'talent_acquisition.at_stage' | translate }}: </label>
-	<p class="col-sm-6 mb-2">{{ stage }}</p>
-</div>
-<div class="row">
-	<label class="col-sm-6 col-xl-4" *ngIf="interview.interviewers">
-		{{ 'talent_acquisition.interviewers' | translate }}:
-	</label>
-	<div class="col-sm-6 mb-2" *ngIf="interview.interviewers">
-		<div *ngFor="let interviewer of interview.interviewers">
-			{{ this.fullNamePipe.transform(interviewer.interviewer) }}
+<div class="d-flex flex-column gap-2">
+	<div>
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.interview_date_and_time' | translate }} </label>
+		<hyr-button
+			*ngIf="!interview?.details?.response?.accepted && interview.slots.length > 1"
+			(clicked)="openTimeDetailsForInterview(interview)"
+			label="talent_acquisition.open_interview_date_time"
+		></hyr-button>
+		<div class="text-color" *ngIf="interview?.details?.response?.accepted || interview?.slots?.length === 1">
+			{{ interview.details.time | localizedDate: 'd MMM, y h:mm a':'GMT' + timeZoneOffset }}
 		</div>
 	</div>
-</div>
-<div class="row">
-	<label class="col-sm-6 col-xl-4"> {{ 'talent_acquisition.duration' | translate }}: </label>
-	<div class="col-sm-6 mb-2">
-		{{ interview.details.duration }}
-		{{ 'talent_acquisition.min' | translate }}
+	<div *ngIf="stage">
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.at_stage' | translate }}: </label>
+		<p class="text-color">{{ stage }}</p>
 	</div>
-</div>
-<div class="row">
-	<label class="col-sm-6 col-xl-4"> {{ 'talent_acquisition.type' | translate }}: </label>
-	<div class="col-sm-6 mb-2">
-		<span>{{
-			(interview.details.type === INTERVIEW_CHANNEL.ONLINE
-				? 'talent_acquisition.interview_channel.online_interview'
-				: 'talent_acquisition.interview_channel.face_to_face_interview'
-			) | translate
-		}}</span>
+	<div>
+		<label class="font-weight-bolder" *ngIf="interview.interviewers">
+			{{ 'talent_acquisition.interviewers' | translate }}:
+		</label>
+		<div class="mx-n1" *ngIf="interview.interviewers">
+			<hyr-name-container [names]="Interviewers" background="bg-success-100"></hyr-name-container>
+		</div>
 	</div>
-</div>
-<div class="row">
-	<label class="col-sm-6 col-xl-4" *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.ONLINE">
-		{{ 'talent_acquisition.interview_link' | translate }}:
-	</label>
-	<div class="col-sm-6 mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.ONLINE">
-		<a [href]="interviewLink" target="_blank">
-			{{ 'talent_acquisition.click_here' | translate }}
-		</a>
+	<div>
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.duration' | translate }}: </label>
+		<div class="text-color">
+			{{ interview.details.duration }}
+			{{ 'talent_acquisition.min' | translate }}
+		</div>
 	</div>
-</div>
-<div class="row">
-	<label class="col-sm-6 col-xl-4" *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
-		{{ 'talent_acquisition.interview_venue' | translate }}:
-	</label>
+	<div>
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.type' | translate }}: </label>
+		<div class="text-color">
+			<span>{{
+				(interview.details.type === INTERVIEW_CHANNEL.ONLINE
+					? 'talent_acquisition.interview_channel.online_interview'
+					: 'talent_acquisition.interview_channel.face_to_face_interview'
+				) | translate
+			}}</span>
+		</div>
+	</div>
+	<div *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.ONLINE">
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.interview_link' | translate }}: </label>
+		<div>
+			<a [href]="interviewLink" class="text-underlined" target="_blank">
+				{{ 'talent_acquisition.click_here' | translate }}
+			</a>
+		</div>
+	</div>
+	<div *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+		<label> {{ 'talent_acquisition.interview_venue' | translate }}: </label>
 
-	<div class="col-sm-6 mb-2" *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
-		<span *ngIf="!interviewLocation">{{ interview.details.address }}</span>
-		<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
-		<a
-			*ngIf="interviewLocation && interviewLocation.show_on_map"
-			class="text-primary text-decoration-underline-hover cursor-pointer"
-			(click)="locationsService.openLocationOnMap(interviewLocation)"
-		>
-			{{ interviewLocation.address }}
-		</a>
+		<div *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+			<span *ngIf="!interviewLocation">{{ interview.details.address }}</span>
+			<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
+			<a
+				*ngIf="interviewLocation && interviewLocation.show_on_map"
+				class="text-primary text-decoration-underline-hover cursor-pointer"
+				(click)="locationsService.openLocationOnMap(interviewLocation)"
+			>
+				{{ interviewLocation.address }}
+			</a>
+		</div>
 	</div>
 </div>
 

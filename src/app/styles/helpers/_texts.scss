@@ -52,6 +52,9 @@
 .text-color {
 	color: var(--body-color) !important;
 }
+.text-decoration-none {
+	text-decoration: none !important;
+}
 
 @each $name, $value in $break-points {
 	@media (min-width: $value) {
@@ -60,7 +63,14 @@
 			text-overflow: ellipsis;
 			white-space: nowrap;
 			white-space-collapse: collapse;
-			text-wrap: nowrap;
+			//text-wrap: nowrap;
+		}
+
+		.text-truncate-#{$name}-one-line {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 1;
+			overflow: hidden;
 		}
 	}
 }
@@ -79,4 +89,13 @@
 }
 .text-transform-none {
 	text-transform: none !important;
+}
+.flex-truncate {
+	min-width: 0;
+}
+.table-truncate-cell {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	max-width: 1px;
 }

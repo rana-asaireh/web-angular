@@ -1,4 +1,13 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
+import {
+	Component,
+	Input,
+	OnChanges,
+	OnInit,
+	SimpleChanges,
+	Output,
+	EventEmitter,
+	ChangeDetectorRef,
+} from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -25,12 +34,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Input() activeOffer: any;
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerApproved = new EventEmitter<boolean>();
-	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = true;
 	isGeneratingNewOfferLabel = false;
 	isOfferApprovedByApprovers = false;
 	isOfferApprovedByJobseeker = false;
+	isOfferEditModeActive = false;
 	stageToView!: Stage;
 
 	constructor(
@@ -39,6 +48,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private translationService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -77,7 +87,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				() => {
 					this.isGenerateNewOfferDisabled = false;
 					this.isGeneratingNewOfferLabel = false;
-					this.isGenerateNewOfferShown = false;
 					this.getApplicationOffers();
 
 					this.toastService.show(
@@ -93,6 +102,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 					}
 				},
 				() => {
+					this.isOfferEditModeActive = false;
 					this.isGenerateNewOfferDisabled = false;
 					this.isGeneratingNewOfferLabel = false;
 				},
@@ -118,7 +128,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 							// if no active offer then show offer form
 							if (!this.activeOffer) {
-								this.isGenerateNewOfferShown = true;
 								this.isOffersListShown = false;
 							} else {
 								this.isOffersListShown = true;
@@ -166,6 +175,24 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		});
 	}
 
+	isGenerateChanged(event: {
+		isGenerateNewOfferDisabled?: boolean;
+		isGeneratingNewOfferLabel?: boolean;
+		isOfferEditModeActive?: boolean;
+	}): void {
+		this.isGenerateNewOfferDisabled =
+			event.isGenerateNewOfferDisabled !== undefined
+				? event.isGenerateNewOfferDisabled
+				: this.isGenerateNewOfferDisabled;
+		this.isGeneratingNewOfferLabel =
+			event.isGeneratingNewOfferLabel !== undefined
+				? event.isGeneratingNewOfferLabel
+				: this.isGeneratingNewOfferLabel;
+		this.isOfferEditModeActive =
+			event.isOfferEditModeActive !== undefined ? event.isOfferEditModeActive : this.isOfferEditModeActive;
+		this.ref.detectChanges();
+	}
+
 	offerApproversUpdated($event: any): void {
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		if (canUpdateApprovers && !$event.approversUpdated) {
@@ -194,7 +221,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	regenerateNewOfferClicked(): void {
-		this.isGenerateNewOfferShown = true;
 		this.isOffersListShown = false;
 	}
 

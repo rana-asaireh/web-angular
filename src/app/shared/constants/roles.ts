@@ -289,6 +289,9 @@ export const ADMIN_ROLES = {
 	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvent_update',
 	CAREER_FAIR_EVENTS_DELETE: 'careerFairEvent_delete',
 	CAREER_FAIR_EVENTS_DETAILS: 'careerFairEvent_details',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_CREATE: 'expectedMonthlySalaryPercentageRanges_create',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_UPDATE: 'expectedMonthlySalaryPercentageRanges_update',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_DELETE: 'expectedMonthlySalaryPercentageRanges_delete',
 };
 
 export const FIXED_ROLES = {

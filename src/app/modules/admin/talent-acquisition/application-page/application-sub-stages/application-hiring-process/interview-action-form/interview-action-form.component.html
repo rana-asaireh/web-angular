@@ -1,4 +1,4 @@
-<hyr-modal-wrapper>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="modal.dismiss(false)" (submitClicked)="submit()">
 	<ng-template #itemTemplate>
 		<div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="bg-body pb-4">
 			<div class="card w-100 mb-4 p-3">
@@ -62,6 +62,7 @@
 				[interviewsHistory]="interviewsHistory"
 				[interviewers]="interviewersForActiveInterview"
 				[application]="application"
+				[interview]="activeInterview"
 			></hyr-evaluation-results>
 		</div>
 		<div
@@ -83,20 +84,25 @@
 			[formGroup]="interviewForm"
 			*ngIf="interviewTabInitialized && editMode"
 			class="d-flex flex-column align-items-start bg-white"
-			[ngClass]="{ 'p-5': fullWidth, 'p-3': !fullWidth }"
+			[ngClass]="{ 'p-3': !fullWidth }"
 		>
-			<div *ngIf="bulkInterview && selectedInterviewees" class="d-flex flex-column">
-				<p class="font-weight-bold">
-					{{ 'talent_acquisition.number_of_selected_interviewees' | translate }} {{ selectedInterviewees }}
+			<div *ngIf="bulkInterview && selectedInterviewees" class="d-flex align-items-center gap-1 mb-3">
+				<div
+					class="d-flex align-items-center justify-content-center p-4 bg-primary-100 number-of-interviewees-container"
+				>
+					<span class="font-weight-bolder">{{ selectedInterviewees }}</span>
+				</div>
+				<p class="m-0">
+					{{ 'talent_acquisition.number_of_selected_interviewees_key' | translate }}
 				</p>
 			</div>
-			<div class="row w-100">
+			<div class="d-flex w-100">
 				<hyr-form-input
 					[input]="interviewersDropdown"
 					[form]="interviewForm"
 					class="mb-3 w-100"
 					[ngClass]="{
-						'col-6': interviewsHistory.length < 1,
+						'': interviewsHistory.length < 1,
 						'col-lg-3 col-12': interviewsHistory.length >= 1
 					}"
 					(dropdownCleared)="interviewersDropdownCleared()"
@@ -104,32 +110,47 @@
 					(dropdownChanged)="interviewersDropdownChanged()"
 				></hyr-form-input>
 				<div
-					*ngIf="interviewsHistory.length >= 1"
-					class="d-flex justify-content-end align-items-center col-12 col-lg-3 ml-3 p-0"
+					*ngIf="interviewsHistory.length >= 1 || (microsoftSettingsEnabled && evaluationFormInputs?.length)"
+					class="d-flex justify-content-end align-items-center col-12 col-lg-5 ml-3 p-0 mt-2"
 				>
+					<hyr-button
+						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
+						label="talent_acquisition.view_schedule"
+						size="btn-sm"
+						(clicked)="viewCalendar()"
+					></hyr-button>
+
 					<hyr-button
 						label="talent_acquisition.interviews_history"
 						(clicked)="openInterviewHistoryModal()"
-						classes="btn-sm text-capitalize btn-primary mt-2"
+						class="mx-2"
+						size="btn-sm"
 					></hyr-button>
 				</div>
 			</div>
 
-			<div class="d-flex flex-wrap px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
-				<p class="w-50 font-weight-bold">
-					{{ 'talent_acquisition.interviewer' | translate }}
-				</p>
-				<p class="w-50 font-weight-bold px-0">
-					{{ 'talent_acquisition.evaluation_form' | translate }}
-				</p>
-				<p *ngIf="!evaluationFormInputs?.length" class="text-left w-100">
-					{{ 'interview.no_interviewers_selected' | translate }}
+			<div class="d-flex flex-wrap px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
+				<p
+					*ngIf="!evaluationFormInputs?.length"
+					class="d-flex flex-column align-items-center justify-content-center text-warning text-left w-100 p-5 bg-gold-100 m-0"
+				>
+					<span class="ri-error-warning-line fs-24"></span>
+					<span>{{ 'interview.no_interviewers_selected' | translate }}</span>
 				</p>
 				<div
-					class="d-flex align-items-center w-100 mb-3 px-0"
+					class="d-flex align-items-end w-100 mb-3 px-0 gap-3"
 					*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 				>
-					<label class="w-50 mb-0">{{ interviewersLabels[i] }}</label>
+					<div class="d-flex col-12 col-md-6 px-0">
+						<label class="w-50 mb-0 bg-gray-600 p-2 rounded">{{ interviewersLabels[i] }}</label>
+						<hyr-dynamic-input-painter
+							[inputData]="interviewListenersFormInputs[i]"
+							[formGroup]="evaluationFromGroup"
+							class="px-0 col-md-6"
+							(checkboxUpdated)="interviewListenerChanged($event, i)"
+							[disabled]="!editableMode"
+						></hyr-dynamic-input-painter>
+					</div>
 					<hyr-dynamic-input-painter
 						[inputData]="evaluationFormInput"
 						[formGroup]="evaluationFromGroup"
@@ -137,20 +158,20 @@
 						(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 						(dropDownSearch)="searchEvaluationForms($event)"
 						[disabled]="!editableMode"
+						size="md"
 					></hyr-dynamic-input-painter>
 				</div>
 				<hyr-dynamic-input-painter
 					*ngIf="websiteSettings.interview_evaluation_approval_enabled"
-					class="mt-2 w-100"
+					class="my-3 w-100"
 					[inputData]="approvers"
 					[formGroup]="interviewForm"
 					(dropDownSearch)="approversDropdownSearch($event)"
 					(dropDownCleared)="approversDropdownCleared($event)"
 					[disabled]="!editableMode"
 				></hyr-dynamic-input-painter>
-				<hr class="w-100" />
 			</div>
-			<div class="px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 				<label class="mb-1 w-100">{{ 'talent_acquisition.interview_duration' | translate }}</label>
 				<div
 					class="btn-group btn-group-toggle w-100 flex-wrap"
@@ -160,7 +181,7 @@
 				>
 					<label
 						ngbButtonLabel
-						class="btn-outline-primary d-flex align-items-center justify-content-center"
+						class="btn-outline-primary d-flex align-items-center justify-content-center h-lg"
 						*ngFor="let duration of interviewDurations"
 					>
 						<input
@@ -181,11 +202,11 @@
 				</div>
 			</div>
 			<div
-				class="px-0"
-				[ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }"
+				class="mt-4 px-0"
+				[ngClass]="{ 'col-12 ': fullWidth, 'col-md-8': !fullWidth }"
 				*ngIf="interviewForm.get('interviewDuration')?.value === INTERVIEW_DURATIONS_CUSTOM"
 			>
-				<hyr-form-input [input]="customDuration" [form]="interviewForm" class="mt-3"></hyr-form-input>
+				<hyr-form-input [input]="customDuration" [form]="interviewForm" class="my-3"></hyr-form-input>
 			</div>
 			<div
 				class="text-danger fs-11"
@@ -196,7 +217,7 @@
 					{{ 'talent_acquisition.interview_durations' | translate }}
 				</div>
 			</div>
-			<div class="mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 				<div
 					*ngIf="!bulkInterview"
 					class="btn-group btn-group-toggle w-100"
@@ -327,28 +348,40 @@
 					</div>
 					<div
 						*ngIf="interviewForm.get('interviewTimeType')?.value === INTERVIEW_TIME_TYPE.FIXED"
-						class="row"
+						class="d-flex flex-wrap mx-n3"
 					>
-						<hyr-form-input [input]="date" [form]="interviewForm" class="mt-3 col-md-12"></hyr-form-input>
+						<hyr-form-input
+							[input]="date"
+							[form]="interviewForm"
+							class="mt-3 col-12 col-lg-6"
+						></hyr-form-input>
 						<hyr-form-input
 							*ngIf="bulkInterview"
 							[input]="toDate"
 							[form]="interviewForm"
-							class="mt-3 col-md-12"
+							class="mt-3 col-12 col-lg-6"
 						></hyr-form-input>
-						<div class="mt-3" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
-							<hyr-form-input [input]="time" [form]="interviewForm"></hyr-form-input>
+						<div
+							class="mt-3"
+							[ngClass]="{ 'd-flex flex-wrap row-gap-2  w-100': fullWidth, 'col-md-8': !fullWidth }"
+						>
+							<hyr-form-input
+								[input]="time"
+								[form]="interviewForm"
+								class="col-12 col-lg-6"
+							></hyr-form-input>
 							<hyr-form-input
 								*ngIf="bulkInterview"
 								[input]="toTime"
 								[form]="interviewForm"
+								class="col-12 col-lg-6"
 							></hyr-form-input>
 						</div>
 					</div>
 				</div>
 			</div>
-			<div class="d-felx flex-column mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
-				<label class="border-bottom w-100">
+			<div class="d-felx flex-column mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
+				<label class="w-100">
 					{{ 'talent_acquisition.interview_channel' | translate }}
 				</label>
 				<hyr-form-input
@@ -358,7 +391,7 @@
 				>
 				</hyr-form-input>
 			</div>
-			<div class="p-0 mt-3" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="p-0" [ngClass]="{ 'col-12 d-flex flex-column ': fullWidth, 'col-md-8': !fullWidth }">
 				<hyr-form-input [input]="timeZoneDropdown" [form]="interviewForm" class="mt-3"></hyr-form-input>
 				<hyr-form-input
 					[input]="locationDropdown"
@@ -371,7 +404,7 @@
 
 			<div
 				class="px-0"
-				[ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }"
+				[ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }"
 				*ngIf="interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.ONLINE"
 			>
 				<div class="mt-3">
@@ -407,13 +440,5 @@
 				</div>
 			</div>
 		</div>
-		<div *ngIf="bulkInterview" class="modal-footer justify-content-center border-0 py-3">
-			<hyr-button label="others.cancel" (clicked)="modal.dismiss(false)" classes="btn btn-outline-primary">
-			</hyr-button>
-			<hyr-button label="others.ok" (clicked)="submit()" classes="btn btn-outline-primary"> </hyr-button>
-		</div>
-		<ng-template *ngIf="bulkInterview" #buttonsTemplate>
-			<hyr-button label="others.ok" (clicked)="submit()"></hyr-button>
-		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

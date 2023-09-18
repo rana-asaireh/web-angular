@@ -20,7 +20,7 @@
 	(dropDownSearch)="dropDownSearch.emit($event)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
 	[block]="block"
-	size="lg"
+	[size]="size"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="countrySchema && renderCountryWithCity"
@@ -31,7 +31,7 @@
 	(dropDownChanged)="countryChanged($event)"
 	(dropDownCleared)="countryCleared()"
 	[keyReference]="keyReference"
-	size="lg"
+	[size]="size"
 ></hyr-dropdown-values-renderer>
 <hyr-dropdown-values-renderer
 	*ngIf="
@@ -47,12 +47,12 @@
 	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
-	size="lg"
+	[size]="size"
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 ></hyr-dropdown-values-renderer>
 <hyr-form-input
 	[input]="comment"
 	[form]="formGroup"
 	*ngIf="isCommentBoxShown && showComment"
-	size="lg"
+	[size]="size"
 ></hyr-form-input>

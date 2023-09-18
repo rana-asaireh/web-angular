@@ -1,4 +1,4 @@
-<div class="bg-white light-shadow p-3 mb-2 d-md-flex justify-content-md-between align-items-md-center">
+<div class="bg-white light-shadow mb-2 d-lg-flex justify-content-lg-between">
 	<hyr-agency-applicant-info [applicant]="user" [hideRating]="true"> </hyr-agency-applicant-info>
 	<!-- actions for agency user to do-->
 	<div *ngIf="isAgencyUser" class="p-4 mt-2 mt-md-0 d-flex justify-content-center align-items-center">
@@ -10,11 +10,22 @@
 		</ng-container>
 	</div>
 	<!-- actions for recruiter or admin to do -->
-	<div
-		*ngIf="!isAgencyUser && user.recruiter_response?.status === STATUS.PENDING"
-		class="p-4 mt-2 mt-md-0 d-flex justify-content-center align-items-center"
-	>
-		<hyr-button label="settings.accept_candidate" (clicked)="acceptCandidate()"> </hyr-button>
-		<hyr-button label="settings.reject_candidate" (clicked)="rejectCandidate()"> </hyr-button>
+	<div *ngIf="!isAgencyUser && user.recruiter_response?.status === STATUS.PENDING" class="d-flex gap-1 mt-3 mt-lg-0">
+		<hyr-button
+			class="w-lg-100"
+			blockOn="lg"
+			label="settings.reject_candidate"
+			type="btn-danger"
+			(clicked)="rejectCandidate()"
+		>
+		</hyr-button>
+		<hyr-button
+			class="w-lg-100"
+			blockOn="lg"
+			label="settings.accept_candidate"
+			type="btn-success"
+			(clicked)="acceptCandidate()"
+		>
+		</hyr-button>
 	</div>
 </div>

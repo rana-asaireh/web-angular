@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -12,7 +12,7 @@ import { VisaDetailsComponent } from './visa-details/visa-details.component';
 	templateUrl: './visa-management-item.component.html',
 	styleUrls: ['./visa-management-item.component.scss'],
 })
-export class VisaManagementItemComponent implements OnInit {
+export class VisaManagementItemComponent {
 	@Input() visa!: VisaManagementItemGetModel;
 	@Input() canDelete = false;
 	@Input() canUpdate = false;
@@ -24,8 +24,6 @@ export class VisaManagementItemComponent implements OnInit {
 		private toastService: ToastService,
 		private visaManagementService: VisaManagementService,
 	) {}
-
-	ngOnInit(): void {}
 
 	onDelete(restore: boolean): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });

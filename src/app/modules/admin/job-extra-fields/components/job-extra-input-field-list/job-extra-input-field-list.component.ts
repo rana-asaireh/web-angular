@@ -182,7 +182,6 @@ export class JobExtraInputFieldListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	reset($event: FormGroup): void {

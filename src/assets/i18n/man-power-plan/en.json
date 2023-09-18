@@ -359,6 +359,8 @@
         "vacancies_stats":"Vacancies Stats",
         "jobs_Stats":"Jobs Stats",
         "date_closed_new":"Date Closed",
+        "the_application_list_report_will_be_sent_to_your_email":"The application list report will be sent to your email",
+        "the_application_list_report_failed":"The application list report failed",
         "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes",
         "approver_can_assign_recruiter":"Approver can assign recruiter",
         "organization_structure":"Organization Structure",

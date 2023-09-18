@@ -48,7 +48,14 @@
         "didnt_receive_the_code":"لم تتلقى الرمز؟",
         "resend_code":"اعد ارسال الرمز",
         "code_expired":"انتهت صلاحية الرمز",
-        "multi_factor_code":"رمز المصادقة المتعددة"
-
+        "multi_factor_code":"رمز المصادقة المتعددة",
+        "account_linked_with_uae_pass": "تم ربط حساب بحساب الهوية الرقمية بنجاح!",
+        "do_you_have_an_account": "هل تمتلك حساب مع ({{companyName}})؟",
+        "uae_pass_hint_1": "سيتم ربط هوية الرقمية الخاص بك بحسابك الموجود على {{companyName}}",
+        "uae_pass_hint_2": "سيتم إنشاء حسابك على {{companyName}} بناءا على معلومات الهوية الرقمية",
+        "uae_pass_hint_3": "ملاحظة: هذه العملية لمرة واحدة فقط، اي عملية تسجيل دخول ﻻحقة عن طريق الهوية الرقمية سيكون بشكل سلس",
+        "uae_pass_modal_header": "الهوية الرقمية - ربط حساب {{companyName}}",
+        "uae_pass_yes": "نعم *",
+        "uae_pass_no": "كلا **"
     }
 }

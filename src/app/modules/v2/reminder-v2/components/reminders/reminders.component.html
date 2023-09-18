@@ -55,7 +55,7 @@
 	</div>
 	<div class="col-12">
 		<hyr-pagination
-			*ngIf="remindersList && remindersList.totalPages > 1"
+			*ngIf="remindersList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

@@ -1,14 +1,14 @@
-<div class="d-flex flex-wrap row-gap-2 align-items-center">
-	<div class="mr-3 rounded-lg">
+<div class="d-flex flex-wrap flex-lg-nowrap row-gap-2 align-items-center">
+	<div class="mr-3 rounded-lg profile-pic-container">
 		<img
 			*ngIf="applicantAvatar && !isProfilePicLinkBroken"
 			[src]="applicantAvatar"
 			alt="applicant-photo"
-			class="rounded-lg"
+			class="rounded-lg w-100 h-100"
 			(error)="isProfilePicLinkBroken = true"
 		/>
 		<div
-			class="d-flex align-items-center justify-content-center default-profile-pic bg-primary-100 rounded-lg"
+			class="d-flex align-items-center justify-content-center profile-pic-container bg-primary-100 rounded-lg"
 			*ngIf="!applicantAvatar || isProfilePicLinkBroken"
 		>
 			<i [class.font-weight-bolder]="true" class="ri-user-2-fill text-primary fs-40"></i>
@@ -31,11 +31,20 @@
 		<span>
 			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||
             applicantData.current_city_of_residence?.job_post
+
+
+
+
+
+
 			}}<span *ngIf="applicantData?.current_country_of_residence && applicantData?.current_city_of_residence"
 				>,</span
 			>
 			{{ applicantData.current_country_of_residence?.translations?.[currentLanguage]?.job_post
             ||applicantData.current_country_of_residence?.job_post }}
+		</span>
+		<span *ngIf="applicantData.blacklisted" class="text-danger">
+			{{ 'talent_acquisition.blacklisted' | translate }}
 		</span>
 		<hyr-user-tag [profile]="applicantData"> </hyr-user-tag>
 	</div>

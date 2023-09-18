@@ -1,10 +1,10 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="confirmClicked()">
 	<ng-template #itemTemplate>
 		<div class="form-group">
-			<div class="mb-2">
-				<hyr-dynamic-input-painter [inputData]="causedBy" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+			<div class="mb-4 pb-4 border-bottom">
+				<hyr-dynamic-input-painter [inputData]="rejectedBy" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 			</div>
-			<div class="mb-2">
+			<div class="mb-4">
 				<hyr-dynamic-input-painter
 					[inputData]="rejectionReason"
 					[formGroup]="formGroup"

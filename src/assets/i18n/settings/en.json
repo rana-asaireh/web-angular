@@ -6,6 +6,7 @@
         "similar_majors": "Similar Major",
         "select_criteria": "Select Criteria",
         "percent": "Percent",
+        "percentage": "Percentage",
         "selected_criterias": "Selected Criterias",
         "total_percentage_should_equal_100": "Total Percentage Should Equal 100",
         "all_scoring_criterias_should_have_percent": "All Scoring Criterias Should Have Percent",
@@ -272,7 +273,8 @@
         "email": "Email",
         "contract_types":"Contract Types",
         "countries_and_cities_are_ranked_alphabetically":"Countries & Cities are ranked alphabetically",
-        "contract_periods":"Contract Periods"
+        "contract_periods":"Contract Periods",
+        "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges"
     },
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
@@ -750,7 +752,11 @@
         "contractPeriod_update":"Contract period - Update",
         "contractPeriod_delete":"Contract period - Delete",
         "Officer" : "Officer",
-        "candidateSearch_blacklist":"CandidateSearch - Blacklist"
+        "candidateSearch_blacklist":"CandidateSearch - Blacklist",
+         "expectedMonthlySalaryPercentageRanges":"Expected monthly salary percentage ranges",
+        "expectedMonthlySalaryPercentageRanges_create":"Expected salary percentage ranges - Create",
+        "expectedMonthlySalaryPercentageRanges_update":"Expected salary percentage ranges - Update",
+        "expectedMonthlySalaryPercentageRanges_delete":"Expected salary percentage ranges - Delete"
 
     },
     "evaluation_form": {
@@ -1311,7 +1317,9 @@
         "static_approvers":"Static Approvers",
          "number_of_approvers":"Number Of Approvers",
          "approver": "Approver",
-         "hiring manager":"Hiring Manager"
+         "hiring manager":"Hiring Manager",
+         "level1_incharge": "Level 1",
+         "level2_incharge": "Level 2"
     },
     "job_questions": {
         "questionnaire": "Questionnaire",
@@ -1468,7 +1476,7 @@
         "icon": "Icon",
         "accepted_types": "Accepted Types",
         "with_bar": "With Bar",
-        "vertical": "Vertical",
+        "vertical_key": "Vertical",
         "is_unique": "Is Unique",
         "set_as_background": "Set As Background",
         "same_field_already_added": "Composite Contains Same Field Already Added",
@@ -1595,6 +1603,7 @@
         "actions": "Actions",
         "add_new_dictionary": "Add New Dictionary",
         "edit_dictionary": "Edit Dictionary",
+        "update_dictionary": "Update Dictionary",
         "submit": "Submit",
         "cancel": "Cancel",
         "dictionary_entry_created_successfully": "Dictionary entry created successfully",
@@ -1649,10 +1658,10 @@
         "job_seeker_sequential_id": "Candidate Referance Id",
         "candidate": "Candidate",
         "visa_management": "Visa Management",
-        "create_new": "Create New",
+        "add_new_visa": "Add New Visa",
         "visa_number": "Visa Number",
         "end_date": "End Date",
-        "update": "Update",
+        "update_visa": "Update Visa",
         "visa_job": "Visa Job",
         "allowed_nationalities": "Allowed Nationalities",
         "visa_status": "Visa Status",
@@ -1669,12 +1678,16 @@
         "visa_details": "Visa Details",
         "no_suitable_visas_for_application": "There are no suitable visas for this application, please create a suitable visa",
         "no_visa_needed_for_application": "No visa needed for this application",
-        "selected_visa": "Selected Visa"
+        "selected_visa": "Selected Visa",
+        "create_visa":"Create Visa",
+        "visa_details_view":"Visa Details View"
     },
     "dynamic_document": {
         "header_text": "Dynamic Documents",
         "create_new": "Create new dynamic document",
+        "create_new_key": "Create New Dynamic Document",
         "update": "Update dynamic document",
+        "edit": "Edit Dynamic Document",
         "name": "Name",
         "content": "Content",
         "dynamic_document_created_successfully": "Dynamic document created successfully",

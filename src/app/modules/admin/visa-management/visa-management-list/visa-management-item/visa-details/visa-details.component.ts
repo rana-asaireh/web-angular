@@ -16,7 +16,7 @@ export class VisaDetailsComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'settings.visa_management.visa_details',
 		isSubmitButtonShown: false,
-		type: 'info',
+		type: 'submit',
 	};
 
 	constructor(public modal: NgbActiveModal, public translateService: TranslateService) {}

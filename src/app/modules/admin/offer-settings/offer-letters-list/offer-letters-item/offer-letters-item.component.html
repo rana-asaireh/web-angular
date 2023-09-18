@@ -17,18 +17,6 @@
 						<hyr-date class="text-heading" [date]="offerLetterItem.created_at" [withTime]="false">
 						</hyr-date>
 					</div>
-
-					<div class="fs-14">
-						<span class="text-color"> {{ 'settings.offer_settings.offer_type' | translate }}:</span>
-						<span class="text-heading">
-							{{
-								(offerLetterItem.is_document
-									? 'settings.offer_settings.offer_type.document'
-									: 'settings.offer_settings.offer_type.text'
-								) | translate
-							}}
-						</span>
-					</div>
 				</div>
 
 				<div class="d-flex">

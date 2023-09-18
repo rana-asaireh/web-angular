@@ -58,7 +58,7 @@
 			</div>
 		</div>
 		<hyr-pagination
-			*ngIf="organizationList && organizationList.totalDocs"
+			*ngIf="organizationList"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"

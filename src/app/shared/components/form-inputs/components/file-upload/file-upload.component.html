@@ -3,7 +3,8 @@
 	[id]="input.key"
 	[ngClass]="[
 		input.config?.multiple ? 'multi' : 'single',
-		input.config?.fileUploadType === 'with-hovered-buttons' ? 'fit-width-content' : 'w-100'
+		input.config?.fileUploadType === 'with-hovered-buttons' ? 'fit-width-content' : 'w-100',
+		isCursorNotAllowed ? 'cursor-not-allowed' : ''
 	]"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
@@ -27,14 +28,17 @@
 			(uploadSuccess)="fileUploaded($event)"
 			(uploadFail)="uploadFailed.emit()"
 			(validationError)="validationFailed($event)"
-			class="uploader-wrapper m-0 justify-content-center align-items-center"
+			class="m-0 justify-content-center align-items-center"
 			[showPreviewContainer]="
 				input.config?.showPreviewContainer &&
 				!['drag', 'with-button'].includes(input.config?.fileUploadType) &&
 				(input.config?.fileUploadType !== undefined ? true : false)
 			"
-			[ngClass]="[input.config?.fileUploadType ? input.config?.fileUploadType : 'drag']"
-			[ngClass]="uploader.files.length ? 'd-none' : 'd-flex'"
+			[ngClass]="[
+				input.config?.fileUploadType ? input.config?.fileUploadType : 'drag',
+				uploader.files.length ? 'd-none' : 'd-flex',
+				!input?.config?.asButton ? 'uploader-wrapper' : ''
+			]"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 			[enableCropper]="input?.config?.isCropEnabled"
 			[cropperOptions]="cropperOptions"
@@ -327,12 +331,12 @@
 <!-- drag template -->
 <ng-template #dragDropTemplate>
 	<div
-		class="drag-upload d-flex justify-content-center align-items-center cursor-pointer"
+		class="drag-upload d-flex justify-content-center align-items-center cursor-pointer row-gap-1"
 		*ngIf="!uploader.files?.length"
 	>
 		<span class="drag-drop-icon"
 			><i
-				[ngClass]="input?.config?.icon ? input?.config?.icon : 'ri-upload-2-line'"
+				[ngClass]="[input?.config?.icon ??'ri-upload-2-line' ]"
 				class="upload-icon text-primary position-absolute"
 			></i
 		></span>
@@ -357,7 +361,7 @@
 		<span class="drag-drop-text drag-drop-hint"
 			>{{ 'others.only' | translate }}
 			<span [title]="uploader.fileExtensions.toString()">{{
-				' ' + truncate(uploader.fileExtensions.toString(), 35)
+				' ' + truncate(uploader.fileExtensions.join(', '), 35)
 			}}</span>
 			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
 		>
