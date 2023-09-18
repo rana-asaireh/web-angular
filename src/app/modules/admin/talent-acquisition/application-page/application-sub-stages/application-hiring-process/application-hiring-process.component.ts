@@ -48,7 +48,7 @@ import {
 } from '@shared/utilities/dates';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { MoveCandidateToPreviousStageModalComponent } from '../../../stages/action-modals/move-candidate-to-previous-stage-modal/move-candidate-to-previous-stage-modal.component';
-import { EVALUATION_APPROVAL_STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { EVALUATION_APPROVAL_STATUS, INACTIVE_INVIEWS_ACCOUNT, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import {
@@ -77,6 +77,7 @@ import {
 } from '@shared/models/inviews.model';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
+import { HttpErrorResponse } from '@angular/common/http';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -146,6 +147,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
+	isInviewsInActive = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -349,9 +351,16 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	loadInviewsSubscription(): void {
-		this.inviewsService.checkInviewsSubsicription().subscribe(data => {
-			this.inviewsSubscription = data;
-		});
+		this.inviewsService.checkInviewsSubsicription().subscribe(
+			data => {
+				this.inviewsSubscription = data;
+			},
+			(error: HttpErrorResponse) => {
+				if (error?.error?.message === INACTIVE_INVIEWS_ACCOUNT) {
+					this.inviewsService.showInActiveToastMessage();
+				}
+			},
+		);
 	}
 
 	loadInterviews(application: Applicant, page = 1): Observable<ElasticResponse> {
@@ -398,11 +407,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.inviewsInvitationStatus = { status: '' };
 		this.inviewsJobDetails = { name: '' };
 		this.inviewsInterviewResult = undefined;
-		this.currentInviewsInvitation = this.application.inviews_invitations.find(invitation => {
+		this.currentInviewsInvitation = this.application.inviews_invitations?.find(invitation => {
 			return invitation.inviews_job_post === this.application.current_stage.inviews_job;
 		});
 		this.loadInviewsSubscription();
-		const currentInviewsStageInvitation = this.application.inviews_invitations.find(inviews => {
+		const currentInviewsStageInvitation = this.application.inviews_invitations?.find(inviews => {
 			return inviews.stage_id === this.stageToView?._id;
 		});
 		const inviewsJobId =

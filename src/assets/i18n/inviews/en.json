@@ -1,5 +1,6 @@
 {
     "inviews": {
+        "inactive_error" : "Inviews Account is Deactivated",
         "your_account_is" : "Inviews Account is ",
         "and" : " and ",
         "expired" : "Expired",

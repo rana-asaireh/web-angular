@@ -1,5 +1,6 @@
 {
     "inviews": {
+        "inactive_error" : "حساب الإنفيوز معطل",
         "your_account_is" : "حساب إنفيوز",
         "and" : " و ",
         "expired" : "منتهي الصلاحية",

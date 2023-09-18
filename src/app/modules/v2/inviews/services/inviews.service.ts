@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
+import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import {
 	BigFiveMapper,
@@ -19,13 +20,18 @@ import {
 	InvitationResponse,
 	TargetProfile,
 } from '@shared/models/inviews.model';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InviewsService {
-	constructor(private http: HttpClient) {}
+	constructor(
+		private http: HttpClient,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+	) {}
 
 	createJob(body: InviewsJob[]): Observable<InviewsJobResponse[]> {
 		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body, {
@@ -50,7 +56,9 @@ export class InviewsService {
 	}
 
 	checkInviewsSubsicription(): Observable<InviewsSubscription> {
-		return this.http.get<InviewsSubscription>(apiPaths.integrations.inviews.inviewsSubscriptions);
+		return this.http.get<InviewsSubscription>(apiPaths.integrations.inviews.inviewsSubscriptions, {
+			params: { [SUPPRESS_ERRORS_FLAG]: true },
+		});
 	}
 
 	sendInvitation(invitationBody: InvitationBody): Observable<InvitationResponse> {
@@ -67,6 +75,7 @@ export class InviewsService {
 	getInviewsStatus(invitationId: string): Observable<InviewsStatusResponse> {
 		return this.http.get<InviewsStatusResponse>(
 			apiPaths.integrations.inviews.getInvitationStatus.replace('{id}', invitationId),
+			{ params: { [SUPPRESS_ERRORS_FLAG]: true } },
 		);
 	}
 
@@ -91,6 +100,7 @@ export class InviewsService {
 	getInviewsJobDetails(data: { inviewsJobId: string }): Observable<InviewsJobDetails> {
 		return this.http.get<InviewsJobDetails>(
 			apiPaths.integrations.inviews.inviewsJobDetails.replace('{id}', data.inviewsJobId),
+			{ params: { [SUPPRESS_ERRORS_FLAG]: true } },
 		);
 	}
 
@@ -311,5 +321,12 @@ export class InviewsService {
 			(!subscription.end_date || (subscription.end_date && new Date(subscription.end_date) >= currentDate)) &&
 			(subscription.no_of_credits > subscription.used_credits || subscription.no_of_credits === 0)
 		);
+	}
+
+	showInActiveToastMessage(): void {
+		this.toastService.show(this.translateService.instant('inviews.inactive_error'), {
+			classname: 'bg-danger text-light',
+			delay: TOAST_DEFAULT_DELAY,
+		});
 	}
 }

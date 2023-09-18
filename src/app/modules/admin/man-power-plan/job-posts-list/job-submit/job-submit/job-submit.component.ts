@@ -28,7 +28,12 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
 import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { JOB_SUGGESTION_ACTION, REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	INACTIVE_INVIEWS_ACCOUNT,
+	JOB_SUGGESTION_ACTION,
+	REDIRECT_AFTER_TIME,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -47,6 +52,7 @@ import {
 	SelectedInviewsData,
 } from '@shared/models/inviews.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -92,6 +98,7 @@ export class JobSubmitComponent implements OnInit {
 	selectedInviewsData: SelectedInviewsData = { country: '', city: '', sector: '' };
 	isInviewsExpired = false;
 	isInviewsSuspended = false;
+	isInviewsInActive = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -197,11 +204,16 @@ export class JobSubmitComponent implements OnInit {
 										this.selectedInviewsData,
 									);
 									if (websiteSettings?.inviews_settings?.enabled) {
-										this.inviewsService
-											.checkInviewsSubsicription()
-											.subscribe((subscription: InviewsSubscription) => {
+										this.inviewsService.checkInviewsSubsicription().subscribe(
+											(subscription: InviewsSubscription) => {
 												this.checkInviewsSubscription(subscription);
-											});
+											},
+											(error: HttpErrorResponse) => {
+												if (error?.error?.message === INACTIVE_INVIEWS_ACCOUNT) {
+													this.isInviewsInActive = true;
+												}
+											},
+										);
 									}
 									this.jobHiringManagers = response.basic_details.hiring_managers;
 									this.jobApprovers = response.basic_details.approvers;
@@ -433,7 +445,11 @@ export class JobSubmitComponent implements OnInit {
 					};
 				});
 				if (inviewsJobsCreation.length) {
-					if (this.isInviewsExpired || this.isInviewsSuspended) {
+					if (this.isInviewsInActive) {
+						this.inviewsService.showInActiveToastMessage();
+						this.loading = false;
+						return;
+					} else if (this.isInviewsExpired || this.isInviewsSuspended) {
 						this.toastService.show(
 							this.translateService.instant('inviews.your_account_is') +
 								(this.isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
