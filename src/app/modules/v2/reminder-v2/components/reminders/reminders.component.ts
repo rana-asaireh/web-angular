@@ -87,7 +87,6 @@ export class RemindersComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	getReminderAction(reminder: Reminder): string {

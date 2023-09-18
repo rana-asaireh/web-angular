@@ -19,7 +19,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 	styleUrls: ['./survey-builder-list.component.scss'],
 })
 export class SurveyBuilderListComponent implements OnInit {
-	forms: Surveys = { docs: [], totalDocs: 0, limit: 0 };
+	forms!: Surveys;
 	loading = false;
 	searchQuery: any = {
 		name: '',
@@ -102,7 +102,6 @@ export class SurveyBuilderListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		this.loading = true;
 	}
 

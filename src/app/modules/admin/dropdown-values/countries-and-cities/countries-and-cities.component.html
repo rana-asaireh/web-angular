@@ -1,6 +1,6 @@
 <div class="w-100 h-100">
 	<div class="d-flex flex-wrap">
-		<hyr-primary-card-wrapper class="col-12 col-lg-6 px-md-0 mt-3" [showHeader]="false" [withPadding]="false">
+		<hyr-primary-card-wrapper class="col-12 col-xl-6 px-md-0 mt-3" [showHeader]="false" [withPadding]="false">
 			<ng-template #itemTemplate>
 				<div class="d-flex flex-column justify-content-between p-3 mb-2">
 					<div class="d-flex flex-wrap align-items-baseline justify-content-between mb-3">
@@ -83,17 +83,17 @@
 
 					<hyr-pagination
 						(valueChange)="changeCountriesPage($event)"
-						[page]="countriesPagination.page"
-						[collectionSize]="countriesPagination.collectionSize"
-						[pageSize]="countriesPagination.pageSize"
+						[page]="paginationService.pagination.page"
+						[collectionSize]="paginationService.pagination.collectionSize"
+						[pageSize]="paginationService.pagination.pageSize"
 						class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
 						[maxSize]="2"
-						*ngIf="countriesList && countriesList.totalPages > 1"
+						*ngIf="countriesList"
 					></hyr-pagination>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
-		<div class="col-12 col-lg-6 px-md-0 px-lg-3 mt-3" *ngIf="selectedCountry">
+		<div class="col-12 col-xl-6 px-md-0 px-xl-3 mt-3" *ngIf="selectedCountry">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column justify-content-between p-3 mb-2">
@@ -148,7 +148,9 @@
 							<div
 								class="d-flex align-items-center bg-primary-100 justify-content-between px-3 py-2 rounded"
 							>
-								<div>{{ city[type] }}</div>
+								<div class="text-md-truncate label-width" [ngbTooltip]="city[type]">
+									{{ city[type] }}
+								</div>
 								<div class="d-flex gap-1">
 									<hyr-button
 										type="btn-outline-dark"

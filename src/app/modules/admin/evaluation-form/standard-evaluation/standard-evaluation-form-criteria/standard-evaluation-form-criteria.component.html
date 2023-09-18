@@ -13,7 +13,7 @@
 					>
 				</h5>
 
-				<h6 class="opacity-3 mx-2 question-weight mb-0" *ngIf="criterion.weight">
+				<h6 class="opacity-3 mx-2 question-weight mb-0" *ngIf="criterion.weight && !hideQuestionWeight">
 					({{ criterion.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}
 					<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
 					)
@@ -45,7 +45,7 @@
 					(textBoxUpdated)="criterionNameChanged($event)"
 				></hyr-form-input>
 
-				<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">
+				<h6 class="opacity-3 mx-2" *ngIf="criterion.weight && !hideQuestionWeight">
 					({{ criterion.weight | convertScore: evaluationFormScore }}
 					<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
 					)

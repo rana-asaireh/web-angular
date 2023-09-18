@@ -20,6 +20,7 @@ export class JobPostSmallCardComponent implements OnInit {
 	@Input() sectors = '';
 	jobPosts!: JobPosts;
 	isNotNullable = isNotNullable;
+	isCurrentUserLoggedIn = false;
 	currentUserLanguage = '';
 
 	constructor(private jobSeekerJobsService: JobSeekerJobsService, private currentUserService: CurrentUserService) {}
@@ -29,6 +30,7 @@ export class JobPostSmallCardComponent implements OnInit {
 		this.isFlatCard = this.isFlatCard === 'true';
 		this.showViewAllJobsButton = this.showViewAllJobsButton === 'true';
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 	}
 
 	getJobsList(limit: string): any {

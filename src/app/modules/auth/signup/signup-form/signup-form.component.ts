@@ -22,6 +22,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { UserData, User } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -144,12 +145,19 @@ export class SignupFormComponent implements OnInit {
 				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
 			}
 		});
+
+		const queryParams = this.route.snapshot.queryParams;
+		if (queryParams.token) {
+			this.form.patchValue({
+				[this.firstName.key]: queryParams.first_name,
+				[this.lastName.key]: queryParams.last_name,
+				[this.email.key]: queryParams.email,
+			});
+			this.form.get(this.firstName.key)?.disable();
+			this.form.get(this.lastName.key)?.disable();
+			this.form.get(this.email.key)?.disable();
+		}
 	}
-	// on submit signup form will send the data to signup page
-	onSubmit = () => {
-		this.formData = this.form.value;
-		this.isLoading = true;
-	};
 
 	checkPasswordStrength(event: any): void {
 		if (this.passwordStrengthRegex.test(event.control.value)) {
@@ -162,9 +170,10 @@ export class SignupFormComponent implements OnInit {
 			this.weakPassword = true;
 		}
 	}
-	signupFormSubmitted = (signupData: any) => {
+	signupFormSubmitted = () => {
 		grecaptcha.enterprise.ready(() => {
 			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: any) => {
+				const signupData = this.form.getRawValue();
 				signupData.token = token;
 				this.submitSignup(signupData);
 			});
@@ -176,16 +185,27 @@ export class SignupFormComponent implements OnInit {
 		if (this.registrationFormId) {
 			signupData.registration_form = this.registrationFormId;
 		}
+		signupData.uae_pass_token = this.route.snapshot.queryParams?.token;
 		this.authService.signupJobseeker(signupData).subscribe(
-			() => {
-				this.toastService.show(this.translationService.instant('signup.created_successfully_new'), {
-					classname: 'bg-success text-light',
-				});
-				// redirect to login after success
-				setTimeout(() => {
-					this.isLoading = false;
-					this.router.navigate(['/auth']);
-				}, REDIRECT_AFTER_TIME);
+			(userData: UserData | User) => {
+				if ('token' in userData && userData?.token) {
+					this.toastService.show(
+						this.translationService.instant('signup.account_created_and_linked_with_uae_pass'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.authService.onLoginPassed();
+				} else {
+					this.toastService.show(this.translationService.instant('signup.created_successfully_new'), {
+						classname: 'bg-success text-light',
+					});
+					// redirect to login after success
+					setTimeout(() => {
+						this.isLoading = false;
+						this.router.navigate(['/auth']);
+					}, REDIRECT_AFTER_TIME);
+				}
 			},
 			_ => {
 				this.isLoading = false;

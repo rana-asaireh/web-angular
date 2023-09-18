@@ -166,7 +166,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		// init the value
-		if (this.input.value) {
+		if (this.input.value || this.input?.searchable) {
 			this.menuModel = this.input.value;
 			this.dropdownValueAssignedOnLoad.emit({ id: this.input.value, input: this.input });
 		}

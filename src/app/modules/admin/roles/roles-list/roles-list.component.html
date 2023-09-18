@@ -25,9 +25,9 @@
 	wraperClasses="min-vh-100"
 ></hyr-no-results-found>
 
-<div class="text-wrap mt-3" *ngIf="!isLoading && roles.docs.length">
+<div class="text-wrap mt-3" *ngIf="(!isLoading && roles?.docs?.length) || searchQuery.name || searchQuery.status">
 	<div class="row h-100 mx-n2">
-		<div class="col-12 col-md-6 col-lg-4 col-xl-3 p-2" *ngFor="let role of roles.docs">
+		<div class="col-12 col-md-6 col-lg-4 col-xl-3 p-2" *ngFor="let role of roles?.docs">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column w-100 card-alignment">
@@ -65,7 +65,7 @@
 	</div>
 
 	<hyr-pagination
-		*ngIf="roles.docs && roles.totalDocs"
+		*ngIf="roles"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

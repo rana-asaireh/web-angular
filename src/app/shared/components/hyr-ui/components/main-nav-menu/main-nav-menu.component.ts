@@ -100,7 +100,8 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		return MainNav.find((section: MainNavItem) => {
 			if (
 				(section.link && currentRout.includes(section?.link) && currentRout.includes(section?.section)) ||
-				section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection))
+				(section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection)) &&
+					!section.linksNotToInclude?.some(otherSection => currentRout.includes(otherSection)))
 			) {
 				return true;
 			} else if (section.children && section.children.length) {

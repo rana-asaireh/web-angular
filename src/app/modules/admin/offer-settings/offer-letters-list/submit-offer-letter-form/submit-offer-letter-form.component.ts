@@ -77,7 +77,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		});
 
 		this.formGroup.addControl('name', this.inputsGenerator.generateFormControl(this.name));
-
 		// fill data in update case
 		if (this.offerLetterItemDetails.name) {
 			this.formGroup.controls.name.patchValue(this.offerLetterItemDetails.name);
@@ -88,9 +87,6 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 			this.editorContent = this.offerLetterItemDetails.content;
 		}
 
-		if (!this.offerLetterItemDetails.is_document) {
-			this.formGroup.get('is_document')?.patchValue(false);
-		}
 		if (this.offerLetterItemDetails?.salary_scale_units && this.levels?.length) {
 			setTimeout(() => {
 				const formData = this.salaryRangeService.generateSalaryScaleUnitsFromData({

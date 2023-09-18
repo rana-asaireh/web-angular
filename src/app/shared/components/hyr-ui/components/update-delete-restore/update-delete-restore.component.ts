@@ -8,6 +8,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class UpdateDeleteRestoreComponent {
 	@Input() canDelete = false;
 	@Input() canUpdate = false;
+	@Input() updateRouterLink: string | null = null;
 	@Input() canRestore = false;
 	@Output() updateButtonClicked = new EventEmitter();
 	@Output() deleteButtonClicked = new EventEmitter();

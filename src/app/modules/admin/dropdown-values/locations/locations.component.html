@@ -19,7 +19,7 @@
 		</hyr-page-header-wrapper>
 	</div>
 	<div class="d-flex flex-wrap mx-n1" *ngIf="locationList">
-		<div class="col-12 col-md-4 col-lg-3 p-1" *ngFor="let location of locationList.docs">
+		<div class="col-12 col-md-4 p-1" *ngFor="let location of locationList.docs">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<hyr-list-card
@@ -39,7 +39,7 @@
 	</div>
 	<hyr-no-results-found [noResultsFound]="!locationList || !locationList.docs.length"></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="locationList && locationList.totalPages > 1"
+		*ngIf="locationList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

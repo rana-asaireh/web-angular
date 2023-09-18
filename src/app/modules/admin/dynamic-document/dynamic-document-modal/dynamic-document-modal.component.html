@@ -1,6 +1,11 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="w-100 p-1" id="dynamic-document" [innerHTML]="dynamicDocument?.content || '' | safeHtml"></div>
+		<div class="w-100 p-1">
+			<hyr-html-preview
+				id="dynamic-document"
+				[HTML]="dynamicDocument?.content || '' | safeHtml"
+			></hyr-html-preview>
+		</div>
 
 		<ng-template #buttonsTemplate>
 			<hyr-button (clicked)="saveDocument()" *ngIf="!readOnly" label="others.save_for_later"></hyr-button>

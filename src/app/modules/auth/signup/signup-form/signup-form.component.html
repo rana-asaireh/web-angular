@@ -10,7 +10,7 @@
 		<h3 class="fs-32 pt-4 heading-color opacity-25">{{ 'registration.fill_in_your_details' | translate }}</h3>
 		<p class="fs-18 text-color">{{ 'registration.sign_up_to_activate_your_account' | translate }}</p>
 	</div>
-	<form (ngSubmit)="onSubmit()" [formGroup]="form" class="col-xs-12 col-md-7 px-0">
+	<form (ngSubmit)="signupFormSubmitted()" [formGroup]="form" class="col-xs-12 col-md-7 px-0">
 		<div class="row">
 			<div class="col-xs-12 col-lg-6 mb-3">
 				<hyr-form-input [input]="firstName" [form]="form" id="firstName" size="lg"></hyr-form-input>
@@ -74,7 +74,7 @@
 					[loading]="isLoading"
 					[disabled]="!form.valid || isLoading || weakPassword"
 					[block]="true"
-					(clicked)="signupFormSubmitted(form.value)"
+					(clicked)="signupFormSubmitted()"
 				></hyr-button>
 			</div>
 		</div>

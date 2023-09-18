@@ -102,6 +102,7 @@
         "certificate_name":"{{name}} Certificate",
         "institute_name":"{{name}} institute",
         "attachment":"Attachment",
-        "start_date":"Start Date"
+        "start_date":"Start Date",
+        "salary_percentage_range":"Salary percentage range"
     }
 }

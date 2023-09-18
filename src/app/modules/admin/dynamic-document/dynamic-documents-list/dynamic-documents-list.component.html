@@ -1,41 +1,49 @@
 <div class="h-100 d-flex flex-column">
-	<div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ 'settings.dynamic_document.header_text' | translate }}
-		</h2>
-		<div class="d-flex justify-content-end align-items-center form-control-md">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<ng-template #item>
 			<hyr-shared-filters
-				class="mr-1"
+				class="mr-lg-1 w-lg-100"
 				[filter]="selectedFilter"
 				(formSubmitted)="searchSubmitted($event)"
 			></hyr-shared-filters>
-			<hyr-button *ngIf="canCreate" label="settings.dynamic_document.create_new" routerLink="./create">
+			<hyr-button
+				*ngIf="canCreate"
+				size="btn-lg"
+				label="others.add_new"
+				[block]="true"
+				class="w-lg-100"
+				icon="ri-add-circle-fill"
+				routerLink="./create"
+			>
 			</hyr-button>
-		</div>
-	</div>
-	<div
-		class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1"
-		*ngIf="dynamicDocumentsList && dynamicDocumentsList.docs.length"
-	>
-		<hyr-list-card
-			class="p-1 w-100 d-block"
-			*ngFor="let dynamicDocument of dynamicDocumentsList.docs"
-			[label]="dynamicDocument.name"
-			[showActiveLabel]="false"
-			[id]="dynamicDocument._id"
-			[deleted]="dynamicDocument.deleted"
-			[canDelete]="canDelete"
-			[canRestore]="canDelete"
-			[canEdit]="canEdit && !dynamicDocument.deleted"
-			(edit)="onEditDocument(dynamicDocument)"
-			(delete)="onDeleteDocument(dynamicDocument)"
-		></hyr-list-card>
+		</ng-template>
+	</hyr-page-header-wrapper>
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="dynamicDocumentsList && dynamicDocumentsList.docs.length">
+		<ng-container *ngFor="let dynamicDocument of dynamicDocumentsList.docs">
+			<hyr-primary-card-wrapper [showHeader]="false" class="col-12 col-lg-6 px-2" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<hyr-list-card
+						[label]="dynamicDocument.name"
+						[showActiveLabel]="false"
+						[id]="dynamicDocument._id"
+						[deleted]="dynamicDocument.deleted"
+						[canDelete]="canDelete"
+						[canRestore]="canDelete"
+						[canEdit]="canEdit && !dynamicDocument.deleted"
+						(edit)="onEditDocument(dynamicDocument)"
+						(delete)="onDeleteDocument(dynamicDocument)"
+						iconClass="ri-file-text-line"
+						[createdOn]="dynamicDocument?.created_by?.at"
+					></hyr-list-card>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</ng-container>
 	</div>
 	<hyr-no-results-found
 		[noResultsFound]="!dynamicDocumentsList || !dynamicDocumentsList.docs.length"
 	></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="dynamicDocumentsList && dynamicDocumentsList.totalPages > 1"
+		*ngIf="dynamicDocumentsList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

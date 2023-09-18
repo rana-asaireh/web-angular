@@ -4,6 +4,7 @@ import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Admin } from './admin.model';
 import { LocationGetModel } from './locations.model';
 import { Evaluation } from './evaluation.model';
+import { CreatedBy } from './created-by.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -67,8 +68,9 @@ export interface By {
 }
 
 export interface Interviewer {
-	evaluation_form: EvaluationFormGetModel;
+	evaluation_form?: EvaluationFormGetModel;
 	interviewer: Admin;
+	listener: boolean;
 }
 
 export interface InterviewApprover {
@@ -87,12 +89,7 @@ export interface InterviewGETModel {
 	details: InterviewDetails;
 	slots: Slot[];
 	created_at: string;
-	created_by: {
-		_id: string;
-		first_name: string;
-		middle_name: string;
-		last_name: string;
-	};
+	created_by: CreatedBy;
 	reschedule_suggestions: SuggestedDate;
 	evaluation: Evaluation[];
 	active: boolean;

@@ -72,7 +72,6 @@ export class SuggestedCandidatesComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	addTags(event: any, jobseeker: JobSeeker): void {
