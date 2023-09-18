@@ -1,4 +1,4 @@
-<h5 class="text-capitalize fs-16 px-3 mt-3 text-left" *ngIf="showMainTitles">
+<h5 class="text-capitalize fs-16 mt-3 text-left" *ngIf="showMainTitles">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
 <div class="d-flex flex-wrap mx-n3">
@@ -41,42 +41,45 @@
 					let mainCompositeFieldIndex = index
 				"
 			>
-				<hyr-dynamic-input-painter
+				<div
+					*ngFor="let subField of field.children; let subIndex = index"
 					[ngClass]="{
 						'd-none': isCompositeFieldHidden(mainCompositeField.value, subField.key) || subField.isHidden
 					}"
-					class="col-lg-6 p-3"
-					*ngFor="let subField of field.children; let subIndex = index"
-					[formGroup]="
-						subFieldGroup(
-							sectionIndex,
-							fieldIndex,
-							mainCompositeFieldIndex,
-							field.key ? field.key : '',
-							subField.key ? subField.key : ''
-						)
-					"
-					[inputData]="
-						generateSubFieldInput(
-							sectionIndex,
-							fieldIndex,
-							subField,
-							field.key,
-							subField.key,
-							mainCompositeFieldIndex
-						)
-					"
-					[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
-					[selectedCountry]="getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)"
-					[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
-					[renderCountryWithCity]="false"
-					[keyReference]="subField.keyReference"
-					(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
-					(dropDownChanged)="dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)"
-					(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, subIndex)"
-					(uploadStarted)="uploadStarted.emit()"
-					(uploadEnded)="uploadEnded.emit()"
-				></hyr-dynamic-input-painter>
+					class="col-lg-6 pt-2"
+				>
+					<hyr-dynamic-input-painter
+						[formGroup]="
+							subFieldGroup(
+								sectionIndex,
+								fieldIndex,
+								mainCompositeFieldIndex,
+								field.key ? field.key : '',
+								subField.key ? subField.key : ''
+							)
+						"
+						[inputData]="
+							generateSubFieldInput(
+								sectionIndex,
+								fieldIndex,
+								subField,
+								field.key,
+								subField.key,
+								mainCompositeFieldIndex
+							)
+						"
+						[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
+						[selectedCountry]="getCountryId(sectionIndex, fieldIndex, mainCompositeFieldIndex)"
+						[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
+						[renderCountryWithCity]="false"
+						[keyReference]="subField.keyReference"
+						(checkboxUpdated)="checkboxUpdated($event, mainCompositeFieldIndex)"
+						(dropDownChanged)="dropDownChanged($event, sectionIndex, fieldIndex, mainCompositeFieldIndex)"
+						(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex, mainCompositeFieldIndex, subIndex)"
+						(uploadStarted)="uploadStarted.emit()"
+						(uploadEnded)="uploadEnded.emit()"
+					></hyr-dynamic-input-painter>
+				</div>
 			</ng-container>
 		</ng-container>
 

@@ -1,0 +1,9 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column justify-content-center align-items-center px-5">
+			<div class="text-wrap fs-14 p-3 rounded-lg border-gray-light mb-3">{{ url }}</div>
+			<hyr-button (clicked)="copyURL()" type="btn-primary" icon="ri-file-copy-line" label="others.copy_url">
+			</hyr-button>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

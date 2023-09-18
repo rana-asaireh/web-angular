@@ -32,7 +32,7 @@
 		"expected_salary": "الراتب المتوقع",
 		"availability": "التوفر",
 		"phone": "هاتف",
-		"email_id": "عنوان الايميل",
+		"email_id": "عنوان البريد الإلكتروني",
 		"visa_status": "حالة التأشيرة",
 		"visa_category": "فئة التأشيرة",
 		"visa_expiry_date_if_any": "تاريخ انتهاء التأشيرة (إن وجد)",

@@ -1,0 +1,11 @@
+@import 'variables.scss';
+
+.profile-image {
+	width: 78px;
+	min-height: 78px;
+	object-fit: cover;
+	@media (min-width: $md) {
+		width: 180px;
+		min-height: 192px;
+	}
+}
