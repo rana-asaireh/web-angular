@@ -1,8 +1,8 @@
 <div class="w-100 h-100">
-	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="true" (resetSearch)="reset($event)">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
 			<div class="d-flex justify-content-lg-end align-items-center align-items-lg-end no-gutters">
-				<div class="pr-2 w-100">
+				<div class="pr-2 w-100 w-lg-100">
 					<hyr-shared-filters [filter]="searchQuery.status"></hyr-shared-filters>
 				</div>
 				<hyr-button
@@ -11,6 +11,8 @@
 					size="btn-lg"
 					*ngIf="canCreate"
 					(clicked)="openCreatePopup()"
+					class="w-lg-100"
+					[block]="true"
 				>
 				</hyr-button>
 			</div>
