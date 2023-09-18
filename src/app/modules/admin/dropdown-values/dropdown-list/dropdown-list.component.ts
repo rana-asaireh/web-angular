@@ -8,9 +8,10 @@ import { DropdownValuesPopupService } from '../popups/popup.service';
 import { DropdownListService } from './dropdown-list.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -41,6 +42,7 @@ export class DropdownListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -170,5 +172,13 @@ export class DropdownListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
+	}
+
+	reset(e: FormGroup): void {
+		e.reset();
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { page: 1 },
+		});
 	}
 }
