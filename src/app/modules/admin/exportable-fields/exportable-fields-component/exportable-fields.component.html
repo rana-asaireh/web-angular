@@ -24,6 +24,7 @@
 							*ngFor="let item of includedList; index as i"
 							dndEffectAllowed="move"
 							[dndDraggable]="item"
+							dndDraggingSourceClass="draggable"
 							(dndMoved)="onDragMoved(item, includedList)"
 							class="col-12 py-2 px-0 mb-1 align-items-center bg-white rounded"
 						>

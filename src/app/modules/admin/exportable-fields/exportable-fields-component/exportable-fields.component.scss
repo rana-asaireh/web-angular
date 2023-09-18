@@ -12,3 +12,8 @@
 .flip {
 	transform: scaleX(-1);
 }
+
+.draggable {
+	border: 1px dashed var(--primary) !important;
+	border-radius: 0.5rem;
+}
