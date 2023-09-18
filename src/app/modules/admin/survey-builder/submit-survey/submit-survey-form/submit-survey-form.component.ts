@@ -61,7 +61,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	ngOnChanges(): void {
 		// for update case
 		if (this.surveyDetails) {
-			console.log(this.surveyDetails);
 			this.criteriaFormsList.categories = this.surveyDetails.categories.map((criteriaForm: any) => {
 				return {
 					_id: this.removeSpaces(criteriaForm.name),
@@ -106,15 +105,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	getCategories(): void {
 		this.categoriesService.getCategories().subscribe(
 			data => {
-				this.categoriesList = data.map((x: any) => {
-					return {
-						...x,
-						config: {
-							...x.config,
-							classes: 'mb-2',
-						},
-					};
-				});
+				this.categoriesList = data;
 			},
 			() => {},
 		);
@@ -315,7 +306,6 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	removeSection(index: number): void {
 		const removeSectionModalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
 		});
 		removeSectionModalReference.componentInstance.body = this.translate.instant(
 			'settings.form_builder.are_you_sure_want_to_delete_this_section',

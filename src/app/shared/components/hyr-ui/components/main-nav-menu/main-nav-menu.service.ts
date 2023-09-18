@@ -700,17 +700,17 @@ export class MainNavMenuService {
 							{
 								title: 'settings.survey.survey_builder_list',
 								link: '/admin/survey-builder/survey-builder-list',
-								hasPermission: true,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LIST),
 							},
 							{
 								title: 'settings.survey.surveys_layouts',
 								link: '/admin/survey-builder/layout',
-								hasPermission: true,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_LIST),
 							},
 							{
 								title: 'settings.survey.surveys_themes',
 								link: '/admin/survey-builder/theme',
-								hasPermission: true,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_LIST),
 							},
 						],
 					},

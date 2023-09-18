@@ -1,10 +1,5 @@
 <div class="h-100 d-flex flex-column">
-	<hyr-page-header-wrapper
-		[canShowFilter]="false"
-		[canShowSearch]="true"
-		(resetSearch)="reset($event)"
-		[searchInputValue]="searchQuery.name"
-	>
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchQuery.name">
 		<ng-template #item>
 			<div class="d-flex justify-content-lg-end align-items-center align-items-lg-end no-gutters">
 				<div class="pr-2 w-100">

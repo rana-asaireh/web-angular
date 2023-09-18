@@ -59,7 +59,6 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 		this.surveyThemeService.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE }).subscribe(
 			data => {
 				this.themeList = data;
-				this.themeList.docs = [...data.docs, ...data.docs, { ...data.docs[0], active: false }];
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
 				this.isLoading = false;
 			},

@@ -103,7 +103,6 @@ export class SurveyBuilderListComponent implements OnInit {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		this.paginationService.updateURL();
-		// this.isLoading = true;
 	}
 
 	deleteModal(form: Survey): void {
