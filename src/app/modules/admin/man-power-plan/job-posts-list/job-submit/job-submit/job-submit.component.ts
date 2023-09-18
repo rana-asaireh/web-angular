@@ -156,6 +156,24 @@ export class JobSubmitComponent implements OnInit {
 		});
 		this.loadData();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			if (websiteSettings?.inviews_settings?.enabled) {
+				this.inviewsService.checkInviewsSubsicription().subscribe(
+					(subscription: InviewsSubscription) => {
+						this.checkInviewsSubscription(subscription);
+					},
+					(error: HttpErrorResponse) => {
+						if (error?.error?.message === INACTIVE_INVIEWS_ACCOUNT) {
+							this.isInviewsInActive = true;
+						}
+					},
+				);
+			}
+		});
 	}
 
 	getDictionaryDefaultLanguage(): void {
@@ -203,18 +221,6 @@ export class JobSubmitComponent implements OnInit {
 										this.defaultLanguage,
 										this.selectedInviewsData,
 									);
-									if (websiteSettings?.inviews_settings?.enabled) {
-										this.inviewsService.checkInviewsSubsicription().subscribe(
-											(subscription: InviewsSubscription) => {
-												this.checkInviewsSubscription(subscription);
-											},
-											(error: HttpErrorResponse) => {
-												if (error?.error?.message === INACTIVE_INVIEWS_ACCOUNT) {
-													this.isInviewsInActive = true;
-												}
-											},
-										);
-									}
 									this.jobHiringManagers = response.basic_details.hiring_managers;
 									this.jobApprovers = response.basic_details.approvers;
 									this.numberOfApplications = response.applicants_count;
@@ -401,12 +407,16 @@ export class JobSubmitComponent implements OnInit {
 	}
 
 	createInviewsJobs(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		const inviewsStages: string[] = formData?.stages?.filter((stage: string) => {
+			return !!this.selectedInviewsData?.[`inviews_target_profile${stage}`];
+		}) as string[];
+		if (inviewsStages?.length && this.isInviewsInActive) {
+			this.inviewsService.showInActiveToastMessage();
+			this.loading = false;
+			return;
+		}
 		this.inviewsService.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link).subscribe(
 			(bigFive: BigFiveMapper) => {
-				const inviewsStages: string[] = formData.stages.filter((stage: string) => {
-					return !!this.selectedInviewsData?.[`inviews_target_profile${stage}`];
-				}) as string[];
-
 				const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
 					const tagetedProfile = this.selectedInviewsData?.[
 						`inviews_target_profile${stage}`
@@ -445,11 +455,7 @@ export class JobSubmitComponent implements OnInit {
 					};
 				});
 				if (inviewsJobsCreation.length) {
-					if (this.isInviewsInActive) {
-						this.inviewsService.showInActiveToastMessage();
-						this.loading = false;
-						return;
-					} else if (this.isInviewsExpired || this.isInviewsSuspended) {
+					if (this.isInviewsExpired || this.isInviewsSuspended) {
 						this.toastService.show(
 							this.translateService.instant('inviews.your_account_is') +
 								(this.isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +

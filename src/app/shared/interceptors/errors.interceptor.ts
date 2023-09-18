@@ -7,7 +7,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Injectable()
@@ -44,15 +44,12 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				// to handle when user session is interrupted or expired system
 				if (['session_interrupted', 'Invalid token', 'expired_system'].includes(error?.error?.message)) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
-					const queryParams: Params = {};
-					if (['session_interrupted', 'Invalid token'].includes(error?.error?.message)) {
-						queryParams.isSessionInterrupted = true;
-					}
-
 					this.router
 						.navigate(['auth'], {
 							relativeTo: this.activatedRoute,
-							queryParams,
+							...(['session_interrupted', 'Invalid token'].includes(error?.error?.message) && {
+								queryParams: { ['isSessionInterrupted']: true },
+							}),
 						})
 						.then(() => {
 							// because there is a delayed requests and we need to show expired error message one time
