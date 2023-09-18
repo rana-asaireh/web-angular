@@ -979,6 +979,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
+		placeholder: 'others.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -1042,7 +1043,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	targetedOrgStructures: DynamicInput = {
 		key: 'targetedOrgStructures',
 		label: '',
-		placeholder: 'man_power_plan.targeted_org_structures',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: {
