@@ -147,7 +147,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviewsInterviewResult: InviewsInterviewResult | undefined;
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
-	isInviewsInActive = false;
+	isInviewsInActive = true;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -404,6 +404,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	loadInviewsStatus(): void {
 		this.isInviewsActionVisible = true;
 		this.isInviewsLoading = true;
+		this.inviewsSubscription = undefined;
 		this.inviewsInvitationStatus = { status: '' };
 		this.inviewsJobDetails = { name: '' };
 		this.inviewsInterviewResult = undefined;

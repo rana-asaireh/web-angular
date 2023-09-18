@@ -1,4 +1,4 @@
-<div class="bg-body pb-4">
+<div class="bg-body pb-4" *ngIf="subscription">
 	<hyr-inviews-subscription-header [subscription]="subscription"></hyr-inviews-subscription-header>
 	<ng-container *ngIf="!isInviewsLoading && inviewsJobDetails">
 		<div class="mt-2" *ngIf="inviewsJobDetails?.name">
