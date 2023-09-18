@@ -1,13 +1,14 @@
-<div class="h-100 light-shadow">
-	<header class="page-head">
-		<span class="text-headings fs-20 font-weight-bold" *ngIf="action === 'create'">{{
-			'settings.survey.create_new_survey' | translate
-		}}</span>
-		<span class="text-headings fs-20 font-weight-bold" *ngIf="action === 'update'">{{
-			'settings.survey.update' | translate
-		}}</span>
+<div class="h-100 light-shadow text-left">
+	<div class="d-flex justify-content-between mb-3 align-items-center">
+		<span class="text-capitalize font-weight-bolder fs-18" *ngIf="action === 'create'">
+			{{ 'settings.survey.create_new_survey' | translate }}
+		</span>
+		<span class="text-capitalize font-weight-bolder fs-18" *ngIf="action === 'update'">
+			{{ 'settings.survey.update' | translate }}
+		</span>
 		<hyr-back></hyr-back>
-	</header>
+	</div>
+
 	<hyr-submit-survey-form
 		(formSubmitted)="submitSurvey($event)"
 		[surveyDetails]="surveyDetails"

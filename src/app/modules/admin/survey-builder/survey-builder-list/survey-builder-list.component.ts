@@ -13,14 +13,15 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 @Component({
 	selector: 'hyr-survey-builder-list-list',
 	templateUrl: './survey-builder-list.component.html',
 	styleUrls: ['./survey-builder-list.component.scss'],
 })
 export class SurveyBuilderListComponent implements OnInit {
-	forms!: Surveys;
-	loading = false;
+	forms: Surveys = { docs: [], totalDocs: 0, limit: 0 };
+	isLoading = true;
 	searchQuery: any = {
 		name: '',
 		status: '',
@@ -44,7 +45,6 @@ export class SurveyBuilderListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loading = true;
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
@@ -79,14 +79,14 @@ export class SurveyBuilderListComponent implements OnInit {
 						forms.totalDocs,
 						forms.limit,
 					);
-					this.loading = false;
+					this.isLoading = false;
 					this.loaded = true;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
 				},
 				() => {
 					this.loaded = true;
-					this.loading = false;
+					this.isLoading = false;
 					this.alertType = ALERT_TYPES.ERROR;
 					this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {
 						classname: 'bg-success text-light',
@@ -97,12 +97,12 @@ export class SurveyBuilderListComponent implements OnInit {
 	}
 
 	onEdit(id: string): void {
-		this.router.navigate([`admin/survey-builder/update/${id}`]);
+		this.router.navigate([`admin/survey-builder/survey-builder-list/update/${id}`]);
 	}
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.loading = true;
+		this.paginationService.updateURL();
 	}
 
 	deleteModal(form: Survey): void {
@@ -116,7 +116,7 @@ export class SurveyBuilderListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.loading = true;
+					this.isLoading = true;
 					this.surveyService.delete(form._id, form.deleted || false).subscribe(
 						() => {
 							this.toastService.show(
@@ -128,7 +128,7 @@ export class SurveyBuilderListComponent implements OnInit {
 							);
 						},
 						(error: HttpErrorResponse) => {
-							this.loading = false;
+							this.isLoading = false;
 							this.alertType = ALERT_TYPES.ERROR;
 							this.toastService.show(error.error?.errors[0]?.msg, {
 								classname: 'bg-success text-light',
@@ -142,5 +142,11 @@ export class SurveyBuilderListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

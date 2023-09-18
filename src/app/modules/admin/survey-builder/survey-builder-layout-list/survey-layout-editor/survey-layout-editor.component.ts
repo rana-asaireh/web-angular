@@ -26,14 +26,14 @@ export class SurveyLayoutEditorComponent implements OnInit {
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.theme.name_of_layout',
-		placeholder: 'settings.theme.name_of_layout',
+		placeholder: 'others.enter',
 		validation: {
 			required: true,
 		},
 	});
 	activeCheckbox = new Checkbox({
 		key: 'active',
-		label: '',
+		label: 'settings.theme.active',
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,

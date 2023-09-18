@@ -10,6 +10,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../service/survey-layout.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-survey-builder-layout-list',
@@ -23,6 +24,7 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 	layoutList!: SurveyLayoutList;
 	query = '';
 	selectedFilter = FilterStatusOptions.ACTIVE;
+	isLoading = true;
 
 	constructor(
 		private router: Router,
@@ -42,7 +44,6 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.query = queryParams?.term || '';
-
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllLayouts(this.paginationService.pagination.page);
 		});
@@ -55,12 +56,16 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 	}
 
 	getAllLayouts(page = 1): void {
-		this.surveyLayoutService
-			.getAllLayouts({ page, name: this.query, status: this.selectedFilter })
-			.subscribe(data => {
+		this.surveyLayoutService.getAllLayouts({ page, name: this.query, status: this.selectedFilter }).subscribe(
+			data => {
 				this.layoutList = data;
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
-			});
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	onEditLayout(layout: SurveyLayoutGetModel): void {
@@ -110,8 +115,9 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
-		this.selectedFilter = $event.filter;
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.selectedFilter = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

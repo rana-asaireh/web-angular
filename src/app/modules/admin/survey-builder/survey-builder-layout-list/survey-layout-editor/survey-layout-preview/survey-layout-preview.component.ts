@@ -28,7 +28,7 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 	@Input() surveyId = '';
 	@Input() layoutVariables: { [key: string]: string } = {};
 	contentToBeViewed: any = null;
-	modalSchema: ModalWrapper = { submitLabel: 'others.print' };
+	modalSchema: ModalWrapper = { submitLabel: 'others.print', title: 'settings.survey.survey_form' };
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
