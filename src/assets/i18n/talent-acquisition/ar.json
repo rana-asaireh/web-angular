@@ -661,6 +661,8 @@
         "file_uploaded_successfully": "تم رفع الملف بنجاح مع {{count}} ايميل",
         "file_upload_bulk_feedback":"التعليقات الجماعية باستخدام رفع الملف",
          "wrong_bulk_feedback_template": "هذا القالب غير مقبول، الرجاء تحميل قالب التعليقات الجماعية ثم استخدمها",
-         "approver_name": "اسم المعتمد"
-    }
+         "approver_name": "اسم المعتمد",
+         "stage_name_has_been_rejected_reason":":تم رفض {{stageName}}، السبب {{reason}}", 
+         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}"
+        }
 }

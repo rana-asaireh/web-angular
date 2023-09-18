@@ -369,8 +369,8 @@
         "share_with_candidate": "Share with Candidate",
         "re_generate_new_stage_name": "Re-generate New {{stageName}}",
         "offer_letter_generated_successfully": "Offer Letter Generated Successfully",
-        "are_you_sure_want_to_share_this_offer_with_approvers": "Are you sure you want to share this offer with approvers",
-        "are_you_sure_want_to_share_this_offer_with_candidate": "Are you sure you want to share this offer with Candidate",
+        "are_you_sure_want_to_share_this_stage_name_with_approvers": "Are you sure you want to share this {{stageName}} with Approvers",
+        "are_you_sure_want_to_share_this_stage_name_with_candidate": "Are you sure you want to share this {{stageName}} with Candidate",
         "are_you_sure_you_want_to_accept_this_offer": "Are you sure you want to accept this offer?",
         "are_you_sure_you_want_to_reject_this_offer": "Are you sure you want to reject this offer?",
         "stage_name_approved_successfully": "{{stageName}} Approved Successfully",
@@ -679,6 +679,8 @@
         "file_uploaded_successfully": "File uploaded successfully with {{count}} emails",
         "file_upload_bulk_feedback":"File upload bulk feedback",
         "wrong_bulk_feedback_template": "This is a wrong template to use, please download bulk feedback template then use it",
-         "approver_name": "Approver name"
+        "approver_name": "Approver name",
+        "stage_name_has_been_rejected_reason":"The {{stageName}} has been rejected, reason: {{reason}}",
+        "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}"
     }
 }

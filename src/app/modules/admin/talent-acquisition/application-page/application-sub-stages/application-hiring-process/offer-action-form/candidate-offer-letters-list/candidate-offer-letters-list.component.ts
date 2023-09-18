@@ -16,6 +16,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -112,6 +113,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		modal.componentInstance.approversUpdated = this.activeOffer.approvers_updated;
 		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.componentInstance.isApproversFirstFromActiveOffer = this.activeOffer.approvers_first;
+		modal.componentInstance.stageName = capitalizeSentences(this.stageName);
 		modal.result
 			.then((data: any) => {
 				this.offerApproversUpdated.emit({

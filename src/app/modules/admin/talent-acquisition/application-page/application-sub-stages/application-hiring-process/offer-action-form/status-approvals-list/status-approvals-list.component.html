@@ -28,7 +28,10 @@
 						*ngIf="approver.reason"
 						class="fs-12 text-primary px-3"
 						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-						[ngbTooltip]="approver.reason"
+						[ngbTooltip]="
+							'talent_acquisition.stage_name_has_been_rejected_reason'
+								| translate: { stageName: stageName, reason: approver.reason }
+						"
 						>{{ 'talent_acquisition.reason' | translate }}</span
 					>
 				</label>
@@ -43,10 +46,14 @@
 						{{ 'talent_acquisition.approved' | translate }}
 					</span>
 					<span
-						*ngIf="approver.reason"
 						class="fs-12 text-primary px-3"
 						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-						[ngbTooltip]="approver.reason"
+						[ngbTooltip]="
+							(approver.reason
+								? 'talent_acquisition.stage_name_has_been_accepted_reason'
+								: 'talent_acquisition.approver_offer_accepted'
+							) | translate: { stageName: stageName, reason: approver.reason }
+						"
 						>{{ 'talent_acquisition.reason' | translate }}</span
 					>
 				</label>

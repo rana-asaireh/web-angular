@@ -6,10 +6,16 @@
 </div>
 <div class="modal-body">
 	<p *ngIf="isApproversFirst && !canUpdateApprovers">
-		{{ 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_approvers' | translate }}
+		{{
+			'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_approvers'
+				| translate: { stageName: stageName }
+		}}
 	</p>
 	<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)">
-		{{ 'talent_acquisition.are_you_sure_want_to_share_this_offer_with_candidate' | translate }}
+		{{
+			'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
+				| translate: { stageName: stageName }
+		}}
 	</p>
 	<form [formGroup]="formGroup" *ngIf="canUpdateApprovers && !approversUpdated">
 		<div class="row flex-column no-gutters">
