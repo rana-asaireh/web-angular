@@ -210,6 +210,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		  }
 		| undefined;
 	salaryScaleUnits: string[] = [];
+	isMatchedBenefitsClicked = false;
 
 	ngOnInit(): void {
 		this.initializeForm();
@@ -429,10 +430,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					isSalaryOutOfRange
 						? ((this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation),
 						  this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: isSalaryOutOfRange }))
-						: this.calculateBenefits(filterQuery);
+						: (this.isMatchedBenefitsClicked = false);
 				} else {
 					if (filterQuery.control.valid) {
-						this.calculateBenefits(filterQuery);
+						this.isMatchedBenefitsClicked = false;
 					} else {
 						this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !filterControlValidation });
 					}
@@ -506,6 +507,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
+		this.isMatchedBenefitsClicked = true;
 		this.calculatedBenefits = calculatedBenefits;
 		const benefits = calculatedBenefits.benefits;
 		this.isThereBenefits = !!calculatedBenefits?.benefits?.length;
@@ -886,6 +888,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.isGenerateChanged.emit({ isOfferEditModeActive: false, isGenerateNewOfferDisabled: true });
 			this.formGroup.get('salaryToBeOffer')?.setValue('');
 			this.isThereBenefits = false;
+			this.isMatchedBenefitsClicked = false;
 			this.offerLetterChanged({ id: this.currentOfferLetter._id });
 			if (this.currentRoutingDoc) {
 				this.routingDocChanged({ id: this.currentRoutingDoc._id });
@@ -926,7 +929,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.generateSalaryScale();
 		}
 		if (this.formGroup.value.salaryToBeOffer) {
-			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
+			this.isMatchedBenefitsClicked = false;
 		}
 
 		this.salaryScaleUnits = this.formGroup.value.salaryScaleLevels
@@ -945,7 +948,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.preferredCurrency = JOB_CURRENCY.SYSTEM_CURRENCY;
 		}
 		if (this.formGroup.value.salaryToBeOffer) {
-			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
+			this.isMatchedBenefitsClicked = false;
 		}
 	}
 
@@ -980,6 +983,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	routingDocEditorInputChanged(routingDocEditorContent: string): void {
 		this.routingDocEditorContent = routingDocEditorContent;
+	}
+
+	getMatchedBenefits(): void {
+		this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 	}
 
 	replaceOfferVariablesAndPreview(): void {
