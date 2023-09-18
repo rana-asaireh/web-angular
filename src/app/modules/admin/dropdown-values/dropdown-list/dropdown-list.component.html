@@ -1,21 +1,17 @@
 <div class="w-100 h-100">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
-			<div class="d-flex justify-content-lg-end align-items-center align-items-lg-end no-gutters">
-				<div class="pr-2 w-100 w-lg-100">
-					<hyr-shared-filters [filter]="searchQuery.status"></hyr-shared-filters>
-				</div>
-				<hyr-button
-					label="others.add_new"
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					*ngIf="canCreate"
-					(clicked)="openCreatePopup()"
-					class="w-lg-100"
-					[block]="true"
-				>
-				</hyr-button>
-			</div>
+			<hyr-shared-filters [filter]="searchQuery.status" class="w-lg-100"></hyr-shared-filters>
+			<hyr-button
+				label="others.add_new"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				*ngIf="canCreate"
+				(clicked)="openCreatePopup()"
+				class="w-lg-100"
+				[block]="true"
+			>
+			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 	<hyr-no-results-found [noResultsFound]="!list || !list.docs || !list.docs.length"></hyr-no-results-found>
