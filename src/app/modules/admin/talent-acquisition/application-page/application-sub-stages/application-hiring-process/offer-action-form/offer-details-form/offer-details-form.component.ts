@@ -1115,7 +1115,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
-					? this.translateService.instant('settings.offer_settings.immediately')
+					? this.translateService.instant('settings.extra_fields.immediately')
 					: formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'EE, MMM d, y',
@@ -1126,7 +1126,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Long_Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
-					? this.translateService.instant('settings.offer_settings.immediately')
+					? this.translateService.instant('settings.extra_fields.immediately')
 					: formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'MMMM-d-y',
