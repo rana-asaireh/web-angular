@@ -1270,21 +1270,23 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadInviewsLanguages(): void {
-		this.inviewsService.getLanguages().subscribe(data => {
-			this.inviewsLanguages = data.map(language => {
-				return {
-					_id: language.key || '',
-					option: language.name,
-				};
-			});
-			// if inviewsLanguageDropdowns initialized before initializing options
-			if (this.inviewsLanguageDropdowns.length) {
-				this.inviewsLanguageDropdowns.forEach(input => {
-					input.options = this.inviewsLanguages;
+		this.inviewsService
+			.getLanguages({ apiLink: this.websiteSettings?.inviews_settings?.required_fields?.api_link })
+			.subscribe(data => {
+				this.inviewsLanguages = data.map(language => {
+					return {
+						_id: language.key || '',
+						option: language.name,
+					};
 				});
-				this.keyReference = Math.random();
-			}
-		});
+				// if inviewsLanguageDropdowns initialized before initializing options
+				if (this.inviewsLanguageDropdowns.length) {
+					this.inviewsLanguageDropdowns.forEach(input => {
+						input.options = this.inviewsLanguages;
+					});
+					this.keyReference = Math.random();
+				}
+			});
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {

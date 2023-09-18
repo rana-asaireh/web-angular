@@ -18,14 +18,13 @@ import {
 	InvitationResponse,
 	TargetProfile,
 } from '@shared/models/inviews.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { Observable } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InviewsService {
-	constructor(private http: HttpClient, private websiteSettingsService: WebsiteSettingsService) {}
+	constructor(private http: HttpClient) {}
 
 	createJob(body: InviewsJob[]): Observable<InviewsJobResponse[]> {
 		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body);
@@ -35,9 +34,10 @@ export class InviewsService {
 		return this.http.put<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, data.body);
 	}
 
-	getLanguages(): Observable<InviewsLookup[]> {
-		const apiLink = this.websiteSettingsService?.websiteSettings?.inviews_settings?.required_fields?.api_link;
-		return this.http.get<InviewsLookup[]>(apiPaths.integrations.inviews.getLanguages.replace('{api}', apiLink));
+	getLanguages(data: { apiLink: string }): Observable<InviewsLookup[]> {
+		return this.http.get<InviewsLookup[]>(
+			apiPaths.integrations.inviews.getLanguages.replace('{api}', data.apiLink),
+		);
 	}
 
 	getBigFiveMapping(apiLink: string): Observable<BigFiveMapper> {
