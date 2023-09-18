@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { INVIEWS_LEVEL } from '@shared/constants/inviews';
 import {
 	BigFiveMapper,
@@ -27,11 +28,15 @@ export class InviewsService {
 	constructor(private http: HttpClient) {}
 
 	createJob(body: InviewsJob[]): Observable<InviewsJobResponse[]> {
-		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body);
+		return this.http.post<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, body, {
+			params: { [SUPPRESS_ERRORS_FLAG]: true },
+		});
 	}
 
 	updateJob(data: { body: InviewsJob[] }): Observable<InviewsJobResponse[]> {
-		return this.http.put<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, data.body);
+		return this.http.put<InviewsJobResponse[]>(apiPaths.integrations.inviews.createInviewsJob, data.body, {
+			params: { [SUPPRESS_ERRORS_FLAG]: true },
+		});
 	}
 
 	getLanguages(data: { apiLink: string }): Observable<InviewsLookup[]> {

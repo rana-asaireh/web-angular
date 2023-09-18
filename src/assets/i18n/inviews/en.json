@@ -39,7 +39,7 @@
         "move_back_header": "Move Back to Previous Stage",
         "move_back_body": "Are you sure you want to move candidates to {{stage}}",
         "inviews_data_saved": "Inviews data has beed saved successfully",
-        "failed_to_create_inviews_jobs": "Failed to create inviews jobs",
+        "failed_to_save_inviews_jobs": "Failed to save inviews jobs",
         "based_on_your_target": "Based On Your Target Profile, You Would Expect The Following Cultural Fit Traits",
         "city": "City",
         "interview_languages": "Interview Language",

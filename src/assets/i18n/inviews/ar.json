@@ -40,7 +40,7 @@
         "move_back_header": "الرجوع إلى المرحلة السابفة",
         "move_back_body": "هل أنت متأكد أنك تريد إرجاع المتقدمين الى {{stage}}",
         "inviews_data_saved": "تم حفظ بيانات إنفيوز بنجاح",
-        "failed_to_create_inviews_jobs": "تعذر انشاء وظائف إنفيوز",
+        "failed_to_save_inviews_jobs": "تعذر حفظ وظائف إنفيوز",
         "based_on_your_target": "بناءً على ملفك الشخصي المستهدف، قد تتوقع مقاييس الانسجام المؤسسي التالية",
         "city": "المدينة",
         "interview_languages": "لغة المقابلة",

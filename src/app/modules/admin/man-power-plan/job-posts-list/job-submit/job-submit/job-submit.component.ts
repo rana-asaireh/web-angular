@@ -467,7 +467,7 @@ export class JobSubmitComponent implements OnInit {
 						([createdInviews]) => {
 							inviewsStages
 								.filter(stage => {
-									return !!!this.selectedInviewsData[`inviews${stage}`];
+									return !!!this.selectedInviewsData[`inviews${stage}`] || this.isCopy;
 								})
 								.forEach((stage, index) => {
 									this.selectedInviewsData[`inviews${stage}`] = createdInviews[index]._id;
@@ -480,7 +480,7 @@ export class JobSubmitComponent implements OnInit {
 						},
 						() => {
 							this.toastService.show(
-								this.translateService.instant('inviews.failed_to_create_inviews_jobs'),
+								this.translateService.instant('inviews.failed_to_save_inviews_jobs'),
 								{
 									classname: 'bg-danger text-light',
 									delay: TOAST_DEFAULT_DELAY,
