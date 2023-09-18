@@ -41,6 +41,7 @@
 
 
 
+
 								}}<span *ngIf="benefit.city && benefit.country">{{ 'others.comma' | translate }}</span>
 								{{ benefit.country?.translations?.[currentLanguage]?.job_post }}
 							</p>
@@ -102,7 +103,7 @@
 									[ngClass]="[
 										jobBenefit.sub_benefits && jobBenefit.sub_benefits.length
 											? ' border-bottom'
-											: ''
+											: ' rounded-bottom'
 									]"
 								>
 									<label
