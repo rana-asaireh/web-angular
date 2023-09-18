@@ -36,7 +36,7 @@
         "exportable_fields": "الحقول المصّدرة",
         "not_exportable_fields": "الحقول المستثناة",
         "updated_successfully": "تم التحديث بنجاح",
-        "update": "تحديث",
+        "update_changes": "تحديث التغييرات",
         "job-post_exportable_fields": "حقول إعلان الوظيفة المصدرة الى قائمة إكسل",
         "job-application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل"
     },

@@ -44,7 +44,7 @@
         "exportable_fields": "Exportable Fields",
         "not_exportable_fields": "Excluded Fields",
         "updated_successfully": "Updated successfully!",
-        "update": "update",
+        "update_changes": "Update Changes",
         "job-post_exportable_fields": "Job Post Exportable Fields",
         "job-application_exportable_fields": "Job Application Exportable Fields"
     },

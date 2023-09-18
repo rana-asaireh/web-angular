@@ -1,53 +1,70 @@
 <div class="d-flex flex-wrap justify-content-between w-100">
-	<div class="d-flex">
-		<div class="d-flex w-auto align-items-center mx-2 mx-md-0">
-			<div *ngIf="field?.extra && type === JOP_APPLICATION; else predefineField">
+	<div class="d-flex col-12 col-sm-6">
+		<div class="d-flex align-items-center mx-2 mx-md-0">
+			<hyr-form-input [input]="selectCard" (checkboxUpdated)="onSelect($event)" [form]="form"></hyr-form-input>
+			<span *ngIf="index > 0" class="text-center mr-3">{{ index }}</span>
+			<div
+				class="d-flex align-items-center word-break-all"
+				*ngIf="field?.extra && type === JOP_APPLICATION; else predefineField"
+			>
 				{{ 'fields_list.' + field.translations[language].name | translate }}
 			</div>
-			<ng-template #predefineField>
-				{{ field.translations[lang]?.name || field.name }}
-			</ng-template>
+			<div>
+				<ng-template #predefineField>
+					<span
+						[ngClass]="{
+							'text-truncate-lg word-break-all': canReorder
+						}"
+					>
+						{{ field.translations[language]?.name || field.name }}</span
+					>
+				</ng-template>
+			</div>
 		</div>
-		<div class="fs-9 text-info mb-2" *ngIf="field?.extra && type !== JOP_APPLICATION">
+		<div class="fs-10 text-info mb-2" *ngIf="field?.extra && type !== JOP_APPLICATION">
 			* {{ 'settings.exportable_fields.extra' | translate }}
 		</div>
 
-		<div *ngIf="field?.extra && type === JOP_APPLICATION" class="fs-9 text-muted mb-2">
+		<div *ngIf="field?.extra && type === JOP_APPLICATION" class="fs-10 text-muted mb-2">
 			* {{ 'settings.exportable_fields.custom' | translate }}
 		</div>
 	</div>
-	<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-center">
+	<div
+		class="d-flex col-12 col-sm-6 col-md-12 col-xxl-6 justify-content-end align-items-center gap-1 pt-2 pt-sm-0"
+		[ngClass]="{ 'py-sm-0 py-md-3 py-xxl-0': canReorder }"
+	>
 		<hyr-button
-			type="btn-outline-primary"
+			type="btn-secondary"
 			*ngIf="canReorder"
-			icon="double_arrow"
+			icon="ri-arrow-up-double-line"
 			[ngbTooltip]="'settings.exportable_fields.move_first' | translate"
 			(clicked)="moveFirst.emit(field)"
+			[size]="'btn-md'"
 		></hyr-button>
 		<hyr-button
-			type="btn-outline-primary"
+			type="btn-secondary"
 			*ngIf="canReorder"
-			icon="arrow_upward"
+			icon="ri-arrow-up-line"
 			[ngbTooltip]="'settings.exportable_fields.move_up' | translate"
 			(clicked)="moveUp.emit(field)"
+			[size]="'btn-md'"
 		></hyr-button>
 		<hyr-button
-			type="btn-outline-primary"
+			type="btn-secondary"
 			*ngIf="canReorder"
-			icon="arrow_downward"
+			icon="ri-arrow-down-line"
 			[ngbTooltip]="'settings.exportable_fields.move_down' | translate"
 			(clicked)="moveDown.emit(field)"
+			[size]="'btn-md'"
 		></hyr-button>
 		<hyr-button
-			type="btn-outline-primary"
+			type="btn-secondary"
 			*ngIf="canReorder"
-			icon="double_arrow"
+			icon="ri-arrow-down-double-line"
 			[ngbTooltip]="'settings.exportable_fields.move_last' | translate"
 			(clicked)="moveLast.emit(field)"
+			[size]="'btn-md'"
 		></hyr-button>
-		<div class="d-flex">
-			<hyr-form-input [input]="selectCard" (checkboxUpdated)="onSelect($event)" [form]="form"></hyr-form-input>
-			<span class="material-icons cursor-move" *ngIf="canReorder"> drag_indicator </span>
-		</div>
+		<hyr-button type="btn-secondary" *ngIf="canReorder" icon="ri-drag-move-2-fill" [size]="'btn-md'"></hyr-button>
 	</div>
 </div>
