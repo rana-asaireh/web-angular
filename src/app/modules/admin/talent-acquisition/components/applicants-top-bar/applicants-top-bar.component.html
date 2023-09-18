@@ -136,6 +136,8 @@
 	<hyr-bulk-feedback-modal
 		[stagesList]="stagesList"
 		[activeStage]="activeStage"
+		[jobPostId]="jobId"
+		[selectedApplicantsIds]="selectedApplicantsIds"
 		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
 		(closeModal)="closeModal()"
 	></hyr-bulk-feedback-modal>

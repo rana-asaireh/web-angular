@@ -49,3 +49,7 @@
 	border-top-right-radius: 0 !important;
 	border-bottom-right-radius: 0 !important;
 }
+
+.border-gray-light {
+	border: $border-width solid $gray-light !important;
+}

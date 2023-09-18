@@ -1,25 +1,51 @@
-<div class="bg-white p-3 mb-2 d-flex justify-content-between">
-	<div>
-		<p class="text-primary font-weight-bold fs-16 p-0">
-			{{ jobseeker.full_name }}
-		</p>
-		<p *ngFor="let field of fieldsValues" class="mb-0 fs-14">
-			<span class="font-weight-bold">{{ 'fields_list.' + field.label | translate }}: </span>
-			<span>{{ field.value }}</span>
-		</p>
-		<p class="mb-0 fs-14">
-			<span class="font-weight-bold">{{ 'career_fair_events.registered_date' | translate }}: </span>
-			<span>{{ jobseeker.created_at | date: 'd MMM, y' }}</span>
-		</p>
-	</div>
-	<div class="text-center">
-		<p [ngClass]="{ 'text-success': jobseeker.completed, 'text-danger': !jobseeker.completed }" class="mb-1 fs-14">
-			{{ 'career_fair_events.' + (jobseeker.completed ? 'completed' : 'not_completed') | translate }}
-		</p>
-		<hyr-button
-			label="career_fair_events.view_profile"
-			classes="btn-sm text-success"
-			(clicked)="viewCandidateProfile()"
-		></hyr-button>
-	</div>
-</div>
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div class="d-flex justify-content-between flex-wrap flex-xl-nowrap no-gutters row-gap-2 text-left p-2 p-lg-3">
+			<div class="d-flex flex-column flex-md-row align-items-md-center no-gutters">
+				<div class="d-flex mb-2 mb-md-0 mr-md-3 h-100">
+					<div *ngIf="!profileImageError && profileImage" class="profile-image h-100">
+						<img
+							class="w-100 h-100 rounded"
+							(error)="profileImageError = true"
+							[src]="profileImage"
+							alt="{{ 'career_fair_events.applicant_photo' | translate }}"
+						/>
+					</div>
+					<div
+						*ngIf="profileImageError || !profileImage"
+						class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded profile-image h-100"
+					>
+						<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-40"></i>
+					</div>
+				</div>
+				<div>
+					<p class="text-heading font-weight-bold fs-16 mb-1">
+						{{ jobseeker.full_name }}
+					</p>
+					<p *ngFor="let field of fieldsValues" class="mb-1">
+						<span class="font-weight-bold text-color fs-14"
+							>{{ 'fields_list.' + field.label | translate }}:
+						</span>
+						<span class="text-color fs-14">{{ field.value }}</span>
+					</p>
+					<p class="mb-1">
+						<span class="font-weight-bold text-color fs-14"
+							>{{ 'career_fair_events.registered_date' | translate }}:
+						</span>
+						<span class="text-color fs-14">{{ jobseeker.created_at | date: 'd MMM, y' }}</span>
+					</p>
+				</div>
+			</div>
+			<div class="d-flex flex-column align-items-end">
+				<hyr-button type="btn-outline-primary" icon="ri-eye-fill" (clicked)="viewCandidateProfile()">
+				</hyr-button>
+				<p
+					[ngClass]="{ 'text-success': jobseeker.completed, 'text-danger': !jobseeker.completed }"
+					class="mt-2 fs-16 font-weight-bold"
+				>
+					{{ 'career_fair_events.' + (jobseeker.completed ? 'completed' : 'not_completed') | translate }}
+				</p>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

@@ -147,7 +147,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.initNotifyCandidateInput(!data.notify_candidate);
 			this.notifyCandidateOnceMoved = data?.notify_candidate_once_moved;
 		});

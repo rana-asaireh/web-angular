@@ -59,9 +59,9 @@ export class SalaryRangeComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.refreshTranslations();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.defaultCurrency = settings?.default_currency;
-			this.refreshTranslations();
 			this.websiteSettings = settings;
 		});
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
@@ -211,7 +211,7 @@ export class SalaryRangeComponent implements OnInit {
 		});
 	}
 
-	onDelete({ row, index }: { row: TableRow; index: number }): void {
+	onDelete({ row }: { row: TableRow; index: number }): void {
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.header = this.translateService.instant(
@@ -226,15 +226,6 @@ export class SalaryRangeComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.rows.splice(index, 1);
-					if (
-						this.paginationService.pagination.page > 1 &&
-						this.paginationService.pagination.collectionSize ===
-							this.paginationService.pagination.pageSize * this.paginationService.pagination.page -
-								(this.paginationService.pagination.pageSize - 1)
-					) {
-						this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
-					}
 					this.loadSalaryRanges();
 				});
 				modalReference.close();
@@ -246,9 +237,8 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginationService.changePage(event);
 		this.searchQuery.page = this.paginationService.pagination.page;
-		this.paginationService.updateURL();
+		this.paginationService.changePage(event);
 	}
 
 	reset(event: FormGroup): void {

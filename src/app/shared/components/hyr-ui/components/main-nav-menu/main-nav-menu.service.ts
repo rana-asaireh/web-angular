@@ -42,12 +42,13 @@ export class MainNavMenuService {
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS),
 			},
 			{
-				section: 'man_power_plane',
+				section: 'man-power-plan',
 				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: 'ri-briefcase-4-fill',
 				link: '/admin/man-power-plan/budget-vacancies',
 				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
+				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
 
 				children: [
 					{
@@ -186,7 +187,7 @@ export class MainNavMenuService {
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
 			},
 			{
-				section: 'man_power_plane',
+				section: 'profile',
 				title: 'others.profile',
 				id: '3',
 				icon: 'ri-user-fill',
@@ -196,7 +197,7 @@ export class MainNavMenuService {
 				hasPermission: true,
 			},
 			{
-				section: 'man_power_plane',
+				section: 'jobs',
 				title: 'man_power_plan.jobs',
 				id: '4',
 				icon: 'ri-briefcase-4-fill',
@@ -394,6 +395,12 @@ export class MainNavMenuService {
 										title: 'settings.dropdown_values.notice_periods',
 										link: '/admin/dropdown-values/job-seeker/notice-periods',
 										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.expected_monthly_salary_percentage_ranges',
+										link: '/admin/dropdown-values/job-seeker/expected-salary-percentage-ranges',
+										hasPermission:
+											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
 									},
 								],
 							},

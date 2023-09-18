@@ -13,6 +13,7 @@ export interface FormInputConfig<T> {
 	key: string;
 	label: string;
 	subLabel?: string;
+	searchable?: boolean;
 	validation?: Record<string, any>;
 	placeholder?: string;
 	controlType?: string;
@@ -44,6 +45,7 @@ export class InputBase<T = {}> {
 	key: FormInputConfig<T>['key'];
 	label: FormInputConfig<T>['label'];
 	subLabel?: FormInputConfig<T>['subLabel'];
+	searchable?: FormInputConfig<T>['searchable'];
 	validation: FormInputConfig<T>['validation'];
 	placeholder: FormInputConfig<T>['placeholder'];
 	controlType: FormInputConfig<T>['controlType'];
@@ -56,6 +58,7 @@ export class InputBase<T = {}> {
 		this.key = options.key || '';
 		this.label = options.label || '';
 		this.subLabel = options.subLabel || '';
+		this.searchable = options.searchable || false;
 		this.validation = options.validation;
 		this.placeholder = options.placeholder || '';
 		this.controlType = options.controlType || '';

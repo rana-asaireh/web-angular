@@ -1,6 +1,7 @@
 {
 "dashboard": {
     "export_dashboard_to_excel": "Generating dashboard report, it will be sent to your email.",
+    "data_loading_failed_pls_try_again":"Data loading failed, please try again",
     "export_to_excel_tooltip": "Filtered jobs details will be exported, you can specify the fields from exportable fields tab from settings",
     "total_count": "Total Count",
     "add_new_role": "Add new Role",
@@ -93,9 +94,11 @@
     "total_number_of_transfer": "Total No. of Transfer",
     "total_number_of_sourcing": "Total No. of Sourcing",
     "total_number_of_published": "Total No. of Published",
+    "total_number_of_open_vacancies": "Total No. of Open Vacancies",
     "job_number": "Job Number",
     "job_title": "Job Title",
     "number_of_vacancies": "No. of Vacancies",
+     "number_of_open_vacancies":"No. of Open Vacancies",
     "salary_range": "Salary Range",
     "job_details": "Job Details",
     "published_jobs": "Published Jobs",
@@ -124,6 +127,7 @@
     "rejection_date":"Rejection Date",
     "rejection_reason":"Rejection Reason",
     "rejected_offers":"Rejected Offers",
-    "shared_offer_v2":"Shared Offer"
+    "shared_offer_v2":"Shared Offer",
+    "published-active_jobs":"Jobs Vacancies"
 }
 }

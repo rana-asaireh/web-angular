@@ -266,7 +266,8 @@
         "email": "الإيميل",
         "contract_types": "نوع العقود",
         "countries_and_cities_are_ranked_alphabetically":"يتم ترتيب البلدان والمدن أبجديًا",
-        "contract_periods":"مدة العقود"
+        "contract_periods":"مدة العقود",
+        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
@@ -741,7 +742,11 @@
         "contractPeriod_update":"تعديل مدة العقد",
         "contractPeriod_delete":"حذف مدة العقد",
         "Officer": "ضابط التهيئة",
-        "candidateSearch_blacklist":"قائمة الحجب للمرشح"
+        "candidateSearch_blacklist":"قائمة الحجب للمرشح",
+        "expectedMonthlySalaryPercentageRanges":"نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_create":"انشاء نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_update":"تعديل نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع"
 
     },
         "survey": {
@@ -1134,6 +1139,7 @@
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
+            "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
             "email_templates": "قوالب البريد الإلكتروني",
             "alert_templates": "قوالب الإشعارات",
             "template_editor": "محرر القوالب",
@@ -1149,7 +1155,9 @@
             "jobseeker_offer_approval": "موافقة الباحث عن العمل على العرض",
             "recruiter_assignment_email": "البريد الإلكتروني لتعيين مسؤول التوظيف",
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
-            "notification_on_publish": "إشعار عند النشر"
+            "notification_on_publish": "إشعار عند النشر",
+            "share_profile": "نشر البيانات",
+            "sla_reminders": "التنبيهات"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1287,8 +1295,9 @@
          "static_approvers":"الموافقون الثابتون",
           "number_of_approvers":"عدد الموافقين",
            "approver": "الموافق",
-           "hiring manager":"مدير التوظيف"
-
+           "hiring manager":"مدير التوظيف",
+           "level1_incharge": "المستوى 1",
+           "level2_incharge": "المستوى 2"
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
@@ -1444,7 +1453,7 @@
             "icon": "الايقونة",
             "accepted_types": "الانواع المقبولة",
             "with_bar": "مع شريط",
-            "vertical": "أفقي",
+            "vertical_key": "عمودي",
             "is_unique": "فريد",
             "set_as_background": "وضع كخلفية",
             "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
@@ -1573,6 +1582,7 @@
             "actions": "أجراءات",
             "add_new_dictionary": "أضف قاموسًا جديدًا",
             "edit_dictionary": "تحرير القاموس",
+            "update_dictionary": "تحديث القاموس",
             "submit": "حفظ",
             "cancel": "الفاء",
             "dictionary_entry_created_successfully": "تم إنشاء إدخال القاموس بنجاح",
@@ -1623,10 +1633,10 @@
             "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",
-            "create_new": "إنشاء جديد",
+            "add_new_visa": "إنشاء تأشيرة جديدة",
             "visa_number": "رقم التأشيرة",
             "end_date": "تاريخ الانتهاء",
-            "update": "تحديث",
+            "update_visa": "تحديث التأشيرة",
             "visa_job": "وظيفة تأشيرة",
             "allowed_nationalities": "الجنسيات المسموح بها",
             "visa_status": "حالة التأشيرة",
@@ -1643,12 +1653,16 @@
             "visa_details": "تفاصيل التأشيرة",
             "no_suitable_visas_for_application": "لا توجد تأشيرات مناسبة لهذا الطلب، يرجى إنشاء تأشيرة مناسبة",
             "no_visa_needed_for_application": "لا حاجة لتأشيرة لهذا الطلب",
-            "selected_visa": "التأشيرة المختارة"
+            "selected_visa": "التأشيرة المختارة",
+            "create_visa":"إنشاء تأشيرة",
+            "visa_details_view":"عرض تفاصيل التأشيرة"
         },
         "dynamic_document": {
             "header_text": "المستند الديناميكي",
             "create_new": "إنشاء مستند جديد",
+            "create_new_key": "إنشاء مستند جديد",
             "update": "تحديث المستند",
+            "edit": "تحرير المستند",
             "name": "إسم المستند",
             "content": "المحتوى",
             "dynamic_document_created_successfully": "تم إنشاء مستند ديناميكي بنجاح!",

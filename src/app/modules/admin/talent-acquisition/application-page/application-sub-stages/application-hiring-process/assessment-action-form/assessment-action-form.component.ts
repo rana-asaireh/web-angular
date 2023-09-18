@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -19,7 +19,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 	templateUrl: './assessment-action-form.component.html',
 	styleUrls: ['./assessment-action-form.component.scss'],
 })
-export class AssessmentActionFormComponent implements OnChanges {
+export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 	@Input() editableMode = true;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
@@ -122,5 +122,9 @@ export class AssessmentActionFormComponent implements OnChanges {
 				};
 			});
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.assessmentForm.reset();
 	}
 }

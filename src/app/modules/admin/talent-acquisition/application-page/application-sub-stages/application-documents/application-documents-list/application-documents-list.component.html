@@ -7,11 +7,14 @@
 			<div class="text-color my-1">
 				<span>{{ 'talent_acquisition.uploaded_by' | translate }}:</span>
 				<span>
-					{{ document.created_by.name }} ({{document?.created_by?.roles?.[0]?.translations
+					{{ document.created_by.name }} ({{(document?.created_by?.roles?.[0]?.translations
 					?
 					document?.created_by?.roles?.[0]?.translations?.[currentUserService.getCurrentLanguage().toUpperCase()]
 					.name
-					: document?.created_by?.roles?.[0]?.name
+					: document?.created_by?.roles?.[0]?.name) ?? ''
+
+
+
 
 
 

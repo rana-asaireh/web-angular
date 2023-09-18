@@ -27,7 +27,7 @@
 			</div>
 		</ng-container>
 		<hyr-pagination
-			*ngIf="suggestedCandidates && suggestedCandidates.totalPages > 1"
+			*ngIf="suggestedCandidates"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

@@ -30,7 +30,7 @@
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-column row-gap-2 p-4 text-left">
 				<div class="d-flex row-gap-2 justify-content-between">
-					<div class="d-flex flex-column row-gap-2 word-break-all">
+					<div class="d-flex flex-column row-gap-2 word-break-all pr-4">
 						<div>
 							<label class="font-weight-bold text-headings"
 								>{{ 'settings.offer_settings.project_location' | translate }}:</label
@@ -147,7 +147,7 @@
 </div>
 
 <hyr-pagination
-	*ngIf="benefitsList && benefitsList.totalPages > 1"
+	*ngIf="benefitsList"
 	(valueChange)="changePage($event)"
 	[page]="paginationService.pagination.page"
 	[collectionSize]="paginationService.pagination.collectionSize"

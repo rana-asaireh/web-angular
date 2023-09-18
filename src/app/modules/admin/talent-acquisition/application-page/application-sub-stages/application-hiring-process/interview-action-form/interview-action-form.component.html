@@ -62,6 +62,7 @@
 				[interviewsHistory]="interviewsHistory"
 				[interviewers]="interviewersForActiveInterview"
 				[application]="application"
+				[interview]="activeInterview"
 			></hyr-evaluation-results>
 		</div>
 		<div
@@ -109,18 +110,26 @@
 					(dropdownChanged)="interviewersDropdownChanged()"
 				></hyr-form-input>
 				<div
-					*ngIf="interviewsHistory.length >= 1"
-					class="d-flex justify-content-end align-items-center col-12 col-lg-3 ml-3 p-0"
+					*ngIf="interviewsHistory.length >= 1 || (microsoftSettingsEnabled && evaluationFormInputs?.length)"
+					class="d-flex justify-content-end align-items-center col-12 col-lg-5 ml-3 p-0 mt-2"
 				>
+					<hyr-button
+						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
+						label="talent_acquisition.view_schedule"
+						size="btn-sm"
+						(clicked)="viewCalendar()"
+					></hyr-button>
+
 					<hyr-button
 						label="talent_acquisition.interviews_history"
 						(clicked)="openInterviewHistoryModal()"
-						classes="btn-sm text-capitalize btn-primary mt-2"
+						class="mx-2"
+						size="btn-sm"
 					></hyr-button>
 				</div>
 			</div>
 
-			<div class="d-flex flex-wrap px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="d-flex flex-wrap px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 				<p
 					*ngIf="!evaluationFormInputs?.length"
 					class="d-flex flex-column align-items-center justify-content-center text-warning text-left w-100 p-5 bg-gold-100 m-0"
@@ -132,7 +141,16 @@
 					class="d-flex align-items-end w-100 mb-3 px-0 gap-3"
 					*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 				>
-					<label class="w-50 mb-0 bg-gray-600 p-2 rounded">{{ interviewersLabels[i] }}</label>
+					<div class="d-flex col-12 col-md-6 px-0">
+						<label class="w-50 mb-0 bg-gray-600 p-2 rounded">{{ interviewersLabels[i] }}</label>
+						<hyr-dynamic-input-painter
+							[inputData]="interviewListenersFormInputs[i]"
+							[formGroup]="evaluationFromGroup"
+							class="px-0 col-md-6"
+							(checkboxUpdated)="interviewListenerChanged($event, i)"
+							[disabled]="!editableMode"
+						></hyr-dynamic-input-painter>
+					</div>
 					<hyr-dynamic-input-painter
 						[inputData]="evaluationFormInput"
 						[formGroup]="evaluationFromGroup"
@@ -153,7 +171,7 @@
 					[disabled]="!editableMode"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 				<label class="mb-1 w-100">{{ 'talent_acquisition.interview_duration' | translate }}</label>
 				<div
 					class="btn-group btn-group-toggle w-100 flex-wrap"
@@ -185,7 +203,7 @@
 			</div>
 			<div
 				class="mt-4 px-0"
-				[ngClass]="{ 'col-12 ': fullWidth, 'col-md-6': !fullWidth }"
+				[ngClass]="{ 'col-12 ': fullWidth, 'col-md-8': !fullWidth }"
 				*ngIf="interviewForm.get('interviewDuration')?.value === INTERVIEW_DURATIONS_CUSTOM"
 			>
 				<hyr-form-input [input]="customDuration" [form]="interviewForm" class="my-3"></hyr-form-input>
@@ -199,7 +217,7 @@
 					{{ 'talent_acquisition.interview_durations' | translate }}
 				</div>
 			</div>
-			<div class="mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 				<div
 					*ngIf="!bulkInterview"
 					class="btn-group btn-group-toggle w-100"
@@ -345,7 +363,7 @@
 						></hyr-form-input>
 						<div
 							class="mt-3"
-							[ngClass]="{ 'd-flex flex-wrap row-gap-2  w-100': fullWidth, 'col-md-6': !fullWidth }"
+							[ngClass]="{ 'd-flex flex-wrap row-gap-2  w-100': fullWidth, 'col-md-8': !fullWidth }"
 						>
 							<hyr-form-input
 								[input]="time"
@@ -362,7 +380,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="d-felx flex-column mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="d-felx flex-column mt-3 px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 				<label class="w-100">
 					{{ 'talent_acquisition.interview_channel' | translate }}
 				</label>
@@ -373,7 +391,7 @@
 				>
 				</hyr-form-input>
 			</div>
-			<div class="p-0" [ngClass]="{ 'col-12 d-flex flex-column ': fullWidth, 'col-md-6': !fullWidth }">
+			<div class="p-0" [ngClass]="{ 'col-12 d-flex flex-column ': fullWidth, 'col-md-8': !fullWidth }">
 				<hyr-form-input [input]="timeZoneDropdown" [form]="interviewForm" class="mt-3"></hyr-form-input>
 				<hyr-form-input
 					[input]="locationDropdown"
@@ -386,7 +404,7 @@
 
 			<div
 				class="px-0"
-				[ngClass]="{ 'col-12': fullWidth, 'col-md-6': !fullWidth }"
+				[ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }"
 				*ngIf="interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.ONLINE"
 			>
 				<div class="mt-3">

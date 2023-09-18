@@ -140,14 +140,6 @@
 					></hyr-form-input>
 				</div>
 				<hyr-button
-					*ngIf="currentOfferLetter?.is_document"
-					label="talent_acquisition.preview"
-					class="w-100"
-					[disabled]="isGenerateNewOfferDisabled"
-					(clicked)="previewDocumentBasedOffer()"
-				>
-				</hyr-button>
-				<hyr-button
 					*ngIf="!isOfferEditModeActive && editableMode"
 					label="talent_acquisition.replace_variables_preview"
 					class="w-100"
@@ -190,9 +182,6 @@
 									'talent_acquisition.offer_letter_stage' | translate: { stageName: currentStageName }
 								}}
 							</h4>
-							<div *ngIf="currentOfferLetter?.is_document" class="text-center my-3">
-								{{ 'talent_acquisition.word_document_hint' | translate }}
-							</div>
 							<div *ngIf="!currentOfferLetter?.is_document">
 								<hyr-editor
 									[editorConfig]="editorConfig"

@@ -44,7 +44,8 @@ export class RadioComponent implements OnChanges {
 			});
 		}
 		// to match formControl value with input answer value
-		if (this.input?.config?.isFilterField && this.form.value?.[this.input.key] !== this.input?.value) {
+
+		if (this.input?.searchable && this.form.value?.[this.input.key] !== this.input?.value) {
 			this.form.controls?.[this.input.key]?.setValue(this.input.value);
 		}
 	}
