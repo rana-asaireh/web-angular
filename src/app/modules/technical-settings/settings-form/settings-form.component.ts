@@ -163,6 +163,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			isSearchable: true,
 		},
+		validation: { required: true },
 	});
 	addNationalId = new Checkbox({
 		key: 'show_national_id',
