@@ -377,7 +377,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				const emalisList: string[] = [];
 				wb.xlsx.load(buffer as any).then(workbook => {
 					const sheet = workbook.getWorksheet(BULK_FEEDBACK_UPLOAD_SHEET_NAME);
-					const firstRow = sheet.findRow(1);
+					const firstRow = sheet?.findRow(1);
 					if (
 						!firstRow ||
 						!['email', 'البريد الإلكتروني', 'البريد الالكتروني'].includes(
