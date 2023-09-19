@@ -81,12 +81,7 @@ export class SharedApplicationsListComponent implements OnInit {
 
 	exportExcel(): void {
 		this.talentAcquisitionService
-			.exportExcelSharedProfile(
-				objectWithoutNullableDataV2({
-					job_title: this.params.job_title,
-					status: String(this.params.status),
-				}),
-			)
+			.exportExcelSharedProfile(objectWithoutNullableDataV2({ ...this.params, page: undefined }))
 			.subscribe((file: { file_key: string }) => {
 				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
 			});

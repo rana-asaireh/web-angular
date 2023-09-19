@@ -94,9 +94,15 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	}
 
 	exportExcel(): void {
-		const params = this.route.snapshot.queryParams;
 		this.talentAcquisitionService
-			.exportExcelInterview(objectWithoutNullableDataV2({ job_title: params?.job_title, status: params?.status }))
+			.exportExcelInterview(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.queryParams,
+					approved: true,
+					active_interview: 'active',
+					page: undefined,
+				}),
+			)
 			.subscribe((file: { file_key: string }) => {
 				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
 			});

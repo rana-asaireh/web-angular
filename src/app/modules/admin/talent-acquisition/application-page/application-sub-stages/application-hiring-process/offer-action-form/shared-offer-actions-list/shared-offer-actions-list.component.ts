@@ -145,8 +145,8 @@ export class SharedOfferActionsListComponent implements OnInit {
 		this.talentAcquisitionService
 			.exportExcelSharedOffer(
 				objectWithoutNullableDataV2({
-					job_title: this.param.job_title,
-					status: String(this.param.status),
+					...this.param,
+					page: undefined,
 				}),
 			)
 			.subscribe((file: { file_key: string }) => {
