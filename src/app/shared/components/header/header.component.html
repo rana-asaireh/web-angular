@@ -14,7 +14,10 @@
 			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>
 		</div>
 		<div class="d-flex align-items-center px-3 px-lg-0">
-			<hyr-language-selector class="d-lg-block d-none shadow-none"></hyr-language-selector>
+			<hyr-language-selector
+				class="d-lg-block shadow-none"
+				[ngClass]="{ 'd-none': isAuthenticated }"
+			></hyr-language-selector>
 			<div class="d-inline-flex justify-content-end position-relative fs-22 ml-4" *ngIf="isAuthenticated">
 				<div class="notification-button">
 					<hyr-button
