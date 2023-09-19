@@ -70,6 +70,7 @@
         "field_deleted_successfully": "Field Deleted Successfully",
         "cant_add_field": "You Can not add fields with same label",
         "group_deleted_successfully": "Field Group Deleted Successfully",
+        "immediately": "Immediately",
         "are_you_sure_want_to_remove_field": "Are you sure you want to remove this field?",
         "please_fill_following_fields_before_create_job": "Please fill the following fields before post a new job"
     },
@@ -267,6 +268,7 @@
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
     "theme": {
+        "you_should_upload" : "logo for the default language is required",
         "branding_theme": "Branding & Theme",
         "logo_theme": "Logo & Theme",
         "website_social_media": "Website and Social Media",
@@ -1111,7 +1113,6 @@
         "salary_Range": "Salary Range",
         "in_range_offer_requisition": "In Range Offer Requisition",
         "above_range_offer_requisition": "Above Range Offer Requisition",
-        "immediately": "Present",
         "select_benefit": "Select Benefit",
         "generate_in_candidate_currency": "Generate in candidate currency",
         "content_is_required": "Content Is Required",

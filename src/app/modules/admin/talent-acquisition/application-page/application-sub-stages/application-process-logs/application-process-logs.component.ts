@@ -13,6 +13,8 @@ import { yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Stage } from '@shared/models/stages.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ApplicationDetailService } from '../../application-detail.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 
@@ -23,6 +25,7 @@ import { InviewsService } from '@v2/inviews/services/inviews.service';
 })
 export class ApplicationProcessLogsComponent implements OnInit {
 	@Input() application!: Applicant;
+	@Input() jobPost!: JobPostGETModel;
 	logs!: ProcessLog[];
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	apiPaths = apiPaths;
@@ -35,6 +38,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private applicationDetailService: ApplicationDetailService,
 		private inviewsService: InviewsService,
 	) {}
 
@@ -80,6 +84,9 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		return this.application.job_post.stages_clone?.find(stage => stage.name === stageName);
 	}
 
+	getCurrentStageName(log: any): string {
+		return this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, log.stage._id);
+	}
 	getActionTimeWithNameOfAction(nameAction: any, time: any): any {
 		const processDate = new LocalizedDatePipe(this.translateService);
 		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));

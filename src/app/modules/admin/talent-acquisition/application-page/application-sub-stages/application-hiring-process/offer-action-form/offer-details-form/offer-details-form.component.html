@@ -3,8 +3,8 @@
 		<div class="col-12 col-xl-3 py-3 border-right border-bottom">
 			<div class="mx-3">
 				<div class="font-weight-bold">
-					<h5 class="fs-16">
-						{{ 'talent_acquisition.offer_information_stage' | translate: { stageName: currentStageName } }}
+					<h5 class="fs-16 text-capitalize">
+						{{ 'talent_acquisition.offer_information_stage' | translate: { stageName } }}
 					</h5>
 					<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
 						<div class="form-group" *ngIf="salaryScaleLevelInputs && salaryScaleLevelInputs[index]">
@@ -27,8 +27,8 @@
 					</div>
 
 					<div>
-						<h5 class="fs-16">
-							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName: currentStageName } }}
+						<h5 class="fs-16 text-capitalize">
+							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName } }}
 						</h5>
 						<hyr-form-input
 							[input]="offerLettersInput"
@@ -140,7 +140,16 @@
 					></hyr-form-input>
 				</div>
 				<hyr-button
-					*ngIf="!isOfferEditModeActive && editableMode"
+					*ngIf="editableMode && !isMatchedBenefitsClicked"
+					label="talent_acquisition.get_matched_benefits"
+					class="w-100"
+					classes="btn-outline-primary mt-2 px-3 w-100"
+					type="button"
+					(clicked)="getMatchedBenefits()"
+				>
+				</hyr-button>
+				<hyr-button
+					*ngIf="!isOfferEditModeActive && editableMode && isMatchedBenefitsClicked"
 					label="talent_acquisition.replace_variables_preview"
 					class="w-100"
 					classes="btn-outline-primary mt-2 px-3 w-100"
@@ -150,7 +159,7 @@
 				>
 				</hyr-button>
 				<hyr-button
-					*ngIf="editableMode"
+					*ngIf="editableMode && isMatchedBenefitsClicked"
 					[label]="
 						isGeneratingNewOfferLabel ? 'talent_acquisition.generating' : 'talent_acquisition.generate'
 					"
@@ -161,7 +170,7 @@
 				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
 					{{
 						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_stage_mode'
-							| translate: { stageName: currentStageName }
+							| translate: { stageName }
 					}}
 				</label>
 			</div>
@@ -178,11 +187,13 @@
 			<div class="my-3 mx-4 d-flex flex-column h-100">
 				<ul ngbNav #nav="ngbNav" activeId="offer_letter" class="nav-tabs mb-4 border-bottom">
 					<li ngbNavItem="offer_letter">
-						<a ngbNavLink *ngIf="withRoutingDoc">{{ 'talent_acquisition.offer_letter' | translate }}</a>
+						<a ngbNavLink *ngIf="withRoutingDoc" class="text-capitalize">{{
+							'talent_acquisition.offer_letter_stage' | translate: { stageName }
+						}}</a>
 						<ng-template ngbNavContent>
-							<h4 class="text-center my-3 mx-2 fs-18">
+							<h4 class="text-center my-3 mx-2 fs-18 text-capitalize">
 								{{
-									'talent_acquisition.offer_letter_stage' | translate: { stageName: currentStageName }
+									'talent_acquisition.offer_letter_stage' | translate: { stageName }
 								}}
 							</h4>
 							<div *ngIf="!currentOfferLetter?.is_document">

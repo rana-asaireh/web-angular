@@ -1,6 +1,6 @@
 <div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.offers_history_list' | translate }}
+	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center text-capitalize">
+		{{ 'talent_acquisition.stage_name_offers_history_list' | translate :{ stageName } }}
 	</h6>
 </div>
 <div class="modal-body">
@@ -19,7 +19,7 @@
 					<hyr-button
 						type="button"
 						classes="btn-sm btn-outline-primary primary-radius px-3 mt-2 preview-btn"
-						label="job_seeker.preview_offer"
+						[label]="'job_seeker.preview_offer_stage' | translate :{ stageName }"
 						(clicked)="previewOffer(offer)"
 					></hyr-button>
 				</div>

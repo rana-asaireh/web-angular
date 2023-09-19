@@ -12,7 +12,7 @@
 	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
-	(fileUpdated)="uploadEnded.emit()"
+	(fileUpdated)="fileInputupdated($event)"
 	(fileRemoved)="fileRemoved.emit($event)"
 	(uploadFailed)="uploadFailed.emit()"
 	(dropDownSearch)="dropDownSearch.emit($event)"

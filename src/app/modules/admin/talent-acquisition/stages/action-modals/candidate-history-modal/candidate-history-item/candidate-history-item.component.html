@@ -73,7 +73,9 @@
 						{{ 'talent_acquisition.by' | translate }}
 						{{ stage.by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+							<span *ngFor="let item of comment.comment"
+								>{{ item | translate: { stageName: translateField(stage.stage) } }}
+							</span>
 						</p>
 					</div>
 				</div>
