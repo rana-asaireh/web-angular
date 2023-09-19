@@ -100,7 +100,6 @@ export class InviewsService {
 	getInviewsJobDetails(data: { inviewsJobId: string }): Observable<InviewsJobDetails> {
 		return this.http.get<InviewsJobDetails>(
 			apiPaths.integrations.inviews.inviewsJobDetails.replace('{id}', data.inviewsJobId),
-			{ params: { [SUPPRESS_ERRORS_FLAG]: true } },
 		);
 	}
 
