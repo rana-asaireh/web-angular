@@ -1,0 +1,63 @@
+<div class="d-flex flex-column">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchQuery.name">
+		<ng-template #item>
+			<div class="d-flex justify-content-lg-end align-items-center align-items-lg-end no-gutters">
+				<div class="pr-2 w-100">
+					<hyr-shared-filters [filter]="searchQuery.status"></hyr-shared-filters>
+				</div>
+				<hyr-button
+					label="others.add_new"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					(clicked)="createButtonClicked.emit()"
+					*ngIf="canCreate"
+				>
+				</hyr-button>
+			</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<div
+		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-2 mt-3 mx-n2"
+		*ngIf="loaded && forms.docs.length"
+	>
+		<hyr-primary-card-wrapper
+			[showHeader]="false"
+			[withPadding]="false"
+			class="w-100 p-2 d-block"
+			*ngFor="let form of items; index as i"
+		>
+			<ng-template #itemTemplate>
+				<hyr-list-card
+					[label]="form.name"
+					[id]="form._id"
+					(delete)="deleteClicked.emit({form})"
+					(edit)="editClicked.emit({ _id: form._id })"
+					[deleted]="form.deleted || false"
+					[canEdit]="canUpdate && !form.deleted"
+					[canDelete]="canDelete"
+					[canRestore]="canDelete"
+					iconClass="ri-list-check-3"
+					[createdOn]="form?.created_by?.at"
+				>
+				</hyr-list-card>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+
+	<hyr-no-results-found
+		wraperClasses="min-vh-100"
+		*ngIf="noResultsFound"
+		[noResultsFound]="noResultsFound"
+	></hyr-no-results-found>
+
+	<hyr-pagination
+		*ngIf="forms"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="pageChanged.emit($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
+</div>

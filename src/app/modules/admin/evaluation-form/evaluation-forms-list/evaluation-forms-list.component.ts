@@ -97,7 +97,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 
 	onEdit(id: string): void {
-		this.router.navigate([`admin/evaluation-form/update/${id}`]);
+		this.router.navigate([`admin/evaluation-form/list/update/${id}`]);
 	}
 
 	changePage(event: any): void {
@@ -143,5 +143,9 @@ export class EvaluationFormsListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	createClicked(): void {
+		this.router.navigate(['admin/evaluation-form/list/create']);
 	}
 }

@@ -10,7 +10,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../service/survey-layout.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-survey-builder-layout-list',
@@ -22,8 +21,10 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	layoutList!: SurveyLayoutList;
-	query = '';
-	selectedFilter = FilterStatusOptions.ACTIVE;
+	searchQuery: any = {
+		name: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
 	isLoading = true;
 
 	constructor(
@@ -42,8 +43,8 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.query = queryParams?.term || '';
+			this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery.name = queryParams?.term || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllLayouts(this.paginationService.pagination.page);
 		});
@@ -56,16 +57,18 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 	}
 
 	getAllLayouts(page = 1): void {
-		this.surveyLayoutService.getAllLayouts({ page, name: this.query, status: this.selectedFilter }).subscribe(
-			data => {
-				this.layoutList = data;
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
-				this.isLoading = false;
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		this.surveyLayoutService
+			.getAllLayouts({ page, name: this.searchQuery.name, status: this.searchQuery.status })
+			.subscribe(
+				data => {
+					this.layoutList = data;
+					this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	onEditLayout(layout: SurveyLayoutGetModel): void {
@@ -115,9 +118,7 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	reset($event: FormGroup): void {
-		$event.reset();
-		this.selectedFilter = FilterStatusOptions.ACTIVE;
-		this.router.navigate([], { queryParams: {} });
+	createButtonClicked(): void {
+		this.router.navigateByUrl('admin/survey-builder/layout/create');
 	}
 }

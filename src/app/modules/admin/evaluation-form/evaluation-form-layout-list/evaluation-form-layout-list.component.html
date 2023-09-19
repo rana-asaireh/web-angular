@@ -1,44 +1,12 @@
-<div class="h-100 d-flex flex-column">
-	<div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ 'settings.theme.evaluation_form_layouts' | translate }}
-		</h2>
-		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-shared-filters
-				class="mr-1"
-				[filter]="selectedFilter"
-				(formSubmitted)="searchSubmitted($event)"
-			></hyr-shared-filters>
-			<hyr-button *ngIf="canCreate" label="settings.admin.users.create_new" routerLink="./create"> </hyr-button>
-		</div>
-	</div>
-	<div
-		class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1"
-		*ngIf="layoutList && layoutList.docs.length"
-	>
-		<hyr-list-card
-			class="p-1 w-100 d-block"
-			*ngFor="let layout of layoutList.docs"
-			[label]="layout.name"
-			[isActive]="layout.active"
-			[showActiveLabel]="true"
-			[id]="layout._id"
-			[deleted]="layout.deleted"
-			[canDelete]="canDelete && !layout.active"
-			[canRestore]="canDelete && !layout.active"
-			[canEdit]="canEdit && !layout.deleted"
-			(edit)="onEditLayout(layout)"
-			(delete)="onDeleteLayout(layout)"
-		></hyr-list-card>
-	</div>
-	<hyr-no-results-found [noResultsFound]="!layoutList || !layoutList.docs.length"></hyr-no-results-found>
-	<hyr-pagination
-		*ngIf="layoutList"
-		(valueChange)="changePage($event)"
-		[page]="paginationService.pagination.page"
-		[collectionSize]="paginationService.pagination.collectionSize"
-		[pageSize]="paginationService.pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-		[maxSize]="2"
-	></hyr-pagination>
-</div>
+<hyr-shared-evaluation-survey-layout-list
+	[layoutList]="layoutList"
+	[canCreate]="canCreate"
+	[canDelete]="canDelete"
+	[canEdit]="canEdit"
+	(editClicked)="onEditLayout($event.layout)"
+	(deleteClicked)="onDeleteLayout($event.layout)"
+	(createButtonClicked)="createButtonClicked()"
+	(pageChanged)="changePage($event)"
+	[searchQuery]="searchQuery"
+	[noResultsFound]="!layoutList || !layoutList.docs.length"
+></hyr-shared-evaluation-survey-layout-list>
