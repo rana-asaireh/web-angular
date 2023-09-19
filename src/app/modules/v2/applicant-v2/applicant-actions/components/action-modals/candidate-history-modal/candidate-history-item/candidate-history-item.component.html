@@ -12,8 +12,8 @@
 		</span>
 		<span class="text-color"
 			>{{ 'talent_acquisition.applied_on' | translate }}
-			{{ historyItem.created_at | localizedDate: 'short' }}</span
-		>
+			<hyr-date [date]="historyItem.created_at"></hyr-date>
+		</span>
 	</div>
 	<div class="d-flex flex-column align-items-end justify-content-between text-capitalize">
 		<span
@@ -41,7 +41,7 @@
 				[ngClass]="{ 'border-bottom  my-2': !last }"
 				*ngFor="let stage of historyItem?.stages; let last = last"
 			>
-				<div class="fs-15 mt-2 mb-1">{{ stage?.at | localizedDate: 'short' }}</div>
+				<div><hyr-date class="fs-15 mt-2 mb-1" [date]="stage?.at"></hyr-date></div>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
 						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}

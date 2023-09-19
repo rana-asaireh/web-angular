@@ -21,9 +21,8 @@
 				{{ jobPost?.extra_details?.job_country?.job_post }}</span
 			>
 			<span class="fs-14" *ngIf="jobPost?.publishing_date"
-				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{ jobPost?.publishing_date | localizedDate: 'mediumDate' }}</span
-			>
+				>{{ 'job_seeker.job_posted_on' | translate }} <hyr-date [date]="jobPost?.publishing_date"></hyr-date>
+			</span>
 			<span class="fs-14" *ngIf="canSeeStartDate && jobPost?.extra_details?.start_date">
 				<ng-container *ngIf="isStartDateBiggerThanTodayDate; else startedOn">
 					{{ 'job_seeker.starts_on' | translate }}
@@ -33,9 +32,8 @@
 				</ng-template>
 
 				<span [ngClass]="isStartDateBiggerThanTodayDate ? 'text-warning' : ''">
-					{{ jobPost?.extra_details?.start_date | localizedDate: 'mediumDate' }}
-				</span></span
-			>
+					<hyr-date [date]="jobPost?.extra_details?.start_date"></hyr-date> </span
+			></span>
 			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
 				<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>

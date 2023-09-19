@@ -6,7 +6,8 @@
 			[ngClass]="isLast ? 'mb-1' : 'mb-3'"
 			*ngFor="let log of stages; last as isLast"
 		>
-			<span class="fs-13 opacity-2">{{ log.at | localizedDate: 'd MMM, y - h:mm a' }}</span>
+			<hyr-date class="fs-13 opacity-2" [date]="log.at"></hyr-date>
+
 			<div *ngIf="log.by; else elseBlock" class="font-weight-bold">
 				<span class="font-weight-bold mr-1">{{ 'talent_acquisition.moved_to' | translate }}</span>
 				<span class="font-weight-bold text-primary mr-1">{{ log.stage.name }}</span>

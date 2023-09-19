@@ -21,8 +21,8 @@
 			>
 			<span class="fs-14" *ngIf="jobPost?.publishing_date"
 				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{ jobPost?.publishing_date | localizedDate: 'mediumDate' }}</span
-			>
+				<hyr-date [date]="jobPost?.publishing_date"></hyr-date>
+			</span>
 			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
 				<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>

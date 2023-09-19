@@ -18,7 +18,7 @@
 		label="talent_acquisition.open_interview_date_time"
 	></hyr-button>
 	<div class="col-sm-6 mb-2" *ngIf="interview?.details?.response?.accepted || interview?.slots?.length === 1">
-		{{ interview.details.time | localizedDate: 'd MMM, y  h:mm a':'GMT' + timeZoneOffset }}
+		<hyr-date [date]="interview.details.time" [gmt]="'GMT' + timeZoneOffset"></hyr-date>
 	</div>
 </div>
 <div class="row" *ngIf="stage">

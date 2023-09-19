@@ -10,7 +10,7 @@
 					<div class="card-text mb-0 text-body">{{ employee.phone_number }}</div>
 					<div *ngIf="employee.last_login_date" class="card-text text-body">
 						{{ 'settings.admin.users.last_active_on' | translate }}
-						{{ employee.last_login_date | localizedDate: 'long' }}
+						<hyr-date [date]="employee.last_login_date"></hyr-date>
 					</div>
 				</div>
 				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">

@@ -8,6 +8,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 export class DateComponent implements OnChanges {
 	@Input() date?: string | Date;
 	@Input() formatType: 'dateAndTime' | 'date' | 'time' = 'dateAndTime';
+	@Input() gmt?: string;
 	format = 'd MMMM, y  h:mm a';
 	constructor() {}
 	ngOnChanges(change: SimpleChanges) {
