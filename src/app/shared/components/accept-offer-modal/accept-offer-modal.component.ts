@@ -21,6 +21,8 @@ export class AcceptOfferModalComponent implements OnInit {
 	@Input() isApproveReasonRequired = false;
 	@Input() allowedJoiningDates?: number[];
 	@Input() publicActionId!: string;
+	@Input() stageName!: string;
+
 	formGroup: FormGroup = new FormGroup({});
 	constructor(
 		public activeModal: NgbActiveModal,

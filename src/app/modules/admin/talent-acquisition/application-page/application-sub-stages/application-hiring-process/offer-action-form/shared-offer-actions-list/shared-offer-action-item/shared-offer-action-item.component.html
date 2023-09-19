@@ -31,7 +31,12 @@
 					>
 				</div>
 				<div class="d-flex flex-md-column py-2">
-					<span class="text-headings">{{ 'talent_acquisition.moved_to_offer_date' | translate }} </span>
+					<span class="text-headings text-capitalize"
+						>{{
+							'talent_acquisition.stage_name_moved_to_offer_date'
+								| translate: { stageName: getCurrentStageName(sharedOffer) }
+						}}
+					</span>
 					<span class="ml-2 ml-md-0">{{
 						findMoveToOfferStageTime(sharedOffer) | localizedDate: 'd MMM, y h:mm:ss a'
 					}}</span>
@@ -39,7 +44,10 @@
 			</div>
 			<div class="pl-4 col-12 col-md-2">
 				<div class="d-flex flex-md-column py-2 pt-md-0">
-					<span class="text-headings">{{ 'talent_acquisition.generated_offer_date' | translate }}</span>
+					<span class="text-headings text-capitalize">{{
+						'talent_acquisition.stage_name_generated_offer_date'
+							| translate: { stageName: getCurrentStageName(sharedOffer) }
+					}}</span>
 					<span class="ml-2 ml-md-0">{{
 						sharedOffer.created_at | localizedDate: 'd MMM, y  h:mm:ss a '
 					}}</span>
@@ -108,7 +116,7 @@
 						classes="btn-outline-success btn-sm mx-2 w-100 "
 						label="talent_acquisition.approve"
 						class="fit-height-content"
-						(clicked)="openAcceptOfferModal(sharedOffer._id)"
+						(clicked)="openAcceptOfferModal(sharedOffer)"
 						[disabled]="!!sharedOffers.isLoading"
 					>
 					</hyr-button>
@@ -117,7 +125,7 @@
 						classes="btn-outline-danger btn-sm mx-2 w-100"
 						label="talent_acquisition.reject"
 						class="fit-height-content"
-						(clicked)="openRejectModal(sharedOffer._id)"
+						(clicked)="openRejectModal(sharedOffer)"
 						[disabled]="!!sharedOffers.isLoading"
 					>
 					</hyr-button>
