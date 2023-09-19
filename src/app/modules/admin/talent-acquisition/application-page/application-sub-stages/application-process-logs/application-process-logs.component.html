@@ -65,7 +65,7 @@
 								*ngFor="let item of comment.comment; first as first"
 								class="font-italic opacity-4"
 								[ngClass]="first ? 'text-primary' : ''"
-								>{{ item | translate }}
+								>{{ item | translate: { stageName: getCurrentStageName(log) } }}
 							</span>
 						</span>
 					</ng-template>
@@ -82,7 +82,7 @@
 								class="font-italic opacity-4"
 								[ngClass]="first ? 'text-primary' : ''"
 							>
-								{{ item | translate }}
+								{{ item | translate: { stageName: getCurrentStageName(log) } }}
 							</span>
 							<p class="font-italic opacity-4" *ngIf="comment.reason">
 								<ng-container
@@ -106,7 +106,9 @@
 							</span>
 
 							<span>"</span>
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+							<span *ngFor="let item of comment.comment"
+								>{{ item | translate: { stageName: getCurrentStageName(log) } }}
+							</span>
 							<span>"</span>
 						</div>
 						<span class="font-italic opacity-4" *ngIf="comment.caused_by">
@@ -127,7 +129,7 @@
 					</ng-template>
 				</div>
 			</div>
-			<hyr-process-log-stage-info [processLog]="log"></hyr-process-log-stage-info>
+			<hyr-process-log-stage-info [processLog]="log" [jobPost]="jobPost"></hyr-process-log-stage-info>
 		</div>
 	</div>
 </div>

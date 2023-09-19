@@ -9,6 +9,7 @@ import { HireOfferModel } from '@shared/models/hiring-offer.model';
 })
 export class SubmittedOfferStatusCardComponent {
 	@Input() activeOffer!: HireOfferModel;
+	@Input() stageName = '';
 	document = document;
 
 	constructor(public translateService: TranslateService) {}
