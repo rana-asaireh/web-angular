@@ -1,19 +1,17 @@
 <div class="d-flex flex-column">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchQuery.name">
 		<ng-template #item>
-			<div class="d-flex justify-content-lg-end align-items-center align-items-lg-end no-gutters">
-				<div class="pr-2 w-100">
-					<hyr-shared-filters [filter]="searchQuery.status"></hyr-shared-filters>
-				</div>
-				<hyr-button
-					label="others.add_new"
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					(clicked)="createButtonClicked.emit()"
-					*ngIf="canCreate"
-				>
-				</hyr-button>
-			</div>
+			<hyr-shared-filters [filter]="searchQuery.status" class="w-lg-100"></hyr-shared-filters>
+			<hyr-button
+				label="others.add_new"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				[block]="true"
+				class="w-lg-100"
+				(clicked)="createButtonClicked.emit()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
 		</ng-template>
 	</hyr-page-header-wrapper>
 	<div

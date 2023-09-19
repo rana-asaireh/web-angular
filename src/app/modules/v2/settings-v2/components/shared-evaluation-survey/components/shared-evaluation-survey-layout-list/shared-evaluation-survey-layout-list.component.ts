@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { EvaluationFormLayoutGetModel, EvaluationFormLayoutList } from '@shared/models/evaluation-form-layout.model';
@@ -26,17 +26,19 @@ export class SharedEvaluationSurveyLayoutListComponent implements OnChanges {
 	items?: Iterable<SurveyLayoutGetModel | EvaluationFormLayoutGetModel>;
 	isLoading = true;
 
-	// alertType = ALERT_TYPES.SUCCESS;
-
 	constructor(private router: Router, public paginationService: PaginationService) {}
-	ngOnChanges(): void {
-		this.items = this.layoutList.docs as Iterable<SurveyLayoutGetModel | EvaluationFormLayoutGetModel>;
-		this.items = [...this.items];
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.layoutList) {
+			this.items = this.layoutList?.docs as Iterable<SurveyLayoutGetModel | EvaluationFormLayoutGetModel>;
+			if (this.items) {
+				this.items = [...this.items];
+			}
+		}
 	}
 
 	reset($event: FormGroup): void {
 		$event.reset();
-		// this.searchQuery.status = FilterStatusOptions.ACTIVE;
 		this.router.navigate([], { queryParams: {} });
 	}
 }

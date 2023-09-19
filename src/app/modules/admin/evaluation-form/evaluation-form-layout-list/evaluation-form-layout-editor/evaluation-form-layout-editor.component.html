@@ -1,12 +1,12 @@
-<div>
-	<div class="d-flex justify-content-between mb-3 align-items-center">
+<div class="text-left">
+	<div class="d-flex flex-wrap justify-content-center justify-content-lg-between mb-3 align-items-center row-gap-1">
 		<span *ngIf="!layoutId" class="text-capitalize font-weight-bolder fs-18">
 			{{ 'settings.theme.add_new_layout' | translate }}
 		</span>
 		<span *ngIf="layoutId" class="text-capitalize font-weight-bolder fs-18">
-			{{ 'settings.theme.update_layout' | translate }}
+			{{ 'settings.theme.edit_layout' | translate }}
 		</span>
-		<hyr-back></hyr-back>
+		<hyr-back class="w-lg-100"></hyr-back>
 	</div>
 
 	<hyr-primary-card-wrapper [showHeader]="false">
@@ -49,9 +49,20 @@
 			</form>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-	<div class="d-flex mt-4 justify-content-end">
-		<hyr-button label="settings.offer_settings.preview" type="btn-secondary" (clicked)="preview()" class="mr-2">
+	<div class="d-flex flex-wrap gap-1 mt-4 justify-content-end">
+		<hyr-button
+			label="settings.offer_settings.preview"
+			type="btn-secondary"
+			(clicked)="preview()"
+			class="w-lg-100"
+			[block]="true"
+		>
 		</hyr-button>
-		<hyr-button label="settings.offer_settings.save" (clicked)="onSave()"></hyr-button>
+		<hyr-button
+			label="settings.offer_settings.save"
+			(clicked)="onSave()"
+			class="w-lg-100"
+			[block]="true"
+		></hyr-button>
 	</div>
 </div>

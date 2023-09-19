@@ -295,6 +295,7 @@
         "layout_restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا التنسيق؟",
         "add_new_layout": "أضف تنسيق جديد",
         "update_layout": "تحديث التنسيق",
+        "edit_layout": "تحديث التنسيق",
         "active": "نشط",
         "inactive": "غير نشط",
         "fav_icon": "الايقونة الرئيسية",

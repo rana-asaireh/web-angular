@@ -301,6 +301,7 @@
         "layout_restore_confirmation": "Are you sure you want to restore this layout?",
         "add_new_layout": "Add New Layout",
         "update_layout": "Update Layout",
+        "edit_layout": "Edit Layout",
         "active": "Active",
         "inactive": "Inactive",
         "fav_icon": "FavIcon",
