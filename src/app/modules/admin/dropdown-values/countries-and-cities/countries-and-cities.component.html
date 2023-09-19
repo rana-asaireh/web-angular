@@ -17,29 +17,26 @@
 						</hyr-button>
 					</div>
 
-					<div
-						class="d-flex flex-wrap flex-lg-nowrap align-items-end gap-3 justify-content-between no-gutters"
+					<hyr-page-header-wrapper
+						[canShowSearch]="true"
+						[functionProvided]="true"
+						(resetSearch)="reset({ event: $event, source: 'country' })"
+						(TermUpdated)="submitCountriesSearch($event)"
 					>
-						<div class="col-12 col-xl-7">
-							<hyr-search-input
-								[canShowSearch]="true"
-								[functionProvided]="true"
-								(termUpdated)="submitCountriesSearch($event)"
-								(resetSearch)="reset({ event: $event, source: 'country' })"
-							></hyr-search-input>
-						</div>
-						<div class="d-flex no-gutters ml-lg-n4 justify-content-lg-end col-12 col-xl-5">
-							<hyr-shared-filters
-								[filter]="countriesSelectedFilter"
-								[functionProvided]="true"
-							></hyr-shared-filters>
-						</div>
-					</div>
+						<ng-template #item>
+							<div class="col-12 col-lg-8 p-0">
+								<hyr-shared-filters
+									[filter]="countriesSelectedFilter"
+									[functionProvided]="true"
+								></hyr-shared-filters>
+							</div>
+						</ng-template>
+					</hyr-page-header-wrapper>
 					<span class="text-left mt-3 text-black-50">{{
 						'settings.dropdown_values.countries_and_cities_are_ranked_alphabetically' | translate
 					}}</span>
 				</div>
-				<div *ngIf="countriesList && countriesList.docs && countriesList.docs.length">
+				<div *ngIf="countriesList && countriesList.docs && countriesList.docs.length" class="pb-2">
 					<div class="d-flex flex-wrap align-items-start break-word">
 						<div
 							*ngFor="let country of countriesList.docs; index as i"
@@ -86,9 +83,9 @@
 						[page]="paginationService.pagination.page"
 						[collectionSize]="paginationService.pagination.collectionSize"
 						[pageSize]="paginationService.pagination.pageSize"
-						class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
+						class="d-flex align-items-end justify-content-end flex-fill text-capitalize px-2"
 						[maxSize]="2"
-						*ngIf="countriesList"
+						*ngIf="countriesList.totalPages > 1"
 					></hyr-pagination>
 				</div>
 			</ng-template>
@@ -115,27 +112,24 @@
 							>
 							</hyr-button>
 						</div>
-						<div
-							class="d-flex flex-wrap flex-lg-nowrap align-items-end gap-3 justify-content-between no-gutters w-100"
+						<hyr-page-header-wrapper
+							[canShowSearch]="true"
+							[functionProvided]="true"
+							(resetSearch)="reset({ event: $event, source: 'city' })"
+							(TermUpdated)="submitCitiesSearch($event)"
 						>
-							<div class="col-12 col-xl-7">
-								<hyr-search-input
-									[canShowSearch]="true"
-									[functionProvided]="true"
-									(termUpdated)="submitCitiesSearch($event)"
-									(resetSearch)="reset({ event: $event, source: 'city' })"
-								></hyr-search-input>
-							</div>
-							<div class="d-flex no-gutters ml-lg-n4 justify-content-lg-end col-12 col-xl-5">
-								<hyr-shared-filters
-									(formSubmitted)="submitCitiesSearch($event)"
-									[filter]="citiesSelectedFilter"
-									[shouldReflectOnUrl]="false"
-									[functionProvided]="true"
-									[filterKey]="filterKey"
-								></hyr-shared-filters>
-							</div>
-						</div>
+							<ng-template #item>
+								<div class="col-12 col-lg-8 p-0">
+									<hyr-shared-filters
+										(formSubmitted)="submitCitiesSearch($event)"
+										[filter]="citiesSelectedFilter"
+										[shouldReflectOnUrl]="false"
+										[functionProvided]="true"
+										[filterKey]="filterKey"
+									></hyr-shared-filters>
+								</div>
+							</ng-template>
+						</hyr-page-header-wrapper>
 						<span class="text-left mt-3 text-black-50">{{
 							'settings.dropdown_values.countries_and_cities_are_ranked_alphabetically' | translate
 						}}</span>
@@ -148,7 +142,7 @@
 							<div
 								class="d-flex align-items-center bg-primary-100 justify-content-between px-3 py-2 rounded"
 							>
-								<div class="text-md-truncate label-width" [ngbTooltip]="city[type]">
+								<div class="text-truncate-md-one-line" [ngbTooltip]="city[type]">
 									{{ city[type] }}
 								</div>
 								<div class="d-flex gap-1">
