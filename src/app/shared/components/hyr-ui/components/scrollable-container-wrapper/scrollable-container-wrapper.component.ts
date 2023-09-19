@@ -8,6 +8,7 @@ import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } fro
 export class ScrollableContainerWrapperComponent {
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	@Input() hasNextPage? = false;
+	@Input() hasMaxHeight? = false;
 	@Output() scrolledToEnd = new EventEmitter();
 
 	constructor() {}

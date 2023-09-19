@@ -1,6 +1,10 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="moveToFolder()" (closeButtonClicked)="onClose()">
 	<ng-template #itemTemplate>
-		<hyr-scrollable-container-wrapper (scrolledToEnd)="changePage()" [hasNextPage]="folderList.hasNextPage">
+		<hyr-scrollable-container-wrapper
+			[hasMaxHeight]="true"
+			(scrolledToEnd)="changePage()"
+			[hasNextPage]="folderList.hasNextPage"
+		>
 			<ng-template #itemTemplate>
 				<div *ngIf="folderList">
 					<div
