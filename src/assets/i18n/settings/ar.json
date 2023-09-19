@@ -1153,7 +1153,9 @@
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
             "notification_on_publish": "إشعار عند النشر",
             "share_profile": "نشر البيانات",
-            "sla_reminders": "التنبيهات"
+            "sla_reminders": "التنبيهات",
+            "inviews": "انفيوز",
+            "job_post_offer_emails": "رسائل البريد الالكتروني لعرض الوظيفة"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1679,7 +1681,8 @@
             "six_days":"بعد ستة أيام",
             "seven_days":"بعد سبعة أيام",
             "send_after":"ارسال بعد",
-            "is_delay":"قابل لتاخير"
+            "is_delay":"قابل لتاخير",
+            "after": "بعد"
 
         },
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",

@@ -21,6 +21,7 @@ export class ButtonComponent {
 	@Input() isCenter = true;
 	@Input() ngbTooltip = '';
 	@Input() img = '';
+	@Input() isReverse = false;
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}
