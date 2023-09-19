@@ -219,8 +219,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.getOfferInformation();
 		this.isOfferWithRoutingDoc();
 		this.getWebsiteSettings();
-		this.getCurrentUserData();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
+		this.getCurrentUserData();
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
 			stageName: this.stageName,
 		});
@@ -338,7 +338,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	getCurrentUserData(): void {
 		this.themeService.themeObservable$.subscribe(theme => {
 			if (theme && theme.logo) {
-				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
+				this.logoFullPath = apiPaths.files.getFile.replace(
+					'{file_key}',
+					encodeURIComponent(theme.logo?.translations?.[this.LANGUAGE] || theme.logo?.logo),
+				);
 			}
 		});
 	}
@@ -561,15 +564,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			benefits.forEach((benefit: any) => {
 				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
 				<td ${this.cellBorder} class="default"> ${benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
-				</td>	
+				</td>
 				<td ${this.cellBorder} class="arabic-words text-align-center direction-rtl"> ${
 					benefit.value ? this.formatBenefitNumber(benefit?.value, false, LANGUAGE.AR) : ''
 				}
-				</td>	
+				</td>
 				<td ${this.cellBorder} class="english-words text-align-center"> ${
 					benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''
 				}
-				</td>	
+				</td>
 				<td ${this.cellBorder} class="arabic-words"> ${
 					benefit.value ? this.formatBenefitNumber(benefit?.value, true, LANGUAGE.AR) : ''
 				}
@@ -621,7 +624,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 							LANGUAGE.AR,
 						)}</td>
 						<td ${this.cellBorder} class="english-words text-align-center">${this.formatBenefitNumber(info?.value, false)}</td>
-						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>    
+						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>
 						<td ${this.cellBorder} class="english-words">${this.formatBenefitNumber(info?.value, true, LANGUAGE.EN)}</td> `;
 
 						let yearlySubBenefit = '';
@@ -683,7 +686,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					<td ${this.cellBorder} class="english-words text-align-center" ><strong>${this.formatBenefitNumber(
 					this.totalBenefitsValue,
 					false,
-				)}</strong></td> 
+				)}</strong></td>
 					<td ${this.cellBorder}  class="arabic-words"><strong>${this.formatBenefitNumber(
 					this.totalBenefitsValue,
 					true,
@@ -698,7 +701,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				let totalYearlyBenefits = '';
 				// show total yearly Benefits
 				if (this.formGroup.value.showYearlyBenefits) {
-					totalYearlyBenefits = ` 
+					totalYearlyBenefits = `
 					<td ${this.cellBorder}  class="default" ><strong>${this.formatBenefitNumber(
 						this.totalBenefitsValue * 12,
 						false,

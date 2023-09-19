@@ -51,6 +51,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
 	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
 	@Output() textBoxChanged: EventEmitter<any> = new EventEmitter();
+	@Output() fileUpdated: EventEmitter<any> = new EventEmitter();
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
@@ -559,5 +560,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 			});
 		}
 		return extensions;
+	}
+
+	fileInputupdated(event: any): void {
+		this.uploadEnded.emit();
+		this.fileUpdated.emit(event);
 	}
 }

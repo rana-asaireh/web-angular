@@ -19,6 +19,7 @@ import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
+import { LogoTheme } from './web-site-settings.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -198,7 +199,7 @@ export interface OrgStructure {
 	org_structure: string;
 	unit: string;
 	name?: string;
-	logo: string;
+	logo: LogoTheme;
 }
 
 export interface Admin {
