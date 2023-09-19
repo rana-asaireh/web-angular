@@ -457,7 +457,7 @@ export const apiPaths = {
 			bookInterview: `${environment.apiPath}/interview-slots/book-interview`,
 			rejectInterview: `${environment.apiPath}/interview-slots/reject-interview`,
 			getApplication: `${environment.apiPath}/job-applications/{id}`,
-			candidateHistory: `${environment.apiPath}/job-seeker/{id}/history`,
+			candidateHistory: `${environment.apiPath}/job-seeker/{id}/application-history`,
 			moveToStage: `${environment.apiPath}/job-applications/{id}/move-to-stage`,
 			backToStage: `${environment.apiPath}/job-applications/{id}/back-to-stage`,
 			rate: `${environment.apiPath}/job-seeker/{id}/rate`,
@@ -782,6 +782,9 @@ export const apiPaths = {
 		AverageNumber: `${environment.apiPath}/dashboard/average-number`,
 		JobAnalysis: `${environment.apiPath}/dashboard/job-analysis`,
 		getRjectedOffers: `${environment.apiPath}/dashboard/rejected-offers`,
+		exportJobPostDetailsToExcel: `${environment.apiPath}/dashboard/export-job-post-details/{status}`,
+		exportApplicationsDetailsToExcel: `${environment.apiPath}/dashboard/export-job-applications-details`,
+		exportRjectedOffersToExcel: `${environment.apiPath}/dashboard/export-rejected-offers`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

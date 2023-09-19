@@ -33,7 +33,7 @@
 	<div class="py-3">
 		<div>
 			<h6 class="">{{ 'talent_acquisition.communication_logs' | translate }}</h6>
-			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem?.stages">
+			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem?.process_logs">
 				<label class="fs-13">{{ stage?.at | localizedDate: 'short' }}</label>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">

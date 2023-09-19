@@ -7,6 +7,7 @@ import { DashboardTableColumn } from '@shared/models/dashboard-data.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-dashboard-modal',
@@ -17,6 +18,9 @@ export class DashboardModalComponent implements OnInit {
 	@Input() title = '';
 	@Input() searchLabel = '';
 	@Input() searchKey = '';
+	@Input() path!: string;
+	@Input() dashboardFilterQueryString!: string;
+	@Input() paramInput!: any;
 	@Input() columns: DashboardTableColumn[] = [];
 	// the rows are type of DashboardTableRow, used any to prevent compilation error
 	@Input() rows: any[] = [];
@@ -32,7 +36,7 @@ export class DashboardModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
-
+	params!: any;
 	constructor(public modal: NgbActiveModal, private jobListService: JobPostListService) {}
 
 	ngOnInit(): void {
@@ -48,6 +52,11 @@ export class DashboardModalComponent implements OnInit {
 		if (this.isShowJobTitleInput) {
 			this.jobTitleList();
 		}
+
+		this.params = {
+			...(this.paramInput?.internal && { internal: this.paramInput.internal }),
+			...(this.paramInput?.stage && { stage: this.paramInput.stage }),
+		};
 	}
 
 	changePage($event: number): void {
@@ -55,9 +64,34 @@ export class DashboardModalComponent implements OnInit {
 		this.searchButtonClicked.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
 	}
 
+	generateParams(searchParams: any): void {
+		this.params = {
+			...this.params,
+			...(searchParams?.job_title && { job_title: searchParams.job_title }),
+			...(searchParams?.active && { active: searchParams.active }),
+			...(searchParams?.rejection_date_from?.day && {
+				rejection_date_from: yearMonthDay(searchParams.rejection_date_from),
+			}),
+			...(searchParams?.rejection_date_to?.day && {
+				rejection_date_to: yearMonthDay(searchParams.rejection_date_to),
+			}),
+			...(this.formGroup.value.search &&
+				this.paramInput?.searchInput && {
+					[this.paramInput.searchInput]: this.formGroup.value.search,
+				}),
+			...(this.formGroup.value.search &&
+				!this.paramInput?.searchInput && {
+					name: this.formGroup.value.search,
+				}),
+		};
+		this.params?.search ? delete this.params?.search : null;
+	}
+
 	searchClicked(): void {
+		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
 		this.searchChanged.emit(this.formGroup.value.search || '');
-		this.searchButtonClicked.emit(objectWithoutNullableDataV2(this.formGroup.value));
+		this.searchButtonClicked.emit(searchParams);
+		this.generateParams(searchParams);
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {

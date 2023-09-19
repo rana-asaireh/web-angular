@@ -22,7 +22,7 @@
 			(expiredLinkClicked)="onResetLinkClicked($event)"
 			[isLoading]="isLoading"
 			[errorMsg]="errorMsg"
-			[loginProviders]="loginProviders"
+			[loginProviders]="!!uaePassAccessToken ? [] : loginProviders"
 			[isPasswordExpired]="isPasswordExpired"
 			id="login-form"
 		>
