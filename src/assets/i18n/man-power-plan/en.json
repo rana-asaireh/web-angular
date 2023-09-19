@@ -243,7 +243,7 @@
         "replacements": "Replacements",
         "applicants_names": "Applicants names",
         "copy_job_success": "job post copied and requested successfully",
-        "is_visible_on_job_seeker_side": "Is visible on job seeker side",
+        "is_visible_on_job_seeker_side": "Visibility",
         "is_job_request_limited": "Is job request limited within a date range",
         "assign_recruiter": "The approver can Assign Recruiter/s",
         "job_request_limitation_title": "Job Request Limitations",

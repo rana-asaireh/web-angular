@@ -247,7 +247,7 @@
         "success": "تمت العملية بنجاح",
         "publish_job_post_confirmation_title": "نشر الوظيفة",
         "publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذه الوظيفة؟",
-        "is_visible_on_job_seeker_side": "ظاهر للباحث عن عمل",
+        "is_visible_on_job_seeker_side": "ظاهر",
         "is_job_request_limited": "طلب الوظيفة محدود",
         "assign_recruiter": "يمكن للموافق تعيين مسؤولين توظيف",
         "job_request_limitation_title": "فترة السماح بطلب التوظيف",

@@ -108,6 +108,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() canEditOnPublishChanged: EventEmitter<any> = new EventEmitter();
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
+	@Output() changeLanguage = new EventEmitter<any>();
 	registrationFormsData: RegistrationForm[] = [];
 	recruitersList: AdminsList | null = null;
 	hiringManagersList: AdminsList | null = null;
@@ -129,6 +130,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
+		placeholder: 'others.enter',
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
@@ -138,6 +140,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobCode: InputBase<string> = new TextBox({
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
+		placeholder: 'others.enter',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -146,6 +149,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobTemplates: InputBase<string> = new Dropdown({
 		key: 'job_template',
 		label: 'man_power_plan.job_templates',
+		placeholder: 'others.select',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -155,6 +159,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	orgStructure: InputBase<string> = new Dropdown({
 		key: 'orgStructure',
 		label: 'man_power_plan.org_structure',
+		placeholder: 'others.select',
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
@@ -165,6 +170,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	approvers: InputBase<string> = new Dropdown({
 		key: 'approvers',
 		label: '',
+		placeholder: 'others.select',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -189,6 +195,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		value: false,
 		label: 'man_power_plan.budgeted',
 		config: {
+			hideTopLabel: true,
 			values: [
 				{ value: true, label: '.yes', spaceBetweenRadioValues: true },
 				{ value: false, label: '.no', spaceBetweenRadioValues: true },
@@ -284,7 +291,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobType',
 			label: 'job_type',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -309,7 +317,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'contractPeriod',
 			label: 'contract_periods',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			isHidden: true,
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -340,7 +349,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobStartDate',
 			label: 'job_start_date',
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			validation: {
 				required: true,
 				custom: {
@@ -358,7 +367,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobExpiryDate',
 			label: 'job_expiry_date',
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			value: generateDateObject(new Date().setDate(this.dayOfTommorow)),
 			validation: {
 				required: true,
@@ -369,7 +378,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'countryOfTheJob',
 			label: 'country_of_the_job',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -402,7 +412,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'cityOfTheJob',
 			label: 'city_of_the_job',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadCountryCities(1, false, event.data.term);
@@ -432,7 +443,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'jobQuestionsGroups',
 			label: 'job_question_groups',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: ($event: any) => {
 				this.loadJobQuestionGroups($event.data.term);
@@ -443,7 +455,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'sector',
 			label: 'sector',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -467,7 +480,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'functionalArea',
 			label: 'functional_area',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
 				this.loadFunctionalArea(1, false, event.data.term);
@@ -492,7 +506,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'minimumEducation',
 			label: 'minimum_education',
-			classes: 'col-md-3 mb-3',
+			placeHolder: 'select',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -518,7 +533,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'yearsOfExperience',
 			groupLabel: 'years_of_experience',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			children: [
 				{
 					classes: 'col-md-6',
@@ -535,9 +550,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			],
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'experienceLevel',
 			label: 'experience_level',
+			placeHolder: 'select',
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
 				field.lastRequestedPage = 0;
@@ -562,7 +578,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'monthly_salary_range',
 			groupLabel: 'monthly_salary_range',
-			groupClasses: 'col-md-3 mb-3',
+			groupClasses: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			visibilityField: 'isMonthlySalaryVisible',
 			children: [
 				{
@@ -582,12 +598,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		{
 			key: 'salaryCurrency',
 			label: 'salary_currency',
-			placeHolder: 'salary_currency',
+			placeHolder: 'select',
 			options: [],
 			dropDownSearch: (event: any) => {
 				this.loadCurrencies({ term: event.data.term });
 			},
-			classes: 'col-md-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 		},
 		{
 			key: 'joining_date',
@@ -611,6 +627,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-md-6 mb-3',
 			key: 'skills',
 			label: 'skills',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -637,6 +654,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			classes: 'col-md-6 mb-3',
 			key: 'languagesKnown',
 			label: 'languages_known',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -660,9 +678,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'visaStatus',
 			label: 'visa_status',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -682,9 +701,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'nationalities',
 			label: 'nationalities',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -713,9 +733,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'country',
 			label: 'country_of_residence',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			dropDownSearch: (event: any, field: JobPostField) => {
@@ -735,9 +756,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'gender',
 			label: 'gender',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			visibilityField: 'isGenderVisible',
@@ -758,9 +780,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3 mb-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 			key: 'maritalStatus',
 			label: 'marital_status',
+			placeHolder: 'select',
 			// its important to define options here so the field take it when you edit on it
 			options: [],
 			visibilityField: 'isMaritalStatusVisible',
@@ -785,12 +808,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastScroll: 0,
 		},
 		{
-			classes: 'col-md-3',
+			classes: 'col-md-6  col-xl-4 col-xxl-3',
 			key: 'drivingLicense',
 			label: 'driving_license',
 			configs: {
 				placeHolder: 'man_power_plan.i_have_driving_license',
 				classes: 'd-flex align-content-center mt-4',
+				hideTopLabel: true,
 			},
 		},
 	];
@@ -815,13 +839,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					spaceBetweenRadioValues: true,
 				},
 			],
-			classes: 'w-100',
 			validation: { required: true },
 		},
 	];
 	// visibleToJobseeker radio button
 	visibleToJobseekerField: JobPostField = {
-		classes: 'col-12 mb-3',
 		key: 'visibleToJobseeker',
 		label: '',
 		values: [
@@ -840,9 +862,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	};
 	selectedCountry = '';
 	benefitsCheckBoxes: Checkbox[] = [];
+	benefitsList: List | undefined = undefined;
 	selectionCriteria: JobPostField[] = [
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'countryOfTheJob',
 			key: 'criteriaApplicantLocation',
 			configs: {
@@ -850,7 +872,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'cityOfTheJob',
 			key: 'criteriaApplicantCity',
 			configs: {
@@ -858,7 +879,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'yearsOfExperience',
 			key: 'criteriaYearOfExperience',
 			configs: {
@@ -866,7 +886,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'nationalities',
 			key: 'criteriaApplicantNationality',
 			configs: {
@@ -874,7 +893,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'experienceLevel',
 			key: 'criteriaExperienceLevel',
 			configs: {
@@ -882,7 +900,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'gender',
 			key: 'criteriaGender',
 			configs: {
@@ -890,7 +907,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'languagesKnown',
 			key: 'criteriaLanguage',
 			configs: {
@@ -898,7 +914,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'jobseeker_registration_form',
 			key: 'criteriaJobseekerRegistrationForm',
 			configs: {
@@ -906,7 +921,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'age_group',
 			key: 'criteriaAgeGroup',
 			configs: {
@@ -914,7 +928,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'minimumEducation',
 			key: 'criteriaEducationLevel',
 			configs: {
@@ -922,7 +935,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'sector',
 			key: 'criteriaSector',
 			configs: {
@@ -930,7 +942,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			classes: 'col-md-3 mb-3',
 			dependentFormKey: 'functionalArea',
 			key: 'criteriaFunctionArea',
 			configs: {
@@ -968,6 +979,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	registrationFormsDropdown = new Dropdown({
 		key: 'jobseeker_registration_form',
 		label: 'man_power_plan.targeted_jobseeker_registration_forms',
+		placeholder: 'others.select',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -1007,6 +1019,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	similarJobTitles = new Dropdown({
 		key: 'similar_job_titles',
 		label: 'settings.sorting_criteria.similar_job_titles',
+		placeholder: 'others.select',
 		options: [],
 		config: {
 			isTagMenu: true,
@@ -1018,6 +1031,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	similarMajors = new Dropdown({
 		key: 'similar_majors',
 		label: 'settings.sorting_criteria.similar_majors',
+		placeholder: 'others.select',
 		options: [],
 		config: {
 			isTagMenu: true,
@@ -1029,7 +1043,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	targetedOrgStructures: DynamicInput = {
 		key: 'targetedOrgStructures',
 		label: '',
-		placeholder: 'man_power_plan.targeted_org_structures',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: {
@@ -1104,7 +1118,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	enableVisibiltyBoxOrgStructureUnits = false;
 	contratJobTypeId = '';
 	isNomineeShown = true;
-
+	apiPaths = apiPaths;
+	encodeURIComponent = encodeURIComponent;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private fb: FormBuilder,
@@ -2047,9 +2062,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level),
 					label: level.name,
+					placeholder: 'others.select',
 					// only the first level is required
 					validation: {
 						required: index === 0,
+					},
+					config: {
+						hideTopLabel: this.enableVisibiltyBoxOrgStructureUnits,
 					},
 					// show units for the first level only, other levels' units will be shown based on the parent level selection
 					options:
@@ -2095,6 +2114,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevelApprovers', level),
 					label: '',
+					placeholder: 'others.select',
 					config: {
 						multiple: true,
 						isSearchable: true,
@@ -2140,6 +2160,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				const schema = new Dropdown({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureLevelHiringManagers', level),
 					label: '',
+					placeholder: 'others.select',
 					config: {
 						multiple: true,
 						hideTopLabel: true,
@@ -2402,6 +2423,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			const schema = new Dropdown({
 				key: salaryScaleLevelKey,
 				label: '',
+				placeholder: 'others.select',
 				config: {
 					hideTopLabel: true,
 					isSearchable: true,
@@ -2470,6 +2492,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.recruiters = new Dropdown({
 			key: 'recruiters',
 			label: '',
+			placeholder: 'others.select',
 			config: {
 				hideTopLabel: true,
 				multiple: true,
@@ -2706,6 +2729,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			)
 			.subscribe(response => {
+				this.benefitsList = response;
 				const benefitsControls: {
 					[key: string]: FormControl;
 				} = {};
@@ -3266,5 +3290,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.extraDetailsFields[index] = field;
 			this.changeDetectorRef.detectChanges();
 		});
+	}
+
+	benefitCheckboxUpdated({ input }: { input: InputBase }) {
+		this.benefitsFormGroup.patchValue({ [input.key]: !this.benefitsFormGroup.getRawValue()[input.key] });
 	}
 }

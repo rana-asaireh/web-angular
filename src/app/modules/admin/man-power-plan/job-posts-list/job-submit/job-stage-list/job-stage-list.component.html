@@ -1,21 +1,26 @@
-<div class="page-head py-3">
-	<h2 class="fs-16 m-0">
-		{{ 'man_power_plan.application_stages' | translate }}
-	</h2>
-</div>
-<div class="p-4">
-	<hyr-dynamic-input-painter
-		*ngIf="stagesTemplate"
-		[inputData]="stagesTemplate"
-		[formGroup]="form"
-		(dropDownChanged)="stageTemplateChanged()"
-		(dropDownCleared)="stageTemplateCleared($event)"
-		(dropDownSearch)="stageTemplateSearch($event)"
-		[disabled]="(!!numberOfApplications && !isCopy) || !canEditOnPublish"
-	></hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter
-		[inputData]="stagesDropdown"
-		[formGroup]="form"
-		(dropDownChanged)="stagesChanged($event)"
-	></hyr-dynamic-input-painter>
-</div>
+<hyr-primary-card-wrapper [withPadding]="true">
+	<ng-template #headerTemplate>
+		<span class="font-weight-bolder"> {{ 'man_power_plan.application_stages' | translate }} </span>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="mb-3">
+			<hyr-dynamic-input-painter
+				*ngIf="stagesTemplate"
+				[inputData]="stagesTemplate"
+				[formGroup]="form"
+				(dropDownChanged)="stageTemplateChanged()"
+				(dropDownCleared)="stageTemplateCleared($event)"
+				(dropDownSearch)="stageTemplateSearch($event)"
+				[disabled]="(!!numberOfApplications && !isCopy) || !canEditOnPublish"
+			>
+			</hyr-dynamic-input-painter>
+		</div>
+		<div>
+			<hyr-dynamic-input-painter
+				[inputData]="stagesDropdown"
+				[formGroup]="form"
+				(dropDownChanged)="stagesChanged($event)"
+			></hyr-dynamic-input-painter>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
