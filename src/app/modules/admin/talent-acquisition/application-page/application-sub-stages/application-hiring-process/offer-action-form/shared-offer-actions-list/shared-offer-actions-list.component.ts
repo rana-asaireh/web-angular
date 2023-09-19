@@ -146,7 +146,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 			.exportExcelSharedOffer(
 				objectWithoutNullableDataV2({
 					...this.param,
-					status: String(this.param.status),
+					status: String(this.param?.status),
 					page: undefined,
 				}),
 			)
