@@ -27,6 +27,8 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 	withDynamicFilter = false;
 	agencySharedApplicationsSchema = [...agencySharedApplicationsSchema];
 	websiteSettings!: WebsiteSettings;
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter_new' };
 
 	constructor(
 		public agencyService: AgencyService,

@@ -1,27 +1,36 @@
-<div class="d-flex">
-	<div class="d-flex flex-column justify-content-center align-items-center">
+<div class="d-flex flex-column flex-sm-row">
+	<div class="d-flex justify-content-center align-items-center">
 		<hyr-profile-image
 			[profileLink]="applicant?.profile_picture"
-			[width]="115"
-			[height]="115"
+			[width]="150"
+			[height]="150"
 			[defaultUserImageFont]="37"
 		></hyr-profile-image>
-		<ng-container *ngIf="!hideRating">
-			<hyr-rating class="w-100" [rate]="applicant.total_rating"></hyr-rating>
-		</ng-container>
 	</div>
-	<div class="d-flex flex-column mx-2 text-capitalize">
-		<h6 class="fs-16 mb-1">{{ applicant | fullName }}</h6>
+	<div class="d-flex flex-column mx-2 text-capitalize text-left pt-2 pt-sm-0">
+		<span class="fs-13 text-capitalize mb-1" *ngIf="applicant.job_seeker_sequential_id || applicant?.sequential_id">
+			{{ 'talent_acquisition.ref_id' | translate }}:
+			<span class="text-primary" *ngIf="applicant.job_seeker_sequential_id">{{
+				applicant.job_seeker_sequential_id
+			}}</span>
+			<span *ngIf="applicant?.sequential_id" class="text-primary">{{ applicant?.sequential_id }}</span>
+		</span>
+		<h6 class="fs-15 mb-1">{{ applicant | fullName }}</h6>
 		<span
-			class="fs-14"
+			class="fs-13 mb-1"
 			*ngIf="applicant.current_city_of_residence?.job_post || applicant.current_country_of_residence?.job_post"
 		>
 			{{ applicant.current_city_of_residence?.job_post
-			}}<span *ngIf="applicant.current_country_of_residence?.job_post">{{ 'others.comma' | translate }}</span>
+			}}<span
+				*ngIf="
+					applicant.current_city_of_residence?.job_post && applicant.current_country_of_residence?.job_post
+				"
+				>{{ 'others.comma' | translate }}</span
+			>
 			{{ applicant.current_country_of_residence?.job_post }}
 		</span>
-		<span class="fs-14" *ngIf="applicant.uploaded_by || applicant.uploaded_by_agency?.at">
-			{{ 'talent_acquisition.upload_date' | translate }}:
+		<span class="fs-13 mb-1" *ngIf="applicant.uploaded_by || applicant.uploaded_by_agency?.at">
+			{{ 'talent_acquisition.uploaded_date' | translate }}:
 			<ng-container *ngIf="applicant.uploaded_by">
 				{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y' }}
 			</ng-container>
@@ -29,7 +38,7 @@
 				{{ applicant.uploaded_by_agency?.at | localizedDate: 'd MMM, y' }}
 			</ng-container>
 		</span>
-		<span class="fs-14">
+		<span class="fs-13 mb-1">
 			<span *ngIf="applicant.uploaded_by || applicant.uploaded_by_agency?.name">
 				{{ 'talent_acquisition.uploaded_by' | translate }}:
 				<span class="text-primary" *ngIf="applicant.uploaded_by">{{ applicant.uploaded_by.name }}</span>
@@ -37,16 +46,12 @@
 				<span class="text-primary" *ngIf="applicant.uploaded_by_agency?.name">{{
 					applicant.uploaded_by_agency?.name
 				}}</span>
-				<ng-container *ngIf="!applicant?.completed"> - </ng-container>
-			</span>
-			<span class="text-danger" *ngIf="!applicant?.completed">
-				{{ 'talent_acquisition.incomplete_profile' | translate }}
 			</span>
 		</span>
 		<ng-container
 			*ngIf="applicant.recruiter_response?.status || applicant.recruiter_response?.status === STATUS.REJECTED"
 		>
-			<span class="fs-14 primary-radius text-capitalize">
+			<span class="fs-13 text-capitalize mb-1">
 				{{ 'talent_acquisition.current_status' | translate }}:
 				<ng-container *ngIf="applicant.recruiter_response?.status === STATUS.ACCEPTED">
 					<span class="text-success"> {{ 'talent_acquisition.accepted' | translate }}</span>
@@ -61,28 +66,24 @@
 			</span>
 		</ng-container>
 
-		<span class="fs-14 primary-radius" *ngIf="applicant.recruiter_response?.reason">
+		<span class="fs-13 mb-1" *ngIf="applicant.recruiter_response?.reason">
 			{{ 'talent_acquisition.reason' | translate }}: {{ applicant.recruiter_response?.reason }}
 		</span>
-		<span
-			class="fs-14 primary-radius text-capitalize"
-			*ngIf="applicant.job_seeker_sequential_id || applicant?.sequential_id"
-		>
-			{{ 'talent_acquisition.reference_id' | translate }}:
-			<ng-container *ngIf="applicant.job_seeker_sequential_id">
-				{{ applicant.job_seeker_sequential_id }}
-			</ng-container>
-			<ng-container *ngIf="applicant?.sequential_id">
-				{{ applicant?.sequential_id }}
-			</ng-container>
-		</span>
-
-		<span class="fs-14" *ngIf="applicant?.registration_form?.name">
+		<span class="fs-13 mb-1" *ngIf="applicant?.registration_form?.name">
 			{{ applicant?.registration_form?.name }}
 		</span>
-		<span class="fs-13" *ngIf="currentStageName">
+		<span class="fs-13 mb-1" *ngIf="currentStageName">
 			{{ 'talent_acquisition.current_stage' | translate }}:
-			<span class="text-primary font-weight-bold">{{ currentStageName }}</span>
+			<span class="text-primary">{{ currentStageName }}</span>
 		</span>
+		<div class="d-flex flex-column flex-sm-row gap-1 mb-1 no-gutters" *ngIf="!hideRating">
+			<span
+				class="col-12 col-sm-7 badge bg-danger-100 font-weight-light text-danger p-2 fs-13"
+				*ngIf="!applicant?.completed"
+			>
+				{{ 'talent_acquisition.incomplete_profile' | translate }}
+			</span>
+			<hyr-rating class="col-12 col-sm-5 w-100 fs-22" [rate]="applicant.total_rating"></hyr-rating>
+		</div>
 	</div>
 </div>
