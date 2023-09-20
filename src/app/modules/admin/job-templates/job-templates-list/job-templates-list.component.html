@@ -1,16 +1,17 @@
-<div class="h-100 d-flex flex-column">
+<div class="h-100 d-flex flex-column text-left text-wrap">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchQuery.name">
 		<ng-template #item>
 			<div
-				class="d-flex flex-wrap justify-content-lg-end align-items-center flex-lg-nowrap align-items-lg-end no-gutters"
+				class="d-flex flex-wrap justify-content-lg-end align-items-center flex-lg-nowrap align-items-lg-end no-gutters mx-n1 mx-lg-0"
 			>
 				<div class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0">
 					<hyr-shared-filters [filter]="searchQuery.status"></hyr-shared-filters>
 				</div>
 
 				<div
-					class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 ml-lg-2"
+					class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2"
 					[ngbTooltip]="'man_power_plan.download_template_new' | translate"
+					placement="top"
 				>
 					<hyr-button
 						*ngIf="canDownload"
@@ -28,8 +29,9 @@
 
 				<div
 					*ngIf="canUpload"
-					class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 ml-lg-2"
+					class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2"
 					[ngbTooltip]="'man_power_plan.import_jobs_template' | translate"
+					placement="top"
 				>
 					<hyr-form-input
 						[form]="formGroup"
@@ -38,7 +40,7 @@
 					>
 					</hyr-form-input>
 				</div>
-				<div class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 ml-lg-2">
+				<div class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2">
 					<hyr-button
 						*ngIf="canCreate"
 						label="others.add_new"

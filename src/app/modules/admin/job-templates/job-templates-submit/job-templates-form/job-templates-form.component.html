@@ -1,4 +1,4 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="d-flex flex-column row-gap-2">
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="d-flex flex-column row-gap-2 text-left text-wrap">
 	<hyr-primary-card-wrapper [withPadding]="false" class="w-100">
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder"> {{ 'man_power_plan.job_information' | translate }} </span>
@@ -232,7 +232,7 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<div class="d-flex justify-content-end">
-		<hyr-button [label]="label | translate" buttonType="submit" size="btn-lg"> </hyr-button>
+	<div class="d-sm-flex justify-content-end">
+		<hyr-button [label]="label | translate" buttonType="submit" size="btn-lg" blockOn="sm"> </hyr-button>
 	</div>
 </form>

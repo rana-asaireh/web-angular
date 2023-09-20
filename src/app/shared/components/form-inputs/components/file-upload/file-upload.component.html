@@ -38,6 +38,8 @@
 				input.config?.fileUploadType ? input.config?.fileUploadType : 'drag',
 				uploader.files.length ? 'd-none' : 'd-flex',
 				!input?.config?.asButton ? 'uploader-wrapper' : '',
+				input.config?.fileUploadType === 'as-button' ? 'as-button' : '',
+				input.config?.fileUploadType === 'with-button' ? 'with-button' : ''
 			]"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 			[enableCropper]="input?.config?.isCropEnabled"
