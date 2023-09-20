@@ -2,7 +2,8 @@
 	<hyr-spinner *ngIf="!sharedApplicationsList"></hyr-spinner>
 	<ng-container *ngIf="sharedApplicationsList">
 		<div class="d-flex flex-wrap">
-			<hyr-shared-search-filters [isSharedProfile]="true"> </hyr-shared-search-filters>
+			<hyr-shared-search-filters [isSharedProfile]="true" (exportExcel)="exportExcel()">
+			</hyr-shared-search-filters>
 			<div class="w-100 p-1" *ngIf="sharedApplicationsList">
 				<hyr-shared-application-item
 					[application]="sharedApplication"

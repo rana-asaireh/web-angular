@@ -16,6 +16,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 export class SharedFilterActionsComponent implements OnInit, AfterViewInit {
 	@Output() queryChanges = new EventEmitter();
 	@Output() resetFilter = new EventEmitter();
+	@Output() exportExcel = new EventEmitter();
 	@Input() isSharedProfile = false;
 	formGroup = new FormGroup({});
 	OfferStatus = SHARED_ITEM_STATUS;

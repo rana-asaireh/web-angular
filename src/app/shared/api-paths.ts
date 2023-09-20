@@ -509,6 +509,9 @@ export const apiPaths = {
 			exportApplications: `${environment.apiPath}/job-applications/export`,
 			getApplicantData: `${environment.apiPath}/job-applications/{id}/applicant-data`,
 			updateNominee: `${environment.apiPath}/job-post/{jobPostId}/nominated-candidate/{nominateId}`,
+			exportSharedProfile: `${environment.apiPath}/job-applications/export-shared-profile`,
+			exportSharedOffer: `${environment.apiPath}/job-offer/export-shared-offer`,
+			exportInterviews: `${environment.apiPath}/interviews/export-interviews`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
@@ -540,6 +543,7 @@ export const apiPaths = {
 			exportApplications: `${environment.apiPath}/job-post/export`,
 			getOfferJobTitles: `${environment.apiPath}/job-post/job-title`,
 			getProfileJobTitles: `${environment.apiPath}/job-applications/job-title`,
+			getInterviewsJobTitle: `${environment.apiPath}/interviews/job-titles`,
 		},
 		stagesBuilder: {
 			// TODO: update to the right paths

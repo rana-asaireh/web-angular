@@ -1,6 +1,6 @@
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
@@ -881,5 +881,17 @@ export class TalentAcquisitionService {
 			apiPaths.admin.talentAcquisition.bulkFeedBackUploadTemplate,
 			payload,
 		);
+	}
+
+	exportExcelSharedOffer(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportSharedOffer, { params });
+	}
+
+	exportExcelSharedProfile(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportSharedProfile, { params });
+	}
+
+	exportExcelInterview(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportInterviews, { params });
 	}
 }

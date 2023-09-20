@@ -3,7 +3,7 @@ import { ApplicationDetailService } from '../../../../application-detail.service
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { JobOffers, SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
+import { JobOffers, SharedFilter, SharedOffersModel, SharedOffersModels } from '@shared/models/shared-offers.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
@@ -11,7 +11,10 @@ import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 @Component({
 	selector: 'hyr-shared-offer-actions-list',
 	templateUrl: './shared-offer-actions-list.component.html',
@@ -28,9 +31,10 @@ export class SharedOfferActionsListComponent implements OnInit {
 	isSuperAdmin = false;
 	formGroup = new FormGroup({});
 	OfferStatus = SHARED_ITEM_STATUS;
-	param = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
+	param: SharedFilter = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
+		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
 		private userService: CurrentUserService,
@@ -52,9 +56,9 @@ export class SharedOfferActionsListComponent implements OnInit {
 			this.param = {
 				...this.param,
 				...{
-					...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') }),
-					...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') }),
-					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') }),
+					...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') || undefined }),
+					...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') || undefined }),
+					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') || undefined }),
 				},
 			};
 			this.getSharedOffersList(this.param);
@@ -135,5 +139,19 @@ export class SharedOfferActionsListComponent implements OnInit {
 				$event.offer.isLoading = false;
 			}
 		});
+	}
+
+	exportExcel(): void {
+		this.talentAcquisitionService
+			.exportExcelSharedOffer(
+				objectWithoutNullableDataV2({
+					...this.param,
+					status: String(this.param?.status),
+					page: undefined,
+				}),
+			)
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
 	}
 }

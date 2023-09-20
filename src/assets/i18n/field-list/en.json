@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "job_title":"Job Title",
         "full_name_in_ar" :"Arabic Full Name",
         "first_name_ar" :"Arabic First Name",
         "last_name_ar" :"Arabic Last Name",
