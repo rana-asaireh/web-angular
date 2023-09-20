@@ -602,7 +602,9 @@ export class JobPostListService {
 		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
 
-	getInterviewJobTitles(params: any): Observable<{ title: string }[]> {
-		return this.http.get<{ title: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, { params });
+	getInterviewJobTitles(params: any): Observable<{ title: string; _id: string }[]> {
+		return this.http.get<{ title: string; _id: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, {
+			params,
+		});
 	}
 }
