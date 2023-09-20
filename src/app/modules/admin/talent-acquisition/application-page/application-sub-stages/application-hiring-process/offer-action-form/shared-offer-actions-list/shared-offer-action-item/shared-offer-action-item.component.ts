@@ -56,7 +56,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 	getCurrentStageName(sharedOffer: SharedOffersModel): string {
 		return this.applicationDetailService.getCurrentStageName(
 			sharedOffer?.job_post?.stages_clone,
-			sharedOffer.stage,
+			sharedOffer.stage._id,
 		);
 	}
 	loadPermissions(): void {
