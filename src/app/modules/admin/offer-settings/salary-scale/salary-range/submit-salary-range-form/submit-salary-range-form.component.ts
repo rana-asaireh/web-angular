@@ -29,6 +29,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 		validation: {
 			required: true,
 		},
+		value: 0,
 	});
 	salaryTo: InputBase<number> = new TextBox({
 		key: 'salaryTo',
@@ -48,6 +49,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				},
 			},
 		},
+		value: 100000,
 	});
 
 	levelSchemas: Dropdown<{}>[] = [];
@@ -79,6 +81,8 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				}
 			});
 		}
+		this.form.get('salaryFrom')?.patchValue(this.salaryFrom.value);
+		this.form.get('salaryTo')?.patchValue(this.salaryTo.value);
 	}
 
 	// build and populate update form with data
@@ -172,6 +176,7 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				(this.levelSchemas[index + 1].config || {}).isDisabled = true;
 			}
 		}
+		console.log(index, this.form);
 	}
 	lengthSliderRangeChanged($event: any): void {
 		this.form.get('salaryFrom')?.patchValue($event.from);
