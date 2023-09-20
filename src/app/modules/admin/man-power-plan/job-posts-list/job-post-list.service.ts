@@ -603,6 +603,7 @@ export class JobPostListService {
 	}
 
 	getInterviewJobTitles(params: any): Observable<{ title: string; _id: string }[]> {
+		delete params?.page;
 		return this.http.get<{ title: string; _id: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, {
 			params,
 		});

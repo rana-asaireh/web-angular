@@ -271,8 +271,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						term: '',
 						approved: true,
 						active_interview: 'active',
-						...this.route.snapshot.queryParams,
-						page: undefined,
+						...this.route?.snapshot?.queryParams,
 					})
 					.subscribe((data: { title: string; _id: string }[]) => {
 						filterInput.options = data.map((option: { title: string; _id: string }) => {
