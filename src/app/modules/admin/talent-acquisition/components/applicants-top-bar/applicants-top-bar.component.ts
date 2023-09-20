@@ -11,7 +11,7 @@ import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -26,6 +26,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private route: ActivatedRoute,
 		private filtersV2Service: FiltersV2Service,
+		private router: Router,
 	) {}
 	@Input() selectedApplicantsIds: string[] = [];
 	@Input() jobId = '';
@@ -259,6 +260,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		if (this.sortBy) {
 			this.filtersV2Service.submitSearch({ key: 'sort', value: `${this.sortBy}:${this.sortType}` });
 			this.sortApplicantsClicked.emit({ rank: this.sortBy, sortType: this.sortType });
+		} else {
+			this.router.navigate([], { queryParams: {} });
 		}
 	}
 
