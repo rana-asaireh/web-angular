@@ -42,6 +42,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.jobsInterviewsSchema = [...jobsInterviewsSchema];
 			this.loadInterviews();
 		});
 		this.getActiveLayout();

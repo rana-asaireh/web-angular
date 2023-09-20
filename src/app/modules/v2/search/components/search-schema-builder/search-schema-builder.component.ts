@@ -267,7 +267,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			},
 			interviewJobTitle: () => {
 				return this.jobListService
-					.getInterviewJobTitles({ term: '' })
+					.getInterviewJobTitles({
+						term: '',
+						approved: true,
+						active_interview: 'active',
+						...this.route.snapshot.queryParams,
+						page: undefined,
+					})
 					.subscribe((data: { title: string; _id: string }[]) => {
 						filterInput.options = data.map((option: { title: string; _id: string }) => {
 							return {

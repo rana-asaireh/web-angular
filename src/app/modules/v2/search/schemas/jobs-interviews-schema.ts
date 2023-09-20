@@ -59,7 +59,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				key: 'job_title',
+				key: 'job_post',
 				label: 'job_title',
 				dataSource: 'interviewJobTitle',
 				placeholder: 'fields_list.job_title',
