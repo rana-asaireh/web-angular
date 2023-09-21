@@ -112,12 +112,15 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					stage?.stage?.name,
 				);
 			} else {
-				fullStageComment.push(this.translateService.instant('talent_acquisition.moved_to'), stage?.stage?.name);
+				fullStageComment.push(
+					this.translateService.instant('talent_acquisition.moved_to'),
+					stage?.stage?.translations?.[this.lang]?.name || stage?.stage?.name,
+				);
 			}
 
 			const actionTimeWithNameOfStageAction = this.getActionTimeWithNameOfAction(
 				fullStageComment,
-				stage?.created_by,
+				stage?.created_at ? { at: stage.created_at } : stage?.created_by,
 			);
 
 			processLogs.push({
@@ -139,7 +142,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					if (comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS) {
 						return this.translateService.instant('talent_acquisition.team_feeds') + ' : ' + word;
 					}
-					return this.translateService.instant(word);
+					return this.translateService.instant(word, { stageName: this.getCurrentStageName(stage) });
 				});
 
 				if (!!comment?.reason && isUploadedDoc) {
@@ -153,7 +156,11 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					time: isNotNullable(comment?.at) ? actionTimeWithNameOfstageStageAction?.time : '',
 					date: isNotNullable(comment?.at) ? actionTimeWithNameOfstageStageAction?.date : '',
 					file: isNotNullable(filePath) ? filePath : '',
-					action_by: isNotNullable(comment?.by) ? comment?.by?.first_name + ' ' + comment?.by?.last_name : '',
+					action_by: isNotNullable(comment?.by)
+						? isNotNullable(comment?.by?.full_name)
+							? comment.by.full_name
+							: comment?.by?.first_name + ' ' + comment?.by?.last_name
+						: '',
 				});
 			});
 			stage?.shared?.shared?.forEach(shared => {
