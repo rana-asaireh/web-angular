@@ -2,7 +2,7 @@
 	<ng-container *ngFor="let child of section.children">
 		<a
 			[routerLink]="child.children && child.children.length ? null : child.link"
-			class="text-nowrap w-100 d-flex flex-column fs-16 text-decoration-none text-capitalize text-gray-light2"
+			class="w-100 d-flex flex-column fs-16 text-decoration-none text-capitalize text-gray-light2"
 			(click)="toggleChild($event, child)"
 			[ngClass]="{
 				'sub-item font-weight-bold border-bottom': !isSubChild,
