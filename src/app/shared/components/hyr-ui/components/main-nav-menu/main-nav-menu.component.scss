@@ -117,6 +117,9 @@
 .menu-bar::-webkit-scrollbar {
 	display: none;
 }
+.secondary-sidebar-container {
+	position: sticky;
+}
 
 @media (max-width: $lg) {
 	.slider {
@@ -163,5 +166,8 @@
 	.hide-main-nav-bar {
 		width: 0 !important;
 		padding: 0 !important;
+	}
+	.secondary-sidebar-container {
+		position: relative !important;
 	}
 }
