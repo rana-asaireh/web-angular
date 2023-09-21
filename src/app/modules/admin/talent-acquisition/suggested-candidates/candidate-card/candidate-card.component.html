@@ -37,7 +37,11 @@
 				</div>
 				<div>
 					<div class="text-capitalize font-weight-bold">
-						<span class="text-headings">{{ profile | fullName }}</span>
+						<span
+							class="text-headings mr-lg-4 text-truncate-lg-one-line word-break-all"
+							[ngbTooltip]="profile | fullName"
+							>{{ profile | fullName }}</span
+						>
 						<a (click)="viewProfile()">
 							<span class="text-dark cursor-pointer">
 								{{ 'talent_acquisition.view_profile' | translate }}
