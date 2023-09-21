@@ -74,7 +74,9 @@
 				}}</span>
 			</div>
 			<div class="px-md-3 fs-12 text-center" *ngIf="websiteSettings?.matching_score_enabled">
-				<hyr-circle-progress-bar [value]="applicantData?.jobseeker?.score || 0"></hyr-circle-progress-bar>
+				<hyr-circle-progress-bar
+					[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
+				></hyr-circle-progress-bar>
 				<span class="text-headings font-weight-bold fs-12 w-50">{{
 					'talent_acquisition.matching_score' | translate
 				}}</span>
