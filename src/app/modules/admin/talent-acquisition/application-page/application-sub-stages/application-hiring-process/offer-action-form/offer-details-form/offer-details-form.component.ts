@@ -25,7 +25,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Unit } from '@shared/models/org-structure';
 import { Translation } from '@shared/models/translations.model';
-import { CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
+import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { RoutingDoc } from '@shared/models/routing-doc';
@@ -506,10 +506,26 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			});
 	}
 
+	moveFreeTextsToEndOfArray(benefits: CalculatedBenefit[]): CalculatedBenefit[] {
+		const freeTextbenefits = benefits.filter((benefit: CalculatedBenefit) => {
+			return !benefit?.percentage && benefit?.value === undefined;
+		});
+		if (!freeTextbenefits.length) {
+			return benefits;
+		}
+		const remainingBenefits = benefits.filter((benefit: CalculatedBenefit) => {
+			return benefit?.percentage || benefit?.value !== undefined;
+		});
+		return [...remainingBenefits, ...freeTextbenefits];
+	}
+
 	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
 		this.isMatchedBenefitsClicked = true;
 		this.calculatedBenefits = calculatedBenefits;
-		const benefits = calculatedBenefits.benefits;
+		let benefits = calculatedBenefits.benefits;
+		if (benefits.length) {
+			benefits = this.moveFreeTextsToEndOfArray(benefits);
+		}
 		this.isThereBenefits = !!calculatedBenefits?.benefits?.length;
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
