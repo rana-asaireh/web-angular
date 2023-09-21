@@ -10,7 +10,7 @@
 			}"
 			*ngIf="child.hasPermission"
 		>
-			<div class="d-flex w-100 justify-content-between p-3 cursor-pointer align-items-center">
+			<div class="d-flex w-100 justify-content-between p-3 cursor-pointer align-items-center text-left">
 				<span *ngIf="!child.isDictionaryCategory" [title]="child.title | translate">
 					{{ child.title | translate }}
 				</span>
