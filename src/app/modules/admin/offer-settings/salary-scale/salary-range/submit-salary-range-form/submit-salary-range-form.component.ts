@@ -176,7 +176,6 @@ export class SubmitSalaryRangeFormComponent implements OnInit, OnChanges {
 				(this.levelSchemas[index + 1].config || {}).isDisabled = true;
 			}
 		}
-		console.log(index, this.form);
 	}
 	lengthSliderRangeChanged($event: any): void {
 		this.form.get('salaryFrom')?.patchValue($event.from);
