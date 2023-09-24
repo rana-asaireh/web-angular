@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -20,6 +20,7 @@ import {
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
 import { COMPOSITE } from '@shared/constants/general';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-registration-form-section-form',
@@ -435,15 +436,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		) {
 			subfield.answer = subFieldControlValue?.[subFieldKey];
 		}
-
-		if (subFieldControlValue?.max || subFieldControlValue?.min) {
-			subfield.validations = {
-				...subfield.validations,
-				max: subFieldControlValue?.max,
-				min: subFieldControlValue?.min,
-			};
-		}
-
+		subfield.validations = {
+			...subfield.validations,
+			...(isNotNullable(subFieldControlValue?.max) && { max: subFieldControlValue?.max }),
+			...(isNotNullable(subFieldControlValue?.min) && { min: subFieldControlValue?.min }),
+			exists: subFieldControlValue.isRequired,
+		};
 		return subfield;
 	}
 
@@ -504,6 +502,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				subKey: new FormControl(subGroupItem.key),
 				type: new FormControl(subGroupItem.type),
 				isHiddenByCompoField: new FormControl(subGroupItem.isHiddenByCompoField),
+				isRequired: new FormControl(subGroupItem.validations?.exists),
 				min: new FormControl(null),
 				max: new FormControl(null),
 				isNew: new FormControl(null),
@@ -752,17 +751,53 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						case INPUT_DEPENDENCY_ACTIONS.OPTIONAL:
 						case INPUT_DEPENDENCY_ACTIONS.REQUIRED:
 							if (canApplyAction) {
-								registrationFormField.validations = {
-									...registrationFormField.validations,
-									exists: dependency.action !== INPUT_DEPENDENCY_ACTIONS.OPTIONAL,
-								};
 								// sectionFieldControl.setValidators([Validators.required]);
+								sectionFieldControl.forEach((fieldControl: FormGroup, index: number) => {
+									console.log(fieldData.mainCompositeFieldIndex);
+
+									if (
+										fieldData.mainCompositeFieldIndex === index &&
+										registrationFormField?.key &&
+										fieldControl.controls?.[registrationFormField.key]
+									) {
+										const isRequired = dependency.action !== INPUT_DEPENDENCY_ACTIONS.OPTIONAL;
+										isRequired
+											? fieldControl.controls[registrationFormField?.key].setValidators([
+													Validators.required,
+											  ])
+											: fieldControl.controls[registrationFormField?.key].removeValidators([
+													Validators.required,
+											  ]);
+										fieldControl?.patchValue({
+											isRequired,
+										});
+										fieldControl.controls[registrationFormField?.key].updateValueAndValidity();
+									}
+								});
 								registrationFormField.keyReference = Math.random();
 							} else if (canNotApplyAction) {
-								registrationFormField.validations = {
-									...registrationFormField.validations,
-									exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL,
-								};
+								sectionFieldControl.forEach((fieldControl: FormGroup, index: number) => {
+									console.log(fieldData.mainCompositeFieldIndex);
+									if (
+										fieldData.mainCompositeFieldIndex === index &&
+										registrationFormField?.key &&
+										fieldControl.controls?.[registrationFormField.key]
+									) {
+										const isRequired = dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL;
+										isRequired
+											? fieldControl.controls[registrationFormField?.key].setValidators([
+													Validators.required,
+											  ])
+											: fieldControl.controls[registrationFormField?.key].removeValidators([
+													Validators.required,
+											  ]);
+
+										fieldControl?.patchValue({
+											isRequired,
+										});
+										fieldControl.controls[registrationFormField?.key].updateValueAndValidity();
+									}
+								});
 								registrationFormField.keyReference = Math.random();
 							}
 							break;

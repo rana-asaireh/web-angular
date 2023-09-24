@@ -128,6 +128,15 @@ export interface Dependency {
 	other_field_to_be_equaled: any;
 }
 
+export interface FieldData {
+	dependency: Dependency[];
+	checkboxTargetValue?: any;
+	inputType: string;
+	value: string | string[];
+	options?: any[];
+	mainCompositeFieldIndex?: number;
+}
+
 export interface SearchEvent {
 	data: {
 		term: string;
