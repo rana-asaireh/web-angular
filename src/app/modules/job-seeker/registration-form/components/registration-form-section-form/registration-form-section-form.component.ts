@@ -753,8 +753,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 							if (canApplyAction) {
 								// sectionFieldControl.setValidators([Validators.required]);
 								sectionFieldControl.forEach((fieldControl: FormGroup, index: number) => {
-									console.log(fieldData.mainCompositeFieldIndex);
-
 									if (
 										fieldData.mainCompositeFieldIndex === index &&
 										registrationFormField?.key &&
@@ -777,7 +775,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 								registrationFormField.keyReference = Math.random();
 							} else if (canNotApplyAction) {
 								sectionFieldControl.forEach((fieldControl: FormGroup, index: number) => {
-									console.log(fieldData.mainCompositeFieldIndex);
 									if (
 										fieldData.mainCompositeFieldIndex === index &&
 										registrationFormField?.key &&
