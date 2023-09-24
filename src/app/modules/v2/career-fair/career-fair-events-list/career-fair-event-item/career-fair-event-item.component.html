@@ -21,17 +21,18 @@
 					</div>
 
 					<div>
-						<div class="fs-14 mb-1 text-heading text-capitalize font-weight-bold">
+						<div class="fs-14 mb-1 text-heading text-capitalize font-weight-bold text-truncate-sm-one-line">
 							{{ event?.job_title }}
 						</div>
-						<div class="fs-14 mb-1 text-color">
+						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line">
 							{{ countryAndCity }}
 						</div>
-						<div class="fs-14 mb-1 text-color">
+						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line">
 							{{ 'career_fair_events.address' | translate }}: {{ event?.address }}
 						</div>
 						<div class="fs-14 mb-1 text-color">
-							{{ 'career_fair_events.gender' | translate }}: {{ event?.gender?.job_post }}
+							{{ 'career_fair_events.gender' | translate }}:
+							{{ event?.gender?.translations?.[language]?.job_seeker }}
 						</div>
 						<div class="fs-14 mb-1 text-color">
 							{{ 'career_fair_events.start_date' | translate }}: {{ event?.start_date | date }}

@@ -9,6 +9,7 @@ import { QrCodeModalComponent } from '@v2/career-fair/qr-code-modal/qr-code-moda
 import { SheetModalActionItem } from '@shared/models/actions-sheet-modal';
 import { CopyUrlModalComponent } from '@v2/career-fair/copy-url-modal/copy-url-modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-career-fair-event-item',
@@ -27,6 +28,7 @@ export class CareerFairEventItemComponent implements OnInit {
 	isCopied = false;
 	actions!: SheetModalActionItem[];
 	countryAndCity = '';
+	language = '';
 
 	CareerFairEventActions = {
 		openQrCodeModal: () => this.openQrCodeModal(),
@@ -42,6 +44,7 @@ export class CareerFairEventItemComponent implements OnInit {
 		private sanitizer: DomSanitizer,
 		public modalService: NgbModal,
 		public translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -49,6 +52,7 @@ export class CareerFairEventItemComponent implements OnInit {
 		this.generateActions();
 		this.countryAndCity = `${this.event?.country?.job_post}${this.translateService.instant('others.comma')}
 								${this.event?.city?.job_post}`;
+		this.language = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 	}
 
 	updateEvent(): void {
