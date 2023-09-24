@@ -15,6 +15,7 @@ export class SharedApproveJobInfoComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() approver!: Admin | JobSeeker;
 	@Input() recruiters = '';
+	@Input() hideAllOrgStructures = false;
 	currentUserLanguage = '';
 
 	constructor(
