@@ -3,8 +3,8 @@
 		<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
 			<div class="pb-4 pt-0 text-left">
 				<div class="mb-3">
-					<div class="d-flex p-15 justify-content-between p-4">
-						<h5>{{ 'settings.email_templates.template_editor' | translate }}</h5>
+					<div class="d-flex p-15 justify-content-between align-items-center px-4 py-4 pb-3">
+						<h5 class="my-0">{{ 'settings.email_templates.template_editor' | translate }}</h5>
 						<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
 					</div>
 
@@ -22,9 +22,11 @@
 							(change)="onCheckboxIsDelayChange()"
 						></hyr-dynamic-input-painter>
 						<div class="d-flex align-items-center gap-1 w-100">
-							<span>{{ 'settings.days.after' | translate }} <sup class="text-danger">*</sup></span>
+							<span *ngIf="!!delayEnabledToggle.value"
+								>{{ 'settings.days.after' | translate }} <sup class="text-danger">*</sup></span
+							>
 							<hyr-dynamic-input-painter
-								*ngIf="delayEnabledToggle.value"
+								*ngIf="!!delayEnabledToggle.value"
 								[inputData]="delay"
 								[formGroup]="formGroup"
 								class="col-4"

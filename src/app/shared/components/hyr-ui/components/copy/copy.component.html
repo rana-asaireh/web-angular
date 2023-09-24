@@ -6,7 +6,7 @@
 	class="position-relative content cursor-pointer rounded p-2 h-100 d-flex align-items-center justify-content-center"
 	(click)="copyText()"
 >
-	<div [ngClass]="textColor" class="message text-center text-wrap">
+	<div [ngClass]="textColor" class="message text-center text-wrap tag-direction">
 		{{ label | translate }} <span [ngClass]="icon" *ngIf="icon"></span>
 	</div>
 	<div

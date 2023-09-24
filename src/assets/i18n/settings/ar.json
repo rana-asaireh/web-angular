@@ -1139,7 +1139,7 @@
             "email_templates": "قوالب البريد الإلكتروني",
             "alert_templates": "قوالب الإشعارات",
             "template_editor": "محرر القوالب",
-            "template_editor_hint": "متغير قالب البريد الإلكتروني: مثال: $ {متغير}",
+            "template_editor_hint": "متغير قالب البريد الإلكتروني: مثال: {متغير} $",
             "update": "تحديث",
             "preview": "معاينة",
             "subject": "موضوع",
@@ -1155,12 +1155,13 @@
             "share_profile": "نشر البيانات",
             "sla_reminders": "التنبيهات",
             "inviews": "انفيوز",
-            "job_post_offer_emails": "رسائل البريد الالكتروني لعرض الوظيفة"
+            "job_post_offer_emails": "رسائل البريد الالكتروني لعرض الوظيفة",
+            "reset_all_emails_confirmation_body": "هل أنت متأكد أنك تريد إعادة تعيين كل قوالب البريد الالكتروني؟"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
             "notification_template_updated_successfully": "تم تعديل قالب الإشعار بنجاح",
-            "template_editor_hint": "متغير قالب الإشعار: مثال: $ {متغير}",
+            "template_editor_hint": "متغير قالب الإشعار: مثال: {متغير} $",
             "notification_title": "العنوان"
         },
         "sms_templates": {
