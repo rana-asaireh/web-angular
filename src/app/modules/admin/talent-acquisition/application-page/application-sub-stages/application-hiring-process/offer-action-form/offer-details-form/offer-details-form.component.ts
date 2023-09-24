@@ -507,13 +507,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	moveFreeTextsToEndOfArray(benefits: CalculatedBenefit[]): CalculatedBenefit[] {
-		const freeTextbenefits = benefits.filter((benefit: CalculatedBenefit) => {
+		const freeTextbenefits = benefits?.filter((benefit: CalculatedBenefit) => {
 			return !benefit?.percentage && benefit?.value === undefined;
 		});
-		if (!freeTextbenefits.length) {
+		if (!freeTextbenefits?.length) {
 			return benefits;
 		}
-		const remainingBenefits = benefits.filter((benefit: CalculatedBenefit) => {
+		const remainingBenefits = benefits?.filter((benefit: CalculatedBenefit) => {
 			return benefit?.percentage || benefit?.value !== undefined;
 		});
 		return [...remainingBenefits, ...freeTextbenefits];
@@ -523,7 +523,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.isMatchedBenefitsClicked = true;
 		this.calculatedBenefits = calculatedBenefits;
 		let benefits = calculatedBenefits.benefits;
-		if (benefits.length) {
+		if (benefits?.length) {
 			benefits = this.moveFreeTextsToEndOfArray(benefits);
 		}
 		this.isThereBenefits = !!calculatedBenefits?.benefits?.length;
