@@ -13,6 +13,7 @@ export class ApplicantDetailsGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		) {

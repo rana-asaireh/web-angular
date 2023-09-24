@@ -270,6 +270,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
 			if (
 				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
 			) {

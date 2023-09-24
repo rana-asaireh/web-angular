@@ -1,6 +1,6 @@
 {
     "multi_employer": {
-		"multi_employer":"Multi Employer",
+		"employers":"Employers",
 		"deactivate_employer":"Deactivate Employer",
 		"grant_ability_to_publish":"Enable To Publish",
 		"revoke_ability_to_publish":"Disable To Publish",
@@ -58,6 +58,7 @@
         "notify_revoke_ability_to_search_job_seekers":"You have been Disabled from Search Jobseekers",
 		"notify_enable_career_fair_feature":"You have the ability to Career Fair",
 		"notify_disable_career_fair_feature":"You have been Disabled from Career Fair",
+		"notify_activate_multi_employer":"The multi employers system have been activated",
 		"edit_employer_permission_confirmation":"Are you sure you want to {{actionName}}?",
 		"edit_employer_permissions":"Edit Employer Permissions"
 

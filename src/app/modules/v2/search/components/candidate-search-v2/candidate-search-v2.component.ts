@@ -11,6 +11,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-candidate-search-v2',
@@ -29,6 +30,8 @@ export class CandidateSearchV2Component implements OnInit {
 	withDynamicFilter = true;
 	// to handle the last checked back button to reload default data
 	wasHaveData = false;
+	isEmployerSystem = false;
+	employerUserAbilityToSearchJobSeekers = false;
 
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
@@ -46,6 +49,10 @@ export class CandidateSearchV2Component implements OnInit {
 			this.numberOfCardsToShow = +(params.get('candidatesNumber') || LIMIT_10);
 			params.get('page') ? this.loadCandidates(true) : this.loadCandidates(false);
 		});
+		this.isEmployerSystem = this.currentUserService.isEmployerSystem();
+		this.employerUserAbilityToSearchJobSeekers = this.currentUserService.hasPermission(
+			ADMIN_ROLES.ABILITY_TO_SEARCH_JOB_SEEKERS,
+		);
 	}
 
 	resetEventHandle(value: boolean): void {

@@ -12,7 +12,7 @@ export class AccessGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		return (
 			this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) &&
-			!this.currentUserService.isEmployer()
+			!this.currentUserService.isEmployerSystem()
 		);
 	}
 }

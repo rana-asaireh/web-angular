@@ -13,6 +13,8 @@ export class DashboardGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteManager() ||
+			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS)
 		) {

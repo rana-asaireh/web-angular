@@ -380,6 +380,8 @@
         "role_update": "تحديث الدور",
         "role_delete": "حذف الدور",
         "super_admin": "المشرف العام",
+        "site_manager_admin":"مدير الموقع",
+        "employer_admin":"المشغل",
         "super": "العام",
         "add_role": "أضف دورًا جديدًا",
         "edit_role": "تعديل دور المستخدم",
@@ -729,11 +731,17 @@
         "contractPeriod_delete":"حذف مدة العقد",
         "Officer": "ضابط التهيئة",
         "candidateSearch_blacklist":"قائمة الحجب للمرشح",
+        "MultiEmployer": "أرباب العمل",
+        "employers_list": "قائمة أرباب العمل",
+        "employers_jobs_list": "قائمة وظائف أرباب العمل",
+        "career_fair_feature_enabled":"تنشيط معرض الوظائف",
+        "publish_job_without_approval":"منح القدرة على النشر",
+        "ability_to_search_job_seekers":"منح القدرة على البحث عن الباحثين عن عمل",
+        "ability_to_create_tags":"منح القدرة على إنشاء الاشارات",
         "expectedMonthlySalaryPercentageRanges":"نطاق نسبة الراتب الشهري المتوقع",
         "expectedMonthlySalaryPercentageRanges_create":"انشاء نطاق نسبة الراتب الشهري المتوقع",
         "expectedMonthlySalaryPercentageRanges_update":"تعديل نطاق نسبة الراتب الشهري المتوقع",
         "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع"
-
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

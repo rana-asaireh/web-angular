@@ -38,6 +38,8 @@ export class LeftNavService {
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isSiteEmployer() ||
+					this.currentUserService.isSiteManager() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS),
 			},
@@ -51,14 +53,15 @@ export class LeftNavService {
 				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
 				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
 				userType: USER_TYPES.ADMIN,
-				hasPermission: websiteSettings.multi_employer_enabled
-					? this.currentUserService.isEmployer()
-					: this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-					  this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					  this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					  this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
-					  this.currentUserService.isSuperAdmin() ||
-					  this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+				hasPermission:
+					!this.currentUserService.isSiteMangerSystem() &&
+					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
+						this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
+						this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
+						this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+						this.currentUserService.isSuperAdmin() ||
+						this.currentUserService.isSiteEmployer() ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)),
 			},
 			{
 				section: 'profile',
@@ -109,9 +112,9 @@ export class LeftNavService {
 				link: '/admin/agency/list',
 				otherIncludedLinksInsideSection: ['agency/details'],
 				userType: USER_TYPES.ADMIN,
-				hasPermission: websiteSettings?.multi_employer_enabled
-					? false
-					: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
+				hasPermission:
+					!websiteSettings?.multi_employer_enabled &&
+					this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
 			{
 				section: 'candidate-search',
@@ -132,25 +135,26 @@ export class LeftNavService {
 				icon: '<span class="material-icons">school</span>',
 				link: '/admin/career-fair-events',
 				userType: USER_TYPES.ADMIN,
-				hasPermission: this.currentUserService.isEmployer()
-					? this.currentUserService.getUserData()?.user?.employer_info?.career_fair_feature_enabled &&
-					  websiteSettings?.career_fair_enabled
-					: this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST) &&
-					  websiteSettings?.career_fair_enabled,
+				hasPermission:
+					websiteSettings?.career_fair_enabled &&
+					(!this.currentUserService.isEmployerSystem() ||
+						(this.currentUserService.isEmployerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_FEATURE_ENABLED))) &&
+					this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST),
 				children: [],
 			},
 			{
 				section: 'multi_employer',
-				title: 'multi_employer.multi_employer',
+				title: 'multi_employer.employers',
 				id: '17',
 				icon: '<span class="material-icons-outlined">group</span>',
 				children: [],
 				link: '/admin/multi-employer',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					this.currentUserService.isSuperAdmin() &&
-					websiteSettings?.multi_employer_enabled &&
-					!this.currentUserService.isEmployer(),
+					this.currentUserService.isSiteMangerSystem() &&
+					(this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_LIST) ||
+						this.currentUserService.hasPermission(ADMIN_ROLES.EMPLOYERS_JOBS_LIST)),
 			},
 			{
 				section: 'settings',
@@ -181,9 +185,7 @@ export class LeftNavService {
 						title: 'settings.dropdown_values.dropdown_values',
 						link: '/admin/dropdown-values',
 						// drop downs always will have list permission
-						hasPermission: websiteSettings.multi_employer_enabled
-							? !this.currentUserService.isEmployer()
-							: true,
+						hasPermission: !this.currentUserService.isEmployerSystem(),
 						children: [
 							{
 								title: 'settings.dropdown_values.job_seeker',
@@ -460,7 +462,9 @@ export class LeftNavService {
 							{
 								title: 'settings.dropdown_values.multi_employer',
 								link: '/admin/dropdown-values/multi-employer',
-								hasPermission: this.currentUserService.isSiteManager(),
+								hasPermission:
+									this.currentUserService.isSiteMangerSystem() &&
+									this.currentUserService.isSiteManager(),
 								children: [
 									{
 										title: 'settings.dropdown_values.company_sizes',
@@ -556,14 +560,16 @@ export class LeftNavService {
 					{
 						title: 'settings.email_templates.alert_templates',
 						link: '/admin/alert-templates',
-						hasPermission: websiteSettings.multi_employer_enabled
-							? !this.currentUserService.isEmployer()
-							: this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
+						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.EMAIL_TEMPLATES_LIST),
 					},
 					{
 						title: 'settings.job_templates.job_templates',
 						link: '/admin/job-templates',
-						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
+						hasPermission:
+							!this.currentUserService.isSiteMangerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_LIST),
 					},
 					{
 						title: 'settings.dynamic_document.header_text',
@@ -576,6 +582,7 @@ export class LeftNavService {
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||
+							this.currentUserService.isSiteManager() ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE) ||
@@ -584,10 +591,10 @@ export class LeftNavService {
 					{
 						title: 'settings.theme.branding_theme',
 						link: '/admin/settings/theme',
-						hasPermission: websiteSettings.multi_employer_enabled
-							? !this.currentUserService.isEmployer()
-							: this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) ||
-							  this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST),
+						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
+							(this.currentUserService.hasPermission(ADMIN_ROLES.THEME_SETTINGS_LIST) ||
+								this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST)),
 					},
 					{
 						title: 'settings.questions_builder.questions_builder',
@@ -615,9 +622,9 @@ export class LeftNavService {
 					{
 						title: 'settings.reminders.reminders',
 						link: '/admin/reminders',
-						hasPermission: websiteSettings.multi_employer_enabled
-							? !this.currentUserService.isEmployer()
-							: this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
+						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.SLA_REMINDER_LIST),
 					},
 					{
 						title: 'settings.extra_fields.extra_fields_menu_item',
@@ -653,9 +660,9 @@ export class LeftNavService {
 					{
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
-						hasPermission: websiteSettings.multi_employer_enabled
-							? !this.currentUserService.isEmployer()
-							: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
+						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
 						children: dictionaryCategories.map(category => {
 							return {
 								title: `settings.dictionary.${category.title}`,
@@ -673,9 +680,9 @@ export class LeftNavService {
 					{
 						title: 'audit_log.audit_log_settings',
 						link: '/admin/audit-log',
-						hasPermission: websiteSettings.multi_employer_enabled
-							? !this.currentUserService.isEmployer()
-							: this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
+						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.AUDIT_LOG_LIST),
 					},
 				],
 			},

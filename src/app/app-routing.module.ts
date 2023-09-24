@@ -16,12 +16,13 @@ import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-la
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
 import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
-import { IsNotEmployerGuard } from './modules/admin/guards/is-not-employer.guard';
+import { IsNotEmployerSystemGuard } from './modules/admin/guards/is-not-employer-system.guard';
 import { IsSiteManagerGuard } from './app-guards/is-site-manager-guard/is-site-manager-guard.guard';
-import { IsNotSiteManagerAndIsNotEmployerGuard } from './app-guards/not-siteManager-not-employer-guard/not-siteManager-not-employer-guard.guard';
 import { CareerFairGuard } from './app-guards/career-fair-guard/career-fair-guard.guard';
 import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
 import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
+import { IsNotSiteManagerSystemGuard } from './app-guards/not-siteManager-system-guard/not-siteManager-system.guard';
+import { IsDefaultSystemGuard } from './app-guards/is-default-system-guard/is-default-system-guard.guard';
 
 const routes: Routes = [
 	{
@@ -65,7 +66,7 @@ const routes: Routes = [
 				path: 'dropdown-values',
 				loadChildren: () =>
 					import('./modules/admin/dropdown-values/dropdown-values.module').then(m => m.DropdownValuesModule),
-				canActivate: [IsNotEmployerGuard],
+				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{
 				path: 'settings',
@@ -95,12 +96,13 @@ const routes: Routes = [
 				path: 'alert-templates',
 				loadChildren: () =>
 					import('./modules/admin/alert-templates/alert-templates.module').then(m => m.AlertTemplatesModule),
-				canActivate: [IsNotEmployerGuard],
+				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{
 				path: 'job-templates',
 				loadChildren: () =>
 					import('./modules/admin/job-templates/job-templates.module').then(m => m.JobTemplatesModule),
+				canActivate: [IsNotSiteManagerSystemGuard],
 			},
 			{
 				path: 'stages-builder',
@@ -111,6 +113,7 @@ const routes: Routes = [
 				path: 'man-power-plan',
 				loadChildren: () =>
 					import('./modules/admin/man-power-plan/man-power-plan.module').then(m => m.ManPowerPlanModule),
+				canActivate: [IsNotSiteManagerSystemGuard],
 			},
 			{
 				path: 'talent-acquisition',
@@ -129,7 +132,7 @@ const routes: Routes = [
 			{
 				path: 'reminders',
 				loadChildren: () => import('./modules/admin/reminders/reminders.module').then(m => m.RemindersModule),
-				canActivate: [IsNotEmployerGuard],
+				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{
 				path: 'job-extra-fields',
@@ -149,12 +152,12 @@ const routes: Routes = [
 				path: 'dictionary',
 				loadChildren: () =>
 					import('./modules/admin/dictionary/dictionary.module').then(m => m.DictionaryModule),
-				canActivate: [IsAdminGuard, IsNotEmployerGuard],
+				canActivate: [IsAdminGuard, IsNotEmployerSystemGuard],
 			},
 			{
 				path: 'agency',
 				loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule),
-				canActivate: [IsNotSiteManagerAndIsNotEmployerGuard],
+				canActivate: [IsDefaultSystemGuard],
 			},
 			{
 				path: 'visa-management',
@@ -192,7 +195,7 @@ const routes: Routes = [
 			{
 				path: 'audit-log',
 				loadChildren: () => import('./modules/admin/audit-log/audit-log.module').then(m => m.AuditLogModule),
-				canActivate: [IsNotEmployerGuard],
+				canActivate: [IsNotEmployerSystemGuard],
 			},
 			{
 				path: 'career-fair-events',
@@ -203,7 +206,7 @@ const routes: Routes = [
 				path: 'multi-employer',
 				loadChildren: () =>
 					import('./modules/v2/multi-Employer/multi-employer.module').then(m => m.MultiEmployerModule),
-				canActivate: [IsNotEmployerGuard, IsSiteManagerGuard],
+				canActivate: [IsSiteManagerGuard],
 			},
 		],
 	},
@@ -221,7 +224,7 @@ const routes: Routes = [
 	{
 		path: 'agency',
 		component: AgencyLayoutComponent,
-		canActivate: [AuthenticatedGuard, IsAgencyGuard],
+		canActivate: [AuthenticatedGuard, IsAgencyGuard, IsDefaultSystemGuard],
 		children: [
 			{ path: '', loadChildren: () => import('./modules/agency/agency.module').then(m => m.AgencyModule) },
 		],

@@ -369,6 +369,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		if (
 			this.currentUserService.isHiringManager() &&
 			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isSiteEmployer() &&
 			!this.websiteSettings?.edit_job_on_request
 		) {
 			this.actions = this.actions.filter((action: JobAction) => {

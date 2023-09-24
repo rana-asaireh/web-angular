@@ -4,6 +4,7 @@ import { TagsService } from 'src/app/modules/job-seeker/profile/profile-componen
 import { Tag } from '@shared/models/tag.model';
 import { JobSeeker } from '@shared/models/applicant';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
@@ -24,15 +25,18 @@ export class TagsModalComponent implements OnInit {
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() formGroup = new FormGroup({});
 	@Input() isDisabled = false;
+	isEmployerSystem: boolean | undefined;
+	employerUserAbilityToCreateTags: boolean | undefined;
 	isEmployer: boolean | undefined;
 	employerAbilityToCreateTags: boolean | undefined;
 	tags: DynamicInput | undefined;
 
 	ngOnInit(): void {
 		this.initTagsInput();
-		this.isEmployer = this.currentUserService.isEmployer();
-		this.employerAbilityToCreateTags =
-			this.isEmployer && this.currentUserService.getUserData().user.employer_info?.ability_to_create_tags;
+		this.isEmployerSystem = this.currentUserService.isEmployerSystem();
+		this.employerUserAbilityToCreateTags = this.currentUserService.hasPermission(
+			ADMIN_ROLES.ABILITY_TO_CREATE_TAGS,
+		);
 	}
 
 	initTagsInput(): void {

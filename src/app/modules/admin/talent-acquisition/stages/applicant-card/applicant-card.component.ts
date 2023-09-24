@@ -53,6 +53,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private router: Router,
@@ -65,11 +67,14 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
 		this.canViewApplicantDetails =
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
@@ -81,7 +86,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	canAddtags(): boolean {
 		return (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		);

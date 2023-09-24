@@ -1,6 +1,6 @@
 {
     "multi_employer": {
-		"multi_employer":"متعدد اصحاب العمل",
+		"employers":"أرباب العمل",
 		"deactivate_employer":"إلغاء تنشيط صاحب العمل",
 		"grant_ability_to_publish":"منح القدرة على النشر",
 		"revoke_ability_to_publish":"إلغاء القدرة على النشر",
@@ -58,6 +58,7 @@
         "notify_revoke_ability_to_search_job_seekers":"لقد تم إبطال القدرة على البحث عن عمل",
 		"notify_enable_career_fair_feature":"لقد تم تنشيط معرض الوظائف",
 		"notify_disable_career_fair_feature":"لقد تم تعطيل معرض الوظائف",
+	    "notify_activate_multi_employer":"تم تفعيل نظام أرباب العمل المتعددين",
 		"edit_employer_permission_confirmation":"هل أنت متأكد أنك تريد {{actionName}}؟",
 		"edit_employer_permissions":"تعديل أذونات صاحب العمل"
 	}
