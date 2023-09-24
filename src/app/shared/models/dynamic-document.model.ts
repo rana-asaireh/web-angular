@@ -6,6 +6,7 @@ export interface DynamicDocument {
 	content: string;
 	deleted: boolean;
 	created_by: CreatedBy;
+	created_at: string;
 }
 
 export interface DynamicDocumentsList {
