@@ -51,12 +51,12 @@
 				></hyr-button>
 				<div class="d-flex">
 					<hyr-button
-						[label]="'talent_acquisition.re_generate_new_offer' | translate: {stageName}"
+						[label]="'talent_acquisition.re_generate_new_stage_name' | translate: {stageName}"
 						*ngIf="canGenerateNewOffer() && editableMode"
 						(clicked)="regenerateNewOffer()"
 					></hyr-button>
 					<hyr-button
-						label="talent_acquisition.offers_history"
+						[label]="'talent_acquisition.stage_name_offers_history' | translate: {stageName}"
 						(clicked)="showOffersHistoryModal()"
 					></hyr-button>
 				</div>
@@ -70,6 +70,7 @@
 			[withRoutingDoc]="withRoutingDoc"
 			[applicationId]="applicationId"
 			[currentStageId]="currentStageId"
+			[stageName]="stageName"
 		></hyr-offers-list-history>
 	</ng-template>
 </div>

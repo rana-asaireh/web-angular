@@ -1,0 +1,87 @@
+<div class="bg-body pb-4" *ngIf="subscription">
+	<hyr-inviews-subscription-header [subscription]="subscription"></hyr-inviews-subscription-header>
+	<ng-container *ngIf="!isInviewsLoading && inviewsJobDetails">
+		<div class="mt-2" *ngIf="inviewsJobDetails?.name">
+			<span class="text-dark">
+				<strong>{{ 'inviews.job_name' | translate }} :</strong> {{ inviewsJobDetails?.name }}
+			</span>
+		</div>
+		<div class="p-4 mt-2 bg-white rounded">
+			<div *ngIf="inviewsInvitationStatus?.status">
+				<div class="font-weight-bold">
+					{{ 'inviews.' + inviewsInvitationStatus.status | translate }}
+				</div>
+				<div class="fs-14" *ngIf="showInvitationDate">
+					{{ 'inviews.invited_on' | translate }}
+					{{ inviewsInvitationStatus.invited_on | localizedDate: 'd MMM, y' }}
+				</div>
+			</div>
+			<div class="d-flex justify-content-between">
+				<div class="d-flex mt-2">
+					<hyr-button
+						*ngIf="
+							canSendInvitation &&
+							isSubscriptionActive &&
+							this.editableMode &&
+							this.application?.current_stage?.inviews_job
+						"
+						[label]="
+							!inviewsInvitationStatus?.status
+								? 'inviews.generate_inviews_invitation'
+								: 'inviews.resend_inviews_invitation_v1'
+						"
+						classes="btn-outline-primary btn-sm"
+						(clicked)="
+							!inviewsInvitationStatus?.status
+								? sendInviewsInvitation(false)
+								: sendInviewsInvitation(true)
+						"
+						[disabled]="isLoading"
+					></hyr-button>
+
+					<hyr-copy
+						*ngIf="
+							inviewsInvitationStatus?.status === STATUS.INVITED &&
+							inviewsInvitationStatus?.invitation_link
+						"
+						label="inviews.copy_link"
+						[valueToCopy]="inviewsInvitationStatus?.invitation_link + ''"
+					></hyr-copy>
+					<hyr-button
+						*ngIf="
+							inviewsInvitationStatus?.status === STATUS.INVITED &&
+							isSubscriptionActive &&
+							this.editableMode &&
+							this.application?.current_stage?.inviews_job
+						"
+						label="inviews.withdraw_the_invitation"
+						classes="ml-2 btn-outline-primary btn-sm"
+						(clicked)="withdrawInvitation()"
+						[disabled]="isLoading"
+					></hyr-button>
+				</div>
+			</div>
+		</div>
+
+		<div *ngIf="safeUrl && this.inviewsInterviewResult?.report_link" class="py-4 px-3">
+			<div class="border-black border-bottom d-flex justify-content-between pb-3">
+				<span class="text-dark font-weight-bold">{{ 'inviews.inviews_result' | translate }}</span>
+				<hyr-button
+					*ngIf="inviewsInterviewResult?.report_link"
+					label="inviews.download_report"
+					(clicked)="downloadInviewsReport()"
+					classes="btn-primary btn-lg"
+				></hyr-button>
+			</div>
+			<div class="mt-4">
+				<iframe [src]="safeUrl" frameborder="0" class="w-100 min-vh-100"></iframe>
+			</div>
+		</div>
+	</ng-container>
+	<div
+		*ngIf="!inviewsJobDetails"
+		class="d-flex justify-content-center align-items-center mt-2 bg-white rounded min-vh-50"
+	>
+		{{ 'inviews.no_job' | translate }}
+	</div>
+</div>

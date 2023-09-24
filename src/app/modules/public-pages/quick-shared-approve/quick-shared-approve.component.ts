@@ -21,7 +21,7 @@ import { Observable } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Stage } from '@shared/models/stages.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { capitalizeSentences } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-quick-shared-approve',
 	templateUrl: './quick-shared-approve.component.html',
@@ -78,7 +78,6 @@ export class QuickSharedApproveComponent implements OnInit {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
-		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -134,14 +133,7 @@ export class QuickSharedApproveComponent implements OnInit {
 					this.approver = data?.approver;
 					this.actionType = data?.action;
 					this.showPublicAction = !!!data.action_status;
-					const currentStage = this.jobPost.stages_clone?.find(
-						(stageClone: Stage) => stageClone._id === this.offer?.stage,
-					);
-					this.currentStageName =
-						currentStage?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]
-							?.name ||
-						currentStage?.name ||
-						'';
+					this.currentStageName = this.getCurrentStageName();
 				}
 			}
 		});
@@ -160,7 +152,9 @@ export class QuickSharedApproveComponent implements OnInit {
 			.subscribe(
 				() => {
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						this.translateService.instant('talent_acquisition.stage_name_approved_successfully', {
+							stageName: capitalizeSentences(this.currentStageName),
+						}),
 						{
 							classname: 'bg-success text-light',
 						},
@@ -184,7 +178,9 @@ export class QuickSharedApproveComponent implements OnInit {
 			.subscribe(
 				() => {
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
+							stageName: capitalizeSentences(this.currentStageName),
+						}),
 						{
 							classname: 'bg-success text-light',
 						},
@@ -258,6 +254,8 @@ export class QuickSharedApproveComponent implements OnInit {
 					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 					modal.componentInstance.publicActionId = this.actionToken;
+					modal.componentInstance.stageName = this.currentStageName;
+
 					modal.result.then(
 						result => {
 							this.isActionButtonDisabled = true;
@@ -295,7 +293,13 @@ export class QuickSharedApproveComponent implements OnInit {
 				confirmButtonLabel: 'talent_acquisition.save',
 			},
 			[this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION]: {
-				title: action ? 'talent_acquisition.accept_offer' : 'talent_acquisition.reject_offer',
+				title: action
+					? this.translateService.instant('job_seeker.stage_name_accept_offer', {
+							stageName: capitalizeSentences(this.currentStageName),
+					  })
+					: this.translateService.instant('job_seeker.stage_name_reject_offer', {
+							stageName: capitalizeSentences(this.currentStageName),
+					  }),
 				confirmButtonLabel: action ? 'talent_acquisition.acccept' : 'talent_acquisition.reject',
 				commentRequired: !action,
 			},
@@ -305,7 +309,9 @@ export class QuickSharedApproveComponent implements OnInit {
 				commentRequired: !action,
 			},
 			[this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION]: {
-				title: 'talent_acquisition.reject_offer',
+				title: this.translateService.instant('job_seeker.stage_name_reject_offer', {
+					stageName: capitalizeSentences(this.currentStageName),
+				}),
 				confirmButtonLabel: 'talent_acquisition.reject_reason',
 				commentRequired: !action,
 			},
@@ -360,7 +366,9 @@ export class QuickSharedApproveComponent implements OnInit {
 			.subscribe(
 				() => {
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+						this.translateService.instant('talent_acquisition.stage_name_approved_successfully', {
+							stageName: capitalizeSentences(this.currentStageName),
+						}),
 						{
 							classname: 'bg-success text-light',
 						},
@@ -383,7 +391,9 @@ export class QuickSharedApproveComponent implements OnInit {
 			})
 			.subscribe(() => {
 				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+					this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
+						stageName: capitalizeSentences(this.currentStageName),
+					}),
 					{
 						classname: 'bg-success text-light',
 					},
@@ -421,7 +431,11 @@ export class QuickSharedApproveComponent implements OnInit {
 			},
 		);
 	}
-
+	getCurrentStageName(): string {
+		return this.offer.stage
+			? this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, this.offer.stage)
+			: this.translateService.instant('job_seeker.offer');
+	}
 	openAcceptOfferModal(offerId: string): void {
 		this.applicationDetailService
 			.requiredApproveOfferFields({
@@ -435,6 +449,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 				modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
 				modal.componentInstance.publicActionId = this.actionToken;
+				modal.componentInstance.stageName = this.currentStageName;
 				if (data.joining_date) {
 					modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
 				}

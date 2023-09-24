@@ -39,7 +39,7 @@
 			<div
 				class="text-capitalize fs-15 pb-2"
 				[ngClass]="{ 'border-bottom  my-2': !last }"
-				*ngFor="let stage of historyItem?.stages; let last = last"
+				*ngFor="let stage of historyItem?.process_logs; let last = last"
 			>
 				<div class="fs-15 mt-2 mb-1">{{ stage?.at | localizedDate: 'short' }}</div>
 				<div [ngSwitch]="stage.stage?.name">
@@ -53,7 +53,8 @@
 						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
-						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }} {{ stage.by | fullName }}
+						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }}
+						{{ stage.created_by | fullName }}
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{
@@ -62,7 +63,8 @@
 						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
-						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage?.by | fullName }}
+						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }}
+						{{ stage?.created_by | fullName }}
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{
@@ -72,7 +74,7 @@
 					</div>
 					<div *ngSwitchCase="'Shared'">
 						{{ 'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate }}
-						{{ stage.by | fullName }}
+						{{ stage.created_by | fullName }}
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{
@@ -93,7 +95,7 @@
 						{{ 'talent_acquisition.candidate_has_been_sent_to' | translate }}
 						{{ translateField(stage.stage) }}
 						{{ 'talent_acquisition.by' | translate }}
-						{{ stage.by | fullName }}
+						{{ stage.created_by | fullName }}
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{
@@ -112,7 +114,9 @@
 		<ng-container *ngFor="let comment of stage?.stage?.comments">
 			<span *ngIf="isString(comment?.comment); else arrayOfComments">{{ comment.comment | translate }} </span>
 			<ng-template #arrayOfComments>
-				<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+				<span *ngFor="let item of comment.comment"
+					>{{ item | translate: { stageName: translateField(stage.stage) } }}
+				</span>
 			</ng-template>
 		</ng-container>
 	</p>

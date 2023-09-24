@@ -10,7 +10,11 @@ export const CONTROLLER_TYPES = {
 	COUNTER: 'counter',
 	PHONE_INPUT: 'phone-input',
 	EMAIL: 'email',
+	WILD_SLIDER: 'wild-slider',
 };
+
+export const WILD_SLIDER = 'wild_slider';
+
 export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
 	JOB_SEEKER: 'job-seeker',
 	JOB_POST: 'job-post',
@@ -130,6 +134,7 @@ export enum DROPDOWN_VALUES {
 	HOSPITAL = 'hospital',
 	CONTRACT_TYPES = 'contract_type',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
+	INVIEWS_JOBS = 'inviews_jobs',
 }
 
 export const REMINDERS_LIST = [

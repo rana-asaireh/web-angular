@@ -697,6 +697,13 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
 					},
 					{
+						title: 'inviews.inviews_targeted_profile',
+						link: '/admin/inviews',
+						hasPermission:
+							websiteSettings?.inviews_settings?.enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST),
+					},
+					{
 						title: 'settings.survey.survey_builder',
 						link: '/admin/survey-builder/',
 						hasPermission:

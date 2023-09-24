@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { apiPaths } from '../../api-paths';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-logo',
@@ -14,18 +15,22 @@ export class LogoComponent implements OnChanges {
 	failedToLoadImage = false;
 	logoName = '';
 	logoFullPath: any = undefined;
-	constructor(private themeService: ThemeService) {}
+	constructor(private themeService: ThemeService, private currentUserService: CurrentUserService) {}
 	ngOnChanges(): void {
 		this.loadImage();
 	}
 
 	loadImage() {
+		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.logoUrl?.length) {
 			this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.logoUrl));
 		} else if (this.loadDefaultLogo) {
 			this.themeService.themeObservable$.subscribe(theme => {
 				if (theme && theme.logo) {
-					this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
+					this.logoFullPath = apiPaths.files.getFile.replace(
+						'{file_key}',
+						encodeURIComponent(theme.logo?.translations?.[language] || theme.logo?.logo),
+					);
 				}
 			});
 		}

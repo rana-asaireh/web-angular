@@ -145,14 +145,16 @@ export class StagesBuilderService {
 		);
 	}
 
-	formatFormModelToAPIModel(formValue: any, templateId?: string): StageDto {
+	formatFormModelToAPIModel(form: any, templateId?: string): StageDto {
+		const formValue = form.value;
+		const formRawValue = form.getRawValue();
 		return {
 			name: formValue.name.trim(),
 			translations: {
 				EN: { name: formValue.name.trim() },
 				AR: { name: formValue.translationName.trim() },
 			},
-			skippable: !!formValue.skippable,
+			skippable: !!formRawValue.skippable,
 			inform_candidate_to_resign: !!formValue.inform_candidate_to_resign,
 			final_stage: false,
 			joining_date_required: !!formValue.joining_date_required,

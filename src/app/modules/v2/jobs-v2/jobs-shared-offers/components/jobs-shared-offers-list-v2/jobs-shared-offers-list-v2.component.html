@@ -11,7 +11,8 @@
 			[searchSchema]="jobsSharedOffersSchema"
 			(resetSearch)="reset($event)"
 			[websiteSettings]="websiteSettings"
-		></hyr-search-schema-builder>
+		>
+		</hyr-search-schema-builder>
 	</ng-template>
 </hyr-offcanvas-wrapper>
 
@@ -24,6 +25,14 @@
 			(resetSearch)="reset($event)"
 			[searchInputValue]="searchInputValue"
 			class="mb-4"
+		>
+			<ng-template #item>
+				<hyr-button
+					class="align-self-end"
+					label="talent_acquisition.export_to_excel"
+					(clicked)="exportExcel()"
+					type="btn-outline-primary"
+				></hyr-button> </ng-template
 		></hyr-page-header-wrapper>
 		<hyr-jobs-shared-offers-group-v2
 			[sharedOffers]="sharedOffers"

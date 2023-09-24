@@ -13,6 +13,10 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-schema';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 @Component({
 	selector: 'hyr-jobs-shared-offers-list-v2',
 	templateUrl: './jobs-shared-offers-list-v2.component.html',
@@ -41,6 +45,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 		private route: ActivatedRoute,
 		private router: Router,
 		public filtersV2Service: FiltersV2Service,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -100,5 +105,19 @@ export class JobsSharedOffersListV2Component implements OnInit {
 
 	offerUpdated(): void {
 		this.getSharedOffersList();
+	}
+
+	exportExcel(): void {
+		this.talentAcquisitionService
+			.exportExcelSharedOffer(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.params,
+					status: String(this.route.snapshot.params?.status),
+					page: undefined,
+				}),
+			)
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
 	}
 }

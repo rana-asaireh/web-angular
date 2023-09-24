@@ -16,6 +16,7 @@ import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-l
 import { OfferLetter } from '@shared/models/offer-letter';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal-v2.component';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -104,6 +105,13 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		}
 	}
 
+	getCurrentStageName(sharedOffer: SharedOffersModel): string {
+		return this.applicationDetailService.getCurrentStageName(
+			sharedOffer?.job_post?.stages_clone,
+			sharedOffer.stage._id,
+		);
+	}
+
 	loadPermissions(): void {
 		this.currentUserId = this.currentUserService.getUserData().user?._id;
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
@@ -156,6 +164,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	acceptOffer(
 		offerId: string,
 		approveData: { pad_signature?: string; signature_image: string; reason?: string },
+		stageName: string,
 	): void {
 		if (!this.websiteSettings?.acceptance_reason_required && !approveData.reason) {
 			// if the reason is not required & empty, we should not send the reason to the server so the server does not apply validation to it
@@ -165,7 +174,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			() => {
 				this.offerUpdated.emit();
 				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					this.translateService.instant('talent_acquisition.stage_name_approved_successfully', {
+						stageName: capitalizeSentences(stageName),
+					}),
 					{
 						classname: 'bg-success text-light',
 					},
@@ -177,7 +188,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		);
 	}
 
-	openRejectModal(offerId: string): void {
+	openRejectModal(sharedOffer: SharedOffersModel): void {
 		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
 		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
 		this.modalConfigInput.validation.required = true;
@@ -186,16 +197,19 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		modalReference.componentInstance.enableNotifyCandidate = false;
 		modalReference.result.then(
 			(result: { comment: string }) => {
+				const stageName = this.getCurrentStageName(sharedOffer);
 				if (result) {
 					this.isLoading = true;
-					this.rejectOffer(offerId, result.comment);
+					this.rejectOffer(sharedOffer._id, result.comment, stageName);
 				}
 			},
 			() => {},
 		);
 	}
 
-	openAcceptOfferModal(offerId: string): void {
+	openAcceptOfferModal(sharedOffer: SharedOffersModel): void {
+		const offerId = sharedOffer._id;
+		const stageName = this.getCurrentStageName(sharedOffer);
 		this.applicationDetailService
 			.requiredApproveOfferFields({ offerId, query: 'signature=true' })
 			.subscribe(data => {
@@ -203,11 +217,12 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+				modal.componentInstance.stageName = stageName;
 				modal.result.then(
 					result => {
 						if (result) {
 							this.isLoading = true;
-							this.acceptOffer(offerId, result);
+							this.acceptOffer(offerId, result, stageName);
 						}
 					},
 					() => {},
@@ -215,7 +230,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			});
 	}
 
-	rejectOffer(offerId: string, reason: string): void {
+	rejectOffer(offerId: string, reason: string, stageName: string): void {
 		this.applicationDetailService
 			.offerActionForApprovers({
 				status: 0,
@@ -226,7 +241,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				() => {
 					this.offerUpdated.emit();
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
+							stageName: capitalizeSentences(stageName),
+						}),
 						{
 							classname: 'bg-success text-light',
 						},
@@ -240,7 +257,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	findMoveToOfferStageTime(sharedOffer: SharedOffersModel): Date | undefined {
 		const offerStage = sharedOffer.job_application.stages?.find(stage => {
-			return stage.stage === sharedOffer.stage;
+			return stage.stage === sharedOffer.stage._id;
 		});
 		return offerStage?.at;
 	}

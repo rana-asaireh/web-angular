@@ -142,6 +142,7 @@ import { InterviewDateTimePopUpComponent } from './components/interviews/intervi
 import { DateComponent } from './components/date/date.component';
 import { HtmlPreviewComponent } from './components/html-preview/html-preview.component';
 import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
+import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 const components = [
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
@@ -271,6 +272,7 @@ const components = [
 	IconCardComponent,
 	DateComponent,
 	HtmlPreviewComponent,
+	WildSliderComponent,
 ];
 
 @NgModule({

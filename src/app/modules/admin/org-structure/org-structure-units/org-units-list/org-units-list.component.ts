@@ -33,6 +33,7 @@ export class OrgUnitsListComponent implements OnInit {
 	canDelete = false;
 	openedUnits: { [param: string]: boolean } = {};
 	availableLanguages: Language[] = [];
+	language = '';
 
 	constructor(
 		private orgUnitsList: OrgStructureUnitsService,
@@ -49,6 +50,7 @@ export class OrgUnitsListComponent implements OnInit {
 		this.loadOrgStructureLevels();
 		this.initRoles();
 		this.getAvailableSystemLanguages();
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		scrollTo();
 	}
 
