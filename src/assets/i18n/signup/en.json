@@ -19,12 +19,13 @@
     "national_id_placeholder": "Enter National ID",
     "editor_ltr": "LTR",
     "show_more": "Show More",
+    "by_clicking_signup_you_agree_to_our":"By Clicking Signup, You Agree to our",
+    "account_created_and_linked_with_uae_pass": "Your account has been created successfully and linked to your UAE Pass account",
     "jobseeker":"Jobseeker",
     "employer":"Employer",
     "join_us":"Join Us",
     "employer_signup_thanks":"Thanks For Creating Your Employer Account",
     "employer_signup_validated":"Your account will be validated in 24 hours",
     "happy_recruiting":"Happy Recruiting",
-    "go_to_landing_page":"Go To Landing Page",
-    "by_clicking_signup_you_agree_to_our":"By Clicking Signup, You Agree to our"
+    "go_to_landing_page":"Go To Landing Page"
 }}

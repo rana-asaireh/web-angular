@@ -20,6 +20,7 @@ import { SignupTypeComponent } from './signup-type/signup-type.component';
 import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
 import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { SuccessRegisteredComponent } from './employer-signup/success-registered/success-registered.component';
+import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.component';
 
 @NgModule({
 	declarations: [
@@ -35,6 +36,7 @@ import { SuccessRegisteredComponent } from './employer-signup/success-registered
 		EmployerSignupComponent,
 		SignupTypeComponent,
 		SuccessRegisteredComponent,
+		UaePassModalComponent,
 	],
 	imports: [
 		CommonModule,

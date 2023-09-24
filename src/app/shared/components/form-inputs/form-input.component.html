@@ -130,6 +130,13 @@
 			(inputChange)="phoneInputChanged($event)"
 		>
 		</hyr-phone-input>
+
+		<hyr-wild-slider
+			*ngSwitchCase="CONTROLLER_TYPES.WILD_SLIDER"
+			[input]="input"
+			[form]="form"
+			(valueChanged)="valueChanged.emit($event)"
+		></hyr-wild-slider>
 	</div>
 
 	<!-- Hint message -->

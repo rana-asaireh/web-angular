@@ -122,6 +122,8 @@ import { TextTimerComponent } from './components/text-timer/text-timer.component
 import { CopyComponent } from './components/copy/copy.component';
 import { ReloadModalComponent } from './components/reload-modal/reload-modal.component';
 import { HtmlPreviewComponent } from './components/html-preview/html-preview.component';
+import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
+import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -209,6 +211,7 @@ const components = [
 	ConvertScorePipe,
 	InfoCardComponent,
 	DashboardModalComponent,
+	DashboardExportComponent,
 	UpdateJoiningDateComponent,
 	RegistrationFormSectionFormComponent,
 	FocusRemoverDirective,
@@ -230,6 +233,7 @@ const components = [
 	CopyComponent,
 	ReloadModalComponent,
 	HtmlPreviewComponent,
+	WildSliderComponent,
 ];
 
 @NgModule({

@@ -1187,6 +1187,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = websiteSettings.zoom_settings?.required_fields?.client_secret;
+			formValue.inviews_enabled = !!websiteSettings.inviews_settings?.enabled;
+			formValue.inviews_api_link = websiteSettings.inviews_settings?.required_fields?.api_link;
+			formValue.inviews_secret_key = websiteSettings.inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
@@ -1476,6 +1479,9 @@ export class SettingsFormComponent implements OnInit {
 				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
 				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
 				zoom_client_secret: this.formGroup.getRawValue().zoom_client_secret,
+				inviews_enabled: this.formGroup.value.inviews_enabled,
+				inviews_api_link: this.formGroup.getRawValue().inviews_api_link,
+				inviews_secret_key: this.formGroup.getRawValue().inviews_secret_key,
 				default_currency: this.formGroup.value.default_currency,
 				...(this.formGroup.value.head_scripts && {
 					head_scripts: this.formGroup.value.head_scripts,

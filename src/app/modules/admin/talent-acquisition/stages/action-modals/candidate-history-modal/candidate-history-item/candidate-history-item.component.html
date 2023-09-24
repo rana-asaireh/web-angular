@@ -33,7 +33,7 @@
 	<div class="py-3">
 		<div>
 			<h6 class="">{{ 'talent_acquisition.communication_logs' | translate }}</h6>
-			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem?.stages">
+			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem?.process_logs">
 				<label class="fs-13">{{ stage?.at | localizedDate: 'short' }}</label>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
@@ -43,20 +43,22 @@
 						</p>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
-						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }} {{ stage.by | fullName }}
+						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }}
+						{{ stage.created_by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
 							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
-						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage?.by | fullName }}
+						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }}
+						{{ stage?.created_by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
 							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 					<div *ngSwitchCase="'Shared'">
 						{{ 'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate }}
-						{{ stage.by | fullName }}
+						{{ stage.created_by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
 							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
@@ -71,9 +73,11 @@
 						{{ 'talent_acquisition.candidate_has_been_sent_to' | translate }}
 						{{ translateField(stage.stage) }}
 						{{ 'talent_acquisition.by' | translate }}
-						{{ stage.by | fullName }}
+						{{ stage.created_by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage.comments">
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+							<span *ngFor="let item of comment.comment"
+								>{{ item | translate: { stageName: translateField(stage.stage) } }}
+							</span>
 						</p>
 					</div>
 				</div>

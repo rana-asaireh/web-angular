@@ -23,7 +23,9 @@
 				class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo"
 				*ngIf="!isFlatCard"
 			>
-				<hyr-logo [logoUrl]="jobPost?.basic_details?.org_structure?.logo"></hyr-logo>
+				<hyr-logo
+					[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPost?.basic_details?.org_structure?.logo?.logo"
+				></hyr-logo>
 			</div>
 			<div class="line m-3" *ngIf="isFlatCard"></div>
 			<div class="text-truncate job-information m-3">
@@ -42,7 +44,7 @@
 					{{ jobPost.extra_details?.job_country?.job_post }}
 				</div>
 				<div class="text-left">{{ jobPost?.publishing_date | localizedDate: 'd MMM, y' }}</div>
-				<div *ngIf="!isFlatCard" class="fs-12 text-left">
+				<div *ngIf="!isFlatCard && !isCurrentUserLoggedIn" class="fs-12 text-left">
 					<hyr-button
 						type="button"
 						classes="btn-link p-0"

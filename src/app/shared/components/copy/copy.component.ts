@@ -10,7 +10,8 @@ import { CopyText } from '@shared/models/copy-text.model';
 })
 export class CopyComponent {
 	@Input() copyText!: CopyText;
-	@Input() icon!: string;
+	@Input() label = '';
+	@Input() icon = '';
 	isCopied = false;
 
 	constructor(private toastService: ToastService, public translateService: TranslateService) {}

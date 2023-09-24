@@ -4,6 +4,7 @@ import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
+import { TranslationDropdownValue } from './translations.model';
 
 export interface WebsiteSettings {
 	_id: string;
@@ -29,7 +30,7 @@ export interface WebsiteSettings {
 	main_site_title?: string;
 	site_description?: string;
 	site_keywords?: string[];
-	logo: string;
+	logo: { logo: string; translations: TranslationDropdownValue };
 	primary_color: string;
 	secondary_color: string;
 	heading_color: string;
@@ -114,6 +115,7 @@ export interface WebsiteSettings {
 	upload_cv_educational_qualification_required: boolean;
 	upload_cv_expected_salary_percentage_range_enabled: boolean;
 	evaluation_form_general_comments_required: boolean;
+	inviews_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {
@@ -127,4 +129,9 @@ export interface WebsiteSettingsDefaultValues {
 	job_post_city?: DropdownListItem;
 	job_post_visa_status?: DropdownListItem;
 	interview_time_zone?: DropdownListItem;
+}
+
+export interface LogoTheme {
+	logo: string;
+	translations: TranslationDropdownValue;
 }

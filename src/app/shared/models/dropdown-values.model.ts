@@ -34,6 +34,7 @@ export interface Item {
 	translations: any;
 	key?: string;
 	fixed?: boolean;
+	inviews_id?: string;
 }
 
 export interface List {

@@ -34,7 +34,7 @@ export class ApplicationDocumentsListComponent implements OnInit {
 					: `(${document?.created_by?.roles[0]?.name})`
 				: '';
 
-		return `<div class='fs-16 text-headings'>
+		return `<div class='fs-16 text-headings text-capitalize'>
 		${document.name}
   </div>
   <div >

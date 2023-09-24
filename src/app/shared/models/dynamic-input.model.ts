@@ -117,6 +117,7 @@ export interface Option {
 	with_checkbox?: boolean;
 	secondary_label?: string | number;
 	filterConfig?: FilterConfig;
+	details?: any;
 }
 
 export interface Dependency {

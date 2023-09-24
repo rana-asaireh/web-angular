@@ -139,3 +139,13 @@ export interface UserEvent {
 		timeZone: string;
 	};
 }
+
+export interface UaePassUser {
+	access_token: string;
+	firstnameEN: string;
+	lastnameEN: string;
+	firstnameAR: string;
+	lastnameAR: string;
+	email: string;
+	uuid: string;
+}

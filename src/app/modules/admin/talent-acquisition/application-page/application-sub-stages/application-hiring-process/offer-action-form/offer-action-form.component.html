@@ -22,6 +22,7 @@
 			[isOfferEditModeActive]="isOfferEditModeActive"
 			(formSubmitted)="offerSubmitted($event)"
 			(isGenerateChanged)="isGenerateChanged($event)"
+			[stageName]="currentStageName"
 		></hyr-offer-details-form>
 	</div>
 	<div *ngIf="activeOffer && isOffersListShown">
@@ -37,12 +38,17 @@
 			[application]="application"
 			[jobPost]="jobPost"
 			[currentStageId]="application.current_stage.stage._id"
+			[stageName]="currentStageName"
 		></hyr-candidate-offer-letters-list>
 	</div>
 	<div *ngIf="activeOffer && activeOffer.shared_with_approvers">
-		<hyr-status-approvals-list [activeOffer]="activeOffer"></hyr-status-approvals-list>
+		<hyr-status-approvals-list
+			[activeOffer]="activeOffer"
+			[stageName]="currentStageName"
+		></hyr-status-approvals-list>
 	</div>
 	<div *ngIf="activeOffer && activeOffer.shared_with_candidate">
-		<hyr-submitted-offer-status-card [activeOffer]="activeOffer"> </hyr-submitted-offer-status-card>
+		<hyr-submitted-offer-status-card [activeOffer]="activeOffer" [stageName]="currentStageName">
+		</hyr-submitted-offer-status-card>
 	</div>
 </section>

@@ -113,7 +113,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			if (this.activatedRoute.snapshot.queryParams?.suggested) {
 				this.jobType.answer = ['suggested'];
 			}
-
+			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadOrganizationStructures();
 			this.loadPosts();

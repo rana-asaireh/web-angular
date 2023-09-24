@@ -11,6 +11,7 @@ import {
 	PASSWORD_STRENGTH_REGEX,
 } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -72,6 +73,7 @@ export class SignupFormComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -102,10 +104,22 @@ export class SignupFormComponent implements OnInit {
 				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
 			}
 		});
+
+		const queryParams = this.route.snapshot.queryParams;
+		if (queryParams.token) {
+			this.form.patchValue({
+				[this.firstName.key]: queryParams.first_name,
+				[this.lastName.key]: queryParams.last_name,
+				[this.email.key]: queryParams.email,
+			});
+			this.form.get(this.firstName.key)?.disable();
+			this.form.get(this.lastName.key)?.disable();
+			this.form.get(this.email.key)?.disable();
+		}
 	}
 	// on submit signup form will send the data to signup page
 	onSubmit = () => {
-		this.formData = this.form.value;
+		this.formData = this.form.getRawValue();
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};

@@ -39,7 +39,7 @@
 					>
 				</div>
 			</ng-template>
-			<div *ngFor="let comment of log.comments">
+			<div *ngFor="let comment of log.comments; let index = index">
 				<div class="d-flex flex-column mt-2 ml-3">
 					<span class="text-capitalize font-weight-bold">
 						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
@@ -65,7 +65,7 @@
 								*ngFor="let item of comment.comment; first as first"
 								class="font-italic opacity-4"
 								[ngClass]="first ? 'text-primary' : ''"
-								>{{ item | translate }}
+								>{{ item | translate: { stageName: getCurrentStageName(log) } }}
 							</span>
 						</span>
 					</ng-template>
@@ -82,7 +82,7 @@
 								class="font-italic opacity-4"
 								[ngClass]="first ? 'text-primary' : ''"
 							>
-								{{ item | translate }}
+								{{ item | translate: { stageName: getCurrentStageName(log) } }}
 							</span>
 							<p class="font-italic opacity-4" *ngIf="comment.reason">
 								<ng-container
@@ -106,7 +106,19 @@
 							</span>
 
 							<span>"</span>
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+							<span *ngFor="let item of comment.comment; let isLast = last"
+								>{{ item | translate: { stageName: getCurrentStageName(log) } }}
+								<ng-container
+									*ngIf="index===log.comments.length-1 && isLast && log?.inviews?.length && log.inviews?.[log.inviews.length-1]?.report_done &&log.inviews?.[log.inviews.length-1]?.invitation_id"
+								>
+									<a
+										class="cursor-pointer text-primary"
+										(click)="getInviewsReport(log.inviews?.[log.inviews.length-1])"
+										target="_blank"
+										>{{ 'inviews.click_here_to_download' | translate }}</a
+									>
+								</ng-container>
+							</span>
 							<span>"</span>
 						</div>
 						<span class="font-italic opacity-4" *ngIf="comment.caused_by">
@@ -127,7 +139,7 @@
 					</ng-template>
 				</div>
 			</div>
-			<hyr-process-log-stage-info [processLog]="log"></hyr-process-log-stage-info>
+			<hyr-process-log-stage-info [processLog]="log" [jobPost]="jobPost"></hyr-process-log-stage-info>
 		</div>
 	</div>
 </div>
