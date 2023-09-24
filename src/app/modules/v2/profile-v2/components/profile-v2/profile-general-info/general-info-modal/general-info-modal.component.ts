@@ -84,7 +84,7 @@ export class GeneralInfoModalComponent implements OnInit {
 	cv: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		key: 'cv',
-		label: 'job_seeker.cv',
+		label: 'job_seeker.cv_new',
 		config: {
 			hideTopLabel: true,
 			icon: 'ri-file-pdf-line',
