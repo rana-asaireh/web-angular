@@ -10,7 +10,8 @@
 		icon && !label ? 'icon-button' : '',
 		blockOn !== 'none' ? 'w-' + blockOn + '-100' : '',
 		isCenter ? 'justify-content-center' : '',
-		!label ? 'p-0' : ''
+		!label ? 'p-0' : '',
+		iconPosition === 'right' ? 'flex-row-reverse gap-1' : ''
 	]"
 	class="d-flex align-items-center text-capitalize btn"
 	[disabled]="disabled"

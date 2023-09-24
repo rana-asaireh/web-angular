@@ -1,76 +1,107 @@
-<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-	<div class="pb-4 pt-0">
-		<div class="mb-4">
-			<div class="d-flex p-15 justify-content-between mb-4">
-				<h5>{{ 'settings.email_templates.template_editor' | translate }}</h5>
-				<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
-			</div>
-
-			<div class="mb-4">
-				<hyr-languages-tabs
-					(changeLanguage)="changeLanguage($event)"
-					[selectedLanguage]="selectedLanguage"
-				></hyr-languages-tabs>
-			</div>
-
-			<div class="d-flex align-items-start flex-column mb-4" *ngIf="isDelayShown">
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="delayEnabledToggle"
-					(change)="onCheckboxIsDelayChange()"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					*ngIf="delayEnabledToggle.value"
-					[inputData]="delay"
-					[formGroup]="formGroup"
-				></hyr-dynamic-input-painter>
-			</div>
-			<p class="fs-14">
-				{{
-					(alertType === ALERT_TYPE.NOTIFICATION
-						? 'settings.notification_templates.template_editor_hint'
-						: 'settings.email_templates.template_editor_hint'
-					) | translate
-				}}
-			</p>
-			<div class="variables-list">
-				<div
-					class="d-inline-block gray-text primary-radius py-1 px-2 mr-2 fs-13"
-					*ngFor="let variable of emailTemplateVariables"
-				>
-					{{ variable }}
-				</div>
-			</div>
-		</div>
-		<div class="bg-body p-3 p-lg-5">
-			<div class="bg-white m-md-3 p-2 p-md-4 primary-radius primary-border">
-				<div class="d-flex justify-content-center my-5">
-					<hyr-logo></hyr-logo>
-				</div>
-				<div class="my-2 height-md">
-					<div class="mb-4">
-						<hyr-form-input [input]="subject" [form]="formGroup"></hyr-form-input>
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
+			<div class="pb-4 pt-0 text-left">
+				<div class="mb-3">
+					<div class="d-flex p-15 justify-content-between align-items-center px-4 py-4 pb-3">
+						<h5 class="my-0">{{ 'settings.email_templates.template_editor' | translate }}</h5>
+						<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
 					</div>
-					<hyr-editor [editorData]="editorContent" (changed)="editorContentChanged($event)"></hyr-editor>
+
+					<div class="bg-primary-100 p-3">
+						<hyr-languages-tabs
+							(changeLanguage)="changeLanguage($event)"
+							[selectedLanguage]="selectedLanguage"
+						></hyr-languages-tabs>
+					</div>
+
+					<div class="d-flex flex-column align-items-start p-4 gap-1" *ngIf="isDelayShown">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="delayEnabledToggle"
+							(change)="onCheckboxIsDelayChange()"
+						></hyr-dynamic-input-painter>
+						<div class="d-flex align-items-center gap-1 w-100">
+							<span *ngIf="!!delayEnabledToggle.value"
+								>{{ 'settings.days.after' | translate }} <sup class="text-danger">*</sup></span
+							>
+							<hyr-dynamic-input-painter
+								*ngIf="!!delayEnabledToggle.value"
+								[inputData]="delay"
+								[formGroup]="formGroup"
+								class="col-4"
+							></hyr-dynamic-input-painter>
+						</div>
+					</div>
+					<p class="text-heading fs-14 border-top px-4 pt-4">
+						{{
+							(alertType === ALERT_TYPE.NOTIFICATION
+								? 'settings.notification_templates.template_editor_hint'
+								: 'settings.email_templates.template_editor_hint'
+							) | translate
+						}}
+					</p>
+					<div class="border-bottom px-4 pb-3">
+						<div
+							class="d-inline-block text-heading rounded pt-2 pt-sm-0 pr-2 fs-13"
+							*ngFor="let variable of emailTemplateVariables"
+						>
+							<hyr-copy
+								[label]="variable"
+								background="bg-gray-700-light"
+								textColor="text-heading"
+								[valueToCopy]="variable"
+							></hyr-copy>
+						</div>
+					</div>
+				</div>
+				<div class="bg-white p-4">
+					<div>
+						<div class="d-flex justify-content-center">
+							<hyr-logo></hyr-logo>
+						</div>
+						<div class="my-2 height-md">
+							<div class="mb-4">
+								<hyr-form-input [input]="subject" [form]="formGroup"></hyr-form-input>
+							</div>
+							<hyr-editor
+								[editorData]="editorContent"
+								(changed)="editorContentChanged($event)"
+							></hyr-editor>
+						</div>
+					</div>
 				</div>
 			</div>
-			<div class="d-flex col-12 justify-content-end border-top mt-4">
-				<hyr-button *ngIf="canResetTemplate" label="others.reset" (clicked)="resetEmailTemplate()"></hyr-button>
-				<hyr-button
-					label="settings.email_templates.preview"
-					(clicked)="preview()"
-					*ngIf="alertType === ALERT_TYPE.EMAIL"
-					[disabled]="!formGroup.valid || !editorContent"
-				>
-				</hyr-button>
-				<hyr-button
-					*ngIf="canUpdate"
-					label="settings.email_templates.update"
-					[loading]="isLoading"
-					[disabled]="!formGroup.valid || !editorContent"
-				>
-				</hyr-button>
-			</div>
-		</div>
-	</div>
-</form>
+		</form>
+	</ng-template>
+</hyr-primary-card-wrapper>
+<div class="d-flex col-12 no-gutters justify-content-end px-0 mt-3 gap-1">
+	<hyr-button
+		class="col-2 w-lg-100"
+		[block]="true"
+		type="btn-secondary"
+		*ngIf="canResetTemplate"
+		label="others.reset"
+		(clicked)="resetEmailTemplate()"
+	></hyr-button>
+	<hyr-button
+		class="col-2 w-lg-100"
+		[block]="true"
+		type="btn-secondary"
+		label="settings.email_templates.preview"
+		(clicked)="preview()"
+		*ngIf="alertType === ALERT_TYPE.EMAIL"
+		[disabled]="!formGroup.valid || !editorContent"
+	>
+	</hyr-button>
+	<hyr-button
+		class="col-2 w-lg-100"
+		[block]="true"
+		*ngIf="canUpdate"
+		label="settings.email_templates.update"
+		[loading]="isLoading"
+		[disabled]="!formGroup.valid || !editorContent"
+		(clicked)="onSubmit()"
+	>
+	</hyr-button>
+</div>
