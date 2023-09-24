@@ -197,6 +197,7 @@
         "notice_period.1 month": "شهر",
         "notice_period.2 months": "شهرين",
         "reference_id_number": "الرقم المرجعي",
+        "ref_id": "الرقم المرجعي",
         "national_number": "الرقم الوطني",
         "enter_national_number": "أدخل الرقم الوطني",
         "enter_email": "أدخل البريد الإلكتروني",
@@ -706,6 +707,10 @@
         "file_uploaded_successfully": "تم رفع الملف بنجاح مع {{count}} ايميل",
         "file_upload_bulk_feedback":"التعليقات الجماعية باستخدام رفع الملف",
          "wrong_bulk_feedback_template": "هذا القالب غير مقبول، الرجاء تحميل قالب التعليقات الجماعية ثم استخدمها",
-         "approver_name": "اسم المعتمد"
-    }
+         "approver_name": "اسم المعتمد",
+         "applicant_details": "تفاصيل مقدم الطلب",
+         "more_details": "مزيد من التفاصيل",
+         "contact_information": "معلومات الاتصال"
+
+        }
 }

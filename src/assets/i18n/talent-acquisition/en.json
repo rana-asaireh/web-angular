@@ -178,6 +178,7 @@
         "last_seen": "Last Seen",
         "incomplete_profile": "Incomplete Profile",
         "reference_id": "Reference ID",
+        "ref_id": "Ref ID",
         "no_applicants_in_this_stage": "no applicants in this stage",
         "comments": "Comments",
         "functional_areas": "Functional Areas",
@@ -724,6 +725,10 @@
         "file_uploaded_successfully": "File uploaded successfully with {{count}} emails",
         "file_upload_bulk_feedback":"File upload bulk feedback",
         "wrong_bulk_feedback_template": "This is a wrong template to use, please download bulk feedback template then use it",
-         "approver_name": "Approver name"
+         "approver_name": "Approver name",
+         "applicant_details":"Applicant Details",
+         "more_details":"More Details",
+         "contact_information": "Contact Information"
+
     }
 }

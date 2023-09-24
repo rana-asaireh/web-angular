@@ -29,8 +29,8 @@ export class ApplicationPageComponent implements OnInit {
 	jobPost!: JobPost;
 	profile!: Profile;
 	stages: Stage[] = [];
-	hiringMgrsStr = '';
-	recruitersStr = '';
+	hiringManagers: string[] = [];
+	recruiters: string[] = [];
 	isAdmin = false;
 	isAgency = false;
 	actions: string[] = [
@@ -155,7 +155,8 @@ export class ApplicationPageComponent implements OnInit {
 				arr.push(hiringMgrStr);
 			}
 		}
-		this.hiringMgrsStr = arr.join(', ');
+		console.log(arr);
+		this.hiringManagers = arr;
 	}
 
 	// format recruiters as string
@@ -167,7 +168,7 @@ export class ApplicationPageComponent implements OnInit {
 				const recruiterStr = fullNamePipe.transform(recruiter as any);
 				arr.push(recruiterStr);
 			}
-			this.recruitersStr = arr.join(', ');
+			this.recruiters = arr;
 		}
 	}
 
