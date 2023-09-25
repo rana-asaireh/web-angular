@@ -5,6 +5,7 @@ import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.comp
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { Applicant } from '@shared/models/applicant';
 import { SuggestedDate } from '@shared/models/interview.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-reschedule-interview-request-modal',
@@ -14,6 +15,11 @@ import { SuggestedDate } from '@shared/models/interview.model';
 export class RescheduleInterviewRequestModalComponent {
 	@Input() application?: Applicant;
 	@Input() suggestedDates?: SuggestedDate;
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.reschedule_request',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+	};
 
 	constructor(public modal: NgbActiveModal, private ngbModal: NgbModal, private translateService: TranslateService) {}
 

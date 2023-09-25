@@ -1,10 +1,11 @@
 <hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 	<ng-template #itemTemplate>
-		<div class="w-100">
+		<div class="w-100 text-left">
 			<div class="d-flex justify-content-between align-items-center py-4 border-bottom">
 				<h6 class="col-12 col-sm-3 my-0">{{ 'talent_acquisition.interviewers_details' | translate }}</h6>
 				<div class="d-flex justify-content-between gap-1 pr-3">
 					<hyr-button
+						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
 						type="btn-secondary"
 						label="talent_acquisition.view_schedule"
 						(clicked)="viewCalendar()"
@@ -13,6 +14,7 @@
 						[block]="true"
 					></hyr-button>
 					<hyr-button
+						*ngIf="interviewsHistory.length >= 1"
 						type="btn-secondary"
 						label="talent_acquisition.interviews_history"
 						(clicked)="openInterviewHistoryModal()"
@@ -21,98 +23,25 @@
 						[block]="true"
 					></hyr-button>
 					<hyr-button
+						*ngIf="
+							websiteSettings?.job_seeker_can_reschedule_interview &&
+							activeInterview?.reschedule_suggestions &&
+							activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
+						"
 						type="btn-secondary"
 						label="talent_acquisition.reschedule_request"
 						[disabled]="isLoading"
 						(clicked)="openRescheduleRequestModal()"
+						icon="ri-restart-line"
 						class="w-lg-100"
 						[block]="true"
 					></hyr-button>
 				</div>
 			</div>
-			<!-- <div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="pb-4">
-			<div class="w-100 mb-4 p-3">
-				<div class="d-flex justify-content-between">
-					<h6 class="col-sm-3">{{ 'talent_acquisition.interview_details' | translate }}</h6>
-					<h6
-						class="text-success"
-						*ngIf="activeInterview.details.response && activeInterview.details.response.accepted"
-					>
-						{{ 'talent_acquisition.approved' | translate }}
-					</h6>
-					<h6
-						class="text-danger"
-						*ngIf="activeInterview.details.response && !activeInterview.details.response.accepted"
-						[ngbTooltip]="activeInterview.details.response.reason"
-					>
-						{{ 'talent_acquisition.rejected' | translate }}
-					</h6>
-				</div>
-				<div class="d-flex justify-content-between">
-					<hyr-interview-details class="col-sm-9" [interview]="activeInterview"></hyr-interview-details>
-					<div class="mt-2">
-						<hyr-button
-							*ngIf="interviewsHistory.length >= 1"
-							label="talent_acquisition.interviews_history"
-							(clicked)="openInterviewHistoryModal()"
-							classes="btn-sm btn-outline-primary mt-2"
-						></hyr-button>
-						<hyr-button
-							*ngIf="
-								websiteSettings?.job_seeker_can_reschedule_interview &&
-								activeInterview?.reschedule_suggestions &&
-								activeInterview?.reschedule_suggestions?.status !== RESCHEDULE_INTERVIEW_STATUS.REJECT
-							"
-							label="talent_acquisition.reschedule_request"
-							classes="btn-sm btn-outline-primary mt-2"
-							[disabled]="isLoading"
-							(clicked)="openRescheduleRequestModal()"
-						></hyr-button>
-					</div>
-				</div>
-				<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
-					<div class="col-sm-6">
-						<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
-					</div>
-					<hyr-interview-action-behalf-of-candidate
-						[interview]="activeInterview"
-						[editableMode]="editableMode"
-						[application]="application"
-						(refreshApplicant)="refreshApplicant.emit()"
-					></hyr-interview-action-behalf-of-candidate>
-				</div>
-			</div>
-		</div> -->
-			<div *ngIf="evaluationResults.length && interviewersForActiveInterview.length" class="bg-body">
-				<hyr-evaluation-results
-					[evaluationResults]="evaluationResults"
-					[jobPost]="jobPost"
-					[interviewsHistory]="interviewsHistory"
-					[interviewers]="interviewersForActiveInterview"
-					[application]="application"
-					[interview]="activeInterview"
-				></hyr-evaluation-results>
-			</div>
-			<div
-				*ngIf="
-					websiteSettings.interview_evaluation_approval_enabled &&
-					evaluationResults.length &&
-					activeInterview?.approvers?.length
-				"
-				class="bg-body py-3"
-			>
-				<hyr-evaluation-approvers
-					*ngIf="activeInterview?.shared_with_approvers"
-					[editableMode]="editableMode"
-					[activeInterview]="activeInterview"
-					(refreshApplicant)="refreshApplicant.emit()"
-				></hyr-evaluation-approvers>
-			</div>
 			<div
 				[formGroup]="interviewForm"
 				*ngIf="interviewTabInitialized && editMode"
-				class="d-flex flex-column align-items-start bg-white"
-				[ngClass]="{ 'p-3': !fullWidth }"
+				class="d-flex flex-column align-items-start"
 			>
 				<div *ngIf="bulkInterview && selectedInterviewees" class="d-flex align-items-center gap-1 mb-3">
 					<div
@@ -128,38 +57,14 @@
 					<hyr-form-input
 						[input]="interviewersDropdown"
 						[form]="interviewForm"
-						class="mb-3 w-100"
-						[ngClass]="{
-							'': interviewsHistory.length < 1,
-							'col-lg-3 col-12': interviewsHistory.length >= 1
-						}"
+						class="col-12 px-3 pt-3 mb-3 w-100"
 						(dropdownCleared)="interviewersDropdownCleared()"
 						(dropDownSearch)="interviewersDropdownSearched($event)"
 						(dropdownChanged)="interviewersDropdownChanged()"
 					></hyr-form-input>
-					<div
-						*ngIf="
-							interviewsHistory.length >= 1 || (microsoftSettingsEnabled && evaluationFormInputs?.length)
-						"
-						class="d-flex justify-content-end align-items-center col-12 col-lg-5 ml-3 p-0 mt-2"
-					>
-						<hyr-button
-							*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
-							label="talent_acquisition.view_schedule"
-							size="btn-sm"
-							(clicked)="viewCalendar()"
-						></hyr-button>
-
-						<hyr-button
-							label="talent_acquisition.interviews_history"
-							(clicked)="openInterviewHistoryModal()"
-							class="mx-2"
-							size="btn-sm"
-						></hyr-button>
-					</div>
 				</div>
 
-				<div class="d-flex flex-wrap px-0 mb-3" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
+				<div class="d-flex flex-wrap px-3 mb-3" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 					<p
 						*ngIf="!evaluationFormInputs?.length"
 						class="d-flex flex-column align-items-center justify-content-center text-warning text-left w-100 p-5 bg-gold-100 m-0"
@@ -193,7 +98,7 @@
 				</div>
 				<div
 					*ngIf="websiteSettings.interview_evaluation_approval_enabled"
-					class="d-flex w-100 border-bottom mb-3"
+					class="d-flex w-100 border-bottom px-3 mb-3"
 				>
 					<hyr-dynamic-input-painter
 						class="my-2 w-100"
@@ -204,7 +109,7 @@
 						[disabled]="!editableMode"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div class="col-10 px-0 pb-3">
+				<div class="col-10 px-3 pb-3">
 					<label class="text-black font-weight-bold text-capitalize mb-3 w-100">{{
 						'talent_acquisition.interview_duration' | translate
 					}}</label>
@@ -253,7 +158,7 @@
 						{{ 'talent_acquisition.interview_durations' | translate }}
 					</div>
 				</div>
-				<div class="col-12 py-3 px-0 border-bottom">
+				<div class="col-12 p-3 border-bottom">
 					<div
 						*ngIf="!bulkInterview"
 						class="btn-group btn-group-toggle w-25"
@@ -266,13 +171,14 @@
 							class="btn-outline-primary text-capitalize w-50"
 							*ngFor="let type of interviewTimeType"
 						>
-							<input
+							<input ngbButton type="radio" [value]="type" (click)="interviewTimeTypeClicked($event)" />
+							<!-- <input
 								[disabled]="!editableMode"
 								ngbButton
 								type="radio"
 								[value]="type"
 								(click)="interviewTimeTypeClicked($event)"
-							/>
+							/> -->
 							{{ type | translate }}
 						</label>
 					</div>
@@ -282,13 +188,14 @@
 						*ngIf="interviewForm.get('interviewTimeType')?.value === INTERVIEW_TIME_TYPE.CALENDER"
 						class="mt-3"
 					>
-						<div class="d-flex flex-wrap flex-xl-nowrap">
-							<div class="w-100">
+						<div class="d-flex flex-wrap flex-xl-nowrap p-3">
+							<div>
 								<ngb-datepicker
 									#dp
 									(dateSelect)="onDateSelection($event)"
 									[dayTemplate]="dayTemplate"
 									[minDate]="minDate"
+									class="custom-ngb-date-picker"
 								>
 								</ngb-datepicker>
 
@@ -305,7 +212,7 @@
 								#a="ngbAccordion"
 								[activeIds]="expandedDates"
 								[destroyOnHide]="false"
-								class="flex-grow-1 w-100 mt-3 mt-xl-0"
+								class="col-6 w-100 mt-3 mt-xl-0"
 							>
 								<ngb-panel
 									*ngFor="
@@ -319,41 +226,45 @@
 								>
 									<ng-template ngbPanelHeader let-opened="opened">
 										<button
-											class="text-headings text-capitalize font-weight-bold d-flex align-items-center justify-content-between w-100 border-0"
+											class="text-capitalize bg-primary-100 rounded-lg font-weight-bold d-flex align-items-center justify-content-center p-2 w-100 border-0"
 											[ngClass]="{ 'mt-3': !first }"
 											ngbPanelToggle
 										>
 											<div class="mx-2 d-flex justify-content-center align-items-center">
 												{{ fromNgbDateToDate(dateObject) | localizedDate: 'd MMM, y' }}
 											</div>
-											<span class="material-icons" *ngIf="!opened"> add </span>
-											<span class="material-icons" *ngIf="opened"> remove </span>
+											<i class="ri-add-circle-line" *ngIf="!opened"></i>
+											<i class="ri-delete-bin-5-line tex-danger" *ngIf="opened"></i>
 										</button>
 									</ng-template>
 									<ng-template ngbPanelContent>
 										<div class="w-100">
-											<div *ngFor="let control of dateObject.slots.controls; index as i">
-												<div class="d-flex justify-content-between">
-													<hyr-form-input
-														[input]="timeSlotSchema"
-														[form]="getFromGroup(control)"
-													></hyr-form-input>
-													<div *ngIf="dateObject.slots.controls.length > 1">
-														<hyr-button
-															icon="delete"
-															(clicked)="removeTimeSlot(i, dateObjectIndex)"
-														>
-														</hyr-button>
-													</div>
+											<div
+												*ngFor="let control of dateObject.slots.controls; index as i"
+												class="d-flex no-gutters justify-content-between align-items-center"
+											>
+												<hyr-form-input
+													[input]="timeSlotSchema"
+													[form]="getFromGroup(control)"
+													class="col-10 mb-3"
+												></hyr-form-input>
+												<div *ngIf="dateObject.slots.controls.length > 1">
+													<hyr-button
+														icon="ri-delete-bin-5-line"
+														(clicked)="removeTimeSlot(i, dateObjectIndex)"
+														type="btn-outline-danger"
+													>
+													</hyr-button>
 												</div>
 											</div>
-
-											<hyr-button
-												label="talent_acquisition.add"
-												icon="add"
-												(clicked)="addTimeSlot(dateObject)"
-											>
-											</hyr-button>
+											<div class="mt-3">
+												<hyr-button
+													label="talent_acquisition.add_new"
+													(clicked)="addTimeSlot(dateObject)"
+													type="btn-secondary"
+												>
+												</hyr-button>
+											</div>
 										</div>
 									</ng-template>
 								</ngb-panel>
@@ -365,13 +276,14 @@
 							</div>
 						</div>
 					</div>
-					<div *ngIf="websiteSettings?.suggest_interview_date && suggestedDates?.dates?.length">
+					<div class="p-3" *ngIf="websiteSettings?.suggest_interview_date && suggestedDates?.dates?.length">
 						<hyr-interview-suggested-dates
 							[suggestedDates]="suggestedDates"
-							headerClass="fs-20"
+							headerClass="fs-16"
 						></hyr-interview-suggested-dates>
 					</div>
 					<div
+						class="p-3"
 						*ngIf="
 							websiteSettings?.job_seeker_can_reschedule_interview &&
 							candidateSuggestedDates?.dates?.length
@@ -380,7 +292,7 @@
 						<hyr-interview-suggested-dates
 							[suggestedDates]="candidateSuggestedDates"
 							title="talent_acquisition.candidate_suggested_date"
-							headerClass="fs-20"
+							headerClass="fs-16"
 						></hyr-interview-suggested-dates>
 					</div>
 					<div
@@ -390,39 +302,37 @@
 						<hyr-form-input
 							[input]="timeZoneDropdown"
 							[form]="interviewForm"
+							class="col-12 col-md-6 px-3"
+						></hyr-form-input>
+						<hyr-form-input
+							[input]="date"
+							[form]="interviewForm"
 							class="col-12 col-md-6 pr-3"
 						></hyr-form-input>
-						<hyr-form-input [input]="date" [form]="interviewForm" class="col-12 col-md-6"></hyr-form-input>
-						<div class="d-flex no-gutters w-100 mt-2">
-							<hyr-form-input
-								[input]="time"
-								[form]="interviewForm"
-								class="col-12 col-md-6 pr-3"
-							></hyr-form-input>
-							<hyr-form-input
-								[input]="locationDropdown"
-								[form]="interviewForm"
-								(dropDownSearch)="locationsDropdownSearched($event)"
-								*ngIf="interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.FACE_TO_FACE"
-								class="col-12 col-md-6"
-							></hyr-form-input>
-						</div>
-						<div *ngIf="bulkInterview" class="d-flex no-gutters w-100">
-							<hyr-form-input
-								[input]="toDate"
-								[form]="interviewForm"
-								class="col-12 col-md-6 pr-3"
-							></hyr-form-input>
-							<hyr-form-input
-								[input]="toTime"
-								[form]="interviewForm"
-								class="col-12 col-md-6"
-							></hyr-form-input>
-						</div>
+						<hyr-form-input
+							[input]="time"
+							[form]="interviewForm"
+							class="col-12 col-md-6 px-3 pt-3"
+						></hyr-form-input>
+					</div>
+					<div *ngIf="bulkInterview" class="d-flex no-gutters w-100 px-3">
+						<hyr-form-input
+							[input]="toDate"
+							[form]="interviewForm"
+							class="col-12 col-md-6 pr-3"
+						></hyr-form-input>
+						<hyr-form-input
+							[input]="toTime"
+							[form]="interviewForm"
+							class="col-12 col-md-6"
+						></hyr-form-input>
 					</div>
 				</div>
-				<div class="d-felx flex-column col-12 mt-3 px-0">
-					<label class="text-capitalize text-color font-weight-bold w-100 mb-3">
+				<div
+					class="d-felx flex-column col-12 mt-3 px-3"
+					[ngClass]="{ 'pb-3': interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.FACE_TO_FACE }"
+				>
+					<label class="text-black text-capitalize font-weight-bold w-100 mb-3">
 						{{ 'talent_acquisition.interview_channel' | translate }}
 					</label>
 					<hyr-form-input
@@ -433,18 +343,29 @@
 					</hyr-form-input>
 				</div>
 
+				<div
+					*ngIf="interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.FACE_TO_FACE"
+					class="d-flex no-gutters w-100 px-3 pb-3 mt-2"
+				>
+					<hyr-form-input
+						[input]="locationDropdown"
+						[form]="interviewForm"
+						(dropDownSearch)="locationsDropdownSearched($event)"
+						class="col-12 col-md-6"
+					></hyr-form-input>
+				</div>
 				<div class="col-12 px-0" *ngIf="interviewForm.value.interviewChannel === INTERVIEW_CHANNEL.ONLINE">
-					<label class="text-capitalize text-color font-weight-bold w-100 mt-3">
+					<label class="text-black text-capitalize font-weight-bold w-100 px-3 mt-3">
 						{{ 'talent_acquisition.interview_platform' | translate }}<sup class="text-danger px-1">*</sup>
 					</label>
-					<div class="mt-2 border-bottom pb-3">
+					<div class="mt-2 border-bottom px-3 pb-3">
 						<hyr-form-input
 							[input]="meetingLinkType"
 							[form]="interviewForm"
 							(radioUpdated)="meetingTypeUpdated()"
 						></hyr-form-input>
 					</div>
-					<div class="mt-3">
+					<div class="mt-3 px-3 pb-3">
 						<label
 							*ngIf="msteamsIntegrationEnabled() || zoomIntegrationEnabled()"
 							class="text-capitalize text-color font-weight-bold w-100 mb-3"
@@ -469,7 +390,7 @@
 							* {{ 'talent_acquisition.generated_hint' | translate }}
 						</span>
 					</div>
-					<div class="d-flex align-items-center no-gutters w-100 mt-3">
+					<div class="d-flex align-items-center no-gutters w-100 px-3 pb-3">
 						<hyr-form-input
 							class="col-12 col-md-6 pr-3"
 							[input]="interviewId"

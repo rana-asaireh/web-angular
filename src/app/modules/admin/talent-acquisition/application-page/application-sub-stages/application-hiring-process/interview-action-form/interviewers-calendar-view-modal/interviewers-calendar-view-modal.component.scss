@@ -1,0 +1,36 @@
+::ng-deep {
+	.fc-header-toolbar.fc-toolbar {
+		display: flex;
+		justify-content: center !important;
+		align-items: center !important;
+	}
+
+	.fc-today-button {
+		display: none !important; /* Hide the "Today" button */
+	}
+
+	.fc-col-header-cell {
+		font-size: 14px;
+		background-color: white !important;
+		height: 80px !important;
+		.fc-scrollgrid-sync-inner {
+			height: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			.fc-col-header-cell-cushion {
+				color: black !important;
+			}
+		}
+	}
+	.fc-timegrid-slots {
+		tbody {
+			tr {
+				height: 40px !important;
+			}
+		}
+	}
+	.fc .fc-timegrid-slot-minor {
+		border-top-style: none !important;
+	}
+}

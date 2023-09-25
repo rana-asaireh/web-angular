@@ -1,8 +1,30 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
-	<ng-template #itemTemplate>
-		<hyr-evaluation-approvers
-			[editableMode]="editableMode"
-			[activeInterview]="interview"
-		></hyr-evaluation-approvers>
-	</ng-template>
-</hyr-modal-wrapper>
+<div class="approvers-modal">
+	<hyr-modal-wrapper [modalSchema]="modalSchema">
+		<ng-template #itemTemplate>
+			<div class="d-flex flex-column">
+				<div
+					*ngFor="let approver of interview?.approvers"
+					class="d-flex justify-content-between align-items-center border-bottom border-top px-4 py-3"
+				>
+					<span class="font-weight-bold">{{ approver?.by?.full_name }}</span>
+
+					<label *ngIf="approver.status === EVALUATION_APPROVAL_STATUS.ACCEPTED">
+						<span class="text-success font-weight-bold">
+							{{ 'talent_acquisition.approved' | translate }}
+						</span>
+					</label>
+					<label *ngIf="approver.status === EVALUATION_APPROVAL_STATUS.REJECTED">
+						<span class="text-danger font-weight-bold">
+							{{ 'talent_acquisition.rejected' | translate }}
+						</span>
+					</label>
+					<label *ngIf="approver.status === EVALUATION_APPROVAL_STATUS.PENDING">
+						<span class="text-heading font-weight-bold">
+							{{ 'talent_acquisition.waiting_approver_action' | translate }}
+						</span>
+					</label>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-modal-wrapper>
+</div>

@@ -13,7 +13,7 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<hyr-interview-action-form
+	<hyr-bulk-interview
 		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
 		[stageToView]="stageToView"
@@ -31,7 +31,7 @@
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
 	>
-	</hyr-interview-action-form>
+	</hyr-bulk-interview>
 
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action
@@ -124,7 +124,7 @@
 
 					<div>
 						<div class="d-md-flex justify-content-md-end">
-							<div class="d-flex">
+							<div class="d-flex gap-1">
 								<hyr-button
 									*ngIf="
 										isCurrentUseAJobPostRecruiter() &&
@@ -135,6 +135,8 @@
 									[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 									(clicked)="moveToThePreviousStage()"
 									[disabled]="isLoading"
+									[block]="true"
+									class="w-lg-100"
 								>
 								</hyr-button>
 								<hyr-button
@@ -148,6 +150,8 @@
 										editableMode &&
 										!activeInterview?.shared_with_approvers
 									"
+									[block]="true"
+									class="w-lg-100"
 								>
 								</hyr-button>
 								<hyr-button
@@ -160,6 +164,8 @@
 									[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
 									(clicked)="moveToTheNextStage()"
 									[disabled]="isLoading"
+									[block]="true"
+									class="w-lg-100"
 								>
 								</hyr-button>
 								<hyr-button
@@ -175,6 +181,8 @@
 											? 'talent_acquisition.reschedule_interview'
 											: 'talent_acquisition.invite_candidate'
 									"
+									[block]="true"
+									class="w-lg-100"
 								>
 								</hyr-button>
 								<hyr-button
@@ -190,6 +198,8 @@
 											? 'talent_acquisition.re_invite_to_assessment'
 											: 'talent_acquisition.invite_to_assessment'
 									"
+									[block]="true"
+									class="w-lg-100"
 								>
 								</hyr-button>
 							</div>
@@ -203,6 +213,9 @@
 									editableMode
 								"
 								[disabled]="isLoading"
+								type="btn-secondary"
+								[block]="true"
+								class="w-lg-100 pl-2"
 							>
 							</hyr-button>
 						</div>

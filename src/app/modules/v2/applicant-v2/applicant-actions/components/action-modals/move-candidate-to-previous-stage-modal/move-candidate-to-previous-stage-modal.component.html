@@ -11,7 +11,7 @@
 		</div>
 
 		<ng-template #buttonsTemplate>
-			<div *ngIf="canMoveCandidate()">
+			<div class="d-flex align-items-center gap-2" *ngIf="canMoveCandidate()">
 				<hyr-button label="others.no" (clicked)="closeModalFunction()"></hyr-button>
 				<hyr-button classes="btn-primary" label="others.yes" (clicked)="onSubmit()"></hyr-button>
 			</div>

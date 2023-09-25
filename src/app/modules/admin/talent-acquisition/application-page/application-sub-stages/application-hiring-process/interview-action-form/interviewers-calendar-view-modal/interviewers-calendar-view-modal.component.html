@@ -1,29 +1,29 @@
-<div class="modal-header border-0">
-	<h5 class="modal-title m-auto text-nowrap">
-		{{ 'talent_acquisition.schedule' | translate }}
-	</h5>
-</div>
-<div class="modal-body">
-	<div
-		class="d-flex justify-content-center align-items-center w-100 h-100 position-absolute z-index-11"
-		*ngIf="loading"
-	>
-		<div class="spinner-border text-primary" role="status">
-			<span class="sr-only">{{ 'others.loading' | translate }}</span>
-		</div>
-	</div>
-	<full-calendar *ngIf="calendarOptions" #calendar [options]="calendarOptions">
-		<ng-template #eventContent let-event>
-			<div class="fc-event-main-frame" [ngbTooltip]="event.timeText + ' - ' + event.event.title" container="body">
-				<div class="fc-event-title-container">
-					<div class="fc-event-title fc-sticky text-center">
-						{{ event.event.extendedProps?.initials || event.event.title }}
-					</div>
-				</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="modal.close()">
+	<ng-template #itemTemplate>
+		<div
+			class="d-flex justify-content-center align-items-center w-100 h-100 position-absolute z-index-11"
+			*ngIf="loading"
+		>
+			<div class="spinner-border text-primary" role="status">
+				<span class="sr-only">{{ 'others.loading' | translate }}</span>
 			</div>
-		</ng-template>
-	</full-calendar>
-</div>
-<div class="modal-footer justify-content-center border-0">
-	<hyr-button class="px-4" (clicked)="modal.close()" label="others.close"> </hyr-button>
-</div>
+		</div>
+		<div class="bg-white rounded-lg border pt-4 shadow-lg">
+			<full-calendar *ngIf="calendarOptions" #calendar [options]="calendarOptions">
+				<ng-template #eventContent let-event>
+					<div
+						class="fc-event-main-frame"
+						[ngbTooltip]="event.timeText + ' - ' + event.event.title"
+						container="body"
+					>
+						<div class="fc-event-title-container">
+							<div class="fc-event-title fc-sticky text-center">
+								{{ event.event.extendedProps?.initials || event.event.title }}
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</full-calendar>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

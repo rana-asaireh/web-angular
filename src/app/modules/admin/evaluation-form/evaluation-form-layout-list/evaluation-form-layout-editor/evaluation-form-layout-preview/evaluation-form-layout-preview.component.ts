@@ -41,7 +41,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() interview?: InterviewGETModel;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
-	modalSchema: ModalWrapper = { submitLabel: 'others.print' };
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', submitLabel: 'others.print' };
 	evaluationFormScore!: number;
 
 	hideQuestionWeight = false;
