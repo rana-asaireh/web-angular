@@ -38,7 +38,7 @@
 			[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
 		/>
 		<label
-			class="custom-control-label"
+			class="custom-control-label text-capitalize"
 			[class.custom-control-label-filter]="input.config?.filterStyle"
 			[ngClass]="{
 				clickable: !input?.config?.isDisabled,
@@ -84,7 +84,7 @@
 				[attr.disabled]="input?.config?.isDisabled ? input.config?.isDisabled : null"
 				(change)="inputChanged(radio.value)"
 			/>
-			<label class="m-0 cursor-pointer" [for]="input.key + i">
+			<label class="text-capitalize m-0 cursor-pointer" [for]="input.key + i">
 				<span [ngClass]="radio.icon"></span> {{ radio.label | translate }}
 			</label>
 		</div>

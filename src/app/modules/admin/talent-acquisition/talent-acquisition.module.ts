@@ -88,6 +88,7 @@ import { InterviewersCalendarViewModalComponent } from './application-page/appli
 import { InterviewSuggestedDatesComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-suggested-dates/interview-suggested-dates.component';
 import { RescheduleInterviewRequestModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { BulkFeedbackFileUploadCheckModalComponent } from './components/bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
+import { BulkInterviewComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/bulk-interview/bulk-interview.component';
 
 const declarations = [
 	StagesListComponent,
@@ -173,6 +174,7 @@ const declarations = [
 		InterviewersCalendarViewModalComponent,
 		InterviewSuggestedDatesComponent,
 		RescheduleInterviewRequestModalComponent,
+		BulkInterviewComponent,
 	],
 	imports: [
 		CommonModule,

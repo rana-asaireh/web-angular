@@ -16,12 +16,6 @@
 				>
 					{{ unit?.translations?.[lang]?.name || unit.name
 
-
-
-
-
-
-
 					}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 				</span>
 			</div>
@@ -70,7 +64,7 @@
 		<div *ngIf="!application" class="col-12">
 			<hyr-spinner></hyr-spinner>
 		</div>
-		<div class="col-12 col-lg-9 px-1" *ngIf="application">
+		<div class="col-12 col-md-9 px-1" *ngIf="application">
 			<hyr-application-stages
 				[application]="application"
 				[stages]="stages"
