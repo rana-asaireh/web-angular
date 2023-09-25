@@ -88,6 +88,9 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			{ _id: '6', option: 'settings.days.six_days' },
 			{ _id: '7', option: 'settings.days.seven_days' },
 		],
+		config: {
+			hideTopLabel: true,
+		},
 	};
 	ALERT_TYPE = ALERT_TYPE;
 

@@ -1,10 +1,10 @@
-<ul ngbNav #nav="ngbNav" class="nav-tabs" [activeId]="selectedLanguage">
+<ul ngbNav #nav="ngbNav" [activeId]="selectedLanguage">
 	<li
 		ngbNavItem
 		*ngFor="let dictionaryLanguage of dictionaryLanguages"
 		[ngbNavItem]="dictionaryLanguage.abbreviation"
 	>
-		<a ngbNavLink (click)="changeLanguage.emit(dictionaryLanguage.abbreviation)">
+		<a class="text-heading fs-14" ngbNavLink (click)="changeLanguage.emit(dictionaryLanguage.abbreviation)">
 			{{ dictionaryLanguage?.native_name || dictionaryLanguage?.name }}
 		</a>
 	</li>
