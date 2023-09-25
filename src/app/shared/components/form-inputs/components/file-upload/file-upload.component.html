@@ -66,10 +66,7 @@
 				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
-		<div
-			class="mx-2 align-self-center"
-			*ngIf="input.config?.mainHint || input.config?.subHint || input.config?.showPreviewFile"
-		>
+		<div class="mx-2 align-self-center">
 			<h5 class="d-flex fs-18">
 				{{ input.config?.mainHint | translate }}
 				<span
@@ -81,6 +78,17 @@
 			</h5>
 
 			<span class="d-flex fs-14 text-body">{{ input.config?.subHint | translate }}</span>
+
+			<span class="d-flex fs-14 text-body">{{
+				'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize }
+			}}</span>
+
+			<span class="d-flex fs-14 text-body" [ngbTooltip]="(input.config?.extensions || ALL_EXTENSIONS).join(', ')"
+				>{{ 'job_seeker.allowed_format' | translate }}
+				<ng-container *ngIf="shownFormats">
+					{{ shownFormats }}
+				</ng-container>
+			</span>
 			<a class="fs-14" *ngIf="input.config?.showPreviewFile && fileName" (click)="downloadFile()">{{
 				'others.preivew_file' | translate
 			}}</a>

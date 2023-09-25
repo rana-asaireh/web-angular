@@ -43,12 +43,13 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	showDeleteIcon = false;
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
 	isCursorNotAllowed = false;
+	shownFormats = '';
 
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 	) {
 		this.input = {
@@ -94,6 +95,11 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 			});
 		} else if (!this.input.value && !this.form.value?.[this.input.key] && this.uploader) {
 			this.uploader.setFiles([]);
+		}
+
+		if (changes?.input?.currentValue) {
+			console.log(this.input);
+			this.showFileExtensions();
 		}
 	}
 
@@ -153,5 +159,12 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		this.uploadService.loadFile(this.fileName).subscribe((data: any) => {
 			downloadFileUsingBlob(this.fileName, data);
 		});
+	}
+
+	showFileExtensions(): void {
+		this.shownFormats = (this.input.config?.extensions?.length > 3
+			? this.input.config?.extensions.slice(0, 3).concat(...['. . .'])
+			: this.input.config?.extensions || this.ALL_EXTENSIONS
+		)?.join(this.translateService.instant('others.comma') + ' ');
 	}
 }
