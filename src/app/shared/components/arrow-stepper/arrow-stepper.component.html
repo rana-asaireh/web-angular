@@ -1,32 +1,40 @@
-<ul class="d-flex flex-row stepper flex-wrap mb-0 pt-2">
-	<li
-		class="stepper-item mb-2"
-		*ngFor="let step of steps; index as i"
-		[ngClass]="[
-			size,
-			step.name ? '' : 'd-none',
-			activatePrevious && i <= activeStepIndex ? 'bg-primary text-white' : '',
-			clickable || step.clickable ? 'cursor-pointer' : '',
-			(clickable || step.clickable) && highlightedStep === i ? 'bg-primary text-white' : ''
-		]"
-		(click)="clickable || step.clickable ? setActiveStep(step, i) : ''"
-		[ngbTooltip]="subTitle"
-	>
-		<div class="d-flex flex-column align-items-start justify-content-center h-100 py-2 pl-5 inner-text">
-			<span [ngClass]="[size === 'lg' ? 'fs-13' : 'fs-12']" *ngIf="subTitle">
-				{{ subTitle | translate }}
-				{{ i + 1 }}
-			</span>
-			<span
-				class="text-capitalize primary-text"
+<hyr-stepper>
+	<ng-template #itemTemplate>
+		<ul class="d-flex flex-row stepper mb-0 pt-2 px-0">
+			<li
+				class="stepper-item position-relative mb-2"
+				*ngFor="let step of steps; index as i"
 				[ngClass]="[
-					activatePrevious && i <= activeStepIndex ? 'text-white' : '',
-					size === 'lg' ? 'fs-14' : 'fs-13'
+					size,
+					step.name ? '' : 'd-none',
+					activatePrevious && i <= activeStepIndex ? 'bg-success-30' : 'bg-white',
+					clickable || step.clickable ? 'cursor-pointer' : '',
+					(clickable || step.clickable) && highlightedStep === i ? 'bg-primary text-white' : ''
 				]"
-				[title]="step.translations?.[LANGUAGE]?.name || step.name"
+				(click)="clickable || step.clickable ? setActiveStep(step, i) : ''"
+				[ngbTooltip]="subTitle"
 			>
-				{{ step.translations?.[LANGUAGE]?.name || step.name }}
-			</span>
-		</div>
-	</li>
-</ul>
+				<div class="d-flex flex-column align-items-center justify-content-center h-100 py-2 inner-text">
+					<span [ngClass]="[size === 'lg' ? 'fs-13' : 'fs-12']" *ngIf="subTitle">
+						{{ subTitle | translate }}
+						{{ i + 1 }}
+					</span>
+					<span
+						class="text-capitalize primary-text d-flex align-items-center"
+						[ngClass]="[
+							activatePrevious && i <= activeStepIndex ? 'text-darker-green font-weight-bolder' : '',
+							size === 'lg' ? 'fs-14' : 'fs-13'
+						]"
+						[title]="step.translations?.[LANGUAGE]?.name || step.name"
+					>
+						<i
+							class="ri-checkbox-circle-fill fs-16 mr-1"
+							[ngClass]="[activatePrevious && i <= activeStepIndex ? 'text-darker-green' : 'opacity-10']"
+						></i
+						>{{ step.translations?.[LANGUAGE]?.name || step.name }}
+					</span>
+				</div>
+			</li>
+		</ul>
+	</ng-template>
+</hyr-stepper>
