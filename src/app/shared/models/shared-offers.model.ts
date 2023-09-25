@@ -5,6 +5,7 @@ import { JobSeeker } from './applicant';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { Applicant } from './applicant';
 import { User } from '@shared/models/user.model';
+import { Stage } from './stages.model';
 
 export interface ApprovedByJobseeker {
 	approved: number;
@@ -49,13 +50,13 @@ export interface SharedOffersModel {
 	updated_at: Date;
 	current_approver: string[];
 	job_post: JobPost;
-	job_seeker: JobSeeker;
+	jobseeker: JobSeeker;
 	job_application: Applicant;
 	org_structure: string;
 	recruiters: string[];
 	hiring_managers: string[];
 	approvers: Approver[];
-	stage: string;
+	stage: Stage;
 }
 
 export interface SharedOffersModels extends PaginatedResponse {
@@ -68,4 +69,12 @@ export interface JobOffers {
 	data: SharedOffersModel[];
 	_id: string;
 	isLoading?: boolean;
+}
+
+export interface SharedFilter {
+	page: number;
+	status: number;
+	job_title?: string;
+	date_from?: string;
+	date_to?: string;
 }

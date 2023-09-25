@@ -14,13 +14,14 @@
 	(phoneInputChange)="phoneUpdated($event, inputData)"
 	[datepickerDisabled]="disabled"
 	(uploadStarted)="uploadStarted.emit()"
-	(fileUpdated)="uploadEnded.emit()"
+	(fileUpdated)="fileInputupdated($event)"
 	(fileRemoved)="fileRemoved.emit($event)"
 	(uploadFailed)="uploadFailed.emit()"
 	(dropDownSearch)="dropDownSearch.emit($event)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
 	[block]="block"
 	[size]="size"
+	(valueChanged)="valueChanged.emit($event)"
 ></hyr-form-input>
 <hyr-dropdown-values-renderer
 	*ngIf="countrySchema && renderCountryWithCity"

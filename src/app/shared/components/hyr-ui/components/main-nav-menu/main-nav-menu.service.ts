@@ -13,6 +13,7 @@ import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/genera
 })
 export class MainNavMenuService {
 	showMainNav = false;
+	hideSlider = false;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
 	constructor(private currentUserService: CurrentUserService) {}
@@ -695,6 +696,13 @@ export class MainNavMenuService {
 						title: 'settings.evaluation_form.evaluation_forms',
 						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+					},
+					{
+						title: 'inviews.inviews_targeted_profile',
+						link: '/admin/inviews',
+						hasPermission:
+							websiteSettings?.inviews_settings?.enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST),
 					},
 					{
 						title: 'settings.survey.survey_builder',

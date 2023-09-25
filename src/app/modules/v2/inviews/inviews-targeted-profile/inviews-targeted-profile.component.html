@@ -1,0 +1,110 @@
+<header class="page-head d-flex justify-content-between">
+	<div>
+		<span class="text-headings fs-20 font-weight-bold" *ngIf="!inviewsId">{{
+			'inviews.create_targeted_profile' | translate
+		}}</span>
+		<span class="text-headings fs-20 font-weight-bold" *ngIf="inviewsId">{{
+			'inviews.update_targeted_profile' | translate
+		}}</span>
+	</div>
+	<hyr-back> </hyr-back>
+</header>
+<div class="modal-body row">
+	<hyr-dynamic-input-painter
+		class="col-md-4"
+		[inputData]="jobTitle"
+		[formGroup]="formGroup"
+	></hyr-dynamic-input-painter>
+</div>
+<div class="bg-body p-5">
+	<h5>{{ 'inviews.create_target_profile' | translate }}</h5>
+	<div class="mt-4 fs-16 text-dark">
+		<span class="font-weight-bold">{{ 'inviews.personality' | translate }}</span>
+	</div>
+	<span class="fs-13">{{ 'inviews.you_are_looking_for' | translate }}</span>
+	<div class="mt-3 pb-3 row no-gutters">
+		<hyr-inviews-slider-card
+			[formGroup]="formGroup"
+			[input]="agreeableness"
+			[level]="calculation?.agreeableness || INVIEWS_LEVEL.MID"
+			class="col-md-6 p-2"
+			(valueChanged)="calculateCultureFitsOnChange()"
+		></hyr-inviews-slider-card>
+		<hyr-inviews-slider-card
+			[formGroup]="formGroup"
+			[input]="conscientiousness"
+			[level]="calculation?.conscientiousness || INVIEWS_LEVEL.MID"
+			class="col-md-6 p-2"
+			(valueChanged)="calculateCultureFitsOnChange()"
+		></hyr-inviews-slider-card>
+		<hyr-inviews-slider-card
+			[formGroup]="formGroup"
+			[input]="extroversion"
+			[level]="calculation?.extroversion || INVIEWS_LEVEL.MID"
+			class="col-md-6 p-2"
+			(valueChanged)="calculateCultureFitsOnChange()"
+		></hyr-inviews-slider-card>
+		<hyr-inviews-slider-card
+			[formGroup]="formGroup"
+			[input]="neuroticism"
+			[level]="calculation?.neuroticism || INVIEWS_LEVEL.MID"
+			class="col-md-6 p-2"
+			(valueChanged)="calculateCultureFitsOnChange()"
+		></hyr-inviews-slider-card>
+		<hyr-inviews-slider-card
+			[formGroup]="formGroup"
+			[input]="openness"
+			[level]="calculation?.openness || INVIEWS_LEVEL.MID"
+			class="col-md-6 p-2"
+			(valueChanged)="calculateCultureFitsOnChange()"
+		></hyr-inviews-slider-card>
+	</div>
+	<div class="mt-5 pb-3">
+		<h2 class="text-heading text-center font-weight-600 fs-24 mb-3">
+			{{ 'inviews.based_on_your_target' | translate }}
+		</h2>
+		<div class="d-flex justify-content-center">
+			<img src="assets/svg/arrow-d.svg" alt="arrow-d" />
+		</div>
+		<div *ngIf="calculation" class="mt-3 row">
+			<hyr-inviews-slider-card
+				[value]="calculation.competition"
+				name="competition"
+				class="col-md-6 p-2"
+			></hyr-inviews-slider-card
+			><hyr-inviews-slider-card
+				[value]="calculation.attention_for_detail"
+				name="attention_for_detail"
+				class="col-md-6 p-2"
+			></hyr-inviews-slider-card
+			><hyr-inviews-slider-card
+				[value]="calculation.innovation"
+				name="innovation"
+				class="col-md-6 p-2"
+			></hyr-inviews-slider-card
+			><hyr-inviews-slider-card
+				[value]="calculation.outcome_orientation"
+				name="outcome_orientation"
+				class="col-md-6 p-2"
+			></hyr-inviews-slider-card
+			><hyr-inviews-slider-card
+				[value]="calculation.stability"
+				name="stability"
+				class="col-md-6 p-2"
+			></hyr-inviews-slider-card
+			><hyr-inviews-slider-card
+				[value]="calculation.supportiveness"
+				name="supportiveness"
+				class="col-md-6 p-2"
+			></hyr-inviews-slider-card>
+			<hyr-inviews-slider-card
+				[value]="calculation.team_orientation"
+				name="team_orientation"
+				class="col-md-6 p-2"
+			></hyr-inviews-slider-card>
+		</div>
+	</div>
+	<div class="modal-footer d-flex justify-content-end">
+		<hyr-button [label]="inviewsId ? 'others.update' : 'others.submit'" (clicked)="submit()"></hyr-button>
+	</div>
+</div>

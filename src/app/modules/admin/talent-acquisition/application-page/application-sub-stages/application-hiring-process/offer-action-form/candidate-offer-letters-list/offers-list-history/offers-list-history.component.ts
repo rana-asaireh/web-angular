@@ -17,6 +17,7 @@ export class OffersListHistoryComponent implements OnInit {
 	@Input() withRoutingDoc = false;
 	@Input() withDeleted = false;
 	@Input() offersList!: HiringOfferModel[];
+	@Input() stageName = '';
 
 	constructor(
 		public modalService: NgbModal,

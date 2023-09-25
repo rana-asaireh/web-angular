@@ -56,6 +56,7 @@
     "uae_pass_hint_3": "Note: This is a one time process, your future login's through UAE Pass will be seamless",
     "uae_pass_modal_header": "UAE Pass - {{companyName}} Profile Linking",
     "uae_pass_yes": "Yes *",
-    "uae_pass_no": "No **"
+    "uae_pass_no": "No **",
+    "user_cancelled_login": "User cancelled the login"
 }
 }

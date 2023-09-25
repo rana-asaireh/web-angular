@@ -28,3 +28,4 @@ export type buttonType =
 
 export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg' | 'btn-xl';
 export type buttonBlockOn = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
+export type iconPosition = 'right' | 'left';

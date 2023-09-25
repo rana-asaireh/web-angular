@@ -133,6 +133,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 					this.adapter.uploadProgress = 100;
 				}
 			});
+		} else if (!this.input.value && !this.form.value?.[this.input.key] && this.uploader) {
+			this.uploader.setFiles([]);
 		}
 		if (changes?.input?.currentValue?.config?.isCropEnabled) {
 			if (!document.getElementById('cropper-js')) {

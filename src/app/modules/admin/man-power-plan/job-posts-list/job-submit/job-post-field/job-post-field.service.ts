@@ -45,6 +45,7 @@ export class JobPostFieldService {
 		'contract_type',
 		'skills',
 		'languagesKnown',
+		'inviews_jobs',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
 	public checkboxFields: string[] = [

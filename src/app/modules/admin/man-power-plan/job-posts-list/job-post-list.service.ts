@@ -613,4 +613,11 @@ export class JobPostListService {
 	getJobMainActionButton(status: string): any {
 		return this.filterActionsBasedOnJobPostStatus(status).filter(action => action.isMainActionButton);
 	}
+
+	getInterviewJobTitles(params: any): Observable<{ title: string; _id: string }[]> {
+		delete params?.page;
+		return this.http.get<{ title: string; _id: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, {
+			params,
+		});
+	}
 }

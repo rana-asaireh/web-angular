@@ -116,13 +116,25 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	onSubmit(): void {
 		let htmlProfile = '';
-		if (this.nextStage?.actions) {
-			if (this.nextStage.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
-				this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe((data: any) => {
+		if (
+			this.nextStage?.actions &&
+			this.nextStage.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.PROFILE_APPROVAL)
+		) {
+			this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe(
+				(data: any) => {
 					htmlProfile = data;
-				});
-			}
+					this.closeConfirmationModal(htmlProfile);
+				},
+				() => {
+					this.closeConfirmationModal();
+				},
+			);
+		} else {
+			this.closeConfirmationModal();
 		}
+	}
+
+	closeConfirmationModal(htmlProfile?: string): void {
 		const result = {
 			applicantDataId: this.applicantData._id,
 			nextStageId: this.nextStage._id,

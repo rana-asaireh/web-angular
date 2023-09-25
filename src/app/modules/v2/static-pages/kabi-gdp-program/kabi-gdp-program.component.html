@@ -1,0 +1,747 @@
+<link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet" />
+<link
+	href="https://db.onlinewebfonts.com/c/61db15be9b551cb288a436298dd2051b?family=FS+Albert+Arabic+Web"
+	rel="stylesheet"
+/>
+<style>
+	/************ BASIC STYLES ***************/
+
+	@font-face {
+		font-family: 'Bahnschrift';
+		src: url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.eot');
+		src: url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.eot?#iefix')
+				format('embedded-opentype'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.woff2') format('woff2'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.woff') format('woff'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.ttf') format('truetype');
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: 'Bahnschrift';
+		src: url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.eot');
+		src: url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.eot?#iefix')
+				format('embedded-opentype'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.woff2') format('woff2'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.woff') format('woff'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.ttf') format('truetype');
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
+	}
+
+	@import url(https://db.onlinewebfonts.com/c/0a6ee448d1bd65c56f6cf256a7c6f20a?family=Bahnschrift);
+	@import url(https://db.onlinewebfonts.com/c/58ff7449c6481f21047ea79d6ce41264?family=FS+Albert+Arabic+Web+Bold);
+
+	body {
+		font-family: 'Bahnschrift', 'FS Albert Arabic Web', sans-serif !important;
+		text-align: inherit;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	a {
+		text-decoration: none !important;
+	}
+
+	a.text-primary:hover,
+	a.text-primary:focus {
+		color: var(--primary) !important;
+	}
+
+	.text-gradient {
+		background: -webkit-linear-gradient(48deg, rgb(0, 255, 133) 0%, rgb(38, 81, 154) 53%, rgb(114, 199, 216) 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		display: inline-block;
+	}
+
+	.fs-40 {
+		font-size: 40px;
+	}
+
+	.font-weight-600 {
+		font-weight: 600 !important;
+	}
+
+	@media (min-width: 992px) {
+		.fs-md-50 {
+			font-size: 50px !important;
+		}
+
+		.fs-md-24 {
+			font-size: 28px !important;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.fs-lg-60 {
+			font-size: 46px !important;
+		}
+	}
+
+	.padding_top {
+		padding-top: 50px;
+	}
+
+	.padding_bottom {
+		padding-bottom: 50px;
+	}
+
+	.container-big {
+		max-width: 100%;
+		margin: 0px auto;
+		padding: 0px 24px;
+	}
+
+	@media (min-width: 992px) {
+		.padding_top {
+			padding-top: 90px;
+		}
+
+		.padding_bottom {
+			padding-bottom: 90px;
+		}
+
+		.container-big {
+			max-width: 1400px;
+			margin: 0px auto;
+		}
+
+		.w-lg-auto {
+			width: auto !important;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.padding_top {
+			padding-top: 120px;
+		}
+
+		.padding_bottom {
+			padding-bottom: 120px;
+		}
+
+		.container-big {
+			max-width: 1600px;
+			margin: 0px auto;
+		}
+	}
+
+	.bg-light-2 {
+		background-color: rgb(114 199 216 / 20%);
+	}
+
+	.line {
+		height: 8px;
+		width: 42px;
+		background-color: #666;
+		opacity: 0.2;
+	}
+
+	.sub-text {
+		font-size: 24px;
+		color: #666;
+	}
+
+	.uppercase {
+		text-transform: uppercase;
+	}
+
+	.language-switch {
+		min-height: 42px !important;
+		color: #fff;
+	}
+
+	@media (min-width: 992px) {
+		.language-switch {
+			border-radius: 6px;
+			padding: 0px 7px 0px 20px;
+			background-color: #000;
+		}
+
+		.arabic .language-switch {
+			padding: 0px 20px 0px 7px;
+		}
+	}
+
+	.menu-title {
+		min-height: 42px !important;
+	}
+
+	.menu-title .gray-text {
+		color: #fff !important;
+	}
+
+	.language-switch .gray-text {
+		color: #fff !important;
+	}
+
+	.auth-buttons-container li a {
+		font-size: 16px;
+	}
+
+	.arabic .flip-arabic {
+		transform: scaleX(-1);
+	}
+
+	footer {
+		background-color: #201f1c;
+	}
+
+	footer ul li a {
+		color: var(--white);
+		font-size: 14px;
+	}
+
+	footer ul li a:hover {
+		color: var(--white);
+	}
+
+	footer span {
+		font-size: 14px;
+	}
+
+	footer .newsletter-box a {
+		background-color: var(--black);
+		color: #fff;
+		height: 44px;
+		border-radius: 6px;
+	}
+
+	footer .newsletter-box input {
+		border-radius: 6px;
+		border: none;
+		height: 44px;
+		padding: 0px 20px;
+	}
+
+	footer .social a {
+		color: var(--white);
+		font-size: 24px;
+	}
+
+	.copyright {
+		line-height: 22px;
+		font-size: 14px;
+	}
+
+	.gap-3 {
+		gap: 16px;
+	}
+
+	.burger-menu-btn {
+		background-color: #000 !important;
+	}
+
+	a:hover {
+		cursor: pointer;
+	}
+
+	.bg-black {
+		background-color: #000 !important;
+	}
+
+	.bg-white-gradient {
+		background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+	}
+
+	.opacity-50 {
+		opacity: 0.5 !important;
+	}
+
+	.gap-1 {
+		gap: 8px;
+	}
+
+	.kabi-register .card-container {
+		margin: 12px !important;
+		border-radius: 10px;
+	}
+
+	.kabi-register .card-content-wrapper {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.kabi-register .card-container img {
+		max-width: 70px;
+		max-height: 70px;
+	}
+
+	.kabi-register .card-container .text-capitalize {
+		font-size: 16px !important;
+	}
+
+	.banner-prm {
+		width: 100%;
+		padding: 100px 0px;
+		background-image: url(https://careers.kabi.ai/api/files?fileKey=4377286_banner-gdp.png);
+		background-repeat: no-repeat;
+		background-size: cover;
+		color: #fff;
+	}
+
+	@media (min-width: 992px) {
+		.banner-prm {
+			padding: 180px 0px;
+		}
+	}
+
+	.container-xl {
+		max-width: 1400px;
+	}
+
+	.point-list {
+		list-style: disc;
+		margin: 0px 16px;
+	}
+
+	.point-list li {
+		padding: 10px 0px;
+		font-size: 18px;
+		color: #000;
+	}
+
+	.bg-gradient-3 {
+		background: rgb(64, 97, 159);
+		background: -moz-linear-gradient(180deg, rgba(64, 97, 159, 1) 0%, rgba(255, 255, 255, 1) 100%);
+		background: -webkit-linear-gradient(180deg, rgba(64, 97, 159, 1) 0%, rgba(255, 255, 255, 1) 100%);
+		background: linear-gradient(180deg, rgba(64, 97, 159, 1) 0%, rgba(255, 255, 255, 1) 100%);
+	}
+
+	.round {
+		width: 200px;
+		height: 200px;
+		border-radius: 160px;
+		background: rgb(255, 255, 255);
+		background: -moz-linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+		background: -webkit-linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+		background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.blue-box {
+		background-color: #4162a0;
+		padding: 48px;
+		border-radius: 10px;
+	}
+
+	.green-box {
+		background-color: #70a683;
+		padding: 48px;
+		border-radius: 10px;
+		height: 100%;
+	}
+
+	.heading-box-blue {
+		display: flex;
+		width: 100%;
+		border-radius: 10px;
+		background: linear-gradient(90deg, #4162a0 0%, rgba(65, 98, 160, 0) 100.51%);
+		padding: 16px 24px;
+		font-size: 28px;
+		color: #fff;
+	}
+
+	.heading-box-green {
+		display: flex;
+		width: 100%;
+		border-radius: 10px;
+		background: linear-gradient(90deg, #70a683 0%, rgba(112, 166, 131, 0) 101.05%);
+		padding: 16px 24px;
+		font-size: 28px;
+		color: #fff;
+	}
+
+	.arabic .heading-box-blue {
+		background: linear-gradient(270deg, #4162a0 0%, rgba(65, 98, 160, 0) 100.51%);
+	}
+
+	.arabic .heading-box-green {
+		background: linear-gradient(270deg, #70a683 0%, rgba(112, 166, 131, 0) 101.05%);
+	}
+
+	.paragraph {
+		font-size: 18px;
+		color: #000;
+		line-height: 34px;
+		text-align: justify;
+	}
+
+	.gap-5 {
+		gap: 48px;
+	}
+
+	.big-text {
+		font-size: 62px;
+	}
+
+	.box-card {
+		border-radius: 10px;
+		background-color: #fff;
+		padding: 48px;
+	}
+
+	.text-dark {
+		color: #000;
+	}
+
+	.fs-18 {
+		font-size: 18px;
+	}
+
+	.btn-apply {
+		display: block;
+		padding: 14px 24px;
+		width: 100%;
+		background-color: #2e5aa2;
+		color: #fff !important;
+		font-size: 18px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 6px;
+	}
+
+	.arabic {
+		direction: rtl;
+	}
+
+	.kabi-logo {
+		height: 60px;
+	}
+
+	header {
+		background-color: #fff;
+		max-height: 90px;
+		min-height: 90px;
+	}
+</style>
+<div class="arabic">
+	<header class="w-100 pt-3 px-4 px-lg-5 d-flex">
+		<div>
+			<a href="/"
+				><img src="https://careers.kabi.ai/api/files?fileKey=6973238_KABi.png" class="kabi-logo" alt=""
+			/></a>
+		</div>
+	</header>
+
+	<section class="banner-prm text-center d-flex flex-column gap-2 justify-content-center align-items-center">
+		<h2 class="font-weight-600 text-white">برنامج</h2>
+		<h1 class="font-weight-600 text-white big-text">"خُطى كابي"</h1>
+		<h2 class="font-weight-600 text-white">للخرّيجين</h2>
+	</section>
+
+	<section>
+		<div class="container-xl padding_top padding_bottom">
+			<div class="d-flex flex-column flex-column-reverse flex-lg-row gap-5">
+				<div class="w-100">
+					<h2 class="mb-4 heading-box-blue font-weight-600">عن البرنامج</h2>
+					<p class="paragraph">
+						برنامج "خطى كابي" هو مبادرة نقدمها لدعم تنمية المواهب الوطنية الشابة وتلبية احتياجات وتوقعات
+						العمل الدائمة. ندرك أهمية دعم الشباب السعودي الطموح وتعزيز فرص التوظيف للخريجين في المملكة
+						العربية السعودية. لهذا السبب، نقدم برنامج "خطى كابي" لجذب الخريجين السعوديين الذين يتطلعون لبناء
+						مستقبلهم المهني في مجالات الشركة ويساهمون في رؤية كابي لـ #نتخطى_الحدود سويًا.​ تم تسمية برنامج
+						تطوير الخريجين "خطى كابي"، اشتقاقاً من الكلمة "خطوة"، التي ترمز إلى رحلة الخريجين الاستكشافية
+						والخطوات التطويرية من خلال عدة أنشطة تشمل التدريب العملي ، ورش العمل، التوجيه المهني،
+						والاستشارات. حيث يمكنهم أخذ خطوات متسارعة نحو تحقيق أهدافهم المهنية واكتشاف شغفهم خلال البرنامج
+						ووضع بصمتهم في التوجهات الحديثة لرؤية المملكة وصناعة نقلة نوعية يحدثون فيها الأثر.
+					</p>
+				</div>
+				<div class="w-100 d-flex justify-content-end">
+					<img
+						src="https://careers.kabi.ai/api/files?fileKey=7534769_WhatsApp%20Image%202023-09-18%20at%2012637%20PM.jpeg"
+						alt="one-s"
+						border="0"
+						class="w-100"
+					/>
+				</div>
+			</div>
+		</div>
+		<div class="container-xl padding_bottom">
+			<div class="d-flex gap-5 align-items-center">
+				<div class="w-100">
+					<h2 class="mb-4 font-weight-600 heading-box-blue font-weight-600">أهداف البرنامج</h2>
+					<ul class="point-list">
+						<li>
+							تعزيز الثقة بالنفس والاستقلالية لدى الخريجين، مما يمكنهم من الانطلاق بثقة في مسيرتهم
+							المهنية.​
+						</li>
+						<li>تقديم التدريب والتوجيه اللازمين لمواكبة أحدث التقنيات والابتكارات في عدة قطاعات.​​</li>
+						<li>
+							تطوير القدرات القيادية والتحليلية لدى الخريجين، مما يمكنهم من اتخاذ قرارات مستنيرة وإدارة
+							المشروعات بفعالية.​​
+						</li>
+						<li>
+							تعزيز قدرات التحليل النقدي وحل المشكلات، مما يمكن الخريجين من التعامل مع التحديات والعقبات
+							بشكل فعال.​​
+						</li>
+						<li>
+							تشجيع العمل الجماعي والتعاون، مع تحفيز التفاعل الإيجابي والتواصل الفعال بين المتدربين.​​
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="bg-gradient-3 padding_bottom padding_top">
+		<div class="container-xl">
+			<div class="text-center padding_bottom">
+				<h1 class="text-white font-weight-600">مراحل البرنامج</h1>
+			</div>
+
+			<div class="row padding_bottom">
+				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter mb-3 mb-lg-0">
+					<div class="box-card text-center">
+						<div class="svg mb-5">
+							<img src="assets/svg/kabi-gdp-program/Group 39168.svg" />
+						</div>
+						<h3 class="mb-2 font-weight-600 fs-25">Get Familiar</h3>
+						<p class="fs-18 text-dark mb-0">مرحلة التعرف والتوجيه</p>
+						<p class="fs-18 text-dark">(Orientation and Familiarization Phase)</p>
+						<p class="paragraph mt-2 text-center">
+							في هذه المرحلة، يتعرف المتدربون على بيئة الشركة من خلال تجارب عملية ونظرية. تتضمن الفعاليات
+							ورش العمل ولقاءات التوجيه المتفرقة، والتدوير الوظيفي، لتعزيز فهم الثقافة العملية والأنظمة
+							والتوجهات المستقبلية المناسبة.
+						</p>
+					</div>
+				</div>
+				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter mb-3 mb-lg-0">
+					<div class="box-card h-100 text-center">
+						<div class="svg mb-5">
+							<img src="assets/svg/kabi-gdp-program/Group 39167.svg" />
+						</div>
+						<h3 class="mb-2 font-weight-600 fs-25">Learn and Gain</h3>
+						<p class="fs-18 text-dark mb-0">مرحلة التطوير والتعلم</p>
+						<p class="fs-18 text-dark">(Development and Learning Phase)</p>
+						<p class="paragraph mt-2 text-center">
+							في هذه المرحلة، تركز على تعميق التجارب العملية، مع تقديم التحديات وحالات الدراسة الفعالة.
+							يتعلم المشاركون القدرات العملية المحددة ويطورون المهارات اللازمة للنجاح في المجالات
+							المختارة.
+						</p>
+					</div>
+				</div>
+				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter">
+					<div class="box-card text-center">
+						<div class="svg mb-5">
+							<img src="assets/svg/kabi-gdp-program/Frame.svg" />
+						</div>
+						<h3 class="mb-2 font-weight-600 fs-25">Grow and Go</h3>
+						<p class="fs-18 text-dark mb-0">مرحلة التطبيق والنمو</p>
+						<p class="fs-18 text-dark">(Application and Growth Phase)</p>
+						<p class="paragraph mt-2 text-center">
+							في هذه المرحلة، ينضم المتدربون الذين اجتازوا اختبارات ومراحل البرنامج إلى فريق العمل، حيث
+							يتم تطبيق المهارات المكتسبة بالفعل في مهام عمل حقيقية، مما يعزز النمو والتطور المهني
+							والمساهمة في رحلة كابي لتخطي الحدود.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="row mt-5">
+				<div class="col-lg-6 mb-3 mb-lg-0">
+					<h2 class="text-white font-weight-600 heading-box-green mb-3">شروط القبول</h2>
+					<div>
+						<ul class="point-list">
+							<li>سعودي/ة الجنسية.</li>
+							<li>
+								شهادة البكالوريوس أوالماجستير في التخصصات (علم البيانات، هندسة الحاسب، نظم المعلومات،
+								هندسة الشبكات، الذكاء الاصطناعي، هندسة البرمجيات، الأمن السيبراني، تقنية المعلومات،
+								ادارة اعمال، موارد بشرية، تسويق، مالية، محاسبة، اقتصاد، اعلام، قانون، هندسة صناعية،
+								تصميم جرافيك، لغات وترجمة، إدارة المشاريع).
+							</li>
+							<li>اجتياز المقابلات الشخصية والاختبارات والفحص المهني.</li>
+							<li>اللغة الانجليزية بدرجة 5 في اختبار IELTS أو ما يعادلها.</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<h2 class="text-white heading-box-blue font-weight-600 mb-3">مزايا البرنامج</h2>
+					<div>
+						<ul class="point-list">
+							<li>مكافأة شهرية.​</li>
+							<li>التسجيل في التأمينات الاجتماعية.​​</li>
+							<li>التدريب العملي وتمكين الأشخاص من صناعة تجارب مختلفة دون حدود.​​</li>
+							<li>التدريب النظري لأفضل المهارات التي يتطلبها سوق العمل.​​</li>
+							<li>حالات دراسة تمكن المتدربين من التعامل مع التحديات وطرق حلها.​​</li>
+							<li>تمكين المتدربين بمساحات إبداعية لخلق الأفكار تتخطى الحدود.​​</li>
+							<li>الربط مع مرشدين لإنارة الطريق للمتدربين.​​</li>
+							<li>التدوير التدريبي على عدة قطاعات مختلفة.​​</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="row justify-content-center mt-5">
+				<div class="col-lg-4">
+					<a
+						href="https://careers.kabi.ai/auth/jobseeker/signup?id=64e44657ae6943f456dafbb7"
+						class="btn-apply font-weight-600"
+						>قدّم طلبك الآن</a
+					>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<footer class="pt-5">
+		<div class="container-fluid pb-4 px-4 px-lg-5">
+			<div class="row">
+				<div class="col-lg-3 mb-2">
+					<img src="https://careers.kabi.ai/api/files?fileKey=4128891_logo.png" class="mb-3" />
+					<div class="text-white mb-2 translate">{{ 'landing_page.ksa' | translate }}</div>
+					<div class="d-flex flex-column gap-1 text-white opacity-50 mb-4">
+						<span class="translate">{{ 'landing_page.kabi_technologies' | translate }}</span
+						><span class="translate">{{ 'landing_page.lumiere_center_floor' | translate }}</span
+						><span class="translate">{{ 'landing_page.prince_turki_bin_abdulaziz' | translate }}</span
+						><span class="translate">{{ 'landing_page.hiteen_district' | translate }}</span>
+						<span class="translate">{{ 'landing_page.riyadh_saudi_arabia' | translate }}</span>
+					</div>
+					<div class="text-white mb-2 translate">{{ 'landing_page.united_arab_emirates' | translate }}</div>
+					<div class="d-flex flex-column gap-1 text-white opacity-50 mb-4">
+						<span class="translate">{{ 'landing_page.dubai_internet_city_building' | translate }}</span
+						><span class="translate">{{ 'landing_page.third_floor' | translate }}</span
+						><span class="translate">{{ 'landing_page.dubai_uae' | translate }}</span>
+					</div>
+					<div class="text-white mb-2 translate">{{ 'landing_page.other_locations' | translate }}</div>
+					<div class="d-flex flex-row gap-1 text-white opacity-50 flex-wrap">
+						<span class="translate">{{ 'landing_page.kwt' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.omn' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.egy' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.jor' | translate }}</span
+						><span>|</span> <span class="translate">{{ 'landing_page.bhr' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.usa' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.uk' | translate }}</span>
+					</div>
+				</div>
+				<div class="col-lg-9">
+					<div class="row">
+						<div class="col-lg-3 mb-2 mb-lg-4 mt-4 mt-lg-0">
+							<div class="text-white translate">{{ 'landing_page.about_us' | translate }}</div>
+							<ul class="d-flex flex-column gap-1 mt-3 opacity-50">
+								<li>
+									<a href="https://staging.kabi.ai/kabi" class="text-white translate">{{
+										'landing_page.kabi' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://staging.kabi.ai/team/" class="text-white translate">{{
+										'landing_page.team' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://staging.kabi.ai/culture" class="text-white translate">{{
+										'landing_page.culture' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://staging.kabi.ai/clients" class="text-white translate">{{
+										'landing_page.clients' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://staging.kabi.ai/whykabi" class="text-white translate">{{
+										'landing_page.why_kabi' | translate
+									}}</a>
+								</li>
+							</ul>
+						</div>
+						<div class="col-lg-3 mb-2 mb-lg-4 mt-4 mt-lg-0">
+							<div class="text-white translate">{{ 'landing_page.product' | translate }}</div>
+							<ul class="d-flex flex-column gap-1 mt-3 opacity-50">
+								<li>
+									<a href="#" class="text-white translate">{{ 'landing_page.hyrdd' | translate }}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{
+										'landing_page.inviews' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{
+										'landing_page.bkathon' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{
+										'landing_page.algorthmus' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{ 'landing_page.bloovo' | translate }}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{ 'landing_page.wardia' | translate }}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{ 'landing_page.ohr' | translate }}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{
+										'landing_page.kabi_academy' | translate
+									}}</a>
+								</li>
+							</ul>
+						</div>
+						<div class="col-lg-3 mb-2 mb-lg-4 mt-4 mt-lg-0">
+							<div class="text-white translate">{{ 'landing_page.other' | translate }}</div>
+							<ul class="d-flex flex-column gap-1 mt-3 opacity-50">
+								<li>
+									<a href="https://kabi.ai/blogs/" class="text-white translate">{{
+										'landing_page.blogs' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://kabi.ai/terms/" class="text-white translate">{{
+										'landing_page.terms_and_conditions' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://kabi.ai/policy/" class="text-white translate">{{
+										'landing_page.privacy_policy' | translate
+									}}</a>
+								</li>
+							</ul>
+						</div>
+						<div class="col-lg-3 mt-4 mt-lg-0 position-relative">
+							<div class="d-flex social gap-3">
+								<a href="https://www.linkedin.com/company/kabi/mycompany/" target="_blank"
+									><i class="ri-linkedin-fill"></i></a
+								><a href="https://twitter.com/kabi_ai?s=21&t=rQwxOX-_brNKsonnfQQIFA" target="_blank"
+									><i class="ri-twitter-fill"></i></a
+								><a href="https://www.instagram.com/kabi__ai/?hl=en" target="_blank"
+									><i class="ri-instagram-line"></i
+								></a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<section class="py-4 bg-black">
+		<div class="container-fluid px-5">
+			<div class="row">
+				<div class="col-lg-12 text-white text-center opacity-50 copyright translate">
+					{{ 'landing_page.copyright' | translate }}
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

@@ -5,6 +5,8 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { SystemLanguage } from '@shared/models/system-languages.model';
 
 @Component({
 	selector: 'hyr-submit-org-structure',
@@ -20,8 +22,9 @@ export class SubmitOrgStructureComponent implements OnInit {
 		levels: [],
 		final_approvers: [],
 		_id: '',
-		logo: '',
+		logo: { logo: '', translations: {} },
 	};
+	selectedLanguage = '';
 	constructor(
 		private orgStructureService: OrgStructureService,
 		private activatedRoute: ActivatedRoute,
@@ -29,15 +32,23 @@ export class SubmitOrgStructureComponent implements OnInit {
 		private translate: TranslateService,
 		private router: Router,
 		private paginationService: PaginationService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {
 		this.orgItemId = this.activatedRoute.snapshot.paramMap.get('id');
 	}
 
 	ngOnInit(): void {
+		this.getDefaultLanguage();
 		if (this.orgItemId) {
 			this.action = 'update';
 			this.getOrgStructureDetails();
 		}
+	}
+
+	getDefaultLanguage(): void {
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
+			this.selectedLanguage = lang.abbreviation.toUpperCase();
+		});
 	}
 
 	getOrgStructureDetails(): void {

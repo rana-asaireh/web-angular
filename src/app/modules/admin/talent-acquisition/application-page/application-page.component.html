@@ -1,75 +1,154 @@
-<div class="d-flex flex-column">
-	<div class="d-md-flex justify-content-between align-items-center border-bottom pb-2 text-capitalize">
-		<div class="d-md-flex flex-md-column" *ngIf="jobPost">
-			<span class="text-headings fs-16">
-				{{ jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title }}
-				({{ 'talent_acquisition.job_id' | translate }} {{ jobPost.job_post_number }})</span
-			>
-			<div class="text-body fs-14">
-				{{ 'man_power_plan.org_structure' | translate }}: {{ jobPost?.basic_details?.org_structure?.name }}
-			</div>
-			<div *ngIf="jobPost?.basic_details?.org_structure_units?.length">
-				<span class="text-body fs-14">{{ 'man_power_plan.units' | translate }}:</span>
-				<span
-					class="mr-2 text-body fs-14"
-					*ngFor="let unit of jobPost?.basic_details?.org_structure_units; let last"
-				>
-					{{ unit?.translations?.[lang]?.name || unit.name
-
-					}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
-				</span>
-			</div>
-			<div *ngIf="hiringMgrsStr !== ''">
-				<span class="text-body fs-14">
-					{{ 'talent_acquisition.hiring_manager' | translate }}:
-					<span class="text-body fs-14">{{ hiringMgrsStr }}</span></span
-				>
-			</div>
-
-			<div *ngIf="recruitersStr !== ''">
-				<span class="text-body fs-14">
-					{{ 'talent_acquisition.recruiter' | translate }}:
-					<span class="text-body fs-14">{{ recruitersStr }}</span></span
-				>
-			</div>
-		</div>
-		<div class="d-flex flex-column align-items-end">
-			<hyr-back
-				class="mb-1 mr-1"
-				[url]="
-					!isAgency
-						? { link: '/admin/talent-acquisition/application/', id: jobPost?._id || '', query: query }
-						: agencyBackLink
-				"
-			></hyr-back>
-			<hyr-applicant-actions-list
-				[applicantData]="application"
-				[jobDetails]="jobPost"
-				(applicationRated)="loadApplication()"
-				*ngIf="isAdmin && jobPost"
-				[actions]="actions"
-				(tagsAdded)="addTags($event)"
-				(loadCandidateData)="loadApplication()"
-			></hyr-applicant-actions-list>
-		</div>
+<div class="d-flex flex-column row-gap-2 text-left text-wrap">
+	<div class="d-flex justify-content-between align-items-baseline mb-2">
+		<h4 class="text-color">{{ 'talent_acquisition.applicant_details' | translate }}</h4>
+		<hyr-back
+			[url]="
+				!isAgency
+					? { link: '/admin/talent-acquisition/application/', id: jobPost?._id || '', query: query }
+					: agencyBackLink
+			"
+		></hyr-back>
 	</div>
-	<div class="row mt-2">
-		<div class="col-lg-3" *ngIf="profile">
-			<!-- <hyr-application-general-information [fields]="profile"></hyr-application-general-information> -->
 
-			<div class="mt-2">
-				<!-- <hyr-skills [fields]="profile" class="mt-3" [editable]="false"></hyr-skills> -->
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-between">
+				<div class="d-flex flex-column">
+					<span class="text-color"> <span>#</span>{{ jobPost?.job_post_number }}</span>
+					<h5 class="mb-1">{{ jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title }}</h5>
+					<div class="mt-1">
+						<h6 class="mb-1">{{ 'man_power_plan.org_structure' | translate }}</h6>
+						<p class="text-color mb-0">{{ jobPost?.basic_details?.org_structure?.name }}</p>
+					</div>
+
+					<a
+						class="text-links cursor-pointer text-underlined mt-2"
+						[routerLink]="'/jobs/details/' + jobPost?._id"
+					>
+						<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
+					</a>
+					<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="recruiters?.length">
+						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.recruiters' | translate }}</p>
+						<hyr-name-container [names]="recruiters" background="bg-primary-100"></hyr-name-container>
+					</div>
+					<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="hiringManagers?.length">
+						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.hiring_managers' | translate }}</p>
+						<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
+					</div>
+				</div>
+				<hyr-applicant-actions-list
+					[applicantData]="application"
+					[jobDetails]="jobPost"
+					(applicationRated)="loadApplication()"
+					*ngIf="isAdmin && jobPost"
+					[actions]="actions"
+					(tagsAdded)="addTags($event)"
+					(loadCandidateData)="loadApplication()"
+				></hyr-applicant-actions-list>
 			</div>
-		</div>
-		<div *ngIf="!application" class="col-12">
-			<hyr-spinner></hyr-spinner>
-		</div>
-		<div class="col-12 col-md-9 px-1" *ngIf="application">
-			<hyr-application-stages
-				[application]="application"
-				[stages]="stages"
-				(stageToViewChange)="setStageToView($event)"
-			></hyr-application-stages>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<div class="w-100">
+		<hyr-application-stages
+			[application]="application"
+			[stages]="stages"
+			(stageToViewChange)="setStageToView($event)"
+		>
+		</hyr-application-stages>
+	</div>
+
+	<div class="d-flex flex-column flex-xl-row row-gap-2 no-gutters">
+		<hyr-primary-card-wrapper class="col-xl-4 pr-xl-2" [showHeader]="false" [withPadding]="false">
+			<ng-template #itemTemplate>
+				<div class="d-flex flex-wrap gap-1 p-3">
+					<div>
+						<hyr-profile-image
+							[profileLink]="application?.jobseeker?.profile_picture"
+							[height]="159"
+							[width]="159"
+							[defaultUserImageFont]="45"
+						>
+						</hyr-profile-image>
+
+						<hyr-rating [showText]="true" [classes]="['fs-25']" [rate]="profile?.total_rating || 0">
+						</hyr-rating>
+					</div>
+
+					<div class="d-flex flex-column">
+						<span class="mb-1">
+							{{ 'talent_acquisition.ref_id' | translate }}:
+							<span class="text-primary">
+								{{ application?.jobseeker?.job_seeker_sequential_id }}
+							</span>
+						</span>
+						<span class="font-weight-bold mb-1">{{ application?.jobseeker?.full_name }}</span>
+						<span *ngIf="application?.jobseeker?.job_title">
+							{{ application?.jobseeker?.job_title }}
+						</span>
+						<span *ngIf="application?.jobseeker?.sector_experience" class="mb-1">
+							{{ application?.jobseeker?.sector_experience?.translations?.[lang]?.job_post }}
+						</span>
+						<span class="mb-1">
+							{{
+							application?.jobseeker?.current_city_of_residence?.translations?.[lang]?.job_post ||
+						application?.jobseeker?.current_city_of_residence?.job_post
+							}}
+							<span
+								*ngIf="
+									application?.jobseeker?.current_country_of_residence &&
+									application?.jobseeker?.current_city_of_residence
+								"
+							>
+								{{ 'others.comma' | translate }}</span
+							>
+							{{ application?.jobseeker?.current_country_of_residence?.translations?.[lang]?.job_post
+						||application?.jobseeker?.current_country_of_residence?.job_post }}
+						</span>
+						<span *ngIf="application?.jobseeker?.blacklisted" class="text-danger">
+							{{ 'talent_acquisition.blacklisted' | translate }}
+						</span>
+						<div class="mt-1" *ngIf="socialMedia?.length">
+							<hyr-social-media-buttons [profile]="profile"></hyr-social-media-buttons>
+						</div>
+					</div>
+				</div>
+				<h5 class="p-3 border-top border-bottom m-0">
+					{{ 'talent_acquisition.contact_information' | translate }}
+				</h5>
+				<div class="d-flex flex-column p-3">
+					<div>
+						<p class="font-weight-bold mb-1">{{ 'talent_acquisition.email' | translate }}</p>
+						<p class="text-color">{{ application?.jobseeker?.email }}</p>
+					</div>
+					<div>
+						<p class="font-weight-bold mb-1">{{ 'talent_acquisition.registration_date' | translate }}</p>
+						<p class="text-color"><hyr-date [date]="application?.jobseeker?.created_at"></hyr-date></p>
+					</div>
+					<div>
+						<p class="font-weight-bold mb-1">{{ 'talent_acquisition.last_seen' | translate }}</p>
+						<p class="text-color"><hyr-date [date]="application?.jobseeker?.last_login_date"></hyr-date></p>
+					</div>
+					<hyr-user-tag [profile]="application?.jobseeker"></hyr-user-tag>
+				</div>
+
+				<div *ngIf="profile?.skills?.length">
+					<h5 class="p-3 border-top border-bottom m-0">
+						{{ 'talent_acquisition.skills' | translate }}
+					</h5>
+					<div class="p-3">
+						<div *ngFor="let field of profile?.skills; let last = last" [ngClass]="{ 'mb-4': !last }">
+							<hyr-skills-languages-form-item
+								*ngIf="field.skill && field.level"
+								[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+							>
+							</hyr-skills-languages-form-item>
+						</div>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+		<div class="col-auto col-xl-8 pl-xl-2">
 			<hyr-application-sub-stages
 				[stageToView]="stageToView"
 				[stages]="stages"
@@ -77,7 +156,8 @@
 				[application]="application"
 				[jobPost]="jobPost"
 				(refreshApplicant)="loadApplication()"
-			></hyr-application-sub-stages>
+			>
+			</hyr-application-sub-stages>
 		</div>
 	</div>
 </div>

@@ -1,6 +1,6 @@
 <div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.offers_history_list' | translate }}
+	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center text-capitalize">
+		{{ 'talent_acquisition.stage_name_offers_history_list' | translate :{ stageName } }}
 	</h6>
 </div>
 <div class="modal-body">
@@ -16,7 +16,10 @@
 					<span class="fs-13">
 						{{ offer.created_at | localizedDate: 'd MMM, y h:mm' }}
 					</span>
-					<hyr-button label="job_seeker.preview_offer" (clicked)="previewOffer(offer)"></hyr-button>
+					<hyr-button
+						[label]="'job_seeker.preview_offer_stage' | translate :{ stageName }"
+						(clicked)="previewOffer(offer)"
+					></hyr-button>
 				</div>
 				<div class="w-100" *ngIf="withRoutingDoc && offer.routing_doc_file">
 					<h6 class="mb-0">{{ offer.routing_doc?.name }}</h6>

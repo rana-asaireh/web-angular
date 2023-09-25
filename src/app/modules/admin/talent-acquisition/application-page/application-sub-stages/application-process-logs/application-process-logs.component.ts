@@ -2,17 +2,21 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, InviewsProcessLog, ProcessLog } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Stage } from '@shared/models/stages.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ApplicationDetailService } from '../../application-detail.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InviewsService } from '@v2/inviews/services/inviews.service';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -21,22 +25,34 @@ import { Stage } from '@shared/models/stages.model';
 })
 export class ApplicationProcessLogsComponent implements OnInit {
 	@Input() application!: Applicant;
+	@Input() jobPost!: JobPostGETModel;
 	logs!: ProcessLog[];
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 	lang = '';
 	enLanguage = LANGUAGE.EN.toUpperCase();
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private applicationDetailService: ApplicationDetailService,
+		private inviewsService: InviewsService,
 	) {}
 
 	ngOnInit(): void {
 		this.getProcessLogs(this.application._id);
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	getInviewsReport(inviewsProcessLog?: InviewsProcessLog): void {
+		if (inviewsProcessLog) {
+			this.inviewsService.downloadInviewsReport(inviewsProcessLog.invitation_id).subscribe(data => {
+				downloadFileUsingBlob(inviewsProcessLog.jobseeker_full_name, data);
+			});
+		}
 	}
 
 	getProcessLogs(applicationId: string): void {
@@ -68,6 +84,9 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		return this.application.job_post.stages_clone?.find(stage => stage.name === stageName);
 	}
 
+	getCurrentStageName(log: any): string {
+		return this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, log.stage._id);
+	}
 	getActionTimeWithNameOfAction(nameAction: any, time: any): any {
 		const processDate = new LocalizedDatePipe(this.translateService);
 		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));

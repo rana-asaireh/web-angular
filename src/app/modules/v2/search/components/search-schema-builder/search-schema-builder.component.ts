@@ -278,6 +278,25 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 				});
 			},
+			interviewJobTitle: () => {
+				return this.jobListService
+					.getInterviewJobTitles({
+						term: '',
+						approved: true,
+						active_interview: 'active',
+						...this.route?.snapshot?.queryParams,
+					})
+					.subscribe((data: { title: string; _id: string }[]) => {
+						filterInput.options = data.map((option: { title: string; _id: string }) => {
+							return {
+								_id: option._id,
+								label: option.title,
+								option: option.title,
+							};
+						});
+						filterInput.keyReference = Math.random();
+					});
+			},
 			keyTalent: () => {
 				return this.filtersV2Service.getInternalData('key_talent').subscribe(data => {
 					this.formatDropDownFilterOptions(filterInput, data);
