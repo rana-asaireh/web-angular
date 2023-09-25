@@ -1,10 +1,17 @@
-<div class="mb-3 p-2">
-	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16 mx-n1" [(activeId)]="activeTab">
+<div class="h-100 d-flex flex-column">
+	<ul
+		ngbNav
+		#nav="ngbNav"
+		class="d-flex align-content-start w-100 row-gap-1 mb-3 stages-tabs m-0"
+		[(activeId)]="activeTab"
+	>
 		<li [ngbNavItem]="HIRING_PROCESS" (click)="changeTab(HIRING_PROCESS)" *ngIf="isHiringProcessTabVisible">
 			<a ngbNavLink>
-				{{ 'talent_acquisition.hiring_process' | translate }}
+				<i class="ri-contract-right-line mr-1"></i>
+				<span>
+					{{ 'talent_acquisition.hiring_process' | translate }}
+				</span>
 			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-hiring-process
 					*ngIf="application && jobPost && stages"
@@ -20,28 +27,34 @@
 		</li>
 		<li [ngbNavItem]="PROFILE" (click)="changeTab(PROFILE)" *ngIf="isProfileTabVisible">
 			<a ngbNavLink>
-				{{ 'talent_acquisition.profile' | translate }}
+				<i class="ri-user-2-line mr-1"></i>
+				<span>
+					{{ 'talent_acquisition.profile' | translate }}
+				</span>
 			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-profile [fields]="profileFields"></hyr-application-profile>
 			</ng-template>
 		</li>
 		<li [ngbNavItem]="PROCESS_LOGS" (click)="changeTab(PROCESS_LOGS)" *ngIf="isProcessLogsTabVisible">
 			<a ngbNavLink>
-				{{ 'talent_acquisition.process_logs' | translate }}
+				<i class="ri-list-indefinite mr-1"></i>
+				<span>
+					{{ 'talent_acquisition.process_logs' | translate }}
+				</span>
 			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-process-logs [application]="application"></hyr-application-process-logs>
 			</ng-template>
 		</li>
 		<li [ngbNavItem]="TEAM_FEEDS" (click)="changeTab(TEAM_FEEDS)" *ngIf="isTeamFeedsTabVisible">
 			<a ngbNavLink>
-				{{ 'talent_acquisition.team_feeds' | translate }}
-				<span class="text-primary"> ({{ application.team_feed_count }}) </span>
+				<i class="ri-team-line mr-1"></i>
+				<span>
+					{{ 'talent_acquisition.team_feeds' | translate }}
+				</span>
+				<span class="ml-1" *ngIf="application?.team_feed_count"> ({{ application?.team_feed_count }}) </span>
 			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-team-feeds
 					[applicationId]="application._id"
@@ -51,10 +64,12 @@
 		</li>
 		<li [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
 			<a ngbNavLink>
-				{{ 'talent_acquisition.rating' | translate }}
-				<span class="text-primary"> ({{ application.rating_count }}) </span>
+				<i class="ri-star-half-line mr-1"></i>
+				<span>
+					{{ 'talent_acquisition.rating' | translate }}
+				</span>
+				<span class="ml-1" *ngIf="application?.rating_count"> ({{ application?.rating_count }}) </span>
 			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-rating
 					*ngIf="profileFields"
@@ -66,12 +81,11 @@
 		<li
 			[ngbNavItem]="QUESTIONNAIRE"
 			(click)="changeTab(QUESTIONNAIRE)"
-			*ngIf="isQuestionnaireTabVisible && application.questionnaire"
+			*ngIf="isQuestionnaireTabVisible && application?.questionnaire"
 		>
 			<a ngbNavLink>
 				{{ 'talent_acquisition.questionnaire' | translate }}
 			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<div class="bg-white p-3">
 					<h5 class="border-bottom pb-3">{{ application.questionnaire.name }}</h5>
@@ -87,11 +101,13 @@
 			</ng-template>
 		</li>
 		<li [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)" *ngIf="isDocumentsTabVisible">
-			<a ngbNavLink>
-				{{ 'talent_acquisition.documents' | translate }}
-				<span class="text-primary"> ({{ application.documents_count }}) </span>
+			<a ngbNavLink class="text-white rounded-right">
+				<i class="ri-article-line mr-1"></i>
+				<span>
+					{{ 'talent_acquisition.documents' | translate }}
+				</span>
+				<span class="ml-1" *ngIf="application?.documents_count"> ({{ application?.documents_count }}) </span>
 			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
 			<ng-template ngbNavContent>
 				<hyr-application-documents
 					[applicationId]="application._id"
@@ -100,5 +116,5 @@
 			</ng-template>
 		</li>
 	</ul>
-	<div [ngbNavOutlet]="nav"></div>
+	<div class="flex-grow-1" [ngbNavOutlet]="nav"></div>
 </div>

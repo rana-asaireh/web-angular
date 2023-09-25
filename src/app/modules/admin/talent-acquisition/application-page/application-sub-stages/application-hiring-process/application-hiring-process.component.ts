@@ -52,6 +52,7 @@ import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import {
+	APPLICATION_STAGES,
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_SOURCE,
@@ -114,6 +115,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isOfferCycleActionVisible = false;
 	isBoardingListActionVisible = false;
 	isProfileApprovalActionVisible = false;
+	isStagesActionsMessageVisible = false;
 	interviewSlot!: InterviewSlotGET;
 	websiteSettings!: WebsiteSettings;
 	inviteBtnDisabled = false;
@@ -227,6 +229,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
+		this.isStagesActionsMessageVisible = false;
 		const currentStage = this.application.current_stage.stage;
 		if (this.stageToView) {
 			this.currentStage = this.stageToView;
@@ -248,7 +251,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.isBoardingListActionVisible = false;
 		this.isProfileApprovalActionVisible = false;
 		this.isAssessmentActionVisible = false;
-
+		this.isStagesActionsMessageVisible = false;
 		// Reset interview form
 		this.resetInterviewToDefault();
 
@@ -265,6 +268,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (!stageToViewId) {
 				stageToViewId = this.application.current_stage.stage._id;
 			}
+			this.isStagesActionsMessageVisible =
+				this.application.current_stage.stage.name === APPLICATION_STAGES.REVIEWED;
+
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
 				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)

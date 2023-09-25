@@ -1,5 +1,5 @@
 import { Profile } from '@shared/models/profile.model';
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -15,13 +15,16 @@ import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
+import { getClickableLink } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-application-page',
 	templateUrl: './application-page.component.html',
 	styleUrls: ['./application-page.component.scss'],
 })
-export class ApplicationPageComponent implements OnInit {
+export class ApplicationPageComponent implements OnInit, OnDestroy {
 	@Output() stageToViewChange = new EventEmitter();
 	stageToView: Stage | undefined;
 	applicationId = '';
@@ -33,6 +36,7 @@ export class ApplicationPageComponent implements OnInit {
 	recruiters: string[] = [];
 	isAdmin = false;
 	isAgency = false;
+	socialMedia: { key: string; icon: string; value: string }[] = [];
 	actions: string[] = [
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
@@ -58,6 +62,7 @@ export class ApplicationPageComponent implements OnInit {
 	query = this.route.snapshot.queryParams;
 	lang!: string;
 	agencyBackLink: { link: string } = { link: '' };
+	getClickableLink = getClickableLink;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -67,6 +72,7 @@ export class ApplicationPageComponent implements OnInit {
 		private toastService: ToastService,
 		private tagsService: TagsService,
 		private paginationService: PaginationService,
+		private mainNavService: MainNavMenuService,
 	) {}
 
 	ngOnInit(): void {
@@ -91,11 +97,17 @@ export class ApplicationPageComponent implements OnInit {
 					(this.paginationService.getSelectedPage() || 1),
 			};
 		}
+		this.mainNavService.hideSlider = true;
+	}
+
+	ngOnDestroy(): void {
+		this.mainNavService.hideSlider = false;
 	}
 
 	loadProfile(id: string): void {
 		this.talentAcquisitionService.getApplicantProfile(id).subscribe(data => {
 			this.profile = data as Profile;
+			this.getFilledSocialMedia();
 		});
 	}
 
@@ -155,7 +167,6 @@ export class ApplicationPageComponent implements OnInit {
 				arr.push(hiringMgrStr);
 			}
 		}
-		console.log(arr);
 		this.hiringManagers = arr;
 	}
 
@@ -183,6 +194,15 @@ export class ApplicationPageComponent implements OnInit {
 				classname: 'bg-success text-light',
 			});
 			this.loadApplication();
+		});
+	}
+
+	getFilledSocialMedia(): void {
+		this.socialMedia = [];
+		Object.values(PROFILE_SOCIAL_MEDIA).forEach(social => {
+			if (this.profile?.[social.key] || true) {
+				this.socialMedia.push({ ...social, value: this.profile?.[social.key] });
+			}
 		});
 	}
 }

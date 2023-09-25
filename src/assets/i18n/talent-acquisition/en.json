@@ -728,7 +728,7 @@
          "approver_name": "Approver name",
          "applicant_details":"Applicant Details",
          "more_details":"More Details",
-         "contact_information": "Contact Information"
-
+         "contact_information": "Contact Information",
+         "write_your_note_here":"Write your note here"
     }
 }
