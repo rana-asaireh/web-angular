@@ -48,6 +48,7 @@
         "job_type": "Job Type",
         "by_users": "By Users",
         "org_structure": "Organization Structure",
+        "vacancy_type": "Vacancy Type",
         "published_date_from": "Published Date From",
         "published_date_to": "Published Date To",
         "date_to": "Date To",
