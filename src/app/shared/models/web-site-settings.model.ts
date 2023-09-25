@@ -8,7 +8,7 @@ import { TranslationDropdownValue } from './translations.model';
 
 export interface WebsiteSettings {
 	_id: string;
-	hide_all_org_structure_interview_easy_approval: boolean;
+	show_last_org_unit_only_interview_easy_approval: boolean;
 	company_name: string;
 	company_website: string;
 	company_domain: string[];

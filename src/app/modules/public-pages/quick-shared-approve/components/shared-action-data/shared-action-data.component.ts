@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
@@ -14,7 +14,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './shared-action-data.component.html',
 	styleUrls: ['./shared-action-data.component.scss'],
 })
-export class SharedActionDataComponent implements OnInit {
+export class SharedActionDataComponent implements OnInit, OnChanges {
 	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPostGETModel;
 	@Input() offer!: HireOfferModel;
@@ -41,6 +41,7 @@ export class SharedActionDataComponent implements OnInit {
 	actionModalInit!: any;
 	showCandidateDetails = true;
 	language = '';
+	showlastOrgUnit = true;
 
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
@@ -51,6 +52,15 @@ export class SharedActionDataComponent implements OnInit {
 			this.setPageDetails();
 		});
 		this.fillRecruiters();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.websiteSettings?.currentValue) {
+			this.showlastOrgUnit = !!(
+				this.websiteSettings?.show_last_org_unit_only_interview_easy_approval &&
+				this.actionType === this.pageActions.INTERVIEW_ACTION
+			);
+		}
 	}
 
 	fillRecruiters(): void {

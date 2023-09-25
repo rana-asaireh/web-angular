@@ -18,7 +18,7 @@
 			[value]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="!hideAllOrgStructures && jobPost.basic_details.org_structure.name">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="!showlastOrgUnit && jobPost.basic_details.org_structure.name">
 		<label for="jobOrgStructureName" class="form-label text-headings">{{
 			'man_power_plan.job_org_str_name' | translate
 		}}</label>
@@ -30,7 +30,7 @@
 			[value]="jobPost.basic_details.org_structure.name"
 		/>
 	</div>
-	<ng-container *ngIf="!hideAllOrgStructures">
+	<ng-container *ngIf="!showlastOrgUnit">
 		<div
 			class="col-lg-4 col-md-12 mb-3"
 			*ngFor="let unit of jobPost.basic_details.org_structure_units; let i = index"
@@ -47,10 +47,7 @@
 			/>
 		</div>
 	</ng-container>
-	<div
-		*ngIf="jobPost?.basic_details?.org_structure_units?.length && hideAllOrgStructures"
-		class="col-lg-4 col-md-12 mb-3"
-	>
+	<div *ngIf="jobPost?.basic_details?.org_structure_units?.length && showlastOrgUnit" class="col-lg-4 col-md-12 mb-3">
 		<label class="form-label text-headings">{{ 'man_power_plan.org_structure_last_unit' | translate }}</label>
 		<input
 			disabled
