@@ -1,14 +1,23 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="moveToFolder()" (closeButtonClicked)="onClose()">
 	<ng-template #itemTemplate>
-		<hyr-scrollable-container-wrapper (scrolledToEnd)="changePage()" [hasNextPage]="folderList.hasNextPage">
+		<hyr-scrollable-container-wrapper
+			[hasMaxHeight]="true"
+			(scrolledToEnd)="changePage()"
+			[hasNextPage]="folderList.hasNextPage"
+		>
 			<ng-template #itemTemplate>
 				<div *ngIf="folderList">
 					<div
 						class="d-flex justify-content-between align-items-center cursor-pointer text-color"
 						[class.bg-body]="selectedFolderId === folder._id"
-						*ngFor="let folder of folderItems; let last = last"
-						[ngClass]="{ 'border-bottom  pb-2 mb-2': !last }"
-						(click)="folderCLicked(folder)"
+						[class.px-3]="selectedFolderId === folder._id"
+						[class.transition]="selectedFolderId === folder._id"
+						*ngFor="let folder of folderItems; let i = index; let last = last"
+						[ngClass]="{
+							'border-bottom pb-2': !last,
+							'mb-2': i !== selectedFolderIndex - 1
+						}"
+						(click)="folderCLicked(folder, i)"
 					>
 						<div class="d-flex align-items-center">
 							<i

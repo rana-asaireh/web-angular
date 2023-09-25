@@ -283,11 +283,14 @@ export class DownloadProfileService {
 			const registrationFormId = (jobSeeker.registration_form as any) as string;
 			combineLatest([this.themeService.themeObservable$, this.getRegistrationForm(registrationFormId)]).subscribe(
 				([theme, registrationForm]) => {
-					if (theme && theme.logo) {
-						logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
-					}
 					const translate = this.translate;
 					const currentLang = this.translate.currentLang.toUpperCase();
+					if (theme && theme.logo) {
+						logo = apiPaths.files.getFile.replace(
+							'{file_key}',
+							encodeURIComponent(theme.logo?.translations?.[currentLang] || theme?.logo?.logo),
+						);
+					}
 					const pdfTemplate = `<html lang="en">
         <head>
             <title>${jobSeeker.full_name}</title>

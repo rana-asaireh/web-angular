@@ -1,44 +1,49 @@
-<div class="bg-white p-2 d-flex justify-content-end">
-	<label class="text-danger fs-12 mt-2 px-3" *ngIf="agency.deleted">{{ 'others.deleted' | translate }}</label>
-	<hyr-button
-		[icon]="agency.deleted ? 'restore' : 'delete'"
-		*ngIf="canDelete"
-		(clicked)="deleteAgency.emit(agency)"
-	></hyr-button>
-	<hyr-button
-		type="btn-outline-primary"
-		icon="edit"
-		*ngIf="!agency.deleted && canUpdate"
-		(clicked)="editAgency.emit(agency)"
-	></hyr-button>
+<div class="p-3 d-flex justify-content-between align-items-center border-bottom">
+	<span class="font-weight-bold fs-18 text-truncate pr-3">{{ agency.name }}</span>
+	<div class="d-flex justify-content-end gap-1">
+		<label class="text-danger fs-12 mt-2 px-3" *ngIf="agency.deleted">{{ 'others.deleted' | translate }}</label>
+		<hyr-button
+			type="btn-outline-dark"
+			icon="ri-pencil-fill"
+			*ngIf="!agency.deleted && canUpdate"
+			(clicked)="editAgency.emit(agency)"
+		></hyr-button>
+		<hyr-button
+			type="btn-outline-danger"
+			[icon]="agency.deleted ? 'ri-restart-line' : 'ri-delete-bin-5-fill'"
+			*ngIf="canDelete"
+			(clicked)="deleteAgency.emit(agency)"
+		></hyr-button>
+	</div>
 </div>
-<div class="row no-gutters justify-content-between bg-white w-100 primary-radius light-shadow mb-2 p-3">
-	<div class="d-flex h-100 cursor-pointer mb-2 mb-lg-0" [routerLink]="'/admin/agency/details/' + agency._id">
-		<div class="d-flex align-items-center justify-content-center bg-body primary-radius primary-border py-2 px-4">
-			<span class="material-icons fs-35"> business </span>
-		</div>
-		<div class="d-flex flex-column mx-3">
-			<h6 class="font-weight-bold fs-15">{{ agency.name }}</h6>
-			<span class="fs-14">
+<div class="d-flex flex-column w-100 primary-radius mb-2 p-3">
+	<div
+		class="d-flex flex-column h-100 cursor-pointer mb-2 mb-lg-0"
+		[routerLink]="'/admin/agency/details/' + agency._id"
+	>
+		<div class="d-flex flex-column gap-1 text-left">
+			<span class="fs-14 text-heading">
 				{{ agency.city?.job_post
 				}}<span *ngIf="agency.city?.job_post && agency.country?.job_post">{{
 					'others.comma' | translate
 				}}</span>
 				{{ agency.country?.job_post }}</span
 			>
-			<span class="fs-14">{{ agency.email }}</span>
-			<span class="fs-14">{{ agency.phone_number }}</span>
+			<span class="fs-14 text-heading">{{ agency.email }}</span>
+			<span class="fs-14 text-heading">{{ agency.phone_number }}</span>
 		</div>
 	</div>
-	<div class="d-md-flex align-items-md-center w-100 w-sm-auto">
+	<div class="d-flex flex-column flex-sm-row justify-content-start align-items-sm-center w-100 mt-3 gap-2 pr-3">
 		<div
-			class="d-flex flex-column justify-content-center align-items-center primary-border primary-radius mb-2 mb-md-0 mx-lg-2 p-3"
+			class="d-flex flex-column col-12 col-sm-6 justify-content-center bg-primary-100 p-3 gap-1 rounded-lg text-left"
 		>
-			<span class="text-headings fs-16 font-weight-bold">{{ agency.jobs_assigned }}</span>
+			<span class="text-heading fs-20 font-weight-bold">{{ agency.jobs_assigned }}</span>
 			<label class="fs-14 m-0">{{ 'agency.no_of_jobs_assigned' | translate }}</label>
 		</div>
-		<div class="d-flex flex-column justify-content-center align-items-center primary-border primary-radius p-3">
-			<span class="text-headings fs-16 font-weight-bold">{{ agency.profiles_uploaded }}</span>
+		<div
+			class="d-flex flex-column col-12 col-sm-6 justify-content-center bg-primary-100 p-3 gap-1 rounded-lg text-left"
+		>
+			<span class="text-heading fs-20 font-weight-bold">{{ agency.profiles_uploaded }}</span>
 			<label class="fs-14 m-0">{{ 'agency.no_of_profiles_uploaded' | translate }}</label>
 		</div>
 	</div>

@@ -79,6 +79,22 @@
 	>
 	</hyr-assessment-action-form>
 
+	<hyr-inviews-action-form
+		*ngIf="isInviewsActionVisible"
+		[editableMode]="editableMode"
+		[application]="application"
+		[inviewsInterviewResult]="inviewsInterviewResult"
+		[inviewsJobDetails]="inviewsJobDetails"
+		[inviewsInvitationStatus]="inviewsInvitationStatus"
+		[isInviewsLoading]="isInviewsLoading"
+		[isLoading]="isLoading"
+		[subscription]="inviewsSubscription"
+		(sendInvitation)="sendInvitation($event)"
+		(refreshStatus)="loadInviewsStatus()"
+		(downloadReport)="downloadInviewsReport()"
+		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
+	></hyr-inviews-action-form>
+
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-auto pt-4">
 		<ng-template #itemTemplate>
 			<div class="row no-gutters">

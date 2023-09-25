@@ -66,6 +66,7 @@ export class LoginComponent implements OnInit {
 	};
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 	sessionInterruptedError = false;
+	InviewsAccountInActiveError = false;
 	isPasswordExpired = false;
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
@@ -94,6 +95,7 @@ export class LoginComponent implements OnInit {
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
+			this.InviewsAccountInActiveError = params.get('isInviewsAccountInactive') === 'true';
 		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
@@ -213,6 +215,23 @@ export class LoginComponent implements OnInit {
 				});
 			} else if (queryParams.token) {
 				this.uaePassAccessToken = queryParams.token;
+			} else if (queryParams.error) {
+				const currentLanguage = this.currentUserService.getCurrentLanguage();
+				// wait translations till available
+				this.translateService.use(currentLanguage).subscribe(() => {
+					this.toastService.show(this.translateService.instant(`login.user_cancelled_login`), {
+						classname: 'bg-danger text-light',
+					});
+					this.router.navigate([], {
+						queryParams: {
+							error: null,
+							state: null,
+							sp: null,
+							tenantDomain: null,
+						},
+						queryParamsHandling: 'merge',
+					});
+				});
 			}
 		});
 	}
@@ -438,6 +457,10 @@ export class LoginComponent implements OnInit {
 	}
 
 	loginWithUaePass(loginProvider: ServiceProvider): void {
-		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${loginProvider.required_fields?.client_id}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${window.location.origin}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low`;
+		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${
+			loginProvider.required_fields?.client_id
+		}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
+			window.location.origin
+		}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
 	}
 }

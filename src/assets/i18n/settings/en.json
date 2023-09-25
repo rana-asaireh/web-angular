@@ -44,7 +44,7 @@
         "exportable_fields": "Exportable Fields",
         "not_exportable_fields": "Excluded Fields",
         "updated_successfully": "Updated successfully!",
-        "update": "update",
+        "update_changes": "Update Changes",
         "job-post_exportable_fields": "Job Post Exportable Fields",
         "job-application_exportable_fields": "Job Application Exportable Fields"
     },
@@ -71,6 +71,7 @@
         "field_deleted_successfully": "Field Deleted Successfully",
         "cant_add_field": "You Can not add fields with same label",
         "group_deleted_successfully": "Field Group Deleted Successfully",
+        "immediately": "Immediately",
         "are_you_sure_want_to_remove_field": "Are you sure you want to remove this field?",
         "please_fill_following_fields_before_create_job": "Please fill the following fields before post a new job"
     },
@@ -279,6 +280,7 @@
     "upload_not_done": "File upload is not done yet",
     "roles.list.header_text": "Roles list",
     "theme": {
+        "you_should_upload" : "logo for the default language is required",
         "branding_theme": "Branding & Theme",
         "logo_theme": "Logo & Theme",
         "website_social_media": "Website and Social Media",
@@ -332,6 +334,12 @@
     "change_logo": "Change Logo",
     "templates": "Templates",
     "roles": {
+        "inviewsTargetedProfile" : "Inviews Targeted Profiles",
+        "inviewsTargetedProfile_create" : "Inviews Targeted Profiles - Create",
+        "inviewsTargetedProfile_list" : "Inviews Targeted Profiles - List",
+        "inviewsTargetedProfile_update" : "Inviews Targeted Profiles - Update",
+        "inviewsTargetedProfile_delete" : "Inviews Targeted Profiles - Delete",
+        "jobPost_inviews_jobs" : "Job Post - Inviews Jobs",
         "jobApplication_update_approvers": "Update Offer Approvers",
         "scoringCriteria": "Scoring Criteria",
         "agencies_employees_create": "Agencies employees create",
@@ -922,7 +930,10 @@
         "role": "Role",
         "candidate_name":  "Candidate Name",
         "job_title": "Job Title",
-        "failed_to_load_form": "Failed to load form"
+        "failed_to_load_form": "Failed to load form",
+        "survey_builder_list":"Survey Builder List",
+        "update_survey": "Update Survey",
+		"create_survey": "Create Survey"
     },
     "org_structure": {
         "select_type_of_org": "Select Type Of Organization",
@@ -1122,7 +1133,6 @@
         "salary_Range": "Salary Range",
         "in_range_offer_requisition": "In Range Offer Requisition",
         "above_range_offer_requisition": "Above Range Offer Requisition",
-        "immediately": "Present",
         "select_benefit": "Select Benefit",
         "generate_in_candidate_currency": "Generate in candidate currency",
         "content_is_required": "Content Is Required",
@@ -1173,9 +1183,11 @@
         "notification_on_publish": "Notification On Publish",
         "job_post_emails": "Job post emails",
         "share_profile": "Share profile",
-        "agency_emails": "Agency emails",
+        "agency_emails": "Agency Emails",
         "job_applications": "Job applications",
-        "sla_reminders": "Sla reminders"
+        "sla_reminders": "Sla reminders",
+        "inviews": "Inviews",
+        "job_post_offer_emails": "Job Post Offer Emails"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1595,7 +1607,7 @@
         "Technical settings": "Technical settings",
         "User settings": "User settings",
         "Validation": "Validation",
-        "create_new": "Create New",
+        "create_New": "Create New",
         "export_excel_file": "Export Excel File",
         "key": "Key",
         "english": "English",
@@ -1603,6 +1615,7 @@
         "actions": "Actions",
         "add_new_dictionary": "Add New Dictionary",
         "edit_dictionary": "Edit Dictionary",
+        "update_dictionary": "Update Dictionary",
         "submit": "Submit",
         "cancel": "Cancel",
         "dictionary_entry_created_successfully": "Dictionary entry created successfully",
@@ -1657,10 +1670,10 @@
         "job_seeker_sequential_id": "Candidate Referance Id",
         "candidate": "Candidate",
         "visa_management": "Visa Management",
-        "create_new": "Create New",
+        "add_new_visa": "Add New Visa",
         "visa_number": "Visa Number",
         "end_date": "End Date",
-        "update": "Update",
+        "update_visa": "Update Visa",
         "visa_job": "Visa Job",
         "allowed_nationalities": "Allowed Nationalities",
         "visa_status": "Visa Status",
@@ -1677,12 +1690,16 @@
         "visa_details": "Visa Details",
         "no_suitable_visas_for_application": "There are no suitable visas for this application, please create a suitable visa",
         "no_visa_needed_for_application": "No visa needed for this application",
-        "selected_visa": "Selected Visa"
+        "selected_visa": "Selected Visa",
+        "create_visa":"Create Visa",
+        "visa_details_view":"Visa Details View"
     },
     "dynamic_document": {
         "header_text": "Dynamic Documents",
         "create_new": "Create new dynamic document",
+        "create_new_key": "Create New Dynamic Document",
         "update": "Update dynamic document",
+        "edit": "Edit Dynamic Document",
         "name": "Name",
         "content": "Content",
         "dynamic_document_created_successfully": "Dynamic document created successfully",
@@ -1703,7 +1720,8 @@
         "six_days":"6 days",
         "seven_days":"7 days",
         "send_after":"Send After",
-        "is_delay":"Is delay"
+        "is_delay":"Is delay",
+        "after": "After"
     },
     "restore_value_modal_text": "Are you sure you want to restore {{value}}?",
     "restore_value_success": "{{value}} was restored successfully",

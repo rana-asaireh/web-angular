@@ -13,6 +13,7 @@ export interface Sector {
 	created_at?: Date;
 	updated_at?: Date;
 	translations?: Translation;
+	inviews_id?: string;
 }
 
 export interface SectorsList {

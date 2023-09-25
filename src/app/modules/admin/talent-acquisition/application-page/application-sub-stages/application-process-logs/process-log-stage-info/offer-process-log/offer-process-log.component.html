@@ -19,7 +19,7 @@
 			<div class="d-flex flex-wrap justify-content-end col-lg-8 mt-3 mt-lg-0 px-md-0">
 				<hyr-button
 					*ngIf="activeOffer.offer_file"
-					label="job_seeker.preview_offer"
+					[label]="'job_seeker.preview_offer_stage' | translate:{stageName}"
 					(clicked)="previewFile(activeOffer.offer_file)"
 				></hyr-button>
 				<hyr-button
@@ -29,7 +29,7 @@
 				></hyr-button>
 				<hyr-button
 					*ngIf="offerHistory?.length"
-					label="talent_acquisition.offers_history"
+					[label]="'talent_acquisition.stage_name_offers_history' | translate: {stageName}"
 					(clicked)="showOffersHistoryModal()"
 					classes="btn-sm btn-outline-primary mt-2 mx-1"
 				></hyr-button>
@@ -38,7 +38,7 @@
 	</div>
 
 	<div *ngIf="activeOffer.shared_with_approvers" class="w-100">
-		<hyr-status-approvals-list [activeOffer]="activeOffer"></hyr-status-approvals-list>
+		<hyr-status-approvals-list [activeOffer]="activeOffer" [stageName]="stageName"></hyr-status-approvals-list>
 	</div>
 
 	<div *ngIf="activeOffer.shared_with_candidate" class="w-100">

@@ -75,7 +75,9 @@ export class AgencyWrapperComponent implements OnInit {
 			const tree: UrlTree = this.router.parseUrl(this.router.url);
 			const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
 			const segments: UrlSegment[] = segmentsGroup.segments;
-			this.activeId = segments[segments.length - 1].path;
+			this.activeId = this.router.url.includes('shared-applications')
+				? segments[segments.length - 2].path + '/' + segments[segments.length - 1].path
+				: segments[segments.length - 1].path;
 		});
 	}
 
@@ -140,8 +142,8 @@ export class AgencyWrapperComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
 						classname: 'bg-success text-light',
 					});
+					this.getAgencyDetails(this.agencyId);
 				});
-				this.getAgencyDetails(this.agencyId);
 			},
 			() => {},
 		);

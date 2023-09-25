@@ -25,6 +25,11 @@
 				{{ 'validation.session_interrupted' | translate }}</span
 			>
 			<span
+				class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
+				*ngIf="InviewsAccountInActiveError"
+				>{{ 'inviews.inviews_account_inactive' | translate }}</span
+			>
+			<span
 				class="badge badge-danger text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
 				*ngIf="isPasswordExpired"
 				>{{ 'forget_password.password_expired_message' | translate }}</span

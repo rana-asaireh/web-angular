@@ -769,7 +769,7 @@ export const schema: Schema[] = [
 					{
 						key: 'certificate',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'job_seeker.certificate',
+						label: 'fields_list.Certificate',
 						validations: { exists: true },
 					},
 					{
@@ -796,20 +796,6 @@ export const schema: Schema[] = [
 							exists: true,
 						},
 					},
-
-					{
-						key: 'certificate',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'fields_list.Certificate',
-						validations: { exists: true },
-					},
-					{
-						key: 'institute_name',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'job_seeker.institute_name',
-						validations: { exists: true },
-					},
-
 					{
 						key: 'document',
 						label: 'fields_list.Document',

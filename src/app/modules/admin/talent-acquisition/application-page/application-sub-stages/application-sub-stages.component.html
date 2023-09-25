@@ -44,7 +44,10 @@
 				</span>
 			</a>
 			<ng-template ngbNavContent>
-				<hyr-application-process-logs [application]="application"></hyr-application-process-logs>
+				<hyr-application-process-logs
+					[application]="application"
+					[jobPost]="jobPost"
+				></hyr-application-process-logs>
 			</ng-template>
 		</li>
 		<li [ngbNavItem]="TEAM_FEEDS" (click)="changeTab(TEAM_FEEDS)" *ngIf="isTeamFeedsTabVisible">

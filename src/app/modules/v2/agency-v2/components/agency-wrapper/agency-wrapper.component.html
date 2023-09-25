@@ -1,69 +1,95 @@
-<div class="h-100" *ngIf="agency">
-	<div class="light-shadow">
-		<div class="d-flex justify-content-between fs-16 p-3">
-			<div class="d-flex justify-content-center align-items-center font-weight-bold text-headings">
-				{{ agency.name }}
-				<span class="material-icons text-success mx-1"> verified </span>
-			</div>
-			<div class="d-flex">
-				<hyr-button
-					[icon]="agency.deleted ? 'restore' : 'delete'"
-					*ngIf="canDelete"
-					(clicked)="deleteAgency()"
-				></hyr-button>
-				<hyr-button
-					type="btn-outline-primary"
-					icon="edit"
-					*ngIf="canUpdate"
-					(clicked)="showEditAgencyModal()"
-				></hyr-button>
-			</div>
-		</div>
-		<div class="bg-white d-sm-flex justify-content-sm-between align-items-center p-3 fs-16">
-			<div class="d-flex justify-content-md-center align-items-center mb-2 mb-md-0">
-				<div class="bg-body fixed-square mr-3 d-flex justify-content-center align-items-center">
-					<span class="material-icons opacity-3"> view_module </span>
+<div class="d-flex justify-content-between">
+	<h5 class="p-1 text-left">{{ 'man_power_plan.details' | translate }}</h5>
+	<hyr-back></hyr-back>
+</div>
+<div class="h-100 mx-n1" *ngIf="agency">
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" class="w-100 px-2 py-1 d-block">
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-between p-3 border-bottom">
+				<div class="d-flex justify-content-start align-items-center fs-18 font-weight-bold text-heading">
+					<span class="word-break-all pr-3"
+						>{{ agency.name }} <i class="ri-shield-check-fill text-success mx-1 fs-18"></i
+					></span>
 				</div>
-				<div>
-					<div class="text-headings fs-16">
+				<div class="d-flex gap-1">
+					<hyr-button
+						type="btn-outline-dark"
+						icon="ri-pencil-fill"
+						*ngIf="canUpdate"
+						(clicked)="showEditAgencyModal()"
+					></hyr-button>
+					<hyr-button
+						type="btn-outline-danger"
+						[icon]="agency.deleted ? 'ri-restart-line' : 'ri-delete-bin-5-fill'"
+						*ngIf="canDelete"
+						(clicked)="deleteAgency()"
+					></hyr-button>
+				</div>
+			</div>
+			<div
+				class="d-flex flex-column flex-md-row no-gutters justify-content-sm-between align-items-center p-3 fs-16"
+			>
+				<div class="d-flex col-12 col-md-3 flex-column justify-content-center align-items-start mb-2 mb-md-0">
+					<div class="text-heading fs-14 mb-2">
 						{{ agency.city?.job_post }}{{ 'others.comma' | translate }} {{ agency.country?.job_post }}
 					</div>
-					<div class="text-headings fs-16">
+					<div class="text-heading fs-14 mb-2">
 						{{ agency.email }}
 					</div>
-					<div class="text-headings fs-16">
+					<div class="text-heading fs-14 mb-2 text-ltr">
 						{{ agency.phone_number }}
 					</div>
 				</div>
-			</div>
 
-			<div class="d-md-flex">
-				<div
-					class="fixed-rectangle bg-body p-4 mr-md-2 mb-2 mb-md-0 px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
-				>
-					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
-						{{ agencyStatistics.jobs_assigned }}
+				<div class="d-flex flex-column flex-sm-row col-12 col-md-9 mx-n1">
+					<div class="col-12 col-sm-4 p-1">
+						<div class="d-flex flex-column justify-content-center bg-primary-100 p-3 gap-1 rounded-lg">
+							<span class="text-heading fs-20 font-weight-bold" *ngIf="agencyStatistics">{{
+								agencyStatistics.jobs_assigned
+							}}</span>
+							<label class="fs-14 m-0">{{ 'agency.no_of_jobs_assigned' | translate }}</label>
+						</div>
 					</div>
-					<div class="opacity-4 fs-14">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
-				</div>
-				<div
-					class="fixed-rectangle bg-body mr-md-2 mb-2 mb-md-0 px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
-				>
-					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
-						{{ agencyStatistics.jobs_active }}
+					<div class="col-12 col-sm-4 p-1">
+						<div class="d-flex flex-column justify-content-center bg-primary-100 p-3 gap-1 rounded-lg">
+							<span class="text-heading fs-20 font-weight-bold" *ngIf="agencyStatistics">
+								{{ agencyStatistics.jobs_active }}
+							</span>
+							<label class="fs-14 m-0">{{ 'agency.no_of_jobs_active' | translate }}</label>
+						</div>
 					</div>
-					<div class="opacity-4 fs-14">{{ 'agency.no_of_jobs_active' | translate }}</div>
-				</div>
-				<div
-					class="fixed-rectangle bg-body px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
-				>
-					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
-						{{ agencyStatistics.profiles_uploaded }}
+					<div class="col-12 col-sm-4 p-1">
+						<div class="d-flex flex-column justify-content-center bg-primary-100 p-3 gap-1 rounded-lg">
+							<span class="text-heading fs-20 font-weight-bold" *ngIf="agencyStatistics">
+								{{ agencyStatistics.profiles_uploaded }}
+							</span>
+							<label class="fs-14 m-0">{{ 'agency.no_of_profiles_uploaded' | translate }}</label>
+						</div>
 					</div>
-					<div class="opacity-4 fs-14">{{ 'agency.no_of_profiles_uploaded' | translate }}</div>
 				</div>
 			</div>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" class="w-100 px-2 py-1 d-block">
+		<ng-template #itemTemplate>
+			<ul
+				ngbNav
+				class="d-flex flex-column justify-content-start flex-md-row p-2 no-gutters"
+				[activeId]="activeId"
+			>
+				<li
+					*ngFor="let route of routing; index as i"
+					ngbNavItem
+					[domId]="route.route"
+					class="col-12 col-md-auto"
+				>
+					<a ngbNavLink [routerLink]="route.route" class="text-heading fs-14 cursor-pointer">{{
+						'fields_list.' + route.label | translate
+					}}</a>
+				</li>
+			</ul>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
 	<router-outlet></router-outlet>
 </div>

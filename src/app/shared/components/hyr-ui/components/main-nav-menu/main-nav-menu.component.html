@@ -70,8 +70,13 @@
 		}"
 	>
 		<div class="d-inline d-lg-none p-1">
-			<hyr-button [curve]="true" type="btn-light" icon="ri-close-line" (clicked)="toggleSlider()"></hyr-button>
+			<hyr-button
+				[curve]="true"
+				type="btn-light"
+				icon="ri-close-line"
+				(clicked)="toggleSlider(true)"
+			></hyr-button>
 		</div>
-		<div class="position-sticky top-main-sidebar" [ngbNavOutlet]="nav"></div>
+		<div class="secondary-sidebar-container top-main-sidebar" [ngbNavOutlet]="nav"></div>
 	</div>
 </div>

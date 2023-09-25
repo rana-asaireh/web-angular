@@ -1,3 +1,4 @@
+import { CreatedBy } from './hiring-offer.model';
 import { PaginatedResponse } from './paginated.model';
 
 export interface SurveyLayout {
@@ -26,6 +27,7 @@ export interface SurveyLayoutGetModel extends SurveyLayout {
 	created_at: Date;
 	updated_at: Date;
 	__v: number;
+	created_by?: CreatedBy;
 }
 
 export interface SurveyLayoutList extends PaginatedResponse {

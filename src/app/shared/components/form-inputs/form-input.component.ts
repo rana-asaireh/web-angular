@@ -44,6 +44,7 @@ export class FormInputComponent implements OnInit {
 	@Output() timePickerUpdated = new EventEmitter<any>();
 	@Output() textAreaUpdated = new EventEmitter<any>();
 	@Output() DateSchemaCreated = new EventEmitter();
+	@Output() valueChanged = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 	@Input() size: formInputSize = 'lg';

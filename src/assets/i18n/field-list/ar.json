@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "job_title":"المسمى الوظيفي",
         "full_name_in_ar" :"الاسم الكامل بالعربية",
         "first_name_ar" :"الاسم الأول بالعربية",
         "last_name_ar" :"الاسم الأخير بالعربية",
@@ -97,7 +98,7 @@
         "end_date": "تاريخ الانتهاء",
         "currently_working": "تعمل حاليا",
         "role_and_responsibilities": "الادوار والمسؤوليات",
-        "select": "يختار",
+        "select": "اختر",
         "add_new": "اضف جديد",
         "education_information": "معلومات التعليم",
         "university_or_school": "جامعة أو مدرسة",
@@ -288,6 +289,7 @@
          "blacklisted":"مدرج في قائمة الحجب",
         "active_offers":"العروض الفعالة",
         "rejection_date_to":"تاريخ الرفض إلى",
-        "rejection_date_from":"تاريخ الرفض من"
+        "rejection_date_from":"تاريخ الرفض من",
+        "org_structure_units":"وحدات الهيكل التنظيمي"
 }
 }

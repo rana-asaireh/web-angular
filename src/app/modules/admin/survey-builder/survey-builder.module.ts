@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgbButtonsModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
-import { SurveyBuilderWrapperComponent } from './survey-builder-wrapper.component';
 import { SurveyBuilderRoutingModule } from './survey-builder-routing.module';
 import { SurveyBuilderListComponent } from './survey-builder-list/survey-builder-list.component';
 import { SurveyBuilderLayoutListComponent } from './survey-builder-layout-list/survey-builder-layout-list.component';
@@ -21,7 +20,6 @@ import { SurveyThemeSubmitComponent } from './survey-theme/survey-theme-submit/s
 import { ContentViewerComponent } from './dynamic-content-viewer';
 @NgModule({
 	declarations: [
-		SurveyBuilderWrapperComponent,
 		SurveyBuilderListComponent,
 		SurveyBuilderLayoutListComponent,
 		SurveyBuilderThemeListComponent,
@@ -45,6 +43,6 @@ import { ContentViewerComponent } from './dynamic-content-viewer';
 		NgbButtonsModule,
 		NgbNavModule,
 	],
-	exports: [SurveyBuilderWrapperComponent, SurveyLayoutPreviewComponent],
+	exports: [SurveyLayoutPreviewComponent],
 })
 export class SurveyBuilderModule {}

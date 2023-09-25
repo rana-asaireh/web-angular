@@ -1,7 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="createOrUpdateDocument()">
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup">
-			<div class="mx-1" *ngIf="!document?._id">
+			<div class="mx-1 mb-3" *ngIf="!document?._id">
 				<hyr-form-input
 					class="w-100"
 					[input]="documentUpload"
@@ -12,8 +12,9 @@
 				>
 				</hyr-form-input>
 			</div>
-			<hyr-form-input class="w-100" [input]="documentName" [form]="formGroup"> </hyr-form-input>
-
+			<div class="mb-3">
+				<hyr-form-input class="w-100" [input]="documentName" [form]="formGroup"> </hyr-form-input>
+			</div>
 			<hyr-form-input class="w-100" [input]="documentDescription" [form]="formGroup"> </hyr-form-input>
 		</form>
 	</ng-template>

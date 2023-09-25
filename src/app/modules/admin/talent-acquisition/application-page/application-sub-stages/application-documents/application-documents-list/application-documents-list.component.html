@@ -1,7 +1,7 @@
 <div *ngFor="let document of documents; let last = last" class="px-2" [ngClass]="{ 'border-bottom pb-3 mb-3': !last }">
 	<div class="d-flex justify-content-between align-items-center">
 		<div>
-			<div class="text-heading font-weight-bold">
+			<div class="text-heading font-weight-bold text-capitalize">
 				{{ document.name }}
 			</div>
 			<div class="text-color my-1">
@@ -12,6 +12,10 @@
 					document?.created_by?.roles?.[0]?.translations?.[currentUserService.getCurrentLanguage().toUpperCase()]
 					.name
 					: document?.created_by?.roles?.[0]?.name) ?? ''
+
+
+
+
 
 
 
