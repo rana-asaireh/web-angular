@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
@@ -101,5 +101,8 @@ export class CandidateSearchService {
 				return data;
 			}),
 		);
+	}
+	exportExcelCandidateSearch(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<any>(apiPaths.candidate_search.exportCandidatesDetails, { params });
 	}
 }
