@@ -14,8 +14,8 @@ import { upperCase } from '@shared/utilities/string';
 export class RegistrationFormsListComponent implements OnInit {
 	// inputs should be small case to match dynamic html
 	@Input() title = 'registration.select_registration_form';
-	@Input() firstheader = '';
-	@Input() secondheader = '';
+	@Input() maintitle = '';
+	@Input() subtitle = '';
 	@Input() navigatebybutton = false;
 	@Input() btnlabel = 'registration.register';
 	registrationFormList!: RegistrationForm[];

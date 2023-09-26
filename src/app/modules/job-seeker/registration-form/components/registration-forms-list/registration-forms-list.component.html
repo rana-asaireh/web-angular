@@ -6,9 +6,9 @@
 	"
 >
 	<div class="registration-container">
-		<div class="registration-header-container" *ngIf="firstheader || secondheader">
-			<span class="registration-header-1" *ngIf="firstheader">{{ firstheader | translate }}</span
-			><span class="registration-header-2" *ngIf="secondheader">{{ secondheader | translate }}</span>
+		<div class="registration-header-container" *ngIf="maintitle || subtitle">
+			<span class="registration-header-1" *ngIf="maintitle">{{ maintitle | translate }}</span
+			><span class="registration-header-2" *ngIf="subtitle">{{ subtitle | translate }}</span>
 		</div>
 		<div class="registration-wrapper">
 			<div class="d-flex flex-column registration-form-list-container">
