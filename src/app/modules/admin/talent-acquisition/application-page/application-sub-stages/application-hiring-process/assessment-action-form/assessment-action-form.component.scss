@@ -1,0 +1,11 @@
+@import 'variables.scss';
+@media (min-width: $lg) {
+	.assessment-form-container {
+		padding-right: 170px;
+	}
+	:host-context([dir='rtl']) {
+		.assessment-form-container {
+			padding-left: 170px;
+		}
+	}
+}

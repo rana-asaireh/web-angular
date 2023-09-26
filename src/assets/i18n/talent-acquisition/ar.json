@@ -573,6 +573,7 @@
             "answer": "الاجابة",
             "correct_answer": "الاجابة الصحيحة",
             "assessment_details": "تفاصيل الاختبار",
+            "invited_assessment": "الاختبار المدعو",
             "no_available_answer": "لا يوجد جواب متوفر",
             "wrong": "خطأ",
             "correct": "صحيح",
