@@ -6,7 +6,7 @@ import { NotificationsList } from '@shared/models/notification.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
-
+import { getCurrentUrl } from '@shared/utilities/url';
 @Component({
 	selector: 'hyr-header',
 	templateUrl: './header.component.html',
@@ -21,7 +21,7 @@ export class HeaderComponent implements OnInit {
 	systemExpirationDateMsg = '';
 	isShowSystemExpirationDateMsg = false;
 	systemRemainingDays = 0;
-
+	currentUrl!: string;
 	constructor(
 		private currentUserService: CurrentUserService,
 		private notificationsService: NotificationsService,
@@ -37,6 +37,7 @@ export class HeaderComponent implements OnInit {
 		});
 		this.loadNotificationsPermissions();
 		this.getWebsiteSettings();
+		this.currentUrl = getCurrentUrl(this.router);
 	}
 
 	notificationPanelShown(value: boolean): void {
