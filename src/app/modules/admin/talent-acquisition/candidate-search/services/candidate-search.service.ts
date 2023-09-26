@@ -102,7 +102,7 @@ export class CandidateSearchService {
 			}),
 		);
 	}
-	exportExcelCandidateSearch(params: HttpParams): Observable<{ file_key: string }> {
+	exportExcelCandidateSearch(params: HttpParams): Observable<any> {
 		return this.http.get<any>(apiPaths.candidate_search.exportCandidatesDetails, { params });
 	}
 }
