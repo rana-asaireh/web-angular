@@ -2,7 +2,11 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { DEFAULT_EVALUATION_FORM_SCORE, EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
+import {
+	DEFAULT_EVALUATION_FORM_SCORE,
+	EVALUATION_APPROVAL_STATUS,
+	NUMBER_ROUND_2_DIGITS,
+} from '@shared/constants/general';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { InterviewApprover, InterviewGETModel, Interviewer } from '@shared/models/interview.model';
@@ -43,7 +47,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	scoreFullMark = 5;
 	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', submitLabel: 'others.print' };
 	evaluationFormScore!: number;
-
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	hideQuestionWeight = false;
 	fullNamePipe = new FullNamePipe();
 
@@ -67,18 +71,24 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				: DEFAULT_EVALUATION_FORM_SCORE;
 			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
 			this.content = this.content
-				.replace(/\$\{company_name\}/g, settings.company_name)
+				.replace(
+					/\$\{company_name\}/g,
+					`<div class="d-none w-100 justify-content-center"> ${settings.company_name} </div>`,
+				)
 				.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
-				.replace(/\$\{candidate_name\}/g, this.candidateName)
+				.replace(/\$\{candidate_name\}/g, `<div class="d-none">${this.candidateName}</div>`)
 				.replace(
 					/\$\{interviewers\}/g,
-					this.interviewers
+					`<div class="d-none">${this.interviewers
 						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-						?.join(this.translateService.instant('others.comma') + ' '),
+						?.join(this.translateService.instant('others.comma') + ' ')}</div>`,
 				)
 				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
-				.replace(/\$\{candidate_reference_no\}/g, this.candidate_reference_no)
-				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
+				.replace(/\$\{candidate_reference_no\}/g, `<div class="d-none">${this.candidate_reference_no}</div>`)
+				.replace(
+					/\$\{logo\}/g,
+					'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
+				)
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template
 				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));

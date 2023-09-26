@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -9,7 +9,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './evaluation-approvers-modal.component.html',
 	styleUrls: ['./evaluation-approvers-modal.component.scss'],
 })
-export class EvaluationApproversModalComponent implements OnInit {
+export class EvaluationApproversModalComponent {
 	@Input() editableMode = true;
 	@Input() interview?: InterviewGETModel;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
@@ -17,8 +17,4 @@ export class EvaluationApproversModalComponent implements OnInit {
 	EVALUATION_APPROVAL_STATUS = EVALUATION_APPROVAL_STATUS;
 
 	constructor(public modal: NgbActiveModal) {}
-
-	ngOnInit(): void {
-		console.log('interview', this.interview);
-	}
 }

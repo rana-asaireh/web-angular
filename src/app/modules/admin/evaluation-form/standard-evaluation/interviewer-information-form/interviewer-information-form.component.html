@@ -9,14 +9,14 @@
 		<hyr-form-input [input]="lastName" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
 </div>
-<div class="interviewer-information">
-	<div class="mb-2 text-justify" *ngIf="isPreview">
+<div class="interviewer-information d-felx row flex-lg-nowrap no-gutters w-100">
+	<div class="col-12 col-lg-4 pr-lg-3 mb-3 mb-lg-0" *ngIf="isPreview">
 		<hyr-form-input [input]="name" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
-	<div class="mb-2 text-justify">
+	<div class="col-12 col-lg-4 pr-lg-3 mb-3 mb-lg-0">
 		<hyr-form-input [input]="date" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
-	<div class="mb-2 text-justify">
+	<div class="col-12 col-lg-4">
 		<hyr-form-input [input]="role" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
 </div>

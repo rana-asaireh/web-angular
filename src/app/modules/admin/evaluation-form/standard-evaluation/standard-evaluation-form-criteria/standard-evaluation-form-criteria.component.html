@@ -1,8 +1,8 @@
 <div [ngClass]="'w-100 mb-3 criterion ' + criterion.type">
-	<div class="mt-2">
+	<div class="mb-3">
 		<div *ngIf="criterion.display_name">
 			<div class="d-flex align-items-center criterion-display">
-				<h5 class="question-text mb-0">
+				<h5 class="question-text mb-0 text-heading fs-16 font-weight-normal">
 					<span class="d-none question-number mr-1">{{ (criterion?.question_number || 0) + 1 }}-</span>
 					<span class="text-white-space">{{ criterion.display_name }}</span
 					><span
@@ -13,7 +13,10 @@
 					>
 				</h5>
 
-				<h6 class="opacity-3 mx-2 question-weight mb-0" *ngIf="criterion.weight && !hideQuestionWeight">
+				<h6
+					class="opacity-3 mx-2 question-weight mb-0 text-heading fs-16 font-weight-normal"
+					*ngIf="criterion.weight && !hideQuestionWeight"
+				>
 					({{ criterion.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}
 					<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
 					)

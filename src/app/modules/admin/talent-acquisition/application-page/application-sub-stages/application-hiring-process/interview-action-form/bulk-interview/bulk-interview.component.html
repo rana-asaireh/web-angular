@@ -171,14 +171,13 @@
 							class="btn-outline-primary text-capitalize w-50"
 							*ngFor="let type of interviewTimeType"
 						>
-							<input ngbButton type="radio" [value]="type" (click)="interviewTimeTypeClicked($event)" />
-							<!-- <input
+							<input
 								[disabled]="!editableMode"
 								ngbButton
 								type="radio"
 								[value]="type"
 								(click)="interviewTimeTypeClicked($event)"
-							/> -->
+							/>
 							{{ type | translate }}
 						</label>
 					</div>
@@ -201,7 +200,7 @@
 
 								<ng-template #dayTemplate let-date let-focused="focused">
 									<div
-										class="custom-day"
+										class="custom-day rounded-circle h-100"
 										[ngClass]="{ 'bg-primary text-white': isDaySelected(date) }"
 									>
 										{{ date.day }}
@@ -209,10 +208,11 @@
 								</ng-template>
 							</div>
 							<ngb-accordion
+								*ngIf="!!selectedDatesAsAnArray.length"
 								#a="ngbAccordion"
 								[activeIds]="expandedDates"
 								[destroyOnHide]="false"
-								class="col-6 w-100 mt-3 mt-xl-0"
+								class="accordian-scroll col-6 w-100 mt-3 mt-xl-0"
 							>
 								<ngb-panel
 									*ngFor="
