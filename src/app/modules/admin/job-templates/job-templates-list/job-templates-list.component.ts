@@ -149,7 +149,6 @@ export class JobTemplatesListComponent implements OnInit {
 
 	deleteModal(template: any): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		console.log(template);
 		modal.componentInstance.body = this.translateService.instant(
 			template.deleted
 				? 'settings.job_templates.restore_form_modal_text'
