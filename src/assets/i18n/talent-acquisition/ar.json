@@ -722,6 +722,8 @@
          "contact_information": "معلومات الاتصال",
          "write_your_note_here":"اضف ملاحظاتك هنا",
          "stage_name_has_been_rejected_reason":":تم رفض {{stageName}}، السبب {{reason}}", 
-         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}"
+         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}",
+         "ans":"الاجابة",
+         "stages_actions_message":"يمكن تحريك المراحل باستخدام الإجراءات السفلية"
         }
 }

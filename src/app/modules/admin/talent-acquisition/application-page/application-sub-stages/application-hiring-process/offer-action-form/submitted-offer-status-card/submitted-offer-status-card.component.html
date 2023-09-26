@@ -1,73 +1,67 @@
-<div class="d-flex flex-wrap offer-card">
-	<div class="w-100 p-3 text-capitalize">
-		<h6 class="mb-1">{{ 'talent_acquisition.offer_details_stage' | translate: { stageName: stageName } }}</h6>
-		<div class="row justify-content-between">
-			<div class="d-flew px-0 col-md-7 flex-column">
-				<div class="d-flex col-lg-8 col-xl-4 justify-content-between fs-14">
-					<span class="fs-16">{{ activeOffer?.offer_letter?.name }}</span>
-				</div>
-				<div class="d-flex col-lg-8 col-xl-4 justify-content-between fs-14">
-					<span>{{ 'talent_acquisition.date_shared' | translate }}:</span>
-					<span class="fs-13">
-						{{ activeOffer?.created_at | localizedDate: 'd MMM, y h:mm a' }}
-					</span>
-				</div>
-				<div class="d-flex col-lg-8 col-xl-4 justify-content-between">
-					<span class="fs-14"> {{ 'talent_acquisition.candidate' | translate }}: </span>
-					<span class="fs-13">
-						{{ activeOffer?.job_seeker?.first_name + ' ' + activeOffer?.job_seeker?.last_name }}
-					</span>
-				</div>
+<div class="w-100 text-capitalize">
+	<h6 class="mb-3">{{ 'talent_acquisition.offer_details_stage' | translate: { stageName: stageName } }}</h6>
+	<div class="d-flex justify-content-between">
+		<div class="d-flew flex-column">
+			<div class="font-weight-bold">
+				{{ activeOffer?.offer_letter?.name }}
 			</div>
-			<div class="d-flex flex-wrap px-3">
-				<div class="mx-1 d-flex flex-column align-items-end justify-content-end">
-					<div class="d-flex flex-wrap">
-						<label
-							class="mx-1 d-flex flex-column align-items-end justify-content-end"
-							*ngIf="activeOffer.approved_by_jobseeker.approved === 0"
-						>
-							<span class="d-flex align-items-center">
-								<span class="material-icons text-danger fs-18"> cancel </span>
-								<span class="font-weight-bold text-danger">
-									{{ 'talent_acquisition.rejected' | translate }}
-								</span>
-							</span>
-							<span
-								*ngIf="activeOffer.approved_by_jobseeker.reason"
-								class="cursor-pointer fs-13 text-primary"
-								[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-								[ngbTooltip]="activeOffer.approved_by_jobseeker.reason"
-								>{{ 'talent_acquisition.reason' | translate }}</span
-							>
-						</label>
-						<label
-							class="d-flex align-items-center mx-1 text-success"
-							*ngIf="activeOffer.approved_by_jobseeker.approved === 1"
-						>
-							<span class="material-icons fs-18"> check_circle </span>
-							<span class="font-weight-bold">
-								{{ 'talent_acquisition.approved' | translate }}
-							</span>
-							<span
-								*ngIf="activeOffer.approved_by_jobseeker.reason"
-								class="fs-12 text-primary px-3"
-								[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-								[ngbTooltip]="activeOffer.approved_by_jobseeker.reason"
-								>{{ 'talent_acquisition.reason' | translate }}</span
-							>
-						</label>
-						<label
-							class="d-flex align-items-center mx-1 text-warning"
-							*ngIf="activeOffer.approved_by_jobseeker.approved === 2"
-						>
-							<span class="material-icons fs-18"> pending_actions </span>
-							<span class="font-weight-bold fs-16">
-								{{ 'talent_acquisition.waiting_candidate_action' | translate }}
-							</span>
-						</label>
-					</div>
-				</div>
+			<div class="d-flex my-1">
+				<span class="fs-14 text-color mr-1">{{ 'talent_acquisition.date_shared' | translate }}: </span>
+				<span class="fs-14 text-color">
+					{{ activeOffer?.created_at | localizedDate: 'd MMM, y h:mm a' }}
+				</span>
 			</div>
+			<div class="d-flex">
+				<span class="fs-14 text-color mr-1"> {{ 'talent_acquisition.candidate' | translate }}: </span>
+				<span class="fs-14 text-color">
+					{{ activeOffer?.job_seeker?.first_name + ' ' + activeOffer?.job_seeker?.last_name }}
+				</span>
+			</div>
+		</div>
+
+		<div
+			class="mx-1 d-flex flex-column align-items-end justify-content-end"
+			*ngIf="activeOffer.approved_by_jobseeker.approved === 0"
+		>
+			<div class="d-flex align-items-center mb-2">
+				<i class="ri-close-circle-fill fs-18 text-danger"></i>
+				<span class="font-weight-bold text-danger pl-1">
+					{{ 'talent_acquisition.rejected' | translate }}
+				</span>
+			</div>
+			<span
+				*ngIf="activeOffer.approved_by_jobseeker.reason"
+				class="cursor-pointer fs-14 text-primary text-underlined cursor-pointer"
+				[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+				[ngbTooltip]="activeOffer.approved_by_jobseeker.reason"
+			>
+				{{ 'talent_acquisition.reason' | translate }}</span
+			>
+		</div>
+		<div
+			class="d-flex flex-column align-items-end text-success"
+			*ngIf="activeOffer.approved_by_jobseeker.approved === 1"
+		>
+			<div class="mb-2">
+				<i class="ri-checkbox-circle-fill fs-18 text-success"></i>
+				<span class="font-weight-bold">
+					{{ 'talent_acquisition.approved' | translate }}
+				</span>
+			</div>
+			<span
+				*ngIf="activeOffer.approved_by_jobseeker.reason"
+				class="fs-14 text-primary text-underlined cursor-pointer"
+				[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+				[ngbTooltip]="activeOffer.approved_by_jobseeker.reason"
+			>
+				{{ 'talent_acquisition.reason' | translate }}</span
+			>
+		</div>
+		<div class="d-flex align-items-end mx-1 text-warning" *ngIf="activeOffer.approved_by_jobseeker.approved === 2">
+			<i class="ri-pass-pending-fill fs-18 text-warning"></i>
+			<span class="font-weight-bold fs-16 pl-1">
+				{{ 'talent_acquisition.waiting_candidate_action' | translate }}
+			</span>
 		</div>
 	</div>
 </div>

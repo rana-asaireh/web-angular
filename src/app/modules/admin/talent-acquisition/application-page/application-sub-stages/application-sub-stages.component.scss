@@ -43,19 +43,41 @@
 					color: var(--white) !important;
 				}
 			}
-			&:first-of-type {
-				.nav-link {
-					border-radius: 8px 0 0 8px !important;
+
+			@media (min-width: $md) {
+				&:first-of-type {
+					.nav-link {
+						border-radius: 8px 0 0 8px !important;
+					}
 				}
-			}
-			&:last-of-type {
-				.nav-link {
-					border-radius: 0 8px 8px 0 !important;
+				&:last-of-type {
+					.nav-link {
+						border-radius: 0 8px 8px 0 !important;
+					}
 				}
 			}
 		}
 		& > *:not(:last-child) {
-			border-right: $border-width solid $gray-light;
+			@media (min-width: $md) {
+				border-right: $border-width solid $gray-light;
+			}
+		}
+	}
+
+	[dir='rtl'] {
+		.stages-tabs {
+			.nav-item {
+				&:first-of-type {
+					.nav-link {
+						border-radius: 0 8px 8px 0 !important;
+					}
+				}
+				&:last-of-type {
+					.nav-link {
+						border-radius: 8px 0 0 8px !important;
+					}
+				}
+			}
 		}
 	}
 }

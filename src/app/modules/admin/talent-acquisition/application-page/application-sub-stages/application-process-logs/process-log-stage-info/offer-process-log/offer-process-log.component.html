@@ -1,47 +1,49 @@
-<div class="d-flex flex-wrap border" *ngIf="activeOffer">
-	<div class="w-100 p-3 border-bottom">
-		<div class="d-flex flex-column flex-lg-row justify-content-between w-100">
-			<div class="d-flex col-lg-4 justify-content-between px-0">
-				<div class="d-flex flex-column flex-wrap px-0">
-					<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
-					<span class="fs-12">
-						{{ 'talent_acquisition.requested_at' | translate }}
-						<span>
-							{{ activeOffer.created_at | localizedDate: 'd MMM, y h:mm a' }}
-						</span>
+<div class="d-flex flex-wrap" *ngIf="activeOffer">
+	<div class="w-100 py-3" [ngClass]="{ 'border-bottom': !last }">
+		<div class="d-flex flex-column flex-lg-row justify-content-between align-items-center w-100 no-gutters">
+			<div class="col-lg-4 d-flex flex-column row-gap-1">
+				<h6 class="mb-0 text-capitalize">{{ activeOffer.offer_letter?.name }}</h6>
+				<span class="fs-12">
+					{{ 'talent_acquisition.requested_at' | translate }}
+					<span>
+						{{ activeOffer.created_at | localizedDate: 'd MMM, y h:mm a' }}
 					</span>
-					<span class="d-flex flex-nowrap fs-12"
-						>{{ 'talent_acquisition.created_by' | translate }}:
-						{{ activeOffer.created_by | fullName }}</span
-					>
-				</div>
+				</span>
+				<span class="d-flex flex-nowrap fs-12">
+					{{ 'talent_acquisition.created_by' | translate }}: {{ activeOffer.created_by | fullName }}
+				</span>
 			</div>
 			<div class="d-flex flex-wrap justify-content-end col-lg-8 mt-3 mt-lg-0 px-md-0">
 				<hyr-button
 					*ngIf="activeOffer.offer_file"
 					[label]="'job_seeker.preview_offer_stage' | translate:{stageName}"
 					(clicked)="previewFile(activeOffer.offer_file)"
+					type="btn-secondary"
 				></hyr-button>
 				<hyr-button
 					*ngIf="activeOffer.routing_doc_file"
 					label="job_seeker.preview_routing_doc"
 					(clicked)="previewFile(activeOffer.routing_doc_file)"
-				></hyr-button>
+					type="btn-secondary"
+					class="pl-2"
+				>
+				</hyr-button>
 				<hyr-button
 					*ngIf="offerHistory?.length"
 					[label]="'talent_acquisition.stage_name_offers_history' | translate: {stageName}"
 					(clicked)="showOffersHistoryModal()"
-					classes="btn-sm btn-outline-primary mt-2 mx-1"
+					type="btn-secondary"
+					class="pl-2"
 				></hyr-button>
 			</div>
 		</div>
 	</div>
 
-	<div *ngIf="activeOffer.shared_with_approvers" class="w-100">
+	<div *ngIf="activeOffer.shared_with_approvers" class="w-100 mt-3">
 		<hyr-status-approvals-list [activeOffer]="activeOffer" [stageName]="stageName"></hyr-status-approvals-list>
 	</div>
 
-	<div *ngIf="activeOffer.shared_with_candidate" class="w-100">
+	<div *ngIf="activeOffer.shared_with_candidate" class="border-top w-100 mt-3 pt-3">
 		<hyr-submitted-offer-status-card [activeOffer]="activeOffer"> </hyr-submitted-offer-status-card>
 	</div>
 </div>

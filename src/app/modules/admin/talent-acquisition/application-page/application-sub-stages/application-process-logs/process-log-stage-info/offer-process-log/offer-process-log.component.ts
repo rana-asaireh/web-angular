@@ -18,7 +18,8 @@ import { ApplicationDetailService } from '../../../../application-detail.service
 export class OfferProcessLogComponent implements OnInit {
 	@Input() processLog!: ProcessLog;
 	@Input() jobPost!: JobPostGETModel;
-
+	@Input() last = false;
+	@Input() isProcessLogCollapsed = false;
 	activeOffer?: HireOfferModel;
 	offerHistory?: HireOfferModel[];
 	stageName = '';

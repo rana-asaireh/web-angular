@@ -200,7 +200,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 	getFilledSocialMedia(): void {
 		this.socialMedia = [];
 		Object.values(PROFILE_SOCIAL_MEDIA).forEach(social => {
-			if (this.profile?.[social.key] || true) {
+			if (this.profile?.[social.key]) {
 				this.socialMedia.push({ ...social, value: this.profile?.[social.key] });
 			}
 		});

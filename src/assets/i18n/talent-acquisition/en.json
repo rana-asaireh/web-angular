@@ -739,6 +739,8 @@
          "contact_information": "Contact Information",
          "write_your_note_here":"Write your note here",
         "stage_name_has_been_rejected_reason":"The {{stageName}} has been rejected, reason: {{reason}}",
-        "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}"
+        "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}",
+        "ans":"Ans",
+        "stages_actions_message":"Stages can be moved using bottom actions"
     }
 }
