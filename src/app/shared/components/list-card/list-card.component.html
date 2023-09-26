@@ -24,7 +24,7 @@
 					></div>
 					<div class="fs-14 text-color" *ngIf="createdOn">
 						{{ 'settings.created_on' | translate }}
-						<hyr-date [date]="createdOn" [withTime]="false"></hyr-date>
+						<hyr-date [date]="createdOn" formatType="date"></hyr-date>
 					</div>
 					<div class="text-success fs-14" *ngIf="showActiveLabel && isActive">
 						{{ 'settings.theme.active' | translate }}

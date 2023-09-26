@@ -17,7 +17,7 @@
 				</span>
 				<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span>
 				{{ 'talent_acquisition.on' | translate }}
-				{{ sharedWithHiringManager[0].at | localizedDate: 'long' }}.
+				<hyr-date [date]="sharedWithHiringManager[0].at"></hyr-date>
 			</div>
 			<div class="d-md-flex flex-md-column align-items-end w-md-25" *ngIf="editableMode">
 				<div class="d-flex justify-content-md-end">
@@ -45,7 +45,8 @@
 					><span class="mr-1">{{ 'talent_acquisition.profile_shared' | translate }} </span></ng-template
 				>
 				{{ 'talent_acquisition.on' | translate }}
-				{{ sharedWithHiringManager[0].at | localizedDate: 'long' }}
+				<hyr-date [date]="sharedWithHiringManager[0].at"></hyr-date>
+
 				{{ 'talent_acquisition.by_recruiter' | translate }}
 				<span class="text-primary mx-1"> ({{ sharedWithHiringManager[0].by | fullName }}) </span>
 			</div>
@@ -64,7 +65,7 @@
 			</span>
 			(<span class="text-primary mx-1"> {{ sharedWithHiringManager[1].by | fullName }} </span>)
 			{{ 'talent_acquisition.on' | translate }}
-			{{ sharedWithHiringManager[1].at | localizedDate: 'long' }}
+			<hyr-date [date]="sharedWithHiringManager[1].at"></hyr-date>
 		</div>
 		<div
 			*ngIf="sharedWithHiringManager[1] && sharedWithHiringManager[1].reason"

@@ -32,10 +32,10 @@
 		<span class="fs-13 mb-1" *ngIf="applicant.uploaded_by || applicant.uploaded_by_agency?.at">
 			{{ 'talent_acquisition.uploaded_date' | translate }}:
 			<ng-container *ngIf="applicant.uploaded_by">
-				{{ applicant.uploaded_by.at | localizedDate: 'd MMM, y' }}
+				<hyr-date [date]="applicant.uploaded_by.at" formatType="date"></hyr-date>
 			</ng-container>
 			<ng-container *ngIf="applicant.uploaded_by_agency?.at">
-				{{ applicant.uploaded_by_agency?.at | localizedDate: 'd MMM, y' }}
+				<hyr-date [date]="applicant.uploaded_by_agency?.at" formatType="date"></hyr-date>
 			</ng-container>
 		</span>
 		<span class="fs-13 mb-1">

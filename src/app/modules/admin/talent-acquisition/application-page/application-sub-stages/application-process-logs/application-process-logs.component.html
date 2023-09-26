@@ -12,7 +12,7 @@
 
 	<div *ngIf="logs" class="scroll custom-scroll-bar">
 		<div class="p-3 border-bottom d-flex flex-column bg-white mb-2" *ngFor="let log of logs; last as isLast">
-			<span class="fs-13 opacity-2">{{ log.created_at | localizedDate: 'd MMM, y - h:mm a' }}</span>
+			<hyr-date class="fs-13 opacity-2" [date]="log.created_at"></hyr-date>
 			<div *ngIf="log.created_by?._id; else elseBlock" class="font-weight-bold">
 				<span class="font-weight-bold">{{
 					(log.moved_back ? 'talent_acquisition.moved_back_to' : 'talent_acquisition.moved_to') | translate
@@ -43,7 +43,7 @@
 					<span class="text-capitalize font-weight-bold">
 						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
 					>
-					<span class="fs-13 opacity-2">{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+					<hyr-date class="fs-13 opacity-2" [date]="comment.at"></hyr-date>
 					<div *ngIf="comment.comment.includes('talent_acquisition.uploaded_document'); else shareOffer">
 						<span>"</span>
 						<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
@@ -132,7 +132,7 @@
 								'talent_acquisition.interview_suggested_date' | translate
 							}}</span>
 							<span *ngFor="let date of comment.suggested_dates" class="font-italic opacity-4 d-block">
-								{{ date | localizedDate: 'd MMM, y h:mm a' }}
+								<hyr-date [date]="date"></hyr-date>
 							</span>
 						</div>
 					</ng-template>
