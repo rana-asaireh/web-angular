@@ -125,8 +125,10 @@
 			class="d-flex flex-column w-100 align-items-center"
 		>
 			<div class="w-100">
-				<div class="drag-container d-flex flex-column justify-content-center align-items-center rounded-lg">
-					<span class="doc-imagez">
+				<div
+					class="drag-container d-flex flex-column justify-content-center align-items-center rounded-lg row-gap-1"
+				>
+					<span class="image-container">
 						<img
 							*ngIf="
 								uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image')
