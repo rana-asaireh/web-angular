@@ -13,10 +13,10 @@
 	<div class="col-12 col-lg-4 pr-lg-3 mb-3 mb-lg-0" *ngIf="isPreview">
 		<hyr-form-input [input]="name" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
-	<div class="col-12 col-lg-4 pr-lg-3 mb-3 mb-lg-0">
+	<div class="col-12 pr-lg-3 mb-3 mb-lg-0" [ngClass]="{ 'col-lg-4': isPreview, 'col-lg-6 pt-3': !isPreview }">
 		<hyr-form-input [input]="date" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
-	<div class="col-12 col-lg-4">
+	<div class="col-12" [ngClass]="{ 'col-lg-4': isPreview, 'col-lg-6 pl-lg-3 pt-3': !isPreview }">
 		<hyr-form-input [input]="role" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
 </div>
