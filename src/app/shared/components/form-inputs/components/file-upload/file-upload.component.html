@@ -37,7 +37,9 @@
 			[ngClass]="[
 				input.config?.fileUploadType ? input.config?.fileUploadType : 'drag',
 				uploader.files.length ? 'd-none' : 'd-flex',
-				!input?.config?.asButton ? 'uploader-wrapper' : ''
+				!input?.config?.asButton ? 'uploader-wrapper' : '',
+				input.config?.fileUploadType === 'as-button' ? 'as-button' : '',
+				input.config?.fileUploadType === 'with-button' ? 'with-button' : ''
 			]"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 			[enableCropper]="input?.config?.isCropEnabled"
@@ -60,6 +62,7 @@
 						!input.config?.multiple &&
 						(input.config?.fileUploadType === 'with-button' ||
 							input.config?.fileUploadType === 'with-hovered-buttons') &&
+						input.config?.fileUploadType !== 'as-button' &&
 						!uploader!.files.length
 					"
 				>
@@ -72,12 +75,19 @@
 					</h5>
 					<span *ngIf="input?.subLabel" class="text-color">{{ input.subLabel! | translate }}</span>
 				</div>
+
 				<div
-					class="d-flex flex-wrap align-items-center"
-					[ngClass]="input.config?.fileUploadType === 'with-button' ? 'py-4' : ''"
+					class="flex-wrap align-items-center"
+					[ngClass]="[
+						input.config?.fileUploadType === 'with-button' ? 'py-4' : '',
+						input.config?.fileUploadType !== 'as-button' ? 'd-flex' : ''
+					]"
 				>
 					<ng-container
-						*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
+						*ngIf="
+							(input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined) &&
+							input.config?.fileUploadType !== 'as-button'
+						"
 						[ngTemplateOutlet]="dragDropTemplate"
 					>
 					</ng-container>
@@ -92,10 +102,13 @@
 					<hyr-button
 						*ngIf="
 							!input.config?.multiple &&
-							input.config?.fileUploadType === 'with-button' &&
+							(input.config?.fileUploadType === 'with-button' ||
+								input.config?.fileUploadType === 'as-button') &&
 							!uploader!.files.length
 						"
 						type="btn-secondary"
+						icon="ri-file-upload-fill"
+						size="btn-lg"
 						[label]="
 							'others.upload_key'
 								| translate
@@ -107,7 +120,10 @@
 												: (input['label'] | translate)
 									  }
 						"
-						class="ml-4 mt-2 upload-btn"
+						[ngClass]="{ 'ml-4 mt-2 upload-btn': input.config?.fileUploadType !== 'as-button' }"
+						[hideLabelOn]="input.config?.hideLabelOn || ''"
+						[blockOn]="input.config?.blockOn || 'none'"
+						[block]="input.config?.block"
 					></hyr-button>
 				</div>
 			</div>

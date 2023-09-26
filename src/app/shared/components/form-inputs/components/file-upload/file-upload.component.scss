@@ -96,15 +96,23 @@
 			background-color: var(--primary) !important;
 		}
 
-		.btn-secondary,
-		.btn-secondary:hover,
-		.btn-secondary:active {
-			background-color: $light-bg2 !important;
-			color: var(--primary) !important;
-			border-style: none !important;
-			box-shadow: none !important;
-			&:focus {
+		.as-button {
+			file-drop {
+				margin: 0 !important;
+			}
+		}
+
+		.with-button {
+			.btn-secondary,
+			.btn-secondary:hover,
+			.btn-secondary:active {
+				background-color: $light-bg2 !important;
+				color: var(--primary) !important;
+				border-style: none !important;
 				box-shadow: none !important;
+				&:focus {
+					box-shadow: none !important;
+				}
 			}
 		}
 

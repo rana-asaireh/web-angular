@@ -225,6 +225,7 @@
         "country_of_residence": "Country Of Residence",
         "jobs": "Jobs",
         "import_jobs_new": "Import Jobs",
+        "import_jobs_template":"Import Jobs Template",
         "import_jobs_modal_title": "Import Job Posts",
         "download_template_new": "Download Template",
         "requested_on_import": "Requested on import",
