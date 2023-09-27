@@ -11,7 +11,8 @@
 				(clicked)="triggerMainSideBar()"
 				*ngIf="
 					isAuthenticated &&
-					currentUrl !== '/auth/job-seeker' && currentUrl !== '/auth/registration-forms-list'
+					currentUrl !== '/auth/job-seeker' &&
+					currentUrl !== '/auth/registration-forms-list'
 				"
 			></hyr-button>
 			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>

@@ -27,7 +27,8 @@
         "job_title": "المسمى الوظيفي",
         "study_major": "التخصص الدراسي",
         "driving_license": "رخصة القيادة",
-        "age": "العمر"
+        "age": "العمر",
+        "add_items":"إضافة عناصر"
     },
     "exportable_fields": {
         "extra": "حقل اضافي",
