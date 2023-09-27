@@ -21,13 +21,16 @@
 					</div>
 
 					<div>
-						<div class="fs-14 mb-1 text-heading text-capitalize font-weight-bold text-truncate-sm-one-line">
+						<div
+							class="fs-14 mb-1 text-heading text-capitalize font-weight-bold text-truncate-sm-one-line"
+							[ngbTooltip]="event?.job_title"
+						>
 							{{ event?.job_title }}
 						</div>
-						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line">
+						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line" [ngbTooltip]="countryAndCity">
 							{{ countryAndCity }}
 						</div>
-						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line">
+						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line" [ngbTooltip]="event?.address">
 							{{ 'career_fair_events.address' | translate }}: {{ event?.address }}
 						</div>
 						<div class="fs-14 mb-1 text-color">

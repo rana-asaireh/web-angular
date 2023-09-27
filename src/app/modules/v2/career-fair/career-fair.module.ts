@@ -13,6 +13,7 @@ import { CareerFairEventCandidatesComponent } from './career-fair-event-details/
 import { CareerFairEventCandidateItemComponent } from './career-fair-event-details/career-fair-event-candidates/career-fair-event-candidate-item/career-fair-event-candidate-item.component';
 import { QrCodeModalComponent } from './qr-code-modal/qr-code-modal.component';
 import { CopyUrlModalComponent } from './copy-url-modal/copy-url-modal.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
 	declarations: [
@@ -25,7 +26,15 @@ import { CopyUrlModalComponent } from './copy-url-modal/copy-url-modal.component
 		QrCodeModalComponent,
 		CopyUrlModalComponent,
 	],
-	imports: [CommonModule, CareerFairRoutingModule, SharedModule, ReactiveFormsModule, QRCodeModule, SearchV2Module],
+	imports: [
+		CommonModule,
+		CareerFairRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		QRCodeModule,
+		SearchV2Module,
+		NgbModule,
+	],
 	exports: [],
 })
 export class CareerFairModule {}
