@@ -1,9 +1,19 @@
 <div class="d-flex flex-column">
 	<!-- Search page header -->
 	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-headings">
-			{{ searchTitle | translate }}
-		</span>
+		<div class="d-flex justify-content-between">
+			<span class="font-weight-bold text-headings">
+				{{ searchTitle | translate }}
+			</span>
+			<hyr-button
+				label="talent_acquisition.export_to_excel"
+				classes="btn-outline-primary  ml-1"
+				fontIcon="icomoon-export-to-excel fs-20"
+				(clicked)="exportExcel()"
+				*ngIf="candidates"
+			></hyr-button>
+		</div>
+
 		<hyr-search-input
 			[formGroup]="searchInputFormGroup"
 			[inputSchema]="inputSchema"
@@ -11,18 +21,9 @@
 			(submitSearch)="searchSubmit($event)"
 			(resetSearch)="reset($event)"
 		></hyr-search-input>
-		<div class="mt-2 d-flex justify-content-between" *ngIf="candidates">
-			<div class="text-headings">
-				<span>{{ 'candidate_search.results' | translate }}: </span>
-				<span>{{ candidates.totalDocs }}</span>
-			</div>
-			<hyr-button
-				class="mb-1 mt-2 mt-lg-0 align-self-end"
-				label="talent_acquisition.export_to_excel"
-				classes="btn-outline-primary  ml-1"
-				fontIcon="icomoon-export-to-excel fs-20"
-				(clicked)="exportExcel()"
-			></hyr-button>
+		<div *ngIf="candidates" class="text-headings mt-2">
+			<span>{{ 'candidate_search.results' | translate }}: </span>
+			<span>{{ candidates.totalDocs }}</span>
 		</div>
 	</div>
 	<hr />
