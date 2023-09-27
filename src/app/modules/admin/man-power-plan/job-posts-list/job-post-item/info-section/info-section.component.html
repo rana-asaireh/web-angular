@@ -61,11 +61,12 @@
 					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
-						{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
-					>
+						<hyr-date formatType="date" [date]="jobPost?.latest_status?.at"></hyr-date>
+					</span>
 					<span class="ml-1"
-						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | localizedDate: 'h:mm a' }}</span
-					>
+						>{{ 'others.at' | translate }}
+						<hyr-date formatType="time" [date]="jobPost?.latest_status?.at"></hyr-date
+					></span>
 				</div>
 			</ng-template>
 			<ng-template #cancelled>
@@ -87,11 +88,12 @@
 					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
-						{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
-					>
+						<hyr-date [date]="jobPost?.latest_status?.at" formatType="date"></hyr-date>
+					</span>
 					<span class="ml-1"
-						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | localizedDate: 'h:mm a' }}</span
-					>
+						>{{ 'others.at' | translate }}
+						<hyr-date [date]="jobPost?.latest_status?.at" formatType="time"></hyr-date>
+					</span>
 				</div>
 			</ng-template>
 			<ng-template #expired>
@@ -109,8 +111,8 @@
 							</span>
 							<span class="ml-1"
 								>{{ 'others.on' | translate }}
-								{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
-							>
+								<hyr-date [date]="jobPost?.latest_status?.at" formatType="date"></hyr-date>
+							</span>
 						</div>
 					</ng-container>
 				</div>

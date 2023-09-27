@@ -19,8 +19,8 @@
 					displayApproverStatus(approver?.status?.status?.name ?? '')
 				}}</span>
 				<span *ngIf="approver?.status?.at">
-					{{ 'others.on' | translate }} {{ approver?.status?.at | localizedDate: 'd MMMM y, h:mm a' }}</span
-				>
+					{{ 'others.on' | translate }} <hyr-date [date]="approver?.status?.at"></hyr-date>
+				</span>
 			</div>
 			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>

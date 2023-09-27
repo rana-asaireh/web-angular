@@ -24,15 +24,17 @@ export class ModalComponent implements OnInit {
 	@Input() showCancelButton = true;
 	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;
-	modalSchema: ModalWrapper = {
-		title: this.header || 'others.confirmation',
-		submitLabel: this.submitLabel || 'others.submit',
-		type: 'danger',
-	};
+	modalSchema!: ModalWrapper;
 
 	constructor(public modal: NgbActiveModal) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.modalSchema = {
+			title: this.header || 'others.confirmation',
+			submitLabel: this.submitLabel || 'others.submit',
+			type: 'danger',
+		};
+	}
 
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();

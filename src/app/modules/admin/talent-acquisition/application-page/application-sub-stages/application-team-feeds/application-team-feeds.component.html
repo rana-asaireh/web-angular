@@ -6,7 +6,7 @@
 				[ngClass]="[!last ? ' mb-3' : '']"
 				*ngFor="let feed of feeds; let last = last"
 			>
-				<span class="fs-12 text-color mb-2"> {{ feed.comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+				<span class="fs-12 text-color mb-2"> <hyr-date [date]="feed.comment.at"></hyr-date></span>
 				<span class="text-capitalize font-weight-bold mb-2">
 					{{ feed.comment.by && feed.comment.by.first_name + ' ' + feed.comment.by.last_name }}
 				</span>

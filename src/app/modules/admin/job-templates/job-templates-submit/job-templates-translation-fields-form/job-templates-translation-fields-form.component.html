@@ -1,31 +1,42 @@
-<div class="p-3 w-100 bg-white">
-	<div class="row mb-3">
-		<hyr-form-input class="col-md-4" [input]="jobTitle" [form]="formGroup"></hyr-form-input>
-	</div>
-	<div class="py-3">
-		<div class="card">
-			<div class="card-header">
-				{{ jobDescription.label | translate }}
+<div class="d-flex flex-column row-gap-2">
+	<hyr-primary-card-wrapper [withPadding]="false" class="w-100">
+		<ng-template #headerTemplate>
+			<span class="font-weight-bolder"> {{ 'man_power_plan.job_information' | translate }} </span>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<div class="languages-tabs-container py-3 px-3 mb-3 border-none">
+				<hyr-languages-tabs
+					(changeLanguage)="changeLanguage.emit($event)"
+					[selectedLanguage]="selectedLanguage"
+				></hyr-languages-tabs>
 			</div>
-			<div class="card-body">
-				<hyr-editor
-					[editorData]="(jobDescriptionField && jobDescriptionField.value) || ''"
-					(changed)="valueChanged($event, jobDescriptionField)"
-				></hyr-editor>
+			<div class="col-md-4 pb-4">
+				<hyr-form-input [input]="jobTitle" [form]="formGroup"></hyr-form-input>
 			</div>
-		</div>
-	</div>
-	<div class="py-3">
-		<div class="card">
-			<div class="card-header">
-				{{ jobRequirements.label | translate }}
-			</div>
-			<div class="card-body">
-				<hyr-editor
-					[editorData]="(jobRequirementsField && jobRequirementsField.value) || ''"
-					(changed)="valueChanged($event, jobRequirementsField)"
-				></hyr-editor>
-			</div>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper class="w-100">
+		<ng-template #headerTemplate>
+			<span class="font-weight-bolder"> {{ jobDescription.label | translate }} </span>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<hyr-editor
+				[editorData]="(jobDescriptionField && jobDescriptionField.value) || ''"
+				(changed)="valueChanged($event, jobDescriptionField)"
+			></hyr-editor>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper class="w-100">
+		<ng-template #headerTemplate>
+			<span class="font-weight-bolder"> {{ jobRequirements.label | translate }} </span>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<hyr-editor
+				[editorData]="(jobRequirementsField && jobRequirementsField.value) || ''"
+				(changed)="valueChanged($event, jobRequirementsField)"
+			></hyr-editor>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>
