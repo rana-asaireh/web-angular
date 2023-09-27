@@ -13,7 +13,11 @@
 	<tbody>
 		<tr *ngFor="let row of rows; index as i" class="table-row">
 			<ng-container *ngFor="let cell of row">
-				<td *ngIf="!cell.HIDDEN && !cell.innerHtml && !cell.EDIT && !cell.DELETE">
+				<td
+					*ngIf="!cell.HIDDEN && !cell.innerHtml && !cell.EDIT && !cell.DELETE"
+					class="table-truncate-cell"
+					[title]="cell.value"
+				>
 					{{ cell.value }}
 				</td>
 				<td [innerHtml]="cell.innerHtml" *ngIf="cell.innerHtml && !cell.HIDDEN"></td>
