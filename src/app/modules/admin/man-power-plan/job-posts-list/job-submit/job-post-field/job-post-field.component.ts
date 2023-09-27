@@ -4,6 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostField } from '@shared/models/job-post.model';
 import { JobPostFieldService } from './job-post-field.service';
+import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 
 @Component({
 	selector: 'hyr-job-post-field',
@@ -13,6 +14,7 @@ import { JobPostFieldService } from './job-post-field.service';
 export class JobPostFieldComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() field: JobPostField | null = null;
+	@Input() visibilityField: Checkbox | null = null;
 	@Output() dropDownSearch = new EventEmitter();
 	@Output() dropdownChanged = new EventEmitter();
 	@Output() dropdownScrolledToEnd = new EventEmitter();

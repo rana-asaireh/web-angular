@@ -4,7 +4,10 @@
 			(click)="navigateToJobDetails()"
 			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer mb-2 mb-md-0 company-avatar"
 		>
-			<hyr-logo [clickable]="false" [logoUrl]="jobPost?.basic_details?.org_structure?.logo"></hyr-logo>
+			<hyr-logo
+				[clickable]="false"
+				[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage]||jobPost?.basic_details?.org_structure?.logo?.logo"
+			></hyr-logo>
 		</div>
 		<div class="d-flex flex-column mx-md-3">
 			<h6 class="font-weight-bold fs-16">
@@ -21,9 +24,8 @@
 				{{ jobPost?.extra_details?.job_country?.job_post }}</span
 			>
 			<span class="fs-14" *ngIf="jobPost?.publishing_date"
-				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{ jobPost?.publishing_date | localizedDate: 'mediumDate' }}</span
-			>
+				>{{ 'job_seeker.job_posted_on' | translate }} <hyr-date [date]="jobPost?.publishing_date"></hyr-date>
+			</span>
 			<span class="fs-14" *ngIf="canSeeStartDate && jobPost?.extra_details?.start_date">
 				<ng-container *ngIf="isStartDateBiggerThanTodayDate; else startedOn">
 					{{ 'job_seeker.starts_on' | translate }}
@@ -33,13 +35,12 @@
 				</ng-template>
 
 				<span [ngClass]="isStartDateBiggerThanTodayDate ? 'text-warning' : ''">
-					{{ jobPost?.extra_details?.start_date | localizedDate: 'mediumDate' }}
-				</span></span
-			>
+					<hyr-date [date]="jobPost?.extra_details?.start_date"></hyr-date> </span
+			></span>
 			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y' }}</span
-			>
+				<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
+			</span>
 		</div>
 	</div>
 	<div class="col-lg-3 d-flex align-items-center justify-content-lg-end mt-2 mt-lg-0 px-0">

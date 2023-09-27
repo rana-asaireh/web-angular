@@ -72,54 +72,64 @@ export class InputsGeneratorService extends InputBase<string> {
 			: null;
 	}
 
-	nominationInputs(): any {
+	nominationInputs(): { sectionInputs: InputBase[]; classes?: string }[] {
 		return [
-			new TextBox({
-				key: 'first_name',
-				value: '',
-				label: 'man_power_plan.first_name',
-				validation: {
-					required: true,
-				},
-			}),
-			new TextBox({
-				key: 'last_name',
-				value: '',
-				label: 'man_power_plan.last_name',
-				validation: {
-					required: true,
-				},
-			}),
-			new PhoneInput({
-				key: 'phone_number',
-				type: 'phone-input',
-				label: 'man_power_plan.phone_number',
-				value: '',
-				validation: { required: true },
-			}),
-			new TextBox({
-				key: 'email',
-				type: 'email',
-				label: 'man_power_plan.email',
-				validation: { required: true },
-			}),
-			new FileUpload({
-				key: 'cv',
-				label: '',
-				value: '',
-				config: {
-					hideTopLabel: true,
-					accept: '.pdf,.doc,.docx',
-					extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
-					icon: 'upload_file',
-					classes: 'text-primary fs-40',
-					mainHint: 'man_power_plan.upload_cv',
-					subHint: 'job_seeker.maximum_upload_3_mb',
-					fileMaxSize: 3,
-					disableDeleteButton: false,
-					showPreviewContainer: true,
-				},
-			}),
+			{
+				sectionInputs: [
+					new TextBox({
+						key: 'first_name',
+						value: '',
+						label: 'man_power_plan.first_name',
+						validation: {
+							required: true,
+						},
+					}),
+					new TextBox({
+						key: 'last_name',
+						value: '',
+						label: 'man_power_plan.last_name',
+						validation: {
+							required: true,
+						},
+					}),
+					new PhoneInput({
+						key: 'phone_number',
+						type: 'phone-input',
+						label: 'man_power_plan.phone_number',
+						value: '',
+						validation: { required: true },
+					}),
+					new TextBox({
+						key: 'email',
+						type: 'email',
+						label: 'man_power_plan.email',
+						validation: { required: true },
+					}),
+				],
+				classes: 'w-100 col-lg-6 d-flex flex-wrap  fit-height-content',
+			},
+			{
+				sectionInputs: [
+					new FileUpload({
+						key: 'cv',
+						label: 'man_power_plan.upload_cv',
+						value: '',
+						config: {
+							hideTopLabel: true,
+							accept: '.pdf,.doc,.docx',
+							extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
+							icon: 'ri-file-pdf-line',
+							classes: 'text-primary fs-40',
+							mainHint: 'man_power_plan.upload_cv',
+							subHint: 'job_seeker.maximum_upload_3_mb',
+							fileMaxSize: 3,
+							disableDeleteButton: false,
+							showPreviewContainer: true,
+						},
+					}),
+				],
+				classes: 'w-100 px-2 col-lg-6 d-flex flex-wrap',
+			},
 		];
 	}
 }

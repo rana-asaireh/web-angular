@@ -16,6 +16,9 @@ import { ALERT_TYPE } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ThemeService } from '../../../settings/theme/theme.service';
+import { Theme } from '@shared/models/theme.model';
+import { LogoTheme } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -44,6 +47,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	editorContent = '';
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];
+	logo!: LogoTheme;
 	subject: InputBase<string> = new TextBox({
 		key: 'subject',
 		label: 'settings.email_templates.subject',
@@ -84,6 +88,9 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			{ _id: '6', option: 'settings.days.six_days' },
 			{ _id: '7', option: 'settings.days.seven_days' },
 		],
+		config: {
+			hideTopLabel: true,
+		},
 	};
 	ALERT_TYPE = ALERT_TYPE;
 
@@ -94,14 +101,22 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		private translateService: TranslateService,
 		private alertTemplatesService: AlertTemplatesService,
 		private toastService: ToastService,
+		private themeService: ThemeService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
+		this.getThemesSetting();
 		this.initForm();
 		if (this.templateData) {
 			this.fillFormData();
 		}
+	}
+
+	getThemesSetting(): void {
+		this.themeService.themeObservable$.subscribe((data: Theme) => {
+			this.logo = data.logo;
+		});
 	}
 
 	initRoles(): void {

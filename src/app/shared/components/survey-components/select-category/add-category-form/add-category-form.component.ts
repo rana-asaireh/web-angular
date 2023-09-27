@@ -3,6 +3,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-add-category-form',
@@ -14,11 +15,12 @@ export class AddCategoryFormComponent implements OnInit {
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 	@Output() newCategoryAdded = new EventEmitter<any>();
 	@Output() cancel = new EventEmitter<any>();
+	modalSchema!: ModalWrapper;
 
 	categoryName: InputBase<string> = new TextBox({
 		key: 'categoryName',
-		label: '',
-		placeholder: 'settings.evaluation_form.category_name',
+		label: 'settings.evaluation_form.category_name',
+		placeholder: 'others.enter',
 		validation: {
 			required: true,
 		},
@@ -39,5 +41,10 @@ export class AddCategoryFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('categoryName', this.inputsGenerator.generateFormControl(this.categoryName));
+		this.modalSchema = {
+			title: 'settings.evaluation_form.add_new_category',
+			isCloseButtonShown: false,
+			isSubmitButtonShown: false,
+		};
 	}
 }

@@ -8,7 +8,7 @@
 						{{ checklistValue }}
 					</a>
 					{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.created_by?.full_name }}
-					<span class="font-italic">{{ lastAction?.created_by?.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+					<hyr-date class="font-italic" [date]="lastAction?.created_by?.at"></hyr-date>
 				</span>
 
 				<span class="d-flex flex-column" *ngIf="beforeLastAction">
@@ -16,9 +16,7 @@
 						{{ beforeLastAction.file }}
 					</a>
 					{{ 'talent_acquisition.by' | translate }}: {{ beforeLastAction?.created_by?.full_name }}
-					<span class="font-italic">{{
-						beforeLastAction?.created_by?.at | localizedDate: 'd MMM, y h:mm a'
-					}}</span>
+					<hyr-date class="font-italic" [date]="beforeLastAction?.created_by?.at"></hyr-date>
 				</span>
 			</span>
 			<span class="d-flex flex-column" *ngIf="!checklist.two_way_upload">
@@ -52,7 +50,7 @@
 					{{ checklistValue }}
 				</a>
 				{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.created_by?.full_name }}
-				<span class="font-italic">{{ lastAction?.created_by?.at | localizedDate: 'd MMM, y h:mm a' }}</span>
+				<hyr-date class="font-italic" [date]="lastAction?.created_by?.at"></hyr-date>
 			</span>
 		</span>
 	</div>
@@ -75,8 +73,10 @@
 		<span *ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING && lastAction?.response?.by">
 			{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.response?.by?.name }}
 		</span>
-		<span *ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING" class="font-italic">
-			{{ lastAction?.response?.at | localizedDate: 'd MMM, y h:mm a' }}
-		</span>
+		<hyr-date
+			*ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING"
+			class="font-italic"
+			[date]="lastAction?.response?.at"
+		></hyr-date>
 	</div>
 </div>

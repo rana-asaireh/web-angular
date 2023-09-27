@@ -31,7 +31,7 @@
 							<p class="m-0 font-weight-bold">{{ getReminderAction(reminder) }}</p>
 							<div class="mt-1 text-color">
 								{{ 'settings.created_on' | translate }}:
-								<hyr-date [date]="getReminderCreationDate(reminder)" [withTime]="false"></hyr-date>
+								<hyr-date [date]="getReminderCreationDate(reminder)" formatType="date"></hyr-date>
 							</div>
 						</div>
 					</div>
@@ -55,7 +55,7 @@
 	</div>
 	<div class="col-12">
 		<hyr-pagination
-			*ngIf="remindersList && remindersList.totalPages > 1"
+			*ngIf="remindersList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

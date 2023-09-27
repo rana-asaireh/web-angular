@@ -20,7 +20,17 @@
 			(resetSearch)="reset($event)"
 			(filterClicked)="isFilterShown = true"
 			[searchInputValue]="searchInputValue"
-		></hyr-page-header-wrapper>
+		>
+			<ng-template #item>
+				<hyr-button
+					class="mb-1 mt-2 mt-lg-0 align-self-end"
+					label="talent_acquisition.export_to_excel"
+					fontIcon="icomoon-export-to-excel fs-20"
+					(clicked)="exportExcel()"
+					type="btn-outline-primary"
+				></hyr-button>
+			</ng-template>
+		</hyr-page-header-wrapper>
 
 		<div class="d-flex justify-content-center align-items-center mt-2 bg-white" *ngIf="noResultsFound">
 			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
@@ -41,7 +51,7 @@
 		</div>
 
 		<hyr-pagination
-			*ngIf="interviewList && interviewList.totalPages && interviewList.totalPages > 1"
+			*ngIf="interviewList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

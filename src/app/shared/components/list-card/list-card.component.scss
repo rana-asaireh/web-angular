@@ -1,8 +1,4 @@
 @import 'variables.scss';
-.content-max-width {
-	width: calc(100% - 110px);
-}
-
 .image-container {
 	height: 45px;
 	img {
@@ -10,10 +6,15 @@
 		width: 45px;
 	}
 }
-@media (min-width: $lg) {
-	.label-width {
-		max-width: 200px;
-	}
+
+.icon-container {
+	height: 40px;
+	width: 40px;
+}
+
+.icon-container-with-active-label {
+	height: 58px;
+	width: 58px;
 }
 
 .icon-container {

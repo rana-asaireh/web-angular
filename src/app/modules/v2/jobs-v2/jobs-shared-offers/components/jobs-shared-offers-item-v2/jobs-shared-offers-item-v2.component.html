@@ -30,7 +30,7 @@
 							<div>
 								<hyr-button
 									label="talent_acquisition.reject"
-									(clicked)="openRejectModal(sharedOffersItem._id)"
+									(clicked)="openRejectModal(sharedOffersItem)"
 									type="btn-danger"
 									[disabled]="isLoading"
 								>
@@ -39,7 +39,7 @@
 							<div class="ml-2">
 								<hyr-button
 									label="talent_acquisition.accept"
-									(clicked)="openAcceptOfferModal(sharedOffersItem._id)"
+									(clicked)="openAcceptOfferModal(sharedOffersItem)"
 									type="btn-success"
 									[disabled]="isLoading"
 								>
@@ -52,12 +52,12 @@
 						<hyr-jobs-shared-offers-actions-modal-v2
 							[jobPost]="sharedOffersItem.job_post"
 							[jobApplication]="sharedOffersItem.job_application"
-							[jobSeeker]="sharedOffersItem.job_seeker"
+							[jobSeeker]="sharedOffersItem.jobseeker"
 							[isCanAcceptRejectOffer]="isCanAcceptRejectOffer"
 							[isSharedWithCandidate]="isSharedWithCandidate"
 							[canViewEvaluationForms]="canViewEvaluationForms"
-							(openAcceptOfferModal)="openAcceptOfferModal(sharedOffersItem._id)"
-							(openRejectModal)="openRejectModal(sharedOffersItem._id)"
+							(openAcceptOfferModal)="openAcceptOfferModal(sharedOffersItem)"
+							(openRejectModal)="openRejectModal(sharedOffersItem)"
 						></hyr-jobs-shared-offers-actions-modal-v2>
 					</div>
 				</div>
@@ -115,7 +115,7 @@
 		<div class="d-flex flex-column align-items-center align-items-xl-start flex-xl-row flex-wrap no-gutters">
 			<div class="col-12 col-xl-6 col-xxl-4">
 				<div>
-					<hyr-profile-mini-card [applicantData]="sharedOffersItem.job_seeker"></hyr-profile-mini-card>
+					<hyr-profile-mini-card [applicantData]="sharedOffersItem.jobseeker"></hyr-profile-mini-card>
 
 					<div class="d-flex flex-column my-2 my-md-3">
 						<span class="font-weight-bolder text-heading mb-2">
@@ -124,7 +124,7 @@
 						<span class="text-color" *ngIf="sharedOffersItem?.job_application?.created_at">
 							<hyr-date
 								[date]="sharedOffersItem?.job_application?.created_at"
-								[withTime]="false"
+								formatType="date"
 							></hyr-date>
 						</span>
 					</div>
@@ -162,8 +162,11 @@
 
 			<div class="col-12 col-xl-6 col-xxl-4 py-3 py-xl-0 my-3 my-xl-0 px-xl-4 job-card-border align-self-stretch">
 				<div class="d-flex flex-column">
-					<span class="font-weight-bolder mb-2"
-						>{{ 'talent_acquisition.moved_to_offer_date' | translate }}
+					<span class="font-weight-bolder mb-2 text-capitalize"
+						>{{
+							'talent_acquisition.stage_name_moved_to_offer_date'
+								| translate: { stageName: getCurrentStageName(sharedOffersItem) }
+						}}
 					</span>
 					<span class="text-color">
 						<hyr-date [date]="findMoveToOfferStageTime(sharedOffersItem)"></hyr-date
@@ -171,8 +174,11 @@
 				</div>
 
 				<div class="d-flex flex-column my-3">
-					<span class="font-weight-bolder mb-2">
-						{{ 'talent_acquisition.generated_offer_date' | translate }}
+					<span class="font-weight-bolder mb-2 text-capitalize">
+						{{
+							'talent_acquisition.stage_name_generated_offer_date'
+								| translate: { stageName: getCurrentStageName(sharedOffersItem) }
+						}}
 					</span>
 					<span class="text-color">
 						<hyr-date [date]="sharedOffersItem.created_at"></hyr-date>

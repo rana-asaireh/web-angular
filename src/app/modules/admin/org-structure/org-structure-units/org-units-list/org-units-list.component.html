@@ -7,13 +7,14 @@
 	</div>
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex flex-wrap justify-content-between gap-1">
+			<div class="d-flex flex-wrap flex-xl-nowrap gap-1 justify-content-between">
 				<hyr-org-profile-info
 					[orgItem]="orgStructure"
 					[steps]="orgStructure?.levels"
 					[clickable]="true"
 					[highlightedStep]="selectedLevelIndex"
 					[clickableUpToIndex]="0"
+					[language]="language"
 					(stepSelected)="orgLevelSelected($event)"
 					class="w-xl-100"
 				></hyr-org-profile-info>
@@ -24,7 +25,7 @@
 					icon="ri-pencil-fill"
 					blockOn="xl"
 					class="w-xl-100"
-					hideLabelOn="min-lg-d-none "
+					hideLabelOn="min-xl-d-none "
 					label="others.edit"
 					*ngIf="canUpdate"
 				>

@@ -8,4 +8,5 @@ import { JobSeekers } from '@shared/models/applicant';
 })
 export class CareerFairEventCandidatesComponent {
 	@Input() candidates!: JobSeekers;
+	@Input() isLoading = true;
 }

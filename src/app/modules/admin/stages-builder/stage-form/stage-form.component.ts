@@ -217,14 +217,29 @@ export class StageFormComponent implements OnInit {
 	}
 
 	loadStageData(): void {
-		combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
+		combineLatest([
+			this.loadStageInfo(this.id),
+			this.loadActions(),
+			this.websiteSettingsService.websiteSettingsObservable$,
+		]).subscribe(([stageDetails, actions, webSiteSettings]) => {
 			this.stageDetails = stageDetails;
 			this.associatedActionsList = actions;
 			this.fillStageData(stageDetails, actions);
-		});
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.websiteSettings = webSiteSettings;
+			if (!this.websiteSettings?.inviews_settings?.enabled) {
+				this.disableInviewsOption(actions);
+			}
 		});
+	}
+
+	disableInviewsOption(actions: StageAction[]): void {
+		const inviewsStage = actions.find(action => action.name === STAGE_ACTIONS.INVIEWS);
+		if (inviewsStage) {
+			const inviewsOption = this.associatedAction.options?.find(action => action.key === inviewsStage._id);
+			if (inviewsOption) {
+				inviewsOption.disabled = true;
+			}
+		}
 	}
 
 	fillStageData(stageDetails: Stage, actions: StageAction[]): void {
@@ -275,6 +290,10 @@ export class StageFormComponent implements OnInit {
 			this.form?.get('action')?.disable();
 			this.form?.get('skippable')?.disable();
 			this.form?.get('inform_candidate_to_resign')?.disable();
+		} else if (this.stageDetails?.actions?.[0]?.name === STAGE_ACTIONS.INVIEWS) {
+			// disabled skippable and make it always selected
+			this.form?.get('skippable')?.patchValue(true);
+			this.form?.get('skippable')?.disable();
 		}
 		if (this.stageDetails?.skip_candidate_action) {
 			this.form?.get(this.candidateSignatureRequired.key)?.disable();
@@ -377,6 +396,8 @@ export class StageFormComponent implements OnInit {
 							officer_approvers: item.current_approver?.officer_approvers,
 							document_upload: item.document_upload,
 							is_multi_levels_approvers: item.is_multi_levels_approvers,
+							level1_incharge: item.level1_incharge,
+							level2_incharge: item.level2_incharge,
 						};
 					}),
 				};
@@ -388,7 +409,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form.value, this.templateId),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.templateId),
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
 					: undefined,
@@ -413,7 +434,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form.value),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
@@ -453,11 +474,19 @@ export class StageFormComponent implements OnInit {
 			this.form?.get(this.onSiteCandidateSignature.key)?.enable();
 		}
 		this.selectedAction = this.associatedActionsList.find(action => action._id === event.id) || null;
+
 		if (this.selectedAction?.name !== this.ACTIONS.OFFER_CYCLE) {
+			if (this.selectedAction?.name === STAGE_ACTIONS.INVIEWS) {
+				this.form?.get('skippable')?.patchValue(true);
+				this.form?.get('skippable')?.disable();
+			} else {
+				this.form?.get('skippable')?.enable();
+			}
 			this.form?.removeControl(this.offerLetters.key);
 			this.form?.removeControl(this.salaryScaleApprovers.key);
 		} else {
 			this.loadofferLetters();
+			this.form?.get('skippable')?.enable();
 		}
 	}
 

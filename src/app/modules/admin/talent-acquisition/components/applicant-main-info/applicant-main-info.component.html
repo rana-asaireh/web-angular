@@ -29,18 +29,18 @@
 		</span>
 		<span class="fs-14 text-body"
 			>{{ 'talent_acquisition.application_date' | translate }}:
-			{{ applicationDate | localizedDate: 'd MMM, y' }}</span
-		>
+			<hyr-date [date]="applicationDate" formatType="date"></hyr-date>
+		</span>
 		<span class="text-body">
 			{{ jobSeekerData?.registration_form?.name }}
 		</span>
 		<span *ngIf="jobSeekerData.created_at" class="fs-14">
 			{{ 'job_seeker.registration_date_key' | translate }}:
-			{{ jobSeekerData.created_at | localizedDate: 'd MMM, y' }}
+			<hyr-date [date]="jobSeekerData.created_at" formatType="date"></hyr-date>
 		</span>
 		<span *ngIf="jobSeekerData.last_login_date" class="fs-14">
 			{{ 'job_seeker.last_seen_key' | translate }}:
-			{{ jobSeekerData.last_login_date | localizedDate: 'd MMM, y' }}
+			<hyr-date [date]="jobSeekerData.last_login_date" formatType="date"></hyr-date>
 		</span>
 		<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body" *ngIf="jobSeekerData.uploaded_by">
 			<span>

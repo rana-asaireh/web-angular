@@ -206,12 +206,14 @@ export class JobTemplateService {
 					rowNumber
 				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
 					'row',
-				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
+				)} ${rowNumber}: <span class="fs-14 font-weight-normal  text-danger">${message}</span>`;
 			}
 		});
-		modal.componentInstance.body = `<div> ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {
-			return acc + errorMsg + '</div>';
-		}, '')} </div>`;
+		modal.componentInstance.body = `<div class='d-flex flex-column'> 
+			<i class="ri-error-warning-fill text-danger align-self-center fs-25"></i>
+            ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {
+				return acc + errorMsg + '</div>';
+			}, '')} </div>`;
 
 		modal.componentInstance.header = this.translateService.instant('others.validation_errors');
 		modal.componentInstance.type = MODAL_TYPES.ERROR;

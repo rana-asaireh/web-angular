@@ -24,17 +24,17 @@
 	</hyr-page-header-wrapper>
 
 	<hyr-no-results-found
-		[noResultsFound]="jobQuestionGroupsList.docs.length === 0"
+		[noResultsFound]="jobQuestionGroupsList?.docs?.length === 0"
 		[icon]="{ name: 'quiz', size: 'fs-40' }"
 		label="settings.job_questions.no_questionnaires_found"
 		wraperClasses="min-vh-100"
-		*ngIf="!isLoading && !jobQuestionGroupsList.docs.length"
+		*ngIf="!isLoading && !jobQuestionGroupsList?.docs?.length && !searchQuery.query"
 	>
 	</hyr-no-results-found>
 
 	<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-md-2 row-cols-xl-3 mx-n2">
 		<hyr-job-questions-builder-item
-			*ngFor="let jobQuestionsGroupItem of jobQuestionGroupsList.docs; index as i"
+			*ngFor="let jobQuestionsGroupItem of jobQuestionGroupsList?.docs; index as i"
 			class="w-100 p-2 d-block"
 			[jobQuestionsGroupItem]="jobQuestionsGroupItem"
 			(deleteClicked)="handleDeleteRestoreModal(jobQuestionsGroupItem)"
@@ -46,7 +46,7 @@
 		></hyr-job-questions-builder-item>
 	</div>
 	<hyr-pagination
-		*ngIf="jobQuestionGroupsList.totalPages > 1"
+		*ngIf="jobQuestionGroupsList"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

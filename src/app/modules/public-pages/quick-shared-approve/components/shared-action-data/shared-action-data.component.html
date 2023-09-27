@@ -1,6 +1,6 @@
 <div class="container-fluid">
 	<div class="d-flex align-items-center border-bottom pb-3">
-		<h2 class="fs-18 heading-color" *ngIf="actionModalInit">
+		<h2 class="fs-18 heading-color text-capitalize" *ngIf="actionModalInit">
 			{{ actionModalInit[actionType]?.title }}
 		</h2>
 	</div>
@@ -44,6 +44,7 @@
 		<hyr-shared-approve-offer-info
 			[offer]="offer"
 			[currentStageName]="currentStageName"
+			[offerStage]="offerStage"
 		></hyr-shared-approve-offer-info>
 	</div>
 </div>

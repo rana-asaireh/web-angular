@@ -1,37 +1,28 @@
-<div class="w-100 p-1">
-	<div class="card user-card p-3">
-		<div class="card-body p-0">
-			<div class="d-flex justify-content-between user-info">
-				<div class="d-flex flex-column user-info-content align-items-start">
-					<div class="card-title text-capitalize mb-0">
-						{{ employee | fullName }}
-					</div>
-					<div class="card-text mb-0 text-body">{{ employee.email }}</div>
-					<div class="card-text mb-0 text-body">{{ employee.phone_number }}</div>
-					<div *ngIf="employee.last_login_date" class="card-text text-body">
-						{{ 'settings.admin.users.last_active_on' | translate }}
-						{{ employee.last_login_date | localizedDate: 'long' }}
-					</div>
-				</div>
-				<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-					<hyr-button
-						*ngIf="!employee.deleted"
-						class="btn-mr"
-						(clicked)="editEmployee.emit(employee)"
-						classes="btn-sm btn-edit p-0 primary-border"
-						icon="create"
-						font="p-2 fs-16 text-primary"
-					>
-					</hyr-button>
-					<hyr-button
-						classes="btn-sm btn-delete p-0 primary-border"
-						(clicked)="deleteEmployee.emit(employee)"
-						[icon]="employee.deleted ? 'restore' : 'delete'"
-						font="p-2 fs-16 text-danger"
-					>
-					</hyr-button>
-				</div>
-			</div>
+<div class="d-flex justify-content-between p-3">
+	<div class="d-flex col-8 flex-column align-items-start text-left word-break-all">
+		<div class="text-capitalize mb-2 font-weight-bold">
+			{{ employee | fullName }}
 		</div>
+		<div class="mb-1 text-heading fs-14">{{ employee.email }}</div>
+		<div class="mb-1 text-heading fs-14">{{ employee.phone_number }}</div>
+		<div *ngIf="employee.last_login_date" class="text-heading">
+			{{ 'settings.admin.users.last_active_on' | translate }}
+			<hyr-date [date]="employee.last_login_date"></hyr-date>
+		</div>
+	</div>
+	<div class="d-flex col-4 justify-content-end align-items-start gap-1">
+		<hyr-button
+			*ngIf="!employee.deleted"
+			(clicked)="editEmployee.emit(employee)"
+			type="btn-outline-dark"
+			icon="ri-pencil-fill"
+		>
+		</hyr-button>
+		<hyr-button
+			(clicked)="deleteEmployee.emit(employee)"
+			type="btn-outline-danger"
+			[icon]="employee.deleted ? 'ri-restart-line' : 'ri-delete-bin-5-fill'"
+		>
+		</hyr-button>
 	</div>
 </div>

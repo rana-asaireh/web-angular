@@ -1,0 +1,18 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column justify-content-center align-items-center">
+			<qrcode
+				id="qrcode"
+				[qrdata]="qrdata"
+				[width]="180"
+				[errorCorrectionLevel]="'M'"
+				[scale]="30"
+				(qrCodeURL)="onChangeURL($event)"
+			></qrcode>
+			<a [href]="qrCodeDownloadLink" download="qrcode" class="text-decoration-none">
+				<hyr-button type="btn-primary" icon="ri-download-line" label="career_fair_events.download_qr_code">
+				</hyr-button>
+			</a>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

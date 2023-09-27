@@ -48,6 +48,15 @@
     "didnt_receive_the_code":"Didn't receive the code?",
     "resend_code":"Resend code",
     "code_expired":"Code expired",
-    "multi_factor_code":"Multi Factor Code"
+    "multi_factor_code":"Multi Factor Code",
+    "account_linked_with_uae_pass": "Your account was successfully linked with your UAE Pass account",
+    "do_you_have_an_account": "Do you have an online account with {{companyName}}?",
+    "uae_pass_hint_1": "Your UAE Pass account will be linked to your existing {{companyName}} profile",
+    "uae_pass_hint_2": "Your {{companyName}} profile will be established based on the UAE Pass Account",
+    "uae_pass_hint_3": "Note: This is a one time process, your future login's through UAE Pass will be seamless",
+    "uae_pass_modal_header": "UAE Pass - {{companyName}} Profile Linking",
+    "uae_pass_yes": "Yes *",
+    "uae_pass_no": "No **",
+    "user_cancelled_login": "User cancelled the login"
 }
 }

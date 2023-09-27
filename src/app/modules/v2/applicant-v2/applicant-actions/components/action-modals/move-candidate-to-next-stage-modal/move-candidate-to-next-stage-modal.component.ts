@@ -30,11 +30,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	@Input() applicantData!: Applicant;
 	formGroup: FormGroup = new FormGroup({});
 	alertTemplate?: AlertTemplate;
-	modalSchema: ModalWrapper = {
-		title: this.modalHeader,
-		submitLabel: 'others.yes',
-		isCloseButtonShown: false,
-	};
+	modalSchema!: ModalWrapper;
 	cuurentLanguage = '';
 	notifyCandidate: DynamicInput | undefined;
 	notifyCandidateOnceMoved!: boolean;
@@ -60,6 +56,11 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.getModalData();
 		this.getEmailTemplate();
 		this.getWebsiteSettings();
+		this.modalSchema = {
+			title: this.modalHeader,
+			submitLabel: 'others.yes',
+			isCloseButtonShown: false,
+		};
 	}
 
 	getEmailTemplate(): void {
@@ -115,13 +116,25 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	onSubmit(): void {
 		let htmlProfile = '';
-		if (this.nextStage?.actions) {
-			if (this.nextStage.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
-				this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe((data: any) => {
+		if (
+			this.nextStage?.actions &&
+			this.nextStage.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.PROFILE_APPROVAL)
+		) {
+			this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe(
+				(data: any) => {
 					htmlProfile = data;
-				});
-			}
+					this.closeConfirmationModal(htmlProfile);
+				},
+				() => {
+					this.closeConfirmationModal();
+				},
+			);
+		} else {
+			this.closeConfirmationModal();
 		}
+	}
+
+	closeConfirmationModal(htmlProfile?: string): void {
 		const result = {
 			applicantDataId: this.applicantData._id,
 			nextStageId: this.nextStage._id,
@@ -146,7 +159,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.initNotifyCandidateInput(!data.notify_candidate);
 			this.notifyCandidateOnceMoved = data?.notify_candidate_once_moved;
 		});

@@ -34,6 +34,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 })
 export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 	@Input() input: InputBase<any>;
+	@Input() isLoading = false;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() fileRemoved = new EventEmitter<any>();
@@ -49,6 +50,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	environment = environment;
 	uploadedFile: any;
 	adapter = new FileUploadAdapter(this.httpClient, this.currentUserService);
+	isCursorNotAllowed = false;
 	cropperOptions = { minCropBoxWidth: 55, minCropBoxHeight: 55 };
 	captions: UploaderCaptions = {
 		dropzone: {
@@ -112,8 +114,12 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		this.isButtonDisabled = this.form?.controls[this.input?.key]?.disabled || this.input.config?.disabled;
-		if (changes?.input?.currentValue.value && this.input?.config?.showPreviewContainer) {
+		this.isButtonDisabled =
+			this.form?.controls[this.input?.key]?.disabled || this.input?.config?.disabled || this.isLoading;
+		this.isCursorNotAllowed =
+			this.input?.config?.asButton && (this.isButtonDisabled || this.input?.config?.isReadOnly);
+
+		if (changes?.input?.currentValue?.value && this.input?.config?.showPreviewContainer) {
 			this.uploadService.loadFile(this.input.value || '').subscribe(file => {
 				if (this.uploader) {
 					const files = [
@@ -127,6 +133,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 					this.adapter.uploadProgress = 100;
 				}
 			});
+		} else if (!this.input.value && !this.form.value?.[this.input.key] && this.uploader) {
+			this.uploader.setFiles([]);
 		}
 		if (changes?.input?.currentValue?.config?.isCropEnabled) {
 			if (!document.getElementById('cropper-js')) {

@@ -8,7 +8,7 @@ import { FilterStatusOptions } from '@shared/models/user.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../services/agency-employee.service';
 import { EmployeeFormModalComponent } from './employee-form-modal/employee-form-modal.component';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
@@ -18,7 +18,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 })
 export class AgencyEmployeesComponent implements OnInit {
 	agencyId = '';
-	employees: Partial<PaginatedEmployeesResponse> = { docs: [], limit: 10 };
+	employees!: Partial<PaginatedEmployeesResponse>;
 	searchQuery: AgencyEmployeeFilter = {
 		query: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -32,6 +32,7 @@ export class AgencyEmployeesComponent implements OnInit {
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -57,7 +58,6 @@ export class AgencyEmployeesComponent implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 	}
 
 	showEmployeeModal(employee: AgencyEmployee | any = null): void {
@@ -104,5 +104,13 @@ export class AgencyEmployeesComponent implements OnInit {
 				}
 			})
 			.catch(() => {});
+	}
+
+	reset(event: FormGroup): void {
+		event.reset();
+		this.router.navigate([], {
+			relativeTo: this.activatedRoute,
+			queryParams: { page: 1 },
+		});
 	}
 }

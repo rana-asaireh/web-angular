@@ -99,15 +99,7 @@ export class CandidatesListV2Component implements OnInit {
 	}
 
 	addTags(event: { tags: (string | { label: string })[] }, candidate: JobSeeker): void {
-		if (event.tags.length) {
-			event.tags = event.tags.map(tag => {
-				if (typeof tag === 'string') {
-					return { label: tag };
-				}
-				return tag;
-			});
-		}
-		const tags = this.tagsService.concatenateTags(event, candidate);
+		const tags = this.tagsService.generateTags(event);
 		this.submitTags(tags, candidate._id);
 	}
 

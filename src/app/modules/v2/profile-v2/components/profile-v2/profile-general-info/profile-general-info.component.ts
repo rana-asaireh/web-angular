@@ -19,6 +19,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { USER_TYPES } from '@shared/constants/users';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
+import { Tag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-profile-general-info',
@@ -127,9 +128,9 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	}
 
 	addTags(event: any): void {
-		const tags = this.tagsService.concatenateTags(event, this.profile);
+		const tags = this.tagsService.generateTags(event);
 		if (this.profile) {
-			this.profile.tags = [...tags];
+			this.profile.tags = tags as Tag[];
 			this.submitTags(tags, this.profile._id);
 		}
 	}

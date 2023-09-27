@@ -49,6 +49,7 @@
 }
 :host-context([dir='rtl']) {
 	.custom-switch {
+		padding-left: 0 !important;
 		padding-right: 2.75rem !important;
 		.custom-control-input:checked ~ .custom-control-label::after {
 			background-color: var(--primary);
@@ -109,4 +110,7 @@
 }
 .word-break {
 	word-break: break-word;
+}
+.max-width-81 {
+	max-width: 81%;
 }

@@ -1,26 +1,38 @@
 <div *ngFor="let document of documents; let last = last" class="px-2" [ngClass]="{ 'border-bottom pb-3 mb-3': !last }">
-	<div class="text-heading font-weight-bold">
-		{{ document.name }}
+	<div class="d-flex justify-content-between align-items-center">
+		<div>
+			<div class="text-heading font-weight-bold text-capitalize">
+				{{ document.name }}
+			</div>
+			<div class="text-color my-1">
+				<span>{{ 'talent_acquisition.uploaded_by' | translate }}:</span>
+				<span>
+					{{ document.created_by.name }} ({{(document?.created_by?.roles?.[0]?.translations
+					?
+					document?.created_by?.roles?.[0]?.translations?.[currentUserService.getCurrentLanguage().toUpperCase()]
+					.name
+					: document?.created_by?.roles?.[0]?.name) ?? ''
+
+
+
+
+
+
+
+
+
+
+
+					}})</span
+				>
+			</div>
+			<div class="font-italic text-gray-light2 mb-3">
+				<span>{{ 'talent_acquisition.date_of_upload' | translate }}: </span>
+				<span> <hyr-date [date]="document.created_at" formatType="date"></hyr-date> </span>
+				<span>{{ 'others.at' | translate }} </span>
+				<span> <hyr-date [date]="document.created_at" formatType="time"></hyr-date> </span>
+			</div>
+		</div>
+		<hyr-button type="btn-secondary" icon="ri-download-line" (clicked)="downloadFile(document)"> </hyr-button>
 	</div>
-	<div class="text-color my-1">
-		<span>{{ 'talent_acquisition.uploaded_by' | translate }}:</span>
-		<span>
-			{{ document.created_by.name }} ({{document?.created_by?.roles?.[0]?.translations
-			? document?.created_by?.roles?.[0]?.translations?.[currentUserService.getCurrentLanguage().toUpperCase()]
-			.name
-			: document?.created_by?.roles?.[0]?.name
-
-
-
-			}})</span
-		>
-	</div>
-	<div class="font-italic text-gray-light2 mb-3">
-		<span>{{ 'talent_acquisition.date_of_upload' | translate }}: </span>
-		<span>{{ document.created_at | localizedDate: 'dd MMM, yyyy' }} </span>
-		<span>{{ 'others.at' | translate }} </span>
-		<span>{{ document.created_at | localizedDate: 'HH:mma' }} </span>
-	</div>
-
-	<hyr-button icon="ri-download-cloud-line" label="others.download" (clicked)="downloadFile(document)"> </hyr-button>
 </div>

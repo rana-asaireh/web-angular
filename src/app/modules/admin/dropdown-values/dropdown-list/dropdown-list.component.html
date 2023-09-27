@@ -1,18 +1,21 @@
 <div class="w-100 h-100">
-	<div class="page-head mb-2">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ headerTitle | translate }}
-		</h2>
-		<div
-			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
-		>
-			<hyr-shared-filters class="mr-1" [filter]="searchQuery.status"> </hyr-shared-filters>
-			<hyr-button *ngIf="canCreate" label="settings.dropdown_values.create_new" (clicked)="openCreatePopup()">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<ng-template #item>
+			<hyr-shared-filters [filter]="searchQuery.status" class="w-lg-100"></hyr-shared-filters>
+			<hyr-button
+				label="others.add_new"
+				icon="ri-add-circle-fill"
+				size="btn-lg"
+				*ngIf="canCreate"
+				(clicked)="openCreatePopup()"
+				class="w-lg-100"
+				[block]="true"
+			>
 			</hyr-button>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
 	<hyr-no-results-found [noResultsFound]="!list || !list.docs || !list.docs.length"></hyr-no-results-found>
-	<div *ngIf="list && list.docs && list.docs.length">
+	<div *ngIf="list && list.docs && list.docs.length" class="mt-2">
 		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 			<div class="p-1" *ngFor="let item of list.docs; index as i">
 				<hyr-list-card
@@ -31,14 +34,14 @@
 				></hyr-list-card>
 			</div>
 		</div>
-		<hyr-pagination
-			*ngIf="list.docs && list.totalDocs"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="5"
-		></hyr-pagination>
 	</div>
+	<hyr-pagination
+		*ngIf="list"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

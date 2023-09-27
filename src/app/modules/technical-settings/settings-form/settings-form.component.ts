@@ -909,6 +909,64 @@ export class SettingsFormComponent implements OnInit {
 	};
 	expiredDate: string | undefined;
 
+	hideQuestionWeight: DynamicInput = {
+		key: 'hide_evaluation_question_weight',
+		label: 'technical_settings.hide_question_weight',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	evaluationFormGeneralCommentsRequired: DynamicInput = {
+		key: 'evaluation_form_general_comments_required',
+		label: 'technical_settings.evaluation_form_general_comments_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	uploadCvEducationalQualificationRequired: DynamicInput = {
+		key: 'upload_cv_educational_qualification_required',
+		label: 'technical_settings.upload_cv_educational_qualification_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	uploadCvYearsOfExperienceRequired: DynamicInput = {
+		key: 'upload_cv_years_of_experience_required',
+		label: 'technical_settings.upload_cv_years_of_experience_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	uploadCvExpectedSalaryPercentageRangeEnabled: DynamicInput = {
+		key: 'upload_cv_expected_salary_percentage_range_enabled',
+		label: 'technical_settings.upload_cv_expected_salary_percentage_range_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1108,6 +1166,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = websiteSettings.zoom_settings?.required_fields?.client_secret;
+			formValue.inviews_enabled = !!websiteSettings.inviews_settings?.enabled;
+			formValue.inviews_api_link = websiteSettings.inviews_settings?.required_fields?.api_link;
+			formValue.inviews_secret_key = websiteSettings.inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
@@ -1184,6 +1245,14 @@ export class SettingsFormComponent implements OnInit {
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
+			formValue.hide_evaluation_question_weight = websiteSettings?.hide_evaluation_question_weight;
+			formValue.upload_cv_years_of_experience_required = websiteSettings?.upload_cv_years_of_experience_required;
+			formValue.upload_cv_educational_qualification_required =
+				websiteSettings?.upload_cv_educational_qualification_required;
+			formValue.upload_cv_expected_salary_percentage_range_enabled =
+				websiteSettings?.upload_cv_expected_salary_percentage_range_enabled;
+			formValue.evaluation_form_general_comments_required =
+				websiteSettings?.evaluation_form_general_comments_required;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1388,6 +1457,9 @@ export class SettingsFormComponent implements OnInit {
 				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
 				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
 				zoom_client_secret: this.formGroup.getRawValue().zoom_client_secret,
+				inviews_enabled: this.formGroup.value.inviews_enabled,
+				inviews_api_link: this.formGroup.getRawValue().inviews_api_link,
+				inviews_secret_key: this.formGroup.getRawValue().inviews_secret_key,
 				default_currency: this.formGroup.value.default_currency,
 				...(this.formGroup.value.head_scripts && {
 					head_scripts: this.formGroup.value.head_scripts,
@@ -1475,6 +1547,14 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_send_interview_time: this.formGroup.value.microsoft_send_interview_time,
 				enable_expired_system: this.formGroup.value.enable_expired_system,
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
+				hide_evaluation_question_weight: this.formGroup.value.hide_evaluation_question_weight,
+				upload_cv_years_of_experience_required: this.formGroup.value.upload_cv_years_of_experience_required,
+				upload_cv_educational_qualification_required: this.formGroup.value
+					.upload_cv_educational_qualification_required,
+				upload_cv_expected_salary_percentage_range_enabled: this.formGroup.value
+					.upload_cv_expected_salary_percentage_range_enabled,
+				evaluation_form_general_comments_required: this.formGroup.value
+					.evaluation_form_general_comments_required,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

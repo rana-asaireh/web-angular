@@ -1,6 +1,7 @@
 <div class="fixed-top bg-white">
 	<hyr-header></hyr-header>
 </div>
-<div class="page-body-content">
-	<router-outlet></router-outlet>
+<div class="page-body-content d-flex">
+	<div class="col-auto px-0"><hyr-main-nav-menu></hyr-main-nav-menu></div>
+	<div id="main-content" class="main-content p-3 w-100"><router-outlet></router-outlet></div>
 </div>

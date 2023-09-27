@@ -6,6 +6,7 @@ import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { Agency } from './agency.model';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { CreatedBy } from './created-by.model';
 
 export interface Recruiter {
 	roles: string[];
@@ -83,7 +84,7 @@ export interface JobPost {
 	_id: string;
 	basic_details: JobPostBasicDetails;
 	extra_details?: ExtraDetails;
-	created_by: any;
+	created_by: CreatedBy;
 	status_history: StatusHistory[];
 	created_at: Date;
 	updated_at: Date;

@@ -1,15 +1,8 @@
-<div class="page-head py-2 mb-2 d-flex justify-content-between">
-	<h2 class="fs-18 mb-0">
+<div class="d-flex justify-content-between mb-3 align-items-center">
+	<span class="text-capitalize font-weight-bolder fs-18">
 		{{ 'settings.job_templates.' + (id ? 'edit' : 'add_new') | translate }}
-	</h2>
-	<hyr-button label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
-</div>
-
-<div class="languages-tabs-container p-2 mb-2">
-	<hyr-languages-tabs
-		(changeLanguage)="changeLanguage($event)"
-		[selectedLanguage]="selectedLanguage"
-	></hyr-languages-tabs>
+	</span>
+	<hyr-back></hyr-back>
 </div>
 
 <hyr-job-templates-form
@@ -17,12 +10,16 @@
 	(formSubmitted)="formSubmitted($event)"
 	[formValue]="data"
 	[formGroup]="formGroup"
+	[selectedLanguage]="selectedLanguage"
 	[websiteSettings]="websiteSettings"
 	[defaultLanguage]="defaultLanguage"
+	(changeLanguage)="changeLanguage($event)"
 ></hyr-job-templates-form>
 
 <hyr-job-templates-translation-fields-form
 	[formGroup]="formGroup"
+	[selectedLanguage]="selectedLanguage"
+	(changeLanguage)="changeLanguage($event)"
 	[ngClass]="{ 'd-none': defaultLanguage === selectedLanguage }"
 >
 </hyr-job-templates-translation-fields-form>

@@ -1,5 +1,9 @@
-<div class="modal-header border-bottom-0 align-items-center" *ngIf="modalSchema.type !== MODAL_TYPE.INFO">
-	<h5 class="modal-title">
+<div
+	class="modal-header align-items-center"
+	*ngIf="modalSchema.type !== MODAL_TYPE.INFO"
+	[ngClass]="{ 'border-0': !modalSchema.isWithBorder }"
+>
+	<h5 class="modal-title font-weight-bolder">
 		{{
 			modalSchema.title
 				? (modalSchema.title | translate)
@@ -18,7 +22,11 @@
 <div class="modal-body text-left" [ngClass]="{ 'modal-body-info': modalSchema.type === MODAL_TYPE.INFO }">
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 </div>
-<div class="modal-footer bg-light px-4 bg-body border-0" *ngIf="modalSchema.type !== MODAL_TYPE.INFO">
+<div
+	class="modal-footer bg-light px-4 bg-body border-0"
+	*ngIf="modalSchema.type !== MODAL_TYPE.INFO"
+	[ngClass]="{ 'border-0': !modalSchema.isWithBorder }"
+>
 	<ng-container [ngTemplateOutlet]="buttonsTemplateRef"></ng-container>
 	<hyr-button
 		*ngIf="!!modalSchema.isCloseButtonShown"

@@ -60,14 +60,15 @@
 	class="w-100"
 >
 	<ng-template #item>
-		<div class="d-flex flex-wrap align-items-center gap-1">
-			<hyr-dynamic-input-painter
-				*ngIf="canSuggest || canSeeVacancyDropDown"
-				[inputData]="jobType"
-				(dropDownChanged)="jobTypeChanged($event)"
-				class="ml-2"
-			></hyr-dynamic-input-painter>
+		<div class="d-flex align-items-center gap-1">
 			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
+			<hyr-button
+				*ngIf="canSuggest"
+				classes="btn-primary mt-2 mt-xl-0 mr-1"
+				size="btn-lg"
+				label="man_power_plan.suggest_job"
+				(clicked)="suggestJob()"
+			></hyr-button>
 			<hyr-button
 				*ngIf="canCreate"
 				icon="ri-add-circle-fill"
@@ -77,18 +78,13 @@
 				class="w-lg-100"
 				[block]="true"
 			></hyr-button>
-			<hyr-button
-				*ngIf="canSuggest"
-				classes="btn-primary mt-2 mt-xl-0 mr-1"
-				label="man_power_plan.suggest_job"
-				(clicked)="suggestJob()"
-			></hyr-button>
 		</div>
 	</ng-template>
 </hyr-page-header-wrapper>
 
 <hyr-job-post-selection
-	*ngIf="received && jobPostList.docs?.length"
+	*ngIf="received && jobPostList?.docs?.length"
+	]
 	[websiteSettings]="websiteSettings"
 	[totalPages]="jobPostList.totalPages"
 	[selectedJobs]="selectedJobs"
@@ -106,7 +102,7 @@
 		label="man_power_plan.no_budgeted_vacancies_found"
 	>
 	</hyr-no-results-found>
-	<div *ngFor="let jobPost of jobPostList.docs" class="mb-2">
+	<div *ngFor="let jobPost of jobPostList?.docs" class="mb-2">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
 				<div class="d-flex">
@@ -172,7 +168,7 @@
 		</hyr-primary-card-wrapper>
 	</div>
 	<hyr-pagination
-		*ngIf="jobPostList && jobPostList.totalPages > 1"
+		*ngIf="jobPostList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

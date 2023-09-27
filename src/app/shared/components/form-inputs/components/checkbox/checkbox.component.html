@@ -50,7 +50,8 @@
 
 <!--for group pf related set of checkboxes -->
 <div
-	[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
+	[ngClass]="[input.config?.direction || '', input?.config?.vertical ? 'flex-column' : 'flex-row  flex-wrap gap-2']"
+	class="d-flex"
 	*ngIf="input.config?.values && input.config?.values.length"
 >
 	<ng-container *ngFor="let checkBox of input.config?.values">
@@ -96,7 +97,11 @@
 				) | translate
 			}}
 		</span>
-		<span *ngIf="!input?.config?.translationsPrefix" class="break-word" style="max-width: 81%">
+		<span
+			*ngIf="!input?.config?.translationsPrefix"
+			class="break-word"
+			[ngClass]="[input.config?.filterStyle ? 'max-width-81' : '']"
+		>
 			{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
 		</span>
 		<span class="text-primary" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">

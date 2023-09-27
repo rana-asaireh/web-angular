@@ -69,6 +69,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 
 	handleMenuToggle(): void {
 		if (window.innerWidth <= BREAK_POINTS.lg) {
+			document.body.style.overflowY = 'hidden';
 			return this.toggleSlider();
 		}
 
@@ -100,7 +101,8 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		return MainNav.find((section: MainNavItem) => {
 			if (
 				(section.link && currentRout.includes(section?.link) && currentRout.includes(section?.section)) ||
-				section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection))
+				(section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection)) &&
+					!section.linksNotToInclude?.some(otherSection => currentRout.includes(otherSection)))
 			) {
 				return true;
 			} else if (section.children && section.children.length) {
@@ -144,7 +146,10 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		this.currentUserService.logoutAndRedirect();
 	}
 
-	toggleSlider(): void {
+	toggleSlider(close_btn = false): void {
+		if (close_btn) {
+			document.body.style.overflowY = 'scroll';
+		}
 		const slider = document.getElementById('slider');
 		slider?.classList.toggle('open');
 	}

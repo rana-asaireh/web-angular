@@ -364,6 +364,18 @@ export const schema: Schema[] = [
 						},
 						dependency: [],
 					},
+					{
+						key: 'expected_monthly_salary_percentage_range',
+						label: 'expected_monthly_salary_percentage_range',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+						config: {
+							translationsPrefix: 'fields_list',
+						},
+					},
+					//TODO:: implement expected_monthly_salary_percentage new requirement
+					// ...((this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter()) && {
+					// 	expected_monthly_salary_percentage_range: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+					// }),
 				],
 			},
 		],
@@ -588,7 +600,7 @@ export const schema: Schema[] = [
 		fields: [
 			{
 				key: 'education_information',
-				label: 'education_information',
+				label: 'education',
 				type: 'composite',
 				multiple: true,
 				children: [
@@ -755,6 +767,18 @@ export const schema: Schema[] = [
 				multiple: true,
 				children: [
 					{
+						key: 'certificate',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						label: 'fields_list.Certificate',
+						validations: { exists: true },
+					},
+					{
+						key: 'institute_name',
+						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						label: 'job_seeker.institute_name',
+						validations: { exists: true },
+					},
+					{
 						key: 'start_date',
 						label: 'job_seeker.start_date',
 						value: '',
@@ -772,20 +796,6 @@ export const schema: Schema[] = [
 							exists: true,
 						},
 					},
-
-					{
-						key: 'certificate',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'fields_list.Certificate',
-						validations: { exists: true },
-					},
-					{
-						key: 'institute_name',
-						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-						label: 'job_seeker.institute_name',
-						validations: { exists: true },
-					},
-
 					{
 						key: 'document',
 						label: 'fields_list.Document',
@@ -835,9 +845,6 @@ export const schema: Schema[] = [
 				label: 'job_seeker.tags_label',
 				value: '',
 				dataSource: 'tags',
-				validations: {
-					exists: true,
-				},
 				config: {
 					isSearchable: true,
 					addTag: true,

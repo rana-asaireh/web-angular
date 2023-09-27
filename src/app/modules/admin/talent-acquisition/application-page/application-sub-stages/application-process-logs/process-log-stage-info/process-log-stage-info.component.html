@@ -17,6 +17,7 @@
 	<hyr-offer-process-log
 		*ngIf="currentAction === STAGE_ACTIONS.OFFER_CYCLE"
 		[processLog]="processLog"
+		[jobPost]="jobPost"
 	></hyr-offer-process-log>
 	<hyr-assessment-process-log *ngIf="currentAction === STAGE_ACTIONS.ASSESSMENT" [processLog]="processLog">
 	</hyr-assessment-process-log>

@@ -1,5 +1,9 @@
 {
     "fields_list": {
+        "job_title":"Job Title",
+        "full_name_in_ar" :"Arabic Full Name",
+        "first_name_ar" :"Arabic First Name",
+        "last_name_ar" :"Arabic Last Name",
         "show_deleted": "Show deleted",
         "hide_deleted": "Hide deleted",
         "agency_applications" : "Applications",
@@ -44,6 +48,7 @@
         "job_type": "Job Type",
         "by_users": "By Users",
         "org_structure": "Organization Structure",
+        "vacancy_type": "Vacancy Type",
         "published_date_from": "Published Date From",
         "published_date_to": "Published Date To",
         "date_to": "Date To",
@@ -285,6 +290,7 @@
         "active_offers":"Active offers",
         "rejection_date_to":"Rejection date to",
         "rejection_date_from":"Rejection date from",
-        "blacklisted":"Blacklisted"
+        "blacklisted":"Blacklisted",
+        "org_structure_units":"Org Structure Units"
     }
 }

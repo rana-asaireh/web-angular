@@ -33,8 +33,9 @@
 						<a
 							ngbNavLink
 							[routerLink]="!!section.link ? section.link : null"
-							class="d-flex align-items-center w-100 text-decoration-none p-2 nav-anchor-tag gap-2 text-gray-light2"
+							class="d-flex align-items-center text-decoration-none p-2 nav-anchor-tag gap-2 text-gray-light2"
 							[class.justify-content-center]="isCollapsed"
+							[class.w-100]="!isCollapsed"
 						>
 							<i class="fs-24" [ngClass]="section.icon ? section.icon : ''"></i>
 							<span *ngIf="!isCollapsed" id="nav-label" class="font-weight-bold fs-16">{{
@@ -55,7 +56,7 @@
 
 	<div
 		*ngIf="!isMenuCollapsed && activeSection && activeSection.children && activeSection.children.length"
-		class="slider bg-white shadow-sm mx-3 my-3"
+		class="slider bg-white shadow-sm ml-3 my-3"
 		[ngClass]="isMenuCollapsed ? 'slide-in' : 'slide-out'"
 		id="slider"
 		[ngClass]="{
@@ -63,8 +64,13 @@
 		}"
 	>
 		<div class="d-inline d-lg-none p-1">
-			<hyr-button [curve]="true" type="btn-light" icon="ri-close-line" (clicked)="toggleSlider()"></hyr-button>
+			<hyr-button
+				[curve]="true"
+				type="btn-light"
+				icon="ri-close-line"
+				(clicked)="toggleSlider(true)"
+			></hyr-button>
 		</div>
-		<div class="position-sticky top-main-sidebar" [ngbNavOutlet]="nav"></div>
+		<div class="secondary-sidebar-container top-main-sidebar" [ngbNavOutlet]="nav"></div>
 	</div>
 </div>

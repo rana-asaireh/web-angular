@@ -79,10 +79,11 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 		if (
 			isNotNullable(this.fromValue) &&
 			this.fromValue !== undefined &&
-			this.toValue &&
-			this.to &&
-			isNotNullable(changedSliderValue) &&
-			changedSliderValue !== undefined
+			this.toValue !== undefined &&
+			changedSliderValue !== undefined &&
+			isNotNullable(this.toValue) &&
+			isNotNullable(this.to) &&
+			isNotNullable(changedSliderValue)
 		) {
 			if (eventUpdated.key === 'from' && changedSliderValue > this.toValue) {
 				this[eventUpdated.key] = Number(this.fromValue);

@@ -1,0 +1,20 @@
+@import 'variables.scss';
+
+.visa-image {
+	width: 123px;
+	height: 123px;
+	svg {
+		width: 60px;
+		height: 60px;
+	}
+	&.visa-item {
+		@media (max-width: $md) {
+			width: 60px;
+			height: 60px;
+			svg {
+				width: 30px;
+				height: 30px;
+			}
+		}
+	}
+}

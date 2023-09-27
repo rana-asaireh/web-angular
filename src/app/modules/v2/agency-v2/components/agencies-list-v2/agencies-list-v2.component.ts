@@ -112,6 +112,7 @@ export class AgenciesListV2Component implements OnInit {
 	showAddNewAgencyModal($event: Agency | null = null): void {
 		this.addAgencyModalReference = this.modalService.open(SubmitAgencyModalComponent, {
 			centered: true,
+			size: 'lg',
 		});
 
 		this.addAgencyModalReference.componentInstance.agency = $event;
@@ -158,7 +159,6 @@ export class AgenciesListV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 }

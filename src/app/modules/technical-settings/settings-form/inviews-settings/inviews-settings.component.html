@@ -1,0 +1,18 @@
+<h6 class="fs-16">
+	{{ 'technical_settings.inviews.title' | translate }}
+</h6>
+<div class="row">
+	<div class="col-md-12 d-flex justify-content-start mb-2">
+		<hyr-dynamic-input-painter
+			[inputData]="inviewsEnabled"
+			[formGroup]="formGroup"
+			(checkboxUpdated)="inviewsEnabledChanged($event.event.control.value)"
+		></hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-6">
+		<hyr-dynamic-input-painter [inputData]="inviewsApiLink" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+	<div class="col-md-6">
+		<hyr-dynamic-input-painter [inputData]="inviewsClientId" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
+	</div>
+</div>

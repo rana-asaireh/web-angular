@@ -10,6 +10,7 @@
         "only": "Only",
         "files_max_size": "files with max size of",
         "confirmation": "Confirmation",
+        "invite" : "Invite",
         "create_strong_password": "Create a strong password",
         "strong_password_intro": "Making a strong password is the first step in password security. a strong password is:",
         "strong_password_first_step": "At least 12 characters long but 14 or more is better.",
@@ -183,6 +184,10 @@
         "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
         "renew":"Renew",
         "warning": "Warning",
-        "all":"All"
+        "all":"All",
+        "restore": "restore",
+        "view_details":"View Details",
+        "copy_url": "Copy URL",
+        "data_not_allowed": "The data you are trying to enter is not allowed"
     }
 }

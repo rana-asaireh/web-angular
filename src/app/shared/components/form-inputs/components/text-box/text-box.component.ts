@@ -6,10 +6,10 @@ import {
 	Output,
 	KeyValueDiffer,
 	KeyValueDiffers,
+	OnChanges,
 	ElementRef,
 	ViewChild,
 	AfterViewInit,
-	OnChanges,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
@@ -177,10 +177,6 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		}
 		if (this.input.type !== CONTROLLER_TYPES.EMAIL) {
 			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGEX });
-		}
-
-		if (!this.input.value && this.input?.config?.isFilterField) {
-			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
 	}
 

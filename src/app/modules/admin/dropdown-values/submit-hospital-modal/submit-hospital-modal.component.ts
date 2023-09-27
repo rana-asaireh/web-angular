@@ -7,6 +7,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Hospital } from '@shared/models/hospital.model';
 import { Language } from '@shared/models/language';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-submit-hospital-modal',
@@ -44,11 +45,13 @@ export class SubmitHospitalModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	modalSchema: ModalWrapper = {};
 
 	constructor(public modal: NgbActiveModal, private fb: FormBuilder) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
+		this.modalSchema.title = !this.hospital ? 'settings.dropdown_values.add' : 'settings.dropdown_values.update';
 	}
 
 	initializeForm(): void {

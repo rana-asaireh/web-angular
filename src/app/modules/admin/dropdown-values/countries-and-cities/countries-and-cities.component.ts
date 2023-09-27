@@ -16,6 +16,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -62,7 +63,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
-		private paginationService: PaginationService,
+		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -73,7 +75,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.countriesSelectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.countrySearchQuery = { status: this.countriesSelectedFilter, name: queryParams?.query };
+			this.countrySearchQuery = { status: this.countriesSelectedFilter, name: this.countrySearchQuery.name };
 
 			this.countriesPagination.page = +(params.get('page') || '1');
 			this.citiesPagination.page =
@@ -116,6 +118,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 				(res: CountriesList) => {
 					this.loading = false;
 					this.countriesList = res;
+					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 					this.setPagination(this.countriesPagination, res.page, res.totalDocs, res.limit);
 				},
 				() => {
@@ -127,12 +130,12 @@ export class CountriesAndCitiesComponent implements OnInit {
 			);
 	}
 
-	submitCountriesSearch({ term, status }: any): void {
-		if (term !== undefined) {
-			this.countrySearchQuery.name = term;
+	submitCountriesSearch($event: { term: string; status: boolean }): void {
+		if ($event.term !== undefined) {
+			this.countrySearchQuery.name = $event.term;
 		}
-		if (status !== undefined) {
-			this.countrySearchQuery.status = status;
+		if ($event.status !== undefined) {
+			this.countrySearchQuery.status = $event.status;
 		}
 		this.countriesPagination.page = 1;
 		this.loadCountries();
@@ -145,7 +148,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.countriesPagination.collectionSize,
 			this.countriesPagination.pageSize,
 		);
-		this.paginationService.updateURL(this.countriesPagination.page);
+		this.paginationService.changePage(event);
 	}
 
 	selectCountry(country: Country): void {
@@ -199,6 +202,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		}
 		if (data?.[this.filterKey] !== undefined) {
 			this.citySearchQuery.status = data[this.filterKey];
+			this.citiesSelectedFilter = this.citySearchQuery.status;
 		}
 		this.citiesPagination.page = 1;
 		this.loadCountryCities();
@@ -561,11 +565,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 	reset($event: { event: FormGroup; source: 'country' | 'city' }): void {
 		$event.event.reset();
 		if ($event.source === 'country') {
+			this.filtersV2Service.resetFilters($event.event);
 			this.countrySearchQuery = { status: 'active' };
-
+			this.countriesSelectedFilter = FilterStatusOptions.ACTIVE;
 			this.submitCountriesSearch({ term: '', status: this.countrySearchQuery.status });
 		} else {
 			this.citySearchQuery = { status: 'active' };
+			this.citiesSelectedFilter = FilterStatusOptions.ACTIVE;
 			this.submitCitiesSearch({ term: '', status: this.citySearchQuery.status });
 		}
 	}

@@ -1,1 +1,1 @@
-export type fileUpload = 'drag' | 'with-button' | 'with-hovered-buttons';
+export type fileUpload = 'drag' | 'with-button' | 'with-hovered-buttons' | 'as-button';
