@@ -84,6 +84,7 @@
         "remove": "Remove",
         "remove_upload_key": "Remove {{label}}",
         "upload_key": "Upload {{label}}",
+        "upload":"Upload",
         "not_found": "N/A",
         "range_from": "Range From",
         "range_to": "Range To",

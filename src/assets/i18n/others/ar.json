@@ -81,6 +81,7 @@
         "remove": "حذف",
         "remove_upload_key": "حذف {{label}}",
         "upload_key": "تحميل {{label}}",
+        "upload": "تحميل",
         "not_found": "غير متاح",
         "range_from": "تتراوح من",
         "range_to": "النطاق إلى",
