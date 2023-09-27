@@ -2,11 +2,13 @@
 	[modalSchema]="modalSchema"
 	(submitClicked)="submitSortingCriteria()"
 	(closeButtonClicked)="closeModal.emit()"
+	[isLoading]="isSubmitDisabled"
 >
 	<ng-template #itemTemplate>
 		<hyr-sorting-criteria-form
 			[formGroup]="formGroup"
 			[selectedCriteriasList]="selectedCriteriasList"
+			[isModal]="true"
 		></hyr-sorting-criteria-form>
 		<ng-template #buttonsTemplate>
 			<hyr-button ngbAutofocus type="btn-secondary" label="others.cancel" (clicked)="closeModal.emit()">

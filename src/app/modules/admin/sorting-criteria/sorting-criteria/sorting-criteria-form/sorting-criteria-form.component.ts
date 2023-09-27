@@ -21,6 +21,7 @@ export class SortingCriteriaFormComponent implements OnChanges {
 	@Input() selectedCriteriasList: SortingCriteriaModel[] = [];
 	@Input() allCriteriasList!: SortingCriteriaModel[];
 	@Input() isSubmitDisabled = false;
+	@Input() isModal = false;
 	@Output() submitClicked = new EventEmitter();
 	selectedCriteriasListOptions!: SortingCriteriaModel[];
 	subPercentagesSum = 0;
