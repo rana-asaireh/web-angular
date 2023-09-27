@@ -8,7 +8,6 @@ import {
 	NUMBER_ROUND_2_DIGITS,
 } from '@shared/constants/general';
 import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
-import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { InterviewApprover, InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -45,7 +44,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() interview?: InterviewGETModel;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', submitLabel: 'others.print' };
 	evaluationFormScore!: number;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	hideQuestionWeight = false;

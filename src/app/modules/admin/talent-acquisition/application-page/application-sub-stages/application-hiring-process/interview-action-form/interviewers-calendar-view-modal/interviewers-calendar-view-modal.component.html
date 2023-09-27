@@ -16,9 +16,17 @@
 						[ngbTooltip]="event.timeText + ' - ' + event.event.title"
 						container="body"
 					>
-						<div class="fc-event-title-container">
-							<div class="fc-event-title fc-sticky text-center">
-								{{ event.event.extendedProps?.initials || event.event.title }}
+						<div class="fc-event-title-container d-flex flex-column">
+							<div class="d-flex gap-1">
+								<div class="fc-event-title fc-sticky text-center bg-success px-2 rounded">
+									<span>{{ event.timeText.split('-')[0] }}</span>
+								</div>
+								<div class="fc-event-title fc-sticky text-center bg-success px-2 rounded">
+									<span>{{ event.timeText.split('-')[1] }}</span>
+								</div>
+							</div>
+							<div class="fc-event-title fc-sticky text-center text-black">
+								{{ event.event.title || event.event.extendedProps?.initials }}
 							</div>
 						</div>
 					</div>

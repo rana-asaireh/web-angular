@@ -15,7 +15,6 @@ export class StepperComponent implements OnInit, AfterViewInit {
 
 	ngOnInit(): void {
 		this.mainNavMenu.displayMainNav$.subscribe(navBarStatus => {
-			console.log(navBarStatus);
 			this.updateContainerWidth(window.innerWidth, navBarStatus);
 		});
 	}

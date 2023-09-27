@@ -66,5 +66,9 @@
 		.fc-scroller::-webkit-scrollbar-thumb {
 			background-color: var(--primary);
 		}
+		.fc-event {
+			background-color: rgba($green, 0.2) !important;
+			border: solid 2px $green !important;
+		}
 	}
 }

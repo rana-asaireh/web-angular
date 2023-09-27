@@ -1,9 +1,9 @@
 <hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 	<ng-template #itemTemplate>
 		<div class="w-100 text-left">
-			<div class="d-flex justify-content-between align-items-center py-4 border-bottom">
+			<div class="d-flex flex-column flex-sm-row justify-content-between align-items-center py-4 border-bottom">
 				<h6 class="col-12 col-sm-3 my-0">{{ 'talent_acquisition.interviewers_details' | translate }}</h6>
-				<div class="d-flex justify-content-between gap-1 pr-3">
+				<div class="d-flex justify-content-start justify-content-sm-between gap-1 pt-3 pt-sm-0 pr-3">
 					<hyr-button
 						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
 						type="btn-secondary"
@@ -62,6 +62,46 @@
 						(dropDownSearch)="interviewersDropdownSearched($event)"
 						(dropdownChanged)="interviewersDropdownChanged()"
 					></hyr-form-input>
+				</div>
+
+				<div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="pb-4 px-3">
+					<div class="w-100 mb-4 p-3">
+						<div class="d-flex justify-content-between">
+							<h6 class="col-sm-3">{{ 'talent_acquisition.interview_details' | translate }}</h6>
+							<h6
+								class="text-success"
+								*ngIf="activeInterview.details.response && activeInterview.details.response.accepted"
+							>
+								{{ 'talent_acquisition.approved' | translate }}
+							</h6>
+							<h6
+								class="text-danger"
+								*ngIf="activeInterview.details.response && !activeInterview.details.response.accepted"
+								[ngbTooltip]="activeInterview.details.response.reason"
+							>
+								{{ 'talent_acquisition.rejected' | translate }}
+							</h6>
+						</div>
+						<div class="d-flex justify-content-between">
+							<hyr-interview-details
+								class="col-sm-9"
+								[interview]="activeInterview"
+							></hyr-interview-details>
+						</div>
+						<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
+							<div class="col-sm-6">
+								<hyr-interview-action-details
+									[interview]="activeInterview"
+								></hyr-interview-action-details>
+							</div>
+							<hyr-interview-action-behalf-of-candidate
+								[interview]="activeInterview"
+								[editableMode]="editableMode"
+								[application]="application"
+								(refreshApplicant)="refreshApplicant.emit()"
+							></hyr-interview-action-behalf-of-candidate>
+						</div>
+					</div>
 				</div>
 
 				<div class="d-flex flex-wrap px-3 mb-3" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
@@ -143,7 +183,7 @@
 				</div>
 				<div class="border-bottom w-100"></div>
 				<div
-					class="mt-4 px-0"
+					class="mt-4 px-3"
 					[ngClass]="{ 'col-12 ': fullWidth, 'col-md-8': !fullWidth }"
 					*ngIf="interviewForm.get('interviewDuration')?.value === INTERVIEW_DURATIONS_CUSTOM"
 				>
@@ -212,7 +252,7 @@
 								#a="ngbAccordion"
 								[activeIds]="expandedDates"
 								[destroyOnHide]="false"
-								class="accordian-scroll col-6 w-100 mt-3 mt-xl-0"
+								class="accordian-scroll col-12 col-md-6 w-100 mt-3 mt-xl-0"
 							>
 								<ngb-panel
 									*ngFor="

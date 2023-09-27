@@ -1,50 +1,30 @@
-<div class="evaluation-form">
-	<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="print()">
-		<ng-template #itemTemplate>
-			<div id="evaluation-form">
-				<hyr-content-viewer
+<div id="evaluation-form">
+	<!-- <hyr-content-viewer
 					[content]="contentToBeViewed"
 					*ngIf="contentToBeViewed && content"
-				></hyr-content-viewer>
-				<!-- show the evaluation form if there is no active layout -->
-				<hyr-standard-evaluation-form
-					*ngIf="!content"
-					[categories]="categories"
-					[form]="form"
-					[isPreview]="isPreview"
-					[formValue]="formValue"
-					[disableForm]="disableForm"
-					[totalScore]="totalScore"
-					[showTitle]="true"
-					[markingCriteria]="markingCriteria"
-					[recommendationOptions]="recommendationOptions"
-					[evaluationFormName]="evaluationFormName"
-					[interviewId]="interviewId"
-					[themeContent]="themeContent"
-					[scoreFullMark]="scoreFullMark"
-					[showComment]="showComment"
-					[evaluationFormScore]="evaluationFormScore"
-					[hideQuestionWeight]="hideQuestionWeight"
-					[evaluationFormGeneralCommentsRequired]="
-						contentToBeViewed?.inputs?.evaluationFormGeneralCommentsRequired
-					"
-				>
-				</hyr-standard-evaluation-form>
-			</div>
-		</ng-template>
-		<ng-template #buttonsTemplate>
-			<div class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg">
-				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
-				<h6 class="mb-0 text-primary">
-					{{ totalScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
-				</h6>
-			</div>
-			<hyr-button
-				icon="ri-printer-fill"
-				(clicked)="print()"
-				label="others.print"
-				type="btn-secondary"
-			></hyr-button>
-		</ng-template>
-	</hyr-modal-wrapper>
+				></hyr-content-viewer> -->
+	<!-- show the evaluation form if there is no active layout -->
+	<hyr-standard-evaluation-form
+		[categories]="categories"
+		[form]="form"
+		[isPreview]="isPreview"
+		[formValue]="formValue"
+		[disableForm]="disableForm"
+		[totalScore]="totalScore"
+		[showTitle]="true"
+		[markingCriteria]="markingCriteria"
+		[recommendationOptions]="recommendationOptions"
+		[evaluationFormName]="evaluationFormName"
+		[interviewId]="interviewId"
+		[themeContent]="themeContent"
+		[scoreFullMark]="scoreFullMark"
+		[showComment]="showComment"
+		[evaluationFormScore]="evaluationFormScore"
+		[hideQuestionWeight]="hideQuestionWeight"
+		[evaluationFormGeneralCommentsRequired]="contentToBeViewed?.inputs?.evaluationFormGeneralCommentsRequired"
+		[content]="content"
+		[contentToBeViewed]="contentToBeViewed"
+		(print)="(print)"
+	>
+	</hyr-standard-evaluation-form>
 </div>

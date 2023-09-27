@@ -1,4 +1,13 @@
-import { Component, OnInit, Input, AfterViewInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import {
+	Component,
+	OnInit,
+	Input,
+	AfterViewInit,
+	ChangeDetectorRef,
+	OnDestroy,
+	Output,
+	EventEmitter,
+} from '@angular/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -22,6 +31,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -46,7 +56,11 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() evaluationFormScore!: number;
 	@Input() hideQuestionWeight = false;
 	@Input() evaluationFormGeneralCommentsRequired!: boolean;
-
+	@Input() contentToBeViewed: any = null;
+	@Input() content: any = null;
+	@Input() logo: any;
+	@Output() print = new EventEmitter();
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
 	disableWhenSubmitting = false;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
