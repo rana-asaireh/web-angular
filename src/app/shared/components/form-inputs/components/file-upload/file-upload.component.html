@@ -66,8 +66,8 @@
 				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
-		<div class="mx-2 align-self-center">
-			<h5 class="d-flex fs-18">
+		<div class="z-index-11 mx-2 align-self-center">
+			<h5 class="d-flex fs-18" *ngIf="input.config?.mainHint">
 				{{ input.config?.mainHint | translate }}
 				<span
 					*ngIf="input?.validation?.required"
