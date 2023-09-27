@@ -20,6 +20,15 @@
 					{{ getCorrectAnswer(answer) }}
 				</div>
 			</div>
+			<div class="d-flex flex-column ml-3 mt-3" *ngIf="!answer.is_correct_answer">
+				<span class="text-success mb-2">{{ 'talent_acquisition.assessments.correct_answer' | translate }}</span>
+				<div>
+					<i class="ri-close-circle-fill mr-1 text-danger" *ngIf="!answer?.answer"></i>
+					<span class="text-color">
+						{{ answer.answer || ('talent_acquisition.assessments.no_available_answer' | translate) }}
+					</span>
+				</div>
+			</div>
 		</div>
 
 		<div class="d-flex">
@@ -39,12 +48,5 @@
 				</span>
 			</div>
 		</div>
-		<!-- <div
-			[ngClass]="answer.is_correct_answer ? 'text-success' : 'text-danger'"
-			class="d-flex align-items-center mb-3"
-		>
-			<span class="icon material-icons mr-2">{{ answer.is_correct_answer ? 'check_circle' : 'cancel' }}</span>
-			<span>{{ answer.answer || ('talent_acquisition.assessments.no_available_answer' | translate) }}</span>
-		</div> -->
 	</div>
 </div>

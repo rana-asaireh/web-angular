@@ -80,7 +80,7 @@
 			<i class="ri-checkbox-circle-fill fs-18 text-success pr-1"></i>
 			{{ 'talent_acquisition.confirmed' | translate }}
 		</p>
-		<p *ngIf="lastAction?.response?.reason" [ngbTooltip]="lastAction?.response?.reason">
+		<p *ngIf="lastAction?.response?.reason" class="text-underlined cursor-pointer" (click)="openReasonModal()">
 			{{ 'talent_acquisition.reason' | translate }}
 		</p>
 		<span

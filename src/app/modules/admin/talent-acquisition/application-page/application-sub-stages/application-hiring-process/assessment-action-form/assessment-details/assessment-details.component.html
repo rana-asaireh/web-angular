@@ -105,9 +105,10 @@
 						<p class="mb-0 fs-14">{{ 'talent_acquisition.end_time' | translate }}</p>
 					</div>
 				</div>
+
 				<div class="p-2" *ngIf="assessment.status !== SUBMISSION_STATUS.COMPLETED">
 					<div class="border px-2 py-3 rounded">
-						<p class="font-weight-bold mb-1 text-headings" [ngbTooltip]="assessment.response?.reason">
+						<p class="font-weight-bold mb-1 text-headings" (click)="openReasonModal()">
 							{{ 'talent_acquisition.assessments.assessment_status.' + assessment.status | translate }}
 						</p>
 						<p class="mb-0 fs-14">{{ 'talent_acquisition.status' | translate }}</p>

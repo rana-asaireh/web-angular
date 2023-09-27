@@ -32,8 +32,7 @@
 			<span
 				*ngIf="activeOffer.approved_by_jobseeker.reason"
 				class="cursor-pointer fs-14 text-primary text-underlined cursor-pointer"
-				[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-				[ngbTooltip]="activeOffer.approved_by_jobseeker.reason"
+				(click)="openReasonModal({ reason: activeOffer?.approved_by_jobseeker?.reason || '' })"
 			>
 				{{ 'talent_acquisition.reason' | translate }}</span
 			>
@@ -51,12 +50,12 @@
 			<span
 				*ngIf="activeOffer.approved_by_jobseeker.reason"
 				class="fs-14 text-primary text-underlined cursor-pointer"
-				[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-				[ngbTooltip]="activeOffer.approved_by_jobseeker.reason"
+				(click)="openReasonModal({ reason: activeOffer?.approved_by_jobseeker?.reason || '' })"
 			>
 				{{ 'talent_acquisition.reason' | translate }}</span
 			>
 		</div>
+
 		<div class="d-flex align-items-end mx-1 text-warning" *ngIf="activeOffer.approved_by_jobseeker.approved === 2">
 			<i class="ri-pass-pending-fill fs-18 text-warning"></i>
 			<span class="font-weight-bold fs-16 pl-1">

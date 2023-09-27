@@ -15,6 +15,7 @@
 		<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 0">
 			<span class="mb-2">
 				<i class="ri-close-circle-fill fs-18 text-danger"></i>
+
 				<span
 					class="font-weight-bold pl-1 text-danger"
 					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
@@ -26,11 +27,7 @@
 			<span
 				*ngIf="approver.reason"
 				class="fs-14 text-primary text-underlined cursor-pointer"
-				[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-				[ngbTooltip]="
-					'talent_acquisition.stage_name_has_been_rejected_reason'
-						| translate: { stageName: stageName, reason: approver.reason }
-				"
+				(click)="openReasonModal({ reason: approver.reason, isApproved: false })"
 			>
 				{{ 'talent_acquisition.reason' | translate }}</span
 			>
@@ -50,13 +47,7 @@
 
 			<span
 				class="fs-14 text-primary text-underlined cursor-pointer"
-				[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-				[ngbTooltip]="
-					(approver.reason
-						? 'talent_acquisition.stage_name_has_been_accepted_reason'
-						: 'talent_acquisition.approver_offer_accepted'
-					) | translate: { stageName: stageName, reason: approver.reason }
-				"
+				(click)="openReasonModal({ reason: approver?.reason || '', isApproved: true })"
 			>
 				{{ 'talent_acquisition.reason' | translate }}</span
 			>
