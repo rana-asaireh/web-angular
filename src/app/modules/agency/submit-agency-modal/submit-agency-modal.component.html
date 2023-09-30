@@ -1,10 +1,10 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="createOrUpdateAgency()">
 	<ng-template #itemTemplate>
 		<form class="row" [formGroup]="formGroup">
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="name"></hyr-form-input>
 			</div>
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6 mb-3">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="country"
@@ -13,23 +13,23 @@
 					(dropdownCleared)="countryCleared()"
 				></hyr-form-input>
 			</div>
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6 mb-3">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="city"
 					(dropDownSearch)="getCitiesList($event)"
 				></hyr-form-input>
 			</div>
-			<div class="col-md-6">
+			<div class="col-md-6 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="firstName"></hyr-form-input>
 			</div>
-			<div class="col-md-6">
+			<div class="col-md-6 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="lastName"></hyr-form-input>
 			</div>
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="email"></hyr-form-input>
 			</div>
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6 mb-3">
 				<hyr-form-input [form]="formGroup" [input]="phoneNumber"></hyr-form-input>
 			</div>
 		</form>

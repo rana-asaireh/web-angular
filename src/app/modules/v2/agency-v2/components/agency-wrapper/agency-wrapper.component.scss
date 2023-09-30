@@ -1,4 +1,15 @@
+@import 'src/app/styles/variables.scss';
+
 .active {
 	color: black;
 	font-weight: 600;
+}
+@media (min-width: 768px) {
+	.agency-tab {
+		border-right: $border-width solid $border-color; /* Adjust the border style as needed */
+	}
+
+	.agency-tab:last-child {
+		border-right: none; /* Remove the border-right for the last item */
+	}
 }
