@@ -162,9 +162,6 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 
 	showFileExtensions(): void {
-		this.shownFormats = (this.input.config?.extensions?.length > 3
-			? this.input.config?.extensions.slice(0, 3).concat(...['. . .'])
-			: this.input.config?.extensions || this.ALL_EXTENSIONS
-		)?.join(this.translateService.instant('others.comma') + ' ');
+		this.shownFormats = (this.input.config?.extensions || ALL_EXTENSIONS).join(', ');
 	}
 }
