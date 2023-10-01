@@ -65,6 +65,7 @@
 		[editableMode]="editableMode"
 		(offerApproved)="offerApproved($event)"
 		(offerUpdated)="offerUpdated.emit($event)"
+		class="h-100"
 	>
 	</hyr-offer-action-form>
 
@@ -126,7 +127,7 @@
 					</hyr-shared-action>
 
 					<div>
-						<div class="d-md-flex justify-content-md-end gap-1">
+						<div class="d-flex justify-content-md-end gap-1">
 							<div class="d-flex gap-1">
 								<hyr-button
 									*ngIf="

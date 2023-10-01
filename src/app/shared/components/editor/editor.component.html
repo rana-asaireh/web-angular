@@ -6,5 +6,6 @@
 	(ready)="onReady($event)"
 	[readOnly]="isDisabled"
 	(namespaceLoaded)="ckeditorLoaded()"
+	[ngClass]="[withoutBorder ? 'without-border' : '', withoutBottom ? 'without-bottom' : '']"
 >
 </ckeditor>

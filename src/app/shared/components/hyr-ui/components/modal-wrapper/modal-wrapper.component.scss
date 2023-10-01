@@ -3,6 +3,9 @@
 }
 .modal-body {
 	padding: 0 1.5rem 1.5rem 1.5rem;
+	&.without-padding {
+		padding: 0 0 1.5rem 0rem !important;
+	}
 }
 
 .modal-footer {
@@ -11,4 +14,10 @@
 
 .modal-body-info {
 	padding-top: 1.5rem;
+}
+
+.modal-title {
+	&::first-letter {
+		text-transform: capitalize;
+	}
 }

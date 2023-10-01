@@ -1,23 +1,30 @@
-<div class="p-3" *ngIf="form">
-	<div class="text-headings">
-		{{ 'talent_acquisition.calculate_benchmark' | translate }}
+<div class="p-3 d-flex flex-column row-gap-2" *ngIf="form">
+	<div class="d-flex flex-column row-gap-3">
+		<div>
+			<hyr-form-input [form]="form" [input]="projectLocation"></hyr-form-input>
+		</div>
+		<div>
+			<hyr-form-input [form]="form" [input]="projectName"></hyr-form-input>
+		</div>
+		<div>
+			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="functionalArea"></hyr-dynamic-input-painter>
+		</div>
+		<div>
+			<hyr-form-input [form]="form" [input]="jobTitle"></hyr-form-input>
+		</div>
+		<div>
+			<hyr-form-input [form]="form" [input]="grade"></hyr-form-input>
+		</div>
 	</div>
-	<div class="my-2">
-		<hyr-form-input [form]="form" [input]="projectLocation"></hyr-form-input>
-	</div>
-	<div class="mb-2">
-		<hyr-form-input [form]="form" [input]="projectName"></hyr-form-input>
-	</div>
-	<div class="mb-2">
-		<hyr-dynamic-input-painter [formGroup]="form" [inputData]="functionalArea"></hyr-dynamic-input-painter>
-	</div>
-	<div class="mb-2">
-		<hyr-form-input [form]="form" [input]="jobTitle"></hyr-form-input>
-	</div>
-	<div class="mb-2">
-		<hyr-form-input [form]="form" [input]="grade"></hyr-form-input>
-	</div>
-	<hyr-button label="talent_acquisition.calculate" (clicked)="calculateBenchmark()"></hyr-button>
+
+	<hyr-button
+		label="talent_acquisition.calculate"
+		type="btn-secondary"
+		[block]="true"
+		size="btn-lg"
+		(clicked)="calculateBenchmark()"
+	>
+	</hyr-button>
 	<div class="d-flex fs-14 text-white mt-3" *ngIf="internalBenchmarkResult.length">
 		<div
 			class="flex-fill text-center bg-primary opacity-{{ 2 * i + 1 }} px-2 py-3"

@@ -69,3 +69,21 @@
 // 		background-color: $body-bg !important;
 // 	}
 // }
+
+::ng-deep {
+	ckeditor {
+		&.without-border {
+			.cke_chrome {
+				border: 0 !important;
+			}
+		}
+		&.without-bottom {
+			#cke_1_bottom {
+				display: none !important;
+			}
+			.cke_bottom {
+				display: none !important;
+			}
+		}
+	}
+}
