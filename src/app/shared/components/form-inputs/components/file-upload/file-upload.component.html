@@ -28,7 +28,7 @@
 			(uploadSuccess)="fileUploaded($event)"
 			(uploadFail)="uploadFailed.emit()"
 			(validationError)="validationFailed($event)"
-			class="d-flex w-100"
+			class="d-flex"
 			[showPreviewContainer]="input.config?.showPreviewContainer ? true : false"
 			[ngClass]="[
 				input.config?.bottomPreview ? 'flex-column-reverse' : '',
@@ -66,7 +66,7 @@
 				></hyr-button>
 			</div>
 		</ngx-awesome-uploader>
-		<div class="z-index-11 mx-2 align-self-center w-100">
+		<div class="z-index-11 mx-2 align-self-center">
 			<h5 class="d-flex fs-18" *ngIf="input.config?.mainHint">
 				{{ input.config?.mainHint | translate }}
 				<span
@@ -77,17 +77,17 @@
 				>
 			</h5>
 
-			<div class="fs-14 text-body">{{ input.config?.subHint | translate }}</div>
+			<span class="d-flex fs-14 text-body">{{ input.config?.subHint | translate }}</span>
 
-			<div class="fs-14 text-body">
+			<span class="d-flex fs-14 text-body">
 				{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}
-			</div>
-
-			<div class="fs-14 text-body text-truncate" [ngbTooltip]="shownFormats">
-				{{ 'job_seeker.allowed_format' | translate }}
-
-				{{ shownFormats }}
-			</div>
+				<hyr-button
+					classes="btn-link btn-sm p-0 mx-1"
+					icon="info"
+					[ngbTooltip]="(input.config?.extensions || ALL_EXTENSIONS).join(', ')"
+					placement="top"
+				></hyr-button>
+			</span>
 			<a class="fs-14" *ngIf="input.config?.showPreviewFile && fileName" (click)="downloadFile()">{{
 				'others.preivew_file' | translate
 			}}</a>
