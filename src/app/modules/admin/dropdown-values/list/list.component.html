@@ -64,7 +64,7 @@
 				<hyr-primary-card-wrapper
 					[showHeader]="false"
 					[withPadding]="false"
-					class="col-12 col-lg-6 col-xl-4 px-1"
+					class="col-12 px-1"
 					*ngFor="let item of list.docs; index as i"
 				>
 					<ng-template #itemTemplate>
@@ -76,7 +76,7 @@
 							(dndMoved)="onDragged(item, list.docs, 'move')"
 							(dndCanceled)="onDragged(item, list.docs, 'none')"
 						>
-							<div class="d-flex align-items-stretch pr-5 pl-0 p-md-0 col-2 flex-row">
+							<div class="d-flex align-items-stretch pl-0 p-md-0 mr-3 flex-row">
 								<span class="ri-drag-move-2-line mx-1 cursor-move"> </span>
 								<span>{{ i + 1 }}</span>
 							</div>
@@ -89,7 +89,7 @@
 								[canDelete]="canDelete"
 								[canEdit]="item[type + '_enabled'] && canUpdate"
 								[deleted]="!item[type + '_enabled']"
-								class="d-flex flex-grow-1 border-left"
+								class="d-flex flex-grow-1 border-left align-items-center"
 							></hyr-list-card>
 						</div>
 					</ng-template>
