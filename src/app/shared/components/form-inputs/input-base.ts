@@ -38,6 +38,7 @@ export interface FormInputConfig<T> {
 	custom_error_variable?: number | string;
 	isFilterField?: boolean;
 	isCropEnabled?: boolean;
+	isColumnOnMobile?: boolean;
 }
 
 export class InputBase<T = {}> {

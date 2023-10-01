@@ -3,7 +3,7 @@
 		<div class="w-100 text-left">
 			<div class="d-flex flex-column flex-sm-row justify-content-between align-items-center py-4 border-bottom">
 				<h6 class="col-12 col-sm-3 my-0">{{ 'talent_acquisition.interviewers_details' | translate }}</h6>
-				<div class="d-flex justify-content-start justify-content-sm-between gap-1 pt-3 pt-sm-0 pr-3">
+				<div class="d-flex justify-content-start justify-content-sm-end gap-1 pt-3 pt-sm-0 w-100 px-3">
 					<hyr-button
 						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
 						type="btn-secondary"
@@ -161,7 +161,7 @@
 					>
 						<label
 							ngbButtonLabel
-							class="custom-radio-btn btn-outline-primary d-flex align-items-center justify-content-center h-lg"
+							class="custom-radio-btn btn-outline-primary d-flex align-items-center justify-content-center h-lg w-auto"
 							*ngFor="let duration of interviewDurations"
 						>
 							<input
@@ -201,14 +201,14 @@
 				<div class="col-12 p-3 border-bottom">
 					<div
 						*ngIf="!bulkInterview"
-						class="btn-group btn-group-toggle w-25"
+						class="btn-group btn-group-toggle w-100 w-sm-auto"
 						ngbRadioGroup
 						name="interviewTimeType"
 						formControlName="interviewTimeType"
 					>
 						<label
 							ngbButtonLabel
-							class="btn-outline-primary text-capitalize w-50"
+							class="btn-outline-primary text-capitalize w-auto w-sm-50"
 							*ngFor="let type of interviewTimeType"
 						>
 							<input
