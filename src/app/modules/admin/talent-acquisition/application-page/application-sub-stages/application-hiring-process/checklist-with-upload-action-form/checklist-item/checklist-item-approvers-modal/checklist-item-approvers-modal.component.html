@@ -65,11 +65,11 @@
 						{{ 'talent_acquisition.by' | translate }}
 						<span class="mx-1">{{ approver?.action_by?.full_name }}</span>
 						{{ 'others.at' | translate }}
-						<span class="mx-1">{{ approver?.action_at | localizedDate: 'd MMM, y h:mm a' }}</span>
+						<hyr-date class="mx-1" [date]="approver?.action_at"></hyr-date>
 					</div>
 					<div class="d-flex align-items-center mt-1" *ngIf="approver?.shared_at">
 						<span class="font-weight-bold">{{ 'job_seeker.shared_at' | translate }}</span>
-						<span class="mx-1">{{ approver.shared_at | localizedDate: 'd MMM, y h:mm a' }}</span>
+						<hyr-date class="mx-1" [date]="approver.shared_at"></hyr-date>
 					</div>
 				</div>
 			</div>

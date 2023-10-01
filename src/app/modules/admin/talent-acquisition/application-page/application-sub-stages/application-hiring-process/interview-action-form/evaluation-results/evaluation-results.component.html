@@ -18,9 +18,9 @@
 				</div>
 				<div class="fs-16">
 					<div class="font-weight-bolder mb-1">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
-					<span *ngIf="evaluationResult.created_at">{{
-						evaluationResult.created_at | localizedDate: 'd MMMM, y'
-					}}</span>
+					<span *ngIf="evaluationResult.created_at"
+						><hyr-date [date]="evaluationResult.created_at" formatType="date"></hyr-date
+					></span>
 					<span *ngIf="!evaluationResult.created_at">-</span>
 				</div>
 			</div>

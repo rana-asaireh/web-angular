@@ -13,7 +13,7 @@
 								'talent_acquisition.creation_date' | translate
 							}}</label>
 							<div class="mb-0 text-color">
-								{{ interview.created_at | localizedDate: 'd MMM, y h:mm a' }}
+								<hyr-date [date]="interview.created_at"></hyr-date>
 							</div>
 						</div>
 						<label *ngIf="interview.active" class="fs-14 font-weight-bold text-success">

@@ -43,14 +43,15 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() defaultLanguage = '';
+	@Input() selectedLanguage = '';
 	@Output() formSubmitted = new EventEmitter();
+	@Output() changeLanguage = new EventEmitter();
 	hiringManagers: Option[] = [];
 	label = 'settings.admin.forms.create_to';
 	orgStructureList: any[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
 	salaryScaleLevels: ScaleLevel[] = [];
 	salaryScaleLevelsSchemas: Dropdown[] = [];
-
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		type: 'text',

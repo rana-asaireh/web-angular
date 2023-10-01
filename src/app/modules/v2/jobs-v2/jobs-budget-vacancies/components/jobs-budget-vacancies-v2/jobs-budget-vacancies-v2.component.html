@@ -60,14 +60,15 @@
 	class="w-100"
 >
 	<ng-template #item>
-		<div class="d-flex flex-wrap align-items-center gap-1">
-			<hyr-dynamic-input-painter
-				*ngIf="canSuggest || canSeeVacancyDropDown"
-				[inputData]="jobType"
-				(dropDownChanged)="jobTypeChanged($event)"
-				class="ml-2"
-			></hyr-dynamic-input-painter>
+		<div class="d-flex align-items-center gap-1">
 			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
+			<hyr-button
+				*ngIf="canSuggest"
+				classes="btn-primary mt-2 mt-xl-0 mr-1"
+				size="btn-lg"
+				label="man_power_plan.suggest_job"
+				(clicked)="suggestJob()"
+			></hyr-button>
 			<hyr-button
 				*ngIf="canCreate"
 				icon="ri-add-circle-fill"
@@ -76,12 +77,6 @@
 				size="btn-lg"
 				class="w-lg-100"
 				[block]="true"
-			></hyr-button>
-			<hyr-button
-				*ngIf="canSuggest"
-				classes="btn-primary mt-2 mt-xl-0 mr-1"
-				label="man_power_plan.suggest_job"
-				(clicked)="suggestJob()"
 			></hyr-button>
 		</div>
 	</ng-template>

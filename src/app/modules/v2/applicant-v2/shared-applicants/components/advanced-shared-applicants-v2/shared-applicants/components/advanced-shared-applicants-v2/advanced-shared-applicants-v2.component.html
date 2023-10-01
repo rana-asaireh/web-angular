@@ -48,7 +48,7 @@
 					</p>
 					<p class="mb-2 text-color">
 						{{ 'talent_acquisition.posted_on' | translate }} :
-						<hyr-date [date]="applicantData.job_post.publishing_date" [withTime]="false"></hyr-date>
+						<hyr-date [date]="applicantData.job_post.publishing_date" formatType="date"></hyr-date>
 					</p>
 					<p class="mb-2 mb-sm-0 text-color">
 						{{ 'talent_acquisition.rank' | translate }} :
@@ -76,7 +76,7 @@
 									{{ 'talent_acquisition.application_date' | translate }}
 								</p>
 								<p *ngIf="applicantData?.created_at; else empty" class="text-color">
-									<hyr-date [date]="applicantData?.created_at" [withTime]="false"></hyr-date>
+									<hyr-date [date]="applicantData?.created_at" formatType="date"></hyr-date>
 								</p>
 							</div>
 							<div class="mb-3">
@@ -86,7 +86,7 @@
 								<p *ngIf="applicantData?.jobseeker?.created_at; else empty" class="text-color">
 									<hyr-date
 										[date]="applicantData?.jobseeker?.created_at"
-										[withTime]="false"
+										formatType="date"
 									></hyr-date>
 								</p>
 							</div>
@@ -95,7 +95,7 @@
 								<p *ngIf="applicantData?.jobseeker?.last_login_date; else empty" class="text-color">
 									<hyr-date
 										[date]="applicantData?.jobseeker?.last_login_date"
-										[withTime]="false"
+										formatType="date"
 									></hyr-date>
 								</p>
 							</div>

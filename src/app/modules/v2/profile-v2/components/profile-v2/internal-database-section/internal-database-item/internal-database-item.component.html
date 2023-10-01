@@ -2,7 +2,7 @@
 <span class="text-color" *ngIf="itemExists && !isDate && !isYesNo && isNumber">{{
 	item | number: NUMBER_ROUND_2_DIGITS
 }}</span>
-<span class="text-color" *ngIf="itemExists && isDate && !isYesNo">{{ item | localizedDate: 'd MMMM, y' }}</span>
+<hyr-date class="text-color" *ngIf="itemExists && isDate && !isYesNo" [date]="item" formatType="date"></hyr-date>
 <span class="text-color" *ngIf="itemExists && !isDate && isYesNo">{{
 	item ? ('others.yes' | translate) : ('others.no' | translate)
 }}</span>

@@ -4,7 +4,7 @@
 <div class="d-flex w-100 flex-wrap">
 	<div *ngFor="let date of suggestedDates?.dates">
 		<label class="px-3 py-2 bg-gold-100 rounded text-heading mr-1 border fs-14">
-			{{ date | localizedDate: 'd MMMM, y - h:mm a':'GMT+' }}</label
-		>
+			<hyr-date [date]="date" [gmt]="'GMT+'"></hyr-date>
+		</label>
 	</div>
 </div>
