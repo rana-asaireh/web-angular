@@ -92,7 +92,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));
 		const sharedActionTime = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'h:mm a'));
 		return {
-			// apply rtl direction if for the string if the page is in arabic language
+			// apply rtl direction for the string if the page is in arabic language
 			action:
 				this.lang === LANGUAGE.AR.toUpperCase()
 					? '\u202B' + nameAction.join(' ') + '\u202C'
