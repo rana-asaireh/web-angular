@@ -91,11 +91,12 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		const processDate = new LocalizedDatePipe(this.translateService);
 		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));
 		const sharedActionTime = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'h:mm a'));
-		if (this.lang === LANGUAGE.AR.toUpperCase()) {
-			nameAction.reverse();
-		}
 		return {
-			action: nameAction.join(' ').toString(),
+			// apply rtl direction if for the string if the page is in arabic language
+			action:
+				this.lang === LANGUAGE.AR.toUpperCase()
+					? '\u202B' + nameAction.join(' ') + '\u202C'
+					: nameAction.join(' ').toString(),
 			time: sharedActionTime,
 			date: sharedActionDate,
 		};
