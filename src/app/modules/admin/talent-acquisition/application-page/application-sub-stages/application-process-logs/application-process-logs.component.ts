@@ -87,18 +87,25 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	getCurrentStageName(log: any): string {
 		return this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, log.stage._id);
 	}
-	getActionTimeWithNameOfAction(nameAction: any, time: any): any {
+	getActionTimeWithNameOfAction(nameAction: any, time: any, userName?: string): any {
 		const processDate = new LocalizedDatePipe(this.translateService);
 		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));
 		const sharedActionTime = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'h:mm a'));
+		if (this.lang === LANGUAGE.AR.toUpperCase()) {
+			return {
+				// apply rtl direction for the string if the page is in arabic language
+				action: '\u202B' + nameAction.join(' ') + '\u202C',
+				time: '\u202B' + sharedActionTime + '\u202C',
+				date: '\u202B' + sharedActionDate + '\u202C',
+				actionBy: userName ? '\u202B' + userName + '\u202C' : '',
+			};
+		}
+
 		return {
-			// apply rtl direction for the string if the page is in arabic language
-			action:
-				this.lang === LANGUAGE.AR.toUpperCase()
-					? '\u202B' + nameAction.join(' ') + '\u202C'
-					: nameAction.join(' ').toString(),
+			action: nameAction.join(' ').toString(),
 			time: sharedActionTime,
 			date: sharedActionDate,
+			actionBy: userName ? userName : '',
 		};
 	}
 
@@ -122,6 +129,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			const actionTimeWithNameOfStageAction = this.getActionTimeWithNameOfAction(
 				fullStageComment,
 				stage?.created_at ? { at: stage.created_at } : stage?.created_by,
+				stage?.created_by?.full_name,
 			);
 
 			processLogs.push({
@@ -130,7 +138,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				time: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.time : '',
 				date: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.date : '',
 				file: '',
-				action_by: isNotNullable(stage?.created_by) ? stage?.created_by?.full_name : '',
+				action_by: actionTimeWithNameOfStageAction.actionBy,
 			});
 			stage?.comments?.forEach(comment => {
 				let fullComment: string[] = [];
@@ -149,7 +157,11 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				if (!!comment?.reason && isUploadedDoc) {
 					filePath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment?.reason));
 				}
-				const actionTimeWithNameOfstageStageAction = this.getActionTimeWithNameOfAction(fullComment, comment);
+				const actionTimeWithNameOfstageStageAction = this.getActionTimeWithNameOfAction(
+					fullComment,
+					comment,
+					comment?.by?.full_name,
+				);
 
 				processLogs.push({
 					is_stage: false,
@@ -157,11 +169,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					time: isNotNullable(comment?.at) ? actionTimeWithNameOfstageStageAction?.time : '',
 					date: isNotNullable(comment?.at) ? actionTimeWithNameOfstageStageAction?.date : '',
 					file: isNotNullable(filePath) ? filePath : '',
-					action_by: isNotNullable(comment?.by)
-						? isNotNullable(comment?.by?.full_name)
-							? comment.by.full_name
-							: comment?.by?.first_name + ' ' + comment?.by?.last_name
-						: '',
+					action_by: actionTimeWithNameOfstageStageAction.actionBy,
 				});
 			});
 			stage?.shared?.shared?.forEach(shared => {
@@ -189,14 +197,18 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					);
 				}
 
-				const actionTimeWithNameOfSharedAction = this.getActionTimeWithNameOfAction(sharedReason, shared);
+				const actionTimeWithNameOfSharedAction = this.getActionTimeWithNameOfAction(
+					sharedReason,
+					shared,
+					shared?.by?.full_name,
+				);
 				processLogs.push({
 					is_stage: false,
 					action: actionTimeWithNameOfSharedAction?.action,
 					time: isNotNullable(shared?.at) ? actionTimeWithNameOfSharedAction?.time : '',
 					date: isNotNullable(shared?.at) ? actionTimeWithNameOfSharedAction?.date : '',
 					file: '',
-					action_by: isNotNullable(shared?.by?.full_name) ? shared.by?.full_name : '',
+					action_by: actionTimeWithNameOfSharedAction.actionBy,
 				});
 			});
 		});
