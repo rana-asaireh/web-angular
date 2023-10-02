@@ -117,7 +117,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				fullStageComment.push(
 					this.application.jobseeker.first_name,
 					this.application.jobseeker.last_name,
-					stage?.stage?.name,
+					stage?.stage?.translations?.[this.lang]?.name || stage?.stage?.name,
 				);
 			} else {
 				fullStageComment.push(
