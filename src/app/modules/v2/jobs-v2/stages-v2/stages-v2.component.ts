@@ -116,6 +116,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
+		scrollTo();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
