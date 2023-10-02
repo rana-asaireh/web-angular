@@ -1,6 +1,9 @@
 <div
-	class="overflow-auto scrollable-container"
-	[ngClass]="{ 'max-scroll-height': hasMaxHeight, 'not-max-scroll-height': !hasMaxHeight }"
+	[ngClass]="{
+		'max-scroll-height': hasMaxHeight,
+		'not-max-scroll-height': !hasMaxHeight,
+		'overflow-auto scrollable-container': !isHidden
+	}"
 	(scroll)="onContainerScroll($event)"
 >
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"> </ng-container>

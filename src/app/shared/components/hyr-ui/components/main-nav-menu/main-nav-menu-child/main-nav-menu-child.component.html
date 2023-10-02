@@ -1,4 +1,4 @@
-<hyr-scrollable-container-wrapper>
+<hyr-scrollable-container-wrapper [isHidden]="isSubChild">
 	<ng-template #itemTemplate>
 		<div *ngIf="section" (click)="clicked.emit()">
 			<ng-container *ngFor="let child of section.children">
