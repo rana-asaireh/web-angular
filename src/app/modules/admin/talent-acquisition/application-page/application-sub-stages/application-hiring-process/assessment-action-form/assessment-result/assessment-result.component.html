@@ -1,23 +1,32 @@
-<div class="d-flex no-gutters border-top w-100 p-3" *ngFor="let answer of assessment?.answers; let index = index">
-	<div class="col-8">
-		<div class="d-flex no-gutters align-items-center gap-2 w-100">
-			<div class="h-100 text-primary col-1">
+<div
+	class="d-flex no-gutters border-top w-100 p-3 flex-wrap row-gap-2"
+	*ngFor="let answer of assessment?.answers; let index = index"
+>
+	<div class="col-12 col-md-7">
+		<div class="d-flex no-gutters align-items-center w-100">
+			<div class="h-100 text-primary col-3 col-md-2">
 				{{ 'talent_acquisition.assessments.question_prefix' | translate }}{{ index + 1 }}
 			</div>
 			<div class="col py-3 font-weight-bold">
 				{{ answer.question?.title }}
 			</div>
 		</div>
-		<div class="d-flex no-gutters align-items-center gap-2 w-100 text-color">
-			<div class="h-100 text-color col-1">
+		<div class="d-flex no-gutters align-items-center w-100 text-color">
+			<div class="h-100 text-color col-3 col-md-2">
 				{{ 'talent_acquisition.assessments.answer' | translate }} <span>:</span>
 			</div>
 			<div>
 				{{ answer?.answer || ('talent_acquisition.assessments.no_available_answer' | translate) }}
 			</div>
 		</div>
+		<div class="d-flex flex-column no-gutters w-100 py-3" *ngIf="!answer.is_correct_answer">
+			<div class="text-success pb-2">{{ 'talent_acquisition.assessments.correct_answer' | translate }}</div>
+			<div class="text-color">
+				{{ getCorrectAnswer(answer) }}
+			</div>
+		</div>
 	</div>
-	<div class="col-4 justify-content-end d-flex mb-3 gap-2">
+	<div class="col-12 col-md-5 justify-content-end d-flex mb-3 gap-2">
 		<div class="gap-2 d-flex justify-content-end align-items-center text-white primary-radius">
 			<span class="text-color font-weight-bolder">
 				{{ 'talent_acquisition.assessments.weight' | translate }}
@@ -47,10 +56,4 @@
 		<span class="icon material-icons mr-2">{{ answer.is_correct_answer ? 'check_circle' : 'cancel' }}</span>
 		<span>{{ answer.answer || ('talent_acquisition.assessments.no_available_answer' | translate) }}</span>
 	</div> -->
-	<div *ngIf="!answer.is_correct_answer">
-		<div class="mb-1">{{ 'talent_acquisition.assessments.correct_answer_was' | translate }}</div>
-		<div class="p-3 w-100 border">
-			{{ getCorrectAnswer(answer) }}
-		</div>
-	</div>
 </div>

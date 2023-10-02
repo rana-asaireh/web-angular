@@ -2,9 +2,10 @@
 	<ng-template #headerTemplate>
 		<h6 class="font-weight-bolder">
 			{{
-				editMode
+				(editMode
 					? 'talent_acquisition.assessments.assessment_details'
-					: ('talent_acquisition.assessments.invited_assessment' | translate)
+					: 'talent_acquisition.assessments.invited_assessment'
+				) | translate
 			}}
 		</h6>
 	</ng-template>
