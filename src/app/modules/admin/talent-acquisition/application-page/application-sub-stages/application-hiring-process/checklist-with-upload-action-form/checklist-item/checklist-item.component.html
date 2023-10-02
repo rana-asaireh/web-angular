@@ -1,10 +1,10 @@
-<div class="d-flex justify-content-between no-gutters">
+<div class="d-flex justify-content-between flex-wrap no-gutters">
 	<div
-		class="align-items-md-center justify-content-md-between"
+		class="align-items-md-center justify-content-md-between col-12"
 		[ngClass]="[
 			item.document || (item.input_definition?.type === DYNAMIC_DOCUMENT && !item.input_definition?.is_hospital)
-				? 'col-8'
-				: 'col-5'
+				? 'col-md-8'
+				: 'col-md-5'
 		]"
 	>
 		<div *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
@@ -13,7 +13,7 @@
 			</label>
 			<div class="d-flex flex-wrap"></div>
 		</div>
-		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3">
+		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 			<div class="d-flex w-100" *ngIf="isFileUploaded() && !item.input_definition?.type">
 				<ng-container>
 					<hyr-button label="talent_acquisition.view" (clicked)="viewFile()"></hyr-button>
@@ -52,7 +52,7 @@
 				type="btn-secondary"
 				(clicked)="viewDefaultDocument()"
 				size="btn-lg"
-				class="mx-1"
+				class="mr-1"
 				icon="ri-download-line"
 				label="talent_acquisition.download_template"
 			>
@@ -176,7 +176,7 @@
 	<!-- STATUS -->
 	<ng-container *ngIf="!isBayanatiGrade">
 		<label
-			class="font-weight-bold mb-0 d-flex flex-column align-items-end row-gap-1"
+			class="font-weight-bold mb-0 d-flex flex-column align-items-end row-gap-1 col-12"
 			*ngIf="
 				((item.document && !isFileUploaded()) ||
 					(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
