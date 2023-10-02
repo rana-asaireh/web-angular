@@ -53,7 +53,7 @@
 							? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 							: (input['label'] | translate)
 					}}
-					<span class="material-icons" *ngIf="input.config?.icon">
+					<span class="material-icons fs-inherit" *ngIf="input.config?.icon">
 						{{ input.config?.icon }}
 					</span>
 				</div>
@@ -82,7 +82,7 @@
 			<span class="d-flex fs-14 text-body">
 				{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}
 				<span
-					class="material-icons mx-1 text-primary cursor-pointer"
+					class="material-icons fs-18 mx-1 align-self-center cursor-pointer"
 					[ngbTooltip]="(input.config?.extensions || ALL_EXTENSIONS).join(', ')"
 				>
 					info
@@ -123,7 +123,7 @@
 
 	<!--Remove file icon-->
 	<span
-		class="material-icons text-danger remove-btn"
+		class="material-icons fs-inherit text-danger remove-btn"
 		(click)="removeFiles()"
 		*ngIf="
 			uploader!.files.length &&
