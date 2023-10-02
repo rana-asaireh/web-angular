@@ -1,96 +1,63 @@
-<div class="evaluation-form">
-	<hyr-modal-wrapper [modalSchema]="modalSchema">
-		<ng-template #itemTemplate>
-			<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>
-			<div class="w-100 d-flex flex-column justify-content-center standard-evaluation-form">
-				<div class="w-100 d-flex flex-column justify-content-center align-items-center pb-2">
-					<div class="w-100 mb-2">
-						<hyr-standard-evaluation-form-head
-							[showTitle]="showTitle"
-							[markingCriteria]="markingCriteria"
-						></hyr-standard-evaluation-form-head>
-					</div>
-					<div class="w-100 mt-1">
-						<form [formGroup]="form">
-							<div *ngFor="let category of categories; index as i" [ngClass]="'category-' + i">
-								<hyr-standard-evaluation-form-category
-									*ngIf="category"
-									[category]="category"
-									[form]="categoryFormGroups[i]"
-									[isPreview]="isPreview"
-									[markingCriteria]="markingCriteria"
-									[formValue]="formValue && formValue[category._id]"
-									(categoryScoreChanged)="categoryScoreChanged($event)"
-									[themeVariables]="themeVariables"
-									[showComment]="showComment"
-									[evaluationFormScore]="evaluationFormScore"
-									[hideQuestionWeight]="hideQuestionWeight"
-								>
-								</hyr-standard-evaluation-form-category>
-							</div>
-						</form>
-					</div>
-				</div>
-				<div class="w-100 px-4">
-					<h5 class="d-flex justify-content-start section-head">
-						{{ 'settings.evaluation_form.general_comments' | translate }}
-						<span> {{ 'settings.evaluation_form.justification' | translate }}</span>
-						<span
-							*ngIf="evaluationFormGeneralCommentsRequired"
-							[ngbTooltip]="'validation.is_required' | translate"
-							class="text-danger fs-13"
-							>*</span
-						>
-					</h5>
-					<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
-				</div>
-				<div
-					class="w-100 px-5 mt-4 recommendation"
-					*ngIf="recommendationOptions && recommendationOptions.length"
-				>
-					<h5 class="mb-3 d-flex justify-content-start section-head">
-						{{ 'settings.evaluation_form.recommendation' | translate }}
-					</h5>
-					<hyr-form-input [input]="recommendationOptionsInput" [form]="form"></hyr-form-input>
-				</div>
-				<div class="w-100 px-4 mt-4 interviewer-form">
-					<hyr-interviewer-information-form
-						*ngIf="!formValue || formValue.interviewer_information"
-						[formGroup]="form"
-						[interviewerInformation]="formValue?.interviewer_information"
+<div class="w-100 d-flex flex-column justify-content-center standard-evaluation-form">
+	<div class="w-100 d-flex flex-column justify-content-center align-items-center pb-2">
+		<div class="w-100 mb-2">
+			<hyr-standard-evaluation-form-head
+				[showTitle]="showTitle"
+				[markingCriteria]="markingCriteria"
+			></hyr-standard-evaluation-form-head>
+		</div>
+		<div class="w-100 mt-1">
+			<form [formGroup]="form">
+				<div *ngFor="let category of categories; index as i" [ngClass]="'category-' + i">
+					<hyr-standard-evaluation-form-category
+						*ngIf="category"
+						[category]="category"
+						[form]="categoryFormGroups[i]"
 						[isPreview]="isPreview"
-					></hyr-interviewer-information-form>
-				</div>
-				<div class="px-4 mt-4 align-self-start d-flex" *ngIf="!isPreview">
-					<h5 class="mr-2">{{ 'talent_acquisition.score' | translate }}:</h5>
-					<span class="fs-18"
-						>{{ totalScore | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark | number: '1.2-2' }}</span
+						[markingCriteria]="markingCriteria"
+						[formValue]="formValue && formValue[category._id]"
+						(categoryScoreChanged)="categoryScoreChanged($event)"
+						[themeVariables]="themeVariables"
+						[showComment]="showComment"
+						[evaluationFormScore]="evaluationFormScore"
+						[hideQuestionWeight]="hideQuestionWeight"
 					>
+					</hyr-standard-evaluation-form-category>
 				</div>
-			</div>
-		</ng-template>
-		<ng-template #buttonsTemplate>
-			<div class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg">
-				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
-				<h6 class="mb-0 text-primary">
-					{{ totalScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
-				</h6>
-			</div>
-			<hyr-button
-				icon="ri-printer-fill"
-				(clicked)="print.emit()"
-				label="others.print"
-				type="btn-secondary"
-			></hyr-button>
-			<div
-				class="d-flex justify-content-end align-items-center my-3 hide-on-print gap-1"
-				*ngIf="!isPreview && !disableForm"
+			</form>
+		</div>
+	</div>
+	<div class="w-100 px-4">
+		<h5 class="d-flex justify-content-start section-head">
+			{{ 'settings.evaluation_form.general_comments' | translate }}
+			<span> {{ 'settings.evaluation_form.justification' | translate }}</span>
+			<span
+				*ngIf="evaluationFormGeneralCommentsRequired"
+				[ngbTooltip]="'validation.is_required' | translate"
+				class="text-danger fs-13"
+				>*</span
 			>
-				<hyr-button label="settings.evaluation_form.save_as_draft" (clicked)="submitEvaluationForm(false)">
-				</hyr-button>
-				<hyr-button label="settings.evaluation_form.submit" (clicked)="submitEvaluationForm(true)">
-				</hyr-button>
-			</div>
-		</ng-template>
-	</hyr-modal-wrapper>
+		</h5>
+		<hyr-form-input [input]="generalComments" [form]="form"></hyr-form-input>
+	</div>
+	<div class="w-100 px-5 mt-4 recommendation" *ngIf="recommendationOptions && recommendationOptions.length">
+		<h5 class="mb-3 d-flex justify-content-start section-head">
+			{{ 'settings.evaluation_form.recommendation' | translate }}
+		</h5>
+		<hyr-form-input [input]="recommendationOptionsInput" [form]="form"></hyr-form-input>
+	</div>
+	<div class="w-100 px-4 mt-4 interviewer-form">
+		<hyr-interviewer-information-form
+			*ngIf="!formValue || formValue.interviewer_information"
+			[formGroup]="form"
+			[interviewerInformation]="formValue?.interviewer_information"
+			[isPreview]="isPreview"
+		></hyr-interviewer-information-form>
+	</div>
+	<div class="px-4 mt-4 align-self-start d-flex" *ngIf="!isPreview">
+		<h5 class="mr-2">{{ 'talent_acquisition.score' | translate }}:</h5>
+		<span class="fs-18"
+			>{{ totalScore | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark | number: '1.2-2' }}</span
+		>
+	</div>
 </div>

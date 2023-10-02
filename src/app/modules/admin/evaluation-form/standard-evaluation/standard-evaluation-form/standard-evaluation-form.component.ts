@@ -8,30 +8,18 @@ import {
 	Output,
 	EventEmitter,
 } from '@angular/core';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TranslateService } from '@ngx-translate/core';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import {
-	Category,
-	Criterion,
-	EvaluationMarkingCriterion,
-	EvaluationSubmitModel,
-	InterviewerInformation,
-	RecommendationOption,
-} from '@shared/models/evaluation-forms.model';
+import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
-import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { TalentAcquisitionService } from '../../../talent-acquisition/services/talent-acquisition.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { EvaluationFormService } from '../../evaluation-form.service';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -59,9 +47,9 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() contentToBeViewed: any = null;
 	@Input() content: any = null;
 	@Input() logo: any;
-	@Output() print = new EventEmitter();
+	@Input() disableWhenSubmitting = false;
+	@Output() submitEvaluationFormEvent = new EventEmitter();
 	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
-	disableWhenSubmitting = false;
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
 		key: 'general_comments',
@@ -94,11 +82,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		public modal: NgbActiveModal,
 		private inputsGeneratorService: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
-		private modalService: NgbModal,
-		private translateService: TranslateService,
-		private talentAcquisitionService: TalentAcquisitionService,
-		private toastService: ToastService,
 		private evaluationFormThemeService: EvaluationFormThemeService,
+		private evaluationFormService: EvaluationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -200,14 +185,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		}
 	}
 
-	setInterviewerDate(formValue: any): void {
-		if (formValue.interviewer_information) {
-			this.form.patchValue({
-				interviewer_information: { date: generateDateObject(formValue.interviewer_information.date) },
-			});
-		}
-	}
-
 	initializeFormGroup(): void {
 		this.generalComments = {
 			...this.generalComments,
@@ -238,136 +215,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	submitEvaluationForm(submit: boolean): void {
-		const haveFreeQuestionsUniqueName = this.freeQuestionsNamesValid(this.categories);
-		if (!haveFreeQuestionsUniqueName) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.free_questions_name_unique'), {
-				classname: 'bg-danger text-light',
-			});
-		} else if (submit) {
-			this.form.markAllAsTouched();
-			scrollToFirstInvalidControl();
-			if (this.form.valid) {
-				const modalReference = this.modalService.open(ModalComponent);
-				modalReference.componentInstance.header = this.translateService.instant(
-					'talent_acquisition.submit_evaluation_confirmation_header',
-				);
-				modalReference.componentInstance.body = this.translateService.instant(
-					'talent_acquisition.submit_evaluation_confirmation_body',
-				);
-				modalReference.result.then(
-					() => {
-						this.submitEvaluationRequest(submit);
-					},
-					() => {},
-				);
-			}
-		} else {
-			this.submitEvaluationRequest(submit);
-		}
-	}
-
-	submitEvaluationRequest(submit: boolean): void {
-		if (this.interviewId && this.evaluationFormName) {
-			// submit evaluation form
-			const evaluationData = this.formatSubmitEvaluationData(this.form.value);
-			evaluationData.submitted = submit;
-			this.submitEvaluation(this.interviewId, evaluationData);
-		}
-	}
-
-	formatSubmitEvaluationData(formValue: any): EvaluationSubmitModel {
-		let recommendationValues: RecommendationOption[] = [];
-		if (this.recommendationOptions?.length) {
-			recommendationValues = this.recommendationOptions.map(option => {
-				return {
-					name: option.name,
-					selected: false,
-				};
-			});
-			const selectedOption = recommendationValues.find(
-				option => option.name === formValue.recommendation_options,
-			);
-			if (selectedOption) {
-				selectedOption.selected = true;
-			}
-		}
-		const interviewerInformation: InterviewerInformation = {
-			name:
-				formValue.interviewer_information.name ||
-				`${formValue.interviewer_information.first_name} ${formValue.interviewer_information.last_name}`,
-			date: yearMonthDay(formValue.interviewer_information.date),
-			role: formValue.interviewer_information.role,
-		};
-
-		return {
-			evaluation_form: {
-				name: this.evaluationFormName || '',
-				comment: formValue.general_comments || '',
-				categories:
-					this.categories.map(category => {
-						return {
-							_id: category._id,
-							name: category.name,
-							weight: category.weight,
-							comment: formValue[category._id][category._id + 'Comments'] || '',
-							criteria: category.criteria.map(criterion => {
-								return {
-									_id: criterion._id,
-									display_name:
-										criterion.display_name ||
-										formValue[category._id]['display_name_' + criterion._id],
-									weight: criterion.weight,
-									not_calculated: formValue[category._id][criterion._id + 'skip'] || false,
-									optional: criterion.optional,
-									value: formValue[category._id][criterion._id],
-									type: criterion.type,
-								};
-							}),
-							number_of_free_questions: category.number_of_free_questions,
-						};
-					}) || [],
-				evaluation_marking_criteria: this.markingCriteria || [],
-				recommendation_options: recommendationValues,
-				interviewer_information: interviewerInformation,
-			},
-		};
-	}
-
-	submitEvaluation(interviewId: string, evaluationData: EvaluationSubmitModel): void {
-		this.disableWhenSubmitting = true;
-		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(
-			() => {
-				this.toastService.show(
-					this.translateService.instant(
-						evaluationData.submitted
-							? 'talent_acquisition.evaluation_submitted_successfully'
-							: 'talent_acquisition.evaluation_draft_saved_successfully',
-					),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.disableWhenSubmitting = false;
-				this.modal.close();
-			},
-			() => {
-				this.disableWhenSubmitting = false;
-			},
-		);
-	}
-
-	freeQuestionsNamesValid(categories: Category[]): boolean {
-		let valid = true;
-		const categoryValues = Object.entries(this.form.value)
-			.filter(([key]) => categories.find(category => category._id === key))
-			.map(([, value]) => value);
-		categoryValues.forEach(categoryValue => {
-			const displayNamesValues = Object.entries(categoryValue as any)
-				.filter(([key, value]) => key.includes('display_name_') && value)
-				.map(([, value]) => value);
-			valid = valid && new Set(displayNamesValues).size === displayNamesValues.length;
-		});
-		return valid;
+		this.submitEvaluationFormEvent.emit(submit);
 	}
 
 	prepareEvaluationInformation(): void {
@@ -377,7 +225,11 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 			).length;
 			return {
 				categoryId: category._id,
-				score: this.calculateCategoryScore(Object.values(category.criteria), category.weight) || 0,
+				score:
+					this.evaluationFormService.calculateCategoryScore(
+						Object.values(category.criteria),
+						category.weight,
+					) || 0,
 				allFreeQuestions: numberOfFreeQuestions === category.criteria.length,
 				weight: category.weight,
 			};
@@ -392,19 +244,13 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		if (categoryToUpdate) {
 			categoryToUpdate.score = event.score;
 			const reWeight = !!this.evaluationInformation.filter(info => !info.score && info.allFreeQuestions).length;
-			this.calculateTotalScore(reWeight, sum);
+			this.totalScore = this.evaluationFormService.calculateTotalScore(
+				reWeight,
+				sum,
+				this.scoreFullMark,
+				this.evaluationInformation,
+			);
 		}
-	}
-
-	calculateTotalScore(reWeight: boolean, weightSum: number): void {
-		this.totalScore = 0;
-		this.evaluationInformation.forEach(evaluationInformationItem => {
-			this.totalScore += reWeight
-				? (evaluationInformationItem.score * 100.0) / weightSum
-				: evaluationInformationItem.score;
-		});
-		// the calculated score is out of 100, convert it to out of 5
-		this.totalScore = (this.totalScore / 100.0) * this.scoreFullMark;
 	}
 
 	ngOnDestroy(): void {
@@ -412,14 +258,5 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 		if (oldStyle) {
 			oldStyle.remove();
 		}
-	}
-
-	calculateCategoryScore(categoryInformation: Criterion[], weight: number): number {
-		let categoryScore = 0;
-		categoryInformation.forEach((criterion: Criterion) => {
-			categoryScore += ((criterion.value ?? 0) * criterion.weight) / 100.0;
-		});
-		categoryScore = (categoryScore * weight) / 100.0;
-		return categoryScore;
 	}
 }
