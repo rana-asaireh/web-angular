@@ -36,13 +36,17 @@
 						<span class="font-weight-bold text-heading">
 							{{ 'settings.visa_management.issue_date' | translate }}:
 						</span>
-						<span class="mx-1 text-color">{{ visa.visa_issue_date | localizedDate: 'd MMMM, y' }}</span>
+						<span class="mx-1 text-color"
+							><hyr-date class="fs-15 mx-1" [date]="visa.visa_issue_date" formatType="date"></hyr-date
+						></span>
 					</div>
 					<div class="d-flex align-items-center">
 						<span class="font-weight-bold text-heading"
 							>{{ 'settings.visa_management.end_date' | translate }}:
 						</span>
-						<span class="mx-1 text-color">{{ visa.visa_end_date | localizedDate: 'd MMMM, y' }}</span>
+						<span class="mx-1 text-color"
+							><hyr-date class="fs-15 mx-1" [date]="visa.visa_end_date" formatType="date"></hyr-date
+						></span>
 					</div>
 				</div>
 				<div class="d-none d-md-flex">

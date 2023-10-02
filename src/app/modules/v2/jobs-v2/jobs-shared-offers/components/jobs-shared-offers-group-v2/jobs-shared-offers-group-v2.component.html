@@ -10,9 +10,7 @@
 			</div>
 			<div class="text-color">
 				<span> {{ 'talent_acquisition.posted_on' | translate }} </span>
-				<span>
-					{{ sharedOffers.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
-				</span>
+				<hyr-date [date]="sharedOffers.publishing_date"></hyr-date>
 			</div>
 		</div>
 		<div class="col-12 col-lg-4 d-flex justify-content-lg-end mt-2 mt-lg-0">

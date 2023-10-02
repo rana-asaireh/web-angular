@@ -16,12 +16,12 @@
 			</span>
 			<span class="fs-14"
 				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{ jobItem.job_post.publishing_date | localizedDate: 'd MMM, y' }}</span
-			>
+				<hyr-date [date]="jobItem.job_post.publishing_date" formatType="date"></hyr-date>
+			</span>
 			<span class="fs-14"
 				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobItem.job_post.extra_details.expiry_date | localizedDate: 'd MMM, y' }}</span
-			>
+				<hyr-date [date]="jobItem.job_post.extra_details.expiry_date" formatType="date"></hyr-date>
+			</span>
 			<span
 				class="fs-14 d-flex align-items-center"
 				[title]="'job_seeker.update_joining_date' | translate"
@@ -34,7 +34,7 @@
 				"
 				(click)="openUpdateJoiningDateModal()"
 				>{{ 'job_seeker.joining_date' | translate }}:
-				{{ lastOffer?.approved_by_jobseeker?.joining_date | localizedDate: 'd MMM, y' }}
+				<hyr-date [date]="lastOffer?.approved_by_jobseeker?.joining_date" formatType="date"></hyr-date>
 				<div class="d-flex align-items-center">
 					<span class="material-icons fs-18 cursor-pointer mx-1 text-primary">event</span>
 					<span class="fs-14 text-primary cursor-pointer">{{ 'job_seeker.change' | translate }}</span>

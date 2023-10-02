@@ -7,7 +7,7 @@
 					<span class="fs-12">
 						{{ 'talent_acquisition.requested_at' | translate }}
 						<span>
-							{{ activeOffer.created_at | localizedDate: 'd MMM, y h:mm a' }}
+							<hyr-date [date]="activeOffer.created_at"></hyr-date>
 						</span>
 					</span>
 					<span class="d-flex flex-md-nowrap fs-12"

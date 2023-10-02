@@ -82,6 +82,11 @@
 		@media (min-width: $value) {
 			width: auto !important;
 		}
+		.h-#{$breakPoint}-100 {
+			@media (min-width: $value) {
+				height: 100 !important;
+			}
+		}
 	}
 }
 

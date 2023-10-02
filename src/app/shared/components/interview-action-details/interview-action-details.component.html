@@ -6,11 +6,9 @@
 	<span *ngIf="isAdmin">{{ interview.details.response?.by?.name }} </span>
 	<span> {{ interview.details.response?.accepted ? acceptedMessage : rejectedMessage }}, </span>
 	<span>
-		{{
-			('others.at' | translate) +
-				':  ' +
-				(interview.details.response?.by?.at | localizedDate: 'd/MM/y  h:mm a':'GMT+')
-		}}
+		{{ ('others.at' | translate) + ': ' + (
+		<hyr-date [date]="interview.details.response?.by?.at" [gmt]="'GMT+'"></hyr-date>
+		) }}
 	</span>
 	<span *ngIf="!interview.details.response?.accepted">
 		{{ ' , ' + ('job_seeker.pending_recruiter_action' | translate) }}

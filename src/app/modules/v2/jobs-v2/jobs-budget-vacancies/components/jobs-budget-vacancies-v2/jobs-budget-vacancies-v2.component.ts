@@ -26,8 +26,6 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Option } from '@shared/components/form-inputs/input-base';
 
 @Component({
@@ -66,19 +64,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
 	currentUserLanguage = '';
-	jobType: DynamicInput = {
-		key: 'jobType',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		answer: ['planned'],
-		label: 'vacancy_type',
-		options: [
-			{ _id: 'planned', option: 'planned' },
-			{ _id: 'suggested', option: 'suggested' },
-		],
-		config: {
-			translationsPrefix: 'man_power_plan',
-		},
-	};
+	vacancyType = 'planned';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -119,9 +105,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	queryParamsListener(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
-			if (this.activatedRoute.snapshot.queryParams?.suggested) {
-				this.jobType.answer = ['suggested'];
-			}
+			this.vacancyType = this.activatedRoute.snapshot.queryParams?.jobType || 'planned';
 			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadOrganizationStructures();
@@ -242,7 +226,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.params = {
 			...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
-			planned: true,
+			[this.vacancyType]: true,
 		};
 		if (
 			this.params?.suggested &&
