@@ -24,15 +24,13 @@
 					{{ submission.assessment?.pass_score }}
 				</div>
 				<div class="mb-2">
-					{{
-						submission.start_time
-							| localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[submission.timezone]
-					}}
+					<hyr-date
+						[date]="submission.start_time"
+						[gmt]="'GMT+' + TIME_ZONES[submission.timezone]"
+					></hyr-date>
 				</div>
 				<div class="mb-2">
-					{{
-						submission.end_time | localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[submission.timezone]
-					}}
+					<hyr-date [date]="submission.end_time" [gmt]="'GMT+' + TIME_ZONES[submission.timezone]"></hyr-date>
 				</div>
 			</div>
 		</div>

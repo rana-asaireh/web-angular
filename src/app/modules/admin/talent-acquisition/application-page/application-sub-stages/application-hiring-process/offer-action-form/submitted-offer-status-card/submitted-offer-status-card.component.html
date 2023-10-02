@@ -8,7 +8,7 @@
 			<div class="d-flex my-1">
 				<span class="fs-14 text-color mr-1">{{ 'talent_acquisition.date_shared' | translate }}: </span>
 				<span class="fs-14 text-color">
-					{{ activeOffer?.created_at | localizedDate: 'd MMM, y h:mm a' }}
+					<hyr-date [date]="activeOffer?.created_at"></hyr-date>
 				</span>
 			</div>
 			<div class="d-flex">

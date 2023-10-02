@@ -14,14 +14,20 @@
 					: document?.created_by?.roles?.[0]?.name) ?? ''
 
 
+
+
+
+
+
+
 					}})
 				</span>
 			</div>
-			<div class="text-color mb-3 fs-14">
+			<div class="font-italic text-gray-light2 mb-3 fs-14">
 				<span>{{ 'talent_acquisition.uploaded_date' | translate }}: </span>
-				<span>{{ document.created_at | localizedDate: 'dd MMM, yyyy' }} </span>
-				<span> - </span>
-				<span>{{ document.created_at | localizedDate: 'HH:mma' }} </span>
+				<span> <hyr-date [date]="document.created_at" formatType="date"></hyr-date> </span>
+				<span>{{ 'others.at' | translate }} </span>
+				<span> <hyr-date [date]="document.created_at" formatType="time"></hyr-date> </span>
 			</div>
 		</div>
 		<hyr-button type="btn-secondary" icon="ri-download-line" (clicked)="downloadFile(document)"> </hyr-button>

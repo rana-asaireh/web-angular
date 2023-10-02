@@ -8,8 +8,9 @@ import { Component, Input } from '@angular/core';
 export class IconCardComponent {
 	@Input() header = '';
 	@Input() type: 'string' | 'date' | 'currency' | '' = '';
-	@Input() value?: unknown = '';
+	@Input() value?: any = '';
 	@Input() valueSecondaryLabel = '';
 	@Input() icon = '';
+
 	constructor() {}
 }

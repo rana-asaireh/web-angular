@@ -75,10 +75,10 @@
 				<div class="p-2" *ngIf="assessment?.start_time">
 					<div class="border px-2 py-3 rounded">
 						<p class="font-weight-bold mb-1 text-headings">
-							{{
-								assessment.start_time
-									| localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[assessment.timezone]
-							}}
+							<hyr-date
+								[date]="assessment.start_time"
+								[gmt]="'GMT+' + TIME_ZONES[assessment.timezone]"
+							></hyr-date>
 						</p>
 						<p class="mb-0 fs-14">{{ 'talent_acquisition.start_date' | translate }}</p>
 					</div>
@@ -86,10 +86,10 @@
 				<div class="p-2" *ngIf="assessment.start_at">
 					<div class="border px-2 py-3 rounded">
 						<p class="font-weight-bold mb-1 text-headings">
-							{{
-								assessment.start_at
-									| localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[assessment.timezone]
-							}}
+							<hyr-date
+								[date]="assessment.start_at"
+								[gmt]="'GMT+' + TIME_ZONES[assessment.timezone]"
+							></hyr-date>
 						</p>
 						<p class="mb-0 fs-14">{{ 'talent_acquisition.start_time' | translate }}</p>
 					</div>
@@ -97,10 +97,10 @@
 				<div class="p-2" *ngIf="assessment.end_at">
 					<div class="border px-2 py-3 rounded">
 						<p class="font-weight-bold mb-1 text-headings">
-							{{
-								assessment.end_at
-									| localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[assessment.timezone]
-							}}
+							<hyr-date
+								[date]="assessment.end_at"
+								[gmt]="'GMT+' + TIME_ZONES[assessment.timezone]"
+							></hyr-date>
 						</p>
 						<p class="mb-0 fs-14">{{ 'talent_acquisition.end_time' | translate }}</p>
 					</div>
