@@ -81,12 +81,12 @@
 
 			<span class="d-flex fs-14 text-body">
 				{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}
-				<hyr-button
-					classes="btn-link btn-sm p-0 mx-1"
-					icon="info"
+				<span
+					class="material-icons mx-1 text-primary cursor-pointer"
 					[ngbTooltip]="(input.config?.extensions || ALL_EXTENSIONS).join(', ')"
-					placement="top"
-				></hyr-button>
+				>
+					info
+				</span>
 			</span>
 			<a class="fs-14" *ngIf="input.config?.showPreviewFile && fileName" (click)="downloadFile()">{{
 				'others.preivew_file' | translate
