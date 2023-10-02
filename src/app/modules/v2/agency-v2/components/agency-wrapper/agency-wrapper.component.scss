@@ -4,7 +4,7 @@
 	color: black;
 	font-weight: 600;
 }
-@media (min-width: 768px) {
+@media (min-width: $md) {
 	.agency-tab {
 		border-right: $border-width solid $border-color; /* Adjust the border style as needed */
 	}
