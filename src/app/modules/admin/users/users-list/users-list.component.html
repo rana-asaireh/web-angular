@@ -6,6 +6,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#usersFilterBuilder
 				[withDynamicFilter]="false"
 				[searchSchema]="usersSchema"
 				(resetSearch)="reset($event)"

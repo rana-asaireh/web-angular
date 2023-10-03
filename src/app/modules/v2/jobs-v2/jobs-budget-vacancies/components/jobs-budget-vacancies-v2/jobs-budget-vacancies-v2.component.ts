@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy, ViewChild } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -27,6 +27,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Option } from '@shared/components/form-inputs/input-base';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -34,6 +35,7 @@ import { Option } from '@shared/components/form-inputs/input-base';
 	styleUrls: ['./jobs-budget-vacancies-v2.component.scss'],
 })
 export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
+	@ViewChild('jobsBudgetFilterBuilder') jobsBudgetFilterBuilder!: SearchSchemaBuilderComponent;
 	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -169,6 +171,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.jobsBudgetFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadPosts();
 		}

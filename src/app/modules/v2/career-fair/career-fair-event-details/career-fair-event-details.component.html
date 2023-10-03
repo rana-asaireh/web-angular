@@ -6,6 +6,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#careerFairFilterBuilder
 				[searchData]="elasticData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="careerFairEventApplicationsSchema"

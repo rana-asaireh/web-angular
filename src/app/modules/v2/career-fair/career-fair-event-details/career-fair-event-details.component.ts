@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -15,6 +15,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FormGroup } from '@angular/forms';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-career-fair-event-details',
@@ -22,6 +23,7 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 	styleUrls: ['./career-fair-event-details.component.scss'],
 })
 export class CareerFairEventDetailsComponent implements OnInit {
+	@ViewChild('careerFairFilterBuilder') careerFairFilterBuilder!: SearchSchemaBuilderComponent;
 	id!: string;
 	careerFairEvent!: CareerFairEvent;
 	canUpdate = false;
@@ -130,6 +132,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.careerFairFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadCandidates();
 		}

@@ -71,7 +71,7 @@ export const careerFairEventApplicationsSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				key: 'mobile_number',
-				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				type: INPUT_BUILDER_TYPES.PHONE,
 				label: 'mobile_number',
 				placeholder: 'fields_list.mobile_number',
 				config: {
