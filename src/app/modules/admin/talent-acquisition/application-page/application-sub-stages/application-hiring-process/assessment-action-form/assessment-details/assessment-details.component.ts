@@ -33,11 +33,7 @@ export class AssessmentDetailsComponent {
 	}
 
 	getResultClass(): boolean {
-		if ((this.assessment?.total_score || 0) >= (this.assessment?.assessment?.pass_score || 0)) {
-			return true;
-		}
-
-		return false;
+		return (this.assessment?.total_score || 0) >= (this.assessment?.assessment?.pass_score || 0);
 	}
 
 	viewAssessmentHistory(): void {

@@ -166,12 +166,11 @@
 											<span class="text-capitalize font-weight-bold"
 												>{{ 'talent_acquisition.interview_suggested_date' | translate }}
 											</span>
-											<span
+											<hyr-date
 												*ngFor="let date of comment.suggested_dates"
 												class="font-italic d-block"
-											>
-												<hyr-date [date]="date"></hyr-date>
-											</span>
+												[date]="date"
+											></hyr-date>
 										</div>
 									</ng-template>
 								</div>
@@ -192,7 +191,6 @@
 						*ngIf="hasStageInfo(log)"
 						label="talent_acquisition.view_stage_details"
 						[icon]="!isProcessLogCollapsed[index] ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
-						classes="btn-primary btn-sm mt-3 mb-2 ml-3"
 						type="btn-secondary"
 						blockOn="sm"
 						(clicked)="processLogCollapsedChange(index)"
