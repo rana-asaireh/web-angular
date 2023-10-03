@@ -29,9 +29,8 @@ export class VisaManagementFormComponent implements OnInit {
 	form = new FormGroup({});
 	visaNumber = new TextBox({
 		key: 'visa_number',
-		type: 'number',
 		label: 'settings.visa_management.visa_number',
-		validation: { required: true, min: 0 },
+		validation: { required: true, min: 0, max: 20 },
 	});
 	visaJob = new Dropdown({
 		key: 'visa_job',
@@ -214,6 +213,7 @@ export class VisaManagementFormComponent implements OnInit {
 
 	onSave(): void {
 		this.form.markAllAsTouched();
+		console.log(this.form);
 		if (this.form.valid) {
 			const payload: VisaManagementItem = {
 				visa_number: this.form.value.visa_number,
