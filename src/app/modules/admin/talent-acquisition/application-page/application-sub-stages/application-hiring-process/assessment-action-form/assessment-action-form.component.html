@@ -1,4 +1,4 @@
-<hyr-primary-card-wrapper [fullHeightWithMinVh100]="editMode ? true : false">
+<hyr-primary-card-wrapper [fullHeightWithMinVh100]="editMode">
 	<ng-template #headerTemplate>
 		<h6 class="font-weight-bolder">
 			{{
@@ -10,9 +10,10 @@
 		</h6>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div *ngIf="!editMode && activeAssessment">
-			<hyr-assessment-details [assessment]="activeAssessment"></hyr-assessment-details>
-		</div>
+		<hyr-assessment-details
+			[assessment]="activeAssessment"
+			*ngIf="!editMode && activeAssessment"
+		></hyr-assessment-details>
 		<div
 			*ngIf="editMode"
 			[formGroup]="assessmentForm"
