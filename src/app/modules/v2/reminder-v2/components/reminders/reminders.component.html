@@ -31,7 +31,7 @@
 							<p class="m-0 font-weight-bold">{{ getReminderAction(reminder) }}</p>
 							<div class="mt-1 text-color">
 								{{ 'settings.created_on' | translate }}:
-								<hyr-date [date]="getReminderCreationDate(reminder)" [withTime]="false"></hyr-date>
+								<hyr-date [date]="getReminderCreationDate(reminder)" formatType="date"></hyr-date>
 							</div>
 						</div>
 					</div>

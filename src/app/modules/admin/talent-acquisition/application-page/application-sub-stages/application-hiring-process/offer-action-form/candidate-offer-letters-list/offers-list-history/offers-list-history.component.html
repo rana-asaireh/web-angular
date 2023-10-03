@@ -11,9 +11,7 @@
 						<div class="w-100 d-flex justify-content-between">
 							<div>
 								<h6 class="mb-0">{{ offer.offer_letter?.name }}</h6>
-								<span class="fs-14">
-									{{ offer.created_at | localizedDate: 'd MMM, y h:mm' }}
-								</span>
+								<hyr-date class="fs-14" [date]="offer.created_at"></hyr-date>
 							</div>
 
 							<hyr-button
@@ -28,9 +26,7 @@
 						>
 							<div>
 								<h6 class="mb-0">{{ offer.routing_doc?.name }}</h6>
-								<span class="fs-14">
-									{{ offer.created_at | localizedDate: 'd MMM, y h:mm' }}
-								</span>
+								<hyr-date class="fs-14" [date]="offer.created_at"></hyr-date>
 							</div>
 
 							<hyr-button label="job_seeker.preview_routing_doc" (clicked)="previewRoutingDoc(offer)">

@@ -23,7 +23,6 @@
         "incomplete": "Incomplete",
         "withdrawed": "Withdrawed",
         "free_questions_name_unique": "Free questions names should be unique for each category",
-        "uploaded_by": "Uploaded by",
         "agency": "Agency",
         "uploaded_by_agency": "Uploaded By Agency",
         "accept_candidate_header": "Accept Candidate",
@@ -584,6 +583,7 @@
             "answer": "Answer",
             "correct_answer": "Correct Answer",
             "assessment_details": "Assessment Details",
+            "invited_assessment": "Invited Assessment",
             "no_available_answer": "No Available Answer",
             "wrong": "Wrong",
             "correct": "Correct",
@@ -740,7 +740,7 @@
          "write_your_note_here":"Write your note here",
         "stage_name_has_been_rejected_reason":"The {{stageName}} has been rejected, reason: {{reason}}",
         "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}",
-        "ans":"Ans",
+        "answer ":"Answer",
         "stages_actions_message":"Stages can be moved using bottom actions"
     }
 }

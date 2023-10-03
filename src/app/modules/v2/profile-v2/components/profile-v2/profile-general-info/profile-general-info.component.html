@@ -95,11 +95,11 @@
 			<h5 class="mb-3 fs-18">{{ 'job_seeker.other_information' | translate }}</h5>
 			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.registration_date_key' | translate }}</p>
 			<p class="text-color text-wraps fs-14" *ngIf="profile?.created_at">
-				{{ profile?.created_at | localizedDate: 'd MMM, y' }}
+				<hyr-date [date]="profile?.created_at" formatType="date"></hyr-date>
 			</p>
 			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.last_seen_key' | translate }}</p>
 			<p class="text-color text-wrap fs-14" *ngIf="profile?.last_login_date">
-				{{ profile?.last_login_date | localizedDate: 'd MMM, y' }}
+				<hyr-date [date]="profile?.last_login_date" formatType="date"></hyr-date>
 			</p>
 			<hyr-user-tag [profile]="profile"></hyr-user-tag>
 		</ng-template>

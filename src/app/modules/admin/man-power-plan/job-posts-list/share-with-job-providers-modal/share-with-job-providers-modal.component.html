@@ -30,7 +30,7 @@
 										? ('man_power_plan.share_removed_at' | translate)
 										: ('man_power_plan.latest_share_at' | translate)
 								}}
-								{{ latestShare.at | localizedDate: 'd MMMM, y' }}
+								<hyr-date [date]="latestShare.at" formatType="date"></hyr-date>
 							</div>
 						</div>
 					</div>

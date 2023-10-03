@@ -1,50 +1,96 @@
-<div class="h-100 d-flex flex-column">
-	<div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
-			{{ 'settings.job_templates.job_templates' | translate }}
-		</h2>
-		<div
-			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
-		>
-			<hyr-shared-filters class="mr-1" [filter]="searchQuery.status"></hyr-shared-filters>
-			<hyr-button label="settings.admin.users.create_new" (click)="creatTemplate()" *ngIf="canCreate">
-			</hyr-button>
-			<hyr-button
-				*ngIf="canDownload"
-				label="settings.job_templates.download_job_templates"
-				fontIcon="icomoon-export-to-excel fs-20"
-				(clicked)="downloadBulkJobTemplate()"
-			></hyr-button>
-			<div *ngIf="canUpload">
-				<hyr-form-input
-					[form]="formGroup"
-					[input]="bulkCvs"
-					class="d-flex mt-1 ml-1"
-					(fileUpdated)="validateJobTemplateFile($event)"
-				></hyr-form-input>
+<div class="h-100 d-flex flex-column text-left text-wrap">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)" [searchInputValue]="searchQuery.name">
+		<ng-template #item>
+			<div
+				class="d-flex flex-wrap justify-content-lg-end align-items-center flex-lg-nowrap align-items-lg-end no-gutters mx-n1 mx-lg-0"
+			>
+				<div class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0">
+					<hyr-shared-filters [filter]="searchQuery.status"></hyr-shared-filters>
+				</div>
+
+				<div
+					class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2"
+					[ngbTooltip]="'man_power_plan.download_template_new' | translate"
+					placement="top"
+				>
+					<hyr-button
+						*ngIf="canDownload"
+						label="settings.job_templates.download_job_templates"
+						icon="ri-file-excel-fill"
+						(clicked)="downloadBulkJobTemplate()"
+						size="btn-lg"
+						type="btn-secondary"
+						hideLabelOn="lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none"
+						[block]="true"
+					>
+					</hyr-button>
+				</div>
+
+				<div
+					*ngIf="canUpload"
+					class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2"
+					[ngbTooltip]="'man_power_plan.import_jobs_template' | translate"
+					placement="top"
+				>
+					<hyr-form-input
+						[form]="formGroup"
+						[input]="bulkCvs"
+						(fileUpdated)="validateJobTemplateFile($event)"
+					>
+					</hyr-form-input>
+				</div>
+				<div class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2">
+					<hyr-button
+						*ngIf="canCreate"
+						label="others.add_new"
+						icon="ri-add-circle-fill"
+						size="btn-lg"
+						(click)="creatTemplate()"
+						[block]="true"
+					>
+					</hyr-button>
+				</div>
 			</div>
-		</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<div
+		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-2 mt-3 mx-n2"
+		*ngIf="templates?.docs?.length"
+	>
+		<hyr-primary-card-wrapper
+			[showHeader]="false"
+			[withPadding]="false"
+			class="w-100 p-2 d-block"
+			*ngFor="let template of templates.docs; index as i"
+		>
+			<ng-template #itemTemplate>
+				<hyr-list-card
+					[label]="template.title"
+					[id]="template._id"
+					(delete)="deleteModal(template)"
+					(edit)="onEdit(template._id)"
+					[deleted]="template.deleted || false"
+					[canEdit]="!template.deleted && canUpdate"
+					[canDelete]="canDelete"
+					[canRestore]="canDelete"
+					iconClass="ri-briefcase-fill"
+					[createdOn]="template?.created_by?.at"
+				>
+				</hyr-list-card>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 
-	<hyr-spinner *ngIf="!templates?.docs"></hyr-spinner>
-	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
-		<hyr-list-card
-			class="w-100 p-1 d-block"
-			*ngFor="let template of templates?.docs"
-			[label]="template.title"
-			[id]="template._id"
-			[deleted]="template.deleted || false"
-			(delete)="deleteModal(template)"
-			(edit)="onEdit(template._id)"
-			[canDelete]="canDelete"
-			[canRestore]="canDelete"
-			[canEdit]="!template.deleted && canUpdate"
-		></hyr-list-card>
-	</div>
-	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	<hyr-no-results-found
+		*ngIf="!isLoading && !templates.docs.length"
+		wraperClasses="min-vh-100"
+		[noResultsFound]="!isLoading && !templates.docs.length"
+	></hyr-no-results-found>
+
 	<hyr-pagination
 		*ngIf="templates"
-		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		class="d-flex justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

@@ -26,7 +26,7 @@
 			</div>
 			<div class="fs-14 mb-1">
 				{{ 'agency.assigned_on' | translate }}
-				{{ sharedJob.created_at | localizedDate: 'd MMMM, y' }}
+				<hyr-date [date]="sharedJob.created_at" formatType="date"></hyr-date>
 			</div>
 		</div>
 	</div>

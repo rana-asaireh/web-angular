@@ -173,7 +173,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	updateScoringCriteria(): void {
-		this.showModal(this.sortingCriteriaModal, 'md');
+		this.showModal(this.sortingCriteriaModal, 'xl');
 	}
 
 	showModal(modalRef: any, size: string = 'lg'): void {

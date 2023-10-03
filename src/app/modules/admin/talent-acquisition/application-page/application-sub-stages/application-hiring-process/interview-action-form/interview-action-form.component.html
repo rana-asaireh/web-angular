@@ -287,7 +287,10 @@
 											ngbPanelToggle
 										>
 											<div class="mx-2 d-flex justify-content-center align-items-center">
-												{{ fromNgbDateToDate(dateObject) | localizedDate: 'd MMM, y' }}
+												<hyr-date
+													[date]="fromNgbDateToDate(dateObject)"
+													formatType="date"
+												></hyr-date>
 											</div>
 											<span class="material-icons" *ngIf="!opened"> add </span>
 											<span class="material-icons" *ngIf="opened"> remove </span>

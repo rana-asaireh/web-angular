@@ -27,7 +27,8 @@
         "job_title": "المسمى الوظيفي",
         "study_major": "التخصص الدراسي",
         "driving_license": "رخصة القيادة",
-        "age": "العمر"
+        "age": "العمر",
+        "add_items":"إضافة عناصر"
     },
     "exportable_fields": {
         "extra": "حقل اضافي",
@@ -963,7 +964,7 @@
             "organization": "منظمة {{name}}",
             "organization_details":"تفاصيل المنظمة",
             "approvers": "المعتمدين:",
-            "hiring_managers": "مديري التوظيف:",
+            "hiring_managers": "مدراء التوظيف:",
             "preview": "معاينة",
             "edit_org": "تعديل الهيكل التنظيمي",
             "delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",

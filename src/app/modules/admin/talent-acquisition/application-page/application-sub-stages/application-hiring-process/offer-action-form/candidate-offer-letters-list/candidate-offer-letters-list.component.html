@@ -4,9 +4,7 @@
 			<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
 			<span class="fs-14 mb-1">
 				{{ 'talent_acquisition.requested_at' | translate }}
-				<span>
-					{{ activeOffer.created_at | localizedDate: 'd MMM, y h:mm a' }}
-				</span>
+				<hyr-date [date]="activeOffer.created_at"></hyr-date>
 			</span>
 			<span class="d-flex flex-md-nowrap fs-14">
 				{{ 'talent_acquisition.created_by' | translate }}: {{ activeOffer.created_by | fullName }}

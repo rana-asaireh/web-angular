@@ -100,10 +100,6 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 		this.mainNavService.hideSlider = true;
 	}
 
-	ngOnDestroy(): void {
-		this.mainNavService.hideSlider = false;
-	}
-
 	loadProfile(id: string): void {
 		this.talentAcquisitionService.getApplicantProfile(id).subscribe(data => {
 			this.profile = data as Profile;
@@ -204,5 +200,9 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 				this.socialMedia.push({ ...social, value: this.profile?.[social.key] });
 			}
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.mainNavService.hideSlider = false;
 	}
 }

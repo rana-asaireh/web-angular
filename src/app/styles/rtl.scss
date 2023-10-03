@@ -14,7 +14,7 @@
 		text-align: left !important;
 	}
 
-	@for $index from 0 to 5 {
+	@for $index from 0 to 6 {
 		.pr-#{$index} {
 			padding-left: map-get($spacers, $index) !important;
 			padding-right: 0 !important;
@@ -212,7 +212,6 @@
 		border-top-left-radius: 0;
 		border-bottom-left-radius: 0;
 	}
-
 	.languages-tabs-container {
 		.nav-tabs {
 			.nav-link,

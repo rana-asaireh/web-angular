@@ -1,13 +1,10 @@
-<hyr-primary-card-wrapper [fullHeight]="true" [showHeader]="false" [withPadding]="false">
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column row-gap-2 border-bottom">
+		<div class="d-flex flex-column row-gap-2 border-bottom overflow-auto process-logs-container">
 			<div class="border-bottom d-flex flex-column" *ngFor="let log of logs; let last = last; let index = index">
 				<div class="d-flex flex-column flex-lg-row justify-content-lg-between p-3 row-gap-1">
 					<div>
-						<span class="fs-12 text-color mb-1">
-							{{ log.created_at | localizedDate: 'd MMM, y - h:mm a' }}
-						</span>
-
+						<hyr-date class="fs-12 text-color mb-1" [date]="log.created_at"></hyr-date>
 						<div *ngIf="log.created_by?._id; else elseBlock" class="d-flex flex-column">
 							<span class="font-weight-bold text-capitalize">
 								{{ log.created_by.first_name + ' ' + log.created_by.last_name }}
@@ -44,9 +41,7 @@
 									<span class="text-capitalize font-weight-bold mb-1">
 										{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}
 									</span>
-									<span class="fs-12 text-color mb-2">
-										{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}
-									</span>
+									<hyr-date class="fs-12 text-color mb-2" [date]="comment.at"></hyr-date>
 
 									<div
 										*ngIf="
@@ -171,12 +166,11 @@
 											<span class="text-capitalize font-weight-bold"
 												>{{ 'talent_acquisition.interview_suggested_date' | translate }}
 											</span>
-											<span
+											<hyr-date
 												*ngFor="let date of comment.suggested_dates"
 												class="font-italic d-block"
-											>
-												{{ date | localizedDate: 'd MMM, y h:mm a' }}
-											</span>
+												[date]="date"
+											></hyr-date>
 										</div>
 									</ng-template>
 								</div>
@@ -197,7 +191,6 @@
 						*ngIf="hasStageInfo(log)"
 						label="talent_acquisition.view_stage_details"
 						[icon]="!isProcessLogCollapsed[index] ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
-						classes="btn-primary btn-sm mt-3 mb-2 ml-3"
 						type="btn-secondary"
 						blockOn="sm"
 						(clicked)="processLogCollapsedChange(index)"
