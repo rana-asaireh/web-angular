@@ -423,10 +423,14 @@
 									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
 									>{{ item.value }}</span
 								>
-								<span *ngIf="item.label === 'joining_date'"
-									>{{ item.value ? <hyr-date [date]="item.value" formatType="date"></hyr-date> :
-									('settings.extra_fields.immediately' | translate) }}</span
-								>
+								<div *ngIf="item.label === 'joining_date'" class="text-color">
+									<span *ngIf="item.value; else elseBlock">
+										<hyr-date [date]="item.value" formatType="date"></hyr-date>
+									</span>
+									<ng-template #elseBlock>{{
+										'settings.extra_fields.immediately' | translate
+									}}</ng-template>
+								</div>
 								<span *ngIf="item.label === 'driving_license'">
 									{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
 								</span>
