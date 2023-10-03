@@ -119,6 +119,8 @@
 }
 .secondary-sidebar-container {
 	position: sticky;
+	overflow-y: auto;
+	max-height: 90vh;
 }
 
 @media (max-width: $lg) {
@@ -170,4 +172,15 @@
 	.secondary-sidebar-container {
 		position: relative;
 	}
+}
+::-webkit-scrollbar-track {
+	background-color: var(--primary-100);
+}
+
+::-webkit-scrollbar {
+	width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--primary);
 }
