@@ -1,33 +1,42 @@
-<div class="text-headings bg-white fs-14">
-	<div class="page-head fs-16 text-headings">
-		{{ 'talent_acquisition.feeds' | translate }}
-	</div>
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div *ngIf="feeds?.length" class="pt-3">
+			<div
+				class="px-3 pb-3 border-bottom d-flex flex-column"
+				[ngClass]="[!last ? ' mb-3' : '']"
+				*ngFor="let feed of feeds; let last = last"
+			>
+				<hyr-date [date]="feed?.comment?.at" class="text-color mb-2"></hyr-date>
+				<span class="text-capitalize font-weight-bold mb-2">
+					{{ feed.comment.by && feed.comment.by.first_name + ' ' + feed.comment.by.last_name }}
+				</span>
 
-	<div class="p-3 scroll custom-scroll-bar">
-		<div
-			class="pb-3 border-bottom d-flex flex-column"
-			[ngClass]="isLast ? 'mb-1' : 'mb-3'"
-			*ngFor="let feed of feeds; last as isLast"
-		>
-			<span class="text-capitalize font-weight-bold">
-				{{ feed.comment.by && feed.comment.by.first_name + ' ' + feed.comment.by.last_name }}
-			</span>
-			<hyr-date class="fs-13 opacity-2" [date]="feed.comment.at"></hyr-date>
-			<span class="font-italic opacity-4">"{{ feed.comment.comment }}"</span>
-			<div>
-				<span class="mr-1">{{ 'talent_acquisition.at_stage' | translate }}:</span>
-				<span class="font-weight-bold">{{ feed.stage }}</span>
+				<span class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content">
+					"{{ feed.comment.comment }}"
+				</span>
+				<div class="mt-3">
+					<span class="mr-1">{{ 'talent_acquisition.at_stage' | translate }}:</span>
+					<span class="font-weight-bold">{{ feed.stage }}</span>
+				</div>
 			</div>
 		</div>
-	</div>
 
-	<div class="px-3 pb-3">
-		<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-			<div class="font-weight-bold">
-				{{ 'talent_acquisition.add_new_notes' | translate }}
-			</div>
-			<hyr-form-input [input]="notesTextArea" [form]="formGroup"></hyr-form-input>
-			<hyr-button [disabled]="!formGroup.valid" label="talent_acquisition.post"> </hyr-button>
-		</form>
-	</div>
-</div>
+		<div class="p-3 d-flex flex-column">
+			<form [formGroup]="formGroup">
+				<div class="font-weight-bold mb-3">
+					{{ 'talent_acquisition.add_new_notes' | translate }}
+				</div>
+				<hyr-form-input [input]="notesTextArea" [form]="formGroup"></hyr-form-input>
+				<div class="d-lg-flex justify-content-end mt-3">
+					<hyr-button
+						size="btn-lg"
+						(clicked)="onSubmit()"
+						[disabled]="!formGroup.valid"
+						label="talent_acquisition.post"
+					>
+					</hyr-button>
+				</div>
+			</form>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
