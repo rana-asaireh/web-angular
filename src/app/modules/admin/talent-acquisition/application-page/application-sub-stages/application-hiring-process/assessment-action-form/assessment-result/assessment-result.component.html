@@ -1,52 +1,59 @@
-<div class="d-flex flex-column row-gap-2">
-	<div
-		class="d-flex justify-content-between w-100 px-3"
-		*ngFor="let answer of assessment?.answers; let index = index; let last = last"
-		[ngClass]="{ 'border-bottom pb-3': !last }"
-	>
-		<div>
-			<div class="d-flex align-items-center w-100 mb-3">
-				<div class="mr-3 text-primary">
-					{{ 'talent_acquisition.assessments.question_prefix' | translate }}{{ index + 1 }}
-				</div>
-				<div class="font-weight-bold">
-					{{ answer?.question?.title }}
-				</div>
+<div
+	class="d-flex no-gutters border-top w-100 p-3 flex-wrap row-gap-2"
+	*ngFor="let answer of assessment?.answers; let index = index"
+>
+	<div class="col-12 col-md-7">
+		<div class="d-flex no-gutters align-items-center w-100">
+			<div class="h-100 text-primary col-3 col-md-2">
+				{{ 'talent_acquisition.assessments.question_prefix' | translate }}{{ index + 1 }}
 			</div>
-
-			<div class="d-flex align-items-center w-100">
-				<div class="mr-3 text-color">{{ 'talent_acquisition.answer ' | translate }}:</div>
-				<div class="text-color">
-					{{ getCorrectAnswer(answer) }}
-				</div>
-			</div>
-			<div class="d-flex flex-column ml-3 mt-3" *ngIf="!answer.is_correct_answer">
-				<span class="text-success mb-2">{{ 'talent_acquisition.assessments.correct_answer' | translate }}</span>
-				<div>
-					<i class="ri-close-circle-fill mr-1 text-danger" *ngIf="!answer?.answer"></i>
-					<span class="text-color">
-						{{ answer.answer || ('talent_acquisition.assessments.no_available_answer' | translate) }}
-					</span>
-				</div>
+			<div class="col py-3 font-weight-bold">
+				{{ answer.question?.title }}
 			</div>
 		</div>
-
-		<div class="d-flex">
-			<div class="mr-3 d-flex align-items-center">
-				<span class="mr-3"> {{ 'talent_acquisition.assessments.weight' | translate }} </span>
-				<span class="bg-primary px-4 py-2 rounded"> {{ answer?.question?.weight }} </span>
+		<div class="d-flex no-gutters align-items-center w-100 text-color">
+			<div class="h-100 text-color col-3 col-md-2">
+				{{ 'talent_acquisition.assessments.answer' | translate }} <span>:</span>
 			</div>
-			<div class="d-flex justify-content-between align-items-center">
-				<span class="mr-3"> {{ 'talent_acquisition.assessments.result' | translate }} </span>
-				<span class="px-4 py-2 rounded" [ngClass]="answer?.is_correct_answer ? 'bg-success' : 'bg-danger'">
-					{{
-						(answer?.is_correct_answer
-							? 'talent_acquisition.assessments.correct'
-							: 'talent_acquisition.assessments.wrong'
-						) | translate
-					}}
-				</span>
+			<div>
+				{{ answer?.answer || ('talent_acquisition.assessments.no_available_answer' | translate) }}
+			</div>
+		</div>
+		<div class="d-flex flex-column no-gutters w-100 py-3" *ngIf="!answer.is_correct_answer">
+			<div class="text-success pb-2">{{ 'talent_acquisition.assessments.correct_answer' | translate }}</div>
+			<div class="text-color">
+				{{ getCorrectAnswer(answer) }}
 			</div>
 		</div>
 	</div>
+	<div class="col-12 col-md-5 justify-content-end d-flex mb-3 gap-2">
+		<div class="gap-2 d-flex justify-content-end align-items-center text-white primary-radius">
+			<span class="text-color font-weight-bolder">
+				{{ 'talent_acquisition.assessments.weight' | translate }}
+			</span>
+			<span class="bg-primary-30 text-color py-2 px-3 rounded-lg weight-result-card-container text-center">
+				{{ answer.question.weight }}
+			</span>
+		</div>
+		<div class="gap-2 d-flex justify-content-end gap-2 align-items-center text-white primary-radius">
+			<span class="text-color font-weight-bolder">
+				{{ 'talent_acquisition.assessments.result' | translate }}
+			</span>
+			<span
+				[ngClass]="answer.is_correct_answer ? 'bg-success-30 text-darker-green' : 'bg-danger'"
+				class="py-2 px-3 rounded-lg weight-result-card-container text-center"
+			>
+				{{
+					(answer.is_correct_answer
+						? 'talent_acquisition.assessments.correct'
+						: 'talent_acquisition.assessments.wrong'
+					) | translate
+				}}
+			</span>
+		</div>
+	</div>
+	<!-- <div [ngClass]="answer.is_correct_answer ? 'text-success' : 'text-danger'" class="d-flex align-items-center mb-3">
+		<span class="icon material-icons mr-2">{{ answer.is_correct_answer ? 'check_circle' : 'cancel' }}</span>
+		<span>{{ answer.answer || ('talent_acquisition.assessments.no_available_answer' | translate) }}</span>
+	</div> -->
 </div>

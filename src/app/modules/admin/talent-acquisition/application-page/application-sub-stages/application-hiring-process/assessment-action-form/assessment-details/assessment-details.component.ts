@@ -32,8 +32,12 @@ export class AssessmentDetailsComponent {
 		}
 	}
 
-	getResultClass(): boolean {
-		return (this.assessment?.total_score || 0) >= (this.assessment?.assessment?.pass_score || 0);
+	getResultClass(): string {
+		if ((this.assessment?.total_score || 0) >= (this.assessment?.assessment?.pass_score || 0)) {
+			return 'text-darker-green';
+		}
+
+		return 'text-danger';
 	}
 
 	viewAssessmentHistory(): void {
