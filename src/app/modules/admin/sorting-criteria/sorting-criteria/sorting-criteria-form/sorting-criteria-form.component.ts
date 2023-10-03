@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
@@ -20,6 +20,9 @@ export class SortingCriteriaFormComponent implements OnChanges {
 	@Input() formGroup = new FormGroup({});
 	@Input() selectedCriteriasList: SortingCriteriaModel[] = [];
 	@Input() allCriteriasList!: SortingCriteriaModel[];
+	@Input() isSubmitDisabled = false;
+	@Input() isModal = false;
+	@Output() submitClicked = new EventEmitter();
 	selectedCriteriasListOptions!: SortingCriteriaModel[];
 	subPercentagesSum = 0;
 	selectCriteria: DynamicInput = {
