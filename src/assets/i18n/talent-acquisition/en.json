@@ -23,7 +23,6 @@
         "incomplete": "Incomplete",
         "withdrawed": "Withdrawed",
         "free_questions_name_unique": "Free questions names should be unique for each category",
-        "uploaded_by": "Uploaded by",
         "agency": "Agency",
         "uploaded_by_agency": "Uploaded By Agency",
         "accept_candidate_header": "Accept Candidate",
@@ -733,8 +732,14 @@
         "file_uploaded_successfully": "File uploaded successfully with {{count}} emails",
         "file_upload_bulk_feedback":"File upload bulk feedback",
         "wrong_bulk_feedback_template": "This is a wrong template to use, please download bulk feedback template then use it",
-        "approver_name": "Approver name",
+         "approver_name": "Approver name",
+         "applicant_details":"Applicant Details",
+         "more_details":"More Details",
+         "contact_information": "Contact Information",
+         "write_your_note_here":"Write your note here",
         "stage_name_has_been_rejected_reason":"The {{stageName}} has been rejected, reason: {{reason}}",
-        "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}"
+        "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}",
+        "answer ":"Answer",
+        "stages_actions_message":"Stages can be moved using bottom actions"
     }
 }

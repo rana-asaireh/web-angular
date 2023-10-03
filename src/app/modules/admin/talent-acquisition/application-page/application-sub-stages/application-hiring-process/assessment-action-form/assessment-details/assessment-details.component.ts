@@ -4,6 +4,8 @@ import { TIME_ZONES } from '@shared/constants/general';
 import { SUBMISSION_STATUS } from '@shared/constants/stages';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AssessmentHistoryModalComponent } from '../assessment-history-modal/assessment-history-modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-assessment-details',
@@ -17,7 +19,7 @@ export class AssessmentDetailsComponent {
 	TIME_ZONES = TIME_ZONES;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 
-	constructor(private modalService: NgbModal) {}
+	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
 
 	getActionClass(): string {
 		switch (this.assessment?.status) {
@@ -30,12 +32,8 @@ export class AssessmentDetailsComponent {
 		}
 	}
 
-	getResultClass(): string {
-		if ((this.assessment?.total_score || 0) >= (this.assessment?.assessment?.pass_score || 0)) {
-			return 'text-success';
-		}
-
-		return 'text-danger';
+	getResultClass(): boolean {
+		return (this.assessment?.total_score || 0) >= (this.assessment?.assessment?.pass_score || 0);
 	}
 
 	viewAssessmentHistory(): void {
@@ -47,5 +45,15 @@ export class AssessmentDetailsComponent {
 		});
 		modalRef.componentInstance.assessmentSubmissionHistory = this.assessmentSubmissionHistory;
 		modalRef.result.then(() => {}).catch(() => {});
+	}
+
+	openReasonModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.modalSchema = {
+			title: this.translateService.instant('talent_acquisition.reason'),
+			isSubmitButtonShown: false,
+		};
+
+		modalReference.componentInstance.body = this.assessment?.response?.reason;
 	}
 }

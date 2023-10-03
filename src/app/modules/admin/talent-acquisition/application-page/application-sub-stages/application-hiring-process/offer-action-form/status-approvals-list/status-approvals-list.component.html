@@ -1,75 +1,70 @@
-<div class="d-flex flex-wrap offer-approver-container">
-	<div class="w-100 p-3 border-bottom" *ngIf="activeOffer">
-		<div
-			class="d-flex justify-content-between w-100 mb-4"
-			*ngFor="let approver of activeOffer?.approvers; index as i"
-		>
-			<div class="px-0 col-sm-6 col-lg-8 col-xl-9">
-				<h6 class="mb-0 fs-15">{{ formatAdminsStr(approver.approver) }}</h6>
+<div class="d-flex flex-wrap offer-approver-container" *ngIf="activeOffer?.approvers?.length">
+	<div
+		class="d-flex justify-content-between w-100"
+		[ngClass]="{ 'border-bottom pb-3 mb-3': !last }"
+		*ngFor="let approver of activeOffer?.approvers; index as i; let last = last"
+	>
+		<div>
+			<h6 class="mb-1 fs-15">{{ formatAdminsStr(approver.approver) }}</h6>
 
-				<span class="fs-13">
-					<hyr-date [date]="approver.shared_at"></hyr-date>
+			<span class="fs-14">
+				<hyr-date [date]="approver.shared_at"></hyr-date>
+			</span>
+		</div>
+
+		<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 0">
+			<span class="mb-2">
+				<i class="ri-close-circle-fill fs-18 text-danger"></i>
+
+				<span
+					class="font-weight-bold pl-1 text-danger"
+					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+					[ngbTooltip]="approverOrRejector[i]"
+				>
+					{{ 'talent_acquisition.rejected' | translate }}
+				</span>
+			</span>
+			<span
+				*ngIf="approver.reason"
+				class="fs-14 text-primary text-underlined cursor-pointer"
+				(click)="openReasonModal({ reason: approver.reason, isApproved: false })"
+			>
+				{{ 'talent_acquisition.reason' | translate }}</span
+			>
+		</div>
+
+		<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 1">
+			<div class="mb-2">
+				<i class="ri-checkbox-circle-fill fs-18 text-success"></i>
+				<span
+					class="font-weight-bold pl-1 text-success"
+					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+					[ngbTooltip]="approverOrRejector[i]"
+				>
+					{{ 'talent_acquisition.approved' | translate }}
 				</span>
 			</div>
-			<div class="d-flex flex-wrap">
-				<label class="mx-1 d-flex align-items-center justify-content-end" *ngIf="approver.approved === 0">
-					<span class="d-flex align-items-center">
-						<span class="material-icons text-danger fs-18"> cancel </span>
 
-						<span
-							class="font-weight-bold text-danger"
-							[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-							[ngbTooltip]="approverOrRejector[i]"
-						>
-							{{ 'talent_acquisition.rejected' | translate }}
-						</span>
-					</span>
-					<span
-						*ngIf="approver.reason"
-						class="fs-12 text-primary px-3"
-						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-						[ngbTooltip]="
-							'talent_acquisition.stage_name_has_been_rejected_reason'
-								| translate: { stageName: stageName, reason: approver.reason }
-						"
-						>{{ 'talent_acquisition.reason' | translate }}</span
-					>
-				</label>
-				<label class="d-flex align-items-center mx-1 text-success" *ngIf="approver.approved === 1">
-					<span class="material-icons fs-18"> check_circle </span>
+			<span
+				class="fs-14 text-primary text-underlined cursor-pointer"
+				(click)="openReasonModal({ reason: approver?.reason || '', isApproved: true })"
+			>
+				{{ 'talent_acquisition.reason' | translate }}</span
+			>
+		</div>
 
-					<span
-						class="font-weight-bold"
-						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-						[ngbTooltip]="approverOrRejector[i]"
-					>
-						{{ 'talent_acquisition.approved' | translate }}
-					</span>
-					<span
-						class="fs-12 text-primary px-3"
-						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-						[ngbTooltip]="
-							(approver.reason
-								? 'talent_acquisition.stage_name_has_been_accepted_reason'
-								: 'talent_acquisition.approver_offer_accepted'
-							) | translate: { stageName: stageName, reason: approver.reason }
-						"
-						>{{ 'talent_acquisition.reason' | translate }}</span
-					>
-				</label>
-				<label class="d-flex align-items-center mx-1 text-warning" *ngIf="approver.approved === 2">
-					<span class="material-icons fs-18"> pending_actions </span>
-					<span class="font-weight-bold fs-16">
-						{{ 'talent_acquisition.waiting_approver_action' | translate }}
-					</span>
-				</label>
-				<label class="d-flex align-items-center mx-1 text-black" *ngIf="approver.approved === 3">
-					<span class="material-icons fs-18"> hourglass_top </span>
-					<span class="font-weight-bold">
-						{{ 'talent_acquisition.waiting_to_offer_stage_name_to_be_shared' | translate: { stageName }  }}
-					</span>
-				</label>
-			</div>
+		<div class="d-flex align-items-center mx-1 text-warning" *ngIf="approver.approved === 2">
+			<i class="ri-pass-pending-fill fs-18 text-warning"></i>
+			<span class="font-weight-bold pl-1">
+				{{ 'talent_acquisition.waiting_approver_action' | translate }}
+			</span>
+		</div>
+
+		<div class="d-flex align-items-center mx-1 text-black" *ngIf="approver.approved === 3">
+			<i class="ri-hourglass-fill fs-18 text-black"></i>
+			<span class="font-weight-bold pl-1">
+				{{ 'talent_acquisition.waiting_to_offer_stage_name_to_be_shared' | translate: { stageName }  }}
+			</span>
 		</div>
 	</div>
 </div>
