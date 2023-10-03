@@ -3,5 +3,12 @@
 </div>
 <div class="page-body-content d-flex">
 	<div class="col-auto px-0"><hyr-main-nav-menu></hyr-main-nav-menu></div>
-	<div id="main-content" class="main-content p-3 w-100"><router-outlet></router-outlet></div>
+	<div id="main-content" class="main-content d-flex align-items-baseline flex-column p-3 w-100">
+		<div class="w-100">
+			<router-outlet></router-outlet>
+		</div>
+		<div class="mt-auto w-100">
+			<hyr-footer></hyr-footer>
+		</div>
+	</div>
 </div>
