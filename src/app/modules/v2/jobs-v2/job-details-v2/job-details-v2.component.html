@@ -115,9 +115,9 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<div class="d-flex flex-column flex-md-row justify-content-between my-2 mx-n2">
-		<div class="col-12 col-md-4 p-2">
-			<hyr-primary-card-wrapper [showHeader]="false">
+	<div class="d-flex flex-column flex-md-row justify-content-between my-2">
+		<div class="col-12 col-md-4 py-2 pr-2 pl-0">
+			<hyr-primary-card-wrapper [showHeader]="false" [fullHeight]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
@@ -138,7 +138,7 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-md-4 p-2">
-			<hyr-primary-card-wrapper [showHeader]="false">
+			<hyr-primary-card-wrapper [showHeader]="false" [fullHeight]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
@@ -160,8 +160,8 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-md-4 p-2">
-			<hyr-primary-card-wrapper [showHeader]="false">
+		<div class="col-12 col-md-4 py-2 pl-2 pr-0">
+			<hyr-primary-card-wrapper [showHeader]="false" [fullHeight]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
@@ -205,8 +205,8 @@
 		</hyr-primary-card-wrapper>
 	</ng-container>
 
-	<div *ngIf="canShowDetails" class="d-flex flex-column flex-md-row justify-content-between my-3 mx-n2">
-		<div class="col-12 col-md-6 mb-3 mb-md-0 px-2">
+	<div *ngIf="canShowDetails" class="d-flex flex-column flex-md-row justify-content-between my-3">
+		<div class="col-12 col-md-6 mb-3 mb-md-0 pr-2 pl-0">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.recruiters' | translate }}</div>
@@ -219,13 +219,13 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div *ngIf="canShowDetails" class="col-12 col-md-6 px-2">
+		<div *ngIf="canShowDetails" class="col-12 col-md-6 pl-2 pr-0">
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">
 						{{ 'man_power_plan.hiring_managers' | translate }}
 					</div>
-					<div *ngIf="hiringManagers?.length">
+					<div *ngIf="hiringManagers?.length" class="py-1">
 						<hyr-name-container background="bg-success-100" [names]="hiringManagers"> </hyr-name-container>
 					</div>
 					<p *ngIf="!hiringManagers?.length" class="py-2 m-0">
@@ -236,8 +236,8 @@
 		</div>
 	</div>
 
-	<div class="d-flex flex-column-reverse flex-md-row justify-content-between mx-n3">
-		<div class="col-12 col-md-8 fit-height-content pr-md-2">
+	<div class="d-flex flex-column-reverse flex-md-row justify-content-between">
+		<div class="col-12 col-md-8 fit-height-content pr-md-2 pr-2 pl-0">
 			<ng-container *ngIf="canShowDetails">
 				<hyr-primary-card-wrapper [showHeader]="false">
 					<ng-template #itemTemplate>
@@ -406,7 +406,7 @@
 		</div>
 
 		<div
-			class="col-12 col-md-4 d-flex flex-md-column justify-content-between justify-content-md-start flex-wrap mb-3 fit-height-content no-gutters pl-md-1"
+			class="col-12 col-md-4 d-flex flex-md-column justify-content-between justify-content-md-start flex-wrap mb-3 fit-height-content no-gutters pl-md-1 pl-2 pr-0"
 			*ngIf="jobDetails?.extra_details"
 		>
 			<ng-container *ngFor="let item of mainInfoList">
