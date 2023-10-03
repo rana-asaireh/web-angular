@@ -8,7 +8,9 @@
 	</div>
 	<div class="fs-14">
 		<span class="text-heading"> {{ 'settings.email' | translate }}: </span>
-		<span class="text-color">{{ user.email ? user.email : ('others.not_found' | translate) }}</span>
+		<span class="text-color text-transform-none">{{
+			user.email ? user.email : ('others.not_found' | translate)
+		}}</span>
 	</div>
 	<div class="fs-14">
 		<span class="text-heading"> {{ 'settings.phone_number' | translate }}: </span>

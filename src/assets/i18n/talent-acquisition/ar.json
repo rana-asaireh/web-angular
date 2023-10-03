@@ -225,7 +225,7 @@
         "job_id": "معرّف الوظيفة",
         "hiring_manager": "مدير التوظيف",
         "recruiter": "مسؤول التوظيف",
-        "recruiters": "مسؤولين التوظيف",
+        "recruiters": "مسؤولو التوظيف",
         "feeds": "يزوّد",
         "add_new_notes": "أضف ملاحظات جديدة",
         "press_enter_to_post": "للنشر إضغط على إدخال",
@@ -330,7 +330,7 @@
         "moved_interview_successfully": "تم الإنتقال إلى مرحلة المقابلات بنجاح!",
         "interview_pass_code": "رمز مرور المقابلة",
         "no_cv_found_for_this_candidate": "لا توجد سيرة ذاتية لهذا المرشح",
-        "hiring_managers": "مديري التوظيف",
+        "hiring_managers": "مدراء التوظيف",
         "no_hiring_manager_for_job": "لا يوجد مدراء توظيف لهذه الوظيفة",
         "not_allowed_to_access_this_stage": "غير مسموح الدخول إلى هذه المرحلة!",
         "suggested_Candidates": "المرشحون المقترحون",
@@ -723,6 +723,8 @@
          "contact_information": "معلومات الاتصال",
          "write_your_note_here":"اضف ملاحظاتك هنا",
          "stage_name_has_been_rejected_reason":":تم رفض {{stageName}}، السبب {{reason}}", 
-         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}"
+         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}",
+         "answer ":"الاجابة",
+         "stages_actions_message":"يمكن تحريك المراحل باستخدام الإجراءات السفلية"
         }
 }

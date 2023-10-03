@@ -1,30 +1,5 @@
 @import 'variables.scss';
 
-// .nav-item {
-// 	display: flex;
-// 	align-items: center;
-// 	&:last-child {
-// 		.separator {
-// 			display: none;
-// 		}
-// 	}
-
-// 	.nav-link {
-// 		color: $headings-color;
-// 		opacity: 40%;
-// 		text-transform: capitalize;
-// 		&.active,
-// 		&:focus,
-// 		&:hover {
-// 			opacity: 100%;
-// 			color: $headings-color !important;
-// 		}
-// 		&.active {
-// 			font-weight: bold;
-// 		}
-// 	}
-// }
-
 ::ng-deep {
 	.tab-pane {
 		height: 100% !important;
@@ -43,19 +18,51 @@
 					color: var(--white) !important;
 				}
 			}
-			&:first-of-type {
-				.nav-link {
-					border-radius: 8px 0 0 8px !important;
+
+			@media (min-width: $md) {
+				&:first-of-type {
+					.nav-link {
+						border-radius: 8px 0 0 8px !important;
+					}
 				}
-			}
-			&:last-of-type {
-				.nav-link {
-					border-radius: 0 8px 8px 0 !important;
+				&:last-of-type {
+					.nav-link {
+						border-radius: 0 8px 8px 0 !important;
+					}
 				}
 			}
 		}
-		& > *:not(:last-child) {
-			border-right: $border-width solid $gray-light;
+	}
+
+	[dir='ltr'] {
+		.stages-tabs {
+			& > *:not(:last-child) {
+				@media (min-width: $md) {
+					border-right: $border-width solid $gray-light;
+				}
+			}
+		}
+	}
+
+	[dir='rtl'] {
+		.stages-tabs {
+			.nav-item {
+				&:first-of-type {
+					.nav-link {
+						border-radius: 0 8px 8px 0 !important;
+					}
+				}
+				&:last-of-type {
+					.nav-link {
+						border-radius: 8px 0 0 8px !important;
+					}
+				}
+			}
+			& > *:not(:last-child) {
+				@media (min-width: $md) {
+					border-left: $border-width solid $gray-light;
+				}
+			}
 		}
 	}
 }
