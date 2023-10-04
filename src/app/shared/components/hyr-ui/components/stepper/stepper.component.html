@@ -1,0 +1,23 @@
+<div class="d-flex position-relative">
+	<a
+		*ngIf="!leftDisabled"
+		(click)="scrollLeft()"
+		class="d-flex align-items-center justify-content-center position-absolute scrollbar-arrows cursor-pointer ri-arrow-left-s-fill text-primary rounded-pill left-arrow"
+	>
+	</a>
+	<div
+		class="d-flex overflow-auto scrollable-stage-container"
+		(window:resize)="onResize($event)"
+		#stagesListContainer
+		(scroll)="onScroll()"
+	>
+		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+
+		<a
+			*ngIf="!rightDisabled"
+			(click)="scrollRight()"
+			class="d-flex align-items-center justify-content-center position-absolute scrollbar-arrows cursor-pointer rounded-pill ri-arrow-right-s-fill text-primary right-arrow"
+		>
+		</a>
+	</div>
+</div>

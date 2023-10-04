@@ -1,10 +1,8 @@
 <hyr-modal-wrapper [modalSchema]="schema" (closeButtonClicked)="closeButtonClicked.emit()">
 	<ng-template #itemTemplate>
 		<div class="h-100 d-flex flex-column">
-			<hyr-no-results-found
-				[noResultsFound]="!documents?.length && !isLoading"
-				wraperClasses="min-vh-100"
-			></hyr-no-results-found>
+			<hyr-no-results-found [noResultsFound]="!documents?.length && !isLoading" wraperClasses="min-vh-100">
+			</hyr-no-results-found>
 			<div class="mx-n1" *ngIf="documents?.length && !isLoading">
 				<hyr-application-documents-list [documents]="documents"></hyr-application-documents-list>
 			</div>
@@ -15,7 +13,8 @@
 					class="mr-auto"
 					type="btn-secondary"
 					(clicked)="downloadAllFiles()"
-				></hyr-button>
+				>
+				</hyr-button>
 			</ng-template>
 		</div>
 	</ng-template>

@@ -1,4 +1,4 @@
-<div class="row mx-3">
+<div class="row mx-n1">
 	<hyr-offcanvas-wrapper
 		[offcanvasSchema]="offcanvasSchema"
 		(offcanvasClicked)="isFilterShown = false"
@@ -6,6 +6,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#agencySearchFilterBuilder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="agenciesSchema"
@@ -34,7 +35,7 @@
 					class="w-lg-100"
 					icon="ri-add-circle-fill"
 					size="btn-lg"
-					label="agency.add_new_agency"
+					label="settings.form_builder.add_new"
 					(clicked)="showAddNewAgencyModal()"
 					*ngIf="canCreate"
 					[block]="true"

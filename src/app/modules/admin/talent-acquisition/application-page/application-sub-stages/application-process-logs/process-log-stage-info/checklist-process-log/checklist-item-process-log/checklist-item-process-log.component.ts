@@ -1,7 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import {
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -44,6 +46,7 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 		private listService: ListService,
 		private modalService: NgbModal,
 		private visaManagementService: VisaManagementService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -148,5 +151,15 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 			)
 			.catch(() => {})
 			.finally();
+	}
+
+	openReasonModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.modalSchema = {
+			title: this.translateService.instant('talent_acquisition.reason'),
+			isSubmitButtonShown: false,
+		};
+
+		modalReference.componentInstance.body = this.lastAction?.response?.reason;
 	}
 }

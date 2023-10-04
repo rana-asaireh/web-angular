@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -35,6 +35,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 	styleUrls: ['./stages-v2.component.scss'],
 })
 export class StagesV2Component implements OnInit, OnDestroy {
+	@Output() resetSearch = new EventEmitter();
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
@@ -423,6 +424,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getApplicantsList(this.jobId, this.activeStage?._id, 1, this.urlParams);
 		}
+		this.resetSearch.emit(true);
 	}
 
 	reset(): void {
