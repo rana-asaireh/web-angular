@@ -12,8 +12,6 @@ import { schema } from '@v2/profile-v2/schemas/schema';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { Translation } from '@shared/models/translations.model';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 @Component({
@@ -26,37 +24,6 @@ export class ApplicationProfileComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	schema = schema;
 	schemaUtils = {
-		apiCalls: {
-			professionalInformation: (data: { [key: string]: string }, index: number) =>
-				this.apiCallFunctionTemplate('submitProfessionalInformation', 'professional_information', data, index),
-			personalInformation: (data: { [key: string]: string }, index: number) =>
-				this.apiCallFunctionTemplate('submitPersonalInformation', 'personal_information', data, index),
-			workExperiences: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
-				this.apiCallFunctionTemplate('submitWorkExperiences', 'work_experiences', data, index),
-			education: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
-				this.apiCallFunctionTemplate('submitEducation', 'education', data, index),
-			certificates: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
-				this.apiCallFunctionTemplate('submitCertificates', 'certificates', data, index),
-			tags: (data: { tags: any }, index: number) => {
-				const formattedTags: { tags: { name: string }[] } = { tags: [] };
-				data.tags = [...data.tags, ...(this.fields.tags.filter(item => item.created_by_employer) || [])];
-				formattedTags.tags = data.tags?.map((tag: Tag | { label: string }) => {
-					if (isObject(tag) && 'label' in tag) {
-						tag = tag as { label: string };
-						return { name: tag.label };
-					}
-					if (isObject(tag) && 'name' in tag) {
-						return { name: tag.name };
-					}
-					return { name: tag };
-				});
-				this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);
-			},
-			summary: (data: { [key: string]: string }, index: number) =>
-				this.apiCallFunctionTemplate('submitSummary', 'other_information', data, index),
-			customSection: (data: { [key: string]: string }, index: number) =>
-				this.apiCallFunctionTemplate('updateCustomField', 'other_information', data, index),
-		},
 		pipe: {
 			age: (data: string) => this.agePipe.transform(data),
 			date: (key: string, field: any) => {
@@ -142,26 +109,13 @@ export class ApplicationProfileComponent implements OnInit {
 		private agePipe: AgePipe,
 		private translateService: TranslateService,
 		private tagsService: TagsService,
-		private toastService: ToastService,
 		private localizedDate: LocalizedDatePipe,
 		private currentUser: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
-		console.log('fields', this.fields);
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.websiteSettings = settings;
-		});
-	}
-
-	apiCallFunctionTemplate(apiName: string, messageName: string, data: unknown, _: number): void {
-		this.profileService?.[apiName](data).subscribe(() => {
-			this.showToastMessage(messageName);
-		});
-	}
-	showToastMessage(sectionName: string): void {
-		this.toastService.show('job_seeker.' + sectionName + '_update_success', {
-			classname: 'bg-success text-light',
 		});
 	}
 }
