@@ -6,6 +6,9 @@
 	outline: 1px solid $gray-light;
 	background-color: $light-bg3;
 }
+.first-step {
+	border-radius: $border-radius-md 0 0 $border-radius-md;
+}
 
 .triangle {
 	// using clip-path
@@ -20,8 +23,11 @@
 	border-style: solid;
 	border-color: #e5e5e5;
 }
-
+.first-step.last-step {
+	border-radius: $border-radius-md;
+}
 .last-step {
+	border-radius: 0 $border-radius-md $border-radius-md 0;
 	.triangle {
 		display: none;
 	}
@@ -30,7 +36,17 @@
 .step-name-container {
 	width: 100px;
 }
-
+@media (max-width: $xl) {
+	.last-step {
+		border-radius: 0 0 $border-radius-md $border-radius-md;
+	}
+	.first-step {
+		border-radius: $border-radius-md $border-radius-md 0 0;
+	}
+	.first-step.last-step {
+		border-radius: $border-radius-md;
+	}
+}
 :host-context([dir='rtl']) {
 	.triangle {
 		right: inherit;
