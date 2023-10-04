@@ -5,6 +5,7 @@
 	height: 63px;
 	outline: 1px solid $gray-light;
 	background-color: $light-bg3;
+	margin-bottom: 10px;
 }
 .first-step {
 	border-radius: $border-radius-md 0 0 $border-radius-md;
@@ -60,12 +61,19 @@
 			bottom: -9px;
 			border-width: 1px 1px 0 0;
 		}
+		.last-step {
+			border-radius: 0 0 $border-radius-md $border-radius-md;
+		}
+		.first-step {
+			border-radius: $border-radius-md $border-radius-md 0 0;
+		}
 	}
 }
 
 @media (max-width: $xl) {
 	.steps {
 		width: 100%;
+		margin-bottom: 0;
 	}
 
 	.triangle {
