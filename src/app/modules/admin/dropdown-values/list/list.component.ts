@@ -396,7 +396,7 @@ export class ListComponent implements OnInit, OnChanges {
 				this.newItemIndex = list.length;
 			}
 
-			list.splice(this.newItemIndex, 0, event.data);
+			list.splice(this.newItemIndex - 1, 0, event.data);
 		}
 	}
 
@@ -410,6 +410,21 @@ export class ListComponent implements OnInit, OnChanges {
 			if (typeof this.newItemIndex === 'undefined') {
 				this.newItemIndex = list.length;
 			}
+			console.log(
+				this.newItemIndex > oldItemIndex
+					? this.newItemIndex
+					: oldItemIndex - this.newItemIndex === 1
+					? oldItemIndex
+					: this.newItemIndex + 1,
+			);
+
+			console.log(
+				(this.newItemIndex > oldItemIndex
+					? this.newItemIndex
+					: oldItemIndex - this.newItemIndex === 1
+					? oldItemIndex
+					: this.newItemIndex + 1) - 2,
+			);
 			// handled ordering with it's special cases
 			this.objectToSave = {
 				...item,
@@ -419,7 +434,7 @@ export class ListComponent implements OnInit, OnChanges {
 						? this.newItemIndex
 						: oldItemIndex - this.newItemIndex === 1
 						? oldItemIndex
-						: this.newItemIndex + 1) - 1
+						: this.newItemIndex + 1) - 2
 				].order,
 			};
 			this.dndEffectAllowed = 'none';
