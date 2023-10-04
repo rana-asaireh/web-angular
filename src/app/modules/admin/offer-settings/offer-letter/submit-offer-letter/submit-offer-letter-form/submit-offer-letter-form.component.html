@@ -30,26 +30,25 @@
 						(changed)="editorInputChanged($event)"
 						[editorData]="offerLetterItemDetails?.content || ''"
 					></hyr-editor>
+					<div class="d-flex col-12 justify-content-end border-top mt-4">
+						<hyr-button
+							label="settings.offer_settings.preview"
+							type="button"
+							(clicked)="preview()"
+							classes="btn-primary mx-2 mt-3 px-3"
+							[loading]="isLoading"
+							[disabled]="!editorContent"
+						>
+						</hyr-button>
+						<hyr-button
+							[label]="action === 'create' ? 'others.save' : 'settings.offer_settings.update'"
+							classes="btn-primary mt-3 px-3"
+							[loading]="isLoading"
+							[disabled]="formGroup.invalid || !editorContent"
+						>
+						</hyr-button>
+					</div>
 				</div>
-			</div>
-
-			<div class="d-flex col-12 justify-content-end border-top mt-4">
-				<hyr-button
-					label="settings.offer_settings.preview"
-					type="button"
-					(clicked)="preview()"
-					classes="btn-primary mx-2 mt-3 px-3"
-					[loading]="isLoading"
-					[disabled]="!editorContent"
-				>
-				</hyr-button>
-				<hyr-button
-					[label]="action === 'create' ? 'others.save' : 'settings.offer_settings.update'"
-					classes="btn-primary mt-3 px-3"
-					[loading]="isLoading"
-					[disabled]="formGroup.invalid || !editorContent"
-				>
-				</hyr-button>
 			</div>
 		</div>
 	</form>
