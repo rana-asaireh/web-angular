@@ -11,6 +11,7 @@ export interface Assessment {
 	description?: string;
 	questions: AssessmentQuestion[];
 	deleted?: boolean;
+	answer?: string;
 }
 
 export interface AssessmentQuestion {
@@ -53,6 +54,7 @@ export interface AssessmentSubmission {
 	answers?: AssessmentSubmissionAnswer[];
 	total_score?: number;
 	active?: boolean;
+	created_at?: string;
 }
 
 export interface SubmissionResponse {

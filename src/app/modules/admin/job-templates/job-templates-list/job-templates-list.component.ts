@@ -81,6 +81,7 @@ export class JobTemplatesListComponent implements OnInit {
 				hideLabelOn: 'lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none',
 				blockOn: 'sm',
 				block: true,
+				fileUploadBtnIcon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					const validateJobTemplateFileObservable = this.jobTemplateService.validateJobTemplateFile(file);
 					validateJobTemplateFileObservable.subscribe(() => {

@@ -106,19 +106,22 @@
 								input.config?.fileUploadType === 'as-button') &&
 							!uploader!.files.length
 						"
-						type="btn-secondary"
-						icon="ri-file-upload-fill"
+						[type]="input?.config?.fileUploadBtnType ??'btn-secondary'"
+						[icon]="input?.config?.fileUploadBtnIcon"
 						size="btn-lg"
 						[label]="
-							'others.upload_key'
-								| translate
-									: {
-											label: input?.config?.uploadButtonLabel
-												? (input?.config?.uploadButtonLabel | translate)
-												: input?.config?.translationsPrefix
-												? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-												: (input['label'] | translate)
-									  }
+							input?.config?.fileUploadBtnWithoutInputLabel
+								? ('others.upload' | translate)
+								: ('others.upload_key'
+								  | translate
+										: {
+												label: input?.config?.uploadButtonLabel
+													? (input?.config?.uploadButtonLabel | translate)
+													: input?.config?.translationsPrefix
+													? (input?.config?.translationsPrefix + '.' + input['label']
+													  | translate)
+													: (input['label'] | translate)
+										  })
 						"
 						[ngClass]="{ 'ml-4 mt-2 upload-btn': input.config?.fileUploadType !== 'as-button' }"
 						[hideLabelOn]="input.config?.hideLabelOn || ''"
