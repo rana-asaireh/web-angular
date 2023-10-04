@@ -5,7 +5,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
-	LETTERS_REGEX,
+	NAME_REGEX,
 	NATIONAL_ID_REGEX,
 	NATIONAL_ID_WITHOUT_MIN_REGEX,
 	PASSWORD_STRENGTH_REGEX,
@@ -37,14 +37,20 @@ export class SignupFormComponent implements OnInit {
 		type: 'text',
 		label: 'signup.first_name',
 		placeholder: 'signup.first_name_placeholder',
-		validation: { required: true, pattern: LETTERS_REGEX, min: 2, max: 50 },
+		validation: { required: true, pattern: NAME_REGEX, min: 2, max: 50 },
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'signup.last_name',
 		placeholder: 'signup.last_name_placeholder',
-		validation: { required: true, pattern: LETTERS_REGEX, min: 2, max: 50 },
+		validation: { required: true, pattern: NAME_REGEX, min: 2, max: 50 },
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
