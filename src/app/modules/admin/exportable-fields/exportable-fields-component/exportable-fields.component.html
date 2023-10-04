@@ -19,12 +19,12 @@
 						dndEffectAllowed="move"
 						(dndDrop)="onDrop($event, includedList)"
 					>
-						<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
+						<div dndPlaceholderRef class="list-dnd-placeholder draggable bg-gray-600 w-100"></div>
 						<div
 							*ngFor="let item of includedList; index as i"
 							dndEffectAllowed="move"
 							[dndDraggable]="item"
-							dndDraggingSourceClass="draggable"
+							dndDraggingClass="draggable"
 							(dndMoved)="onDragMoved(item, includedList)"
 							class="col-12 py-2 px-0 mb-1 align-items-center bg-white rounded"
 						>
