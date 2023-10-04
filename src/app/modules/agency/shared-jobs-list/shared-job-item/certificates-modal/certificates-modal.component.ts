@@ -6,7 +6,7 @@ import { Certificate } from '@shared/models/certificate.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
-import { schema } from '@v2/profile-v2/schemas/schema';
+import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 
 @Component({
 	selector: 'hyr-certificates-modal',
@@ -22,10 +22,12 @@ export class CertificatesModalComponent implements OnInit {
 		title: 'job_seeker.certificates',
 		submitLabel: 'others.update',
 	};
-	constructor(private modal: NgbActiveModal) {}
+	constructor(private modal: NgbActiveModal, private profileSchemaService: ProfileSchemaService) {}
 
 	ngOnInit(): void {
-		this.certificateSchemaFields = schema.find(item => item.section === 'certificates')?.fields[0].children;
+		this.certificateSchemaFields = this.profileSchemaService
+			.getProfileSchema()
+			.find(item => item.section === 'certificates')?.fields[0].children;
 		if (this.certificateSchemaFields) {
 			this.certificateSchemaFields = [...this.certificateSchemaFields];
 		}

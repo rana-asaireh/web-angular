@@ -24,7 +24,6 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { schema } from '@v2/profile-v2/schemas/schema';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -35,6 +34,7 @@ import { Translation } from '@shared/models/translations.model';
 import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { USER_TYPES } from '@shared/constants/users';
 import { Location } from '@angular/common';
+import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -48,7 +48,7 @@ export class ProfileV2Component implements OnInit {
 	isLoading = false;
 	canEdit = false;
 	canShowInternalDatabaseSection = false;
-	schema = schema;
+	schema = this.profileSchemaService.getProfileSchema();
 	editModal?: NgbModalRef;
 	activeSectionIndex?: number = undefined;
 	allFieldsArray: any[] = [];
@@ -189,6 +189,7 @@ export class ProfileV2Component implements OnInit {
 		private tagsService: TagsService,
 		private router: Router,
 		private location: Location,
+		private profileSchemaService: ProfileSchemaService,
 	) {}
 
 	ngOnInit(): void {
