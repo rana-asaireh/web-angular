@@ -1,14 +1,17 @@
-<div *ngIf="input" class="p-4 bg-white">
+<div *ngIf="input" class="d-flex flex-column p-4 bg-white h-100">
 	<span class="fs-16 text-dark font-weight-bold">{{ 'inviews.' + input.key + '.' + input.key | translate }}</span>
 	<span class="fs-13 d-block mt-2">{{ 'inviews.' + input.key + '.' + level | translate }}</span>
-	<hyr-dynamic-input-painter
-		[inputData]="input"
-		[formGroup]="formGroup"
-		(valueChanged)="valueChanged.emit($event)"
-	></hyr-dynamic-input-painter>
+	<div class="d-flex align-items-end flex-1">
+		<hyr-dynamic-input-painter
+			[inputData]="input"
+			[formGroup]="formGroup"
+			class="w-100"
+			(valueChanged)="valueChanged.emit($event)"
+		></hyr-dynamic-input-painter>
+	</div>
 </div>
 
-<div *ngIf="value !== -1" class="p-4 bg-white">
+<div *ngIf="value !== -1" class="p-4 bg-white h-100">
 	<h5 class="font-weight-600 text-center">{{ 'inviews.' + name + '.' + name | translate }}</h5>
 	<hyr-inviews-slider-viewer [value]="value"></hyr-inviews-slider-viewer>
 	<div [class]="'mt-3 text-center font-weight-600 text-' + (level === INVIEWS_LEVEL.HIGH ? 'success' : 'danger')">
