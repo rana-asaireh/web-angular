@@ -545,9 +545,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(
 			_ => {
 				this.toastService.show(
-					this.translateService
-						.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
-						.replace('{next_stage}', this.unsuccessfulStage?.name),
+					this.translateService.instant('talent_acquisition.candidate_moved_to_next_stage_successfully', {
+						next_stage:
+							this.unsuccessfulStage?.translations?.[this.cuurentLanguage]?.name ||
+							this.unsuccessfulStage?.name,
+					}),
 					{
 						classname: 'bg-success text-light',
 					},
