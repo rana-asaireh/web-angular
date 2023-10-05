@@ -84,7 +84,7 @@
         "number_of_selected_interviewees": "عدد من تم اختيارهم من المقابلات :",
         "timezone": "المنطقة الزمنية",
         "Invitations_details": "تفاصيل الدعوات",
-        "ends_must_greator_start": "وقت الانتهاء يجب ان يكون اكبر من وقت البداية",
+        "ends_must_greater_start": "وقت الانتهاء يجب أن يكون أكبر من وقت البداية",
         "ends_date_must_greater_than_start_date": "يجب أن يكون تاريخ الانتهاء أكبر من تاريخ البدء",
         "interview_selection_confirmation": "هل أنت متأكد أنك تريد اختيار الوقت المحدد؟",
         "select_interview_time": "قم بتحديد الوقت الذي يناسبك",
