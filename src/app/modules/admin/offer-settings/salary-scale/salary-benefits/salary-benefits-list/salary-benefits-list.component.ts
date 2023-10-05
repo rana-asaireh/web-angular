@@ -13,6 +13,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Component({
 	selector: 'hyr-salary-benefits-list',
@@ -40,8 +41,10 @@ export class SalaryBenefitsListComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	defaultCurrency = '';
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
+	currentLanguage = '';
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
@@ -110,10 +113,11 @@ export class SalaryBenefitsListComponent implements OnInit {
 	getBenefitNationalities(benefit: any): string {
 		return (
 			benefit?.candidate_nationalities
-				?.map((nationality: any) => {
-					return nationality.job_post;
+				?.map((nationality: DropdownListItem) => {
+					return nationality.translations?.[this.currentLanguage]?.job_post || nationality.job_post;
 				})
-				.join(', ') || 'All'
+				.join(this.translateService.instant('others.comma') + ' ') ||
+			this.translateService.instant('settings.offer_settings.all_nationalities')
 		);
 	}
 }
