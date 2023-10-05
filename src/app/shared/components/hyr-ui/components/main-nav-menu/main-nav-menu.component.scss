@@ -166,3 +166,19 @@
 		padding: 0 !important;
 	}
 }
+
+@keyframes showIcon {
+	0% {
+		display: none;
+	}
+	50% {
+		display: none;
+	}
+	100% {
+		display: inline-block; /* or whatever display property you want */
+	}
+}
+
+.icon-show {
+	animation: showIcon 0.5s ease-in-out;
+}
