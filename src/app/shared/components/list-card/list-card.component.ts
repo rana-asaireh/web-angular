@@ -26,8 +26,11 @@ export class ListCardComponent implements OnInit {
 	@Output() download = new EventEmitter();
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
-
+	iconError = false;
+	icon = '';
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.icon = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.iconPath));
+	}
 }

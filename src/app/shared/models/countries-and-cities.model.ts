@@ -6,6 +6,7 @@ export interface FilterOptions {
 	name?: string;
 	status?: FilterStatusOptions;
 	limit?: number;
+	sort?: string;
 }
 export interface Country {
 	name?: string;
