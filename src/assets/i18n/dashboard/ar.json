@@ -127,6 +127,24 @@
         "rejection_reason": "سبب الرفض",
         "rejected_offers":"العروض المرفوضة",
         "shared_offer_v2": "العرض المُشارَك",
-        "published-active_jobs":"الوظائف الشاغرة"
+        "published-active_jobs":"الوظائف الشاغرة",
+        "job_vacancies_stats":"إحصائيات الوظائف والشواغر",
+        "published_jobs_breakdown":"توزيع الوظائف المنشورة",
+        "no_of_published_jobs":"عدد الوظائف المنشورة",
+        "no_of_active_jobs":"عدد الوظائف النشطة",
+        "variable_days":"{{variable}} يوم ",
+        "active_jobs_ageing":"وقت الوظائف النشطة",
+        "active_vacancies_breakdown":"توزيع الوظائف الشاغرة النشطة",
+        "no_of_vacancies":"عدد الوظائف الشاغرة",
+        "no_of_filled_vacancies":"عدد الوظائف الغير الشاغرة",
+        "no_of_unfilled_vacancies":"عدد الوظائف الشاغرة",
+        "vacancy_analysis":"تحليل الوظيفة الشاغرة",
+        "expired_jobs_status": "حالة الوظائف منتهية الصلاحية",
+        "no_of_expired_jobs":"عدد الوظائف منهية الصلاحية ",
+        "candidate_searches":"بحث المرشحين للوظيفة",
+        "no_of_candidate_searches_run":"عدد عمليات البحث عن المرشحين",
+        "top_keywords_searched":"أهم الكلمات الرئيسية التي تم البحث عنها",
+        "applications_stats":"إحصائيات التطبيقات"
+
         }
 }

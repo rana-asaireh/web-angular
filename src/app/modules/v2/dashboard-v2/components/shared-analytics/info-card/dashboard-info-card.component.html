@@ -1,0 +1,4 @@
+<div class="rounded-lg w-100 no-gutters p-3 mb-1" [ngClass]="info.background ?? 'bg-primary-100'" *ngIf="info">
+	<p class="fs-34 font-weight-bold" [ngClass]="info.countTextColor ?? ''" *ngIf="info?.count">{{ info.count }}</p>
+	<p class="fs-16 mb-0" *ngIf="info?.description">{{ info.description | translate }}</p>
+</div>

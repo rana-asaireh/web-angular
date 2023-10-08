@@ -128,6 +128,24 @@
     "rejection_reason":"Rejection Reason",
     "rejected_offers":"Rejected Offers",
     "shared_offer_v2":"Shared Offer",
-    "published-active_jobs":"Jobs Vacancies"
+    "published-active_jobs":"Jobs Vacancies",
+    "job_vacancies_stats":"JOB & VACANCIES STATS",
+    "published_jobs_breakdown":"Published Jobs Breakdown",
+    "no_of_published_jobs":"No. Of Published Jobs",
+    "no_of_active_jobs":"No. of Active Jobs",
+    "variable_days":"{{variable}} days",
+    "active_jobs_ageing":"Active Jobs ageing",
+    "active_vacancies_breakdown":"Active vacancies Breakdown",
+    "no_of_vacancies":"No. of Vacancies",
+    "no_of_filled_vacancies":"No. of Filled Vacancies",
+    "no_of_unfilled_vacancies":"No. of Unfilled Vacancies",
+    "vacancy_analysis":"Vacancy Analysis",
+    "expired_jobs_status":"Expired Jobs Status",
+    "no_of_expired_jobs":"No. of Expired Jobs",
+    "candidate_searches":"Candidate Searches",
+    "no_of_candidate_searches_run":"No. of Candidate Searches Run",
+    "top_keywords_searched":"Top Keywords Searched",
+    "applications_stats":"Applications Stats"
+
 }
 }
