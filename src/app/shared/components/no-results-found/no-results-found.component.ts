@@ -17,6 +17,7 @@ export class NoResultsFoundComponent implements OnInit {
 	@Input() secondaryLabel = '';
 	@Input() isShowNoFoundmessage = true;
 	@ContentChild('customTemplate') customTemplateRef!: TemplateRef<any>;
+	@ContentChild('customButtonsTemplate') customButtonsTemplateRef!: TemplateRef<any>;
 	constructor() {}
 
 	ngOnInit(): void {}
