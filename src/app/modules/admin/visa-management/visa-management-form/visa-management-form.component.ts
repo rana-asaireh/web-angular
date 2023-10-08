@@ -213,7 +213,6 @@ export class VisaManagementFormComponent implements OnInit {
 
 	onSave(): void {
 		this.form.markAllAsTouched();
-		console.log(this.form);
 		if (this.form.valid) {
 			const payload: VisaManagementItem = {
 				visa_number: this.form.value.visa_number,
