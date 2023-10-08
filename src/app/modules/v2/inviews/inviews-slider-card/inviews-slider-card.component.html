@@ -1,7 +1,7 @@
 <div *ngIf="input" class="d-flex flex-column p-4 bg-white h-100">
 	<span class="fs-16 text-dark font-weight-bold">{{ 'inviews.' + input.key + '.' + input.key | translate }}</span>
 	<span class="fs-13 d-block mt-2">{{ 'inviews.' + input.key + '.' + level | translate }}</span>
-	<div class="d-flex align-items-end flex-1">
+	<div class="d-flex align-items-end flex-fill">
 		<hyr-dynamic-input-painter
 			[inputData]="input"
 			[formGroup]="formGroup"
