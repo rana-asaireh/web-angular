@@ -52,7 +52,7 @@ export class AssessmentQuestionComponent implements OnInit, AfterViewInit {
 		};
 		this.timeInput = {
 			key: 'time',
-			label: 'assessment_builder.assessment.question.time',
+			label: 'assessment_builder.assessment.question.time_new',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
 				exists: true,

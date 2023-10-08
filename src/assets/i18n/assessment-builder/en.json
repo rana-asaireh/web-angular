@@ -15,10 +15,12 @@
         "assessment": {
             "name": "Name",
             "time": "Time (Min)",
+            "time_new": "Time (Min)",
             "score": "Score",
             "pass_score": "Pass Score",
             "description": "Description",
             "update": "Update Assessment",
+            "edit":"Edit Assessment",
             "add_new": "Add New Assessment",
             "default_checkbox_label": "Correct Answer",
             "number_of_questions": "Number Of Questions",
@@ -32,8 +34,12 @@
             "question": {
                 "title": "Title",
                 "time": "Time (Min)",
+                "time_new": "Time (Min)",
                 "weight": "Weight"
-            }
+            },
+            "create_new":"Create New",
+            "questions":"Questions",
+            "question_num":"Question {{num}}"
         }
     }
 }

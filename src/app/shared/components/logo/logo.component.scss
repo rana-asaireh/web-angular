@@ -1,5 +1,8 @@
-a {
+@mixin logo-height() {
 	height: 60px;
+}
+a {
+	@include logo-height;
 	img {
 		//to be discussed
 		max-height: 100%;
@@ -22,4 +25,5 @@ span {
 .default-icon {
 	opacity: 0.5;
 	color: var(--primary);
+	@include logo-height;
 }
