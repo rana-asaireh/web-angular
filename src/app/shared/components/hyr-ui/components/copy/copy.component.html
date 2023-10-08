@@ -14,8 +14,6 @@
 		[ngClass]="[isCopied ? 'bg-success' : 'bg-primary']"
 	>
 		<i class="ri-file-copy-line mr-1"></i>
-		<span [ngClass]="{ 'fs-12': document.dir === 'rtl' }">{{
-			(!isCopied ? 'others.copy' : 'others.copied') | translate
-		}}</span>
+		<span>{{ (!isCopied ? 'others.copy' : 'others.copied') | translate }}</span>
 	</div>
 </div>
