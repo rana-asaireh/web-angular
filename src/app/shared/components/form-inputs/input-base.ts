@@ -39,6 +39,7 @@ export interface FormInputConfig<T> {
 	isFilterField?: boolean;
 	isCropEnabled?: boolean;
 	isColumnOnMobile?: boolean;
+	isThemedRadioGroup?: boolean;
 }
 
 export class InputBase<T = {}> {

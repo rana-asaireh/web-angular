@@ -69,7 +69,11 @@
 		class="btn-group btn-group-toggle w-100"
 		ngbRadioGroup
 		[formControlName]="input.key"
-		[ngClass]="[input.config?.classes ? input.config?.classes : '', block ? 'w-100' : '']"
+		[ngClass]="[
+			input.config?.classes ? input.config?.classes : '',
+			block ? 'w-100' : '',
+			input?.config?.isThemedRadioGroup ? 'themed-radio-group' : ''
+		]"
 	>
 		<div
 			ngbButtonLabel

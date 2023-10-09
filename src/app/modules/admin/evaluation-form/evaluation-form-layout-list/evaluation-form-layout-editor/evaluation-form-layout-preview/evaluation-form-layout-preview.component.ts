@@ -94,7 +94,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				.replace(/\$\{candidate_name\}/g, `<div class="d-none">${this.candidateName}</div>`)
 				.replace(
 					/\$\{interviewers\}/g,
-					`<div class="d-none">${this.interviewers
+					`<div>${this.interviewers
 						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
 						?.join(this.translateService.instant('others.comma') + ' ')}</div>`,
 				)
@@ -179,9 +179,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	}
 
 	submitEvaluationForm(submit: boolean): void {
-		console.log('formValue', this.formValue);
-		console.log('submit', submit);
-
 		const haveFreeQuestionsUniqueName = this.evaluationFormService.freeQuestionsNamesValid(
 			this.categories,
 			this.form,
