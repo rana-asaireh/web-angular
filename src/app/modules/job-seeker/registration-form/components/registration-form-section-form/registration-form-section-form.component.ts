@@ -420,6 +420,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		const subFieldControlValue = this.subFieldGroup(sectionIndex, fieldIndex, compositeIndex, fieldKey, subFieldKey)
 			.value;
 
+		subfield.validations = {
+			...subfield.validations,
+			...(isNotNullable(subFieldControlValue?.max) && { max: subFieldControlValue?.max }),
+			...(isNotNullable(subFieldControlValue?.min) && { min: subFieldControlValue?.min }),
+			exists: subFieldControlValue.isRequired,
+		};
+
 		// if is new then no value
 		if (subFieldControlValue.isNew) {
 			subfield.answer = undefined;
@@ -436,12 +443,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		) {
 			subfield.answer = subFieldControlValue?.[subFieldKey];
 		}
-		subfield.validations = {
-			...subfield.validations,
-			...(isNotNullable(subFieldControlValue?.max) && { max: subFieldControlValue?.max }),
-			...(isNotNullable(subFieldControlValue?.min) && { min: subFieldControlValue?.min }),
-			exists: subFieldControlValue.isRequired,
-		};
 		return subfield;
 	}
 
