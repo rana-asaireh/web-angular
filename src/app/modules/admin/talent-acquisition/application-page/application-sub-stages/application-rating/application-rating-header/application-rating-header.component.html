@@ -1,19 +1,22 @@
-<div class="bg-white p-3 text-capitalize">
-	<div class="d-flex flex-column mb-2">
-		<hyr-rating [rate]="total" class="fs-20"></hyr-rating>
-		<span class="font-weight-bold text-headings fs-16">{{
-			'talent_acquisition.grade_ratio' | translate: { total: total }
-		}}</span>
-		<span class="text-body fs-14">{{
-			'talent_acquisition.hiring_team_reviews' | translate: { reviews: profileFields.ratings.length }
-		}}</span>
+<div class="text-capitalize">
+	<div class="d-flex justify-content-between mb-3 p-3 border-bottom">
+		<div class="d-flex flex-column row-gap-1">
+			<span class="font-weight-bold text-headings fs-16">
+				{{ 'talent_acquisition.grade_ratio' | translate: { total: total } }}
+			</span>
+			<span class="text-color fs-14">
+				{{ 'talent_acquisition.hiring_team_reviews' | translate: { reviews: profileFields.ratings.length } }}
+			</span>
+		</div>
+		<hyr-rating [rate]="total" [classes]="['fs-25']"></hyr-rating>
 	</div>
-	<div class="row">
+	<div class="d-flex flex-wrap border-bottom no-gutters mb-3">
 		<hyr-reviews-bar
 			*ngFor="let item of ratio; let index = index"
 			[stars]="5 - index"
 			[rate]="ratio[4 - index]"
-			class="col-4 mb-4"
-		></hyr-reviews-bar>
+			class="d-block w-100 col-xl-6 p-3"
+		>
+		</hyr-reviews-bar>
 	</div>
 </div>

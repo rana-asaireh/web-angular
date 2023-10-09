@@ -2,13 +2,15 @@
 	<hyr-primary-card-wrapper
 		[fullHeight]="true"
 		[showHeader]="false"
-		class="flex-grow-1"
+		class="flex-grow-1 stages-actions-message"
 		*ngIf="isStagesActionsMessageVisible"
 	>
 		<ng-template #itemTemplate>
 			<div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
-				<i class="ri-arrow-right-line text-primary fs-30"></i>
-				<span class="text-color mt-4">Stages can be moved using bottom actions</span>
+				<div class="icon-container bg-primary-100 d-flex align-items-center justify-content-center">
+					<i class="ri-arrow-right-line text-primary fs-30"></i>
+				</div>
+				<span class="text-color mt-4">{{ 'talent_acquisition.stages_actions_message' | translate }}</span>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
@@ -104,6 +106,7 @@
 					(clicked)="openAddSurveyModal()"
 				>
 				</hyr-button>
+
 				<div class="col-12">
 					<div *ngIf="canShowAddSurveysButton()" class="mb-3">
 						<hyr-survey-table
@@ -123,7 +126,7 @@
 					</hyr-shared-action>
 
 					<div>
-						<div class="d-md-flex justify-content-md-end">
+						<div class="d-md-flex justify-content-md-end gap-1">
 							<div class="d-flex gap-1">
 								<hyr-button
 									*ngIf="
@@ -142,7 +145,6 @@
 								<hyr-button
 									(clicked)="shareWithApprovers()"
 									label="talent_acquisition.share_with_approvers"
-									classes="btn-primary mr-2"
 									[disabled]="isLoading"
 									*ngIf="
 										canShareInterview &&

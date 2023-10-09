@@ -1,16 +1,25 @@
 <div class="d-flex flex-column text-capitalize">
-	<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
-		<span class="fs-14">{{ 'talent_acquisition.add_new_rating' | translate }}</span>
+	<form [formGroup]="formGroup">
+		<span class="font-weight-bold">{{ 'talent_acquisition.add_new_rating' | translate }}</span>
 		<div class="review-rating">
 			<hyr-rating
 				class="fs-30"
 				[rate]="1"
 				[readonly]="false"
 				(rateChanged)="rateChanged($event)"
-				[classes]="['text-primary']"
-			></hyr-rating>
+				[classes]="['text-black']"
+			>
+			</hyr-rating>
 			<hyr-form-input [form]="formGroup" [input]="comment"></hyr-form-input>
 		</div>
-		<hyr-button label="talent_acquisition.rate" [disabled]="formGroup.invalid" buttonType="submit"> </hyr-button>
+		<div class="d-lg-flex justify-content-end mt-3">
+			<hyr-button
+				label="talent_acquisition.rate"
+				[disabled]="formGroup.invalid"
+				size="btn-lg"
+				(clicked)="onSubmit()"
+			>
+			</hyr-button>
+		</div>
 	</form>
 </div>
