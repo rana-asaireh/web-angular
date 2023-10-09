@@ -1,20 +1,10 @@
 <div class="p-3 d-flex flex-column row-gap-2" *ngIf="form">
 	<div class="d-flex flex-column row-gap-3">
-		<div>
-			<hyr-form-input [form]="form" [input]="projectLocation"></hyr-form-input>
-		</div>
-		<div>
-			<hyr-form-input [form]="form" [input]="projectName"></hyr-form-input>
-		</div>
-		<div>
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="functionalArea"></hyr-dynamic-input-painter>
-		</div>
-		<div>
-			<hyr-form-input [form]="form" [input]="jobTitle"></hyr-form-input>
-		</div>
-		<div>
-			<hyr-form-input [form]="form" [input]="grade"></hyr-form-input>
-		</div>
+		<hyr-form-input [form]="form" [input]="projectLocation"></hyr-form-input>
+		<hyr-form-input [form]="form" [input]="projectName"></hyr-form-input>
+		<hyr-dynamic-input-painter [formGroup]="form" [inputData]="functionalArea"></hyr-dynamic-input-painter>
+		<hyr-form-input [form]="form" [input]="jobTitle"></hyr-form-input>
+		<hyr-form-input [form]="form" [input]="grade"></hyr-form-input>
 	</div>
 
 	<hyr-button

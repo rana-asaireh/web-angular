@@ -19,13 +19,7 @@
 		icon="ri-close-line"
 	></hyr-button>
 </div>
-<div
-	class="modal-body text-left"
-	[ngClass]="[
-		modalSchema.type === MODAL_TYPE.INFO ? 'modal-body-info' : '',
-		modalSchema?.isWithoutPadding ? 'without-padding' : ''
-	]"
->
+<div class="modal-body text-left" [ngClass]="{ 'modal-body-info': modalSchema.type === MODAL_TYPE.INFO }">
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 </div>
 <div

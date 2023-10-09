@@ -1,6 +1,6 @@
 <form [formGroup]="formGroup" class="h-100">
 	<div class="row no-gutters justify-content-between h-100 row-gap-2">
-		<hyr-primary-card-wrapper [withPadding]="false" class="col-12 col-xxl-4 pr-md-2">
+		<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true" class="col-12 col-xxl-4 pr-xxl-2">
 			<ng-template #headerTemplate>
 				<ul ngbNav #nav="ngbNav" class="gap-2" [(activeId)]="activeOfferInformationTab">
 					<li ngbNavItem="offer_information">
@@ -198,7 +198,7 @@
 
 						<div
 							class="flex-grow-1"
-							[ngClass]="[isOfferEditModeActive ? 'w-100' : 'ml-xxxl-2']"
+							[ngClass]="[isOfferEditModeActive ? 'w-100' : '']"
 							*ngIf="editableMode && isMatchedBenefitsClicked"
 						>
 							<hyr-button
@@ -240,7 +240,7 @@
 			[withH100]="true"
 			[showHeader]="false"
 			[withPadding]="false"
-			class="col-12 col-xxl-8 pl-md-2"
+			class="col-12 col-xxl-8 pl-xxl-2"
 		>
 			<ng-template #itemTemplate>
 				<ul
@@ -265,8 +265,8 @@
 									(changed)="offerEditorInputChanged($event)"
 									[editorData]="offerEditorContent"
 									[isDisabled]="!isOfferEditModeActive"
-									[withoutBorder]="true"
-									[withoutBottom]="true"
+									[withBorder]="false"
+									[withBottom]="false"
 								>
 								</hyr-editor>
 								<label class="text-danger fs-13 my-2" *ngIf="!offerEditorContent && submitted">
@@ -286,8 +286,8 @@
 									(changed)="routingDocEditorInputChanged($event)"
 									[editorData]="routingDocEditorContent"
 									[isDisabled]="!isOfferEditModeActive"
-									[withoutBorder]="true"
-									[withoutBottom]="true"
+									[withBorder]="false"
+									[withBottom]="false"
 								></hyr-editor>
 								<label class="text-danger fs-13 my-2" *ngIf="!routingDocEditorContent && submitted">
 									{{ 'validation.is_required' | translate }}

@@ -30,8 +30,8 @@ export class EditorComponent implements OnInit, OnChanges {
 		autoGrow_maxHeight: 800,
 		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
 	};
-	@Input() withoutBorder = false;
-	@Input() withoutBottom = false;
+	@Input() withBorder = true;
+	@Input() withBottom = true;
 
 	inputChange: Subject<any> = new Subject<any>();
 	data = '';

@@ -44,7 +44,6 @@ export class ShareOfferModalComponent implements OnInit {
 				: this.isApproversFirst && this.canUpdateApprovers && !this.approversUpdated && this.levels?.length
 				? 'talent_acquisition.update_and_share'
 				: 'others.share',
-		isWithoutPadding: true,
 		isWithBorder: true,
 	};
 	users = [];

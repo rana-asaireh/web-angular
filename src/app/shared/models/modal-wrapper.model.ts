@@ -8,7 +8,6 @@ export interface ModalWrapper {
 	size?: string;
 	type?: modalType;
 	isWithBorder?: boolean;
-	isWithoutPadding?: boolean;
 }
 
 export type modalType = 'danger' | 'submit' | 'info';
