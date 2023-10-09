@@ -90,6 +90,7 @@ import { RescheduleInterviewRequestModalComponent } from './application-page/app
 import { BulkFeedbackFileUploadCheckModalComponent } from './components/bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
 import { BulkInterviewComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/bulk-interview/bulk-interview.component';
 import { InviewsModule } from '@v2/inviews/inviews.module';
+import { ApplicationDocumentsListDetailsComponent } from './application-page/application-sub-stages/application-documents-list-details/application-documents-list-details.component';
 
 const declarations = [
 	StagesListComponent,
@@ -176,6 +177,7 @@ const declarations = [
 		InterviewSuggestedDatesComponent,
 		RescheduleInterviewRequestModalComponent,
 		BulkInterviewComponent,
+		ApplicationDocumentsListDetailsComponent,
 	],
 	imports: [
 		CommonModule,

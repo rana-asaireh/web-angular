@@ -35,9 +35,8 @@ export class StepperComponent implements OnInit, AfterViewInit {
 		sideBarStatus: boolean = this.mainNavMenu.hideSlider,
 	): void {
 		const isSideBarClosed = navBarStatus || localStorage.getItem('navbarStatus') === 'true';
-		console.log(isSideBarClosed, isSideBarClosed ? 48 : 202);
 		if (this.stagesListContainer) {
-			this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${value}px - ( 5rem + ${
+			this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${value}px - ( 6rem + ${
 				isSideBarClosed ? 48 : 202
 			}px + ${!sideBarStatus ? 316 : 0}px))`;
 		}

@@ -33,6 +33,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	lang = '';
 	enLanguage = LANGUAGE.EN.toUpperCase();
 	websiteSettings!: WebsiteSettings;
+	isProcessLogCollapsed: { [key in number]: boolean } = {};
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -45,6 +46,19 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	ngOnInit(): void {
 		this.getProcessLogs(this.application._id);
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	hasStageInfo(processLog: ProcessLog): boolean {
+		return (
+			!!processLog?.interviews?.length ||
+			!!processLog?.offers?.length ||
+			!!processLog?.assessment_submissions?.length ||
+			!!processLog?.checklist?.length
+		);
+	}
+
+	processLogCollapsedChange(index: number): void {
+		this.isProcessLogCollapsed[index] = !this.isProcessLogCollapsed[index];
 	}
 
 	getInviewsReport(inviewsProcessLog?: InviewsProcessLog): void {
@@ -60,6 +74,10 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			this.logs = data;
 			this.translateCommentStageName();
 			this.logs.reverse();
+
+			this.logs.forEach((_, index) => {
+				this.isProcessLogCollapsed[index] = true;
+			});
 		});
 	}
 
