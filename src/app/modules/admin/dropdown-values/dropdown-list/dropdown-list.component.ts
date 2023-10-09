@@ -94,27 +94,30 @@ export class DropdownListComponent implements OnInit {
 			inputValue: '',
 			fields: translationFields,
 		};
-		this.dropdownValuesPopupService
-			.openCreatePopup(this.translateService.instant('settings.dropdown_values.' + (item ? 'update' : 'add')), [
-				nameFields,
-			])
-			.result.then(
-				(result: any) => {
-					// create or update
-					const payload: { name: string; translations: any } = { name: '', translations: {} };
-					Object.keys(result.translations).forEach(key => {
-						result.translations[key] = { name: result.translations[key] };
-					});
-					payload.translations = result.translations;
-					payload.name = item ? item.name : payload.translations.EN.name;
-					if (item) {
-						this.updateItem(item._id, payload);
-					} else {
-						this.createItem(payload);
-					}
-				},
-				() => {},
-			);
+
+		const translateTitle = item
+			? this.translateService.instant('settings.dropdown_values.update')
+			: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+					dropdown_value: this.translateService.instant(this.headerTitle),
+			  });
+
+		this.dropdownValuesPopupService.openCreatePopup(translateTitle, [nameFields]).result.then(
+			(result: any) => {
+				// create or update
+				const payload: { name: string; translations: any } = { name: '', translations: {} };
+				Object.keys(result.translations).forEach(key => {
+					result.translations[key] = { name: result.translations[key] };
+				});
+				payload.translations = result.translations;
+				payload.name = item ? item.name : payload.translations.EN.name;
+				if (item) {
+					this.updateItem(item._id, payload);
+				} else {
+					this.createItem(payload);
+				}
+			},
+			() => {},
+		);
 	}
 
 	updateItem(id: string, payload: any): void {

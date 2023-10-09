@@ -11,7 +11,6 @@
         "language_direction": "اتجاه اللغة",
         "rtl": "من اليمين إلى اليسار",
         "ltr": "من اليسار إلى اليمين",
-        "add_language": "اضافة لغة",
         "update_language": "تحديث اللغة",
         "is_default_language": "تعيين لغة افتراضية؟",
         "dictionary_language_added_successfully": "تم إضافة اللغة بنجاح",

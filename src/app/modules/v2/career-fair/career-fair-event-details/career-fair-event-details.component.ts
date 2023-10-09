@@ -92,6 +92,8 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	deleteEvent(event: CareerFairEvent): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('career_fair_events.delete_confirmation_msg');
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+
 		modal.result.then(() => {
 			this.careerFairEventsService.deleteEvent(event._id, !!event.deleted).subscribe(() => {
 				this.toastService.show(this.translateService.instant('career_fair_events.event_deleted_successfully'), {

@@ -248,8 +248,11 @@ export class CountriesAndCitiesComponent implements OnInit {
 				inputValue: '',
 			};
 		});
+		const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
+			dropdown_value: this.translate.instant('settings.dropdown_values.country'),
+		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
+			.openCreatePopup(translateTitle, [
 				{
 					inputName: 'translations',
 					inputValue: '',
@@ -346,8 +349,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
 				item[this.type + '_enabled']
-					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
-					: this.translate.instant('Restore'),
+					? this.translate.instant('settings.dropdown_values.delete')
+					: this.translate.instant('settings.dropdown_values.restore'),
 				item[this.type + '_enabled']
 					? this.translate.instant(deleteMsg)
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
@@ -388,8 +391,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 			};
 		});
 		if (this.selectedCountry) {
+			const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
+				dropdown_value: this.translate.instant(
+					this.isUniversity ? 'settings.dropdown_values.university' : 'settings.dropdown_values.city',
+				),
+			});
 			this.dropdownValuesPopupService
-				.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
+				.openCreatePopup(translateTitle, [
 					{
 						inputName: 'translations',
 						inputValue: '',
@@ -518,7 +526,9 @@ export class CountriesAndCitiesComponent implements OnInit {
 	onDeleteCity(item: any): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.delete')
+					: this.translate.instant('settings.dropdown_values.restore'),
 				item[this.type + '_enabled']
 					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),

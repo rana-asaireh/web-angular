@@ -77,9 +77,11 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		if (layout.deleted) {
 			// restore
 			modal.componentInstance.body = this.translateService.instant('settings.theme.layout_restore_confirmation');
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			// delete
 			modal.componentInstance.body = this.translateService.instant('settings.theme.layout_delete_confirmation');
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 		modal.result
 			.then(

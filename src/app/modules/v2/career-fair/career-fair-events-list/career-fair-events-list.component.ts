@@ -98,6 +98,9 @@ export class CareerFairEventsListComponent implements OnInit {
 				? 'career_fair_events.restore_confirmation_msg'
 				: 'career_fair_events.delete_confirmation_msg',
 		);
+		modal.componentInstance.header = this.translateService.instant(
+			event.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
+		);
 		modal.result.then(() => {
 			this.careerFairEventsService.deleteEvent(event._id, !!event.deleted).subscribe(() => {
 				this.toastService.show(

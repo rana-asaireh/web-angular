@@ -112,6 +112,7 @@ export class SurveyBuilderListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant('settings.survey.delete_form_modal_text_confirm', {
 			form: name,
 		});
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 
 		modal.result
 			.then(result => {
