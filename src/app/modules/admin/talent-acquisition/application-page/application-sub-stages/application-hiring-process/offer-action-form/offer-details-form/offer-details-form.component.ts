@@ -1263,7 +1263,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Job_Unit_Ar}',
 				value: this.getOrgStructureUnit(LANGUAGE.AR) || '',
 			},
-
+			{
+				name: '${Base_Salary}',
+				value: this.formGroup?.get('salaryToBeOffer')?.value,
+			},
 			{
 				name: '${Applicant_Name_Ar}',
 				value:
