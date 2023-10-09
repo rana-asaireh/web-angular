@@ -11,6 +11,11 @@ export interface Assessment {
 	description?: string;
 	questions: AssessmentQuestion[];
 	deleted?: boolean;
+	created_at?: string;
+	created_by?: {
+		at: string;
+		first: string;
+	};
 	answer?: string;
 }
 

@@ -1644,7 +1644,7 @@
             "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",
-            "add_new_visa": "إنشاء تأشيرة جديدة",
+            "create_new_visa": "إنشاء تأشيرة جديدة",
             "visa_number": "رقم التأشيرة",
             "end_date": "تاريخ الانتهاء",
             "update_visa": "تحديث التأشيرة",

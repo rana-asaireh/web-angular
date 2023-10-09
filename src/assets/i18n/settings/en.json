@@ -1671,7 +1671,7 @@
         "job_seeker_sequential_id": "Candidate Referance Id",
         "candidate": "Candidate",
         "visa_management": "Visa Management",
-        "add_new_visa": "Add New Visa",
+        "create_new_visa": "Create New Visa",
         "visa_number": "Visa Number",
         "end_date": "End Date",
         "update_visa": "Update Visa",

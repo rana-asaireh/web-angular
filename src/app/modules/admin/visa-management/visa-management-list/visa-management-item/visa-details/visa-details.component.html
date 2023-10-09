@@ -1,7 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="d-flex justify-content-between text-left">
-			<div>
+		<div class="d-flex justify-content-between text-left text-wrap">
+			<div class="pr-4">
 				<div class="d-flex flex-column mb-2">
 					<span class="fs-14 text-heading font-weight-bold mb-1">
 						{{ 'settings.visa_management.visa_number' | translate }}
@@ -24,17 +24,13 @@
 					<span class="fs-14 text-heading font-weight-bold mb-1">
 						{{ 'settings.visa_management.issue_date' | translate }}
 					</span>
-					<span class="fs-14 text-color"
-						><hyr-date class="col-md-7 fs-15" [date]="visa.visa_issue_date" formatType="date"></hyr-date
-					></span>
+					<hyr-date class="fs-14 text-color" [date]="visa.visa_issue_date" formatType="date"></hyr-date>
 				</div>
 				<div class="d-flex flex-column mb-2">
 					<span class="fs-14 text-heading font-weight-bold mb-1">
 						{{ 'settings.visa_management.end_date' | translate }}
 					</span>
-					<span class="fs-14 text-color"
-						><hyr-date class="col-md-7 fs-15" [date]="visa.visa_end_date" formatType="date"></hyr-date
-					></span>
+					<hyr-date class="fs-14 text-color" [date]="visa.visa_end_date" formatType="date"></hyr-date>
 				</div>
 				<div class="d-flex flex-column mb-2">
 					<span class="fs-14 text-heading font-weight-bold mb-1">
