@@ -1,4 +1,4 @@
-<div class="d-flex flex-column row-gap-2 text-left text-wrap">
+<div class="d-flex flex-column row-gap-2 text-left">
 	<div class="d-flex flex-wrap justify-content-between align-items-baseline mb-2">
 		<h4 class="text-color">{{ 'talent_acquisition.applicant_details' | translate }}</h4>
 		<hyr-back
@@ -59,8 +59,8 @@
 		</hyr-application-stages>
 	</div>
 
-	<div class="d-flex flex-column flex-xl-row row-gap-2 no-gutters">
-		<hyr-primary-card-wrapper class="col-xl-3 pr-xl-2" [showHeader]="false" [withPadding]="false">
+	<div class="d-flex flex-column flex-xxxl-row row-gap-2 no-gutters">
+		<hyr-primary-card-wrapper class="col-xxxl-4 pr-xxxl-2" [showHeader]="false" [withPadding]="false">
 			<ng-template #itemTemplate>
 				<div class="d-flex flex-wrap gap-1 p-3">
 					<div>
@@ -149,7 +149,7 @@
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
-		<div class="col-auto col-xl-9 pl-xl-2">
+		<div class="col-auto col-xxxl-8 pl-xxxl-2">
 			<hyr-application-sub-stages
 				[stageToView]="stageToView"
 				[stages]="stages"
