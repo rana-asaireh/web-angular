@@ -132,7 +132,8 @@ export class JobSubmitComponent implements OnInit {
 			!this.currentUserService.isSuperAdmin() &&
 			!this.websiteSettings?.edit_job_on_request &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-			(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish);
+			(this.jobPostSubmitService.isEditOnBudgetedVacancies ||
+				!!(!this.isPublish && this.activatedRoute?.snapshot?.params?.id));
 
 		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
