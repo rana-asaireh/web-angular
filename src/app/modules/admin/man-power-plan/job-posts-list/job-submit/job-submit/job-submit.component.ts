@@ -128,7 +128,6 @@ export class JobSubmitComponent implements OnInit {
 		this.isPublish = !!this.activatedRoute?.snapshot?.queryParams?.publish;
 		this.isDisabled =
 			this.currentUserService.isHiringManager() &&
-			!this.currentUserService.isRecruiter() &&
 			!this.currentUserService.isSuperAdmin() &&
 			!this.websiteSettings?.edit_job_on_request &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
