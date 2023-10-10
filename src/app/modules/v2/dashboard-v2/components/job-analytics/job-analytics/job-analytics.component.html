@@ -4,9 +4,9 @@
 		<hyr-primary-card-wrapper class="col-lg-4 col-12 mb-3" [fullHeight]="true">
 			<ng-template #headerTemplate>{{ 'dashboard.published_jobs_breakdown' | translate }}</ng-template>
 			<ng-template #itemTemplate>
-				<hyr-dashboard-info-card
-					[info]="{ count: 531, description: 'dashboard.no_of_published_jobs' }"
-				></hyr-dashboard-info-card>
+				<hyr-dashboard-info-card [info]="{ count: 531, description: 'dashboard.no_of_published_jobs' }">
+					<ng-template #itemTemplate>G</ng-template>
+				</hyr-dashboard-info-card>
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 					<hyr-info-with-icon
 						class="col-lg-6 col-12"
@@ -180,5 +180,198 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
-	<h5>{{ 'dashboard.applications_stats' | translate }}</h5>
+	<h5 class="text-primary">{{ 'dashboard.applications_stats' | translate }}</h5>
+	<hyr-primary-card-wrapper>
+		<ng-template #headerTemplate>
+			<div class="d-flex no-gutters w-100 align-items-baseline">
+				<p class="col-2 m-0">Jobs vs Applications</p>
+				<div class="d-flex col-10 justify-content-end">
+					<hyr-dynamic-input-painter
+						[inputData]="applicationStatsFilter"
+						[formGroup]="formGroup"
+						size="md"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="applicationStatsYearFilter"
+						[formGroup]="formGroup"
+						class="col-2"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<div class="d-flex flex-wrap flex-lg-nowrap row-gap-2">
+				<div class="col-12 col-lg-7">
+					<hyr-versus-bar
+						[chartProperties]="{
+							firstChartKey: 'open_vacancies',
+							secondChartKey: 'closed_vacancies',
+							firstChartDescription: 'jobs',
+							secondChartDescription: 'applications'
+						}"
+					></hyr-versus-bar>
+				</div>
+				<div class="border-right my-n3"></div>
+				<div class="d-flex flex-wrap row-gap-1 w-100 px-2">
+					<hyr-dashboard-info-card
+						class="col-12 col-lg-6 px-2"
+						[info]="{ count: 5712, description: 'dashboard.total_no_of_job_views' }"
+					></hyr-dashboard-info-card>
+					<hyr-dashboard-info-card
+						class="col-12 col-lg-6 px-2"
+						[info]="{ count: 500, description: 'dashboard.total_no_of_applications' }"
+					></hyr-dashboard-info-card>
+					<hyr-dashboard-info-card
+						class="col-12 col-lg-6 px-2"
+						[info]="{ count: 750, description: 'dashboard.avg_no_of_views_job' }"
+					></hyr-dashboard-info-card>
+					<hyr-dashboard-info-card
+						class="col-12 col-lg-6 px-2"
+						[info]="{ count: 75, description: 'dashboard.avg_no_of_applications_job' }"
+					></hyr-dashboard-info-card>
+					<hyr-dashboard-info-card
+						class="col-12 px-2"
+						[isCentered]="true"
+						[info]="{ count: 53, description: 'dashboard.application_ratio', postfix: '%' }"
+					></hyr-dashboard-info-card>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<h5 class="text-primary my-3">{{ 'dashboard.jobs_by_countries_and_cities' | translate }}</h5>
+	<div class="d-flex flex-wrap mx-n2">
+		<div class="col-12 col-lg-6 px-2">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-wrap no-gutters">
+						<hyr-dashboard-info-card
+							[info]="{ count: 300, description: 'No. of job by countries' }"
+						></hyr-dashboard-info-card>
+						<div class="d-flex flex-wrap col justify-content-end">
+							<hyr-dynamic-input-painter
+								[inputData]="jobsByCountriesAndCitiesFilter"
+								[formGroup]="formGroup"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								[inputData]="jobsByCountriesAndCitiesStatus"
+								[formGroup]="formGroup"
+								class="col-3"
+							></hyr-dynamic-input-painter>
+						</div>
+					</div>
+					<hyr-versus-bar
+						[chartProperties]="{
+							firstChartKey: 'open_vacancies',
+							secondChartKey: 'closed_vacancies'
+						}"
+					></hyr-versus-bar>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-lg-6 px-2">
+			<hyr-primary-card-wrapper>
+				<ng-template #headerTemplate>
+					<p class="m-0 font-weight-bold">{{ 'dashboard.activities' | translate }}</p>
+					<hyr-dynamic-input-painter
+						[inputData]="activitiesFilter"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</ng-template>
+				<ng-template #itemTemplate>
+					<hyr-scrollable-container-wrapper [hasMaxHeight]="true">
+						<ng-template #itemTemplate>
+							<div class="mb-3" *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]">
+								<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+									<ng-template #itemTemplate>
+										<div class="d-flex flex-wrap bg-primary-100 p-3">
+											<div>
+												<p class="font-weight-bold">Financial manager</p>
+												<!-- <p class="text-color">Financial manager</p> -->
+												<p class="text-color">published on</p>
+												<p class="text-color">interview stage</p>
+												<p class="text-color">Muhammad Move to Salman Faris interview stage</p>
+											</div>
+											<hyr-button
+												type="btn-secondary"
+												label="view Details"
+												class="ml-auto"
+												icon="ri-arrow-down-s-line"
+											></hyr-button>
+										</div>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+							</div>
+						</ng-template>
+					</hyr-scrollable-container-wrapper>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+	<h5 class="text-primary">{{ 'dashboard.applications_stats' | translate }}</h5>
+	<div class="d-flex no-gutters row-gap-2 flex-wrap">
+		<div
+			class="col-12 col-lg-4 px-2"
+			*ngFor="let m of ['By Country', 'By City', 'By Nationality', 'By Age Groups', 'By Education Backgrounds']"
+		>
+			<hyr-primary-card-wrapper>
+				<ng-template #headerTemplate> {{ m }} </ng-template>
+				<ng-template #itemTemplate>
+					<hyr-analysis-bars
+						[analysisItem]="{
+							values: [
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 80, name: 'bla' },
+								{ percentage: 20, name: 'mz' }
+							]
+						}"
+					></hyr-analysis-bars>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-lg-4 px-2">
+			<hyr-primary-card-wrapper>
+				<ng-template #headerTemplate> By Gender</ng-template>
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-wrap">
+						<div class="col-6">
+							<div class="d-flex bg-primary-100 p-3">
+								<i class="ri-men-fill text-primary fs-45"></i>
+								<div>
+									<p class="font-weight-bold fs-34">80%</p>
+									<p>Male</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="d-flex bg-primary-100 p-3">
+								<i class="ri-men-fill text-primary fs-45"></i>
+								<div>
+									<p class="font-weight-bold fs-34">20%</p>
+									<p>Female</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
 </div>

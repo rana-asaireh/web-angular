@@ -144,7 +144,14 @@
         "candidate_searches":"بحث المرشحين للوظيفة",
         "no_of_candidate_searches_run":"عدد عمليات البحث عن المرشحين",
         "top_keywords_searched":"أهم الكلمات الرئيسية التي تم البحث عنها",
-        "applications_stats":"إحصائيات التطبيقات"
+        "applications_stats":"إحصائيات التطبيقات",
+        "total_no_of_job_views":"إجمالي عدد مشاهدات الوظيفة",
+        "total_no_of_applications":"إجمالي عدد الطلبات",
+        "avg_no_of_views_job":"متوسط عدد المشاهدات / الوظيفة",
+        "avg_no_of_applications_job":"متوسط عدد الطلبات / الوظيفة",
+        "application_ratio":"نسبة الطلبات",
+        "jobs_by_countries_and_cities":"الوظائف حسب البلدان والمدن",
+        "activities":"النشاطات"
 
         }
 }

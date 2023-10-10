@@ -1,32 +1,37 @@
-<div>
-	<div class="page-head fs-16 font-weight-bold">{{ title || analysisItem?.name | translate }}</div>
-	<div class="py-2 body-container">
-		<div class="items-list px-1">
-			<div class="my-2" *ngFor="let value of valuesToPopulate">
-				<div class="d-flex justify-content-between fs-13">
-					<span>{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span>
-					<span
-						>{{
-							value?.percentage || (value?.doc_count / total) * 100 | number: NUMBER_ROUND_2_DIGITS
-						}}%</span
-					>
+<hyr-scrollable-container-wrapper>
+	<ng-template #itemTemplate>
+		<div>
+			<div class="page-head fs-16 font-weight-bold">{{ title || analysisItem?.name | translate }}</div>
+			<div class="py-2 body-container">
+				<div class="px-3">
+					<div class="my-3" *ngFor="let value of valuesToPopulate">
+						<div class="d-flex justify-content-between fs-13">
+							<span>{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span>
+							<span
+								>{{
+									value?.percentage || (value?.doc_count / total) * 100
+										| number: NUMBER_ROUND_2_DIGITS
+								}}%</span
+							>
+						</div>
+						<ngb-progressbar
+							height="8px"
+							[value]="value?.percentage || (value?.doc_count / total) * 100"
+						></ngb-progressbar>
+					</div>
 				</div>
-				<ngb-progressbar
-					height="8px"
-					[value]="value?.percentage || (value?.doc_count / total) * 100"
-				></ngb-progressbar>
+				<!-- <hyr-button
+					*ngIf="analysisItem?.values?.length > defaultListLimit || analysisItem?.buckets?.length > defaultListLimit"
+					(clicked)="limit === defaultListLimit ? showMore() : showLess()"
+					[label]="limit === defaultListLimit ? 'dashboard.show_more' : 'dashboard.show_less'"
+				></hyr-button> -->
+				<hyr-no-results-found
+					label="dashboard.no_statistics_available"
+					labelClasses="fs-18"
+					[icon]="{ size: 'fs-35', name: 'show_chart' }"
+					[noResultsFound]="!valuesToPopulate.length"
+				></hyr-no-results-found>
 			</div>
 		</div>
-		<hyr-button
-			*ngIf="analysisItem?.values?.length > defaultListLimit || analysisItem?.buckets?.length > defaultListLimit"
-			(clicked)="limit === defaultListLimit ? showMore() : showLess()"
-			[label]="limit === defaultListLimit ? 'dashboard.show_more' : 'dashboard.show_less'"
-		></hyr-button>
-		<hyr-no-results-found
-			label="dashboard.no_statistics_available"
-			labelClasses="fs-18"
-			[icon]="{ size: 'fs-35', name: 'show_chart' }"
-			[noResultsFound]="!valuesToPopulate.length"
-		></hyr-no-results-found>
-	</div>
-</div>
+	</ng-template>
+</hyr-scrollable-container-wrapper>

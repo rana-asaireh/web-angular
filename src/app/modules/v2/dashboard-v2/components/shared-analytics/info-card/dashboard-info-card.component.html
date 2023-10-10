@@ -1,4 +1,14 @@
-<div class="rounded-lg w-100 no-gutters p-3 mb-1" [ngClass]="info.background ?? 'bg-primary-100'" *ngIf="info">
-	<p class="fs-34 font-weight-bold" [ngClass]="info.countTextColor ?? ''" *ngIf="info?.count">{{ info.count }}</p>
-	<p class="fs-16 mb-0" *ngIf="info?.description">{{ info.description | translate }}</p>
+<div class="d-flex flex-wrap flex-lg-nowrap" *ngIf="info" [ngClass]="[info.background ?? 'bg-primary-100']">
+	<div
+		class="d-flex flex-column rounded-lg w-100 no-gutters p-3 mb-1"
+		[ngClass]="[isCentered ? 'align-items-center' : '']"
+	>
+		<p class="fs-34 font-weight-bold mb-1" [ngClass]="info.countTextColor ?? ''" *ngIf="info?.count">
+			{{ info.count }}<span *ngIf="info?.postfix">{{ info.postfix }}</span>
+		</p>
+		<p class="fs-16 mb-0 text-color" *ngIf="info?.description">{{ info.description | translate }}</p>
+	</div>
+	<div class="ml-auto p-3" *ngIf="itemTemplateRef">
+		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+	</div>
 </div>

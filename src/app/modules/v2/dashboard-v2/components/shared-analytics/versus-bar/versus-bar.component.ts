@@ -39,10 +39,10 @@ export class VersusBarComponent implements OnInit {
 		},
 	];
 	@Input() chartProperties!: {
-		firstChartKey: string;
-		secondChartKey: string;
-		firstChartDescription: string;
-		secondChartDescription: string;
+		firstChartKey?: string;
+		secondChartKey?: string;
+		firstChartDescription?: string;
+		secondChartDescription?: string;
 	};
 	totalOpenedVacancies = 0;
 	totalClosedVacancies = 0;
@@ -51,19 +51,22 @@ export class VersusBarComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.dataList.forEach((element: any) => {
-			this.totalOpenedVacancies =
-				element?.[this.chartProperties.firstChartKey] > this.totalOpenedVacancies
-					? element?.[this.chartProperties.firstChartKey]
-					: this.totalOpenedVacancies;
-			this.totalClosedVacancies =
-				element?.[this.chartProperties.secondChartKey] > this.totalOpenedVacancies
-					? element?.[this.chartProperties.secondChartKey]
-					: this.totalOpenedVacancies;
+			if (this.chartProperties?.firstChartKey) {
+				this.totalOpenedVacancies =
+					element?.[this.chartProperties?.firstChartKey] > this.totalOpenedVacancies
+						? element?.[this.chartProperties?.firstChartKey]
+						: this.totalOpenedVacancies;
+			}
+			if (this.chartProperties?.secondChartKey) {
+				this.totalClosedVacancies =
+					element?.[this.chartProperties?.secondChartKey] > this.totalOpenedVacancies
+						? element?.[this.chartProperties?.secondChartKey]
+						: this.totalOpenedVacancies;
+			}
 		});
 	}
 
 	getHeight(value: number, total: number): number {
-		console.log(total);
 		return Math.ceil((value / total) * 100);
 	}
 }

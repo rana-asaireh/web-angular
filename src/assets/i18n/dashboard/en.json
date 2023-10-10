@@ -145,7 +145,14 @@
     "candidate_searches":"Candidate Searches",
     "no_of_candidate_searches_run":"No. of Candidate Searches Run",
     "top_keywords_searched":"Top Keywords Searched",
-    "applications_stats":"Applications Stats"
+    "applications_stats":"Applications Stats",
+    "total_no_of_job_views":"Total No. Of Job Views",
+    "total_no_of_applications":"Total No. Of Applications",
+    "avg_no_of_views_job":"Avg. No. of Views / Job",
+    "avg_no_of_applications_job":"Avg. No. of Applications / Job",
+    "application_ratio":"Application Ratio",
+    "jobs_by_countries_and_cities":"JOBS BY COUNTRIES AND CITIES",
+    "activities":"Activities"
 
 }
 }

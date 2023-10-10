@@ -1,9 +1,9 @@
 <div class="d-flex gap-2" *ngIf="info">
 	<div class="p-3 rounded-lg" [ngClass]="[info.backgroundClass, info.textColor]">
-		<i [class]="info.icon"></i>
+		<i class="fs-20" [ngClass]="info.icon"></i>
 	</div>
 	<div>
 		<p class="m-0 fs-20 font-weight-bold">{{ info.count }}</p>
-		<p class="m-0">{{ info.description | translate }}</p>
+		<p class="m-0 color-text">{{ info.description | translate }}</p>
 	</div>
 </div>
