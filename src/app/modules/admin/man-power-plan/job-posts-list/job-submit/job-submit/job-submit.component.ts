@@ -125,15 +125,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.getDictionaryDefaultLanguage();
-		this.isPublish = !!this.activatedRoute?.snapshot?.queryParams?.publish;
-		this.isDisabled =
-			this.currentUserService.isHiringManager() &&
-			!this.currentUserService.isSuperAdmin() &&
-			!this.websiteSettings?.edit_job_on_request &&
-			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-			(this.jobPostSubmitService.isEditOnBudgetedVacancies ||
-				!!(!this.isPublish && this.activatedRoute?.snapshot?.params?.id)) &&
-			this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
 		this.suggestedJob =
@@ -149,9 +140,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				this.activatedRoute.queryParams.subscribe(queryStrings => {
 					this.jobPostSubmitService.isEditOnBudgetedVacancies = queryStrings.requestJob !== undefined;
 					this.requestJob = queryStrings.requestJob !== 'false' && queryStrings.requestJob !== undefined;
+					this.isPublish = queryStrings.publish === 'true';
 				});
 			} else {
 				this.jobPostSubmitService.isCreate = true;
+				this.isDisabled = false;
 			}
 		});
 		this.loadData();
@@ -212,6 +205,19 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							}
 							this.websiteSettingsService.websiteSettingsObservable$.subscribe(
 								(websiteSettings: WebsiteSettings) => {
+									this.isDisabled = !!(
+										this.currentUserService.isHiringManager() &&
+										!this.currentUserService.isSuperAdmin() &&
+										!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+										(!websiteSettings?.edit_job_on_request ||
+											this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
+										this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
+										((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
+											!this.currentUserService.isRecruiter()) ||
+											this.requestJob ||
+											(!this.isPublish && this.jobPost?.latest_status))
+									);
+
 									this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
 									this.websiteSettings = websiteSettings;
 									this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
