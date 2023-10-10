@@ -3,6 +3,7 @@ import { JobPosts } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-post-small-card',
@@ -23,7 +24,11 @@ export class JobPostSmallCardComponent implements OnInit {
 	isCurrentUserLoggedIn = false;
 	currentUserLanguage = '';
 
-	constructor(private jobSeekerJobsService: JobSeekerJobsService, private currentUserService: CurrentUserService) {}
+	constructor(
+		private jobSeekerJobsService: JobSeekerJobsService,
+		private currentUserService: CurrentUserService,
+		private route: Router,
+	) {}
 
 	ngOnInit(): void {
 		this.getJobsList(this.limit);
@@ -43,5 +48,14 @@ export class JobPostSmallCardComponent implements OnInit {
 		this.jobSeekerJobsService.getJobsList(params).subscribe((data: any) => {
 			this.jobPosts = data;
 		});
+	}
+
+	navigateToJobDetails(id: string): void {
+		this.route.navigate(['/jobs/details/', id]);
+	}
+
+	navigateToSignup(event: MouseEvent): void {
+		event.stopPropagation();
+		this.route.navigate(['/auth/jobseeker/signup']);
 	}
 }
