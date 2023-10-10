@@ -75,6 +75,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -128,6 +129,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsOptions: DynamicOption[] | undefined;
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
+	jobId = '';
 	editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
@@ -1163,9 +1165,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private orgStructureService: OrgStructureService,
 		private changeDetectorRef: ChangeDetectorRef,
 		private inviewsService: InviewsService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.jobId = this.activatedRoute?.snapshot?.paramMap?.get('id') || '';
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
@@ -1255,11 +1259,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.websiteSettings = websiteSettings;
 			this.isDisabled =
 				this.currentUserService.isHiringManager() &&
-				!this.currentUserService.isRecruiter() &&
 				!this.currentUserService.isSuperAdmin() &&
 				!this.websiteSettings?.edit_job_on_request &&
 				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish) &&
+				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !!(!this.isPublish && this.jobId)) &&
 				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 			this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 			if (this.websiteSettings?.inviews_settings?.enabled) {
