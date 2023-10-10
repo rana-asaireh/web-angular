@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "show_last_org_unit_only_interview_easy_approval" :"سهولة الموافقة - المقابلة - إخفاء الهيكل التنظيمي",
         "agency": "الوكالة",
         "apply_new_agency_work_flow": "تفعيل  تغيير آلية عمل الوكيل",
         "hiring_manager_suggesting_job": "تمكين إنشاء وظائف مقترحة من مدير التوظيف",
