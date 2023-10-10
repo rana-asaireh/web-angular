@@ -1,5 +1,5 @@
 import { Approver } from '@shared/models/approver.model';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { OrgStructure } from '@shared/models/org-structure';
 import { AdminsList } from '@shared/models/admin.model';
@@ -59,7 +59,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 	templateUrl: './job-submit.component.html',
 	styleUrls: ['./job-submit.component.scss'],
 })
-export class JobSubmitComponent implements OnInit {
+export class JobSubmitComponent implements OnInit, OnDestroy {
 	@Input() id = '';
 	@Input() formInitialValue: any = null;
 	@Input() isEdit = false;
@@ -132,8 +132,8 @@ export class JobSubmitComponent implements OnInit {
 			!this.websiteSettings?.edit_job_on_request &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
 			(this.jobPostSubmitService.isEditOnBudgetedVacancies ||
-				!!(!this.isPublish && this.activatedRoute?.snapshot?.params?.id));
-
+				!!(!this.isPublish && this.activatedRoute?.snapshot?.params?.id)) &&
+			this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
 		this.suggestedJob =
@@ -889,5 +889,9 @@ export class JobSubmitComponent implements OnInit {
 			};
 		});
 		this.generateTranslations();
+	}
+
+	ngOnDestroy(): void {
+		this.jobPostSubmitService.isEditOnBudgetedVacancies = false;
 	}
 }
