@@ -10,6 +10,9 @@ export class AnalysisBarsComponent implements OnChanges {
 	@Input() analysisItem: any;
 	@Input() total!: number;
 	@Input() title = '';
+	@Input() itemsRowGap = 'row-gap-1';
+	@Input() itemRowGap = '';
+	@Input() textBold = false;
 	valuesToPopulate: any;
 	limit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;

@@ -2,17 +2,20 @@
 	<ng-template #itemTemplate>
 		<div>
 			<div class="page-head fs-16 font-weight-bold">{{ title || analysisItem?.name | translate }}</div>
-			<div class="py-2 body-container">
-				<div class="px-3">
-					<div class="my-3" *ngFor="let value of valuesToPopulate">
+			<div class="body-container">
+				<div class="d-flex flex-column" [ngClass]="[itemsRowGap]">
+					<div *ngFor="let value of valuesToPopulate" class="d-flex flex-column" [ngClass]="[itemRowGap]">
 						<div class="d-flex justify-content-between fs-13">
-							<span>{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span>
-							<span
-								>{{
+							<span [ngClass]="[textBold ? 'font-weight-bold' : '']">
+								{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span
+							>
+							<span>
+								{{
 									value?.percentage || (value?.doc_count / total) * 100
 										| number: NUMBER_ROUND_2_DIGITS
-								}}%</span
-							>
+								}}
+								%
+							</span>
 						</div>
 						<ngb-progressbar
 							height="8px"

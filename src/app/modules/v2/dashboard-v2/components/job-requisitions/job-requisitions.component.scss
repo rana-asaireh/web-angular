@@ -1,0 +1,9 @@
+::ng-deep {
+	[dir='rtl'] {
+		.arrow-icon {
+			img {
+				transform: rotate(180deg);
+			}
+		}
+	}
+}
