@@ -1257,13 +1257,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				: '';
 
 			this.websiteSettings = websiteSettings;
-			this.isDisabled =
-				this.currentUserService.isHiringManager() &&
-				!this.currentUserService.isSuperAdmin() &&
-				!this.websiteSettings?.edit_job_on_request &&
-				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !!(!this.isPublish && this.jobId)) &&
-				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 			this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 			if (this.websiteSettings?.inviews_settings?.enabled) {
 				this.loadInviewsJobs();
