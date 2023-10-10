@@ -134,10 +134,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			(this.jobPostSubmitService.isEditOnBudgetedVacancies ||
 				!!(!this.isPublish && this.activatedRoute?.snapshot?.params?.id)) &&
 			this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
-		console.log('publish', this.isPublish);
-		console.log('id', this.activatedRoute?.snapshot?.params?.id);
-		console.log('here', this.isDisabled);
-
 		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
 		this.suggestedJob =
