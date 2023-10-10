@@ -115,7 +115,7 @@ export class ListComponent implements OnInit, OnChanges {
 			.getList(
 				this.apiPathsObject,
 				{
-					page: params?.page || 1,
+					page: params?.page || this.paginationService.pagination.page || 1,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
