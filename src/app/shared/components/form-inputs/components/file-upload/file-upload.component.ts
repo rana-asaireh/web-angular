@@ -48,7 +48,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 	) {
 		this.input = {

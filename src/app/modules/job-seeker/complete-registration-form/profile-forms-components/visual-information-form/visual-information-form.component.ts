@@ -28,7 +28,6 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 			classes: 'text-primary fs-40',
 			bg: '#ffffff',
 			mainHint: 'job_seeker.profile_picture',
-			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
 			showPreviewContainer: true,
 		},
@@ -45,7 +44,6 @@ export class VisualInformationFormComponent implements OnInit, OnChanges {
 			classes: 'text-primary fs-40 lg-thumb',
 			bg: '#ffffff',
 			mainHint: 'job_seeker.elevator_video',
-			subHint: 'job_seeker.maximum_upload_5_mb',
 			fileMaxSize: 5,
 		},
 	});

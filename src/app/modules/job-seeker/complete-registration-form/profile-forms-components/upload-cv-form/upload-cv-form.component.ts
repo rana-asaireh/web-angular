@@ -27,7 +27,6 @@ export class UploadCvFormComponent implements OnInit {
 			classes: 'text-primary fs-40',
 			bg: '#ffffff',
 			mainHint: 'job_seeker.cv',
-			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
 			showPreviewContainer: true,
 			showPreviewFile: true,

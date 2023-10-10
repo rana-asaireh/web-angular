@@ -41,6 +41,7 @@ export interface DynamicInput {
 }
 
 export interface DynamicInputConfigs {
+	mainHint?: string;
 	hideTopLabel?: boolean;
 	classes?: string;
 	addTag?: boolean;
