@@ -152,7 +152,8 @@
     "avg_no_of_applications_job":"Avg. No. of Applications / Job",
     "application_ratio":"Application Ratio",
     "jobs_by_countries_and_cities":"JOBS BY COUNTRIES AND CITIES",
-    "activities":"Activities"
-
+    "activities":"Activities",
+    "offer_details":"Offer Details",
+    "current_hiring_status":"Current Hiring Status"
 }
 }

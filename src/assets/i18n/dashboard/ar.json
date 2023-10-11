@@ -151,7 +151,9 @@
         "avg_no_of_applications_job":"متوسط عدد الطلبات / الوظيفة",
         "application_ratio":"نسبة الطلبات",
         "jobs_by_countries_and_cities":"الوظائف حسب البلدان والمدن",
-        "activities":"النشاطات"
+        "activities":"النشاطات",
+        "offer_details":"تفاصيل العرض",
+        "current_hiring_status":"حالة التوظيف الحالية"
 
         }
 }

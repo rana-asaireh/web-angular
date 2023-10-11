@@ -5,7 +5,6 @@
 			<ng-template #headerTemplate>{{ 'dashboard.published_jobs_breakdown' | translate }}</ng-template>
 			<ng-template #itemTemplate>
 				<hyr-dashboard-info-card [info]="{ count: 531, description: 'dashboard.no_of_published_jobs' }">
-					<ng-template #itemTemplate>G</ng-template>
 				</hyr-dashboard-info-card>
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 					<hyr-info-with-icon
@@ -309,7 +308,7 @@
 		</div>
 	</div>
 	<h5 class="text-primary">{{ 'dashboard.applications_stats' | translate }}</h5>
-	<div class="d-flex no-gutters row-gap-2 flex-wrap">
+	<div class="d-flex no-gutters row-gap-2 flex-wrap mx-n2">
 		<div
 			class="col-12 col-lg-4 px-2"
 			*ngFor="let m of ['By Country', 'By City', 'By Nationality', 'By Age Groups', 'By Education Backgrounds']"
@@ -347,25 +346,25 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-lg-4 px-2">
-			<hyr-primary-card-wrapper>
+			<hyr-primary-card-wrapper [fullHeight]="true">
 				<ng-template #headerTemplate> By Gender</ng-template>
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-wrap">
 						<div class="col-6">
-							<div class="d-flex bg-primary-100 p-3">
+							<div class="d-flex bg-primary-100 p-3 align-items-center gap-1 rounded-lg">
 								<i class="ri-men-fill text-primary fs-45"></i>
 								<div>
-									<p class="font-weight-bold fs-34">80%</p>
-									<p>Male</p>
+									<p class="font-weight-bold fs-34 mb-1">80%</p>
+									<p class="m-0">Male</p>
 								</div>
 							</div>
 						</div>
 						<div class="col-6">
-							<div class="d-flex bg-primary-100 p-3">
+							<div class="d-flex bg-primary-100 p-3 align-items-center gap-1 rounded-lg">
 								<i class="ri-men-fill text-primary fs-45"></i>
 								<div>
-									<p class="font-weight-bold fs-34">20%</p>
-									<p>Female</p>
+									<p class="font-weight-bold fs-34 mb-1">20%</p>
+									<p class="m-0">female</p>
 								</div>
 							</div>
 						</div>
@@ -373,5 +372,83 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
+	</div>
+	<div class="d-flex no-gutters">
+		<h5 class="text-primary my-3 col-9">{{ 'dashboard.job_details' | translate }}</h5>
+		<h5 class="text-primary my-3 col-3 px-2">{{ 'dashboard.offer_details' | translate }}</h5>
+	</div>
+	<div class="d-flex no-gutters mx-n2">
+		<div class="d-flex flex-wrap no-gutters col-9">
+			<div class="col-12 col-lg-4 p-2" *ngFor="let m of [1, 2, 3, 4, 5, 6, 7, 8, 9]">
+				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+					<ng-template #itemTemplate>
+						<hyr-dashboard-info-card
+							[info]="{ count: 1162, description: 'test', background: 'bg-white' }"
+							class="rounded-lg"
+						>
+							<ng-template #itemTemplate>
+								<div class="text-primary position-relative">
+									<i class="ri-briefcase-line fs-40" style="opacity: 0.2"> </i>
+									<i class="ri-check-double-line position-absolute fs-24 icon-inside-icon"></i>
+								</div>
+							</ng-template>
+						</hyr-dashboard-info-card>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</div>
+		</div>
+		<div class="d-flex flex-wrap no-gutters col-3">
+			<hyr-primary-card-wrapper [showHeader]="false" [fullHeight]="true" class="w-100 p-2">
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-column align-items-center justify-content-center h-100">
+						<i class="ri-article-line fs-40 text-primary"></i>
+						<p class="mb-0 font-weight-bold fs-32">4200</p>
+						<p class="mb-0 text-color fs-14">Rejected Offer</p>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+	<h5 class="text-primary my-3">{{ 'dashboard.current_hiring_status' | translate }}</h5>
+	<div class="d-flex flex-wrap align-items-center mx-n2">
+		<div class="col-4 p-2" *ngFor="let m of [1, 2, 3, 4, 5, 6, 7, 8, 9]">
+			<hyr-primary-card-wrapper [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div class="d-flex gap-1">
+						<div
+							class="d-flex align-items-center justify-content-center bg-primary-100 hiring-status-count-container"
+						>
+							<span class="fs-34">3</span>
+						</div>
+						Applied
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+	<h5 class="text-primary my-3">{{ 'dashboard.funnel_analytics' | translate }}</h5>
+	<div class="col-12 col-lg-4">
+		<hyr-primary-card-wrapper>
+			<ng-template #headerTemplate>
+				<div class="d-flex">
+					<h5>Recruitment Funnel</h5>
+					<div class="ml-auto">Hello</div>
+				</div>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<hyr-stairs-chart
+					[analysisItem]="{
+						values: [
+							{ count: '1500', percentage: 100, name: 'Applications' },
+							{ count: '450', percentage: 30, name: 'shortListed' },
+							{ count: '150', name: 'interviewed', percentage: 10 },
+							{ count: '30', name: 'offered', percentage: 2 },
+							{ count: '15', name: 'Hired', percentage: 1 },
+							{ count: '1485', name: 'rejected', percentage: 99 }
+						]
+					}"
+				></hyr-stairs-chart>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 </div>
