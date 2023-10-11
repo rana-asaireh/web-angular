@@ -43,6 +43,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() defaultLanguage = '';
+	@Input() isLoading = false;
 	@Output() formSubmitted = new EventEmitter();
 	hiringManagers: Option[] = [];
 	label = 'settings.admin.forms.create_to';
