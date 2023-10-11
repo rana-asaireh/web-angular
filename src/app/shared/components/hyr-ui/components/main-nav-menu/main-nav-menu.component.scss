@@ -120,7 +120,7 @@
 .secondary-sidebar-container {
 	position: sticky;
 	overflow-y: auto;
-	max-height: 90vh;
+	max-height: calc(100vh - 77px);
 }
 
 @media (max-width: $lg) {
