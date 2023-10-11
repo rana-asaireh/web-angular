@@ -973,6 +973,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	showLastOrgUnitOnlyInteriewEasyApproval: DynamicInput = {
+		key: 'show_last_org_unit_only_interview_easy_approval',
+		label: 'technical_settings.show_last_org_unit_only_interview_easy_approval',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1227,6 +1239,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
 			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
 			formValue.apply_new_agency_work_flow = websiteSettings.apply_new_agency_work_flow;
+			formValue.show_last_org_unit_only_interview_easy_approval =
+				websiteSettings.show_last_org_unit_only_interview_easy_approval;
 			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
@@ -1536,6 +1550,8 @@ export class SettingsFormComponent implements OnInit {
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
+				show_last_org_unit_only_interview_easy_approval: this.formGroup.value
+					.show_last_org_unit_only_interview_easy_approval,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,

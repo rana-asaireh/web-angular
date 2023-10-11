@@ -109,6 +109,8 @@
         "elevator_video": "تحميل فيديو مدته 30 ثانية",
         "maximum_upload_3_mb": "أقصى حجم للتحميل 3 ميجا بايت",
         "maximum_upload_5_mb": "أقصى حجم للتحميل 5 ميجا بايت",
+        "maximum_upload_size" : "أقصى حجم للتحميل {{size}} ميجا بايت",
+        "allowed_formats" : "الصيغ المسموحة: ",
         "skills_update_success": "تم تحديث المهارات بنجاح",
         "education_update_success": "تم تحديث التعليم بنجاح",
         "work_experiences_update_success": "تم تحديث خبرات العمل بنجاح",

@@ -12,12 +12,13 @@
 		*ngFor="let jobPost of jobPosts?.docs; let index = index"
 	>
 		<div
-			class="p-3 d-md-flex"
+			class="p-3 d-md-flex cursor-pointer"
 			[ngClass]="{
 				'flex-column': isFlatCard,
 				'bg-light-job-card': isFlatCard && index % 2 === 0,
 				'bg-white': !isFlatCard
 			}"
+			(click)="navigateToJobDetails(jobPost._id)"
 		>
 			<div
 				class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo"
@@ -49,7 +50,7 @@
 						type="button"
 						classes="btn-link p-0"
 						label="login.sign_up"
-						[routerLink]="['/auth/jobseeker/signup']"
+						(click)="navigateToSignup($event)"
 					></hyr-button>
 					{{ 'home_page.to_know_your_matching_percentage' | translate }}
 				</div>
