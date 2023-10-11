@@ -14,6 +14,8 @@ export class ArrowStepperComponent implements OnInit {
 	@Input() steps: any;
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
+	@Input() background = 'bg-white';
+
 	@Output() stepSelected = new EventEmitter();
 	LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 

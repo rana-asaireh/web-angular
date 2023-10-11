@@ -56,7 +56,17 @@ export class JobRequisitionsComponent implements OnInit {
 		},
 		options: [],
 	};
-
+	steps: any[] = [
+		{ name: 'belal abu hani', clickable: false },
+		{ name: 'ali ahmad', clickable: false },
+		{ name: 'ali ahmad', clickable: false },
+		{ name: 'ali ahmad', clickable: false },
+		{ name: 'ali ahmad', clickable: false },
+		{ name: 'ali ahmad', clickable: false },
+		{ name: 'ali ahmad', clickable: false },
+		{ name: 'ali ahmad', clickable: false },
+		{ name: 'ali ahmad', clickable: false },
+	];
 	formGroup = new FormGroup({});
 
 	constructor() {}

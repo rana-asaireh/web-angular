@@ -187,6 +187,8 @@
         "recently_added_jobs":"الوظائف المضافة حديثاً",
         "soon_to_expire_jobs":"وظائف على وشك الانتهاء",
         "expires_on":"تنتهي صلاحيته في",
-        "created_on":"أُنشئ في"
+        "created_on":"أُنشئ في",
+        "job_analytics":"تحليلات الوظيفة",
+        "job_requisitions":"طلبات الوظيفة"
         }
 }

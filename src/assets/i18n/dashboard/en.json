@@ -188,6 +188,8 @@
     "recently_added_jobs":"Recently Added Jobs",
     "soon_to_expire_jobs":"Soon To Expire Jobs",
     "expires_on":"Expires On",
-    "created_on":"Created On"
+    "created_on":"Created On",
+    "job_analytics":"Job Analytics",
+    "job_requisitions":"Job Requisitions"
 }
 }

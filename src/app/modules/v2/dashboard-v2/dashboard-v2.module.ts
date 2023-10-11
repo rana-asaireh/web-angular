@@ -1,12 +1,15 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardRoutingModule } from './dashboard-routing.module';
-import { JobAnalyticsModule } from './components/job-analytics/job-analytics/job-analytics.module';
+import { JobAnalyticsModule } from './components/job-analytics/job-analytics.module';
 import { DashboardV2WrapperComponent } from './dashboard-v2-wrapper/dashboard-v2-wrapper.component';
 import { SharedAnalyticsModule } from './components/shared-analytics/shared-analytics-module.module';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { SharedModule } from '@shared/shared.module';
+import { TopKeywordsSearchedComponent } from './components/job-analytics/top-keywords-searched/top-keywords-searched.component';
 
 @NgModule({
-	declarations: [DashboardV2WrapperComponent],
-	imports: [CommonModule, DashboardRoutingModule, JobAnalyticsModule, SharedAnalyticsModule],
+	declarations: [DashboardV2WrapperComponent, TopKeywordsSearchedComponent],
+	imports: [CommonModule, DashboardRoutingModule, SharedModule, JobAnalyticsModule, SharedAnalyticsModule, NgbModule],
 })
 export class DashboardV2Module {}

@@ -268,7 +268,33 @@
 							</div>
 						</div>
 
-						<div class="d-flex align-items-center pb-4 mb-4 border-bottom px-3">stepper</div>
+						<div class="d-flex align-items-center pb-4 mb-4 border-bottom px-3">
+							<hyr-stepper>
+								<ng-template #itemTemplate>
+									<ul class="d-flex flex-row stepper mb-0 pt-2 px-0">
+										<li
+											class="stepper-item bg-primary-20 d-flex justify-content-between py-2 align-items-center"
+											[ngClass]="{
+												'pl-3 pr-5': first,
+												'px-5': !first
+											}"
+											*ngFor="let step of steps; index as i; let first = first; let last = last"
+										>
+											<div [ngClass]="{ 'pl-2': !first, 'pr-2': last }">
+												<span>{{ step.name }}</span>
+												<span class="ml-1">
+													({{ 'dashboard.from Approver' | translate }} {{ i + 1 }})
+												</span>
+											</div>
+											<div class="text-primary">
+												<span class="mr-1">2</span>
+												<span>{{ 'dashboard.days' | translate }}</span>
+											</div>
+										</li>
+									</ul>
+								</ng-template>
+							</hyr-stepper>
+						</div>
 
 						<div class="d-flex flex-wrap align-items-center row-gap-2 w-100 px-3 no-gutters">
 							<hyr-primary-card-wrapper
