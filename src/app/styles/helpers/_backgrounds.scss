@@ -94,4 +94,10 @@
 	.bg-primary-#{$i*10} {
 		background-color: rgba($primary, calc($i / 10));
 	}
+	.bg-danger-#{$i*10} {
+		background-color: rgba($danger, calc($i / 10));
+	}
+	.bg-warning-#{$i*10} {
+		background-color: rgba($warning, calc($i / 10));
+	}
 }

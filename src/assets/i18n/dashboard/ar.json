@@ -181,6 +181,12 @@
         "by_organisation_structure":"حسب الهيكل التنظيمي",
         "by_country":"حسب المدينة",
         "by_budgeted_salary":"حسب الراتب المحدد في الميزانية (ريال سعودي)",
-        "selected_jobs":"الوظائف المختارة"
+        "selected_jobs":"الوظائف المختارة",
+        "offer_details":"تفاصيل العرض",
+        "current_hiring_status":"حالة التوظيف الحالية",
+        "recently_added_jobs":"الوظائف المضافة حديثاً",
+        "soon_to_expire_jobs":"وظائف على وشك الانتهاء",
+        "expires_on":"تنتهي صلاحيته في",
+        "created_on":"أُنشئ في"
         }
 }

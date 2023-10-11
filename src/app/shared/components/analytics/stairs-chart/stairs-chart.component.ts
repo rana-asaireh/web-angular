@@ -11,7 +11,14 @@ export class StairsChartComponent implements OnInit {
 
 	constructor() {}
 
-	@Input() analysisItem: any;
+	@Input() analysisItem?: {
+		values: {
+			count: string;
+			name: string;
+			total_applications?: string;
+			percentage?: number;
+		}[];
+	};
 
 	ngOnInit(): void {}
 }

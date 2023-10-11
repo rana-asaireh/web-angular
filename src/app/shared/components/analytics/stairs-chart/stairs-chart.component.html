@@ -1,14 +1,29 @@
 <div class="position-relative">
-	<div class="stairs-chart-overlay h-100 w-100 position-absolute"></div>
-	<div class="d-flex flex-column justify-content-center align-items-center">
+	<div class="h-100 w-100 position-absolute"></div>
+	<div class="d-flex flex-column justify-content-center">
 		<div
-			class="bg-primary text-center text-white my-1 primary-radius py-2"
-			[ngStyle]="{ width: 100 - i * 10 + '%' }"
-			*ngFor="let item of analysisItem.values; index as i"
+			class="my-1 primary-radius p-2 rounded-right"
+			style="min-width: 97px"
+			[ngStyle]="{ width: item.percentage + '%' }"
+			[ngClass]="[
+				i === 0 ? 'bg-primary' : '',
+				i !== 0 && item.name !== 'rejected' ? 'bg-primary-' + (100 - i * 10) : '',
+				item.name === 'rejected' ? 'bg-danger-100 text-danger' : 'text-white'
+			]"
+			*ngFor="let item of analysisItem?.values; index as i"
 		>
-			{{ item.count }} {{ item.name }}
+			<span class="font-weight-bold"
+				>{{ item.count }}
+				<span *ngIf="item.percentage">({{ item.percentage | number: NUMBER_ROUND_2_DIGITS }}%)</span></span
+			>
+			<p class="m-0">{{ item.name }}</p>
 			<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
-			<span *ngIf="item.percentage">({{ item.percentage | number: NUMBER_ROUND_2_DIGITS }}%)</span>
+			<div class="d-flex flex-wrap" *ngIf="item.name === 'rejected'">
+				<div class="border-dashed-danger text-danger p-2 col-3 rounded-lg" *ngFor="let m of [1, 2, 3, 4]">
+					<p class="m-0">1050</p>
+					<p class="m-0">Applications</p>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>

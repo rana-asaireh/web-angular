@@ -182,6 +182,12 @@
     "by_organisation_structure":"By Organisation Structure",
     "by_country":"By Country",
     "by_budgeted_salary":"By Budgeted Salary (SAR)",
-    "selected_jobs":"Selected Jobs"
+    "selected_jobs":"Selected Jobs",
+    "offer_details":"Offer Details",
+    "current_hiring_status":"Current Hiring Status",
+    "recently_added_jobs":"Recently Added Jobs",
+    "soon_to_expire_jobs":"Soon To Expire Jobs",
+    "expires_on":"Expires On",
+    "created_on":"Created On"
 }
 }
