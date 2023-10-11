@@ -1597,7 +1597,7 @@
             "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة {{template}}؟?"
         },
         "visa_management": {
-            "issue_date": "تاريخ الاصدار",
+            "issue_date_v1": "تاريخ الاصدار",
             "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",

@@ -1634,7 +1634,7 @@
         "bayanati_grade_pushed_at": "Bayanati grade pushed at"
     },
     "visa_management": {
-        "issue_date": "Issue date",
+        "issue_date_v1": "Issue Date",
         "job_seeker_sequential_id": "Candidate Referance Id",
         "candidate": "Candidate",
         "visa_management": "Visa Management",
