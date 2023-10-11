@@ -11,6 +11,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { StagesBuilderService } from '../../../stages-builder/stages-builder.service';
 import { DashboardService } from '../../service/dashboard.service';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-application-details',
@@ -74,6 +75,11 @@ export class ApplicationDetailsComponent implements OnChanges {
 
 	openApplicationsModal(stage: FunnelAnalytics): void {
 		this.modal = this.dashboardService.openJobApplicationsModal(stage.name as string);
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { stage: stage._id as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
 		this.loadApplications({ stage: stage._id as string });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {

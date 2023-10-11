@@ -1,6 +1,7 @@
 {
 "dashboard": {
     "export_dashboard_to_excel": "Generating dashboard report, it will be sent to your email.",
+    "data_loading_failed_pls_try_again":"Data loading failed, please try again",
     "export_to_excel_tooltip": "Filtered jobs details will be exported, you can specify the fields from exportable fields tab from settings",
     "total_count": "Total Count",
     "add_new_role": "Add new Role",

@@ -13,6 +13,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { combineLatest } from 'rxjs';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-assessment-action-form',
@@ -49,11 +50,13 @@ export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 	});
 	timeZone: DynamicInput | undefined;
 	timezones: Timezone[] = [];
+	language = '';
 
 	constructor(
 		private assessmentService: AssessmentsService,
 		private timezonesService: TimezonesService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -90,7 +93,7 @@ export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 			options: this.timezones.map((timezone, index) => {
 				return {
 					_id: timezone.name || '',
-					option: timezone.name,
+					option: this.translateService.instant(`interview.timezone.${timezone.name}`),
 					id: index,
 				};
 			}),

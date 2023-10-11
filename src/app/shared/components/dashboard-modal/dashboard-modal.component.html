@@ -3,15 +3,15 @@
 	<hyr-button icon="close" (clicked)="modal.close()"></hyr-button>
 </div>
 <div [ngClass]="{ 'd-flex': !inputsFilterSchema.length }">
-	<div class="d-flex align-items-center px-2 mt-2">
-		<div class="mx-2" *ngIf="isShowSearchInput">
+	<div class="d-flex flex-wrap align-items-center mt-2">
+		<div *ngIf="isShowSearchInput" [ngClass]="[!inputsFilterSchema.length ? 'mx-2' : 'col-md-6 col-lg-3 mb-2']">
 			<hyr-dynamic-input-painter
 				*ngIf="searchInput"
 				[formGroup]="formGroup"
 				[inputData]="searchInput"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div *ngIf="isShowJobTitleInput && jobTitle" class="mx-2">
+		<div *ngIf="isShowJobTitleInput && jobTitle" class="col-md-6 col-lg-3 mb-2">
 			<hyr-dynamic-input-painter
 				[inputData]="jobTitle"
 				[formGroup]="formGroup"
@@ -19,7 +19,7 @@
 			></hyr-dynamic-input-painter>
 		</div>
 
-		<div *ngFor="let input of inputsFilterSchema" class="mx-2">
+		<div *ngFor="let input of inputsFilterSchema" class="col-md-6 col-lg-3 mb-2">
 			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"></hyr-dynamic-input-painter>
 		</div>
 	</div>
@@ -31,6 +31,13 @@
 				classes="btn-outline-primary"
 				(clicked)="formGroup.reset(); searchClicked()"
 			></hyr-button>
+		</div>
+		<div class="px-3">
+			<hyr-dashboard-export
+				[path]="path"
+				[params]="params"
+				[dashboardFilterQueryString]="dashboardFilterQueryString"
+			></hyr-dashboard-export>
 		</div>
 	</div>
 </div>

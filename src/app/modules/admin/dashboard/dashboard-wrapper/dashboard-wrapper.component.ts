@@ -308,6 +308,9 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	openRjectedOffersModal(): void {
 		this.modal = this.dashboardService.openRejectedOffersModal();
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.formGroup)
+			.toString();
 		this.modal.componentInstance.isShowSearchInput = false;
 		this.loadRejectedOffers({ page: 1 });
 		this.modal.componentInstance.searchButtonClicked.subscribe(

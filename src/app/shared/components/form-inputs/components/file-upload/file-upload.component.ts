@@ -92,6 +92,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 					this.uploader.setFiles(files);
 				}
 			});
+		} else if (!this.input.value && !this.form.value?.[this.input.key] && this.uploader) {
+			this.uploader.setFiles([]);
 		}
 	}
 

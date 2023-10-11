@@ -115,6 +115,10 @@ export class LoginFormComponent implements OnInit {
 	}
 
 	loginWithUaePass(loginProvider: ServiceProvider): void {
-		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${loginProvider.required_fields?.client_id}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${window.location.origin}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low`;
+		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${
+			loginProvider.required_fields?.client_id
+		}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
+			window.location.origin
+		}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
 	}
 }

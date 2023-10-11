@@ -11,6 +11,7 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardService } from '../../service/dashboard.service';
+import { apiPaths } from '@shared/api-paths';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
@@ -93,6 +94,11 @@ export class JobDetailsComponent implements OnInit {
 			},
 		];
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostDetailsToExcel.replace('{status}', status);
+		this.modal.componentInstance.paramInput = { searchInput: 'name' };
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
 		this.loadJobsDetails(status);
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			const [page, name] = event;
@@ -110,7 +116,16 @@ export class JobDetailsComponent implements OnInit {
 	openApplicationsModal(): void {
 		this.modal = this.dashboardService.openJobApplicationsModal('dashboard.transfer_applications');
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
+
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
 		this.loadApplications({ internal: true });
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
+			.generateQueryString(this.dashboardFormGroup)
+			.toString();
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			this.loadApplications({ page: event?.[0] || 1, email: event?.[1] || '', internal: true });
 		});

@@ -20,8 +20,10 @@ import {
 	EXTENDED_INPUT_BUILDER_TYPES,
 	EXTENSIONS_MAP,
 	INPUT_BUILDER_TYPES,
+	WILD_SLIDER,
 } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
+import { WildSlider } from '@shared/components/form-inputs/components/wild-slider/wild-slider';
 
 @Component({
 	selector: 'hyr-dynamic-input-painter',
@@ -51,10 +53,12 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
 	@Output() sliderRangeChanged: EventEmitter<any> = new EventEmitter();
 	@Output() textBoxChanged: EventEmitter<any> = new EventEmitter();
+	@Output() fileUpdated: EventEmitter<any> = new EventEmitter();
 	// TODO:: to be removed "temporary solution for fix block tel # until convert all profile to dynamic"
 	@Input() acceptMultiplePhoneControl = true;
 	@Output() radioChanged: EventEmitter<any> = new EventEmitter();
 	@Output() dropDownSearch: EventEmitter<any> = new EventEmitter();
+	@Output() valueChanged: EventEmitter<any> = new EventEmitter();
 	inputSchema: InputBase<any> = {
 		config: undefined,
 		controlType: undefined,
@@ -409,6 +413,14 @@ export class DynamicInputPainterComponent implements OnChanges {
 				});
 				this.addSchemaControl();
 				break;
+			case WILD_SLIDER:
+				this.inputSchema = new WildSlider({
+					key: this.inputData.key,
+					label: this.inputData.label,
+					value: this.inputData.answer?.[0] || '50',
+				});
+				this.addSchemaControl();
+				break;
 		}
 		this.ref.detectChanges();
 	}
@@ -559,5 +571,10 @@ export class DynamicInputPainterComponent implements OnChanges {
 			});
 		}
 		return extensions;
+	}
+
+	fileInputupdated(event: any): void {
+		this.uploadEnded.emit();
+		this.fileUpdated.emit(event);
 	}
 }

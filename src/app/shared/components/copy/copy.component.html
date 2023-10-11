@@ -1,5 +1,5 @@
 <div
-	*ngIf="icon"
+	*ngIf="icon && !label"
 	class="primary-radius"
 	[ngClass]="[isCopied ? 'material-icons-link-is-copied' : 'material-icons-link']"
 >
@@ -12,3 +12,13 @@
 	>
 	</hyr-button>
 </div>
+
+<hyr-button
+	*ngIf="!icon && label"
+	type="button"
+	font="fs-30"
+	[label]="label"
+	classes="btn-outline-primary btn-sm"
+	(clicked)="copyTextClicked()"
+>
+</hyr-button>

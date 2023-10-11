@@ -16,6 +16,7 @@ import { MicrosoftSettingsComponent } from './settings-form/microsoft-settings/m
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
 import { AddUpdateSettingsLanguageModalComponent } from './add-update-settings-language-modal/add-update-settings-language-modal.component';
 import { RenewModalComponent } from './settings-form/renew-modal/renew-modal.component';
+import { InviewsSettingsComponent } from './settings-form/inviews-settings/inviews-settings.component';
 
 @NgModule({
 	declarations: [
@@ -31,6 +32,7 @@ import { RenewModalComponent } from './settings-form/renew-modal/renew-modal.com
 		SystemLanguagesComponent,
 		AddUpdateSettingsLanguageModalComponent,
 		RenewModalComponent,
+		InviewsSettingsComponent,
 	],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })
