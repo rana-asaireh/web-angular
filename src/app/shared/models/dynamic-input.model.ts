@@ -38,6 +38,7 @@ export interface DynamicInput {
 	isShowMore?: boolean;
 	isShowDeleted?: boolean;
 	filterConfig?: FilterConfig;
+	isNew?: boolean;
 }
 
 export interface DynamicInputConfigs {
