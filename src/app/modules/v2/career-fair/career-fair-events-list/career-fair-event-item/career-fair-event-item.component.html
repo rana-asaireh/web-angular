@@ -1,10 +1,10 @@
-<hyr-primary-card-wrapper [fullHeight]="true" [showHeader]="false" [withPadding]="false">
+<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false" [withPadding]="false">
 	<ng-template #itemTemplate>
 		<div class="d-flex justify-content-between p-2 p-lg-3">
 			<div class="d-flex justify-content-between pr-3">
 				<div class="d-flex">
 					<div class="mr-2 mr-md-3 border-gray-light rounded fit-height-content">
-						<div *ngIf="!eventImageError && eventImage" class="event-image h-100">
+						<div *ngIf="!eventImageError && eventImage" class="event-image rounded h-100">
 							<img class="w-100 h-100 rounded" (error)="eventImageError = true" [src]="eventImage" />
 						</div>
 						<div *ngIf="eventImageError || !eventImage" class="p-2 bg-white event-image rounded">
@@ -21,13 +21,16 @@
 					</div>
 
 					<div>
-						<div class="fs-14 mb-1 text-heading text-capitalize font-weight-bold text-truncate-sm-one-line">
+						<div
+							class="fs-14 mb-1 text-heading text-capitalize font-weight-bold text-truncate-sm-one-line"
+							[ngbTooltip]="event?.job_title"
+						>
 							{{ event?.job_title }}
 						</div>
-						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line">
+						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line" [ngbTooltip]="countryAndCity">
 							{{ countryAndCity }}
 						</div>
-						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line">
+						<div class="fs-14 mb-1 text-color text-truncate-sm-one-line" [ngbTooltip]="event?.address">
 							{{ 'career_fair_events.address' | translate }}: {{ event?.address }}
 						</div>
 						<div class="fs-14 mb-1 text-color">
@@ -35,10 +38,12 @@
 							{{ event?.gender?.translations?.[language]?.job_seeker }}
 						</div>
 						<div class="fs-14 mb-1 text-color">
-							{{ 'career_fair_events.start_date' | translate }}: {{ event?.start_date | date }}
+							{{ 'career_fair_events.start_date' | translate }}:
+							<hyr-date [date]="event?.start_date" formatType="date"></hyr-date>
 						</div>
 						<div class="fs-14 text-color">
-							{{ 'career_fair_events.end_date_v2' | translate }}: {{ event?.end_date | date }}
+							{{ 'career_fair_events.end_date_v2' | translate }}:
+							<hyr-date [date]="event?.end_date" formatType="date"></hyr-date>
 						</div>
 					</div>
 				</div>

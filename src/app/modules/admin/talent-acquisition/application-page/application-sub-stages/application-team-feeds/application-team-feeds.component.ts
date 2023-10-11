@@ -27,11 +27,13 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 	notesTextArea: TextArea = new TextArea({
 		key: 'notesTextArea',
 		label: '',
+		placeholder: 'talent_acquisition.write_your_note_here',
 		validation: {
 			required: true,
 		},
 		config: {
-			rows: 2,
+			rows: 7,
+			hideTopLabel: true,
 		},
 	});
 

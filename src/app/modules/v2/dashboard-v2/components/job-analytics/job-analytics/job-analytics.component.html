@@ -1,7 +1,7 @@
 <div class="text-left">
 	<h5>{{ 'dashboard.job_vacancies_stats' | translate }}</h5>
 	<div class="d-flex flex-wrap mx-n3 pt-3">
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 mb-3" [fullHeight]="true">
+		<hyr-primary-card-wrapper class="col-lg-4 col-12 mb-3" [withH100]="true">
 			<ng-template #headerTemplate>{{ 'dashboard.published_jobs_breakdown' | translate }}</ng-template>
 			<ng-template #itemTemplate>
 				<hyr-dashboard-info-card [info]="{ count: 531, description: 'dashboard.no_of_published_jobs' }">
@@ -59,7 +59,7 @@
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 mb-3" [fullHeight]="true">
+		<hyr-primary-card-wrapper class="col-lg-4 col-12 mb-3" [withH100]="true">
 			<ng-template #headerTemplate>{{ 'dashboard.active_vacancies_breakdown' | translate }}</ng-template>
 			<ng-template #itemTemplate>
 				<hyr-dashboard-info-card
@@ -117,7 +117,7 @@
 				<!-- </div> -->
 			</ng-template>
 		</hyr-primary-card-wrapper>
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 mb-3" [fullHeight]="true">
+		<hyr-primary-card-wrapper class="col-lg-4 col-12 mb-3" [withH100]="true">
 			<ng-template #headerTemplate>{{ 'dashboard.expired_jobs_status' | translate }}</ng-template>
 			<ng-template #itemTemplate>
 				<hyr-dashboard-info-card
@@ -244,7 +244,7 @@
 	<h5 class="text-primary my-3">{{ 'dashboard.jobs_by_countries_and_cities' | translate }}</h5>
 	<div class="d-flex flex-wrap mx-n2">
 		<div class="col-12 col-lg-6 px-2">
-			<hyr-primary-card-wrapper [showHeader]="false" [fullHeight]="true">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-wrap no-gutters">
 						<hyr-dashboard-info-card
@@ -272,7 +272,7 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-lg-6 px-2">
-			<hyr-primary-card-wrapper [fullHeight]="true">
+			<hyr-primary-card-wrapper [withH100]="true">
 				<ng-template #headerTemplate>
 					<p class="m-0 font-weight-bold">{{ 'dashboard.activities' | translate }}</p>
 					<hyr-dynamic-input-painter
@@ -352,7 +352,7 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-lg-4 px-2">
-			<hyr-primary-card-wrapper [fullHeight]="true">
+			<hyr-primary-card-wrapper [withH100]="true">
 				<ng-template #headerTemplate> By Gender</ng-template>
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-wrap">
@@ -404,7 +404,7 @@
 			</div>
 		</div>
 		<div class="d-flex flex-wrap no-gutters col-3">
-			<hyr-primary-card-wrapper [showHeader]="false" [fullHeight]="true" class="w-100 p-2">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" class="w-100 p-2">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column align-items-center justify-content-center h-100">
 						<i class="ri-article-line fs-40 text-primary"></i>

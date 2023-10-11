@@ -81,6 +81,7 @@
         "remove": "حذف",
         "remove_upload_key": "حذف {{label}}",
         "upload_key": "تحميل {{label}}",
+        "upload": "تحميل",
         "not_found": "غير متاح",
         "range_from": "تتراوح من",
         "range_to": "النطاق إلى",
@@ -180,6 +181,9 @@
         "view_details":"مشاهدة التفاصيل",
         "copy_url": "نسخ الرابط",
         "data_not_allowed": "البيانات التي تحاول ادخالها غير مسموحة",
-        "more":"مزيد"
+        "more":"مزيد",
+        "all_documents": "كل الملفات",
+        "create_new": "انشاء جديد",
+        "update_changes": "تحديث التغييرات"
     }
 }

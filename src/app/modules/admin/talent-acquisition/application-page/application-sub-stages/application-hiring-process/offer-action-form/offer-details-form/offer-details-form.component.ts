@@ -41,6 +41,7 @@ import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -70,8 +71,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() isGeneratingNewOfferLabel = false;
 	@Input() isOfferEditModeActive = false;
 	@Input() stageName = '';
-
+	@Input() stageToView: Stage | undefined;
+	@Input() activeOffer!: HiringOfferModel;
 	@Output() isGenerateChanged = new EventEmitter<any>();
+	@Output() offerApproversUpdated = new EventEmitter<any>();
+	@Output() regenerateNewOfferClicked = new EventEmitter<any>();
+	@Output() offerUpdated = new EventEmitter<void>();
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	numberOfDecimalDigits!: number;
 	editorConfig = {
@@ -212,6 +217,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		| undefined;
 	salaryScaleUnits: string[] = [];
 	isMatchedBenefitsClicked = false;
+	activeOfferInformationTab = 'offer_information';
+	activeOfferTypeTab = 'offer_letter';
 
 	ngOnInit(): void {
 		this.initializeForm();

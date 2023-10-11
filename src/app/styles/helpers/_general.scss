@@ -69,6 +69,9 @@
 .opacity-50 {
 	opacity: 0.5;
 }
+.opacity-10 {
+	opacity: 0.1;
+}
 
 .svg-fill-to-primary-color {
 	fill: var(--primary);
@@ -81,8 +84,13 @@
 		}
 		.h-#{$breakPoint}-100 {
 			@media (min-width: $value) {
-				height: 100 !important;
+				height: 100% !important;
 			}
+		}
+	}
+	.h-#{$breakPoint}-100 {
+		@media (min-width: $value) {
+			height: 100%;
 		}
 	}
 }
@@ -110,4 +118,8 @@
 }
 .min-vh-50 {
 	min-height: 50vh !important;
+}
+
+.min-width-fit-content {
+	min-width: fit-content !important;
 }

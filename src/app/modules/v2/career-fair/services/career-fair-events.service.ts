@@ -35,6 +35,7 @@ export class CareerFairEventsService {
 			.get<CareerFairEvent>(apiPaths.careerFairEvents.getById.replace('{id}', id), { params })
 			.pipe(
 				map((data: CareerFairEvent) => {
+					data.link = window.location.origin + '/jobs/career-fair-event-registration/' + data._id;
 					this.translateDropdownValues(
 						data,
 						this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN,

@@ -37,7 +37,7 @@
 				</hyr-primary-card-wrapper>
 			</div>
 			<div class="col-12 col-xl-8 pl-xl-2">
-				<hyr-primary-card-wrapper [fullHeight]="true" [withPadding]="false">
+				<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 					<ng-template #headerTemplate>
 						<div class="d-flex justify-content-between align-items-center w-100">
 							<span class="font-weight-bolder">{{ 'dashboard.requested_vacancies' | translate }}</span>
@@ -163,7 +163,7 @@
 			{{ 'dashboard.jobs_requisition_time_calculation' | translate }}
 		</h6>
 		<div class="d-flex flex-column row-gap-2">
-			<hyr-primary-card-wrapper [fullHeight]="true" [showHeader]="false">
+			<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div
 						class="d-flex align-items-center"
@@ -240,7 +240,7 @@
 				</hyr-primary-card-wrapper>
 			</div>
 
-			<hyr-primary-card-wrapper [fullHeight]="true" [showHeader]="false" [withPadding]="false">
+			<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<div class="py-3">
 						<div
@@ -336,7 +336,7 @@
 			{{ 'dashboard.job_requisition_Breakdown' | translate }}
 		</h6>
 		<div class="d-flex flex-wrap row-cols-1 row-cols-xl-3 mx-n2 row-gap-2">
-			<hyr-primary-card-wrapper [fullHeight]="true" class="px-2">
+			<hyr-primary-card-wrapper [withH100]="true" class="px-2">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bold">{{ 'dashboard.by_organisation_structure' | translate }}</span>
 				</ng-template>
@@ -356,7 +356,7 @@
 					</div>
 				</ng-template>
 			</hyr-primary-card-wrapper>
-			<hyr-primary-card-wrapper [fullHeight]="true" class="px-2">
+			<hyr-primary-card-wrapper [withH100]="true" class="px-2">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bold">{{ 'dashboard.by_country' | translate }}</span>
 				</ng-template>
@@ -376,7 +376,7 @@
 					</div>
 				</ng-template>
 			</hyr-primary-card-wrapper>
-			<hyr-primary-card-wrapper [fullHeight]="true" class="px-2">
+			<hyr-primary-card-wrapper [withH100]="true" class="px-2">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bold">{{ 'dashboard.by_budgeted_salary' | translate }}</span>
 				</ng-template>

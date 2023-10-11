@@ -1,10 +1,6 @@
-<div>
-	<signature-pad
-		#signature
-		[options]="signaturePadOptions"
-		(drawStart)="drawStart()"
-		(drawEnd)="drawComplete()"
-	></signature-pad>
+<div class="d-flex flex-column row-gap-2">
+	<signature-pad #signature [options]="signaturePadOptions" (drawStart)="drawStart()" (drawEnd)="drawComplete()">
+	</signature-pad>
 
-	<hyr-button label="others.clear" (clicked)="clear()"></hyr-button>
+	<hyr-button label="others.clear" type="btn-secondary" size="btn-lg" (clicked)="clear()"></hyr-button>
 </div>

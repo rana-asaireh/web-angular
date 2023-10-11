@@ -354,7 +354,7 @@
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-primary-card-wrapper
-		[fullHeight]="true"
+		[withH100]="true"
 		[showHeader]="false"
 		[withPadding]="true"
 		*ngIf="isFullDetails"
@@ -446,11 +446,11 @@
 	</hyr-job-stage-list>
 
 	<div
-		class="bg-white primary-border primary-radius light-shadow mt-3"
+		class="bg-white primary-border primary-radius light-shadow mt-3 w-100"
 		*ngIf="isFullDetails && inviewsDropdowns?.length"
 	>
-		<div class="page-head py-3">
-			<h2 class="fs-16 m-0">
+		<div class="border-bottom p-3">
+			<h2 class="font-weight-bolder fs-16 m-0 text-capitalize">
 				{{ 'inviews.choose_target_profile' | translate }}
 			</h2>
 		</div>
@@ -512,7 +512,7 @@
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-primary-card-wrapper
-		[fullHeight]="true"
+		[withH100]="true"
 		[withPadding]="true"
 		*ngIf="isFullDetails"
 		class="col-12 col-xl-6 pr-xl-2"
@@ -538,7 +538,7 @@
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-primary-card-wrapper
-		[fullHeight]="true"
+		[withH100]="true"
 		[withPadding]="true"
 		*ngIf="isFullDetails"
 		class="col-12 col-xl-6 pl-xl-2"

@@ -1,0 +1,18 @@
+<footer class="px-1 pt-2 text-center">
+	<div
+		class="d-flex justify-content-sm-between justify-content-center align-items-lg-baseline align-items-center flex-wrap"
+	>
+		{{ 'landing_page.kabi.copyright_variable_date' | translate: { date: copyRightDate } }}
+		<div class="fs-15 py-4">
+			<a
+				target="blank"
+				class="text-heading cursor-pointer text-decoration-none mx-0 mx-md-4"
+				routerLink="/terms-and-conditions"
+				>{{ 'terms_and_conditions.terms_and_conditions' | translate }}</a
+			>&nbsp;
+			<a target="blank" class="text-heading cursor-pointer text-decoration-none" routerLink="/privacy">{{
+				'login.privacy_policy' | translate
+			}}</a>
+		</div>
+	</div>
+</footer>

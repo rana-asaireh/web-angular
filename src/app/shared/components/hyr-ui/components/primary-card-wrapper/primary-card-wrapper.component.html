@@ -1,4 +1,7 @@
-<div class="d-flex flex-column rounded-lg shadow-sm" [ngClass]="[background, fullHeight ? 'h-100' : '']">
+<div
+	class="d-flex flex-column rounded-lg shadow-sm"
+	[ngClass]="[background, withH100 ? 'h-100' : '', fullHeightWithMinVh100 ? 'min-vh-100' : '']"
+>
 	<div
 		class="border-bottom d-flex justify-content-between p-3 align-items-center flex-wrap"
 		[ngClass]="[headerBackground]"
