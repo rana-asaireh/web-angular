@@ -1337,7 +1337,13 @@ export class SettingsFormComponent implements OnInit {
 
 	loadTimeZones(): void {
 		this.timezonesService.loadTimeZones().subscribe(data => {
-			this.interviewTimeZone.options = populateDropDownItems(data);
+			this.interviewTimeZone.options = data.map((timezone, index) => {
+				return {
+					id: index,
+					key: timezone._id,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
+				};
+			});
 		});
 	}
 	loadCurrencies(term: string = ''): Observable<List> {
