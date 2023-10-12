@@ -1,6 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Profile } from '@shared/models/profile.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { schema } from '@v2/profile-v2/schemas/schema';
+import { ProfileService } from '@v2/profile-v2/services/profile.service';
 
 @Component({
 	selector: 'hyr-application-profile',
@@ -8,9 +12,24 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./application-profile.component.scss'],
 })
 export class ApplicationProfileComponent implements OnInit {
-	@Input() fields: Profile | undefined;
+	@Input() fields!: Profile;
+	websiteSettings!: WebsiteSettings;
+	schema = schema;
+	schemaUtils = this.profileService.getProfileSchemaUtils();
 
-	constructor(public currentUserService: CurrentUserService) {}
+	constructor(
+		public currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private profileService: ProfileService,
+	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
+			this.websiteSettings = settings;
+		});
+	}
+
+	actionLookup($event: { actionKey?: string; fileKey?: string }): void {
+		this.schemaUtils?.actions?.[$event?.actionKey ?? '']?.($event?.fileKey);
+	}
 }
