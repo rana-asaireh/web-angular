@@ -7,8 +7,8 @@ import { SharedAnalyticsModule } from '../shared-analytics/shared-analytics-modu
 import { JobAnalyticsRoutingModule } from './job-analytics-routing.module';
 import { DropletInfoListComponent } from '../shared-analytics/droplet-info-list/droplet-info-list.component';
 import { RecruiterGradientBarComponent } from '../shared-analytics/recruiter-gradient-bar/recruiter-gradient-bar.component';
-import { VacancyAnalysisComponent } from './job-analytics/vacancy-analysis/vacancy-analysis.component';
-import { RecruitmentConversionsComponent } from './job-analytics/recruitment-conversions/recruitment-conversions.component';
+import { VacancyAnalysisComponent } from './vacancy-analysis/vacancy-analysis.component';
+import { RecruitmentConversionsComponent } from './recruitment-conversions/recruitment-conversions.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 
 @NgModule({
