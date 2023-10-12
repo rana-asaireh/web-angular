@@ -2296,9 +2296,15 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	get isHiringManagersSelected(): boolean {
-		return Object.values(this.orgStructureLevelHiringManagers?.value || {}).some(
-			(value?: unknown) => value && Array.isArray(value) && value?.length,
-		);
+		if (this.jobPostSubmitService.canEditHiringManagers) {
+			return Object.values(this.orgStructureLevelHiringManagers?.value || {}).some(
+				(value?: unknown) => value && Array.isArray(value) && value?.length,
+			);
+		} else {
+			return !!this.selectedOrgStructure?.levels?.some((level: Level) => {
+				return this.orgStructureLevelsObj[level._id]?.hiringManager?.length;
+			});
+		}
 	}
 
 	refreshInviewsDropdownsOptions(initializeOptions = true): void {
