@@ -11,8 +11,8 @@
 			(clicked)="editAgency.emit(agency)"
 		></hyr-button>
 		<hyr-button
-			type="btn-outline-danger"
-			[icon]="agency.deleted ? 'ri-restart-line' : 'ri-delete-bin-5-fill'"
+			[type]="agency.deleted ? 'btn-outline-dark' : 'btn-outline-danger'"
+			[icon]="agency.deleted ? 'ri-history-fill' : 'ri-delete-bin-5-fill'"
 			*ngIf="canDelete"
 			(clicked)="deleteAgency.emit(agency)"
 		></hyr-button>
