@@ -3,7 +3,7 @@ import { Profile } from '@shared/models/profile.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { schema } from '@v2/profile-v2/schemas/schema';
+import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 
 @Component({
@@ -14,13 +14,14 @@ import { ProfileService } from '@v2/profile-v2/services/profile.service';
 export class ApplicationProfileComponent implements OnInit {
 	@Input() fields!: Profile;
 	websiteSettings!: WebsiteSettings;
-	schema = schema;
+	schema = this.profileSchemaService.getProfileSchema();
 	schemaUtils = this.profileService.getProfileSchemaUtils();
 
 	constructor(
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private profileService: ProfileService,
+		private profileSchemaService: ProfileSchemaService,
 	) {}
 
 	ngOnInit(): void {
