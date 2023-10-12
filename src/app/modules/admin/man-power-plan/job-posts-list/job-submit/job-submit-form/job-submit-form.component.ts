@@ -2295,6 +2295,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		return this.form.controls.orgStructureVisibilityLevels as FormGroup;
 	}
 
+	get isHiringManagersSelected(): boolean {
+		return Object.values(this.orgStructureLevelHiringManagers?.value || {}).some(
+			(value?: unknown) => value && Array.isArray(value) && value?.length,
+		);
+	}
+
 	refreshInviewsDropdownsOptions(initializeOptions = true): void {
 		this.keyReference = Math.random();
 		if (initializeOptions) {
