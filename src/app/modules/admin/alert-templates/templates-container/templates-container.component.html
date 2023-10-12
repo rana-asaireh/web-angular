@@ -1,5 +1,8 @@
 <div class="h-100">
-	<div class="d-flex flex-wrap flex-lg-nowrap no-gutters justify-content-between h-100 gap-2" *ngIf="mode === 'edit'">
+	<div
+		class="d-flex flex-wrap flex-lg-nowrap no-gutters justify-content-between h-100 gap-2 pr-3"
+		*ngIf="mode === 'edit'"
+	>
 		<div class="col-12 col-lg-6 col-xl-4">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
@@ -34,7 +37,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-lg-6 col-xl-8 pr-2" *ngIf="selectedAlertTemplate">
+		<div class="col-12 col-lg-6 col-xl-8" *ngIf="selectedAlertTemplate">
 			<ul ngbNav #nav="ngbNav" class="bg-white rounded p-3 mb-4">
 				<li ngbNavItem>
 					<a ngbNavLink class="text-heading">

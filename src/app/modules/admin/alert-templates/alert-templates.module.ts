@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { AlertTemplatesRoutingModule } from './alert-templates-routing.module';
 import { TemplatesContainerComponent } from './templates-container/templates-container.component';
@@ -19,6 +19,13 @@ import { SmsEditorFormComponent } from './templates-container/sms-editor-form/sm
 		EmailTemplatePreviewComponent,
 		SmsEditorFormComponent,
 	],
-	imports: [CommonModule, AlertTemplatesRoutingModule, SharedModule, ReactiveFormsModule, NgbNavModule],
+	imports: [
+		CommonModule,
+		AlertTemplatesRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		NgbNavModule,
+		NgbTooltipModule,
+	],
 })
 export class AlertTemplatesModule {}
