@@ -153,7 +153,28 @@
         "jobs_by_countries_and_cities":"الوظائف حسب البلدان والمدن",
         "activities":"النشاطات",
         "offer_details":"تفاصيل العرض",
-        "current_hiring_status":"حالة التوظيف الحالية"
+        "current_hiring_status":"حالة التوظيف الحالية",
+        "fast_recruiter":"مسؤول توظيف سريع",
+        "slow_recruiter":"مسؤول توظيف بطيئ",
+        "recruiter":"مسؤول التوظيف",
+        "job":"وظيفة",
+        "rejected_offer":"العرض المرفوض",
+        "recruitment_funnel":"قمع التوظيف",
+        "length_of_recruitment_process":"طول عملية التوظيف",
+        "recruitment_conversions":"تحويلات التوظيف",
+        "recruitment_metrics":"مقاييس التوظيف",
+        "country_name":"اسم الدولة",
+        "filled_vacancies":"شغل الشواغر",
+    "unfilled_vacancies":"الوظائف الشاغرة",
+    "male":"ذكر",
+    "female":"انثى",
+    "by_gender":"حسب الجنس",
+    "by_country":"حسب الدولة", 
+    "by_city":"حسب المدينة",
+    "by_nationality":"حسب الجنسية",
+    "by_age_groups":"حسب المجموعة العمرية",
+    "by_education_backgrounds": "حسب الخلفيات الدراسية",
+    "export":"تصدير"
 
         }
 }

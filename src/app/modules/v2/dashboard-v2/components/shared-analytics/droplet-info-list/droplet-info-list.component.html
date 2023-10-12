@@ -1,0 +1,7 @@
+<div class="d-flex gap-3 mb-3 align-items-center" *ngFor="let item of items; let index = index">
+	<div class="droplet-shape rounded-pill" [ngClass]="'bg-primary-' + (60 - index * 10)"></div>
+	<div>
+		<p class="mb-0 text-primary">{{ item.days }} days</p>
+		<p class="mb-0 text-color">{{ item.paragraph }}</p>
+	</div>
+</div>

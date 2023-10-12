@@ -21,7 +21,7 @@ import {
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { DashboardModalComponent } from '@shared/components/dashboard-modal/dashboard-modal.component';
+import { DashboardModalComponent } from '@v2/dashboard-v2/components/shared-analytics/dashboard-modal/dashboard-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { DecimalPipe, formatDate } from '@angular/common';

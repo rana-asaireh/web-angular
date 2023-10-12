@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { DashboardModalComponent } from '@shared/components/dashboard-modal/dashboard-modal.component';
+import { DashboardModalComponent } from '@v2/dashboard-v2/components/shared-analytics/dashboard-modal/dashboard-modal.component';
 import { getPaginationInitials } from '@shared/constants/general';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { LANGUAGE } from '@shared/constants/website-settings';

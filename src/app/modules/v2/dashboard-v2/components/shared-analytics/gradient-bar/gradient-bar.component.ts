@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-gradient-bar',
@@ -6,7 +6,7 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./gradient-bar.component.scss'],
 })
 export class GradientBarComponent implements OnInit {
-	data = {
+	@Input() data = {
 		doc_count: 131,
 		active_jobs_ageing: {
 			buckets: [

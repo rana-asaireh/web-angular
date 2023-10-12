@@ -8,6 +8,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-dashboard-modal',
@@ -37,6 +38,9 @@ export class DashboardModalComponent implements OnInit {
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
 	params!: any;
+	modalSchema: ModalWrapper = {
+		title: this.title,
+	};
 	constructor(public modal: NgbActiveModal, private jobListService: JobPostListService) {}
 
 	ngOnInit(): void {

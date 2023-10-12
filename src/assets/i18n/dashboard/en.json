@@ -154,6 +154,28 @@
     "jobs_by_countries_and_cities":"JOBS BY COUNTRIES AND CITIES",
     "activities":"Activities",
     "offer_details":"Offer Details",
-    "current_hiring_status":"Current Hiring Status"
+    "current_hiring_status":"Current Hiring Status",
+    "fast_recruiter":"Fast Recruiter",
+    "slow_recruiter":"Slow Recruiter",
+    "recruiter":"Recruiter",
+    "job":"Job",
+    "rejected_offer":"Rejected Offer",
+    "recruitment_funnel":"Recruitment Funnel",
+    "length_of_recruitment_process":"Length of Recruitment Process",
+    "recruitment_metrics":"Recruitment Metrics",
+    "recruitment_conversions":"Recruitment Conversions",
+    "country_name":"Country Name",
+    "filled_vacancies":"Filled Vacancies",
+    "unfilled_vacancies":"Unfilled Vacancies",
+    "male":"Male",
+    "female":"Female",
+    "by_gender":"By Gender",
+    "by_country":"By Country", 
+    "by_city":"By City",
+    "by_nationality":"By Nationality",
+    "by_age_groups":"By Age Groups",
+    "by_education_backgrounds": "By Education Backgrounds",
+    "export":"Export"
+
 }
 }
