@@ -97,9 +97,12 @@ export class DropdownListComponent implements OnInit {
 			fields: translationFields,
 		};
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translateService.instant('settings.dropdown_values.' + (item ? 'update' : 'add')), [
-				nameFields,
-			])
+			.openCreatePopup(
+				this.translateService.instant('settings.dropdown_values.' + (item ? 'update' : 'add')),
+				[nameFields],
+				undefined,
+				!!item,
+			)
 			.result.then(
 				(result: any) => {
 					// create or update
