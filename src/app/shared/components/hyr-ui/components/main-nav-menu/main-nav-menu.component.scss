@@ -6,7 +6,6 @@
 		transform: translateY(-50%) rotate(0deg) !important;
 	}
 	.sidebar {
-		width: 100%;
 		&.close {
 			.toggle {
 				transform: translateY(-50%) rotate(180deg) !important;
@@ -17,8 +16,8 @@
 }
 
 .nav-anchor-tag {
-	height: 100%;
-	width: auto;
+	height: 56px;
+	width: 56px;
 }
 .sidebar-arrow {
 	z-index: $zindex-sidebar-arrow;
