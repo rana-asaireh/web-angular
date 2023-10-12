@@ -67,19 +67,22 @@
 					*ngIf="canSuggest"
 					classes="btn-primary mt-2 mt-xl-0 mr-1"
 					size="btn-lg"
+					icon="ri-briefcase-4-fill"
 					label="man_power_plan.suggest_job"
 					(clicked)="suggestJob()"
 					class="w-lg-100"
 					[block]="true"
+					hideLabelOn=" xl-xxl-d-none "
 				></hyr-button>
 				<hyr-button
 					*ngIf="canCreate"
-					icon="ri-add-circle-fill d-xl-none d-xxl-block"
+					icon="ri-add-circle-fill"
 					label="man_power_plan.add_new_job"
 					(clicked)="addBudgetedVacancies()"
 					size="btn-lg"
 					class="w-lg-100"
 					[block]="true"
+					hideLabelOn=" xl-xxl-d-none "
 				></hyr-button>
 			</div>
 		</div>
