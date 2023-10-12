@@ -8,7 +8,6 @@
 		</div>
 		<ng-container *ngIf="applicantAvatar && !isProfilePicLinkBroken">
 			<img
-				*ngIf="applicantAvatar && !isProfilePicLinkBroken"
 				[src]="applicantAvatar"
 				alt="applicant-photo"
 				class="rounded-lg w-100 h-100"
@@ -35,6 +34,7 @@
 		<span>
 			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||
             applicantData.current_city_of_residence?.job_post
+
 
 
 
