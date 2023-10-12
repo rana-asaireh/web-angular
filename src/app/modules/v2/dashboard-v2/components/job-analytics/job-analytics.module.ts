@@ -5,9 +5,27 @@ import { JobAnalyticsComponent } from './job-analytics/job-analytics.component';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 import { SharedAnalyticsModule } from '../shared-analytics/shared-analytics-module.module';
 import { JobAnalyticsRoutingModule } from './job-analytics-routing.module';
+import { DropletInfoListComponent } from '../shared-analytics/droplet-info-list/droplet-info-list.component';
+import { RecruiterGradientBarComponent } from '../shared-analytics/recruiter-gradient-bar/recruiter-gradient-bar.component';
+import { VacancyAnalysisComponent } from './job-analytics/vacancy-analysis/vacancy-analysis.component';
+import { RecruitmentConversionsComponent } from './job-analytics/recruitment-conversions/recruitment-conversions.component';
+import { SearchV2Module } from '@v2/search/search-v2.module';
 
 @NgModule({
-	declarations: [JobAnalyticsComponent],
-	imports: [CommonModule, JobAnalyticsRoutingModule, SharedModule, AnalyticsModule, SharedAnalyticsModule],
+	declarations: [
+		JobAnalyticsComponent,
+		DropletInfoListComponent,
+		RecruiterGradientBarComponent,
+		VacancyAnalysisComponent,
+		RecruitmentConversionsComponent,
+	],
+	imports: [
+		CommonModule,
+		JobAnalyticsRoutingModule,
+		SharedModule,
+		AnalyticsModule,
+		SharedAnalyticsModule,
+		SearchV2Module,
+	],
 })
 export class JobAnalyticsModule {}

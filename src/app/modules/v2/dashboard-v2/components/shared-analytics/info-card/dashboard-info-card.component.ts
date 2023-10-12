@@ -12,6 +12,7 @@ export class DashBoardInfoCardComponent {
 		background?: string;
 		countTextColor?: string;
 		postfix?: string;
+		rounded?: boolean;
 	};
 	@Input() isCentered = false;
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;

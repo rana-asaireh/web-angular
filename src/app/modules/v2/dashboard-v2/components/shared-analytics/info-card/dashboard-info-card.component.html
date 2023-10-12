@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap flex-lg-nowrap" *ngIf="info" [ngClass]="[info.background ?? 'bg-primary-100']">
+<div class="d-flex" *ngIf="info" [ngClass]="[info.background ?? 'bg-primary-100',info.rounded ? 'rounded-lg':'']">
 	<div
 		class="d-flex flex-column rounded-lg w-100 no-gutters p-3 mb-1"
 		[ngClass]="[isCentered ? 'align-items-center' : '']"

@@ -6,8 +6,8 @@
 			style="min-width: 97px"
 			[ngStyle]="{ width: item.percentage + '%' }"
 			[ngClass]="[
-				i === 0 ? 'bg-primary' : '',
-				i !== 0 && item.name !== 'rejected' ? 'bg-primary-' + (100 - i * 10) : '',
+				i === 0 ? 'bg-primary-90' : '',
+				i !== 0 && item.name !== 'rejected' ? 'bg-primary-' + (100 - (i + 1) * 10) : '',
 				item.name === 'rejected' ? 'bg-danger-100 text-danger' : 'text-white'
 			]"
 			*ngFor="let item of analysisItem?.values; index as i"
@@ -18,11 +18,13 @@
 			>
 			<p class="m-0">{{ item.name }}</p>
 			<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
-			<div class="d-flex flex-wrap" *ngIf="item.name === 'rejected'">
-				<div class="border-dashed-danger text-danger p-2 col-3 rounded-lg" *ngFor="let m of [1, 2, 3, 4]">
-					<p class="m-0">1050</p>
-					<p class="m-0">Applications</p>
-				</div>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap mt-2 gap-1">
+		<div class="col-3 p-2 border-dashed-danger rounded-lg" *ngFor="let m of [1, 2, 3, 4]">
+			<div class="text-danger">
+				<p class="m-0">1050</p>
+				<p class="m-0">Applications</p>
 			</div>
 		</div>
 	</div>
