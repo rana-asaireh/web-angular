@@ -173,14 +173,3 @@
 		position: relative;
 	}
 }
-::-webkit-scrollbar-track {
-	background-color: var(--primary-100);
-}
-
-::-webkit-scrollbar {
-	width: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-	background-color: var(--primary);
-}

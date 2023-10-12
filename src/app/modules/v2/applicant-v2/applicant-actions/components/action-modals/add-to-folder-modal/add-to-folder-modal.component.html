@@ -2,7 +2,7 @@
 	<ng-template #itemTemplate>
 		<hyr-scrollable-container-wrapper (scrolledToEnd)="changePage()" [hasNextPage]="folderList.hasNextPage">
 			<ng-template #itemTemplate>
-				<div *ngIf="folderList" class="custom-height">
+				<div *ngIf="folderList" class="add-to-folder-container">
 					<div
 						class="d-flex justify-content-between align-items-center cursor-pointer text-color"
 						[class.bg-body]="selectedFolderId === folder._id"

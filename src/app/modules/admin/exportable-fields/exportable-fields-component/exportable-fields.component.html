@@ -18,7 +18,7 @@
 						[dndHorizontal]="false"
 						dndEffectAllowed="move"
 						(dndDrop)="onDrop($event, includedList)"
-						class="custom-height"
+						class="exportable-fields-container"
 					>
 						<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
 						<div
@@ -82,7 +82,7 @@
 			</div>
 			<hyr-scrollable-container-wrapper>
 				<ng-template #itemTemplate>
-					<div class="mb-1 custom-height">
+					<div class="mb-1 exportable-fields-container">
 						<div
 							*ngFor="let item of excludeList; index as i"
 							class="d-flex align-items-center py-3 px-0 mb-1 align-items-center bg-white rounded"
