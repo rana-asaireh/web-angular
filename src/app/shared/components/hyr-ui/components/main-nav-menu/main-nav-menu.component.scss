@@ -6,6 +6,7 @@
 		transform: translateY(-50%) rotate(0deg) !important;
 	}
 	.sidebar {
+		width: 100%;
 		&.close {
 			.toggle {
 				transform: translateY(-50%) rotate(180deg) !important;
@@ -16,8 +17,8 @@
 }
 
 .nav-anchor-tag {
-	height: 56px;
-	width: 56px;
+	height: 100%;
+	width: auto;
 }
 .sidebar-arrow {
 	z-index: $zindex-sidebar-arrow;
@@ -170,4 +171,20 @@
 	.secondary-sidebar-container {
 		position: relative;
 	}
+}
+
+@keyframes showIcon {
+	0% {
+		display: none;
+	}
+	50% {
+		display: none;
+	}
+	100% {
+		display: inline-block;
+	}
+}
+
+.icon-show {
+	animation: showIcon 0.5s ease-in-out;
 }

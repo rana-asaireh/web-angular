@@ -37,7 +37,7 @@
 							[class.justify-content-center]="isCollapsed"
 							[class.w-100]="!isCollapsed"
 						>
-							<i class="fs-24" [ngClass]="section.icon ? section.icon : ''"></i>
+							<i class="fs-24 icon-show" [ngClass]="section.icon ? section.icon : ''"></i>
 							<span *ngIf="!isCollapsed" id="nav-label" class="font-weight-bold fs-16">{{
 								section.title || '' | translate
 							}}</span>
