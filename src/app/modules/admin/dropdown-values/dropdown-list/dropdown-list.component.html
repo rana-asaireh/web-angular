@@ -18,27 +18,12 @@
 		[noResultsFound]="!list || !list.docs || !list.docs.length"
 		wraperClasses="min-vh-100"
 		label="internal_database.no_records"
-		secondaryLabel="internal_database.no_result_note"
 		><ng-template #customTemplate>
 			<div>
 				<img
 					src="/assets/svg/no-found-result/internal-database-no-record-found.svg"
 					alt="{{ 'internal_database.no_records' | translate }}"
 				/>
-			</div>
-		</ng-template>
-		<ng-template #customButtonsTemplate>
-			<div>
-				<hyr-button
-					label="internal_database.create_new"
-					icon="ri-add-circle-fill"
-					size="btn-lg"
-					*ngIf="canCreate"
-					(clicked)="openCreatePopup()"
-					class="w-lg-100"
-					[block]="true"
-				>
-				</hyr-button>
 			</div>
 		</ng-template>
 	</hyr-no-results-found>
