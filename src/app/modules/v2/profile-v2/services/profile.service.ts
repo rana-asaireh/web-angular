@@ -36,7 +36,7 @@ export class ProfileService {
 
 	agePipe = new AgePipe();
 	localizedDate = new LocalizedDatePipe(this.translateService);
-	//profileSchema = this.getProfileSchema();
+
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
 			map((result: any) => {
