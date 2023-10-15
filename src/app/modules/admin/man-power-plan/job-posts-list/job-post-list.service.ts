@@ -422,7 +422,7 @@ export class JobPostListService {
 			});
 		} else {
 			if (
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) || 
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) ||
 				jobPost?.basic_details?.hiring_managers?.some((hiringManager: JobPostHiringManager) =>
 					hiringManager?.admins?.some(
 						(admin: Admin) => admin._id === this.currentUserService.getUserData().user?._id,
@@ -433,9 +433,9 @@ export class JobPostListService {
 				return actionsBasedOnRole.filter(action => {
 					return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
 				});
-			} else {
-				return [];
 			}
+			
+			return [];
 		}
 	}
 
