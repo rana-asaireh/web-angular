@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -326,7 +327,7 @@ export class JobPostListService {
 		});
 	}
 
-	filterActionsBasedOnJobPostStatus(status: string): any[] {
+	filterActionsBasedOnJobPostStatus(status: string, jobPost?: JobPostItem): any[] {
 		const actionsBasedOnRole = this.getActionsBasedOnRole();
 		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
@@ -420,10 +421,21 @@ export class JobPostListService {
 				return action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB;
 			});
 		} else {
-			// request
-			return actionsBasedOnRole.filter(action => {
-				return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
-			});
+			if (
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) || 
+				jobPost?.basic_details?.hiring_managers?.some((hiringManager: JobPostHiringManager) =>
+					hiringManager?.admins?.some(
+						(admin: Admin) => admin._id === this.currentUserService.getUserData().user?._id,
+					),
+				)
+			) {
+				// request
+				return actionsBasedOnRole.filter(action => {
+					return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
+				});
+			} else {
+				return [];
+			}
 		}
 	}
 
