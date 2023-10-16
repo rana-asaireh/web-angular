@@ -58,14 +58,14 @@ export class ProfileService {
 				date: (key: string, field: any) => {
 					if (key !== 'end_date') {
 						return field?.[key]
-							? this.localizedDate.transform([field?.[key]], 'd MMMM, y h:mm a')
+							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
 							: 'others.not_found';
 					} else {
 						if ((field?.currently_working || field.currently_studying) && field.start_date) {
 							return 'others.present';
 						}
 						return field?.[key]
-							? this.localizedDate.transform([field?.[key]], 'd MMMM, y h:mm a')
+							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
 							: 'others.not_found';
 					}
 				},

@@ -81,18 +81,6 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getModalData(): void {
-		// this.translateService.stream('talent_acquisition.move_to_stage_confirmation_popup_header', {
-		// 	next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
-		// }).subscribe((translated: string) => {
-
-		// 	this.modalHeader =translated
-		// 	// 	this.modalHeader = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_header', {
-		// 	// 		next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
-		// 	// 	});
-
-		// 		console.log(translated,this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name);
-
-		// });
 		this.modalHeader = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_header', {
 			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 		});
