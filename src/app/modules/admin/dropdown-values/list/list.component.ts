@@ -63,6 +63,7 @@ export class ListComponent implements OnInit, OnChanges {
 	isAgeGroup = false;
 	searchInputValue = '';
 	language = '';
+	isReset = false;
 	isExpectedMonthlySalaryPercentageRanges = false;
 	constructor(
 		private listService: ListService,
@@ -444,6 +445,9 @@ export class ListComponent implements OnInit, OnChanges {
 	}
 
 	reset($event: FormGroup): void {
+		if (this.startWith) {
+			this.letterSelected('');
+		}
 		$event.reset();
 		this.searchQuery.status = FilterStatusOptions.ACTIVE;
 		this.formGroup.reset();
