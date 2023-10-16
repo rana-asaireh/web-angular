@@ -27,14 +27,14 @@ export class ScrollLazyLoadingComponent implements OnInit, AfterViewInit, OnDest
 		});
 	}
 
+	ngOnInit(): void {
+		this.checkInitialLoading();
+	}
+
 	ngAfterViewInit(): void {
 		setTimeout(() => {
 			this.checkActiveSection();
 		});
-	}
-
-	ngOnInit(): void {
-		this.checkInitialLoading();
 	}
 
 	isElementWillBeInViewport(element: HTMLElement) {
