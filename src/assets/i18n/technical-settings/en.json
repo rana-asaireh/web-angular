@@ -44,6 +44,7 @@
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "Company domain",
+        "user_domain_restriction": "Sign up domain restriction",
         "interviews": "Interviews",
         "interview_time_zone": "Interview Time Zone",
         "show_routing_docs": "Show Routing Docs",

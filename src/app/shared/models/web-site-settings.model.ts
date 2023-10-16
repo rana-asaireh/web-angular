@@ -12,6 +12,7 @@ export interface WebsiteSettings {
 	company_name: string;
 	company_website: string;
 	company_domain: string[];
+	user_domain_restriction: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;

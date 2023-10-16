@@ -496,6 +496,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	signUpDomainRestriction: DynamicInput = {
+		key: 'user_domain_restriction',
+		label: 'technical_settings.user_domain_restriction',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -1189,6 +1199,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.inviews_secret_key = websiteSettings.inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
+			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
@@ -1278,6 +1289,15 @@ export class SettingsFormComponent implements OnInit {
 			this.companyDomain = {
 				...this.companyDomain,
 				options: websiteSettings?.company_domain?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.signUpDomainRestriction = {
+				...this.signUpDomainRestriction,
+				options: websiteSettings?.user_domain_restriction?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1498,6 +1518,14 @@ export class SettingsFormComponent implements OnInit {
 				company_domain: this.formGroup
 					.getRawValue()
 					.company_domain?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
+				user_domain_restriction: this.formGroup
+					.getRawValue()
+					.user_domain_restriction?.map((domain: string | { label: string }) => {
 						if (typeof domain === 'string') {
 							return domain;
 						}
