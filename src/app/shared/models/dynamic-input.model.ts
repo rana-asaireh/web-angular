@@ -112,7 +112,7 @@ export interface DynamicInputConfigs {
 	customTagHint?: string;
 	boldLabel?: boolean;
 	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
-	rowOn?: breackPoints;
+	horizontalOn?: breackPoints;
 }
 
 export interface Validations {
