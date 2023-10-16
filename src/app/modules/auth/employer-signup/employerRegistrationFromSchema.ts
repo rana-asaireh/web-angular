@@ -88,6 +88,7 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 							exists: true,
 						},
 						dropdown_values_key: 'sectors',
+						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 						dependency: [],
 						config: {
 							translationsPrefix: 'fields_list',
