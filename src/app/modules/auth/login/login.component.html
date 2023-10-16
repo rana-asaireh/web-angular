@@ -69,13 +69,15 @@
 				[loading]="isLoading"
 				[disabled]="!form.valid || isLoading"
 			></hyr-button>
-			<hyr-button
-				*ngIf="isPasswordExpired"
-				label="login.send_reset_link"
-				type="btn-primary"
-				(clicked)="onResetLinkClicked(form?.value?.email)"
-			></hyr-button>
-
+			<div class="mt-3" *ngIf="isPasswordExpired">
+				<hyr-button
+					size="btn-lg"
+					label="login.send_reset_link"
+					type="btn-primary"
+					[block]="true"
+					(clicked)="onResetLinkClicked(form?.value?.email)"
+				></hyr-button>
+			</div>
 			<div
 				*ngIf="!uaePassAccessToken && loginProviders.length"
 				class="line-with-text w-100 text-center border-bottom mt-5"
