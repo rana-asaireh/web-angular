@@ -136,7 +136,10 @@
 		}
 		&.select-input-lg {
 			.ng-select-container {
-				height: 44px !important;
+				min-height: 44px !important;
+				&.ng-has-value {
+					align-items: baseline;
+				}
 			}
 		}
 		.ng-select-container {
