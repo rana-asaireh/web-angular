@@ -1,0 +1,12 @@
+@import 'variables.scss';
+tbody {
+	tr {
+		&:nth-child(odd) {
+			background-color: $body;
+		}
+
+		&:nth-child(even) {
+			background-color: $white;
+		}
+	}
+}

@@ -1,4 +1,15 @@
 <div class="d-flex flex-column no-gutters p-2 row-gap-2">
+	<hyr-bread-crumbs
+		[navs]="[
+			{ label: 'dashboard.dashboard', navigation: '/admin/dashboard' },
+			{
+				label: 'dashboard.recruitment_conversions',
+				navigation: '/admin/dashboard/recruiterConversions',
+				isActive: true
+			}
+		]"
+	></hyr-bread-crumbs>
+
 	<div class="col-6">
 		<hyr-search-input [canShowSearch]="true"></hyr-search-input>
 	</div>

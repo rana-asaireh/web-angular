@@ -1,3 +1,4 @@
+@import 'variables.scss';
 .custom-control-input:checked ~ .custom-control-label::before {
 	border-color: var(--primary);
 	background-color: var(--primary);
@@ -63,5 +64,22 @@
 	}
 	.custom-control-label::after {
 		display: none;
+	}
+}
+
+.btn-custom-outline-dark {
+	color: #c8c8c8;
+	background-color: #ffffff !important;
+	border-color: $gray-300;
+	&:hover,
+	&:active,
+	&:focus,
+	:active:focus {
+		background-color: #ffffff !important;
+		color: var(--dark) !important;
+		border-color: var(--dark);
+	}
+	&.active {
+		color: var(--dark) !important;
 	}
 }

@@ -294,6 +294,8 @@
         "org_structure_units":"Org Structure Units",
         "from":"From",
         "to":"To",
-        "recruiter_name":"Recruiter Name"
+        "recruiter_name":"Recruiter Name",
+        "by_user":"By User",
+        "job_status":"Job Status"
     }
 }

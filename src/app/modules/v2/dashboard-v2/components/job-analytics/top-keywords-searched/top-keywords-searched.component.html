@@ -1,4 +1,15 @@
 <div class="h-100 d-flex flex-column text-left text-wrap">
+	<hyr-bread-crumbs
+		[navs]="[
+			{ label: 'dashboard.dashboard', navigation: '/admin/dashboard' },
+			{ label: 'dashboard.applicant_analysis', navigation: '/' },
+			{
+				label: 'dashboard.top_keywords_searched',
+				navigation: '/admin/dashboard/job-analytics/top-key-words-searched',
+				isActive: true
+			}
+		]"
+	></hyr-bread-crumbs>
 	<hyr-page-header-wrapper
 		[canShowFilter]="false"
 		[canShowSearch]="true"

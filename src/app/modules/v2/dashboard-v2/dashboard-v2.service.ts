@@ -1,0 +1,98 @@
+import { Injectable } from '@angular/core';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { DashboardModalComponent } from './components/shared-analytics/dashboard-modal/dashboard-modal.component';
+import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class DashboardV2Service {
+	constructor(private modalReference: NgbModal, private http: HttpClient) {}
+
+	openJobApplicationsModal(title: string): NgbModalRef {
+		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
+		modal.componentInstance.title = title;
+
+		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
+		modal.componentInstance.columns = [
+			{
+				header: 'dashboard.ref_number',
+				key: 'ref_number',
+			},
+			{
+				header: 'dashboard.candidate_name_v2',
+				key: 'candidate_name',
+			},
+			{
+				header: 'dashboard.candidate_email',
+				key: 'candidate_email',
+			},
+			{
+				header: 'dashboard.years_of_experience',
+				key: 'years_of_experience',
+			},
+			{
+				header: 'dashboard.nationality',
+				key: 'nationality',
+			},
+			{
+				header: 'dashboard.gender',
+				key: 'gender',
+			},
+			{
+				header: 'dashboard.age',
+				key: 'age',
+			},
+			{
+				header: 'dashboard.phone_number',
+				key: 'mobile_number',
+			},
+			{
+				header: 'dashboard.highest_education',
+				key: 'highest_education',
+			},
+			{
+				header: 'dashboard.job_title',
+				key: 'job_title',
+			},
+			{
+				header: 'dashboard.candidate_profile',
+				key: 'candidate_profile',
+			},
+		];
+		modal.componentInstance.rows = [1, 2, 3, 4, 5].map(() => {
+			return {
+				ref_number: 'mz',
+				candidate_name: 'efwfwef',
+				candidate_email: 'mz@gmail.com',
+				years_of_experience: 23,
+				nationality: 'test',
+				gender: 'male',
+				age: 23,
+				mobile_number: '059433534',
+				highest_education: 'bla',
+				job_title: 'bla',
+				candidate_profile: {
+					isButton: true,
+					type: 'btn-outline-dark',
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						window.open(`/admin/talent-acquisition/candidate-search/profile/123`);
+					},
+				},
+			};
+		});
+		modal.componentInstance.loading = false;
+		return modal;
+	}
+
+	//event: { id: string; input?: Input }
+	exportToExcel(data: {
+		path: string;
+		params: { [key: string]: string | number };
+		dashboardFilterQueryString: string;
+	}): Observable<any> {
+		return this.http.get<any>(`${data.path}?${data.dashboardFilterQueryString}`, { params: data.params });
+	}
+}

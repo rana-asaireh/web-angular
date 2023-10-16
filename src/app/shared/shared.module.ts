@@ -141,12 +141,13 @@ import { ProfileImageComponent } from '@v2/profile-v2/components/profile-v2/prof
 import { InterviewDateTimePopUpComponent } from './components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { DateComponent } from './components/date/date.component';
 import { HtmlPreviewComponent } from './components/html-preview/html-preview.component';
-import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
+import { DashboardExportComponent } from '../modules/v2/dashboard-v2/components/shared-analytics/dashboard-export/dashboard-export.component';
 import { SocialMediaButtonsComponent } from './components/hyr-ui/components/social-media-buttons/social-media-buttons.component';
 import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 import { StepperComponent } from './components/hyr-ui/components/stepper/stepper.component';
 import { ScrollLazyLoadingComponent } from './components/hyr-ui/components/scroll-lazy-loading/scroll-lazy-loading.component';
 import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/lazy-loading-template/lazy-loading-template.component';
+import { BreadCrumbsComponent } from './components/hyr-ui/components/bread-crumbs/bread-crumbs.component';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -281,6 +282,7 @@ const components = [
 	SocialMediaButtonsComponent,
 	WildSliderComponent,
 	StepperComponent,
+	BreadCrumbsComponent,
 ];
 
 @NgModule({

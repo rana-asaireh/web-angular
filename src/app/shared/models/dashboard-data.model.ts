@@ -189,6 +189,7 @@ export interface StageAggregationBucket extends AggregationBucket {
 export interface DashboardTableColumn {
 	header: string;
 	key: string;
+	isMainCol?: boolean;
 }
 
 export interface MonthlyDashboard {
