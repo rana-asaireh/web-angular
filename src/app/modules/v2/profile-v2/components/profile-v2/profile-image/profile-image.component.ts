@@ -12,6 +12,7 @@ export class ProfileImageComponent implements OnInit {
 	@Input() height = 40;
 	@Input() width = 40;
 	@Input() defaultUserImageFont = 18;
+	profileImageError = false;
 	profileImage!: SafeUrl;
 
 	constructor(private sanitizer: DomSanitizer, private filesService: FilesService) {}
