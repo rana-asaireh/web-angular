@@ -1,3 +1,4 @@
+import { breackPoints } from '@shared/constants/general';
 import { fileUpload } from '@shared/models/file-upload.model';
 import {
 	datePickerSize,
@@ -38,8 +39,7 @@ export interface FormInputConfig<T> {
 	custom_error_variable?: number | string;
 	isFilterField?: boolean;
 	isCropEnabled?: boolean;
-	isColumnOnMobile?: boolean;
-	isThemedRadioGroup?: boolean;
+	rowOn?: breackPoints;
 }
 
 export class InputBase<T = {}> {

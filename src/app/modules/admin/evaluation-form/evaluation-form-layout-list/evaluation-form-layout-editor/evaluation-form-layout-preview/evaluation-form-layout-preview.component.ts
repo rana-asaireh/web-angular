@@ -60,7 +60,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	hideQuestionWeight = false;
 	fullNamePipe = new FullNamePipe();
 	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
-	disableWhenSubmitting = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -179,7 +178,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	}
 
 	submitEvaluationForm(submit: boolean): void {
-		const haveFreeQuestionsUniqueName = this.evaluationFormService.freeQuestionsNamesValid(
+		const haveFreeQuestionsUniqueName = this.evaluationFormService.isFreeQuestionsNamesValid(
 			this.categories,
 			this.form,
 		);
@@ -226,25 +225,18 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	}
 
 	submitEvaluation(interviewId: string, evaluationData: EvaluationSubmitModel): void {
-		this.disableWhenSubmitting = true;
-		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(
-			() => {
-				this.toastService.show(
-					this.translateService.instant(
-						evaluationData.submitted
-							? 'talent_acquisition.evaluation_submitted_successfully'
-							: 'talent_acquisition.evaluation_draft_saved_successfully',
-					),
-					{
-						classname: 'bg-success text-light',
-					},
-				);
-				this.disableWhenSubmitting = false;
-				this.modal.close();
-			},
-			() => {
-				this.disableWhenSubmitting = false;
-			},
-		);
+		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant(
+					evaluationData.submitted
+						? 'talent_acquisition.evaluation_submitted_successfully'
+						: 'talent_acquisition.evaluation_draft_saved_successfully',
+				),
+				{
+					classname: 'bg-success text-light',
+				},
+			);
+			this.modal.close();
+		});
 	}
 }

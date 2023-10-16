@@ -5,7 +5,7 @@
 		input.config?.vertical ? 'flex-column' : 'flex-row',
 		input.config?.radioStyle === 'containerBackground' ? 'bg-primary-300 p-3 rounded fit-width-content' : '',
 		input.config?.radioStyle === 'individualBackground' ? 'gap-1' : '',
-		input.config?.isColumnOnMobile ? 'flex-column flex-sm-row' : ''
+		input.config?.rowOn ? 'flex-column flex-' + input.config?.rowOn + '-row' : ''
 	]"
 	[formGroup]="form"
 	*ngIf="!input.config?.isNgbRadio"
@@ -72,7 +72,6 @@
 		[ngClass]="[
 			input.config?.classes ? input.config?.classes : '',
 			block ? 'w-100' : '',
-			input?.config?.isThemedRadioGroup ? 'themed-radio-group' : ''
 		]"
 	>
 		<div

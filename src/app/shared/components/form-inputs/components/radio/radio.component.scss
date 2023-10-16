@@ -67,15 +67,3 @@
 		display: none;
 	}
 }
-
-.themed-radio-group {
-	&.btn-group.btn-group-toggle {
-		.btn-outline-primary {
-			border-radius: $border-radius-sm !important;
-			padding-top: 16px !important;
-			padding-bottom: 16px !important;
-			margin-inline-end: 6px !important;
-			color: $black !important;
-		}
-	}
-}

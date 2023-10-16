@@ -47,7 +47,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() contentToBeViewed: any = null;
 	@Input() content: any = null;
 	@Input() logo: any;
-	@Input() disableWhenSubmitting = false;
 	@Output() submitEvaluationFormEvent = new EventEmitter();
 	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
 	categoryFormGroups: FormGroup[] = [];
@@ -212,10 +211,6 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 				}
 			}
 		}
-	}
-
-	submitEvaluationForm(submit: boolean): void {
-		this.submitEvaluationFormEvent.emit(submit);
 	}
 
 	prepareEvaluationInformation(): void {
