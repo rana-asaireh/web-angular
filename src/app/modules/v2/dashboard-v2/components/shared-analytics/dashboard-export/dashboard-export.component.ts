@@ -1,8 +1,8 @@
 import { Component, Input } from '@angular/core';
-import { DashboardService } from '../../service/dashboard.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { TranslateService } from '@ngx-translate/core';
+import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 
 @Component({
 	selector: 'hyr-dashboard-export',
@@ -15,7 +15,7 @@ export class DashboardExportComponent {
 	@Input() dashboardFilterQueryString!: string;
 
 	constructor(
-		private dashboardService: DashboardService,
+		private dashboardService: DashboardV2Service,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}

@@ -1,7 +1,10 @@
+@import 'variables.scss';
+
 .icon-inside-icon {
 	left: 9px;
 	top: 10px;
 }
+
 .hiring-status-count-container {
 	min-height: 77px;
 	min-width: 127px;
@@ -9,4 +12,12 @@
 
 .approver-recruitment-container {
 	height: 190px;
+}
+
+@media (max-width: $lg) {
+	.border-right {
+		border-right: 0 !important;
+		border-bottom: $border-width solid $border-color;
+		width: 100%;
+	}
 }

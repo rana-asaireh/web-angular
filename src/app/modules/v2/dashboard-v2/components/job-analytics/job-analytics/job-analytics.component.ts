@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { DashboardModalComponent } from '@v2/dashboard-v2/components/shared-analytics/dashboard-modal/dashboard-modal.component';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { dashboardSchema } from '@v2/search/schemas/dashboard-schema';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
+import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -14,10 +13,10 @@ import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 	styleUrls: ['./job-analytics.component.scss'],
 })
 export class JobAnalyticsComponent {
-	constructor(private router: Router, private modal: NgbModal) {}
+	constructor(private router: Router, private dashboardV2Service: DashboardV2Service) {}
 	dashboardSchema = dashboardSchema;
 	offCanvasSchema: OffcanvasWrapper = {
-		title: 'aaaaa',
+		title: 'Filter',
 	};
 	isFilterOpen = false;
 	formGroup = new FormGroup({});
@@ -32,6 +31,7 @@ export class JobAnalyticsComponent {
 				{ value: 'country', label: 'country' },
 				{ value: 'city', label: 'city' },
 			],
+			classes: 'h-lg',
 		},
 	};
 	year: DynamicInput = {
@@ -79,7 +79,7 @@ export class JobAnalyticsComponent {
 				{ value: 'quarterly', label: 'Quarterly' },
 				{ value: 'custom', label: 'Custom' },
 			],
-			classes: 'h-md',
+			classes: 'h-lg',
 		},
 	};
 	jobsByCountriesAndCitiesStatus: DynamicInput = {
@@ -122,10 +122,19 @@ export class JobAnalyticsComponent {
 			classes: 'h-md',
 		},
 	};
+	recruitmentFunnel: DynamicInput = {
+		key: 'recruitment_funnel',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
 	redirectTo(path: string): void {
 		this.router.navigateByUrl('/admin/dashboard/' + path);
 	}
 	openDashboardModal(): void {
-		this.modal.open(DashboardModalComponent);
+		this.dashboardV2Service.openJobApplicationsModal('bla');
 	}
 }

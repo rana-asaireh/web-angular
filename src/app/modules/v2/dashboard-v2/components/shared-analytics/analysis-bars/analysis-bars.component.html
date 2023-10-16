@@ -4,7 +4,11 @@
 			<div class="page-head fs-16 font-weight-bold">{{ title || analysisItem?.name | translate }}</div>
 			<div class="body-container">
 				<div class="d-flex flex-column" [ngClass]="[itemsRowGap]">
-					<div *ngFor="let value of valuesToPopulate" class="d-flex flex-column" [ngClass]="[itemRowGap]">
+					<div
+						*ngFor="let value of valuesToPopulate"
+						class="d-flex flex-column px-3"
+						[ngClass]="[itemRowGap]"
+					>
 						<div class="d-flex justify-content-between fs-13">
 							<span [ngClass]="[textBold ? 'font-weight-bold' : '']">
 								{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span

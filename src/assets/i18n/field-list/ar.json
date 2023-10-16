@@ -294,6 +294,8 @@
         "org_structure_units":"وحدات الهيكل التنظيمي",
         "from":"من",
         "to":"الى",
-        "recruiter_name":"اسم مسؤول التوظيف"
+        "recruiter_name":"اسم مسؤول التوظيف",
+        "by_user":"من قبل المستخدم",
+        "job_status":"حالة الوظيفة"
 }
 }

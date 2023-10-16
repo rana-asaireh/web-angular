@@ -209,6 +209,8 @@
         "by_nationality":"حسب الجنسية",
         "by_age_groups":"حسب المجموعة العمرية",
         "by_education_backgrounds": "حسب الخلفيات الدراسية",
-        "export":"تصدير"
+        "export":"تصدير",
+        "applicant_analysis":"تحليل مقدم الطلب"
+
         }
 }

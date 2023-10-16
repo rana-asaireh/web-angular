@@ -33,17 +33,18 @@ export class DashboardModalComponent implements OnInit {
 	@Output() searchButtonClicked: EventEmitter<string> = new EventEmitter();
 	@Input() isShowSearchInput = true;
 	@Input() isShowJobTitleInput = false;
-
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
 	params!: any;
-	modalSchema: ModalWrapper = {
-		title: this.title,
-	};
+	modalSchema!: ModalWrapper;
 	constructor(public modal: NgbActiveModal, private jobListService: JobPostListService) {}
 
 	ngOnInit(): void {
+		this.modalSchema = {
+			title: this.title,
+			type: 'info',
+		};
 		this.searchInput = {
 			key: this.searchKey || 'search',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
