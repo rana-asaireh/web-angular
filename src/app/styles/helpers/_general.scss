@@ -102,7 +102,13 @@
 		}
 	}
 }
-
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.tooltip-#{$name}-none {
+			pointer-events: none;
+		}
+	}
+}
 .h-sm {
 	height: $input-sm;
 }

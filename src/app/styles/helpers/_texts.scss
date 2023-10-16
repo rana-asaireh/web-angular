@@ -74,13 +74,7 @@
 		}
 	}
 }
-@each $name, $value in $break-points {
-	@media (max-width: $value) {
-		.tooltip-#{$name}-none {
-			pointer-events: none;
-		}
-	}
-}
+
 .word-break-all {
 	word-break: break-all;
 }
