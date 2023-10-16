@@ -248,6 +248,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.form = form;
 		modal.componentInstance.candidateName = `${this.interview.job_application.jobseeker.first_name} ${this.interview.job_application.jobseeker.last_name}`;
 		modal.componentInstance.candidate_reference_no = `${this.interview.job_application.jobseeker.job_seeker_sequential_id}`;
+		modal.componentInstance.jobseeker = this.interview.job_application.jobseeker;
 		modal.componentInstance.layoutVariables = {
 			full_name:
 				this.interview.job_application.jobseeker.first_name +
