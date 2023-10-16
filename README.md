@@ -1,5 +1,4 @@
 # Master-web
- 
 ## Git and Branching
  
 1. each branch should have ticket number with ticket title, for example **HYR-37-setup-the-environment-and-the-main-layout **
