@@ -55,7 +55,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		console.log(this.jobseeker);
 		this.loadData();
 	}
 
