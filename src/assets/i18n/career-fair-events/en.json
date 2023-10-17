@@ -41,6 +41,7 @@
         "registered_date": "Registered Date",
         "qr_code":"QR Code",
         "download_qr_code":"Download QR Code",
-        "applicant_photo":"applicant-photo"
+        "applicant_photo":"applicant-photo",
+        "status":"Status"
     }
 }
