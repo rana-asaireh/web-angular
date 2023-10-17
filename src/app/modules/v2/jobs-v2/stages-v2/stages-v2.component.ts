@@ -29,6 +29,7 @@ import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -82,6 +83,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		questionnaire_filters?: string;
 		limit?: number;
 		page_load?: boolean;
+		stage_action?: string;
 	} = {};
 	websiteSettings!: WebsiteSettings;
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
@@ -138,7 +140,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			this.setupStagesList(data.stages_clone);
 			this.getApplicantsList(
 				this.jobId,
-				this.activeStage?._id,
+				this.activeStage,
 				this.paginationService.pagination.page,
 				this.urlParams,
 			);
@@ -220,7 +222,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	getApplicantsList(
 		jobId: string,
-		stageId: string = '',
+		stage: Stage,
 		page: number = 1,
 		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
@@ -234,10 +236,11 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			...this.route.snapshot.queryParams,
 			...params,
 		};
-		if (stageId) {
+		if (stage) {
 			this.searchQuery = {
 				...this.searchQuery,
-				stage: stageId,
+				stage: stage._id,
+				...(isNotNullable(stage?.actions?.[0]?.name) && { stage_action: stage?.actions?.[0]?.name }),
 			};
 		}
 
@@ -270,7 +273,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		if (this.applicationsLimits > LIMIT_10) {
 			this.paginationService.pagination.page = 1;
 		}
-		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
+		this.getApplicantsList(this.jobId, this.activeStage, undefined, this.urlParams);
 	}
 
 	changePage(page: number): void {
@@ -311,12 +314,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,
 		};
-		this.getApplicantsList(
-			this.jobId,
-			this.activeStage?._id,
-			this.paginationService.pagination.page,
-			this.urlParams,
-		);
+		this.getApplicantsList(this.jobId, this.activeStage, this.paginationService.pagination.page, this.urlParams);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
@@ -421,7 +419,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.filtersV2Service.resetFilters(event);
 		this.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
-			this.getApplicantsList(this.jobId, this.activeStage?._id, 1, this.urlParams);
+			this.getApplicantsList(this.jobId, this.activeStage, 1, this.urlParams);
 		}
 	}
 
