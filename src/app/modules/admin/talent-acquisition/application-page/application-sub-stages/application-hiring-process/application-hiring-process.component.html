@@ -15,7 +15,7 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<hyr-interview-action-form
+	<hyr-bulk-interview
 		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
 		[stageToView]="stageToView"
@@ -33,7 +33,7 @@
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
 	>
-	</hyr-interview-action-form>
+	</hyr-bulk-interview>
 
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action

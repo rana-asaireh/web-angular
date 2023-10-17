@@ -1478,7 +1478,8 @@
             "are_you_sure_you_want_to_copy_this_registration_form": "هل أنت متأكد أنك تريد نسخ نموذج التسجيل؟",
             "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح",
             "select": "اختر",
-            "timePicker" : "منتقي الوقت"
+            "timePicker" : "منتقي الوقت",
+            "add_new_submit":"أنشئ الآن"
         },
         "dictionary": {
             "Jobpost" : "رسائل أخطاء طلب الوظيفة",

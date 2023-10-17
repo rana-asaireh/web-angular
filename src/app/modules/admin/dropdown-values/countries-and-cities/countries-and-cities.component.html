@@ -33,9 +33,6 @@
 							</div>
 						</ng-template>
 					</hyr-page-header-wrapper>
-					<span class="text-left mt-3 text-black-50">{{
-						'settings.dropdown_values.countries_and_cities_are_ranked_alphabetically' | translate
-					}}</span>
 				</div>
 				<div *ngIf="countriesList && countriesList.docs && countriesList.docs.length" class="pb-2">
 					<div class="d-flex flex-wrap align-items-start break-word">
@@ -69,7 +66,7 @@
 								>
 								</hyr-button>
 								<hyr-button
-									type="btn-outline-danger"
+									type="btn-outline-dark"
 									(clicked)="onDeleteCountry(country)"
 									icon="ri-history-fill"
 									*ngIf="!country[type + '_enabled'] && canDeleteCountry && !isUniversity"
@@ -82,7 +79,7 @@
 					<hyr-pagination
 						(valueChange)="changeCountriesPage($event)"
 						[page]="paginationService.pagination.page"
-						[collectionSize]="paginationService.pagination.collectionSize"
+						[collectionSize]="countriesPagination.collectionSize"
 						[pageSize]="paginationService.pagination.pageSize"
 						class="d-flex align-items-end justify-content-end flex-fill text-capitalize px-2"
 						[maxSize]="2"
@@ -132,9 +129,6 @@
 								</div>
 							</ng-template>
 						</hyr-page-header-wrapper>
-						<span class="text-left mt-3 text-black-50">{{
-							'settings.dropdown_values.countries_and_cities_are_ranked_alphabetically' | translate
-						}}</span>
 					</div>
 					<div
 						class="d-flex flex-wrap px-3 row-gap-1 no-gutters border-top p-2 rounded-0"
@@ -173,7 +167,7 @@
 									>
 									</hyr-button>
 									<hyr-button
-										type="btn-outline-danger"
+										type="btn-outline-dark"
 										(clicked)="onDeleteCity(city)"
 										icon="ri-history-fill"
 										*ngIf="

@@ -119,6 +119,8 @@
 }
 .secondary-sidebar-container {
 	position: sticky;
+	overflow-y: auto;
+	max-height: calc(100vh - 77px);
 }
 
 @media (max-width: $lg) {
@@ -170,4 +172,20 @@
 	.secondary-sidebar-container {
 		position: relative;
 	}
+}
+
+@keyframes showIcon {
+	0% {
+		display: none;
+	}
+	50% {
+		display: none;
+	}
+	100% {
+		display: inline-block;
+	}
+}
+
+.icon-show {
+	animation: showIcon 0.5s ease-in-out;
 }

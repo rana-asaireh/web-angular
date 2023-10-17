@@ -107,3 +107,10 @@ hyr-job-seeker-layout {
 .progress-bar {
 	border-radius: 0 2px 2px 0;
 }
+
+//For scrollbar style on firefox
+/* Track */
+* {
+	scrollbar-color: var(--primary) var(--primary-100) !important; /* Firefox */
+	scrollbar-width: thin !important; //there is no options for scrollbar in firefox to be in pixles
+}

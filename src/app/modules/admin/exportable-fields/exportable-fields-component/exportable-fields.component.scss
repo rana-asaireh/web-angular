@@ -17,3 +17,10 @@
 	border: 1px dashed var(--primary) !important;
 	border-radius: 0.5rem;
 }
+.exportable-fields-container {
+	max-height: 700px;
+}
+
+.list-dnd-placeholder {
+	height: 60px;
+}

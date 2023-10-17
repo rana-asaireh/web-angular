@@ -41,6 +41,7 @@
         "registered_date": "تاريخ التسجيل",
         "qr_code":"رمز الاستجابة السريعة",
         "download_qr_code":"تحميل رمز الاستجابة السريع",
-        "applicant_photo":"صورة المتقدم"
+        "applicant_photo":"صورة المتقدم",
+        "status":"الحالة"
     }
 }

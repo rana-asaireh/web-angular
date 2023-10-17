@@ -105,7 +105,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	};
 	activeInput: DynamicInput = {
 		key: 'active',
-		label: 'others.status',
+		label: 'career_fair_events.status',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		options: [
 			{

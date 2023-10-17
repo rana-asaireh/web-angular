@@ -10,12 +10,32 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { Translation } from '@shared/models/translations.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Tag } from '@shared/models/tag.model';
+import { AgePipe } from '@shared/pipes/age.pipe';
+import { TranslateService } from '@ngx-translate/core';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ProfileService {
-	constructor(private http: HttpClient, private filesService: FilesService, private sanitizer: DomSanitizer) {}
+	constructor(
+		private http: HttpClient,
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+		private translateService: TranslateService,
+		private tagsService: TagsService,
+		private currentUser: CurrentUserService,
+		private router: Router,
+		private route: ActivatedRoute,
+	) {}
+
+	agePipe = new AgePipe();
+	localizedDate = new LocalizedDatePipe(this.translateService);
 
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
@@ -29,6 +49,93 @@ export class ProfileService {
 				};
 			}),
 		);
+	}
+
+	getProfileSchemaUtils(isCandidate?: boolean | undefined): any {
+		return {
+			pipe: {
+				age: (data: string) => this.agePipe.transform(data),
+				date: (key: string, field: any) => {
+					if (key !== 'end_date') {
+						return field?.[key]
+							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
+							: 'others.not_found';
+					} else {
+						if ((field?.currently_working || field.currently_studying) && field.start_date) {
+							return 'others.present';
+						}
+						return field?.[key]
+							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
+							: 'others.not_found';
+					}
+				},
+				language: (langs: [string | { language: unknown; level: string }]) => {
+					let text = '';
+					langs?.forEach((lang: any, index: number) => {
+						text +=
+							(index ? ', ' : '') +
+							(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+								?.job_seeker || lang?.language?.job_seeker) +
+							' (' +
+							this.translateService.instant('job_seeker.' + lang.level) +
+							')';
+					});
+					return text || 'others.not_found';
+				},
+				text: (data: { translations: Translation; name: string }) => {
+					return (
+						data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
+						data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
+						data?.name ||
+						data ||
+						'others.not_found'
+					);
+				},
+				booleanType: (data: boolean) => {
+					return data
+						? this.translateService.instant('job_seeker.yes')
+						: this.translateService.instant('job_seeker.no');
+				},
+				rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
+					if (rolesAndResponsibilities.length === 1) {
+						rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
+						return rolesAndResponsibilities[0].split('\n');
+					} else if (rolesAndResponsibilities.length) {
+						return rolesAndResponsibilities;
+					}
+					return 'others.not_found';
+				},
+			},
+			dataSource: {
+				tags: (field: DynamicInput) =>
+					this.tagsService.get().subscribe((result: Tag[]) => {
+						field.options =
+							result?.map((item: Tag) => {
+								return {
+									_id: item.name + '',
+									option: item.name,
+									label: item.name,
+								};
+							}) || [];
+					}),
+			},
+			actions: {
+				downloadFile: (fileKey: string) => this.downloadORViewFile(fileKey, this.route, this.router),
+			},
+			changeApiValue: {
+				tags: (value: Tag[]) => {
+					if (value && value?.[0]?.hasOwnProperty('created_by_employer') && isCandidate !== undefined) {
+						if (isCandidate) {
+							return value
+								.filter((item: Tag) => !item?.created_by_employer)
+								.map((item: any) => item.name);
+						}
+						return value.filter((item: Tag) => item?.created_by_employer).map((item: any) => item.name);
+					}
+					return value;
+				},
+			},
+		};
 	}
 
 	// submit skills modal data

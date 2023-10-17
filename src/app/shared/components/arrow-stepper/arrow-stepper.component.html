@@ -3,7 +3,7 @@
 		<ul class="d-flex flex-row stepper mb-0 pt-2 px-0">
 			<li
 				class="stepper-item position-relative mb-2"
-				*ngFor="let step of steps; index as i"
+				*ngFor="let step of steps; index as i; let first = first"
 				[ngClass]="[
 					size,
 					step.name ? '' : 'd-none',
@@ -13,16 +13,16 @@
 							: background
 						: '',
 					clickable || step.clickable ? 'cursor-pointer' : '',
-					(clickable || step.clickable) && highlightedStep === i ? 'bg-success-90 text-white' : ''
+					(clickable || step.clickable) && highlightedStep === i ? 'bg-success-90 text-white' : '',
 				]"
 				(click)="clickable || step.clickable ? setActiveStep(step, i) : ''"
-				[ngbTooltip]="subTitle"
+				[ngbTooltip]="step.translations?.[LANGUAGE]?.name || step.name"
+				placement="top"
 			>
-				<div class="d-flex flex-column align-items-center justify-content-center h-100 py-2 inner-text">
-					<span [ngClass]="[size === 'lg' ? 'fs-13' : 'fs-12']" *ngIf="subTitle">
-						{{ subTitle | translate }}
-						{{ i + 1 }}
-					</span>
+				<div
+					class="d-flex flex-column align-items-center justify-content-center h-100 py-2 inner-text"
+					[ngClass]="[first ? 'pl-2 pr-4' : 'px-4']"
+				>
 					<span
 						class="text-capitalize primary-text d-flex align-items-center"
 						[ngClass]="[
@@ -33,7 +33,6 @@
 
 							size === 'lg' ? 'fs-14' : 'fs-13'
 						]"
-						[title]="step.translations?.[LANGUAGE]?.name || step.name"
 					>
 						<i
 							class="ri-checkbox-circle-fill fs-16 mr-1"
@@ -46,8 +45,10 @@
 									: '',
 								(clickable || step.clickable) && highlightedStep === i ? 'text-white' : ''
 							]"
-						></i
-						>{{ step.translations?.[LANGUAGE]?.name || step.name }}
+						></i>
+						<span class="text-truncate-lg-one-line">
+							{{ step.translations?.[LANGUAGE]?.name || step.name }}
+						</span>
 					</span>
 				</div>
 			</li>

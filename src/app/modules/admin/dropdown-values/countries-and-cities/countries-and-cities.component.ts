@@ -53,6 +53,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	canDeleteUniversity = false;
 	filterKey = 'custom_filter';
 	languages: any[] = [];
+	sort = '';
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private route: Router,
@@ -68,6 +69,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.sort = `created_at:desc`;
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
@@ -111,6 +113,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 					page: this.countriesPagination.page,
 					name: this.countrySearchQuery.name,
 					status: this.countrySearchQuery.status,
+					sort: this.sort,
 				},
 				this.type,
 			)
@@ -166,6 +169,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 						page: this.citiesPagination.page,
 						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
+						sort: this.sort,
 					},
 					this.selectedCountry?._id,
 					this.type,
@@ -177,6 +181,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 						page: this.citiesPagination.page,
 						name: this.citySearchQuery.name,
 						status: this.citySearchQuery.status,
+						sort: this.sort,
 					},
 					this.type,
 				);
@@ -214,14 +219,24 @@ export class CountriesAndCitiesComponent implements OnInit {
 			let observable: Observable<CountriesList>;
 			if (this.isUniversity) {
 				observable = this.universitiesService.geUniversitiesList(
-					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
+					{
+						page: event,
+						name: this.citySearchQuery.name,
+						status: this.citySearchQuery.status,
+						sort: this.sort,
+					},
 					this.selectedCountry?._id,
 					this.type,
 				);
 			} else {
 				observable = this.countriesAndCitiesService.getCitiesList(
 					this.selectedCountry?._id,
-					{ page: event, name: this.citySearchQuery.name, status: this.citySearchQuery.status },
+					{
+						page: event,
+						name: this.citySearchQuery.name,
+						status: this.citySearchQuery.status,
+						sort: this.sort,
+					},
 					this.type,
 				);
 			}

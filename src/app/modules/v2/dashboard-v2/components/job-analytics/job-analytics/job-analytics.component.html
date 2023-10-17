@@ -342,28 +342,32 @@
 					></hyr-dynamic-input-painter>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-scrollable-container-wrapper [hasMaxHeight]="true">
+					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<div class="mb-3" *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]">
-								<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
-									<ng-template #itemTemplate>
-										<div class="d-flex flex-wrap bg-primary-100 p-3">
-											<div>
-												<p class="font-weight-bold">Financial manager</p>
-												<!-- <p class="text-color">Financial manager</p> -->
-												<p class="text-color">published on</p>
-												<p class="text-color">interview stage</p>
-												<p class="text-color">Muhammad Move to Salman Faris interview stage</p>
+							<div style="max-height: 300px">
+								<div class="mb-3" *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]">
+									<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+										<ng-template #itemTemplate>
+											<div class="d-flex flex-wrap bg-primary-100 p-3">
+												<div>
+													<p class="font-weight-bold">Financial manager</p>
+													<!-- <p class="text-color">Financial manager</p> -->
+													<p class="text-color">published on</p>
+													<p class="text-color">interview stage</p>
+													<p class="text-color">
+														Muhammad Move to Salman Faris interview stage
+													</p>
+												</div>
+												<hyr-button
+													type="btn-secondary"
+													label="view Details"
+													class="ml-auto"
+													icon="ri-arrow-down-s-line"
+												></hyr-button>
 											</div>
-											<hyr-button
-												type="btn-secondary"
-												label="view Details"
-												class="ml-auto"
-												icon="ri-arrow-down-s-line"
-											></hyr-button>
-										</div>
-									</ng-template>
-								</hyr-primary-card-wrapper>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+								</div>
 							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>
@@ -650,29 +654,31 @@
 					<span class="font-weight-bolder"> {{ 'dashboard.recently_added_jobs' | translate }} </span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-scrollable-container-wrapper [hasMaxHeight]="true">
+					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-100">
-								<ng-template #itemTemplate>
-									<div class="d-flex justify-content-between">
-										<div class="d-flex flex-column row-gap-2">
-											<span class="font-weight-bold"> bussines devel manger </span>
-											<span class="text-color">Dubai, United Arab Emirates</span>
-											<span class="text-color">
-												{{ 'dashboard.created_on' | translate }}
-												<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
-											</span>
+							<div style="max-height: 300px">
+								<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-100">
+									<ng-template #itemTemplate>
+										<div class="d-flex justify-content-between">
+											<div class="d-flex flex-column row-gap-2">
+												<span class="font-weight-bold"> bussines devel manger </span>
+												<span class="text-color">Dubai, United Arab Emirates</span>
+												<span class="text-color">
+													{{ 'dashboard.created_on' | translate }}
+													<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
+												</span>
+											</div>
+											<div class="d-flex flex-column p-3 rounded-lg bg-primary-20">
+												<span class="fs-12 text-color">
+													{{ 'dashboard.expires_on' | translate }}</span
+												>
+												<span class="font-weight-bold fs-24">16</span>
+												<span class="fs-14">jan, 2023</span>
+											</div>
 										</div>
-										<div class="d-flex flex-column p-3 rounded-lg bg-primary-20">
-											<span class="fs-12 text-color">
-												{{ 'dashboard.expires_on' | translate }}</span
-											>
-											<span class="font-weight-bold fs-24">16</span>
-											<span class="fs-14">jan, 2023</span>
-										</div>
-									</div>
-								</ng-template>
-							</hyr-primary-card-wrapper>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>
 				</ng-template>
@@ -684,29 +690,31 @@
 					<span class="font-weight-bolder">{{ 'dashboard.soon_to_expire_jobs' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-scrollable-container-wrapper [hasMaxHeight]="true">
+					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<hyr-primary-card-wrapper [showHeader]="false" background="bg-warning-10">
-								<ng-template #itemTemplate>
-									<div class="d-flex justify-content-between">
-										<div class="d-flex flex-column row-gap-2">
-											<span class="font-weight-bold">Business Development Mananger</span>
-											<span class="text-color">Dubai, United Arab Emirates</span>
-											<span class="text-color">
-												{{ 'dashboard.created_on' | translate }}
-												<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
-											</span>
+							<div style="max-height: 300px">
+								<hyr-primary-card-wrapper [showHeader]="false" background="bg-warning-10">
+									<ng-template #itemTemplate>
+										<div class="d-flex justify-content-between">
+											<div class="d-flex flex-column row-gap-2">
+												<span class="font-weight-bold">Business Development Mananger</span>
+												<span class="text-color">Dubai, United Arab Emirates</span>
+												<span class="text-color">
+													{{ 'dashboard.created_on' | translate }}
+													<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
+												</span>
+											</div>
+											<div class="d-flex flex-column p-3 rounded-lg bg-warning-30">
+												<span class="fs-12 text-color">
+													{{ 'dashboard.expires_on' | translate }}</span
+												>
+												<span class="font-weight-bold fs-24">16</span>
+												<span class="fs-14">jan, 2023</span>
+											</div>
 										</div>
-										<div class="d-flex flex-column p-3 rounded-lg bg-warning-30">
-											<span class="fs-12 text-color">
-												{{ 'dashboard.expires_on' | translate }}</span
-											>
-											<span class="font-weight-bold fs-24">16</span>
-											<span class="fs-14">jan, 2023</span>
-										</div>
-									</div>
-								</ng-template>
-							</hyr-primary-card-wrapper>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>
 				</ng-template>
@@ -718,29 +726,31 @@
 					<span class="font-weight-bolder">{{ 'dashboard.expired_jobs' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-scrollable-container-wrapper [hasMaxHeight]="true">
+					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<hyr-primary-card-wrapper [showHeader]="false" background="bg-danger-100">
-								<ng-template #itemTemplate>
-									<div class="d-flex justify-content-between">
-										<div class="d-flex flex-column row-gap-2">
-											<span class="font-weight-bold">Business Development Mananger</span>
-											<span class="text-color">Dubai, United Arab Emirates</span>
-											<span class="text-color">
-												{{ 'dashboard.created_on' | translate }}
-												<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
-											</span>
+							<div style="max-height: 300px">
+								<hyr-primary-card-wrapper [showHeader]="false" background="bg-danger-100">
+									<ng-template #itemTemplate>
+										<div class="d-flex justify-content-between">
+											<div class="d-flex flex-column row-gap-2">
+												<span class="font-weight-bold">Business Development Mananger</span>
+												<span class="text-color">Dubai, United Arab Emirates</span>
+												<span class="text-color">
+													{{ 'dashboard.created_on' | translate }}
+													<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
+												</span>
+											</div>
+											<div class="d-flex flex-column p-3 rounded-lg bg-danger-30">
+												<span class="fs-12 text-color">
+													{{ 'dashboard.expires_on' | translate }}</span
+												>
+												<span class="font-weight-bold fs-24 text-danger">16</span>
+												<span class="fs-14">jan, 2023</span>
+											</div>
 										</div>
-										<div class="d-flex flex-column p-3 rounded-lg bg-danger-30">
-											<span class="fs-12 text-color">
-												{{ 'dashboard.expires_on' | translate }}</span
-											>
-											<span class="font-weight-bold fs-24 text-danger">16</span>
-											<span class="fs-14">jan, 2023</span>
-										</div>
-									</div>
-								</ng-template>
-							</hyr-primary-card-wrapper>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>
 				</ng-template>

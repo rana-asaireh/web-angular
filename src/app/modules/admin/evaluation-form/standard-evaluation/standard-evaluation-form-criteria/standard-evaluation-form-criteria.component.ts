@@ -68,6 +68,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				hideTopLabel: true,
 				isNgbRadio: this.themeVariables.isRadio,
 				values: this.getValues(this.criterion.type),
+				isThemedRadioGroup: true,
 			},
 			validation: { required: !this.criterion?.not_calculated && !this.criterion.optional },
 		});

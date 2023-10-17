@@ -37,7 +37,7 @@
 							[class.justify-content-center]="isCollapsed"
 							[class.w-100]="!isCollapsed"
 						>
-							<i class="fs-24" [ngClass]="section.icon ? section.icon : ''"></i>
+							<i class="fs-24 icon-show" [ngClass]="section.icon ? section.icon : ''"></i>
 							<span *ngIf="!isCollapsed" id="nav-label" class="font-weight-bold fs-16">{{
 								section.title || '' | translate
 							}}</span>
@@ -56,12 +56,9 @@
 
 	<div
 		*ngIf="canShowSecondaryMenuBar()"
-		class="slider bg-white shadow-sm ml-3 my-3"
-		[ngClass]="isMenuCollapsed ? 'slide-in' : 'slide-out'"
+		class="primary-scrollbar slider bg-white shadow-sm ml-3 my-3"
+		[ngClass]="[isMenuCollapsed ? 'slide-in' : 'slide-out', mainNavService.showMainNav ? '' : 'd-none d-lg-block']"
 		id="slider"
-		[ngClass]="{
-			'd-none d-lg-block': !mainNavService.showMainNav
-		}"
 	>
 		<div class="d-inline d-lg-none p-1">
 			<hyr-button

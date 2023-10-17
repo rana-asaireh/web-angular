@@ -12,14 +12,19 @@
 			<div>
 				<div class="d-flex flex-column">
 					<div class="image-container pr-2" *ngIf="isIconCard && iconPath">
-						<img
-							[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(iconPath))"
-							[alt]="iconPath"
-						/>
+						<img *ngIf="!iconError && icon" (error)="iconError = true" [src]="icon" [alt]="iconPath" />
+
+						<div *ngIf="iconError || !icon">
+							<i
+								[ngClass]="['ri-user-2-fill']"
+								[class.font-weight-bolder]="true"
+								class="fs-40 text-primary"
+							></i>
+						</div>
 					</div>
 					<div
 						[ngbTooltip]="label"
-						class="label-width font-weight-bold word-break-all text-truncate-lg-one-line mr-4"
+						class="label-width font-weight-bold word-break-all text-truncate-lg-one-line mr-4 pt-2"
 						[innerHTML]="label"
 					></div>
 					<div class="fs-14 text-color pt-1" *ngIf="createdOn">
@@ -53,7 +58,7 @@
 			></hyr-button>
 			<hyr-button
 				icon="ri-history-fill"
-				type="btn-outline-danger"
+				type="btn-outline-dark"
 				*ngIf="canRestore && deleted"
 				(clicked)="delete.emit(id || label)"
 			></hyr-button>

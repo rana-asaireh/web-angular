@@ -1,6 +1,6 @@
 .stepper-item {
 	min-height: 70px;
-	min-width: 164px;
+	width: 164px;
 	&:first-child {
 		-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 0% 50%, 0% 0%);
 		clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 0% 50%, 0% 0%);

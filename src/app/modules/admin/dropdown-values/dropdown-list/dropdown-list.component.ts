@@ -12,6 +12,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
+import { LIMIT_50 } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dropdown-list',
@@ -75,9 +76,10 @@ export class DropdownListComponent implements OnInit {
 				page,
 				name: this.searchQuery.name,
 				status: this.searchQuery.status,
+				limit: LIMIT_50,
 			})
 			.subscribe(data => {
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.paginationService.setPagination(data.page || 1, data.totalDocs, LIMIT_50);
 				this.list = data;
 			});
 	}
@@ -95,9 +97,12 @@ export class DropdownListComponent implements OnInit {
 			fields: translationFields,
 		};
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translateService.instant('settings.dropdown_values.' + (item ? 'update' : 'add')), [
-				nameFields,
-			])
+			.openCreatePopup(
+				this.translateService.instant('settings.dropdown_values.' + (item ? 'update' : 'add')),
+				[nameFields],
+				undefined,
+				!!item,
+			)
 			.result.then(
 				(result: any) => {
 					// create or update

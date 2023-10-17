@@ -18,11 +18,13 @@ export class DropdownValuesPopupService {
 			fields?: any;
 		}[],
 		extraFields?: DynamicInput[],
+		isUpdate?: boolean,
 	): NgbModalRef {
 		const modalReference = this.modalService.open(CreatePopupComponent, { centered: true });
 		modalReference.componentInstance.inputs = inputs;
 		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.extraFields = extraFields;
+		modalReference.componentInstance.isUpdate = isUpdate;
 		return modalReference;
 	}
 

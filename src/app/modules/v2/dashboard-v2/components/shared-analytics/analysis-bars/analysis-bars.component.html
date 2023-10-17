@@ -1,6 +1,6 @@
-<hyr-scrollable-container-wrapper [hasMaxHeight]="true">
+<hyr-scrollable-container-wrapper>
 	<ng-template #itemTemplate>
-		<div>
+		<div style="max-height: 300px">
 			<div class="page-head fs-16 font-weight-bold">{{ title || analysisItem?.name | translate }}</div>
 			<div class="body-container">
 				<div class="d-flex flex-column" [ngClass]="[itemsRowGap]">
