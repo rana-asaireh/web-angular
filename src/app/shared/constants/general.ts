@@ -239,3 +239,4 @@ export const PROFILE_SOCIAL_MEDIA = {
 	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter-x' },
 	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
 };
+export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
