@@ -146,7 +146,11 @@ import { SocialMediaButtonsComponent } from './components/hyr-ui/components/soci
 import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 import { StepperComponent } from './components/hyr-ui/components/stepper/stepper.component';
 import { BreadCrumbsComponent } from './components/hyr-ui/components/bread-crumbs/bread-crumbs.component';
+import { ScrollLazyLoadingComponent } from './components/hyr-ui/components/scroll-lazy-loading/scroll-lazy-loading.component';
+import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/lazy-loading-template/lazy-loading-template.component';
 const components = [
+	LazyLoadingTemplateComponent,
+	ScrollLazyLoadingComponent,
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
 	PrimaryCardWrapperComponent,
