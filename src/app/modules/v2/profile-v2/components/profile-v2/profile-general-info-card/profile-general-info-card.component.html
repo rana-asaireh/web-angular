@@ -1,19 +1,22 @@
 <div class="d-flex flex-wrap flex-lg-nowrap row-gap-2 align-items-center">
 	<div class="mr-3 rounded-lg profile-pic-container">
-		<img
-			*ngIf="applicantAvatar && !isProfilePicLinkBroken"
-			[src]="applicantAvatar"
-			alt="applicant-photo"
-			class="rounded-lg w-100 h-100"
-			(error)="isProfilePicLinkBroken = true"
-		/>
 		<div
 			class="d-flex align-items-center justify-content-center profile-pic-container bg-primary-100 rounded-lg"
-			*ngIf="!applicantAvatar || isProfilePicLinkBroken"
+			*ngIf="isImageLoading || !applicantAvatar || isProfilePicLinkBroken"
 		>
 			<i [class.font-weight-bolder]="true" class="ri-user-2-fill text-primary fs-40"></i>
 		</div>
+		<ng-container *ngIf="applicantAvatar && !isProfilePicLinkBroken">
+			<img
+				[src]="applicantAvatar"
+				alt="applicant-photo"
+				class="rounded-lg w-100 h-100"
+				(error)="handleImageError()"
+				(load)="handleImageLoad()"
+			/>
+		</ng-container>
 	</div>
+
 	<div class="d-flex flex-column row-gap-1">
 		<span
 			>{{ 'talent_acquisition.reference_id' | translate }}:
@@ -31,15 +34,6 @@
 		<span>
 			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||
             applicantData.current_city_of_residence?.job_post
-
-
-
-
-
-
-
-
-
 
 			}}<span *ngIf="applicantData?.current_country_of_residence && applicantData?.current_city_of_residence"
 				>,</span
