@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { NotificationsList } from '@shared/models/notification.model';
 import { Observable, Subject } from 'rxjs';
@@ -21,15 +21,19 @@ export class NotificationsService {
 	notificationsObservable$ = this.notificationsObservable.asObservable();
 	socket?: Socket;
 	isModalOpened = false;
+	translateService: TranslateService | null = null;
 
 	constructor(
+		private injector: Injector,
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
 		private router: Router,
 		private modalService: NgbModal,
 	) {
+		setTimeout(() => {
+			this.translateService = this.injector.get(TranslateService);
+		});
 		this.initializeSocket();
 	}
 
@@ -73,9 +77,11 @@ export class NotificationsService {
 		if (!this.currentUserService.isCurrentUserLoggedIn()) {
 			return;
 		}
-		this.toastService.show(this.translateService.instant(`multi_employer.notify_${actionName}`), {
-			classname: 'bg-success text-light',
-		});
+		if (this.translateService) {
+			this.toastService.show(this.translateService.instant(`multi_employer.notify_${actionName}`), {
+				classname: 'bg-success text-light',
+			});
+		}
 
 		if (actionName === EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER) {
 			this.currentUserService.removeUserData();
