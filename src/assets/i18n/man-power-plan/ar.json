@@ -16,6 +16,7 @@
         "wrong_cv_template": "هذا ملف إكسل خاطئ للاستخدام ، يرجى تحميل نموذج السيرة الذاتية ثم استخدامه",
         "criteriaFunctionArea": "معيار المجال الوظيفي",
         "org_structure_unit": "وحدة الهيكل التنظيمي",
+        "org_structure_last_unit": "وحدة الهيكل التنظيمي",
         "job_name": "اسم الوظيفة",
         "job_org_str_name": "اسم الهيكل التنظيمي للوظيفة",
         "applications": "التطبيقات",

@@ -31,7 +31,7 @@ export class LogoComponent implements OnInit, OnChanges {
 		}
 	}
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.logoUrl.currentValue && this.logoUrl) {
+		if (changes.logoUrl?.currentValue && this.logoUrl) {
 			this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.logoUrl));
 		}
 	}

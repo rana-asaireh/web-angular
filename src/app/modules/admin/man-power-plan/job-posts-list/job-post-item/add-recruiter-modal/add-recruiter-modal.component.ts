@@ -53,7 +53,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		},
 	});
 	currentUserLanguage = '';
-
+	isLoading = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
@@ -169,6 +169,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		});
 	}
 	onSubmit(): void {
+		this.isLoading = true;
 		if (this.bulkApprove) {
 			this.prepareApiDataForBulkApprove();
 			this.jobPostListService
@@ -180,6 +181,9 @@ export class AddRecruiterModalComponent implements OnInit {
 						this.activeModal.close(1);
 					},
 					() => {},
+					() => {
+						this.isLoading = false;
+					},
 				);
 		} else {
 			this.jobPostListService.assignRecruiter(this.jobPostId, this.form.value.recruiters).subscribe(
@@ -187,6 +191,9 @@ export class AddRecruiterModalComponent implements OnInit {
 					this.activeModal.close(1);
 				},
 				() => {},
+				() => {
+					this.isLoading = false;
+				},
 			);
 		}
 	}

@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "show_last_org_unit_only_interview_easy_approval" :"Easy approval - interview - hide organization structure",
         "agency": "Agency",
         "apply_new_agency_work_flow": "Apply Agency Candidate Protected Work Flow",
         "hiring_manager_suggesting_job": "Enable hiring manager suggested jobs workflow",

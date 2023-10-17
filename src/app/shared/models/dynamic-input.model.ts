@@ -38,9 +38,11 @@ export interface DynamicInput {
 	isShowMore?: boolean;
 	isShowDeleted?: boolean;
 	filterConfig?: FilterConfig;
+	isNew?: boolean;
 }
 
 export interface DynamicInputConfigs {
+	mainHint?: string;
 	hideTopLabel?: boolean;
 	classes?: string;
 	addTag?: boolean;
@@ -127,6 +129,15 @@ export interface Dependency {
 	affecting_field_value: any;
 	condition: any;
 	other_field_to_be_equaled: any;
+}
+
+export interface FieldData {
+	dependency: Dependency[];
+	checkboxTargetValue?: any;
+	inputType: string;
+	value: string | string[];
+	options?: any[];
+	mainCompositeFieldIndex?: number;
 }
 
 export interface SearchEvent {

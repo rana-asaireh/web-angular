@@ -36,7 +36,7 @@
 				[visa]="visa"
 				[canUpdate]="canUpdate"
 				[canDelete]="canDelete"
-				(visaDeleted)="getAllVisas()"
+				(visaDeleted)="getAllVisas(paginationService.pagination.page)"
 			>
 			</hyr-visa-management-item>
 		</div>

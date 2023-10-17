@@ -21,7 +21,6 @@ import { IsSiteManagerGuard } from './app-guards/is-site-manager-guard/is-site-m
 import { CareerFairGuard } from './app-guards/career-fair-guard/career-fair-guard.guard';
 import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
 import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
-import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-gdp-program.component';
 import { InviewsGuard } from '@v2/inviews/guards/inviews.guard';
 import { IsNotSiteManagerSystemGuard } from './app-guards/not-siteManager-system-guard/not-siteManager-system.guard';
 import { IsDefaultSystemGuard } from './app-guards/Is-default-system-guard/Is-default-system-guard.guard';
@@ -46,10 +45,6 @@ const routes: Routes = [
 		path: 'terms-and-conditions',
 		component: UnauthenticatedLayoutComponent,
 		children: [{ path: '', component: TermsOfServiceComponent }],
-	},
-	{
-		path: 'kabi-gdp-program',
-		component: KabiGdpProgramComponent,
 	},
 	{
 		path: 'admin',
