@@ -335,6 +335,7 @@
         "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes",
         "pending_admin_approval":"Pending Admin Approval",
         "the_application_list_report_will_be_sent_to_your_email":"The application list report will be sent to your email",
-        "the_application_list_report_failed":"The application list report failed"
+        "the_application_list_report_failed":"The application list report failed",
+        "no_hiring_managers_selected": "* If no hiring managers selected, only the admin can request the job"
     }
 }
