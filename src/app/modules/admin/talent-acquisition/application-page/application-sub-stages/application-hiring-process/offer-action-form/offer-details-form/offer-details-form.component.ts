@@ -502,7 +502,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						size: 'lg',
 						centered: true,
 					});
-					this.offerBenefitsModal.componentInstance.benefits = data;
+					this.offerBenefitsModal.componentInstance.calculatedBenefits = data;
 					this.offerBenefitsModal.componentInstance.currency = this.generatedCurrency;
 					this.offerBenefitsModal.result
 						.then(result => {
