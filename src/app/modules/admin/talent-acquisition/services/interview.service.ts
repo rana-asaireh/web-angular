@@ -50,7 +50,7 @@ export class InterviewService {
 					type: INPUT_BUILDER_TYPES.FREE_TEXT,
 					label: 'talent_acquisition.reason',
 					validations: {
-						exists: status === EVALUATION_APPROVAL_STATUS.ACCEPTED ? false : true,
+						exists: status === EVALUATION_APPROVAL_STATUS.ACCEPTED,
 						min: 10,
 					},
 				},
