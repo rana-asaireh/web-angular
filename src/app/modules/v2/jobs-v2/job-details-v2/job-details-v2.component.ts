@@ -44,11 +44,11 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 		public orgStructureService: OrgStructureService,
 		public route: ActivatedRoute,
 	) {}
-	@Input() jobDetails!: JobPostGETModel;
 	@Input() isJobDetailsProvided = false;
 	@Input() title? = 'man_power_plan.vacancy_details';
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
+	jobDetails!: JobPostGETModel;
 	isLoading = false;
 	apiPaths = apiPaths;
 	type = '';
@@ -153,7 +153,10 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 		if (!this.isJobDetailsProvided) {
 			this.jobId = this.route.snapshot.paramMap.get('jobPostId');
 			this.getJobDetails(this.jobId);
+		} else {
+			this.jobId = this.route.snapshot.paramMap.get('id');
 		}
+		this.getJobDetails(this.jobId);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
