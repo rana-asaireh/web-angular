@@ -87,7 +87,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 				next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 			},
 		);
-		this.modalBody = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_body_key', {
+		this.modalBody = this.translateService.instant('talent_acquisition.key_move_to_stage_confirmation_popup_body', {
 			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 		});
 	}
