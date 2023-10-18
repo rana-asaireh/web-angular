@@ -180,7 +180,17 @@
 								"
 								[src]="sanitizeURL(fileItem.file)"
 								class="w-100 drag-image-container"
+								(error)="isImgBroken = true"
 							/>
+						</span>
+						<span
+							*ngIf="
+								isImgBroken ||
+								!(uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image'))
+							"
+							class="drag-drop-icon"
+						>
+							<i class="ri-file-damage-line upload-icon text-primary position-absolute"></i>
 						</span>
 					</ng-template>
 					<span class="mt-3 fs-21 font-weight-bold">
