@@ -2,3 +2,11 @@
 	color: var(--primary) !important;
 	font-weight: 600;
 }
+
+.reset-alert-btn {
+	::ng-deep {
+		span {
+			font-size: small !important;
+		}
+	}
+}

@@ -11,9 +11,9 @@
 					>
 						{{ 'settings.templates' | translate }}
 					</header>
-					<div class="d-flex justify-content-center px-3 py-4" *ngIf="canResetAllEmailsTemplate">
+					<div class="d-flex justify-content-center py-4" *ngIf="canResetAllEmailsTemplate">
 						<hyr-button
-							class="col-12 w-lg-100"
+							class="reset-alert-btn col-12 w-lg-100"
 							[block]="true"
 							(click)="resetAllTemplates()"
 							label="settings.email_templates.reset_all_emails"
