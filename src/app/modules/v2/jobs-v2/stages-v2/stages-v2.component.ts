@@ -236,7 +236,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			...this.route.snapshot.queryParams,
 			...params,
 		};
-		if (stage) {
+		if (stage._id) {
 			this.searchQuery = {
 				...this.searchQuery,
 				stage: stage._id,
