@@ -44,19 +44,18 @@ export class InterviewService {
 					? 'talent_acquisition.accept_evaluation_result_msg'
 					: 'talent_acquisition.reject_evaluation_result_msg',
 			);
-			if (status === EVALUATION_APPROVAL_STATUS.REJECTED) {
-				modalReference.componentInstance.inputs = [
-					{
-						key: 'reason',
-						type: INPUT_BUILDER_TYPES.FREE_TEXT,
-						label: 'talent_acquisition.reason',
-						validations: {
-							exists: true,
-							min: 10,
-						},
+			modalReference.componentInstance.inputs = [
+				{
+					key: 'reason',
+					type: INPUT_BUILDER_TYPES.FREE_TEXT,
+					label: 'talent_acquisition.reason',
+					validations: {
+						exists: true,
+						min: 10,
 					},
-				];
-			}
+				},
+			];
+
 			modalReference.result
 				.then((formValue: { reason: string }) => {
 					this.talentAcquisitionService
