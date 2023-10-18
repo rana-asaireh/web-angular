@@ -108,7 +108,7 @@
         "month": "Month",
         "reset": "Reset",
         "deleted": "deleted",
-        "status":"status",
+        "status":"Status",
         "press_enter_to_add": "Press Enter To Add Value",
         "validation_errors": "Validation Errors",
         "candidate_search": "Candidate search",
@@ -186,9 +186,12 @@
         "renew":"Renew",
         "warning": "Warning",
         "all":"All",
+        "data_not_allowed": "The data you are trying to enter is not allowed",
+        "update_changes":"Update Changes",
         "restore": "restore",
         "view_details":"View Details",
         "copy_url": "Copy URL",
-        "data_not_allowed": "The data you are trying to enter is not allowed"
+        "data_not_allowed": "The data you are trying to enter is not allowed",
+        "create_new": "Create New"
     }
 }

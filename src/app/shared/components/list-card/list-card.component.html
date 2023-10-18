@@ -9,8 +9,14 @@
 			class="d-flex align-items-center justify-content-center mr-2 bg-primary-100 p-3 text-primary rounded-lg fs-18"
 		>
 		</i>
-		<div class="image-container pr-2" *ngIf="isIconCard && iconPath">
-			<img [src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(iconPath))" [alt]="iconPath" />
+		<div
+			class="d-flex align-items-center justify-content-center image-container rounded border mr-2"
+			*ngIf="isIconCard && iconPath"
+		>
+			<img *ngIf="!iconError && icon" (error)="iconError = true" [src]="icon" [alt]="iconPath" class="rounded" />
+			<div *ngIf="iconError || !icon">
+				<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-20 text-primary"></i>
+			</div>
 		</div>
 		<div class="d-flex flex-column justify-content-center h-100">
 			<div
@@ -46,7 +52,7 @@
 		></hyr-button>
 		<hyr-button
 			icon="ri-history-fill"
-			type="btn-outline-danger"
+			type="btn-outline-dark"
 			*ngIf="canRestore && deleted"
 			(clicked)="delete.emit(id || label)"
 		></hyr-button>

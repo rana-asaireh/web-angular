@@ -29,13 +29,11 @@
 				*ngIf="InviewsAccountInActiveError"
 				>{{ 'inviews.inviews_account_inactive' | translate }}</span
 			>
-			<span
-				class="badge badge-danger text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
-				*ngIf="isPasswordExpired"
-				>{{ 'forget_password.password_expired_message' | translate }}</span
-			>
+			<span class="alert alert-danger bg-danger d-flex text-white" *ngIf="isPasswordExpired">{{
+				'forget_password.password_expired_message' | translate
+			}}</span>
 
-			<div class="mb-3">
+			<div class="my-3">
 				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email" size="lg"></hyr-form-input>
 			</div>
 			<div class="mb-4">

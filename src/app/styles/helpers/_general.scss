@@ -84,8 +84,13 @@
 		}
 		.h-#{$breakPoint}-100 {
 			@media (min-width: $value) {
-				height: 100 !important;
+				height: 100% !important;
 			}
+		}
+	}
+	.h-#{$breakPoint}-100 {
+		@media (min-width: $value) {
+			height: 100%;
 		}
 	}
 }
@@ -97,7 +102,13 @@
 		}
 	}
 }
-
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.tooltip-#{$name}-none {
+			pointer-events: none;
+		}
+	}
+}
 .h-sm {
 	height: $input-sm;
 }
@@ -113,4 +124,8 @@
 }
 .min-vh-50 {
 	min-height: 50vh !important;
+}
+
+.min-width-fit-content {
+	min-width: fit-content !important;
 }

@@ -87,7 +87,7 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		};
 		this.timeInput = {
 			key: 'time',
-			label: 'assessment_builder.assessment.time',
+			label: 'assessment_builder.assessment.time_new',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
 				exists: true,

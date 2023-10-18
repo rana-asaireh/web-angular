@@ -10,10 +10,5 @@
 	</hyr-button>
 	<hyr-button *ngIf="canDelete" icon="ri-delete-bin-fill" type="btn-outline-danger" (clicked)="onDelete()">
 	</hyr-button>
-	<hyr-button
-		*ngIf="canRestore"
-		icon="ri-history-fill"
-		type="btn-outline-danger"
-		(clicked)="onRestore()"
-	></hyr-button>
+	<hyr-button *ngIf="canRestore" icon="ri-history-fill" type="btn-outline-dark" (clicked)="onRestore()"></hyr-button>
 </div>

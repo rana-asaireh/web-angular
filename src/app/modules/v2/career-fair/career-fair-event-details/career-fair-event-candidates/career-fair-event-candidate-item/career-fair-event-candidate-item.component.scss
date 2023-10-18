@@ -1,11 +1,11 @@
 @import 'variables.scss';
 
-.profile-image {
-	width: 78px;
-	min-height: 78px;
+.candidate-image {
+	width: 75px !important;
+	height: 75px !important;
 	object-fit: cover;
 	@media (min-width: $md) {
-		width: 180px;
-		min-height: 192px;
+		width: 155px !important;
+		height: 155px !important;
 	}
 }

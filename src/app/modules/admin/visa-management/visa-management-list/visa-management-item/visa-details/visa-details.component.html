@@ -1,72 +1,80 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="d-flex justify-content-between text-left">
-			<div>
-				<div class="d-flex flex-column mb-2">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.visa_number' | translate }}
-					</span>
-					<span class="fs-14">{{ visa.visa_number }}</span>
+		<div class="text-left">
+			<div class="d-flex justify-content-between">
+				<div class="pr-4">
+					<div class="d-flex flex-column mb-2">
+						<span class="fs-14 text-heading font-weight-bold mb-1">
+							{{ 'settings.visa_management.visa_number' | translate }}
+						</span>
+						<span class="fs-14">{{ visa.visa_number }}</span>
+					</div>
+					<div class="d-flex flex-column mb-2">
+						<span class="fs-14 text-heading font-weight-bold mb-1">
+							{{ 'settings.visa_management.visa_job' | translate }}
+						</span>
+						<span class="fs-14 text-color text-wrap">{{ visa.visa_job.title }}</span>
+					</div>
+					<div class="d-flex flex-column mb-2">
+						<span class="fs-14 text-heading font-weight-bold mb-1">
+							{{ 'settings.visa_management.allowed_nationalities' | translate }}
+						</span>
+						<div class="d-flex flex-wrap">
+							<span
+								*ngFor="let item of formattedAllowedNationalities; let last = last"
+								class="fs-14 text-color"
+								[ngClass]="{ 'mr-1': !last }"
+							>
+								{{ item }}<span *ngIf="!last">{{ this.translateService.instant('others.comma') }}</span>
+							</span>
+						</div>
+					</div>
 				</div>
-				<div class="d-flex flex-column mb-2">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.visa_job' | translate }}
-					</span>
-					<span class="fs-14 text-color">{{ visa.visa_job.title }}</span>
-				</div>
-				<div class="d-flex flex-column mb-2">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.allowed_nationalities' | translate }}
-					</span>
-					<span class="fs-14 text-color text-wrap">{{ formattedAllowedNationalities }}</span>
-				</div>
-				<div class="d-flex flex-column mb-2">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.issue_date' | translate }}
-					</span>
-					<span class="fs-14 text-color"
-						><hyr-date class="col-md-7 fs-15" [date]="visa.visa_issue_date" formatType="date"></hyr-date
-					></span>
-				</div>
-				<div class="d-flex flex-column mb-2">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.end_date' | translate }}
-					</span>
-					<span class="fs-14 text-color"
-						><hyr-date class="col-md-7 fs-15" [date]="visa.visa_end_date" formatType="date"></hyr-date
-					></span>
-				</div>
-				<div class="d-flex flex-column mb-2">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.visa_status' | translate }}
-					</span>
-					<span class="fs-14 text-color" *ngIf="visa.visa_status"
-						>{{ 'settings.visa_management.visa_status_used' | translate }}
-					</span>
-					<span class="fs-14 text-color" *ngIf="!visa.visa_status"
-						>{{ 'settings.visa_management.visa_status_unused' | translate }}
-					</span>
-				</div>
-				<div class="d-flex flex-column mb-2" *ngIf="visa.notes">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.notes' | translate }}
-					</span>
-					<span class="fs-14 text-color text-wrap">{{ visa.notes }}</span>
-				</div>
-				<div class="d-flex flex-column mb-2" *ngIf="visa?.jobseeker?.full_name">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.candidate' | translate }}
-					</span>
-					<span class="fs-14 text-color text-wrap">{{ visa.jobseeker.full_name }}</span>
-				</div>
-				<div class="d-flex flex-column" *ngIf="visa?.jobseeker?.job_seeker_sequential_id">
-					<span class="fs-14 text-heading font-weight-bold mb-1">
-						{{ 'settings.visa_management.job_seeker_sequential_id' | translate }}
-					</span>
-					<span class="fs-14 text-color text-wrap">{{ visa.jobseeker.job_seeker_sequential_id }}</span>
-				</div>
+
+				<hyr-visa-img></hyr-visa-img>
 			</div>
-			<hyr-visa-img></hyr-visa-img>
+
+			<div class="d-flex flex-column mb-2">
+				<span class="fs-14 text-heading font-weight-bold mb-1">
+					{{ 'settings.visa_management.issue_date' | translate }}
+				</span>
+				<hyr-date class="fs-14 text-color" [date]="visa.visa_issue_date" formatType="date"></hyr-date>
+			</div>
+			<div class="d-flex flex-column mb-2">
+				<span class="fs-14 text-heading font-weight-bold mb-1">
+					{{ 'settings.visa_management.end_date' | translate }}
+				</span>
+				<hyr-date class="fs-14 text-color" [date]="visa.visa_end_date" formatType="date"></hyr-date>
+			</div>
+			<div class="d-flex flex-column mb-2">
+				<span class="fs-14 text-heading font-weight-bold mb-1">
+					{{ 'settings.visa_management.visa_status' | translate }}
+				</span>
+				<span class="fs-14 text-color" *ngIf="visa.visa_status"
+					>{{ 'settings.visa_management.visa_status_used' | translate }}
+				</span>
+				<span class="fs-14 text-color" *ngIf="!visa.visa_status"
+					>{{ 'settings.visa_management.visa_status_unused' | translate }}
+				</span>
+			</div>
+			<div class="d-flex flex-column mb-2" *ngIf="visa.notes">
+				<span class="fs-14 text-heading font-weight-bold mb-1">
+					{{ 'settings.visa_management.notes' | translate }}
+				</span>
+				<span class="fs-14 text-color text-wrap">{{ visa.notes }}</span>
+			</div>
+			<div class="d-flex flex-column mb-2" *ngIf="visa?.jobseeker?.full_name">
+				<span class="fs-14 text-heading font-weight-bold mb-1">
+					{{ 'settings.visa_management.candidate' | translate }}
+				</span>
+				<span class="fs-14 text-color text-wrap">{{ visa.jobseeker.full_name }}</span>
+			</div>
+			<div class="d-flex flex-column" *ngIf="visa?.jobseeker?.job_seeker_sequential_id">
+				<span class="fs-14 text-heading font-weight-bold mb-1">
+					{{ 'settings.visa_management.job_seeker_sequential_id' | translate }}
+				</span>
+				<span class="fs-14 text-color text-wrap">{{ visa.jobseeker.job_seeker_sequential_id }}</span>
+			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

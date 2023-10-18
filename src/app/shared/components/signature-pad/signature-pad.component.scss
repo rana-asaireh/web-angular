@@ -1,0 +1,11 @@
+@import 'variables.scss';
+::ng-deep {
+	signature-pad {
+		display: block !important;
+		background: $white !important;
+	}
+	.signature-pad-canvas {
+		border-radius: $border-radius-lg !important;
+		border-color: $border-color !important;
+	}
+}

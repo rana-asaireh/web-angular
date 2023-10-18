@@ -1,3 +1,4 @@
+@import 'variables.scss';
 .status-container {
 	width: 294px;
 }
@@ -20,4 +21,13 @@
 			border-left-color: inherit !important;
 		}
 	}
+}
+
+.list-dnd-placeholder {
+	background: #fff;
+	border-radius: 0.5rem;
+	border: 1px solid var(--primary) !important;
+	margin-left: -4px !important;
+	margin-right: -4px !important;
+	min-height: 60px;
 }

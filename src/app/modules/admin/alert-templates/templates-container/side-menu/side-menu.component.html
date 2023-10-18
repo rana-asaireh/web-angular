@@ -13,6 +13,7 @@
 					class="text-truncate-lg-one-line"
 					*ngIf="alertTemplate.name !== 'your job application has been moved to next stage'"
 					(click)="showEmailTemplate(alertTemplate)"
+					[ngbTooltip]="alertTemplate.name | titlecase"
 					>{{ alertTemplate.name }}</span
 				>
 				<span
@@ -23,6 +24,7 @@
 						websiteSettings.notify_candidate_once_moved
 					"
 					(click)="showEmailTemplate(alertTemplate)"
+					[ngbTooltip]="alertTemplate.name | titlecase"
 					>{{ alertTemplate.name }}</span
 				>
 			</li>

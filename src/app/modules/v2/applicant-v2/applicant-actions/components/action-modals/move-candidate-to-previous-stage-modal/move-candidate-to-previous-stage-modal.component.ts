@@ -27,6 +27,7 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 		title: this.modalHeader,
 		submitLabel: 'others.yes',
 		isCloseButtonShown: false,
+		isSubmitButtonShown: false,
 	};
 	cuurentLanguage = '';
 

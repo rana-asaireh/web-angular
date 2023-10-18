@@ -17,7 +17,7 @@
 	</hyr-offcanvas-wrapper>
 	<div class="d-flex flex-column row-gap-2 w-100">
 		<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center row-gap-1">
-			<span class="fs-18 text-capitalize d-flex align-items-center font-weight-bold">
+			<span class="fs-18 text-capitalize d-flex align-items-center font-weight-bold pl-1">
 				{{ 'career_fair_events.event_details' | translate }}
 			</span>
 			<div class="d-flex justify-content-between">
@@ -35,13 +35,13 @@
 		<hyr-career-fair-event-item
 			*ngIf="careerFairEvent"
 			[event]="careerFairEvent"
-			[isShowDetails]="true"
 			[canUpdate]="canUpdate"
 			[canDelete]="canDelete"
+			(deleteClicked)="deleteEvent($event)"
 		></hyr-career-fair-event-item>
 
-		<div class="d-flex flex-column row-gap-2 mt-3">
-			<p class="fs-18 font-weight-bold text-heading mb-2 text-capitalize">
+		<div class="d-flex flex-column row-gap-2">
+			<p class="fs-18 font-weight-bold text-heading mb-0 text-capitalize pl-1">
 				{{ 'career_fair_events.applied_candidates' | translate }}
 			</p>
 			<hyr-page-header-wrapper

@@ -1,10 +1,18 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { DEFAULT_EVALUATION_FORM_SCORE, EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
-import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
-import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import {
+	DEFAULT_EVALUATION_FORM_SCORE,
+	EVALUATION_APPROVAL_STATUS,
+	NUMBER_ROUND_2_DIGITS,
+} from '@shared/constants/general';
+import {
+	Category,
+	EvaluationMarkingCriterion,
+	EvaluationSubmitModel,
+	RecommendationOption,
+} from '@shared/models/evaluation-forms.model';
 import { InterviewApprover, InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -12,6 +20,12 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { print } from '@shared/utilities/print';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { DatePipe } from '@angular/common';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { EvaluationFormService } from '../../../evaluation-form.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-evaluation-form-layout-preview',
@@ -41,11 +55,11 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() interview?: InterviewGETModel;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
-	modalSchema: ModalWrapper = { submitLabel: 'others.print' };
 	evaluationFormScore!: number;
-
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	hideQuestionWeight = false;
 	fullNamePipe = new FullNamePipe();
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -53,6 +67,10 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private datePipe: DatePipe,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
+		private evaluationFormService: EvaluationFormService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -67,18 +85,24 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				: DEFAULT_EVALUATION_FORM_SCORE;
 			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
 			this.content = this.content
-				.replace(/\$\{company_name\}/g, settings.company_name)
+				.replace(
+					/\$\{company_name\}/g,
+					`<div class="d-none w-100 justify-content-center"> ${settings.company_name} </div>`,
+				)
 				.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
-				.replace(/\$\{candidate_name\}/g, this.candidateName)
+				.replace(/\$\{candidate_name\}/g, `<div class="d-none">${this.candidateName}</div>`)
 				.replace(
 					/\$\{interviewers\}/g,
-					this.interviewers
+					`<div>${this.interviewers
 						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-						?.join(this.translateService.instant('others.comma') + ' '),
+						?.join(this.translateService.instant('others.comma') + ' ')}</div>`,
 				)
 				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
-				.replace(/\$\{candidate_reference_no\}/g, this.candidate_reference_no)
-				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
+				.replace(/\$\{candidate_reference_no\}/g, `<div class="d-none">${this.candidate_reference_no}</div>`)
+				.replace(
+					/\$\{logo\}/g,
+					'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
+				)
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template
 				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
@@ -151,5 +175,68 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 
 	print(): void {
 		print({ areaIdName: 'evaluation-form' });
+	}
+
+	submitEvaluationForm(submit: boolean): void {
+		const haveFreeQuestionsUniqueName = this.evaluationFormService.isFreeQuestionsNamesValid(
+			this.categories,
+			this.form,
+		);
+		if (!haveFreeQuestionsUniqueName) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.free_questions_name_unique'), {
+				classname: 'bg-danger text-light',
+			});
+		} else if (submit) {
+			this.form.markAllAsTouched();
+			scrollToFirstInvalidControl();
+			if (this.form.valid) {
+				const modalReference = this.modalService.open(ModalComponent);
+				modalReference.componentInstance.header = this.translateService.instant(
+					'talent_acquisition.submit_evaluation_confirmation_header',
+				);
+				modalReference.componentInstance.body = this.translateService.instant(
+					'talent_acquisition.submit_evaluation_confirmation_body',
+				);
+				modalReference.result.then(
+					() => {
+						this.submitEvaluationRequest(submit);
+					},
+					() => {},
+				);
+			}
+		} else {
+			this.submitEvaluationRequest(submit);
+		}
+	}
+
+	submitEvaluationRequest(submit: boolean): void {
+		if (this.interviewId && this.evaluationFormName) {
+			// submit evaluation form
+			const evaluationData = this.evaluationFormService.formatSubmitEvaluationData(
+				this.form.value,
+				this.recommendationOptions,
+				this.evaluationFormName,
+				this.categories,
+				this.markingCriteria,
+			);
+			evaluationData.submitted = submit;
+			this.submitEvaluation(this.interviewId, evaluationData);
+		}
+	}
+
+	submitEvaluation(interviewId: string, evaluationData: EvaluationSubmitModel): void {
+		this.talentAcquisitionService.submitSurvey(interviewId, evaluationData).subscribe(() => {
+			this.toastService.show(
+				this.translateService.instant(
+					evaluationData.submitted
+						? 'talent_acquisition.evaluation_submitted_successfully'
+						: 'talent_acquisition.evaluation_draft_saved_successfully',
+				),
+				{
+					classname: 'bg-success text-light',
+				},
+			);
+			this.modal.close();
+		});
 	}
 }

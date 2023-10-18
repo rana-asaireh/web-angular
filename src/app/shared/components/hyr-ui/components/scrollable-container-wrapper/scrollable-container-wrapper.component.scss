@@ -2,13 +2,6 @@
 
 .scrollable-container {
 	overflow-y: auto;
-	&.max-scroll-height {
-		height: 300px;
-		max-height: 500px;
-	}
-	&.not-max-scroll-height {
-		max-height: 90vh;
-	}
 }
 
 ::-webkit-scrollbar-track {

@@ -25,6 +25,7 @@ export class SignatureFormComponent implements OnInit {
 				accept: 'image/*',
 				showPreviewContainer: true,
 				publicActionId: this.publicActionId,
+				icon: 'ri-image-line',
 			},
 			type: INPUT_BUILDER_TYPES.UPLOAD,
 		};

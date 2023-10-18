@@ -1,3 +1,5 @@
+@import 'variables.scss';
+
 .custom-control-input:checked ~ .custom-control-label::before {
 	border-color: var(--primary);
 	background-color: var(--primary);

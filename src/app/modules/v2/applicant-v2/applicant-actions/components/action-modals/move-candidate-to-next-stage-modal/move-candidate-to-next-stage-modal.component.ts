@@ -81,10 +81,13 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getModalData(): void {
-		this.modalHeader = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_header', {
-			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
-		});
-		this.modalBody = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_body', {
+		this.modalHeader = this.translateService.instant(
+			'talent_acquisition.move_to_stage_confirmation_popup_header_key',
+			{
+				next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
+			},
+		);
+		this.modalBody = this.translateService.instant('talent_acquisition.move_to_stage_confirmation_popup_body_key', {
 			next_stage: this.nextStage?.translations?.[this.cuurentLanguage].name || this.nextStage.name,
 		});
 	}

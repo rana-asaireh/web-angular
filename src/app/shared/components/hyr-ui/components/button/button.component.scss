@@ -94,7 +94,16 @@ $types: primary, success, danger, warning, dark, 'gold';
 	color: white;
 	border: 0 !important;
 }
-
+.btn-pink-light {
+	background: $pink-light;
+	color: $pinkish-red;
+	border: 0 !important;
+}
+.btn-purple-light {
+	background: $purple-light;
+	color: $purple;
+	border: 0 !important;
+}
 .btn-light2 {
 	color: $black;
 	background-color: $gray-100;

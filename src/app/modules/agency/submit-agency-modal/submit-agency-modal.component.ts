@@ -249,7 +249,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 				});
 				this.activeModal.close();
 			});
-			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false };
+			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
 		} else if (this.agency) {
 			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(() => {
 				this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
@@ -257,7 +257,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 				});
 				this.activeModal.close();
 			});
-			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false };
+			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
 		}
 	}
 }

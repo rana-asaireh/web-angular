@@ -15,7 +15,7 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<hyr-interview-action-form
+	<hyr-bulk-interview
 		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
 		[stageToView]="stageToView"
@@ -33,7 +33,7 @@
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
 	>
-	</hyr-interview-action-form>
+	</hyr-bulk-interview>
 
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action
@@ -65,6 +65,7 @@
 		[editableMode]="editableMode"
 		(offerApproved)="offerApproved($event)"
 		(offerUpdated)="offerUpdated.emit($event)"
+		class="h-100"
 	>
 	</hyr-offer-action-form>
 
@@ -125,89 +126,85 @@
 					>
 					</hyr-shared-action>
 
-					<div>
-						<div class="d-md-flex justify-content-md-end gap-1">
-							<div class="d-flex gap-1">
-								<hyr-button
-									*ngIf="
-										isCurrentUseAJobPostRecruiter() &&
-										previousStage &&
-										canShowMoveToPreviousStageButton(application.current_stage) &&
-										editableMode
-									"
-									[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
-									(clicked)="moveToThePreviousStage()"
-									[disabled]="isLoading"
-								>
-								</hyr-button>
-								<hyr-button
-									(clicked)="shareWithApprovers()"
-									label="talent_acquisition.share_with_approvers"
-									[disabled]="isLoading"
-									*ngIf="
-										canShareInterview &&
-										isCurrentUseAJobPostRecruiter() &&
-										editableMode &&
-										!activeInterview?.shared_with_approvers
-									"
-								>
-								</hyr-button>
-								<hyr-button
-									*ngIf="
-										isCurrentUseAJobPostRecruiter() &&
-										nextStage &&
-										canShowMoveToNextStageButton(application.current_stage) &&
-										editableMode
-									"
-									[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
-									(clicked)="moveToTheNextStage()"
-									[disabled]="isLoading"
-								>
-								</hyr-button>
-								<hyr-button
-									*ngIf="isInterviewActionVisible && editableMode"
-									(clicked)="
-										(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
-											? enableInterviewEditMode()
-											: inviteToInterview()
-									"
-									[disabled]="inviteBtnDisabled"
-									[label]="
-										(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
-											? 'talent_acquisition.reschedule_interview'
-											: 'talent_acquisition.invite_candidate'
-									"
-								>
-								</hyr-button>
-								<hyr-button
-									*ngIf="canViewInviteAssessmentButton() && editableMode"
-									(clicked)="
-										hasActiveAssessment && !assessmentEditMode
-											? enableAssessmentEditMode()
-											: inviteToAssessment()
-									"
-									[disabled]="inviteBtnDisabled"
-									[label]="
-										hasActiveAssessment && !assessmentEditMode
-											? 'talent_acquisition.re_invite_to_assessment'
-											: 'talent_acquisition.invite_to_assessment'
-									"
-								>
-								</hyr-button>
-							</div>
-							<hyr-button
-								[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
-								(clicked)="openMoveToUnsuccessfulModal()"
-								*ngIf="
-									unsuccessfulStage &&
-									isCurrentUseAJobPostRecruiter() &&
-									!application.current_stage.stage.final_stage &&
-									editableMode
-								"
-								[disabled]="isLoading"
-							>
-							</hyr-button>
-						</div>
+					<div class="d-flex flex-wrap justify-content-md-end gap-1">
+						<hyr-button
+							*ngIf="
+								isCurrentUseAJobPostRecruiter() &&
+								previousStage &&
+								canShowMoveToPreviousStageButton(application.current_stage) &&
+								editableMode
+							"
+							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
+							(clicked)="moveToThePreviousStage()"
+							[disabled]="isLoading"
+						>
+						</hyr-button>
+						<hyr-button
+							(clicked)="shareWithApprovers()"
+							label="talent_acquisition.share_with_approvers"
+							[disabled]="isLoading"
+							*ngIf="
+								canShareInterview &&
+								isCurrentUseAJobPostRecruiter() &&
+								editableMode &&
+								!activeInterview?.shared_with_approvers
+							"
+						>
+						</hyr-button>
+						<hyr-button
+							*ngIf="
+								isCurrentUseAJobPostRecruiter() &&
+								nextStage &&
+								canShowMoveToNextStageButton(application.current_stage) &&
+								editableMode
+							"
+							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
+							(clicked)="moveToTheNextStage()"
+							[disabled]="isLoading"
+						>
+						</hyr-button>
+						<hyr-button
+							*ngIf="isInterviewActionVisible && editableMode"
+							(clicked)="
+								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
+									? enableInterviewEditMode()
+									: inviteToInterview()
+							"
+							[disabled]="inviteBtnDisabled"
+							[label]="
+								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
+									? 'talent_acquisition.reschedule_interview'
+									: 'talent_acquisition.invite_candidate'
+							"
+						>
+						</hyr-button>
+						<hyr-button
+							*ngIf="canViewInviteAssessmentButton() && editableMode"
+							(clicked)="
+								hasActiveAssessment && !assessmentEditMode
+									? enableAssessmentEditMode()
+									: inviteToAssessment()
+							"
+							[disabled]="inviteBtnDisabled"
+							[label]="
+								hasActiveAssessment && !assessmentEditMode
+									? 'talent_acquisition.re_invite_to_assessment'
+									: 'talent_acquisition.invite_to_assessment'
+							"
+						>
+						</hyr-button>
+						<hyr-button
+							[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
+							(clicked)="openMoveToUnsuccessfulModal()"
+							*ngIf="
+								unsuccessfulStage &&
+								isCurrentUseAJobPostRecruiter() &&
+								!application.current_stage.stage.final_stage &&
+								editableMode
+							"
+							[disabled]="isLoading"
+						>
+						</hyr-button>
 					</div>
 				</div>
 			</div>

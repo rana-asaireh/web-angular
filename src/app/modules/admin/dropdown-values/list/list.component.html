@@ -1,4 +1,4 @@
-<div class="w-100 h-100">
+<div class="w-100 h-100 pb-3">
 	<div class="page-head mb-2">
 		<hyr-page-header-wrapper
 			[canShowFilter]="false"
@@ -20,7 +20,10 @@
 		</hyr-page-header-wrapper>
 	</div>
 	<div class="mb-2" *ngIf="showLettersFilter">
-		<hyr-letters-selector (letterSelected)="letterSelected($event)"></hyr-letters-selector>
+		<hyr-letters-selector
+			(letterSelected)="letterSelected($event)"
+			[selectedLetter]="startWith"
+		></hyr-letters-selector>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!list?.docs?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<div *ngIf="list && list.docs && list.docs.length">
