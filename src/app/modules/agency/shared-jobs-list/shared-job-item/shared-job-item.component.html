@@ -13,14 +13,23 @@
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
 	>
 		<div class="text-left">
-			<div class="font-weight-bold text-capitalize text-black mb-1">
+			<div
+				[ngbTooltip]="sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
+			sharedJob?.job_post?.basic_details?.title"
+				class="font-weight-bold text-capitalize text-black mb-1 text-truncate-sm-one-line"
+			>
 				{{
 					sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
 						sharedJob?.job_post?.basic_details?.title
 				}}
 			</div>
-			<div class="text-capitalize fs-14 mb-1">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
-			<div class="fs-14 mb-1">
+			<div class="text-capitalize fs-14 mb-1 text-truncate-sm-one-line">
+				{{ sharedJob.job_post.basic_details.org_structure.name }}
+			</div>
+			<div
+				[ngbTooltip]="sharedJob.job_post.extra_details.job_country.job_post"
+				class="fs-14 mb-1 text-truncate-sm-one-line"
+			>
 				{{ sharedJob.job_post.extra_details.job_city | joinArray }}{{ 'others.comma' | translate }}
 				{{ sharedJob.job_post.extra_details.job_country.job_post }}
 			</div>
