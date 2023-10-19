@@ -612,6 +612,7 @@ export class LeftNavService {
 						title: 'inviews.inviews_targeted_profile',
 						link: '/admin/inviews',
 						hasPermission:
+							!this.currentUserService.isEmployerSystem() &&
 							websiteSettings?.inviews_settings?.enabled &&
 							this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST),
 					},
