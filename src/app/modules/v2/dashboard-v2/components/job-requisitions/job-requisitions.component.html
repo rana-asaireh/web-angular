@@ -1,56 +1,66 @@
-<div class="text-left">
-	<div>
-		<h6 class="mb-4 fs-20 font-weight-bolder text-primary text-uppercase">
+<div class="d-flex flex-column row-gap-2 text-left">
+	<div class="d-flex flex-column row-gap-2">
+		<h5 class="my-0 text-primary text-uppercase">
 			{{ 'dashboard.jobs_requisition_stats' | translate }}
-		</h6>
+		</h5>
 		<div class="d-flex flex-wrap no-gutters row-gap-2">
 			<div class="d-flex flex-column row-gap-2 col-12 col-xl-4 pr-xl-2">
-				<hyr-primary-card-wrapper>
-					<ng-template #headerTemplate>
-						<div class="d-flex justify-content-between align-items-center w-100">
-							<span class="font-weight-bolder">{{ 'dashboard.budgeted_vacancies' | translate }}</span>
-							<hyr-dynamic-input-painter
-								[formGroup]="formGroup"
-								[inputData]="specialtyLevel"
-								size="sm"
-							></hyr-dynamic-input-painter>
-						</div>
-					</ng-template>
-					<ng-template #itemTemplate>
-						<hyr-dashboard-info-card
-							[info]="{ count: 531, description: 'dashboard.no_of_budgeted_vacancies' }"
-						></hyr-dashboard-info-card>
-					</ng-template>
-				</hyr-primary-card-wrapper>
+				<div class="flex-grow-1">
+					<hyr-primary-card-wrapper [withH100]="true">
+						<ng-template #headerTemplate>
+							<div class="d-flex justify-content-between align-items-center w-100 no-gutters">
+								<span class="font-weight-bolder">{{ 'dashboard.budgeted_vacancies' | translate }}</span>
+								<div class="col-4">
+									<hyr-dynamic-input-painter
+										[formGroup]="formGroup"
+										[inputData]="specialtyLevel"
+										size="sm"
+									></hyr-dynamic-input-painter>
+								</div>
+							</div>
+						</ng-template>
+						<ng-template #itemTemplate>
+							<div class="mt-1">
+								<hyr-dashboard-info-card
+									[info]="{ count: 531, description: 'dashboard.no_of_budgeted_vacancies' }"
+								></hyr-dashboard-info-card>
+							</div>
+						</ng-template>
+					</hyr-primary-card-wrapper>
+				</div>
 
-				<hyr-primary-card-wrapper>
-					<ng-template #headerTemplate>
-						<span class="font-weight-bolder">
-							{{ 'dashboard.average_time_approve_requisition' | translate }}
-						</span>
-					</ng-template>
-					<ng-template #itemTemplate>
-						<hyr-dashboard-info-card
-							[info]="{ count: 531, description: 'dashboard.time_to_approve_requisition' }"
-						></hyr-dashboard-info-card>
-					</ng-template>
-				</hyr-primary-card-wrapper>
+				<div>
+					<hyr-primary-card-wrapper [withH100]="true">
+						<ng-template #headerTemplate>
+							<span class="font-weight-bolder">
+								{{ 'dashboard.average_time_approve_requisition' | translate }}
+							</span>
+						</ng-template>
+						<ng-template #itemTemplate>
+							<hyr-dashboard-info-card
+								[info]="{ count: 531, description: 'dashboard.time_to_approve_requisition' }"
+							></hyr-dashboard-info-card>
+						</ng-template>
+					</hyr-primary-card-wrapper>
+				</div>
 			</div>
 			<div class="col-12 col-xl-8 pl-xl-2">
 				<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 					<ng-template #headerTemplate>
-						<div class="d-flex justify-content-between align-items-center w-100">
+						<div class="d-flex justify-content-between align-items-center w-100 no-gutters">
 							<span class="font-weight-bolder">{{ 'dashboard.requested_vacancies' | translate }}</span>
-							<hyr-dynamic-input-painter
-								[formGroup]="formGroup"
-								[inputData]="specialtyLevel"
-								size="sm"
-							></hyr-dynamic-input-painter>
+							<div class="col-2">
+								<hyr-dynamic-input-painter
+									[formGroup]="formGroup"
+									[inputData]="specialtyLevel"
+									size="sm"
+								></hyr-dynamic-input-painter>
+							</div>
 						</div>
 					</ng-template>
 					<ng-template #itemTemplate>
 						<div class="d-flex flex-wrap row-gap-2 no-gutters">
-							<div class="col-12 col-xl-7 py-3">
+							<div class="d-flex flex-column justify-content-between col-12 col-xl-7 py-3">
 								<div class="pl-3">
 									<div class="d-flex justify-content-between py-4 pl-3 bg-info-5 rounded-left">
 										<div class="d-flex flex-column">
@@ -77,11 +87,12 @@
 									></hyr-dashboard-info-card>
 								</div>
 							</div>
-							<div class="col-12 col-xl-5 border-left pl-4 pr-3 pt-3 bg-info-5 rounded-bottom">
+							<div class="col-12 col-xl-5 border-left pl-4 pr-3 pt-3 pb-4 bg-info-5 rounded-bottom">
 								<div class="d-flex flex-wrap row-gap-2 mx-n2 no-gutters">
 									<hyr-primary-card-wrapper
 										[showHeader]="false"
 										[withPadding]="false"
+										[withShadow]="false"
 										class="col-6 px-2"
 									>
 										<ng-template #itemTemplate>
@@ -96,6 +107,7 @@
 									<hyr-primary-card-wrapper
 										[showHeader]="false"
 										[withPadding]="false"
+										[withShadow]="false"
 										class="col-6 px-2"
 									>
 										<ng-template #itemTemplate>
@@ -110,6 +122,7 @@
 									<hyr-primary-card-wrapper
 										[showHeader]="false"
 										[withPadding]="false"
+										[withShadow]="false"
 										class="col-6 px-2"
 									>
 										<ng-template #itemTemplate>
@@ -124,6 +137,7 @@
 									<hyr-primary-card-wrapper
 										[showHeader]="false"
 										[withPadding]="false"
+										[withShadow]="false"
 										class="col-6 px-2"
 									>
 										<ng-template #itemTemplate>
@@ -138,6 +152,7 @@
 									<hyr-primary-card-wrapper
 										[showHeader]="false"
 										[withPadding]="false"
+										[withShadow]="false"
 										class="col-12 px-2"
 									>
 										<ng-template #itemTemplate>
@@ -158,10 +173,10 @@
 		</div>
 	</div>
 
-	<div class="mt-4">
-		<h6 class="mb-4 fs-20 font-weight-bolder text-primary text-uppercase">
+	<div class="d-flex flex-column row-gap-2">
+		<h5 class="my-0 text-primary text-uppercase">
 			{{ 'dashboard.jobs_requisition_time_calculation' | translate }}
-		</h6>
+		</h5>
 		<div class="d-flex flex-column row-gap-2">
 			<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false">
 				<ng-template #itemTemplate>
@@ -175,15 +190,17 @@
 							size="sm"
 						></hyr-dynamic-input-painter>
 						<div
-							class="d-flex align-items-center ml-5"
-							*ngIf="formGroup.value.selectedJobsType === 'single-jobs'"
+							class="d-flex align-items-center ml-5 no-gutters flex-grow-1"
+							*ngIf="formGroup.value.selectedJobsType === 'single_jobs'"
 						>
 							<span class="mr-3">{{ 'dashboard.selected_jobs' | translate }}</span>
-							<hyr-dynamic-input-painter
-								[formGroup]="formGroup"
-								[inputData]="selectedSingleJobs"
-								size="sm"
-							></hyr-dynamic-input-painter>
+							<div class="col-3">
+								<hyr-dynamic-input-painter
+									[formGroup]="formGroup"
+									[inputData]="selectedSingleJobs"
+									size="sm"
+								></hyr-dynamic-input-painter>
+							</div>
 						</div>
 					</div>
 				</ng-template>
@@ -271,33 +288,43 @@
 						<div class="d-flex align-items-center pb-4 mb-4 border-bottom px-3">
 							<hyr-stepper>
 								<ng-template #itemTemplate>
-									<ul class="d-flex flex-row stepper mb-0 pt-2 px-0">
-										<li
-											class="stepper-item bg-primary-20 d-flex justify-content-between py-2 align-items-center"
+									<div class="d-flex flex-row stepper mb-0 pt-2 px-0 mb-2">
+										<div
+											class="stepper-item bg-primary-20 d-flex justify-content-between py-2 align-items-center no-gutters"
 											[ngClass]="{
 												'pl-3 pr-5': first,
 												'px-5': !first
 											}"
 											*ngFor="let step of steps; index as i; let first = first; let last = last"
 										>
-											<div [ngClass]="{ 'pl-2': !first, 'pr-2': last }">
-												<span>{{ step.name }}</span>
-												<span class="ml-1">
-													({{ 'dashboard.from Approver' | translate }} {{ i + 1 }})
-												</span>
+											<div class="d-flex no-gutters" [ngClass]="{ 'pl-2': !first, 'pr-2': last }">
+												<div class="col-5">
+													<span
+														class="text-wrap text-truncate-lg-one-line"
+														[ngbTooltip]="step.name"
+														placement="top"
+													>
+														{{ step.name }}
+													</span>
+												</div>
+
+												<div class="ml-1 col-auto">
+													({{ 'dashboard.from_approver' | translate }} {{ i + 1 }})
+												</div>
 											</div>
-											<div class="text-primary">
+											<div class="text-primary col-auto">
 												<span class="mr-1">2</span>
 												<span>{{ 'dashboard.days' | translate }}</span>
 											</div>
-										</li>
-									</ul>
+										</div>
+									</div>
 								</ng-template>
 							</hyr-stepper>
 						</div>
 
 						<div class="d-flex flex-wrap align-items-center row-gap-2 w-100 px-3 no-gutters">
 							<hyr-primary-card-wrapper
+								[withShadow]="false"
 								[withPadding]="false"
 								[showHeader]="false"
 								background="bg-success-100"
@@ -325,6 +352,7 @@
 							</hyr-primary-card-wrapper>
 
 							<hyr-primary-card-wrapper
+								[withShadow]="false"
 								[withPadding]="false"
 								[showHeader]="false"
 								class="col-12 col-xl-6 pl-xl-2"
@@ -357,10 +385,10 @@
 		</div>
 	</div>
 
-	<div class="mt-4">
-		<h6 class="mb-4 fs-20 font-weight-bolder text-primary text-uppercase">
+	<div class="d-flex flex-column row-gap-2">
+		<h5 class="my-0 text-primary text-uppercase">
 			{{ 'dashboard.job_requisition_Breakdown' | translate }}
-		</h6>
+		</h5>
 		<div class="d-flex flex-wrap row-cols-1 row-cols-xl-3 mx-n2 row-gap-2">
 			<hyr-primary-card-wrapper [withH100]="true" class="px-2">
 				<ng-template #headerTemplate>

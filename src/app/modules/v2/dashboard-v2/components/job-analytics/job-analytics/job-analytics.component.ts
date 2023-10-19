@@ -14,6 +14,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 })
 export class JobAnalyticsComponent {
 	constructor(private router: Router, private dashboardV2Service: DashboardV2Service) {}
+
 	dashboardSchema = dashboardSchema;
 	offCanvasSchema: OffcanvasWrapper = {
 		title: 'Filter',
@@ -28,10 +29,10 @@ export class JobAnalyticsComponent {
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [
-				{ value: 'country', label: 'country' },
-				{ value: 'city', label: 'city' },
+				{ value: 'country', label: 'dashboard.country' },
+				{ value: 'city', label: 'dashboard.city' },
 			],
-			classes: 'h-lg',
+			classes: 'h-md',
 		},
 	};
 	year: DynamicInput = {
@@ -79,7 +80,7 @@ export class JobAnalyticsComponent {
 				{ value: 'quarterly', label: 'Quarterly' },
 				{ value: 'custom', label: 'Custom' },
 			],
-			classes: 'h-lg',
+			classes: 'h-md',
 		},
 	};
 	jobsByCountriesAndCitiesStatus: DynamicInput = {

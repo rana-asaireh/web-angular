@@ -148,6 +148,7 @@ import { StepperComponent } from './components/hyr-ui/components/stepper/stepper
 import { BreadCrumbsComponent } from './components/hyr-ui/components/bread-crumbs/bread-crumbs.component';
 import { ScrollLazyLoadingComponent } from './components/hyr-ui/components/scroll-lazy-loading/scroll-lazy-loading.component';
 import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/lazy-loading-template/lazy-loading-template.component';
+import { ObserveVisibilityDirective } from './directives/observe-visibility.directive';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -283,6 +284,7 @@ const components = [
 	WildSliderComponent,
 	StepperComponent,
 	BreadCrumbsComponent,
+	ObserveVisibilityDirective,
 ];
 
 @NgModule({

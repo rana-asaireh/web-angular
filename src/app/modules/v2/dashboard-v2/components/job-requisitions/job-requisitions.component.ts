@@ -33,11 +33,11 @@ export class JobRequisitionsComponent implements OnInit {
 			hideTopLabel: true,
 			isNgbRadio: false,
 			values: [
-				{ value: 'all-jobs', label: 'dashboard.all_jobs' },
-				{ value: 'single-jobs', label: 'dashboard.single_jobs' },
+				{ value: 'all_jobs', label: 'dashboard.all_jobs' },
+				{ value: 'single_jobs', label: 'dashboard.single_jobs' },
 			],
 		},
-
+		answer: ['all_jobs'],
 		validations: { exists: true },
 	};
 

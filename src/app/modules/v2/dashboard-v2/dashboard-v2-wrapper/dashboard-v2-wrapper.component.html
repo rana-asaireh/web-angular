@@ -1,7 +1,7 @@
 <div class="mb-5">
 	<ul ngbNav [activeId]="activeId" class="gap-2">
 		<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
-			<a ngbNavLink [routerLink]="route.route" class="fs-18 text-color">
+			<a ngbNavLink [routerLink]="route.route" class="text-color">
 				{{ 'dashboard.' + route.label | translate }}
 			</a>
 		</li>

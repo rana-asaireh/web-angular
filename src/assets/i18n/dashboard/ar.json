@@ -133,8 +133,8 @@
         "no_of_published_jobs":"عدد الوظائف المنشورة",
         "no_of_active_jobs":"عدد الوظائف النشطة",
         "variable_days":"{{variable}} يوم ",
-        "active_jobs_ageing":"وقت الوظائف النشطة",
-        "active_vacancies_breakdown":"توزيع الوظائف الشاغرة النشطة",
+        "active_jobs_ageing_v2":"وقت الوظائف النشطة",
+        "active_vacancies_breakdown_v2":"توزيع الوظائف الشاغرة النشطة",
         "no_of_vacancies":"عدد الوظائف الشاغرة",
         "no_of_filled_vacancies":"عدد الوظائف الغير الشاغرة",
         "no_of_unfilled_vacancies":"عدد الوظائف الشاغرة",
@@ -210,7 +210,15 @@
         "by_age_groups":"حسب المجموعة العمرية",
         "by_education_backgrounds": "حسب الخلفيات الدراسية",
         "export":"تصدير",
-        "applicant_analysis":"تحليل مقدم الطلب"
-
+        "applicant_analysis":"تحليل مقدم الطلب",
+        "country": "دولة",
+        "vacancies_hired_for":"وظائف شاغرة تم توظيفها",
+         "vacancies_still_vacant":"وظائف  مازالت شاغرة",
+         "open_vacancies":"الوظائف الشاغرة المفتوحة",
+         "closed_vacancies":"الوظائف الشاغرة المغلقة",
+        "applications":"الطلبات",
+        "jobs":"الوظائف",
+        "no_of_jobs_by_countries":"عدد الوظائف حسب الدول",
+        "from_approver":"من الموافق"
         }
 }

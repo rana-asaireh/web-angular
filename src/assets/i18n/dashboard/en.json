@@ -134,8 +134,8 @@
     "no_of_published_jobs":"No. Of Published Jobs",
     "no_of_active_jobs":"No. of Active Jobs",
     "variable_days":"{{variable}} days",
-    "active_jobs_ageing":"Active Jobs ageing",
-    "active_vacancies_breakdown":"Active vacancies Breakdown",
+    "active_jobs_ageing_v2":"Active Jobs Ageing",
+    "active_vacancies_breakdown_v2":"Active Vacancies Breakdown",
     "no_of_vacancies":"No. of Vacancies",
     "no_of_filled_vacancies":"No. of Filled Vacancies",
     "no_of_unfilled_vacancies":"No. of Unfilled Vacancies",
@@ -211,6 +211,15 @@
     "by_age_groups":"By Age Groups",
     "by_education_backgrounds": "By Education Backgrounds",
     "export":"Export",
-    "applicant_analysis":"Applicant Analysis"
+    "applicant_analysis":"Applicant Analysis",
+    "country": "Country",
+    "vacancies_hired_for":"Vacancies Hired For",
+    "vacancies_still_vacant":"Vacancies Still Vacant",
+    "open_vacancies":"Open Vacancies",
+    "closed_vacancies":"Closed Vacancies",
+    "applications":"Applications",
+    "jobs":"Jobs",
+    "no_of_jobs_by_countries":"No. of Jobs By Countries",
+    "from_approver":"From Approver"
 }
 }
