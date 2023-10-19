@@ -12,4 +12,11 @@
 	.agency-tab:last-child {
 		border-right: none; /* Remove the border-right for the last item */
 	}
+
+	.agency-tab-rtl {
+		border-left: $border-width solid $border-color;
+	}
+	.agency-tab-rtl:last-child {
+		border-left: none; /* Remove the border-left for the last item */
+	}
 }
