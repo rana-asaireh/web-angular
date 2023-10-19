@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
@@ -8,7 +9,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 	templateUrl: './job-requisitions.component.html',
 	styleUrls: ['./job-requisitions.component.scss'],
 })
-export class JobRequisitionsComponent implements OnInit {
+export class JobRequisitionsComponent implements OnInit, OnDestroy {
 	specialtyLevel = {
 		key: 'specialty_level',
 		placeholder: '',
@@ -56,6 +57,7 @@ export class JobRequisitionsComponent implements OnInit {
 		},
 		options: [],
 	};
+	// TODO:add type
 	steps: any[] = [
 		{ name: 'belal abu hani', clickable: false },
 		{ name: 'ali ahmad', clickable: false },
@@ -69,7 +71,13 @@ export class JobRequisitionsComponent implements OnInit {
 	];
 	formGroup = new FormGroup({});
 
-	constructor() {}
+	constructor(public mainNavService: MainNavMenuService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.mainNavService.hideSlider = true;
+	}
+
+	ngOnDestroy(): void {
+		this.mainNavService.hideSlider = false;
+	}
 }

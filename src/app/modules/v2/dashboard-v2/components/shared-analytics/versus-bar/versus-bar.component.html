@@ -4,14 +4,14 @@
 			<div
 				*ngIf="chartProperties.firstChartKey"
 				class="bg-primary position-relative d-flex align-items-center justify-content-center rounded-top"
-				[style]="{'width':'30px','height':getHeight(data?.[chartProperties.firstChartKey],totalOpenedVacancies)+'%'}"
+				[ngStyle]="{'width':'30px','height':getHeight(data?.[chartProperties.firstChartKey],totalOpenedVacancies)+'%'}"
 			>
 				<span class="position-absolute" style="top: -20px"> {{data?.[chartProperties.firstChartKey]}}</span>
 			</div>
 			<div
 				*ngIf="chartProperties.secondChartKey"
 				class="bg-primary-20 position-relative d-flex align-items-center justify-content-center rounded-top"
-				[style]="{'width':'30px','height':getHeight(data?.[chartProperties.secondChartKey],totalClosedVacancies)+'%'}"
+				[ngStyle]="{'width':'30px','height':getHeight(data?.[chartProperties.secondChartKey],totalClosedVacancies)+'%'}"
 			>
 				<span class="position-absolute" style="top: -20px">{{data?.[chartProperties.secondChartKey]}}</span>
 			</div>

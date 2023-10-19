@@ -146,7 +146,7 @@
 								label="details"
 								size="btn-md"
 								type="btn-secondary"
-								(clicked)="redirectTo('vacancyDetails')"
+								(clicked)="redirectTo('vacancy-details')"
 								[block]="true"
 							>
 							</hyr-button>
@@ -601,7 +601,7 @@
 			<hyr-primary-card-wrapper>
 				<ng-template #headerTemplate>
 					<p class="m-0 font-weight-bolder">{{ 'dashboard.recruitment_conversions' | translate }}</p>
-					<hyr-button label="others.more" (clicked)="redirectTo('recruiterConversions')"></hyr-button>
+					<hyr-button label="others.more" (clicked)="redirectTo('recruiter-conversions')"></hyr-button>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<div class="d-flex row-gap-3 flex-wrap flex-xl-nowrap no-gutters">

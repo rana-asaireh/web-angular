@@ -69,13 +69,13 @@
 
 .btn-custom-outline-dark {
 	color: #c8c8c8;
-	background-color: #ffffff !important;
+	background-color: $white !important;
 	border-color: $gray-300;
 	&:hover,
 	&:active,
 	&:focus,
 	:active:focus {
-		background-color: #ffffff !important;
+		background-color: $white !important;
 		color: var(--dark) !important;
 		border-color: var(--dark);
 	}
