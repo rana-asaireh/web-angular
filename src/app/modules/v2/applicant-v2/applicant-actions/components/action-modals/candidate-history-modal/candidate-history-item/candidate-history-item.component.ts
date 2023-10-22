@@ -62,4 +62,18 @@ export class CandidateHistoryItemComponent implements OnInit {
 			stage => stage?.name?.toLowerCase() === stageName?.toLowerCase(),
 		);
 	}
+	customComments(comment: any, stageName: string): string {
+		if (isString(comment?.comment)) {
+			return this.translateService.instant(comment.comment);
+		} else {
+			const arrayOfComments = comment.comment.map((item: string) =>
+				this.translateService.instant(item, { stageName: this.translateField(stageName) }),
+			);
+			return arrayOfComments.join(' ');
+		}
+	}
+
+	customCandidateSentToStage(...args: string[]): string {
+		return args.join(' ');
+	}
 }
