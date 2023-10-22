@@ -159,7 +159,7 @@
 								label="details"
 								size="btn-md"
 								type="btn-secondary"
-								(clicked)="redirectTo('vacancyDetails')"
+								(clicked)="redirectTo('vacancy-details')"
 								[block]="true"
 							>
 							</hyr-button>
@@ -259,7 +259,9 @@
 	<hyr-primary-card-wrapper>
 		<ng-template #headerTemplate>
 			<div class="d-flex flex-wrap flex-lg-nowrap no-gutters w-100 align-items-baseline row-gap-2">
-				<p class="col-12 col-lg-2 m-0 font-weight-bolder">Jobs vs Applications</p>
+				<p class="col-12 col-lg-2 m-0 font-weight-bolder">
+					{{ 'dashboard.jobs_vs_applications' | translate }}
+				</p>
 				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2">
 					<div class="col-12 col-lg-6 col-xl-5 px-2">
 						<hyr-dynamic-input-painter
@@ -631,7 +633,7 @@
 			<hyr-primary-card-wrapper>
 				<ng-template #headerTemplate>
 					<p class="m-0 font-weight-bolder">{{ 'dashboard.recruitment_conversions' | translate }}</p>
-					<hyr-button label="others.more" (clicked)="redirectTo('recruiterConversions')"></hyr-button>
+					<hyr-button label="others.more" (clicked)="redirectTo('recruiter-conversions')"></hyr-button>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<div class="d-flex row-gap-3 flex-wrap flex-xl-nowrap no-gutters">
@@ -656,7 +658,7 @@
 									{ key: 'test', label: 'bello', id: 'test' }
 								]"
 							></hyr-search-tags-container>
-							<hyr-button label="compare"></hyr-button>
+							<hyr-button label="dashboard.compare"></hyr-button>
 						</div>
 						<div class="border-right pl-3 my-n3"></div>
 						<div class="col-12 col-lg-8 col-xl-6 pl-lg-3 pt-3 pt-xl-0">

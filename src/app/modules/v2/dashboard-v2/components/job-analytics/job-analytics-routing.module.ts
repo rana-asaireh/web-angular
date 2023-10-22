@@ -14,8 +14,8 @@ const routes: Routes = [
 		path: 'top-key-words-searched',
 		component: TopKeywordsSearchedComponent,
 	},
-	{ path: 'vacancyDetails', component: VacancyAnalysisComponent },
-	{ path: 'recruiterConversions', component: RecruitmentConversionsComponent },
+	{ path: 'vacancy-details', component: VacancyAnalysisComponent },
+	{ path: 'recruiter-conversions', component: RecruitmentConversionsComponent },
 ];
 
 @NgModule({

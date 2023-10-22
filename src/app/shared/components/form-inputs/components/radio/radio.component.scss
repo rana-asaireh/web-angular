@@ -68,15 +68,15 @@
 }
 
 .btn-custom-outline-dark {
-	color: #c8c8c8;
-	background-color: #ffffff !important;
+	color: $gray-350;
+	background-color: $white !important;
 	border-color: $gray-300;
 	&:hover,
 	&:active,
 	&:focus,
 	:active:focus {
-		background-color: #ffffff !important;
-		color: var(--dark) !important;
+		background-color: $white;
+		color: var(--dark);
 		border-color: var(--dark);
 	}
 	&.active {

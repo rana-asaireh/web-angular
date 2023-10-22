@@ -1,9 +1,11 @@
 @import 'variables.scss';
 .image-container {
-	height: 45px;
+	height: 35px;
+	width: 35px;
+	object-fit: contain;
 	img {
-		height: 100%;
-		width: 45px;
+		height: 35px;
+		width: 35px;
 	}
 }
 
@@ -15,14 +17,4 @@
 .icon-container-with-active-label {
 	height: 58px;
 	width: 58px;
-}
-
-.icon-container {
-	height: 40px;
-	width: 40px;
-}
-
-.icon-container {
-	height: 40px;
-	width: 40px;
 }

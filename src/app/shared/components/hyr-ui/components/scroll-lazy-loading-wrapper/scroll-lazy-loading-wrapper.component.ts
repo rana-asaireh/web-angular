@@ -4,9 +4,9 @@ import { ApiItesmData } from '@shared/models/lazy-loading-modal';
 import { Subject, fromEvent, takeUntil } from 'rxjs';
 
 @Component({
-	selector: 'hyr-scroll-lazy-loading',
-	templateUrl: './scroll-lazy-loading.component.html',
-	styleUrls: ['./scroll-lazy-loading.component.scss'],
+	selector: 'hyr-scroll-lazy-loading-wrapper',
+	templateUrl: './scroll-lazy-loading-wrapper.component.html',
+	styleUrls: ['./scroll-lazy-loading-wrapper.component.scss'],
 })
 export class ScrollLazyLoadingComponent implements OnInit, AfterViewInit, OnDestroy {
 	@ContentChild('contentTemplate') contentTemplate!: TemplateRef<any>;

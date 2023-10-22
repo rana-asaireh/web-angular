@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ScrollLazyLoadingComponent } from './scroll-lazy-loading.component';
+import { ScrollLazyLoadingComponent } from './scroll-lazy-loading-wrapper.component';
 
 describe('ScrollLazyLoadingComponent', () => {
 	let component: ScrollLazyLoadingComponent;

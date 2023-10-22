@@ -1,31 +1,35 @@
 ::ng-deep {
-	.stepper-item {
-		min-height: 45px;
-		min-width: 450px;
-		&:first-child {
-			-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 0% 50%, 0% 0%);
-			clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 0% 50%, 0% 0%);
-			margin-left: 0 !important;
+	.approvers-stepper-container {
+		.stepper-item {
+			min-height: 45px;
+			width: 450px;
+			&:first-child {
+				-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 0% 50%, 0% 0%);
+				clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 0% 50%, 0% 0%);
+				margin-left: 0 !important;
+			}
+			-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
+			clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
+			margin-left: -30px !important;
 		}
-		-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
-		clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
-		margin-left: -30px !important;
-	}
-	.scrollbar-arrows {
-		height: 48px !important;
+		.scrollbar-arrows {
+			height: 48px !important;
+		}
 	}
 
 	[dir='rtl'] {
-		.stepper-item {
-			&:first-child {
-				-webkit-clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
-				clip-path: polygon(100% 0%, 100% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
-				margin-right: 0 !important;
+		.approvers-stepper-container {
+			.stepper-item {
+				&:first-child {
+					-webkit-clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
+					clip-path: polygon(100% 0%, 100% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
+					margin-right: 0 !important;
+				}
+				-webkit-clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 10 0%, 0% 50%, 10% 0);
+				clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
+				margin-left: 0 !important;
+				margin-right: -30px !important;
 			}
-			-webkit-clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 10 0%, 0% 50%, 10% 0);
-			clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
-			margin-left: 0 !important;
-			margin-right: -30px !important;
 		}
 
 		.arrow-icon {
