@@ -930,7 +930,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
 		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
 		if (endTime <= startTime) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greater_start'), {
+			this.toastService.show(this.translateService.instant('talent_acquisition.end_must_greater_start'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
