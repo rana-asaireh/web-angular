@@ -64,7 +64,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	currentOrgStructureOption: Option | undefined;
 	queryParams: any;
 	isSuperAdmin = false;
-	isSiteManager = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -110,7 +110,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
 			!this.isSuperAdmin &&
-			!this.isSiteManager &&
+			!this.isSiteEmployer &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
@@ -185,24 +185,24 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 
 	initRoles(): void {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
-		this.isSiteManager = this.currentUserService.isSiteManager();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.canCreate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.isSuperAdmin ||
-			this.isSiteManager;
+			this.isSiteEmployer;
 
 		this.canUpdate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.isSuperAdmin ||
-			this.isSiteManager;
+			this.isSiteEmployer;
 
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.isSuperAdmin ||
-			this.isSiteManager;
+			this.isSiteEmployer;
 	}
 
 	initUserOrgStructuresDropdown(): void {

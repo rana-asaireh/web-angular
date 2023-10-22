@@ -360,7 +360,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 						interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
 						!interviewer.listener,
 				)) ||
-			this.isSuperAdmin;
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 	}
 
 	checkApproval(): void {

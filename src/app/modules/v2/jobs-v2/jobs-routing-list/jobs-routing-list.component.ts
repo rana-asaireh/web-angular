@@ -60,14 +60,14 @@ export class JobsRoutingListComponent {
 
 	isRouteVisible(routeName: string): boolean {
 		const isSuperAdmin = this.currentUserService.isSuperAdmin();
-		const isSiteManager = this.currentUserService.isSiteManager();
+		const isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const canSeeRoute = {
 			publishedJobs: () => {
 				return (
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					isSuperAdmin ||
-					isSiteManager ||
+					isSiteEmployer ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 				);
 			},
@@ -76,7 +76,7 @@ export class JobsRoutingListComponent {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					isSuperAdmin ||
-					isSiteManager ||
+					isSiteEmployer ||
 					this.currentUserService.isOnBoarding() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 				);
@@ -87,13 +87,13 @@ export class JobsRoutingListComponent {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					isSuperAdmin ||
-					isSiteManager
+					isSiteEmployer
 				);
 			},
 			jobsRequisitions: () => {
 				return (
 					isSuperAdmin ||
-					isSiteManager ||
+					isSiteEmployer ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
@@ -103,7 +103,7 @@ export class JobsRoutingListComponent {
 			},
 			interviews: () => {
 				return (
-					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || isSuperAdmin || isSiteManager
+					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || isSuperAdmin || isSiteEmployer
 				);
 			},
 			sharedProfiles: () => {
@@ -111,7 +111,7 @@ export class JobsRoutingListComponent {
 					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 						this.currentUserService.getUserData().user.can_receive_applicant) ||
 					isSuperAdmin ||
-					isSiteManager ||
+					isSiteEmployer ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 				);
 			},
