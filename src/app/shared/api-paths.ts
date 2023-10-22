@@ -790,8 +790,9 @@ export const apiPaths = {
 		exportJobPostDetailsToExcel: `${environment.apiPath}/dashboard/export-job-post-details/{status}`,
 		exportApplicationsDetailsToExcel: `${environment.apiPath}/dashboard/export-job-applications-details`,
 		exportRjectedOffersToExcel: `${environment.apiPath}/dashboard/export-rejected-offers`,
-		jobVsApplications: `${environment.apiPath}/dashboard/jobs-vs-applications?time_frame={time_frame}&year={year}`,
-		vacanciesCountryCity: `${environment.apiPath}/dashboard/vacancies-country-city?vacancy_analysis_type={vacancy_analysis_type}&vacancy_analysis_year={vacancy_analysis_year}`,
+		jobVsApplications: `${environment.apiPath}/dashboard/jobs-vs-applications`,
+		vacanciesCountryCity: `${environment.apiPath}/dashboard/vacancies-country-city`,
+		jobsByCountry: `${environment.apiPath}/dashboard/jobs-by-country`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

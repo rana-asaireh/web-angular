@@ -6,6 +6,7 @@
 		<p class="fs-34 font-weight-bolder mb-1 text-wrap" [ngClass]="info.countTextColor ?? ''" *ngIf="info?.count">
 			{{ info.count | number: '1.0-0' }}<span *ngIf="info?.postfix">{{ info.postfix }}</span>
 		</p>
+		<hyr-skeleton-loader class="w-100" *ngIf="!info?.count"></hyr-skeleton-loader>
 		<p class="fs-14 font-weight-bold mb-0 heading-color" *ngIf="info?.description">
 			{{ info.description | translate }}
 		</p>

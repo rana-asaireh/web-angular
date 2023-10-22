@@ -108,17 +108,14 @@ export class DashboardV2Service {
 				'jobs_vs_applications',
 			);
 			this.templateApi(apiPaths.dashboard.TotalKeywordSearch);
+			// this.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:"2023",jobs_by_country_to:"2023"},'hello')
 		},
 	};
 
 	templateApi(url: string, params?: { [key: string]: string }, wantedKey?: string): void {
-		if (params) {
-			Object.entries(params).forEach(([key, value]) => {
-				url = url.replace(`{${key}}`, value);
-			});
-		}
-		this.http.get(url).subscribe(data => {
+		this.http.get(url, { params }).subscribe(data => {
 			if (wantedKey) {
+				console.log(wantedKey);
 				this.allData = { ...this.allData, [wantedKey]: data };
 			} else {
 				this.allData = { ...this.allData, ...data };
