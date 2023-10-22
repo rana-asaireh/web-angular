@@ -3,6 +3,8 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-top-keywords-searched',
@@ -22,9 +24,17 @@ export class TopKeywordsSearchedComponent implements OnInit {
 		{ percentage: 50, name: 'blaaa' },
 		{ percentage: 10, name: 'bbbb' },
 	];
-	constructor(public paginationService: PaginationService, private router: Router, private route: ActivatedRoute) {}
+	constructor(
+		public paginationService: PaginationService,
+		private router: Router,
+		private route: ActivatedRoute,
+		private dashboardV2Service: DashboardV2Service,
+	) {}
 
 	ngOnInit(): void {
+		if (this.dashboardV2Service?.allData?.search) {
+			this.dashboardV2Service.templateApi(apiPaths.dashboard.TotalKeywordSearch);
+		}
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			const queryParams = this.route.snapshot.queryParams;
 			this.term = queryParams?.term || '';

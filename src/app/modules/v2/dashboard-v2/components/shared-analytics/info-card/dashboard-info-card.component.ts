@@ -1,4 +1,5 @@
 import { Component, Input, ContentChild, TemplateRef } from '@angular/core';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-dashboard-info-card',
@@ -16,5 +17,6 @@ export class DashBoardInfoCardComponent {
 	};
 	@Input() isCentered = false;
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	constructor() {}
 }

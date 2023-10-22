@@ -3,8 +3,8 @@
 		class="d-flex flex-column rounded-lg w-100 no-gutters p-3"
 		[ngClass]="[isCentered ? 'align-items-center' : '']"
 	>
-		<p class="fs-34 font-weight-bolder mb-1" [ngClass]="info.countTextColor ?? ''" *ngIf="info?.count">
-			{{ info.count }}<span *ngIf="info?.postfix">{{ info.postfix }}</span>
+		<p class="fs-34 font-weight-bolder mb-1 text-wrap" [ngClass]="info.countTextColor ?? ''" *ngIf="info?.count">
+			{{ info.count | number: '1.0-0' }}<span *ngIf="info?.postfix">{{ info.postfix }}</span>
 		</p>
 		<p class="fs-14 font-weight-bold mb-0 heading-color" *ngIf="info?.description">
 			{{ info.description | translate }}

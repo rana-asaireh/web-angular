@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -6,23 +6,39 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { dashboardSchema } from '@v2/search/schemas/dashboard-schema';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-job-analytics',
 	templateUrl: './job-analytics.component.html',
 	styleUrls: ['./job-analytics.component.scss'],
 })
-export class JobAnalyticsComponent {
+export class JobAnalyticsComponent implements OnInit {
+	allData: any;
 	constructor(private router: Router, private dashboardV2Service: DashboardV2Service) {}
-
+	ngOnInit(): void {
+		this.dashboardV2Service.prepareApi.call();
+		this.allData = this.dashboardV2Service.allData;
+	}
 	dashboardSchema = dashboardSchema;
 	offCanvasSchema: OffcanvasWrapper = {
 		title: 'Filter',
 	};
 	isFilterOpen = false;
+	vacancyAnalysisFilterChanged($event: any): void {
+		console.log(this.formGroup);
+		this.dashboardV2Service.templateApi(
+			apiPaths.dashboard.vacanciesCountryCity,
+			{ vacancy_analysis_type: $event.event.value, vacancy_analysis_year: '2023' },
+			'total_vacancies_by_country_city',
+		);
+		setTimeout(() => {
+			this.allData = this.dashboardV2Service.allData;
+		}, 2000);
+	}
 	formGroup = new FormGroup({});
-	sort: DynamicInput = {
-		key: 'sort',
+	vacancyAnalysisCountryCity: DynamicInput = {
+		key: 'vacancy_analysis_type',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		label: '',
 		config: {
@@ -34,6 +50,7 @@ export class JobAnalyticsComponent {
 			],
 			classes: 'h-md',
 		},
+		answer: ['country'],
 	};
 	year: DynamicInput = {
 		key: 'year',

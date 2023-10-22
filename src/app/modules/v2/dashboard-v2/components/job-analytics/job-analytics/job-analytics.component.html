@@ -32,7 +32,11 @@
 			>
 			<ng-template #itemTemplate>
 				<hyr-dashboard-info-card
-					[info]="{ count: 531, description: 'dashboard.no_of_published_jobs', rounded: true }"
+					[info]="{
+						count: allData?.total_published_jobs,
+						description: 'dashboard.no_of_published_jobs',
+						rounded: true
+					}"
 				>
 				</hyr-dashboard-info-card>
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
@@ -41,7 +45,7 @@
 						[info]="{
 							icon: 'ri-briefcase-4-line',
 							description: 'dashboard.no_of_active_jobs',
-							count: 31,
+							count: allData?.job_analysis?.total?.active_count,
 							backgroundClass: 'bg-success-100',
 							textColor: 'text-success'
 						}"
@@ -50,8 +54,8 @@
 						class="col-lg-6 col-12"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_active_jobs',
-							count: 31,
+							description: 'dashboard.no_of_expired_jobs',
+							count: allData?.job_analysis?.total?.expired_count,
 							backgroundClass: 'bg-danger-100',
 							textColor: 'text-danger'
 						}"
@@ -60,8 +64,8 @@
 						class="col-lg-6 col-12"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_active_jobs',
-							count: 31,
+							description: 'dashboard.no_of_jobs_on_hold',
+							count: allData?.job_analysis?.total?.on_hold_count,
 							backgroundClass: 'bg-primary-100',
 							textColor: 'text-primary'
 						}"
@@ -70,8 +74,8 @@
 						class="col-lg-6 col-12"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_active_jobs',
-							count: 31,
+							description: 'dashboard.no_of_jobs_on_cancelled',
+							count: allData?.job_analysis?.total?.cancelled_count,
 							backgroundClass: 'bg-primary-100',
 							textColor: 'text-primary'
 						}"
@@ -81,10 +85,14 @@
 				<hr class="mx-n3" />
 				<h6 class="mb-3">{{ 'dashboard.active_jobs_ageing_v2' | translate }}</h6>
 				<hyr-dashboard-info-card
-					[info]="{ count: 131, description: 'dashboard.no_of_active_jobs', rounded: true }"
+					[info]="{
+						count: allData?.job_analysis?.total?.active_count,
+						description: 'dashboard.no_of_active_jobs',
+						rounded: true
+					}"
 				></hyr-dashboard-info-card>
 				<div class="mt-3">
-					<hyr-gradient-bar></hyr-gradient-bar>
+					<hyr-gradient-bar [data]="allData?.active_jobs_ageing"></hyr-gradient-bar>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
@@ -97,7 +105,11 @@
 			>
 			<ng-template #itemTemplate>
 				<hyr-dashboard-info-card
-					[info]="{ count: 531, description: 'dashboard.no_of_vacancies', rounded: true }"
+					[info]="{
+						count: allData?.total_number_of_vacancies,
+						description: 'dashboard.no_of_vacancies',
+						rounded: true
+					}"
 				></hyr-dashboard-info-card>
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 					<hyr-info-with-icon
@@ -130,7 +142,8 @@
 						<div class="col-12 col-xxl-4 col-xxxl-4 px-1">
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
-								[inputData]="sort"
+								[inputData]="vacancyAnalysisCountryCity"
+								(checkboxUpdated)="vacancyAnalysisFilterChanged($event)"
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
@@ -161,6 +174,13 @@
 						firstChartDescription: 'dashboard.filled_vacancies',
 						secondChartDescription: 'dashboard.unfilled_vacancies'
 					}"
+					[rational]="
+						allData?.total_vacancies_by_country_city?.max_open_vacancies >
+						allData?.total_vacancies_by_country_city?.max_closed_vacancies
+							? allData?.total_vacancies_by_country_city?.max_open_vacancies
+							: allData?.total_vacancies_by_country_city?.max_closed_vacancies
+					"
+					[dataList]="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city"
 				></hyr-versus-bar>
 			</ng-template>
 		</hyr-primary-card-wrapper>
@@ -210,7 +230,7 @@
 					</div>
 					<hyr-dashboard-info-card
 						[info]="{
-							count: 120,
+							count: allData?.search.total_searches,
 							description: 'dashboard.no_of_candidate_searches_run'
 						}"
 					></hyr-dashboard-info-card>
@@ -224,12 +244,9 @@
 					></hyr-button>
 				</div>
 				<hyr-analysis-bars
-					[analysisItem]="{
-						values: [
-							{ percentage: 80, name: 'bla' },
-							{ percentage: 20, name: 'mz' }
-						]
-					}"
+					[analysisItem]="allData?.search"
+					[total]="allData?.search.total_searches"
+					[limit]="2"
 					itemsRowGap="row-gap-3"
 					itemRowGap="row-gap-1"
 					[textBold]="true"
@@ -277,27 +294,40 @@
 					<hyr-dashboard-info-card
 						class="col-12 col-lg-6 px-xl-2"
 						[info]="{
-							count: 5712,
+							count: allData?.jobs_vs_applications?.total_number_of_views,
 							description: 'dashboard.total_no_of_job_views',
 							countTextColor: 'text-heading'
 						}"
 					></hyr-dashboard-info-card>
 					<hyr-dashboard-info-card
 						class="col-12 col-lg-6 px-xl-2"
-						[info]="{ count: 500, description: 'dashboard.total_no_of_applications' }"
+						[info]="{
+							count: allData?.jobs_vs_applications?.total?.job_applications,
+							description: 'dashboard.total_no_of_applications'
+						}"
 					></hyr-dashboard-info-card>
 					<hyr-dashboard-info-card
 						class="col-12 col-lg-6 px-xl-2"
-						[info]="{ count: 750, description: 'dashboard.avg_no_of_views_job' }"
+						[info]="{
+							count: allData?.jobs_vs_applications?.avg_views_per_job_post,
+							description: 'dashboard.avg_no_of_views_job'
+						}"
 					></hyr-dashboard-info-card>
 					<hyr-dashboard-info-card
 						class="col-12 col-lg-6 px-xl-2"
-						[info]="{ count: 75, description: 'dashboard.avg_no_of_applications_job' }"
+						[info]="{
+							count: allData?.jobs_vs_applications?.total?.avg,
+							description: 'dashboard.avg_no_of_applications_job'
+						}"
 					></hyr-dashboard-info-card>
 					<hyr-dashboard-info-card
 						class="col-12 px-xl-2"
 						[isCentered]="true"
-						[info]="{ count: 53, description: 'dashboard.application_ratio', postfix: '%' }"
+						[info]="{
+							count: allData?.jobs_vs_applications?.application_ratio,
+							description: 'dashboard.application_ratio',
+							postfix: '%'
+						}"
 					></hyr-dashboard-info-card>
 				</div>
 			</div>

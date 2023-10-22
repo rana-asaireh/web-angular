@@ -3,13 +3,14 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardModalComponent } from './components/shared-analytics/dashboard-modal/dashboard-modal.component';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { apiPaths } from '@shared/api-paths';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DashboardV2Service {
 	constructor(private modalReference: NgbModal, private http: HttpClient) {}
-
+	allData?: any;
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = title;
@@ -94,5 +95,34 @@ export class DashboardV2Service {
 		dashboardFilterQueryString: string;
 	}): Observable<any> {
 		return this.http.get<any>(`${data.path}?${data.dashboardFilterQueryString}`, { params: data.params });
+	}
+
+	prepareApi = {
+		call: () => {
+			this.templateApi(apiPaths.dashboard.getJobPostData);
+			this.templateApi(apiPaths.dashboard.getJobApplicationData);
+			this.templateApi(
+				apiPaths.dashboard.jobVsApplications,
+				{ year: '2023', time_frame: 'yearly' },
+				'jobs_vs_applications',
+			);
+			this.templateApi(apiPaths.dashboard.TotalKeywordSearch);
+		},
+	};
+
+	templateApi(url: string, params?: { [key: string]: string }, wantedKey?: string): void {
+		if (params) {
+			Object.entries(params).forEach(([key, value]) => {
+				url = url.replace(`{${key}}`, value);
+			});
+		}
+		this.http.get(url).subscribe(data => {
+			if (wantedKey) {
+				this.allData = { ...this.allData, [wantedKey]: data };
+			} else {
+				this.allData = { ...this.allData, ...data };
+				console.log(this.allData);
+			}
+		});
 	}
 }

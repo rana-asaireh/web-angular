@@ -220,6 +220,8 @@
     "applications":"Applications",
     "jobs":"Jobs",
     "no_of_jobs_by_countries":"No. of Jobs By Countries",
-    "from_approver":"From Approver"
+    "from_approver":"From Approver",
+    "no_of_jobs_on_hold":"No Of Jobs On Hold",
+    "no_of_jobs_on_cancelled":"No Of Jobs On Cancelled"
 }
 }
