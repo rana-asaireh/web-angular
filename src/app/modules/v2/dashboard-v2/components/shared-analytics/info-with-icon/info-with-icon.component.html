@@ -1,0 +1,12 @@
+<div class="d-flex gap-2" *ngIf="info">
+	<div
+		class="d-flex justify-content-center align-items-center icon-container rounded-lg"
+		[ngClass]="[info.backgroundClass, info.textColor]"
+	>
+		<i class="fs-18" [ngClass]="info.icon"></i>
+	</div>
+	<div>
+		<p class="m-0 fs-20 font-weight-bold">{{ info.count }}</p>
+		<p class="m-0 fs-14 color-text">{{ info.description | translate }}</p>
+	</div>
+</div>

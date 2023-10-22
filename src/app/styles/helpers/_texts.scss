@@ -93,6 +93,9 @@
 .flex-truncate {
 	min-width: 0;
 }
+.text-purple {
+	color: $purple;
+}
 .table-truncate-cell {
 	white-space: nowrap;
 	text-overflow: ellipsis;

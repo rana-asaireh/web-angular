@@ -1,6 +1,11 @@
 <div
-	class="rounded-lg shadow-sm"
-	[ngClass]="[background, withH100 ? 'h-100' : '', fullHeightWithMinVh100 ? 'min-vh-100' : '']"
+	class="d-flex flex-column rounded-lg"
+	[ngClass]="[
+		background,
+		withH100 ? 'h-100' : '',
+		fullHeightWithMinVh100 ? 'min-vh-100' : '',
+		withShadow ? 'shadow-sm' : ''
+	]"
 >
 	<div
 		class="border-bottom d-flex justify-content-between p-3 align-items-center flex-wrap"
@@ -9,7 +14,7 @@
 	>
 		<ng-container [ngTemplateOutlet]="headerTemplateRef"></ng-container>
 	</div>
-	<div id="card-body-container" [ngClass]="{ 'card-body p-3': withPadding }" class="h-100">
+	<div id="card-body-container" [ngClass]="{ 'card-body p-3': withPadding }" class="flex-grow-1">
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>
 </div>

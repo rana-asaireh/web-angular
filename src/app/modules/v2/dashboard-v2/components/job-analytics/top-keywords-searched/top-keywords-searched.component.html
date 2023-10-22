@@ -1,0 +1,55 @@
+<div class="h-100 d-flex flex-column text-left text-wrap">
+	<hyr-bread-crumbs
+		[navs]="[
+			{ label: 'dashboard.dashboard', navigation: '/admin/dashboard' },
+			{ label: 'dashboard.applicant_analysis', navigation: '/' },
+			{
+				label: 'dashboard.top_keywords_searched',
+				navigation: '/admin/dashboard/job-analytics/top-key-words-searched',
+				isActive: true
+			}
+		]"
+	></hyr-bread-crumbs>
+	<hyr-page-header-wrapper
+		[canShowFilter]="false"
+		[canShowSearch]="true"
+		(resetSearch)="reset($event)"
+		[searchInputValue]="searchInputValue"
+	>
+	</hyr-page-header-wrapper>
+
+	<!-- <hyr-no-results-found
+		*ngIf="!isLoading && !TopKeywordsSearchedList?.docs?.length"
+		class="flex-grow-1"
+		[noResultsFound]="!isLoading && !TopKeywordsSearchedList?.docs?.length"
+		wraperClasses="h-100"
+	>
+	</hyr-no-results-found> -->
+	<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-3 mt-3 mx-n2">
+		<div *ngFor="let value of values" class="d-flex flex-column">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" class="w-100 p-2 d-block">
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-column row-gap-1 py-2">
+						<div class="d-flex justify-content-between fs-14 mb-2">
+							<span class="font-weight-bold"> {{ value?.name }}</span>
+							<span class="text-primary">
+								{{ value.percentage }}
+								%
+							</span>
+						</div>
+						<ngb-progressbar height="8px" [value]="value.percentage"></ngb-progressbar>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+	<!-- <hyr-pagination
+		*ngIf="TopKeywordsSearchedList"
+		class="d-flex justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination> -->
+</div>

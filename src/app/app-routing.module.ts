@@ -53,7 +53,8 @@ const routes: Routes = [
 		children: [
 			{
 				path: 'dashboard',
-				loadChildren: () => import('./modules/admin/dashboard/dashboard.module').then(m => m.DashboardModule),
+				loadChildren: () =>
+					import('./modules/v2/dashboard-v2/dashboard-v2.module').then(m => m.DashboardV2Module),
 			},
 			{
 				path: 'users',

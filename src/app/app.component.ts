@@ -23,7 +23,6 @@ export class AppComponent implements OnInit {
 		private phoneInputService: PhoneInputService,
 		private modalConfig: NgbModalConfig,
 		private toolTipConfig: NgbTooltipConfig,
-		private ngbModalConfig: NgbModalConfig,
 	) {}
 
 	ngOnInit(): void {
@@ -88,9 +87,9 @@ export class AppComponent implements OnInit {
 
 	loadModalDefaultConfig(): void {
 		this.modalConfig.centered = true;
-		this.ngbModalConfig.backdropClass = 'w-100 h-100';
-		this.ngbModalConfig.backdrop = 'static';
-		this.ngbModalConfig.keyboard = false;
+		this.modalConfig.backdropClass = 'w-100 h-100';
+		this.modalConfig.backdrop = 'static';
+		this.modalConfig.keyboard = false;
 	}
 
 	loadToolTipConfig(): void {
