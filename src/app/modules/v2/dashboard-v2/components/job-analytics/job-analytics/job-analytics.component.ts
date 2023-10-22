@@ -18,7 +18,10 @@ export class JobAnalyticsComponent implements OnInit {
 	constructor(private router: Router, private dashboardV2Service: DashboardV2Service) {}
 	ngOnInit(): void {
 		this.dashboardV2Service.prepareApi.call();
-		this.allData = this.dashboardV2Service.allData;
+
+		this.dashboardV2Service.allDataObservable$.subscribe(data => {
+			this.allData = data;
+		});
 	}
 	dashboardSchema = dashboardSchema;
 	offCanvasSchema: OffcanvasWrapper = {
@@ -26,15 +29,11 @@ export class JobAnalyticsComponent implements OnInit {
 	};
 	isFilterOpen = false;
 	vacancyAnalysisFilterChanged($event: any): void {
-		console.log(this.formGroup);
 		this.dashboardV2Service.templateApi(
 			apiPaths.dashboard.vacanciesCountryCity,
 			{ vacancy_analysis_type: $event.event.value, vacancy_analysis_year: '2023' },
 			'total_vacancies_by_country_city',
 		);
-		setTimeout(() => {
-			this.allData = this.dashboardV2Service.allData;
-		}, 2000);
 	}
 	formGroup = new FormGroup({});
 	vacancyAnalysisCountryCity: DynamicInput = {

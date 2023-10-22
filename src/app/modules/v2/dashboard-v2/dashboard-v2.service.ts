@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardModalComponent } from './components/shared-analytics/dashboard-modal/dashboard-modal.component';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 
@@ -11,6 +11,7 @@ import { apiPaths } from '@shared/api-paths';
 export class DashboardV2Service {
 	constructor(private modalReference: NgbModal, private http: HttpClient) {}
 	allData?: any;
+	allDataObservable$ = new Subject();
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = title;
@@ -123,6 +124,7 @@ export class DashboardV2Service {
 				this.allData = { ...this.allData, ...data };
 				console.log(this.allData);
 			}
+			this.allDataObservable$.next(this.allData);
 		});
 	}
 }

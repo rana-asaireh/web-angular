@@ -230,7 +230,7 @@
 					</div>
 					<hyr-dashboard-info-card
 						[info]="{
-							count: allData?.search.total_searches,
+							count: allData?.search?.total_searches,
 							description: 'dashboard.no_of_candidate_searches_run'
 						}"
 					></hyr-dashboard-info-card>
@@ -245,7 +245,7 @@
 				</div>
 				<hyr-analysis-bars
 					[analysisItem]="allData?.search"
-					[total]="allData?.search.total_searches"
+					[total]="allData?.search?.total_searches"
 					[limit]="2"
 					itemsRowGap="row-gap-3"
 					itemRowGap="row-gap-1"
