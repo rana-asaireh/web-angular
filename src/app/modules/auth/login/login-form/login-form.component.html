@@ -68,3 +68,7 @@
 		</div>
 	</ng-container>
 </form>
+
+<div *ngIf="!isLoginVisible && !loginProviders.length" class="d-flex justify-content-center">
+	<span>{{ 'technical_settings.no_login_options' | translate }}</span>
+</div>
