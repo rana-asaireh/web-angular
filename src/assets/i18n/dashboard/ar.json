@@ -219,6 +219,8 @@
         "applications":"الطلبات",
         "jobs":"الوظائف",
         "no_of_jobs_by_countries":"عدد الوظائف حسب الدول",
-        "from_approver":"من الموافق"
+        "from_approver":"من الموافق",
+        "jobs_vs_applications":"الوظائف مقابل الطلبات",
+         "compare":"مقارنة"
         }
 }
