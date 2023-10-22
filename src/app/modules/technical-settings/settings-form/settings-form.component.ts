@@ -568,6 +568,17 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	loginAndSignupSectionVisibility: DynamicInput = {
+		key: 'login_and_signup_section_visibility',
+		label: 'technical_settings.login_and_signup_section_visibility',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold',
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
 	targetedOrgStructureEnabled: DynamicInput = {
 		key: 'targeted_org_structure_enabled',
 		label: 'technical_settings.targeted_org_structure_enabled',
@@ -1195,6 +1206,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
 			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
+			formValue.login_and_signup_section_visibility = websiteSettings?.login_and_signup_section_visibility;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
@@ -1509,6 +1521,7 @@ export class SettingsFormComponent implements OnInit {
 				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
 				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
+				login_and_signup_section_visibility: this.formGroup.value.login_and_signup_section_visibility,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,

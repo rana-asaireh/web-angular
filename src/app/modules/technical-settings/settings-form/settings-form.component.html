@@ -177,6 +177,17 @@
 				</div>
 			</div>
 		</div>
+		<div class="row my-3">
+			<h6 class="fs-16 px-3">{{ 'technical_settings.sign_in' | translate }}:</h6>
+			<div class="col-md-12">
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="loginAndSignupSectionVisibility"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
 		<div class="my-3">
 			<hyr-form-input [input]="canApplyCandidate" [form]="formGroup"></hyr-form-input>
