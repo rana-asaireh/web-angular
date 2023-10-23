@@ -154,6 +154,8 @@
         "renew":"Renew",
         "warning": "Warning",
         "comma":",",
-        "data_not_allowed": "The data you are trying to enter is not allowed"
+        "data_not_allowed": "The data you are trying to enter is not allowed",
+        "view_as" :"View as jobseeker",
+        "cancel_view_as" :"Cancel view as jobseeker"
     }
 }

@@ -42,6 +42,20 @@
 					>
 						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
+							*ngIf="isJobseekerViewShown"
+							(click)="switchUser()"
+						>
+							<span class="material-icons fs-19"> visibility </span>
+							<span class="fs-14 px-2"
+								><ng-container *ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER">
+									{{ 'others.view_as' | translate }} </ng-container
+								><ng-container *ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER">
+									{{ 'others.cancel_view_as' | translate }}
+								</ng-container></span
+							>
+						</li>
+						<li
+							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 							[routerLink]="currentUserService.getUserDefaultPage()"
 						>

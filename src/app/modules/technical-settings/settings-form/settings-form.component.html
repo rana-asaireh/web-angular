@@ -329,6 +329,16 @@
 				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 				<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
 				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter [inputData]="enableJobseekerView" [formGroup]="formGroup">
+				</hyr-dynamic-input-painter>
+
+				<hyr-dynamic-input-painter
+					[inputData]="enableJobseekerViewAsInternal"
+					[formGroup]="formGroup"
+					class="ml-5"
+					*ngIf="this.formGroup.value?.enable_jobseeker_view"
+				>
+				</hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter [inputData]="canRescheduleInterview" [formGroup]="formGroup">
 				</hyr-dynamic-input-painter>
 				<hyr-form-input [input]="canSeeAllUploadedDocuments" [form]="formGroup"></hyr-form-input>

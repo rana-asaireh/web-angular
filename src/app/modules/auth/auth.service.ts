@@ -549,4 +549,14 @@ export class AuthService {
 	navigateToDefaultPage(): void {
 		this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 	}
+
+	switchUser(): Observable<any> {
+		return this.http.post(apiPaths.auth.switchToJobseeker, {}).pipe(
+			map((userData: any) => {
+				const token = userData.token;
+				userData = this.prepareUserData(userData);
+				return { userData, token };
+			}),
+		);
+	}
 }

@@ -203,6 +203,28 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	enableJobseekerView: DynamicInput = {
+		key: 'enable_jobseeker_view',
+		label: 'technical_settings.enable_jobseeker_view',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	enableJobseekerViewAsInternal: DynamicInput = {
+		key: 'enable_jobseeker_view_as_internal',
+		label: 'technical_settings.enable_jobseeker_view_as_internal',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	canRescheduleInterview: DynamicInput = {
 		key: 'job_seeker_can_reschedule_interview',
 		label: 'technical_settings.can_reschedule_interview',
@@ -1167,6 +1189,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_seeker_can_see_current_process_stage =
 				websiteSettings.job_seeker_can_see_current_process_stage;
 			formValue.job_seeker_can_reschedule_interview = websiteSettings.job_seeker_can_reschedule_interview;
+			formValue.enable_jobseeker_view = websiteSettings.enable_jobseeker_view;
+			formValue.enable_jobseeker_view_as_internal = websiteSettings.enable_jobseeker_view_as_internal;
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
@@ -1470,6 +1494,11 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_current_process_stage:
 					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
 				job_seeker_can_reschedule_interview: this.formGroup.value.job_seeker_can_reschedule_interview || false,
+				enable_jobseeker_view: this.formGroup.value.enable_jobseeker_view || false,
+				enable_jobseeker_view_as_internal:
+					(this.formGroup.value.enable_jobseeker_view &&
+						this.formGroup.value.enable_jobseeker_view_as_internal) ||
+					false,
 				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,
 				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,

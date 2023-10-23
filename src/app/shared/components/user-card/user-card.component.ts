@@ -8,6 +8,7 @@ import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
+import { NotificationsService } from '@shared/services/notifications/notifications.service';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -25,12 +26,15 @@ export class UserCardComponent implements OnInit {
 	imageLoaded = false;
 	location = location;
 	websiteSettings!: WebsiteSettings;
+	isJobseekerViewShown = false;
+	USER_TYPES = USER_TYPES;
 
 	constructor(
 		public currentUserService: CurrentUserService,
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private notificationsService: NotificationsService,
 	) {}
 
 	ngOnInit(): void {
@@ -68,7 +72,20 @@ export class UserCardComponent implements OnInit {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.websiteSettings = websiteSettings;
+			this.checkIfCanShowJobseekerViewButton();
 		});
+	}
+
+	checkIfCanShowJobseekerViewButton(): void {
+		const currentUserType = this.currentUserService.getUserType();
+		this.isJobseekerViewShown = !!(
+			this.websiteSettings?.enable_jobseeker_view &&
+			!(
+				currentUserType === this.userTypes.AGENCY ||
+				(currentUserType === this.userTypes.JOB_SEEKER &&
+					!this.currentUserService.getUserData().user.is_user_switched)
+			)
+		);
 	}
 
 	logout(): void {
@@ -79,5 +96,14 @@ export class UserCardComponent implements OnInit {
 		} else {
 			this.router.navigateByUrl('/auth');
 		}
+	}
+
+	switchUser(): void {
+		this.authService.switchUser().subscribe(user => {
+			this.currentUserService.setUserData(user.userData, true);
+			this.currentUserService?.setToken(user.token);
+			this.notificationsService.disconnectSocket();
+			this.authService.onLoginPassed();
+		});
 	}
 }
