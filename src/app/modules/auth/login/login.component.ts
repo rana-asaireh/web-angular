@@ -38,7 +38,7 @@ export class LoginComponent implements OnInit {
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
 	uaePassAccessToken?: string;
-	isLoginVisible = false;
+	isDefaultAuthVisible = false;
 
 	constructor(
 		private authService: AuthService,
@@ -82,7 +82,7 @@ export class LoginComponent implements OnInit {
 		}
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
 			this.websiteSettings = result;
-			this.isLoginVisible =
+			this.isDefaultAuthVisible =
 				result.login_and_signup_section_visibility ||
 				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
 			this.loadLoginProviders();
@@ -107,7 +107,7 @@ export class LoginComponent implements OnInit {
 					this.initUaePass();
 				}
 			}
-			this.loginProviders = this.isLoginVisible
+			this.loginProviders = this.isDefaultAuthVisible
 				? data
 				: data.filter(provider => [LOGIN_PROVIDERS.UAE_PASS, LOGIN_PROVIDERS.SSO].includes(provider.name));
 		});

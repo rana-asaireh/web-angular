@@ -1,5 +1,5 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="form">
-	<ng-container *ngIf="isLoginVisible">
+	<ng-container *ngIf="isDefaultAuthVisible">
 		<div class="my-3">
 			<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
 		</div>
@@ -61,7 +61,7 @@
 			<span>{{ 'login.continue_with_' + loginProvider.name | translate }}</span>
 		</button>
 	</div>
-	<ng-container *ngIf="isLoginVisible">
+	<ng-container *ngIf="isDefaultAuthVisible">
 		<div class="text-center mb-4 font-weight-bold mt-4">
 			<span>{{ 'login.dont_have_account' | translate }}</span>
 			<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'signup.register' | translate }}</a>
@@ -69,6 +69,6 @@
 	</ng-container>
 </form>
 
-<div *ngIf="!isLoginVisible && !loginProviders.length" class="d-flex justify-content-center">
+<div *ngIf="!isDefaultAuthVisible && !loginProviders.length" class="d-flex justify-content-center">
 	<span>{{ 'technical_settings.no_login_options' | translate }}</span>
 </div>
