@@ -48,6 +48,7 @@ export interface User {
 		employer_info: Omit<Employer, 'employer_company'>;
 	};
 	system_type: string;
+	multi_employer_enabled: boolean;
 }
 export interface UsersList {
 	docs?: User[];

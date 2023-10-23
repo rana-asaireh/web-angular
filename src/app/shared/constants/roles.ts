@@ -56,7 +56,7 @@ export const ADMIN_ROLES = {
 	OFFER_LETTER_DELETE: 'offerLetter_delete',
 	OFFER_REQUISITION_CREATE: 'offerRequisition_create',
 	SALARY_SCALE_LEVEL_LIST: 'salaryScaleLevels_list',
-	SALARY_SCALE_LEVEL_UPDATE: 'salaryScaleLevel_upsert',
+	SALARY_SCALE_LEVELS_UPDATE: 'salaryScaleLevels_upsert',
 	JOB_TEMPLATES_LIST: 'jobTemplates_list',
 	JOB_TEMPLATES_CREATE: 'jobTemplates_create',
 	JOB_TEMPLATES_UPDATE: 'jobTemplates_update',

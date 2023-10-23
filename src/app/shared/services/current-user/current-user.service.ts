@@ -30,7 +30,6 @@ export class CurrentUserService {
 	isDynamicRegistrationForm = false;
 	websiteSettingsService: WebsiteSettingsService | null = null;
 	defaultLanguage = '';
-	isMultiEmployerSystem = false;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -43,7 +42,6 @@ export class CurrentUserService {
 			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
 			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 				this.defaultLanguage = settings.default_language;
-				this.isMultiEmployerSystem = settings.multi_employer_enabled;
 			});
 		});
 	}
@@ -154,7 +152,7 @@ export class CurrentUserService {
 	}
 
 	isEmployerSystem(): boolean {
-		return this.isMultiEmployerSystem && this.isEmployerUser();
+		return this.getUserData()?.user?.multi_employer_enabled && this.isEmployerUser();
 	}
 
 	isEmployerUser(): boolean {
@@ -162,11 +160,11 @@ export class CurrentUserService {
 	}
 
 	isDefaultSystem(): boolean {
-		return !this.isMultiEmployerSystem;
+		return !this.getUserData()?.user?.multi_employer_enabled;
 	}
 
 	isSiteMangerSystem(): boolean {
-		return this.isMultiEmployerSystem && !this.isEmployerUser();
+		return this.getUserData()?.user?.multi_employer_enabled && !this.isEmployerUser();
 	}
 
 	getUserRoles(user?: User): string[] {

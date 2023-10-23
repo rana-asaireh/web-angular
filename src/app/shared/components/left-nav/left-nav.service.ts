@@ -136,12 +136,10 @@ export class LeftNavService {
 				link: '/admin/career-fair-events',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
-					(!this.currentUserService.isEmployerUser() ||
+					((!this.currentUserService.isEmployerUser() &&
+						this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST)) ||
 						(this.currentUserService.isEmployerUser() &&
-							(this.currentUserService.getUserData()?.user?.employer_info?.career_fair_feature_enabled ||
-								this.currentUserService.getUserData()?.user?.employer?.employer_info
-									?.career_fair_feature_enabled))) &&
-					this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST) &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_FEATURE_ENABLED))) &&
 					websiteSettings?.career_fair_enabled,
 				children: [],
 			},
@@ -493,8 +491,8 @@ export class LeftNavService {
 						hasPermission:
 							this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_LETTER_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.OFFER_REQUISITION_CREATE) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 						children: [
@@ -521,8 +519,7 @@ export class LeftNavService {
 								title: 'settings.offer_settings.salary_scale',
 								link: '/admin/offer-settings/salary-scale',
 								hasPermission:
-									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE) ||
+									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE) ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_LIST) ||
 									this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_BENEFITS_LIST),
 								children: [
@@ -530,7 +527,7 @@ export class LeftNavService {
 										title: 'settings.offer_settings.salary_scale_structure',
 										link: '/admin/offer-settings/salary-scale/structure',
 										hasPermission: this.currentUserService.hasPermission(
-											ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE,
+											ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE,
 										),
 									},
 									// hide internal benchmarking for all clients based on Salah request
