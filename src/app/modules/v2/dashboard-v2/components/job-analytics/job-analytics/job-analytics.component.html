@@ -472,8 +472,8 @@
 							<div class="d-flex bg-purple-100 p-3 align-items-center gap-1 rounded-lg">
 								<i class="ri-men-fill text-purple fs-45"></i>
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender[0].percentage }}</p>
-									<p class="m-0">{{ percentagesgGender[0].key }}</p>
+									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender?.[0]?.percentage }}</p>
+									<p class="m-0">{{ percentagesgGender?.[0]?.key }}</p>
 								</div>
 							</div>
 						</div>
@@ -481,16 +481,16 @@
 							<div class="d-flex bg-danger-100 p-3 align-items-center gap-1 rounded-lg">
 								<i class="ri-women-fill text-danger fs-45"></i>
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender[1].percentage }}</p>
-									<p class="m-0">{{ percentagesgGender[1].key }}</p>
+									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender?.[1]?.percentage }}</p>
+									<p class="m-0">{{ percentagesgGender?.[1]?.key }}</p>
 								</div>
 							</div>
 						</div>
 						<div class="col-12 px-1">
 							<div class="d-flex p-3 align-items-center gap-1 border rounded-lg">
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender[2].percentage }}</p>
-									<p class="m-0">{{ percentagesgGender[2].key }}</p>
+									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender?.[2]?.percentage }}</p>
+									<p class="m-0">{{ percentagesgGender?.[2]?.key }}</p>
 								</div>
 							</div>
 						</div>
@@ -617,15 +617,15 @@
 							<div class="d-flex flex-wrap no-gutters" style="max-height: 300px">
 								<div
 									class="col-12 p-2"
-									[ngClass]="[last ? '' : 'col-lg-6']"
-									*ngFor="let m of [1, 2, 3, 4, 5, 6, 7, 8, 9]; let last = last"
+									[ngClass]="[last && index % 2 === 0 ? '' : 'col-lg-6']"
+									*ngFor="let item of allData?.funnel_analytics; let last = last; let index = index"
 								>
 									<hyr-dashboard-info-card
 										class="rounded-lg"
 										[info]="{
-											count: 30,
+											count: item?.percentage,	
 											countTextColor: last ? 'text-danger' : '',
-											description: 'ShortListing',
+											description: item?.translations?.[currentLang]?.name,
 											postfix: '%',
 											background: last ? 'bg-danger-100' : undefined,
 											rounded: true

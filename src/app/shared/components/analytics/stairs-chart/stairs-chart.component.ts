@@ -8,7 +8,6 @@ import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 })
 export class StairsChartComponent {
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
-
 	constructor() {}
 
 	@Input() analysisItem?: {
