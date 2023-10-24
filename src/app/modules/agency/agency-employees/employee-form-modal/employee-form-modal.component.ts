@@ -97,9 +97,6 @@ export class EmployeeFormModalComponent implements OnInit {
 		const data = this.formGroup.value;
 		data.parent = this.agencyId;
 		this.formGroup.markAllAsTouched();
-		if (this.formGroup.valid) {
-			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: true };
-		}
 		if (this.employee?._id) {
 			this.agencyEmployeeService.update(this.employee._id, data).subscribe(() => {
 				this.toastService.show(
@@ -109,7 +106,7 @@ export class EmployeeFormModalComponent implements OnInit {
 					},
 				);
 				this.activeModal.close(true);
-				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false };
+				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
 			});
 		} else {
 			this.agencyEmployeeService.create(data).subscribe(() => {
@@ -117,7 +114,7 @@ export class EmployeeFormModalComponent implements OnInit {
 					classname: 'bg-success text-light',
 				});
 				this.activeModal.close(true);
-				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false };
+				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
 			});
 		}
 	}
