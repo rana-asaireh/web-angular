@@ -221,16 +221,6 @@
         "no_of_jobs_by_countries":"عدد الوظائف حسب الدول",
         "from_approver":"من الموافق",
         "jobs_vs_applications":"الوظائف مقابل الطلبات",
-        "compare":"مقارنة",
-        "total_no_of_requested_jobs":"إجمالي عدد الوظائف المطلوبة",
-        "total_no_of_successful":"إجمالي عدد الناجحين",
-        "total_no_of_published":"إجمالي عدد المنشورات",
-        "total_no_of_balance":"إجمالي عدد الرصيد",
-        "total_no_of_on_hold":"إجمالي عدد مرات الانتظار",
-        "total_no_of_cancelled":"إجمالي عدد الإلغاءات",
-        "total_no_of_transfer": "إجمالي عدد التحويلات",
-        "total_no_of_sourcing":"إجمالي عدد المصادر",
-        "not_specified":"غير محدد",
         "avg_time_to_stage_name": "متوسط الوقت حتى {{stageName}}",
         "avg_Interview": "مقابلة",
         "avg_checklist_with_upload": "قائمة التحقق مع التحميل",
@@ -249,7 +239,17 @@
         "last_week":"الأسبوع الماضي",
         "published_on":"تم النشر بتاريخ",
         "stage_name_stage":"مرحله {{stageName}}",
-        "days_v2":"يوم"
-
+        "days_v2":"يوم",
+         "compare":"مقارنة",
+         "total_no_of_requested_jobs":"إجمالي عدد الوظائف المطلوبة",
+         "total_no_of_successful":"إجمالي عدد الناجحين",
+         "total_no_of_published":"إجمالي عدد المنشورات",
+         "total_no_of_balance":"إجمالي عدد الرصيد",
+         "total_no_of_on_hold":"إجمالي عدد مرات الانتظار",
+         "total_no_of_cancelled":"إجمالي عدد الإلغاءات",
+         "total_no_of_transfer": "إجمالي عدد التحويلات",
+         "total_no_of_sourcing":"إجمالي عدد المصادر",
+         "not_specified":"غير محدد",
+        "jobs_vs_applications_v2":"الوظائف مقابل الطلبات"
         }
 }

@@ -225,12 +225,18 @@ export class DashboardV2Service {
 			this.templateApi(apiPaths.dashboard.jobPostSearch, undefined, 'job_post_search');
 			this.templateApi(apiPaths.dashboard.recruitmentConversions, { limit: '3' }, 'recruitment_conversions');
 		},
+		callJobRequisitionsApis: () => {
+			this.templateApi(apiPaths.dashboard.getJobPostData);
+			this.templateApi(apiPaths.dashboard.jobRequisitions.budgetedVacancies);
+			this.templateApi(apiPaths.dashboard.jobRequisitions.vacancieStats);
+			this.templateApi(apiPaths.dashboard.jobRequisitions.requisitionCalculation, {}, 'requisitionCalculation');
+			this.templateApi(apiPaths.jobSeeker.publicJobPost, {}, 'jobPostSearch');
+		},
 	};
 
 	templateApi(url: string, params?: { [key: string]: string }, wantedKey?: string): void {
 		this.http.get(url, { params }).subscribe(data => {
 			if (wantedKey) {
-				console.log(wantedKey);
 				this.allData = { ...this.allData, [wantedKey]: data };
 				console.log(this.allData);
 			} else {

@@ -26,7 +26,12 @@ export class AnalysisBarsComponent implements OnChanges {
 
 	getLimitedValues(): void {
 		this.valuesToPopulate =
-			this.analysisItem?.buckets || this.analysisItem?.values || this.analysisItem?.common_keywords;
+			this.analysisItem?.buckets ||
+			this.analysisItem?.values ||
+			this.analysisItem?.common_keywords ||
+			this.analysisItem?.org_structure ||
+			this.analysisItem?.country ||
+			this.analysisItem?.budgeted_salary;
 		if (this.limit) {
 			this.valuesToPopulate =
 				this.analysisItem?.buckets?.slice(0, this.limit) ||

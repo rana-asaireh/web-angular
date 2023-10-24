@@ -798,6 +798,11 @@ export const apiPaths = {
 		recruitmentPath: `${environment.apiPath}/dashboard/recruitment-process`,
 		jobPostSearch: `${environment.apiPath}/dashboard/job-post-search?limit=30`,
 		recruitmentConversions: `${environment.apiPath}/dashboard/recruitment-conversions`,
+		jobRequisitions: {
+			budgetedVacancies: `${environment.apiPath}/dashboard/job-requisitions-budgeted-vacancies`,
+			requisitionCalculation: `${environment.apiPath}/dashboard/requisition-calculation`,
+			vacancieStats: `${environment.apiPath}/dashboard/requested-vacancies-stats`,
+		},
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,
