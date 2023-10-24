@@ -1,7 +1,8 @@
 <div class="d-flex justify-content-between w-100 pb-3 text-left">
 	<div class="d-flex flex-column text-capitalize">
 		<span
-			class="font-weight-bold"
+			class="font-weight-bold text-truncate-lg-one-line tooltip-lg-none word-break-all"
+			[ngbTooltip]="historyItem?.job_post?.translations?.[currentLanguage]?.title || historyItem.job_post?.basic_details?.title"
 			>{{ historyItem?.job_post?.translations?.[currentLanguage]?.title || historyItem.job_post?.basic_details?.title }}</span
 		>
 		<span class="text-color my-1">
@@ -53,8 +54,22 @@
 						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
-						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }}
-						{{ stage.created_by | fullName }}
+						<span
+							[ngbTooltip]="
+								customCandidateSentToStage(
+									'talent_acquisition.candidate_has_been_reviewed_by' | translate,
+									stage.created_by | fullName
+								)
+							"
+							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
+						>
+							{{
+								customCandidateSentToStage(
+									'talent_acquisition.candidate_has_been_reviewed_by' | translate,
+									stage.created_by | fullName
+								)
+							}}
+						</span>
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{
@@ -63,8 +78,22 @@
 						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
-						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }}
-						{{ stage?.created_by | fullName }}
+						<span
+							[ngbTooltip]="
+								customCandidateSentToStage(
+									'talent_acquisition.candidate_has_been_rejected_by' | translate,
+									stage?.created_by | fullName
+								)
+							"
+							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
+						>
+							{{
+								customCandidateSentToStage(
+									'talent_acquisition.candidate_has_been_rejected_by' | translate,
+									stage?.created_by | fullName
+								)
+							}}
+						</span>
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{
@@ -73,8 +102,22 @@
 						></ng-container>
 					</div>
 					<div *ngSwitchCase="'Shared'">
-						{{ 'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate }}
-						{{ stage.created_by | fullName }}
+						<span
+							[ngbTooltip]="
+								customCandidateSentToStage(
+									'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate,
+									stage.created_by | fullName
+								)
+							"
+							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
+						>
+							{{
+								customCandidateSentToStage(
+									'talent_acquisition.candidate_has_been_shared_to_hiring_manager_by' | translate,
+									stage.created_by | fullName
+								)
+							}}
+						</span>
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{
@@ -92,10 +135,26 @@
 						></ng-container>
 					</div>
 					<div *ngSwitchDefault>
-						{{ 'talent_acquisition.candidate_has_been_sent_to' | translate }}
-						{{ translateField(stage.stage) }}
-						{{ 'talent_acquisition.by' | translate }}
-						{{ stage.created_by | fullName }}
+						<span
+							class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
+							[ngbTooltip]="
+								customCandidateSentToStage(
+									'talent_acquisition.candidate_has_been_sent_to' | translate,
+									translateField(stage.stage),
+									'talent_acquisition.by' | translate,
+									stage.created_by | fullName
+								)
+							"
+						>
+							{{
+								customCandidateSentToStage(
+									'talent_acquisition.candidate_has_been_sent_to' | translate,
+									translateField(stage.stage),
+									'talent_acquisition.by' | translate,
+									stage.created_by | fullName
+								)
+							}}
+						</span>
 						<ng-container
 							[ngTemplateOutlet]="commentTemplate"
 							[ngTemplateOutletContext]="{$implicit:{
@@ -112,12 +171,11 @@
 <ng-template #commentTemplate let-stage>
 	<p *ngIf="stage?.stage?.comments?.length" class="mt-3 mb-0 bg-gold-100 p-3 rounded">
 		<ng-container *ngFor="let comment of stage?.stage?.comments">
-			<span *ngIf="isString(comment?.comment); else arrayOfComments">{{ comment.comment | translate }} </span>
-			<ng-template #arrayOfComments>
-				<span *ngFor="let item of comment.comment"
-					>{{ item | translate: { stageName: translateField(stage.stage) } }}
-				</span>
-			</ng-template>
+			<span
+				class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
+				[ngbTooltip]="customComments(comment, stage.stage)"
+				>{{ customComments(comment, stage.stage) }}</span
+			>
 		</ng-container>
 	</p>
 </ng-template>
