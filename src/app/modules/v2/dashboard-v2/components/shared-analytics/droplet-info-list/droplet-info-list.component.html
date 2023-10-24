@@ -1,7 +1,14 @@
-<div class="d-flex gap-3 mb-3 align-items-center" *ngFor="let item of items; let index = index">
-	<div class="droplet-shape rounded-pill" [ngClass]="'bg-primary-' + (60 - index * 10)"></div>
-	<div>
-		<p class="mb-0 text-primary">{{ item.days }} days</p>
-		<p class="mb-0 text-color">{{ item.paragraph }}</p>
+<div class="d-flex gap-3 mb-3 align-items-center" *ngFor="let item of items?.[0] | keyvalue; let index = index">
+	<div
+		class="droplet-shape rounded-pill"
+		[ngClass]="[
+			index === 0 ? 'bg-primary-90 text-white' : '',
+			index !== 0 ? 'bg-primary-' + (100 - (index + 1) * 10) : ''
+		]"
+		*ngIf="item.value"
+	></div>
+	<div *ngIf="item.value">
+		<p class="mb-0 text-primary">{{ item.value | number: '1.1-1' }} days</p>
+		<p class="mb-0 text-color">{{ item.key }}</p>
 	</div>
 </div>

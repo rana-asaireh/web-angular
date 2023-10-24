@@ -793,6 +793,10 @@ export const apiPaths = {
 		jobVsApplications: `${environment.apiPath}/dashboard/jobs-vs-applications`,
 		vacanciesCountryCity: `${environment.apiPath}/dashboard/vacancies-country-city`,
 		jobsByCountry: `${environment.apiPath}/dashboard/jobs-by-country`,
+		lastActivities: `${environment.apiPath}/dashboard/latest-activities`,
+		currentHiringStatus: `${environment.apiPath}/dashboard/current-hiring-status`,
+		recruitmentPath: `${environment.apiPath}/dashboard/recruitment-process`,
+		jobPostSearch: `${environment.apiPath}/dashboard/job-post-search?limit=30`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

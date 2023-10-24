@@ -367,9 +367,10 @@
 						</div>
 					</div>
 					<hyr-versus-bar
+						[dataList]="allData?.jobs_by_country"
+						[rational]="allData?.jobs_by_country_total_count"
 						[chartProperties]="{
-							firstChartKey: 'open_vacancies',
-							secondChartKey: 'closed_vacancies'
+							firstChartKey: 'doc_count'
 						}"
 					></hyr-versus-bar>
 				</ng-template>
@@ -389,16 +390,37 @@
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
 							<div style="max-height: 300px">
-								<div class="mb-3" *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]">
+								<div class="mb-3" *ngFor="let item of allData?.latest_activities?.docs">
 									<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 										<ng-template #itemTemplate>
-											<div class="d-flex flex-wrap bg-primary-100 p-3">
-												<div>
-													<p class="font-weight-bold">Financial manager</p>
-													<!-- <p class="text-color">Financial manager</p> -->
-													<p class="text-color">published on</p>
-													<p class="text-color">interview stage</p>
-													<p class="text-color">
+											<div class="d-flex no-gutters flex-wrap bg-primary-100 p-3">
+												<div class="col-9">
+													<p class="font-weight-bold text-wrap">
+														{{ item?.job_post.basic_details?.title }}
+													</p>
+													<p class="color-text font-weight-lighter">
+														{{ item?.job_post?.basic_details?.org_structure?.name }}
+													</p>
+													<p class="color-text font-weight-lighter">
+														published on
+														<hyr-date
+															class="font-weight-bold"
+															[date]="item?.job_post?.publishing_date"
+														></hyr-date>
+													</p>
+													<p class="color-text font-weight-lighter">
+														<span
+															class="font-weight-bold"
+															>{{item?.stage?.translations?.[currentLang]?.name}}</span
+														>
+														stage
+													</p>
+													<p class="color-text font-weight-lighter">
+														<!-- {{'dashboard.recruiter_moved_candidate_name_to_stage_name_stage' | translate:{
+														recruiter:item?.stage?.updated_by,
+														candidateName:item?,
+														stage:
+													} }} -->
 														Muhammad Move to Salman Faris interview stage
 													</p>
 												</div>
@@ -548,16 +570,24 @@
 
 	<h5 class="text-primary my-0">{{ 'dashboard.current_hiring_status' | translate }}</h5>
 	<div class="d-flex flex-wrap align-items-center row-gap-2 mx-n2">
-		<div class="col-12 col-lg-4 px-2" *ngFor="let m of [1, 2, 3, 4, 5, 6, 7, 8, 9]">
+		<div
+			class="col-12 col-lg-4 px-2"
+			*ngFor="let item of allData?.current_hiring_status?.stages?.current_stage?.buckets"
+		>
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="d-flex align-items-center gap-1">
 						<div
-							class="d-flex align-items-center justify-content-center bg-primary-100 hiring-status-count-container"
+							class="d-flex align-items-center justify-content-center hiring-status-count-container rounded-lg"
+							[ngClass]="[
+								item?.order === 999 ? 'bg-success-100 text-success' : '',
+								item?.order === 1000 ? 'bg-danger-100 text-danger' : '',
+								item?.order !== 1000 && item?.order !== 999 ? 'bg-primary-100' : ''
+							]"
 						>
-							<span class="fs-34">3</span>
+							<span class="fs-34">{{ item?.value?.buckets[0]?.doc_count }}</span>
 						</div>
-						Applied
+						{{ item?.value?.buckets[0]?.key }}
 					</div>
 				</ng-template>
 			</hyr-primary-card-wrapper>
@@ -578,18 +608,7 @@
 					</div>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-stairs-chart
-						[analysisItem]="{
-							values: [
-								{ count: '1500', percentage: 100, name: 'Applications' },
-								{ count: '450', percentage: 30, name: 'shortListed' },
-								{ count: '150', name: 'interviewed', percentage: 10 },
-								{ count: '30', name: 'offered', percentage: 2 },
-								{ count: '15', name: 'Hired', percentage: 1 },
-								{ count: '1485', name: 'rejected', percentage: 99 }
-							]
-						}"
-					></hyr-stairs-chart>
+					<hyr-stairs-chart [analysisItem]="allData?.funnel_analytics"></hyr-stairs-chart>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
@@ -599,7 +618,7 @@
 					<span class="font-weight-bolder">{{ 'dashboard.length_of_recruitment_process' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-droplet-info-list></hyr-droplet-info-list>
+					<hyr-droplet-info-list [items]="allData?.recruitment_process"></hyr-droplet-info-list>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
@@ -702,24 +721,48 @@
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<div style="max-height: 300px">
-								<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-100">
+							<div class="d-flex flex-column row-gap-2" style="max-height: 300px">
+								<hyr-primary-card-wrapper
+									[showHeader]="false"
+									background="bg-primary-100"
+									*ngFor="let item of allData?.job_post_search?.recently_added?.hits?.hits"
+								>
 									<ng-template #itemTemplate>
-										<div class="d-flex justify-content-between">
-											<div class="d-flex flex-column row-gap-2">
-												<span class="font-weight-bold"> bussines devel manger </span>
-												<span class="text-color">Dubai, United Arab Emirates</span>
+										<div class="d-flex no-gutters justify-content-between">
+											<div class="d-flex flex-column row-gap-2 col-8">
+												<span class="font-weight-bold text-wrap">
+													{{ item?._source?.basic_details?.title }}
+												</span>
+												<span class="text-color"
+													><span
+														>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+													>
+													<span class="mr-1">{{ 'others.comma' | translate }}</span>
+													<span
+														>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
+													></span
+												>
 												<span class="text-color">
 													{{ 'dashboard.created_on' | translate }}
-													<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
+													<hyr-date
+														[date]="item?._source?.created_at"
+														formatType="date"
+													></hyr-date>
 												</span>
 											</div>
-											<div class="d-flex flex-column p-3 rounded-lg bg-primary-20">
+											<div
+												class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-primary-20"
+											>
 												<span class="fs-12 text-color">
 													{{ 'dashboard.expires_on' | translate }}</span
 												>
-												<span class="font-weight-bold fs-24">16</span>
-												<span class="fs-14">jan, 2023</span>
+												<span class="font-weight-bold fs-24">{{
+													item?._source?.extra_details?.expiry_date | localizedDate: 'd'
+												}}</span>
+												<span class="fs-14">{{
+													item?._source?.extra_details?.expiry_date
+														| localizedDate: ' MMMM, y'
+												}}</span>
 											</div>
 										</div>
 									</ng-template>
@@ -738,24 +781,48 @@
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<div style="max-height: 300px">
-								<hyr-primary-card-wrapper [showHeader]="false" background="bg-warning-10">
+							<div class="d-flex flex-column row-gap-2" style="max-height: 300px">
+								<hyr-primary-card-wrapper
+									[showHeader]="false"
+									background="bg-warning-10"
+									*ngFor="let item of allData?.job_post_search?.soon_to_expire?.hits?.hits"
+								>
 									<ng-template #itemTemplate>
-										<div class="d-flex justify-content-between">
-											<div class="d-flex flex-column row-gap-2">
-												<span class="font-weight-bold">Business Development Mananger</span>
-												<span class="text-color">Dubai, United Arab Emirates</span>
+										<div class="d-flex no-gutters justify-content-between">
+											<div class="d-flex flex-column row-gap-2 col-8">
+												<span class="font-weight-bold text-wrap">
+													{{ item?._source?.basic_details?.title }}
+												</span>
+												<span class="text-color"
+													><span
+														>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+													>
+													<span class="mr-1">{{ 'others.comma' | translate }}</span>
+													<span
+														>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
+													></span
+												>
 												<span class="text-color">
 													{{ 'dashboard.created_on' | translate }}
-													<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
+													<hyr-date
+														[date]="item?._source?.created_at"
+														formatType="date"
+													></hyr-date>
 												</span>
 											</div>
-											<div class="d-flex flex-column p-3 rounded-lg bg-warning-30">
+											<div
+												class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-warning-30"
+											>
 												<span class="fs-12 text-color">
 													{{ 'dashboard.expires_on' | translate }}</span
 												>
-												<span class="font-weight-bold fs-24">16</span>
-												<span class="fs-14">jan, 2023</span>
+												<span class="font-weight-bold fs-24">{{
+													item?._source?.extra_details?.expiry_date | localizedDate: 'd'
+												}}</span>
+												<span class="fs-14">{{
+													item?._source?.extra_details?.expiry_date
+														| localizedDate: ' MMMM, y'
+												}}</span>
 											</div>
 										</div>
 									</ng-template>
@@ -774,24 +841,48 @@
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<div style="max-height: 300px">
-								<hyr-primary-card-wrapper [showHeader]="false" background="bg-danger-100">
+							<div class="d-flex flex-column row-gap-2" style="max-height: 300px">
+								<hyr-primary-card-wrapper
+									[showHeader]="false"
+									background="bg-danger-100"
+									*ngFor="let item of allData?.job_post_search?.expired?.hits?.hits"
+								>
 									<ng-template #itemTemplate>
-										<div class="d-flex justify-content-between">
-											<div class="d-flex flex-column row-gap-2">
-												<span class="font-weight-bold">Business Development Mananger</span>
-												<span class="text-color">Dubai, United Arab Emirates</span>
+										<div class="d-flex no-gutters justify-content-between">
+											<div class="d-flex flex-column row-gap-2 col-8">
+												<span class="font-weight-bold text-wrap">
+													{{ item?._source?.basic_details?.title }}
+												</span>
+												<span class="text-color"
+													><span
+														>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+													>
+													<span class="mr-1">{{ 'others.comma' | translate }}</span>
+													<span
+														>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
+													></span
+												>
 												<span class="text-color">
 													{{ 'dashboard.created_on' | translate }}
-													<hyr-date class="ml-1" [date]="'44-55-5'"></hyr-date>
+													<hyr-date
+														[date]="item?._source?.created_at"
+														formatType="date"
+													></hyr-date>
 												</span>
 											</div>
-											<div class="d-flex flex-column p-3 rounded-lg bg-danger-30">
+											<div
+												class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-danger-30"
+											>
 												<span class="fs-12 text-color">
 													{{ 'dashboard.expires_on' | translate }}</span
 												>
-												<span class="font-weight-bold fs-24 text-danger">16</span>
-												<span class="fs-14">jan, 2023</span>
+												<span class="font-weight-bold fs-24 text-danger">{{
+													item?._source?.extra_details?.expiry_date | localizedDate: 'd'
+												}}</span>
+												<span class="fs-14">{{
+													item?._source?.extra_details?.expiry_date
+														| localizedDate: ' MMMM, y'
+												}}</span>
 											</div>
 										</div>
 									</ng-template>

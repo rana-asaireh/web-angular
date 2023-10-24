@@ -7,6 +7,8 @@ import { dashboardSchema } from '@v2/search/schemas/dashboard-schema';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -15,12 +17,27 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class JobAnalyticsComponent implements OnInit {
 	allData: any;
-	constructor(private router: Router, private dashboardV2Service: DashboardV2Service) {}
+	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	constructor(
+		private router: Router,
+		private dashboardV2Service: DashboardV2Service,
+		private jobListService: JobPostListService,
+		private currentUserService: CurrentUserService,
+	) {}
 	ngOnInit(): void {
 		this.dashboardV2Service.prepareApi.call();
 
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
+		});
+		this.jobListService.getStatuses().subscribe((data: any) => {
+			this.jobsByCountriesAndCitiesStatus.options = data.map((item: any, index: number) => {
+				return {
+					_id: index,
+					option: item?.translations?.[this.currentLang].name,
+				};
+			});
+			this.jobsByCountriesAndCitiesStatus = { ...this.jobsByCountriesAndCitiesStatus };
 		});
 	}
 	dashboardSchema = dashboardSchema;
@@ -99,6 +116,9 @@ export class JobAnalyticsComponent implements OnInit {
 			classes: 'h-md',
 		},
 	};
+	// jobsByCountriesAndCitiesFilterUpdated($event):void{
+	// 	this.dashboardV2Service.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:'2023',jobs_by_country_to:'2023'	})
+	// }
 	jobsByCountriesAndCitiesStatus: DynamicInput = {
 		key: 'sort',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,

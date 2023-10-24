@@ -224,6 +224,7 @@
     "jobs_vs_applications":"jobs_vs_applications",
     "compare":"compare",
     "no_of_jobs_on_hold":"No Of Jobs On Hold",
-    "no_of_jobs_on_cancelled":"No Of Jobs On Cancelled"
+    "no_of_jobs_on_cancelled":"No Of Jobs On Cancelled",
+    "recruiter_moved_candidate_name_to_stage_name_stage":"{{recruiter}} Moved {{candidateName}} to {{stageName}} stage"
 }
 }

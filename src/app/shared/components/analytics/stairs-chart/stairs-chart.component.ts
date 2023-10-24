@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
@@ -6,19 +6,18 @@ import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 	templateUrl: './stairs-chart.component.html',
 	styleUrls: ['./stairs-chart.component.scss'],
 })
-export class StairsChartComponent implements OnInit {
+export class StairsChartComponent {
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor() {}
 
 	@Input() analysisItem?: {
-		values: {
-			count: string;
-			name: string;
-			total_applications?: string;
-			percentage?: number;
-		}[];
-	};
-
-	ngOnInit(): void {}
+		count: string;
+		name: string;
+		total_applications?: string;
+		percentage?: number;
+		rejected: number;
+		translations: { AR: { name: string }; EN: { name: string } };
+		_id: string;
+	}[];
 }

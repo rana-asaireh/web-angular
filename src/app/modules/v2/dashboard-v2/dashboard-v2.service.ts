@@ -109,6 +109,11 @@ export class DashboardV2Service {
 			);
 			this.templateApi(apiPaths.dashboard.TotalKeywordSearch);
 			// this.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:"2023",jobs_by_country_to:"2023"},'hello')
+			this.templateApi(apiPaths.dashboard.lastActivities, { activity_days_limit: '1' }, 'latest_activities');
+			this.templateApi(apiPaths.dashboard.currentHiringStatus, undefined, 'current_hiring_status');
+			this.templateApi(apiPaths.dashboard.funnelAnalytics, undefined, 'funnel_analytics');
+			this.templateApi(apiPaths.dashboard.recruitmentPath, undefined, 'recruitment_process');
+			this.templateApi(apiPaths.dashboard.jobPostSearch, undefined, 'job_post_search');
 		},
 	};
 
@@ -117,6 +122,7 @@ export class DashboardV2Service {
 			if (wantedKey) {
 				console.log(wantedKey);
 				this.allData = { ...this.allData, [wantedKey]: data };
+				console.log(this.allData);
 			} else {
 				this.allData = { ...this.allData, ...data };
 				console.log(this.allData);
