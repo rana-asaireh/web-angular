@@ -82,8 +82,7 @@
 						*ngFor="let route of routing; index as i"
 						ngbNavItem
 						[domId]="route.route"
-						class="col-12 col-md-auto text-md-center flex-grow-1 py-2"
-						[ngClass]="[CURRENT_LANGUAGE === 'ar' ? 'agency-tab-rtl' : 'agency-tab']"
+						class="agency-tab col-12 col-md-auto text-md-center flex-grow-1 py-2"
 					>
 						<a ngbNavLink [routerLink]="route.route" class="text-heading fs-14 cursor-pointer">{{
 							'fields_list.' + route.label | translate

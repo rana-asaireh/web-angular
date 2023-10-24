@@ -38,7 +38,6 @@ export class AgencyWrapperComponent implements OnInit {
 	canListSharedApplication = false;
 	SHARED_JOBS = 'shared-jobs';
 	activeId = this.SHARED_JOBS;
-	CURRENT_LANGUAGE = '';
 
 	routing = [
 		{
@@ -83,10 +82,6 @@ export class AgencyWrapperComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.currentUserService.currentLanguage$.subscribe(lang => {
-			this.CURRENT_LANGUAGE = lang;
-		});
-
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.agencyId = params.get('id') as string;
 			this.getAgencyStatistics(this.agencyId);
