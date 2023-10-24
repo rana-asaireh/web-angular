@@ -96,9 +96,7 @@ export class CreatePopupComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema = {
-			...this.modalSchema,
-			title: this.isUpdate ? 'settings.dropdown_values.update' : 'settings.dropdown_values.create_new',
-			submitLabel: this.isUpdate ? 'settings.dropdown_values.update' : 'settings.dropdown_values.add_new_submit',
+			title: this.header ? this.header : '',
 		};
 		this.dictonaryService.getAllLanguages().subscribe();
 		this.inputNames = this.inputs.map(input => input.inputName);

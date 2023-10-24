@@ -77,11 +77,13 @@ export class DynamicDocumentsListComponent implements OnInit {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.dynamic_document.dynamic_document_restore_confirmation',
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			// delete
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.dynamic_document.dynamic_document_delete_confirmation',
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 		modal.result
 			.then(

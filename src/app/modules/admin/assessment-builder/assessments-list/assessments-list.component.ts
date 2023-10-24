@@ -92,9 +92,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			!assessment.deleted
-				? 'assessment_builder.delete_assessment_confirmation_title'
-				: 'assessment_builder.restore_assessment_confirmation_title',
+			!assessment.deleted ? 'settings.dropdown_values.delete' : 'settings.dropdown_values.restore',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
 			!assessment.deleted ? 'settings.delete_value_modal_text_confirm' : 'settings.restore_value_modal_text',

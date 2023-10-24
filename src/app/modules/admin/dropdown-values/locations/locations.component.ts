@@ -128,10 +128,12 @@ export class LocationsComponent implements OnInit {
 			modalReference.componentInstance.body = this.translateService.instant(
 				'settings.dropdown_values.locations.restore_confirmation',
 			);
+			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			modalReference.componentInstance.body = this.translateService.instant(
 				'settings.dropdown_values.locations.delete_confirmation',
 			);
+			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 		modalReference.result.then(
 			() => {

@@ -137,6 +137,7 @@ export class JobExtraInputFieldListComponent implements OnInit {
 					form: name,
 				},
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.offer_settings.delete_form_modal_text',
@@ -144,6 +145,7 @@ export class JobExtraInputFieldListComponent implements OnInit {
 					form: name,
 				},
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 
 		modal.result

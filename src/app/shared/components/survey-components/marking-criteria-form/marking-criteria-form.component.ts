@@ -92,6 +92,7 @@ export class MarkingCriteriaFormComponent implements OnInit, OnChanges {
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.evaluation_form.remove_marking_criterion_confirmation',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.result
 			.then(
 				() => {

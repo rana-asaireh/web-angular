@@ -158,6 +158,7 @@ export class DictionaryListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.dictionary.delete_dictionary_confirmation_body',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.result
 			.then(
 				() => {

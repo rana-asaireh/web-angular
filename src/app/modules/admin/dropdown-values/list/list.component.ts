@@ -198,12 +198,11 @@ export class ListComponent implements OnInit, OnChanges {
 				field.value = '';
 			});
 
+			const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
+				dropdown_value: this.translate.instant(this.headerTitle),
+			});
 			this.dropdownValuesPopupService
-				.openCreatePopup(
-					this.translate.instant('settings.dropdown_values.add'),
-					[...extraInputFields, nameFields],
-					this.extraFields,
-				)
+				.openCreatePopup(translateTitle, [...extraInputFields, nameFields], this.extraFields)
 				.result.then(
 					(result: any) => {
 						let objectToSave = {};

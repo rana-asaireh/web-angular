@@ -31,11 +31,13 @@ export class VisaManagementItemComponent {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.visa_management.restore_visa_confirmation',
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			// delete
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.visa_management.delete_visa_confirmation',
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 		modal.result
 			.then(

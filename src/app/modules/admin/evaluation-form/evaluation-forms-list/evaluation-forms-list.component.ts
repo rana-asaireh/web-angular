@@ -116,7 +116,9 @@ export class EvaluationFormsListComponent implements OnInit {
 				value: name,
 			},
 		);
-
+		modal.componentInstance.header = this.translateService.instant(
+			!form.deleted ? 'settings.dropdown_values.delete' : 'settings.dropdown_values.restore',
+		);
 		modal.result
 			.then(result => {
 				if (result) {
