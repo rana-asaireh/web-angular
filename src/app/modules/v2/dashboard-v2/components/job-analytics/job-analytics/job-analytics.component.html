@@ -10,7 +10,7 @@
 
 <div class="d-flex flex-column row-gap-2 text-left">
 	<div class="d-flex justify-content-between align-items-center">
-		<h5 class="text-primary my-0">{{ 'dashboard.job_vacancies_stats' | translate }}</h5>
+		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_vacancies_stats' | translate }}</h5>
 		<div class="d-flex gap-1">
 			<hyr-button
 				label="fields_list.filter"
@@ -158,7 +158,7 @@
 						</div>
 						<div class="col-12 col-xxl-4 col-xxxl-3 px-1">
 							<hyr-button
-								label="details"
+								label="man_power_plan.details"
 								size="btn-md"
 								type="btn-secondary"
 								(clicked)="redirectTo('vacancy-details')"
@@ -338,7 +338,7 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<h5 class="text-primary my-0" id="position">
+	<h5 class="text-primary my-0 text-uppercase" id="position">
 		{{ 'dashboard.jobs_by_countries_and_cities' | translate }}
 	</h5>
 	<div class="d-flex flex-wrap flex-xl-nowrap mx-n2 row-gap-2">
@@ -402,7 +402,7 @@
 		</div>
 	</div>
 
-	<h5 class="text-primary my-0">{{ 'dashboard.applications_stats' | translate }}</h5>
+	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applications_stats' | translate }}</h5>
 	<div class="d-flex no-gutters row-gap-2 flex-wrap mx-n2">
 		<div class="col-12 col-lg-4 px-2" *ngFor="let categories of applicationsStats">
 			<hyr-primary-card-wrapper [withH100]="true">
@@ -432,7 +432,9 @@
 							<div class="d-flex bg-purple-100 p-3 align-items-center gap-1 rounded-lg">
 								<i class="ri-men-fill text-purple fs-45"></i>
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender?.[0]?.percentage }}</p>
+									<p class="font-weight-bold fs-34 mb-1">
+										{{ percentagesgGender?.[0]?.percentage }}%
+									</p>
 									<p class="m-0">{{ percentagesgGender?.[0]?.key }}</p>
 								</div>
 							</div>
@@ -441,7 +443,9 @@
 							<div class="d-flex bg-danger-100 p-3 align-items-center gap-1 rounded-lg">
 								<i class="ri-women-fill text-danger fs-45"></i>
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender?.[1]?.percentage }}</p>
+									<p class="font-weight-bold fs-34 mb-1">
+										{{ percentagesgGender?.[1]?.percentage }}%
+									</p>
 									<p class="m-0">{{ percentagesgGender?.[1]?.key }}</p>
 								</div>
 							</div>
@@ -449,7 +453,9 @@
 						<div class="col-12 px-1">
 							<div class="d-flex p-3 align-items-center gap-1 border rounded-lg">
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender?.[2]?.percentage }}</p>
+									<p class="font-weight-bold fs-34 mb-1">
+										{{ percentagesgGender?.[2]?.percentage }}%
+									</p>
 									<p class="m-0">{{ percentagesgGender?.[2]?.key }}</p>
 								</div>
 							</div>
@@ -462,11 +468,18 @@
 
 	<div class="d-flex flex-wrap no-gutters">
 		<div class="d-flex flex-column no-gutters col-12 col-lg-9 pr-lg-2 row-gap-2">
-			<h5 class="text-primary my-0">{{ 'dashboard.job_details' | translate }}</h5>
+			<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_details' | translate }}</h5>
 			<div class="d-flex flex-wrap row-gap-2 row-col-3 mx-n2">
 				<div
-					class="col-12 col-lg-4 px-2 cursor-pointer"
-					*ngFor="let jobDetail of jobDetails"
+					class="col-12 px-2 cursor-pointer"
+					[ngClass]="[
+						last && index % 3 === 1 && index % 3 !== 0
+							? 'col-lg-8'
+							: last && index % 3 === 0 && index % 3 !== 1
+							? 'col-lg-12'
+							: 'col-lg-4'
+					]"
+					*ngFor="let jobDetail of jobDetails; let last = last; let index = index"
 					(click)="openDashboardModal(jobDetail.status)"
 				>
 					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
@@ -483,7 +496,7 @@
 									<div class="text-primary position-relative">
 										<i class="ri-briefcase-line fs-40" style="opacity: 0.2"> </i>
 										<i
-											class="position-absolute fs-24 icon-inside-icon"
+											class="position-absolute fs-22 icon-inside-icon"
 											[ngClass]="jobDetail.icon"
 										></i>
 									</div>
@@ -495,7 +508,7 @@
 			</div>
 		</div>
 		<div class="d-flex flex-column col-12 col-lg-3 pl-lg-2 row-gap-2">
-			<h5 class="text-primary my-0 px-2">{{ 'dashboard.offer_details' | translate }}</h5>
+			<h5 class="text-primary my-0 px-2 text-uppercase">{{ 'dashboard.offer_details' | translate }}</h5>
 			<div class="flex-grow-1 cursor-pointer" (click)="openRjectedOffersModal()">
 				<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 					<ng-template #itemTemplate>
@@ -512,7 +525,7 @@
 		</div>
 	</div>
 
-	<h5 class="text-primary my-0">{{ 'dashboard.current_hiring_status' | translate }}</h5>
+	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.current_hiring_status' | translate }}</h5>
 	<div class="d-flex flex-wrap align-items-center row-gap-2 mx-n2">
 		<div
 			class="col-12 col-lg-4 px-2"
@@ -540,7 +553,7 @@
 		</div>
 	</div>
 
-	<h5 class="text-primary my-0">{{ 'dashboard.funnel_analytics' | translate }}</h5>
+	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.funnel_analytics' | translate }}</h5>
 	<div class="d-flex flex-wrap mx-n2">
 		<div class="col-12 col-lg-4 px-2">
 			<hyr-primary-card-wrapper [withH100]="true">

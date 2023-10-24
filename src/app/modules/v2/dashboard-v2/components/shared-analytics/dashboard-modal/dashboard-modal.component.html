@@ -1,33 +1,36 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="(modal.close)">
 	<ng-template #itemTemplate>
 		<div [ngClass]="{ 'd-flex': !inputsFilterSchema.length }">
-			<div
-				class="d-flex flex-wrap align-items-center mt-2 col-4 px-1"
-				[ngClass]="[inputsFilterSchema.length ? '' : 'col-4']"
-			>
-				<div
-					*ngIf="isShowSearchInput"
-					[ngClass]="[!inputsFilterSchema.length ? 'w-100' : 'col-md-6 col-lg-3 mb-2']"
-				>
-					<hyr-dynamic-input-painter
-						*ngIf="searchInput"
-						[formGroup]="formGroup"
-						[inputData]="searchInput"
-					></hyr-dynamic-input-painter>
-				</div>
-				<div *ngIf="isShowJobTitleInput && jobTitle" class="col-md-6 col-lg-3 mb-2">
-					<hyr-dynamic-input-painter
-						[inputData]="jobTitle"
-						[formGroup]="formGroup"
-						(dropDownSearch)="jobTitleList($event)"
-					></hyr-dynamic-input-painter>
-				</div>
+			<div [ngClass]="[!inputsFilterSchema.length ? 'col-4 px-1' : 'border-bottom mx-n4']">
+				<div class="d-flex flex-wrap align-items-center mt-2">
+					<div
+						*ngIf="isShowSearchInput"
+						[ngClass]="[!inputsFilterSchema.length ? 'w-100' : 'col-md-6 col-lg-3 mb-2']"
+					>
+						<hyr-dynamic-input-painter
+							*ngIf="searchInput"
+							[formGroup]="formGroup"
+							[inputData]="searchInput"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div *ngIf="isShowJobTitleInput && jobTitle" class="col-md-6 col-lg-3 mb-2">
+						<hyr-dynamic-input-painter
+							[inputData]="jobTitle"
+							[formGroup]="formGroup"
+							(dropDownSearch)="jobTitleList($event)"
+						></hyr-dynamic-input-painter>
+					</div>
 
-				<div *ngFor="let input of inputsFilterSchema" class="col-md-6 col-lg-3 mb-2">
-					<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="input"></hyr-dynamic-input-painter>
+					<div *ngFor="let input of inputsFilterSchema" class="col-md-6 col-lg-3 mb-2">
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="input"
+						></hyr-dynamic-input-painter>
+					</div>
 				</div>
 			</div>
-			<div class="d-flex w-100 mt-2" [ngClass]="{ ' px-3': inputsFilterSchema.length }">
+
+			<div class="d-flex w-100 mt-2" [ngClass]="{ 'mx-n2': inputsFilterSchema.length }">
 				<hyr-button
 					type="btn-primary"
 					size="btn-lg"
@@ -72,6 +75,8 @@
 							<span *ngIf="!row[column.key]?.isButton">{{ row[column.key] }}</span>
 							<div class="d-flex" *ngIf="row[column.key]?.isButton">
 								<hyr-button
+									size="btn-sm"
+									type="btn-outline-dark"
 									[icon]="row[column.key].icon"
 									(clicked)="row[column.key].clicked()"
 								></hyr-button>

@@ -14,8 +14,15 @@
 					*ngIf="item.value"
 				></div>
 				<div *ngIf="item.value">
-					<p class="mb-0 text-primary">{{ item.value | number: '1.1-1' }} days</p>
-					<p class="mb-0 text-color">{{ item.key }}</p>
+					<p class="mb-0 text-primary">
+						{{ item.value | number: '1.1-1' }} {{ 'dashboard.days_v2' | translate }}
+					</p>
+					<p class="mb-0 text-color">
+						{{
+							'dashboard.avg_time_to_stage_name'
+								| translate: { stageName: 'dashboard.' + item.key | translate }
+						}}
+					</p>
 				</div>
 			</div>
 		</div>

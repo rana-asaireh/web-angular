@@ -10,12 +10,14 @@
 						{{ item?.job_post?.basic_details?.org_structure?.name }}
 					</p>
 					<p class="color-text font-weight-lighter">
-						published on
+						{{ 'dashboard.published_on' | translate }}
 						<hyr-date class="font-weight-bold" [date]="item?.job_post?.publishing_date"></hyr-date>
 					</p>
 					<p class="color-text font-weight-lighter">
-						<span class="font-weight-bold">{{item?.stage?.translations?.[currentLang]?.name}}</span>
-						stage
+						<span
+							class="font-weight-bold"
+							>{{"dashboard.stage_name_stage" |translate :{stageName:item?.stage?.translations?.[currentLang]?.name} }}</span
+						>
 					</p>
 					<p class="color-text font-weight-lighter">
 						<!-- {{'dashboard.recruiter_moved_candidate_name_to_stage_name_stage' | translate:{
@@ -28,7 +30,7 @@
 				</div>
 				<hyr-button
 					type="btn-secondary"
-					label="view Details"
+					label="man_power_plan.view_details"
 					class="ml-auto"
 					icon="ri-arrow-down-s-line"
 				></hyr-button>

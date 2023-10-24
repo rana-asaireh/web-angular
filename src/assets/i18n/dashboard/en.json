@@ -234,6 +234,25 @@
     "total_no_of_cancelled":"Total No. Of Cancelled",
     "total_no_of_transfer": "Total No. Of Transfer",
     "total_no_of_sourcing":"Total No. Of Sourcing",
-    "not_specified":"Not Specified"
+    "not_specified":"Not Specified",
+    "avg_time_to_stage_name":"Average Time To {{stageName}}",
+    "avg_Interview":"Interview",
+    "avg_checklist_with_upload":"Checklist With Upload",
+    "avg_offer_cycle":"Offer Cycle",
+    "avg_profile_approval":"Rofile Approval",
+    "avg_reviewed":"Reviewed",
+    "avg_successful":"Successful",
+    "avg_unsuccessful":"Unsuccessful",
+    "all_time":"All Time",
+    "quarterly":"Quarterly",
+    "custom":"Custom",
+    "last_24hr":"Last 24hr",
+    "last_48hr":"Last 48hr",
+    "last_week":"Last Week",
+    "published_on":"published on",
+    "stage_name_stage":"{{stageName}} stage",
+    "days_v2":"days"
+
+    
 }
 }
