@@ -47,7 +47,10 @@ export class UserCardComponent implements OnInit {
 				this.userRole =
 					(currentUser.roles &&
 						currentUser.roles.length &&
-						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
+						currentUser.roles
+							.filter((role: any) => !role.hidden)
+							.map((role: any) => removeNonWord(properCase(role.name), ' '))
+							.join(', ')) ||
 					'';
 				this.userLogo = apiPaths.files.getFile.replace(
 					'{file_key}',

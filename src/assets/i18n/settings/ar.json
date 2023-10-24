@@ -749,7 +749,22 @@
         "expectedMonthlySalaryPercentageRanges":"نطاق نسبة الراتب الشهري المتوقع",
         "expectedMonthlySalaryPercentageRanges_create":"انشاء نطاق نسبة الراتب الشهري المتوقع",
         "expectedMonthlySalaryPercentageRanges_update":"تعديل نطاق نسبة الراتب الشهري المتوقع",
-        "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع"
+        "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع",
+        "companyClassification_delete":"حذف - تصنيف الشركة",
+        "companyClassification_update":"تعديل - تصنيف الشركة",
+        "companyClassification_create":"انشاء - تصنيف الشركة",
+        "companySize_update":"تعديل - حجم الشركة",
+        "companySize_create":"انشاء - حجم الشركة",
+        "companySize_delete":"حذف - حجم الشركة",
+        "companyType_delete":"حذف - نوع الشركة",
+        "companyType_update":"تعديل - نوع الشركة",
+        "companyType_create":"انشاء - نوع الشركة",
+        "jobApplication_bulk_feedback_check_excel_payload":"التعليقات الجماعية في طلب الوظيفة من خلال ملف الاكسل",
+        "jobApplication_bulk_feedback_download_template":"تحميل قالب التعليقات الجماعية في طلب الوظيفة",
+        "companyType":"نوع الشركة",
+        "companySize":"حجم الشركة",
+        "companyClassification":"تصنيف الشركة"
+
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",

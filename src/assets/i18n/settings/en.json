@@ -760,7 +760,21 @@
          "expectedMonthlySalaryPercentageRanges":"Expected monthly salary percentage ranges",
         "expectedMonthlySalaryPercentageRanges_create":"Expected salary percentage ranges - Create",
         "expectedMonthlySalaryPercentageRanges_update":"Expected salary percentage ranges - Update",
-        "expectedMonthlySalaryPercentageRanges_delete":"Expected salary percentage ranges - Delete"
+        "expectedMonthlySalaryPercentageRanges_delete":"Expected salary percentage ranges - Delete",
+        "companyClassification_delete":"company Classification - delete",
+        "companyClassification_update":"company Classification - update",
+        "companyClassification_create":"company Classification - create",
+        "companySize_update":"company Size - update",
+        "companySize_create":"company Size - create",
+        "companySize_delete":"company Size - delete",
+        "companyType_delete":"company Type - delete",
+        "companyType_update":"company Type - update",
+        "companyType_create":"company Type - create",
+        "jobApplication_bulk_feedback_check_excel_payload":"jobApplication bulk feedback check excel payload",
+        "jobApplication_bulk_feedback_download_template":"job Application bulk feedback download template",
+        "companyType":"Company Type",
+        "companySize":"Company Size",
+        "companyClassification":"Company Classification"
 
     },
     "evaluation_form": {
