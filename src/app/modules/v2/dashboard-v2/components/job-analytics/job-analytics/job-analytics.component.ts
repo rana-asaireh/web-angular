@@ -1,12 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { dashboardSchema } from '@v2/search/schemas/dashboard-schema';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
+import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
+import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { getPaginationInitials } from '@shared/constants/general';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { ElasticResponse } from '@shared/models/elastic.model';
+import { yearMonthDay } from '@shared/utilities/dates';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -23,12 +29,92 @@ export class JobAnalyticsComponent implements OnInit {
 		private dashboardV2Service: DashboardV2Service,
 		private jobListService: JobPostListService,
 		private currentUserService: CurrentUserService,
+		public route: ActivatedRoute,
 	) {}
+	jobDetails!: { description: string; total: number; icon: string; status: string }[];
+	applicationsStats!: { name: string; path: string }[];
+	modal!: NgbModalRef;
+	pagination = getPaginationInitials();
+	percentagesgGender!: { key: string; percentage: number }[];
+
 	ngOnInit(): void {
 		this.dashboardV2Service.prepareApi.call();
 
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
+
+			this.jobDetails = [
+				{
+					description: 'dashboard.total_no_of_requested_jobs',
+					total: this.allData?.total_number_of_requisitions,
+					icon: 'ri-arrow-right-line',
+					status: DASHBOARD_JOB_STATUS.REQUESTED,
+				},
+				{
+					description: 'dashboard.total_no_of_successful',
+					total: this.allData?.total_number_of_successful,
+					icon: 'ri-checkbox-circle-line',
+					status: DASHBOARD_JOB_STATUS.SUCCESSFUL,
+				},
+				{
+					description: 'dashboard.total_no_of_published',
+					total: this.allData?.total_published_jobs,
+					icon: 'ri-check-double-line',
+					status: DASHBOARD_JOB_STATUS.PUBLISHED,
+				},
+				{
+					description: 'dashboard.total_no_of_balance',
+					total: this.allData?.total_number_of_balance,
+					icon: 'ri-checkbox-blank-circle-fill',
+					status: DASHBOARD_JOB_STATUS.BALANCE,
+				},
+				{
+					description: 'dashboard.total_no_of_on_hold',
+					total: this.allData?.total_on_hold_count,
+					icon: 'ri-file-shield-line',
+					status: DASHBOARD_JOB_STATUS.HOLD,
+				},
+				{
+					description: 'dashboard.total_no_of_cancelled',
+					total: this.allData?.cancelled_job,
+					icon: 'ri-close-circle-fill',
+					status: DASHBOARD_JOB_STATUS.CANCELED,
+				},
+				{
+					description: 'dashboard.total_no_of_transfer',
+					total: this.allData?.total_number_of_transfer,
+					icon: 'ri-send-plane-fill',
+					status: DASHBOARD_JOB_STATUS.TRANSFER,
+				},
+				{
+					description: 'dashboard.total_no_of_sourcing',
+					total: this.allData?.total_number_of_sourcing,
+					icon: 'ri-list-check-3',
+					status: DASHBOARD_JOB_STATUS.SOURCING,
+				},
+			];
+
+			this.applicationsStats = [
+				{ name: 'dashboard.by_country', path: this.allData?.percentages?.applications?.country },
+				{ name: 'dashboard.by_city', path: this.allData?.percentages?.applications?.city },
+				{ name: 'dashboard.by_nationality', path: this.allData?.percentages?.applications?.nationality },
+				{ name: 'dashboard.by_age_groups', path: this.allData?.percentages?.applications?.age_group },
+				{
+					name: 'dashboard.by_education_backgrounds',
+					path: this.allData?.percentages?.applications?.education,
+				},
+			];
+
+			this.percentagesgGender = this.allData?.percentages?.applications?.gender?.buckets
+				.map((bucket: any) => {
+					return {
+						key: bucket.value?.buckets[0].key,
+						percentage: Number(
+							((bucket.value?.buckets[0].doc_count / this.allData?.percentages?.total) * 100).toFixed(1),
+						),
+					};
+				})
+				.slice(0, 3);
 		});
 		this.jobListService.getStatuses().subscribe((data: any) => {
 			this.jobsByCountriesAndCitiesStatus.options = data.map((item: any, index: number) => {
@@ -171,7 +257,127 @@ export class JobAnalyticsComponent implements OnInit {
 	redirectTo(path: string): void {
 		this.router.navigateByUrl('/admin/dashboard/' + path);
 	}
-	openDashboardModal(): void {
-		this.dashboardV2Service.openJobApplicationsModal('bla');
+	openDashboardModal(status: string): void {
+		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
+			this.modal = this.dashboardV2Service.openJobApplicationsModal(status);
+			this.initApplications();
+			return;
+		}
+		this.modal = this.dashboardV2Service.openJobDetailsModal(status);
+		this.initJobDetails(status);
+	}
+
+	initApplications(): void {
+		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.loadApplications({ internal: true });
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			this.loadApplications({ page: event?.[0] || 1, email: event?.[1] || '', internal: true });
+		});
+		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+			this.loadApplications({ page: 1, email: search, internal: true });
+		});
+	}
+
+	loadApplications(params: { stage?: string; page?: number; email?: string; internal: boolean }): void {
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getApplicationsDetails({ ...objectWithoutNullableDataV2(params), ...this.route.snapshot.queryParams })
+			.subscribe((data: ElasticResponse) => {
+				if (this.modal) {
+					console.log('data', data);
+					this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(data);
+					this.modal.componentInstance.loading = false;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.hits.total.value;
+					this.pagination.pageSize = 10;
+				}
+			});
+	}
+
+	initJobDetails(status: string): void {
+		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostDetailsToExcel.replace('{status}', status);
+		this.modal.componentInstance.paramInput = { searchInput: 'name' };
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.loadJobsDetails(status);
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			const [page, name] = event;
+			this.loadJobsDetails(status, { page, name });
+		});
+		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+			this.loadJobsDetails(status, { page: 1, name: search });
+		});
+	}
+	loadJobsDetails(status: string, params: { page?: number; name?: string } = {}): void {
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getJobsDetails(status, { ...objectWithoutNullableDataV2(params), ...this.route.snapshot.queryParams })
+			.subscribe((elastic: ElasticResponse) => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardV2Service.mapJobsDetailsToDashboardColumns(
+						elastic,
+					);
+					console.log('this.modal.componentInstance.rows', this.modal.componentInstance.rows);
+
+					this.pagination.page = params?.page || 1;
+					this.pagination.collectionSize = elastic?.hits?.total?.value;
+					this.pagination.pageSize = 10;
+				}
+			});
+		this.modal.componentInstance.loading = false;
+	}
+	openRjectedOffersModal(): void {
+		this.modal = this.dashboardV2Service.openRejectedOffersModal();
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.isShowSearchInput = false;
+		this.loadRejectedOffers({ page: 1 });
+		this.modal.componentInstance.searchButtonClicked.subscribe(
+			({
+				job_title,
+				rejection_date_from,
+				rejection_date_to,
+				page,
+				active,
+			}: {
+				job_title: string;
+				rejection_date_from: { [key in string]: number };
+				rejection_date_to: { [key in string]: number };
+				page: number;
+				active: boolean;
+			}) => {
+				const params = {
+					job_title,
+					page,
+					active,
+					...(rejection_date_from?.day && {
+						rejection_date_from: yearMonthDay(rejection_date_from),
+					}),
+					...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
+				};
+				this.loadRejectedOffers(objectWithoutNullableDataV2(params));
+			},
+		);
+	}
+
+	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
+		console.log(params);
+		this.modal.componentInstance.loading = true;
+		this.dashboardV2Service
+			.getRejectedOffersData({ params, ...this.route.snapshot.queryParams })
+			.subscribe(data => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardV2Service.mapRejectedOffersToDashboardColumns(
+						data,
+					);
+					this.modal.componentInstance.loading = false;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.totalDocs;
+					this.pagination.pageSize = 10;
+				}
+			});
+		this.modal.componentInstance.loading = false;
 	}
 }

@@ -444,51 +444,18 @@
 
 	<h5 class="text-primary my-0">{{ 'dashboard.applications_stats' | translate }}</h5>
 	<div class="d-flex no-gutters row-gap-2 flex-wrap mx-n2">
-		<div
-			class="col-12 col-lg-4 px-2"
-			*ngFor="
-				let categories of [
-					'dashboard.by_country',
-					'dashboard.by_city',
-					'dashboard.by_nationality',
-					'dashboard.by_age_groups',
-					'dashboard.by_education_backgrounds'
-				]
-			"
-		>
+		<div class="col-12 col-lg-4 px-2" *ngFor="let categories of applicationsStats">
 			<hyr-primary-card-wrapper [withH100]="true">
 				<ng-template #headerTemplate>
-					<span class="font-weight-bolder">{{ categories | translate }}</span>
+					<span class="font-weight-bolder">{{ categories.name | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<hyr-analysis-bars
-						[analysisItem]="{
-							values: [
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 80, name: 'bla' },
-								{ percentage: 20, name: 'mz' }
-							]
-						}"
+						[analysisItem]="categories.path"
 						itemsRowGap="row-gap-3"
 						itemRowGap="row-gap-1"
 						[textBold]="true"
+						[total]="this.allData?.percentages?.total"
 					></hyr-analysis-bars>
 				</ng-template>
 			</hyr-primary-card-wrapper>
@@ -505,8 +472,8 @@
 							<div class="d-flex bg-purple-100 p-3 align-items-center gap-1 rounded-lg">
 								<i class="ri-men-fill text-purple fs-45"></i>
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">80%</p>
-									<p class="m-0">{{ 'dashboard.male' | translate }}</p>
+									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender[0].percentage }}</p>
+									<p class="m-0">{{ percentagesgGender[0].key }}</p>
 								</div>
 							</div>
 						</div>
@@ -514,8 +481,16 @@
 							<div class="d-flex bg-danger-100 p-3 align-items-center gap-1 rounded-lg">
 								<i class="ri-women-fill text-danger fs-45"></i>
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">20%</p>
-									<p class="m-0">{{ 'dashboard.female' | translate }}</p>
+									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender[1].percentage }}</p>
+									<p class="m-0">{{ percentagesgGender[1].key }}</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-12 px-1">
+							<div class="d-flex p-3 align-items-center gap-1 border rounded-lg">
+								<div>
+									<p class="font-weight-bold fs-34 mb-1">{{ percentagesgGender[2].percentage }}</p>
+									<p class="m-0">{{ percentagesgGender[2].key }}</p>
 								</div>
 							</div>
 						</div>
@@ -531,19 +506,26 @@
 			<div class="d-flex flex-wrap row-gap-2 row-col-3 mx-n2">
 				<div
 					class="col-12 col-lg-4 px-2 cursor-pointer"
-					*ngFor="let m of [1, 2, 3, 4, 5, 6, 7, 8, 9]"
-					(click)="openDashboardModal()"
+					*ngFor="let jobDetail of jobDetails"
+					(click)="openDashboardModal(jobDetail.status)"
 				>
-					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 						<ng-template #itemTemplate>
 							<hyr-dashboard-info-card
-								[info]="{ count: 1162, description: 'test', background: 'bg-white' }"
-								class="rounded-lg"
+								[info]="{
+									count: jobDetail.total,
+									description: jobDetail.description,
+									background: 'bg-white',
+									rounded: true
+								}"
 							>
 								<ng-template #itemTemplate>
 									<div class="text-primary position-relative">
 										<i class="ri-briefcase-line fs-40" style="opacity: 0.2"> </i>
-										<i class="ri-check-double-line position-absolute fs-24 icon-inside-icon"></i>
+										<i
+											class="position-absolute fs-24 icon-inside-icon"
+											[ngClass]="jobDetail.icon"
+										></i>
 									</div>
 								</ng-template>
 							</hyr-dashboard-info-card>
@@ -554,13 +536,15 @@
 		</div>
 		<div class="d-flex flex-column col-12 col-lg-3 pl-lg-2 row-gap-2">
 			<h5 class="text-primary my-0 px-2">{{ 'dashboard.offer_details' | translate }}</h5>
-			<div class="flex-grow-1">
+			<div class="flex-grow-1 cursor-pointer" (click)="openRjectedOffersModal()">
 				<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 					<ng-template #itemTemplate>
 						<div class="d-flex flex-column align-items-center justify-content-center h-100">
 							<i class="ri-article-line fs-40 text-primary"></i>
-							<p class="mb-0 mt-2 font-weight-bold fs-32">4200</p>
-							<p class="mb-0 text-color fs-14">{{ 'dashboard.rejected_offer' | translate }}</p>
+							<p class="mb-0 mt-2 font-weight-bold fs-32">
+								{{ this.allData?.total_number_of_rejected_offers }}
+							</p>
+							<p class="mb-0 fs-14">{{ 'dashboard.rejected_offer' | translate }}</p>
 						</div>
 					</ng-template>
 				</hyr-primary-card-wrapper>

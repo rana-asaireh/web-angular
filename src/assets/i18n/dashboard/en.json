@@ -225,6 +225,15 @@
     "compare":"compare",
     "no_of_jobs_on_hold":"No Of Jobs On Hold",
     "no_of_jobs_on_cancelled":"No Of Jobs On Cancelled",
-    "recruiter_moved_candidate_name_to_stage_name_stage":"{{recruiter}} Moved {{candidateName}} to {{stageName}} stage"
+    "recruiter_moved_candidate_name_to_stage_name_stage":"{{recruiter}} Moved {{candidateName}} to {{stageName}} stage",
+    "total_no_of_requested_jobs":"Total No. Of Requested Jobs",
+    "total_no_of_successful":"Total No. Of Successful",
+    "total_no_of_published":"Total No. Of Published",
+    "total_no_of_balance":"Total No. Of Balance",
+    "total_no_of_on_hold":"Total No. Of On-Hold",
+    "total_no_of_cancelled":"Total No. Of Cancelled",
+    "total_no_of_transfer": "Total No. Of Transfer",
+    "total_no_of_sourcing":"Total No. Of Sourcing",
+    "not_specified":"Not Specified"
 }
 }

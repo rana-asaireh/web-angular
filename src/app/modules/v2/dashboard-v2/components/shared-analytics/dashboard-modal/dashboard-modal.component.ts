@@ -20,7 +20,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() searchLabel = '';
 	@Input() searchKey = '';
 	@Input() path!: string;
-	@Input() dashboardFilterQueryString!: string;
+	@Input() dashboardFilterQueryString: { [key: string]: string | number } = {};
 	@Input() paramInput!: any;
 	@Input() columns: DashboardTableColumn[] = [];
 	// the rows are type of DashboardTableRow, used any to prevent compilation error

@@ -10,6 +10,8 @@ import { RecruiterGradientBarComponent } from '../shared-analytics/recruiter-gra
 import { VacancyAnalysisComponent } from './vacancy-analysis/vacancy-analysis.component';
 import { RecruitmentConversionsComponent } from './recruitment-conversions/recruitment-conversions.component';
 import { SearchV2Module } from '@v2/search/search-v2.module';
+import { AgePipe } from '@shared/pipes/age.pipe';
+import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 
 @NgModule({
 	declarations: [
@@ -27,5 +29,6 @@ import { SearchV2Module } from '@v2/search/search-v2.module';
 		SharedAnalyticsModule,
 		SearchV2Module,
 	],
+	providers: [AgePipe, DashboardV2Service],
 })
 export class JobAnalyticsModule {}

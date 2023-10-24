@@ -1,7 +1,10 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="(modal.close)">
 	<ng-template #itemTemplate>
 		<div [ngClass]="{ 'd-flex': !inputsFilterSchema.length }">
-			<div class="d-flex flex-wrap align-items-center mt-2 col-4 px-1">
+			<div
+				class="d-flex flex-wrap align-items-center mt-2 col-4 px-1"
+				[ngClass]="[inputsFilterSchema.length ? '' : 'col-4']"
+			>
 				<div
 					*ngIf="isShowSearchInput"
 					[ngClass]="[!inputsFilterSchema.length ? 'w-100' : 'col-md-6 col-lg-3 mb-2']"
@@ -65,15 +68,10 @@
 						<td
 							*ngFor="let column of columns"
 							class="col-auto px-4 fs-12 align-middle word-break-all border-0"
-							[ngStyle]="{
-								'max-width': column.key === 'job_title' ? '200px' : '',
-								'min-width': column.key === 'rejection_date' ? '100px' : ''
-							}"
 						>
 							<span *ngIf="!row[column.key]?.isButton">{{ row[column.key] }}</span>
 							<div class="d-flex" *ngIf="row[column.key]?.isButton">
 								<hyr-button
-									[type]="row[column.key].type"
 									[icon]="row[column.key].icon"
 									(clicked)="row[column.key].clicked()"
 								></hyr-button>

@@ -4,17 +4,33 @@ import { DashboardModalComponent } from './components/shared-analytics/dashboard
 import { Observable, Subject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { AgePipe } from '@shared/pipes/age.pipe';
+import { DashboardRejectedOffersList, DashboardTableRow } from '@shared/models/dashboard-data.model';
+import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
+import { DropdownItem } from '@shared/models/dropdown-list-item.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { formatDate } from '@angular/common';
+import { map } from 'rxjs/operators';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DashboardV2Service {
-	constructor(private modalReference: NgbModal, private http: HttpClient) {}
+	constructor(
+		private modalReference: NgbModal,
+		private currentUserService: CurrentUserService,
+		private http: HttpClient,
+		private agePipe: AgePipe,
+	) {}
 	allData?: any;
 	allDataObservable$ = new Subject();
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
-		modal.componentInstance.title = title;
+		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
 
 		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
 		modal.componentInstance.columns = [
@@ -63,39 +79,132 @@ export class DashboardV2Service {
 				key: 'candidate_profile',
 			},
 		];
-		modal.componentInstance.rows = [1, 2, 3, 4, 5].map(() => {
+		modal.componentInstance.loading = false;
+		return modal;
+	}
+	getJobsDetails(status: string, params: { [key: string]: string | number }): Observable<ElasticResponse> {
+		return this.http.get<ElasticResponse>(`${apiPaths.dashboard.getJobDetails.replace('{status}', status)}`, {
+			params,
+		});
+	}
+	getApplicationsDetails(params: { [key: string]: string | number | boolean }): Observable<ElasticResponse> {
+		return this.http.get<ElasticResponse>(`${apiPaths.dashboard.getApplicationsDetails}`, { params });
+	}
+
+	mapApplicationsToDashboardColumns(applications: ElasticResponse): DashboardTableRow[] {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+		return applications.hits.hits.map((applicant: Hit) => {
 			return {
-				ref_number: 'mz',
-				candidate_name: 'efwfwef',
-				candidate_email: 'mz@gmail.com',
-				years_of_experience: 23,
-				nationality: 'test',
-				gender: 'male',
-				age: 23,
-				mobile_number: '059433534',
-				highest_education: 'bla',
-				job_title: 'bla',
+				ref_number: applicant?._source?.jobseeker?.job_seeker_sequential_id,
+				candidate_name: applicant?._source?.jobseeker?.full_name,
+				candidate_email: applicant?._source?.jobseeker?.email,
+				years_of_experience: applicant?._source?.jobseeker?.years_of_experience,
+				nationality: applicant?._source?.jobseeker.nationality?.translations?.[currentLang]?.job_post,
+				gender: applicant?._source?.jobseeker?.gender?.translations?.[currentLang]?.job_post,
+				age: applicant?._source?.jobseeker?.date_of_birth
+					? this.agePipe.transform(applicant?._source?.jobseeker?.date_of_birth + '')
+					: '',
+				mobile_number: applicant?._source?.jobseeker?.mobile_number,
+				highest_education:
+					applicant?._source?.jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
+				job_title: applicant?._source?.job_post?.basic_details?.title,
 				candidate_profile: {
 					isButton: true,
-					type: 'btn-outline-dark',
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						window.open(`/admin/talent-acquisition/candidate-search/profile/123`);
+						window.open(
+							`/admin/talent-acquisition/candidate-search/profile/${applicant?._source?.jobseeker._id}`,
+						);
 					},
 				},
 			};
 		});
+	}
+	mapJobsDetailsToDashboardColumns(jobsDetails: ElasticResponse): DashboardTableRow[] {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+		return jobsDetails.hits.hits.map((data: Hit) => {
+			const numberOfVacancies = data._source.basic_details.number_of_vacancies;
+			return {
+				job_number: data._source.job_post_number,
+				job_title: data._source.basic_details.title,
+				country: data._source.extra_details?.job_country?.translations?.[currentLang]?.job_post,
+				city: data._source.extra_details?.job_city
+					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
+					?.join(','),
+				org_structure: data._source.basic_details.org_structure?.name,
+				number_of_vacancies: numberOfVacancies,
+				number_of_open_vacancies: Math.max(0, numberOfVacancies - data._source.closed_vacancies),
+				salary_range:
+					data._source.extra_details?.expected_monthly_salary_from !== undefined
+						? data._source.extra_details?.expected_monthly_salary_from +
+						  ' - ' +
+						  data._source.extra_details?.expected_monthly_salary_to
+						: '',
+				job_details: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						window.open(`/jobs/details/${data._id}`);
+					},
+				},
+			};
+		});
+	}
+
+	openJobDetailsModal(title: string): NgbModalRef {
+		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
+		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
+		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
+		modal.componentInstance.columns = [
+			{
+				header: 'dashboard.job_number',
+				key: 'job_number',
+			},
+			{
+				header: 'dashboard.job_title',
+				key: 'job_title',
+			},
+			{
+				header: 'dashboard.country_v2',
+				key: 'country',
+			},
+			{
+				header: 'dashboard.city',
+				key: 'city',
+			},
+			{
+				header: 'dashboard.org_structure',
+				key: 'org_structure',
+			},
+			{
+				header: 'dashboard.number_of_vacancies',
+				key: 'number_of_vacancies',
+			},
+			...(DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE === title
+				? [
+						{
+							header: 'dashboard.number_of_open_vacancies',
+							key: 'number_of_open_vacancies',
+						},
+				  ]
+				: []),
+
+			{
+				header: 'dashboard.salary_range',
+				key: 'salary_range',
+			},
+			{
+				header: 'dashboard.job_details',
+				key: 'job_details',
+			},
+		];
 		modal.componentInstance.loading = false;
 		return modal;
 	}
 
 	//event: { id: string; input?: Input }
-	exportToExcel(data: {
-		path: string;
-		params: { [key: string]: string | number };
-		dashboardFilterQueryString: string;
-	}): Observable<any> {
-		return this.http.get<any>(`${data.path}?${data.dashboardFilterQueryString}`, { params: data.params });
+	exportToExcel(data: { path: string; params: { [key: string]: string | number } }): Observable<any> {
+		return this.http.get<any>(`${data.path}`, { params: data.params });
 	}
 
 	prepareApi = {
@@ -128,6 +237,162 @@ export class DashboardV2Service {
 				console.log(this.allData);
 			}
 			this.allDataObservable$.next(this.allData);
+		});
+	}
+	openRejectedOffersModal(): NgbModalRef {
+		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
+		modal.componentInstance.title = 'dashboard.rejected_offers';
+		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
+		modal.componentInstance.searchKey = 'job_title';
+		modal.componentInstance.isShowJobTitleInput = true;
+		modal.componentInstance.isShowSearchInput = false;
+		modal.componentInstance.path = apiPaths.dashboard.exportRjectedOffersToExcel;
+
+		modal.componentInstance.inputsFilterSchema = [
+			{
+				config: { hideTopLabel: true },
+				key: 'rejection_date_from',
+				label: 'fields_list.rejection_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'rejection_date_to',
+				label: 'fields_list.rejection_date_to',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				key: 'active',
+				label: 'fields_list.active_offers',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					labelClasses: 'font-weight-bold mx-1',
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+				},
+			},
+		];
+		modal.componentInstance.columns = [
+			{
+				header: 'dashboard.job_number',
+				key: 'job_number',
+			},
+			{
+				header: 'dashboard.job_title',
+				key: 'job_title',
+			},
+			{
+				header: 'dashboard.country_v2',
+				key: 'country',
+			},
+			{
+				header: 'dashboard.city',
+				key: 'city',
+			},
+			{
+				header: 'dashboard.org_structure',
+				key: 'org_structure',
+			},
+			{
+				header: 'dashboard.candidate_name_v2',
+				key: 'candidate_name',
+			},
+			{
+				header: 'dashboard.ref_number',
+				key: 'ref_number',
+			},
+
+			{
+				header: 'dashboard.candidate_email',
+				key: 'candidate_email',
+			},
+			{
+				header: 'dashboard.shared_offer_v2',
+				key: 'shared_offer',
+			},
+			{
+				header: 'dashboard.rejected_by_v2',
+				key: 'rejected_by',
+			},
+			{
+				header: 'dashboard.rejection_date',
+				key: 'rejection_date',
+			},
+			{
+				header: 'dashboard.rejection_reason',
+				key: 'rejection_reason',
+			},
+		];
+		return modal;
+	}
+	getRejectedOffersData({
+		params,
+	}: {
+		params: { [key: string]: string | number };
+	}): Observable<DashboardRejectedOffersList> {
+		console.log(params);
+
+		return this.http
+			.get<DashboardRejectedOffersList>(`${apiPaths.dashboard.getRjectedOffers}`, {
+				params,
+			})
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
+	}
+	mapRejectedOffersToDashboardColumns(rejectedOffersData: DashboardRejectedOffersList): DashboardTableRow[] {
+		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
+
+		return rejectedOffersData.docs.map(rejectedOfferData => {
+			const isRejectedByApprovers = !rejectedOfferData?.approved_by_approvers;
+
+			return {
+				job_number: rejectedOfferData?.job_number,
+				job_title: rejectedOfferData?.translations?.[currentLang]?.title || rejectedOfferData?.job_title,
+				country: rejectedOfferData?.country?.translations?.[currentLang]?.job_post,
+				city: rejectedOfferData?.city
+					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
+					?.join(','),
+				org_structure: rejectedOfferData?.org_structure,
+				ref_number: rejectedOfferData?.reference_number,
+				candidate_name: rejectedOfferData?.candidate_name,
+				candidate_email: rejectedOfferData?.candidate_email,
+				rejected_by:
+					(isRejectedByApprovers
+						? rejectedOfferData?.approvers?.action_by?.full_name
+						: rejectedOfferData?.candidate_name) || '',
+				rejection_date: formatDate(
+					(isRejectedByApprovers
+						? rejectedOfferData?.approvers?.action_at
+						: rejectedOfferData?.approved_by_jobseeker.action_at) || '',
+					'dd MMM, yyyy',
+					'en-US',
+				),
+				rejection_reason:
+					(isRejectedByApprovers
+						? rejectedOfferData?.approvers?.reason?.slice(
+								rejectedOfferData?.approvers?.reason?.lastIndexOf('reason:') + 7,
+						  )
+						: rejectedOfferData.approved_by_jobseeker?.reason) || '',
+				shared_offer: {
+					isButton: true,
+					icon: 'ri-download-fill',
+					clicked: () => {
+						downloadFile(
+							apiPaths.files.getFile.replace(
+								'{file_key}',
+								encodeURIComponent(rejectedOfferData.offer_file),
+							),
+							rejectedOfferData.offer_file,
+						);
+					},
+				},
+			};
 		});
 	}
 }
