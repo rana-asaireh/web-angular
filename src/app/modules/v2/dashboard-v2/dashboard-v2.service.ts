@@ -223,6 +223,7 @@ export class DashboardV2Service {
 			this.templateApi(apiPaths.dashboard.funnelAnalytics, undefined, 'funnel_analytics');
 			this.templateApi(apiPaths.dashboard.recruitmentPath, undefined, 'recruitment_process');
 			this.templateApi(apiPaths.dashboard.jobPostSearch, undefined, 'job_post_search');
+			this.templateApi(apiPaths.dashboard.recruitmentConversions, { limit: '3' }, 'recruitment_conversions');
 		},
 	};
 

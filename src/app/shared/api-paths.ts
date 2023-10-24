@@ -797,6 +797,7 @@ export const apiPaths = {
 		currentHiringStatus: `${environment.apiPath}/dashboard/current-hiring-status`,
 		recruitmentPath: `${environment.apiPath}/dashboard/recruitment-process`,
 		jobPostSearch: `${environment.apiPath}/dashboard/job-post-search?limit=30`,
+		recruitmentConversions: `${environment.apiPath}/dashboard/recruitment-conversions`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

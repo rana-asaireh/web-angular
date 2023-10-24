@@ -26,6 +26,7 @@ export class JobAnalyticsComponent implements OnInit {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
+	Object = Object;
 	constructor(
 		private router: Router,
 		private dashboardV2Service: DashboardV2Service,

@@ -12,6 +12,8 @@ import { RecruitmentConversionsComponent } from './recruitment-conversions/recru
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
+import { LatestActivitiesComponent } from './latest-activities/latest-activities.component';
+import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisition/talent-acquisition.module';
 
 @NgModule({
 	declarations: [
@@ -20,6 +22,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 		RecruiterGradientBarComponent,
 		VacancyAnalysisComponent,
 		RecruitmentConversionsComponent,
+		LatestActivitiesComponent,
 	],
 	imports: [
 		CommonModule,
@@ -28,6 +31,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 		AnalyticsModule,
 		SharedAnalyticsModule,
 		SearchV2Module,
+		TalentAcquisitionModule,
 	],
 	providers: [AgePipe, DashboardV2Service],
 })
