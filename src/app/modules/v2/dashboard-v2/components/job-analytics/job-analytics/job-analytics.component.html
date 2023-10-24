@@ -564,9 +564,11 @@
 						<div
 							class="d-flex align-items-center justify-content-center hiring-status-count-container rounded-lg"
 							[ngClass]="[
-								item?.order === 999 ? 'bg-success-100 text-success' : '',
-								item?.order === 1000 ? 'bg-danger-100 text-danger' : '',
-								item?.order !== 1000 && item?.order !== 999 ? 'bg-primary-100' : ''
+								item?.order === STAGE_ORDER.SUCCESSFUL ? 'bg-success-100 text-success' : '',
+								item?.order === STAGE_ORDER.UNSUCCESSFUL ? 'bg-danger-100 text-danger' : '',
+								item?.order !== STAGE_ORDER.UNSUCCESSFUL && item?.order !== STAGE_ORDER.SUCCESSFUL
+									? 'bg-primary-100'
+									: ''
 							]"
 						>
 							<span class="fs-34">{{ item?.value?.buckets[0]?.doc_count }}</span>
@@ -624,10 +626,10 @@
 										class="rounded-lg"
 										[info]="{
 											count: item?.percentage,	
-											countTextColor: last ? 'text-danger' : '',
+											countTextColor: item.order === STAGE_ORDER.UNSUCCESSFUL ? 'text-danger' : '',
 											description: item?.translations?.[currentLang]?.name,
 											postfix: '%',
-											background: last ? 'bg-danger-100' : undefined,
+											background: item.order === STAGE_ORDER.UNSUCCESSFUL ? 'bg-danger-100' : undefined,
 											rounded: true
 										}"
 									></hyr-dashboard-info-card>

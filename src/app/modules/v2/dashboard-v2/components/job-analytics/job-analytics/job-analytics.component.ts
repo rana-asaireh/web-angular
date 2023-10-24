@@ -15,6 +15,7 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { STAGE_ORDER } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -24,6 +25,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class JobAnalyticsComponent implements OnInit {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	STAGE_ORDER = STAGE_ORDER;
 	constructor(
 		private router: Router,
 		private dashboardV2Service: DashboardV2Service,
