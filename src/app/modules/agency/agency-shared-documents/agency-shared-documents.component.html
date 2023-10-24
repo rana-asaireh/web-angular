@@ -15,18 +15,16 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
-	<div
-		*ngIf="documents?.length"
-		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-2 mt-2 mx-n2"
-	>
+	<div *ngIf="documents?.length" class="d-md-flex flex-md-wrap row-cols-lg-1 row-cols-xxl-2 mt-2 mx-n2">
 		<hyr-primary-card-wrapper
 			*ngFor="let document of documents"
 			[showHeader]="false"
 			[withPadding]="false"
-			class="w-100 px-2 py-1 d-block"
+			[withW100]="true"
+			class="d-flex px-2 py-1 align-items-stretch"
 		>
 			<ng-template #itemTemplate>
-				<div class="shared-document-item d-flex justify-content-between p-3">
+				<div class="d-flex justify-content-between p-3">
 					<div class="d-flex col-8 flex-column align-items-start text-left mb-2 word-break-all">
 						<div class="text-capitalize mb-2 font-weight-bold">
 							{{ document?.file_name }}
