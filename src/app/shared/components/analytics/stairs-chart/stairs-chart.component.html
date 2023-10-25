@@ -8,8 +8,8 @@
 					[ngStyle]="{ width: item.percentage + '%' }"
 					[ngClass]="[
 				i === 0 ? 'bg-primary-90 text-white' : '',
-				i !== 0 && item.name !== 'rejected' ? 'bg-primary-' + (100 - (i + 1) * 10) + ' text-black' : '',
-				item.name === 'rejected' ? 'bg-danger-100 text-danger' : '',
+				i !== 0 && item.order !== STAGE_ORDER.UNSUCCESSFUL ? 'bg-primary-' + (100 - (i + 1) * 10) + ' text-black' : '',
+				item.order === STAGE_ORDER.UNSUCCESSFUL ? 'bg-danger-100 text-danger' : '',
 			]"
 					*ngFor="let item of analysisItem; index as i"
 				>
