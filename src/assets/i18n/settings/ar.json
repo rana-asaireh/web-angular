@@ -266,7 +266,8 @@
         "contract_types": "نوع العقود",
         "countries_and_cities_are_ranked_alphabetically":"يتم ترتيب البلدان والمدن أبجديًا",
         "contract_periods":"مدة العقود",
-        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع"
+        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع",
+        "add_new_submit":"أنشئ الآن"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
