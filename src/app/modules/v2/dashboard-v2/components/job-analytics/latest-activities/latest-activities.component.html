@@ -1,17 +1,20 @@
-<div class="mb-3">
+<div class="px-4 py-2">
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 		<ng-template #itemTemplate>
 			<div class="d-flex no-gutters flex-wrap bg-primary-100 p-3 border-bottom rounded-top">
 				<div class="col-9">
 					<p class="font-weight-bold text-wrap">
-						{{ item?.job_post?.basic_details?.title }}
+						{{ item?.job_application?.job_post?.basic_details?.title }}
 					</p>
 					<p class="color-text font-weight-lighter">
-						{{ item?.job_post?.basic_details?.org_structure?.name }}
+						{{ item?.job_application?.job_post?.basic_details?.org_structure?.name }}
 					</p>
 					<p class="color-text font-weight-lighter">
 						{{ 'dashboard.published_on' | translate }}
-						<hyr-date class="font-weight-bold" [date]="item?.job_post?.publishing_date"></hyr-date>
+						<hyr-date
+							class="font-weight-bold"
+							[date]="item?.job_application?.job_post?.publishing_date"
+						></hyr-date>
 					</p>
 					<p class="color-text font-weight-lighter">
 						<span
@@ -20,12 +23,12 @@
 						>
 					</p>
 					<p class="color-text font-weight-lighter">
-						<!-- {{'dashboard.recruiter_moved_candidate_name_to_stage_name_stage' | translate:{
-                        recruiter:item?.stage?.updated_by,
-                        candidateName:item?,
-                        stage:
-                    } }} -->
-						Muhammad Move to Salman Faris interview stage
+						{{
+						'dashboard.recruiter_moved_candidate_name_to_stage_name_stage' | translate:{
+                        recruiter:item?.comments?.by?.full_name,
+                        candidateName:item?.job_application?.jobseeker?.full_name,
+                        stageName :item?.stage?.translations?.[currentLang].name
+                    } }}
 					</p>
 				</div>
 				<hyr-button

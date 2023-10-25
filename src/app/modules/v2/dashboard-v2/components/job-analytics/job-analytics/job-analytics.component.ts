@@ -10,7 +10,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
-import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
@@ -45,7 +45,7 @@ export class JobAnalyticsComponent implements OnInit {
 		iconClass: { icon: string; color: string };
 		class: string;
 	}[];
-	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter'];
+	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
 	ngOnInit(): void {
 		this.dashboardV2Service.prepareApi.call();
 
@@ -130,9 +130,10 @@ export class JobAnalyticsComponent implements OnInit {
 			);
 		});
 		this.jobListService.getStatuses().subscribe((data: any) => {
-			this.jobsByCountriesAndCitiesStatus.options = data.map((item: any, index: number) => {
+			console.log(data);
+			this.jobsByCountriesAndCitiesStatus.options = data.map((item: any) => {
 				return {
-					_id: index,
+					_id: item?._id,
 					option: item?.translations?.[this.currentLang].name,
 				};
 			});
@@ -144,16 +145,28 @@ export class JobAnalyticsComponent implements OnInit {
 		title: 'Filter',
 	};
 	isFilterOpen = false;
-	sectionsFilterApiTemplate(data: { inputs: DynamicInput[]; $event: any; apiPath: string; wantedKey: string }): void {
-		const paramObject = {};
+	sectionsFilterApiTemplate(data: {
+		inputs: DynamicInput[];
+		$event: any;
+		apiPath: string;
+		wantedKey?: string;
+	}): void {
+		let paramObject = {};
 		data.inputs.forEach((input: DynamicInput) => {
-			paramObject[input.key] = this.formGroup?.value?.[input.key];
+			const value = this.formGroup?.value?.[input.key];
+			if (isNotNullable(value)) {
+				paramObject[input.key] = this.formGroup?.value?.[input.key];
+			}
 		});
-		this.dashboardV2Service.templateApi(
-			data.apiPath,
-			{ ...paramObject, [data.$event.input.key]: data.$event.event.value || data.$event.event.id },
-			data.wantedKey,
-		);
+		if (!(data.$event.event.value || data.$event.event.id)) {
+			delete paramObject[data.$event.input.key];
+		} else {
+			paramObject = { ...paramObject, [data.$event.input.key]: data.$event.event.value || data.$event.event.id };
+		}
+		this.dashboardV2Service.templateApi(data.apiPath, paramObject, data.wantedKey);
+	}
+	showComponentTemplate(data: { dependentInput: DynamicInput; equalValueToHide: unknown }): boolean {
+		return this.formGroup?.value?.[data.dependentInput.key] === data.equalValueToHide;
 	}
 	formGroup = new FormGroup({});
 	vacancyAnalysisCountryCity: DynamicInput = {
@@ -209,6 +222,17 @@ export class JobAnalyticsComponent implements OnInit {
 		},
 		answer: ['2023'],
 	};
+	jobsByCountriesAndCitiesYearFilter: DynamicInput = {
+		key: 'jobs_by_country_from',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			canClearAll: false,
+			isSearchable: false,
+		},
+		answer: ['2023'],
+	};
 	jobsByCountriesAndCitiesFilter: DynamicInput = {
 		key: 'jobsByCountriesAndCitiesFilter',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -228,7 +252,8 @@ export class JobAnalyticsComponent implements OnInit {
 	// 	this.dashboardV2Service.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:'2023',jobs_by_country_to:'2023'	})
 	// }
 	jobsByCountriesAndCitiesStatus: DynamicInput = {
-		key: 'sort',
+		key: 'jobs_by_country_status',
+		placeholder: 'dashboard.job_status',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
 		config: {
@@ -237,19 +262,20 @@ export class JobAnalyticsComponent implements OnInit {
 		},
 	};
 	activitiesFilter: DynamicInput = {
-		key: 'activitiesFilter',
+		key: 'activity_days_limit',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		label: '',
 		config: {
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [
-				{ value: 'last_24', label: 'dashboard.last_24hr' },
-				{ value: 'last_48', label: 'dashboard.last_48hr' },
-				{ value: 'last_week', label: 'dashboard.last_week' },
+				{ value: '1', label: 'dashboard.last_24hr' },
+				{ value: '2', label: 'dashboard.last_48hr' },
+				{ value: '7', label: 'dashboard.last_week' },
 			],
 			classes: 'h-md',
 		},
+		answer: ['1'],
 	};
 	recruitmentRecruiter: DynamicInput = {
 		key: 'sort',

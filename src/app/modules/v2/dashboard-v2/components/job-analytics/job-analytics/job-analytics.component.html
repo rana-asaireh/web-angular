@@ -259,14 +259,22 @@
 					{{ 'dashboard.jobs_vs_applications_v2' | translate }}
 				</p>
 				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2">
-					<div class="col-12 col-lg-6 col-xl-5 px-2">
+					<div class="col-12 col-lg-6 col-xl-3 px-2">
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsFilter"
 							[formGroup]="formGroup"
 							(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsYearFilter],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="col-12 col-lg-4 col-xl-3 px-2">
+					<div
+						class="col-12 col-lg-4 col-xl-2 px-2"
+						[ngClass]="{
+							'd-none': showComponentTemplate({
+								dependentInput: applicationStatsFilter,
+								equalValueToHide: 'all_time'
+							})
+						}"
+					>
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsYearFilter"
 							[formGroup]="formGroup"
@@ -356,11 +364,20 @@
 								class="w-xxl-100"
 								[inputData]="jobsByCountriesAndCitiesFilter"
 								[formGroup]="formGroup"
+								(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								class="w-xxl-100 col-xxl-3 px-0 px-xxl-2"
+								[inputData]="jobsByCountriesAndCitiesYearFilter"
+								[formGroup]="formGroup"
+								size="md"
+								(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
 								[inputData]="jobsByCountriesAndCitiesStatus"
 								[formGroup]="formGroup"
-								class="col-12 col-xxl-4 px-0 px-xxl-2"
+								class="col-12 col-xxl-3 px-0 px-xxl-2"
+								(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
@@ -376,13 +393,14 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-lg-6 px-2">
-			<hyr-primary-card-wrapper [withH100]="true">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
 					<p class="mb-3 font-weight-bolder">{{ 'dashboard.activities' | translate }}</p>
 					<hyr-dynamic-input-painter
 						[inputData]="activitiesFilter"
 						[formGroup]="formGroup"
 						class="w-lg-100"
+						(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[activitiesFilter],$event,apiPath:apiPaths.dashboard.lastActivities,wantedKey:'latest_activities'})"
 					></hyr-dynamic-input-painter>
 				</ng-template>
 				<ng-template #itemTemplate>
@@ -405,18 +423,20 @@
 	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applications_stats' | translate }}</h5>
 	<div class="d-flex no-gutters row-gap-2 flex-wrap mx-n2">
 		<div class="col-12 col-lg-4 px-2" *ngFor="let categories of applicationsStats">
-			<hyr-primary-card-wrapper [withH100]="true">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder">{{ categories.name | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-analysis-bars
-						[analysisItem]="categories.path"
-						itemsRowGap="row-gap-3"
-						itemRowGap="row-gap-1"
-						[textBold]="true"
-						[total]="this.allData?.percentages?.total"
-					></hyr-analysis-bars>
+					<div class="py-4">
+						<hyr-analysis-bars
+							[analysisItem]="categories.path"
+							itemsRowGap="row-gap-3"
+							itemRowGap="row-gap-1"
+							[textBold]="true"
+							[total]="this.allData?.percentages?.total"
+						></hyr-analysis-bars>
+					</div>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
@@ -593,6 +613,7 @@
 											rounded: true
 										}"
 									></hyr-dashboard-info-card>
+									{{item?.translations?.[currentLang]?.name | json}}
 								</div>
 							</div>
 						</ng-template>
@@ -668,59 +689,60 @@
 
 	<div class="d-flex flex-wrap no-gutters mx-n2 row-gap-2">
 		<div class="col-12 col-xl-4 px-2">
-			<hyr-primary-card-wrapper>
+			<hyr-primary-card-wrapper [withPadding]="false">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder"> {{ 'dashboard.recently_added_jobs' | translate }} </span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<div class="d-flex flex-column row-gap-2" style="max-height: 300px">
-								<hyr-primary-card-wrapper
-									[showHeader]="false"
-									background="bg-primary-100"
+							<div class="d-flex flex-column py-3" style="max-height: 300px">
+								<div
+									class="px-4 py-2"
 									*ngFor="let item of allData?.job_post_search?.recently_added?.hits?.hits"
 								>
-									<ng-template #itemTemplate>
-										<div class="d-flex no-gutters justify-content-between">
-											<div class="d-flex flex-column row-gap-2 col-8">
-												<span class="font-weight-bold text-wrap">
-													{{ item?._source?.basic_details?.title }}
-												</span>
-												<span class="text-color"
-													><span
-														>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+									<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-100">
+										<ng-template #itemTemplate>
+											<div class="d-flex no-gutters justify-content-between">
+												<div class="d-flex flex-column row-gap-2 col-8">
+													<span class="font-weight-bold text-wrap">
+														{{ item?._source?.basic_details?.title }}
+													</span>
+													<span class="text-color"
+														><span
+															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+														>
+														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span
+															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
+														></span
 													>
-													<span class="mr-1">{{ 'others.comma' | translate }}</span>
-													<span
-														>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
-													></span
+													<span class="text-color">
+														{{ 'dashboard.created_on' | translate }}
+														<hyr-date
+															[date]="item?._source?.created_at"
+															formatType="date"
+														></hyr-date>
+													</span>
+												</div>
+												<div
+													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-primary-20"
 												>
-												<span class="text-color">
-													{{ 'dashboard.created_on' | translate }}
-													<hyr-date
-														[date]="item?._source?.created_at"
-														formatType="date"
-													></hyr-date>
-												</span>
+													<span class="fs-12 text-color">
+														{{ 'dashboard.expires_on' | translate }}</span
+													>
+													<span class="font-weight-bold fs-24">{{
+														item?._source?.extra_details?.expiry_date | localizedDate: 'd'
+													}}</span>
+													<span class="fs-14">{{
+														item?._source?.extra_details?.expiry_date
+															| localizedDate: ' MMMM, y'
+													}}</span>
+												</div>
 											</div>
-											<div
-												class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-primary-20"
-											>
-												<span class="fs-12 text-color">
-													{{ 'dashboard.expires_on' | translate }}</span
-												>
-												<span class="font-weight-bold fs-24">{{
-													item?._source?.extra_details?.expiry_date | localizedDate: 'd'
-												}}</span>
-												<span class="fs-14">{{
-													item?._source?.extra_details?.expiry_date
-														| localizedDate: ' MMMM, y'
-												}}</span>
-											</div>
-										</div>
-									</ng-template>
-								</hyr-primary-card-wrapper>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+								</div>
 							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>
@@ -728,59 +750,60 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-xl-4 px-2">
-			<hyr-primary-card-wrapper>
+			<hyr-primary-card-wrapper [withPadding]="false">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder">{{ 'dashboard.soon_to_expire_jobs' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<div class="d-flex flex-column row-gap-2" style="max-height: 300px">
-								<hyr-primary-card-wrapper
-									[showHeader]="false"
-									background="bg-warning-10"
+							<div class="d-flex flex-column py-3" style="max-height: 300px">
+								<div
+									class="px-4 py-2"
 									*ngFor="let item of allData?.job_post_search?.soon_to_expire?.hits?.hits"
 								>
-									<ng-template #itemTemplate>
-										<div class="d-flex no-gutters justify-content-between">
-											<div class="d-flex flex-column row-gap-2 col-8">
-												<span class="font-weight-bold text-wrap">
-													{{ item?._source?.basic_details?.title }}
-												</span>
-												<span class="text-color"
-													><span
-														>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+									<hyr-primary-card-wrapper [showHeader]="false" background="bg-warning-10">
+										<ng-template #itemTemplate>
+											<div class="d-flex no-gutters justify-content-between">
+												<div class="d-flex flex-column row-gap-2 col-8">
+													<span class="font-weight-bold text-wrap">
+														{{ item?._source?.basic_details?.title }}
+													</span>
+													<span class="text-color"
+														><span
+															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+														>
+														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span
+															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
+														></span
 													>
-													<span class="mr-1">{{ 'others.comma' | translate }}</span>
-													<span
-														>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
-													></span
+													<span class="text-color">
+														{{ 'dashboard.created_on' | translate }}
+														<hyr-date
+															[date]="item?._source?.created_at"
+															formatType="date"
+														></hyr-date>
+													</span>
+												</div>
+												<div
+													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-warning-30"
 												>
-												<span class="text-color">
-													{{ 'dashboard.created_on' | translate }}
-													<hyr-date
-														[date]="item?._source?.created_at"
-														formatType="date"
-													></hyr-date>
-												</span>
+													<span class="fs-12 text-color">
+														{{ 'dashboard.expires_on' | translate }}</span
+													>
+													<span class="font-weight-bold fs-24">{{
+														item?._source?.extra_details?.expiry_date | localizedDate: 'd'
+													}}</span>
+													<span class="fs-14">{{
+														item?._source?.extra_details?.expiry_date
+															| localizedDate: ' MMMM, y'
+													}}</span>
+												</div>
 											</div>
-											<div
-												class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-warning-30"
-											>
-												<span class="fs-12 text-color">
-													{{ 'dashboard.expires_on' | translate }}</span
-												>
-												<span class="font-weight-bold fs-24">{{
-													item?._source?.extra_details?.expiry_date | localizedDate: 'd'
-												}}</span>
-												<span class="fs-14">{{
-													item?._source?.extra_details?.expiry_date
-														| localizedDate: ' MMMM, y'
-												}}</span>
-											</div>
-										</div>
-									</ng-template>
-								</hyr-primary-card-wrapper>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+								</div>
 							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>
@@ -788,59 +811,60 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-xl-4 px-2">
-			<hyr-primary-card-wrapper>
+			<hyr-primary-card-wrapper [withPadding]="false">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder">{{ 'dashboard.expired_jobs' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<div class="d-flex flex-column row-gap-2" style="max-height: 300px">
-								<hyr-primary-card-wrapper
-									[showHeader]="false"
-									background="bg-danger-100"
+							<div class="d-flex flex-column py-3" style="max-height: 300px">
+								<div
+									class="px-4 py-2"
 									*ngFor="let item of allData?.job_post_search?.expired?.hits?.hits"
 								>
-									<ng-template #itemTemplate>
-										<div class="d-flex no-gutters justify-content-between">
-											<div class="d-flex flex-column row-gap-2 col-8">
-												<span class="font-weight-bold text-wrap">
-													{{ item?._source?.basic_details?.title }}
-												</span>
-												<span class="text-color"
-													><span
-														>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+									<hyr-primary-card-wrapper [showHeader]="false" background="bg-danger-100">
+										<ng-template #itemTemplate>
+											<div class="d-flex no-gutters justify-content-between">
+												<div class="d-flex flex-column row-gap-2 col-8">
+													<span class="font-weight-bold text-wrap">
+														{{ item?._source?.basic_details?.title }}
+													</span>
+													<span class="text-color"
+														><span
+															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+														>
+														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span
+															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
+														></span
 													>
-													<span class="mr-1">{{ 'others.comma' | translate }}</span>
-													<span
-														>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
-													></span
+													<span class="text-color">
+														{{ 'dashboard.created_on' | translate }}
+														<hyr-date
+															[date]="item?._source?.created_at"
+															formatType="date"
+														></hyr-date>
+													</span>
+												</div>
+												<div
+													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-danger-30"
 												>
-												<span class="text-color">
-													{{ 'dashboard.created_on' | translate }}
-													<hyr-date
-														[date]="item?._source?.created_at"
-														formatType="date"
-													></hyr-date>
-												</span>
+													<span class="fs-12 text-color">
+														{{ 'dashboard.expires_on' | translate }}</span
+													>
+													<span class="font-weight-bold fs-24 text-danger">{{
+														item?._source?.extra_details?.expiry_date | localizedDate: 'd'
+													}}</span>
+													<span class="fs-14">{{
+														item?._source?.extra_details?.expiry_date
+															| localizedDate: ' MMMM, y'
+													}}</span>
+												</div>
 											</div>
-											<div
-												class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-danger-30"
-											>
-												<span class="fs-12 text-color">
-													{{ 'dashboard.expires_on' | translate }}</span
-												>
-												<span class="font-weight-bold fs-24 text-danger">{{
-													item?._source?.extra_details?.expiry_date | localizedDate: 'd'
-												}}</span>
-												<span class="fs-14">{{
-													item?._source?.extra_details?.expiry_date
-														| localizedDate: ' MMMM, y'
-												}}</span>
-											</div>
-										</div>
-									</ng-template>
-								</hyr-primary-card-wrapper>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+								</div>
 							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>

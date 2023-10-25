@@ -225,7 +225,7 @@
     "compare":"compare",
     "no_of_jobs_on_hold":"No Of Jobs On Hold",
     "no_of_jobs_on_cancelled":"No Of Jobs On Cancelled",
-    "recruiter_moved_candidate_name_to_stage_name_stage":"{{recruiter}} Moved {{candidateName}} to {{stageName}} stage",
+    "recruiter_moved_candidate_name_to_stage_name_stage":"{{recruiter}} moved {{candidateName}} to {{stageName}} stage",
     "total_no_of_requested_jobs":"Total No. Of Requested Jobs",
     "total_no_of_successful":"Total No. Of Successful",
     "total_no_of_published":"Total No. Of Published",
@@ -239,7 +239,7 @@
     "avg_Interview":"Interview",
     "avg_checklist_with_upload":"Checklist With Upload",
     "avg_offer_cycle":"Offer Cycle",
-    "avg_profile_approval":"Rofile Approval",
+    "avg_profile_approval":"Profile Approval",
     "avg_reviewed":"Reviewed",
     "avg_successful":"Successful",
     "avg_unsuccessful":"Unsuccessful",
@@ -250,7 +250,7 @@
     "last_48hr":"Last 48hr",
     "last_week":"Last Week",
     "published_on":"published on",
-    "stage_name_stage":"{{stageName}} stage",
+    "stage_name_stage":"{{stageName}} Stage",
     "days_v2":"days"
 
     
