@@ -300,8 +300,9 @@
 					</ng-template>
 				</hyr-primary-card-wrapper>
 			</div>
+
 			<div>
-				<hyr-scrollable-container-wrapper>
+				<hyr-scrollable-container-wrapper [withPadding]="false">
 					<ng-template #itemTemplate>
 						<div class="d-flex flex-column row-gap-1 calculation-container rounded-lg">
 							<hyr-primary-card-wrapper
@@ -473,6 +474,12 @@
 									</div>
 								</ng-template>
 							</hyr-primary-card-wrapper>
+							<hyr-no-results-found
+								*ngIf="!allData?.requisitionCalculation?.data?.docs?.length"
+								[noResultsFound]="!allData?.requisitionCalculation?.data?.docs?.length"
+								[withMinVH100]="false"
+								[withPadding]="false"
+							></hyr-no-results-found>
 						</div>
 					</ng-template>
 				</hyr-scrollable-container-wrapper>

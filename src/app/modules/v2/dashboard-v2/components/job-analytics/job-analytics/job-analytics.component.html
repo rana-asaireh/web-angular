@@ -237,15 +237,17 @@
 						label="others.more"
 						type="btn-secondary"
 						routerLink="/admin/dashboard/job-analytics/top-key-words-searched"
+						size="btn-md"
 					></hyr-button>
 				</div>
 				<hyr-analysis-bars
-					[analysisItem]="allData?.search"
+					[analysisItem]="allData"
 					[total]="allData?.search?.total_searches"
 					[limit]="2"
 					itemsRowGap="row-gap-3"
 					itemRowGap="row-gap-1"
 					[textBold]="true"
+					[withPadding]="false"
 				></hyr-analysis-bars>
 			</ng-template>
 		</hyr-primary-card-wrapper>
@@ -658,9 +660,13 @@
 						<div class="border-right pl-3 my-n3"></div>
 						<div class="col-12 col-lg-8 col-xl-6 pl-lg-3 pt-3 pt-xl-0">
 							<div class="d-flex flex-column row-gap-2">
-								<hyr-recruiter-gradient-bar></hyr-recruiter-gradient-bar>
-								<hyr-recruiter-gradient-bar></hyr-recruiter-gradient-bar>
-								<hyr-recruiter-gradient-bar></hyr-recruiter-gradient-bar>
+								<hyr-recruiter-gradient-bar
+									*ngFor="
+										let recruitmentConversionsItem of allData?.recruitment_conversions?.records
+											?.docs
+									"
+									[data]="recruitmentConversionsItem"
+								></hyr-recruiter-gradient-bar>
 							</div>
 						</div>
 						<div class="d-flex flex-column row-gap-2 col-12 col-lg-3 px-0 px-lg-4">

@@ -19,7 +19,7 @@
 			*ngFor="let item of data?.funnel_analysis; let index = index; let first = first"
 			[ngClass]="[first ? 'bg-primary' : 'bg-primary-' + (8 - index) * 10]"
 		>
-			<p class="ml-2 mb-1 font-weight-bolder" [ngClass]="[first ? 'text-white' : '']">{{ item.sum }}</p>
+			<p class="ml-2 mb-1 font-weight-bolder" [ngClass]="[first ? 'text-white' : '']">{{ item.count }}</p>
 			<p
 				class="ml-2 m-0 text-wrap text-truncate-lg-one-line tooltip-lg-none"
 				[ngbTooltip]="item?.stage?.translations?.[currentUserLanguage]?.name || item?.stage?.name"

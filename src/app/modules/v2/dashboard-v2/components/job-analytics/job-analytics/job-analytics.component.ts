@@ -35,6 +35,7 @@ export class JobAnalyticsComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		public route: ActivatedRoute,
 	) {}
+
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
 	applicationsStats!: { name: string; path: string }[];
 	modal!: NgbModalRef;
@@ -46,9 +47,9 @@ export class JobAnalyticsComponent implements OnInit {
 		class: string;
 	}[];
 	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
+
 	ngOnInit(): void {
 		this.dashboardV2Service.prepareApi.call();
-
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
 			this.dropdownYears.forEach(dropdownYear => {
@@ -128,6 +129,10 @@ export class JobAnalyticsComponent implements OnInit {
 			this.percentagesGender = this.dashboardV2Service.formatGenderPayload(
 				this.allData?.percentages?.applications?.gender?.buckets,
 			);
+
+			this.allData.common_keywords = this.allData?.search?.common_keywords?.docs?.map((item: any) => {
+				return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
+			});
 		});
 		this.jobListService.getStatuses().subscribe((data: any) => {
 			console.log(data);
