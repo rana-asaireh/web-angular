@@ -35,7 +35,7 @@
 				[showHeader]="false"
 				[withPadding]="false"
 				class="w-100 px-2 py-1 d-block"
-				*ngFor="let sharedJob of sharedJobsList.docs"
+				*ngFor="let sharedJob of sharedJobsList?.docs"
 			>
 				<ng-template #itemTemplate>
 					<hyr-shared-job-item [sharedJob]="sharedJob" [agency]="agencyId"></hyr-shared-job-item>
