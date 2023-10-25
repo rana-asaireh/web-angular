@@ -389,7 +389,6 @@ export class JobAnalyticsComponent implements OnInit {
 			.getApplicationsDetails({ ...objectWithoutNullableDataV2(params), ...this.route.snapshot.queryParams })
 			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
-					console.log('data', data);
 					this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(data);
 					this.modal.componentInstance.loading = false;
 					this.pagination.page = params.page || 1;
@@ -422,7 +421,6 @@ export class JobAnalyticsComponent implements OnInit {
 					this.modal.componentInstance.rows = this.dashboardV2Service.mapJobsDetailsToDashboardColumns(
 						elastic,
 					);
-					console.log('this.modal.componentInstance.rows', this.modal.componentInstance.rows);
 
 					this.pagination.page = params?.page || 1;
 					this.pagination.collectionSize = elastic?.hits?.total?.value;
@@ -465,7 +463,6 @@ export class JobAnalyticsComponent implements OnInit {
 	}
 
 	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
-		console.log(params);
 		this.modal.componentInstance.loading = true;
 		this.dashboardV2Service
 			.getRejectedOffersData({ params, ...this.route.snapshot.queryParams })
