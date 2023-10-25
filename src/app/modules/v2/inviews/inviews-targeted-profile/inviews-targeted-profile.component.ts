@@ -5,7 +5,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, WILD_SLIDER } from '@shared/constants/inputs';
-import { INVIEWS_LEVEL } from '@shared/constants/inviews';
+import { CULTURE_FITS, INVIEWS_LEVEL } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { BigFiveMapper, InviewsTargetedProfileGetModel, calculationResult } from '@shared/models/inviews.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -28,51 +28,53 @@ export class InviewsTargetedProfileComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: { exists: true },
 	};
-	agreeableness: DynamicInput = {
-		key: 'agreeableness',
-		label: '',
-		type: WILD_SLIDER,
-		config: {
-			hideTopLabel: true,
+	taregetedProfiles: DynamicInput[] = [
+		{
+			key: 'agreeableness',
+			label: '',
+			type: WILD_SLIDER,
+			config: {
+				hideTopLabel: true,
+			},
 		},
-	};
-	conscientiousness: DynamicInput = {
-		key: 'conscientiousness',
-		label: '',
-		type: WILD_SLIDER,
-		config: {
-			hideTopLabel: true,
+		{
+			key: 'conscientiousness',
+			label: '',
+			type: WILD_SLIDER,
+			config: {
+				hideTopLabel: true,
+			},
 		},
-	};
-	extroversion: DynamicInput = {
-		key: 'extroversion',
-		label: '',
-		type: WILD_SLIDER,
-		config: {
-			hideTopLabel: true,
+		{
+			key: 'extroversion',
+			label: '',
+			type: WILD_SLIDER,
+			config: {
+				hideTopLabel: true,
+			},
 		},
-	};
-	neuroticism: DynamicInput = {
-		key: 'neuroticism',
-		label: '',
-		type: WILD_SLIDER,
-		config: {
-			hideTopLabel: true,
+		{
+			key: 'neuroticism',
+			label: '',
+			type: WILD_SLIDER,
+			config: {
+				hideTopLabel: true,
+			},
 		},
-	};
-	openness: DynamicInput = {
-		key: 'openness',
-		label: '',
-		type: WILD_SLIDER,
-		config: {
-			hideTopLabel: true,
+		{
+			key: 'openness',
+			label: '',
+			type: WILD_SLIDER,
+			config: {
+				hideTopLabel: true,
+			},
 		},
-	};
+	];
+	CULTURE_FITS = CULTURE_FITS;
 	bigFive: BigFiveMapper | undefined;
 	calculation!: calculationResult;
 	INVIEWS_LEVEL = INVIEWS_LEVEL;
 	inviewsLoaded = false;
-
 	constructor(
 		public translateService: TranslateService,
 		public activeModal: NgbActiveModal,

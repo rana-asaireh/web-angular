@@ -22,21 +22,21 @@ export class InviewsSubscriptionHeaderComponent implements OnChanges {
 	changeBackgroundClass(): void {
 		if (this.subscription) {
 			const timeToEnd = this.timeBetweenTwoDates();
-			this.subscriptionClass = 'bg-subscription-active';
+			this.subscriptionClass = 'bg-success-10';
 
 			if (
 				(this.subscription.days !== 0 && timeToEnd < this.subscription.days / 3) ||
 				(this.subscription.no_of_credits !== 0 &&
 					this.subscription.no_of_credits / 3 < this.subscription.used_credits)
 			) {
-				this.subscriptionClass = 'bg-subscription-nocredit';
+				this.subscriptionClass = 'bg-warning-10';
 			}
 			if (
 				this.subscription?.status === 'NOT_ACTIVE' ||
 				!this.inviewsService.checkSubscription(this.subscription)
 			) {
 				this.expired = true;
-				this.subscriptionClass = 'bg-subscription-expire';
+				this.subscriptionClass = 'bg-danger-10';
 			}
 		}
 	}

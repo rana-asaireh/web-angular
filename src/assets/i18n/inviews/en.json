@@ -23,7 +23,7 @@
         "candidate_invitation" :"Candidate Invitation",
         "are_you_sure_to_invite_candidate" :"Are you sure to invite candidate ?",
         "inviews_targeted_profile":"Inviews Targeted Profile",
-        "create_targeted_profile" : "Create Targeted Profile",
+        "create_targeted_profile_v1" : "Add New Inviews Targeted Profile",
         "update_targeted_profile" : "Update Targeted Profile",
         "targeted_profile_name" : "Targeted Profile Name",
         "choose_target_profile" :"Choose the Targeted Profile", 
