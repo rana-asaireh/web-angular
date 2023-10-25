@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup } from '@angular/forms';
 import { InputBase, Option } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
@@ -196,7 +196,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 		}
 	}
 
-	get field(): any {
+	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
 	}
 }

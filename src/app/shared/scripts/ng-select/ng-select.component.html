@@ -4,6 +4,7 @@
 	[class.ng-has-value]="hasValue"
 	class="ng-select-container dropdown-lg"
 	[class.fit-height-content]="multiple"
+	[ngClass]="[field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : 'is-untouched']"
 >
 	<div class="ng-value-container">
 		<div class="ng-placeholder">{{ placeholder | translate }}</div>
