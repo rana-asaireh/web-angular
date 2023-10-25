@@ -104,7 +104,7 @@
 		>
 			{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
 		</span>
-		<span class="text-primary" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
+		<span class="text-primary px-1" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">
 			({{ checkBox.secondary_label | translate }})
 		</span>
 	</span>
