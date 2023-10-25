@@ -23,7 +23,7 @@
 					<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
 				</div>
 			</div>
-			<div class="d-flex flex-wrap mt-2 row-gap-2">
+			<div class="d-flex flex-wrap mt-2 row-gap-2 pb-4">
 				<ng-container *ngFor="let item of analysisItem">
 					<div class="col-12 col-xl-6 col-xxxl-3 px-1" *ngIf="item.rejected > 0">
 						<div class="text-danger p-2 border-dashed-danger rounded-lg">

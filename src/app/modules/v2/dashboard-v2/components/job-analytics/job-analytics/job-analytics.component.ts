@@ -46,7 +46,7 @@ export class JobAnalyticsComponent implements OnInit {
 		class: string;
 	}[];
 	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
-	dropdownStageTemplates = ['recruitmentFunnelStageTemplate'];
+	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate'];
 	selectedRecruiters: { [key: string]: SelectedFilterTag } = {};
 	selectedJobs: { [key: string]: SelectedFilterTag } = {};
 	selectedRecruitersTags: SelectedFilterTag[] = [];
@@ -322,6 +322,15 @@ export class JobAnalyticsComponent implements OnInit {
 		},
 	};
 	recruitmentFunnelStageTemplate: DynamicInput = {
+		key: 'stage_template',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: '',
+		config: {
+			hideTopLabel: true,
+			classes: 'h-md',
+		},
+	};
+	hiringStatusStageTemplate: DynamicInput = {
 		key: 'stage_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',

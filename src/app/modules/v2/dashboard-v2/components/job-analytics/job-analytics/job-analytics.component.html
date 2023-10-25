@@ -475,7 +475,7 @@
 		</div>
 	</div>
 
-	<div class="d-flex flex-wrap no-gutters">
+	<div class="d-flex flex-wrap no-gutters row-gap-2">
 		<div class="d-flex flex-column no-gutters col-12 col-lg-9 pr-lg-2 row-gap-2">
 			<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_details' | translate }}</h5>
 			<div class="d-flex flex-wrap row-gap-2 row-col-3 mx-n2">
@@ -533,8 +533,16 @@
 			</div>
 		</div>
 	</div>
-
-	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.current_hiring_status' | translate }}</h5>
+	<div class="d-flex justify-content-between flex-wrap">
+		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.current_hiring_status' | translate }}</h5>
+		<div class="col-12 col-xl-2">
+			<hyr-dynamic-input-painter
+				[inputData]="hiringStatusStageTemplate"
+				[formGroup]="formGroup"
+				(dropDownChanged)="sectionsFilterApiTemplate({inputs:[hiringStatusStageTemplate],$event,apiPath:apiPaths.dashboard.currentHiringStatus,wantedKey:'current_hiring_status'})"
+			></hyr-dynamic-input-painter>
+		</div>
+	</div>
 	<div class="d-flex flex-wrap align-items-center row-gap-2 mx-n2">
 		<div
 			class="col-12 col-lg-4 px-2"
@@ -563,12 +571,12 @@
 	</div>
 
 	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.funnel_analytics' | translate }}</h5>
-	<div class="d-flex flex-wrap mx-n2">
+	<div class="d-flex flex-wrap mx-n2 row-gap-2">
 		<div class="col-12 col-lg-4 px-2">
 			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
 					<h5 class="font-weight-bolder">{{ 'dashboard.recruitment_funnel' | translate }}</h5>
-					<div class="px-0 px-md-2 col-12 col-md-4 col-xl-5">
+					<div class="px-0 px-md-2 col-12 col-md-4 col-xl-6">
 						<hyr-dynamic-input-painter
 							[inputData]="recruitmentFunnelStageTemplate"
 							[formGroup]="formGroup"
