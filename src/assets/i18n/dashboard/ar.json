@@ -250,6 +250,7 @@
         "published_on":"تم النشر بتاريخ",
         "stage_name_stage":"مرحله {{stageName}}",
         "days_v2":"يوم",
-        "jobs_vs_applications_v2":"الوظائف مقابل الطلبات"
+        "jobs_vs_applications_v2":"الوظائف مقابل الطلبات",
+        "average_time_to_hire":"متوسط الوقت للتوظيف"   
         }
 }
