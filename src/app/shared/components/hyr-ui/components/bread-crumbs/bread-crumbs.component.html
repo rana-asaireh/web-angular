@@ -3,8 +3,9 @@
 		<a
 			[routerLink]="nav.navigation"
 			class="text-uppercase"
-			[ngClass]="[nav.isActive ? 'text-primary' : 'text-color']"
-			>{{ nav.label | translate }}</a
+			[ngClass]="[nav.isActive ? 'text-primary' : 'text-color', isLast ? 'pointer-events-none' : '']"
+		>
+			{{ nav.label | translate }}</a
 		>
 		<span class="m-2 arrow fs-20 text-color" *ngIf="!isLast"></span>
 	</ng-container>

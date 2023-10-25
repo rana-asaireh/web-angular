@@ -442,4 +442,20 @@ export class DashboardV2Service {
 			}),
 		);
 	}
+
+	getTopKeywordsSearchedList(params: any): Observable<any> {
+		return this.http.get(apiPaths.dashboard.TotalKeywordSearch, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
+
+	getVacancyAnalysisList(params: any): Observable<any> {
+		return this.http.get(apiPaths.dashboard.vacanciesAnalysis, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

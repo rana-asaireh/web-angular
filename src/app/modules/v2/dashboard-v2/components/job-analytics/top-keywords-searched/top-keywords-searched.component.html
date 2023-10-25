@@ -1,8 +1,8 @@
-<div class="h-100 d-flex flex-column text-left text-wrap">
+<div class="h-100 text-left text-wrap">
 	<hyr-bread-crumbs
 		[navs]="[
 			{ label: 'dashboard.dashboard', navigation: '/admin/dashboard' },
-			{ label: 'dashboard.applicant_analysis', navigation: '/' },
+			{ label: 'dashboard.applicant_analysis', navigation: '/admin/dashboard/job-analytics' },
 			{
 				label: 'dashboard.top_keywords_searched',
 				navigation: '/admin/dashboard/job-analytics/top-key-words-searched',
@@ -10,29 +10,30 @@
 			}
 		]"
 	></hyr-bread-crumbs>
+
 	<hyr-page-header-wrapper
 		[canShowFilter]="false"
 		[canShowSearch]="true"
 		(resetSearch)="reset($event)"
-		[searchInputValue]="searchInputValue"
+		[searchInputValue]="term"
 	>
 	</hyr-page-header-wrapper>
 
-	<!-- <hyr-no-results-found
-		*ngIf="!isLoading && !TopKeywordsSearchedList?.docs?.length"
-		class="flex-grow-1"
-		[noResultsFound]="!isLoading && !TopKeywordsSearchedList?.docs?.length"
-		wraperClasses="h-100"
+	<hyr-no-results-found
+		[noResultsFound]="!TopKeywordsSearchedList?.docs?.length && !isLoading"
+	></hyr-no-results-found>
+
+	<div
+		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-3 mt-3 mx-n2"
+		*ngIf="TopKeywordsSearchedList?.docs?.length"
 	>
-	</hyr-no-results-found> -->
-	<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-3 mt-3 mx-n2">
 		<div *ngFor="let value of values" class="d-flex flex-column">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" class="w-100 p-2 d-block">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column row-gap-1 py-2">
-						<div class="d-flex justify-content-between fs-14 mb-2">
-							<span class="font-weight-bold"> {{ value?.name }}</span>
-							<span class="text-primary">
+						<div class="d-flex justify-content-between fs-14 mb-2 no-gutters">
+							<span class="font-weight-bold text-wrap"> {{ value?.name }}</span>
+							<span class="text-primary pl-3 col-auto">
 								{{ value.percentage }}
 								%
 							</span>
@@ -43,13 +44,14 @@
 			</hyr-primary-card-wrapper>
 		</div>
 	</div>
-	<!-- <hyr-pagination
-		*ngIf="TopKeywordsSearchedList"
-		class="d-flex justify-content-end text-capitalize flex-fill"
+
+	<hyr-pagination
+		*ngIf="TopKeywordsSearchedList && TopKeywordsSearchedList.totalPages > 1"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
-		[maxSize]="5"
-	></hyr-pagination> -->
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
 </div>

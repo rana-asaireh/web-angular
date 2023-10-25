@@ -1,31 +1,47 @@
-<div class="d-flex flex-column no-gutters p-2 row-gap-2">
-	<hyr-bread-crumbs
-		[navs]="[
-			{ label: 'dashboard.dashboard', navigation: '/admin/dashboard' },
-			{ label: 'dashboard.vacancy_analysis', navigation: '/admin/dashboard/job-analytics', isActive: true }
-		]"
-	></hyr-bread-crumbs>
-	<div class="col-6">
-		<hyr-search-input [canShowSearch]="true"></hyr-search-input>
-	</div>
-	<table class="table text-left">
-		<tr>
-			<th scope="col" class="text-headings table-header-item col-5">
-				{{ 'dashboard.country_name' | translate }}
-			</th>
-			<th scope="col" class="text-headings table-header-item with-icon">
-				{{ 'dashboard.filled_vacancies' | translate }}
-			</th>
-			<th scope="col" class="text-headings table-header-item with-icon">
-				{{ 'dashboard.unfilled_vacancies' | translate }}
-			</th>
-		</tr>
-		<tbody>
-			<tr class="table-row" *ngFor="let _ of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]">
-				<td>Haiti</td>
-				<td>492</td>
-				<td>826</td>
+<div class="text-left">
+	<hyr-no-results-found [noResultsFound]="!VacancyAnalysisList?.docs?.length && !isLoading"></hyr-no-results-found>
+
+	<div class="d-flex flex-column no-gutters row-gap-2">
+		<hyr-bread-crumbs
+			[navs]="[
+				{ label: 'dashboard.dashboard', navigation: '/admin/dashboard' },
+				{ label: 'dashboard.vacancy_analysis', navigation: '/admin/dashboard/job-analytics', isActive: true }
+			]"
+		></hyr-bread-crumbs>
+
+		<div class="col-6">
+			<hyr-search-input [canShowSearch]="true" (resetSearch)="reset($event)"></hyr-search-input>
+		</div>
+
+		<table class="table text-left" *ngIf="VacancyAnalysisList?.docs?.length">
+			<tr>
+				<th scope="col" class="text-headings table-header-item col-5">
+					{{ 'dashboard.country_name' | translate }}
+				</th>
+				<th scope="col" class="text-headings table-header-item with-icon">
+					{{ 'dashboard.filled_vacancies' | translate }}
+				</th>
+				<th scope="col" class="text-headings table-header-item with-icon">
+					{{ 'dashboard.unfilled_vacancies' | translate }}
+				</th>
 			</tr>
-		</tbody>
-	</table>
+			<tbody>
+				<tr class="table-row" *ngFor="let item of VacancyAnalysisList?.docs">
+					<td>{{ item.name }}</td>
+					<td>{{ item.closed_vacancies }}</td>
+					<td>{{ item.open_vacancies }}</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<hyr-pagination
+		*ngIf="VacancyAnalysisList && VacancyAnalysisList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
 </div>
