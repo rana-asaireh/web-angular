@@ -1,6 +1,5 @@
 @use "sass:map";
 @import 'variables.scss';
-
 .bg-transparent {
 	background-color: transparent;
 }
@@ -92,7 +91,8 @@
 
 @for $i from 1 through 9 {
 	.bg-primary-#{$i*10} {
-		background-color: rgba($primary, calc($i / 10));
+		// background-color: rgba($local-primary, calc($i / 10));
+		background-color: color-mix(in srgb, var(--primary), #0000 calc(90% - ($i * 10%)));
 	}
 	.bg-danger-#{$i*10} {
 		background-color: rgba($danger, calc($i / 10));
@@ -100,8 +100,6 @@
 	.bg-warning-#{$i*10} {
 		background-color: rgba($warning, calc($i / 10));
 	}
-}
-@for $i from 1 through 9 {
 	.bg-success-#{$i*10} {
 		background-color: rgba($success-color, calc($i / 10));
 	}

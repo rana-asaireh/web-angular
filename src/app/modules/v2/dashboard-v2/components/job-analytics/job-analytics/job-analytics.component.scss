@@ -2,7 +2,7 @@
 
 .icon-inside-icon {
 	left: 9px;
-	top: 10px;
+	top: 14px;
 }
 
 .hiring-status-count-container {
@@ -20,4 +20,8 @@
 		border-bottom: $border-width solid $border-color;
 		width: 100%;
 	}
+}
+.date-container {
+	min-width: 133px;
+	min-height: 90px;
 }

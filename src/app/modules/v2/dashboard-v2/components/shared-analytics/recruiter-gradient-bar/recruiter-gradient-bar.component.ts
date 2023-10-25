@@ -1,4 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-recruiter-gradient-bar',
@@ -6,33 +8,11 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./recruiter-gradient-bar.component.scss'],
 })
 export class RecruiterGradientBarComponent implements OnInit {
-	@Input() data = {
-		doc_count: 131,
-		active_jobs_ageing: {
-			buckets: [
-				{
-					key: 'Applied',
-
-					doc_count: 120,
-				},
-				{
-					key: 'Reviewed',
-
-					doc_count: 100,
-				},
-				{
-					key: 'Successful',
-
-					doc_count: 60,
-				},
-				{
-					key: 'Unsuccessful',
-					doc_count: 10,
-				},
-			],
-		},
-	};
-	constructor() {}
-
-	ngOnInit(): void {}
+	@Input() data: any;
+	currentUserLanguage = '';
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	constructor(private currentUserService: CurrentUserService) {}
+	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 }

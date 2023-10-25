@@ -1,26 +1,35 @@
-<div class="d-flex w-100 justify-content-between py-5 position-relative" style="height: 226px">
-	<div *ngFor="let data of dataList">
-		<div class="d-flex align-items-end justify-content-center h-100">
-			<div
-				*ngIf="chartProperties.firstChartKey"
-				class="bg-primary position-relative d-flex align-items-center justify-content-center rounded-top"
-				[ngStyle]="{'width':'30px','height':getHeight(data?.[chartProperties.firstChartKey],totalOpenedVacancies)+'%'}"
-			>
-				<span class="position-absolute" style="top: -20px"> {{data?.[chartProperties.firstChartKey]}}</span>
+<hyr-scrollable-container-wrapper
+	><ng-template #itemTemplate>
+		<div class="d-flex w-100 gap-4 py-5 position-relative pb-3 justify-content-between" style="height: 226px">
+			<div *ngFor="let data of dataList">
+				<div class="d-flex align-items-end justify-content-center h-100">
+					<div
+						*ngIf="chartProperties.firstChartKey"
+						class="bg-primary position-relative d-flex align-items-center justify-content-center rounded-top"
+						[ngStyle]="{'width':'30px','height':getHeight(data?.[chartProperties.firstChartKey])+'%'}"
+					>
+						<span class="position-absolute" style="top: -20px">
+							{{data?.[chartProperties.firstChartKey]}}</span
+						>
+					</div>
+					<div
+						*ngIf="chartProperties.secondChartKey"
+						class="bg-primary-20 position-relative d-flex align-items-center justify-content-center rounded-top"
+						[ngStyle]="{'width':'30px','height':getHeight(data?.[chartProperties.secondChartKey])+'%'}"
+					>
+						<span
+							class="position-absolute"
+							style="top: -20px"
+							>{{data?.[chartProperties.secondChartKey]}}</span
+						>
+					</div>
+				</div>
+				<p class="my-3 text-color text-center">{{ data.key_as_string }}</p>
 			</div>
-			<div
-				*ngIf="chartProperties.secondChartKey"
-				class="bg-primary-20 position-relative d-flex align-items-center justify-content-center rounded-top"
-				[ngStyle]="{'width':'30px','height':getHeight(data?.[chartProperties.secondChartKey],totalClosedVacancies)+'%'}"
-			>
-				<span class="position-absolute" style="top: -20px">{{data?.[chartProperties.secondChartKey]}}</span>
-			</div>
+			<hr class="position-absolute w-100" style="bottom: 31px" />
 		</div>
-		<p class="my-3 text-color text-center">{{ data.key_as_string }}</p>
-	</div>
-	<hr class="position-absolute w-100" style="bottom: 31px" />
-	<div></div>
-</div>
+	</ng-template>
+</hyr-scrollable-container-wrapper>
 <div class="d-flex gap-4 mt-3 align-items-center justify-content-center">
 	<div *ngIf="chartProperties?.firstChartDescription" class="d-flex align-items-center gap-1">
 		<div class="gradient-box bg-primary"></div>

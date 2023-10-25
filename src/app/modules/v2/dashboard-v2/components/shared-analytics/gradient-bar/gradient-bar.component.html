@@ -1,12 +1,14 @@
 <div class="d-flex w-100 item-container">
-	<div
-		class="item d-flex align-items-center pr-5"
-		*ngFor="let data of data?.active_jobs_ageing?.buckets; let index = index"
-		[style]="{ width: getWidth(data.doc_count) + '%' }"
-		[ngClass]="'bg-primary-' + (index + 1) * 10"
-	>
-		<span class="ml-2">{{ data.doc_count }}</span>
-	</div>
+	<ng-container *ngFor="let data of data?.active_jobs_ageing?.buckets; let index = index">
+		<div
+			class="item d-flex align-items-center"
+			*ngIf="data.doc_count"
+			[style]="{ width: getWidth(data.doc_count) + '%' }"
+			[ngClass]="'bg-primary-' + (index + 1) * 10"
+		>
+			<span class="ml-2">{{ data.doc_count }}</span>
+		</div>
+	</ng-container>
 </div>
 <div class="d-flex justify-content-between mt-3">
 	<div

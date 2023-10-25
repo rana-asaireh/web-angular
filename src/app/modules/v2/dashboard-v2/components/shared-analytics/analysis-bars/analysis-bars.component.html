@@ -1,4 +1,4 @@
-<hyr-scrollable-container-wrapper>
+<hyr-scrollable-container-wrapper [withPadding]="false">
 	<ng-template #itemTemplate>
 		<div class="template-container">
 			<div class="page-head fs-16 font-weight-bold">{{ title || analysisItem?.name | translate }}</div>
@@ -6,16 +6,16 @@
 				<div class="d-flex flex-column" [ngClass]="[itemsRowGap]">
 					<div
 						*ngFor="let value of valuesToPopulate"
-						class="d-flex flex-column px-3"
-						[ngClass]="[itemRowGap]"
+						class="d-flex flex-column"
+						[ngClass]="[itemRowGap, withPadding ? 'px-3' : '']"
 					>
-						<div class="d-flex justify-content-between fs-13">
-							<span [ngClass]="[textBold ? 'font-weight-bold' : '']">
-								{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span
+						<div class="d-flex justify-content-between fs-13 no-gutters">
+							<span [ngClass]="[textBold ? 'font-weight-bold' : '']" class="col-10 text-break">
+								{{ value?.name || value?.value?.buckets[0]?.key || value?.key || value._id }}</span
 							>
 							<span>
 								{{
-									value?.percentage || (value?.doc_count / total) * 100
+									value?.percentage || ((value?.doc_count || value?.count) / total) * 100
 										| number: NUMBER_ROUND_2_DIGITS
 								}}
 								%
@@ -23,7 +23,7 @@
 						</div>
 						<ngb-progressbar
 							height="8px"
-							[value]="value?.percentage || (value?.doc_count / total) * 100"
+							[value]="value?.percentage || ((value?.doc_count || value?.count) / total) * 100"
 						></ngb-progressbar>
 					</div>
 				</div>
@@ -31,7 +31,8 @@
 					label="dashboard.no_statistics_available"
 					labelClasses="fs-18"
 					[icon]="{ size: 'fs-35', name: 'show_chart' }"
-					[noResultsFound]="!valuesToPopulate.length"
+					[noResultsFound]="!valuesToPopulate?.length"
+					[withMinVH100]="false"
 				></hyr-no-results-found>
 			</div>
 		</div>

@@ -25,66 +25,66 @@ export const dashboardSchema: FiltersSchema[] = [
 			},
 		] as DynamicInput[],
 	},
-	{
-		key: 'org_structure',
-		label: 'org_structure',
-		filter_inputs: [
-			{
-				key: 'recruiter_name',
-				label: 'recruiter_name',
-				filter_inputs: [
-					{
-						config: { hideTopLabel: true },
-						key: 'recruiter_name',
-						label: 'recruiter_name',
-						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-						answer: [],
-						dropdown_values_key: DROPDOWN_VALUES.LOCATIONS,
-						schemaConfig: {},
-					},
-				] as DynamicInput[],
-			},
-			{
-				config: { hideTopLabel: true },
-				key: 'org_structure',
-				label: 'org_structure',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				answer: [],
-				dataSource: 'orgStructure',
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
-	{
-		key: 'country',
-		label: 'country',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'country',
-				label: 'country',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
-				answer: [],
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
-	{
-		key: 'city',
-		label: 'city',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'city',
-				label: 'city',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
-				answer: [],
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
+	// {
+	// 	key: 'org_structure',
+	// 	label: 'org_structure',
+	// 	filter_inputs: [
+	// 		{
+	// 			key: 'recruiter_name',
+	// 			label: 'recruiter_name',
+	// 			filter_inputs: [
+	// 				{
+	// 					config: { hideTopLabel: true },
+	// 					key: 'recruiter_name',
+	// 					label: 'recruiter_name',
+	// 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+	// 					answer: [],
+	// 					dropdown_values_key: DROPDOWN_VALUES.LOCATIONS,
+	// 					schemaConfig: {},
+	// 				},
+	// 			] as DynamicInput[],
+	// 		},
+	// 		{
+	// 			config: { hideTopLabel: true },
+	// 			key: 'org_structure',
+	// 			label: 'org_structure',
+	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+	// 			answer: [],
+	// 			dataSource: 'orgStructure',
+	// 			schemaConfig: {},
+	// 		},
+	// 	] as DynamicInput[],
+	// },
+	// {
+	// 	key: 'country',
+	// 	label: 'country',
+	// 	filter_inputs: [
+	// 		{
+	// 			config: { hideTopLabel: true },
+	// 			key: 'country',
+	// 			label: 'country',
+	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+	// 			dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+	// 			answer: [],
+	// 			schemaConfig: {},
+	// 		},
+	// 	] as DynamicInput[],
+	// },
+	// {
+	// 	key: 'city',
+	// 	label: 'city',
+	// 	filter_inputs: [
+	// 		{
+	// 			config: { hideTopLabel: true },
+	// 			key: 'city',
+	// 			label: 'city',
+	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+	// 			dropdown_values_key: DROPDOWN_VALUES.CITIES,
+	// 			answer: [],
+	// 			schemaConfig: {},
+	// 		},
+	// 	] as DynamicInput[],
+	// },
 	{
 		key: 'sector',
 		label: 'sector',
@@ -115,36 +115,36 @@ export const dashboardSchema: FiltersSchema[] = [
 			},
 		] as DynamicInput[],
 	},
-	{
-		key: 'by_user',
-		label: 'by_user',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'by_user',
-				label: 'by_user',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-				answer: [],
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
-	{
-		key: 'job_status',
-		label: 'job_status',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'job_status',
-				label: 'job_status',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-				answer: [],
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
+	// {
+	// 	key: 'by_user',
+	// 	label: 'by_user',
+	// 	filter_inputs: [
+	// 		{
+	// 			config: { hideTopLabel: true },
+	// 			key: 'by_user',
+	// 			label: 'by_user',
+	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+	// 			dropdown_values_key: ,
+	// 			answer: [],
+	// 			schemaConfig: {},
+	// 		},
+	// 	] as DynamicInput[],
+	// },
+	// {
+	// 	key: 'job_status',
+	// 	label: 'job_status',
+	// 	filter_inputs: [
+	// 		{
+	// 			config: { hideTopLabel: true },
+	// 			key: 'job_status',
+	// 			label: 'job_status',
+	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+	// 			dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+	// 			answer: [],
+	// 			schemaConfig: {},
+	// 		},
+	// 	] as DynamicInput[],
+	// },
 	{
 		key: 'job_type',
 		label: 'job_type',

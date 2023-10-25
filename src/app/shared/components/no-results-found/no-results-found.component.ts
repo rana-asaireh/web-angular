@@ -16,6 +16,8 @@ export class NoResultsFoundComponent implements OnInit {
 	};
 	@Input() secondaryLabel = '';
 	@Input() isShowNoFoundmessage = true;
+	@Input() withMinVH100 = true;
+	@Input() withPadding = true;
 	@ContentChild('customTemplate') customTemplateRef!: TemplateRef<any>;
 	constructor() {}
 

@@ -1,31 +1,44 @@
-<div class="position-relative">
-	<div class="h-100 w-100 position-absolute"></div>
-	<div class="d-flex flex-column justify-content-center">
-		<div
-			class="my-1 primary-radius p-2 rounded-right"
-			style="min-width: 97px"
-			[ngStyle]="{ width: item.percentage + '%' }"
-			[ngClass]="[
-				i === 0 ? 'bg-primary-90' : '',
-				i !== 0 && item.name !== 'rejected' ? 'bg-primary-' + (100 - (i + 1) * 10) : '',
-				item.name === 'rejected' ? 'bg-danger-100 text-danger' : 'text-white'
+<hyr-scrollable-container-wrapper>
+	<ng-template #itemTemplate>
+		<div class="position-relative mb-1 p-3" style="max-height: 300px">
+			<div class="d-flex flex-column justify-content-center px-1">
+				<div
+					class="my-1 primary-radius p-2 rounded-right border"
+					style="min-width: 110px"
+					[ngStyle]="{ width: item.percentage + '%' }"
+					[ngClass]="[
+				i === 0 ? 'bg-primary-90 text-white' : '',
+				i !== 0 && item.name !== 'rejected' ? 'bg-primary-' + (100 - (i + 1) * 10) + ' text-black' : '',
+				item.name === 'rejected' ? 'bg-danger-100 text-danger' : '',
 			]"
-			*ngFor="let item of analysisItem?.values; index as i"
-		>
-			<span class="font-weight-bold"
-				>{{ item.count }}
-				<span *ngIf="item.percentage">({{ item.percentage | number: NUMBER_ROUND_2_DIGITS }}%)</span></span
-			>
-			<p class="m-0">{{ item.name }}</p>
-			<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
-		</div>
-	</div>
-	<div class="d-flex flex-wrap mt-2 row-gap-2">
-		<div class="col-12 col-xl-6 col-xxxl-3 px-1" *ngFor="let m of [1, 2, 3, 4]">
-			<div class="text-danger p-2 border-dashed-danger rounded-lg">
-				<p class="m-0">1050</p>
-				<p class="m-0">Applications</p>
+					*ngFor="let item of analysisItem; index as i"
+				>
+					<span class="font-weight-bold"
+						>{{ item.count }}
+						<span *ngIf="item.percentage"
+							>({{ item.percentage | number: NUMBER_ROUND_2_DIGITS }}%)</span
+						></span
+					>
+					<p class="m-0">{{ item?.translations?.[currentLang]?.name || item.name }}</p>
+					<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
+				</div>
+			</div>
+			<div class="d-flex flex-wrap mt-2 row-gap-2 pb-4">
+				<ng-container *ngFor="let item of analysisItem">
+					<div class="col-12 col-xl-6 col-xxxl-3 px-1" *ngIf="item.rejected > 0">
+						<div class="text-danger p-2 border-dashed-danger rounded-lg">
+							<p class="m-0">{{ item.rejected }}</p>
+							<p class="m-0">{{ item?.translations?.[currentLang]?.name || item.name }}</p>
+						</div>
+					</div>
+				</ng-container>
 			</div>
 		</div>
-	</div>
-</div>
+		<hyr-no-results-found
+			[withMinVH100]="false"
+			[withPadding]="false"
+			[noResultsFound]="!analysisItem?.length"
+			*ngIf="!analysisItem?.length"
+		></hyr-no-results-found>
+	</ng-template>
+</hyr-scrollable-container-wrapper>

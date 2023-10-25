@@ -1,72 +1,40 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 
 @Component({
 	selector: 'hyr-versus-bar',
 	templateUrl: './versus-bar.component.html',
 	styleUrls: ['./versus-bar.component.scss'],
 })
-export class VersusBarComponent implements OnInit {
-	@Input() dataList = [
-		{
-			closed_vacancies: 128,
-			open_vacancies: 50,
-			key: '60db6728070e030025f120dd',
-			key_as_string: 'Afghanistan',
-		},
-		{
-			closed_vacancies: 18,
-			open_vacancies: 60,
-			key: '60db6728070e030025f120e1',
-			key_as_string: 'Angola',
-		},
-		{
-			closed_vacancies: 10,
-			open_vacancies: 200,
-			key: '60db6728070e030025f120de',
-			key_as_string: 'Albania',
-		},
-		{
-			closed_vacancies: 1,
-			open_vacancies: 300,
-			key: '638476510f2949acec06e2a2',
-			key_as_string: 'noor city',
-		},
-		{
-			closed_vacancies: 0,
-			open_vacancies: 10,
-			key: '6384e71bbbb6f14e44694588',
-			key_as_string: 'DANA',
-		},
-	];
+export class VersusBarComponent implements OnChanges {
+	@Input() dataList!: any[];
 	@Input() chartProperties!: {
 		firstChartKey?: string;
 		secondChartKey?: string;
 		firstChartDescription?: string;
 		secondChartDescription?: string;
+		firstChartMax: number;
+		secondChartMax?: number;
 	};
-	totalOpenedVacancies = 0;
-	totalClosedVacancies = 0;
+	rational = 0;
 
 	constructor() {}
-
-	ngOnInit(): void {
-		this.dataList.forEach((element: any) => {
-			if (this.chartProperties?.firstChartKey) {
-				this.totalOpenedVacancies =
-					element?.[this.chartProperties?.firstChartKey] > this.totalOpenedVacancies
-						? element?.[this.chartProperties?.firstChartKey]
-						: this.totalOpenedVacancies;
-			}
-			if (this.chartProperties?.secondChartKey) {
-				this.totalClosedVacancies =
-					element?.[this.chartProperties?.secondChartKey] > this.totalOpenedVacancies
-						? element?.[this.chartProperties?.secondChartKey]
-						: this.totalOpenedVacancies;
-			}
-		});
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.chartProperties?.currentValue) {
+			this.rational = this.getRational();
+		}
 	}
 
-	getHeight(value: number, total: number): number {
-		return Math.ceil((value / total) * 100);
+	getHeight(value: number): number {
+		return Math.ceil((value / this.rational) * 100);
+	}
+	getRational(): number {
+		if (
+			this.chartProperties?.firstChartMax &&
+			this.chartProperties?.secondChartMax &&
+			this.chartProperties?.firstChartMax > this.chartProperties?.secondChartMax
+		) {
+			return this.chartProperties.firstChartMax;
+		}
+		return this.chartProperties.secondChartMax || this.chartProperties.firstChartMax;
 	}
 }

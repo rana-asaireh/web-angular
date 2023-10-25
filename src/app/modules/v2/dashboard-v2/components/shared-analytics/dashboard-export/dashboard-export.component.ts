@@ -12,7 +12,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 export class DashboardExportComponent {
 	@Input() path!: string;
 	@Input() params = {};
-	@Input() dashboardFilterQueryString!: string;
+	@Input() dashboardFilterQueryString!: { [key: string]: string | number };
 
 	constructor(
 		private dashboardService: DashboardV2Service,
@@ -24,8 +24,7 @@ export class DashboardExportComponent {
 		this.dashboardService
 			.exportToExcel({
 				path: this.path,
-				params: this.params,
-				dashboardFilterQueryString: this.dashboardFilterQueryString,
+				params: { ...this.params, ...this.dashboardFilterQueryString },
 			})
 			.subscribe(
 				() => {
