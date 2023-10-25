@@ -13,9 +13,9 @@ import { getPaginationInitials } from '@shared/constants/general';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { SelectedFilterTag } from '@shared/models/tag.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -31,7 +31,6 @@ export class JobAnalyticsComponent implements OnInit {
 	constructor(
 		private router: Router,
 		private dashboardV2Service: DashboardV2Service,
-		private jobListService: JobPostListService,
 		private currentUserService: CurrentUserService,
 		public route: ActivatedRoute,
 	) {}
@@ -46,6 +45,11 @@ export class JobAnalyticsComponent implements OnInit {
 		class: string;
 	}[];
 	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
+	dropdownStageTemplates = ['recruitmentFunnelStageTemplate'];
+	selectedRecruiters: { [key: string]: SelectedFilterTag } = {};
+	selectedJobs: { [key: string]: SelectedFilterTag } = {};
+	selectedRecruitersTags: SelectedFilterTag[] = [];
+	selectedJobsTags: SelectedFilterTag[] = [];
 	ngOnInit(): void {
 		this.dashboardV2Service.prepareApi.call();
 
@@ -61,6 +65,39 @@ export class JobAnalyticsComponent implements OnInit {
 					});
 					this[dropdownYear] = { ...this[dropdownYear] };
 				}
+			});
+
+			this.jobsByCountriesAndCitiesStatus.options = this.allData?.job_status?.map((item: any) => {
+				return {
+					_id: item?._id,
+					option: item?.translations?.[this.currentLang].name,
+				};
+			});
+			this.jobsByCountriesAndCitiesStatus = { ...this.jobsByCountriesAndCitiesStatus };
+
+			this.recruitmentJobs.options = this.allData?.public_job_post?.hits?.hits?.map((hit: any) => {
+				return {
+					_id: hit._id,
+					option: hit._source.basic_details?.title,
+				};
+			});
+			this.recruitmentJobs = { ...this.recruitmentJobs };
+			this.recruitmentRecruiter.options = this.allData?.recruiters_list?.docs?.map((recruiter: any) => {
+				return {
+					_id: recruiter._id,
+					option: recruiter.full_name,
+				};
+			});
+			this.recruitmentRecruiter = { ...this.recruitmentRecruiter };
+
+			this.dropdownStageTemplates.forEach(stageTemplateInput => {
+				this[stageTemplateInput].options = this.allData?.template_list?.docs?.map((stages: any) => {
+					return {
+						_id: stages?._id,
+						option: stages?.translations?.[this.currentLang]?.name,
+					};
+				});
+				this[stageTemplateInput] = { ...this[stageTemplateInput] };
 			});
 
 			this.jobDetails = [
@@ -128,16 +165,6 @@ export class JobAnalyticsComponent implements OnInit {
 			this.percentagesGender = this.dashboardV2Service.formatGenderPayload(
 				this.allData?.percentages?.applications?.gender?.buckets,
 			);
-		});
-		this.jobListService.getStatuses().subscribe((data: any) => {
-			console.log(data);
-			this.jobsByCountriesAndCitiesStatus.options = data.map((item: any) => {
-				return {
-					_id: item?._id,
-					option: item?.translations?.[this.currentLang].name,
-				};
-			});
-			this.jobsByCountriesAndCitiesStatus = { ...this.jobsByCountriesAndCitiesStatus };
 		});
 	}
 	dashboardSchema = dashboardSchema;
@@ -293,8 +320,8 @@ export class JobAnalyticsComponent implements OnInit {
 			classes: 'h-md',
 		},
 	};
-	recruitmentFunnel: DynamicInput = {
-		key: 'recruitment_funnel',
+	recruitmentFunnelStageTemplate: DynamicInput = {
+		key: 'stage_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
 		config: {
@@ -428,7 +455,18 @@ export class JobAnalyticsComponent implements OnInit {
 			});
 		this.modal.componentInstance.loading = false;
 	}
-	log(event: any): void {
-		console.log(event);
+	addValuesToArray(data: { selectedArrayKey: string; selectedArrayTagsKey: string; $event: any }): void {
+		if (!this[data.selectedArrayKey][data.$event.event.id]) {
+			this[data.selectedArrayKey][data.$event.event.id] = {
+				key: '',
+				label: data.$event.input.options.find((item: any) => item._id === data.$event.event.id).option,
+				id: data.$event.event.id,
+			};
+			this[data.selectedArrayTagsKey] = this.Object.values(this[data.selectedArrayKey]);
+		}
+	}
+	removeValueFromArray(data: { selectedArrayKey: string; selectedArrayTagsKey: string; $event: any }): void {
+		delete this[data.selectedArrayKey][data.$event.id];
+		this[data.selectedArrayTagsKey] = this.Object.values(this[data.selectedArrayKey]);
 	}
 }

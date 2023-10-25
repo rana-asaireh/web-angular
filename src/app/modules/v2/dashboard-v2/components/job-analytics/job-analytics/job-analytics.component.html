@@ -259,7 +259,7 @@
 					{{ 'dashboard.jobs_vs_applications_v2' | translate }}
 				</p>
 				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2">
-					<div class="col-12 col-lg-6 col-xl-3 px-2">
+					<div class="col-12 col-lg-6 col-xl-3 col-xxl-4 px-2">
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsFilter"
 							[formGroup]="formGroup"
@@ -563,13 +563,14 @@
 	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.funnel_analytics' | translate }}</h5>
 	<div class="d-flex flex-wrap mx-n2">
 		<div class="col-12 col-lg-4 px-2">
-			<hyr-primary-card-wrapper [withH100]="true">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
 					<h5 class="font-weight-bolder">{{ 'dashboard.recruitment_funnel' | translate }}</h5>
 					<div class="px-0 px-md-2 col-12 col-md-4 col-xl-5">
 						<hyr-dynamic-input-painter
-							[inputData]="recruitmentFunnel"
+							[inputData]="recruitmentFunnelStageTemplate"
 							[formGroup]="formGroup"
+							(dropDownChanged)="sectionsFilterApiTemplate({inputs:[recruitmentFunnelStageTemplate],$event,apiPath:apiPaths.dashboard.funnelAnalytics,wantedKey:'funnel_analytics'})"
 						></hyr-dynamic-input-painter>
 					</div>
 				</ng-template>
@@ -579,7 +580,7 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-lg-4 px-2">
-			<hyr-primary-card-wrapper [withH100]="true">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false" [withPadding]="false">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder">{{ 'dashboard.length_of_recruitment_process' | translate }}</span>
 				</ng-template>
@@ -589,14 +590,14 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-lg-4 px-2">
-			<hyr-primary-card-wrapper [withH100]="true">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder">{{ 'dashboard.recruitment_metrics' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
-							<div class="d-flex flex-wrap no-gutters" style="max-height: 300px">
+							<div class="d-flex flex-wrap no-gutters p-3" style="max-height: 300px">
 								<div
 									class="col-12 p-2"
 									[ngClass]="[last && index % 2 === 0 ? '' : 'col-lg-6']"
@@ -613,7 +614,6 @@
 											rounded: true
 										}"
 									></hyr-dashboard-info-card>
-									{{item?.translations?.[currentLang]?.name | json}}
 								</div>
 							</div>
 						</ng-template>
@@ -633,25 +633,27 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex row-gap-3 flex-wrap flex-xl-nowrap no-gutters">
 						<div class="d-flex flex-column col-12 col-lg-3 row-gap-2">
-							<hyr-dynamic-input-painter [inputData]="recruitmentRecruiter" [formGroup]="formGroup">
+							<hyr-dynamic-input-painter
+								[inputData]="recruitmentRecruiter"
+								[formGroup]="formGroup"
+								(dropDownChanged)="addValuesToArray({selectedArrayTagsKey:'selectedRecruitersTags',selectedArrayKey:'selectedRecruiters',$event})"
+							>
 							</hyr-dynamic-input-painter>
 							<hyr-search-tags-container
 								[showKey]="false"
-								[selectedTags]="[
-									{ key: 'test', label: 'raymond', id: 'test' },
-									{ key: 'test', label: 'mohannad', id: 'test' },
-									{ key: 'test', label: 'bello', id: 'test' }
-								]"
+								[selectedTags]="selectedRecruitersTags"
+								(cancelClicked)="removeValueFromArray({selectedArrayTagsKey:'selectedRecruitersTags',selectedArrayKey:'selectedRecruiters',$event})"
 							></hyr-search-tags-container>
-							<hyr-dynamic-input-painter [inputData]="recruitmentJobs" [formGroup]="formGroup">
+							<hyr-dynamic-input-painter
+								[inputData]="recruitmentJobs"
+								[formGroup]="formGroup"
+								(dropDownChanged)="addValuesToArray({selectedArrayTagsKey:'selectedJobsTags',selectedArrayKey:'selectedJobs',$event})"
+							>
 							</hyr-dynamic-input-painter>
 							<hyr-search-tags-container
 								[showKey]="false"
-								[selectedTags]="[
-									{ key: 'test', label: 'raymond', id: 'test' },
-									{ key: 'test', label: 'mohannad', id: 'test' },
-									{ key: 'test', label: 'bello', id: 'test' }
-								]"
+								[selectedTags]="selectedJobsTags"
+								(cancelClicked)="removeValueFromArray({selectedArrayTagsKey:'selectedJobsTags',selectedArrayKey:'selectedJobs',$event})"
 							></hyr-search-tags-container>
 							<hyr-button label="dashboard.compare"></hyr-button>
 						</div>
