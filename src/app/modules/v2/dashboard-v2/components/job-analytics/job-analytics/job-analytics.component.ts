@@ -279,9 +279,6 @@ export class JobAnalyticsComponent implements OnInit {
 		},
 		answer: ['yearly'],
 	};
-	// jobsByCountriesAndCitiesFilterUpdated($event):void{
-	// 	this.dashboardV2Service.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:'2023',jobs_by_country_to:'2023'	})
-	// }
 	jobsByCountriesAndCitiesStatus: DynamicInput = {
 		key: 'jobs_by_country_status',
 		placeholder: 'dashboard.job_status',
@@ -460,11 +457,11 @@ export class JobAnalyticsComponent implements OnInit {
 		this.modal.componentInstance.loading = false;
 	}
 	addValuesToArray(data: { selectedArrayKey: string; selectedArrayTagsKey: string; $event: any }): void {
-		if (!this[data.selectedArrayKey][data.$event.event.id]) {
+		if (data.$event.event.id && !this[data.selectedArrayKey][data.$event.event.id]) {
 			this[data.selectedArrayKey][data.$event.event.id] = {
 				key: '',
-				label: data.$event.input.options.find((item: any) => item._id === data.$event.event.id).option,
-				id: data.$event.event.id,
+				label: data?.$event?.input?.options?.find((item: any) => item._id === data.$event.event.id)?.option,
+				id: data?.$event?.event?.id,
 			};
 			this[data.selectedArrayTagsKey] = this.Object.values(this[data.selectedArrayKey]);
 		}
@@ -472,5 +469,12 @@ export class JobAnalyticsComponent implements OnInit {
 	removeValueFromArray(data: { selectedArrayKey: string; selectedArrayTagsKey: string; $event: any }): void {
 		delete this[data.selectedArrayKey][data.$event.id];
 		this[data.selectedArrayTagsKey] = this.Object.values(this[data.selectedArrayKey]);
+	}
+	compareButtonClicked(): void {
+		this.dashboardV2Service.templateApi(
+			apiPaths.dashboard.recruitmentConversions,
+			{ job_posts: Object.keys(this.selectedJobs), recruiters: Object.keys(this.selectedRecruiters), limit: '3' },
+			'recruitment_conversions',
+		);
 	}
 }

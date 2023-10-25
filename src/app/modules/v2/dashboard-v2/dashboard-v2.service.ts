@@ -264,7 +264,7 @@ export class DashboardV2Service {
 		},
 	};
 
-	templateApi(url: string, params?: { [key: string]: string }, wantedKey?: string): void {
+	templateApi(url: string, params?: { [key: string]: string | string[] }, wantedKey?: string): void {
 		this.http.get(url, { params }).subscribe(data => {
 			if (wantedKey) {
 				this.allData = { ...this.allData, [wantedKey]: data };

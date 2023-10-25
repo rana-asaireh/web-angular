@@ -657,7 +657,7 @@
 								[selectedTags]="selectedJobsTags"
 								(cancelClicked)="removeValueFromArray({selectedArrayTagsKey:'selectedJobsTags',selectedArrayKey:'selectedJobs',$event})"
 							></hyr-search-tags-container>
-							<hyr-button label="dashboard.compare"></hyr-button>
+							<hyr-button label="dashboard.compare" (clicked)="compareButtonClicked()"></hyr-button>
 						</div>
 						<div class="border-right pl-3 my-n3"></div>
 						<div class="col-12 col-lg-8 col-xl-6 pl-lg-3 pt-3 pt-xl-0">
