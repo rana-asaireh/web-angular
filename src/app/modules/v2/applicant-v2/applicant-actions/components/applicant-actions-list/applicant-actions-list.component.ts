@@ -807,7 +807,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);
 		if (unsuccessfulStage) {
-			ref.componentInstance.stage = unsuccessfulStage?.name;
+			ref.componentInstance.stage = unsuccessfulStage;
 		}
 		ref.result
 			.then(reason => {
