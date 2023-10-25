@@ -19,7 +19,12 @@
 				iconPosition="right"
 				(clicked)="isFilterOpen = true"
 			></hyr-button>
-			<hyr-button label="dashboard.export" icon="ri-download-line" iconPosition="right"></hyr-button>
+			<hyr-button
+				(clicked)="exportToExcel()"
+				label="dashboard.export"
+				icon="ri-download-line"
+				iconPosition="right"
+			></hyr-button>
 		</div>
 	</div>
 

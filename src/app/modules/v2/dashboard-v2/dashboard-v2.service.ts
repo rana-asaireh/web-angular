@@ -268,10 +268,8 @@ export class DashboardV2Service {
 		this.http.get(url, { params }).subscribe(data => {
 			if (wantedKey) {
 				this.allData = { ...this.allData, [wantedKey]: data };
-				console.log(this.allData);
 			} else {
 				this.allData = { ...this.allData, ...data };
-				console.log(this.allData);
 			}
 			this.allDataObservable$.next(this.allData);
 		});
@@ -367,13 +365,12 @@ export class DashboardV2Service {
 		];
 		return modal;
 	}
+
 	getRejectedOffersData({
 		params,
 	}: {
 		params: { [key: string]: string | number };
 	}): Observable<DashboardRejectedOffersList> {
-		console.log(params);
-
 		return this.http
 			.get<DashboardRejectedOffersList>(`${apiPaths.dashboard.getRjectedOffers}`, {
 				params,
@@ -384,6 +381,7 @@ export class DashboardV2Service {
 				}),
 			);
 	}
+
 	mapRejectedOffersToDashboardColumns(rejectedOffersData: DashboardRejectedOffersList): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 
