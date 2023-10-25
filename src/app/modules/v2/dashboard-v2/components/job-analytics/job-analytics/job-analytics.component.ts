@@ -27,6 +27,7 @@ export class JobAnalyticsComponent implements OnInit {
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
 	Object = Object;
+	apiPaths = apiPaths;
 	constructor(
 		private router: Router,
 		private dashboardV2Service: DashboardV2Service,
@@ -38,13 +39,29 @@ export class JobAnalyticsComponent implements OnInit {
 	applicationsStats!: { name: string; path: string }[];
 	modal!: NgbModalRef;
 	pagination = getPaginationInitials();
-	percentagesgGender!: { key: string; percentage: number }[];
-
+	percentagesGender!: {
+		key: string;
+		percentage: number;
+		iconClass: { icon: string; color: string };
+		class: string;
+	}[];
+	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter'];
 	ngOnInit(): void {
 		this.dashboardV2Service.prepareApi.call();
 
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
+			this.dropdownYears.forEach(dropdownYear => {
+				if (this.allData?.years_dropdown && !this[dropdownYear].options?.length) {
+					this[dropdownYear].options = this.allData?.years_dropdown.map((item: any) => {
+						return {
+							_id: item,
+							option: item,
+						};
+					});
+					this[dropdownYear] = { ...this[dropdownYear] };
+				}
+			});
 
 			this.jobDetails = [
 				{
@@ -108,16 +125,9 @@ export class JobAnalyticsComponent implements OnInit {
 				},
 			];
 
-			this.percentagesgGender = this.allData?.percentages?.applications?.gender?.buckets
-				.map((bucket: any) => {
-					return {
-						key: bucket.value?.buckets[0].key,
-						percentage: Number(
-							((bucket.value?.buckets[0].doc_count / this.allData?.percentages?.total) * 100).toFixed(1),
-						),
-					};
-				})
-				.slice(0, 3);
+			this.percentagesGender = this.dashboardV2Service.formatGenderPayload(
+				this.allData?.percentages?.applications?.gender?.buckets,
+			);
 		});
 		this.jobListService.getStatuses().subscribe((data: any) => {
 			this.jobsByCountriesAndCitiesStatus.options = data.map((item: any, index: number) => {
@@ -134,11 +144,15 @@ export class JobAnalyticsComponent implements OnInit {
 		title: 'Filter',
 	};
 	isFilterOpen = false;
-	vacancyAnalysisFilterChanged($event: any): void {
+	sectionsFilterApiTemplate(data: { inputs: DynamicInput[]; $event: any; apiPath: string; wantedKey: string }): void {
+		const paramObject = {};
+		data.inputs.forEach((input: DynamicInput) => {
+			paramObject[input.key] = this.formGroup?.value?.[input.key];
+		});
 		this.dashboardV2Service.templateApi(
-			apiPaths.dashboard.vacanciesCountryCity,
-			{ vacancy_analysis_type: $event.event.value, vacancy_analysis_year: '2023' },
-			'total_vacancies_by_country_city',
+			data.apiPath,
+			{ ...paramObject, [data.$event.input.key]: data.$event.event.value || data.$event.event.id },
+			data.wantedKey,
 		);
 	}
 	formGroup = new FormGroup({});
@@ -157,16 +171,19 @@ export class JobAnalyticsComponent implements OnInit {
 		},
 		answer: ['country'],
 	};
-	year: DynamicInput = {
-		key: 'year',
+	vacancyAnalysisYear: DynamicInput = {
+		key: 'vacancy_analysis_year',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
 		config: {
 			hideTopLabel: true,
+			canClearAll: false,
+			isSearchable: false,
 		},
+		answer: ['2023'],
 	};
 	applicationStatsFilter: DynamicInput = {
-		key: 'sort',
+		key: 'time_frame',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		label: '',
 		config: {
@@ -179,14 +196,18 @@ export class JobAnalyticsComponent implements OnInit {
 				{ value: 'custom', label: 'dashboard.custom' },
 			],
 		},
+		answer: ['all_time'],
 	};
 	applicationStatsYearFilter: DynamicInput = {
-		key: 'application_stats_year_filter',
+		key: 'year',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
 		config: {
 			hideTopLabel: true,
+			canClearAll: false,
+			isSearchable: false,
 		},
+		answer: ['2023'],
 	};
 	jobsByCountriesAndCitiesFilter: DynamicInput = {
 		key: 'jobsByCountriesAndCitiesFilter',
@@ -196,13 +217,12 @@ export class JobAnalyticsComponent implements OnInit {
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [
-				{ value: 'all_time', label: 'dashboard.all_time' },
 				{ value: 'yearly', label: 'dashboard.yearly' },
-				{ value: 'quarterly', label: 'dashboard.quarterly' },
 				{ value: 'custom', label: 'dashboard.custom' },
 			],
 			classes: 'h-md',
 		},
+		answer: ['yearly'],
 	};
 	// jobsByCountriesAndCitiesFilterUpdated($event):void{
 	// 	this.dashboardV2Service.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:'2023',jobs_by_country_to:'2023'	})
@@ -381,5 +401,8 @@ export class JobAnalyticsComponent implements OnInit {
 				}
 			});
 		this.modal.componentInstance.loading = false;
+	}
+	log(event: any): void {
+		console.log(event);
 	}
 }

@@ -113,6 +113,7 @@ export interface DynamicInputConfigs {
 	boldLabel?: boolean;
 	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
 	horizontalOn?: breakPoints;
+	dateType?: 'range' | 'single';
 }
 
 export interface Validations {

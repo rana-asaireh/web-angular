@@ -126,7 +126,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 
 	generateInputSchema(): void {
 		const searchable = !!this.inputData?.searchable;
-		console.log('this.inputData', this.inputData);
 		switch (this.inputData?.type) {
 			case this.inputBuilderTypes.TEXT_INPUT:
 			case this.inputBuilderTypes.FREE_TEXT:

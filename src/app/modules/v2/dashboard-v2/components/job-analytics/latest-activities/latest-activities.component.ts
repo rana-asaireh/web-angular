@@ -6,8 +6,9 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./latest-activities.component.scss'],
 })
 export class LatestActivitiesComponent implements OnInit {
-	@Input() data!: any;
+	@Input() item!: any;
 	@Input() currentLang!: any;
+	showProcessLog = false;
 	constructor() {}
 
 	ngOnInit(): void {}

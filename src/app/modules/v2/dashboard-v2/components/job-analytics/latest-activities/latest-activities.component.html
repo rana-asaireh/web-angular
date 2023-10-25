@@ -1,10 +1,10 @@
-<div class="mb-3" *ngFor="let item of data">
+<div class="mb-3">
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex no-gutters flex-wrap bg-primary-100 p-3">
+			<div class="d-flex no-gutters flex-wrap bg-primary-100 p-3 border-bottom rounded-top">
 				<div class="col-9">
 					<p class="font-weight-bold text-wrap">
-						{{ item?.job_post.basic_details?.title }}
+						{{ item?.job_post?.basic_details?.title }}
 					</p>
 					<p class="color-text font-weight-lighter">
 						{{ item?.job_post?.basic_details?.org_structure?.name }}
@@ -33,10 +33,17 @@
 					label="man_power_plan.view_details"
 					class="ml-auto"
 					icon="ri-arrow-down-s-line"
+					(clicked)="showProcessLog = !showProcessLog"
 				></hyr-button>
 			</div>
-			<hyr-application-process-logs [application]="item?.job_application" [jobPost]="item?.job_post">
-			</hyr-application-process-logs>
+			<div class="p-4 bg-primary-100 border-top" *ngIf="showProcessLog">
+				<hyr-application-process-logs
+					*ngIf="item?.job_application && item?.job_application?.job_post"
+					[application]="item?.job_application"
+					[jobPost]="item?.job_application?.job_post"
+				>
+				</hyr-application-process-logs>
+			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 </div>

@@ -106,7 +106,7 @@
 			<ng-template #itemTemplate>
 				<hyr-dashboard-info-card
 					[info]="{
-						count: allData?.job_analysis?.active_vacancies_breakdoun?.number_of_vacancies,
+						count: allData?.job_analysis?.active_vacancies_breakdown?.number_of_vacancies,
 						description: 'dashboard.no_of_vacancies',
 						rounded: true
 					}"
@@ -115,9 +115,9 @@
 					<hyr-info-with-icon
 						class="col-12"
 						[info]="{
-							icon: 'ri-user-2-line',
-							description: 'dashboard.no_of_unfilled_vacancies',
-							count: allData?.job_analysis?.active_vacancies_breakdoun?.open_vacancies,
+							icon: 'ri-user-2-fill',
+							description: 'dashboard.no_of_filled_vacancies',
+							count: allData?.job_analysis?.active_vacancies_breakdown?.closed_vacancies,
 							backgroundClass: 'bg-info-5',
 							textColor: 'text-info'
 						}"
@@ -125,9 +125,9 @@
 					<hyr-info-with-icon
 						class="col-12"
 						[info]="{
-							icon: 'ri-user-2-fill',
-							description: 'dashboard.no_of_filled_vacancies',
-							count: allData?.job_analysis?.active_vacancies_breakdoun?.closed_vacancies,
+							icon: 'ri-user-2-line',
+							description: 'dashboard.no_of_unfilled_vacancies',
+							count: allData?.job_analysis?.active_vacancies_breakdown?.open_vacancies,
 							backgroundClass: 'bg-info-5',
 							textColor: 'text-info'
 						}"
@@ -145,14 +145,15 @@
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="vacancyAnalysisCountryCity"
-								(checkboxUpdated)="vacancyAnalysisFilterChanged($event)"
+								(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[vacancyAnalysisCountryCity,vacancyAnalysisYear],$event,apiPath:apiPaths.dashboard.vacanciesCountryCity,wantedKey:'total_vacancies_by_country_city'})"
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
 						<div class="col-12 col-xxl-4 col-xxxl-4 px-1">
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
-								[inputData]="year"
+								[inputData]="vacancyAnalysisYear"
+								(dropDownChanged)="sectionsFilterApiTemplate({inputs:[vacancyAnalysisCountryCity,vacancyAnalysisYear],$event,apiPath:apiPaths.dashboard.vacanciesCountryCity,wantedKey:'total_vacancies_by_country_city'})"
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
@@ -174,14 +175,10 @@
 						firstChartKey: 'open_vacancies',
 						secondChartKey: 'closed_vacancies',
 						firstChartDescription: 'dashboard.filled_vacancies',
-						secondChartDescription: 'dashboard.unfilled_vacancies'
+						secondChartDescription: 'dashboard.unfilled_vacancies',
+						firstChartMax: allData?.total_vacancies_by_country_city?.max_open_vacancies,
+						secondChartMax: allData?.total_vacancies_by_country_city?.max_closed_vacancies
 					}"
-					[rational]="
-						allData?.total_vacancies_by_country_city?.max_open_vacancies >
-						allData?.total_vacancies_by_country_city?.max_closed_vacancies
-							? allData?.total_vacancies_by_country_city?.max_open_vacancies
-							: allData?.total_vacancies_by_country_city?.max_closed_vacancies
-					"
 					[dataList]="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city"
 				></hyr-versus-bar>
 			</ng-template>
@@ -194,7 +191,7 @@
 			<ng-template #itemTemplate>
 				<hyr-dashboard-info-card
 					[info]="{
-						count: allData?.job_analysis?.expired_vacancies_breakdoun?.number_of_vacancies,
+						count: allData?.job_analysis?.expired_vacancies_breakdown?.number_of_vacancies,
 						description: 'dashboard.no_of_expired_jobs',
 						background: 'bg-danger-100',
 						countTextColor: 'text-danger',
@@ -208,7 +205,7 @@
 						[info]="{
 							icon: 'ri-checkbox-circle-fill',
 							description: 'dashboard.vacancies_hired_for',
-							count: allData?.job_analysis?.expired_vacancies_breakdoun?.closed_vacancies,
+							count: allData?.job_analysis?.expired_vacancies_breakdown?.closed_vacancies,
 							backgroundClass: 'bg-success-100',
 							textColor: 'text-success'
 						}"
@@ -218,7 +215,7 @@
 						[info]="{
 							icon: 'ri-user-add-line',
 							description: 'dashboard.vacancies_still_vacant',
-							count: allData?.job_analysis?.expired_vacancies_breakdoun?.open_vacancies,
+							count: allData?.job_analysis?.expired_vacancies_breakdown?.open_vacancies,
 							backgroundClass: 'bg-primary-100',
 							textColor: 'text-primary'
 						}"
@@ -226,10 +223,7 @@
 				</div>
 				<hr class="mx-n3" />
 				<div>
-					<div class="d-flex justify-content-between align-items-baseline">
-						<h6 class="mb-3">{{ 'dashboard.candidate_searches' | translate }}</h6>
-						<hyr-button label="others.more" type="btn-secondary"></hyr-button>
-					</div>
+					<h6 class="mb-3">{{ 'dashboard.candidate_searches' | translate }}</h6>
 					<hyr-dashboard-info-card
 						[info]="{
 							count: allData?.search?.total_searches,
@@ -262,13 +256,14 @@
 		<ng-template #headerTemplate>
 			<div class="d-flex flex-wrap flex-lg-nowrap no-gutters w-100 align-items-baseline row-gap-2">
 				<p class="col-12 col-lg-2 m-0 font-weight-bolder">
-					{{ 'dashboard.jobs_vs_applications' | translate }}
+					{{ 'dashboard.jobs_vs_applications_new' | translate }}
 				</p>
 				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2">
 					<div class="col-12 col-lg-6 col-xl-5 px-2">
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsFilter"
 							[formGroup]="formGroup"
+							(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsYearFilter],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="col-12 col-lg-4 col-xl-3 px-2">
@@ -276,6 +271,7 @@
 							[inputData]="applicationStatsYearFilter"
 							[formGroup]="formGroup"
 							size="md"
+							(dropDownChanged)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsYearFilter],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
@@ -285,11 +281,14 @@
 			<div class="d-flex flex-wrap flex-lg-nowrap row-gap-2">
 				<div class="col-12 col-lg-7">
 					<hyr-versus-bar
+						[dataList]="allData?.jobs_vs_applications?.stats"
 						[chartProperties]="{
-							firstChartKey: 'open_vacancies',
-							secondChartKey: 'closed_vacancies',
+							firstChartKey: 'job_post',
+							secondChartKey: 'job_application',
 							firstChartDescription: 'dashboard.jobs',
-							secondChartDescription: 'dashboard.applications'
+							secondChartDescription: 'dashboard.applications',
+							firstChartMax: allData?.jobs_vs_applications?.max_docs?.job_post,
+							secondChartMax: allData?.jobs_vs_applications?.max_docs?.job_applications
 						}"
 					></hyr-versus-bar>
 				</div>
@@ -368,9 +367,9 @@
 					</div>
 					<hyr-versus-bar
 						[dataList]="allData?.jobs_by_country"
-						[rational]="allData?.jobs_by_country_total_count"
 						[chartProperties]="{
-							firstChartKey: 'doc_count'
+							firstChartKey: 'doc_count',
+							firstChartMax: allData?.jobs_by_country_max_docs
 						}"
 					></hyr-versus-bar>
 				</ng-template>
@@ -391,8 +390,9 @@
 						<ng-template #itemTemplate>
 							<div style="max-height: 300px">
 								<hyr-latest-activities
-									[data]="allData?.latest_activities?.docs"
+									[item]="item"
 									[currentLang]="currentLang"
+									*ngFor="let item of allData?.latest_activities?.docs"
 								></hyr-latest-activities>
 							</div>
 						</ng-template>
@@ -428,35 +428,22 @@
 				>
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-wrap no-gutters row-gap-2">
-						<div class="col-12 col-lg-6 px-1">
-							<div class="d-flex bg-purple-100 p-3 align-items-center gap-1 rounded-lg">
-								<i class="ri-men-fill text-purple fs-45"></i>
+						<div
+							[ngClass]="[isLast ? '' : 'col-lg-6']"
+							class="col-12 px-1"
+							*ngFor="let gender of percentagesGender; let isLast = last"
+						>
+							<div
+								[ngClass]="[gender?.class ?? '']"
+								class="d-flex p-3 align-items-center gap-1 rounded-lg"
+							>
+								<i
+									class="fs-45"
+									[ngClass]="[gender?.iconClass?.color ?? '',gender?.iconClass?.icon ?? '']"
+								></i>
 								<div>
-									<p class="font-weight-bold fs-34 mb-1">
-										{{ percentagesgGender?.[0]?.percentage }}%
-									</p>
-									<p class="m-0">{{ percentagesgGender?.[0]?.key }}</p>
-								</div>
-							</div>
-						</div>
-						<div class="col-12 col-lg-6 px-1">
-							<div class="d-flex bg-danger-100 p-3 align-items-center gap-1 rounded-lg">
-								<i class="ri-women-fill text-danger fs-45"></i>
-								<div>
-									<p class="font-weight-bold fs-34 mb-1">
-										{{ percentagesgGender?.[1]?.percentage }}%
-									</p>
-									<p class="m-0">{{ percentagesgGender?.[1]?.key }}</p>
-								</div>
-							</div>
-						</div>
-						<div class="col-12 px-1">
-							<div class="d-flex p-3 align-items-center gap-1 border rounded-lg">
-								<div>
-									<p class="font-weight-bold fs-34 mb-1">
-										{{ percentagesgGender?.[2]?.percentage }}%
-									</p>
-									<p class="m-0">{{ percentagesgGender?.[2]?.key }}</p>
+									<p class="font-weight-bold fs-34 mb-1">{{ gender?.percentage }}%</p>
+									<p class="m-0">{{ gender?.key }}</p>
 								</div>
 							</div>
 						</div>
