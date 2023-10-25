@@ -1,5 +1,8 @@
 <div class="d-lg-flex h-100 mx-n1" *ngIf="agency">
 	<div class="col-12 col-lg-3 px-1">
+		<div class="d-flex d-lg-none w-100 justify-content-end">
+			<hyr-back></hyr-back>
+		</div>
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" class="w-100 px-2 py-1">
 			<ng-template #itemTemplate>
 				<div class="d-flex col-12 justify-content-between p-3">
@@ -66,10 +69,12 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
-	<div class="d-flex flex-column col-12 col-lg-9 mt-3">
+	<div class="d-flex flex-column mt-3">
 		<div class="d-flex justify-content-between align-items-center px-2">
 			<h5 class="mb-0 text-left">{{ 'man_power_plan.details' | translate }}</h5>
-			<hyr-back></hyr-back>
+			<div class="d-none d-lg-block">
+				<hyr-back></hyr-back>
+			</div>
 		</div>
 		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" class="w-100 px-2 py-1 d-block">
 			<ng-template #itemTemplate>
