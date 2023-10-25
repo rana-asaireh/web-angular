@@ -430,4 +430,12 @@ export class DashboardV2Service {
 			};
 		});
 	}
+
+	getRecruitmentConversionsList(params: any): Observable<any> {
+		return this.http.get(apiPaths.dashboard.recruitmentConversions, { params }).pipe(
+			map((data: any) => {
+				return data;
+			}),
+		);
+	}
 }

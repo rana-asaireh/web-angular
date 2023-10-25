@@ -251,8 +251,7 @@
     "last_week":"Last Week",
     "published_on":"published on",
     "stage_name_stage":"{{stageName}} Stage",
-    "days_v2":"days"
-
-    
+    "days_v2":"days",
+    "average_time_to_hire":"Average Time To Hire"   
 }
 }

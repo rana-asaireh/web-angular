@@ -251,6 +251,7 @@
         "stage_name_stage":"مرحله {{stageName}}",
         "days_v2":"يوم",
         "jobs_vs_applications_v2":"الوظائف مقابل الطلبات",
+        "average_time_to_hire":"متوسط الوقت للتوظيف"   ,
         "recruiter_moved_candidate_name_to_stage_name_stage":"  تم نقل {{candidateName}}  الى مرحلة  {{stageName }} بواسطة  {{recruiter}} " 
         }
 }

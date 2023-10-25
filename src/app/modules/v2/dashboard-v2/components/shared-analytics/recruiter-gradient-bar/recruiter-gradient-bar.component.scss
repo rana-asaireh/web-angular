@@ -1,8 +1,7 @@
 @import 'variables.scss';
 .item-container {
 	.item {
-		height: 26px;
-
+		height: 63px;
 		&:first-child {
 			border-top-left-radius: $border-radius-md;
 			border-bottom-left-radius: $border-radius-md;
