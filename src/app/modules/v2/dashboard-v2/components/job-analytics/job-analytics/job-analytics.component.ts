@@ -8,13 +8,20 @@ import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
-import { NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { getPaginationInitials } from '@shared/constants/general';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { STAGE_ORDER } from '@shared/constants/stages';
+import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SelectedFilterTag } from '@shared/models/tag.model';
 
 @Component({
@@ -33,8 +40,12 @@ export class JobAnalyticsComponent implements OnInit {
 		private dashboardV2Service: DashboardV2Service,
 		private currentUserService: CurrentUserService,
 		public route: ActivatedRoute,
+		private translateService: TranslateService,
+		private modalService: NgbModal,
+		private stagesBuilderService: StagesBuilderService,
+		private toastService: ToastService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
-
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
 	applicationsStats!: { name: string; path: string }[];
 	modal!: NgbModalRef;
@@ -51,6 +62,8 @@ export class JobAnalyticsComponent implements OnInit {
 	selectedJobs: { [key: string]: SelectedFilterTag } = {};
 	selectedRecruitersTags: SelectedFilterTag[] = [];
 	selectedJobsTags: SelectedFilterTag[] = [];
+	websiteSettings!: WebsiteSettings;
+
 	ngOnInit(): void {
 		this.dashboardV2Service.prepareApi.call();
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
@@ -170,11 +183,15 @@ export class JobAnalyticsComponent implements OnInit {
 				return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
 			});
 		});
+		this.websiteSettingsService.getWebsiteSettings().subscribe((websiteSetting: WebsiteSettings) => {
+			this.websiteSettings = websiteSetting;
+		});
 	}
 	dashboardSchema = dashboardSchema;
 	offCanvasSchema: OffcanvasWrapper = {
 		title: 'Filter',
 	};
+
 	isFilterOpen = false;
 	sectionsFilterApiTemplate(data: {
 		inputs: DynamicInput[];
@@ -465,6 +482,61 @@ export class JobAnalyticsComponent implements OnInit {
 			});
 		this.modal.componentInstance.loading = false;
 	}
+
+	exportToExcel(): void {
+		if (this.websiteSettings.stage_templates_enabled) {
+			this.stagesBuilderService
+				.getTemplates({ limit: '1000' })
+				.subscribe((stageTemplateList: StageTemplateList) => {
+					const stageTemplateInput: DynamicInput = {
+						key: 'stage_templates',
+						label: 'man_power_plan.stage_template',
+						type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+						options: stageTemplateList.docs.map((template: StageTemplate) => {
+							return {
+								_id: template._id || '',
+								option: template.name,
+							};
+						}),
+						config: {
+							multiple: true,
+							closeOnSelect: false,
+						},
+					};
+					const modalReference = this.modalService.open(ModalComponent);
+					modalReference.componentInstance.type = MODAL_TYPES.FORM;
+					modalReference.componentInstance.inputs = [stageTemplateInput];
+					modalReference.componentInstance.header = this.translateService.instant(
+						'man_power_plan.stage_template',
+					);
+					modalReference.result
+						.then((formValue: { stage_templates: string[] }) => {
+							this.submitExportRequest(formValue.stage_templates);
+						})
+						.catch(() => {});
+				});
+		} else {
+			this.submitExportRequest();
+		}
+	}
+
+	submitExportRequest(stageTemplates?: string[]): void {
+		let params = this.route.snapshot.queryParams;
+		if (stageTemplates?.length) {
+			params = { ...params, stage_templates: stageTemplates };
+		}
+		this.dashboardV2Service
+			.exportToExcel({
+				params,
+				path: apiPaths.dashboard.exportDashboardJobs,
+			})
+			.subscribe(() => {
+				this.toastService.show(this.translateService.instant('dashboard.export_dashboard_to_excel'), {
+					classname: 'bg-success text-light',
+				});
+			});
+	}
+
 	addValuesToArray(data: { selectedArrayKey: string; selectedArrayTagsKey: string; $event: any }): void {
 		if (data.$event.event.id && !this[data.selectedArrayKey][data.$event.event.id]) {
 			this[data.selectedArrayKey][data.$event.event.id] = {
@@ -475,10 +547,12 @@ export class JobAnalyticsComponent implements OnInit {
 			this[data.selectedArrayTagsKey] = this.Object.values(this[data.selectedArrayKey]);
 		}
 	}
+
 	removeValueFromArray(data: { selectedArrayKey: string; selectedArrayTagsKey: string; $event: any }): void {
 		delete this[data.selectedArrayKey][data.$event.id];
 		this[data.selectedArrayTagsKey] = this.Object.values(this[data.selectedArrayKey]);
 	}
+
 	compareButtonClicked(): void {
 		this.dashboardV2Service.templateApi(
 			apiPaths.dashboard.recruitmentConversions,
