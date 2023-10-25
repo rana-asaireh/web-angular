@@ -1,6 +1,4 @@
 <div class="text-left">
-	<hyr-no-results-found [noResultsFound]="!VacancyAnalysisList?.docs?.length && !isLoading"></hyr-no-results-found>
-
 	<div class="d-flex flex-column no-gutters row-gap-2">
 		<hyr-bread-crumbs
 			[navs]="[
@@ -34,6 +32,7 @@
 			</tbody>
 		</table>
 	</div>
+	<hyr-no-results-found [noResultsFound]="!VacancyAnalysisList?.docs?.length && !isLoading"></hyr-no-results-found>
 
 	<hyr-pagination
 		*ngIf="VacancyAnalysisList && VacancyAnalysisList.totalPages > 1"

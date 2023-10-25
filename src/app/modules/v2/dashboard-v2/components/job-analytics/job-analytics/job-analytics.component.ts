@@ -189,7 +189,7 @@ export class JobAnalyticsComponent implements OnInit {
 	}
 	dashboardSchema = dashboardSchema;
 	offCanvasSchema: OffcanvasWrapper = {
-		title: 'Filter',
+		title: 'dashboard.side_filter',
 	};
 
 	isFilterOpen = false;

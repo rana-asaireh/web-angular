@@ -383,7 +383,7 @@
 							<hyr-dynamic-input-painter
 								[inputData]="jobsByCountriesAndCitiesStatus"
 								[formGroup]="formGroup"
-								class="col-12 col-xxl-3 px-0 px-xxl-2"
+								class="col-12 col-xxl-5 px-0"
 								(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
 								size="sm"
 							></hyr-dynamic-input-painter>
@@ -699,9 +699,16 @@
 									[data]="recruitmentConversionsItem"
 								></hyr-recruiter-gradient-bar>
 							</div>
+							<hyr-no-results-found
+								[withMinVH100]="false"
+								[withPadding]="false"
+								[noResultsFound]="!allData?.recruitment_conversions?.records?.docs?.length"
+								*ngIf="!allData?.recruitment_conversions?.records?.docs?.length"
+							></hyr-no-results-found>
 						</div>
 						<div class="d-flex flex-column row-gap-2 col-12 col-lg-3 px-0 px-lg-4">
 							<div
+								*ngIf="allData?.recruitment_conversions?.max?.full_name"
 								class="d-flex flex-column justify-content-center bg-success-100 approver-recruitment-container px-4"
 							>
 								<p class="mb-1 fs-24 font-weight-bold">
@@ -710,6 +717,7 @@
 								<p class="m-0 fs-14 text-color">{{ 'dashboard.fast_recruiter' | translate }}</p>
 							</div>
 							<div
+								*ngIf="allData?.recruitment_conversions?.min?.full_name"
 								class="d-flex flex-column justify-content-center bg-danger-100 approver-recruitment-container px-4"
 							>
 								<p class="mb-1 fs-24 font-weight-bold">
