@@ -41,7 +41,7 @@
 					{{ 'settings.admin.users.user_roles_title' | translate }}
 				</div>
 				<hyr-chips-tags-list-modal
-					title="settings.admin.users.user_roles_title"
+					[title]="'settings.admin.users.user_roles_title'"
 					[itemsLength]="formattedRoles.length"
 					[showMoreLength]="5"
 				>
@@ -100,7 +100,7 @@
 				</div>
 
 				<hyr-chips-tags-list-modal
-					title="settings.admin.users.org_structures_title"
+					[title]="'settings.admin.users.org_structures_title'"
 					[itemsLength]="formattedOrgStructures.length"
 					[showMoreLength]="5"
 				>
