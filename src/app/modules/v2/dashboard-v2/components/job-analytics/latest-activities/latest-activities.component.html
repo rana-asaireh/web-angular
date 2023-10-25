@@ -36,7 +36,7 @@
 					type="btn-secondary"
 					label="man_power_plan.view_details"
 					class="ml-auto"
-					icon="ri-arrow-down-s-line"
+					[icon]="showProcessLog ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
 					(clicked)="showProcessLog = !showProcessLog"
 				></hyr-button>
 			</div>
