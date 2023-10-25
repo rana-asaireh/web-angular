@@ -31,7 +31,7 @@ export class InviewsActionFormComponent implements OnChanges {
 	@Output() invitationWithdrawed = new EventEmitter();
 	@Output() refreshStatus = new EventEmitter();
 	@Output() downloadReport = new EventEmitter();
-	@ViewChild('myIframe') public myIframe: any;
+	@ViewChild('inviewsReportIframe') inviewsReportIframe: any;
 
 	STATUS = INVIEWS_INVITATION_STATUS;
 	safeUrl!: SafeUrl;
@@ -68,14 +68,15 @@ export class InviewsActionFormComponent implements OnChanges {
 	sendInviewsInvitation(resend: boolean): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		if (resend) {
-			modalReference.componentInstance.header = this.translateService.instant('inviews.re_invite_header');
+			modalReference.componentInstance.header = 'inviews.re_invite_header';
 			modalReference.componentInstance.body = this.translateService.instant('inviews.re_invite_body');
 		} else {
-			modalReference.componentInstance.header = this.translateService.instant('inviews.candidate_invitation');
+			modalReference.componentInstance.header = 'inviews.candidate_invitation';
 			modalReference.componentInstance.body = this.translateService.instant(
 				'inviews.are_you_sure_to_invite_candidate',
 			);
 		}
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result.then(() => {
 			this.sendInvitation.emit(resend);
 		});
@@ -100,8 +101,9 @@ export class InviewsActionFormComponent implements OnChanges {
 	withdrawInvitation(): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 
-		modalReference.componentInstance.header = this.translateService.instant('inviews.withdraw_header');
+		modalReference.componentInstance.header = 'inviews.withdraw_header';
 		modalReference.componentInstance.body = this.translateService.instant('inviews.withdraw_body');
+		modalReference.componentInstance.confirmationType = 'submit';
 
 		modalReference.result.then(() => {
 			this.invitationWithdrawed.emit();

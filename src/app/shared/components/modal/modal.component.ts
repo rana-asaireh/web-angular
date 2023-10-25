@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { ModalType, ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 export enum MODAL_TYPES {
 	CONFIRMATION,
@@ -22,6 +22,7 @@ export class ModalComponent implements OnInit {
 	@Input() inputs: DynamicInput[] = [];
 	@Input() submitLabel?: string;
 	@Input() showCancelButton = true;
+	@Input() confirmationType: ModalType = 'danger';
 	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;
 	modalSchema!: ModalWrapper;
@@ -32,7 +33,7 @@ export class ModalComponent implements OnInit {
 		this.modalSchema = {
 			title: this.header || 'others.confirmation',
 			submitLabel: this.submitLabel || 'others.submit',
-			type: 'danger',
+			type: this.confirmationType,
 		};
 	}
 

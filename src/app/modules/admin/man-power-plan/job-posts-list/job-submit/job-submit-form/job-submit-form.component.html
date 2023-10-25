@@ -445,50 +445,6 @@
 	>
 	</hyr-job-stage-list>
 
-	<div
-		class="bg-white primary-border primary-radius light-shadow mt-3 w-100"
-		*ngIf="isFullDetails && inviewsDropdowns?.length"
-	>
-		<div class="border-bottom p-3">
-			<h2 class="font-weight-bolder fs-16 m-0 text-capitalize">
-				{{ 'inviews.choose_target_profile' | translate }}
-			</h2>
-		</div>
-		<div
-			class="col-md-6 d-flex py-3 align-items-end"
-			*ngFor="let inviewsDropdown of inviewsDropdowns; let i = index"
-		>
-			<div class="w-100 d-flex">
-				<hyr-dynamic-input-painter
-					[inputData]="inviewsDropdown"
-					[formGroup]="form"
-					(dropDownChanged)="inviewsDropdownChanged($event)"
-					(dropDownCleared)="inviewsDropdownChanged($event, true)"
-					(dropDownSearch)="loadInviewsJobs($event)"
-					[keyReference]="keyReference"
-					[disabled]="
-						!canEditInviewsJobs ||
-						(!!numberOfApplications && !!!isCopy) ||
-						isDisabled ||
-						(isPublish && !canEditOnPublish)
-					"
-					class="col-md-6"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[inputData]="inviewsLanguageDropdowns[i]"
-					[formGroup]="form"
-					[keyReference]="keyReference"
-					[disabled]="
-						!canEditInviewsJobs ||
-						(!!numberOfApplications && !!!isCopy) ||
-						isDisabled ||
-						(isPublish && !canEditOnPublish)
-					"
-					class="col-md-6"
-				></hyr-dynamic-input-painter>
-			</div>
-		</div>
-	</div>
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
@@ -506,6 +462,51 @@
 					<hyr-form-input [input]="similarMajors" [form]="form"></hyr-form-input>
 				</div>
 			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<!-- ------------------------------------------------------------------------------- -->
+	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails && inviewsDropdowns?.length" class="w-100">
+		<ng-template #headerTemplate>
+			<span class="font-weight-bolder text-capitalize">
+				{{ 'inviews.choose_target_profile' | translate }}
+			</span>
+		</ng-template>
+
+		<ng-template #itemTemplate>
+			<ng-container *ngFor="let inviewsDropdown of inviewsDropdowns; let i = index">
+				<div class="mt-2 d-flex flex-wrap no-gutters row-gap-2">
+					<div class="col-12 col-md-6 pr-md-2">
+						<hyr-dynamic-input-painter
+							[inputData]="inviewsDropdown"
+							[formGroup]="form"
+							(dropDownChanged)="inviewsDropdownChanged($event)"
+							(dropDownCleared)="inviewsDropdownChanged($event, true)"
+							(dropDownSearch)="loadInviewsJobs($event)"
+							[keyReference]="keyReference"
+							[disabled]="
+								!canEditInviewsJobs ||
+								(!!numberOfApplications && !!!isCopy) ||
+								isDisabled ||
+								(isPublish && !canEditOnPublish)
+							"
+						></hyr-dynamic-input-painter>
+					</div>
+					<div class="col-12 col-md-6 pl-md-2">
+						<hyr-dynamic-input-painter
+							[inputData]="inviewsLanguageDropdowns[i]"
+							[formGroup]="form"
+							[keyReference]="keyReference"
+							[disabled]="
+								!canEditInviewsJobs ||
+								(!!numberOfApplications && !!!isCopy) ||
+								isDisabled ||
+								(isPublish && !canEditOnPublish)
+							"
+						></hyr-dynamic-input-painter>
+					</div>
+				</div>
+			</ng-container>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 

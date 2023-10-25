@@ -1,9 +1,4 @@
-<div
-	*ngIf="subscription"
-	[class]="
-		'p-3 ' + (subscriptionClass ? (document.dir === 'rtl' ? subscriptionClass + '-rtl' : subscriptionClass) : '')
-	"
->
+<div *ngIf="subscription" [class]="'w-100 rounded p-3 ' + subscriptionClass">
 	<div>
 		<span class="text-dark font-weight-bold">
 			{{ subscription?.plan_title || ('inviews.custom_plan' | translate) }}
