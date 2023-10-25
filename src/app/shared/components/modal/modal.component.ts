@@ -22,6 +22,8 @@ export class ModalComponent implements OnInit {
 	@Input() inputs: DynamicInput[] = [];
 	@Input() submitLabel?: string;
 	@Input() showCancelButton = true;
+	@Input() isSubmitButtonShown = true;
+
 	formGroup: FormGroup = new FormGroup({});
 	modalTypes = MODAL_TYPES;
 	modalSchema!: ModalWrapper;
@@ -33,6 +35,7 @@ export class ModalComponent implements OnInit {
 			title: this.header || 'others.confirmation',
 			submitLabel: this.submitLabel || 'others.submit',
 			type: 'danger',
+			isSubmitButtonShown: this.isSubmitButtonShown,
 		};
 	}
 
