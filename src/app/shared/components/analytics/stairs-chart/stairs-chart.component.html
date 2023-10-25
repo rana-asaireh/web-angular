@@ -34,5 +34,11 @@
 				</ng-container>
 			</div>
 		</div>
+		<hyr-no-results-found
+			[withMinVH100]="false"
+			[withPadding]="false"
+			[noResultsFound]="!analysisItem?.length"
+			*ngIf="!analysisItem?.length"
+		></hyr-no-results-found>
 	</ng-template>
 </hyr-scrollable-container-wrapper>
