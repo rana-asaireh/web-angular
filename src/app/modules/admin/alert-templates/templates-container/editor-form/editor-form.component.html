@@ -78,32 +78,27 @@
 		</form>
 	</ng-template>
 </hyr-primary-card-wrapper>
-<div class="d-flex no-gutters justify-content-end px-0 mt-3">
-	<div class="d-flex gap-1">
-		<hyr-button
-			class="w-lg-100"
-			type="btn-secondary"
-			*ngIf="canResetTemplate"
-			label="others.reset"
-			(clicked)="resetEmailTemplate()"
-		></hyr-button>
-		<hyr-button
-			class="w-lg-100"
-			type="btn-secondary"
-			label="settings.email_templates.preview"
-			(clicked)="preview()"
-			*ngIf="alertType === ALERT_TYPE.EMAIL"
-			[disabled]="!formGroup.valid || !editorContent"
-		>
-		</hyr-button>
-		<hyr-button
-			class="w-lg-100"
-			*ngIf="canUpdate"
-			label="settings.email_templates.update"
-			[loading]="isLoading"
-			[disabled]="!formGroup.valid || !editorContent"
-			(clicked)="onSubmit()"
-		>
-		</hyr-button>
-	</div>
+<div class="d-flex no-gutters justify-content-end px-0 mt-3 gap-1">
+	<hyr-button
+		type="btn-secondary"
+		*ngIf="canResetTemplate"
+		label="others.reset"
+		(clicked)="resetEmailTemplate()"
+	></hyr-button>
+	<hyr-button
+		type="btn-secondary"
+		label="settings.email_templates.preview"
+		(clicked)="preview()"
+		*ngIf="alertType === ALERT_TYPE.EMAIL"
+		[disabled]="!formGroup.valid || !editorContent"
+	>
+	</hyr-button>
+	<hyr-button
+		*ngIf="canUpdate"
+		label="settings.email_templates.update"
+		[loading]="isLoading"
+		[disabled]="!formGroup.valid || !editorContent"
+		(clicked)="onSubmit()"
+	>
+	</hyr-button>
 </div>
