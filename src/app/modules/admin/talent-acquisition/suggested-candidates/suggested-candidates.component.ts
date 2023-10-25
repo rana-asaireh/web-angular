@@ -84,7 +84,6 @@ export class SuggestedCandidatesComponent implements OnInit {
 			this.toastService.show('candidate_search.tags_success', {
 				classname: 'bg-success text-light',
 			});
-			this.closeModal();
 		});
 	}
 
