@@ -144,12 +144,12 @@ export class LeftNavService {
 				children: [],
 			},
 			{
-				section: 'multi_employer',
+				section: 'multi-employer',
 				title: 'multi_employer.employers',
 				id: '17',
 				icon: '<span class="material-icons-outlined">group</span>',
 				children: [],
-				link: '/admin/multi-employer',
+				link: '/admin/multi-employer/company',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSiteMangerSystem() &&

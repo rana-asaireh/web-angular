@@ -1,10 +1,10 @@
 <div class="mb-2 bg-white p-3 rounded-lg" *ngIf="jobPostItem">
 	<div class="d-flex justify-content-between mb-2">
-		<div>
+		<div class="col-6 col-xl-8">
 			<div class="d-flex align-items-center">
 				<div>{{ '#' + jobPostItem.job_post_number }}</div>
 			</div>
-			<div class="font-weight-bold text-dark">
+			<div class="font-weight-bold text-dark text-truncate title">
 				{{ jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title }}
 			</div>
 			<div>{{ jobPostItem?.employer | fullName }}</div>
@@ -24,15 +24,12 @@
 			<div class="d-flex align-items-center" *ngIf="jobPostItem?.extra_details?.expiry_date">
 				<div class="font-weight-bold text-dark">{{ 'multi_employer.days_to_close' | translate }}:</div>
 				<div class="d-flex mx-2">
-					<span *ngIf="daysToclose > 0">{{ daysToclose }}</span>
-					<span *ngIf="daysToclose <= 0" class="text-danger font-weight-bold"
-						>{{ 'multi_employer.expired' | translate }}
-					</span>
+					<span>{{ daysToclose }}</span>
 				</div>
 			</div>
 		</div>
 
-		<div class="d-flex flex-column align-items-end">
+		<div class="d-flex flex-column align-items-end col-6 col-xl-4">
 			<div class="d-flex mb-3">
 				<hyr-button
 					type="button"

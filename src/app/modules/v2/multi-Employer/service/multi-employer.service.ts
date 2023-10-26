@@ -82,6 +82,6 @@ export class MultiEmployerService {
 		if (new Date(expiryDate) > now) {
 			return getDifferenceInDays(now, new Date(expiryDate));
 		}
-		return -1;
+		return 0;
 	}
 }

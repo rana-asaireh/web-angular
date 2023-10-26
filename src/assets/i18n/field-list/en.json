@@ -287,6 +287,7 @@
         "rejection_date_to":"Rejection date to",
         "rejection_date_from":"Rejection date from",
         "blacklisted":"Blacklisted",
-        "org_structure_units":"Org Structure Units"
+        "org_structure_units":"Org Structure Units",
+        "job_status":"Job Status"
     }
 }

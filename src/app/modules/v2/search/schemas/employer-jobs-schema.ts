@@ -99,7 +99,7 @@ export const employerJobsSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 				},
 				key: 'availability_status',
-				label: 'status',
+				label: 'job_status',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],

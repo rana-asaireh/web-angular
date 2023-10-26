@@ -36,7 +36,6 @@ export class MultiEmployerJobsItemComponent implements OnInit {
 		this.daysToclose = this.multiEmployerService.clacDaysToClose({
 			expiryDate: this.jobPostItem?.extra_details?.expiry_date || '',
 		});
-
 		const stagesClone = this.jobPostItem?.stages_clone;
 		const cumulativeStagesCount = stagesClone?.filter(stage =>
 			['reviewed', 'interview'].includes(stage.name.toLowerCase()),
