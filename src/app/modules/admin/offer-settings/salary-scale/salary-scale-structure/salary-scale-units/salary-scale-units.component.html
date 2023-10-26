@@ -20,7 +20,7 @@
 						[clickable]="true"
 						[highlightedStep]="selectedLevelIndex"
 						[steps]="levels"
-						title="talent_acquisition.level"
+						[title]="'talent_acquisition.level'"
 						[clickableUpToIndex]="levels?.length ?? -1"
 						(stepSelected)="salaryLevelSelected($event)"
 						class="w-lg-100"
