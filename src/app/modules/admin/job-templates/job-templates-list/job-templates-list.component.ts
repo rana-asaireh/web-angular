@@ -150,6 +150,7 @@ export class JobTemplatesListComponent implements OnInit {
 
 	deleteModal(template: any): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.header = template.deleted ? 'settings.dropdown_values.restore' : 'settings.delete';
 		modal.componentInstance.body = this.translateService.instant(
 			template.deleted
 				? 'settings.job_templates.restore_form_modal_text'

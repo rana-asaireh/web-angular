@@ -1658,7 +1658,9 @@
         "restore_form_modal_text": "Are you sure you want to restore {{template}}?",
         "no_bayanati_grades_available": "No Bayanati Grades Available",
         "bayanati_grade_pushed_by": "Bayanati grade pushed by",
-        "bayanati_grade_pushed_at": "Bayanati grade pushed at"
+        "bayanati_grade_pushed_at": "Bayanati grade pushed at",
+        "create_new_template": "Create New Template",
+        "update_template": "Update Template"
     },
     "visa_management": {
         "issue_date": "Issue date",
