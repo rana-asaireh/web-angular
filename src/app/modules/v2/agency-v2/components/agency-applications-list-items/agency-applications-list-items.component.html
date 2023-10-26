@@ -30,7 +30,7 @@
 				[showHeader]="false"
 				[withPadding]="false"
 				class="w-100 px-0 py-1 d-block"
-				*ngFor="let applicant of applicationList.docs"
+				*ngFor="let applicant of applicationList?.docs"
 			>
 				<ng-template #itemTemplate>
 					<div *ngIf="applicationList">
@@ -43,7 +43,7 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<hyr-no-results-found
-			[noResultsFound]="!applicationList || !applicationList.docs.length"
+			[noResultsFound]="!applicationList || !applicationList?.docs?.length"
 			wraperClasses="min-vh-100"
 		></hyr-no-results-found>
 		<hyr-pagination
