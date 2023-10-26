@@ -145,6 +145,10 @@ export class SurveyBuilderListComponent implements OnInit {
 			.finally();
 	}
 
+	createClicked(): void {
+		this.router.navigate(['admin/survey-builder/survey-builder-list/create']);
+	}
+
 	reset($event: FormGroup): void {
 		$event.reset();
 		this.searchQuery.status = FilterStatusOptions.ACTIVE;

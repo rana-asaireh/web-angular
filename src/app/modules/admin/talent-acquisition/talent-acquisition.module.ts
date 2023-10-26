@@ -91,6 +91,7 @@ import { BulkFeedbackFileUploadCheckModalComponent } from './components/bulk-fee
 import { BulkInterviewComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/bulk-interview/bulk-interview.component';
 import { InviewsModule } from '@v2/inviews/inviews.module';
 import { ApplicationDocumentsListDetailsComponent } from './application-page/application-sub-stages/application-documents-list-details/application-documents-list-details.component';
+import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 
 const declarations = [
 	StagesListComponent,
@@ -197,6 +198,7 @@ const declarations = [
 		ApplicantActionsModule,
 		FullCalendarModule,
 		InviewsModule,
+		SettingsV2Module,
 	],
 	exports: [declarations],
 	providers: [DatePipe],

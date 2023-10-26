@@ -1,3 +1,4 @@
+import { CreatedBy } from './hiring-offer.model';
 import { Translation } from './translations.model';
 
 export interface EvaluationForms {
@@ -10,6 +11,7 @@ export interface EvaluationForm {
 	name: string;
 	deleted?: boolean;
 	translations: Translation;
+	created_by?: CreatedBy;
 }
 
 export interface Criterion {
