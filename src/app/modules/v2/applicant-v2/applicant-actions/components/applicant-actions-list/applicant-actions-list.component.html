@@ -1,6 +1,6 @@
 <div class="d-flex flex-wrap align-self-end text-left gap-1">
 	<hyr-button
-		class="d-md-none"
+		class="d-xl-none"
 		(clicked)="openActionsModal()"
 		icon="ri-more-2-fill"
 		type="btn-outline-dark"
@@ -17,7 +17,7 @@
 			(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
 			type="btn-outline-dark-primary"
 			[ngbTooltip]="item.label | translate"
-			class="d-none d-md-block"
+			class="d-none d-xl-block"
 		>
 		</hyr-button>
 	</ng-container>

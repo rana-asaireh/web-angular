@@ -100,7 +100,7 @@ export class VisaManagementFormComponent implements OnInit {
 		key: 'notes',
 		label: 'settings.visa_management.notes',
 		config: {
-			rows: 2,
+			rows: 3,
 		},
 	});
 	visaId = '';

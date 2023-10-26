@@ -1,83 +1,136 @@
-<div class="card w-100 mb-4 p-3" *ngIf="assessment">
+<div class="w-100 mb-4" *ngIf="assessment">
 	<div class="d-flex justify-content-between align-items-center mb-2">
-		<div>
-			<span class="font-weight-bold fs-12 mb-0">
-				{{ 'talent_acquisition.assessments.assessment_details' | translate }}
-			</span>
-			<h5>
-				{{ assessment.assessment?.name }}
-			</h5>
+		<div
+			class="d-flex justify-content-between"
+			[ngClass]="[assessment.status !== SUBMISSION_STATUS.COMPLETED ? 'w-100' : '']"
+		>
+			<div class="d-flex flex-column">
+				<h5 class="font-weight-bolder">
+					{{ assessment.assessment?.name }}
+				</h5>
+				<hyr-date class="text-color" [date]="assessment?.created_at"></hyr-date>
+			</div>
+			<div
+				class="d-flex flex-column align-items-end p-2"
+				*ngIf="assessment.status !== SUBMISSION_STATUS.COMPLETED"
+			>
+				<p
+					class="font-weight-bold mb-0 fs-16 text-headings"
+					[ngClass]="getActionClass()"
+					[ngbTooltip]="assessment.response?.reason"
+				>
+					{{ 'talent_acquisition.assessments.assessment_status.' + assessment.status | translate }}
+				</p>
+				<p class="mb-0 fs-14">{{ 'talent_acquisition.status' | translate }}</p>
+			</div>
 		</div>
 		<div class="d-flex flex-column align-items-end">
 			<hyr-button
 				label="talent_acquisition.assessment_history"
-				classes="btn-outline-primary btn-sm"
 				icon="history"
 				*ngIf="assessmentSubmissionHistory?.length"
 				(clicked)="viewAssessmentHistory()"
 			></hyr-button>
-			<span class="font-weight-bold fs-12" *ngIf="assessment.status === SUBMISSION_STATUS.COMPLETED">
-				{{ 'talent_acquisition.assessments.result' | translate }}
-			</span>
-			<h5 [ngClass]="getResultClass()" *ngIf="assessment.status === SUBMISSION_STATUS.COMPLETED">
-				{{ assessment.total_score }} / {{ assessment.assessment?.score }}
-				<span *ngIf="(assessment.total_score || 0) >= (assessment.assessment?.pass_score || 0)">
-					{{ 'talent_acquisition.assessments.passed' | translate }}
-				</span>
-				<span *ngIf="(assessment.total_score || 0) < (assessment.assessment?.pass_score || 0)">
-					{{ 'talent_acquisition.assessments.failed' | translate }}
-				</span>
-			</h5>
+			<div
+				class="d-flex flex-wrap gap-1 align-items-center justify-content-end"
+				*ngIf="assessment.status === SUBMISSION_STATUS.COMPLETED"
+			>
+				<div class="align-items-end d-flex flex-column">
+					<p
+						class="text-success mb-2 fs-16"
+						*ngIf="(assessment.total_score || 0) >= (assessment.assessment?.pass_score || 0)"
+					>
+						{{ 'talent_acquisition.assessments.passed' | translate }}
+					</p>
+					<p
+						class="text-danger mb-2 fs-16"
+						*ngIf="(assessment.total_score || 0) < (assessment.assessment?.pass_score || 0)"
+					>
+						{{ 'talent_acquisition.assessments.failed' | translate }}
+					</p>
+					<p class="mb-0 fs-14">{{ 'talent_acquisition.status' | translate }}</p>
+				</div>
+				<div
+					class="d-flex flex-column align-items-center justify-content-center bg-success-30 rounded-lg py-2 px-3"
+				>
+					<h5 [ngClass]="getResultClass()">
+						{{ assessment.total_score }} / {{ assessment.assessment?.score }}
+					</h5>
+					<span class="text-color"> {{ 'talent_acquisition.assessments.score' | translate }}</span>
+				</div>
+			</div>
 		</div>
 	</div>
-	<div class="d-flex justify-content-between">
-		<div class="bg-light col p-2 mr-2 primary-radius">
-			<p class="font-weight-bold mb-0 fs-14 text-headings">{{ assessment.assessment?.time }}</p>
-			<p class="mb-0 fs-12">{{ 'talent_acquisition.assessments.time' | translate }}</p>
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 pt-2">
+		<div class="col-12 col-lg-3 px-2 rounded-lg">
+			<div
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+			>
+				<p class="font-weight-bolder mb-0 fs-14 text-headings">{{ assessment.assessment?.time }}</p>
+				<p class="mb-0 fs-12">{{ 'talent_acquisition.assessments.time' | translate }}</p>
+			</div>
 		</div>
-		<div class="bg-light col p-2 mr-2 primary-radius">
-			<p class="font-weight-bold mb-0 fs-14 text-headings">{{ assessment.assessment?.score }}</p>
-			<p class="mb-0 fs-12">{{ 'talent_acquisition.assessments.score' | translate }}</p>
+		<div class="col-12 col-lg-3 px-2 rounded-lg">
+			<div
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+			>
+				<p class="font-weight-bolder mb-0 fs-14 text-headings">{{ assessment.assessment?.score }}</p>
+				<p class="mb-0 fs-12">{{ 'talent_acquisition.assessments.score' | translate }}</p>
+			</div>
 		</div>
-		<div class="bg-light col p-2 mr-2 primary-radius">
-			<p class="font-weight-bold mb-0 fs-14 text-headings">{{ assessment.assessment?.pass_score }}</p>
-			<p class="mb-0 fs-12">{{ 'assessment_builder.assessment.pass_score' | translate }}</p>
+		<div class="col-12 col-lg-3 px-2 rounded-lg">
+			<div
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+			>
+				<p class="font-weight-bolder mb-0 fs-14 text-headings">{{ assessment.assessment?.pass_score }}</p>
+				<p class="mb-0 fs-12">{{ 'assessment_builder.assessment.pass_score' | translate }}</p>
+			</div>
 		</div>
-		<div class="bg-light col p-2 mr-2 primary-radius">
-			<p class="font-weight-bold mb-0 fs-14 text-headings">
-				{{ assessment.start_time | localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[assessment.timezone] }}
-			</p>
-			<p class="mb-0 fs-12">{{ 'talent_acquisition.start_date' | translate }}</p>
+		<div class="col-12 col-lg-3 px-2 rounded-lg">
+			<div
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+			>
+				<p class="font-weight-bolder mb-0 fs-14 text-headings">
+					<hyr-date
+						[date]="assessment.start_time"
+						[gmt]="'GMT+' + TIME_ZONES[assessment.timezone]"
+					></hyr-date>
+				</p>
+				<p class="mb-0 fs-12">{{ 'talent_acquisition.start_date' | translate }}</p>
+			</div>
 		</div>
-		<div class="bg-light col p-2 mr-2 primary-radius" *ngIf="assessment.start_at">
-			<p class="font-weight-bold mb-0 fs-14 text-headings">
-				{{ assessment.start_at | localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[assessment.timezone] }}
-			</p>
-			<p class="mb-0 fs-12">{{ 'talent_acquisition.start_time' | translate }}</p>
+		<div class="col-12 col-lg-3 px-2 rounded-lg" *ngIf="assessment.start_at">
+			<div
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+			>
+				<p class="font-weight-bolder mb-0 fs-14 text-headings">
+					<hyr-date [date]="assessment.start_at" [gmt]="'GMT+' + TIME_ZONES[assessment.timezone]"></hyr-date>
+				</p>
+				<p class="mb-0 fs-12">{{ 'talent_acquisition.start_time' | translate }}</p>
+			</div>
 		</div>
-		<div class="bg-light col p-2 mr-2 primary-radius" *ngIf="assessment.end_at">
-			<p class="font-weight-bold mb-0 fs-14 text-headings">
-				{{ assessment.end_at | localizedDate: 'd MMM, y  h:mm a':'GMT+' + TIME_ZONES[assessment.timezone] }}
-			</p>
-			<p class="mb-0 fs-12">{{ 'talent_acquisition.end_time' | translate }}</p>
-		</div>
-		<div class="bg-light col p-2 mr-2 primary-radius" *ngIf="assessment.status !== SUBMISSION_STATUS.COMPLETED">
-			<p class="font-weight-bold mb-0 fs-14 text-headings" [ngbTooltip]="assessment.response?.reason">
-				{{ 'talent_acquisition.assessments.assessment_status.' + assessment.status | translate }}
-			</p>
-			<p class="mb-0 fs-12">{{ 'talent_acquisition.status' | translate }}</p>
+		<div class="col-12 col-lg-3 px-2 rounded-lg" *ngIf="assessment.end_at">
+			<div
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+			>
+				<p class="font-weight-bolder mb-0 fs-14 text-headings">
+					<hyr-date [date]="assessment.end_at" [gmt]="'GMT+' + TIME_ZONES[assessment.timezone]"></hyr-date>
+				</p>
+				<p class="mb-0 fs-12">{{ 'talent_acquisition.end_time' | translate }}</p>
+			</div>
 		</div>
 	</div>
-	<div class="d-flex justify-content-end mt-3" *ngIf="assessment.status === SUBMISSION_STATUS.COMPLETED">
+	<div class="d-flex mt-3" *ngIf="assessment.status === SUBMISSION_STATUS.COMPLETED">
 		<hyr-button
-			type="btn-outline-primary"
-			icon="visibility"
+			type="btn-secondary"
+			[icon]="!isResultCollapsed ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
 			label="talent_acquisition.assessments.view_results"
+			iconPosition="right"
 			(clicked)="isResultCollapsed = !isResultCollapsed"
 		></hyr-button>
 	</div>
 </div>
-<div #collapse="ngbCollapse" [(ngbCollapse)]="isResultCollapsed">
+<div class="mx-n3" #collapse="ngbCollapse" [(ngbCollapse)]="isResultCollapsed">
 	<hyr-assessment-result
 		*ngIf="assessment?.status === SUBMISSION_STATUS.COMPLETED"
 		[assessment]="assessment"

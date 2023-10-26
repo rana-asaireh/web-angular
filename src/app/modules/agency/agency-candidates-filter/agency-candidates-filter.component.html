@@ -1,22 +1,32 @@
-<div class="d-flex flex-wrap p-1 mb-1">
+<div class="d-flex flex-lg-nowrap flex-wrap">
 	<hyr-dynamic-input-painter
 		[inputData]="dateFrom"
 		[formGroup]="formGroup"
 		(dateChanged)="changeQuery($event)"
-		class="col-12 col-lg-auto p-lg-0"
+		class="w-100"
 	></hyr-dynamic-input-painter>
 	<hyr-dynamic-input-painter
 		[inputData]="dateTo"
 		[formGroup]="formGroup"
-		class="mx-0 mx-lg-2 my-2 my-lg-0 col-12 col-lg-auto p-lg-0"
+		class="mx-0 mx-lg-2 my-2 my-lg-0 w-100"
 		(dateChanged)="changeQuery($event)"
 	></hyr-dynamic-input-painter>
 	<hyr-dynamic-input-painter
 		[inputData]="agencyNames"
 		[formGroup]="formGroup"
-		class="mr-2 col-12 col-lg-auto p-lg-0"
+		class="mr-0 mr-lg-2 w-100"
 		(dropDownChanged)="changeQuery($event)"
 		(dropDownSearch)="getAgenciesList($event)"
 	></hyr-dynamic-input-painter>
-	<hyr-button icon="restart_alt" (clicked)="resetForm()" [ngbTooltip]="'others.reset' | translate"> </hyr-button>
+	<hyr-button
+		label="others.reset"
+		hideLabelOn="min-lg-d-none"
+		blockOn="lg"
+		icon="ri-refresh-line"
+		(clicked)="resetForm()"
+		[ngbTooltip]="'others.reset' | translate"
+		class="mt-4 align-self-center w-lg-100"
+		size="btn-lg"
+	>
+	</hyr-button>
 </div>

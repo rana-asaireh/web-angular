@@ -1,12 +1,14 @@
 <div class="h-100 light-shadow">
-	<header class="page-head">
+	<header
+		class="d-flex align-items-center justify-content-center justify-content-lg-between mb-3 flex-wrap row-gap-1"
+	>
 		<span class="text-headings fs-20 font-weight-bold" *ngIf="action === 'create'">{{
 			'settings.evaluation_form.create_new_evaluation_form' | translate
 		}}</span>
 		<span class="text-headings fs-20 font-weight-bold" *ngIf="action === 'update'">{{
-			'settings.evaluation_form.update' | translate
+			'settings.evaluation_form.edit' | translate
 		}}</span>
-		<hyr-back></hyr-back>
+		<hyr-back class="w-lg-100"></hyr-back>
 	</header>
 	<hyr-submit-evaluation-form
 		(formSubmitted)="submitEvaluationForm($event)"

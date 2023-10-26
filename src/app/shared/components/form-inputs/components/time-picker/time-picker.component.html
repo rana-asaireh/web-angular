@@ -1,49 +1,27 @@
-<div class="input-group" [formGroup]="form">
-	<input
-		class="form-control shadow-none position-relative"
-		type="text"
-		aria-describedby="ats-text-input"
-		aria-label="text-box"
-		[value]="time"
-		[placeholder]="'job_seeker.select_time' | translate"
-		readonly
-		onfocus="this.blur()"
-		(click)="showTimePicker()"
-	/>
-	<div *ngIf="show" id="timePicker" class="shadow-lg border p-1">
-		<ng-container [ngTemplateOutlet]="timePicker"> </ng-container>
+<div class="d-flex flex-row gap align-items-baseline">
+	<hyr-dynamic-input-painter
+		[inputData]="hours"
+		(textBoxChanged)="timeUpdated('hour')"
+		[formGroup]="timePickerFormGroup"
+		(focusout)="onBlur(hours.key)"
+		[disabled]="this.input.config?.isReadOnly"
+		class="w-100"
+	></hyr-dynamic-input-painter>
+	<div>:</div>
+	<hyr-dynamic-input-painter
+		[inputData]="minutes"
+		[formGroup]="timePickerFormGroup"
+		(focusout)="onBlur(minutes.key)"
+		(textBoxChanged)="timeUpdated('minute')"
+		[disabled]="this.input.config?.isReadOnly"
+		class="w-100"
+	></hyr-dynamic-input-painter>
+	<div>
+		<hyr-button
+			[label]="!isPM ? 'others.am' : 'others.pm'"
+			type="btn-secondary"
+			(clicked)="toggleTime()"
+			[disabled]="this.input.config?.isReadOnly"
+		></hyr-button>
 	</div>
-	<div class="input-group-append h-100 top-0 pr-1 d-flex justify-content-center align-items-center position-absolute">
-		<span>
-			<i (click)="showTimePicker()" class="ri-time-line"></i>
-		</span>
-	</div>
-
-	<ng-template #timePicker>
-		<div class="d-flex flex-row gap mt-n4">
-			<hyr-dynamic-input-painter
-				[inputData]="hours"
-				(textBoxChanged)="timeUpdated('hour')"
-				[formGroup]="timePickerFormGroup"
-				[disabled]="this.input.config?.isReadOnly"
-				(focusout)="onBlur(hours.key)"
-			></hyr-dynamic-input-painter>
-			<div class="colon-top-margin">:</div>
-			<hyr-dynamic-input-painter
-				[inputData]="minutes"
-				[formGroup]="timePickerFormGroup"
-				(textBoxChanged)="timeUpdated('minute')"
-				[disabled]="this.input.config?.isReadOnly"
-				(focusout)="onBlur(minutes.key)"
-			></hyr-dynamic-input-painter>
-			<div class="pt-4 px-1">
-				<hyr-button
-					[label]="!isPM ? 'others.am' : 'others.pm'"
-					type="btn-outline-primary"
-					(clicked)="toggleTime()"
-					[disabled]="this.input.config?.isReadOnly"
-				></hyr-button>
-			</div>
-		</div>
-	</ng-template>
 </div>

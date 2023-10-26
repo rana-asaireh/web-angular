@@ -15,6 +15,8 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 	@Input() showJobTitle = true;
 	applicantAvatar?: SafeUrl;
 	isProfilePicLinkBroken = false;
+	isImageLoading = true;
+
 	constructor(private profileService: ProfileService) {}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -23,5 +25,16 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 				this.applicantAvatar = result;
 			});
 		}
+	}
+
+	// Method to handle image load event
+	handleImageLoad(): void {
+		this.isImageLoading = false;
+	}
+
+	// Method to handle image error event
+	handleImageError(): void {
+		this.isProfilePicLinkBroken = true;
+		this.isImageLoading = false;
 	}
 }

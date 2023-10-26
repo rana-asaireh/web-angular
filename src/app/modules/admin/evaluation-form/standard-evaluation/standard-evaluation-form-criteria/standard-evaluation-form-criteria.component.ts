@@ -25,6 +25,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 	@Input() themeVariables: ThemeVariables = { isRadio: true };
 	@Input() canSkipQuestion!: boolean;
 	@Input() evaluationFormScore!: number;
+	@Input() hideQuestionWeight = false;
 	@Output() criterionValueChanged = new EventEmitter<any>();
 	@Output() freeQuestionNameChanged = new EventEmitter<any>();
 	isFreeQuestion = false;
@@ -67,6 +68,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				hideTopLabel: true,
 				isNgbRadio: this.themeVariables.isRadio,
 				values: this.getValues(this.criterion.type),
+				isThemedRadioGroup: true,
 			},
 			validation: { required: !this.criterion?.not_calculated && !this.criterion.optional },
 		});
@@ -122,9 +124,10 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 				return {
 					value: markingCriterion.value,
 					label:
-						this.convertScore.transform(markingCriterion.value, this.evaluationFormScore) +
-						(this.evaluationFormScore === 100 ? ' % ' : ' ') +
-						markingCriterion.name,
+						(!this.hideQuestionWeight
+							? this.convertScore.transform(markingCriterion.value, this.evaluationFormScore) +
+							  (this.evaluationFormScore === 100 ? ' % ' : ' ')
+							: '') + markingCriterion.name,
 				};
 			});
 		}

@@ -4,6 +4,7 @@ import { EffectAllowed } from 'ngx-drag-drop';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 import { fileUpload } from './file-upload.model';
 import { DropdownPosition } from '@ng-select/ng-select';
+import { breakPoints } from '@shared/constants/general';
 
 export interface DynamicInput {
 	_id?: string;
@@ -11,6 +12,7 @@ export interface DynamicInput {
 	key: string;
 	dataSource?: string; // for use it in filling filter options from api
 	label: string;
+	subLabel?: string;
 	type: string;
 	options?: Option[];
 	answer?: string[];
@@ -109,6 +111,10 @@ export interface DynamicInputConfigs {
 	setCurrentTimeAsValueForTimePicker?: boolean;
 	customTagHint?: string;
 	dropdownTextTurncate?: boolean;
+	boldLabel?: boolean;
+	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
+	horizontalOn?: breakPoints;
+	dateType?: 'range' | 'single';
 }
 
 export interface Validations {
@@ -135,6 +141,7 @@ export interface Option {
 	with_checkbox?: boolean;
 	secondary_label?: string | number;
 	schemaConfig?: SchemaConfig;
+	details?: any;
 }
 
 export interface Dependency {

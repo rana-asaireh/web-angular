@@ -3,7 +3,9 @@
 		<div
 			class="w-100 position-absolute h-100 p-4 text-white d-flex flex-column justify-content-end profile-pic-overlay"
 		>
-			<p class="fs-20 mb-2 font-weight-bold">{{ profile?.full_name }}</p>
+			<p class="fs-20 mb-2 font-weight-bold text-truncate" [ngbTooltip]="profile?.full_name">
+				{{ profile?.full_name }}
+			</p>
 			<p class="mb-2 fs-20">{{ currentWorkExperience?.job }}</p>
 			<p class="m-0 fs-20">{{ 'job_seeker.reference' | translate }} {{ profile?.job_seeker_sequential_id }}</p>
 			<span
@@ -76,6 +78,16 @@
 					profile?.mobile_number
 				}}</span>
 			</p>
+			<div class="d-flex mt-3">
+				<ng-container *ngFor="let social of socialMedia">
+					<a
+						class="mr-2 text-primary border rounded-lg p-2 fs-18 social-media-icon"
+						[ngClass]="social.icon"
+						[href]="getClickableLink(social.value)"
+						target="_blank"
+					></a>
+				</ng-container>
+			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">
@@ -83,11 +95,11 @@
 			<h5 class="mb-3 fs-18">{{ 'job_seeker.other_information' | translate }}</h5>
 			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.registration_date_key' | translate }}</p>
 			<p class="text-color text-wraps fs-14" *ngIf="profile?.created_at">
-				{{ profile?.created_at | localizedDate: 'd MMM, y' }}
+				<hyr-date [date]="profile?.created_at" formatType="date"></hyr-date>
 			</p>
 			<p class="font-weight-bold mb-1 text-wrap">{{ 'job_seeker.last_seen_key' | translate }}</p>
 			<p class="text-color text-wrap fs-14" *ngIf="profile?.last_login_date">
-				{{ profile?.last_login_date | localizedDate: 'd MMM, y' }}
+				<hyr-date [date]="profile?.last_login_date" formatType="date"></hyr-date>
 			</p>
 			<hyr-user-tag [profile]="profile"></hyr-user-tag>
 		</ng-template>
@@ -129,5 +141,5 @@
 	</div> -->
 </div>
 <ng-template #empty>
-	<span>{{ 'others.not_found' | translate }}</span>
+	<span class="text-color">{{ 'others.not_found' | translate }}</span>
 </ng-template>

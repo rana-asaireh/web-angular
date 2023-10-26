@@ -3,7 +3,8 @@
 	[id]="input.key"
 	[ngClass]="[
 		input.config?.multiple ? 'multi' : 'single',
-		input.config?.fileUploadType === 'with-hovered-buttons' ? 'fit-width-content' : 'w-100'
+		input.config?.fileUploadType === 'with-hovered-buttons' ? 'fit-width-content' : 'w-100',
+		isCursorNotAllowed ? 'cursor-not-allowed' : ''
 	]"
 	(mouseenter)="showDeleteIcon = true"
 	(mouseleave)="showDeleteIcon = false"
@@ -27,14 +28,19 @@
 			(uploadSuccess)="fileUploaded($event)"
 			(uploadFail)="uploadFailed.emit()"
 			(validationError)="validationFailed($event)"
-			class="uploader-wrapper m-0 justify-content-center align-items-center"
+			class="m-0 justify-content-center align-items-center"
 			[showPreviewContainer]="
 				input.config?.showPreviewContainer &&
 				!['drag', 'with-button'].includes(input.config?.fileUploadType) &&
 				(input.config?.fileUploadType !== undefined ? true : false)
 			"
-			[ngClass]="[input.config?.fileUploadType ? input.config?.fileUploadType : 'drag']"
-			[ngClass]="uploader.files.length ? 'd-none' : 'd-flex'"
+			[ngClass]="[
+				input.config?.fileUploadType ? input.config?.fileUploadType : 'drag',
+				uploader.files.length ? 'd-none' : 'd-flex',
+				!input?.config?.asButton ? 'uploader-wrapper' : '',
+				input.config?.fileUploadType === 'as-button' ? 'as-button' : '',
+				input.config?.fileUploadType === 'with-button' ? 'with-button' : ''
+			]"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 			[enableCropper]="input?.config?.isCropEnabled"
 			[cropperOptions]="cropperOptions"
@@ -44,6 +50,7 @@
 			<div
 				class="dropzoneTemplate"
 				id="dropzoneTemplate"
+				#dropzoneTemplate
 				[ngClass]="
 					input.config?.fileUploadType === 'with-button' && !uploader.files?.length
 						? 'with-buttons-container rounded-lg px-4 pt-3'
@@ -55,6 +62,7 @@
 						!input.config?.multiple &&
 						(input.config?.fileUploadType === 'with-button' ||
 							input.config?.fileUploadType === 'with-hovered-buttons') &&
+						input.config?.fileUploadType !== 'as-button' &&
 						!uploader!.files.length
 					"
 				>
@@ -67,12 +75,19 @@
 					</h5>
 					<span *ngIf="input?.subLabel" class="text-color">{{ input.subLabel! | translate }}</span>
 				</div>
+
 				<div
-					class="d-flex flex-wrap align-items-center"
-					[ngClass]="input.config?.fileUploadType === 'with-button' ? 'py-4' : ''"
+					class="flex-wrap align-items-center"
+					[ngClass]="[
+						input.config?.fileUploadType === 'with-button' ? 'py-4' : '',
+						input.config?.fileUploadType !== 'as-button' ? 'd-flex' : ''
+					]"
 				>
 					<ng-container
-						*ngIf="input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined"
+						*ngIf="
+							(input.config?.fileUploadType === 'drag' || input.config?.fileUploadType === undefined) &&
+							input.config?.fileUploadType !== 'as-button'
+						"
 						[ngTemplateOutlet]="dragDropTemplate"
 					>
 					</ng-container>
@@ -87,22 +102,31 @@
 					<hyr-button
 						*ngIf="
 							!input.config?.multiple &&
-							input.config?.fileUploadType === 'with-button' &&
+							(input.config?.fileUploadType === 'with-button' ||
+								input.config?.fileUploadType === 'as-button') &&
 							!uploader!.files.length
 						"
-						type="btn-secondary"
+						[type]="input?.config?.fileUploadBtnType ??'btn-secondary'"
+						[icon]="input?.config?.fileUploadBtnIcon"
+						size="btn-lg"
 						[label]="
-							'others.upload_key'
-								| translate
-									: {
-											label: input?.config?.uploadButtonLabel
-												? (input?.config?.uploadButtonLabel | translate)
-												: input?.config?.translationsPrefix
-												? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-												: (input['label'] | translate)
-									  }
+							input?.config?.fileUploadBtnWithoutInputLabel
+								? ('others.upload' | translate)
+								: ('others.upload_key'
+								  | translate
+										: {
+												label: input?.config?.uploadButtonLabel
+													? (input?.config?.uploadButtonLabel | translate)
+													: input?.config?.translationsPrefix
+													? (input?.config?.translationsPrefix + '.' + input['label']
+													  | translate)
+													: (input['label'] | translate)
+										  })
 						"
-						class="ml-4 mt-2 upload-btn"
+						[ngClass]="{ 'ml-4 mt-2 upload-btn': input.config?.fileUploadType !== 'as-button' }"
+						[hideLabelOn]="input.config?.hideLabelOn || ''"
+						[blockOn]="input.config?.blockOn || 'none'"
+						[block]="input.config?.block"
 					></hyr-button>
 				</div>
 			</div>
@@ -120,69 +144,55 @@
 			class="d-flex flex-column w-100 align-items-center"
 		>
 			<div class="w-100">
-				<div class="drag-container d-flex flex-column justify-content-center align-items-center rounded-lg">
-					<span class="doc-imagez">
-						<img
-							*ngIf="
-								uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image')
-							"
-							[src]="sanitizeURL(fileItem.file)"
-							class="w-100 drag-image-container"
-						/>
-
-						<svg
-							class="m-5"
-							*ngIf="
-								uploadedFile?.file?.type.includes('video') || fileItem?.file?.type?.includes('video')
-							"
-							xmlns="http://www.w3.org/2000/svg"
-							viewBox="0 0 24 24"
-							width="54"
-							height="50"
-						>
-							<path fill="none" d="M0 0H24V24H0z" />
-							<path
-								d="M16 4c.552 0 1 .448 1 1v4.2l5.213-3.65c.226-.158.538-.103.697.124.058.084.09.184.09.286v12.08c0 .276-.224.5-.5.5-.103 0-.203-.032-.287-.09L17 14.8V19c0 .552-.448 1-1 1H2c-.552 0-1-.448-1-1V5c0-.552.448-1 1-1h14zm-1 2H3v12h12V6zM9 8l4 4h-3v4H8v-4H5l4-4zm12 .841l-4 2.8v.718l4 2.8V8.84z"
-								fill="rgba(81,81,81,1)"
-								class="svg-fill-to-primary-color"
-							/>
-						</svg>
-						<svg
-							class="m-5"
-							*ngIf="uploadedFile?.file?.type.includes('pdf') || fileItem?.file?.type?.includes('pdf')"
-							xmlns="http://www.w3.org/2000/svg"
-							viewBox="0 0 24 24"
-							width="54"
-							height="50"
-						>
-							<path fill="none" d="M0 0h24v24H0z" />
-							<path
-								d="M12 16H8V8h4a4 4 0 1 1 0 8zm-2-6v4h2a2 2 0 1 0 0-4h-2zm5-6H5v16h14V8h-4V4zM3 2.992C3 2.444 3.447 2 3.999 2H16l5 5v13.993A1 1 0 0 1 20.007 22H3.993A1 1 0 0 1 3 21.008V2.992z"
-								fill="rgba(81,81,81,1)"
-								class="svg-fill-to-primary-color"
-							/>
-						</svg>
-						<svg
-							class="m-5"
-							*ngIf="
+				<div
+					class="drag-container d-flex flex-column justify-content-center align-items-center rounded-lg row-gap-1"
+				>
+					<span
+						class="drag-drop-icon"
+						*ngIf="
+							uploadedFile?.file?.type.includes('video') ||
+								fileItem?.file?.type?.includes('video') ||
+								uploadedFile?.file?.type.includes('pdf') ||
+								fileItem?.file?.type?.includes('pdf') ||
 								uploadedFile?.file?.type.includes('doc') ||
 								uploadedFile?.file?.type.includes('docx') ||
 								fileItem?.file?.type?.includes('doc') ||
-								fileItem?.file?.type?.includes('docx')
-							"
-							xmlns="http://www.w3.org/2000/svg"
-							viewBox="0 0 24 24"
-							width="54"
-							height="50"
-						>
-							<path fill="none" d="M0 0h24v24H0z" />
-							<path
-								d="M21 8v12.993A1 1 0 0 1 20.007 22H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.449 2 4.002 2h10.995L21 8zm-2 1h-5V4H5v16h14V9zM8 7h3v2H8V7zm0 4h8v2H8v-2zm0 4h8v2H8v-2z"
-								fill="rgba(81,81,81,1)"
-								class="svg-fill-to-primary-color"
+								fileItem?.file?.type?.includes('docx');
+							else isImage
+						"
+						><i
+							[ngClass]="[
+							uploadedFile?.file?.type.includes('doc') ||
+							uploadedFile?.file?.type.includes('docx') ||
+							fileItem?.file?.type?.includes('doc') ||
+							fileItem?.file?.type?.includes('docx') ?'ri-file-text-line':
+							input?.config?.icon ??'ri-upload-2-line' 
+							]"
+							class="upload-icon text-primary position-absolute"
+						></i
+					></span>
+					<ng-template #isImage>
+						<span class="image-container">
+							<img
+								*ngIf="
+									uploadedFile?.file?.type.includes('image') ||
+									fileItem?.file?.type?.includes('image')
+								"
+								[src]="sanitizeURL(fileItem.file)"
+								class="w-100 drag-image-container"
+								(error)="isImgBroken = true"
 							/>
-						</svg>
-					</span>
+						</span>
+						<span
+							*ngIf="
+								isImgBroken ||
+								!(uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image'))
+							"
+							class="drag-drop-icon"
+						>
+							<i class="ri-file-damage-line upload-icon text-primary position-absolute"></i>
+						</span>
+					</ng-template>
 					<span class="mt-3 fs-21 font-weight-bold">
 						{{
 							input?.config?.translationsPrefix
@@ -190,13 +200,21 @@
 								: (input['label'] | translate)
 						}}</span
 					>
-					<div class="d-flex mt-2">
+					<div class="d-flex mt-2 gap-1">
 						<hyr-button
 							label="others.change_key"
-							type="btn-link"
+							type="btn-purple-light"
+							icon="ri-swap-line"
+							iconPosition="right"
 							(clicked)="showUploadFileDialog()"
 						></hyr-button>
-						<hyr-button label="others.remove" type="btn-link-danger" (clicked)="removeFiles()"></hyr-button>
+						<hyr-button
+							label="others.remove"
+							iconPosition="right"
+							type="btn-pink-light"
+							icon="ri-delete-bin-line"
+							(clicked)="removeFiles()"
+						></hyr-button>
 					</div>
 				</div>
 			</div>
@@ -268,12 +286,27 @@
 		<ng-container *ngFor="let fileItem of uploader.files">
 			<div class="d-flex flex-wrap align-items-center gap-3">
 				<img
-					*ngIf="uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image')"
+					*ngIf="
+						!isImgBroken &&
+						(uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image'))
+					"
 					[src]="sanitizeURL(fileItem.file || uploadedFile?.file)"
-					class="p-4 rounded-lg border with-button-image-container"
+					class="p-4 rounded-lg border with-button-image-container w-lg-100"
+					(error)="isImgBroken = true"
 				/>
-				<div class="d-flex flex-column">
+				<div
+					*ngIf="
+						isImgBroken ||
+						!(uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image'))
+					"
+					class="d-flex align-items-center justify-content-center fs-32 bg-danger-100 text-danger broken-image-container rounded-lg w-lg-100"
+				>
+					<i class="ri-file-damage-line"></i>
+				</div>
+				<div class="d-flex flex-column w-lg-100 align-items-center align-items-lg-baseline">
 					<hyr-button
+						[block]="true"
+						class="w-100"
 						(clicked)="showUploadFileDialog()"
 						type="btn-secondary"
 						[label]="
@@ -289,7 +322,7 @@
 						"
 					>
 					</hyr-button>
-					<span class="remove-photo mt-2 fs-14" (click)="removeFiles()">
+					<span class="remove-photo mt-2 fs-14 fit-width-content" (click)="removeFiles()">
 						{{
 							'others.remove_upload_key'
 								| translate
@@ -311,10 +344,15 @@
 <!-- drag template -->
 <ng-template #dragDropTemplate>
 	<div
-		class="drag-upload d-flex justify-content-center align-items-center cursor-pointer"
+		class="drag-upload d-flex justify-content-center align-items-center cursor-pointer row-gap-1"
 		*ngIf="!uploader.files?.length"
 	>
-		<span class="drag-drop-icon"><i class="ri-upload-2-line upload-icon text-primary position-absolute"></i></span>
+		<span class="drag-drop-icon"
+			><i
+				[ngClass]="[input?.config?.icon ??'ri-upload-2-line' ]"
+				class="upload-icon text-primary position-absolute"
+			></i
+		></span>
 		<label *ngIf="input?.label" class="font-weight-bold my-2">
 			{{
 				input?.config?.translationsPrefix
@@ -329,13 +367,14 @@
 			>
 		</label>
 		<span class="drag-drop-text drag-drop-title">
-			{{ 'others.drag' | translate }} <span class="text-">{{ 'others.browse' | translate }}</span>
+			{{ 'others.drag' | translate }}
+			<span class="text-primary">{{ 'others.browse' | translate }}</span>
 			{{ 'others.your_files' | translate }}</span
 		>
 		<span class="drag-drop-text drag-drop-hint"
 			>{{ 'others.only' | translate }}
 			<span [title]="uploader.fileExtensions.toString()">{{
-				' ' + truncate(uploader.fileExtensions.toString(), 35)
+				' ' + truncate(uploader.fileExtensions.join(', '), 26)
 			}}</span>
 			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
 		>

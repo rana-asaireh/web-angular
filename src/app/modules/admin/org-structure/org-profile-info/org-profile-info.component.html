@@ -2,10 +2,14 @@
 	<ng-container *ngIf="showProfile">
 		<div class="d-flex gap-2 pt-2 pb-3 text-left align-items-center">
 			<div class="d-flex flex-column border p-2 rounded logo-container justify-content-center align-items-center">
-				<hyr-logo [logoUrl]="orgItem?.logo" [loadDefaultLogo]="true" [clickable]="false"></hyr-logo>
+				<hyr-logo
+					[logoUrl]="this.orgItem?.logo?.translations?.[language] || this.orgItem?.logo?.logo"
+					[loadDefaultLogo]="true"
+					[clickable]="false"
+				></hyr-logo>
 			</div>
 			<div class="w-100">
-				<h5 class="w-100 fs-16 text-headings m-0 mb-1">{{ orgItem?.name }}</h5>
+				<h5 class="w-100 fs-16 text-headings m-0 mb-1 text-wrap">{{ orgItem?.name }}</h5>
 				<span class="fs-14 text-gray-light2"
 					>{{ 'talent_acquisition.total_no_of_levels' | translate }} : {{ orgItem?.levels?.length }}</span
 				>

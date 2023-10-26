@@ -13,6 +13,7 @@ import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/genera
 })
 export class MainNavMenuService {
 	showMainNav = false;
+	hideSlider = false;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
 	constructor(private currentUserService: CurrentUserService) {}
@@ -34,7 +35,7 @@ export class MainNavMenuService {
 				id: '1',
 				icon: 'ri-dashboard-3-fill',
 				children: [],
-				link: '/admin/dashboard',
+				link: '/admin/dashboard/job-analytics',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
@@ -42,12 +43,13 @@ export class MainNavMenuService {
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS),
 			},
 			{
-				section: 'man_power_plane',
+				section: 'man-power-plan',
 				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: 'ri-briefcase-4-fill',
 				link: '/admin/man-power-plan/budget-vacancies',
 				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
+				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
 
 				children: [
 					{
@@ -186,7 +188,7 @@ export class MainNavMenuService {
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
 			},
 			{
-				section: 'man_power_plane',
+				section: 'profile',
 				title: 'others.profile',
 				id: '3',
 				icon: 'ri-user-fill',
@@ -196,7 +198,7 @@ export class MainNavMenuService {
 				hasPermission: true,
 			},
 			{
-				section: 'man_power_plane',
+				section: 'jobs',
 				title: 'man_power_plan.jobs',
 				id: '4',
 				icon: 'ri-briefcase-4-fill',
@@ -267,7 +269,7 @@ export class MainNavMenuService {
 				section: 'career-fair-events',
 				title: 'career_fair_events.career_fair_events',
 				id: '9',
-				icon: '<span class="material-icons">school</span>',
+				icon: 'ri-graduation-cap-fill',
 				link: '/admin/career-fair-events',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
@@ -394,6 +396,12 @@ export class MainNavMenuService {
 										title: 'settings.dropdown_values.notice_periods',
 										link: '/admin/dropdown-values/job-seeker/notice-periods',
 										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.expected_monthly_salary_percentage_ranges',
+										link: '/admin/dropdown-values/job-seeker/expected-salary-percentage-ranges',
+										hasPermission:
+											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
 									},
 								],
 							},
@@ -685,17 +693,63 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
 					},
 					{
-						title: 'settings.evaluation_form.evaluation_forms',
-						link: '/admin/evaluation-form',
+						title: 'settings.evaluation_form.evaluation_forms_new',
+						link: '/admin/evaluation-form/list',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+
+						children: [
+							{
+								title: 'settings.evaluation_form.evaluation_forms_list',
+								link: '/admin/evaluation-form/list',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+							},
+							{
+								title: 'settings.evaluation_form.evaluation_forms_layouts',
+								link: '/admin/evaluation-form/layout',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST,
+								),
+							},
+							{
+								title: 'settings.evaluation_form.evaluation_forms_themes',
+								link: '/admin/evaluation-form/theme',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EVALUATION_FORM_THEME_LIST,
+								),
+							},
+						],
+					},
+					{
+						title: 'inviews.inviews_targeted_profile',
+						link: '/admin/inviews',
+						hasPermission:
+							websiteSettings?.inviews_settings?.enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST),
 					},
 					{
 						title: 'settings.survey.survey_builder',
-						link: '/admin/survey-builder',
+						link: '/admin/survey-builder/',
 						hasPermission:
 							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_LIST),
+						children: [
+							{
+								title: 'settings.survey.survey_builder_list',
+								link: '/admin/survey-builder/survey-builder-list',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LIST),
+							},
+							{
+								title: 'settings.survey.surveys_layouts',
+								link: '/admin/survey-builder/layout',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_LAYOUTS_LIST),
+							},
+							{
+								title: 'settings.survey.surveys_themes',
+								link: '/admin/survey-builder/theme',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.SURVEY_THEME_LIST),
+							},
+						],
 					},
 					{
 						title: 'settings.visa_management.visa_management',

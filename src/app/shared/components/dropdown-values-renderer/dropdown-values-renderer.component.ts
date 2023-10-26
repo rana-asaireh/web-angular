@@ -163,6 +163,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 					...(this.dropdownKey === DROPDOWN_VALUES.AGE_GROUPS && { sort: 'min:asc' }),
 					...(this.dropdownKey === REJECTION_REASON && { sort: 'order:asc' }),
 					...(this.dropdownKey === DROPDOWN_VALUES.SKILLS && term && { sort: '_score:desc' }),
+					...(this.dropdownKey === DROPDOWN_VALUES.GENDERS && { sort: 'created_at:desc' }),
 				};
 				this.listService
 					.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)

@@ -21,9 +21,10 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	layoutList!: EvaluationFormLayoutList;
-	query = '';
-	selectedFilter = FilterStatusOptions.ACTIVE;
-
+	searchQuery: any = {
+		name: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
 	constructor(
 		private router: Router,
 		private translateService: TranslateService,
@@ -40,8 +41,8 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
-			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.query = queryParams?.term || '';
+			this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery.name = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllLayouts(this.paginationService.pagination.page);
@@ -56,7 +57,7 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 
 	getAllLayouts(page = 1): void {
 		this.evaluationFormLayoutService
-			.getAllLayouts({ page, name: this.query, status: this.selectedFilter })
+			.getAllLayouts({ page, name: this.searchQuery.name, status: this.searchQuery.status })
 			.subscribe(data => {
 				this.layoutList = data;
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
@@ -108,11 +109,9 @@ export class EvaluationFormLayoutListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
-		this.selectedFilter = $event.filter;
+	createButtonClicked(): void {
+		this.router.navigateByUrl('/admin/evaluation-form/layout/create');
 	}
 }

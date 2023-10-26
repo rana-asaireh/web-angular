@@ -32,7 +32,7 @@
 		"expected_salary": "الراتب المتوقع",
 		"availability": "التوفر",
 		"phone": "هاتف",
-		"email_id": "عنوان الايميل",
+		"email_id": "عنوان البريد الإلكتروني",
 		"visa_status": "حالة التأشيرة",
 		"visa_category": "فئة التأشيرة",
 		"visa_expiry_date_if_any": "تاريخ انتهاء التأشيرة (إن وجد)",
@@ -46,8 +46,6 @@
 		"add_certificates": "أضف الشهادات",
 		"cv_uploaded_successfully": "تم تحميل السيرة الذاتية بنجاح",
 		"all_agencies": "جميع الوكالات",
-		"add_new_agency": "إضافة وكالة جديدة",
-		"update_agency": "وكالة التحديث",
 		"personal_information": "معلومات شخصية",
 		"general_information": "معلومات عامة",
 		"enter_first_name": "أدخل الاسم الأول",
@@ -97,6 +95,12 @@
 			"upload_document": "رفع ملف",
 			"document_updated_successfully": "تم تعديل الملف بنجاح",
 			"document_uploaded_successfully": "تم رفع الملف بنجاح"
-		}
+		},
+		"upload_certificate":"رفع شهادة",
+        "certificate_name":"{{name}} شهادة",
+        "institute_name":"{{name}} معهد",
+        "attachment":"مرفق",
+		"start_date":"تاريخ البدء",
+		"salary_percentage_range":"نسبة الراتب الشهري"
 	}
 }

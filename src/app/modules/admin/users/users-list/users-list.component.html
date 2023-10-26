@@ -46,14 +46,14 @@
 				[currentLang]="currentLang"
 				(deleteModal)="deleteModal(user)"
 				(openUserModal)="openUserModal(user)"
-				*ngFor="let user of usersList.docs"
+				*ngFor="let user of usersList?.docs"
 				class="w-100 w-xl-auto p-2"
 			>
 			</hyr-users-item>
 		</div>
 
 		<hyr-pagination
-			*ngIf="usersList && usersList.totalDocs"
+			*ngIf="usersList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

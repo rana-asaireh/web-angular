@@ -1,0 +1,7 @@
+@import 'variables.scss';
+@media (min-width: $lg) {
+	.sticky-section {
+		top: 77px;
+		position: sticky;
+	}
+}

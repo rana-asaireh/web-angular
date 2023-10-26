@@ -74,16 +74,17 @@
 					*ngIf="candidates && candidates.totalPages && candidates.totalPages > 1 && candidates?.docs?.length"
 				>
 					<hyr-dynamic-input-painter
+						class="d-flex align-items-start justify-content-start ml-3 mt-4"
 						[formGroup]="searchBarForm"
 						[inputData]="numberOfApplications"
 						(dropDownChanged)="numberOfCardsUpdated($event.event.id)"
-						class="col-12 col-md-2"
 					></hyr-dynamic-input-painter>
 					<hyr-pagination
-						[page]="paginationService.pagination.page || 1"
-						[collectionSize]="candidates.totalDocs || 1"
-						[pageSize]="numberOfSelectedCards || 1"
-						class="d-flex justify-content-center justify-content-md-end text-capitalize col-12 col-md-10"
+						*ngIf="candidates"
+						[page]="paginationService.pagination.page"
+						[collectionSize]="paginationService.pagination.collectionSize"
+						[pageSize]="paginationService.pagination.pageSize"
+						class="d-flex align-items-end justify-content-end text-capitalize"
 						[maxSize]="5"
 						(valueChange)="pageChanged.emit($event)"
 					>

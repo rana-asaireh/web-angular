@@ -384,7 +384,10 @@
             "queation_about_heading_1": "Questions About Joining",
             "queation_about_heading_2": "KABi?",
             "contact_us": "Contact Us",
-            "copyright": "Copyright © 2023 KABi. All rights reserved."
+            "copyright": "Copyright © 2023 KABi. All rights reserved.",
+            "copyright_variable_date": "Copyright © {{date}} KABi. All rights reserved.",
+            "gdp_prgram":"GDP Program"
         }
+
     }
 }

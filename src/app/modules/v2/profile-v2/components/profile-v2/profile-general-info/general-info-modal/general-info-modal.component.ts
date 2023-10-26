@@ -1,7 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	DOC_EXTENSIONS,
+	DROPDOWN_VALUES,
+	IMAGE_EXTENSIONS,
+	INPUT_BUILDER_TYPES,
+	PDF_EXTENSIONS,
+	VIDEO_EXTENSIONS,
+} from '@shared/constants/inputs';
 import { JobSeeker } from '@shared/models/applicant';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
@@ -35,6 +42,7 @@ export class GeneralInfoModalComponent implements OnInit {
 		isSubmitButtonDisabled: false,
 		isSubmitButtonShown: true,
 		isCloseButtonShown: true,
+		closeLabel: 'others.cancel',
 		title: 'job_seeker.general_information',
 	};
 	email: DynamicInput = {
@@ -54,25 +62,34 @@ export class GeneralInfoModalComponent implements OnInit {
 		key: 'profile_picture',
 		label: 'job_seeker.profile_picture',
 		config: {
-			hideTopLabel: false,
+			hideTopLabel: true,
 			fileMaxSize: '3',
+			icon: 'ri-user-line',
+			accept: 'image/*',
+			extensions: IMAGE_EXTENSIONS,
 		},
 	};
 	profile_video: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		key: 'profile_video',
-		label: 'job_seeker.profile_video',
+		label: 'job_seeker.thirty_second_upload_video',
 		config: {
-			hideTopLabel: false,
+			hideTopLabel: true,
 			fileMaxSize: '3',
+			icon: 'ri-live-line',
+			accept: 'video/*',
+			extensions: VIDEO_EXTENSIONS,
 		},
 	};
 	cv: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		key: 'cv',
-		label: 'job_seeker.cvs',
+		label: 'job_seeker.cv_new',
 		config: {
-			hideTopLabel: false,
+			hideTopLabel: true,
+			icon: 'ri-file-pdf-line',
+			accept: '.pdf,.doc,.docx',
+			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
 		},
 		validations: {
 			exists: true,
@@ -95,9 +112,6 @@ export class GeneralInfoModalComponent implements OnInit {
 		label: 'job_seeker.middle_name',
 		config: {
 			hideTopLabel: false,
-		},
-		validations: {
-			exists: true,
 		},
 	};
 	last_name: DynamicInput = {
@@ -129,17 +143,15 @@ export class GeneralInfoModalComponent implements OnInit {
 		config: {
 			hideTopLabel: false,
 		},
-		validations: {
-			exists: true,
-		},
 	};
 	current_country_of_residence: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		key: 'current_country_of_residence',
-		label: 'job_seeker.current_country_of_residence',
+		label: 'job_seeker.country',
 		dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 		config: {
 			hideTopLabel: false,
+			withDeleted: true,
 		},
 		validations: {
 			exists: true,
@@ -148,10 +160,11 @@ export class GeneralInfoModalComponent implements OnInit {
 	current_city_of_residence: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		key: 'current_city_of_residence',
-		label: 'job_seeker.current_city_of_residence',
+		label: 'job_seeker.city',
 		dropdown_values_key: DROPDOWN_VALUES.CITIES,
 		config: {
 			hideTopLabel: false,
+			withDeleted: true,
 		},
 		validations: {
 			exists: true,

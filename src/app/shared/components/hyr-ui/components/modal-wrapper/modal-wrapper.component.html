@@ -1,6 +1,6 @@
-<div class="modal-header border-bottom-0 align-items-center" *ngIf="modalSchema.type !== MODAL_TYPE.INFO">
+<div class="modal-header align-items-center" [ngClass]="{ 'border-0': !modalSchema.isWithBorder }">
 	<div>
-		<h5 class="modal-title text-left">
+		<h5 class="modal-title font-weight-bolder text-left">
 			{{
 				modalSchema.title
 					? (modalSchema.title | translate)
@@ -30,7 +30,11 @@
 <div class="modal-body text-left" [ngClass]="{ 'modal-body-info': modalSchema.type === MODAL_TYPE.INFO }">
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 </div>
-<div class="modal-footer bg-light px-4 bg-body border-0" *ngIf="modalSchema.type !== MODAL_TYPE.INFO">
+<div
+	class="modal-footer bg-light px-4 bg-body border-0"
+	*ngIf="modalSchema.type !== MODAL_TYPE.INFO"
+	[ngClass]="{ 'border-0': !modalSchema.isWithBorder }"
+>
 	<ng-container [ngTemplateOutlet]="buttonsTemplateRef"></ng-container>
 	<hyr-button
 		*ngIf="!!modalSchema.isCloseButtonShown"
@@ -41,7 +45,7 @@
 	<hyr-button
 		*ngIf="!!modalSchema.isSubmitButtonShown"
 		[disabled]="!!modalSchema.isSubmitButtonDisabled || isLoading"
-		type="btn-primary"
+		[type]="modalSchema.type === 'danger' ? 'btn-danger' : 'btn-primary'"
 		[label]="modalSchema.submitLabel ? modalSchema.submitLabel : 'others.save_changes'"
 		(clicked)="onSubmitClick()"
 		[loading]="isLoading"

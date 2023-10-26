@@ -19,7 +19,7 @@ import { FormGroup } from '@angular/forms';
 	styleUrls: ['./job-questions-builder-list.component.scss'],
 })
 export class JobQuestionsBuilderListComponent implements OnInit {
-	jobQuestionGroupsList: JobQuestions = { docs: [], limit: 0, totalDocs: 0, totalPages: 0 };
+	jobQuestionGroupsList!: JobQuestions;
 	searchQuery: any = {
 		query: '',
 	};
@@ -83,7 +83,6 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	handleDeleteRestoreModal(form: JobQuestionsGroup): void {
@@ -95,6 +94,9 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			},
 		);
 
+		modal.componentInstance.header = this.translateService.instant(
+			!form.deleted ? 'settings.dropdown_values.delete' : 'settings.dropdown_values.restore',
+		);
 		modal.result
 			.then(result => {
 				if (result) {

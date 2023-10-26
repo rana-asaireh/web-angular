@@ -1,44 +1,64 @@
-<div class="w-100 h-100 bg-white">
-	<div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ 'settings.visa_management.visa_management' | translate }}
-		</h2>
-		<div
-			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
-		>
-			<hyr-shared-filters
-				class="mr-1"
-				[filter]="searchFilter"
-				(formSubmitted)="searchSubmitted($event)"
-			></hyr-shared-filters>
-			<div class="d-flex">
-				<hyr-button label="talent_acquisition.export_to_excel" (clicked)="exportToExcel()"> </hyr-button>
-				<hyr-button *ngIf="canCreate" label="settings.visa_management.create_new" routerLink="./create">
+<div class="text-left text-wrap">
+	<hyr-page-header-wrapper
+		[canShowFilter]="false"
+		[canShowSearch]="true"
+		(resetSearch)="reset($event)"
+		[searchInputValue]="searchQuery"
+	>
+		<ng-template #item>
+			<div class="d-flex flex-column flex-sm-row justify-content-lg-end align-items-lg-end row-gap-1 no-gutters">
+				<hyr-shared-filters
+					class="mr-sm-2"
+					[filter]="searchFilter"
+					(formSubmitted)="searchSubmitted($event)"
+				></hyr-shared-filters>
+
+				<hyr-button
+					class="mr-sm-2"
+					label="talent_acquisition.export_to_excel"
+					(clicked)="exportToExcel()"
+					size="btn-lg"
+					type="btn-secondary"
+					icon="ri-file-excel-2-fill"
+					blockOn="sm"
+				>
+				</hyr-button>
+				<hyr-button
+					label="others.create_new"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					routerLink="./create"
+					blockOn="sm"
+					*ngIf="canCreate"
+				>
 				</hyr-button>
 			</div>
-		</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<hyr-no-results-found [noResultsFound]="!visaList?.docs?.length && !isLoading"></hyr-no-results-found>
+
+	<div
+		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-2 mt-3 mx-n2"
+		*ngIf="visaList && visaList.docs.length"
+	>
+		<hyr-visa-management-item
+			*ngFor="let visa of visaList.docs"
+			class="w-100 p-2 d-block"
+			[visa]="visa"
+			[canUpdate]="canUpdate"
+			[canDelete]="canDelete"
+			(visaDeleted)="getAllVisas()"
+		>
+		</hyr-visa-management-item>
 	</div>
-	<div class="p-3 border-top">
-		<div class="row" *ngIf="visaList && visaList.docs.length">
-			<hyr-visa-management-item
-				*ngFor="let visa of visaList.docs"
-				class="col-md-6 col-lg-4"
-				[visa]="visa"
-				[canUpdate]="canUpdate"
-				[canDelete]="canDelete"
-				(visaDeleted)="getAllVisas()"
-			>
-			</hyr-visa-management-item>
-		</div>
-		<hyr-no-results-found [noResultsFound]="!visaList || !visaList.docs.length"></hyr-no-results-found>
-		<hyr-pagination
-			*ngIf="visaList && visaList.totalPages > 1"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="2"
-		></hyr-pagination>
-	</div>
+	<hyr-pagination
+		*ngIf="visaList && visaList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
 </div>

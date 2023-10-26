@@ -14,6 +14,7 @@ $warning: $gold;
 $danger: $red;
 $links: $blue;
 $gray: #333333;
+$gray-soft: #e0e4eb;
 $light-grey: #f8f9fb;
 $gray-light: #e5e5e5;
 $gray-light2: #837d7d;
@@ -21,7 +22,9 @@ $gray-50: #d9d9d9;
 $gray-100: #fcfbfd;
 $gray-200: #ecf0f4e1;
 $gray-300: #8080805e;
+$gray-350: #c8c8c8;
 $gray-400: #515151;
+$custom-gray-600: #f5f7fb;
 $gray-700: #1f1f1f;
 $gray-700-light: #1f1f1f1a;
 $white-smoke: #f1f1f1;
@@ -46,9 +49,18 @@ $theme-colors: () !default;
 $body: #f2f3f9;
 $bg-light2-border-color: #e3d9ec;
 $bg-light2-background-color: #e9e2f0;
-$stage-header: #d2d4e5;
+$folder-header: #d2d4e5;
 $dark-green: #96b38a;
+$darker-green: #326a1f;
+$green-light: #eff9eb;
+$green-lime: #7fe55c;
 $squid-ink: #2d2f39;
+$bg-light3-border-color: #ced3ea;
+$pink-light: #fff0f0;
+$pinkish-red: #fd8485;
+$purple: #7b61ff;
+$purple-light: #e5e0fe;
+
 $theme-colors: map-merge(
 	(
 		'primary': $primary,
@@ -138,6 +150,7 @@ $break-points: (
 	lg: $lg,
 	xl: $xl,
 	xxl: $xxl,
+	xxxl: $xxxl,
 );
 
 //line heights

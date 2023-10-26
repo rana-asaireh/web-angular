@@ -1,5 +1,14 @@
-<div class="position-relative bg-border content cursor-pointer rounded p-2" (click)="copyText()">
-	<div class="text-color message">{{ message }}</div>
+<div
+	[ngClass]="[
+		background,
+		appendedToTextInput ? ' border  ' + (document.dir === 'rtl' ? 'rounded-right-0' : ' rounded-left-0') : ''
+	]"
+	class="position-relative content cursor-pointer rounded p-2 h-100 d-flex align-items-center justify-content-center"
+	(click)="copyText()"
+>
+	<div [ngClass]="textColor" class="message text-center text-wrap tag-direction">
+		{{ label | translate }} <span [ngClass]="icon" *ngIf="icon"></span>
+	</div>
 	<div
 		class="copy position-absolute align-items-center justify-content-center text-white rounded p-2"
 		[ngClass]="[isCopied ? 'bg-success' : 'bg-primary']"

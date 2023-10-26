@@ -3,8 +3,8 @@
 </h3>
 <div class="d-flex w-100 flex-wrap">
 	<div *ngFor="let date of suggestedDates?.dates">
-		<label class="px-3 py-2 bg-info rounded text-white mr-1">
-			{{ date | localizedDate: 'd/MM/y  h:mm a':'GMT+' }}</label
-		>
+		<label class="px-3 py-2 bg-gold-100 rounded text-heading mr-1 border fs-14">
+			<hyr-date [date]="date" [gmt]="'GMT+'"></hyr-date>
+		</label>
 	</div>
 </div>

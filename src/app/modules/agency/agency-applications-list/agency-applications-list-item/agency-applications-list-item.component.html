@@ -1,18 +1,20 @@
 <div
-	class="bg-white light-shadow p-3 mb-2 d-md-flex justify-content-md-between align-items-md-center"
+	class="p-3 mb-2 d-md-flex justify-content-md-between no-gutters"
 	[ngClass]="{ 'cursor-pointer': isSharedApplication && isInOnboardingStage }"
 	(click)="moveToApplication()"
 >
-	<hyr-agency-applicant-info
-		*ngIf="applicant"
-		[applicant]="jobSeekerInfo"
-		[currentStageName]="currentStageName"
-	></hyr-agency-applicant-info>
+	<div class="col-12 col-md-9 col-xl-10">
+		<hyr-agency-applicant-info
+			*ngIf="applicant"
+			[applicant]="jobSeekerInfo"
+			[currentStageName]="currentStageName"
+		></hyr-agency-applicant-info>
+	</div>
 	<div
 		*ngIf="applicant.jobseeker.years_of_experience"
-		class="p-4 mt-2 mt-md-0 bg-body d-flex flex-column justify-content-center align-items-center"
+		class="bg-primary-100 p-4 d-flex flex-column col-12 col-sm-8 col-md-3 col-xl-2 justify-content-center align-items-center rounded"
 	>
-		<span class="text-black font-weight-bold">{{ applicant.jobseeker.years_of_experience }}</span>
-		<span class="fs-14 opacity-4">{{ 'agency.years_of_experience' | translate }}</span>
+		<span class="text-black font-weight-bold fs-20">{{ applicant.jobseeker.years_of_experience }}</span>
+		<span class="fs-13 text-heading mt-2">{{ 'agency.years_of_experience' | translate }}</span>
 	</div>
 </div>

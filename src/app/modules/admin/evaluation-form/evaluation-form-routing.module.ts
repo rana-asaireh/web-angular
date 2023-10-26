@@ -19,7 +19,7 @@ const routes: Routes = [
 		component: EvaluationFormWrapperComponent,
 		children: [
 			{
-				path: '',
+				path: 'list',
 				component: EvaluationFormsListComponent,
 				canActivate: [ListGuard],
 			},
@@ -35,8 +35,8 @@ const routes: Routes = [
 		],
 	},
 	{ path: 'standard', component: StandardEvaluationComponent, canActivate: [ListGuard] },
-	{ path: 'create', component: SubmitEvaluationComponent, canActivate: [ListGuard] },
-	{ path: 'update/:id', component: SubmitEvaluationComponent, canActivate: [ListGuard] },
+	{ path: 'list/create', component: SubmitEvaluationComponent, canActivate: [ListGuard] },
+	{ path: 'list/update/:id', component: SubmitEvaluationComponent, canActivate: [ListGuard] },
 	{
 		path: 'layout/create',
 		component: EvaluationFormLayoutEditorComponent,

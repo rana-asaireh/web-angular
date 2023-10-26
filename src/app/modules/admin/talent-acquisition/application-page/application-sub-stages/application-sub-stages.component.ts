@@ -49,7 +49,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 		this.isDocumentsTabVisible = this.canAccessTab(this.DOCUMENTS);
 
 		// generate questions list
-		this.application.questionnaire?.questions?.forEach((question: DynamicInput) => {
+		this.application?.questionnaire?.questions?.forEach((question: DynamicInput) => {
 			this.questionsList.push(question);
 		});
 	}

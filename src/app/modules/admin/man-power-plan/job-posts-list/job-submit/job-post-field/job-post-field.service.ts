@@ -45,6 +45,7 @@ export class JobPostFieldService {
 		'contract_type',
 		'skills',
 		'languagesKnown',
+		'inviews_jobs',
 	];
 	public tagsFields = ['skills', 'languagesKnown', 'visaStatus'];
 	public checkboxFields: string[] = [
@@ -77,7 +78,7 @@ export class JobPostFieldService {
 					validation: field.validation,
 					label: 'man_power_plan.' + (field.label || field.key),
 					config: {
-						hideTopLabel: !field.label,
+						hideTopLabel: !field.label || field.visibilityField,
 						...field.configs,
 					},
 					value: field.value || '',
@@ -90,7 +91,7 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: field.value || '',
 					config: {
-						hideTopLabel: !field.label,
+						hideTopLabel: !field.label || field.visibilityField,
 						...field.configs,
 						isSearchable: true,
 					},
@@ -104,7 +105,7 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: field.value || '',
 					config: {
-						hideTopLabel: !field.label,
+						hideTopLabel: !field.label || field.visibilityField,
 						...field.configs,
 						isSearchable: true,
 					},
@@ -119,7 +120,7 @@ export class JobPostFieldService {
 					value: field.value || false,
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
 					config: {
-						hideTopLabel: !field.label,
+						hideTopLabel: !field.label || field.visibilityField,
 						...field.configs,
 					},
 				});
@@ -142,7 +143,7 @@ export class JobPostFieldService {
 					value: field.value || '',
 					type: 'number',
 					config: {
-						hideTopLabel: !field.label,
+						hideTopLabel: !field.label || field.visibilityField,
 						...field.configs,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',
@@ -154,7 +155,7 @@ export class JobPostFieldService {
 					label: 'man_power_plan.' + (field.label || field.key),
 					value: field.value || '',
 					config: {
-						hideTopLabel: !field.label,
+						hideTopLabel: !field.label || field.visibilityField,
 						...field.configs,
 					},
 					placeholder: field.placeHolder ? 'man_power_plan.' + field.placeHolder : '',

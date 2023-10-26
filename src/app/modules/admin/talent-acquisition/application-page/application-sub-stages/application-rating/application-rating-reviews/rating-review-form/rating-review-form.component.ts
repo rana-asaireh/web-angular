@@ -23,6 +23,7 @@ export class RatingReviewFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			rows: 7,
 		},
 	});
 	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}

@@ -1,4 +1,4 @@
-@import '../variables.scss';
+@import 'variables.scss';
 .heading-color {
 	color: var(--heading) !important;
 }
@@ -52,6 +52,28 @@
 .text-color {
 	color: var(--body-color) !important;
 }
+.text-decoration-none {
+	text-decoration: none !important;
+}
+
+@each $name, $value in $break-points {
+	@media (min-width: $value) {
+		.text-#{$name}-truncate {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			white-space-collapse: collapse;
+			//text-wrap: nowrap;
+		}
+
+		.text-truncate-#{$name}-one-line {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 1;
+			overflow: hidden;
+		}
+	}
+}
 
 .word-break-all {
 	word-break: break-all;
@@ -67,4 +89,22 @@
 }
 .text-transform-none {
 	text-transform: none !important;
+}
+.flex-truncate {
+	min-width: 0;
+}
+.text-purple {
+	color: $purple;
+}
+.table-truncate-cell {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	max-width: 1px;
+}
+.text-ltr {
+	direction: ltr !important;
+}
+.text-darker-green {
+	color: $darker-green;
 }

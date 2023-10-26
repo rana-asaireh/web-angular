@@ -20,13 +20,17 @@ export class ListCardComponent implements OnInit {
 	@Input() showActiveLabel = false;
 	@Input() whiteBackGround = true;
 	@Input() createdOn?: string;
+	@Input() iconClass?: string;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
 	@Output() download = new EventEmitter();
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
-
+	iconError = false;
+	icon = '';
 	constructor() {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.icon = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.iconPath));
+	}
 }

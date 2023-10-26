@@ -1,60 +1,21 @@
-<div class="d-flex flex-wrap">
-	<div
-		class="d-flex align-items-center rounded px-2 mr-2 mb-2 item"
-		*ngFor="let item of items.slice(0, 5)"
-		[ngClass]="[
-			textColor ? textColor : 'text-primary',
-			bgColor ? bgColor : 'bg-primary-100',
-			item.isClickable ? 'cursor-pointer' : ''
-		]"
-	>
-		<div (click)="itemClicked.emit(item)">
-			{{ item.label }}
-		</div>
-
-		<i
-			class="ml-1 cursor-pointer fs-16"
-			[ngClass]="[item.icon]"
-			(click)="iconClicked.emit(item)"
-			*ngIf="item.icon && item.isShowIcon"
-		></i>
-	</div>
+<div class="d-flex flex-wrap row-gap-1" [ngClass]="alignItems">
+	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 
 	<hyr-button
-		*ngIf="items.length > 5"
+		*ngIf="itemsLength > showMoreLength"
 		type="btn-secondary"
-		icon="ri-more-fill"
+		[icon]="showMoreLabel ? '' : 'ri-more-fill'"
+		[label]="showMoreLabel ?? ''"
 		(clicked)="showMoreClicked()"
 		class="fs-22"
+		[ngClass]="{ 'col-1 mr-5 ml-auto': alignMoreButtonWithColAndAlignRight }"
 	>
 	</hyr-button>
 
 	<ng-template #modal>
 		<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModalClicked()">
 			<ng-template #itemTemplate>
-				<div class="d-flex flex-wrap">
-					<div
-						class="d-flex align-items-center rounded px-2 mr-2 mb-2 item"
-						[ngClass]="[
-							textColor ? textColor : 'text-primary',
-							bgColor ? bgColor : 'bg-primary-100',
-							item.isClickable ? 'cursor-pointer' : ''
-						]"
-						*ngFor="let item of items"
-					>
-						<div (click)="itemClicked.emit(item)">
-							{{ item.label }}
-						</div>
-
-						<i
-							class="ri-question-fill ml-1 cursor-pointer fs-16"
-							[ngClass]="[item.icon]"
-							(click)="iconClicked.emit(item)"
-							*ngIf="item.icon && item.isShowIcon"
-						>
-						</i>
-					</div>
-				</div>
+				<ng-container [ngTemplateOutlet]="modalTemplateRef"></ng-container>
 			</ng-template>
 		</hyr-modal-wrapper>
 	</ng-template>

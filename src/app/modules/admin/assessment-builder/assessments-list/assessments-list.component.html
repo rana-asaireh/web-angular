@@ -1,43 +1,56 @@
 <div class="h-100 d-flex flex-column">
 	<div class="page-head mb-1">
-		<h2 class="fs-20 text-capitalize m-0">
-			{{ 'assessment_builder.assessments' | translate }}
-		</h2>
-		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-shared-filters class="mr-1" [filter]="filter.filter"></hyr-shared-filters>
-			<hyr-button
-				label="assessment_builder.assessment.add_new"
-				(clicked)="openCreateNewAssessment()"
-				*ngIf="canCreate"
-			>
-			</hyr-button>
-		</div>
+		<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+			<ng-template #item>
+				<hyr-shared-filters class="mr-1" [filter]="filter.filter" class="w-lg-100"></hyr-shared-filters>
+				<hyr-button
+					label="assessment_builder.assessment.create_new"
+					(clicked)="openCreateNewAssessment()"
+					*ngIf="canCreate"
+					size="btn-lg"
+					icon="ri-add-circle-fill"
+					class="w-lg-100"
+					[block]="true"
+				>
+				</hyr-button>
+			</ng-template>
+		</hyr-page-header-wrapper>
 	</div>
-	<div
-		class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1"
-		*ngIf="assessmentList && assessmentList.docs.length"
-	>
-		<hyr-list-card
-			class="p-1 w-100 d-block"
+	<div class="d-flex flex-wrap no-gutters mx-n2" *ngIf="assessmentList && assessmentList.docs.length">
+		<hyr-primary-card-wrapper
 			*ngFor="let assessment of assessmentList.docs"
-			[label]="assessment.name"
-			[id]="assessment._id"
-			[deleted]="!!assessment.deleted"
-			[canRestore]="canDelete"
-			[canDelete]="canDelete"
-			[canEdit]="canEdit && !assessment.deleted"
-			(edit)="updateAssessment(assessment)"
-			(delete)="deleteAssessment(assessment, !!assessment.deleted)"
-		></hyr-list-card>
+			[withPadding]="false"
+			[showHeader]="false"
+			class="col-12 col-lg-6 p-2"
+		>
+			<ng-template #itemTemplate>
+				<hyr-list-card
+					[label]="assessment.name"
+					[id]="assessment._id"
+					[deleted]="!!assessment.deleted"
+					[canRestore]="canDelete"
+					[canDelete]="canDelete"
+					[canEdit]="canEdit && !assessment.deleted"
+					(edit)="updateAssessment(assessment)"
+					(delete)="deleteAssessment(assessment, !!assessment.deleted)"
+					iconClass="ri-file-text-line"
+					[createdOn]="assessment?.created_at"
+				></hyr-list-card>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
-	<hyr-no-results-found [noResultsFound]="!assessmentList || !assessmentList.docs.length"></hyr-no-results-found>
+	<hyr-no-results-found
+		[noResultsFound]="!assessmentList || !assessmentList.docs.length"
+		class="min-vh-100"
+		*ngIf="!assessmentList || !assessmentList.docs.length"
+	></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="assessmentList && assessmentList.totalPages > 1"
+		*ngIf="assessmentList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		class="d-flex justify-content-end text-capitalize"
 		[maxSize]="2"
 	></hyr-pagination>
 </div>

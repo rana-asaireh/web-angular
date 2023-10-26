@@ -61,6 +61,7 @@ export class AgencyService {
 		visa_status: 'Visa Status',
 		visa_expiry_date: 'Visa Expiry Date / Optional',
 		job_post: 'Job Post',
+		expected_monthly_salary_percentage_range: 'Expected Monthly Salary Percentage Range',
 	};
 	agencyCandidateFieldsMap = {
 		first_name: 'First Name',
@@ -268,12 +269,14 @@ export class AgencyService {
 					const sheet = workbook.getWorksheet(
 						!agencyCandidateProtectedWorkFlow ? BULK_UPLOAD_SHEET_NAME : BULK_CANDIDATE_UPLOAD_SHEET_NAME,
 					);
-					const firstRow = sheet?.getRow(1);
-					sheet?.eachRow((row, index) => {
-						if (index > 1) {
-							rows.push(this.parseRow(agencyCandidateProtectedWorkFlow, firstRow, row, jobPostId));
-						}
-					});
+					if (sheet) {
+						const firstRow = sheet.getRow(1);
+						sheet.eachRow((row, index) => {
+							if (index > 1) {
+								rows.push(this.parseRow(agencyCandidateProtectedWorkFlow, firstRow, row, jobPostId));
+							}
+						});
+					}
 					if (rows.length) {
 						this.validateBulkCvs(agencyCandidateProtectedWorkFlow, rows).subscribe(
 							() => {

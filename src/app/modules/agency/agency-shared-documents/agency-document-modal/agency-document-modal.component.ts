@@ -25,6 +25,8 @@ export class AgencyDocumentModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
 		title: this.document?._id ? 'agency.documents.update_document' : 'agency.documents.upload_document',
+		isCloseButtonShown: true,
+		isSubmitButtonShown: true,
 	};
 	documentUpload: InputBase<string> = new FileUpload({
 		key: 'file_key',
@@ -85,7 +87,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 		}
 		if (this.formGroup.valid) {
 			const data = {
-				file_key: this.formGroup.value.file_key,
+				file_key: (this.document?.file_key as string) || this.formGroup.value.file_key,
 				file_name: this.formGroup.value.file_name,
 				description: this.formGroup.value.description,
 				agency: this.agencyId,
@@ -101,6 +103,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 					this.activeModal.close();
 				});
 			} else {
+				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: true };
 				this.agencyService.createDocument(data).subscribe(() => {
 					this.toastService.show(
 						this.translateService.instant('agency.documents.document_uploaded_successfully'),

@@ -1,3 +1,4 @@
+@import 'variables.scss';
 .custom-control-input:checked ~ .custom-control-label::before {
 	border-color: var(--primary);
 	background-color: var(--primary);
@@ -47,5 +48,38 @@
 ::ng-deep {
 	.progress-bar {
 		background-color: var(--primary) !important;
+	}
+}
+.btn-group-toggle label::after {
+	content: '';
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+.individual-background {
+	.custom-control-label::before {
+		display: none;
+	}
+	.custom-control-label::after {
+		display: none;
+	}
+}
+
+.btn-custom-outline-dark {
+	color: $gray-350;
+	background-color: $white !important;
+	border-color: $gray-300;
+	&:hover,
+	&:active,
+	&:focus,
+	:active:focus {
+		background-color: $white;
+		color: var(--dark);
+		border-color: var(--dark);
+	}
+	&.active {
+		color: var(--dark) !important;
 	}
 }

@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { COMPOSITE } from '@shared/constants/general';
@@ -19,22 +18,18 @@ import {
 } from '@shared/models/registration-form.model';
 import { Tag } from '@shared/models/tag.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { AgePipe } from '@shared/pipes/age.pipe';
-import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { schema } from '@v2/profile-v2/schemas/schema';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { ProfileSubmitModalComponent } from './profile-submit-modal/profile-submit-modal.component';
-import { Translation } from '@shared/models/translations.model';
 import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { USER_TYPES } from '@shared/constants/users';
 import { Location } from '@angular/common';
+import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -48,7 +43,7 @@ export class ProfileV2Component implements OnInit {
 	isLoading = false;
 	canEdit = false;
 	canShowInternalDatabaseSection = false;
-	schema = schema;
+	schema = this.profileSchemaService.getProfileSchema();
 	editModal?: NgbModalRef;
 	activeSectionIndex?: number = undefined;
 	allFieldsArray: any[] = [];
@@ -86,73 +81,7 @@ export class ProfileV2Component implements OnInit {
 			customSection: (data: { [key: string]: string }, index: number) =>
 				this.apiCallFunctionTemplate('updateCustomField', 'other_information', data, index),
 		},
-		pipe: {
-			age: (data: string) => this.agePipe.transform(data),
-			date: (data: Date) => (data ? this.localizedDate.transform(data, 'mediumDate') : 'others.not_found'),
-			language: (langs: [string | { language: unknown; level: string }]) => {
-				let text = '';
-				langs?.forEach((lang: any, index: number) => {
-					text +=
-						(index ? ', ' : '') +
-						(lang?.language?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
-							?.job_seeker || lang?.language?.job_seeker) +
-						' (' +
-						this.translateService.instant('job_seeker.' + lang.level) +
-						')';
-				});
-				return text || 'others.not_found';
-			},
-			text: (data: { translations: Translation; name: string }) => {
-				return (
-					data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
-					data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
-					data?.name ||
-					data ||
-					'others.not_found'
-				);
-			},
-			booleanType: (data: boolean) => {
-				return data
-					? this.translateService.instant('job_seeker.yes')
-					: this.translateService.instant('job_seeker.no');
-			},
-			rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
-				if (rolesAndResponsibilities.length === 1) {
-					rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
-					return rolesAndResponsibilities[0].split('\n');
-				} else if (rolesAndResponsibilities.length) {
-					return rolesAndResponsibilities;
-				}
-				return 'others.not_found';
-			},
-		},
-		dataSource: {
-			tags: (field: DynamicInput) =>
-				this.tagsService.get().subscribe((result: Tag[]) => {
-					field.options =
-						result?.map((item: Tag) => {
-							return {
-								_id: item.name + '',
-								option: item.name,
-								label: item.name,
-							};
-						}) || [];
-				}),
-		},
-		actions: {
-			downloadFile: (fileKey: string) => this.profileService.downloadORViewFile(fileKey, this.route, this.router),
-		},
-		changeApiValue: {
-			tags: (value: Tag[]) => {
-				if (value && value?.[0]?.hasOwnProperty('created_by_employer') && this.isCandidate !== undefined) {
-					if (this.isCandidate) {
-						return value.filter((item: Tag) => !item?.created_by_employer).map((item: any) => item.name);
-					}
-					return value.filter((item: Tag) => item?.created_by_employer).map((item: any) => item.name);
-				}
-				return value;
-			},
-		},
+		...this.profileService.getProfileSchemaUtils(this.isCandidate),
 	};
 
 	applicationId?: string;
@@ -169,13 +98,9 @@ export class ProfileV2Component implements OnInit {
 		private profileService: ProfileService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private applicationDetailService: ApplicationDetailService,
-		private agePipe: AgePipe,
-		private localizedDate: LocalizedDatePipe,
-		private translateService: TranslateService,
 		private currentUser: CurrentUserService,
-		private tagsService: TagsService,
-		private router: Router,
 		private location: Location,
+		private profileSchemaService: ProfileSchemaService,
 	) {}
 
 	ngOnInit(): void {

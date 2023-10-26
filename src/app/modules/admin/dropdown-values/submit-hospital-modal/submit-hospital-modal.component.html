@@ -1,39 +1,33 @@
-<div class="modal-header">
-	<h5 *ngIf="!hospital" class="modal-title w-100 text-center">
-		{{ 'settings.dropdown_values.add' | translate }}
-	</h5>
-	<h5 *ngIf="hospital" class="modal-title w-100 text-center">
-		{{ 'settings.dropdown_values.update' | translate }}
-	</h5>
-</div>
-<div class="modal-body">
-	<hyr-form-input
-		*ngFor="let input of namesList.controls; let index = index"
-		controlName="name"
-		[input]="getDynamicNameInput(index)"
-		[form]="nameGroup(index)"
-		class="mb-3"
-	></hyr-form-input>
-	<hyr-dynamic-input-painter class="mb-3" [inputData]="email" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-	<hyr-dynamic-input-painter [inputData]="address" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-	<div class="mt-2 d-flex justify-content-between align-items-center">
-		<hyr-dynamic-input-painter
-			[inputData]="showOnMap"
-			[formGroup]="formGroup"
-			(checkboxUpdated)="showOnMapUpdated()"
-		></hyr-dynamic-input-painter>
-		<hyr-button
-			*ngIf="formGroup.value.showOnMap"
-			label="others.search"
-			classes="btn-primary btn-sm"
-			(clicked)="searchForAddress(formGroup.value.address)"
-		></hyr-button>
-	</div>
-	<div *ngIf="formGroup.value.showOnMap" class="px-2">
-		<hyr-map width="100%" height="300" [placeToSearchFor]="placeToSearchFor"></hyr-map>
-	</div>
-</div>
-<div class="modal-footer bg-white justify-content-center">
-	<hyr-button label="others.cancel" classes="btn-outline-primary fs-15" (clicked)="modal.dismiss()"> </hyr-button>
-	<hyr-button ngbAutofocus label="others.save" classes="btn-primary fs-15" (clicked)="onSubmit()"> </hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
+		<div class="mb-3" *ngFor="let input of namesList.controls; let index = index">
+			<hyr-form-input
+				controlName="name"
+				[input]="getDynamicNameInput(index)"
+				[form]="nameGroup(index)"
+			></hyr-form-input>
+		</div>
+		<div class="mb-3">
+			<hyr-dynamic-input-painter [inputData]="email" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+		</div>
+		<div class="mb-3">
+			<hyr-dynamic-input-painter [inputData]="address" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex justify-content-between align-items-center">
+			<hyr-dynamic-input-painter
+				[inputData]="showOnMap"
+				[formGroup]="formGroup"
+				(checkboxUpdated)="showOnMapUpdated()"
+			></hyr-dynamic-input-painter>
+			<hyr-button
+				*ngIf="formGroup.value.showOnMap"
+				label="others.search"
+				classes="btn-primary btn-sm"
+				(clicked)="searchForAddress(formGroup.value.address)"
+			></hyr-button>
+		</div>
+		<div *ngIf="formGroup.value.showOnMap" class="px-2">
+			<hyr-map width="100%" height="300" [placeToSearchFor]="placeToSearchFor"></hyr-map>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

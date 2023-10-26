@@ -1,11 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
-import { ModalComponent } from '@shared/components/modal/modal.component';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { EvaluationFormTheme, EvaluationFormThemeList } from '@shared/models/evaluation-form-theme.model';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { EvaluationFormLayoutService } from '../../evaluation-form-layout-list/evaluation-form-layout.service';
 import { EvaluationFormThemeService } from '../evaluation-form-theme.service';
@@ -21,14 +18,16 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	themeList!: EvaluationFormThemeList;
-	query = '';
+	searchQuery: any = {
+		name: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
+	isLoading = true;
 
 	constructor(
 		private router: Router,
-		private translateService: TranslateService,
 		private modalService: NgbModal,
 		private evaluationFormThemeService: EvaluationFormThemeService,
-		private toastService: ToastService,
 		private evluationFormLayoutService: EvaluationFormLayoutService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
@@ -39,7 +38,7 @@ export class EvaluationFormThemeListComponent implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.query = queryParams?.term || '';
+			this.searchQuery.name = queryParams?.term || '';
 
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllThemes(this.paginationService.pagination.page);
@@ -54,12 +53,19 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	}
 
 	getAllThemes(page = 1): void {
+		this.isLoading = true;
 		this.evaluationFormThemeService
-			.getAll({ page, name: this.query, status: FilterStatusOptions.ACTIVE })
-			.subscribe(data => {
-				this.themeList = data;
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
-			});
+			.getAll({ page, name: this.searchQuery.name, status: FilterStatusOptions.ACTIVE })
+			.subscribe(
+				data => {
+					this.themeList = data;
+					this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	onEditTheme(theme: EvaluationFormTheme): void {
@@ -69,51 +75,6 @@ export class EvaluationFormThemeListComponent implements OnInit {
 	assignActive(theme: EvaluationFormTheme): void {
 		theme.active = true;
 		this.evaluationFormThemeService.update(theme._id, theme).subscribe(() => {
-			this.getAllThemes();
-		});
-	}
-
-	onDeleteTheme(theme: EvaluationFormTheme): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		if (theme.deleted) {
-			modal.componentInstance.body = this.translateService.instant(
-				'settings.evaluation_form.theme.evaluation_form_theme_restore_confirmation',
-			);
-		} else {
-			modal.componentInstance.body = this.translateService.instant(
-				'settings.evaluation_form.theme.evaluation_form_theme_delete_confirmation',
-			);
-		}
-		modal.result
-			.then(
-				() => {
-					this.deleteTheme(theme._id || '', theme.deleted);
-				},
-				() => {},
-			)
-			.catch(() => {})
-			.finally();
-	}
-
-	deleteTheme(id: string, restore = false): void {
-		this.evaluationFormThemeService.delete(id, restore).subscribe(() => {
-			if (restore) {
-				// restored
-				this.toastService.show(
-					this.translateService.instant(
-						'settings.evaluation_form.theme.evaluation_form_theme_restored_successfully',
-					),
-					{ classname: 'bg-success text-light' },
-				);
-			} else {
-				// deleted
-				this.toastService.show(
-					this.translateService.instant(
-						'settings.evaluation_form.theme.evaluation_form_theme_deleted_successfully',
-					),
-					{ classname: 'bg-success text-light' },
-				);
-			}
 			this.getAllThemes();
 		});
 	}
@@ -144,10 +105,5 @@ export class EvaluationFormThemeListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
-	}
-
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
 	}
 }

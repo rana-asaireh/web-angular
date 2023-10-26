@@ -16,6 +16,8 @@ import { EmployeeItemComponent } from './agency-employees/employee-item/employee
 import { EmployeeFormModalComponent } from './agency-employees/employee-form-modal/employee-form-modal.component';
 import { AgencySharedDocumentsComponent } from './agency-shared-documents/agency-shared-documents.component';
 import { AgencyDocumentModalComponent } from './agency-shared-documents/agency-document-modal/agency-document-modal.component';
+import { CertificatesModalComponent } from './shared-jobs-list/shared-job-item/certificates-modal/certificates-modal.component';
+import { CertificateEditDeleteContainerComponent } from './shared-jobs-list/shared-job-item/certificates/certificate-edit-delete-container/certificate-edit-delete-container.component';
 @NgModule({
 	declarations: [
 		SharedJobItemComponent,
@@ -30,6 +32,8 @@ import { AgencyDocumentModalComponent } from './agency-shared-documents/agency-d
 		EmployeeFormModalComponent,
 		AgencySharedDocumentsComponent,
 		AgencyDocumentModalComponent,
+		CertificatesModalComponent,
+		CertificateEditDeleteContainerComponent,
 	],
 	imports: [CommonModule, AgencyRoutingModule, NgbModule, SharedModule, ReactiveFormsModule],
 	exports: [

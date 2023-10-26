@@ -1,7 +1,12 @@
-<ngb-rating
-	[rate]="rate"
-	[readonly]="readonly"
-	[max]="max"
-	(rateChange)="rateChange($event)"
-	[ngClass]="classes"
-></ngb-rating>
+<div class="d-flex align-items-center">
+	<ngb-rating
+		[rate]="rate"
+		[readonly]="readonly"
+		[max]="max"
+		(rateChange)="rateChange($event)"
+		[ngClass]="classes"
+	></ngb-rating>
+	<span *ngIf="showText" class="fs-12 text-color ml-2"
+		>{{ rate }} {{ 'talent_acquisition.rating' | translate }}
+	</span>
+</div>

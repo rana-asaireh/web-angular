@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -31,7 +31,7 @@ import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-p
 	templateUrl: './job-details-v2.component.html',
 	styleUrls: ['./job-details-v2.component.scss'],
 })
-export class JobDetailsV2Component implements OnInit, OnChanges {
+export class JobDetailsV2Component implements OnInit {
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		public router: Router,
@@ -44,11 +44,11 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 		public orgStructureService: OrgStructureService,
 		public route: ActivatedRoute,
 	) {}
-	@Input() jobDetails!: JobPostGETModel;
 	@Input() isJobDetailsProvided = false;
 	@Input() title? = 'man_power_plan.vacancy_details';
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
+	jobDetails!: JobPostGETModel;
 	isLoading = false;
 	apiPaths = apiPaths;
 	type = '';
@@ -68,12 +68,6 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 	canShowDetails = false;
 	encodeURIComponent = encodeURIComponent;
 	currentUserLanguage = '';
-
-	ngOnChanges(changes: SimpleChanges): void {
-		if (changes?.jobDetails?.currentValue) {
-			this.init();
-		}
-	}
 
 	init(): void {
 		this.canShowDetails =
@@ -153,7 +147,10 @@ export class JobDetailsV2Component implements OnInit, OnChanges {
 		if (!this.isJobDetailsProvided) {
 			this.jobId = this.route.snapshot.paramMap.get('jobPostId');
 			this.getJobDetails(this.jobId);
+		} else {
+			this.jobId = this.route.snapshot.paramMap.get('id');
 		}
+		this.getJobDetails(this.jobId);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 

@@ -1,6 +1,7 @@
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { FinalApprovers } from './job-post.model';
 import { Translation } from '@shared/models/translations.model';
+import { LogoTheme } from './web-site-settings.model';
 
 export interface Level {
 	units: any[];
@@ -20,7 +21,7 @@ export interface OrgStructure {
 	final_approvers: FinalApprovers[];
 	created_by?: string;
 	created_at?: string;
-	logo?: string;
+	logo: LogoTheme;
 }
 export interface OrgStructureDocs {
 	docs: OrgStructure[];

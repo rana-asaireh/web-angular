@@ -3,7 +3,12 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { DROPDOWN_VALUES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	IMAGE_EXTENSIONS,
+	INPUT_BUILDER_TYPES,
+} from '@shared/constants/inputs';
 import { CareerFairEvent } from '@shared/models/career-fair-event.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -20,14 +25,14 @@ export class CareerFairEventsFormComponent implements OnInit {
 	id?: string;
 	imageInput: DynamicInput = {
 		key: 'image',
-		label: '',
+		label: 'career_fair_events.event_image',
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		config: {
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
 			hideTopLabel: true,
-			icon: 'school',
+			icon: 'ri-user-line',
 			classes: 'text-primary fs-40',
 		},
 	};
@@ -47,6 +52,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	cityInput: DynamicInput = {
 		key: 'city',
@@ -56,6 +62,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	addressInput: DynamicInput = {
 		key: 'address',
@@ -63,6 +70,9 @@ export class CareerFairEventsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		validations: {
 			exists: true,
+		},
+		config: {
+			rows: 6,
 		},
 	};
 	genderInput: DynamicInput = {
@@ -73,6 +83,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	startDateInput: DynamicInput = {
 		key: 'start_date',
@@ -85,7 +96,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	};
 	endDateInput: DynamicInput = {
 		key: 'end_date',
-		label: 'career_fair_events.end_date',
+		label: 'career_fair_events.end_date_v2',
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
 			exists: true,
@@ -94,7 +105,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	};
 	activeInput: DynamicInput = {
 		key: 'active',
-		label: 'career_fair_events.active',
+		label: 'career_fair_events.status',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		options: [
 			{

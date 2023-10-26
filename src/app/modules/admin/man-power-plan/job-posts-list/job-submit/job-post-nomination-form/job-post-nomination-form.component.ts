@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { FormArray, FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 
@@ -44,7 +45,11 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	}
 
 	addNewNominateCandidateForm(formValue?: any): void {
-		const formGroup = this.inputGeneratorService.generateFormGroup(this.inputGeneratorService.nominationInputs());
+		const group = this.inputGeneratorService.nominationInputs().reduce((acc, section) => {
+			return [...section.sectionInputs, ...acc];
+		}, [] as InputBase[]);
+
+		const formGroup = this.inputGeneratorService.generateFormGroup(group);
 		if (formValue) {
 			formGroup.patchValue(formValue);
 		}

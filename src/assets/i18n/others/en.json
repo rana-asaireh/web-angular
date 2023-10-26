@@ -10,6 +10,7 @@
         "only": "Only",
         "files_max_size": "files with max size of",
         "confirmation": "Confirmation",
+        "invite" : "Invite",
         "create_strong_password": "Create a strong password",
         "strong_password_intro": "Making a strong password is the first step in password security. a strong password is:",
         "strong_password_first_step": "At least 12 characters long but 14 or more is better.",
@@ -83,6 +84,7 @@
         "remove": "Remove",
         "remove_upload_key": "Remove {{label}}",
         "upload_key": "Upload {{label}}",
+        "upload":"Upload",
         "not_found": "N/A",
         "range_from": "Range From",
         "range_to": "Range To",
@@ -106,7 +108,7 @@
         "month": "Month",
         "reset": "Reset",
         "deleted": "deleted",
-        "status":"status",
+        "status":"Status",
         "press_enter_to_add": "Press Enter To Add Value",
         "validation_errors": "Validation Errors",
         "candidate_search": "Candidate search",
@@ -173,7 +175,6 @@
         "crop":"Crop",
         "no_form_found":"No Form Found",
         "proceed_anyway": "Proceed Anyway",
-        "alert": "Alert",
         "no_items_found": "No items found",
         "type_to_search":"Type to search",
         "add_item":"Add item",
@@ -184,6 +185,13 @@
         "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
         "renew":"Renew",
         "warning": "Warning",
-        "comma":","
+        "all":"All",
+        "data_not_allowed": "The data you are trying to enter is not allowed",
+        "update_changes":"Update Changes",
+        "restore": "restore",
+        "view_details":"View Details",
+        "copy_url": "Copy URL",
+        "more":"More",
+        "create_new": "Create New"
     }
 }

@@ -20,7 +20,7 @@
 						[clickable]="true"
 						[highlightedStep]="selectedLevelIndex"
 						[steps]="levels"
-						title="talent_acquisition.level"
+						[title]="'talent_acquisition.level'"
 						[clickableUpToIndex]="levels?.length ?? -1"
 						(stepSelected)="salaryLevelSelected($event)"
 						class="w-lg-100"
@@ -62,28 +62,30 @@
 		<div class="col-12 col-md-6 p-2" *ngFor="let unit of units?.docs">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
-					<div class="py-3">
-						<hyr-list-card
-							[label]="unit.name"
-							[id]="unit._id"
-							(delete)="onDelete(unit)"
-							(edit)="openUpdateModal(unit)"
-							[canEdit]="canEdit && !unit.deleted"
-							[canDelete]="canDelete"
-							[canRestore]="canDelete"
-							[deleted]="unit.deleted"
-							[createdOn]="unit?.created_by?.at"
-						></hyr-list-card>
-					</div> </ng-template
-			></hyr-primary-card-wrapper>
+					<hyr-list-card
+						[label]="unit.name"
+						[id]="unit._id"
+						(delete)="onDelete(unit)"
+						(edit)="openUpdateModal(unit)"
+						[canEdit]="canEdit && !unit.deleted"
+						[canDelete]="canDelete"
+						[canRestore]="canDelete"
+						[deleted]="unit.deleted"
+						[createdOn]="unit?.created_at"
+					></hyr-list-card>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
 	</div>
 	<div class="w-100 p-4" *ngIf="units">
-		<hyr-no-results-found [label]="'settings.offer_settings.no_units_found'" [noResultsFound]="!units.docs.length">
+		<hyr-no-results-found
+			[label]="'settings.offer_settings.no_units_found'"
+			[noResultsFound]="!units?.docs?.length"
+		>
 		</hyr-no-results-found>
 	</div>
 	<hyr-pagination
-		*ngIf="units.docs && units.totalDocs"
+		*ngIf="units"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill mt-4"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

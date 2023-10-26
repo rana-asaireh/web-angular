@@ -20,7 +20,7 @@
 							<i class="ri-user-3-line text-heading fs-25"></i>
 						</div>
 					</div>
-					<hyr-users-item-details [user]="user" class="d-none d-md-block"></hyr-users-item-details>
+					<hyr-users-item-details [user]="user" class="d-none d-md-block w-100"></hyr-users-item-details>
 				</div>
 
 				<hyr-update-delete-restore
@@ -41,11 +41,49 @@
 					{{ 'settings.admin.users.user_roles_title' | translate }}
 				</div>
 				<hyr-chips-tags-list-modal
-					title="settings.admin.users.user_roles_title"
-					[items]="formattedRoles"
-					(itemClicked)="viewRole($event)"
-					(iconClicked)="showFixedRoleDescription($event)"
+					[title]="'settings.admin.users.user_roles_title'"
+					[itemsLength]="formattedRoles.length"
+					[showMoreLength]="5"
 				>
+					<ng-template #itemTemplate>
+						<div
+							class="d-flex align-items-center rounded px-2 mr-2 item"
+							*ngFor="let item of formattedRoles.slice(0, 5)"
+							[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
+						>
+							<a (click)="viewRole(item)">
+								{{ item.label }}
+							</a>
+
+							<i
+								class="ml-1 cursor-pointer fs-16"
+								[ngClass]="[item.icon]"
+								(click)="showFixedRoleDescription(item)"
+								*ngIf="item.icon && item.isShowIcon"
+							></i>
+						</div>
+					</ng-template>
+					<ng-template #modalTemplate>
+						<div class="d-flex flex-wrap">
+							<div
+								class="d-flex align-items-center rounded px-2 mr-2 mb-2 item"
+								[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
+								*ngFor="let item of formattedRoles"
+							>
+								<a (click)="viewRole($event)">
+									{{ item.label }}
+								</a>
+
+								<i
+									class="ri-question-fill ml-1 cursor-pointer fs-16"
+									[ngClass]="[item.icon]"
+									(click)="showFixedRoleDescription($event)"
+									*ngIf="item.icon && item.isShowIcon"
+								>
+								</i>
+							</div>
+						</div>
+					</ng-template>
 				</hyr-chips-tags-list-modal>
 
 				<div
@@ -62,9 +100,48 @@
 				</div>
 
 				<hyr-chips-tags-list-modal
-					title="settings.admin.users.org_structures_title"
-					[items]="formattedOrgStructures"
+					[title]="'settings.admin.users.org_structures_title'"
+					[itemsLength]="formattedOrgStructures.length"
+					[showMoreLength]="5"
 				>
+					<ng-template #itemTemplate>
+						<div
+							class="d-flex align-items-center rounded px-2 mr-2 item"
+							*ngFor="let item of formattedOrgStructures.slice(0, 5)"
+							[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
+						>
+							<label class="m-0">
+								{{ item.label }}
+							</label>
+
+							<i
+								class="ml-1 cursor-pointer fs-16"
+								[ngClass]="[item.icon]"
+								*ngIf="item.icon && item.isShowIcon"
+							></i>
+						</div>
+					</ng-template>
+					<ng-template #modalTemplate>
+						<div class="d-flex flex-wrap row-gap-1">
+							<div
+								class="d-flex align-items-center rounded px-2 mr-2 item"
+								[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
+								*ngFor="let item of formattedOrgStructures"
+							>
+								<a (click)="viewRole($event)">
+									{{ item.label }}
+								</a>
+
+								<i
+									class="ri-question-fill ml-1 cursor-pointer fs-16"
+									[ngClass]="[item.icon]"
+									(click)="showFixedRoleDescription($event)"
+									*ngIf="item.icon && item.isShowIcon"
+								>
+								</i>
+							</div>
+						</div>
+					</ng-template>
 				</hyr-chips-tags-list-modal>
 
 				<div

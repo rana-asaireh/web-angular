@@ -4,6 +4,8 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { Profile } from '@shared/models/profile.model';
+import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-social-media-form',
@@ -12,41 +14,42 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 })
 export class SocialMediaFormComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
-	@Input() formData = [];
+	@Input() formData!: Profile;
 
 	socialMedia: InputBase<string> = new Dropdown({
 		key: 'social_media',
-		label: 'social media',
+		label: 'job_seeker.select_social_media',
+		placeholder: 'others.select',
 		options: [
 			{
 				id: 1,
-				key: 'facebook_url',
+				key: PROFILE_SOCIAL_MEDIA.FACEBOOK.key,
 				value: 'job_seeker.facebook_url',
 			},
 			{
 				id: 2,
-				key: 'linkedin_url',
+				key: PROFILE_SOCIAL_MEDIA.LINKEDIN.key,
 				value: 'job_seeker.linkedin_url',
 			},
 			{
 				id: 3,
-				key: 'twitter_url',
+				key: PROFILE_SOCIAL_MEDIA.TWITTER.key,
 				value: 'job_seeker.twitter_url',
 			},
 			{
 				id: 4,
-				key: 'skype_id',
+				key: PROFILE_SOCIAL_MEDIA.SKYPE.key,
 				value: 'job_seeker.skype',
 			},
 		],
 	});
 
 	facebookUrl: InputBase<string> = new TextBox({
-		key: 'facebook_url',
+		key: PROFILE_SOCIAL_MEDIA.FACEBOOK.key,
 		value: '',
 		type: 'text',
 		label: 'job_seeker.facebook_url',
-		placeholder: 'job_seeker.facebook_url_placeholder',
+		placeholder: 'job_seeker.url_placeholder_facebook',
 		validation: {
 			required: false,
 		},
@@ -56,11 +59,11 @@ export class SocialMediaFormComponent implements OnInit {
 	});
 
 	linkedin: InputBase<string> = new TextBox({
-		key: 'linkedin_url',
+		key: PROFILE_SOCIAL_MEDIA.LINKEDIN.key,
 		value: '',
 		type: 'text',
 		label: 'job_seeker.linkedin_url',
-		placeholder: 'job_seeker.linkedin_url_placeholder',
+		placeholder: 'job_seeker.url_placeholder_linkedin',
 		validation: {
 			required: false,
 		},
@@ -70,11 +73,11 @@ export class SocialMediaFormComponent implements OnInit {
 	});
 
 	twitter: InputBase<string> = new TextBox({
-		key: 'twitter_url',
+		key: PROFILE_SOCIAL_MEDIA.TWITTER.key,
 		value: '',
 		type: 'text',
 		label: 'job_seeker.twitter_url',
-		placeholder: 'job_seeker.twitter_url_placeholder',
+		placeholder: 'job_seeker.url_placeholder_twitter',
 		validation: {
 			required: false,
 		},
@@ -83,11 +86,11 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 	});
 	skype: InputBase<string> = new TextBox({
-		key: 'skype_id',
+		key: PROFILE_SOCIAL_MEDIA.SKYPE.key,
 		value: '',
 		type: 'text',
 		label: 'job_seeker.skype',
-		placeholder: 'job_seeker.skype_placeholder',
+		placeholder: 'job_seeker.skype_id_placeholder',
 		validation: {
 			required: false,
 		},
@@ -96,6 +99,29 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 	});
 	selectedSocials: any[] = [];
+	allSocialMedia: { key: string; icon: string; input: InputBase<any> }[] = [
+		{
+			key: this.facebookUrl.key,
+			icon: PROFILE_SOCIAL_MEDIA.FACEBOOK.icon,
+			input: this.facebookUrl,
+		},
+		{
+			key: this.linkedin.key,
+			icon: PROFILE_SOCIAL_MEDIA.LINKEDIN.icon,
+			input: this.linkedin,
+		},
+
+		{
+			key: this.twitter.key,
+			icon: PROFILE_SOCIAL_MEDIA.TWITTER.icon,
+			input: this.twitter,
+		},
+		{
+			key: this.skype.key,
+			icon: PROFILE_SOCIAL_MEDIA.SKYPE.icon,
+			input: this.skype,
+		},
+	];
 	constructor(private inputsGenerator: InputsGeneratorService) {}
 
 	ngOnInit(): void {
@@ -104,6 +130,7 @@ export class SocialMediaFormComponent implements OnInit {
 		this.formGroup.addControl('twitter_url', this.inputsGenerator.generateFormControl(this.twitter));
 		this.formGroup.addControl('linkedin_url', this.inputsGenerator.generateFormControl(this.linkedin));
 		this.formGroup.addControl('skype_id', this.inputsGenerator.generateFormControl(this.skype));
+		this.fillFormControlValues();
 	}
 
 	changed(event: any): void {
@@ -122,5 +149,14 @@ export class SocialMediaFormComponent implements OnInit {
 			return true;
 		}
 		return false;
+	}
+
+	fillFormControlValues(): void {
+		this.allSocialMedia.forEach(social => {
+			const value = this.formData?.[social.key];
+			if (value) {
+				this.formGroup.controls?.[social.key].patchValue(value);
+			}
+		});
 	}
 }

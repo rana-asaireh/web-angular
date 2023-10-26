@@ -26,7 +26,11 @@
 			<span class="font-weight-bold mr-2">{{ numberOfSharedOffer }} </span
 			><span class="text-color">{{ 'talent_acquisition.shared_applicants' | translate }}</span>
 		</p>
-		<hyr-dynamic-input-painter [inputData]="sortInput" (checkboxUpdated)="addSortToUrl($event)">
+		<hyr-dynamic-input-painter
+			[inputData]="sortInput"
+			[formGroup]="formGroup"
+			(checkboxUpdated)="addSortToUrl($event)"
+		>
 		</hyr-dynamic-input-painter>
 	</div>
 	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
@@ -44,7 +48,7 @@
 					</p>
 					<p class="mb-2 text-color">
 						{{ 'talent_acquisition.posted_on' | translate }} :
-						<span> {{ applicantData.job_post.publishing_date | localizedDate: 'd MMM, y' }}</span>
+						<hyr-date [date]="applicantData.job_post.publishing_date" formatType="date"></hyr-date>
 					</p>
 					<p class="mb-2 mb-sm-0 text-color">
 						{{ 'talent_acquisition.rank' | translate }} :
@@ -72,7 +76,7 @@
 									{{ 'talent_acquisition.application_date' | translate }}
 								</p>
 								<p *ngIf="applicantData?.created_at; else empty" class="text-color">
-									{{ applicantData?.created_at | localizedDate: 'd MMM, y' }}
+									<hyr-date [date]="applicantData?.created_at" formatType="date"></hyr-date>
 								</p>
 							</div>
 							<div class="mb-3">
@@ -80,13 +84,19 @@
 									{{ 'talent_acquisition.registration_date' | translate }}
 								</p>
 								<p *ngIf="applicantData?.jobseeker?.created_at; else empty" class="text-color">
-									{{ applicantData?.jobseeker?.created_at | localizedDate: 'd MMM, y' }}
+									<hyr-date
+										[date]="applicantData?.jobseeker?.created_at"
+										formatType="date"
+									></hyr-date>
 								</p>
 							</div>
 							<div class="mb-3">
 								<p class="mb-2 font-weight-bold">{{ 'talent_acquisition.last_seen' | translate }}</p>
 								<p *ngIf="applicantData?.jobseeker?.last_login_date; else empty" class="text-color">
-									{{ applicantData?.jobseeker?.last_login_date | localizedDate: 'd MMM, y' }}
+									<hyr-date
+										[date]="applicantData?.jobseeker?.last_login_date"
+										formatType="date"
+									></hyr-date>
 								</p>
 							</div>
 							<hyr-user-tag [profile]="applicantData?.jobseeker"></hyr-user-tag>
@@ -163,12 +173,43 @@
 							class="d-flex flex-wrap align-items-end row-gap-3"
 							*ngIf="applicantData?.jobseeker?.skills?.length"
 						>
-							<div class="col-12 col-xxl-4 px-3" *ngFor="let field of applicantData?.jobseeker?.skills">
-								<hyr-skills-languages-form-item
-									[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
-								></hyr-skills-languages-form-item>
-							</div>
+							<hyr-chips-tags-list-modal
+								[itemsLength]="applicantData.jobseeker.skills.length"
+								[showMoreLength]="numberOfSkillsToShow"
+								showMoreLabel="fields_list.show_more"
+								alignItems="align-items-end"
+								class="w-100"
+								[alignMoreButtonWithColAndAlignRight]="true"
+							>
+								<ng-template #itemTemplate>
+									<div
+										class="col-12 col-xxl-4 px-3"
+										*ngFor="
+											let field of applicantData?.jobseeker?.skills?.slice(
+												0,
+												numberOfSkillsToShow
+											)
+										"
+									>
+										<hyr-skills-languages-form-item
+											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+										></hyr-skills-languages-form-item>
+									</div>
+								</ng-template>
+								<ng-template #modalTemplate>
+									<div
+										class="col-12"
+										*ngFor="let field of applicantData?.jobseeker?.skills; let last = last"
+										[ngClass]="{ 'mb-3': !last }"
+									>
+										<hyr-skills-languages-form-item
+											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+										></hyr-skills-languages-form-item>
+									</div>
+								</ng-template>
+							</hyr-chips-tags-list-modal>
 						</div>
+
 						<p *ngIf="!applicantData?.jobseeker?.skills?.length" class="text-color px-3">
 							{{ 'others.not_found' | translate }}
 						</p>
@@ -183,7 +224,6 @@
 		wraperClasses="min-vh-100"
 	></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="applicantsList && applicantsList.totalPages > 1"
 		class="d-flex align-items-end justify-content-end flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

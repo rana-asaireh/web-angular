@@ -9,16 +9,14 @@ import { ServiceProviderService } from '@shared/services/service-provider/servic
 import { ServiceProvider } from '@shared/models/service-provider.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
-import { UserData } from '@shared/models/user.model';
+import { UaePassUser, UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
-import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { LOGIN_PROVIDERS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	MultiFactorAuthenticationModalComponent,
 	actions,
 } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
-import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -28,6 +26,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -67,10 +66,13 @@ export class LoginComponent implements OnInit {
 	};
 	LOGIN_PROVIDERS = LOGIN_PROVIDERS;
 	sessionInterruptedError = false;
+	InviewsAccountInActiveError = false;
 	isPasswordExpired = false;
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
 	currentLanguage = LANGUAGE.EN;
+	uaePassAccessToken?: string;
+
 	constructor(
 		private authService: AuthService,
 		private router: Router,
@@ -82,8 +84,6 @@ export class LoginComponent implements OnInit {
 		private serviceProviderService: ServiceProviderService,
 		private modalService: NgbModal,
 		private ngZone: NgZone,
-		private localStorageService: LocalStorageService,
-		private notificationService: NotificationsService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -95,6 +95,7 @@ export class LoginComponent implements OnInit {
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
+			this.InviewsAccountInActiveError = params.get('isInviewsAccountInactive') === 'true';
 		});
 		const confirmationToken = this.activatedRoute.snapshot.paramMap.get('confirmation-token');
 		this.returnUrl = this.activatedRoute.snapshot.queryParams.returnUrl || '';
@@ -135,9 +136,11 @@ export class LoginComponent implements OnInit {
 				this.initializeSSO(ssoProvider);
 			}
 
-			const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-			if (uaePassProvider) {
-				this.initUaePass();
+			if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
+				const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
+				if (uaePassProvider) {
+					this.initUaePass();
+				}
 			}
 			this.loginProviders = data;
 		});
@@ -170,7 +173,7 @@ export class LoginComponent implements OnInit {
 					(userData: UserData) => {
 						if (userData) {
 							this.isLoading = false;
-							this.onLoginPassed();
+							this.authService.onLoginPassed(this.returnUrl);
 						}
 					},
 					error => {
@@ -183,13 +186,23 @@ export class LoginComponent implements OnInit {
 	}
 
 	initUaePass(): void {
-		if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
-			const queryParams = this.activatedRoute.snapshot.queryParams;
+		this.uaePassAccessToken = undefined;
+		this.activatedRoute.queryParams.subscribe(queryParams => {
 			if (queryParams.code) {
 				this.isLoading = true;
 				this.authService.uaePassLogin(queryParams.code).subscribe(
-					() => {
-						this.onLoginPassed();
+					(userData: UserData | UaePassUser) => {
+						if ('user' in userData && userData.user) {
+							this.authService.onLoginPassed(this.returnUrl);
+						} else {
+							const modal = this.modalService.open(UaePassModalComponent, {
+								size: 'lg',
+								centered: true,
+								backdrop: 'static',
+							});
+							modal.componentInstance.user = userData as UaePassUser;
+							modal.componentInstance.companyName = this.websiteSettings.company_name;
+						}
 						this.isLoading = false;
 					},
 					() => {
@@ -200,17 +213,42 @@ export class LoginComponent implements OnInit {
 				this.toastService.show(queryParams.error_description, {
 					classname: 'bg-danger text-light',
 				});
+			} else if (queryParams.token) {
+				this.uaePassAccessToken = queryParams.token;
+			} else if (queryParams.error) {
+				const currentLanguage = this.currentUserService.getCurrentLanguage();
+				// wait translations till available
+				this.translateService.use(currentLanguage).subscribe(() => {
+					this.toastService.show(this.translateService.instant(`login.user_cancelled_login`), {
+						classname: 'bg-danger text-light',
+					});
+					this.router.navigate([], {
+						queryParams: {
+							error: null,
+							state: null,
+							sp: null,
+							tenantDomain: null,
+						},
+						queryParamsHandling: 'merge',
+					});
+				});
 			}
-		}
+		});
 	}
 
 	submitLogin = (loginData: any) => {
 		this.isLoading = true;
 		this.errorMsg = '';
+		loginData.uae_pass_token = this.uaePassAccessToken;
 		this.authService.login(loginData).subscribe(
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {
+					if (loginData.uae_pass_token) {
+						this.toastService.show(this.translateService.instant('login.account_linked_with_uae_pass'), {
+							classname: 'bg-success text-light',
+						});
+					}
 					this.setUserData(data.userData, data.rememberMe);
 				}
 			},
@@ -223,29 +261,6 @@ export class LoginComponent implements OnInit {
 				}
 			},
 		);
-	};
-
-	onLoginPassed = (): void => {
-		this.notificationService.initializeSocket();
-		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
-		if (this.returnUrl) {
-			this.router.navigate([this.returnUrl]).then(
-				success => {
-					if (!success) {
-						this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-					}
-				},
-				() => {
-					this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-				},
-			);
-		} else {
-			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
-		}
-		if (routeToRedirect) {
-			this.localStorageService.removeSessionStorageItem('routeToRedirect');
-			this.router.navigateByUrl(routeToRedirect);
-		}
 	};
 
 	loginFormSubmitted = (loginData: any) => {
@@ -264,7 +279,7 @@ export class LoginComponent implements OnInit {
 		this.isLoading = true;
 		this.authService.linkedinLogin(code).subscribe(
 			() => {
-				this.onLoginPassed();
+				this.authService.onLoginPassed(this.returnUrl);
 			},
 			error => {
 				this.isLoading = false;
@@ -327,7 +342,7 @@ export class LoginComponent implements OnInit {
 			(userData: UserData) => {
 				// If user is confirmed continue with login
 				if (userData.user.confirmed) {
-					this.onLoginPassed();
+					this.authService.onLoginPassed(this.returnUrl);
 				} else {
 					this.toastService.show(this.translateService.instant('validation.please_confirm_your_account'), {
 						classname: 'bg-warning text-light',
@@ -356,11 +371,6 @@ export class LoginComponent implements OnInit {
 			return true;
 		}
 		return false;
-	}
-
-	setUserData(data: any, rememberMe: boolean): void {
-		this.currentUserService.setUserData(data, rememberMe);
-		this.onLoginPassed();
 	}
 
 	// on submit login form will send the data to login page
@@ -421,6 +431,10 @@ export class LoginComponent implements OnInit {
 			this.loginWithUaePass(loginProvider);
 		}
 	}
+	setUserData(data: any, rememberMe: boolean): void {
+		this.currentUserService.setUserData(data, rememberMe);
+		this.authService.onLoginPassed(this.returnUrl);
+	}
 
 	onResetLinkClicked(event: string): void {
 		const data = {
@@ -443,6 +457,10 @@ export class LoginComponent implements OnInit {
 	}
 
 	loginWithUaePass(loginProvider: ServiceProvider): void {
-		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${loginProvider.required_fields?.client_id}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${window.location.origin}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low`;
+		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${
+			loginProvider.required_fields?.client_id
+		}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
+			window.location.origin
+		}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
 	}
 }

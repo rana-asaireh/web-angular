@@ -1,35 +1,74 @@
-<div class="border primary-radius light-shadow my-2">
-	<div class="page-head p-2 d-flex justify-content-end" *ngIf="canDelete || (canUpdate && !visa.deleted)">
-		<label class="text-danger text-capitalize fs-12 mt-2 px-3" *ngIf="visa.deleted">{{
-			'others.deleted' | translate
-		}}</label>
-		<hyr-button
-			[icon]="visa.deleted ? 'restore' : 'delete'"
-			*ngIf="canDelete"
-			(clicked)="onDelete(visa.deleted)"
-		></hyr-button>
-		<hyr-button
-			type="btn-outline-primary"
-			icon="edit"
-			*ngIf="canUpdate && !visa.deleted"
-			[routerLink]="'./update/' + visa._id"
-		></hyr-button>
-	</div>
-	<div class="d-flex justify-content-between p-3">
-		<div class="d-flex flex-column">
-			<div class="d-flex align-items-center">
-				<span class="font-weight-bold fs-15">{{ 'settings.visa_management.visa_number' | translate }}:</span>
-				<span class="fs-15 mx-1">{{ visa.visa_number }}</span>
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column flex-md-row p-2 p-md-3">
+			<div class="d-flex justify-content-between d-md-block justify-content-between">
+				<hyr-visa-img [isVisaItem]="true"></hyr-visa-img>
+				<div class="d-flex d-md-none">
+					<hyr-update-delete-restore
+						[canDelete]="canDelete && !visa.deleted"
+						[canUpdate]="canUpdate && !visa.deleted"
+						[canRestore]="canDelete && visa.deleted"
+						(deleteButtonClicked)="onDelete(visa.deleted)"
+						(restoreButtonClicked)="onDelete(visa.deleted)"
+						[updateRouterLink]="'./update/' + visa._id"
+						class="mr-2"
+					>
+					</hyr-update-delete-restore>
+					<hyr-button
+						icon="ri-eye-fill"
+						type="btn-outline-dark"
+						(clicked)="openVisaDetailsModal()"
+						*ngIf="!visa.deleted"
+					>
+					</hyr-button>
+				</div>
 			</div>
-			<div class="d-flex align-items-center">
-				<span class="fs-15 font-weight-bold">{{ 'settings.visa_management.issue_date' | translate }}:</span>
-				<span class="fs-15 mx-1">{{ visa.visa_issue_date | localizedDate: 'd MMMM, y' }}</span>
-			</div>
-			<div class="d-flex align-items-center">
-				<span class="fs-15 font-weight-bold">{{ 'settings.visa_management.end_date' | translate }}:</span>
-				<span class="fs-15 mx-1">{{ visa.visa_end_date | localizedDate: 'd MMMM, y' }}</span>
+
+			<div class="d-flex flex-column justify-content-between">
+				<div class="d-flex flex-column">
+					<div class="d-flex align-items- mb-1">
+						<span class="font-weight-bold text-heading">
+							{{ 'settings.visa_management.visa_number' | translate }}:
+						</span>
+						<span class="mx-1 text-color">{{ visa.visa_number }}</span>
+					</div>
+					<div class="d-flex align-items-center mb-1">
+						<span class="font-weight-bold text-heading">
+							{{ 'settings.visa_management.issue_date' | translate }}:
+						</span>
+						<span class="mx-1 text-color"
+							><hyr-date class="fs-15 mx-1" [date]="visa.visa_issue_date" formatType="date"></hyr-date
+						></span>
+					</div>
+					<div class="d-flex align-items-center">
+						<span class="font-weight-bold text-heading"
+							>{{ 'settings.visa_management.end_date' | translate }}:
+						</span>
+						<span class="mx-1 text-color"
+							><hyr-date class="fs-15 mx-1" [date]="visa.visa_end_date" formatType="date"></hyr-date
+						></span>
+					</div>
+				</div>
+				<div class="d-none d-md-flex">
+					<hyr-update-delete-restore
+						[canDelete]="canDelete && !visa.deleted"
+						[canUpdate]="canUpdate && !visa.deleted"
+						[canRestore]="canDelete && visa.deleted"
+						(deleteButtonClicked)="onDelete(visa.deleted)"
+						(restoreButtonClicked)="onDelete(visa.deleted)"
+						[updateRouterLink]="'./update/' + visa._id"
+						class="mr-2"
+					>
+					</hyr-update-delete-restore>
+					<hyr-button
+						icon="ri-eye-fill"
+						type="btn-outline-dark"
+						(clicked)="openVisaDetailsModal()"
+						*ngIf="!visa.deleted"
+					>
+					</hyr-button>
+				</div>
 			</div>
 		</div>
-		<hyr-button label="settings.visa_management.details" (clicked)="openVisaDetailsModal()"></hyr-button>
-	</div>
-</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

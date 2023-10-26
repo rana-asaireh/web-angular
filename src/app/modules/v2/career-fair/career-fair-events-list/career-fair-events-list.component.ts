@@ -10,6 +10,8 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CareerFairEventsService } from '../services/career-fair-events.service';
+import { FormGroup } from '@angular/forms';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-career-fair-events-list',
@@ -23,6 +25,13 @@ export class CareerFairEventsListComponent implements OnInit {
 	canDelete = false;
 	canViewDetails = false;
 	filter: { status?: string; query?: string } = {};
+	searchInputValue = '';
+	selectedFilter = FilterStatusOptions.ACTIVE;
+	searchQuery = {
+		term: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
+	isLoading = false;
 
 	constructor(
 		private careerFairEventsService: CareerFairEventsService,
@@ -41,9 +50,9 @@ export class CareerFairEventsListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.filter = {
 				status: queryParams?.filter || FilterStatusOptions.ACTIVE,
-				query: queryParams?.query || '',
+				query: queryParams?.term || '',
 			};
-
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadData();
 		});
@@ -57,19 +66,25 @@ export class CareerFairEventsListComponent implements OnInit {
 	}
 
 	loadData(): void {
-		this.careerFairEventsService
-			.getAll({ ...this.filter, page: this.paginationService.pagination.page })
-			.subscribe((data: CareerFairEventList) => {
+		this.isLoading = true;
+		this.careerFairEventsService.getAll({ ...this.filter, page: this.paginationService.pagination.page }).subscribe(
+			(data: CareerFairEventList) => {
 				this.careerFairEventList = data;
-				this.paginationService.pagination.page = data.page || 1;
-				this.paginationService.pagination.pageSize = data.limit;
-				this.paginationService.pagination.collectionSize = data.totalDocs;
-			});
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					data.totalDocs,
+					data.limit,
+				);
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	createEvent(): void {
@@ -82,6 +97,9 @@ export class CareerFairEventsListComponent implements OnInit {
 			event.deleted
 				? 'career_fair_events.restore_confirmation_msg'
 				: 'career_fair_events.delete_confirmation_msg',
+		);
+		modal.componentInstance.header = this.translateService.instant(
+			event.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
 		);
 		modal.result.then(() => {
 			this.careerFairEventsService.deleteEvent(event._id, !!event.deleted).subscribe(() => {
@@ -98,5 +116,11 @@ export class CareerFairEventsListComponent implements OnInit {
 				this.loadData();
 			});
 		});
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

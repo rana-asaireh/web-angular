@@ -25,38 +25,24 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icomoon-twitter-x:before {
+  content: "\e8ff";
+}
 .icomoon-graduation-cap:before {
   content: "\e900";
 }
 .icomoon-facebook:before {
   content: "\ea90";
-  position: absolute;
-  top: 50%;
-  left: 16px;
-  transform: translateY(-50%);
-    top: 50%;
 }
 .icomoon-whatsapp:before {
   content: "\ea93";
-  position: absolute;
-  top: 50%;
-  left: 16px;
-  transform: translateY(-50%);
-    top: 50%;
 }
 .icomoon-twitter:before {
   content: "\ea96";
-  position: absolute;
-  top: 50%;
-  left: 16px;
-  transform: translateY(-50%);
-    top: 50%;
 }
 .icomoon-linkedin2:before {
   content: "\eaca";
-  position: absolute;
-   top: 50%;
-  left: 16px;
-  transform: translateY(-50%);
-    top: 50%;
+}
+.icomoon-skype:before {
+  content: "\eac5";
 }

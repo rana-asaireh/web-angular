@@ -33,6 +33,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 					isFilterField: true,
+					vertical: true,
 				},
 				key: 'status',
 				label: 'status',
@@ -48,8 +49,24 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 						option: 'scheduled',
 					},
 				],
+				searchable: true,
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'job_post',
+				label: 'job_title',
+				dataSource: 'interviewJobTitle',
+				placeholder: 'fields_list.job_title',
+				options: [],
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				answer: [],
+				searchable: true,
 			},
 			{
 				config: {
@@ -64,6 +81,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -73,6 +91,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 		] as DynamicInput[],
 	},

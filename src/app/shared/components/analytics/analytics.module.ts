@@ -4,7 +4,7 @@ import { SimpleInfoCardComponent } from '@shared/components/analytics/simple-inf
 import { InfoCardListComponent } from '@shared/components/analytics/info-card-list/info-card-list.component';
 import { GeoMapComponent } from '@shared/components/analytics/geo-map/geo-map.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { AnalysisBarsComponent } from '@shared/components/analytics/analysis-bars/analysis-bars.component';
+import { AnalysisBarsComponent } from '@v2/dashboard-v2/components/shared-analytics/analysis-bars/analysis-bars.component';
 import { StairsChartComponent } from '@shared/components/analytics/stairs-chart/stairs-chart.component';
 import { CircleProgressBarComponent } from '@shared/components/circle-progress-bar/circle-progress-bar.component';
 import { NgbModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';

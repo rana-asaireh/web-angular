@@ -2,9 +2,7 @@
     "assessment_builder": {
         "assessment_builder": "منشئ التقييمات",
         "delete_assessment_confirmation_title": "حذف التقييم",
-        "restore_assessment_confirmation_title": "استرجاع التقييم",
         "delete_assessment_confirmation_body": "هل أنت متأكد أنك تريد حذف التقيم؟",
-        "delete_question_confirmation_title": "حذف سؤال",
         "delete_question_confirmation_body": "هل أنت متأكد أنك تريد حذف هذا السؤال؟",
         "assessment_deleted_successfully": "تم حذف التقييم بنجاح!",
         "assessment_restored_successfully": "تم استعادة التقييم بنجاح!",
@@ -15,10 +13,12 @@
         "assessment": {
             "name": "الإسم",
             "time": "الوقت (Min)",
+            "time_new": "الوقت (دقائق)",
             "score": "النتيجة/القيمة العظمى",
             "pass_score": "علامة النجاح",
             "description": "الوصف",
             "update": "تحديث التقييم",
+            "edit":"تحديث التقييم",
             "add_new": "أضف تقييماً جديداً",
             "default_checkbox_label": "الإجابة الصحيحة",
             "number_of_questions": "عدد الاسئلة",
@@ -32,8 +32,13 @@
             "question": {
                 "title": "عنوان السؤال",
                 "time": "الوقت المحدد للسؤال (Min)",
+                "time_new": "الوقت المحدد للسؤال (دقائق)",
                 "weight": "وزن السؤال"
-            }
+            },
+            "create_new": "إنشاء جديد",
+            "questions":"الأسئلة",
+            "question_num":"سؤال {{num}}"
+
         }
     }
 }

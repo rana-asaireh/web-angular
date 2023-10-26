@@ -37,9 +37,11 @@
 			</div>
 			<div class="d-flex flex-md-column py-2" *ngIf="application.shared_status?.shared_at">
 				<span class="text-headings">{{ 'talent_acquisition.moved_to_profile_date' | translate }} </span>
-				<span class="ml-2 ml-md-0">{{
-					application.shared_status?.shared_at | localizedDate: 'd MMM, y h:mm:ss a'
-				}}</span>
+				<span class="ml-2 ml-md-0"
+					>{{
+					<hyr-date [date]="application.shared_status?.shared_at"></hyr-date>
+					}}</span
+				>
 			</div>
 		</div>
 		<div class="col-12 col-md-2">
@@ -84,9 +86,9 @@
 				*ngIf="application.shared_status?.at"
 			>
 				<span class="text-headings">{{ 'talent_acquisition.action_date' | translate }}</span>
-				<span class="ml-2 ml-md-0">{{
-					application.shared_status?.at | localizedDate: 'd MMM, y h:mm:ss a'
-				}}</span>
+				<span class="ml-2 ml-md-0">
+					<hyr-date [date]="application.shared_status?.at"></hyr-date>
+				</span>
 			</div>
 			<div
 				class="d-flex flex-column flex-md-row justify-content-md-end pt-2 pt-md-0"

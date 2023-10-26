@@ -22,13 +22,7 @@ import { OFFER_LETTER_TYPES } from '@shared/constants/offer-letter';
 })
 export class OfferLettersListComponent implements OnInit {
 	offerType!: OfferLettersType;
-	offerLettersList: OfferLetters = {
-		_id: '',
-		name: '',
-		docs: [{ _id: '', name: '', content: '', deleted: false }],
-		totalDocs: 0,
-		limit: 0,
-	};
+	offerLettersList!: OfferLetters;
 	loading = false;
 	searchQuery: any = {
 		name: '',
@@ -87,6 +81,7 @@ export class OfferLettersListComponent implements OnInit {
 				status: this.searchQuery.status,
 				name: this.searchQuery.name || '',
 				limit: '12',
+				sort: 'created_at:desc',
 			})
 			.subscribe(
 				data => {
@@ -120,6 +115,7 @@ export class OfferLettersListComponent implements OnInit {
 					form: name,
 				},
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.survey.delete_form_modal_text_confirm',
@@ -127,6 +123,7 @@ export class OfferLettersListComponent implements OnInit {
 					form: name,
 				},
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 
 		modal.result
@@ -161,7 +158,6 @@ export class OfferLettersListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	reset($event: FormGroup): void {

@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -39,16 +40,23 @@ export class LocationFormComponent implements OnInit {
 	});
 	placeToSearchFor = '/';
 	editMode = false;
-	modalSchema: ModalWrapper = {
-		title: this.editMode
-			? 'settings.dropdown_values.locations.edit_location'
-			: 'settings.dropdown_values.locations.add_new_location',
-	};
+	modalSchema!: ModalWrapper;
 
-	constructor(public modal: NgbActiveModal, private inputGeneratorService: InputsGeneratorService) {}
+	constructor(
+		public modal: NgbActiveModal,
+		private inputGeneratorService: InputsGeneratorService,
+		private translateService: TranslateService,
+	) {}
 
 	ngOnInit(): void {
 		this.initForm();
+		this.modalSchema = {
+			title: this.editMode
+				? 'settings.dropdown_values.update'
+				: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+						dropdown_value: this.translateService.instant('settings.dropdown_values.locations.locations'),
+				  }),
+		};
 	}
 
 	initForm(): void {

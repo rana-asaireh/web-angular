@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Language } from '@shared/models/language';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { TranslateService } from '@ngx-translate/core';
 @Component({
 	selector: 'hyr-salary-scale-units-submit',
 	templateUrl: './salary-scale-units-submit.component.html',
@@ -17,12 +18,14 @@ export class SalaryScaleUnitsSubmitComponent implements OnInit {
 	@Input() availableLanguages: Language[] = [];
 	modalSchema: ModalWrapper = {};
 
-	constructor(public modal: NgbActiveModal) {}
+	constructor(public modal: NgbActiveModal, private translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.modalSchema.title = this.selectedUnit
-			? 'settings.offer_settings.update_unit'
-			: 'settings.offer_settings.add_new_unit';
+			? 'settings.dropdown_values.update'
+			: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+					dropdown_value: this.translateService.instant('settings.offer_settings.unit'),
+			  });
 		this.modalSchema.submitLabel = this.selectedUnit ? 'others.update' : 'others.add_now';
 	}
 
