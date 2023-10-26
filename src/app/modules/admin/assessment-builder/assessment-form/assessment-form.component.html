@@ -73,6 +73,7 @@
 				*ngIf="assessment"
 				[formGroup]="formGroup"
 				[index]="i"
+				[totalQuestions]="questions.controls.length"
 				[questionData]="assessment.questions[i]"
 				(deleteClicked)="removeQuestion($event)"
 			></hyr-assessment-question>
