@@ -1,103 +1,108 @@
-<div class="d-flex flex-column shared-action-container rounded-lg bg-white shadow-sm h-100">
-	<div *ngIf="sharedWithHiringManager[0]" class="p-4">
-		<div
-			class="d-md-flex justify-content-between"
-			*ngIf="isCurrentUserAHiringManagerAtThisJobPost() && sharedWithHiringManager.length <= 1; else elseBlock"
-		>
-			<div class="d-flex flex-column mb-3">
-				<hyr-date [date]="sharedWithHiringManager[0].at"></hyr-date>
-				<div>
-					<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[0].by | fullName }}</span>
-					({{ 'talent_acquisition.recruiter' | translate }})
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+	<ng-template #itemTemplate>
+		<div *ngIf="sharedWithHiringManager[0]" class="p-4">
+			<div
+				class="d-md-flex justify-content-between"
+				*ngIf="
+					isCurrentUserAHiringManagerAtThisJobPost() && sharedWithHiringManager.length <= 1;
+					else elseBlock
+				"
+			>
+				<div class="d-flex flex-column mb-3">
+					<hyr-date [date]="sharedWithHiringManager[0].at"></hyr-date>
+					<div>
+						<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[0].by | fullName }}</span>
+						({{ 'talent_acquisition.recruiter' | translate }})
+					</div>
+					<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
+						{{ 'talent_acquisition.profile_has_been_shared' | translate }}
+					</div>
 				</div>
-				<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
-					{{ 'talent_acquisition.profile_has_been_shared' | translate }}
+				<div class="d-md-flex flex-md-column align-items-end w-md-25" *ngIf="editableMode">
+					<div class="d-flex justify-content-md-end gap-1">
+						<hyr-button
+							label="talent_acquisition.reject"
+							type="btn-pink-light"
+							(clicked)="openAcceptRejectModal(false)"
+						>
+						</hyr-button>
+						<hyr-button
+							label="talent_acquisition.accept"
+							type="btn-green-light"
+							(clicked)="openAcceptRejectModal(true)"
+						>
+						</hyr-button>
+					</div>
+					<hyr-button
+						*ngIf="activeInterview && activeInterview.evaluation.length"
+						label="talent_acquisition.view_evaluation_results"
+						(clicked)="viewEvaluationResults()"
+					></hyr-button>
 				</div>
 			</div>
-			<div class="d-md-flex flex-md-column align-items-end w-md-25" *ngIf="editableMode">
-				<div class="d-flex justify-content-md-end gap-1">
-					<hyr-button
-						label="talent_acquisition.reject"
-						type="btn-pink-light"
-						(clicked)="openAcceptRejectModal(false)"
-					>
-					</hyr-button>
-					<hyr-button
-						label="talent_acquisition.accept"
-						type="btn-green-light"
-						(clicked)="openAcceptRejectModal(true)"
-					>
-					</hyr-button>
+			<ng-template #elseBlock>
+				<div class="d-flex flex-column">
+					<hyr-date [date]="sharedWithHiringManager[0].at"></hyr-date>
+					<div>
+						<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[0].by | fullName }}</span>
+						({{ 'talent_acquisition.recruiter' | translate }})
+					</div>
+					<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
+						{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }} ({{
+							hiringManagersList
+						}})
+					</div>
 				</div>
-				<hyr-button
-					*ngIf="activeInterview && activeInterview.evaluation.length"
-					label="talent_acquisition.view_evaluation_results"
-					(clicked)="viewEvaluationResults()"
-				></hyr-button>
-			</div>
+			</ng-template>
 		</div>
-		<ng-template #elseBlock>
+		<div *ngIf="sharedWithHiringManager[1]" class="d-flex justify-content-between p-4">
 			<div class="d-flex flex-column">
-				<hyr-date [date]="sharedWithHiringManager[0].at"></hyr-date>
+				<hyr-date [date]="sharedWithHiringManager[1].at"></hyr-date>
 				<div>
-					<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[0].by | fullName }}</span>
-					({{ 'talent_acquisition.recruiter' | translate }})
+					<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[1].by | fullName }}</span>
+					({{ 'talent_acquisition.hiring_manager' | translate }})
 				</div>
 				<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
-					{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }} ({{
-						hiringManagersList
-					}})
+					<span>
+						{{
+							sharedWithHiringManager[1].accepted
+								? 'talent_acquisition.profile_has_been_accepted'
+								: ('talent_acquisition.profile_has_been_rejected' | translate)
+						}}
+					</span>
 				</div>
 			</div>
-		</ng-template>
-	</div>
-	<div *ngIf="sharedWithHiringManager[1]" class="d-flex justify-content-between p-4">
-		<div class="d-flex flex-column">
-			<hyr-date [date]="sharedWithHiringManager[1].at"></hyr-date>
-			<div>
-				<span class="font-weight-bold mr-1">{{ sharedWithHiringManager[1].by | fullName }}</span>
-				({{ 'talent_acquisition.hiring_manager' | translate }})
-			</div>
-			<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
-				<span *ngIf="sharedWithHiringManager[1].accepted">
-					{{ 'talent_acquisition.profile_has_been_accepted' | translate }}
-				</span>
-				<span *ngIf="!sharedWithHiringManager[1].accepted">
-					{{ 'talent_acquisition.profile_has_been_rejected' | translate }}
-				</span>
+			<div *ngIf="sharedWithHiringManager[1] && sharedWithHiringManager[1].reason" class="d-flex flex-column">
+				<div>
+					<span *ngIf="sharedWithHiringManager[1].accepted">
+						<span class="text-capitalize primary-text d-flex align-items-center fs-13">
+							<i class="ri-checkbox-circle-fill fs-16 mr-1 text-success"></i>
+							<span class="text-truncate-lg-one-line text-success">{{
+								'talent_acquisition.accepted' | translate
+							}}</span>
+						</span>
+					</span>
+					<span *ngIf="!sharedWithHiringManager[1].accepted">
+						<span class="text-capitalize primary-text d-flex align-items-center fs-13">
+							<i class="ri-close-circle-fill fs-16 mr-1 text-danger"></i>
+							<span class="text-truncate-lg-one-line text-danger">{{
+								'talent_acquisition.rejected' | translate
+							}}</span>
+						</span>
+					</span>
+				</div>
+				<div class="fs-13 text-primary font-weight-bold align-self-end">
+					<span
+						class="cursor-pointer"
+						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
+						[ngbTooltip]="sharedWithHiringManager[1].reason"
+						><u>{{ 'talent_acquisition.reason' | translate }}</u></span
+					>
+				</div>
 			</div>
 		</div>
-		<div *ngIf="sharedWithHiringManager[1] && sharedWithHiringManager[1].reason" class="d-flex flex-column">
-			<div>
-				<span *ngIf="sharedWithHiringManager[1].accepted">
-					<span class="text-capitalize primary-text d-flex align-items-center fs-13">
-						<i class="ri-checkbox-circle-fill fs-16 mr-1 text-success"></i>
-						<span class="text-truncate-lg-one-line text-success">{{
-							'talent_acquisition.accepted' | translate
-						}}</span>
-					</span>
-				</span>
-				<span *ngIf="!sharedWithHiringManager[1].accepted">
-					<span class="text-capitalize primary-text d-flex align-items-center fs-13">
-						<i class="ri-close-circle-fill fs-16 mr-1 text-danger"></i>
-						<span class="text-truncate-lg-one-line text-danger">{{
-							'talent_acquisition.rejected' | translate
-						}}</span>
-					</span>
-				</span>
-			</div>
-			<div class="fs-13 text-primary font-weight-bold align-self-end">
-				<span
-					class="cursor-pointer"
-					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-					[ngbTooltip]="sharedWithHiringManager[1].reason"
-					><u>{{ 'talent_acquisition.reason' | translate }}</u></span
-				>
-			</div>
-		</div>
-	</div>
-</div>
-
+	</ng-template>
+</hyr-primary-card-wrapper>
 <ng-template #reasonModal>
 	<hyr-reason-input-modal
 		[config]="modalConfigInput"
