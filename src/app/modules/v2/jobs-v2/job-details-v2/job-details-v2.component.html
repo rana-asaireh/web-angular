@@ -207,7 +207,7 @@
 
 	<div *ngIf="canShowDetails" class="d-flex flex-column flex-md-row justify-content-between my-3">
 		<div class="col-12 col-md-6 mb-3 mb-md-0 pr-md-2 p-0">
-			<hyr-primary-card-wrapper [showHeader]="false">
+			<hyr-primary-card-wrapper [showHeader]="false" [fullHeight]="true">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.recruiters' | translate }}</div>
 					<div *ngIf="recruiters?.length">
