@@ -3,6 +3,9 @@
 	(ngSubmit)="onSubmit()"
 	class="d-flex flex-column flex-lg-row justify-content-between h-lg-100 text-left"
 >
+	<div class="d-flex d-lg-none w-100 justify-content-end">
+		<hyr-back></hyr-back>
+	</div>
 	<hyr-primary-card-wrapper
 		class="col-12 col-lg-4 px-0 px-lg-2 py-2 py-lg-0"
 		[withPadding]="false"
@@ -13,7 +16,10 @@
 			<div class="sticky-section">
 				<div class="bg-white p-4 rounded">
 					<h2 class="fs-18 mb-0">
-						{{ 'assessment_builder.assessment.' + (assessmentId ? 'edit' : 'add_new') | translate }}
+						{{
+							'assessment_builder.assessment.' +
+								(assessmentId ? 'update_assesment' : 'create_new_assesment') | translate
+						}}
 					</h2>
 					<hyr-dynamic-input-painter
 						class="col-md-4"
@@ -47,7 +53,9 @@
 	<div formArrayName="questions" class="col-12 col-lg-8 px-0 px-lg-2 py-2 py-lg-0">
 		<div class="page-head py-2 mb-2 d-flex flex-wrap justify-content-between align-items-baseline">
 			<h5>{{ 'assessment_builder.assessment.questions' | translate }}</h5>
-			<hyr-back></hyr-back>
+			<div class="d-none d-lg-block">
+				<hyr-back></hyr-back>
+			</div>
 		</div>
 		<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false">
 			<ng-template #itemTemplate>

@@ -37,7 +37,9 @@
             },
             "create_new": "إنشاء جديد",
             "questions":"الأسئلة",
-            "question_num":"سؤال {{num}}"
+            "question_num":"سؤال {{num}}",
+            "create_new_assesment": "انشاء تقييم جديد",
+            "update_assesment":"تحديث التقييم"
 
         }
     }
