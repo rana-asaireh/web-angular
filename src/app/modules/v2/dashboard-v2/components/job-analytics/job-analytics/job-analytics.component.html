@@ -266,7 +266,7 @@
 					{{ 'dashboard.jobs_vs_applications_v2' | translate }}
 				</p>
 				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2">
-					<div class="col-12 col-lg-6 col-xl-3 col-xxl-4 px-2">
+					<div class="col-12 col-lg-6 col-xl-5 col-xxl-4 px-2">
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsFilter"
 							[formGroup]="formGroup"
@@ -360,12 +360,14 @@
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-wrap flex-xxl-nowrap no-gutters row-gap-2">
-						<hyr-dashboard-info-card
-							[info]="{
-								count: allData?.jobs_by_country_total_count,
-								description: 'dashboard.no_of_jobs_by_countries'
-							}"
-						></hyr-dashboard-info-card>
+						<div class="mr-5">
+							<hyr-dashboard-info-card
+								[info]="{
+									count: allData?.jobs_by_country_total_count,
+									description: 'dashboard.no_of_jobs_by_countries'
+								}"
+							></hyr-dashboard-info-card>
+						</div>
 						<div class="d-flex flex-wrap flex-xxl-nowrap ml-auto justify-content-end row-gap-2 flex-grow-1">
 							<hyr-dynamic-input-painter
 								class="w-xxl-100"
@@ -456,7 +458,7 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-wrap no-gutters row-gap-2">
 						<div
-							[ngClass]="[isLast ? '' : 'col-lg-6']"
+							[ngClass]="[isLast ? '' : 'col-xxl-6']"
 							class="col-12 px-1"
 							*ngFor="let gender of percentagesGender; let isLast = last"
 						>
@@ -538,9 +540,9 @@
 			</div>
 		</div>
 	</div>
-	<div class="d-flex justify-content-between flex-wrap no-gutters align-items-baseline">
+	<div class="d-flex justify-content-between flex-wrap no-gutters align-items-baseline row-gap-2">
 		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.current_hiring_status' | translate }}</h5>
-		<div class="col-12 col-xl-2" *ngIf="this.websiteSettings?.stage_templates_enabled">
+		<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.stage_templates_enabled">
 			<hyr-dynamic-input-painter
 				[inputData]="hiringStatusStageTemplate"
 				[formGroup]="formGroup"
@@ -581,23 +583,21 @@
 			*ngIf="!allData?.current_hiring_status?.stages?.current_stage?.buckets?.length"
 		></hyr-no-results-found>
 	</div>
-
-	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.funnel_analytics' | translate }}</h5>
+	<div class="d-flex flex-wrap justify-content-between no-gutters row-gap-2 align-items-baseline">
+		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.funnel_analytics' | translate }}</h5>
+		<div class="col-12 col-lg-2" *ngIf="this.websiteSettings?.stage_templates_enabled">
+			<hyr-dynamic-input-painter
+				[inputData]="recruitmentFunnelStageTemplate"
+				[formGroup]="formGroup"
+				(dropDownChanged)="sectionsFilterApiTemplate({inputs:[recruitmentFunnelStageTemplate],$event,apiPath:apiPaths.dashboard.funnelAnalytics,wantedKey:'funnel_analytics'})"
+			></hyr-dynamic-input-painter>
+		</div>
+	</div>
 	<div class="d-flex flex-wrap mx-n2 row-gap-2">
 		<div class="col-12 col-lg-4 px-2">
 			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
-					<h5 class="font-weight-bolder">{{ 'dashboard.recruitment_funnel' | translate }}</h5>
-					<div
-						class="px-0 px-md-2 col-12 col-md-4 col-xl-6"
-						*ngIf="this.websiteSettings?.stage_templates_enabled"
-					>
-						<hyr-dynamic-input-painter
-							[inputData]="recruitmentFunnelStageTemplate"
-							[formGroup]="formGroup"
-							(dropDownChanged)="sectionsFilterApiTemplate({inputs:[recruitmentFunnelStageTemplate],$event,apiPath:apiPaths.dashboard.funnelAnalytics,wantedKey:'funnel_analytics'})"
-						></hyr-dynamic-input-painter>
-					</div>
+					<span class="font-weight-bolder">{{ 'dashboard.recruitment_funnel' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<hyr-stairs-chart [analysisItem]="allData?.funnel_analytics"></hyr-stairs-chart>
@@ -706,7 +706,7 @@
 								*ngIf="!allData?.recruitment_conversions?.records?.docs?.length"
 							></hyr-no-results-found>
 						</div>
-						<div class="d-flex flex-column row-gap-2 col-12 col-lg-3 px-0 px-lg-4">
+						<div class="d-flex flex-column row-gap-2 col-12 col-xl-3 px-0 px-lg-4">
 							<div
 								*ngIf="allData?.recruitment_conversions?.max?.full_name"
 								class="d-flex flex-column justify-content-center bg-success-100 approver-recruitment-container px-4"
