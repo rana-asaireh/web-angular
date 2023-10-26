@@ -18,6 +18,7 @@
 									value?.percentage || ((value?.doc_count || value?.count) / total) * 100
 										| number: NUMBER_ROUND_2_DIGITS
 								}}
+								<span *ngIf="!value?.percentage && total === 0"> 0 </span>
 								%
 							</span>
 						</div>

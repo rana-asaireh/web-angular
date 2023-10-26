@@ -19,4 +19,7 @@ export class DashBoardInfoCardComponent {
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	constructor() {}
+	checkIfNumber(value: unknown): boolean {
+		return typeof value === 'number';
+	}
 }

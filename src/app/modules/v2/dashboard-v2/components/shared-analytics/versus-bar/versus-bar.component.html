@@ -1,6 +1,9 @@
-<hyr-scrollable-container-wrapper
+<hyr-scrollable-container-wrapper *ngIf="dataList?.length"
 	><ng-template #itemTemplate>
-		<div class="d-flex w-100 gap-4 py-5 position-relative pb-3 justify-content-between" style="height: 226px">
+		<div
+			class="d-flex w-100 gap-4 py-5 position-relative pb-3 justify-content-between"
+			style="height: 226px; max-width: 226px"
+		>
 			<div *ngFor="let data of dataList">
 				<div class="d-flex align-items-end justify-content-center h-100">
 					<div
@@ -30,7 +33,7 @@
 		</div>
 	</ng-template>
 </hyr-scrollable-container-wrapper>
-<div class="d-flex gap-4 mt-3 align-items-center justify-content-center">
+<div class="d-flex gap-4 mt-3 align-items-center justify-content-center" *ngIf="dataList?.length">
 	<div *ngIf="chartProperties?.firstChartDescription" class="d-flex align-items-center gap-1">
 		<div class="gradient-box bg-primary"></div>
 		<span> {{ chartProperties.firstChartDescription ?? '' | translate }}</span>
@@ -40,3 +43,9 @@
 		<span> {{ chartProperties.secondChartDescription ?? '' | translate }}</span>
 	</div>
 </div>
+<hyr-no-results-found
+	*ngIf="!dataList?.length"
+	[noResultsFound]="!dataList?.length"
+	[withPadding]="false"
+	[withMinVH100]="false"
+></hyr-no-results-found>

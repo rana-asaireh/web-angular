@@ -65,7 +65,9 @@ export class JobAnalyticsComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 
 	ngOnInit(): void {
-		this.dashboardV2Service.prepareApi.call();
+		this.route.queryParamMap.subscribe(() => {
+			this.dashboardV2Service.prepareApi.call(this.route.snapshot.queryParams);
+		});
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
 			this.dropdownYears.forEach(dropdownYear => {
