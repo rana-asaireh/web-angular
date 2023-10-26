@@ -24,25 +24,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
-		key: 'applications_status',
-		label: 'applications_status',
-		filter_inputs: [
-			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				key: 'application_status',
-				label: 'stage_status',
-				multiple: true,
-				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				answer: [],
-			},
-		] as DynamicInput[],
-	},
-	{
 		key: 'location',
 		label: 'Location',
 		filter_inputs: [
@@ -289,6 +270,25 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				key: 'education_grade',
 				label: 'education_grading_system_range',
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
+				answer: [],
+			},
+		] as DynamicInput[],
+	},
+	{
+		key: 'applications_status',
+		label: 'applications_status',
+		filter_inputs: [
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'application_status',
+				label: 'stage_status',
+				multiple: true,
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
 			},
 		] as DynamicInput[],
