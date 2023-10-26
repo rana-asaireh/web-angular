@@ -312,6 +312,10 @@
         "accept": "قبول",
         "reject": "رفض",
         "has_shared_with_you": "شارك معك",
+        "profile_has_been_shared": "تمت مشاركة الملف الشخصي",
+        "profile_has_been_accepted": "تم قبول الملف الشخصي",
+        "profile_has_been_rejected": "تم رفض الملف الشخصي",
+
         "for_job": "للوظيفة",
         "for_candidate": "للمشارك",
         "on_the": "لــ",

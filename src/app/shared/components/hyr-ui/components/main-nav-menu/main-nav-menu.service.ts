@@ -693,9 +693,31 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
 					},
 					{
-						title: 'settings.evaluation_form.evaluation_forms',
-						link: '/admin/evaluation-form',
+						title: 'settings.evaluation_form.evaluation_forms_new',
+						link: '/admin/evaluation-form/list',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+
+						children: [
+							{
+								title: 'settings.evaluation_form.evaluation_forms_list',
+								link: '/admin/evaluation-form/list',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+							},
+							{
+								title: 'settings.evaluation_form.evaluation_forms_layouts',
+								link: '/admin/evaluation-form/layout',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST,
+								),
+							},
+							{
+								title: 'settings.evaluation_form.evaluation_forms_themes',
+								link: '/admin/evaluation-form/theme',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EVALUATION_FORM_THEME_LIST,
+								),
+							},
+						],
 					},
 					{
 						title: 'inviews.inviews_targeted_profile',

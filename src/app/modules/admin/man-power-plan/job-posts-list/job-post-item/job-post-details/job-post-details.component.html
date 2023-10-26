@@ -52,7 +52,7 @@
 	<hyr-secondary-stepper
 		*ngIf="levels.length"
 		[steps]="levels"
-		title="talent_acquisition.level"
+		[title]="'talent_acquisition.level'"
 	></hyr-secondary-stepper>
 	<div class="my-3 border-bottom">
 		<hyr-org-structure-info [jobPost]="jobPost" [lang]="currentUserLanguage"></hyr-org-structure-info>

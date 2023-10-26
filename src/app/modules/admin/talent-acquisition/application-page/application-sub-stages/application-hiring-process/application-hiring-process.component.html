@@ -97,7 +97,17 @@
 		(downloadReport)="downloadInviewsReport()"
 		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
 	></hyr-inviews-action-form>
-
+	<hyr-shared-action
+		class="flex-grow-1"
+		*ngIf="isProfileApprovalActionVisible"
+		[application]="application"
+		[stageToView]="stageToView"
+		[editableMode]="editableMode"
+		[jobPost]="jobPost"
+		(refreshApplicant)="refreshApplicant.emit({})"
+		[websiteSettings]="websiteSettings"
+	>
+	</hyr-shared-action>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-auto pt-4">
 		<ng-template #itemTemplate>
 			<div class="row no-gutters">
@@ -115,16 +125,6 @@
 							[addSurveyClicked]="addSurveyClicked"
 						></hyr-survey-table>
 					</div>
-					<hyr-shared-action
-						*ngIf="isProfileApprovalActionVisible"
-						[application]="application"
-						[stageToView]="stageToView"
-						[editableMode]="editableMode"
-						[jobPost]="jobPost"
-						(refreshApplicant)="refreshApplicant.emit({})"
-						[websiteSettings]="websiteSettings"
-					>
-					</hyr-shared-action>
 
 					<div class="d-flex flex-wrap justify-content-md-end gap-1">
 						<hyr-button
