@@ -38,11 +38,13 @@ export class DashboardV2Service {
 		gender: any[],
 	): { key: string; percentage: number; iconClass: { icon: string; color: string }; class: string }[] {
 		return gender?.map((bucket: any) => {
+			const percentage = Number(
+				((bucket.value?.buckets[0].doc_count / this.allData?.percentages?.total) * 100).toFixed(1),
+			);
+
 			return {
 				key: bucket.value?.buckets[0].key,
-				percentage: Number(
-					((bucket.value?.buckets[0].doc_count / this.allData?.percentages?.total) * 100).toFixed(1),
-				),
+				percentage: isNaN(percentage) ? 0 : percentage,
 				iconClass:
 					(this.GENDERS_ICON?.[bucket.value?.buckets[0].key] ||
 						this.GENDERS_ICON?.[this.GENDERS_ARABIC_TRANSLATION[bucket.value?.buckets[0].key]]) ??
@@ -234,22 +236,30 @@ export class DashboardV2Service {
 	}
 
 	prepareApi = {
-		call: () => {
-			this.templateApi(apiPaths.dashboard.getJobPostData);
-			this.templateApi(apiPaths.dashboard.getJobApplicationData);
+		call: (params?: any) => {
+			this.templateApi(apiPaths.dashboard.getJobPostData, params);
+			this.templateApi(apiPaths.dashboard.getJobApplicationData, params);
 			this.templateApi(
 				apiPaths.dashboard.jobVsApplications,
-				{ year: '2023', time_frame: 'all_time' },
+				{ ...params, year: '2023', time_frame: 'all_time' },
 				'jobs_vs_applications',
 			);
-			this.templateApi(apiPaths.dashboard.TotalKeywordSearch);
+			this.templateApi(apiPaths.dashboard.TotalKeywordSearch, params);
 			// this.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:"2023",jobs_by_country_to:"2023"},'hello')
-			this.templateApi(apiPaths.dashboard.lastActivities, { activity_days_limit: '1' }, 'latest_activities');
-			this.templateApi(apiPaths.dashboard.currentHiringStatus, undefined, 'current_hiring_status');
-			this.templateApi(apiPaths.dashboard.funnelAnalytics, undefined, 'funnel_analytics');
-			this.templateApi(apiPaths.dashboard.recruitmentPath, undefined, 'recruitment_process');
-			this.templateApi(apiPaths.dashboard.jobPostSearch, undefined, 'job_post_search');
-			this.templateApi(apiPaths.dashboard.recruitmentConversions, { limit: '3' }, 'recruitment_conversions');
+			this.templateApi(
+				apiPaths.dashboard.lastActivities,
+				{ ...params, activity_days_limit: '1' },
+				'latest_activities',
+			);
+			this.templateApi(apiPaths.dashboard.currentHiringStatus, params, 'current_hiring_status');
+			this.templateApi(apiPaths.dashboard.funnelAnalytics, params, 'funnel_analytics');
+			this.templateApi(apiPaths.dashboard.recruitmentPath, params, 'recruitment_process');
+			this.templateApi(apiPaths.dashboard.jobPostSearch, params, 'job_post_search');
+			this.templateApi(
+				apiPaths.dashboard.recruitmentConversions,
+				{ ...params, limit: '3' },
+				'recruitment_conversions',
+			);
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
 			this.templateApi(apiPaths.jobSeeker.publicJobPost, {}, 'public_job_post');
 			this.templateApi(apiPaths.admin.users.list, { role_key: 'recruiter' }, 'recruiters_list');

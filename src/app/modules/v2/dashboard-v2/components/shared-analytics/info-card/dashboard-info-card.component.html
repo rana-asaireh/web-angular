@@ -6,9 +6,12 @@
 		<p
 			class="fs-34 font-weight-bolder mb-1 text-wrap"
 			[ngClass]="info.countTextColor ?? ''"
-			*ngIf="info.count >= 0"
+			*ngIf="info?.count !== undefined || info?.count !== null"
 		>
-			{{ info.count | number: '1.0-0' }}<span *ngIf="info?.postfix">{{ info.postfix }}</span>
+			<span *ngIf="checkIfNumber(info.count) && info.count >= 0"
+				>{{ info.count | number: '1.0-0' }}<span *ngIf="info?.postfix">{{ info.postfix }}</span></span
+			>
+			<span *ngIf="!checkIfNumber(info.count)">{{ info.count }}</span>
 		</p>
 		<hyr-skeleton-loader class="w-100" *ngIf="!info?.count && info?.count !== 0"></hyr-skeleton-loader>
 		<p class="fs-14 font-weight-bold mb-0 heading-color" *ngIf="info?.description">
