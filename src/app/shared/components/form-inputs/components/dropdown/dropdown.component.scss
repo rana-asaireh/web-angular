@@ -55,6 +55,15 @@
 			font-size: $font-size-base;
 			font-weight: $font-weight-normal;
 		}
+
+		.is-invalid {
+			border-color: $danger-color !important;
+		}
+
+		.is-untouched {
+			border: $border-width solid $border-color !important;
+		}
+
 		.ng-dropdown-header {
 			padding: 0.625rem !important;
 			border-bottom: 0 !important;
@@ -64,7 +73,6 @@
 			opacity: 0.4;
 		}
 		.ng-select-container {
-			border: $border-width solid $border-color !important;
 			border-radius: $border-radius-md !important;
 		}
 		.ng-dropdown-panel {

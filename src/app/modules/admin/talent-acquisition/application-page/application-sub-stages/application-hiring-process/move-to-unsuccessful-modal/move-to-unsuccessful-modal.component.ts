@@ -9,6 +9,8 @@ import { ALL_OPTIONS_ID, EMAIL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REJECTION_REASON } from '@shared/constants/inputs';
 import { CAUSED_BY } from '@shared/constants/stages';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-move-to-unsuccessful-modal',
@@ -16,7 +18,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./move-to-unsuccessful-modal.component.scss'],
 })
 export class MoveToUnsuccessfulModalComponent implements OnInit {
-	@Input() stage?: string;
+	@Input() stage?: Stage;
 	@Input() notifyCandidateWebsiteSettings!: boolean;
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
 	alertTemplate?: AlertTemplate;
@@ -78,17 +80,22 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		},
 	};
 	formGroup: FormGroup = new FormGroup({});
+	currentLanguage = '';
 
 	constructor(
 		public modal: NgbActiveModal,
 		private translateService: TranslateService,
 		private ref: ChangeDetectorRef,
 		private alertTemplatesService: AlertTemplatesService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.move_to_stage', { stage: this.stage }),
+			title: this.translateService.instant('talent_acquisition.move_to_stage', {
+				stage: this.stage?.translations?.[this.currentLanguage].name || this.stage?.name,
+			}),
 			submitLabel: 'talent_acquisition.move',
 			closeLabel: 'others.cancel',
 		};

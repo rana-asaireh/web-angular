@@ -112,6 +112,7 @@ export interface DynamicInputConfigs {
 	maxRows?: number;
 	setCurrentTimeAsValueForTimePicker?: boolean;
 	customTagHint?: string;
+	dropdownTextTurncate?: boolean;
 	boldLabel?: boolean;
 	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
 	horizontalOn?: breakPoints;

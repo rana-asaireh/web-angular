@@ -294,7 +294,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
 				modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
-				modalReference.componentInstance.stage = unsuccessfulStage?.name;
+				modalReference.componentInstance.stage = unsuccessfulStage;
 				modalReference.result.then(
 					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
 						this.submitForm(rejectionReason);
