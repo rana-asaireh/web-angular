@@ -80,7 +80,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 		},
 	};
 	formGroup: FormGroup = new FormGroup({});
-	lanuage = '';
+	currentLanguage = '';
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -91,10 +91,10 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.lanuage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalSchema = {
 			title: this.translateService.instant('talent_acquisition.move_to_stage', {
-				stage: this.stage?.translations?.[this.lanuage].name || this.stage?.name,
+				stage: this.stage?.translations?.[this.currentLanguage].name || this.stage?.name,
 			}),
 			submitLabel: 'talent_acquisition.move',
 			closeLabel: 'others.cancel',
