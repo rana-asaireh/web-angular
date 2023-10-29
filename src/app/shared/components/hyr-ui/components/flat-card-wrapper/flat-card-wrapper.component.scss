@@ -1,0 +1,38 @@
+@import 'variables.scss';
+
+::ng-deep {
+	hyr-flat-card-wrapper {
+		.invalid-feedback {
+			padding: 0px 8px 8px 8px;
+			margin: 0px;
+			font-size: 10px !important;
+		}
+
+		.flat-card-item {
+			.skill {
+				width: 70%;
+				padding: 16px 10px;
+			}
+			.level {
+				width: 41%;
+				padding: 16px 10px;
+			}
+			.composite-delete-btn {
+				button {
+					width: 1rem !important;
+					height: 1rem !important;
+					color: red !important;
+				}
+			}
+
+			@media (max-width: $lg) {
+				.skill {
+					width: 100%;
+				}
+				.level {
+					width: 100%;
+				}
+			}
+		}
+	}
+}

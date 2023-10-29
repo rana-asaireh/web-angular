@@ -1,13 +1,25 @@
 <div class="modal-header align-items-center" [ngClass]="{ 'border-0': !modalSchema.isWithBorder }">
-	<h5 class="modal-title font-weight-bolder">
-		{{
-			modalSchema.title
-				? (modalSchema.title | translate)
-				: modalSchema.type === MODAL_TYPE.SUBMIT
-				? ('others.confirmation' | translate)
-				: ''
-		}}
-	</h5>
+	<div>
+		<h5 class="modal-title font-weight-bolder text-left">
+			{{
+				modalSchema.title
+					? (modalSchema.title | translate)
+					: modalSchema.type === MODAL_TYPE.SUBMIT
+					? ('others.confirmation' | translate)
+					: ''
+			}}
+		</h5>
+		<span *ngIf="subTitle" class="text-headings text-muted fs-13"
+			>{{ subTitle | translate }}
+			<span
+				*ngIf="subTitleRequiredWithTooltip"
+				[ngbTooltip]="subTitleRequiredWithTooltip | translate"
+				class="text-danger"
+				>*</span
+			>
+		</span>
+	</div>
+
 	<hyr-button
 		[curve]="true"
 		(clicked)="closeButtonClicked.emit(); activeModal.dismiss(false)"

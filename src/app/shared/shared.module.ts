@@ -135,6 +135,7 @@ import { SignatureFormComponent } from '../modules/admin/talent-acquisition/appl
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
 import { ScrollableContainerWrapperComponent } from './components/hyr-ui/components/scrollable-container-wrapper/scrollable-container-wrapper.component';
+import { FlatCardWrapperComponent } from './components/hyr-ui/components/flat-card-wrapper/flat-card-wrapper.component';
 import { FolderShapedButtonComponent } from './components/folder-shaped-button/folder-shaped-button.component';
 import { IconCardComponent } from './components/icon-card/icon-card.component';
 import { ProfileImageComponent } from '@v2/profile-v2/components/profile-v2/profile-image/profile-image.component';
@@ -276,6 +277,7 @@ const components = [
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
 	ScrollableContainerWrapperComponent,
+	FlatCardWrapperComponent,
 	FolderShapedButtonComponent,
 	IconCardComponent,
 	DateComponent,
