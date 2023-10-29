@@ -87,7 +87,10 @@ export class JobActionsComponent implements OnInit {
 			) {
 				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(JOB_STATUS.SUGGESTED_JOB);
 			} else {
-				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(
+					this.status?.name,
+					this.jobPost,
+				);
 			}
 		}
 		this.canShareJob();

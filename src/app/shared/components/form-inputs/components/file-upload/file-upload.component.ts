@@ -73,7 +73,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private sanitizer: DomSanitizer,
 	) {

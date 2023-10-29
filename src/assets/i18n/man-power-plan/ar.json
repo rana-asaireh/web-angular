@@ -19,6 +19,7 @@
         "wrong_cv_template": "هذا ملف إكسل خاطئ للاستخدام ، يرجى تحميل نموذج السيرة الذاتية ثم استخدامه",
         "criteriaFunctionArea": "معيار المجال الوظيفي",
         "org_structure_unit": "وحدة الهيكل التنظيمي",
+        "org_structure_last_unit": "وحدة الهيكل التنظيمي",
         "job_name": "اسم الوظيفة",
         "job_org_str_name": "اسم الهيكل التنظيمي للوظيفة",
         "applications": "التطبيقات",
@@ -309,7 +310,8 @@
         "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع",
         "approver_can_assign_recruiter":"يمكن للموافق تعيين مسؤولين توظيف",
         "organization_structure":"الهيكل التنظيمي للمستخدم",
-        "view_job_details": "عرض تفاصيل الوظيفة"
+        "view_job_details": "عرض تفاصيل الوظيفة",
+        "no_hiring_managers_selected": "* في حال عدم اختيار مدير توظيف، فقط الادمن يمكنه طلب الوظيفة"
 
     }
 }

@@ -7,6 +7,7 @@
         "similar_majors": "التخصصات المتشابهة",
         "percent": "النسبة المئويه",
         "percentage": "النسبة المئويه",
+        "percent_v1": "النسبة المئوية",
         "selected_criterias": "المعاير المختارة",
         "total_percentage_should_equal_100": "المجموع الكلي يجب ان يساوي 100",
         "all_scoring_criterias_should_have_percent": "جميع المعاير يجب انت تحتوي على نسبة",

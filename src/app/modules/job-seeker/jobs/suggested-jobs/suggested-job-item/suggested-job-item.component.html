@@ -1,6 +1,7 @@
 <div
-	class="d-md-flex justify-content-md-between bg-white w-100 primary-radius light-shadow mb-2 p-3"
+	class="d-md-flex justify-content-md-between bg-white w-100 primary-radius light-shadow mb-2 p-3 cursor-pointer"
 	*ngIf="suggestedJobItem"
+	[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
 >
 	<div class="d-md-flex h-100">
 		<div
@@ -36,7 +37,7 @@
 					type="btn-outline-primary"
 					icon="share"
 					*ngIf="!isAllShareOptionsOff"
-					(clicked)="openSocialSharePopup()"
+					(click)="openSocialSharePopup($event)"
 				></hyr-button>
 			</div>
 		</div>

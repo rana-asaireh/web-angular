@@ -114,7 +114,7 @@ export class CandidateCardComponent implements OnInit {
 	}
 
 	getJobseekerSkills(profile: JobSeeker): void {
-		profile.skills.forEach(skill => {
+		profile.skills.every(skill => {
 			const skillObj = profile.jobseekers_skills?.find(
 				jobseekerSkill => jobseekerSkill._id === (skill.skill as any),
 			);
@@ -125,6 +125,10 @@ export class CandidateCardComponent implements OnInit {
 					level: skill.level,
 				} as any);
 			}
+			if (this.jobseekerSkills?.length === 3) {
+				return false;
+			}
+			return true;
 		});
 	}
 

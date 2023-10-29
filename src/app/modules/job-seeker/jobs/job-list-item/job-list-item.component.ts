@@ -50,8 +50,9 @@ export class JobListItemComponent implements OnInit {
 		);
 	}
 
-	openSocialSharePopup(): void {
-		const modal = this.modalService.open(SocialButtonsComponent, { centered: true });
+	openSocialSharePopup(event: MouseEvent): void {
+		event.stopPropagation();
+		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobPost._id}`;
 		modal.componentInstance.jobPostId = this.jobPost._id;
 		modal.result.then(() => {}).catch(() => {});
@@ -76,10 +77,6 @@ export class JobListItemComponent implements OnInit {
 	}
 
 	navigateToJobDetails(): void {
-		this.router.navigateByUrl(
-			!this.currentUserService.getUserData()
-				? '/jobs/details/' + this.jobPost._id
-				: '/job-seeker/jobs/details/' + this.jobPost._id,
-		);
+		this.router.navigateByUrl('/jobs/details/' + this.jobPost._id);
 	}
 }

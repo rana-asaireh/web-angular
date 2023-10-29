@@ -21,6 +21,7 @@
 				<hyr-candidate-card
 					[score]="suggestedCandidate.score"
 					[profile]="suggestedCandidate.jobseekers"
+					[websiteSettings]="websiteSettings"
 					[showScore]="true"
 					(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
 				></hyr-candidate-card>

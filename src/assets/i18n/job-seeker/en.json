@@ -109,6 +109,8 @@
         "elevator_video": "30-Second Elevator Video",
         "maximum_upload_3_mb": "Maximum Upload Size 3 MB",
         "maximum_upload_5_mb": "Maximum Upload Size 5 MB",
+        "maximum_upload_size" : "Maximum Upload Size {{size}} MB",
+        "allowed_formats" : "Allowed Formats: ",
         "skills_update_success": "skills updated successfully",
         "education_update_success": "Education updated successfully",
         "work_experiences_update_success": "Work Experiences updated successfully",

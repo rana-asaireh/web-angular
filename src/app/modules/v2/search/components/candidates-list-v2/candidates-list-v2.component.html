@@ -8,6 +8,15 @@
 			(filterClicked)="isFilterShown = true"
 			[searchInputValue]="searchInputValue"
 		>
+			<ng-template #itemTemplate>
+				<hyr-button
+					label="talent_acquisition.export_to_excel"
+					classes="btn-outline-primary  ml-1"
+					fontIcon="icomoon-export-to-excel fs-20"
+					(clicked)="exportExcel()"
+					*ngIf="candidates"
+				></hyr-button>
+			</ng-template>
 		</hyr-page-header-wrapper>
 		<div
 			*ngIf="candidates"

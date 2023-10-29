@@ -95,7 +95,9 @@
 		.progress-bar {
 			background-color: var(--primary) !important;
 		}
-
+		.fs-inherit {
+			font-size: inherit !important;
+		}
 		.as-button {
 			file-drop {
 				margin: 0 !important;

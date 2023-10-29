@@ -12,6 +12,7 @@
 						<hyr-logo
 							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
 							[loadDefaultLogo]="true"
+							[clickable]="false"
 						></hyr-logo>
 					</div>
 					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">

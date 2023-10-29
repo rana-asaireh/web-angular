@@ -12,18 +12,20 @@
 		*ngFor="let jobPost of jobPosts?.docs; let index = index"
 	>
 		<div
-			class="p-3 d-md-flex"
+			class="p-3 d-md-flex cursor-pointer"
 			[ngClass]="{
 				'flex-column': isFlatCard,
 				'bg-light-job-card': isFlatCard && index % 2 === 0,
 				'bg-white': !isFlatCard
 			}"
+			(click)="navigateToJobDetails(jobPost._id)"
 		>
 			<div
 				class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo"
 				*ngIf="!isFlatCard"
 			>
 				<hyr-logo
+					[clickable]="false"
 					[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPost?.basic_details?.org_structure?.logo?.logo"
 				></hyr-logo>
 			</div>
@@ -45,7 +47,7 @@
 				</div>
 				<div class="text-left"><hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date></div>
 				<div *ngIf="!isFlatCard && !isCurrentUserLoggedIn" class="fs-12 text-left">
-					<hyr-button label="login.sign_up" [routerLink]="['/auth/signup']"></hyr-button>
+					<hyr-button label="login.sign_up" (click)="navigateToSignup($event)"></hyr-button>
 					{{ 'home_page.to_know_your_matching_percentage' | translate }}
 				</div>
 				<a
