@@ -66,7 +66,7 @@
 				class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start text-headings text-capitalize fs-14"
 			>
 				<div class="font-weight-bold">
-					{{ jobPost.created_at | localizedDate: 'd MMMM, y' }}
+					<hyr-date [date]="jobPost.created_at" formatType="date"></hyr-date>
 				</div>
 				<div class="opacity-4">
 					{{ 'man_power_plan.date_created' | translate }}
@@ -85,7 +85,7 @@
 				class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start text-headings text-capitalize fs-14"
 			>
 				<div class="font-weight-bold">
-					{{ jobPost.requisition_date | localizedDate: 'd MMMM, y' }}
+					<hyr-date [date]="jobPost.requisition_date" formatType="date"></hyr-date>
 				</div>
 				<div class="opacity-4">
 					{{ 'man_power_plan.date_requested' | translate }}
@@ -104,7 +104,7 @@
 				class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start text-headings text-capitalize fs-14"
 			>
 				<div *ngIf="jobPost.publishing_date" class="font-weight-bold">
-					{{ jobPost.publishing_date | localizedDate: 'd MMMM, y' }}
+					<hyr-date formatType="date" [date]="jobPost.publishing_date"></hyr-date>
 				</div>
 				<div *ngIf="!jobPost.publishing_date" class="font-weight-bold">
 					{{ 'man_power_plan.job_not_published' | translate }}
@@ -127,7 +127,7 @@
 				class="w-300 d-flex flex-column primary-border p-3 m-2 justify-content-center align-items-start text-headings text-capitalize fs-14"
 			>
 				<div class="font-weight-bold">
-					{{ jobPost.closing_date | localizedDate: 'd MMMM, y' }}
+					<hyr-date formatType="date" [date]="jobPost.closing_date"></hyr-date>
 				</div>
 				<div class="opacity-4">
 					{{ 'man_power_plan.date_closed' | translate }}

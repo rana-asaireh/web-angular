@@ -3,14 +3,14 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Stage } from '@shared/models/stages.model';
+import { BulkFeedbackFileUploadCandidatesEmailListCheck, Stage } from '@shared/models/stages.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { MoveToUnsuccessfulModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { BULK_FEEDBACK_SELECTION_CRITERIA } from '@shared/constants/general';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { BULK_FEEDBACK_SELECTION_CRITERIA, BULK_FEEDBACK_UPLOAD_SHEET_NAME } from '@shared/constants/general';
+import { EXCEL_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -18,6 +18,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { MODAL_TYPES } from '@shared/components/modal/modal.component';
+import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { Observable, Subject } from 'rxjs';
+import * as Excel from 'exceljs';
+import { TalentAcquisitionService } from '../../services/talent-acquisition.service';
+import { BulkFeedbackFileUploadCheckModalComponent } from '../bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
+
 @Component({
 	selector: 'hyr-bulk-feedback-modal',
 	templateUrl: './bulk-feedback-modal.component.html',
@@ -40,9 +49,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		final_stage: false,
 		count: 0,
 	};
+	@Input() jobPostId = '';
+	@Input() selectedApplicantsIds: string[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.bulk_feedback', isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = { title: 'talent_acquisition.bulk_feedback', submitLabel: 'talent_acquisition.send' };
 	showNotifyCandidateInput = true;
 	showPreviousStage = false;
 	nextStage!: Stage;
@@ -68,6 +79,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		validations: {
 			exists: true,
 		},
+		config: {
+			vertical: true,
+		},
 		options: [
 			{
 				_id: BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES,
@@ -79,6 +93,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				option: BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY,
 				label: 'talent_acquisition.' + BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY,
 			},
+			{
+				_id: BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD,
+				option: BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD,
+				label: 'talent_acquisition.' + BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD,
+			},
 		],
 		answer: [BULK_FEEDBACK_SELECTION_CRITERIA.SELECTED_CANDIDATES],
 	};
@@ -88,6 +107,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		validations: {
 			exists: true,
+		},
+		config: {
+			vertical: true,
 		},
 		options: [
 			{
@@ -110,6 +132,13 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 
 	notifyCandidate: DynamicInput | undefined;
 	language = '';
+	BULK_FEEDBACK_SELECTION_CRITERIA = BULK_FEEDBACK_SELECTION_CRITERIA;
+	bulkFileUpload!: FileUpload;
+	isLoading = false;
+	progress = 0;
+	uploadedCandidatesEmailsList: string[] = [];
+	isFileUploadedSuccessfully = false;
+	fileUploadCandidatesEmailListCheck: BulkFeedbackFileUploadCandidatesEmailListCheck | undefined;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -118,12 +147,15 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private webSiteSettingsServise: WebsiteSettingsService,
+		private toastService: ToastService,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
 		this.formGroup.addControl('stage', this.inputsGenerator.generateFormControl(this.stage));
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
+		this.setBulkJobPostsInput();
 	}
 
 	ngAfterViewInit(): void {
@@ -152,6 +184,24 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		this.ref.detectChanges();
 	}
 
+	setBulkJobPostsInput(): void {
+		this.bulkFileUpload = new FileUpload({
+			key: 'bulkJobPosts',
+			label: 'talent_acquisition.import_bulk_feedback_v2',
+			config: {
+				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
+				extensions: EXCEL_EXTENSIONS,
+				hideTopLabel: true,
+				asButton: true,
+				showPreviewContainer: false,
+				showValidationMsg: false,
+				customValidator: (file: File): Observable<boolean> => {
+					return this.validateBulkUploadFile(file);
+				},
+				classes: 'w-100',
+			},
+		});
+	}
 	initNotifyCandidateInput(notifyCandidateValue: boolean): void {
 		this.notifyCandidate = {
 			key: 'notify_candidate',
@@ -229,6 +279,8 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				html: item.name,
 			};
 		});
+		// this.ref.detectChanges();
+		// this.formGroup.patchValue({ stage: options[0]._id });
 	}
 
 	sliderRangeChanged($event: any): void {
@@ -242,7 +294,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
 				modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
-				modalReference.componentInstance.stage = unsuccessfulStage?.name;
+				modalReference.componentInstance.stage = unsuccessfulStage;
 				modalReference.result.then(
 					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
 						this.submitForm(rejectionReason);
@@ -282,6 +334,9 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			selectionCriteria: this.formGroup.value.selectionCriteria,
 			notify_candidate: this.showNotifyCandidateInput ? this.formGroup.value.notify_candidate : false,
 			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
+			file_upload_selected_applicantsIds: this.fileUploadCandidatesEmailListCheck?.success.map(
+				item => item.job_application,
+			),
 			...rejectionReason,
 		});
 	}
@@ -304,5 +359,97 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 
 	isSharedStage(): boolean {
 		return !!(this.activeStage?.actions?.length && this.activeStage?.actions?.[0].name === 'profile_approval');
+	}
+
+	downloadBulkFeedBackTemplate(): void {
+		this.talentAcquisitionService.bulkFeedBackDownloadFile().subscribe(({ file_key }) => {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', file_key), file_key);
+		});
+	}
+
+	validateBulkUploadFile(file: File): Observable<boolean> {
+		this.isLoading = true;
+		const wb = new Excel.Workbook();
+		const reader = new FileReader();
+		const subject = new Subject<boolean>();
+		reader.readAsArrayBuffer(file);
+		reader.onload = () => {
+			const buffer = reader.result;
+			if (buffer) {
+				const emalisList: string[] = [];
+				wb.xlsx.load(buffer as any).then(workbook => {
+					const sheet = workbook.getWorksheet(BULK_FEEDBACK_UPLOAD_SHEET_NAME);
+					const firstRow = sheet?.findRow(1);
+					if (
+						!firstRow ||
+						!['email', 'البريد الإلكتروني', 'البريد الالكتروني'].includes(
+							firstRow.getCell(1).text?.toString()?.toLowerCase(),
+						)
+					) {
+						this.errorToastMessage();
+						this.isLoading = false;
+						return;
+					}
+
+					sheet?.eachRow((row, index) => {
+						if (index > 1) {
+							emalisList.push(row.getCell(1).text?.toString() || '');
+							this.progress = index;
+						}
+					});
+
+					this.uploadedCandidatesEmailsList = [...emalisList];
+					if (this.progress === sheet?.rowCount) {
+						setTimeout(() => {
+							this.bulkFeedbackCheckExcelPayload();
+						}, 1000);
+						return;
+					}
+
+					this.errorToastMessage();
+					this.isLoading = false;
+				});
+			}
+		};
+		return subject.asObservable();
+	}
+
+	bulkFeedbackCheckExcelPayload(): void {
+		const payload = {
+			bulk_back_to_stage: this.formGroup.value?.stage === this.previousStage?._id,
+			new_application_stage: this.formGroup.value.stage,
+			current_application_stage: this.activeStage._id,
+			job_post: this.jobPostId,
+			emails: [...this.uploadedCandidatesEmailsList],
+		};
+
+		this.talentAcquisitionService.bulkFeedBackUploadTemplateFile({ payload }).subscribe(
+			fileUploadCandidatesEmailListCheck => {
+				const modalReference = this.modalService.open(BulkFeedbackFileUploadCheckModalComponent, {
+					size: 'lg',
+					scrollable: true,
+				});
+				this.fileUploadCandidatesEmailListCheck = fileUploadCandidatesEmailListCheck;
+				modalReference.componentInstance.candidatesEmailListCheck = fileUploadCandidatesEmailListCheck;
+				modalReference.result.then(result => {
+					this.isFileUploadedSuccessfully = result;
+					if (fileUploadCandidatesEmailListCheck?.success?.length && result) {
+						this.toastService.show('talent_acquisition.bulk_file_upload_validated_candidates_msg', {
+							classname: 'bg-success text-light',
+						});
+					}
+				});
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	errorToastMessage(): void {
+		this.toastService.show(this.translateService.instant('talent_acquisition.wrong_bulk_feedback_template'), {
+			classname: 'bg-danger text-light',
+		});
 	}
 }

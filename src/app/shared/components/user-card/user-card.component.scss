@@ -20,8 +20,9 @@
 }
 .user-card-container::after {
 	content: '';
-	width: 242px;
+	width: 100%;
 	height: 81px;
+	right: 0;
 	z-index: 1;
 	position: absolute;
 }
@@ -43,6 +44,15 @@
 				background: rgba(206, 211, 234, 0.19);
 			}
 		}
+	}
+	.dropdown-menu.show::after {
+		content: '';
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		left: 0;
+		top: -9px;
+		z-index: -1;
 	}
 }
 

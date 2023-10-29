@@ -1,8 +1,8 @@
-<section class="bg-white p-4">
-	<form [formGroup]="formGroup">
-		<div class="row">
-			<div class="col-lg-4 fs-10">
-				<div class="mb-xl-4">
+<div class="d-flex flex-column row-gap-2 text-left">
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<form [formGroup]="formGroup">
+				<div class="border-bottom pb-4 mb-4 pt-3 px-3">
 					<hyr-form-top-section
 						[evaluationNameVal]="evaluationFormDetails?.name || ''"
 						[formGroup]="formGroup"
@@ -18,16 +18,16 @@
 					*ngIf="canCreate || canUpdate"
 				>
 				</hyr-select-category>
-			</div>
-			<div class="col-lg-8">
-				<hyr-marking-criteria-form
-					[formGroup]="formGroup"
-					[evaluationFormDetails]="$any(evaluationFormDetails)"
-					[namesDuplicated]="markingCriteriaNamesDuplicated"
-					[valuesDuplicated]="markingCriteriaValuesDuplicated"
-					[evaluationFormScore]="evaluationFormScore"
-					[enableLineScore]="enableLineScore"
-				></hyr-marking-criteria-form>
+			</form>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper *ngIf="criteriaFormsList?.categories?.length" [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<div
+				[ngClass]="{ 'border-top': !first }"
+				*ngFor="let criteriaForm of criteriaFormsList.categories; let first = first"
+			>
 				<hyr-criteria-form
 					[evaluationFormDetails]="evaluationFormDetails"
 					[formGroup]="formGroup"
@@ -42,29 +42,50 @@
 					(moveUpSectionClicked)="moveSectionUp($event)"
 					(moveDownSectionClicked)="moveSectionDown($event)"
 				></hyr-criteria-form>
-				<hyr-evaluation-recommendation
-					[formGroup]="formGroup"
-					[evaluationFormDetails]="evaluationFormDetails"
-					[namesDuplicated]="recommendationOptionsNamesDuplicated"
-				></hyr-evaluation-recommendation>
 			</div>
-			<div class="d-md-flex col-12 justify-content-md-end">
-				<hyr-button
-					[label]="
-						action === 'create' ? 'settings.evaluation_form.create' : 'settings.evaluation_form.update'
-					"
-					(clicked)="onSubmit()"
-					*ngIf="canCreate || canUpdate"
-				>
-				</hyr-button>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 
-				<hyr-button
-					[label]="'settings.evaluation_form.evaluation_form_preview'"
-					(clicked)="previewEvaluationForm()"
-					*ngIf="criteriaFormsList.categories.length"
-				>
-				</hyr-button>
-			</div>
-		</div>
-	</form>
-</section>
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<hyr-marking-criteria-form
+				[formGroup]="formGroup"
+				[evaluationFormDetails]="$any(evaluationFormDetails)"
+				[namesDuplicated]="markingCriteriaNamesDuplicated"
+				[valuesDuplicated]="markingCriteriaValuesDuplicated"
+				[evaluationFormScore]="evaluationFormScore"
+				[enableLineScore]="enableLineScore"
+			></hyr-marking-criteria-form>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<hyr-evaluation-recommendation
+				[formGroup]="formGroup"
+				[evaluationFormDetails]="evaluationFormDetails"
+				[namesDuplicated]="recommendationOptionsNamesDuplicated"
+			></hyr-evaluation-recommendation>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+</div>
+
+<div class="d-flex mt-3 justify-content-end gap-1 flex-wrap">
+	<hyr-button
+		[label]="'settings.evaluation_form.evaluation_form_preview'"
+		(clicked)="previewEvaluationForm()"
+		*ngIf="criteriaFormsList.categories.length"
+		type="btn-secondary"
+		[block]="true"
+		class="w-lg-100"
+	>
+	</hyr-button>
+	<hyr-button
+		[label]="action === 'create' ? 'settings.evaluation_form.create' : 'settings.evaluation_form.update'"
+		(clicked)="onSubmit()"
+		*ngIf="canCreate || canUpdate"
+		[block]="true"
+		class="w-lg-100"
+	>
+	</hyr-button>
+</div>

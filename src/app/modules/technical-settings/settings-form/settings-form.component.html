@@ -2,9 +2,9 @@
 	<div class="page-head">
 		<h2 class="fs-20 text-capitalize">{{ 'others.settings' | translate }}</h2>
 	</div>
-	<form [formGroup]="formGroup" class="p-4">
-		<h6 class="my-2 fs-16">{{ 'technical_settings.default_values' | translate }}:</h6>
-		<div class="row p-2">
+	<form [formGroup]="formGroup" class="px-3 py-4">
+		<h6 class="my-2 fs-16 mx-n3">{{ 'technical_settings.default_values' | translate }}:</h6>
+		<div class="row py-2">
 			<div class="col-md-6 bg-body p-2">
 				<span class="font-weight-bold fs-15">{{ 'technical_settings.job_seeker' | translate }}</span>
 				<div class="my-3">
@@ -147,6 +147,12 @@
 						[inputData]="suggestInterviewDate"
 					></hyr-dynamic-input-painter>
 				</div>
+				<div class="d-flex my-3">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="showLastOrgUnitOnlyInteriewEasyApproval"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 		<div class="row my-3">
@@ -199,6 +205,24 @@
 				[inputData]="matchingScoreEnabled"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
+			<div class="d-flex my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="uploadCvEducationalQualificationRequired"
+				>
+				</hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex my-3">
+				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="uploadCvYearsOfExperienceRequired">
+				</hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="uploadCvExpectedSalaryPercentageRangeEnabled"
+				>
+				</hyr-dynamic-input-painter>
+			</div>
 		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_post' | translate }}:</h6>
 		<div class="mt-3">
@@ -325,6 +349,13 @@
 					[formGroup]="formGroup"
 					[websiteSettings]="websiteSettings"
 				></hyr-microsoft-settings>
+			</div>
+			<div class="my-3">
+				<hr class="w-100" />
+				<hyr-inviews-settings
+					[formGroup]="formGroup"
+					[websiteSettings]="websiteSettings"
+				></hyr-inviews-settings>
 			</div>
 			<hr class="w-100" />
 			<h6>
@@ -454,11 +485,22 @@
 					[inputData]="allowSkipEvaluationQuestion"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="d-flex w-100 my-3">
+			<div class="d-flex w-100 my-3" *ngIf="showEnableLineScoreEvaluationForm">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="enableFivePointsEvaluationQuestionFields"
-					*ngIf="showEnableLineScoreEvaluationForm"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="hideQuestionWeight"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="evaluationFormGeneralCommentsRequired"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>

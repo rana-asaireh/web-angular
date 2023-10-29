@@ -1,12 +1,14 @@
-<div class="evaluation-form-head">
-	<h4 class="w-100 my-3 text-center text-headings" *ngIf="showTitle">
+<div class="evaluation-form-head border-bottom pb-4 px-4">
+	<h4 class="w-100 my-3 text-center text-heading fs-20 font-weight-bold" *ngIf="showTitle">
 		{{ 'settings.evaluation_form.interview_form' | translate }}
 	</h4>
-	<h4 class="w-100 my-3 text-center text-headings">{{ 'settings.evaluation_form.rating_scale' | translate }}</h4>
+	<h4 class="w-100 my-3 text-heading fs-20 font-weight-bold">
+		{{ 'settings.evaluation_form.rating_scale' | translate }}
+	</h4>
 
 	<div class="w-100 d-flex justify-content-center">
 		<span
-			class="opacity-5 bg-primary text-white flex-grow-1 text-center mr-2 p-2"
+			class="rounded opacity-5 bg-primary text-white flex-grow-1 text-center mr-2 p-3"
 			*ngFor="let markingCriterion of markingCriteria"
 		>
 			{{ markingCriterion.name }}

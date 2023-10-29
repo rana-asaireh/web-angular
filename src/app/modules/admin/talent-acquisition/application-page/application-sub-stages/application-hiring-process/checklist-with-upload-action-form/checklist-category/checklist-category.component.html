@@ -3,7 +3,11 @@
 	<div class="card-header">
 		<h6>{{ category.name }}</h6>
 	</div>
-	<div class="p-3" *ngIf="!category?.check_list?.length">{{ 'others.no_items_found' | translate }}</div>
+	<hyr-no-results-found
+		label="others.no_form_found"
+		[noResultsFound]="!category?.check_list?.length"
+		wraperClasses="min-vh-100"
+	></hyr-no-results-found>
 
 	<ng-container *ngFor="let item of category.check_list; let itemsIndex = index; trackBy: trackById">
 		<div class="p-3" [ngClass]="[itemsIndex ? 'border-top' : '']">
@@ -23,8 +27,3 @@
 		</div>
 	</ng-container>
 </div>
-<hyr-no-results-found
-	label="others.no_form_found"
-	[noResultsFound]="!category?.check_list?.length"
-	wraperClasses="min-vh-100"
-></hyr-no-results-found>

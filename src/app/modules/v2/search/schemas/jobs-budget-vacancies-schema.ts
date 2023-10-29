@@ -36,6 +36,21 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 					scrollToEndEnabled: true,
 				},
 			},
+			{
+				key: 'jobType',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				label: 'vacancy_type',
+				answer: ['planned'],
+				options: [
+					{ _id: 'planned', option: 'man_power_plan.planned' },
+					{ _id: 'suggested', option: 'man_power_plan.suggested' },
+				],
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+			},
 		] as DynamicInput[],
 	},
 ];

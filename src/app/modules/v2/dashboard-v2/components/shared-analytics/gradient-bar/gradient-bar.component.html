@@ -1,0 +1,21 @@
+<div class="d-flex w-100 item-container">
+	<ng-container *ngFor="let data of data?.active_jobs_ageing?.buckets; let index = index">
+		<div
+			class="item d-flex align-items-center"
+			*ngIf="data.doc_count"
+			[style]="{ width: getWidth(data.doc_count) + '%' }"
+			[ngClass]="'bg-primary-' + (index + 1) * 10"
+		>
+			<span class="ml-2">{{ data.doc_count }}</span>
+		</div>
+	</ng-container>
+</div>
+<div class="d-flex justify-content-between mt-3">
+	<div
+		class="d-flex align-items-center gap-1"
+		*ngFor="let data of data?.active_jobs_ageing?.buckets; let index = index"
+	>
+		<div class="gradient-box" [ngClass]="'bg-primary-' + (index + 1) * 10"></div>
+		<span> {{ 'dashboard.variable_days' | translate: { variable: data.key } }}</span>
+	</div>
+</div>

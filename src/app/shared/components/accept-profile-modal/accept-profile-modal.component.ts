@@ -10,6 +10,8 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { Observable } from 'rxjs';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-accept-profile-modal',
@@ -51,12 +53,15 @@ export class AcceptProfileModalComponent implements OnInit {
 			exists: true,
 		},
 	};
+	language = '';
 
 	constructor(
 		public modal: NgbActiveModal,
 		private fb: FormBuilder,
 		private timezonesService: TimezonesService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private currentUserService: CurrentUserService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -68,6 +73,7 @@ export class AcceptProfileModalComponent implements OnInit {
 				? 'talent_acquisition.accept_profile'
 				: 'talent_acquisition.reschedule_interview',
 		};
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getWebsiteSettings(): void {
@@ -94,7 +100,7 @@ export class AcceptProfileModalComponent implements OnInit {
 			options: this.timezones.map((timezone, index) => {
 				return {
 					_id: timezone.name || '',
-					option: timezone.name,
+					option: this.translateService.instant(`interview.timezone.${timezone.name}`),
 					id: index,
 				};
 			}),

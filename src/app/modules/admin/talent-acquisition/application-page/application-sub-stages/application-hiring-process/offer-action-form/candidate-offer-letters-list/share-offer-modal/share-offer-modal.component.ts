@@ -24,6 +24,7 @@ export class ShareOfferModalComponent implements OnInit {
 	@Input() isApproversFirst = false;
 	@Input() approversUpdated = false;
 	@Input() isApproversFirstFromActiveOffer = false;
+	@Input() stageName = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	canUpdateApprovers = false;
@@ -43,6 +44,7 @@ export class ShareOfferModalComponent implements OnInit {
 				: this.isApproversFirst && this.canUpdateApprovers && !this.approversUpdated && this.levels?.length
 				? 'talent_acquisition.update_and_share'
 				: 'others.share',
+		isWithBorder: true,
 	};
 	users = [];
 	keyReference = 0;

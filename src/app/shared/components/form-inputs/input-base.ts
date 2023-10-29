@@ -1,3 +1,4 @@
+import { breakPoints } from '@shared/constants/general';
 import { fileUpload } from '@shared/models/file-upload.model';
 import {
 	datePickerSize,
@@ -13,6 +14,7 @@ export interface FormInputConfig<T> {
 	key: string;
 	label: string;
 	subLabel?: string;
+	searchable?: boolean;
 	validation?: Record<string, any>;
 	placeholder?: string;
 	controlType?: string;
@@ -37,6 +39,8 @@ export interface FormInputConfig<T> {
 	custom_error_variable?: number | string;
 	isFilterField?: boolean;
 	isCropEnabled?: boolean;
+	dropdownTextTurncate?: boolean;
+	horizontalOn?: breakPoints;
 }
 
 export class InputBase<T = {}> {
@@ -44,6 +48,7 @@ export class InputBase<T = {}> {
 	key: FormInputConfig<T>['key'];
 	label: FormInputConfig<T>['label'];
 	subLabel?: FormInputConfig<T>['subLabel'];
+	searchable?: FormInputConfig<T>['searchable'];
 	validation: FormInputConfig<T>['validation'];
 	placeholder: FormInputConfig<T>['placeholder'];
 	controlType: FormInputConfig<T>['controlType'];
@@ -56,6 +61,7 @@ export class InputBase<T = {}> {
 		this.key = options.key || '';
 		this.label = options.label || '';
 		this.subLabel = options.subLabel || '';
+		this.searchable = options.searchable || false;
 		this.validation = options.validation;
 		this.placeholder = options.placeholder || '';
 		this.controlType = options.controlType || '';

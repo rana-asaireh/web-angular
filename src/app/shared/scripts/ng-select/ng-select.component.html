@@ -4,6 +4,7 @@
 	[class.ng-has-value]="hasValue"
 	class="ng-select-container dropdown-lg"
 	[class.fit-height-content]="multiple"
+	[ngClass]="[field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : 'is-untouched']"
 >
 	<div class="ng-value-container">
 		<div class="ng-placeholder">{{ placeholder | translate }}</div>
@@ -11,17 +12,18 @@
 		<ng-container *ngIf="(!multiLabelTemplate || !multiple) && selectedItems.length > 0">
 			<div
 				[class.ng-value-disabled]="item.disabled"
-				class="ng-value"
+				class="ng-value d-flex align-items-baseline"
 				*ngFor="let item of selectedItems; trackBy: trackByOption"
 			>
 				<ng-template #defaultLabelTemplate>
+					<span class="ng-value-icon" (click)="unselect(item)" aria-hidden="true">×</span>
 					<span
 						[ngClass]="!multiple ? 'single' : ''"
 						class="ng-value-label"
 						[ngItemLabel]="checkValue(item.label)"
 						[escape]="escapeHTML"
+						class="text-truncate"
 					></span>
-					<span class="ng-value-icon" (click)="unselect(item)" aria-hidden="true">×</span>
 				</ng-template>
 
 				<ng-template
@@ -50,8 +52,7 @@
 				#searchInput
 				[attr.id]="labelForId"
 				[attr.tabindex]="tabIndex"
-				[readOnly]="!searchable || itemsList.maxItemsSelected"
-				[disabled]="disabled"
+				[readOnly]="true"
 				[value]="searchTerm ? searchTerm : ''"
 				(input)="filter(searchInput.value)"
 				(compositionstart)="onCompositionStart()"
@@ -62,7 +63,6 @@
 				[attr.aria-activedescendant]="isOpen ? itemsList?.markedItem?.htmlId : null"
 				aria-autocomplete="list"
 				[attr.aria-controls]="isOpen ? dropdownId : null"
-				[disabled]="true"
 			/>
 		</div>
 	</div>

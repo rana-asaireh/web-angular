@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { apiPaths } from '@shared/api-paths';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -20,6 +20,7 @@ import {
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
 import { COMPOSITE } from '@shared/constants/general';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-registration-form-section-form',
@@ -420,6 +421,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		const subFieldControlValue = this.subFieldGroup(sectionIndex, fieldIndex, compositeIndex, fieldKey, subFieldKey)
 			.value;
 
+		subfield.validations = {
+			...subfield.validations,
+			...(isNotNullable(subFieldControlValue?.max) && { max: subFieldControlValue?.max }),
+			...(isNotNullable(subFieldControlValue?.min) && { min: subFieldControlValue?.min }),
+			exists: subFieldControlValue.isRequired,
+		};
+
 		// if is new then no value
 		if (subFieldControlValue.isNew) {
 			subfield.answer = undefined;
@@ -436,15 +444,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		) {
 			subfield.answer = subFieldControlValue?.[subFieldKey];
 		}
-
-		if (subFieldControlValue?.max || subFieldControlValue?.min) {
-			subfield.validations = {
-				...subfield.validations,
-				max: subFieldControlValue?.max,
-				min: subFieldControlValue?.min,
-			};
-		}
-
 		return subfield;
 	}
 
@@ -505,9 +504,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				subKey: new FormControl(subGroupItem.key),
 				type: new FormControl(subGroupItem.type),
 				isHiddenByCompoField: new FormControl(subGroupItem.isHiddenByCompoField),
+				isRequired: new FormControl(subGroupItem.validations?.exists),
 				min: new FormControl(null),
 				max: new FormControl(null),
-				isNew: new FormControl(null),
+				isNew: new FormControl(subGroupItem.isNew ?? null),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
@@ -574,6 +574,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			const fieldGroup: FormGroup = fieldControl.controls?.[fieldControl.controls.length - 1] as FormGroup;
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
+			compositeField.isNew = true;
 		});
 		if (fieldSchema) {
 			fieldControl?.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
@@ -624,17 +625,17 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			// get target affected field in composite
 			if (targetFieldIndex[0]?.subFieldIndex > -1) {
 				const arrayTargetControl: FormArray = this.sectionField(
-					targetFieldIndex[0].sectionIndex,
-					targetFieldIndex[0].fieldIndex,
-				).controls[targetFieldIndex[0].field.key] as FormArray;
+					targetFieldIndex[0]?.sectionIndex,
+					targetFieldIndex[0]?.fieldIndex,
+				).controls[targetFieldIndex[0]?.field.key] as FormArray;
 				arrayTargetControl?.controls.forEach((_, arrayItemIndex: number) => {
 					sectionFieldControl?.push(
 						this.subFieldGroup(
-							targetFieldIndex[0].sectionIndex,
-							targetFieldIndex[0].fieldIndex,
+							targetFieldIndex[0]?.sectionIndex,
+							targetFieldIndex[0]?.fieldIndex,
 							arrayItemIndex,
-							targetFieldIndex[0].field.key,
-							targetFieldIndex[0].field.children[targetFieldIndex[0].subFieldIndex].key,
+							targetFieldIndex[0]?.field.key,
+							targetFieldIndex[0]?.field.children[targetFieldIndex[0].subFieldIndex].key,
 						),
 					);
 				});
@@ -656,7 +657,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				let otherFieldToBeEqualedControl = null;
 
 				// get other field to be equaled in composite case
-				if (otherFieldToBeEqualed[0].subFieldIndex > -1) {
+				if (otherFieldToBeEqualed[0]?.subFieldIndex > -1) {
 					otherFieldToBeEqualedControl = this.sectionField(
 						otherFieldToBeEqualed[0].sectionIndex,
 						otherFieldToBeEqualed[0].fieldIndex,
@@ -671,12 +672,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					// get other field to be equaled in normal field case
 				} else {
 					otherFieldToBeEqualedControl = this.sectionField(
-						otherFieldToBeEqualed[0].sectionIndex,
-						otherFieldToBeEqualed[0].fieldIndex,
+						otherFieldToBeEqualed[0]?.sectionIndex,
+						otherFieldToBeEqualed[0]?.fieldIndex,
 					);
 				}
 
-				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl.value[otherFieldToBeEqualed[0].field.key];
+				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl?.value[otherFieldToBeEqualed[0].field.key];
 			}
 
 			// for multiple checkbox case
@@ -753,17 +754,50 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						case INPUT_DEPENDENCY_ACTIONS.OPTIONAL:
 						case INPUT_DEPENDENCY_ACTIONS.REQUIRED:
 							if (canApplyAction) {
-								registrationFormField.validations = {
-									...registrationFormField.validations,
-									exists: dependency.action !== INPUT_DEPENDENCY_ACTIONS.OPTIONAL,
-								};
 								// sectionFieldControl.setValidators([Validators.required]);
+								sectionFieldControl.forEach((fieldControl: FormGroup, index: number) => {
+									if (
+										fieldData.mainCompositeFieldIndex === index &&
+										registrationFormField?.key &&
+										fieldControl.controls?.[registrationFormField.key]
+									) {
+										const isRequired = dependency.action !== INPUT_DEPENDENCY_ACTIONS.OPTIONAL;
+										isRequired
+											? fieldControl.controls[registrationFormField?.key].setValidators([
+													Validators.required,
+											  ])
+											: fieldControl.controls[registrationFormField?.key].removeValidators([
+													Validators.required,
+											  ]);
+										fieldControl?.patchValue({
+											isRequired,
+										});
+										fieldControl.controls[registrationFormField?.key].updateValueAndValidity();
+									}
+								});
 								registrationFormField.keyReference = Math.random();
 							} else if (canNotApplyAction) {
-								registrationFormField.validations = {
-									...registrationFormField.validations,
-									exists: dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL,
-								};
+								sectionFieldControl.forEach((fieldControl: FormGroup, index: number) => {
+									if (
+										fieldData.mainCompositeFieldIndex === index &&
+										registrationFormField?.key &&
+										fieldControl.controls?.[registrationFormField.key]
+									) {
+										const isRequired = dependency.action === INPUT_DEPENDENCY_ACTIONS.OPTIONAL;
+										isRequired
+											? fieldControl.controls[registrationFormField?.key].setValidators([
+													Validators.required,
+											  ])
+											: fieldControl.controls[registrationFormField?.key].removeValidators([
+													Validators.required,
+											  ]);
+
+										fieldControl?.patchValue({
+											isRequired,
+										});
+										fieldControl.controls[registrationFormField?.key].updateValueAndValidity();
+									}
+								});
 								registrationFormField.keyReference = Math.random();
 							}
 							break;
@@ -855,13 +889,26 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											fieldControl?.patchValue({
 												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? false : true,
+												...(dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW && {
+													[fieldControl?.value?.subKey]: null,
+												}),
+												...(dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW && {
+													isNew: true,
+												}),
 											});
 										}
 									});
 								} else {
-									dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-										? (registrationFormField.isHidden = false)
-										: (registrationFormField.isHidden = true);
+									if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+										registrationFormField.isHidden = false;
+									} else {
+										registrationFormField.isHidden = true;
+										this.sectionField(
+											targetFieldIndex[0]?.sectionIndex,
+											targetFieldIndex[0].fieldIndex,
+										).controls?.[registrationFormField.key].patchValue(null);
+										registrationFormField.answer = undefined;
+									}
 								}
 
 								registrationFormField.keyReference = Math.random();
@@ -877,13 +924,26 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												// if subFieldIndex > -1 then field in composite
 												isHiddenByCompoField:
 													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
+												...(dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW && {
+													[fieldControl?.value?.subKey]: null,
+												}),
+												...(dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW && {
+													isNew: true,
+												}),
 											});
 										}
 									});
 								} else {
-									dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW
-										? (registrationFormField.isHidden = true)
-										: (registrationFormField.isHidden = false);
+									if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+										registrationFormField.isHidden = true;
+										this.sectionField(
+											targetFieldIndex[0]?.sectionIndex,
+											targetFieldIndex[0].fieldIndex,
+										).controls?.[registrationFormField.key].patchValue(null);
+										registrationFormField.answer = undefined;
+									} else {
+										registrationFormField.isHidden = false;
+									}
 								}
 								registrationFormField.keyReference = Math.random();
 							}

@@ -2,17 +2,21 @@ import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
+import { DownloadProcessLogs, InviewsProcessLog, ProcessLog } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
-import { downloadFile } from '@shared/utilities/download-file';
+import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Stage } from '@shared/models/stages.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ApplicationDetailService } from '../../application-detail.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InviewsService } from '@v2/inviews/services/inviews.service';
 
 @Component({
 	selector: 'hyr-application-process-logs',
@@ -21,17 +25,22 @@ import { Stage } from '@shared/models/stages.model';
 })
 export class ApplicationProcessLogsComponent implements OnInit {
 	@Input() application!: Applicant;
+	@Input() jobPost!: JobPostGETModel;
 	logs!: ProcessLog[];
 	APPLICATION_PROCESS_LOGS_COMMENT_TYPE = APPLICATION_PROCESS_LOGS_COMMENT_TYPE;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 	lang = '';
 	enLanguage = LANGUAGE.EN.toUpperCase();
+	websiteSettings!: WebsiteSettings;
+	isProcessLogCollapsed: { [key in number]: boolean } = {};
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private applicationDetailService: ApplicationDetailService,
+		private inviewsService: InviewsService,
 	) {}
 
 	ngOnInit(): void {
@@ -39,11 +48,36 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
+	hasStageInfo(processLog: ProcessLog): boolean {
+		return (
+			!!processLog?.interviews?.length ||
+			!!processLog?.offers?.length ||
+			!!processLog?.assessment_submissions?.length ||
+			!!processLog?.checklist?.length
+		);
+	}
+
+	processLogCollapsedChange(index: number): void {
+		this.isProcessLogCollapsed[index] = !this.isProcessLogCollapsed[index];
+	}
+
+	getInviewsReport(inviewsProcessLog?: InviewsProcessLog): void {
+		if (inviewsProcessLog) {
+			this.inviewsService.downloadInviewsReport(inviewsProcessLog.invitation_id).subscribe(data => {
+				downloadFileUsingBlob(inviewsProcessLog.jobseeker_full_name, data);
+			});
+		}
+	}
+
 	getProcessLogs(applicationId: string): void {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
 			this.translateCommentStageName();
 			this.logs.reverse();
+
+			this.logs.forEach((_, index) => {
+				this.isProcessLogCollapsed[index] = true;
+			});
 		});
 	}
 
@@ -68,17 +102,28 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		return this.application.job_post.stages_clone?.find(stage => stage.name === stageName);
 	}
 
-	getActionTimeWithNameOfAction(nameAction: any, time: any): any {
+	getCurrentStageName(log: any): string {
+		return this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, log.stage._id);
+	}
+	getActionTimeWithNameOfAction(nameAction: any, time: any, userName?: string): any {
 		const processDate = new LocalizedDatePipe(this.translateService);
 		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));
 		const sharedActionTime = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'h:mm a'));
 		if (this.lang === LANGUAGE.AR.toUpperCase()) {
-			nameAction.reverse();
+			return {
+				// apply rtl direction for the string if the page is in arabic language
+				action: '\u202B' + nameAction.join(' ') + '\u202C',
+				time: '\u202B' + sharedActionTime + '\u202C',
+				date: '\u202B' + sharedActionDate + '\u202C',
+				actionBy: userName ? '\u202B' + userName + '\u202C' : '',
+			};
 		}
+
 		return {
 			action: nameAction.join(' ').toString(),
 			time: sharedActionTime,
 			date: sharedActionDate,
+			actionBy: userName ? userName : '',
 		};
 	}
 
@@ -90,15 +135,19 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				fullStageComment.push(
 					this.application.jobseeker.first_name,
 					this.application.jobseeker.last_name,
-					stage?.stage?.name,
+					stage?.stage?.translations?.[this.lang]?.name || stage?.stage?.name,
 				);
 			} else {
-				fullStageComment.push(this.translateService.instant('talent_acquisition.moved_to'), stage?.stage?.name);
+				fullStageComment.push(
+					this.translateService.instant('talent_acquisition.moved_to'),
+					stage?.stage?.translations?.[this.lang]?.name || stage?.stage?.name,
+				);
 			}
 
 			const actionTimeWithNameOfStageAction = this.getActionTimeWithNameOfAction(
 				fullStageComment,
-				stage?.created_by,
+				stage?.created_at ? { at: stage.created_at } : stage?.created_by,
+				stage?.created_by?.full_name,
 			);
 
 			processLogs.push({
@@ -107,7 +156,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 				time: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.time : '',
 				date: isNotNullable(stage?.created_by?.at) ? actionTimeWithNameOfStageAction?.date : '',
 				file: '',
-				action_by: isNotNullable(stage?.created_by) ? stage?.created_by?.full_name : '',
+				action_by: actionTimeWithNameOfStageAction.actionBy,
 			});
 			stage?.comments?.forEach(comment => {
 				let fullComment: string[] = [];
@@ -120,13 +169,17 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					if (comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS) {
 						return this.translateService.instant('talent_acquisition.team_feeds') + ' : ' + word;
 					}
-					return this.translateService.instant(word);
+					return this.translateService.instant(word, { stageName: this.getCurrentStageName(stage) });
 				});
 
 				if (!!comment?.reason && isUploadedDoc) {
 					filePath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment?.reason));
 				}
-				const actionTimeWithNameOfstageStageAction = this.getActionTimeWithNameOfAction(fullComment, comment);
+				const actionTimeWithNameOfstageStageAction = this.getActionTimeWithNameOfAction(
+					fullComment,
+					comment,
+					comment?.by?.full_name,
+				);
 
 				processLogs.push({
 					is_stage: false,
@@ -134,7 +187,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					time: isNotNullable(comment?.at) ? actionTimeWithNameOfstageStageAction?.time : '',
 					date: isNotNullable(comment?.at) ? actionTimeWithNameOfstageStageAction?.date : '',
 					file: isNotNullable(filePath) ? filePath : '',
-					action_by: isNotNullable(comment?.by) ? comment?.by?.first_name + ' ' + comment?.by?.last_name : '',
+					action_by: actionTimeWithNameOfstageStageAction.actionBy,
 				});
 			});
 			stage?.shared?.shared?.forEach(shared => {
@@ -162,14 +215,18 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					);
 				}
 
-				const actionTimeWithNameOfSharedAction = this.getActionTimeWithNameOfAction(sharedReason, shared);
+				const actionTimeWithNameOfSharedAction = this.getActionTimeWithNameOfAction(
+					sharedReason,
+					shared,
+					shared?.by?.full_name,
+				);
 				processLogs.push({
 					is_stage: false,
 					action: actionTimeWithNameOfSharedAction?.action,
 					time: isNotNullable(shared?.at) ? actionTimeWithNameOfSharedAction?.time : '',
 					date: isNotNullable(shared?.at) ? actionTimeWithNameOfSharedAction?.date : '',
 					file: '',
-					action_by: isNotNullable(shared?.by?.full_name) ? shared.by?.full_name : '',
+					action_by: actionTimeWithNameOfSharedAction.actionBy,
 				});
 			});
 		});

@@ -1,61 +1,61 @@
-<div class="d-flex justify-content-between mb-2">
-	<p class="fs-16">{{ (id ? 'career_fair_events.update' : 'career_fair_events.new') | translate }}</p>
+<div class="d-flex justify-content-between mb-3 align-items-center">
+	<span class="text-capitalize font-weight-bolder fs-18 pl-1">
+		{{ (id ? 'career_fair_events.update' : 'career_fair_events.create_new_event') | translate }}
+	</span>
 	<hyr-back></hyr-back>
 </div>
-<div class="w-100 bg-white">
-	<div class="d-flex flex-wrap border-bottom p-3">
-		<div class="col-12 border-bottom mb-2 d-flex align-items-center">
-			<hyr-dynamic-input-painter [inputData]="imageInput" [formGroup]="formGroup"> </hyr-dynamic-input-painter>
-			<div>{{ 'career_fair_events.job_image' | translate }}</div>
+
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column flex-lg-row row-gap-2 no-gutters p-4 gap-4">
+			<div class="d-flex flex-column flex-wrap w-lg-50 col-xxl-4 row-gap-2 no-gutters">
+				<hyr-dynamic-input-painter
+					[inputData]="jobTitleInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="countryInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="cityInput"
+					[formGroup]="formGroup"
+					[renderCountryWithCity]="false"
+					[selectedCountry]="formGroup.value.country"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="genderInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="startDateInput"
+					[formGroup]="formGroup"
+					(dateChanged)="assignEndDateValidation()"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="endDateInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex flex-column flex-wrap w-lg-50 col-xxl-4 row-gap-2 no-gutters">
+				<hyr-dynamic-input-painter [inputData]="imageInput" [formGroup]="formGroup">
+				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="addressInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="activeInput"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
 		</div>
-		<hyr-dynamic-input-painter
-			[inputData]="jobTitleInput"
-			[formGroup]="formGroup"
-			class="col-md-4 mb-2"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			[inputData]="countryInput"
-			[formGroup]="formGroup"
-			class="col-md-4 mb-2"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			[inputData]="cityInput"
-			[formGroup]="formGroup"
-			[renderCountryWithCity]="false"
-			[selectedCountry]="formGroup.value.country"
-			class="col-md-4 mb-2"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			[inputData]="genderInput"
-			[formGroup]="formGroup"
-			class="col-md-4 mb-2"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			[inputData]="startDateInput"
-			[formGroup]="formGroup"
-			(dateChanged)="assignEndDateValidation()"
-			class="col-md-4 mb-2"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			[inputData]="endDateInput"
-			[formGroup]="formGroup"
-			class="col-md-4 mb-2"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			[inputData]="addressInput"
-			[formGroup]="formGroup"
-			class="col-md-4 mb-2"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			[inputData]="activeInput"
-			[formGroup]="formGroup"
-			class="col-md-4 mb-2"
-		></hyr-dynamic-input-painter>
-	</div>
-	<div class="p-3">
-		<hyr-button
-			[label]="id ? 'career_fair_events.update' : 'career_fair_events.create'"
-			(clicked)="saveEvent()"
-		></hyr-button>
-	</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
+<div class="mt-3 d-md-flex justify-content-end">
+	<hyr-button
+		[label]="id ? 'career_fair_events.update' : 'career_fair_events.create'"
+		(clicked)="saveEvent()"
+		blockOn="sm"
+	></hyr-button>
 </div>

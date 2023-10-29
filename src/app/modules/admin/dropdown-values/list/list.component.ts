@@ -63,7 +63,8 @@ export class ListComponent implements OnInit, OnChanges {
 	isAgeGroup = false;
 	searchInputValue = '';
 	language = '';
-
+	isReset = false;
+	isExpectedMonthlySalaryPercentageRanges = false;
 	constructor(
 		private listService: ListService,
 		private route: Router,
@@ -102,6 +103,8 @@ export class ListComponent implements OnInit, OnChanges {
 			this.languages = result;
 		});
 		this.isAgeGroup = this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups;
+		this.isExpectedMonthlySalaryPercentageRanges =
+			this.apiPathsObject === apiPaths.admin.dropdownValues.expected_monthly_salary_percentage_ranges;
 	}
 
 	initRoles(): void {
@@ -166,7 +169,7 @@ export class ListComponent implements OnInit, OnChanges {
 					  ]
 					: [];
 			let nameFields: any = {};
-			if (!this.isAgeGroup) {
+			if (!this.isAgeGroup && !this.isExpectedMonthlySalaryPercentageRanges) {
 				const translationFields = this.languages?.map((language: any) => {
 					return {
 						inputName: language.abbreviation,
@@ -195,12 +198,11 @@ export class ListComponent implements OnInit, OnChanges {
 				field.value = '';
 			});
 
+			const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
+				dropdown_value: this.translate.instant(this.headerTitle),
+			});
 			this.dropdownValuesPopupService
-				.openCreatePopup(
-					this.translate.instant('settings.dropdown_values.add'),
-					[...extraInputFields, nameFields],
-					this.extraFields,
-				)
+				.openCreatePopup(translateTitle, [...extraInputFields, nameFields], this.extraFields)
 				.result.then(
 					(result: any) => {
 						let objectToSave = {};
@@ -265,7 +267,7 @@ export class ListComponent implements OnInit, OnChanges {
 					  ]
 					: [];
 			let nameFields: any = {};
-			if (!this.isAgeGroup) {
+			if (!this.isAgeGroup && !this.isExpectedMonthlySalaryPercentageRanges) {
 				const translationFields = this.languages?.map((language: any) => {
 					return {
 						inputName: language.abbreviation,
@@ -353,7 +355,9 @@ export class ListComponent implements OnInit, OnChanges {
 	onDelete(item: Item): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
+				item[this.type + '_enabled']
+					? this.translate.instant('settings.dropdown_values.delete')
+					: this.translate.instant('settings.dropdown_values.restore'),
 				item[this.type + '_enabled']
 					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
@@ -373,7 +377,6 @@ export class ListComponent implements OnInit, OnChanges {
 									},
 								);
 
-								// load data from the previous page if the deleted element was the last one in the current page
 								this.loadItems();
 							},
 							_ => {},
@@ -386,7 +389,6 @@ export class ListComponent implements OnInit, OnChanges {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	onDrop(event: DndDropEvent, list?: Item[]): void {
@@ -396,7 +398,7 @@ export class ListComponent implements OnInit, OnChanges {
 				this.newItemIndex = list.length;
 			}
 
-			list.splice(this.newItemIndex, 0, event.data);
+			list.splice(this.newItemIndex - 1, 0, event.data);
 		}
 	}
 
@@ -410,6 +412,7 @@ export class ListComponent implements OnInit, OnChanges {
 			if (typeof this.newItemIndex === 'undefined') {
 				this.newItemIndex = list.length;
 			}
+
 			// handled ordering with it's special cases
 			this.objectToSave = {
 				...item,
@@ -419,7 +422,7 @@ export class ListComponent implements OnInit, OnChanges {
 						? this.newItemIndex
 						: oldItemIndex - this.newItemIndex === 1
 						? oldItemIndex
-						: this.newItemIndex + 1) - 1
+						: this.newItemIndex + 1) - 2
 				].order,
 			};
 			this.dndEffectAllowed = 'none';
@@ -441,6 +444,9 @@ export class ListComponent implements OnInit, OnChanges {
 	}
 
 	reset($event: FormGroup): void {
+		if (this.startWith) {
+			this.letterSelected('');
+		}
 		$event.reset();
 		this.searchQuery.status = FilterStatusOptions.ACTIVE;
 		this.formGroup.reset();

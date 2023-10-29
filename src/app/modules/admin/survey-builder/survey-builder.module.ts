@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NgbButtonsModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
-import { SurveyBuilderWrapperComponent } from './survey-builder-wrapper.component';
 import { SurveyBuilderRoutingModule } from './survey-builder-routing.module';
 import { SurveyBuilderListComponent } from './survey-builder-list/survey-builder-list.component';
 import { SurveyBuilderLayoutListComponent } from './survey-builder-layout-list/survey-builder-layout-list.component';
@@ -19,9 +18,9 @@ import { SurveyLayoutEditorComponent } from './survey-builder-layout-list/survey
 import { SurveyLayoutPreviewComponent } from './survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
 import { SurveyThemeSubmitComponent } from './survey-theme/survey-theme-submit/survey-theme-submit.component';
 import { ContentViewerComponent } from './dynamic-content-viewer';
+import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 @NgModule({
 	declarations: [
-		SurveyBuilderWrapperComponent,
 		SurveyBuilderListComponent,
 		SurveyBuilderLayoutListComponent,
 		SurveyBuilderThemeListComponent,
@@ -44,7 +43,8 @@ import { ContentViewerComponent } from './dynamic-content-viewer';
 		ReactiveFormsModule,
 		NgbButtonsModule,
 		NgbNavModule,
+		SettingsV2Module,
 	],
-	exports: [SurveyBuilderWrapperComponent, SurveyLayoutPreviewComponent],
+	exports: [SurveyLayoutPreviewComponent],
 })
 export class SurveyBuilderModule {}

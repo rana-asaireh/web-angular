@@ -1,60 +1,9 @@
-<div class="h-100 d-flex flex-column">
-	<div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ 'settings.survey.survey_theme' | translate }}
-		</h2>
-		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-shared-filters
-				class="mr-1"
-				filter="active"
-				(formSubmitted)="searchSubmitted($event)"
-				[hideFilter]="true"
-			></hyr-shared-filters>
-			<hyr-button *ngIf="canCreate" label="settings.admin.users.create_new" routerLink="./create"> </hyr-button>
-		</div>
-	</div>
-	<div
-		class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1"
-		*ngIf="themeList && themeList.docs.length"
-	>
-		<div class="p-1 w-100 d-block" *ngFor="let theme of themeList.docs">
-			<div class="d-flex justify-content-between align-items-center list-card px-3 flex-grow-1 bg-white">
-				<div class="d-flex content-max-width">
-					<span *ngIf="theme.active" class="material-icons text-primary mr-2">radio_button_checked</span>
-					<a
-						*ngIf="!theme.active"
-						class="material-icons text-primary mr-2 cursor-pointer"
-						(click)="assignActive(theme)"
-						>radio_button_unchecked</a
-					>
-					<div class="label-max-width">{{ theme.name }}</div>
-					<div class="text-success mx-1" *ngIf="theme.active">
-						- {{ 'settings.theme.active' | translate }}
-					</div>
-					<div class="text-danger mx-1" *ngIf="!theme.active">
-						- {{ 'settings.theme.inactive' | translate }}
-					</div>
-				</div>
-				<div>
-					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-center">
-						<hyr-button type="btn-outline-primary" *ngIf="canEdit" icon="create"> </hyr-button>
-						<hyr-button type="btn-outline-primary" *ngIf="canDelete && !theme.deleted" icon="delete">
-						</hyr-button>
-						<hyr-button type="btn-outline-primary" (clicked)="previewTheme(theme)" icon="collections">
-						</hyr-button>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<hyr-no-results-found [noResultsFound]="!themeList || !themeList.docs.length"></hyr-no-results-found>
-	<hyr-pagination
-		*ngIf="themeList && themeList.totalPages > 1"
-		(valueChange)="changePage($event)"
-		[page]="paginationService.pagination.page"
-		[collectionSize]="paginationService.pagination.collectionSize"
-		[pageSize]="paginationService.pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-		[maxSize]="2"
-	></hyr-pagination>
-</div>
+<hyr-shared-evaluation-survey-theme-list
+	[themeList]="themeList"
+	(previewThemeClicked)="previewTheme($event)"
+	(pageChanged)="changePage($event)"
+	[loaded]="isLoading"
+	[noResultsFound]="!themeList?.docs?.length && !isLoading"
+	[searchQuery]="searchQuery"
+	(assignActiveClicked)="assignActive($event)"
+></hyr-shared-evaluation-survey-theme-list>

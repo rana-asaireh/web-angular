@@ -1,0 +1,555 @@
+<div class="d-flex flex-column row-gap-2 text-left">
+	<div class="d-flex flex-column row-gap-2">
+		<h5 class="my-0 text-primary text-uppercase">
+			{{ 'dashboard.jobs_requisition_stats' | translate }}
+		</h5>
+		<div class="d-flex flex-wrap no-gutters row-gap-2">
+			<div class="d-flex flex-column row-gap-2 col-12 col-xl-4 pr-xl-2">
+				<div class="flex-grow-1">
+					<hyr-primary-card-wrapper [withH100]="true">
+						<ng-template #headerTemplate>
+							<div class="d-flex justify-content-between align-items-center w-100 no-gutters">
+								<span class="font-weight-bolder">{{ 'dashboard.budgeted_vacancies' | translate }}</span>
+								<div class="col-4">
+									<hyr-dynamic-input-painter
+										[formGroup]="formGroup"
+										[inputData]="year"
+										(dropDownChanged)="yearChanged($event, apisUrl.budgetedVacancies)"
+										size="sm"
+									></hyr-dynamic-input-painter>
+								</div>
+							</div>
+						</ng-template>
+						<ng-template #itemTemplate>
+							<div class="mt-1">
+								<hyr-dashboard-info-card
+									[info]="{
+										count: allData?.total_number_of_budgeted_vacancies_in_year,
+										description: 'dashboard.no_of_budgeted_vacancies'
+									}"
+								></hyr-dashboard-info-card>
+							</div>
+						</ng-template>
+					</hyr-primary-card-wrapper>
+				</div>
+
+				<div>
+					<hyr-primary-card-wrapper [withH100]="true">
+						<ng-template #headerTemplate>
+							<span class="font-weight-bolder">
+								{{ 'dashboard.average_time_approve_requisition' | translate }}
+							</span>
+						</ng-template>
+						<ng-template #itemTemplate>
+							<hyr-dashboard-info-card
+								[info]="{
+									count: allData?.avg_days_to_approve,
+									description: 'dashboard.time_to_approve_requisition'
+								}"
+							></hyr-dashboard-info-card>
+						</ng-template>
+					</hyr-primary-card-wrapper>
+				</div>
+			</div>
+
+			<div class="col-12 col-xl-8 pl-xl-2">
+				<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
+					<ng-template #headerTemplate>
+						<div class="d-flex justify-content-between align-items-center w-100 no-gutters">
+							<span class="font-weight-bolder">{{ 'dashboard.requested_vacancies' | translate }}</span>
+							<div class="col-4 col-xl-2">
+								<hyr-dynamic-input-painter
+									[formGroup]="formGroup"
+									[inputData]="year"
+									size="sm"
+									(dropDownChanged)="yearChanged($event, apisUrl.vacancieStats)"
+								></hyr-dynamic-input-painter>
+							</div>
+						</div>
+					</ng-template>
+					<ng-template #itemTemplate>
+						<div class="d-flex flex-wrap row-gap-2 no-gutters">
+							<div class="d-flex flex-column justify-content-between col-12 col-xl-7 py-3">
+								<div class="pl-3">
+									<div class="d-flex justify-content-between py-4 pl-3 bg-info-5 rounded-left">
+										<div class="d-flex flex-column">
+											<p class="fs-34 font-weight-bold">
+												{{ allData?.total_number_of_requisitions }}
+											</p>
+											<span>{{ 'dashboard.no_of_requested_jobs' | translate }}</span>
+										</div>
+
+										<div class="d-none d-xl-block arrow-icon">
+											<img src="/assets/svg/arrows-right.svg" />
+										</div>
+									</div>
+								</div>
+
+								<div class="d-flex flex-column mt-4">
+									<span class="border-bottom pb-3 mb-3 font-weight-bolder px-3">
+										{{ 'dashboard.average_time_to_publish_job' | translate }}
+									</span>
+									<hyr-dashboard-info-card
+										class="px-3"
+										[info]="{
+											count: 531,
+											description: 'dashboard.time_to_publish_job_initial_requisition'
+										}"
+									></hyr-dashboard-info-card>
+								</div>
+							</div>
+							<div class="col-12 col-xl-5 border-left pl-4 pr-3 pt-3 pb-4 bg-info-5 rounded-bottom">
+								<div class="d-flex flex-wrap row-gap-2 mx-n2 no-gutters">
+									<hyr-primary-card-wrapper
+										[showHeader]="false"
+										[withPadding]="false"
+										[withShadow]="false"
+										class="col-6 px-2"
+									>
+										<ng-template #itemTemplate>
+											<div class="d-flex flex-column py-4 px-3">
+												<span class="text-success fs-20 font-weight-bold">
+													{{ allData?.stats?.approved }}
+												</span>
+												<span class="font-weight-bold">{{
+													'dashboard.approved' | translate
+												}}</span>
+											</div>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+									<hyr-primary-card-wrapper
+										[showHeader]="false"
+										[withPadding]="false"
+										[withShadow]="false"
+										class="col-6 px-2"
+									>
+										<ng-template #itemTemplate>
+											<div class="d-flex flex-column py-4 px-3">
+												<span class="text-warning fs-20 font-weight-bold">
+													{{ allData?.stats?.pending }}
+												</span>
+												<span class="font-weight-bold">{{
+													'dashboard.pending' | translate
+												}}</span>
+											</div>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+									<hyr-primary-card-wrapper
+										[showHeader]="false"
+										[withPadding]="false"
+										[withShadow]="false"
+										class="col-6 px-2"
+									>
+										<ng-template #itemTemplate>
+											<div class="d-flex flex-column py-4 px-3">
+												<span class="text-danger fs-20 font-weight-bold">
+													{{ allData?.stats?.rejected }}
+												</span>
+												<span class="font-weight-bold">{{
+													'dashboard.rejected' | translate
+												}}</span>
+											</div>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+									<hyr-primary-card-wrapper
+										[showHeader]="false"
+										[withPadding]="false"
+										[withShadow]="false"
+										class="col-6 px-2"
+									>
+										<ng-template #itemTemplate>
+											<div class="d-flex flex-column py-4 px-3">
+												<span class="fs-20 font-weight-bold text-primary">
+													{{ allData?.stats?.on_hold }}
+												</span>
+												<span class="font-weight-bold">{{
+													'dashboard.on_hold' | translate
+												}}</span>
+											</div>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+									<hyr-primary-card-wrapper
+										[showHeader]="false"
+										[withPadding]="false"
+										[withShadow]="false"
+										class="col-12 px-2"
+									>
+										<ng-template #itemTemplate>
+											<div class="d-flex flex-column py-4 px-3">
+												<span class="fs-20 font-weight-bold">
+													{{ allData?.stats?.cancelled }}
+												</span>
+												<span class="font-weight-bold">{{
+													'dashboard.cancelled' | translate
+												}}</span>
+											</div>
+										</ng-template>
+									</hyr-primary-card-wrapper>
+								</div>
+							</div>
+						</div>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</div>
+		</div>
+	</div>
+
+	<div class="d-flex flex-column row-gap-2">
+		<h5 class="my-0 text-primary text-uppercase">
+			{{ 'dashboard.jobs_requisition_time_calculation' | translate }}
+		</h5>
+		<div class="d-flex flex-column row-gap-2">
+			<hyr-primary-card-wrapper [withH100]="true" [showHeader]="false">
+				<ng-template #itemTemplate>
+					<div
+						class="d-flex align-items-center"
+						[ngClass]="{ 'py-2': formGroup.value.selectedJobsType !== 'single_jobs' }"
+					>
+						<hyr-dynamic-input-painter
+							[formGroup]="formGroup"
+							[inputData]="selectedJobsType"
+							size="sm"
+						></hyr-dynamic-input-painter>
+						<div
+							class="d-flex align-items-center ml-5 no-gutters flex-grow-1"
+							*ngIf="formGroup.value.selectedJobsType === 'single_jobs'"
+						>
+							<span class="mr-3">{{ 'dashboard.selected_jobs' | translate }}</span>
+							<div class="col-4 col-xl-3">
+								<hyr-dynamic-input-painter
+									[formGroup]="formGroup"
+									[inputData]="selectedSingleJobs"
+									size="sm"
+									(dropDownChanged)="selectedSingleJobsChange($event)"
+								></hyr-dynamic-input-painter>
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+			<div
+				class="d-flex flex-wrap row-cols-1 row-cols-xl-3 mx-n2 row-gap-2"
+				*ngIf="formGroup.value.selectedJobsType !== 'single_jobs'"
+			>
+				<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false" class="px-2" [withH100]="true">
+					<ng-template #itemTemplate>
+						<div class="d-flex flex-column py-4 px-3">
+							<span class="fs-14 font-weight-bold">{{ 'dashboard.days_to_approve' | translate }}</span>
+							<div class="d-flex font-weight-bold fs-20 mt-1">
+								<span class="mr-1">
+									{{
+										allData?.requisitionCalculation?.average_days_to_approve
+											| number: NUMBER_ROUND_2_DIGITS
+									}}
+								</span>
+								<span>{{ 'dashboard.days' | translate }}</span>
+							</div>
+						</div>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+				<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false" class="px-2" [withH100]="true">
+					<ng-template #itemTemplate>
+						<div class="d-flex justify-content-between py-4 px-3">
+							<div class="d-flex flex-column">
+								<span class="fs-14 font-weight-bold">
+									{{ 'dashboard.fastest_approver' | translate }}
+								</span>
+								<div class="d-flex font-weight-bold fs-20 mt-1">
+									{{ allData?.requisitionCalculation?.fastest_approver?.approver?.full_name }}
+								</div>
+							</div>
+							<div class="d-flex flex-column align-items-end justify-content-between">
+								<div class="d-flex font-weight-bold mb-1 text-danger">
+									<span class="mr-1">
+										{{
+											allData?.requisitionCalculation?.fastest_approver?.took
+												| number: NUMBER_ROUND_2_DIGITS
+										}}
+									</span>
+									<span>{{ 'dashboard.days' | translate }}</span>
+								</div>
+								<span class="fs-14">{{ 'dashboard.avg_time_approve_job' | translate }}</span>
+							</div>
+						</div>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+				<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false" class="px-2" [withH100]="true">
+					<ng-template #itemTemplate>
+						<div class="d-flex justify-content-between py-4 px-3">
+							<div class="d-flex flex-column">
+								<span class="fs-14 font-weight-bold">
+									{{ 'dashboard.slowest_approver' | translate }}
+								</span>
+								<div class="d-flex font-weight-bold fs-20 mt-1">
+									{{ allData?.requisitionCalculation?.slowest_approver?.approver?.full_name }}
+								</div>
+							</div>
+							<div class="d-flex flex-column align-items-end justify-content-between">
+								<div class="d-flex font-weight-bold mb-1 text-danger">
+									<span class="mr-1">
+										{{
+											allData?.requisitionCalculation?.slowest_approver?.took
+												| number: NUMBER_ROUND_2_DIGITS
+										}}
+									</span>
+									<span>{{ 'dashboard.days' | translate }}</span>
+								</div>
+								<span class="fs-14">{{ 'dashboard.avg_time_approve_job' | translate }}</span>
+							</div>
+						</div>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</div>
+
+			<div>
+				<hyr-scrollable-container-wrapper [withPadding]="false">
+					<ng-template #itemTemplate>
+						<div class="d-flex flex-column row-gap-1 calculation-container rounded-lg">
+							<hyr-primary-card-wrapper
+								[withH100]="true"
+								[showHeader]="false"
+								[withPadding]="false"
+								*ngFor="let item of allData?.requisitionCalculation?.data?.docs"
+							>
+								<ng-template #itemTemplate>
+									<div class="py-3">
+										<div
+											class="d-flex justify-content-between align-items-center pb-4 mb-4 border-bottom px-3 no-gutters"
+										>
+											<span class="font-weight-bold col-3">
+												{{ item.job_post.basic_details.title | translate }}
+											</span>
+											<div class="col-3">
+												<span class="font-weight-bold d-flex flex-column">
+													{{ 'dashboard.days_to_approve' | translate }}
+												</span>
+												<div class="d-flex">
+													<span class="mr-1">
+														{{ item.total_time_to_approve | number: NUMBER_ROUND_2_DIGITS }}
+													</span>
+													<span>{{ 'dashboard.days' | translate }}</span>
+												</div>
+											</div>
+											<div class="col-3 d-flex flex-column">
+												<span class="font-weight-bold">
+													{{ 'dashboard.start_date' | translate }}</span
+												>
+												<hyr-date
+													[date]="item?.job_post?.extra_details?.start_date"
+													formatType="date"
+												></hyr-date>
+											</div>
+											<div class="col-3 d-flex flex-column">
+												<span class="font-weight-bold">{{
+													'dashboard.end_date' | translate
+												}}</span>
+												<hyr-date
+													[date]="item?.job_post?.extra_details?.expiry_date"
+													formatType="date"
+												></hyr-date>
+											</div>
+										</div>
+
+										<div class="pb-4 mb-4 border-bottom approvers-stepper-container">
+											<hyr-stepper>
+												<ng-template #itemTemplate>
+													<div class="d-flex flex-row stepper mb-0 pt-2 px-0 mb-2 px-3">
+														<div
+															class="stepper-item bg-primary-20 d-flex justify-content-between py-2 align-items-center no-gutters"
+															[ngClass]="{
+																'pl-3 pr-5': first,
+																'px-5': !first
+															}"
+															*ngFor="
+																let approver of item.approvers;
+																let first = first;
+																let last = last;
+																index as i
+															"
+														>
+															<div
+																class="d-flex flex-grow-1 no-gutters"
+																[ngClass]="{ 'pl-2': !first, 'pr-2': last }"
+															>
+																<div>
+																	<span
+																		class="text-wrap text-truncate-lg-one-line"
+																		[ngbTooltip]="approver.approver.full_name"
+																		placement="top"
+																	>
+																		{{ approver.approver.full_name }}
+																	</span>
+																</div>
+
+																<div class="ml-1 col-auto">
+																	({{ 'dashboard.from_approver' | translate }}
+																	{{ i + 1 }})
+																</div>
+															</div>
+															<div class="text-primary col-auto ml-2">
+																<span class="mr-1">{{
+																	approver.took | number: NUMBER_ROUND_2_DIGITS
+																}}</span>
+																<span>{{ 'dashboard.days' | translate }}</span>
+															</div>
+														</div>
+													</div>
+												</ng-template>
+											</hyr-stepper>
+										</div>
+
+										<div
+											class="d-flex flex-wrap align-items-center row-gap-2 w-100 px-3 no-gutters"
+										>
+											<hyr-primary-card-wrapper
+												[withShadow]="false"
+												[withPadding]="false"
+												[showHeader]="false"
+												background="bg-success-100"
+												class="col-12 col-xl-6 pr-xl-2"
+											>
+												<ng-template #itemTemplate>
+													<div class="d-flex justify-content-between py-4 px-3">
+														<div class="d-flex flex-column">
+															<span class="font-weight-bold">
+																{{ 'dashboard.fastest_approver' | translate }}
+															</span>
+															<div class="fs-14 mt-1 heading-color">
+																{{ item?.fastest_approver?.approver?.full_name }}
+															</div>
+														</div>
+														<div class="d-flex flex-column align-items-end">
+															<div class="d-flex font-weight-bold mb-1 text-success">
+																<span class="mr-1">
+																	{{
+																		item?.fastest_approver?.took
+																			| number: NUMBER_ROUND_2_DIGITS
+																	}}
+																</span>
+																<span>{{ 'dashboard.days' | translate }}</span>
+															</div>
+															<span class="fs-14 heading-color">
+																{{ 'dashboard.avg_time_approve_job' | translate }}
+															</span>
+														</div>
+													</div>
+												</ng-template>
+											</hyr-primary-card-wrapper>
+
+											<hyr-primary-card-wrapper
+												[withShadow]="false"
+												[withPadding]="false"
+												[showHeader]="false"
+												class="col-12 col-xl-6 pl-xl-2"
+												background="bg-danger-100"
+											>
+												<ng-template #itemTemplate>
+													<div class="d-flex justify-content-between py-4 px-3">
+														<div class="d-flex flex-column">
+															<span class="fs-14 font-weight-bold">
+																{{ 'dashboard.slowest_approver' | translate }}
+															</span>
+															<div class="fs-14 mt-1 heading-color">
+																{{ item?.slowest_approver?.approver?.full_name }}
+															</div>
+														</div>
+														<div class="d-flex flex-column align-items-end">
+															<div class="d-flex font-weight-bold mb-1 text-danger">
+																<span class="mr-1">
+																	{{
+																		item?.slowest_approver?.took
+																			| number: NUMBER_ROUND_2_DIGITS
+																	}}
+																</span>
+																<span>{{ 'dashboard.days' | translate }}</span>
+															</div>
+															<span class="fs-14 heading-color">
+																{{ 'dashboard.avg_time_approve_job' | translate }}
+															</span>
+														</div>
+													</div>
+												</ng-template>
+											</hyr-primary-card-wrapper>
+										</div>
+									</div>
+								</ng-template>
+							</hyr-primary-card-wrapper>
+							<hyr-no-results-found
+								*ngIf="!allData?.requisitionCalculation?.data?.docs?.length"
+								[noResultsFound]="!allData?.requisitionCalculation?.data?.docs?.length"
+								[withMinVH100]="false"
+								[withPadding]="false"
+							></hyr-no-results-found>
+						</div>
+					</ng-template>
+				</hyr-scrollable-container-wrapper>
+				<hyr-pagination
+					*ngIf="allData?.requisitionCalculation?.data.totalPages > 1"
+					class="d-flex align-items-end justify-content-end text-capitalize"
+					(valueChange)="changePage($event)"
+					[page]="paginationService.pagination.page"
+					[collectionSize]="paginationService.pagination.collectionSize"
+					[pageSize]="paginationService.pagination.pageSize"
+					[maxSize]="5"
+					[isWithScrollTo]="false"
+				></hyr-pagination>
+			</div>
+		</div>
+	</div>
+
+	<div class="d-flex flex-column row-gap-2">
+		<h5 class="my-0 text-primary text-uppercase">
+			{{ 'dashboard.job_requisition_Breakdown' | translate }}
+		</h5>
+		<div class="d-flex flex-wrap row-cols-1 row-cols-xl-3 mx-n2 row-gap-2">
+			<hyr-primary-card-wrapper [withH100]="true" class="px-2">
+				<ng-template #headerTemplate>
+					<span class="font-weight-bold">{{ 'dashboard.by_organisation_structure' | translate }}</span>
+				</ng-template>
+				<ng-template #itemTemplate>
+					<div>
+						<hyr-analysis-bars
+							[analysisItem]="allData"
+							[total]="allData?.job_analysis?.total?.all_jobs"
+							itemsRowGap="row-gap-3"
+							itemRowGap="row-gap-1"
+							[textBold]="true"
+						></hyr-analysis-bars>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+			<hyr-primary-card-wrapper [withH100]="true" class="px-2">
+				<ng-template #headerTemplate>
+					<span class="font-weight-bold">{{ 'dashboard.by_country' | translate }}</span>
+				</ng-template>
+				<ng-template #itemTemplate>
+					<div>
+						<hyr-analysis-bars
+							[analysisItem]="allData"
+							[total]="allData?.job_analysis?.total?.all_jobs"
+							itemsRowGap="row-gap-3"
+							itemRowGap="row-gap-1"
+							[textBold]="true"
+						></hyr-analysis-bars>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+			<hyr-primary-card-wrapper [withH100]="true" class="px-2">
+				<ng-template #headerTemplate>
+					<span class="font-weight-bold">{{ 'dashboard.by_budgeted_salary' | translate }}</span>
+				</ng-template>
+				<ng-template #itemTemplate>
+					<div>
+						<hyr-analysis-bars
+							[analysisItem]="allData"
+							[total]="allData?.job_analysis?.total?.all_jobs"
+							itemsRowGap="row-gap-3"
+							itemRowGap="row-gap-1"
+							[textBold]="true"
+						></hyr-analysis-bars>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+</div>

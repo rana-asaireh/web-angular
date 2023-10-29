@@ -26,8 +26,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Option } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -38,11 +37,12 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any = {};
+	jobPostList: any;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
 	selectedOrgStructId = '';
+	currentOrgStructureOption: Option | undefined;
 	received = false;
 	params: any = {};
 	selectedJobs: string[] = [];
@@ -64,19 +64,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
 	currentUserLanguage = '';
-	jobType: DynamicInput = {
-		key: 'jobType',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		answer: ['planned'],
-		label: 'vacancy_type',
-		options: [
-			{ _id: 'planned', option: 'planned' },
-			{ _id: 'suggested', option: 'suggested' },
-		],
-		config: {
-			translationsPrefix: 'man_power_plan',
-		},
-	};
+	vacancyType = 'planned';
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -97,7 +85,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.loadOrganizationStructures();
 		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
@@ -118,11 +105,10 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	queryParamsListener(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedOrgStructId = this.activatedRoute.snapshot.queryParams?.org;
-			if (this.activatedRoute.snapshot.queryParams?.suggested) {
-				this.jobType.answer = ['suggested'];
-			}
-
+			this.vacancyType = this.activatedRoute.snapshot.queryParams?.jobType || 'planned';
+			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadOrganizationStructures();
 			this.loadPosts();
 		});
 	}
@@ -142,7 +128,28 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 				} else {
 					this.isOrgStructureLastPage = true;
 				}
-				this.initUserOrgStructuresDropdown();
+				if (
+					this.selectedOrgStructId &&
+					!this.userOrgStructures.some(orgStructure => {
+						return orgStructure._id === this.selectedOrgStructId;
+					})
+				) {
+					this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
+						orgStructure => {
+							this.currentOrgStructureOption = {
+								id: -1,
+								key: orgStructure._id,
+								value: orgStructure.name,
+							};
+							this.initUserOrgStructuresDropdown();
+						},
+						() => {
+							this.initUserOrgStructuresDropdown();
+						},
+					);
+				} else {
+					this.initUserOrgStructuresDropdown();
+				}
 			});
 		}
 	}
@@ -204,16 +211,14 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 					value: value.name,
 				};
 			}),
-			config: {
-				hideTopLabel: true,
-			},
-			value: this.selectedOrgStructId || '',
+			value: this.selectedOrgStructId || null,
+			config: { hideTopLabel: true, currentOption: this.currentOrgStructureOption },
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
 			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 		);
-		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || '');
+		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || null);
 		this.ref.detectChanges();
 	}
 
@@ -221,7 +226,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.params = {
 			...(isNotNullable(this.selectedOrgStructId) && { org_structure: this.selectedOrgStructId }),
 			...this.activatedRoute?.snapshot?.queryParams,
-			planned: true,
+			[this.vacancyType]: true,
 		};
 		if (
 			this.params?.suggested &&
@@ -267,7 +272,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 
@@ -303,9 +307,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	deleteJobPostItem(jobPostId: string): void {
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
-		modalReference.componentInstance.header = this.translate.instant(
-			'man_power_plan.delete_job_post_confirmation_title',
-		);
+		modalReference.componentInstance.header = this.translate.instant('settings.dropdown_values.delete');
 		modalReference.componentInstance.body = this.translate.instant(
 			'man_power_plan.delete_job_post_confirmation_body',
 		);

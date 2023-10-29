@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { CategoryDictionaryItemsGetModel, Dictionary, DictionaryLanguage } from '@shared/models/dictionary.model';
+import { Injectable } from '@angular/core';
 const en = require('src/assets/dist/en.json');
 const ar = require('src/assets/dist/ar.json');
 

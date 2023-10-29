@@ -1,8 +1,7 @@
 import { TranslateService } from '@ngx-translate/core';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ContentChild, Input, OnInit, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { ChipsTagsList } from '@shared/models/chips-tags-list-modal-model';
 
 @Component({
 	selector: 'hyr-chips-tags-list-modal',
@@ -11,12 +10,15 @@ import { ChipsTagsList } from '@shared/models/chips-tags-list-modal-model';
 })
 export class ChipsTagsListModalComponent implements OnInit {
 	@Input() title!: string;
-	@Input() items!: ChipsTagsList;
-	@Input() textColor!: string;
-	@Input() bgColor!: string;
-	@Output() itemClicked = new EventEmitter();
-	@Output() iconClicked = new EventEmitter();
+	@Input() itemsLength!: number;
+	@Input() showMoreLength!: number;
+	@Input() alignItems: '' | 'align-items-end' = '';
+	@Input() showMoreLabel?: string;
+	@Input() alignMoreButtonWithColAndAlignRight = false;
+	@Input() moreButtonWithW100 = false;
 	@ViewChild('modal') modal: any;
+	@ContentChild('itemTemplate') itemTemplateRef: any;
+	@ContentChild('modalTemplate') modalTemplateRef: any;
 	modalSchema!: ModalWrapper;
 
 	constructor(public modalService: NgbModal, public translateService: TranslateService) {}

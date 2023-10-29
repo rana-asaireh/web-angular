@@ -1,54 +1,62 @@
 <div
-	class="d-flex justify-content-between list-card align-items-center p-4 rounded w-100"
+	class="d-flex justify-content-between list-card p-3 rounded w-100"
 	[ngClass]="{ 'bg-white': whiteBackGround, 'bg-body': !whiteBackGround }"
 >
-	<div class="content-max-width text-left" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
-		<div class="d-flex">
-			<div class="image-container pr-2" *ngIf="isIconCard && iconPath">
-				<img
-					[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(iconPath))"
-					[alt]="iconPath"
-				/>
+	<div class="d-flex pr-2 text-left" [ngClass]="{ 'align-items-center': isIconCard && iconPath }">
+		<i
+			*ngIf="iconClass"
+			[ngClass]="[iconClass, showActiveLabel ? 'icon-container-with-active-label' : 'icon-container']"
+			class="d-flex align-items-center justify-content-center mr-2 bg-primary-100 p-3 text-primary rounded-lg fs-18"
+		>
+		</i>
+		<div
+			class="d-flex align-items-center justify-content-center image-container rounded border mr-2"
+			*ngIf="isIconCard && iconPath"
+		>
+			<img *ngIf="!iconError && icon" (error)="iconError = true" [src]="icon" [alt]="iconPath" class="rounded" />
+			<div *ngIf="iconError || !icon">
+				<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-20 text-primary"></i>
 			</div>
+		</div>
+		<div class="d-flex flex-column justify-content-center h-100">
 			<div
 				[ngbTooltip]="label"
-				class="label-width fs-14 font-weight-bold word-break-all text-lg-truncate"
+				class="label-width font-weight-bold word-break-all text-truncate-lg-one-line"
 				[innerHTML]="label"
 			></div>
-			<div class="text-success mx-1" *ngIf="showActiveLabel && isActive">
-				- {{ 'settings.theme.active' | translate }}
+			<div class="fs-14 text-color pt-1" *ngIf="createdOn">
+				{{ 'settings.created_on' | translate }}
+				<hyr-date [date]="createdOn" formatType="date"></hyr-date>
 			</div>
-			<div class="text-danger mx-1" *ngIf="showActiveLabel && !isActive">
-				- {{ 'settings.theme.inactive' | translate }}
+			<div class="text-success fs-14" *ngIf="showActiveLabel && isActive">
+				{{ 'settings.theme.active' | translate }}
 			</div>
-		</div>
-		<div class="mt-2 fs-12 text-color" *ngIf="createdOn">
-			{{ 'settings.created_on' | translate }} {{ createdOn | localizedDate: 'd MMM, y' }}
+			<div class="text-danger fs-14" *ngIf="showActiveLabel && !isActive">
+				{{ 'settings.theme.inactive' | translate }}
+			</div>
 		</div>
 	</div>
-	<div>
-		<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-center gap-1">
-			<hyr-button
-				icon="ri-pencil-fill"
-				type="btn-outline-dark"
-				*ngIf="canEdit"
-				(clicked)="edit.emit(id || label)"
-			></hyr-button>
-			<hyr-button
-				icon="ri-delete-bin-fill"
-				type="btn-outline-danger"
-				*ngIf="canDelete && !deleted"
-				(clicked)="delete.emit(id || label)"
-			></hyr-button>
-			<hyr-button
-				icon="ri-history-fill"
-				type="btn-outline-danger"
-				*ngIf="canRestore && deleted"
-				(clicked)="delete.emit(id || label)"
-			></hyr-button>
-			<hyr-button *ngIf="canDownload" (clicked)="download.emit(id || label)" icon="ri-download-fill">
-			</hyr-button>
-			<span class="material-icons mx-1 cursor-move" *ngIf="canReorder"> drag_indicator </span>
-		</div>
+
+	<div class="d-flex gap-1">
+		<hyr-button
+			icon="ri-pencil-fill"
+			type="btn-outline-dark"
+			*ngIf="canEdit"
+			(clicked)="edit.emit(id || label)"
+		></hyr-button>
+		<hyr-button
+			icon="ri-delete-bin-fill"
+			type="btn-outline-danger"
+			*ngIf="canDelete && !deleted"
+			(clicked)="delete.emit(id || label)"
+		></hyr-button>
+		<hyr-button
+			icon="ri-history-fill"
+			type="btn-outline-dark"
+			*ngIf="canRestore && deleted"
+			(clicked)="delete.emit(id || label)"
+		></hyr-button>
+		<hyr-button *ngIf="canDownload" (clicked)="download.emit(id || label)" icon="ri-download-fill"> </hyr-button>
+		<span class="material-icons mx-1 cursor-move" *ngIf="canReorder"> drag_indicator </span>
 	</div>
 </div>

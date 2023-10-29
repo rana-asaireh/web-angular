@@ -8,7 +8,10 @@ import { EvaluationFormLayoutService } from '../../../evaluation-form/evaluation
 import { getPaginationInitials, SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { downloadFile } from '@shared/utilities/download-file';
+import { apiPaths } from '@shared/api-paths';
+import { SharedFilter } from '@shared/models/shared-offers.model';
 
 @Component({
 	selector: 'hyr-shared-applications-list',
@@ -22,7 +25,7 @@ export class SharedApplicationsListComponent implements OnInit {
 	sharedApplicationsList: SharedApplicationsList | null = null;
 	pagination: Pagination = getPaginationInitials();
 	evaluationFormLayoutContent = '';
-	params = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
+	params: SharedFilter = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -43,9 +46,9 @@ export class SharedApplicationsListComponent implements OnInit {
 			this.params = {
 				...this.params,
 				...{
-					...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') }),
-					...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') }),
-					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') }),
+					...(isNotNullable(params.get('job_title')) && { job_title: params.get('job_title') || undefined }),
+					...(isNotNullable(params.get('date_from')) && { date_from: params.get('date_from') || undefined }),
+					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') || undefined }),
 				},
 			};
 			this.loadSharedApplications(this.params);
@@ -74,6 +77,15 @@ export class SharedApplicationsListComponent implements OnInit {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 		scrollTo();
-		this.paginationService.updateURL();
+	}
+
+	exportExcel(): void {
+		this.talentAcquisitionService
+			.exportExcelSharedProfile(
+				objectWithoutNullableDataV2({ ...this.params, status: String(this.params?.status), page: undefined }),
+			)
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
 	}
 }

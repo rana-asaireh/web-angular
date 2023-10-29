@@ -1,22 +1,18 @@
-<div class="d-flex flex-wrap gap-1 no-gutters justify-content-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
+<div class="d-flex flex-wrap gap-1 no-gutters justify-content-xl-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
 	<hyr-button
-		type="btn-outline-dark"
+		type="btn-outline-dark-border-primary-icon"
 		size="btn-lg"
-		class="col-12 col-lg-3"
+		class="col-12 col-lg-auto"
 		[block]="true"
-		*ngIf="
-			activeStage?._id &&
-			canBulkFeedback &&
-			(!activeStage?.final_stage || websiteSettings.allow_move_to_previous_stage)
-		"
+		*ngIf="canShowBulkFeedBack"
 		icon="ri-edit-box-line"
 		label="talent_acquisition.bulk_feedback"
 		(clicked)="showModal(bulkFeedbackModal, 'md')"
 	></hyr-button>
 	<hyr-button
-		type="btn-outline-dark"
+		type="btn-outline-dark-border-primary-icon"
 		size="btn-lg"
-		class="col-12 col-lg-3"
+		class="col-12 col-lg-auto"
 		[block]="true"
 		*ngIf="interviewStage"
 		label="talent_acquisition.Invitations_details"
@@ -24,18 +20,11 @@
 		(clicked)="showModal(bulkInterviewDetailsModal, 'xl')"
 	></hyr-button>
 
-	<hyr-button
-		*ngIf="jobQuestionnaireId"
-		label="talent_acquisition.questionnaire_filtering"
-		(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
-		class="col-12 col-lg-3"
-		[block]="true"
-	></hyr-button>
 	<hyr-dynamic-input-painter
 		[formGroup]="formGroup"
 		[inputData]="sortApplicantsByList"
 		(dropDownChanged)="sortApplicantsBy($event)"
-		class="col-12 col-lg-3"
+		class="col-12 col-xl-6"
 	></hyr-dynamic-input-painter>
 </div>
 <div class="d-flex flex-wrap flex-lg-nowrap gap-1" *ngIf="buttonsToShow === 'topBarButtons'">
@@ -43,7 +32,7 @@
 		*ngIf="canViewSuggestedCandidates()"
 		type="btn-dark-green"
 		img="assets/svg/suggested-candidate.svg"
-		[label]="'talent_acquisition.suggested_Candidates' | translate"
+		[label]="'talent_acquisition.suggested_Candidates'"
 		[ngbTooltip]="'talent_acquisition.suggested_Candidates' | translate"
 		[block]="true"
 		class="w-lg-100"
@@ -58,21 +47,21 @@
 	></hyr-dynamic-input-painter>
 </div>
 
-<div *ngIf="filters.length" class="fs-14 px-2">
+<!-- <div *ngIf="filters.length" class="fs-14 px-2">
 	<div class="my-1">{{ 'settings.job_questions.job_questionnaire_name' | translate }} : {{ questionnaireName }}</div>
 	<div class="d-flex my-1">
 		<div class="bg-light-blue-200 mx-1 rounded-pill" *ngFor="let filter of filters">
 			{{ filter }}
 		</div>
 	</div>
-</div>
+</div> -->
 
 <div *ngIf="buttonsToShow === 'besideBackButton'" class="d-flex flex-wrap gap-1 w-lg-100">
 	<hyr-button
 		*ngIf="canUploadCv()"
 		[block]="true"
 		hideLabelOn="min-lg-d-none"
-		[label]="'talent_acquisition.upload_cv' | translate"
+		[label]="'talent_acquisition.upload_cv'"
 		icon="ri-file-fill"
 		[ngbTooltip]="'talent_acquisition.upload_cv' | translate"
 		class="w-lg-100"
@@ -85,7 +74,7 @@
 		icon="ri-building-fill"
 		class="w-lg-100"
 		[ngbTooltip]="'talent_acquisition.uploaded_by_agency' | translate"
-		[label]="'talent_acquisition.uploaded_by_agency' | translate"
+		[label]="'talent_acquisition.uploaded_by_agency'"
 		class="w-lg-100"
 		(clicked)="showModal(agencyCandidateModal, 'xl')"
 	></hyr-button>
@@ -96,7 +85,7 @@
 		icon="ri-pie-chart-fill"
 		class="w-lg-100"
 		[ngbTooltip]="'talent_acquisition.applicant_analysis' | translate"
-		[label]="'talent_acquisition.applicant_analysis' | translate"
+		[label]="'talent_acquisition.applicant_analysis'"
 		hideLabelOn=" min-lg-d-none"
 		routerLink="/admin/talent-acquisition/applicant-analysis/{{ jobId }}"
 	></hyr-button>
@@ -106,9 +95,19 @@
 		hideLabelOn=" min-lg-d-none"
 		[ngbTooltip]="'settings.sorting_criteria.update_criteria_value' | translate"
 		icon="ri-list-check-3"
-		[label]="'settings.sorting_criteria.update_criteria_value' | translate"
+		label="settings.sorting_criteria.update_criteria_value"
 		(clicked)="updateScoringCriteria()"
 		class="w-lg-100"
+	></hyr-button>
+	<hyr-button
+		*ngIf="jobQuestionnaireId"
+		label="talent_acquisition.questionnaire_filtering"
+		icon="ri-list-check-2"
+		[ngbTooltip]="'talent_acquisition.questionnaire_filtering' | translate"
+		(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
+		class="w-lg-100"
+		[block]="true"
+		hideLabelOn=" min-lg-d-none"
 	></hyr-button>
 </div>
 
@@ -137,6 +136,8 @@
 	<hyr-bulk-feedback-modal
 		[stagesList]="stagesList"
 		[activeStage]="activeStage"
+		[jobPostId]="jobId"
+		[selectedApplicantsIds]="selectedApplicantsIds"
 		(formSubmitted)="bulkFeedbackSubmitted.emit($event)"
 		(closeModal)="closeModal()"
 	></hyr-bulk-feedback-modal>

@@ -1,20 +1,17 @@
-<div class="modal-header">
-	<h6 class="modal-title fs-16 font-weight-bold gray-text-600 mb-3 w-100 text-center">
-		{{ 'settings.evaluation_form.add_new_category' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<form>
-		<div class="form-group">
-			<hyr-form-input [input]="categoryName" [form]="formGroup"></hyr-form-input>
-		</div>
-	</form>
-</div>
-<div class="modal-footer">
-	<hyr-button
-		(clicked)="addNewCategory()"
-		[disabled]="!formGroup.valid"
-		label="settings.evaluation_form.add_new_category"
-	></hyr-button>
-	<hyr-button (clicked)="cancelModal()" label="settings.evaluation_form.cancel"></hyr-button>
-</div>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="cancelModal()">
+	<ng-template #itemTemplate>
+		<form>
+			<div class="form-group">
+				<hyr-form-input [input]="categoryName" [form]="formGroup"></hyr-form-input>
+			</div>
+		</form>
+		<ng-template #buttonsTemplate>
+			<hyr-button (clicked)="cancelModal()" label="others.cancel"></hyr-button>
+			<hyr-button
+				(clicked)="addNewCategory()"
+				[disabled]="!formGroup.valid"
+				label="settings.evaluation_form.add_new_category"
+			></hyr-button>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>

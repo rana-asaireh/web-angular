@@ -69,6 +69,9 @@
 .opacity-50 {
 	opacity: 0.5;
 }
+.opacity-10 {
+	opacity: 0.1;
+}
 
 .svg-fill-to-primary-color {
 	fill: var(--primary);
@@ -78,6 +81,16 @@
 	.w-#{$breakPoint}-auto {
 		@media (min-width: $value) {
 			width: auto !important;
+		}
+		.h-#{$breakPoint}-100 {
+			@media (min-width: $value) {
+				height: 100% !important;
+			}
+		}
+	}
+	.h-#{$breakPoint}-100 {
+		@media (min-width: $value) {
+			height: 100%;
 		}
 	}
 }
@@ -89,7 +102,13 @@
 		}
 	}
 }
-
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.tooltip-#{$name}-none {
+			pointer-events: none;
+		}
+	}
+}
 .h-sm {
 	height: $input-sm;
 }
@@ -98,4 +117,19 @@
 }
 .h-lg {
 	height: $input-lg;
+}
+
+.cursor-not-allowed {
+	cursor: not-allowed;
+}
+.min-vh-50 {
+	min-height: 50vh !important;
+}
+
+.min-width-fit-content {
+	min-width: fit-content !important;
+}
+
+.pointer-events-none {
+	pointer-events: none;
 }

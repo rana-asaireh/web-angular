@@ -47,6 +47,7 @@ export const SALARY_BENEFITS = {
 
 export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
+export const INACTIVE_INVIEWS_ACCOUNT = 'LOGOUT_USER_BECAUSE_INACTIVE';
 export const COMPOSITE = 'composite';
 export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;
 export const HIDDEN_FIELDS = {
@@ -110,9 +111,11 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
 	FILTER_BY: 'filter_by',
+	FILE_UPLOAD: 'file_upload',
 };
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
+export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
 
 export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const LOGIN_PROVIDERS = {
@@ -230,9 +233,13 @@ export const BREAK_POINTS = {
 	md: 768,
 	lg: 992,
 };
+
 export const PROFILE_SOCIAL_MEDIA = {
 	FACEBOOK: { key: 'facebook_url', icon: 'icomoon-facebook' },
 	LINKEDIN: { key: 'linkedin_url', icon: 'icomoon-linkedin2' },
-	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter' },
+	TWITTER: { key: 'twitter_url', icon: 'icomoon-twitter-x' },
 	SKYPE: { key: 'skype_id', icon: 'icomoon-skype' },
 };
+
+export const LAZY_LOADING_SECTION = 'lazy-loading-section';
+export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';

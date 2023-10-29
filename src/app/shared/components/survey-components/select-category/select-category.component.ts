@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -10,7 +10,7 @@ import { CategoriesService } from './categories.service';
 	templateUrl: './select-category.component.html',
 	styleUrls: ['./select-category.component.scss'],
 })
-export class SelectCategoryComponent implements OnInit, OnChanges {
+export class SelectCategoryComponent implements OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	@Output() categoryClicked = new EventEmitter<any>();
 	@Output() addCategoryClicked = new EventEmitter<any>();
@@ -24,8 +24,6 @@ export class SelectCategoryComponent implements OnInit, OnChanges {
 		private categoriesService: CategoriesService,
 		public modalService: NgbModal,
 	) {}
-
-	ngOnInit(): void {}
 
 	// get index of criteria form name in categoriesList [update action]
 	getItemIndex(keyName: string): number {

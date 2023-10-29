@@ -9,8 +9,6 @@ import { AssessmentSubmission, AssessmentSubmissionAnswer } from '@shared/models
 export class AssessmentResultComponent {
 	@Input() assessment?: AssessmentSubmission;
 
-	constructor() {}
-
 	getCorrectAnswer(answer: AssessmentSubmissionAnswer): string {
 		return answer.question?.input_definition?.options?.find(option => option.with_checkbox)?.option || '';
 	}

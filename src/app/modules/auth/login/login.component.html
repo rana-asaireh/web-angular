@@ -25,12 +25,15 @@
 				{{ 'validation.session_interrupted' | translate }}</span
 			>
 			<span
-				class="badge badge-danger text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
-				*ngIf="isPasswordExpired"
-				>{{ 'forget_password.password_expired_message' | translate }}</span
+				class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
+				*ngIf="InviewsAccountInActiveError"
+				>{{ 'inviews.inviews_account_inactive' | translate }}</span
 			>
+			<span class="alert alert-danger bg-danger d-flex text-white" *ngIf="isPasswordExpired">{{
+				'forget_password.password_expired_message' | translate
+			}}</span>
 
-			<div class="mb-3">
+			<div class="my-3">
 				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email" size="lg"></hyr-form-input>
 			</div>
 			<div class="mb-4">
@@ -66,19 +69,27 @@
 				[loading]="isLoading"
 				[disabled]="!form.valid || isLoading"
 			></hyr-button>
-			<hyr-button
-				*ngIf="isPasswordExpired"
-				label="login.send_reset_link"
-				type="btn-primary"
-				(clicked)="onResetLinkClicked(form?.value?.email)"
-			></hyr-button>
-
-			<div *ngIf="loginProviders.length" class="line-with-text w-100 text-center border-bottom mt-5">
+			<div class="mt-3" *ngIf="isPasswordExpired">
+				<hyr-button
+					size="btn-lg"
+					label="login.send_reset_link"
+					type="btn-primary"
+					[block]="true"
+					(clicked)="onResetLinkClicked(form?.value?.email)"
+				></hyr-button>
+			</div>
+			<div
+				*ngIf="!uaePassAccessToken && loginProviders.length"
+				class="line-with-text w-100 text-center border-bottom mt-5"
+			>
 				<span class="px-3 bg-white">
 					{{ 'login.or_continue_with' | translate }}
 				</span>
 			</div>
-			<div class="social-buttons d-flex justify-content-between mt-5" *ngIf="loginProviders.length">
+			<div
+				class="social-buttons d-flex justify-content-between mt-5"
+				*ngIf="!uaePassAccessToken && loginProviders.length"
+			>
 				<button
 					*ngFor="let loginProvider of loginProviders"
 					[ngClass]="[

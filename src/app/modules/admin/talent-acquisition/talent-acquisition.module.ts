@@ -87,6 +87,11 @@ import { FullCalendarModule } from '@fullcalendar/angular';
 import { InterviewersCalendarViewModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewers-calendar-view-modal/interviewers-calendar-view-modal.component';
 import { InterviewSuggestedDatesComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-suggested-dates/interview-suggested-dates.component';
 import { RescheduleInterviewRequestModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/reschedule-interview-request-modal/reschedule-interview-request-modal.component';
+import { BulkFeedbackFileUploadCheckModalComponent } from './components/bulk-feedback-file-upload-check-modal/bulk-feedback-file-upload-check-modal.component';
+import { BulkInterviewComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/bulk-interview/bulk-interview.component';
+import { InviewsModule } from '@v2/inviews/inviews.module';
+import { ApplicationDocumentsListDetailsComponent } from './application-page/application-sub-stages/application-documents-list-details/application-documents-list-details.component';
+import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 
 const declarations = [
 	StagesListComponent,
@@ -149,6 +154,7 @@ const declarations = [
 	ChecklistProcessLogComponent,
 	ChecklistItemProcessLogComponent,
 	ProfileApprovalProcessLogComponent,
+	BulkFeedbackFileUploadCheckModalComponent,
 	ChecklistItemApproversModalComponent,
 ];
 @NgModule({
@@ -171,6 +177,8 @@ const declarations = [
 		InterviewersCalendarViewModalComponent,
 		InterviewSuggestedDatesComponent,
 		RescheduleInterviewRequestModalComponent,
+		BulkInterviewComponent,
+		ApplicationDocumentsListDetailsComponent,
 	],
 	imports: [
 		CommonModule,
@@ -189,6 +197,8 @@ const declarations = [
 		ProfileV2Module,
 		ApplicantActionsModule,
 		FullCalendarModule,
+		InviewsModule,
+		SettingsV2Module,
 	],
 	exports: [declarations],
 	providers: [DatePipe],

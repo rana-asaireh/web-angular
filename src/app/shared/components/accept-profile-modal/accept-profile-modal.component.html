@@ -9,12 +9,13 @@
 			<ng-container *ngIf="websiteSettings.suggest_interview_date || fromCandidateSite">
 				<div
 					*ngFor="let suggestDate of suggestedDates?.controls; let index = index"
-					class="d-flex flex-column mt-2 border-bottom"
+					class="d-flex flex-column mt-4 border-bottom"
 				>
 					<div class="position-absolute remove-btn z-index-1">
 						<hyr-button
-							type="btn-outline-primary"
-							icon="close"
+							type="btn-outline-danger"
+							size="btn-sm"
+							icon="ri-delete-bin-line"
 							(clicked)="removeFormGroup(index)"
 							*ngIf="suggestedDates.length !== 1"
 						></hyr-button>

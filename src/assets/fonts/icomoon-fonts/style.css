@@ -25,6 +25,9 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icomoon-twitter-x:before {
+  content: "\e8ff";
+}
 .icomoon-graduation-cap:before {
   content: "\e900";
 }

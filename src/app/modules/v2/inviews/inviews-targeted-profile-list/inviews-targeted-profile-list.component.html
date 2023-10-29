@@ -1,0 +1,50 @@
+<div class="h-100 d-flex flex-column">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<ng-template #item>
+			<hyr-shared-filters
+				class="mr-lg-1 w-lg-100"
+				[hasReset]="false"
+				(formSubmitted)="getAllList()"
+			></hyr-shared-filters>
+			<hyr-button
+				*ngIf="canCreate"
+				size="btn-lg"
+				label="others.add_new"
+				[block]="true"
+				icon="ri-add-circle-fill"
+				routerLink="./create"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-page-header-wrapper>
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="targetedProfileList && targetedProfileList?.docs?.length">
+		<ng-container *ngFor="let targetedProfile of targetedProfileList?.docs; index as i">
+			<hyr-primary-card-wrapper [showHeader]="false" class="col-12 col-md-6 col-lg-4 px-2" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<hyr-list-card
+						[label]="targetedProfile.name"
+						[showActiveLabel]="false"
+						[id]="targetedProfile._id"
+						[deleted]="targetedProfile.deleted"
+						[canDelete]="canDelete"
+						[canRestore]="canDelete"
+						[canEdit]="canEdit && !targetedProfile.deleted"
+						(delete)="onDelete(targetedProfile)"
+						(edit)="onEdit(targetedProfile._id)"
+						[createdOn]="targetedProfile?.created_at"
+					></hyr-list-card>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</ng-container>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!targetedProfileList?.totalDocs"></hyr-no-results-found>
+	<hyr-pagination
+		*ngIf="targetedProfileList"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
+</div>

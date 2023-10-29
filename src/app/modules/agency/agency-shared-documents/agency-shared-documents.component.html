@@ -1,27 +1,65 @@
-<div class="h-100 d-flex flex-column">
-	<div class="page-head mb-2">
-		<h2 class="fs-20 text-capitalize">{{ 'agency.documents.documents' | translate }}</h2>
-		<hyr-button label="agency.documents.upload_new" (clicked)="showDocumentModal()" *ngIf="canCreate"> </hyr-button>
-	</div>
+<div class="d-flex flex-column px-2 mt-2">
+	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="false">
+		<ng-template #item>
+			<div class="d-flex justify-content-md-start justify-content-xl-end w-100">
+				<hyr-button
+					*ngIf="canCreate"
+					icon="ri-add-circle-fill"
+					size="btn-lg"
+					label="agency.documents.upload_new"
+					(clicked)="showDocumentModal()"
+					[block]="true"
+				>
+				</hyr-button>
+			</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
 	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
-	<div class="d-flex flex-wrap" *ngIf="documents?.length">
-		<div *ngFor="let document of documents" class="col-12 col-md-4 col-lg-3 p-2">
-			<hyr-list-card
-				[label]="
-					'<div class=\'fs-18\'>' +
-					document.file_name +
-					'</div><div class=\'font-italic fs-14 px-2 text-truncate\'>' +
-					document.description +
-					'</div>'
-				"
-				[id]="document._id"
-				(delete)="deleteDocument(document)"
-				(edit)="showDocumentModal(document)"
-				(download)="downloadFile(document)"
-				[canDelete]="canDelete"
-				[canEdit]="canUpdate"
-				[canDownload]="true"
-			></hyr-list-card>
-		</div>
+	<div
+		*ngIf="documents?.length"
+		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-2 mt-2 mx-n2"
+	>
+		<hyr-primary-card-wrapper
+			*ngFor="let document of documents"
+			[showHeader]="false"
+			[withPadding]="false"
+			class="w-100 px-2 py-1 d-block"
+		>
+			<ng-template #itemTemplate>
+				<div class="d-flex justify-content-between p-3">
+					<div class="d-flex col-8 flex-column align-items-start text-left mb-2 word-break-all">
+						<div class="text-capitalize mb-2 font-weight-bold">
+							{{ document?.file_name }}
+						</div>
+						<div class="mb-1 text-heading fs-14">{{ document?.description }}</div>
+						<div
+							*ngIf="document?.at"
+							class="text-heading fs-14"
+							[ngClass]="{ 'pt-3 pt-sm-0': !document?.description }"
+						>
+							{{ 'talent_acquisition.uploaded_date' | translate }}:
+							{{ document?.at | localizedDate: 'd MMM, y' }}
+						</div>
+					</div>
+					<div class="d-flex col-4 justify-content-end align-items-start gap-1">
+						<hyr-button
+							*ngIf="canUpdate"
+							(clicked)="showDocumentModal(document)"
+							type="btn-outline-dark"
+							icon="ri-pencil-fill"
+						>
+						</hyr-button>
+						<hyr-button (clicked)="downloadFile(document)" type="btn-outline-dark" icon="ri-download-line">
+						</hyr-button>
+						<hyr-button
+							(clicked)="deleteDocument(document)"
+							type="btn-outline-danger"
+							[icon]="!canDelete ? 'ri-restart-line' : 'ri-delete-bin-5-fill'"
+						>
+						</hyr-button>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 </div>

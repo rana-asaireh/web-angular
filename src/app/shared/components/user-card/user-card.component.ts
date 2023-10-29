@@ -22,6 +22,7 @@ export class UserCardComponent implements OnInit {
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	userLogoLoadingError = false;
 	userTypes = USER_TYPES;
+	imageLoaded = false;
 	location = location;
 	showUserDrawer = false;
 	document = document;

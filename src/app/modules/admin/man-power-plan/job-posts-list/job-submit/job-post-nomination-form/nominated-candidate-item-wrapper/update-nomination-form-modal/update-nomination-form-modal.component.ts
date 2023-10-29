@@ -19,17 +19,23 @@ export class UpdateNominationFormModalComponent implements OnInit {
 	constructor(private inputsGeneratorService: InputsGeneratorService, public activeModal: NgbActiveModal) {}
 
 	ngOnInit(): void {
-		this.formGroup = this.inputsGeneratorService.generateFormGroup(this.schemas);
+		const group = this.schemas.reduce((acc, section) => {
+			return [...section.sectionInputs, ...acc];
+		}, [] as InputBase[]);
+
+		this.formGroup = this.inputsGeneratorService.generateFormGroup(group);
 		this.initFormValues();
 	}
 
 	initFormValues(): void {
-		this.schemas.forEach((item: InputBase) => {
-			item.value = this.nominatedCandidate?.[item.key];
-			this.formGroup.controls?.[item.key].patchValue(this.nominatedCandidate?.[item.key]);
-			if (item.key === 'email' && this.nominatedCandidate.invited) {
-				item.config = { ...item.config, isReadOnly: true };
-			}
+		this.schemas.forEach(section => {
+			section.sectionInputs.forEach((item: InputBase) => {
+				item.value = this.nominatedCandidate?.[item.key];
+				this.formGroup.controls?.[item.key].patchValue(this.nominatedCandidate?.[item.key]);
+				if (item.key === 'email' && this.nominatedCandidate.invited) {
+					item.config = { ...item.config, isReadOnly: true };
+				}
+			});
 		});
 	}
 

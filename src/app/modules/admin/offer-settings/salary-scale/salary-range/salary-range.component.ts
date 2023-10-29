@@ -59,9 +59,9 @@ export class SalaryRangeComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.refreshTranslations();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.defaultCurrency = settings?.default_currency;
-			this.refreshTranslations();
 			this.websiteSettings = settings;
 		});
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
@@ -177,7 +177,12 @@ export class SalaryRangeComponent implements OnInit {
 
 	openAddRangePopup(): void {
 		const modalReference = this.modalService.open(SubmitSalaryRangeComponent);
-		modalReference.componentInstance.title = 'settings.offer_settings.add_salary_range';
+		modalReference.componentInstance.title = this.translateService.instant(
+			'settings.dropdown_values.create_new_dropdown_value',
+			{
+				dropdown_value: this.translateService.instant('settings.offer_settings.salary_range'),
+			},
+		);
 		modalReference.result.then(
 			() => {
 				modalReference.close();
@@ -191,7 +196,7 @@ export class SalaryRangeComponent implements OnInit {
 
 	onEdit({ row }: { row: TableRow; index: number }): void {
 		const modal = this.modalService.open(SubmitSalaryRangeComponent);
-		modal.componentInstance.title = 'settings.offer_settings.edit_salary_range';
+		modal.componentInstance.title = 'settings.dropdown_values.update';
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		modal.componentInstance.salaryRange = salaryRange;
 		modal.result.then(
@@ -211,12 +216,10 @@ export class SalaryRangeComponent implements OnInit {
 		});
 	}
 
-	onDelete({ row, index }: { row: TableRow; index: number }): void {
+	onDelete({ row }: { row: TableRow; index: number }): void {
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
-		modalReference.componentInstance.header = this.translateService.instant(
-			'settings.offer_settings.delete_salary_range',
-		);
+		modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modalReference.componentInstance.body = this.translateService.instant(
 			'settings.offer_settings.delete_salary_range_message',
 		);
@@ -226,15 +229,6 @@ export class SalaryRangeComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('man_power_plan.deleted_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.rows.splice(index, 1);
-					if (
-						this.paginationService.pagination.page > 1 &&
-						this.paginationService.pagination.collectionSize ===
-							this.paginationService.pagination.pageSize * this.paginationService.pagination.page -
-								(this.paginationService.pagination.pageSize - 1)
-					) {
-						this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
-					}
 					this.loadSalaryRanges();
 				});
 				modalReference.close();
@@ -246,9 +240,8 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
-		this.paginationService.changePage(event);
 		this.searchQuery.page = this.paginationService.pagination.page;
-		this.paginationService.updateURL();
+		this.paginationService.changePage(event);
 	}
 
 	reset(event: FormGroup): void {

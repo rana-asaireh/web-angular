@@ -1,0 +1,16 @@
+.arrow {
+	height: 9px;
+	transform: rotate(45deg);
+	width: 9px;
+	border-color: #b7b7b7 !important;
+	border-top: 1px solid;
+	border-right: 1px solid;
+}
+:host-context([dir='rtl']) {
+	.arrow {
+		border-top: 0 !important;
+		border-right: 0 !important;
+		border-bottom: 1px solid;
+		border-left: 1px solid;
+	}
+}

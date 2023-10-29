@@ -167,4 +167,5 @@ export interface Profile {
 	uploaded_by: UploadedBy;
 	from_internal_database?: boolean;
 	blacklisted: boolean;
+	uae_pass_profile_id?: string;
 }

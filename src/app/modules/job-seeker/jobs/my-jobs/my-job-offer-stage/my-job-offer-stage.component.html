@@ -17,13 +17,11 @@
 						<span class="material-icons fs-64 text-primary"> description </span>
 					</div>
 					<div class="d-flex flex-column justify-content-center mx-2 mx-md-4">
-						<h6>{{ 'job_seeker.offer_letter' | translate }}</h6>
+						<h6 class="text-capitalize">{{ stageName }}</h6>
 						<hyr-button label="job_seeker.preview" (clicked)="previewOffer()"></hyr-button>
 						<div class="fs-13">
 							<span>{{ 'job_seeker.shared_at' | translate }}: </span>
-							<span>
-								{{ activeOffer.approved_by_jobseeker.shared_at | localizedDate: 'd MMM, y h:mm a' }}
-							</span>
+							<hyr-date [date]="activeOffer.approved_by_jobseeker.shared_at"></hyr-date>
 						</div>
 					</div>
 				</div>
@@ -70,13 +68,13 @@
 			"
 		>
 			<hyr-button
-				label="job_seeker.reject_offer"
+				[label]="'job_seeker.stage_name_reject_offer' |translate:{ stageName }"
 				(clicked)="openRejectModal()"
 				*ngIf="isOfferActionButtonShown"
 				[disabled]="isActionButtonDisabled"
 			></hyr-button>
 			<hyr-button
-				label="job_seeker.accept_offer"
+				[label]="'job_seeker.stage_name_accept_offer'  |translate:{ stageName }"
 				(clicked)="openAcceptOfferModal(activeOffer._id)"
 				*ngIf="isOfferActionButtonShown"
 				[disabled]="isActionButtonDisabled"

@@ -10,8 +10,9 @@
 				<div class="mb-3 mb-md-0">
 					<div class="p-2 rounded border d-flex justify-content-center align-items-center logo-container">
 						<hyr-logo
-							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo"
+							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
 							[loadDefaultLogo]="true"
+							[clickable]="false"
 						></hyr-logo>
 					</div>
 					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">
@@ -44,7 +45,7 @@
 						*ngIf="
 							(!canApply &&
 								(!currentUserService.isCurrentUserLoggedIn() ||
-									(!jobDetails.applied &&
+									(!jobDetails?.applied &&
 										currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))) ||
 							canShowDetails
 						"
@@ -64,7 +65,7 @@
 							(clicked)="applyJob()"
 							*ngIf="
 								!currentUserService.isCurrentUserLoggedIn() ||
-								(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
+								(!jobDetails?.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
 							"
 						></hyr-button>
 
@@ -127,7 +128,7 @@
 							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_created' | translate }}</div>
 							<div class="text-color">
 								<span class="text-color">
-									{{ jobDetails?.created_at | localizedDate: 'd MMMM, y' }}
+									<hyr-date [date]="jobDetails?.created_at" formatType="date"></hyr-date>
 									{{ 'others.by' | translate }}
 								</span>
 								<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
@@ -150,7 +151,7 @@
 							</div>
 							<div>
 								<span class="text-color">
-									{{ jobDetails?.publishing_date | localizedDate: 'd MMMM, y' }}
+									<hyr-date [date]="jobDetails?.publishing_date" formatType="date"></hyr-date>
 									{{ 'others.by' | translate }}
 								</span>
 								<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
@@ -187,7 +188,7 @@
 								{{ 'man_power_plan.date_closed_new' | translate }}
 							</div>
 							<div class="text-color">
-								{{ jobDetails?.extra_details?.expiry_date | localizedDate: 'd MMMM, y' }}
+								<hyr-date [date]="jobDetails?.extra_details?.expiry_date" formatType="date"></hyr-date>
 							</div>
 						</div>
 					</div>
@@ -200,7 +201,7 @@
 		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
 				<h5 class="mb-3">{{ 'talent_acquisition.org_structure' | translate }}</h5>
-				<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level"></hyr-secondary-stepper>
+				<hyr-secondary-stepper [steps]="levels" [title]="'talent_acquisition.level'"></hyr-secondary-stepper>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</ng-container>
@@ -423,11 +424,14 @@
 									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
 									>{{ item.value }}</span
 								>
-								<span *ngIf="item.label === 'joining_date'">{{
-									item.value
-										? (item.value | localizedDate: 'd MMM, y')
-										: ('man_power_plan.immediately' | translate)
-								}}</span>
+								<div *ngIf="item.label === 'joining_date'" class="text-color">
+									<span *ngIf="item.value; else elseBlock">
+										<hyr-date [date]="item.value" formatType="date"></hyr-date>
+									</span>
+									<ng-template #elseBlock>{{
+										'settings.extra_fields.immediately' | translate
+									}}</ng-template>
+								</div>
 								<span *ngIf="item.label === 'driving_license'">
 									{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
 								</span>

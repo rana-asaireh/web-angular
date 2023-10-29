@@ -88,7 +88,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.jobPost.currentValue) {
+		if (simpleChanges?.jobPost?.currentValue) {
 			this.lastStage =
 				simpleChanges.jobPost.currentValue.stages_clone?.find(
 					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,
@@ -227,7 +227,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 		for (const status of this.jobPost.status_history) {
-			if (status.status.name === JOB_STATUS.PUBLISHED_ACTIVE) {
+			if (status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE) {
 				publishedActiveDate = new Date(status.at);
 				isPreviousPublishedJobIsActive = true;
 			} else if (isPreviousPublishedJobIsActive) {

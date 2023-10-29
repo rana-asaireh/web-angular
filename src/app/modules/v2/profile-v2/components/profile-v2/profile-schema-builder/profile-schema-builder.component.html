@@ -10,7 +10,7 @@
 	</div>
 	<ng-container *ngIf="!schema.customView">
 		<div class="mb-4 text-left">
-			<div class="d-flex flex-wrap row-gap-2" [ngClass]="schema.fullWidth ? 'mx-n3' : ' mx-n2'">
+			<div class="d-flex flex-wrap row-gap-2" [ngClass]="schema.fullWidth ? 'no-gutters' : ' mx-n2'">
 				<ng-container *ngFor="let field of schema?.fields">
 					<div
 						[ngClass]="schema?.fullWidth ? 'col-12' : 'col-12 col-lg-6 col-xl-4 px-2'"
@@ -61,7 +61,13 @@
 											*ngIf="fieldValue?.length"
 										>
 											<ng-container *ngFor="let subfield of fieldValue">
-												<p class="text-color border py-2 px-3 text-wrap">
+												<p
+													class="text-center border py-2 px-3 text-lg-truncate rounded-lg tags-container w-sm-100"
+													[ngbTooltip]="
+														schemaUtils.pipe[field?.formatterKey || 'text'](subfield)
+															| translate
+													"
+												>
 													{{
 														schemaUtils.pipe[field?.formatterKey || 'text'](subfield)
 															| translate
@@ -89,7 +95,7 @@
 						<ng-container *ngIf="fieldValue?.length; else empty">
 							<div *ngFor="let section of fieldValue" class="border-bottom mb-3 custom-view-container">
 								<div
-									class="d-flex w-100 justify-content-between flex-wrap row-gap-2 mb-3 mb-sm-0 align-items-center"
+									class="d-flex w-100 justify-content-between flex-wrap row-gap-2 mb-lg-3 mb-0 align-items-center"
 								>
 									<h5 class="fs-16 text-wrap m-0">
 										{{schemaUtils.pipe[schema.customView.mainTitle.formatterKey || 'text'](section?.[schema.customView.mainTitle.title]) | translate}}
@@ -156,6 +162,7 @@
 
 											<span
 												*ngIf="!last && fields.separator"
+												class="text-color"
 												[ngClass]="[fields?.withSpacing??'']"
 												>{{ fields.separator | translate }}</span
 											>

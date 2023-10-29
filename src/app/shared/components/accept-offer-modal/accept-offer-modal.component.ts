@@ -30,6 +30,8 @@ export class AcceptOfferModalComponent implements OnInit {
 	@Input() isApproveReasonRequired = false;
 	@Input() allowedJoiningDates?: number[];
 	@Input() publicActionId!: string;
+	@Input() stageName!: string;
+
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema!: ModalWrapper;
 
@@ -69,7 +71,10 @@ export class AcceptOfferModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema = {
-			title: 'talent_acquisition.approve' || this.config.labels.modalTitle,
+			title:
+				this.translateService.instant('talent_acquisition.stage_name_approve_offer', {
+					stageName: this.stageName,
+				}) || this.config.labels.modalTitle,
 			submitLabel: this.config.labels.confirmButtonLabel,
 			isCloseButtonShown: true,
 		};

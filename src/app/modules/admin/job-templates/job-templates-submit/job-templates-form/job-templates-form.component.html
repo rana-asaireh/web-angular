@@ -1,226 +1,238 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
-	<div class="d-flex flex-column justify-content-between p-3 w-100 bg-white">
-		<div class="row my-1">
-			<hyr-form-input class="col-12 col-md-4" [input]="title" [form]="formGroup"></hyr-form-input>
-		</div>
-		<hr />
-		<div class="row my-1">
-			<hyr-form-input class="col-12 col-md-4" [input]="code" [form]="formGroup"></hyr-form-input>
-			<hyr-form-input class="col-12 col-md-4" [input]="jobTitle" [form]="formGroup"></hyr-form-input>
-		</div>
-		<div class="row my-1">
-			<hyr-form-input
-				class="col-12 col-md-4"
-				[input]="sector"
-				[form]="formGroup"
-				(dropDownSearch)="getSectorsList($event)"
-			></hyr-form-input>
-			<hyr-form-input
-				class="col-12 col-md-4"
-				[input]="functionalArea"
-				[form]="formGroup"
-				(dropDownSearch)="getFunctionalAreasList($event)"
-			></hyr-form-input>
-		</div>
-		<div class="row my-1">
-			<hyr-form-input
-				class="col-12 col-md-4"
-				[input]="education"
-				[form]="formGroup"
-				(dropDownSearch)="getEducationList($event.data.term)"
-			></hyr-form-input>
-			<hyr-form-input
-				class="col-12 col-md-4"
-				[input]="languages"
-				[form]="formGroup"
-				(dropDownSearch)="getLanguageList($event.data.term)"
-			></hyr-form-input>
-		</div>
-		<div class="row my-1">
-			<hyr-form-input
-				class="col-12 col-md-4"
-				[input]="skills"
-				[form]="formGroup"
-				(dropDownSearch)="getSkillList($event.data.term)"
-			></hyr-form-input>
-			<div class="col-12 col-md-4">
-				<div class="row">
-					<div class="col-12">
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="d-flex flex-column row-gap-2 text-left text-wrap">
+	<hyr-primary-card-wrapper [withPadding]="false" class="w-100">
+		<ng-template #headerTemplate>
+			<span class="font-weight-bolder"> {{ 'man_power_plan.job_information' | translate }} </span>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<div class="languages-tabs-container py-3 px-3 mb-3 border-none">
+				<hyr-languages-tabs
+					(changeLanguage)="changeLanguage.emit($event)"
+					[selectedLanguage]="selectedLanguage"
+				></hyr-languages-tabs>
+			</div>
+
+			<div
+				class="d-flex flex-wrap row-cols-md-2 row-cols-lg-1 row-cols-xl-2 row-cols-xxl-3 px-2 border-bottom row-gap-3 pb-4 mb-4"
+			>
+				<div class="px-2 w-100 d-block">
+					<hyr-form-input [input]="title" [form]="formGroup"></hyr-form-input>
+				</div>
+				<div class="px-2 w-100 d-block">
+					<hyr-form-input [input]="code" [form]="formGroup"></hyr-form-input>
+				</div>
+				<div class="px-2 w-100 d-block">
+					<hyr-form-input [input]="jobTitle" [form]="formGroup"></hyr-form-input>
+				</div>
+				<div class="px-2 w-100 d-block">
+					<hyr-form-input
+						[input]="sector"
+						[form]="formGroup"
+						(dropDownSearch)="getSectorsList($event)"
+					></hyr-form-input>
+				</div>
+				<div class="px-2 w-100 d-block">
+					<hyr-form-input
+						[input]="functionalArea"
+						[form]="formGroup"
+						(dropDownSearch)="getFunctionalAreasList($event)"
+					></hyr-form-input>
+				</div>
+				<div class="px-2 w-100 d-block">
+					<hyr-form-input
+						[input]="education"
+						[form]="formGroup"
+						(dropDownSearch)="getEducationList($event.data.term)"
+					></hyr-form-input>
+				</div>
+				<div class="px-2 w-100 d-block">
+					<hyr-form-input
+						[input]="languages"
+						[form]="formGroup"
+						(dropDownSearch)="getLanguageList($event.data.term)"
+					></hyr-form-input>
+				</div>
+				<div class="px-2 w-100 d-block">
+					<hyr-form-input
+						[input]="skills"
+						[form]="formGroup"
+						(dropDownSearch)="getSkillList($event.data.term)"
+					></hyr-form-input>
+				</div>
+				<div class="px-2 w-100 no-gutters">
+					<div>
 						<label>{{ 'man_power_plan.years_of_experience' | translate }}</label>
 					</div>
-					<hyr-form-input
-						class="col-sm-12 col-md-4"
-						[input]="yearsOfExperienceFrom"
-						[form]="formGroup"
-						(textBoxUpdated)="yearsOfExperienceUpdated($event)"
-						(textBoxChange)="yearsOfExperienceUpdated($event)"
-					></hyr-form-input>
-					<hyr-form-input
-						class="col-sm-12 col-md-4"
-						[input]="yearsOfExperienceTo"
-						[form]="formGroup"
-						(textBoxUpdated)="yearsOfExperienceUpdated($event)"
-						(textBoxChange)="yearsOfExperienceUpdated($event)"
-					></hyr-form-input>
+					<div class="d-flex no-gutters">
+						<hyr-form-input
+							class="col-6 pr-2"
+							[input]="yearsOfExperienceFrom"
+							[form]="formGroup"
+							(textBoxUpdated)="yearsOfExperienceUpdated($event)"
+							(textBoxChange)="yearsOfExperienceUpdated($event)"
+						></hyr-form-input>
+						<hyr-form-input
+							class="col-6 pl-2"
+							[input]="yearsOfExperienceTo"
+							[form]="formGroup"
+							(textBoxUpdated)="yearsOfExperienceUpdated($event)"
+							(textBoxChange)="yearsOfExperienceUpdated($event)"
+						></hyr-form-input>
+					</div>
 				</div>
 			</div>
-		</div>
 
-		<div class="row my-1">
-			<div class="col-12 py-3">
-				<div class="card">
-					<div class="card-header">
-						{{ 'man_power_plan.org_structure' | translate }}
-					</div>
-					<div class="card-body bg-body">
-						<div class="row">
-							<hyr-form-input
-								[input]="orgStructure"
-								[form]="formGroup"
-								class="col-12 col-md-4"
-								(dropDownSearch)="getOrgStructuresList($event)"
-								(dropdownChanged)="onOrgStructureChange($event)"
-							></hyr-form-input>
-						</div>
-						<div *ngIf="orgStructureLevelSchemas?.length">
-							<hr />
-							<div
-								class="row border-top"
-								*ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length"
-							>
-								<hyr-form-input
-									class="col-md-4 mb-3"
-									*ngFor="let schema of orgStructureLevelSchemas; index as i"
-									[input]="schema"
-									[form]="orgStructureLevelControlLevels"
-									(dropdownChanged)="
-										selectedOrgStructure &&
-											selectedOrgStructure.levels &&
-											onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
-									"
-									(dropdownCleared)="
-										selectedOrgStructure &&
-											selectedOrgStructure.levels &&
-											onOrgStructureLevelUnitRemoved(i)
-									"
-								></hyr-form-input>
-							</div>
-							<hr />
-							<label class="text-headings my-2">
-								{{ 'man_power_plan.hiring_managers' | translate }}
-							</label>
-							<div class="row">
-								<hyr-dynamic-input-painter
-									*ngFor="let input of hiringManagerInputs"
-									[disabled]="
-										!formGroup.value.org_structure_units[input.key] ||
-										disableHiringManagersAndApprovers
-									"
-									class="col-12 col-md-4"
-									[inputData]="input"
-									[formGroup]="hiringManagersFormGroup"
-									(dropDownSearch)="hiringManagersDropdownSearch($event)"
-								></hyr-dynamic-input-painter>
-							</div>
-							<hr />
-							<label class="text-headings my-2">
-								{{ 'man_power_plan.approvers' | translate }}
-							</label>
-							<div class="row">
-								<hyr-dynamic-input-painter
-									*ngFor="let input of approverInputs"
-									[disabled]="
-										!formGroup.value.org_structure_units[input.key] ||
-										disableHiringManagersAndApprovers
-									"
-									class="col-12 col-md-4"
-									[inputData]="input"
-									[formGroup]="approversFormGroup"
-									(dropDownSearch)="approversDropdownSearch($event)"
-								></hyr-dynamic-input-painter>
-							</div>
-							<hr />
-							<div *ngIf="orgStructureLevelSchemas?.length" class="row">
-								<hyr-dynamic-input-painter
-									class="col-md-4 col-12"
-									[inputData]="recruiters"
-									[formGroup]="formGroup"
-									(dropDownSearch)="recruitersDropdownSearch($event)"
-								></hyr-dynamic-input-painter>
-							</div>
-						</div>
+			<div class="d-flex flex-column no-gutters border-bottom mb-4 px-2 pb-4">
+				<span class="text-capitalize font-weight-bolder px-2 w-100">
+					{{ 'man_power_plan.org_structure' | translate }}
+				</span>
+
+				<div class="w-100 col-md-4 mt-3 px-2">
+					<hyr-form-input
+						[input]="orgStructure"
+						[form]="formGroup"
+						(dropDownSearch)="getOrgStructuresList($event)"
+						(dropdownChanged)="onOrgStructureChange($event)"
+					></hyr-form-input>
+				</div>
+				<div
+					class="d-flex flex-wrap row-cols-md-2 row-cols-lg-1 row-cols-xl-2 row-cols-xxl-3 row-gap-2 mt-4"
+					*ngIf="orgStructureLevelSchemas?.length"
+				>
+					<div class="px-2 w-100 d-block" *ngFor="let schema of orgStructureLevelSchemas; index as i">
+						<hyr-form-input
+							[input]="schema"
+							[form]="orgStructureLevelControlLevels"
+							(dropdownChanged)="
+								selectedOrgStructure &&
+									selectedOrgStructure.levels &&
+									onOrgStructureLevelUnitSelected(selectedOrgStructure.levels[i])
+							"
+							(dropdownCleared)="
+								selectedOrgStructure && selectedOrgStructure.levels && onOrgStructureLevelUnitRemoved(i)
+							"
+						></hyr-form-input>
 					</div>
 				</div>
 			</div>
-			<div class="col-12 py-3" *ngIf="salaryScaleLevels && salaryScaleLevels.length">
-				<div class="card">
-					<div class="card-header">
-						{{ 'man_power_plan.salary_scale_structure' | translate }}
-					</div>
-					<div class="card-body bg-body">
-						<div class="row mt-2" *ngIf="salaryScaleLevels.length">
-							<div class="col-12">
-								<div class="mt-2 d-flex flex-wrap">
-									<div
-										[ngClass]="{ 'pl-md-0': i === 0 }"
-										*ngFor="let level of salaryScaleLevels; index as i"
-										class="d-flex flex-wrap col-md-3 flex-column mt-1 px-0 pr-md-3"
-									>
-										<label class="b-0">
-											{{ level.name }}
-										</label>
-										<div>
-											<hyr-form-input
-												[input]="salaryScaleLevelsSchemas[i]"
-												[form]="salaryScaleLevelsFormGroup"
-											></hyr-form-input>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
+
+			<div
+				*ngIf="orgStructureLevelSchemas?.length"
+				class="d-flex flex-column no-gutters border-bottom mb-4 px-2 pb-4"
+			>
+				<span class="text-capitalize font-weight-bolder px-2 w-100">
+					{{ 'man_power_plan.hiring_managers' | translate }}
+				</span>
+
+				<div class="d-flex flex-wrap row-cols-md-2 row-cols-lg-1 row-cols-xl-2 row-cols-xxl-3 row-gap-3 mt-4">
+					<div class="px-2 w-100 d-block" *ngFor="let input of hiringManagerInputs">
+						<hyr-dynamic-input-painter
+							[disabled]="
+								!formGroup.value.org_structure_units[input.key] || disableHiringManagersAndApprovers
+							"
+							[inputData]="input"
+							[formGroup]="hiringManagersFormGroup"
+							(dropDownSearch)="hiringManagersDropdownSearch($event)"
+						></hyr-dynamic-input-painter>
 					</div>
 				</div>
 			</div>
-			<div class="col-12 py-3">
-				<div class="card">
-					<div class="card-header">
-						{{ jobDescription.label | translate }}
-					</div>
-					<div class="card-body">
-						<hyr-editor
-							[editorData]="(jobDescriptionField && jobDescriptionField.value) || ''"
-							(changed)="valueChanged($event, jobDescriptionField)"
-						></hyr-editor>
-						<span
-							*ngIf="jobDescriptionField?.touched && jobDescriptionField?.errors?.required"
-							class="text-danger fs-13"
-							>*{{ 'validation.is_required' | translate }}</span
-						>
-					</div>
-				</div>
-			</div>
-			<div class="col-12 py-3">
-				<div class="card">
-					<div class="card-header">
-						{{ jobRequirements.label | translate }}
-					</div>
-					<div class="card-body">
-						<hyr-editor
-							[editorData]="(jobRequirementsField && jobRequirementsField.value) || ''"
-							(changed)="valueChanged($event, jobRequirementsField)"
-						></hyr-editor>
-						<span
-							*ngIf="jobRequirementsField?.touched && jobRequirementsField?.errors?.required"
-							class="text-danger fs-13"
-							>*{{ 'validation.is_required' | translate }}</span
-						>
+
+			<div
+				*ngIf="orgStructureLevelSchemas?.length"
+				class="d-flex flex-column no-gutters border-bottom mb-3 px-2 pb-4"
+			>
+				<span class="text-capitalize font-weight-bolder px-2 w-100">
+					{{ 'man_power_plan.approvers' | translate }}
+				</span>
+
+				<div class="d-flex flex-wrap row-cols-md-2 row-cols-lg-1 row-cols-xl-2 row-cols-xxl-3 row-gap-2 mt-4">
+					<div class="px-2 w-100 d-block" *ngFor="let input of approverInputs">
+						<hyr-dynamic-input-painter
+							[disabled]="
+								!formGroup.value.org_structure_units[input.key] || disableHiringManagersAndApprovers
+							"
+							[inputData]="input"
+							[formGroup]="approversFormGroup"
+							(dropDownSearch)="approversDropdownSearch($event)"
+						></hyr-dynamic-input-painter>
 					</div>
 				</div>
 			</div>
-		</div>
-		<div class="row my-3 mt-2">
-			<hyr-button [label]="label | translate" buttonType="submit"> </hyr-button>
-		</div>
+
+			<div
+				*ngIf="orgStructureLevelSchemas?.length"
+				class="d-flex flex-column no-gutters border-bottom mb-3 px-2 pb-4"
+			>
+				<span class="text-capitalize font-weight-bolder px-2 w-100">
+					{{ 'man_power_plan.recruiters' | translate }}
+				</span>
+
+				<div class="w-100 col-md-8 mt-4 px-2">
+					<hyr-dynamic-input-painter
+						[inputData]="recruiters"
+						[formGroup]="formGroup"
+						(dropDownSearch)="recruitersDropdownSearch($event)"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+
+			<div *ngIf="salaryScaleLevels?.length" class="d-flex flex-column no-gutters px-2 pb-4">
+				<span class="text-capitalize font-weight-bolder px-2 w-100">
+					{{ 'man_power_plan.salary_scale_structure' | translate }}
+				</span>
+
+				<div class="d-flex flex-wrap row-cols-md-2 row-cols-lg-1 row-cols-xl-2 row-cols-xxl-3 row-gap-2 mt-4">
+					<div class="d-flex flex-column w-100 px-2" *ngFor="let level of salaryScaleLevels; index as i">
+						<label class="b-0">
+							{{ level.name }}
+						</label>
+						<hyr-form-input
+							[input]="salaryScaleLevelsSchemas[i]"
+							[form]="salaryScaleLevelsFormGroup"
+						></hyr-form-input>
+					</div>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper class="w-100">
+		<ng-template #headerTemplate>
+			<span class="font-weight-bolder"> {{ jobDescription.label | translate }} </span>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<hyr-editor
+				[editorData]="(jobDescriptionField && jobDescriptionField.value) || ''"
+				(changed)="valueChanged($event, jobDescriptionField)"
+			></hyr-editor>
+			<span
+				*ngIf="jobDescriptionField?.touched && jobDescriptionField?.errors?.required"
+				class="text-danger fs-13"
+			>
+				*{{ 'validation.is_required' | translate }}</span
+			>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper class="w-100">
+		<ng-template #headerTemplate>
+			<span class="font-weight-bolder"> {{ jobRequirements.label | translate }} </span>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<hyr-editor
+				[editorData]="(jobRequirementsField && jobRequirementsField.value) || ''"
+				(changed)="valueChanged($event, jobRequirementsField)"
+			></hyr-editor>
+			<span
+				*ngIf="jobRequirementsField?.touched && jobRequirementsField?.errors?.required"
+				class="text-danger fs-13"
+			>
+				*{{ 'validation.is_required' | translate }}</span
+			>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<div class="d-sm-flex justify-content-end">
+		<hyr-button [label]="label | translate" buttonType="submit" size="btn-lg" blockOn="sm"> </hyr-button>
 	</div>
 </form>
