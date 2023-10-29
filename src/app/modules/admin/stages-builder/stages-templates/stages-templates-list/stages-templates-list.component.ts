@@ -12,6 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CreatePopupComponent } from '../../../dropdown-values/popups/popup.component';
 import { StagesBuilderService } from '../../stages-builder.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-stages-templates-list',
@@ -84,7 +85,12 @@ export class StagesTemplatesListComponent implements OnInit {
 		];
 		const modalRef = this.modalService.open(CreatePopupComponent);
 		modalRef.componentInstance.inputs = fields;
-		modalRef.componentInstance.header = this.translateService.instant('settings.stages_builder.templates.create');
+		(modalRef.componentInstance.modalSchema as ModalWrapper) = {
+			title: 'settings.stages_builder.templates.create',
+			submitLabel: 'others.ok',
+			closeLabel: 'others.cancel',
+			isWithBorder: true,
+		};
 		modalRef.result
 			.then((formValue: any) => {
 				const template: StageTemplate = {

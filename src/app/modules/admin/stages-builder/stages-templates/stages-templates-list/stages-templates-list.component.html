@@ -1,35 +1,38 @@
-<div class="h-100 d-flex flex-column">
-	<div class="page-head mb-1">
-		<h2 class="fs-20 text-capitalize m-0">
-			{{ 'settings.stages_builder.templates.header' | translate }}
-		</h2>
-		<div class="d-flex justify-content-end align-items-center form-control-md">
-			<hyr-shared-filters class="mr-1" [filter]="filter.filter || ACTIVE"></hyr-shared-filters>
+<div class="d-flex flex-column">
+	<hyr-page-header-wrapper [canShowSearch]="true">
+		<ng-template #item>
 			<hyr-button
-				classes="btn-primary"
-				label="settings.stages_builder.templates.create"
-				(clicked)="openPopup()"
 				*ngIf="canCreate"
+				size="btn-lg"
+				label="others.add_new"
+				[block]="true"
+				class="w-lg-100"
+				icon="ri-add-circle-fill"
+				(clicked)="openPopup()"
 			>
 			</hyr-button>
-		</div>
-	</div>
-	<div
-		class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1"
-		*ngIf="templateList && templateList.docs.length"
-	>
-		<hyr-list-card
-			class="p-1 w-100 d-block"
-			*ngFor="let template of templateList.docs"
-			[label]="template.name"
-			[id]="template._id"
-			[deleted]="!!template.deleted"
-			[canDelete]="canDelete"
-			[canRestore]="canDelete"
-			[canEdit]="canEdit && !template.deleted"
-			(edit)="updateTemplate(template)"
-			(delete)="deleteTemplate(template)"
-		></hyr-list-card>
+		</ng-template>
+	</hyr-page-header-wrapper>
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="templateList && templateList.docs.length">
+		<ng-container *ngFor="let template of templateList.docs">
+			<hyr-primary-card-wrapper [showHeader]="false" class="col-12 col-lg-6 px-2" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<hyr-list-card
+						[label]="template.name"
+						[showActiveLabel]="false"
+						[id]="template._id"
+						[deleted]="!!template.deleted"
+						[canDelete]="canDelete"
+						[canRestore]="canDelete"
+						[canEdit]="canEdit && !template.deleted"
+						(edit)="updateTemplate(template)"
+						(delete)="deleteTemplate(template)"
+						iconClass="ri-organization-chart"
+						[createdOn]="template?.created_at"
+					></hyr-list-card>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</ng-container>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!templateList || !templateList.docs.length"></hyr-no-results-found>
 	<hyr-pagination

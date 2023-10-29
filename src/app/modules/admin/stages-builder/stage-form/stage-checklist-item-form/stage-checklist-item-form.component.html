@@ -1,79 +1,85 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closePopup()" [isLoading]="isUploading">
 	<ng-template #itemTemplate>
-		<div class="row" *ngIf="form">
-			<div class="col-12 mb-3">
+		<div class="col mt-3" *ngIf="form">
+			<div class="col-12 col-md-6 mb-3 p-0">
 				<hyr-form-input [input]="name" [form]="form"></hyr-form-input>
 			</div>
-			<div class="col-12 col-md-4 d-flex flex-column">
-				<hyr-form-input
-					[input]="projectLocations"
-					[form]="form"
-					(dropDownSearch)="loadCountries({ term: $event.data.term, field: 'projectLocations' }).subscribe()"
-					(dropdownChanged)="
-						countriesChanged(
-							$event,
-							'projectLocations',
-							'selectedProjectLocations',
-							'excludeProjectLocations'
-						)
-					"
-					(dropdownCleared)="selectedCountryCleared('selectedProjectLocations', 'excludeProjectLocations')"
-				></hyr-form-input>
-				<hyr-form-input [input]="excludeProjectLocations" [form]="form"></hyr-form-input>
+			<div class="row border-top py-4">
+				<div class="col-12 col-md-4 d-flex flex-column">
+					<hyr-form-input
+						[input]="projectLocations"
+						[form]="form"
+						(dropDownSearch)="
+							loadCountries({ term: $event.data.term, field: 'projectLocations' }).subscribe()
+						"
+						(dropdownChanged)="
+							countriesChanged(
+								$event,
+								'projectLocations',
+								'selectedProjectLocations',
+								'excludeProjectLocations'
+							)
+						"
+						(dropdownCleared)="
+							selectedCountryCleared('selectedProjectLocations', 'excludeProjectLocations')
+						"
+					></hyr-form-input>
+					<hyr-form-input class="mt-3" [input]="excludeProjectLocations" [form]="form"></hyr-form-input>
+				</div>
+				<div
+					class="col-12 col-md-4 d-flex flex-column"
+					*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.NATIONALITY)"
+				>
+					<hyr-form-input
+						[input]="candidateNationalities"
+						[form]="form"
+						(dropDownSearch)="
+							loadCountries({ term: $event.data.term, field: 'candidateNationalities' }).subscribe()
+						"
+						(dropdownChanged)="
+							countriesChanged(
+								$event,
+								'candidateNationalities',
+								'selectedCandidateNationalities',
+								'excludeCandidateNationalities'
+							)
+						"
+						(dropdownCleared)="
+							selectedCountryCleared('selectedCandidateNationalities', 'excludeCandidateNationalities')
+						"
+					></hyr-form-input>
+					<hyr-form-input class="mt-3" [input]="excludeCandidateNationalities" [form]="form"></hyr-form-input>
+				</div>
+				<div class="col-12 col-md-4 d-flex flex-column">
+					<hyr-form-input
+						[input]="countryOfResidence"
+						[form]="form"
+						(dropDownSearch)="
+							loadCountries({ term: $event.data.term, field: 'countryOfResidence' }).subscribe()
+						"
+						(dropdownChanged)="
+							countriesChanged(
+								$event,
+								'countryOfResidence',
+								'selectedCountryOfResidence',
+								'excludeCountriesOfResidence'
+							)
+						"
+						(dropdownCleared)="
+							selectedCountryCleared('selectedCountryOfResidence', 'excludeCountriesOfResidence')
+						"
+					></hyr-form-input>
+					<hyr-form-input class="mt-3" [input]="excludeCountriesOfResidence" [form]="form"></hyr-form-input>
+				</div>
 			</div>
-			<div
-				class="col-12 col-md-4 d-flex flex-column"
-				*ngIf="!websiteSettingsService.isHiddenField(hiddenFields.NATIONALITY)"
-			>
-				<hyr-form-input
-					[input]="candidateNationalities"
-					[form]="form"
-					(dropDownSearch)="
-						loadCountries({ term: $event.data.term, field: 'candidateNationalities' }).subscribe()
-					"
-					(dropdownChanged)="
-						countriesChanged(
-							$event,
-							'candidateNationalities',
-							'selectedCandidateNationalities',
-							'excludeCandidateNationalities'
-						)
-					"
-					(dropdownCleared)="
-						selectedCountryCleared('selectedCandidateNationalities', 'excludeCandidateNationalities')
-					"
-				></hyr-form-input>
-				<hyr-form-input [input]="excludeCandidateNationalities" [form]="form"></hyr-form-input>
-			</div>
-			<div class="col-12 col-md-4 d-flex flex-column">
-				<hyr-form-input
-					[input]="countryOfResidence"
-					[form]="form"
-					(dropDownSearch)="
-						loadCountries({ term: $event.data.term, field: 'countryOfResidence' }).subscribe()
-					"
-					(dropdownChanged)="
-						countriesChanged(
-							$event,
-							'countryOfResidence',
-							'selectedCountryOfResidence',
-							'excludeCountriesOfResidence'
-						)
-					"
-					(dropdownCleared)="
-						selectedCountryCleared('selectedCountryOfResidence', 'excludeCountriesOfResidence')
-					"
-				></hyr-form-input>
-				<hyr-form-input [input]="excludeCountriesOfResidence" [form]="form"></hyr-form-input>
-			</div>
-			<div class="col-12">
+			<div class="col-12 border-top">
 				<div class="d-flex flex-column">
 					<label class="mt-2"
 						>{{ 'settings.stages_builder.in_charge' | translate }}
 						<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
 					</label>
 					<div
-						class="d-flex justify-content-between border-bottom"
+						class="d-flex flex-column gap-1 border-bottom"
 						*ngIf="!form.value.two_way_upload || !form.value.document"
 					>
 						<hyr-form-input
@@ -93,18 +99,18 @@
 							*ngIf="selectedInputType !== BAYANATI_GRADE"
 						></hyr-form-input>
 						<hyr-form-input
+							[input]="uploadFromOfficer"
+							[form]="form"
+							(checkboxUpdated)="inChargeCheckBoxUpdated()"
+							*ngIf="selectedInputType !== BAYANATI_GRADE"
+						></hyr-form-input>
+						<hyr-form-input
 							[input]="uploadFromCandidate"
 							[form]="form"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
 							*ngIf="selectedInputType !== BAYANATI_GRADE"
 						></hyr-form-input>
 						<div class="d-flex">
-							<hyr-form-input
-								[input]="uploadFromOfficer"
-								[form]="form"
-								(checkboxUpdated)="inChargeCheckBoxUpdated()"
-								*ngIf="selectedInputType !== BAYANATI_GRADE"
-							></hyr-form-input>
 							<hyr-form-input
 								class="officer-list"
 								[input]="inchargeOfficers"

@@ -1,9 +1,7 @@
 <div class="mb-1">
 	<div class="d-flex align-items-center criteria-section cursor-pointer my-2" (click)="collapse.toggle()">
 		<div class="font-weight-bold">{{ 'settings.stages_builder.criteria' | translate }}</div>
-		<span class="icon material-icons fs-19 mx-2">
-			{{ sectionCollapsed ? 'add' : 'remove' }}
-		</span>
+		<span class="fs-19 mx-2" [ngClass]="[sectionCollapsed ? 'ri-add-line' : 'ri-subtract-line']"> </span>
 	</div>
 	<div #collapse="ngbCollapse" [(ngbCollapse)]="sectionCollapsed" class="w-100">
 		<div>

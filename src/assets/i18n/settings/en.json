@@ -1318,7 +1318,8 @@
             "restore_template_confirmation_body": "Are you sure you want to restore this template?",
             "template_restore_successfully": "Template Restored Successfully",
             "ar_name": "Template name in Arabic",
-            "en_name": "Template name in English"
+            "en_name": "Template name in English",
+            "edit_template_details" :"Edit Template Details"
         },
         "static_approvers":"Static Approvers",
          "number_of_approvers":"Number Of Approvers",

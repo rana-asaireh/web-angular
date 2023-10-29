@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -8,6 +8,11 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { StageTemplate } from '@shared/models/stages.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { StagesBuilderService } from '../../stages-builder.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { CreatePopupComponent } from '../../../dropdown-values/popups/popup.component';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-stages-templates-form',
@@ -16,6 +21,7 @@ import { StagesBuilderService } from '../../stages-builder.service';
 })
 export class StagesTemplatesFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
+	stageTemplate!: StageTemplate;
 	arName: DynamicInput = {
 		key: 'ar',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -39,15 +45,20 @@ export class StagesTemplatesFormComponent implements OnInit {
 		},
 	};
 	templateId?: string;
+	canCreate = false;
 
 	constructor(
 		private route: ActivatedRoute,
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private router: Router,
+		private currentUserService: CurrentUserService,
+		private modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
+		this.canCreate = this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE);
 		this.route.paramMap.subscribe(params => {
 			this.templateId = params.get('templateId') || '';
 			this.loadTemplateData();
@@ -56,6 +67,7 @@ export class StagesTemplatesFormComponent implements OnInit {
 
 	loadTemplateData(): void {
 		this.stagesBuilderService.getTemplateById(this.templateId || '').subscribe((data: StageTemplate) => {
+			this.stageTemplate = data;
 			this.formGroup.patchValue({
 				ar: data?.translations?.AR?.name,
 				en: data?.translations?.EN?.name,
@@ -64,26 +76,62 @@ export class StagesTemplatesFormComponent implements OnInit {
 	}
 
 	updateTemplate(): void {
-		const formValue = {
-			name: this.formGroup.value.en || this.formGroup.value.ar,
-			translations: {
-				EN: {
-					name: this.formGroup.value.en,
-				},
-				AR: {
-					name: this.formGroup.value.ar,
-				},
+		const fields = [
+			{
+				inputName: 'translations',
+				fields: [
+					{
+						inputName: 'EN',
+						inputValue: this.stageTemplate.translations?.EN?.name,
+					},
+					{
+						inputName: 'AR',
+						inputValue: this.stageTemplate.translations?.AR?.name,
+					},
+				],
 			},
+		];
+		const modalRef = this.modalService.open(CreatePopupComponent);
+		modalRef.componentInstance.inputs = fields;
+		(modalRef.componentInstance.modalSchema as ModalWrapper) = {
+			title: 'settings.stages_builder.templates.update',
+			submitLabel: 'others.update',
+			closeLabel: 'others.cancel',
+			isWithBorder: true,
 		};
 
-		this.stagesBuilderService.updateTemplate(this.templateId || '', formValue).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('settings.stages_builder.templates.template_updated_msg'),
-				{
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				},
-			);
-		});
+		modalRef.result
+			.then((formValue: any) => {
+				const template: StageTemplate = {
+					name: formValue?.translations?.EN || formValue?.translations?.AR,
+					translations: {
+						AR: {
+							name: formValue?.translations?.AR,
+						},
+						EN: {
+							name: formValue?.translations?.EN,
+						},
+					},
+				};
+				this.stagesBuilderService.updateTemplate(this.templateId || '', template).subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('settings.stages_builder.templates.template_updated_msg'),
+						{
+							classname: 'bg-success text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+				});
+				this.loadTemplateData();
+			})
+			.catch(() => {});
+	}
+
+	createStage(): void {
+		if (this.templateId) {
+			this.router.navigate([`admin/stages-builder/templates/update/${this.templateId}/create`]);
+		} else {
+			this.router.navigate([`admin/stages-builder/create`]);
+		}
 	}
 }

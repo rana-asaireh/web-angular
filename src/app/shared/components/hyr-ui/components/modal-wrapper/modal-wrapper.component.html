@@ -35,6 +35,7 @@
 		[disabled]="!!modalSchema.isSubmitButtonDisabled || isLoading"
 		[type]="modalSchema.type === 'danger' ? 'btn-danger' : 'btn-primary'"
 		[label]="modalSchema.submitLabel ? modalSchema.submitLabel : 'others.save_changes'"
+		[size]="modalSchema.submitButtonSize || 'btn-md'"
 		(clicked)="onSubmitClick()"
 		[loading]="isLoading"
 	></hyr-button>

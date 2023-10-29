@@ -1,5 +1,5 @@
 <div class="w-100 h-100">
-	<div class="page-head">
+	<!-- <div class="page-head">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
 			{{ 'settings.stages_builder.stages_builder' | translate }}
 		</h2>
@@ -8,7 +8,7 @@
 			<hyr-button label="settings.stages_builder.create_new" (click)="createNew()" *ngIf="canCreate">
 			</hyr-button>
 		</div>
-	</div>
+	</div> -->
 	<hyr-spinner *ngIf="!list"></hyr-spinner>
 	<div *ngIf="list && list.docs && list.docs.length">
 		<div class="row justify-content-between mx-n1">
@@ -18,6 +18,7 @@
 					[dndDropzone]
 					[dndHorizontal]="false"
 					dndEffectAllowed="move"
+					dndDraggingSourceClass="draggable"
 					(dndDrop)="onDrop($event, list.docs)"
 				>
 					<div dndPlaceholderRef class="list-dnd-placeholder bg-body w-100"></div>
@@ -29,11 +30,11 @@
 						[dndDisableIf]="item.fixed"
 						(dndStart)="onDragStart(item)"
 						(dndMoved)="onDragMoved(item, list.docs)"
-						class="d-flex align-items-center w-100 bg-white m-1"
+						class="d-flex align-items-center w-100 bg-white m-1 rounded shadow-sm"
 					>
 						<span class="mx-2">{{ i + 1 }}</span>
 						<hyr-list-card
-							class="d-flex w-100"
+							class="d-flex w-100 rounded"
 							[label]="item.name"
 							[id]="item._id"
 							[canDelete]="canDelete && !item.fixed"
@@ -48,7 +49,7 @@
 			<div class="col-md-6 px-1" *ngIf="!hideDragPlaceholder">
 				<div class="drag-tip d-flex flex-column align-items-center justify-content-center h-100 mt-1 ml-1">
 					<div class="w-100 d-flex justify-content-center align-items-center py-5">
-						<span class="material-icons p-2 mb-3 bg-white cursor-move"> drag_indicator </span>
+						<i class="btn-icon cursor-move"> ri-drag-move-2-fill </i>
 					</div>
 					<span class="text-headings">
 						{{ 'settings.stages_builder.drag_hint' | translate }}

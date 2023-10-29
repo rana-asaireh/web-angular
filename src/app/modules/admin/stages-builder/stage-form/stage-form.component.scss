@@ -1,0 +1,29 @@
+@import 'variables.scss';
+
+::ng-deep {
+	.custom-day {
+		background: transparent;
+		border-radius: 0.25rem;
+		height: 2rem;
+		line-height: 2rem;
+		text-align: center;
+		width: 2rem;
+	}
+	.daypicker-container {
+		::ng-deep {
+			.ngb-dp-month-name,
+			.ngb-dp-header {
+				display: none;
+			}
+		}
+	}
+
+	.ngb-dp-day {
+		text-align: center;
+		font-size: 16px;
+		font-weight: 300;
+		&.disabled {
+			color: $gray-light !important;
+		}
+	}
+}

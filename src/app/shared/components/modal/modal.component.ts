@@ -34,6 +34,8 @@ export class ModalComponent implements OnInit {
 			submitLabel: this.submitLabel || 'others.submit',
 			type: 'danger',
 		};
+		console.log(this.modalSchema);
+		console.log(this.inputs);
 	}
 
 	submitForm(): void {

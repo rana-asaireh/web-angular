@@ -1293,7 +1293,9 @@
                 "restore_template_confirmation_body": "هل أنت متأكد انك تريد استعادة القالب؟",
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
-                "en_name": "اسم القالب بالانجليزية"
+                "en_name": "اسم القالب بالانجليزية",
+                "edit_template_details" :"Edit Template Details"
+
             },
          "static_approvers":"الموافقون الثابتون",
           "number_of_approvers":"عدد الموافقين",

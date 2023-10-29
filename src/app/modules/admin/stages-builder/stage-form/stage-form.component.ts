@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -33,11 +33,17 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 })
 export class StageFormComponent implements OnInit {
 	id = '';
+	today = new Date();
 	form: FormGroup | null = null;
+	selectedDates = new Set<string>();
+	selectedDays = new Set<number>();
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.stages_builder.en_stage_name',
+		label: '',
 		placeholder: 'settings.stages_builder.enter_stage_name',
+		config: {
+			hideTopLabel: true,
+		},
 		validation: {
 			required: true,
 		},
@@ -46,6 +52,9 @@ export class StageFormComponent implements OnInit {
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',
 		placeholder: 'settings.stages_builder.enter_stage_name',
+		config: {
+			hideTopLabel: true,
+		},
 		validation: {
 			required: true,
 		},
@@ -77,7 +86,7 @@ export class StageFormComponent implements OnInit {
 		key: 'action',
 		label: 'associated_action',
 		options: [],
-		config: { translationsPrefix: 'settings.stages_builder' },
+		config: { translationsPrefix: 'settings.stages_builder', hideTopLabel: true },
 	});
 	withRoutingDoc: InputBase<boolean> = new Checkbox({
 		key: 'with_routing_doc',
@@ -409,7 +418,11 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.templateId),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(
+					this.form,
+					this.selectedDays,
+					this.templateId,
+				),
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
 					: undefined,
@@ -434,7 +447,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.selectedDays),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
@@ -757,5 +770,21 @@ export class StageFormComponent implements OnInit {
 				this.form?.get(key)?.enable();
 			});
 		}
+	}
+
+	onDateSelection(date: NgbDate): void {
+		const dateString = `${date.day},${date.month}`;
+		// unselect if the current selected date get clicked on it
+		if (this.selectedDates.has(dateString)) {
+			this.selectedDates.delete(dateString);
+			this.selectedDays.delete(date.day);
+		} else {
+			this.selectedDates.add(dateString);
+			this.selectedDays.add(date.day);
+		}
+	}
+
+	isDaySelected(date: NgbDate): boolean {
+		return !!this.selectedDates.has(`${date.day},${date.month}`);
 	}
 }
