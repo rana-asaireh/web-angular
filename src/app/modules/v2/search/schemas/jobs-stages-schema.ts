@@ -286,7 +286,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 				key: 'application_status',
 				label: 'stage_status',
-				multiple: true,
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],

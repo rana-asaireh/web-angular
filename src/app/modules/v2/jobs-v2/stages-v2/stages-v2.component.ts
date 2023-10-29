@@ -20,7 +20,13 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
-import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
+import {
+	APPLICATION_STAGES,
+	BULK_ACTIONS,
+	MEETING_LINK_SOURCE,
+	MEETING_LINK_TYPES,
+	STAGE_ACTIONS,
+} from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -214,7 +220,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
-		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
+
+		if (this.filtersV2Service.latestActiveFilter === 'application_status') {
+			this.filtersV2Service.latestActiveFilter = '';
+		}
+		this.filtersV2Service.submitSearch([
+			{ key: 'selected-stage', value: this.activeStage._id },
+			{ key: 'application_status', value: undefined },
+		]);
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
 		this.checkAndFillInterviewStageActions();
@@ -240,7 +253,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			this.searchQuery = {
 				...this.searchQuery,
 				stage: stage._id,
-				...(isNotNullable(stage?.actions?.[0]?.name) && { stage_action: stage?.actions?.[0]?.name }),
+				...(isNotNullable(stage?.actions?.[0]?.name) &&
+					[STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE, STAGE_ACTIONS.PROFILE_APPROVAL].includes(
+						stage?.actions?.[0]?.name || '',
+					) && { stage_action: stage?.actions?.[0]?.name }),
 			};
 		}
 
