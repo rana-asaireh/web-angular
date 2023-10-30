@@ -49,12 +49,22 @@
 	}
 }
 :host-context([dir='rtl']) {
-	.triangle {
-		right: inherit;
-		left: -5%;
-		transform: rotate(135deg);
+	.first-step.last-step {
+		border-radius: $border-radius-md;
 	}
-
+	@media (min-width: $xl) {
+		.triangle {
+			right: inherit;
+			left: -5%;
+			transform: rotate(135deg);
+		}
+		.first-step {
+			border-radius: 0 $border-radius-md $border-radius-md 0;
+		}
+		.last-step {
+			border-radius: $border-radius-md 0 0 $border-radius-md;
+		}
+	}
 	@media (max-width: $md) {
 		.triangle {
 			right: 45%;
