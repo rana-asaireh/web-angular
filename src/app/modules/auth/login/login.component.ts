@@ -21,6 +21,7 @@ import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component';
+import { LOGIN_USER_TYPES } from '@shared/constants/users';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
@@ -37,6 +38,7 @@ export class LoginComponent implements OnInit {
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
 	uaePassAccessToken?: string;
+	isDefaultAuthVisible = false;
 
 	constructor(
 		private authService: AuthService,
@@ -78,9 +80,12 @@ export class LoginComponent implements OnInit {
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.loadLoginProviders();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
 			this.websiteSettings = result;
+			this.isDefaultAuthVisible =
+				result.login_and_signup_section_visibility ||
+				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+			this.loadLoginProviders();
 		});
 	}
 
@@ -102,7 +107,9 @@ export class LoginComponent implements OnInit {
 					this.initUaePass();
 				}
 			}
-			this.loginProviders = data;
+			this.loginProviders = this.isDefaultAuthVisible
+				? data
+				: data.filter(provider => [LOGIN_PROVIDERS.UAE_PASS, LOGIN_PROVIDERS.SSO].includes(provider.name));
 		});
 	}
 

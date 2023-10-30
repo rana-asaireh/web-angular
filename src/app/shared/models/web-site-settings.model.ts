@@ -116,6 +116,7 @@ export interface WebsiteSettings {
 	upload_cv_expected_salary_percentage_range_enabled: boolean;
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
+	login_and_signup_section_visibility: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

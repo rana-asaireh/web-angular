@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "no_login_options" : "لا يوجد خيارات لتسجيل الدخول",
         "show_last_org_unit_only_interview_easy_approval" :"سهولة الموافقة - المقابلة - إخفاء الهيكل التنظيمي",
         "agency": "الوكالة",
         "apply_new_agency_work_flow": "تفعيل  تغيير آلية عمل الوكيل",
@@ -51,6 +52,8 @@
         "job_post": "الوظيفة",
         "job_template": "قوالب الوظيفة",
         "sign_up": "الاشتراك",
+        "sign_in": "تسجيل الدخول",
+        "login_and_signup_section_visibility" : "رؤية قسم تسجيل الدخول والاشتراك",
         "submitted_successfully": "تم الإرسال بنجاح",
         "scripts": "نصوص",
         "landing_page_updated_successfully": "تم تحديث الصفحة الرئيسية بنجاح",
