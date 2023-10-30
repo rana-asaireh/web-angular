@@ -96,6 +96,8 @@ export class AppComponent implements OnInit {
 		this.toolTipConfig.placement = `${
 			this.currentUserService.getCurrentLanguage().toUpperCase() === 'AR' ? 'left' : 'right'
 		} auto`;
+		//displayed when the user hovers over the element
+		this.toolTipConfig.triggers = 'hover';
 		// used to make sure the ngToolTip overflow over an element
 		this.toolTipConfig.container = 'body';
 	}
