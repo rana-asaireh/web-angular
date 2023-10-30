@@ -1,4 +1,7 @@
-<div class="d-flex flex-wrap flex-lg-nowrap row-gap-1" [ngClass]="alignItems">
+<div
+	class="d-flex flex-wrap row-gap-1"
+	[ngClass]="[alignItems, noWrapBreakPoint ? 'flex-' + noWrapBreakPoint + '-nowrap' : '']"
+>
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 
 	<hyr-button
