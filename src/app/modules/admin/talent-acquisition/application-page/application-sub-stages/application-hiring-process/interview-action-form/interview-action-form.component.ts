@@ -401,6 +401,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
+				max: 2000,
 			},
 			config: {
 				isReadOnly: !this.editableMode,
