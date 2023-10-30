@@ -19,7 +19,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
-import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
@@ -56,7 +55,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	ApplicationRatioCardInfoSchema!: InfoSectionCard;
 	numberOfDaysOpenCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
-
+	type = JOBS_TABS.PUBLISHED_JOBS;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private modalService: NgbModal,
@@ -252,12 +251,5 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	jobPostUpdated(): void {
 		this.loadJobPost();
-	}
-
-	openModal(jobPost: JobPost): void {
-		const modal = this.modalService.open(JobActionsComponent, { size: 'sm' });
-		modal.componentInstance.type = JOBS_TABS.PUBLISHED_JOBS;
-		modal.componentInstance.jobPost = jobPost;
-		modal.componentInstance.websiteSettings = this.websiteSettings;
 	}
 }

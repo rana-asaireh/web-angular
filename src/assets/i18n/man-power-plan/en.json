@@ -363,6 +363,7 @@
         "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes",
         "approver_can_assign_recruiter":"Approver can assign recruiter",
         "organization_structure":"Organization Structure",
-        "view_job_details": "View Job Details"
+        "view_job_details": "View Job Details",
+        "action":"Action"
     }
 }
