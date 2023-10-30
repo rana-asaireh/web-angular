@@ -42,6 +42,7 @@
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "دومين الشركة",
+        "user_domain_restriction": "قيود نطاق البريد الإلكتروني عند الاشتراك",
         "interviews": "المقابلات",
         "interview_time_zone": "المنطقة الزمنية للمقابلة",
         "show_routing_docs": "عرض مستندات التوجيه",
