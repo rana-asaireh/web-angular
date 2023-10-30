@@ -1407,6 +1407,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						: '') +
 					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._last_name_ar_text_input || ''),
 			},
+			{
+				name: '${Saudi_ID}',
+				value: this.application?.jobseeker?.custom_fields?._saudi_id_text_input_float || '',
+			},
 		];
 
 		if (offer) {
