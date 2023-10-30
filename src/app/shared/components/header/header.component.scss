@@ -1,4 +1,4 @@
-@import 'src/app/styles/variables';
+@import 'variables.scss';
 
 .notification-count {
 	min-width: 8px;
@@ -10,4 +10,14 @@
 .logo-container > hyr-logo > * {
 	width: 300px;
 	height: 31px;
+}
+
+.nav-container {
+	min-height: $nav-height;
+}
+
+::ng-deep {
+	body {
+		height: calc(100vh - $nav-height);
+	}
 }

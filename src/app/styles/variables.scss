@@ -60,7 +60,6 @@ $pink-light: #fff0f0;
 $pinkish-red: #fd8485;
 $purple: #7b61ff;
 $purple-light: #e5e0fe;
-
 $theme-colors: map-merge(
 	(
 		'primary': $primary,
@@ -181,3 +180,5 @@ $input-sm: 1.7rem;
 $input-md: 2.2rem;
 $input-lg: 2.7rem;
 $input-xl: 3rem;
+
+$nav-height: 77px;
