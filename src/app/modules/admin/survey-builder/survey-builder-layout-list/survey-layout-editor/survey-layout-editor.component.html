@@ -7,7 +7,7 @@
 	<section class="bg-white p-4 border-top h-100">
 		<form [formGroup]="formGroup" class="h-100">
 			<div class="row justify-content-between h-100">
-				<div class="col-12 col-md-4 border-right">
+				<div class="col-12 col-lg-5 col-xl-4 border-right">
 					<hyr-form-input [input]="layoutName" [form]="formGroup"></hyr-form-input>
 					<div class="d-flex align-items-center my-3">
 						<span class="mr-1">{{ 'settings.theme.active' | translate }}:</span>
@@ -23,7 +23,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="col-12 col-md-8 pt-3">
+				<div class="col-12 col-lg-7 col-xl-8 pt-3">
 					<h4 class="text-center my-5">{{ 'settings.survey.survey_layout_theme' | translate }}</h4>
 					<div class="my-5">
 						<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>

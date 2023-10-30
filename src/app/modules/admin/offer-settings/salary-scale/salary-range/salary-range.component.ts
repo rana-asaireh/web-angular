@@ -46,9 +46,9 @@ export class SalaryRangeComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.refreshTranslations();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.defaultCurrency = settings?.default_currency;
-			this.refreshTranslations();
 		});
 	}
 
@@ -182,7 +182,7 @@ export class SalaryRangeComponent implements OnInit {
 			return range._id === row.find(cell => cell.value === range._id)?.value;
 		});
 	}
-	onDelete({ row, index }: { row: TableRow; index: number }): void {
+	onDelete({ row }: { row: TableRow; index: number }): void {
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = this.translateService.instant(
@@ -198,7 +198,7 @@ export class SalaryRangeComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.rows.splice(index, 1);
+					this.loadSalaryRanges();
 				});
 				modalReference.close();
 			},
@@ -209,7 +209,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	changePage(event: any): void {
+		this.searchQuery.page = this.paginationService.pagination.page;
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

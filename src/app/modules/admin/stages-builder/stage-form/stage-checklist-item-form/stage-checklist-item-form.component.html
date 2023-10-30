@@ -70,7 +70,10 @@
 					>{{ 'settings.stages_builder.in_charge' | translate }}
 					<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
 				</label>
-				<div class="d-flex justify-content-between border-bottom">
+				<div
+					class="d-flex justify-content-between border-bottom"
+					*ngIf="!form.value.two_way_upload || !form.value.document"
+				>
 					<hyr-form-input
 						[input]="uploadFromRecruiter"
 						[form]="form"
@@ -109,6 +112,36 @@
 							*ngIf="selectedInputType !== BAYANATI_GRADE"
 						></hyr-form-input>
 					</div>
+				</div>
+				<div class="d-flex border-bottom pb-2" *ngIf="form.value.document && form.value.two_way_upload">
+					<hyr-dynamic-input-painter
+						[inputData]="level1Incharge"
+						[formGroup]="form"
+						class="mr-3 col-4"
+						(dropDownChanged)="level1InchargeChanged()"
+					></hyr-dynamic-input-painter>
+					<hyr-form-input
+						class="col-4"
+						[input]="inchargeOfficers"
+						[form]="form"
+						(dropdownChanged)="officersListUpdated()"
+						(dropDownSearch)="loadOfficers($event.data.term)"
+						*ngIf="form.value.level1_incharge?.includes(IN_CHARGE.OFFICER)"
+					></hyr-form-input>
+					<hyr-dynamic-input-painter
+						[inputData]="level2Incharge"
+						[formGroup]="form"
+						class="col-4"
+						(dropDownChanged)="level2InchargeChanged()"
+					></hyr-dynamic-input-painter>
+					<hyr-form-input
+						class="col-4"
+						[input]="inchargeOfficers"
+						[form]="form"
+						(dropdownChanged)="officersListUpdated()"
+						(dropDownSearch)="loadOfficers($event.data.term)"
+						*ngIf="form.value.level2_incharge?.includes(IN_CHARGE.OFFICER)"
+					></hyr-form-input>
 				</div>
 				<div class="text-danger fs-11">
 					<div *ngIf="inChargeRequiredError" class="my-1">
@@ -178,7 +211,7 @@
 			*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT"
 			[form]="form"
 			[input]="dynamicDocument"
-			(dropdownScrolledToEnd)="dynamicDocumentsDropdownScrollEnd()"
+			(dropDownSearch)="loadDynamicDocuments($event)"
 		></hyr-form-input>
 		<div class="d-flex my-3" *ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT">
 			<hyr-dynamic-input-painter
@@ -228,40 +261,40 @@
 						{{ 'settings.stages_builder.approver' | translate }} {{ index + 1 }}
 					</div>
 					<div class="d-flex justify-content-between mb-2" [ngClass]="{ 'border-bottom ': !last }">
-						<hyr-form-input
-							[input]="recruiterCanConfirm"
-							[form]="levelGroup(index)"
+						<hyr-dynamic-input-painter
+							[inputData]="recruiterCanConfirm"
+							[formGroup]="levelGroup(index)"
 							(checkboxUpdated)="canConfirmCheckboxUpdated()"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="hiringManagerCanConfirm"
-							[form]="levelGroup(index)"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="hiringManagerCanConfirm"
+							[formGroup]="levelGroup(index)"
 							(checkboxUpdated)="canConfirmCheckboxUpdated()"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="agencyCanConfirm"
-							[form]="levelGroup(index)"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="agencyCanConfirm"
+							[formGroup]="levelGroup(index)"
 							(checkboxUpdated)="canConfirmCheckboxUpdated()"
-						></hyr-form-input>
-						<hyr-form-input
-							[input]="candidateCanConfirm"
-							[form]="levelGroup(index)"
+						></hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							[inputData]="candidateCanConfirm"
+							[formGroup]="levelGroup(index)"
 							(checkboxUpdated)="canConfirmCheckboxUpdated()"
-						></hyr-form-input>
+						></hyr-dynamic-input-painter>
 						<div class="d-flex">
-							<hyr-form-input
-								[input]="officerCanConfirm"
-								[form]="levelGroup(index)"
+							<hyr-dynamic-input-painter
+								[inputData]="officerCanConfirm"
+								[formGroup]="levelGroup(index)"
 								(checkboxUpdated)="canConfirmCheckboxUpdated()"
-							></hyr-form-input>
-							<hyr-form-input
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
 								class="officer-list"
-								[input]="officerApprovers"
-								[form]="levelGroup(index)"
+								[inputData]="officerApprovers"
+								[formGroup]="levelGroup(index)"
 								(dropdownChanged)="officersListUpdated()"
 								(dropDownSearch)="loadOfficers($event.data.term)"
-								*ngIf="form.value.levels[index].officerCanConfirm"
-							></hyr-form-input>
+								[disabled]="!form.value?.levels?.[index]?.officerCanConfirm"
+							></hyr-dynamic-input-painter>
 						</div>
 					</div>
 				</div>

@@ -1,5 +1,9 @@
 {
     "fields_list": {
+        "job_title":"المسمى الوظيفي",
+        "full_name_in_ar" :"الاسم الكامل بالعربية",
+        "first_name_ar" :"الاسم الأول بالعربية",
+        "last_name_ar" :"الاسم الأخير بالعربية",
         "show_deleted": "اظهار المحذوف",
         "hide_deleted": "اخفاء المحذوف",
         "agency_applications" : "تطبيقات الوكالة",
@@ -17,6 +21,7 @@
         "profile_pic": "الصورة الشخصية",
         "elevator_pitch": "الخطوة التالية",
         "other_search": "أخرى",
+        "universities":"جامعات",
         "shared_jobs": "الوظائف المشاركة",
         "shared_applications": "الطلبات المشاركة",
         "employees": "الموظفين",
@@ -252,6 +257,11 @@
         "registration_date_from": "تاريخ التسجيل من",
         "sign_up_date": "تاريخ التسجيل",
         "basic information": "المعلومات الأساسية",
-        "Enter Your Employment Number": "أدخل رقمك الوظيفي"
+        "Enter Your Employment Number": "أدخل رقمك الوظيفي",
+         "blacklisted":"مدرج في قائمة الحجب",
+        "active_offers":"العروض الفعالة",
+        "rejection_date_to":"تاريخ الرفض إلى",
+        "rejection_date_from":"تاريخ الرفض من",
+        "org_structure_units":"وحدات الهيكل التنظيمي"
     }
 }

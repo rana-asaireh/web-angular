@@ -1,5 +1,5 @@
 <div class="user-list-container h-100 d-flex flex-column" *ngIf="loaded">
-	<div *ngIf="usersList && usersList.page" class="page-head mb-2 align-items-start">
+	<div *ngIf="usersList && usersList?.page" class="page-head mb-2 align-items-start">
 		<h2 class="fs-20 text-capitalize text-nowrap mr-md-2">{{ 'settings.admin.users.all_users' | translate }}</h2>
 		<div
 			class="d-flex flex-wrap form-control-md flex-column flex-md-row align-content-start justify-content-end align-items-md-center"
@@ -23,7 +23,7 @@
 	</div>
 
 	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage" class=""></hyr-alert>
-	<div *ngIf="!usersList || !usersList.docs" class="d-flex align-items-center justify-content-center h-100 bg-white">
+	<div *ngIf="!usersList || !usersList?.docs" class="d-flex align-items-center justify-content-center h-100 bg-white">
 		<div class="create-user align-middle text-center">
 			<div class="create-user-section">
 				<div class="material-icons fs-65 text-primary">people</div>
@@ -44,7 +44,7 @@
 	</div>
 
 	<div class="d-flex flex-wrap row-cols-md-2 mx-n1">
-		<div *ngFor="let user of usersList.docs" class="w-100 p-1">
+		<div *ngFor="let user of usersList?.docs" class="w-100 p-1">
 			<div class="card user-card p-3">
 				<div class="card-body p-0">
 					<div class="d-flex justify-content-between user-info">
@@ -93,7 +93,7 @@
 						<div class="col-12 user-roles-title">
 							{{ 'settings.admin.users.user_roles' | translate }}
 						</div>
-						<div class="col-12 d-flex align-items-center">
+						<div class="col-12 d-flex flex-wrap align-items-center">
 							<span
 								*ngFor="let role of user.roles; let i = index"
 								class="user-roles-text text-capitalize text-primary d-flex align-items-center"
@@ -141,11 +141,12 @@
 
 	<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="usersList && usersList.page"
+		*ngIf="usersList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 	></hyr-pagination>
 </div>

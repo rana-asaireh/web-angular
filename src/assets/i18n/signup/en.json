@@ -11,11 +11,14 @@
     "confirm_password_placeholder": "Enter Password Confirmation",
     "heading_label": "Join as a jobseeker",
     "signup": "Sign Up",
+    "register": "Sign Up",
     "already_have_account": "already have account?",
     "cancel": "cancel",
     "created_successfully": "your account has been created successfully, please check your email for the confirmation link",
     "national_id": "National ID",
     "national_id_placeholder": "Enter National ID",
     "editor_ltr": "LTR",
-    "show_more": "Show More"
+    "show_more": "Show More",
+    "by_clicking_signup_you_agree_to_our":"By Clicking Signup, You Agree to our",
+    "account_created_and_linked_with_uae_pass": "Your account has been created successfully and linked to your UAE Pass account"
 }}

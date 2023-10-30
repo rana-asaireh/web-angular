@@ -3,7 +3,12 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { DROPDOWN_VALUES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	IMAGE_EXTENSIONS,
+	INPUT_BUILDER_TYPES,
+} from '@shared/constants/inputs';
 import { CareerFairEvent } from '@shared/models/career-fair-event.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -23,6 +28,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		label: '',
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		config: {
+			mainHint: 'career_fair_events.job_image',
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
@@ -73,6 +79,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	startDateInput: DynamicInput = {
 		key: 'start_date',

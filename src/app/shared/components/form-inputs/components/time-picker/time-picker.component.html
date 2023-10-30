@@ -1,11 +1,28 @@
-<div class="input-group" [formGroup]="form">
-	<ngb-timepicker
-		[formControlName]="input['key']"
-		[meridian]="input.config?.meridian"
-		[ngModel]="timeModel"
-		[ngClass]="input.config?.classes"
-		(ngModelChange)="onTimeChange($event)"
-		aria-label="Time picker"
-		[spinners]="input.config?.spinners"
-	></ngb-timepicker>
+<div class="d-flex flex-row gap align-items-baseline">
+	<hyr-dynamic-input-painter
+		[inputData]="hours"
+		(textBoxChanged)="timeUpdated('hour')"
+		[formGroup]="timePickerFormGroup"
+		(focusout)="onBlur(hours.key)"
+		[disabled]="this.input.config?.isReadOnly"
+		class="w-100"
+	></hyr-dynamic-input-painter>
+	<div>:</div>
+	<hyr-dynamic-input-painter
+		[inputData]="minutes"
+		[formGroup]="timePickerFormGroup"
+		(focusout)="onBlur(minutes.key)"
+		(textBoxChanged)="timeUpdated('minute')"
+		[disabled]="this.input.config?.isReadOnly"
+		class="w-100"
+	></hyr-dynamic-input-painter>
+	<div>
+		<hyr-button
+			[label]="!isPM ? 'others.am' : 'others.pm'"
+			type="button"
+			classes="btn-outline-primary"
+			(clicked)="toggleTime()"
+			[disabled]="this.input.config?.isReadOnly"
+		></hyr-button>
+	</div>
 </div>

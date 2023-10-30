@@ -18,7 +18,7 @@
 			[value]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobPost.basic_details.org_structure.name">
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="!showlastOrgUnit && jobPost.basic_details.org_structure.name">
 		<label for="jobOrgStructureName" class="form-label text-headings">{{
 			'man_power_plan.job_org_str_name' | translate
 		}}</label>
@@ -30,10 +30,38 @@
 			[value]="jobPost.basic_details.org_structure.name"
 		/>
 	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngFor="let unit of jobPost.basic_details.org_structure_units; let i = index">
-		<label for="OrgStructureUnit" class="form-label text-headings"
-			>{{ 'man_power_plan.org_structure_unit' | translate }} {{ +(i + 1) }}</label
+	<ng-container *ngIf="!showlastOrgUnit">
+		<div
+			class="col-lg-4 col-md-12 mb-3"
+			*ngFor="let unit of jobPost.basic_details.org_structure_units; let i = index"
 		>
-		<input disabled type="text" class="form-control" id="OrgStructureUnit" [value]="getFieldTranslation(unit)" />
+			<label for="OrgStructureUnit" class="form-label text-headings"
+				>{{ 'man_power_plan.org_structure_unit' | translate }} {{ +(i + 1) }}</label
+			>
+			<input
+				disabled
+				type="text"
+				class="form-control"
+				id="OrgStructureUnit"
+				[value]="getFieldTranslation(unit)"
+			/>
+		</div>
+	</ng-container>
+	<div *ngIf="jobPost?.basic_details?.org_structure_units?.length && showlastOrgUnit" class="col-lg-4 col-md-12 mb-3">
+		<label class="form-label text-headings">{{ 'man_power_plan.org_structure_last_unit' | translate }}</label>
+		<input
+			disabled
+			type="text"
+			class="form-control"
+			id="OrgStructureUnit"
+			[value]="getFieldTranslation(jobPost.basic_details.org_structure_units.slice(-1)[0])"
+		/>
+	</div>
+
+	<div class="col-lg-4 col-md-12 mb-3" *ngIf="recruiters" [ngbTooltip]="recruiters">
+		<label for="OrgStructureUnit" class="form-label text-headings">{{
+			'talent_acquisition.recruiters' | translate
+		}}</label>
+		<input disabled type="text" class="form-control text-truncate" [value]="recruiters" />
 	</div>
 </div>

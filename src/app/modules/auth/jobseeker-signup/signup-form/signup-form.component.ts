@@ -4,8 +4,14 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { ALPHA_REGEX, NATIONAL_ID_REGEX, PASSWORD_STRENGTH_REGEX } from '@shared/constants/general';
+import {
+	ALPHA_REGEX,
+	NATIONAL_ID_REGEX,
+	NATIONAL_ID_WITHOUT_MIN_REGEX,
+	PASSWORD_STRENGTH_REGEX,
+} from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -21,6 +27,9 @@ export class SignupFormComponent implements OnInit {
 	formData = {};
 	showNationalIdInput = false;
 	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
+	MinimumnationalIdLengthErr = false;
+	nationalIdWithoutRegexErr = false;
+	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
 	nationalIdLength = '6,';
 
@@ -64,6 +73,7 @@ export class SignupFormComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -78,6 +88,7 @@ export class SignupFormComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.showNationalIdInput = !!websiteSettings.show_national_id;
 			this.nationalIdLength = websiteSettings?.national_id_length?.toString() ?? '6,';
+			this.websiteSettingsNationalIdLength = websiteSettings?.national_id_length;
 			if (this.showNationalIdInput) {
 				this.nationalId = new TextBox({
 					key: 'national_id',
@@ -85,9 +96,7 @@ export class SignupFormComponent implements OnInit {
 					placeholder: 'signup.national_id_placeholder',
 					type: 'text',
 					config: {
-						custom_error_msg: websiteSettings?.national_id_length
-							? 'validation.should_be_num_characters'
-							: 'validation.should_be_greater_than_num_characters',
+						custom_error_msg: this.getcustomErrorMsg(),
 						custom_error_variable: parseInt(this.nationalIdLength, 10),
 					},
 					validation: { required: true, pattern: NATIONAL_ID_REGEX(this.nationalIdLength) },
@@ -95,10 +104,22 @@ export class SignupFormComponent implements OnInit {
 				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
 			}
 		});
+
+		const queryParams = this.route.snapshot.queryParams;
+		if (queryParams.token) {
+			this.form.patchValue({
+				[this.firstName.key]: queryParams.first_name,
+				[this.lastName.key]: queryParams.last_name,
+				[this.email.key]: queryParams.email,
+			});
+			this.form.get(this.firstName.key)?.disable();
+			this.form.get(this.lastName.key)?.disable();
+			this.form.get(this.email.key)?.disable();
+		}
 	}
 	// on submit signup form will send the data to signup page
 	onSubmit = () => {
-		this.formData = this.form.value;
+		this.formData = this.form.getRawValue();
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};
@@ -113,5 +134,31 @@ export class SignupFormComponent implements OnInit {
 			this.errorMsg = 'validation.password_strength_validation';
 			this.weakPassword = true;
 		}
+	}
+
+	validateNationalId(event: any): void {
+		this.MinimumnationalIdLengthErr = parseInt(this.nationalIdLength, 10) > event.control.value.length;
+		this.nationalIdWithoutRegexErr = !!NATIONAL_ID_WITHOUT_MIN_REGEX().test(event.control.value);
+
+		if (this.nationalId && this.nationalId?.config) {
+			this.nationalId.config = {
+				custom_error_msg: this.getcustomErrorMsg(),
+				custom_error_variable: parseInt(this.nationalIdLength, 10),
+			};
+		}
+	}
+	getcustomErrorMsg(): any {
+		const errorArr = [];
+		if (this.MinimumnationalIdLengthErr) {
+			errorArr.push(
+				this.websiteSettingsNationalIdLength
+					? 'validation.should_be_num_characters'
+					: 'validation.should_be_greater_than_num_characters',
+			);
+		}
+		if (!this.nationalIdWithoutRegexErr) {
+			errorArr.push('validation.should_be_a_valid_national_id');
+		}
+		return errorArr;
 	}
 }

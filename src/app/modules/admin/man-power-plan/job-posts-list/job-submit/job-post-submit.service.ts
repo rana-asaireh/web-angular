@@ -24,6 +24,8 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
+import { SelectedInviewsData } from '@shared/models/inviews.model';
+import { ALL_OPTIONS_ID } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -119,6 +121,8 @@ export class JobPostSubmitService {
 		jobExtraFields: JobExtraFieldInput[],
 		translations: FieldsTranslations,
 		basicDetailsOnly?: boolean,
+		isInviewsEnabled?: boolean,
+		selectedInviewsData?: SelectedInviewsData,
 	): JobPost {
 		const jobRequestLimited = formData.isJobRequestLimited;
 		if (basicDetailsOnly) {
@@ -271,9 +275,31 @@ export class JobPostSubmitService {
 			visible_to_jobseeker: formData.visibleToJobseeker,
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
+			...(!!isInviewsEnabled &&
+				selectedInviewsData && { inviews_job: this.generateInviewsJobsData(formData, selectedInviewsData) }),
 			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
 			translations: objectWithoutNullableDataV2(translations),
 		} as JobPost;
+	}
+
+	generateInviewsJobsData(
+		formData: any,
+		selectedInviewsData: SelectedInviewsData,
+	): { stage_id: string; inviews_job_post: string; target_profile: string }[] {
+		const inviewsStages: string[] = formData.stages.filter((stage: string) => {
+			return (
+				selectedInviewsData?.[`inviews${stage}`] &&
+				(selectedInviewsData?.[`inviews_target_profile${stage}`] as string)
+			);
+		});
+		return inviewsStages.map(inviewsStage => {
+			return {
+				stage_id: inviewsStage,
+				inviews_job_post: selectedInviewsData?.[`inviews${inviewsStage}`] as string,
+				target_profile: selectedInviewsData[`inviews_target_profile${inviewsStage}`] as string,
+				interview_language: formData[`inviews_language${inviewsStage}`] as string,
+			};
+		});
 	}
 
 	fromAPIModelToFormModel(
@@ -281,6 +307,7 @@ export class JobPostSubmitService {
 		websiteSettings: WebsiteSettings,
 		queryParams: Params,
 		defaultLanguage: string,
+		selectedInviewsData: SelectedInviewsData,
 	): any {
 		// create level units from group
 		const orgStructureLevels = {};
@@ -485,12 +512,35 @@ export class JobPostSubmitService {
 				? queryParams?.requisition_type
 				: jobPost.basic_details.requisition_type || REQUISITION_TYPES.NEW_VACANCY,
 			applicants_names: queryParams?.requisition_type
-				? queryParams?.applicants_names
+				? Array.isArray(queryParams?.applicants_names)
+					? queryParams?.applicants_names
+					: [queryParams?.applicants_names]
 				: jobPost.basic_details.applicants_names,
 			number_of_applicants: queryParams?.requisition_type
-				? queryParams?.applicants_names?.length
+				? Array.isArray(queryParams?.applicants_names)
+					? queryParams?.applicants_names?.length
+					: 1
 				: jobPost.basic_details.applicants_names?.length,
 		};
+		if (websiteSettings?.inviews_settings?.enabled) {
+			if (jobPost?.extra_details?.job_country?.inviews_id) {
+				selectedInviewsData.country = jobPost?.extra_details?.job_country?.inviews_id;
+			}
+			if (jobPost?.extra_details?.job_city?.[0]) {
+				const city = jobPost.extra_details.job_city[0];
+				selectedInviewsData.city = city._id === ALL_OPTIONS_ID ? city._id : city?.inviews_id || '';
+			}
+			if (jobPost?.extra_details?.sector?.inviews_id) {
+				selectedInviewsData.sector = jobPost?.extra_details?.sector?.inviews_id;
+			}
+			jobPost?.inviews_job?.forEach(job => {
+				selectedInviewsData[`inviews${job.stage_id}`] = job.inviews_job_post;
+				selectedInviewsData[`inviews_target_profile${job.stage_id}`] = job.target_profile;
+				selectedInviewsData[`inviews_language${job.stage_id}`] = job.interview_language;
+
+				(jobPostFormModel as any)[`inviews_target_profile${job.stage_id}`] = job.target_profile?._id;
+			});
+		}
 
 		return jobPostFormModel;
 	}

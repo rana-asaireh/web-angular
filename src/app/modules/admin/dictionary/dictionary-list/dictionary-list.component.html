@@ -69,7 +69,7 @@
 		</table>
 		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		<hyr-pagination
-			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
+			*ngIf="dictionaryItemsList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

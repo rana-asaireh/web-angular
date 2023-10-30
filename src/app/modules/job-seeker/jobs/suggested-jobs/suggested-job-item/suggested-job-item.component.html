@@ -1,6 +1,7 @@
 <div
-	class="d-md-flex justify-content-md-between bg-white w-100 primary-radius light-shadow mb-2 p-3"
+	class="d-md-flex justify-content-md-between bg-white w-100 primary-radius light-shadow mb-2 p-3 cursor-pointer"
 	*ngIf="suggestedJobItem"
+	[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
 >
 	<div class="d-md-flex h-100">
 		<div
@@ -16,7 +17,7 @@
 			<span class="font-weight-bold fs-14">{{ jobPost?.basic_details?.org_structure?.name }}</span>
 			<span class="fs-14">
 				{{ jobPost?.extra_details?.job_city | joinArray
-				}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">,</span>
+				}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">{{ 'others.comma' | translate }}</span>
 				{{ jobPost?.extra_details?.job_country?.job_post }}</span
 			>
 			<span class="fs-14" *ngIf="jobPost?.publishing_date"
@@ -37,7 +38,7 @@
 					classes="btn-primary ml-2 fs-18"
 					icon="share"
 					*ngIf="!isAllShareOptionsOff"
-					(clicked)="openSocialSharePopup()"
+					(click)="openSocialSharePopup($event)"
 				></hyr-button>
 			</div>
 		</div>

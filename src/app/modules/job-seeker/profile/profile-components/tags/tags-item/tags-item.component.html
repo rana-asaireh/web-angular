@@ -5,12 +5,11 @@
 		label="#{{ tag?.name }}"
 	>
 	</hyr-button>
-	<div class="primary-border border-left-0 ml-n1" *ngIf="enableRemove && tag?.can_remove">
-		<hyr-button
-			(clicked)="tagRemoved.emit({ tag: tag, index: index })"
-			classes="btn-delete p-1 btn-sm  h-100"
-			icon="delete"
-		>
-		</hyr-button>
-	</div>
+	<hyr-button
+		*ngIf="enableRemove && tag?.can_remove"
+		(clicked)="tagRemoved.emit({ tag: tag, index: index })"
+		classes="primary-border border-left-0 btn-sm ml-n1 p-1 h-100"
+		icon="delete"
+	>
+	</hyr-button>
 </div>

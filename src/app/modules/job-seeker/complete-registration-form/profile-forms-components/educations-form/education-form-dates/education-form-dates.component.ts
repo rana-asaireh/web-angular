@@ -35,13 +35,13 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 		const previousDate = new Date();
 		previousDate.setDate(previousDate.getDate() - 1);
 		let startDate = {};
-		if (this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists) {
+		if (this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || true) {
 			startDate = generateDateObject(previousDate, true);
 		}
 
 		this.startDateInputSchema = this.schemaGeneratorService.generateSchema(
 			'start_date',
-			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || false,
+			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists || true,
 			startDate,
 		);
 		this.endDateInputSchema = this.schemaGeneratorService.generateSchema(

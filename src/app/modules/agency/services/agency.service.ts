@@ -62,6 +62,7 @@ export class AgencyService {
 		visa_status: 'Visa Status',
 		visa_expiry_date: 'Visa Expiry Date / Optional',
 		job_post: 'Job Post',
+		expected_monthly_salary_percentage_range: 'Expected Monthly Salary Percentage Range',
 	};
 	agencyCandidateFieldsMap = {
 		first_name: 'First Name',

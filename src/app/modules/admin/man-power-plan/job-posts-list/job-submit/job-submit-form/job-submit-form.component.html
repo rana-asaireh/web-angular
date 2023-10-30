@@ -32,7 +32,6 @@
 					(dropDownSearch)="orgStructureSearch($event)"
 				></hyr-form-input>
 			</div>
-
 			<ng-container *ngIf="orgStructureLevelSchemas && orgStructureLevelSchemas.length">
 				<div class="col-md-6 mb-3" *ngFor="let schema of orgStructureLevelSchemas; index as i">
 					<hyr-form-input
@@ -97,6 +96,9 @@
 									></hyr-form-input>
 								</div>
 							</div>
+						</div>
+						<div *ngIf="!isHiringManagersSelected" class="px-3 mb-2">
+							{{ 'man_power_plan.no_hiring_managers_selected' | translate }}
 						</div>
 					</div>
 				</div>
@@ -382,8 +384,53 @@
 			[stageList]="stageList"
 			[stageTemplate]="formInitialValue?.stage_template"
 			[numberOfApplications]="numberOfApplications"
+			(inviewsStagesChanged)="inviewsStagesChanged($event)"
 			[canEditOnPublish]="canEditOnPublish"
 		></hyr-job-stage-list>
+	</div>
+	<div
+		class="bg-white primary-border primary-radius light-shadow mt-3"
+		*ngIf="isFullDetails && inviewsDropdowns?.length"
+	>
+		<div class="page-head py-3">
+			<h2 class="fs-16 m-0">
+				{{ 'inviews.choose_target_profile' | translate }}
+			</h2>
+		</div>
+		<div
+			class="col-md-6 d-flex py-3 align-items-end"
+			*ngFor="let inviewsDropdown of inviewsDropdowns; let i = index"
+		>
+			<div class="w-100 d-flex">
+				<hyr-dynamic-input-painter
+					[inputData]="inviewsDropdown"
+					[formGroup]="form"
+					(dropDownChanged)="inviewsDropdownChanged($event)"
+					(dropDownCleared)="inviewsDropdownChanged($event, true)"
+					(dropDownSearch)="loadInviewsJobs($event)"
+					[keyReference]="keyReference"
+					[disabled]="
+						!canEditInviewsJobs ||
+						(!!numberOfApplications && !!!isCopy) ||
+						isDisabled ||
+						(isPublish && !canEditOnPublish)
+					"
+					class="col-md-6"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="inviewsLanguageDropdowns[i]"
+					[formGroup]="form"
+					[keyReference]="keyReference"
+					[disabled]="
+						!canEditInviewsJobs ||
+						(!!numberOfApplications && !!!isCopy) ||
+						isDisabled ||
+						(isPublish && !canEditOnPublish)
+					"
+					class="col-md-6"
+				></hyr-dynamic-input-painter>
+			</div>
+		</div>
 	</div>
 	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
 		<div class="page-head py-3">

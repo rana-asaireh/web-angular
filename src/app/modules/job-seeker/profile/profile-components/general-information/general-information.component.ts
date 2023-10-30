@@ -15,6 +15,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { apiPaths } from '@shared/api-paths';
 import { ActivatedRoute, Router } from '@angular/router';
 import { viewFile } from '@shared/utilities/download-file';
+import { USER_TYPES } from '@shared/constants/users';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -59,11 +60,14 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		twitter_url: { existed: false, type: 'social', icon: 'twitter' },
 		skype_id: { existed: false, type: 'social', icon: 'skype' },
 		employee_id: { existed: false, type: 'text' },
+		uae_pass_profile_id: { existed: false, type: 'text' },
 	};
 	currentWorkExperience: WorkExperience | undefined;
 	listCurrentWorkExperience: WorkExperience[] | undefined;
 	profileImage: any;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
+	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
+	USER_TYPES = USER_TYPES;
 
 	ngOnChanges(): void {
 		this.getCurrentWork();
@@ -72,7 +76,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.socialLinks();
+		this.initSocialLinks();
 	}
 	openModal(): void {
 		super.openModal(GeneralInformationModalComponent, 'general_information');
@@ -131,9 +135,15 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 			viewFile(file, fileKey, this.route, this.router);
 		}
 	}
-	socialLinks(): any[] {
-		return Object.entries(this.schema).filter(
-			(item: any[]) => item[1].type === 'social' && item[1].existed === true,
-		);
+
+	initSocialLinks(): void {
+		this.socials = Object.entries(this.schema)
+			.filter(value => value[1].type === 'social' && value[1].existed)
+			.map(value => {
+				return {
+					key: value[0],
+					...value[1],
+				};
+			});
 	}
 }

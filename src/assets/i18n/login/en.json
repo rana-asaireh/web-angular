@@ -22,6 +22,7 @@
     "continue_with_facebook": "Continue with Facebook",
     "continue_with_linkedin": "Continue with Linkedin",
     "continue_with_sso": "Continue with SSO",
+    "continue_with_uaepass": "Continue with UAE PASS",
     "no_email_found_please_enter_your_email": "No email was found in your facebook account, Please enter an email",
     "mfa_header": "Multi-factor Authentication",
     "scan_qr_Code": "Scan Qr code and enter the code using google authenticators app",
@@ -34,6 +35,15 @@
     "the_code_will_be_expired_in":"The code will be expired in",
     "didnt_receive_the_code":"Didn't receive the code?",
     "resend_code":"Resend code",
-    "code_expired":"Code expired"
+    "code_expired":"Code expired",
+    "account_linked_with_uae_pass": "Your account was successfully linked with your UAE Pass account",
+    "do_you_have_an_account": "Do you have an online account with {{companyName}}?",
+    "uae_pass_hint_1": "Your UAE Pass account will be linked to your existing {{companyName}} profile",
+    "uae_pass_hint_2": "Your {{companyName}} profile will be established based on the UAE Pass Account",
+    "uae_pass_hint_3": "Note: This is a one time process, your future login's through UAE Pass will be seamless",
+    "uae_pass_modal_header": "UAE Pass - {{companyName}} Profile Linking",
+    "uae_pass_yes": "Yes *",
+    "uae_pass_no": "No **",
+    "user_cancelled_login": "User cancelled the login"
 }
 }

@@ -10,14 +10,8 @@
 			[acceptMultiplePhoneControl]="false"
 			class="d-none"
 		></hyr-registration-form-section-form>
-
-		<div
-			class="col-md-4 my-1 px-md-1"
-			[ngClass]="{ 'd-none': !field.value, 'd-flex': field.value }"
-			*ngFor="let field of section.fields; let fieldIndex = index"
-		>
+		<div class="col-md-6 my-1 px-md-1" *ngFor="let field of section.fields; let fieldIndex = index">
 			<div
-				*ngIf="field.value"
 				class="d-flex w-100 p-3 bg-white light-shadow primary-border primary-radius main-info-card justify-content-between"
 			>
 				<div class="pr-2 col-11">
@@ -110,6 +104,7 @@
 									>{{ 'fields_list.' + compositeField.label | translate }}:</span
 								>
 								<span
+									class="d-flex align-items-center col-md-5"
 									*ngIf="
 										profileData.custom_fields[field.key][compositeIndex][compositeField.key]?._id &&
 										profileData.custom_fields[field.key][compositeIndex][compositeField.key]
@@ -122,6 +117,7 @@
 									}}
 								</span>
 								<span
+									class="d-flex align-items-center col-md-5"
 									*ngIf="
 										!profileData.custom_fields[field.key][compositeIndex][compositeField.key]
 											?._id &&
@@ -137,9 +133,12 @@
 										"
 									>
 										{{
-											'fields_list.' +
-												profileData.custom_fields[field.key][compositeIndex][compositeField.key]
-												| translate
+											profileData.custom_fields[field.key][compositeIndex][compositeField.key]
+												? ('fields_list.' +
+														profileData.custom_fields[field.key][compositeIndex][
+															compositeField.key
+														] | translate)
+												: ''
 										}}
 									</span>
 									<span
@@ -153,6 +152,7 @@
 									</span>
 								</span>
 								<span
+									class="d-flex align-items-center col-md-5"
 									*ngIf="
 										!profileData.custom_fields[field.key][compositeIndex][compositeField.key]
 											?._id && compositeField.type === inputBuilderTypes.DATE
@@ -177,7 +177,7 @@
 										)
 									"
 									height="80"
-									class="profile-image rounded mb-3"
+									class="profile-image rounded mb-3 d-flex align-items-center col-md-5"
 									alt="profile image"
 								/>
 								<hyr-button

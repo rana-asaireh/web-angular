@@ -69,6 +69,7 @@
 				aria-label="text-box"
 				[ngClass]="input.config?.classes"
 				(keyup)="keyup()"
+				(blur)="onBlur()"
 				aria-describedby="ats-text-input"
 			/>
 			<span class="input-group-text" *ngIf="input.config?.addonLabel">

@@ -4,7 +4,9 @@
 	</h6>
 </div>
 <div class="modal-body">
-	<div class="w-100 p-1" id="dynamic-document" [innerHTML]="dynamicDocument?.content || '' | safeHtml"></div>
+	<div class="w-100 p-1 overflow-x-auto">
+		<hyr-html-preview id="dynamic-document" [HTML]="dynamicDocument?.content || '' | safeHtml"></hyr-html-preview>
+	</div>
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button

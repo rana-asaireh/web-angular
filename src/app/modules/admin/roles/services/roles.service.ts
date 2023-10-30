@@ -11,7 +11,9 @@ import { FilterOptions, Role } from '@shared/models/user.model';
 export class RolesService {
 	constructor(private http: HttpClient) {}
 	get(options: FilterOptions): Observable<any> {
-		return this.http.get(`${apiPaths.admin.roles}`, { params: options as any });
+		const id = options?.id;
+		delete options.id;
+		return this.http.get(`${apiPaths.admin.roles}` + (id ? `/${id}` : ''), { params: options as any });
 	}
 	delete(role: Role): Observable<any> {
 		return this.http.delete(`${apiPaths.admin.roles}/${role._id}?_restore=${role.deleted}`);

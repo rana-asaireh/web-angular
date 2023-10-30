@@ -65,6 +65,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
@@ -199,6 +200,18 @@ export const jobsStagesSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
+				key: 'university',
+				label: 'universities',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
 				key: 'fields_of_study',
 				label: 'Field Of Study',
 				options: [],
@@ -218,9 +231,15 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: { hideTopLabel: true, relatedRangeFilterKey: 'education_grade', isFilterField: true },
+				config: {
+					hideTopLabel: true,
+					relatedRangeFilterKey: 'education_grade',
+					isFilterField: true,
+					vertical: true,
+				},
 				key: 'grading_system',
 				label: 'grading_system',
+				searchable: true,
 				options: [
 					{
 						_id: '1',
@@ -327,6 +346,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				searchable: true,
 				answer: [],
 			},
 			{
@@ -335,6 +355,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'Mobile Number',
 				options: [],
 				type: INPUT_BUILDER_TYPES.PHONE,
+				searchable: true,
 				answer: [],
 			},
 			{
@@ -344,6 +365,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.Email',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				searchable: true,
 				answer: [],
 			},
 			{
@@ -353,6 +375,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.reference_id_number',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				searchable: true,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -368,6 +391,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.enter_last_active_in_days',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				searchable: true,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -446,6 +470,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.latest_position',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				searchable: true,
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -459,6 +484,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.Grade',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+				searchable: true,
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -472,6 +498,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				placeholder: 'fields_list.latest_key_talent',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				searchable: true,
 				answer: [],
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -486,6 +513,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+				searchable: true,
 				filterConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
@@ -504,7 +532,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true, isFilterField: true, vertical: true },
 				key: 'recommendation',
 				label: 'recommendation',
 				options: [
@@ -519,6 +547,7 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						option: 'no',
 					},
 				],
+				searchable: true,
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 				filterConfig: {

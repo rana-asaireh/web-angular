@@ -118,6 +118,7 @@
 			(uploadStarted)="fileInputUploadStarted($event)"
 			(uploadFailed)="uploadFailed.emit()"
 			[form]="form"
+			[isLoading]="isLoading"
 		>
 		</hyr-file-upload>
 
@@ -129,6 +130,13 @@
 			(inputChange)="phoneInputChanged($event)"
 		>
 		</hyr-phone-input>
+
+		<hyr-wild-slider
+			*ngSwitchCase="CONTROLLER_TYPES.WILD_SLIDER"
+			[input]="input"
+			[form]="form"
+			(valueChanged)="valueChanged.emit($event)"
+		></hyr-wild-slider>
 	</div>
 
 	<!-- Hint message -->
@@ -142,11 +150,15 @@
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
 			class="my-1"
 		>
-			{{ input.label | translate }}
-			{{
-				input.config?.custom_error_msg || 'validation.should_be_valid_syntax'
-					| translate: { value: input.config?.custom_error_variable }
-			}}
+			<div *ngFor="let custom_error_msg of input.config?.custom_error_msg">
+				<span class="m-1">
+					{{ input?.key?.split('_')?.join(' ') || '' }}
+					{{
+						custom_error_msg || 'validation.should_be_valid_syntax'
+							| translate: { value: input.config?.custom_error_variable }
+					}}
+				</span>
+			</div>
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"

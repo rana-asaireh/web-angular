@@ -163,6 +163,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			isSearchable: true,
 		},
+		validation: { required: true },
 	});
 	addNationalId = new Checkbox({
 		key: 'show_national_id',
@@ -194,6 +195,17 @@ export class SettingsFormComponent implements OnInit {
 	canSeeCurrentProcessStage: DynamicInput = {
 		key: 'job_seeker_can_see_current_process_stage',
 		label: 'technical_settings.can_see_current_process_stage',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	canRescheduleInterview: DynamicInput = {
+		key: 'job_seeker_can_reschedule_interview',
+		label: 'technical_settings.can_reschedule_interview',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -903,6 +915,76 @@ export class SettingsFormComponent implements OnInit {
 	};
 	expiredDate: string | undefined;
 
+	hideQuestionWeight: DynamicInput = {
+		key: 'hide_evaluation_question_weight',
+		label: 'technical_settings.hide_question_weight',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	evaluationFormGeneralCommentsRequired: DynamicInput = {
+		key: 'evaluation_form_general_comments_required',
+		label: 'technical_settings.evaluation_form_general_comments_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	uploadCvEducationalQualificationRequired: DynamicInput = {
+		key: 'upload_cv_educational_qualification_required',
+		label: 'technical_settings.upload_cv_educational_qualification_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	uploadCvYearsOfExperienceRequired: DynamicInput = {
+		key: 'upload_cv_years_of_experience_required',
+		label: 'technical_settings.upload_cv_years_of_experience_required',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	uploadCvExpectedSalaryPercentageRangeEnabled: DynamicInput = {
+		key: 'upload_cv_expected_salary_percentage_range_enabled',
+		label: 'technical_settings.upload_cv_expected_salary_percentage_range_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	showLastOrgUnitOnlyInteriewEasyApproval: DynamicInput = {
+		key: 'show_last_org_unit_only_interview_easy_approval',
+		label: 'technical_settings.show_last_org_unit_only_interview_easy_approval',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1084,6 +1166,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_routing_docs = websiteSettings.show_routing_docs;
 			formValue.job_seeker_can_see_current_process_stage =
 				websiteSettings.job_seeker_can_see_current_process_stage;
+			formValue.job_seeker_can_reschedule_interview = websiteSettings.job_seeker_can_reschedule_interview;
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
@@ -1101,6 +1184,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = websiteSettings.zoom_settings?.required_fields?.client_secret;
+			formValue.inviews_enabled = !!websiteSettings.inviews_settings?.enabled;
+			formValue.inviews_api_link = websiteSettings.inviews_settings?.required_fields?.api_link;
+			formValue.inviews_secret_key = websiteSettings.inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
@@ -1153,11 +1239,15 @@ export class SettingsFormComponent implements OnInit {
 			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
 			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
 			formValue.apply_new_agency_work_flow = websiteSettings.apply_new_agency_work_flow;
+			formValue.show_last_org_unit_only_interview_easy_approval =
+				websiteSettings.show_last_org_unit_only_interview_easy_approval;
 			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
 			formValue.microsoft_client_id = websiteSettings.microsoft_settings?.required_fields?.client_id;
 			formValue.microsoft_client_secret = websiteSettings.microsoft_settings?.required_fields?.client_secret;
+			formValue.microsoft_send_interview_time =
+				websiteSettings.microsoft_settings?.required_fields?.send_interview_time;
 			this.socialMediaFormGroupValue = websiteSettings.social_media;
 			formValue.national_id_length = websiteSettings?.national_id_length?.toString();
 			formValue.number_of_decimals_digits_for_benefits = websiteSettings?.number_of_decimals_digits_for_benefits?.toString();
@@ -1175,6 +1265,14 @@ export class SettingsFormComponent implements OnInit {
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
+			formValue.hide_evaluation_question_weight = websiteSettings?.hide_evaluation_question_weight;
+			formValue.upload_cv_years_of_experience_required = websiteSettings?.upload_cv_years_of_experience_required;
+			formValue.upload_cv_educational_qualification_required =
+				websiteSettings?.upload_cv_educational_qualification_required;
+			formValue.upload_cv_expected_salary_percentage_range_enabled =
+				websiteSettings?.upload_cv_expected_salary_percentage_range_enabled;
+			formValue.evaluation_form_general_comments_required =
+				websiteSettings?.evaluation_form_general_comments_required;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1253,7 +1351,13 @@ export class SettingsFormComponent implements OnInit {
 
 	loadTimeZones(): void {
 		this.timezonesService.loadTimeZones().subscribe(data => {
-			this.interviewTimeZone.options = populateDropDownItems(data);
+			this.interviewTimeZone.options = data.map((timezone, index) => {
+				return {
+					id: index,
+					key: timezone._id,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
+				};
+			});
 		});
 	}
 	loadCurrencies(term: string = ''): Observable<List> {
@@ -1365,6 +1469,7 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_stages: this.formGroup.value.job_seeker_can_see_stages || false,
 				job_seeker_can_see_current_process_stage:
 					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
+				job_seeker_can_reschedule_interview: this.formGroup.value.job_seeker_can_reschedule_interview || false,
 				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,
 				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
@@ -1378,6 +1483,9 @@ export class SettingsFormComponent implements OnInit {
 				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
 				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
 				zoom_client_secret: this.formGroup.getRawValue().zoom_client_secret,
+				inviews_enabled: this.formGroup.value.inviews_enabled,
+				inviews_api_link: this.formGroup.getRawValue().inviews_api_link,
+				inviews_secret_key: this.formGroup.getRawValue().inviews_secret_key,
 				default_currency: this.formGroup.value.default_currency,
 				...(this.formGroup.value.head_scripts && {
 					head_scripts: this.formGroup.value.head_scripts,
@@ -1442,6 +1550,8 @@ export class SettingsFormComponent implements OnInit {
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
+				show_last_org_unit_only_interview_easy_approval: this.formGroup.value
+					.show_last_org_unit_only_interview_easy_approval,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
@@ -1462,8 +1572,17 @@ export class SettingsFormComponent implements OnInit {
 				microsoft_scope: this.formGroup.value.microsoft_scope,
 				microsoft_client_id: this.formGroup.value.microsoft_client_id,
 				microsoft_client_secret: this.formGroup.value.microsoft_client_secret,
+				microsoft_send_interview_time: this.formGroup.value.microsoft_send_interview_time,
 				enable_expired_system: this.formGroup.value.enable_expired_system,
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
+				hide_evaluation_question_weight: this.formGroup.value.hide_evaluation_question_weight,
+				upload_cv_years_of_experience_required: this.formGroup.value.upload_cv_years_of_experience_required,
+				upload_cv_educational_qualification_required: this.formGroup.value
+					.upload_cv_educational_qualification_required,
+				upload_cv_expected_salary_percentage_range_enabled: this.formGroup.value
+					.upload_cv_expected_salary_percentage_range_enabled,
+				evaluation_form_general_comments_required: this.formGroup.value
+					.evaluation_form_general_comments_required,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

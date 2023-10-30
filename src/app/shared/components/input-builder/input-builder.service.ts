@@ -68,6 +68,9 @@ export class InputBuilderService {
 				...(isNotNullable(formValues.is_birth_date) && {
 					is_birth_date: formValues.is_birth_date,
 				}),
+				...(formValues.inputTypes === INPUT_BUILDER_TYPES.TIME_PICKER && {
+					setCurrentTimeAsValueForTimePicker: false,
+				}),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

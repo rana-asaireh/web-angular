@@ -1,12 +1,14 @@
 import { DropdownListItem } from './dropdown-list-item.model';
-import { ActiveService } from './service-provider.model';
+import { ActiveService, ServiceProvider } from './service-provider.model';
 import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
+import { TranslationDropdownValue } from './translations.model';
 
 export interface WebsiteSettings {
 	_id: string;
+	show_last_org_unit_only_interview_easy_approval: boolean;
 	company_name: string;
 	company_website: string;
 	company_domain: string[];
@@ -29,7 +31,7 @@ export interface WebsiteSettings {
 	main_site_title?: string;
 	site_description?: string;
 	site_keywords?: string[];
-	logo: string;
+	logo: { logo: string; translations: TranslationDropdownValue };
 	primary_color: string;
 	secondary_color: string;
 	heading_color: string;
@@ -91,6 +93,7 @@ export interface WebsiteSettings {
 	matching_score_enabled: boolean;
 	connect_org_structure_with_job_template: boolean;
 	job_seeker_can_update_joining_date: boolean;
+	job_seeker_can_reschedule_interview: boolean;
 	show_applications_by_hiring_manager: boolean;
 	career_fair_enabled: boolean;
 	password_life_time_excluded_users: { user: UserEmail }[];
@@ -106,6 +109,13 @@ export interface WebsiteSettings {
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
+	uae_pass_settings?: ServiceProvider;
+	hide_evaluation_question_weight: boolean;
+	upload_cv_years_of_experience_required: boolean;
+	upload_cv_educational_qualification_required: boolean;
+	upload_cv_expected_salary_percentage_range_enabled: boolean;
+	evaluation_form_general_comments_required: boolean;
+	inviews_settings: ActiveService;
 }
 
 export interface WebsiteSettingsDefaultValues {
@@ -119,4 +129,9 @@ export interface WebsiteSettingsDefaultValues {
 	job_post_city?: DropdownListItem;
 	job_post_visa_status?: DropdownListItem;
 	interview_time_zone?: DropdownListItem;
+}
+
+export interface LogoTheme {
+	logo: string;
+	translations: TranslationDropdownValue;
 }

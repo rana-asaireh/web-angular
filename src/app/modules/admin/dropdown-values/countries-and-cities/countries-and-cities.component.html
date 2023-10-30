@@ -63,16 +63,16 @@
 						</div>
 					</div>
 				</div>
-				<hyr-pagination
-					*ngIf="countriesList && countriesList.totalPages > 1"
-					(valueChange)="changeCountriesPage($event)"
-					[page]="countriesPagination.page"
-					[collectionSize]="countriesPagination.collectionSize"
-					[pageSize]="countriesPagination.pageSize"
-					class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
-					[maxSize]="2"
-				></hyr-pagination>
 			</div>
+			<hyr-pagination
+				*ngIf="countriesList"
+				(valueChange)="changeCountriesPage($event)"
+				[page]="paginationService.pagination.page"
+				[collectionSize]="paginationService.pagination.collectionSize"
+				[pageSize]="paginationService.pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize mt-2"
+				[maxSize]="2"
+			></hyr-pagination>
 		</div>
 		<div class="col-sm-12 col-md-8" *ngIf="selectedCountry">
 			<div class="p-3 page-heading-bg-color border-bottom-primary mb-2">

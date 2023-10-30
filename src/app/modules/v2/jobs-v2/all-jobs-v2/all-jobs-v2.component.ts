@@ -18,12 +18,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 	styleUrls: ['./all-jobs-v2.component.scss'],
 })
 export class AllJobsV2Component implements OnInit {
-	jobPosts: JobPosts = {
-		docs: [],
-		totalDocs: 0,
-		totalPages: 0,
-		limit: 0,
-	};
+	jobPosts!: JobPosts;
 	params = {};
 	webSiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
@@ -70,7 +65,6 @@ export class AllJobsV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

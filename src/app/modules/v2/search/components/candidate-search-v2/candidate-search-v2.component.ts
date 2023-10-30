@@ -80,6 +80,11 @@ export class CandidateSearchV2Component implements OnInit {
 				}
 				if (listCandidates || this.resetFlag) {
 					this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
+					this.paginationService.setPagination(
+						this.paginationService.pagination.page,
+						data.hits.total.value,
+						this.numberOfCardsToShow,
+					);
 					this.resetFlag = false;
 				}
 			});
@@ -87,7 +92,6 @@ export class CandidateSearchV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 }

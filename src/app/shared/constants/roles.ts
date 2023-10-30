@@ -154,6 +154,7 @@ export const ADMIN_ROLES = {
 	JOB_POST_ON_HOLD: 'jobPost_on_hold',
 	JOB_POST_PUBLISH: 'jobPost_publish',
 	JOB_POST_APPROVE: 'jobPost_Approve',
+	JOB_POST_INVIEWS_JOBS: 'jobPost_inviews_jobs',
 	JOB_POST_CHANGE_HIRING_MANAGERS: 'jobPost_change_hiring_managers',
 	JOB_POST_CHANGE_APPROVERS: 'jobPost_change_approvers',
 	JOB_POST_CHANGE_RECRUITERS: 'jobPost_change_recruiters',
@@ -174,6 +175,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE: 'jobApplication_move_candidate_to_next_stage',
 	CANDIDATE_SEARCH_LIST: 'candidateSearch_list',
 	CANDIDATE_SEARCH_APPLY: 'candidateSearch_apply',
+	CANDIDATE_SEARCH_BLACKLIST: 'candidateSearch_blacklist',
 	CANDIDATE_INTERVIEW_SLOT_UPDATE: 'candidateInterviewSlot_update',
 	INTERVIEW_SHOW_PROFILE: 'interview_show_profile',
 	SALARY_BENEFITS_LIST: 'jobBenefits_list',
@@ -289,6 +291,13 @@ export const ADMIN_ROLES = {
 	CAREER_FAIR_EVENTS_UPDATE: 'careerFairEvent_update',
 	CAREER_FAIR_EVENTS_DELETE: 'careerFairEvent_delete',
 	CAREER_FAIR_EVENTS_DETAILS: 'careerFairEvent_details',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_CREATE: 'expectedMonthlySalaryPercentageRanges_create',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_UPDATE: 'expectedMonthlySalaryPercentageRanges_update',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES_DELETE: 'expectedMonthlySalaryPercentageRanges_delete',
+	INVIEWS_TARGETED_PROFILE_LIST: 'inviewsTargetedProfile_list',
+	INVIEWS_TARGETED_PROFILE_CREATE: 'inviewsTargetedProfile_create',
+	INVIEWS_TARGETED_PROFILE_UPDATE: 'inviewsTargetedProfile_update',
+	INVIEWS_TARGETED_PROFILE_DELETE: 'inviewsTargetedProfile_delete',
 };
 
 export const FIXED_ROLES = {
@@ -368,4 +377,6 @@ export const APPLICANT_ACTIONS_KEYS = {
 	SHOW_JOB_DETAILS: 'show_job_details',
 	APPLY_APPLICANT: 'apply_applicant',
 	SHOW_EVALUATION_FORMS: 'show_evaluation_form',
+	MOVE_CANDIDATE_TO_BLACKLIST: 'move_candidate_to_blacklist',
+	REMOVE_CANDIDATE_FROM_BLACKLIST: 'remove_candidate_from_blacklist',
 };

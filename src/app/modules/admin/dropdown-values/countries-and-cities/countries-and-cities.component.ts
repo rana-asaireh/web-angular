@@ -61,7 +61,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private dictionaryService: DictionaryService,
 		private activatedRoute: ActivatedRoute,
-		private paginationService: PaginationService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -115,6 +115,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 				(res: CountriesList) => {
 					this.loading = false;
 					this.countriesList = res;
+					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 					this.setPagination(this.countriesPagination, res.page, res.totalDocs, res.limit);
 				},
 				() => {
@@ -133,7 +134,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.countriesPagination.collectionSize,
 			this.countriesPagination.pageSize,
 		);
-		this.paginationService.updateURL(this.countriesPagination.page);
+		this.paginationService.changePage(event);
 	}
 
 	selectCountry(country: Country): void {

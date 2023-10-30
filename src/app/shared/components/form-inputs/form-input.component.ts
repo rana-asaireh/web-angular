@@ -13,6 +13,7 @@ export class FormInputComponent implements OnInit {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
+	@Input() isLoading = false;
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() textBoxChange = new EventEmitter<any>();
 	@Output() textBoxBlur = new EventEmitter<any>();
@@ -40,6 +41,7 @@ export class FormInputComponent implements OnInit {
 	@Output() timePickerUpdated = new EventEmitter<any>();
 	@Output() textAreaUpdated = new EventEmitter<any>();
 	@Output() DateSchemaCreated = new EventEmitter();
+	@Output() valueChanged = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;

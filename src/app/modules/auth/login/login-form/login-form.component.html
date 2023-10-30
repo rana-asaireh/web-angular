@@ -43,7 +43,9 @@
 			*ngFor="let loginProvider of loginProviders"
 			[ngClass]="
 				'btn btn-primary social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
-				loginProvider.name
+				loginProvider.name +
+				' ' +
+				currentLanguage
 			"
 			(click)="loginByProvider(loginProvider)"
 			type="button"
@@ -58,6 +60,6 @@
 	</div>
 	<div class="text-center mb-4 font-weight-bold mt-4">
 		<span>{{ 'login.dont_have_account' | translate }}</span>
-		<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'login.sign_up' | translate }}</a>
+		<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'signup.register' | translate }}</a>
 	</div>
 </form>

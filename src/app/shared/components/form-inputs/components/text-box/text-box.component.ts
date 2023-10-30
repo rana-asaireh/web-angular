@@ -6,7 +6,7 @@ import {
 	Output,
 	KeyValueDiffer,
 	KeyValueDiffers,
-	DoCheck,
+	OnChanges,
 	ElementRef,
 	ViewChild,
 	AfterViewInit,
@@ -23,7 +23,7 @@ import { WILD_REGEX } from '@shared/constants/general';
 	templateUrl: './text-box.component.html',
 	styleUrls: ['./text-box.component.scss'],
 })
-export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
+export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() inputUpdated = new EventEmitter<any>();
@@ -157,7 +157,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		}
 	}
 
-	ngDoCheck(): void {
+	ngOnChanges(): void {
 		if (this.input.validation && this.validationDiffer) {
 			// detect changes in this.input.validation
 			const changes = this.validationDiffer.diff(this.input.validation);
@@ -170,6 +170,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		}
 		if (this.input.type !== CONTROLLER_TYPES.EMAIL) {
 			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGEX });
+		}
+		if (this.input?.searchable) {
+			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
 	}
 

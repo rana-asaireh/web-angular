@@ -4,7 +4,10 @@
 		<div
 			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 mb-2 mb-md-0 campany-avatar"
 		>
-			<hyr-logo [logoUrl]="jobDetails?.basic_details?.org_structure?.logo"></hyr-logo>
+			<hyr-logo
+				[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
+				[clickable]="false"
+			></hyr-logo>
 		</div>
 		<div class="d-flex flex-column mx-md-3">
 			<h6 class="font-weight-bold fs-15">
@@ -18,8 +21,8 @@
 				[innerText]="getOrgStructureUnitsName()"
 			></span>
 			<span class=""
-				>{{ jobDetails?.extra_details?.job_city | joinArray }}
-				<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">,</span>
+				>{{ jobDetails?.extra_details?.job_city | joinArray
+				}}<span *ngIf="jobDetails?.extra_details?.job_country?.job_post">{{ 'others.comma' | translate }}</span>
 				{{ jobDetails?.extra_details?.job_country?.job_post }}</span
 			>
 			<span *ngIf="jobDetails?.publishing_date"
@@ -79,7 +82,7 @@
 					<span class="fs-14" *ngIf="item.label === 'joining_date'">{{
 						item.value
 							? (item.value | localizedDate: 'd MMM, y')
-							: ('man_power_plan.immediately' | translate)
+							: ('settings.extra_fields.immediately' | translate)
 					}}</span>
 					<span class="fs-14" *ngIf="item.label === 'driving_license'">
 						{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
@@ -178,11 +181,14 @@
 					{{ field.label | translate }}
 				</h6>
 				<hyr-dynamic-input-painter
-					*ngIf="field.type === inputBuilderTypes.UPLOAD"
+					*ngIf="field.type === inputBuilderTypes.UPLOAD || field.type === inputBuilderTypes.TIME_PICKER"
 					[inputData]="field"
 					[disabled]="true"
 				></hyr-dynamic-input-painter>
-				<span class="fs-14 text-capitalize" *ngIf="field.type !== inputBuilderTypes.UPLOAD">
+				<span
+					class="fs-14 text-capitalize"
+					*ngIf="field.type !== inputBuilderTypes.UPLOAD && field.type !== inputBuilderTypes.TIME_PICKER"
+				>
 					<div *ngFor="let value of field.values">
 						{{ value.value }}
 						<div class="px-2" *ngIf="value.comment">

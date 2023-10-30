@@ -12,7 +12,10 @@
 		[selectedDates]="selectedDates"
 		[editableMode]="editableMode"
 		[jobPost]="jobPost"
+		[isLoading]="isLoading"
 		(refreshApplicant)="refreshApplicant.emit({})"
+		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
+		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
 	></hyr-interview-action-form>
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action
@@ -57,6 +60,22 @@
 		[editMode]="assessmentEditMode"
 	>
 	</hyr-assessment-action-form>
+
+	<hyr-inviews-action-form
+		*ngIf="isInviewsActionVisible"
+		[editableMode]="editableMode"
+		[application]="application"
+		[inviewsInterviewResult]="inviewsInterviewResult"
+		[inviewsJobDetails]="inviewsJobDetails"
+		[inviewsInvitationStatus]="inviewsInvitationStatus"
+		[isInviewsLoading]="isInviewsLoading"
+		[isLoading]="isLoading"
+		[subscription]="inviewsSubscription"
+		(sendInvitation)="sendInvitation($event)"
+		(refreshStatus)="loadInviewsStatus()"
+		(downloadReport)="downloadInviewsReport()"
+		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
+	></hyr-inviews-action-form>
 
 	<div class="row no-gutters p-3">
 		<hyr-button

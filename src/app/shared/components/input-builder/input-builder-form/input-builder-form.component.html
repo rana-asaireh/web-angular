@@ -58,7 +58,11 @@
 					></hyr-form-input>
 				</div>
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isFloat">
-					<hyr-form-input [form]="formGroup" [input]="isEmail"></hyr-form-input>
+					<hyr-form-input
+						[form]="formGroup"
+						[input]="isEmail"
+						(checkboxUpdated)="EmailUpdated()"
+					></hyr-form-input>
 				</div>
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="formGroup.value.isEmail">
 					<hyr-form-input [form]="formGroup" [input]="isUnique"></hyr-form-input>
@@ -177,7 +181,7 @@
 				(checkboxUpdated)="multipleToggleUpdated()"
 			></hyr-dynamic-input-painter>
 		</div>
-		<div class="col-md-12 pt-3 pl-0 flex-grow-auto" *ngIf="inputValues.controls.length">
+		<div class="pt-3 pl-0 flex-grow-auto" *ngIf="inputValues.controls.length">
 			<h4 class="fs-16 font-weight-bold">{{ 'settings.form_builder.choices_list' | translate }}</h4>
 			<div
 				class="d-flex px-0 form-group w-100"

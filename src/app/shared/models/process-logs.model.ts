@@ -48,11 +48,19 @@ export interface ProcessLog {
 		shared_status: Shared[];
 		interview_suggested_dates: InterviewSuggestedDate[];
 	};
+	inviews: InviewsProcessLog[];
 	assessment_submissions: AssessmentSubmission[];
 	created_by: By;
 	updated_by: By;
 	created_at: Date;
 	updated_at: Date;
+}
+
+export interface InviewsProcessLog {
+	report_done: boolean;
+	invitation_id: string;
+	at: Date;
+	jobseeker_full_name: string;
 }
 
 export interface Shared {

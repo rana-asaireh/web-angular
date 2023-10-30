@@ -17,7 +17,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./roles-list.component.scss'],
 })
 export class RolesListComponent implements OnInit {
-	roles: Roles = { docs: [], totalDocs: 0, limit: 0 };
+	roles!: Roles;
 	loading = false;
 	searchQuery: any = {
 		name: '',
@@ -65,16 +65,19 @@ export class RolesListComponent implements OnInit {
 				roles => {
 					this.loaded = true;
 					this.loading = false;
-					this.roles.docs = roles.docs.map((role: Role) => {
-						return {
-							...role,
-							name:
-								((role.is_super || role.fixed) &&
-									role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
-										?.name) ||
-								role.name,
-						};
-					});
+					this.roles = {
+						...roles,
+						docs: roles.docs.map((role: Role) => {
+							return {
+								...role,
+								name:
+									((role.is_super || role.fixed) &&
+										role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
+											?.name) ||
+									role.name,
+							};
+						}),
+					};
 					this.paginationService.setPagination(
 						this.paginationService.pagination.page,
 						roles.totalDocs,
@@ -95,7 +98,6 @@ export class RolesListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		this.loading = true;
 	}
 	onDelete(role: Role): void {

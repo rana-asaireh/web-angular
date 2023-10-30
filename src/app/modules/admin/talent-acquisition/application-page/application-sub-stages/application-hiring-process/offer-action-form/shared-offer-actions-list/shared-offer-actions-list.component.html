@@ -1,7 +1,7 @@
 <hyr-spinner *ngIf="!sharedOffersList"></hyr-spinner>
 <div *ngIf="sharedOffersList">
 	<div class="d-flex flex-wrap">
-		<hyr-shared-search-filters> </hyr-shared-search-filters>
+		<hyr-shared-search-filters (exportExcel)="exportExcel()"> </hyr-shared-search-filters>
 		<hyr-shared-offer-action-item
 			class="flex-grow-1"
 			[sharedOffers]="sharedOffers"
@@ -14,11 +14,11 @@
 
 	<div class="w-100 p-1">
 		<hyr-pagination
-			*ngIf="sharedOffersList && sharedOffersList.totalPages > 1"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
+			[maxSize]="5"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		></hyr-pagination>
 	</div>

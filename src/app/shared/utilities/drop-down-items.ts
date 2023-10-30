@@ -1,7 +1,14 @@
-export function populateDropDownItem(item: any, index: number, valueKey = 'value'): any {
+export function populateDropDownItem(item: any, index: number, valueKey = 'value', language = 'EN'): any {
 	return {
 		id: index,
-		value: item[valueKey] || item.job_seeker || item.job_post || '',
+		value:
+			item.translations?.[language]?.[valueKey] ||
+			item[valueKey] ||
+			item.translations?.[language]?.job_seeker ||
+			item.job_seeker ||
+			item.translations?.[language]?.job_post ||
+			item.job_post ||
+			'',
 		key: item._id,
 	};
 }

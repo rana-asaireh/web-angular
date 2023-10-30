@@ -59,7 +59,7 @@
 		</div>
 	</div>
 	<hyr-pagination
-		*ngIf="folderList && folderList.totalPages > 1"
+		*ngIf="folderList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

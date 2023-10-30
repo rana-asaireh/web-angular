@@ -84,7 +84,6 @@ export class RoutingDocsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	onDelete(routingDoc: RoutingDoc): void {
@@ -100,7 +99,7 @@ export class RoutingDocsListComponent implements OnInit {
 			);
 		} else {
 			modal.componentInstance.body = this.translateService.instant(
-				'settings.offer_settings.delete_form_modal_text_confirm',
+				'settings.survey.delete_form_modal_text_confirm',
 				{
 					form: name,
 				},

@@ -23,13 +23,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./offer-letters-list.component.scss'],
 })
 export class OfferLettersListComponent implements OnInit {
-	offerLettersList: OfferLetters = {
-		_id: '',
-		name: '',
-		docs: [{ _id: '', name: '', content: '', deleted: false }],
-		totalDocs: 0,
-		limit: 0,
-	};
+	offerLettersList!: OfferLetters;
 	loading = false;
 	searchQuery: any = {
 		name: '',
@@ -99,7 +93,6 @@ export class OfferLettersListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	onDelete(form: any): void {
@@ -116,7 +109,7 @@ export class OfferLettersListComponent implements OnInit {
 			);
 		} else {
 			modal.componentInstance.body = this.translateService.instant(
-				'settings.offer_settings.delete_form_modal_text_confirm',
+				'settings.survey.delete_form_modal_text_confirm',
 				{
 					form: name,
 				},

@@ -23,10 +23,11 @@
 				[actions]="actions"
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
-				(tagsAdded)="concatenateTags($event)"
+				(tagsAdded)="generateTags($event)"
 				(applicationRated)="reloadApplication.emit()"
 				(applicationRanked)="reloadApplication.emit()"
 				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
+				(searchSubmitted)="reloadApplication.emit()"
 			></hyr-applicant-actions-list>
 			<span
 				class="text-primary fs-13 pl-3"
@@ -37,7 +38,9 @@
 
 	<div class="row no-gutters w-100">
 		<div
-			class="col-md-5 p-3 outline-none {{ canViewApplicantDetails ? 'cursor-pointer' : '' }}"
+			class="col-md-5 p-3 outline-none {{
+				canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : ''
+			}}"
 			(click)="openApplication()"
 		>
 			<div *ngIf="showJobTitle">
@@ -71,7 +74,9 @@
 				}}</span>
 			</div>
 			<div class="px-md-3 fs-12 text-center" *ngIf="websiteSettings?.matching_score_enabled">
-				<hyr-circle-progress-bar [value]="applicantData?.jobseeker?.score || 0"></hyr-circle-progress-bar>
+				<hyr-circle-progress-bar
+					[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
+				></hyr-circle-progress-bar>
 				<span class="text-headings font-weight-bold fs-12 w-50">{{
 					'talent_acquisition.matching_score' | translate
 				}}</span>
@@ -144,7 +149,7 @@
 	<hyr-candidate-tags-modal
 		[isDisabled]="isTagSubmitButtonDisabled"
 		(closeModal)="closeModal()"
-		(submitTags)="concatenateTags($event)"
+		(submitTags)="generateTags($event)"
 		[jobSeekerData]="applicantData.jobseeker"
 	></hyr-candidate-tags-modal>
 </ng-template>

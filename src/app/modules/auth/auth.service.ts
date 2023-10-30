@@ -4,13 +4,17 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { UserData, User } from '@shared/models/user.model';
+import { UserData, User, EncryptedUserData, UaePassUser } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 import { throwError } from 'rxjs';
 import * as crypto from 'crypto';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { NotificationsService } from '@shared/services/notifications/notifications.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { Router } from '@angular/router';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,7 +28,15 @@ export class AuthService {
 	zoomChannel: BroadcastChannel | null = null;
 	zoomLoginWindow: any;
 	oAuthService!: OAuthService;
-	constructor(private http: HttpClient, private currentUser: CurrentUserService, private injector: Injector) {}
+	constructor(
+		private http: HttpClient,
+		private currentUser: CurrentUserService,
+		private injector: Injector,
+		private notificationService: NotificationsService,
+		private localStorageService: LocalStorageService,
+		private router: Router,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	/**
 	 * Submit login request to get user data
@@ -39,6 +51,7 @@ export class AuthService {
 					email: loginData.email,
 					password: loginData.password,
 					token: loginData.token,
+					uae_pass_token: loginData.uae_pass_token,
 				},
 				this.httpOptions,
 			)
@@ -120,8 +133,18 @@ export class AuthService {
 	 *  Submit a create jobseeker request
 	 * @return Observable
 	 */
-	signupJobseeker(params: any): Observable<any> {
-		return this.http.post(apiPaths.auth.signupJobseeker, params);
+	signupJobseeker(params: any): Observable<User | UserData> {
+		return this.http.post<User | EncryptedUserData>(apiPaths.auth.signupJobseeker, params).pipe(
+			map((user: User | EncryptedUserData) => {
+				if ('token' in user && user.token) {
+					const userData = this.prepareUserData(user);
+					this.currentUser.setUserData(userData, true);
+					return userData;
+				} else {
+					return user as User;
+				}
+			}),
+		);
 	}
 
 	// TODO:: this should be moved to the new registration form module after finishing it
@@ -478,5 +501,52 @@ export class AuthService {
 		} else {
 			return throwError(new Error('userId and token is not valid'));
 		}
+	}
+
+	uaePassLogin(code: string): Observable<UserData | UaePassUser> {
+		return this.http
+			.post<EncryptedUserData | UaePassUser>(apiPaths.auth.uaePassLogin, { code })
+			.pipe(
+				map((encryptedUserData?: EncryptedUserData | UaePassUser) => {
+					if (encryptedUserData && 'user' in encryptedUserData && encryptedUserData.user) {
+						const userData = this.prepareUserData(encryptedUserData);
+						this.currentUser.setUserData(userData, true);
+						return userData;
+					} else {
+						return encryptedUserData as UaePassUser;
+					}
+				}),
+			);
+	}
+
+	uaePassLogout(websiteSettings: WebsiteSettings): void {
+		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
+	}
+
+	onLoginPassed(returnUrl?: string): void {
+		this.notificationService.initializeSocket();
+		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		if (returnUrl) {
+			this.router.navigate([returnUrl]).then(
+				success => {
+					if (!success) {
+						this.navigateToDefaultPage();
+					}
+				},
+				() => {
+					this.navigateToDefaultPage();
+				},
+			);
+		} else {
+			this.navigateToDefaultPage();
+		}
+		if (routeToRedirect) {
+			this.localStorageService.removeSessionStorageItem('routeToRedirect');
+			this.router.navigateByUrl(routeToRedirect);
+		}
+	}
+
+	navigateToDefaultPage(): void {
+		this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 	}
 }

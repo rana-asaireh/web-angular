@@ -109,10 +109,14 @@
 </div>
 
 <!--for group pf related set of checkboxes -->
-<div *ngIf="input.config?.values && input.config?.values.length">
+<div
+	*ngIf="input.config?.values && input.config?.values.length"
+	class="d-flex"
+	[ngClass]="input.config?.checkboxListClasses"
+>
 	<div *ngFor="let checkBox of input.config?.values">
 		<div
-			class="btn-group form-check form-switch d-flex flex-wrap"
+			class="btn-group form-check form-switch d-flex"
 			[ngClass]="input.config?.checkboxListClasses"
 			[formGroup]="form"
 			*ngIf="checkBox?.isCheckBoxShown"
@@ -141,7 +145,7 @@
 							) | translate
 						}}
 					</span>
-					<span *ngIf="!input?.config?.translationsPrefix" class="word-break-all">
+					<span *ngIf="!input?.config?.translationsPrefix" class="break-word">
 						{{ (checkBox.label ? checkBox.label : checkBox.value) | translate }}
 					</span>
 					<span class="text-primary" *ngIf="checkBox?.secondary_label || checkBox?.secondary_label === 0">

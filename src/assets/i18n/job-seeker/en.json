@@ -1,5 +1,8 @@
 {
     "job_seeker": {
+        "reschedule_interview_successfully" : "Reschedule interview request sent successfully ",
+        "reschedule_interview" : "Request Reschedule Interview",
+        "rejection_reason" : "Rejection reason",
         "show_profile" : "Show Profile",
         "expired": "Expired",
         "offer_signed_on_site" : "The job offer has been approved at the company office",
@@ -106,6 +109,8 @@
         "elevator_video": "30-Second Elevator Video",
         "maximum_upload_3_mb": "Maximum Upload Size 3 MB",
         "maximum_upload_5_mb": "Maximum Upload Size 5 MB",
+        "maximum_upload_size" : "Maximum Upload Size {{size}} MB",
+        "allowed_formats" : "Allowed Formats: ",
         "skills_update_success": "skills updated successfully",
         "education_update_success": "Education updated successfully",
         "work_experiences_update_success": "Work Experiences updated successfully",
@@ -132,6 +137,7 @@
         "facebook_url": "facebook",
         "twitter_url": "twitter",
         "whatsapp_url": "whatsapp",
+        "copy_link": "copy link",
         "skype": "skype",
         "linkedin_url_placeholder": "https://linkedin.com/in/",
         "facebook_url_placeholder": "https://facebook.com/",
@@ -192,9 +198,9 @@
         "preview_offer": "Preview Offer",
         "preview_offer_stage": "Preview {{stageName}}",
         "preview_routing_doc": "Preview Routing Doc",
-        "offer_letter": "Offer Letter",
-        "accept_offer": "Accept Offer",
-        "reject_offer": "Reject Offer",
+        "stage_name_reject_offer": "Reject {{stageName}}",
+        "stage_name_accept_offer": "Accept {{stageName}}",
+        "offer":"Offer",
         "error_in_jobs_fetching": "Error in jobs fetching",
         "years_of_experience": "Years of Experience",
         "years_of_experience_from": "Years Of Experience From",
@@ -274,6 +280,7 @@
         "question_submitted_successfully": "Question submitted successfully!",
         "assessment_completed_successfully": "Assessment completed successfully!",
         "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
-        "view_documents":"View Documents"
+        "view_documents":"View Documents",
+        "expected_monthly_salary_percentage_range":"Expected monthly salary percentage range"
     }
 }

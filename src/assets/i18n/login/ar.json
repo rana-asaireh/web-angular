@@ -22,6 +22,7 @@
         "continue_with_facebook": "الإستمرار عن طريق فيسبوك",
         "continue_with_linkedin": "الإستمرار عن طريق لنكدان",
         "continue_with_sso": "الإستمرار عن طريق الSSO",
+        "continue_with_uaepass": "الإستمرار عبر الهوية الرقمية",
         "no_email_found_please_enter_your_email": "لم يتم العثور على ايميل، يرجى ادخال ايميل",
         "mfa_header":"مصادقة متعددة العوامل",
         "scan_qr_Code":"QR امسح رمز",
@@ -34,6 +35,15 @@
         "the_code_will_be_expired_in":"ستنتهي صلاحية الرمز في",
         "didnt_receive_the_code":"لم تتلقى الرمز؟",
         "resend_code":"اعد ارسال الرمز",
-        "code_expired":"انتهت صلاحية الرمز"
+        "code_expired":"انتهت صلاحية الرمز",
+        "account_linked_with_uae_pass": "تم ربط حساب بحساب الهوية الرقمية بنجاح!",
+        "do_you_have_an_account": "هل تمتلك حساب مع ({{companyName}})؟",
+        "uae_pass_hint_1": "سيتم ربط هوية الرقمية الخاص بك بحسابك الموجود على {{companyName}}",
+        "uae_pass_hint_2": "سيتم إنشاء حسابك على {{companyName}} بناءا على معلومات الهوية الرقمية",
+        "uae_pass_hint_3": "ملاحظة: هذه العملية لمرة واحدة فقط، اي عملية تسجيل دخول ﻻحقة عن طريق الهوية الرقمية سيكون بشكل سلس",
+        "uae_pass_modal_header": "الهوية الرقمية - ربط حساب {{companyName}}",
+        "uae_pass_yes": "نعم *",
+        "uae_pass_no": "كلا **",
+        "user_cancelled_login": "قام المستخدم بإلغاء تسجيل الدخول"
     }
 }

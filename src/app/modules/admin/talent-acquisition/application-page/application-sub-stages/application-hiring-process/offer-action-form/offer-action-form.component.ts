@@ -1,4 +1,13 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, Output, EventEmitter } from '@angular/core';
+import {
+	Component,
+	Input,
+	OnChanges,
+	OnInit,
+	SimpleChanges,
+	Output,
+	EventEmitter,
+	ChangeDetectorRef,
+} from '@angular/core';
 import { ApplicationDetailService } from '../../../application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -10,6 +19,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Stage } from '@shared/models/stages.model';
 import { JOB_OFFER_LINK_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -25,13 +35,14 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Input() activeOffer: any;
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerApproved = new EventEmitter<boolean>();
-	isGenerateNewOfferShown = false;
 	isOffersListShown = false;
 	isGenerateNewOfferDisabled = true;
 	isGeneratingNewOfferLabel = false;
 	isOfferApprovedByApprovers = false;
 	isOfferApprovedByJobseeker = false;
+	isOfferEditModeActive = false;
 	stageToView!: Stage;
+	currentStageName = '';
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -39,6 +50,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		private translationService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private ref: ChangeDetectorRef,
 	) {}
 
 	ngOnInit(): void {
@@ -66,6 +78,10 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				this.getApplicationOffers();
 			}
 		}
+		this.currentStageName =
+			this.stageToView?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			this.stageToView?.name ||
+			this.translationService.instant('job_seeker.offer');
 	}
 
 	offerSubmitted($event: any): void {
@@ -77,7 +93,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				() => {
 					this.isGenerateNewOfferDisabled = false;
 					this.isGeneratingNewOfferLabel = false;
-					this.isGenerateNewOfferShown = false;
 					this.getApplicationOffers();
 
 					this.toastService.show(
@@ -94,6 +109,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 					}
 				},
 				() => {
+					this.isOfferEditModeActive = false;
 					this.isGenerateNewOfferDisabled = false;
 					this.isGeneratingNewOfferLabel = false;
 				},
@@ -119,7 +135,6 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 							// if no active offer then show offer form
 							if (!this.activeOffer) {
-								this.isGenerateNewOfferShown = true;
 								this.isOffersListShown = false;
 							} else {
 								this.isOffersListShown = true;
@@ -159,23 +174,41 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		this.applicationDetailService.shareOfferLetter($event).subscribe((response: { data: any; type: string }) => {
 			this.getApplicationOffers(true);
 			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_APPROVERS && $event.approvers?.length) {
-				this.toastMessage('talent_acquisition.offer_shared_with_approver');
+				this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
 			}
 			if (response.type === JOB_OFFER_LINK_TYPES.SHARE_WITH_CANDIDATE) {
-				this.toastMessage('talent_acquisition.offer_shared_with_candidate');
+				this.toastMessage('talent_acquisition.stage_name_shared_with_candidate');
 			}
 		});
+	}
+
+	isGenerateChanged(event: {
+		isGenerateNewOfferDisabled?: boolean;
+		isGeneratingNewOfferLabel?: boolean;
+		isOfferEditModeActive?: boolean;
+	}): void {
+		this.isGenerateNewOfferDisabled =
+			event.isGenerateNewOfferDisabled !== undefined
+				? event.isGenerateNewOfferDisabled
+				: this.isGenerateNewOfferDisabled;
+		this.isGeneratingNewOfferLabel =
+			event.isGeneratingNewOfferLabel !== undefined
+				? event.isGeneratingNewOfferLabel
+				: this.isGeneratingNewOfferLabel;
+		this.isOfferEditModeActive =
+			event.isOfferEditModeActive !== undefined ? event.isOfferEditModeActive : this.isOfferEditModeActive;
+		this.ref.detectChanges();
 	}
 
 	offerApproversUpdated($event: any): void {
 		const canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		if (canUpdateApprovers && !$event.approversUpdated) {
 			this.applicationDetailService.updateOfferApprovers($event).subscribe(() => {
-				this.toastMessage('talent_acquisition.offer_approvers_updated_successfully');
+				this.toastMessage('talent_acquisition.stage_name_approvers_updated_successfully'); //
 				if ($event.updatedApproversThroughShareWithCandidateModal) {
 					this.getApplicationOffers(true);
 					if (this.activeOffer?.approvers_first && $event.approvers?.length) {
-						this.toastMessage('talent_acquisition.offer_shared_with_approver');
+						this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
 					}
 				} else {
 					this.offerShared({
@@ -195,14 +228,16 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	}
 
 	regenerateNewOfferClicked(): void {
-		this.isGenerateNewOfferShown = true;
 		this.isOffersListShown = false;
 	}
 
 	toastMessage(message: string): void {
-		this.toastService.show(this.translationService.instant(message), {
-			classname: 'bg-success text-light',
-			delay: TOAST_DEFAULT_DELAY,
-		});
+		this.toastService.show(
+			this.translationService.instant(message, { stageName: capitalizeSentences(this.currentStageName) }),
+			{
+				classname: 'bg-success text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			},
+		);
 	}
 }

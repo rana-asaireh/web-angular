@@ -40,6 +40,7 @@ export const SALARY_BENEFITS_VALUES = {
 };
 export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
 export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
+export const INACTIVE_INVIEWS_ACCOUNT = 'LOGOUT_USER_BECAUSE_INACTIVE';
 export const COMPOSITE = 'composite';
 export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;
 export const HIDDEN_FIELDS = {
@@ -89,6 +90,7 @@ export const INPUT_ACTION = {
 	UPDATE: 'update',
 };
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
+export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
 export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
 export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
 export const WILD_REGEX = /.*/;
@@ -102,15 +104,18 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
 	FILTER_BY: 'filter_by',
+	FILE_UPLOAD: 'file_upload',
 };
 export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
+export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
 
 export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
 	LINKEDIN: 'linkedin',
 	SSO: 'sso',
+	UAE_PASS: 'uaepass',
 };
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const EXPORTABLE_FIELD_TYPE = {
@@ -177,3 +182,15 @@ export const OFFER_LETTER_VARIABLE_TYPE = {
 	OFFER: 1,
 	ROUTING_DOC: 2,
 };
+
+export const CALENDAR_EVENTS_COLORS = [
+	'#3AA6B9',
+	'#98EECC',
+	'#C38154',
+	'#4F709C',
+	'#8ADBBE',
+	'#8AB4DB',
+	'#8C8ADB',
+	'#C18ADB',
+	'#DB8ABD',
+];

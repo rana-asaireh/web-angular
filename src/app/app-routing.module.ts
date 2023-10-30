@@ -16,6 +16,9 @@ import { TechnicalSettingsLayoutComponent } from './layout/technical-settings-la
 import { IsSystemUserGuard } from './modules/technical-settings/guards/is-system-user.guard';
 import { UserSettingsLayoutComponent } from './layout/user-settings-layout/user-settings-layout.component';
 import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
+import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
+import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
+import { InviewsGuard } from '@v2/inviews/guards/inviews.guard';
 
 const routes: Routes = [
 	{
@@ -27,6 +30,16 @@ const routes: Routes = [
 		path: 'auth',
 		component: UnauthenticatedLayoutComponent,
 		children: [{ path: '', loadChildren: () => import('./modules/auth/auth.module').then(m => m.AuthModule) }],
+	},
+	{
+		path: 'privacy',
+		component: UnauthenticatedLayoutComponent,
+		children: [{ path: '', component: PrivacyComponent }],
+	},
+	{
+		path: 'terms-and-conditions',
+		component: UnauthenticatedLayoutComponent,
+		children: [{ path: '', component: TermsOfServiceComponent }],
 	},
 	{
 		path: 'admin',
@@ -63,6 +76,11 @@ const routes: Routes = [
 				path: 'evaluation-form',
 				loadChildren: () =>
 					import('./modules/admin/evaluation-form/evaluation-form.module').then(m => m.EvaluationFormModule),
+			},
+			{
+				path: 'inviews',
+				loadChildren: () => import('./modules/v2/inviews/inviews.module').then(m => m.InviewsModule),
+				canActivate: [InviewsGuard],
 			},
 			{
 				path: 'survey-builder',

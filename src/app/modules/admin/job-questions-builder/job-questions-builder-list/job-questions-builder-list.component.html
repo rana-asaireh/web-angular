@@ -15,20 +15,20 @@
 		</div>
 	</div>
 
-	<div *ngIf="loaded && !jobQuestionGroupsList.docs.length && !searchQuery.query" class="col-12 h-100">
+	<div *ngIf="loaded && !jobQuestionGroupsList?.docs?.length && !searchQuery.query" class="col-12 h-100">
 		<hyr-no-results-found
-			[noResultsFound]="jobQuestionGroupsList.docs.length === 0"
+			[noResultsFound]="jobQuestionGroupsList?.docs?.length === 0"
 			[icon]="{ name: 'quiz', size: 'fs-40' }"
 			label="settings.job_questions.no_questionnaires_found"
 			wraperClasses="min-vh-100"
 		>
 		</hyr-no-results-found>
 	</div>
-	<hyr-spinner *ngIf="!jobQuestionGroupsList.docs.length"></hyr-spinner>
+	<hyr-spinner *ngIf="!jobQuestionGroupsList?.docs?.length"></hyr-spinner>
 	<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
 		<hyr-list-card
 			class="w-100 p-1 d-block"
-			*ngFor="let form of jobQuestionGroupsList.docs; index as i"
+			*ngFor="let form of jobQuestionGroupsList?.docs; index as i"
 			[label]="form.name"
 			[id]="form._id"
 			(delete)="deleteModal(form)"
@@ -40,7 +40,7 @@
 		></hyr-list-card>
 	</div>
 	<hyr-pagination
-		*ngIf="jobQuestionGroupsList.totalPages > 1"
+		*ngIf="jobQuestionGroupsList"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

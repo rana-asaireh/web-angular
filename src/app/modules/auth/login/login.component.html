@@ -1,10 +1,15 @@
-<div class="login-container d-flex justify-content-center align-items-md-center">
+<div class="login-container d-flex flex-column justify-content-center align-items-md-center">
 	<div class="col-md-5 col-xl-4 p-4 mt-2 mt-md-0 bg-white primary-radius light-shadow">
 		<h3 class="text-center mb-4 mt-2">{{ 'login.sign_in' | translate }}</h3>
 		<span
 			class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
 			*ngIf="sessionInterruptedError"
 			>{{ 'validation.session_interrupted' | translate }}</span
+		>
+		<span
+			class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
+			*ngIf="InviewsAccountInActiveError"
+			>{{ 'inviews.inviews_account_inactive' | translate }}</span
 		>
 		<span
 			class="badge badge-danger text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
@@ -17,17 +22,16 @@
 			(expiredLinkClicked)="onResetLinkClicked($event)"
 			[isLoading]="isLoading"
 			[errorMsg]="errorMsg"
-			[loginProviders]="loginProviders"
+			[loginProviders]="!!uaePassAccessToken ? [] : loginProviders"
 			[isPasswordExpired]="isPasswordExpired"
 			id="login-form"
 		>
 		</hyr-login-form>
-		<div class="fs-12 text-center">
-			{{ 'login.recaptcha_branding' | translate }}
-			<a target="blank" href="https://policies.google.com/privacy">{{ 'login.privacy_policy' | translate }}</a>
-			{{ 'login.and' | translate }}
-			<a target="blank" href="https://policies.google.com/terms">{{ 'login.terms_of_service' | translate }}</a>
-			{{ 'login.apply' | translate }}.
-		</div>
+	</div>
+	<div class="fs-12 text-center py-4">
+		<a target="blank" class="mx-1" routerLink="/privacy">{{ 'login.privacy_policy' | translate }}</a>
+		<a target="blank" class="mx-1" routerLink="/terms-and-conditions">{{
+			'terms_and_conditions.terms_and_conditions' | translate
+		}}</a>
 	</div>
 </div>

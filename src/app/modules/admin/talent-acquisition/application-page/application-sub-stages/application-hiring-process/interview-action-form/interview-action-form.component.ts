@@ -15,7 +15,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -42,7 +42,9 @@ import {
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_SOURCE,
 	MEETING_LINK_TYPES,
+	RESCHEDULE_INTERVIEW_STATUS,
 } from '@shared/constants/stages';
+import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
@@ -66,7 +68,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() bulkInterview = false;
 	@Input() fullWidth = false;
 	@Input() editableMode = true;
+	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
+	@Output() rescheduleInterviewRequested = new EventEmitter();
+	@Output() viewInterviewersCalendarClicked = new EventEmitter();
+	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
 	INTERVIEW_DURATIONS_CUSTOM = INTERVIEW_DURATIONS_CUSTOM;
@@ -116,6 +122,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	websiteSettings!: WebsiteSettings;
 	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
 	selectedInterviewees = 0;
+	microsoftSettingsEnabled = false;
+	language = '';
 	meetingLinkSource: DynamicInput = {
 		key: 'meetingLinkSource',
 		label: 'talent_acquisition.meeting_link_source',
@@ -143,8 +151,10 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormsFormGroup = new FormGroup({});
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
+	interviewListenersFormInputs: DynamicInput[] = [];
 	interviewersLabels: string[] = [];
-	suggestedDates?: { dates: Date[]; by: string; timezone: string; stage: string; _id: string };
+	suggestedDates?: SuggestedDate;
+	candidateSuggestedDates?: SuggestedDate;
 
 	approvers: DynamicInput = {
 		key: 'approvers',
@@ -177,6 +187,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		const today = new Date();
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
@@ -203,6 +214,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;
+			this.microsoftSettingsEnabled = data.microsoft_settings?.enabled;
 			if (this.websiteSettings.interview_evaluation_approval_enabled) {
 				this.loadApprovers();
 			}
@@ -243,6 +255,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			const currentStageId = this.editableMode
 				? this.application.current_stage.stage?._id
 				: this.stageToView?._id;
+			if (currentStageId) {
+				this.loadCandidateSuggestedDatesCurrentStage(currentStageId);
+			}
 			/* This function itrates in reverse to look for nearest profile share stage without any interview between them,
 			 in order to use the profile share suggested dates */
 			let foundCurrentStage = false;
@@ -262,6 +277,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				}
 			}
 		}
+	}
+
+	// to load dates he requested from reschecule interview requests
+	loadCandidateSuggestedDatesCurrentStage(currentStageId: string): void {
+		this.candidateSuggestedDates = this.application.interview_suggested_dates.find(dates => {
+			return dates.stage === currentStageId;
+		});
 	}
 
 	resetInterviewForm(): void {
@@ -458,7 +480,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: timezone.name,
-					value: timezone.name,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
 				};
 			}),
 			config: {
@@ -827,6 +849,16 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				classes: 'w-100',
 			},
 		};
+		const interviewListener: DynamicInput = {
+			key: '',
+			label: '',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+				classes: 'w-100',
+				isSwitch: true,
+			},
+		};
 		const oldSelectedInterviewers = this.evaluationFormInputs.map(input => input.key.replace('evaluationForm', ''));
 		const currentInterviewers = (this.interviewForm.value.interviewers as string[]) || [];
 		const addedInterviewers = currentInterviewers.filter(id => !oldSelectedInterviewers.includes(id));
@@ -838,15 +870,23 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				key: `evaluationForm${interviewerId}`,
 				label: 'talent_acquisition.evaluation_form',
 			});
+			this.interviewListenersFormInputs.push({
+				...interviewListener,
+				key: `listener${interviewerId}`,
+				label: 'talent_acquisition.is_listener',
+			});
 		});
 
 		removedInterviewers.forEach(interviewerId => {
 			const inputKey = `evaluationForm${interviewerId}`;
+			const listenerInputKey = `listener${interviewerId}`;
 			const evaluationFormInputIndex = this.evaluationFormInputs.findIndex(input => input.key === inputKey);
 			if (evaluationFormInputIndex !== -1) {
 				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewersLabels.splice(evaluationFormInputIndex, 1);
+				this.interviewListenersFormInputs.splice(evaluationFormInputIndex, 1);
 				this.evaluationFormsFormGroup.removeControl(inputKey);
+				this.evaluationFormsFormGroup.removeControl(listenerInputKey);
 			}
 		});
 		addedInterviewers.forEach(interviewerId => {
@@ -855,6 +895,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.interviewersLabels.push(interviewerObject.value);
 			}
 		});
+	}
+
+	interviewListenerChanged($event: any, index: number): void {
+		const evaluationFormControl = this.evaluationFormsFormGroup.get(this.evaluationFormInputs[index].key);
+		$event.event?.control?.value
+			? (evaluationFormControl?.disable(), evaluationFormControl?.patchValue(undefined))
+			: (evaluationFormControl?.enable(), evaluationFormControl?.reset());
 	}
 
 	loadLocations(name = ''): Observable<LocationList> {
@@ -893,11 +940,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 		if (this.interviewForm.valid) {
 			const formValue = this.interviewForm.value;
-			const interviewers: { interviewer: string; evaluation_form: string }[] = [];
+			const interviewers: { interviewer: string; evaluation_form: string; listener: boolean }[] = [];
 			formValue.interviewers.forEach((interviewer: string) => {
 				interviewers.push({
 					interviewer,
-					evaluation_form: formValue.evaluationForms[`evaluationForm${interviewer}`],
+					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 				});
 			});
 			formValue.interviewers = interviewers;
@@ -952,10 +1000,22 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = this.interviewersForActiveInterview;
 		modal.componentInstance.application = this.application;
+	}
 
-		modal.result.then(
-			() => {},
-			() => {},
-		);
+	openRescheduleRequestModal(): void {
+		const modal = this.modalService.open(RescheduleInterviewRequestModalComponent, {
+			centered: true,
+			scrollable: true,
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modal.componentInstance.application = this.application;
+		modal.componentInstance.suggestedDates = this.activeInterview?.reschedule_suggestions;
+		modal.result.then((result: { accept: boolean; reason?: string }) => {
+			this.rescheduleInterviewRequested.emit(result);
+		});
+	}
+
+	viewCalendar(): void {
+		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
 	}
 }

@@ -46,4 +46,8 @@ export class NotificationsService {
 	markAsSeen(id: string): Observable<void> {
 		return this.http.put<void>(apiPaths.notifications.markAsSeen.replace('{id}', id), {});
 	}
+
+	markAllAsSeen(): Observable<void> {
+		return this.http.put<void>(apiPaths.notifications.markAllAsSeen, {});
+	}
 }

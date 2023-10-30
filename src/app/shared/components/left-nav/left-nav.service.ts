@@ -42,12 +42,14 @@ export class LeftNavService {
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS),
 			},
 			{
-				section: 'man_power_plane',
+				section: 'man-power-plan',
 				title: 'man_power_plan.jobs',
 				id: '2',
 				icon: '<span class="material-icons">business_center</span>',
 				children: [],
 				link: '/admin/man-power-plan',
+				otherIncludedLinksInsideSection: ['/admin/talent-acquisition', 'agency/application-details'],
+				linksNotToInclude: ['/admin/talent-acquisition/folders', '/admin/talent-acquisition/candidate-search'],
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
@@ -58,7 +60,7 @@ export class LeftNavService {
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
 			},
 			{
-				section: 'man_power_plane',
+				section: 'profile',
 				title: 'others.profile',
 				id: '3',
 				icon: '<span class="material-icons">person_outline</span>',
@@ -68,7 +70,7 @@ export class LeftNavService {
 				hasPermission: true,
 			},
 			{
-				section: 'man_power_plane',
+				section: 'jobs',
 				title: 'man_power_plan.jobs',
 				id: '4',
 				icon: '<span class="material-icons">business_center</span>',
@@ -104,6 +106,7 @@ export class LeftNavService {
 				icon: '<span class="material-icons">business</span>',
 				children: [],
 				link: '/admin/agency/list',
+				otherIncludedLinksInsideSection: ['agency/details'],
 				userType: USER_TYPES.ADMIN,
 				hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
 			},
@@ -208,7 +211,7 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
-										title: 'settings.dropdown_values.marital_status',
+										title: 'settings.dropdown_values.marital_status_v1',
 										link: '/admin/dropdown-values/job-seeker/marital-status',
 										hasPermission: true,
 									},
@@ -250,6 +253,12 @@ export class LeftNavService {
 										title: 'settings.dropdown_values.notice_periods',
 										link: '/admin/dropdown-values/job-seeker/notice-periods',
 										hasPermission: true,
+									},
+									{
+										title: 'settings.dropdown_values.expected_monthly_salary_percentage_ranges',
+										link: '/admin/dropdown-values/job-seeker/expected-salary-percentage-ranges',
+										hasPermission:
+											websiteSettings.upload_cv_expected_salary_percentage_range_enabled,
 									},
 								],
 							},
@@ -308,7 +317,7 @@ export class LeftNavService {
 										hasPermission: true,
 									},
 									{
-										title: 'settings.dropdown_values.marital_status',
+										title: 'settings.dropdown_values.marital_status_v1',
 										link: '/admin/dropdown-values/job-post/marital-status',
 										hasPermission: true,
 									},
@@ -544,6 +553,13 @@ export class LeftNavService {
 						title: 'settings.evaluation_form.evaluation_forms',
 						link: '/admin/evaluation-form',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+					},
+					{
+						title: 'inviews.inviews_targeted_profile',
+						link: '/admin/inviews',
+						hasPermission:
+							websiteSettings?.inviews_settings?.enabled &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST),
 					},
 					{
 						title: 'settings.survey.survey_builder',

@@ -5,6 +5,7 @@ export interface By {
 	_id: string;
 	first_name: string;
 	last_name: string;
+	full_name: string;
 }
 
 export interface Comment {
@@ -17,6 +18,7 @@ export interface Comment {
 	caused_by?: string;
 	rejection_reason?: DropdownItem;
 	type?: string;
+	suggested_dates: string[];
 }
 
 export interface TeamFeed {

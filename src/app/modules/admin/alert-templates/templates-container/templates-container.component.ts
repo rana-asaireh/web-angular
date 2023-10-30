@@ -15,7 +15,7 @@ import { ALERT_TYPE } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { apiPaths } from '@shared/api-paths';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -34,6 +34,7 @@ export class TemplatesContainerComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	dictionaryLanguages: DictionaryLanguage[] = [];
 	selectedLanguage = '';
+	logo!: LogoTheme;
 	constructor(
 		private alertTemplatesService: AlertTemplatesService,
 		private smsTemplatesService: SmsTemplatesService,
@@ -75,6 +76,7 @@ export class TemplatesContainerComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.smsEnabled = settings.sms_settings?.enabled;
 			this.websiteSettings = settings;
+			this.logo = settings.logo;
 		});
 	}
 

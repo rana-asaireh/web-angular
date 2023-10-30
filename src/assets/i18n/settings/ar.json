@@ -5,7 +5,7 @@
         "select_criteria": "اختر معيار",
         "similar_job_titles": "عناوين الوظائف المتشابهة",
         "similar_majors": "التخصصات المتشابهة",
-        "percent": "النسبة المئويه",
+        "percent_v1": "النسبة المئوية",
         "selected_criterias": "المعاير المختارة",
         "total_percentage_should_equal_100": "المجموع الكلي يجب ان يساوي 100",
         "all_scoring_criterias_should_have_percent": "جميع المعاير يجب انت تحتوي على نسبة",
@@ -62,6 +62,7 @@
         "group_deleted_successfully": "تم حذف المجموعة بنجاح",
         "cant_add_field": "لا يمكنك اضافة حقل باستخدام اسم مكرر",
         "are_you_sure_want_to_remove_field": "هل انت متأكد من حذف هذا الحقل؟",
+        "immediately": "فوراً",
         "please_fill_following_fields_before_create_job": "الرجاء تعبئة الحقول الاضافية التالية"
     },
     "reminders": {
@@ -191,6 +192,7 @@
         "gender": "الجنس",
         "visa_status": "حالة التأشيرة",
         "marital_status": "الحالة الحالة الإجتماعية",
+        "marital_status_v1": "الحالة الإجتماعية",
         "skill": "مهارة",
         "language": "لغة",
         "benefit": "ميزة",
@@ -229,6 +231,7 @@
         "locations.delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا الموقع؟",
         "locations.restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا الموقع؟",
         "locations.show_on_map": "أظهر على الخريطة",
+        "locations.show_the_address_on_the_map": "أظهِر العنوان على الخريطة",
         "current_statuses": "الحالات الحالية",
         "performance_results": "نتائج الأداء",
         "key_talents": "المواهب الرئيسية",
@@ -250,12 +253,14 @@
         "hospitals": "المستشفيات",
         "email": "الإيميل",
         "contract_types": "نوع العقود",
-        "contract_periods":"مدة العقود"
+        "contract_periods":"مدة العقود",
+        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
     "theme": {
         "branding_theme": "العلامة التجارية والموضوع",
+        "you_should_upload" : "الشعار للغة المعتمدة مطلوب",
         "logo_branding": "الشعار و العلامه التجارية",
         "logo_theme": "الشعار و القالب",
         "website_social_media": "الموقع و وسائل التواصل الاجتماعي",
@@ -305,6 +310,12 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
+        "jobPost_inviews_jobs" : "وظائف إنفيوز",
+        "inviewsTargetedProfile" : "السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_create" : "إنشاء السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_list" : "قائمة السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_update" : "تعديل السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_delete" : "حذف السمات الخمس الكبرى لإنفيوز",
         "interview_show_profile" : "عرض الملف الشخصي في المقابلات",
         "scoringCriteria": "معيار الترتيب",
         "jobApplication_update_approvers": "تحديث المعتمدين لطلب التوظيف",
@@ -534,6 +545,7 @@
         "jobOffer": "عرض العمل",
         "jobOffer_generate": "إنشاء عرض العمل",
         "jobOffer_approver_action": "إجراء الموافقة على عرض العمل",
+        "jobOffer_initial_signature": "إمكانية إضافة التوقيع الأولي",
         "stageBuilder_create": "منشئ المراحل",
         "jobBenefits": "مزايا/ خصومات الوظيفة",
         "jobBenefits_create": "إنشاء المزايا/ الخصومات للوظيفة",
@@ -720,7 +732,13 @@
         "contractPeriod_create":"انشاء مدة العقد",
         "contractPeriod_update":"تعديل مدة العقد",
         "contractPeriod_delete":"حذف مدة العقد",
-         "Officer": "ضابط التهيئة"
+        "Officer": "ضابط التهيئة",
+        "candidateSearch_blacklist":"قائمة الحجب للمرشح",
+        "expectedMonthlySalaryPercentageRanges":"نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_create":"انشاء نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_update":"تعديل نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع"
+
     },
         "survey": {
             "filled_survey_error_msg": "الاستبيان خاصتك معبأ من قبل",
@@ -1079,7 +1097,6 @@
             "salary_benefits_ar": "مزايا/ خصومات الراتب",
             "show_yearly_benefits": "عرض المزايا/الخصومات السنوية",
             "no_units_found": "لا توجد وحدات",
-            "immediately": "فوراً",
             "in_range_offer_requisition": "طلب العرض وفق النطاق",
             "above_range_offer_requisition": "طلب العرض فوق النطاق",
             "generate_in_candidate_currency": "إنشاء بعملة المرشح",
@@ -1094,6 +1111,7 @@
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
+            "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
             "email_templates": "قوالب البريد الإلكتروني",
             "alert_templates": "قوالب الإشعارات",
             "template_editor": "محرر القوالب",
@@ -1109,7 +1127,9 @@
             "jobseeker_offer_approval": "موافقة الباحث عن العمل على العرض",
             "recruiter_assignment_email": "البريد الإلكتروني لتعيين مسؤول التوظيف",
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
-            "notification_on_publish": "إشعار عند النشر"
+            "notification_on_publish": "إشعار عند النشر",
+            "share_profile": "نشر البيانات",
+            "sla_reminders": "التنبيهات"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1149,7 +1169,7 @@
         "stages_builder": {
             "document_file_upload" : "رفع ملف",
             "optional": "اختياري",
-            "initial_candidate_signature" : "توقيع المرشح الأولي",
+            "initial_signature" : "توقيع الأولي",
             "assessment": "تقييم",
             "officer": "ضابط التهيئة",
             "candidate_approve_tooltip": "متوفر عند الموافقة على المرشح",
@@ -1247,8 +1267,9 @@
          "static_approvers":"الموافقون الثابتون",
           "number_of_approvers":"عدد الموافقين",
            "approver": "الموافق",
-           "hiring manager":"مدير التوظيف"
-
+           "hiring manager":"مدير التوظيف",
+           "level1_incharge": "المستوى 1",
+           "level2_incharge": "المستوى 2"
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
@@ -1403,7 +1424,7 @@
             "icon": "الايقونة",
             "accepted_types": "الانواع المقبولة",
             "with_bar": "مع شريط",
-            "vertical": "أفقي",
+            "vertical_key": "عمودي",
             "is_unique": "فريد",
             "set_as_background": "وضع كخلفية",
             "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
@@ -1415,7 +1436,8 @@
             "minimum_age": "الحد الإدنى للعمر",
             "is_birth_date": "تاريح ميلاد",
             "are_you_sure_you_want_to_copy_this_registration_form": "هل أنت متأكد أنك تريد نسخ نموذج التسجيل؟",
-            "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح"
+            "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح",
+            "timePicker" : "منتقي الوقت"
         },
         "dictionary": {
             "Jobpost" : "رسائل أخطاء طلب الوظيفة",
@@ -1497,7 +1519,7 @@
             "Webhook" : "رسائل أخطاء الويبهوك",
             "Website" : "رسائل أخطاء الموقع الألكتروني",
             "Zoom" : "رسائل أخطاء زوم",
-            "Tags" : "رسائل أخطاء العلامات",           
+            "Tags" : "رسائل أخطاء العلامات",
             "Assessment builder": "منشئ التقييمات",
             "Candidate search": "بحث المرشح",
             "Data translations": "ترجمة البيانات",
@@ -1638,6 +1660,11 @@
         "delete": "حذف",
         "convert_candidate": "تحويل المرشح الى تطبيق ",
         "accept_candidate" : "قبول",
-        "reject_candidate": "رفض"
+        "reject_candidate": "رفض",
+        "mark_all_as_read":"تحديد الكل كمقروء",
+        "notifications":"الإشعارات",
+        "copied":"نُسخ",
+        "unable_to_copy_link":"لا يمكن نسخ الربط",
+        "unable_to_copy":"غير قادر على النسخ"
 }
 }

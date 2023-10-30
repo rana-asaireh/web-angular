@@ -21,8 +21,8 @@
         "no_spaces_only": "المسافات فقط غير مسموح بها",
         "please_confirm_your_account": "يرجى تأكيد حسابك من البريد الإلكتروني المرسل بالفعل",
         "email_unique_validation": "يجب أن يكون البريد الإلكتروني فريدًا",
-        "minimum_value_should_be": "يجب أن تكون القيمة الدنيا",
-        "maximum_value_should_be": "يجب أن تكون القيمة القصوى ",
+        "minimum_value_should_be_v1": "يجب أن تكون القيمة الدنيا",
+        "maximum_value_should_be_v1": "يجب أن تكون القيمة القصوى ",
         "minimum_value_should_be_or_more": "يجب أن تكون القيمة الدنيا {{value}} أو أكثر",
         "maximum_value_should_be_or_less": "يجب أن تكون القيمة القصوى {{value}} أو أقل",
         "password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
@@ -36,6 +36,7 @@
         "blocked_due_to_maximum_failed_login_attempts":"تم قفل الحساب لمدة 30 دقيقة ، حاول مرة أخرى لاحقًا",
         "User not found":"رابط منتهي الصلاحية ",
         "should_be_num_characters":"يجب ان يكون {{value}} احرف",
+        "should_be_a_valid_national_id":"يجب أن تكون صيغة الرقم القومي صالحة",
         "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف",
         "password":  "كلمة السر",
          "expired_system":"انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام"

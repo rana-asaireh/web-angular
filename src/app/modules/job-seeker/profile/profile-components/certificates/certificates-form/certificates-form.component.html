@@ -26,18 +26,16 @@
 		</div>
 		<div class="col-md-6 col-lg-6 my-2">
 			<hyr-form-input
-				[input]="startDate"
-				[controlName]="'start_date'"
-				(dateUpdated)="dateUpdated($event)"
+				[input]="startDates[index]"
+				(dateUpdated)="dateUpdated($event, index)"
 				[form]="certificatesFormGroup(index)"
 			>
 			</hyr-form-input>
 		</div>
 		<div class="col-md-6 col-lg-6 my-2">
 			<hyr-form-input
-				[input]="endDate"
-				[controlName]="'end_date'"
-				(dateUpdated)="dateUpdated($event)"
+				[input]="endDates[index]"
+				(dateUpdated)="dateUpdated($event, index)"
 				[form]="certificatesFormGroup(index)"
 			>
 			</hyr-form-input>
