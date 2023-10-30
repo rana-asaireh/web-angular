@@ -43,13 +43,15 @@
 						</p>
 					</div>
 					<div *ngSwitchCase="'Reviewed'">
-						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }} {{ stage.created_by | fullName }}
+						{{ 'talent_acquisition.candidate_has_been_reviewed_by' | translate }}
+						{{ stage.created_by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
 							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>
 					</div>
 					<div *ngSwitchCase="'Unsuccessful'">
-						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }} {{ stage?.created_by | fullName }}
+						{{ 'talent_acquisition.candidate_has_been_rejected_by' | translate }}
+						{{ stage?.created_by | fullName }}
 						<p class="mt-2 p-2 bg-light-blue-200" *ngFor="let comment of stage?.comments">
 							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
 						</p>

@@ -153,7 +153,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			) {
 				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(JOB_STATUS.SUGGESTED_JOB);
 			} else {
-				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name, this.jobPost);
+				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(
+					this.status?.name,
+					this.jobPost,
+				);
 			}
 			this.canPublishJob();
 		}

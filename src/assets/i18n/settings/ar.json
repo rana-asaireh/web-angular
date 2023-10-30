@@ -316,6 +316,7 @@
         "inviewsTargetedProfile_list" : "قائمة السمات الخمس الكبرى لإنفيوز",
         "inviewsTargetedProfile_update" : "تعديل السمات الخمس الكبرى لإنفيوز",
         "inviewsTargetedProfile_delete" : "حذف السمات الخمس الكبرى لإنفيوز",
+        "interview_show_profile" : "عرض الملف الشخصي في المقابلات",
         "scoringCriteria": "معيار الترتيب",
         "jobApplication_update_approvers": "تحديث المعتمدين لطلب التوظيف",
         "agencies_employees_create": "انشاء موظفي الوكالات",

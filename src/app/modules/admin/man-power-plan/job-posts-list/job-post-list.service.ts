@@ -434,7 +434,7 @@ export class JobPostListService {
 					return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
 				});
 			}
-			
+
 			return [];
 		}
 	}
