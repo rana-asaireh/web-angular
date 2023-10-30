@@ -23,7 +23,7 @@
 						<b class="fs-14" [ngClass]="{ 'font-weight-light': notification.seen }">{{
 							notification.notification_title
 						}}</b>
-						<span class="fs-12">{{ notification.created_at | date: 'd MMM, y HH:mm' }}</span>
+						<hyr-date class="fs-12" [date]="notification.created_at"></hyr-date>
 					</div>
 				</div>
 			</li>

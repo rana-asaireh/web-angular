@@ -55,10 +55,11 @@ export class AddRecruiterModalComponent implements OnInit {
 	});
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.add_recruiters_to_this_job',
-		submitLabel: 'man_power_plan.approve_job_and_assign_recruiter',
+		isCloseButtonShown: false,
+		isSubmitButtonShown: false,
 	};
 	currentUserLanguage = '';
-
+	isLoading = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
@@ -174,6 +175,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		});
 	}
 	onSubmit(): void {
+		this.isLoading = true;
 		if (this.bulkApprove) {
 			this.prepareApiDataForBulkApprove();
 			this.jobPostListService
@@ -185,6 +187,9 @@ export class AddRecruiterModalComponent implements OnInit {
 						this.activeModal.close(1);
 					},
 					() => {},
+					() => {
+						this.isLoading = false;
+					},
 				);
 		} else {
 			this.jobPostListService.assignRecruiter(this.jobPostId, this.form.value.recruiters).subscribe(
@@ -192,6 +197,9 @@ export class AddRecruiterModalComponent implements OnInit {
 					this.activeModal.close(1);
 				},
 				() => {},
+				() => {
+					this.isLoading = false;
+				},
 			);
 		}
 	}

@@ -228,6 +228,9 @@
 								</div>
 							</div>
 						</div>
+						<div *ngIf="!isHiringManagersSelected" class="px-3 mb-2">
+							{{ 'man_power_plan.no_hiring_managers_selected' | translate }}
+						</div>
 					</div>
 					<!-- ------------------------------------------------------------------------------- -->
 

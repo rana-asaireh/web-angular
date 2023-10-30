@@ -48,12 +48,12 @@
 			[visa]="visa"
 			[canUpdate]="canUpdate"
 			[canDelete]="canDelete"
-			(visaDeleted)="getAllVisas()"
+			(visaDeleted)="getAllVisas(paginationService.pagination.page)"
 		>
 		</hyr-visa-management-item>
 	</div>
 	<hyr-pagination
-		*ngIf="visaList && visaList.totalPages > 1"
+		*ngIf="visaList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

@@ -125,6 +125,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
 	selectedInterviewees = 0;
 	microsoftSettingsEnabled = false;
+	language = '';
 	meetingLinkSource: DynamicInput = {
 		key: 'meetingLinkSource',
 		label: 'talent_acquisition.meeting_link_source',
@@ -193,6 +194,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		const today = new Date();
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
@@ -504,7 +506,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: timezone.name,
-					value: timezone.name,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
 				};
 			}),
 			config: {

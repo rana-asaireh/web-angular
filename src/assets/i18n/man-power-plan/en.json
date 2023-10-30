@@ -21,6 +21,7 @@
         "all_applications": "Applications",
         "job_name": "Job Name",
         "org_structure_unit": "Org structure unit",
+        "org_structure_last_unit": "Job unit",
         "job_org_str_name": "Job Org structure name",
         "no_job_selected": "There's no job selected",
         "add_recruiters_to_this_job": "Add recruiters to this job",
@@ -364,6 +365,7 @@
         "approver_can_assign_recruiter":"Approver can assign recruiter",
         "organization_structure":"Organization Structure",
         "view_job_details": "View Job Details",
+        "no_hiring_managers_selected": "* If no hiring managers selected, only the admin can request the job",
         "action":"Action"
     }
 }

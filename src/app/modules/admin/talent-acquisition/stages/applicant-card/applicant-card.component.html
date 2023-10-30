@@ -69,7 +69,7 @@
 						*ngIf="websiteSettings?.matching_score_enabled"
 					>
 						<hyr-circle-progress-bar
-							[value]="applicantData?.jobseeker?.score || 0"
+							[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
 							color="#0577E4"
 						></hyr-circle-progress-bar>
 						<span class="text-headings fs-14">{{ 'talent_acquisition.matching_score' | translate }}</span>

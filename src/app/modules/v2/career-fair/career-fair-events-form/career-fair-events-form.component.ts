@@ -28,6 +28,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		label: 'career_fair_events.event_image',
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		config: {
+			mainHint: 'career_fair_events.job_image',
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			showPreviewContainer: true,
