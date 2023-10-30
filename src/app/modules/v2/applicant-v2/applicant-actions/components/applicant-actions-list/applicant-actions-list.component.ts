@@ -477,6 +477,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	showConfirmModal(actionName: string, message: string): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.header = this.translateService.instant('man_power_plan.action');
 		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
 		modal.componentInstance.modalSchema = {
 			title: this.translateService.instant('talent_acquisition.move'),

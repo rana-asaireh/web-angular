@@ -278,6 +278,7 @@ export class JobActionsComponent implements OnInit {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
+		modalReference.componentInstance.header = this.translate.instant('man_power_plan.action');
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
 		modalReference.result
 			.then(() => {
@@ -288,7 +289,6 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	performAction(action: any): void {
-		console.log(action);
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
 			this.jobRequisitionsSentShowDetails();
