@@ -13,6 +13,7 @@ import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/genera
 })
 export class MainNavMenuService {
 	showMainNav = false;
+	hideSlider = false;
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
 	constructor(private currentUserService: CurrentUserService) {}
@@ -34,7 +35,7 @@ export class MainNavMenuService {
 				id: '1',
 				icon: 'ri-dashboard-3-fill',
 				children: [],
-				link: '/admin/dashboard',
+				link: '/admin/dashboard/job-analytics',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
@@ -692,9 +693,31 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
 					},
 					{
-						title: 'settings.evaluation_form.evaluation_forms',
-						link: '/admin/evaluation-form',
+						title: 'settings.evaluation_form.evaluation_forms_new',
+						link: '/admin/evaluation-form/list',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+
+						children: [
+							{
+								title: 'settings.evaluation_form.evaluation_forms_list',
+								link: '/admin/evaluation-form/list',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+							},
+							{
+								title: 'settings.evaluation_form.evaluation_forms_layouts',
+								link: '/admin/evaluation-form/layout',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST,
+								),
+							},
+							{
+								title: 'settings.evaluation_form.evaluation_forms_themes',
+								link: '/admin/evaluation-form/theme',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EVALUATION_FORM_THEME_LIST,
+								),
+							},
+						],
 					},
 					{
 						title: 'inviews.inviews_targeted_profile',

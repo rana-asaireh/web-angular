@@ -7,13 +7,14 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./arrow-stepper.component.scss'],
 })
 export class ArrowStepperComponent implements OnInit {
-	@Input() subTitle = '';
 	@Input() size = 'lg';
 	@Input() activatePrevious = false;
 	@Input() activeStepIndex = -1;
 	@Input() steps: any;
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
+	@Input() background = 'bg-white';
+
 	@Output() stepSelected = new EventEmitter();
 	LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 

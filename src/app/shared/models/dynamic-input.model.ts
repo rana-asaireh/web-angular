@@ -4,6 +4,7 @@ import { EffectAllowed } from 'ngx-drag-drop';
 import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 import { fileUpload } from './file-upload.model';
 import { DropdownPosition } from '@ng-select/ng-select';
+import { breakPoints } from '@shared/constants/general';
 
 export interface DynamicInput {
 	_id?: string;
@@ -111,6 +112,8 @@ export interface DynamicInputConfigs {
 	customTagHint?: string;
 	boldLabel?: boolean;
 	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
+	horizontalOn?: breakPoints;
+	dateType?: 'range' | 'single';
 }
 
 export interface Validations {

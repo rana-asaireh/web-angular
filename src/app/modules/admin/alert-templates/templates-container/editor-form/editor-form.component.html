@@ -43,7 +43,7 @@
 					</p>
 					<div class="border-bottom px-4 pb-3">
 						<div
-							class="d-inline-block text-heading rounded pt-2 pt-sm-0 pr-2 fs-13"
+							class="d-inline-block text-heading rounded py-2 pt-sm-0 pr-2 fs-13"
 							*ngFor="let variable of emailTemplateVariables"
 						>
 							<hyr-copy
@@ -78,18 +78,14 @@
 		</form>
 	</ng-template>
 </hyr-primary-card-wrapper>
-<div class="d-flex col-12 no-gutters justify-content-end px-0 mt-3 gap-1">
+<div class="d-flex no-gutters justify-content-end px-0 mt-3 gap-1">
 	<hyr-button
-		class="col-2 w-lg-100"
-		[block]="true"
 		type="btn-secondary"
 		*ngIf="canResetTemplate"
 		label="others.reset"
 		(clicked)="resetEmailTemplate()"
 	></hyr-button>
 	<hyr-button
-		class="col-2 w-lg-100"
-		[block]="true"
 		type="btn-secondary"
 		label="settings.email_templates.preview"
 		(clicked)="preview()"
@@ -98,8 +94,6 @@
 	>
 	</hyr-button>
 	<hyr-button
-		class="col-2 w-lg-100"
-		[block]="true"
 		*ngIf="canUpdate"
 		label="settings.email_templates.update"
 		[loading]="isLoading"

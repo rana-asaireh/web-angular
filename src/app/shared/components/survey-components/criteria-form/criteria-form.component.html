@@ -18,7 +18,7 @@
 					<div class="d-flex no-gutters">
 						<div
 							*ngIf="criteria.get(criteriaName.key)"
-							class="col-12 col-sm-10 col-md-8 col-lg-10 col-xl-8"
+							class="col-12 col-sm-10 col-md-8 col-lg-10 col-xl-8 mb-4"
 						>
 							<hyr-form-input
 								controlName="name"
@@ -26,7 +26,7 @@
 								[form]="criteria"
 							></hyr-form-input>
 						</div>
-						<div *ngIf="criterias.controls.length > 1" class="d-none d-sm-flex ml-3">
+						<div *ngIf="criterias.controls.length > 1" class="d-flex ml-auto">
 							<hyr-button
 								type="btn-outline-danger"
 								icon="ri-delete-bin-fill"
@@ -37,7 +37,7 @@
 						</div>
 					</div>
 
-					<div class="d-flex flex-wrap no-gutters mt-4 row-gap-2">
+					<div class="d-flex flex-wrap no-gutters row-gap-2">
 						<div
 							class="col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4 pr-sm-2"
 							*ngIf="criteria.get(criteriaWeight.key)"
@@ -95,36 +95,56 @@
 		</div>
 	</div>
 	<div>
-		<div class="d-flex px-3 pb-3 border-top mt-4 pt-4 justify-content-between align-items-center">
+		<div
+			class="d-flex row-gap-1 flex-wrap px-3 pb-3 border-top mt-4 pt-4 justify-content-between align-items-center"
+		>
 			<hyr-button
 				icon="ri-add-circle-fill"
 				type="btn-secondary"
-				blockOn="sm"
+				[block]="true"
 				size="btn-lg"
+				class="w-lg-100"
 				label="settings.evaluation_form.add_more"
 				(clicked)="addCriteria()"
 			>
 			</hyr-button>
-
-			<hyr-button
-				icon="vertical_align_top"
-				[ngbTooltip]="'settings.form_builder.move_up' | translate"
-				*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== 0"
-				(clicked)="moveUpSectionClicked.emit(criteriaFormIndex)"
-			></hyr-button>
-			<hyr-button
-				icon="vertical_align_bottom"
-				[ngbTooltip]="'settings.form_builder.move_below' | translate"
-				(clicked)="moveDownSectionClicked.emit(criteriaFormIndex)"
-				*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== criteriaFormLength - 1"
-			></hyr-button>
-			<hyr-button
-				type="btn-outline-danger"
-				icon="ri-delete-bin-fill"
-				size="btn-lg"
-				[ngbTooltip]="'settings.form_builder.delete_section' | translate"
-				(clicked)="removeSectionClicked.emit(criteriaFormIndex)"
-			></hyr-button>
+			<div class="d-flex flex-wrap gap-1 w-lg-100">
+				<hyr-button
+					icon="ri-arrow-up-line"
+					type="btn-secondary"
+					size="btn-lg"
+					[block]="true"
+					class="w-lg-100"
+					hideLabelOn="min-lg-d-none "
+					label="settings.form_builder.move_up"
+					[ngbTooltip]="'settings.form_builder.move_up' | translate"
+					*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== 0"
+					(clicked)="moveUpSectionClicked.emit(criteriaFormIndex)"
+				></hyr-button>
+				<hyr-button
+					icon="ri-arrow-down-line"
+					type="btn-secondary"
+					size="btn-lg"
+					[block]="true"
+					class="w-lg-100"
+					label="settings.form_builder.move_below"
+					hideLabelOn="min-lg-d-none "
+					[ngbTooltip]="'settings.form_builder.move_below' | translate"
+					(clicked)="moveDownSectionClicked.emit(criteriaFormIndex)"
+					*ngIf="criteriaFormLength > 1 && criteriaFormIndex !== criteriaFormLength - 1"
+				></hyr-button>
+				<hyr-button
+					type="btn-outline-danger"
+					icon="ri-delete-bin-fill"
+					size="btn-lg"
+					[block]="true"
+					class="w-lg-100"
+					label="settings.form_builder.delete_section"
+					hideLabelOn="min-lg-d-none "
+					[ngbTooltip]="'settings.form_builder.delete_section' | translate"
+					(clicked)="removeSectionClicked.emit(criteriaFormIndex)"
+				></hyr-button>
+			</div>
 		</div>
 	</div>
 </div>

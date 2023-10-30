@@ -30,12 +30,12 @@
 			></hyr-button>
 		</div>
 		<hyr-spinner *ngIf="!sharedJobsList"></hyr-spinner>
-		<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-2 row-cols-xxl-2 mt-3">
+		<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-2 row-cols-xxl-2 mt-3 mx-n2">
 			<hyr-primary-card-wrapper
 				[showHeader]="false"
 				[withPadding]="false"
-				class="w-100 px-0 py-1 d-block"
-				*ngFor="let sharedJob of sharedJobsList.docs"
+				class="w-100 px-2 py-1 d-block"
+				*ngFor="let sharedJob of sharedJobsList?.docs"
 			>
 				<ng-template #itemTemplate>
 					<hyr-shared-job-item [sharedJob]="sharedJob" [agency]="agencyId"></hyr-shared-job-item>

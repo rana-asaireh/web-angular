@@ -29,6 +29,7 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		this.formatJobseekerDisplayData();
+		this.getProfileImage();
 	}
 
 	formatJobseekerDisplayData(): void {

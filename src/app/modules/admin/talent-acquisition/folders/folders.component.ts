@@ -100,9 +100,7 @@ export class FoldersComponent implements OnInit {
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			folder.deleted
-				? 'talent_acquisition.restore_folder_confirmation_title'
-				: 'talent_acquisition.delete_folder_confirmation_title',
+			folder.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
 			folder.deleted

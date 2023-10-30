@@ -10,7 +10,7 @@
 	</div>
 	<ng-container *ngIf="!schema.customView">
 		<div class="mb-4 text-left">
-			<div class="d-flex flex-wrap row-gap-2" [ngClass]="schema.fullWidth ? 'mx-n3' : ' mx-n2'">
+			<div class="d-flex flex-wrap row-gap-2" [ngClass]="schema.fullWidth ? 'no-gutters' : ' mx-n2'">
 				<ng-container *ngFor="let field of schema?.fields">
 					<div
 						[ngClass]="schema?.fullWidth ? 'col-12' : 'col-12 col-lg-6 col-xl-4 px-2'"
@@ -162,6 +162,7 @@
 
 											<span
 												*ngIf="!last && fields.separator"
+												class="text-color"
 												[ngClass]="[fields?.withSpacing??'']"
 												>{{ fields.separator | translate }}</span
 											>

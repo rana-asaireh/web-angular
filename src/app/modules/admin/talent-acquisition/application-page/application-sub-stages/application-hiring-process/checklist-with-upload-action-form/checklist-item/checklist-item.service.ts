@@ -24,8 +24,10 @@ export class ChecklistItemService {
 				config: {
 					accept: '*',
 					hideTopLabel: true,
-					fileUploadType: 'with-button',
+					fileUploadType: 'as-button',
 					showPreviewContainer: false,
+					fileUploadBtnType: 'btn-primary',
+					fileUploadBtnWithoutInputLabel: true,
 				},
 			});
 		}

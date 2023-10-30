@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JobSeekers } from '@shared/models/applicant';
@@ -15,6 +15,10 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FormGroup } from '@angular/forms';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-career-fair-event-details',
@@ -45,6 +49,10 @@ export class CareerFairEventDetailsComponent implements OnInit {
 		public paginationService: PaginationService,
 		private filtersV2Service: FiltersV2Service,
 		private websiteSettingsService: WebsiteSettingsService,
+		private translateService: TranslateService,
+		private toastService: ToastService,
+		private modalService: NgbModal,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -79,6 +87,21 @@ export class CareerFairEventDetailsComponent implements OnInit {
 				this.careerFairEvent = data;
 				this.loadCandidates();
 			});
+	}
+
+	deleteEvent(event: CareerFairEvent): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant('career_fair_events.delete_confirmation_msg');
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+
+		modal.result.then(() => {
+			this.careerFairEventsService.deleteEvent(event._id, !!event.deleted).subscribe(() => {
+				this.toastService.show(this.translateService.instant('career_fair_events.event_deleted_successfully'), {
+					classname: 'bg-success text-light',
+				});
+				this.router.navigate(['/admin/career-fair-events']);
+			});
+		});
 	}
 
 	changePage(page: number): void {

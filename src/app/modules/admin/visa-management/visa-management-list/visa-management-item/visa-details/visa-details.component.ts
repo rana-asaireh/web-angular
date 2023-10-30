@@ -12,7 +12,7 @@ import { VisaManagementItemGetModel } from '@shared/models/visa-management.model
 })
 export class VisaDetailsComponent implements OnInit {
 	@Input() visa!: VisaManagementItemGetModel;
-	formattedAllowedNationalities = '';
+	formattedAllowedNationalities: string[] = [];
 	modalSchema: ModalWrapper = {
 		title: 'settings.visa_management.visa_details',
 		isSubmitButtonShown: false,
@@ -25,14 +25,12 @@ export class VisaDetailsComponent implements OnInit {
 		this.formattedAllowedNationalities = this.formatAllowedNationalities(this.visa.allowed_nationality);
 	}
 
-	formatAllowedNationalities(allowedNationalities: DropdownListItem[]): string {
-		return allowedNationalities
-			.map(allowedNationality =>
-				allowedNationality.translations &&
-				allowedNationality.translations[this.translateService.currentLang.toLocaleUpperCase()]
-					? allowedNationality.translations[this.translateService.currentLang.toLocaleUpperCase()].job_seeker
-					: allowedNationality.job_seeker,
-			)
-			.join(', ');
+	formatAllowedNationalities(allowedNationalities: DropdownListItem[]): string[] {
+		return allowedNationalities.map(allowedNationality =>
+			allowedNationality.translations &&
+			allowedNationality.translations[this.translateService.currentLang.toLocaleUpperCase()]
+				? allowedNationality.translations[this.translateService.currentLang.toLocaleUpperCase()].job_seeker
+				: allowedNationality.job_seeker,
+		);
 	}
 }

@@ -1,35 +1,45 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column pt-2 benefits-container" *ngIf="benefits">
-			<div class="p-2 bg-white primary-border mb-2" *ngFor="let benefit of benefits; let index = index">
-				<div class="d-flex flex-column w-100">
-					<div class="d-flex mb-1 justify-content-between">
-						<label class="font-weight-bold text-headings">
+		<div class="d-flex flex-column benefits-container" *ngIf="benefits">
+			<div
+				*ngFor="let benefit of benefits; let index = index; let last = last"
+				[ngClass]="{ 'border-bottom pb-3 mb-3': !last }"
+			>
+				<div class="d-flex justify-content-between w-100">
+					<div class="d-flex flex-column row-gap-1">
+						<div class="font-weight-bold text-headings">
 							{{ 'settings.offer_settings.benefit' | translate }} {{ index + 1 }}
-						</label>
-						<hyr-button (clicked)="activeModal.close(benefit)" label="others.select"> </hyr-button>
-					</div>
-					<div class="d-flex flex-column fs-14" *ngFor="let jobBenefit of benefit.benefits">
-						<div class="p-3 bg-body">
-							<label class="text-body pr-2 m-0">{{ jobBenefit.name }}</label>
-							<span class="text-body px-3">
-								{{ jobBenefit.value | number: '1.0-2' }} {{ currency }}
-								{{ jobBenefit.percentage ? '(' + jobBenefit.percentage + ')' : '' }}
-							</span>
 						</div>
-						<div
-							class="px-3 pb-2 bg-body"
-							*ngIf="jobBenefit.sub_benefits && jobBenefit.sub_benefits.length"
-						>
-							<label class="font-weight-bold">{{
-								'settings.offer_settings.sub_benefits_new' | translate
-							}}</label>
-							<div class="d-flex" *ngFor="let subBenefits of jobBenefit.sub_benefits">
-								<label class="pr-2">{{ subBenefits.name }} </label>
-								<span>{{ subBenefits.percentage }}</span>
+						<div class="fs-14" *ngFor="let jobBenefit of benefit.benefits">
+							<div>
+								<span class="text-color fs-14 font-weight-bold text-capitalize">
+									{{ jobBenefit.name }} :
+								</span>
+								<span class="text-color fs-14">
+									{{ jobBenefit.value | number: '1.0-2' }} {{ currency }}
+									{{ jobBenefit.percentage ? '(' + jobBenefit.percentage + ')' : '' }}
+								</span>
+							</div>
+							<div
+								class="d-flex flex-column row-gap-1"
+								*ngIf="jobBenefit.sub_benefits && jobBenefit.sub_benefits.length"
+							>
+								<span class="font-weight-bold">
+									{{ 'settings.offer_settings.sub_benefits_new' | translate }}
+								</span>
+								<div
+									class="d-flex flex-column fs-14"
+									*ngFor="let subBenefits of jobBenefit.sub_benefits"
+								>
+									<span class="text-color fs-14 font-weight-bold text-capitalize">
+										{{ subBenefits.name }}
+									</span>
+									<span class="text-color fs-14"> >{{ subBenefits.percentage }}</span>
+								</div>
 							</div>
 						</div>
 					</div>
+					<hyr-button (clicked)="activeModal.close(benefit)" label="others.select"> </hyr-button>
 				</div>
 			</div>
 		</div>

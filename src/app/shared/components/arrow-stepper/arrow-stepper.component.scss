@@ -1,73 +1,33 @@
-// @import 'src/app/styles/variables';
-
-// .stepper {
-// 	overflow-x: hidden;
-// 	padding: 0;
-// 	list-style: none;
-// 	position: relative;
-
-// 	&::before {
-// 		position: absolute;
-// 		top: 0;
-// 		left: 0;
-// 		height: 100%;
-// 		content: '';
-// 		width: calc(100% - 20px);
-// 		background: #fff;
-// 	}
-// }
-
-// .stepper-item {
-// 	flex: 100%;
-// 	background: $body-bg;
-// 	margin-bottom: 15px;
-// 	margin-left: -10px;
-// 	clip-path: polygon(20px 50%, 0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%);
-// 	&.lg {
-// 		max-height: 50px;
-// 		min-height: 40px;
-// 		max-width: 200px;
-// 	}
-// 	&.sm {
-// 		max-height: 40px;
-// 		min-height: 30px;
-// 		max-width: 150px;
-// 	}
-
-// 	&.current {
-// 		background: #fff;
-// 		font-weight: bold;
-// 	}
-
-// 	&:first-child {
-// 		margin-left: -20px;
-// 		&.lg {
-// 			max-width: 215px;
-// 		}
-// 		&.sm {
-// 			max-width: 160px;
-// 		}
-// 		background: $body-bg;
-// 	}
-
-// 	span {
-// 		display: inline-block;
-// 		max-width: 82%;
-// 		white-space: nowrap;
-// 		overflow: hidden;
-// 		text-overflow: ellipsis;
-// 	}
-// }
-
-// :host-context([dir='rtl']) {
-// 	.stepper-item {
-// 		margin-right: -10px;
-// 		margin-left: inherit;
-// 		clip-path: polygon(0px 50%, 20px 0%, calc(100% - 0px) 0%, 90% 50%, calc(100% - 0px) 100%, 20px 100%);
-
-// 		&:first-child {
-// 			margin-right: -20px;
-// 			margin-left: inherit;
-// 		}
-// 	}
-// }
+.stepper-item {
+	min-height: 70px;
+	width: 164px;
+	&:first-child {
+		-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 0% 50%, 0% 0%);
+		clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 0% 50%, 0% 0%);
+		margin-left: 0 !important;
+	}
+	&:last-child {
+		-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 10% 100%, 0% 50%, 0% 0%);
+		clip-path: polygon(100% 0, 100% 50%, 100% 100%, 0% 100%, 10% 50%, 0% 0%);
+	}
+	-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
+	clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
+	margin-left: -10px !important;
+}
+:host-context([dir='rtl']) {
+	.stepper-item {
+		&:first-child {
+			-webkit-clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
+			clip-path: polygon(100% 0%, 100% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
+			margin-right: 0 !important;
+		}
+		&:last-child {
+			-webkit-clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
+			clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 0% 100%, 0% 50%, 0% 0);
+		}
+		-webkit-clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 10 0%, 0% 50%, 10% 0);
+		clip-path: polygon(100% 0%, 90% 50%, 100% 100%, 10% 100%, 0% 50%, 10% 0);
+		margin-left: 0 !important;
+		margin-right: -10px !important;
+	}
+}

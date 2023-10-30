@@ -51,8 +51,8 @@ export class InterviewListHistoryModalComponent implements OnInit {
 	viewApprovers(interview: InterviewGETModel): void {
 		const modal = this.modalService.open(EvaluationApproversModalComponent, {
 			centered: true,
-			size: 'xl',
 			scrollable: true,
+			size: 'lg',
 			windowClass: 'modal-dialog-scrollable',
 		});
 

@@ -27,7 +27,6 @@ export class SubmitAgencyModalComponent implements OnInit {
 	@Input() agency!: Agency;
 	@Input() websiteSettings!: WebsiteSettings;
 	modalSchema: ModalWrapper = {
-		title: 'agency.add_new_agency',
 		submitLabel: 'others.add',
 		size: 'lg',
 		isSubmitButtonShown: true,
@@ -116,13 +115,19 @@ export class SubmitAgencyModalComponent implements OnInit {
 		this.getCountriesList();
 		if (this.agency) {
 			this.action = 'update';
-			this.modalSchema.title = 'agency.edit_agency';
+			this.modalSchema.title = 'settings.dropdown_values.update';
 			this.modalSchema.submitLabel = 'others.update';
 			this.fillFormValues();
 			if (this.email.config) {
 				this.email.config.isDisabled = true;
 			}
 		} else {
+			this.modalSchema.title = this.translateService.instant(
+				'settings.dropdown_values.create_new_dropdown_value',
+				{
+					dropdown_value: this.translateService.instant('agency.agency'),
+				},
+			);
 			this.initializeForm();
 			if (this.websiteSettings) {
 				this.setDefaultValues(this.websiteSettings);
@@ -238,6 +243,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 	}
 
 	createOrUpdateAgency(): void {
+		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: true };
 		}
@@ -247,16 +253,16 @@ export class SubmitAgencyModalComponent implements OnInit {
 					classname: 'bg-success text-light',
 				});
 				this.activeModal.close();
-				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false };
 			});
+			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
 		} else if (this.agency) {
 			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(() => {
 				this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
 					classname: 'bg-success text-light',
 				});
 				this.activeModal.close();
-				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false };
 			});
+			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
 		}
 	}
 }

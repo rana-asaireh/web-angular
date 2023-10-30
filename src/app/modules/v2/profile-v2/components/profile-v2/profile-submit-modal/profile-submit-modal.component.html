@@ -1,17 +1,15 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitSection()" [isLoading]="isLoading">
 	<ng-template #itemTemplate>
-		<div class="mx-n3">
-			<hyr-registration-form-section-form
-				[registrationSection]="schema"
-				[formSections]="[schema]"
-				[sectionIndex]="0"
-				[registrationFormStep]="RegistrationFormStep"
-				[sectionsFormArray]="sectionFormArray"
-				[profileData]="fields"
-				[websiteSettings]="websiteSettings"
-				[withTranslationPrefix]="false"
-				[showMainTitles]="false"
-			></hyr-registration-form-section-form>
-		</div>
+		<hyr-registration-form-section-form
+			[registrationSection]="schema"
+			[formSections]="[schema]"
+			[sectionIndex]="0"
+			[registrationFormStep]="RegistrationFormStep"
+			[sectionsFormArray]="sectionFormArray"
+			[profileData]="fields"
+			[websiteSettings]="websiteSettings"
+			[withTranslationPrefix]="false"
+			[showMainTitles]="false"
+		></hyr-registration-form-section-form>
 	</ng-template>
 </hyr-modal-wrapper>

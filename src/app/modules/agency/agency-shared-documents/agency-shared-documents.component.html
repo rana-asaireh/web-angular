@@ -1,7 +1,7 @@
 <div class="d-flex flex-column px-2 mt-2">
 	<hyr-page-header-wrapper [canShowFilter]="false" [canShowSearch]="false">
 		<ng-template #item>
-			<div class="d-flex flex-column flex-md-row align-content-start align-items-md-center gap-1">
+			<div class="d-flex justify-content-md-start justify-content-xl-end w-100">
 				<hyr-button
 					*ngIf="canCreate"
 					icon="ri-add-circle-fill"
@@ -32,7 +32,11 @@
 							{{ document?.file_name }}
 						</div>
 						<div class="mb-1 text-heading fs-14">{{ document?.description }}</div>
-						<div *ngIf="document?.at" class="text-heading fs-14">
+						<div
+							*ngIf="document?.at"
+							class="text-heading fs-14"
+							[ngClass]="{ 'pt-3 pt-sm-0': !document?.description }"
+						>
 							{{ 'talent_acquisition.uploaded_date' | translate }}:
 							{{ document?.at | localizedDate: 'd MMM, y' }}
 						</div>

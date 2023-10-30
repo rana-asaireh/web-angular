@@ -17,11 +17,11 @@
         "event_restored_successfully": "Event was restored successfully!",
         "restore_confirmation_msg": "Are you sure you want to restore this event?",
         "delete_confirmation_msg": "Are you sure you want to delete this event?",
-        "add_new_event": "Add New Event",
+        "create_new_event": "Create New Event",
         "create": "Create event",
         "update": "Update event",
         "inactive": "Inactive",
-        "event_details": "Career Fair Event Details",
+        "event_details": "Event Details",
         "download_career_fair_report": "Download Career fair report",
         "advanced_filter": "Advanced Filter",
         "applied_candidates": "Applied candidates using the career fair",
@@ -29,7 +29,7 @@
         "not_completed": "Not Completed",
         "view_profile": "View profile",
         "your_account_was_created_successfully": "Your account was created successfully!",
-        "job_image": "Job Image",
+        "event_image": "Event Image",
         "user_already_exists": "Applied to career event successfully, You already have user in the system",
         "new_user_created": "New user created successfully, Please check your email to complete your registration",
         "Career fair event not found": "Career fair event not found",
@@ -41,6 +41,7 @@
         "registered_date": "Registered Date",
         "qr_code":"QR Code",
         "download_qr_code":"Download QR Code",
-        "applicant_photo":"applicant-photo"
+        "applicant_photo":"applicant-photo",
+        "status":"Status"
     }
 }

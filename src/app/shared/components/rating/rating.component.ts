@@ -10,6 +10,7 @@ export class RatingComponent implements OnInit {
 	@Input() max = 5;
 	@Input() readonly = true;
 	@Input() classes = ['text-gold'];
+	@Input() showText = false;
 
 	@Output() rateChanged = new EventEmitter<any>();
 

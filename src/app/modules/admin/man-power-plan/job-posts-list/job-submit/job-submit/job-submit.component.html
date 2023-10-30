@@ -72,7 +72,6 @@
 		class="mr-2"
 	></hyr-button>
 	<hyr-button
-		(clicked)="submitJobForm()"
 		*ngIf="!isCopy && !hideSaveButton && suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
 		(clicked)="checkForCommentAndSubmitJobForm()"
 		[label]="

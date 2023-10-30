@@ -104,13 +104,13 @@ export class CareerFairEventItemComponent implements OnInit {
 				key: 'openQrCodeModal',
 				label: 'career_fair_events.download_qr_code',
 				icon: 'ri-qr-code-line',
-				isAllowed: !this.isShowDetails && !!this.event?.link,
+				isAllowed: !!this.event?.link && !this.event.deleted,
 			},
 			{
 				key: 'copyLink',
 				label: 'others.copy_url',
 				icon: 'ri-link',
-				isAllowed: !this.isShowDetails && !!this.event?.link,
+				isAllowed: !!this.event?.link && !this.event.deleted,
 			},
 			{
 				key: 'updateEvent',
@@ -128,7 +128,7 @@ export class CareerFairEventItemComponent implements OnInit {
 				key: 'deleteEvent',
 				label: this.event.deleted ? 'others.restore' : 'others.delete',
 				icon: this.event.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill',
-				isAllowed: !this.isShowDetails && this.canDelete,
+				isAllowed: this.canDelete,
 				buttonType: this.event.deleted ? 'btn-outline-dark' : 'btn-outline-danger',
 			},
 		];

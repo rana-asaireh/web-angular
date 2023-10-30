@@ -24,7 +24,10 @@ export type buttonType =
 	| 'btn-outline-dark-primary'
 	| 'btn-outline-dark-border-primary-icon'
 	| 'btn-dark-green'
-	| 'btn-outline-dark-danger-text';
+	| 'btn-outline-dark-danger-text'
+	| 'btn-pink-light'
+	| 'btn-green-light'
+	| 'btn-purple-light';
 
 export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg' | 'btn-xl';
 export type buttonBlockOn = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';

@@ -10,6 +10,7 @@ import { Subject } from 'rxjs';
 import { DashboardDataModel, MonthlyDashboard, MonthlyData } from '@shared/models/dashboard-data.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -17,6 +18,19 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 	styleUrls: ['./dashboard-wrapper.component.scss'],
 })
 export class DashboardWrapperComponent implements OnInit, OnDestroy {
+	specialtyLevel = {
+		key: 'specialty_level',
+		placeholder: '',
+		label: 'internal_database.specialty_level',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.SPECIALTY_LEVEL,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+		validations: {
+			exists: false,
+		},
+		options: [],
+	};
+
 	analytics!: DashboardDataModel;
 	countriesData: any[] = [];
 	requisitionStatistics = {};

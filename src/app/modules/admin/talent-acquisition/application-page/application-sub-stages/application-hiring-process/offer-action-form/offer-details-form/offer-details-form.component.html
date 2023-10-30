@@ -1,43 +1,52 @@
-<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="h-100 pb-4 border-bottom">
-	<div class="row no-gutters justify-content-between h-100">
-		<div class="col-12 col-xl-3 py-3 border-right border-bottom">
-			<div class="mx-3">
-				<div class="font-weight-bold">
-					<h5 class="fs-16 text-capitalize">
-						{{ 'talent_acquisition.offer_information_stage' | translate: { stageName } }}
-					</h5>
-					<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
-						<div class="form-group" *ngIf="salaryScaleLevelInputs && salaryScaleLevelInputs[index]">
-							<label class="col-12 px-0">
-								{{ salaryScaleLevelInputs[index].label }}
-							</label>
-							<hyr-form-input
-								[controlName]="'name'"
-								[input]="salaryScaleLevelInputs[index]"
-								[form]="levelGroup(index)"
-								(dropdownChanged)="salaryScaleLevelChanged()"
-							></hyr-form-input>
+<form [formGroup]="formGroup" class="h-100">
+	<div class="row no-gutters justify-content-between h-100 row-gap-2">
+		<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true" class="col-12 col-xxl-4 pr-xxl-2">
+			<ng-template #headerTemplate>
+				<ul ngbNav #nav="ngbNav" class="gap-2" [(activeId)]="activeOfferInformationTab">
+					<li ngbNavItem="offer_information">
+						<a ngbNavLink>{{ 'talent_acquisition.offer_information' | translate }} </a>
+					</li>
+					<li ngbNavItem="calculate_benchmark">
+						<a ngbNavLink>{{ 'talent_acquisition.calculate_benchmark' | translate }}</a>
+					</li>
+				</ul>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<div *ngIf="activeOfferInformationTab === 'offer_information'" class="pb-3">
+					<div class="d-flex flex-column row-gap-2 border-bottom px-3 pb-3 my-3">
+						<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
+							<ng-container *ngIf="salaryScaleLevelInputs && salaryScaleLevelInputs[index]">
+								<label class="col-12 px-0">
+									{{ salaryScaleLevelInputs[index].label }}
+								</label>
+								<hyr-form-input
+									[controlName]="'name'"
+									[input]="salaryScaleLevelInputs[index]"
+									[form]="levelGroup(index)"
+									(dropdownChanged)="salaryScaleLevelChanged()"
+								></hyr-form-input>
+							</ng-container>
 						</div>
 					</div>
-				</div>
-				<div>
-					<div *ngIf="offerInformation" class="mt-3 mb-2">
-						<h6>{{ 'talent_acquisition.salary_scale' | translate }}</h6>
+
+					<div *ngIf="offerInformation" class="d-flex flex-column border-bottom px-3 pb-3 my-3">
+						<span class="font-weight-bold mb-2">{{ 'talent_acquisition.salary_scale' | translate }}</span>
 						<span>{{ salaryScale.label }}</span>
 					</div>
 
-					<div>
-						<h5 class="fs-16 text-capitalize">
-							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName } }}
-						</h5>
-						<hyr-form-input
-							[input]="offerLettersInput"
-							[form]="formGroup"
-							(dropdownChanged)="offerLetterChanged($event)"
-							(dropDownSearch)="offerLettersSearched($event)"
-						></hyr-form-input>
-						<div class="mt-3" *ngIf="withRoutingDoc">
+					<div class="d-flex flex-column row-gap-1 border-bottom px-3 pb-3 my-3 text-capitalize">
+						<span class="font-weight-bold mb-2">
+							{{ 'talent_acquisition.offer_details_stage' | translate: { stageName: stageName } }}
+						</span>
+						<div class="d-flex flex-column row-gap-3">
 							<hyr-form-input
+								[input]="offerLettersInput"
+								[form]="formGroup"
+								(dropdownChanged)="offerLetterChanged($event)"
+								(dropDownSearch)="offerLettersSearched($event)"
+							></hyr-form-input>
+							<hyr-form-input
+								*ngIf="withRoutingDoc"
 								[input]="routingDocInput"
 								[form]="formGroup"
 								(dropdownChanged)="routingDocChanged($event)"
@@ -46,150 +55,208 @@
 						</div>
 					</div>
 
-					<ng-container *ngIf="offerInformation">
-						<div class="mt-3 mb-2">
+					<div
+						*ngIf="offerInformation"
+						class="d-flex flex-column row-gap-2 border-bottom px-3 pb-3 my-3 text-capitalize"
+					>
+						<div class="border p-3 rounded">
 							<h6>{{ 'talent_acquisition.project_name' | translate }}</h6>
-							<span>{{ offerInformation?.job_post?.basic_details?.org_structure?.name }}</span>
+							<span class="fs-14">
+								{{ offerInformation?.job_post?.basic_details?.org_structure?.name }}
+							</span>
 						</div>
-						<div class="mt-3 mb-2">
+						<div class="border p-3 rounded">
 							<h6>{{ 'talent_acquisition.project_location' | translate }}</h6>
-							<span>{{
-								offerInformation?.job_post.extra_details?.job_city[0]?.translations
-									? offerInformation?.job_post.extra_details?.job_city[0]?.translations[LANGUAGE]
-											?.job_post
-									: (offerInformation?.job_post.extra_details?.job_city | joinArray)
-							}}</span>
+							<span class="fs-14">
+								{{
+									offerInformation?.job_post.extra_details?.job_city[0]?.translations
+										? offerInformation?.job_post.extra_details?.job_city[0]?.translations[LANGUAGE]
+												?.job_post
+										: (offerInformation?.job_post.extra_details?.job_city | joinArray)
+								}}
+							</span>
 							<span
 								*ngIf="
 									offerInformation?.job_post.extra_details?.job_city?.length &&
 									offerInformation?.job_post?.extra_details?.job_country?.job_post
 								"
+								class="fs-14"
 							>
 								/
 							</span>
-							<span>{{
-								offerInformation?.job_post.extra_details?.job_country?.translations
-									? offerInformation?.job_post.extra_details?.job_country.translations[LANGUAGE]
-											?.job_post
-									: offerInformation?.job_post?.extra_details?.job_country.job_post
-							}}</span>
-						</div>
-						<div class="mt-3 mb-2">
-							<h6>{{ 'talent_acquisition.candidate_nationality' | translate }}</h6>
-							<span>{{
-								offerInformation?.jobseeker?.nationality?.translations
-									? offerInformation?.jobseeker?.nationality?.translations[LANGUAGE]?.job_post
-									: offerInformation?.jobseeker?.nationality?.job_post
-							}}</span>
-						</div>
-						<div class="mt-3 mb-2">
-							<h6>{{ 'talent_acquisition.current_salary' | translate }}</h6>
-							<span>{{ offerInformation?.jobseeker?.last_month_salary }}</span>
-						</div>
-						<div class="mt-3 mb-2">
-							<h6>{{ 'talent_acquisition.expected_salary' | translate }}</h6>
-							<span>{{ offerInformation?.jobseeker?.expected_monthly_salary }}</span>
-						</div>
-						<div class="mt-3">
-							<h6>
-								{{ 'talent_acquisition.base_salary' | translate }} ({{
-									websiteSettings.default_currency
-								}})
-								<span class="fs-13 text-black">({{ 'talent_acquisition.monthly' | translate }})</span>
-							</h6>
-							<hyr-form-input
-								[input]="salaryToBeOffer"
-								[form]="formGroup"
-								(textBoxUpdated)="salaryToBeOfferUpdated($event)"
-							></hyr-form-input>
-							<label class="text-warning fs-13 my-2" *ngIf="salaryScale.showSalaryOutOfRangeWarning">
-								{{ 'talent_acquisition.the_salary_is_out_of_the_salary_scale' | translate }}
-							</label>
-							<div class="d-flex flex-column align-items-start mt-2">
-								<hyr-dynamic-input-painter
-									[inputData]="generateInCandidateCurrency"
-									[formGroup]="formGroup"
-									*ngIf="
-										application.jobseeker?.preferred_currency?.abbreviation &&
-										application.jobseeker?.preferred_currency?.abbreviation !==
-											websiteSettings.default_currency
-									"
-									(checkboxUpdated)="generatedCurrencyChanged($event)"
-								></hyr-dynamic-input-painter>
-
-								<hyr-dynamic-input-painter
-									[inputData]="generateInJobCurrency"
-									[formGroup]="formGroup"
-									(checkboxUpdated)="generatedCurrencyChanged($event)"
-									*ngIf="
-										application.job_post?.extra_details?.salary_currency?.abbreviation &&
-										application.job_post?.extra_details?.salary_currency?.abbreviation !==
-											websiteSettings.default_currency
-									"
-								>
-								</hyr-dynamic-input-painter>
-							</div>
-						</div>
-					</ng-container>
-				</div>
-				<div class="d-flex" *ngIf="!isOfferEditModeActive && formGroup?.value?.salaryToBeOffer">
-					<hyr-form-input
-						[input]="showYearlyBenefits"
-						[form]="formGroup"
-						(checkboxUpdated)="toggleYearlyBenefits()"
-					></hyr-form-input>
-				</div>
-				<hyr-button
-					*ngIf="editableMode && !isMatchedBenefitsClicked"
-					label="talent_acquisition.get_matched_benefits"
-					class="w-100"
-					type="btn-outline-primary"
-					(clicked)="getMatchedBenefits()"
-				>
-				</hyr-button>
-				<hyr-button
-					*ngIf="!isOfferEditModeActive && editableMode && isMatchedBenefitsClicked"
-					label="talent_acquisition.replace_variables_preview"
-					class="w-100"
-					[disabled]="isGenerateNewOfferDisabled"
-					(clicked)="replaceOfferVariablesAndPreview()"
-				>
-				</hyr-button>
-				<hyr-button
-					*ngIf="editableMode && isMatchedBenefitsClicked"
-					[label]="
-						isGeneratingNewOfferLabel ? 'talent_acquisition.generating' : 'talent_acquisition.generate'
-					"
-					[disabled]="isGenerateNewOfferDisabled"
-				>
-				</hyr-button>
-				<label class="text-warning fs-13 my-2" *ngIf="!isOfferEditModeActive">
-					{{
-						'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_stage_mode'
-							| translate: { stageName }
-					}}
-				</label>
-			</div>
-			<hyr-calculate-benchmark-form
-				*ngIf="websiteSettings?.internal_database && editableMode"
-				[candidate]="application.jobseeker"
-			></hyr-calculate-benchmark-form>
-		</div>
-		<div class="col-12 col-xl-9 pt-3 d-flex flex-column">
-			<div class="d-flex justify-content-end mt-2 px-4">
-				<hyr-logo></hyr-logo>
-			</div>
-
-			<div class="my-3 mx-4 d-flex flex-column h-100">
-				<ul ngbNav #nav="ngbNav" activeId="offer_letter" class="nav-tabs mb-4 border-bottom">
-					<li ngbNavItem="offer_letter">
-						<a ngbNavLink *ngIf="withRoutingDoc" class="text-capitalize">{{
-							'talent_acquisition.offer_letter_stage' | translate: { stageName }
-						}}</a>
-						<ng-template ngbNavContent>
-							<h4 class="text-center my-3 mx-2 fs-18 text-capitalize">
+							<span class="fs-14">
 								{{
-									'talent_acquisition.offer_letter_stage' | translate: { stageName }
+									offerInformation?.job_post.extra_details?.job_country?.translations
+										? offerInformation?.job_post.extra_details?.job_country.translations[LANGUAGE]
+												?.job_post
+										: offerInformation?.job_post?.extra_details?.job_country.job_post
+								}}
+							</span>
+						</div>
+						<div class="border p-3 rounded">
+							<h6>{{ 'talent_acquisition.candidate_nationality' | translate }}</h6>
+							<span class="fs-14">
+								{{
+									offerInformation?.jobseeker?.nationality?.translations
+										? offerInformation?.jobseeker?.nationality?.translations[LANGUAGE]?.job_post
+										: offerInformation?.jobseeker?.nationality?.job_post
+								}}
+							</span>
+						</div>
+						<div class="border p-3 rounded">
+							<h6>{{ 'talent_acquisition.current_salary' | translate }}</h6>
+							<span class="fs-14">{{ offerInformation?.jobseeker?.last_month_salary }}</span>
+						</div>
+						<div class="border p-3 rounded">
+							<h6>{{ 'talent_acquisition.expected_salary' | translate }}</h6>
+							<span class="fs-14">{{ offerInformation?.jobseeker?.expected_monthly_salary }}</span>
+						</div>
+					</div>
+
+					<div class="border-bottom px-3 pb-3 my-3 text-capitalize">
+						<h6>
+							{{ 'talent_acquisition.base_salary' | translate }} ({{ websiteSettings.default_currency }})
+							<span class="fs-13 text-black">({{ 'talent_acquisition.monthly' | translate }})</span>
+						</h6>
+						<hyr-form-input
+							[input]="salaryToBeOffer"
+							[form]="formGroup"
+							(textBoxUpdated)="salaryToBeOfferUpdated($event)"
+						>
+						</hyr-form-input>
+
+						<label
+							class="text-warning fs-13 mt-2 font-italic"
+							*ngIf="salaryScale.showSalaryOutOfRangeWarning"
+						>
+							{{ 'talent_acquisition.the_salary_is_out_of_the_salary_scale' | translate }}
+						</label>
+						<div
+							*ngIf="
+								(application.jobseeker?.preferred_currency?.abbreviation &&
+									application.jobseeker?.preferred_currency?.abbreviation !==
+										websiteSettings.default_currency) ||
+								true
+							"
+							class="mt-3"
+						>
+							<hyr-dynamic-input-painter
+								[inputData]="generateInCandidateCurrency"
+								[formGroup]="formGroup"
+								(checkboxUpdated)="generatedCurrencyChanged($event)"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div
+							*ngIf="
+								(application.job_post?.extra_details?.salary_currency?.abbreviation &&
+									application.job_post?.extra_details?.salary_currency?.abbreviation !==
+										websiteSettings.default_currency) ||
+								true
+							"
+							class="mt-2"
+						>
+							<hyr-dynamic-input-painter
+								[inputData]="generateInJobCurrency"
+								[formGroup]="formGroup"
+								(checkboxUpdated)="generatedCurrencyChanged($event)"
+							>
+							</hyr-dynamic-input-painter>
+						</div>
+						<div *ngIf="!isOfferEditModeActive && formGroup?.value?.salaryToBeOffer" class="mt-2">
+							<hyr-form-input
+								[input]="showYearlyBenefits"
+								[form]="formGroup"
+								(checkboxUpdated)="toggleYearlyBenefits()"
+							></hyr-form-input>
+						</div>
+					</div>
+					<div class="d-flex flex-wrap gap-2 px-3">
+						<div class="flex-grow-1" *ngIf="editableMode && !isMatchedBenefitsClicked">
+							<hyr-button
+								label="talent_acquisition.get_matched_benefits"
+								type="btn-outline-primary"
+								(clicked)="getMatchedBenefits()"
+								[block]="true"
+							>
+							</hyr-button>
+						</div>
+
+						<div
+							class="flex-grow-1"
+							*ngIf="!isOfferEditModeActive && editableMode && isMatchedBenefitsClicked"
+						>
+							<hyr-button
+								label="talent_acquisition.replace_variables_preview"
+								size="btn-lg"
+								type="btn-secondary"
+								[block]="true"
+								[disabled]="isGenerateNewOfferDisabled"
+								(clicked)="replaceOfferVariablesAndPreview()"
+							>
+							</hyr-button>
+						</div>
+
+						<div
+							class="flex-grow-1"
+							[ngClass]="[isOfferEditModeActive ? 'w-100' : '']"
+							*ngIf="editableMode && isMatchedBenefitsClicked"
+						>
+							<hyr-button
+								size="btn-lg"
+								[block]="true"
+								[label]="
+									isGeneratingNewOfferLabel
+										? 'talent_acquisition.generating'
+										: 'talent_acquisition.generate'
+								"
+								[disabled]="isGenerateNewOfferDisabled"
+								(clicked)="onSubmit()"
+							>
+							</hyr-button>
+						</div>
+					</div>
+
+					<p class="text-warning fs-13 mt-2 mb-0 px-3 font-italic" *ngIf="!isOfferEditModeActive">
+						{{
+							'talent_acquisition.please_fill_the_salary_and_click_replace_variables_and_preview_to_enable_edit_offer_stage_mode'
+								| translate: { stageName: stageName }
+						}}
+					</p>
+				</div>
+
+				<hyr-calculate-benchmark-form
+					*ngIf="
+						websiteSettings?.internal_database &&
+						editableMode &&
+						activeOfferInformationTab === 'calculate_benchmark'
+					"
+					[candidate]="application.jobseeker"
+				>
+				</hyr-calculate-benchmark-form>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+
+		<hyr-primary-card-wrapper
+			[withH100]="true"
+			[showHeader]="false"
+			[withPadding]="false"
+			class="col-12 col-xxl-8 pl-xxl-2"
+		>
+			<ng-template #itemTemplate>
+				<ul
+					ngbNav
+					#nav="ngbNav"
+					[activeId]="activeOfferTypeTab"
+					class="p-3 border-bottom gap-2"
+					[activeId]="activeOfferTypeTab"
+					[(activeId)]="activeOfferTypeTab"
+				>
+					<li ngbNavItem="offer_letter">
+						<a ngbNavLink *ngIf="withRoutingDoc">{{ 'talent_acquisition.offer_letter' | translate }}</a>
+						<ng-template ngbNavContent>
+							<h4 class="text-center my-3 mx-2 fs-18">
+								{{
+							'talent_acquisition.offer_letter_stage' | translate: { stageName }
 								}}
 							</h4>
 							<div *ngIf="!currentOfferLetter?.is_document">
@@ -198,7 +265,10 @@
 									(changed)="offerEditorInputChanged($event)"
 									[editorData]="offerEditorContent"
 									[isDisabled]="!isOfferEditModeActive"
-								></hyr-editor>
+									[withBorder]="false"
+									[withBottom]="false"
+								>
+								</hyr-editor>
 								<label class="text-danger fs-13 my-2" *ngIf="!offerEditorContent && submitted">
 									{{ 'validation.is_required' | translate }}
 								</label>
@@ -216,6 +286,8 @@
 									(changed)="routingDocEditorInputChanged($event)"
 									[editorData]="routingDocEditorContent"
 									[isDisabled]="!isOfferEditModeActive"
+									[withBorder]="false"
+									[withBottom]="false"
 								></hyr-editor>
 								<label class="text-danger fs-13 my-2" *ngIf="!routingDocEditorContent && submitted">
 									{{ 'validation.is_required' | translate }}
@@ -224,23 +296,40 @@
 						</ng-template>
 					</li>
 				</ul>
-
 				<div [ngbNavOutlet]="nav" class="mt-2"></div>
+				<div *ngIf="!isOfferEditModeActive && isThereBenefits">
+					<h6 class="mt-3 pt-3 px-3 border-top">
+						{{ 'settings.offer_settings.benefits_list' | translate }}
+					</h6>
+					<span class="text-warning fs-14mt-3 pt-3" *ngIf="noBenefits">
+						{{ 'settings.offer_settings.no_matched_benefits_found' | translate }}
+					</span>
 
-				<h6 class="my-3" *ngIf="!isOfferEditModeActive && isThereBenefits">
-					{{ 'settings.offer_settings.benefits_list' | translate }}
-				</h6>
-				<span class="text-warning fs-14 my-2" *ngIf="noBenefits">
-					{{ 'settings.offer_settings.no_matched_benefits_found' | translate }}
-				</span>
-				<div
-					*ngIf="!isOfferEditModeActive && isThereBenefits"
-					#benefitsEditor
-					class="p-4 primary-border primary-radius benefits-area"
-					contenteditable
-					[innerHTML]="benefits.value | safeHtml"
-				></div>
-			</div>
-		</div>
+					<div
+						#benefitsEditor
+						class="p-3 primary-border primary-radius benefits-area"
+						contenteditable
+						[innerHTML]="benefits.value | safeHtml"
+					></div>
+					<div *ngIf="activeOffer" class="border-top p-3 mt-3">
+						<hyr-candidate-offer-letters-list
+							[stageToView]="stageToView"
+							[editableMode]="editableMode"
+							[activeOffer]="activeOffer"
+							[applicationId]="applicationId"
+							[application]="application"
+							[jobPost]="jobPost"
+							[currentStageId]="application.current_stage.stage._id"
+							[stageName]="stageName"
+							(offerShared)="(offerShared.emit)"
+							(offerApproversUpdated)="offerApproversUpdated.emit($event)"
+							(regenerateNewOfferClicked)="regenerateNewOfferClicked.emit()"
+							(offerUpdated)="offerUpdated.emit()"
+						>
+						</hyr-candidate-offer-letters-list>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 </form>

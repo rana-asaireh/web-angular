@@ -41,7 +41,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	});
 	activeCheckbox = new Checkbox({
 		key: 'active',
-		label: '',
+		label: 'settings.theme.active',
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,

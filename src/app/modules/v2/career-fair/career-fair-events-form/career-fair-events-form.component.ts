@@ -25,7 +25,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	id?: string;
 	imageInput: DynamicInput = {
 		key: 'image',
-		label: 'career_fair_events.job_image',
+		label: 'career_fair_events.event_image',
 		type: INPUT_BUILDER_TYPES.UPLOAD,
 		config: {
 			accept: 'image/*',
@@ -52,6 +52,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	cityInput: DynamicInput = {
 		key: 'city',
@@ -61,6 +62,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	addressInput: DynamicInput = {
 		key: 'address',
@@ -103,7 +105,7 @@ export class CareerFairEventsFormComponent implements OnInit {
 	};
 	activeInput: DynamicInput = {
 		key: 'active',
-		label: 'career_fair_events.active',
+		label: 'career_fair_events.status',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		options: [
 			{

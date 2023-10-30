@@ -1,25 +1,31 @@
 <div class="d-flex justify-content-between">
 	<div class="d-flex flex-column">
-		<p class="font-weight-bold mr-2">{{ checklist.name }}:</p>
-		<span *ngIf="checklistValue">
+		<p class="font-weight-bold mb-2">{{ checklist.name }}</p>
+		<span *ngIf="checklistValue" class="fs-14">
 			<span *ngIf="checklist.document && checklist.two_way_upload">
-				<span class="d-flex flex-column">
+				<span class="d-flex flex-column text-color">
 					<a class="cursor-pointer" (click)="downloadDocument(checklistValue)">
 						{{ checklistValue }}
 					</a>
-					{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.created_by?.full_name }}
+					<span class="my-1">
+						{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.created_by?.full_name }}
+					</span>
 					<hyr-date class="font-italic" [date]="lastAction?.created_by?.at"></hyr-date>
 				</span>
 
-				<span class="d-flex flex-column" *ngIf="beforeLastAction">
+				<span class="d-flex flex-column text-color mt-2" *ngIf="beforeLastAction">
 					<a class="cursor-pointer" (click)="downloadDocument(beforeLastAction.file)">
 						{{ beforeLastAction.file }}
 					</a>
-					{{ 'talent_acquisition.by' | translate }}: {{ beforeLastAction?.created_by?.full_name }}
+					<span class="my-1">
+						{{ 'talent_acquisition.by' | translate }}: {{ beforeLastAction?.created_by?.full_name }}
+					</span>
+
 					<hyr-date class="font-italic" [date]="beforeLastAction?.created_by?.at"></hyr-date>
 				</span>
 			</span>
-			<span class="d-flex flex-column" *ngIf="!checklist.two_way_upload">
+
+			<span class="d-flex flex-column mt-2" *ngIf="!checklist.two_way_upload">
 				<span *ngIf="checklistResponse?.hospital">
 					{{ checklistResponse?.hospital }}
 				</span>
@@ -54,28 +60,36 @@
 			</span>
 		</span>
 	</div>
+
 	<div *ngIf="checklist.can_confirm?.length" class="d-flex flex-column align-items-end">
-		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.PENDING" class="text-warning">
+		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.PENDING" class="mb-2 text-warning">
+			<i class="ri-hourglass-fill fs-18 text-black pr-1"></i>
 			{{ 'talent_acquisition.pending' | translate }}
 		</p>
-		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED" class="text-success">
+		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.ACCEPTED" class="mb-2 text-success">
+			<i class="ri-checkbox-circle-fill fs-18 text-success pr-1"></i>
 			{{ 'talent_acquisition.accepted' | translate }}
 		</p>
-		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED" class="text-danger">
+		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.REJECTED" class="mb-2 text-danger">
+			<i class="ri-close-circle-fill fs-18 text-danger pr-1"></i>
 			{{ 'talent_acquisition.rejected' | translate }}
 		</p>
-		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.CONFIRMED" class="text-success">
+		<p *ngIf="lastAction?.response?.status === CHECKLIST_STATUS_CODE.CONFIRMED" class="mb-2 text-success">
+			<i class="ri-checkbox-circle-fill fs-18 text-success pr-1"></i>
 			{{ 'talent_acquisition.confirmed' | translate }}
 		</p>
-		<p *ngIf="lastAction?.response?.reason" [ngbTooltip]="lastAction?.response?.reason">
+		<p *ngIf="lastAction?.response?.reason" class="text-underlined cursor-pointer" (click)="openReasonModal()">
 			{{ 'talent_acquisition.reason' | translate }}
 		</p>
-		<span *ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING && lastAction?.response?.by">
+		<span
+			*ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING && lastAction?.response?.by"
+			class="fs-14 text-color mb-1"
+		>
 			{{ 'talent_acquisition.by' | translate }}: {{ lastAction?.response?.by?.name }}
 		</span>
 		<hyr-date
 			*ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING"
-			class="font-italic"
+			class="font-italic fs-14 text-color"
 			[date]="lastAction?.response?.at"
 		></hyr-date>
 	</div>

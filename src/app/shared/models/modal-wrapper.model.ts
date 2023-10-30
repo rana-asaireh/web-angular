@@ -6,8 +6,8 @@ export interface ModalWrapper {
 	isSubmitButtonShown?: boolean;
 	isCloseButtonShown?: boolean;
 	size?: string;
-	type?: modalType;
+	type?: ModalType;
 	isWithBorder?: boolean;
 }
 
-export type modalType = 'danger' | 'submit' | 'info';
+export type ModalType = 'danger' | 'submit' | 'info';

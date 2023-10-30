@@ -158,9 +158,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'ri-user-forbid-fill',
-				title: 'talent_acquisition.move_to_blacklist',
 				type: 'confirmation',
 				message: 'sure_to_move_this_candidate_to_blacklist',
+				label: 'talent_acquisition.move_to_blacklist_v1',
 				actionName: 'moveToBlacklist',
 				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
 					applicationData: this.applicantData,
@@ -170,7 +170,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
 				icon: 'ri-user-follow-line',
-				title: 'talent_acquisition.remove_from_blacklist',
+				label: 'talent_acquisition.remove_from_blacklist_v1',
 				type: 'confirmation',
 				message: 'sure_to_remove_this_candidate_from_blacklist',
 				actionName: 'removeFromBlacklist',

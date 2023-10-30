@@ -1,4 +1,26 @@
+@import 'src/app/styles/variables.scss';
+
 .active {
 	color: black;
 	font-weight: 600;
+}
+@media (min-width: $md) {
+	:host-context([dir='ltr']) {
+		.agency-tab {
+			border-right: $border-width solid $border-color; /* Adjust the border style as needed */
+		}
+
+		.agency-tab:last-child {
+			border-right: none; /* Remove the border-right for the last item */
+		}
+	}
+
+	:host-context([dir='rtl']) {
+		.agency-tab {
+			border-left: $border-width solid $border-color;
+		}
+		.agency-tab:last-child {
+			border-left: none; /* Remove the border-left for the last item */
+		}
+	}
 }

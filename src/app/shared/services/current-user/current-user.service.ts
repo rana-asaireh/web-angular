@@ -273,7 +273,7 @@ export class CurrentUserService {
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
 				if (this.isSuperAdmin() || this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)) {
-					return '/admin/dashboard';
+					return '/admin/dashboard/job-analytics';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)

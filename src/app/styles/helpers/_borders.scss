@@ -1,4 +1,4 @@
-@import '../variables.scss';
+@import 'variables.scss';
 
 .border {
 	border: $border-width solid var(--border-color);
@@ -52,4 +52,8 @@
 
 .border-gray-light {
 	border: $border-width solid $gray-light !important;
+}
+
+.border-dashed-danger {
+	border: $border-width dashed $red;
 }

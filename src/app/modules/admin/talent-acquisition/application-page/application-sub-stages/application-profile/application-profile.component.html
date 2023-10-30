@@ -1,16 +1,8 @@
-<!-- <div *ngIf="fields" class="p-1">
-	<hyr-professional-information [fields]="fields" [editable]="false"></hyr-professional-information>
-	<hyr-personal-information [fields]="fields" [editable]="false"></hyr-personal-information>
-	<div class="row no-gutters mt-2 mb-2">
-		<div class="col-12 col-md-8 pr-1">
-			<hyr-summary [fields]="fields" [editable]="false"></hyr-summary>
-		</div>
-		<div class="col-12 col-md-4 pl-1">
-			<hyr-video-profile [fields]="fields"></hyr-video-profile>
-		</div>
-	</div>
-	<hyr-work-experience [editable]="false" [fields]="fields"></hyr-work-experience>
-	<hyr-education [editable]="false" [fields]="fields"></hyr-education>
-	<hyr-certificates [editable]="false" [fields]="fields"></hyr-certificates>
-	<hyr-tags [editable]="false" [fields]="fields"></hyr-tags>
-</div> -->
+<hyr-profile-schema-builder
+	[fields]="fields"
+	[schemas]="schema"
+	[schemaUtils]="schemaUtils"
+	[websiteSettings]="websiteSettings"
+	[canEdit]="false"
+	(actionClicked)="actionLookup($event)"
+></hyr-profile-schema-builder>

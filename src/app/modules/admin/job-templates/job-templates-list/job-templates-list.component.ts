@@ -81,6 +81,7 @@ export class JobTemplatesListComponent implements OnInit {
 				hideLabelOn: 'lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none',
 				blockOn: 'sm',
 				block: true,
+				fileUploadBtnIcon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					const validateJobTemplateFileObservable = this.jobTemplateService.validateJobTemplateFile(file);
 					validateJobTemplateFileObservable.subscribe(() => {
@@ -149,6 +150,7 @@ export class JobTemplatesListComponent implements OnInit {
 
 	deleteModal(template: any): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.header = template.deleted ? 'settings.dropdown_values.restore' : 'settings.delete';
 		modal.componentInstance.body = this.translateService.instant(
 			template.deleted
 				? 'settings.job_templates.restore_form_modal_text'

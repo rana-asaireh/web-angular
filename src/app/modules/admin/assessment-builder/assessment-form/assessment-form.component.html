@@ -1,73 +1,93 @@
-<div class="page-head py-2 mb-2 d-flex justify-content-between">
-	<h2 class="fs-18 mb-0">
-		{{ 'assessment_builder.assessment.' + (assessmentId ? 'update' : 'add_new') | translate }}
-	</h2>
-	<hyr-back></hyr-back>
-</div>
 <form
 	[formGroup]="formGroup"
 	(ngSubmit)="onSubmit()"
-	class="d-flex flex-column justify-content-between p-3 w-100 bg-white"
+	class="d-flex flex-column flex-lg-row justify-content-between h-lg-100 text-left"
 >
-	<h2 class="fs-18 mb-0">
-		{{ 'assessment_builder.assessment.' + (assessmentId ? 'update' : 'add_new') | translate }}
-	</h2>
-	<div class="row my-1">
-		<hyr-dynamic-input-painter
-			class="col-md-4"
-			[formGroup]="formGroup"
-			[inputData]="nameInput"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			class="col-md-4"
-			[formGroup]="formGroup"
-			[inputData]="timeInput"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			class="col-md-4"
-			[formGroup]="formGroup"
-			[inputData]="scoreInput"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			class="col-md-4 my-1"
-			[formGroup]="formGroup"
-			[inputData]="passScoreInput"
-		></hyr-dynamic-input-painter>
-		<hyr-dynamic-input-painter
-			class="col-12"
-			[formGroup]="formGroup"
-			[inputData]="descriptionInput"
-		></hyr-dynamic-input-painter>
-	</div>
-	<div class="mt-2 py-2 border-top" formArrayName="questions">
-		<div class="d-flex align-items-center">
-			<div class="mr-2">{{ 'assessment_builder.assessment.number_of_questions' | translate }}</div>
-			<hyr-counter
-				[form]="formGroup"
-				[input]="numberOfQuestions"
-				(inputDecremented)="removeQuestion()"
-				(inputIncremented)="addQuestion()"
-			></hyr-counter>
+	<hyr-primary-card-wrapper
+		class="col-12 col-lg-4 px-0 px-lg-2 py-2 py-lg-0"
+		[withPadding]="false"
+		[showHeader]="false"
+		[withH100]="true"
+	>
+		<ng-template #itemTemplate>
+			<div class="sticky-section">
+				<div class="bg-white p-4 rounded">
+					<h2 class="fs-18 mb-0">
+						{{ 'assessment_builder.assessment.' + (assessmentId ? 'edit' : 'add_new') | translate }}
+					</h2>
+					<hyr-dynamic-input-painter
+						class="col-md-4"
+						[formGroup]="formGroup"
+						[inputData]="nameInput"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="col-md-4"
+						[formGroup]="formGroup"
+						[inputData]="timeInput"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="col-md-4"
+						[formGroup]="formGroup"
+						[inputData]="scoreInput"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="col-md-4 my-1"
+						[formGroup]="formGroup"
+						[inputData]="passScoreInput"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="col-12"
+						[formGroup]="formGroup"
+						[inputData]="descriptionInput"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+	<div formArrayName="questions" class="col-12 col-lg-8 px-0 px-lg-2 py-2 py-lg-0">
+		<div class="page-head py-2 mb-2 d-flex flex-wrap justify-content-between align-items-baseline">
+			<h5>{{ 'assessment_builder.assessment.questions' | translate }}</h5>
+			<hyr-back></hyr-back>
 		</div>
-		<div *ngFor="let question of questions.controls; let i = index" class="border-top mt-2 pt-2">
+		<hyr-primary-card-wrapper [withPadding]="false" [showHeader]="false">
+			<ng-template #itemTemplate>
+				<div class="d-flex flex-column align-items-baseline bg-white p-3 rounded">
+					<div class="bg-fade p-3 w-100 rounded">
+						<div class="mb-2 font-weight-bold">
+							{{ 'assessment_builder.assessment.number_of_questions' | translate }}
+						</div>
+						<hyr-counter
+							class="d-block col-12 col-lg-7 px-0"
+							[form]="formGroup"
+							[input]="numberOfQuestions"
+							(inputDecremented)="removeQuestion()"
+							(inputIncremented)="addQuestion()"
+						></hyr-counter>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+
+		<div *ngFor="let question of questions.controls; let i = index" class="mt-2 pt-2">
 			<hyr-assessment-question
 				*ngIf="assessment"
 				[formGroup]="formGroup"
 				[index]="i"
+				[totalQuestions]="questions.controls.length"
 				[questionData]="assessment.questions[i]"
 				(deleteClicked)="removeQuestion($event)"
 			></hyr-assessment-question>
 		</div>
-	</div>
-
-	<div class="row my-2">
-		<hyr-button
-			class="col-12"
-			label="others.submit"
-			[disabled]="!questions.length || !formGroup.valid"
-			[loading]="isLoading"
-			buttonType="submit"
-		>
-		</hyr-button>
+		<div class="row mt-3 justify-content-end">
+			<hyr-button
+				class="col-12 col-lg-auto w-lg-100"
+				[label]="assessmentId ? 'others.update_changes' : 'others.submit'"
+				[disabled]="!questions.length || !formGroup.valid || isLoading"
+				[loading]="isLoading"
+				[block]="true"
+				buttonType="submit"
+			>
+			</hyr-button>
+		</div>
 	</div>
 </form>

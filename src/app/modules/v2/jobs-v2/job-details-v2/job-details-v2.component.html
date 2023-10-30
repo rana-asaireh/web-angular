@@ -44,7 +44,7 @@
 						*ngIf="
 							(!canApply &&
 								(!currentUserService.isCurrentUserLoggedIn() ||
-									(!jobDetails.applied &&
+									(!jobDetails?.applied &&
 										currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))) ||
 							canShowDetails
 						"
@@ -64,7 +64,7 @@
 							(clicked)="applyJob()"
 							*ngIf="
 								!currentUserService.isCurrentUserLoggedIn() ||
-								(!jobDetails.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
+								(!jobDetails?.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
 							"
 						></hyr-button>
 
@@ -200,7 +200,7 @@
 		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
 				<h5 class="mb-3">{{ 'talent_acquisition.org_structure' | translate }}</h5>
-				<hyr-secondary-stepper [steps]="levels" title="talent_acquisition.level"></hyr-secondary-stepper>
+				<hyr-secondary-stepper [steps]="levels" [title]="'talent_acquisition.level'"></hyr-secondary-stepper>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</ng-container>
@@ -423,10 +423,14 @@
 									*ngIf="item.label !== 'joining_date' && item.label !== 'driving_license'"
 									>{{ item.value }}</span
 								>
-								<span *ngIf="item.label === 'joining_date'"
-									>{{ item.value ? <hyr-date [date]="item.value" formatType="date"></hyr-date> :
-									('settings.extra_fields.immediately' | translate) }}</span
-								>
+								<div *ngIf="item.label === 'joining_date'" class="text-color">
+									<span *ngIf="item.value; else elseBlock">
+										<hyr-date [date]="item.value" formatType="date"></hyr-date>
+									</span>
+									<ng-template #elseBlock>{{
+										'settings.extra_fields.immediately' | translate
+									}}</ng-template>
+								</div>
 								<span *ngIf="item.label === 'driving_license'">
 									{{ (item.value ? 'man_power_plan.yes' : 'man_power_plan.no') | translate }}
 								</span>

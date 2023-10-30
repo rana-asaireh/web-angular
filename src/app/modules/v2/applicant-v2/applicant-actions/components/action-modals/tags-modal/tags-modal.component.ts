@@ -21,7 +21,7 @@ export class TagsModalComponent implements OnInit {
 	@Input() formGroup = new FormGroup({});
 	@Input() isDisabled = false;
 	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.create_tags',
+		title: 'talent_acquisition.add_tags',
 		isSubmitButtonShown: false,
 		isCloseButtonShown: false,
 	};

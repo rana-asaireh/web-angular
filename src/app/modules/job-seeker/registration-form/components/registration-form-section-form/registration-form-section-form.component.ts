@@ -624,17 +624,17 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			// get target affected field in composite
 			if (targetFieldIndex[0]?.subFieldIndex > -1) {
 				const arrayTargetControl: FormArray = this.sectionField(
-					targetFieldIndex[0].sectionIndex,
-					targetFieldIndex[0].fieldIndex,
-				).controls[targetFieldIndex[0].field.key] as FormArray;
+					targetFieldIndex[0]?.sectionIndex,
+					targetFieldIndex[0]?.fieldIndex,
+				).controls[targetFieldIndex[0]?.field.key] as FormArray;
 				arrayTargetControl?.controls.forEach((_, arrayItemIndex: number) => {
 					sectionFieldControl?.push(
 						this.subFieldGroup(
-							targetFieldIndex[0].sectionIndex,
-							targetFieldIndex[0].fieldIndex,
+							targetFieldIndex[0]?.sectionIndex,
+							targetFieldIndex[0]?.fieldIndex,
 							arrayItemIndex,
-							targetFieldIndex[0].field.key,
-							targetFieldIndex[0].field.children[targetFieldIndex[0].subFieldIndex].key,
+							targetFieldIndex[0]?.field.key,
+							targetFieldIndex[0]?.field.children[targetFieldIndex[0].subFieldIndex].key,
 						),
 					);
 				});
@@ -656,7 +656,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				let otherFieldToBeEqualedControl = null;
 
 				// get other field to be equaled in composite case
-				if (otherFieldToBeEqualed[0].subFieldIndex > -1) {
+				if (otherFieldToBeEqualed[0]?.subFieldIndex > -1) {
 					otherFieldToBeEqualedControl = this.sectionField(
 						otherFieldToBeEqualed[0].sectionIndex,
 						otherFieldToBeEqualed[0].fieldIndex,
@@ -671,12 +671,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					// get other field to be equaled in normal field case
 				} else {
 					otherFieldToBeEqualedControl = this.sectionField(
-						otherFieldToBeEqualed[0].sectionIndex,
-						otherFieldToBeEqualed[0].fieldIndex,
+						otherFieldToBeEqualed[0]?.sectionIndex,
+						otherFieldToBeEqualed[0]?.fieldIndex,
 					);
 				}
 
-				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl.value[otherFieldToBeEqualed[0].field.key];
+				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl?.value[otherFieldToBeEqualed[0].field.key];
 			}
 
 			// for multiple checkbox case

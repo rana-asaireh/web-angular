@@ -1,7 +1,7 @@
 <div
 	class="overflow-auto scrollable-container"
-	[ngClass]="{ 'max-scroll-height': hasMaxHeight, 'not-max-scroll-height': !hasMaxHeight }"
 	(scroll)="onContainerScroll($event)"
+	[ngClass]="[withPadding ? 'pb-5' : '']"
 >
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"> </ng-container>
 </div>

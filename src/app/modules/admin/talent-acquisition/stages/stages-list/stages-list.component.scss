@@ -1,16 +1,7 @@
 @import 'variables.scss';
 
-::-webkit-scrollbar-track {
-	background-color: $border-color;
-}
-
 ::-webkit-scrollbar {
 	height: 4px !important	;
-}
-
-::-webkit-scrollbar-thumb {
-	background-color: var(--primary);
-	border-radius: 4px !important;
 }
 
 .scrollable-stage-container {

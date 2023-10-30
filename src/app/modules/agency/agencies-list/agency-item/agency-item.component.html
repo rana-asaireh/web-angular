@@ -1,7 +1,9 @@
 <div class="p-3 d-flex justify-content-between align-items-center border-bottom">
 	<span class="font-weight-bold fs-18 text-truncate pr-3">{{ agency.name }}</span>
 	<div class="d-flex justify-content-end gap-1">
-		<label class="text-danger fs-12 mt-2 px-3" *ngIf="agency.deleted">{{ 'others.deleted' | translate }}</label>
+		<label class="text-danger text-capitalize fs-12 mt-2 px-3" *ngIf="agency.deleted">{{
+			'others.deleted' | translate
+		}}</label>
 		<hyr-button
 			type="btn-outline-dark"
 			icon="ri-pencil-fill"
@@ -9,8 +11,8 @@
 			(clicked)="editAgency.emit(agency)"
 		></hyr-button>
 		<hyr-button
-			type="btn-outline-danger"
-			[icon]="agency.deleted ? 'ri-restart-line' : 'ri-delete-bin-5-fill'"
+			[type]="agency.deleted ? 'btn-outline-dark' : 'btn-outline-danger'"
+			[icon]="agency.deleted ? 'ri-history-fill' : 'ri-delete-bin-5-fill'"
 			*ngIf="canDelete"
 			(clicked)="deleteAgency.emit(agency)"
 		></hyr-button>
@@ -19,7 +21,7 @@
 <div class="d-flex flex-column w-100 primary-radius mb-2 p-3">
 	<div
 		class="d-flex flex-column h-100 cursor-pointer mb-2 mb-lg-0"
-		[routerLink]="'/admin/agency/details/' + agency._id"
+		[routerLink]="'/admin/agency/details/' + agency._id + '/shared-jobs'"
 	>
 		<div class="d-flex flex-column gap-1 text-left">
 			<span class="fs-14 text-heading">

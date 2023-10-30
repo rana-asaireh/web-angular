@@ -11,7 +11,6 @@
         "language_direction": "Language direction",
         "rtl": "Right to left (RTL)",
         "ltr": "Left to right (LTR)",
-        "add_language": "Add language",
         "update_language": "Update language",
         "is_default_language": "Is default language?",
         "dictionary_language_added_successfully": "Dictionary language added successfully",
