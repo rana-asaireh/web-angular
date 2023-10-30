@@ -24,8 +24,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+
 import { Option } from '@shared/components/form-inputs/input-base';
 
 @Component({
@@ -368,23 +367,15 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			this.selectedJobs = [];
 		}
 	}
-	openModal(jobPost: JobPostGETModel): void {
-		const modal = this.modalService.open(JobActionsComponent);
-		modal.componentInstance.type = this.type;
-		modal.componentInstance.received = this.received;
-		modal.componentInstance.jobPost = jobPost;
-		modal.componentInstance.websiteSettings = this.websiteSettings;
-		modal.result.then((result: { action: string; jobPost: JobPost; requestJob: boolean }) => {
-			if (result.action === 'update') {
-				this.jobPostUpdated();
-			} else if (result.action === 'editJob') {
-				this.openJobPostSubmit(result.jobPost._id, result.requestJob);
-			} else if (result?.action === 'openModal' && result.jobPost) {
-				this.openDetails(result.jobPost);
-			}
-		});
+	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+		if (result?.action === 'update') {
+			this.jobPostUpdated();
+		} else if (result?.action === 'editJob' && result.jobPost) {
+			this.openJobPostSubmit(result.jobPost._id, result.requestJob);
+		} else if (result?.action === 'openModal' && result.jobPost) {
+			this.openDetails(result.jobPost);
+		}
 	}
-
 	openDetails(jobPost: JobPost): void {
 		this.selectedJobPost = jobPost;
 		this.isDetailsOpen = true;

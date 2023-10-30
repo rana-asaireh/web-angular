@@ -1,0 +1,13 @@
+<hyr-button
+	icon="ri-more-2-fill"
+	type="btn-outline-dark"
+	size="btn-md"
+	[isIconBold]="true"
+	(clicked)="openActionsModal()"
+	class="d-xl-none"
+	*ngIf="actions?.length"
+></hyr-button>
+
+<div class="d-flex flex-wrap align-self-end text-left gap-1">
+	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+</div>

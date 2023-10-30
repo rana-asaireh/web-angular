@@ -149,6 +149,7 @@ import { BreadCrumbsComponent } from './components/hyr-ui/components/bread-crumb
 import { ScrollLazyLoadingComponent } from './components/hyr-ui/components/scroll-lazy-loading-wrapper/scroll-lazy-loading-wrapper.component';
 import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/lazy-loading-template/lazy-loading-template.component';
 import { ObserveVisibilityDirective } from './directives/observe-visibility.directive';
+import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -285,6 +286,7 @@ const components = [
 	StepperComponent,
 	BreadCrumbsComponent,
 	ObserveVisibilityDirective,
+	JobRenderActionComponent,
 ];
 
 @NgModule({

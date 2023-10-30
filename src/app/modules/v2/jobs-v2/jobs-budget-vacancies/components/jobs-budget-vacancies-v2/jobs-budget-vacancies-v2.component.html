@@ -133,13 +133,14 @@
 							[isIconBold]="true"
 							*ngIf="canUpdate"
 						></hyr-button>
-						<hyr-button
-							icon="ri-more-2-fill"
-							type="btn-outline-dark"
-							[isIconBold]="true"
-							(clicked)="openModal(jobPost)"
-						>
-						</hyr-button>
+
+						<hyr-job-actions
+							[jobPost]="jobPost"
+							[type]="type"
+							[received]="received"
+							[websiteSettings]="websiteSettings"
+							(clickedAction)="clickedAction($event)"
+						></hyr-job-actions>
 						<hyr-main-job-post-action
 							[jobPost]="jobPost"
 							[websiteSettings]="websiteSettings"
