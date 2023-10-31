@@ -8,9 +8,11 @@ import { TranslationDropdownValue } from './translations.model';
 
 export interface WebsiteSettings {
 	_id: string;
+	show_last_org_unit_only_interview_easy_approval: boolean;
 	company_name: string;
 	company_website: string;
 	company_domain: string[];
+	user_domain_restriction: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -115,6 +117,7 @@ export interface WebsiteSettings {
 	upload_cv_expected_salary_percentage_range_enabled: boolean;
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
+	login_and_signup_section_visibility: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

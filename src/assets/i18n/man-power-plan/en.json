@@ -18,6 +18,7 @@
         "all_applications": "Applications",
         "job_name": "Job Name",
         "org_structure_unit": "Org structure unit",
+        "org_structure_last_unit": "Job unit",
         "job_org_str_name": "Job Org structure name",
         "no_job_selected": "There's no job selected",
         "add_recruiters_to_this_job": "Add recruiters to this job",
@@ -333,6 +334,7 @@
         "stage_template": "Stage Template",
         "the_application_list_report_will_be_sent_to_your_email":"The application list report will be sent to your email",
         "the_application_list_report_failed":"The application list report failed",
-        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes"
+        "you_have_file_upload_in_progress": "You have file upload in progress, Please wait till it finishes",
+        "no_hiring_managers_selected": "* If no hiring managers selected, only the admin can request the job"
     }
 }

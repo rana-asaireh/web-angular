@@ -16,6 +16,7 @@ export class EvaluationResultsModalComponent {
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
 	@Input() interview?: InterviewGETModel;
+	@Input() showApprovers = false;
 
 	constructor(public modal: NgbActiveModal) {}
 }

@@ -27,12 +27,11 @@ export class InputsGeneratorService extends InputBase<string> {
 		}
 		if (input?.validation?.max && input?.type !== 'number') {
 			validators.push(Validators.maxLength(input.validation?.max));
+		} else if (input.controlType === 'textbox') {
+			validators.push(Validators.maxLength(256));
 		}
 		if (input?.type === 'email') {
 			validators.push(Validators.email);
-		}
-		if (input.controlType === 'textbox') {
-			validators.push(Validators.maxLength(256));
 		}
 		// push string limit validator and no spaces only validator
 		validators.push(this.noSpacesOnly);
@@ -114,7 +113,6 @@ export class InputsGeneratorService extends InputBase<string> {
 					icon: 'upload_file',
 					classes: 'text-primary fs-40',
 					mainHint: 'man_power_plan.upload_cv',
-					subHint: 'job_seeker.maximum_upload_3_mb',
 					fileMaxSize: 3,
 					disableDeleteButton: false,
 					showPreviewContainer: true,

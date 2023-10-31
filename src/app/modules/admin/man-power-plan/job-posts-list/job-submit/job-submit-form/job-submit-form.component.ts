@@ -75,6 +75,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { InviewsTargetedProfileGetModel, SelectedInviewsData } from '@shared/models/inviews.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-job-submit-form',
@@ -128,6 +129,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	inviewsOptions: DynamicOption[] | undefined;
 	inviewsApiLink = '';
 	canEditInviewsJobs = false;
+	jobId = '';
 	editorConfig = {
 		allowedContent: true,
 		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
@@ -1163,9 +1165,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		private orgStructureService: OrgStructureService,
 		private changeDetectorRef: ChangeDetectorRef,
 		private inviewsService: InviewsService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
+		this.jobId = this.activatedRoute?.snapshot?.paramMap?.get('id') || '';
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
@@ -1253,14 +1257,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				: '';
 
 			this.websiteSettings = websiteSettings;
-			this.isDisabled =
-				this.currentUserService.isHiringManager() &&
-				!this.currentUserService.isRecruiter() &&
-				!this.currentUserService.isSuperAdmin() &&
-				!this.websiteSettings?.edit_job_on_request &&
-				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-				(this.jobPostSubmitService.isEditOnBudgetedVacancies || !this.isPublish) &&
-				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 			this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
 			if (this.websiteSettings?.inviews_settings?.enabled) {
 				this.loadInviewsJobs();
@@ -1794,6 +1790,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.formInitialValue?.currentValue?.recruitersItem) {
 			this.jobRecruiters = changes.formInitialValue?.currentValue.recruitersItem;
 		}
+
+		if (changes.formInitialValue?.currentValue?.levelsApproversItem) {
+			this.jobApprovers = this.formInitialValue.levelsApproversItem;
+		}
+
 		if (changes?.formInitialValue?.currentValue?.countryOfTheJobItem) {
 			this.selectedCountry = changes?.formInitialValue?.currentValue?.countryOfTheJobItem?._id;
 			this.selectedInviewsData.country =
@@ -1877,13 +1878,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					...this.orgStructureLevelApproverSchemas[index],
 					config: {
 						...this.orgStructureLevelApproverSchemas[index].config,
-						currentOption: (this.jobApprovers || [])[index]?.admins?.map((admin: Admin) => {
-							return {
-								id: 0,
-								key: admin._id,
-								value: admin.full_name,
-							};
-						}),
+						currentOption: (this.jobApprovers || [])
+							.find(
+								(unitLevel: Approver) =>
+									unitLevel?.unit_id ===
+									this.orgStructureLevelControlLevels?.get(
+										this.jobPostSubmitService?.getLevelControlName('orgStructureLevels', level),
+									)?.value,
+							)
+							?.admins?.map((admin: Admin) => {
+								return {
+									id: 0,
+									key: admin._id,
+									value: admin.full_name,
+								};
+							}),
 					},
 				};
 				this.orgStructureLevelHiringManagersSchemas[index] = {
@@ -2297,6 +2306,18 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	get visibilityOrgStructureLevels(): FormGroup {
 		return this.form.controls.orgStructureVisibilityLevels as FormGroup;
+	}
+
+	get isHiringManagersSelected(): boolean {
+		if (this.jobPostSubmitService.canEditHiringManagers) {
+			return Object.values(this.orgStructureLevelHiringManagers?.value || {}).some(
+				(value?: unknown) => value && Array.isArray(value) && value?.length,
+			);
+		} else {
+			return !!this.selectedOrgStructure?.levels?.some((level: Level) => {
+				return this.orgStructureLevelsObj[level._id]?.hiringManager?.length;
+			});
+		}
 	}
 
 	refreshInviewsDropdownsOptions(initializeOptions = true): void {

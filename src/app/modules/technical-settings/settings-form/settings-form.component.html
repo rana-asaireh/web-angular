@@ -104,6 +104,12 @@
 			</div>
 			<div class="mb-2">
 				<hyr-dynamic-input-painter
+					[inputData]="signUpDomainRestriction"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
 					[inputData]="companyName"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
@@ -147,6 +153,12 @@
 						[inputData]="suggestInterviewDate"
 					></hyr-dynamic-input-painter>
 				</div>
+				<div class="d-flex my-3">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="showLastOrgUnitOnlyInteriewEasyApproval"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 		<div class="row my-3">
@@ -166,6 +178,17 @@
 				<div class="mb-2 d-flex">
 					<hyr-dynamic-input-painter
 						[inputData]="abilityToShowExEmployee"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
+		<div class="row my-3">
+			<h6 class="fs-16 px-3">{{ 'technical_settings.sign_in' | translate }}:</h6>
+			<div class="col-md-12">
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="loginAndSignupSectionVisibility"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>

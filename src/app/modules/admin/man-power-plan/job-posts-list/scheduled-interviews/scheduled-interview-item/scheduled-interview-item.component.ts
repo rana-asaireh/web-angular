@@ -13,7 +13,7 @@ import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/ser
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { Option } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
@@ -24,6 +24,7 @@ import { LocationsService } from 'src/app/modules/admin/dropdown-values/location
 import spacetime from 'spacetime';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { getClickableLink } from '@shared/utilities/interview-utils';
+import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -58,6 +59,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	currentUserLanguage = '';
 	getClickableLink = getClickableLink;
 	isApproverView = false;
+	hasShowProfilePermission = false;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -248,6 +250,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.componentInstance.form = form;
 		modal.componentInstance.candidateName = `${this.interview.job_application.jobseeker.first_name} ${this.interview.job_application.jobseeker.last_name}`;
 		modal.componentInstance.candidate_reference_no = `${this.interview.job_application.jobseeker.job_seeker_sequential_id}`;
+		modal.componentInstance.jobseeker = this.interview.job_application.jobseeker;
 		modal.componentInstance.layoutVariables = {
 			full_name:
 				this.interview.job_application.jobseeker.first_name +
@@ -284,43 +287,17 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	viewEvaluation(): void {
 		if (this.currentApprover && this.interview.shared_with_approvers) {
-			// If user approver
-			const modalReference = this.modalService.open(ModalComponent);
-			modalReference.componentInstance.type = MODAL_TYPES.FORM;
-			modalReference.componentInstance.header = this.translateService.instant(
-				'talent_acquisition.evaluation_form',
-			);
-			modalReference.componentInstance.inputs = [
-				{
-					key: 'evaluation_form',
-					label: 'talent_acquisition.evaluation_form',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					options: this.interview.evaluation.map((evaluation: Evaluation) => {
-						return {
-							_id: evaluation._id,
-							option:
-								evaluation.evaluation_form.name +
-								' - ' +
-								evaluation?.by?.first_name +
-								' ' +
-								evaluation?.by?.last_name,
-						};
-					}),
-					validations: {
-						exists: true,
-					},
-				},
-			];
-			modalReference.result
-				.then((formValue: { evaluation_form: string }) => {
-					const form = this.interview.evaluation.find(
-						(evaluation: Evaluation) => evaluation._id === formValue.evaluation_form,
-					);
-					this.currentEvaluation = form;
-					this.isApproverView = true;
-					this.viewEvaluationForm(form?.evaluation_form);
-				})
-				.catch(() => {});
+			const modalReference = this.modalService.open(EvaluationResultsModalComponent, {
+				size: 'xl',
+				centered: true,
+				scrollable: true,
+				windowClass: 'modal-dialog-scrollable',
+			});
+			modalReference.componentInstance.showApprovers = true;
+			modalReference.componentInstance.interview = this.interview;
+			modalReference.componentInstance.interviewers = this.interview.interviewers;
+			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
+			modalReference.componentInstance.application = this.interview.job_application;
 		} else {
 			this.viewEvaluationForm(this.evaluationForm);
 		}
@@ -357,6 +334,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 						!interviewer.listener,
 				)) ||
 			this.currentUserService.isSuperAdmin();
+		this.hasShowProfilePermission = this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SHOW_PROFILE);
 	}
 
 	checkApproval(): void {

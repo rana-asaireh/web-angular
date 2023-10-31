@@ -23,6 +23,7 @@
 				[profile]="suggestedCandidate.jobseekers"
 				[showScore]="true"
 				(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
+				[websiteSettings]="websiteSettings"
 				*ngFor="let suggestedCandidate of suggestedCandidates.docs"
 			></hyr-candidate-card>
 		</div>

@@ -73,7 +73,7 @@ export class VisaManagementFormComponent implements OnInit {
 	});
 	issueDate = new Datepicker({
 		key: 'visa_issue_date',
-		label: 'settings.visa_management.issue_date',
+		label: 'settings.visa_management.issue_date_v1',
 		validation: {
 			required: true,
 			max: this.minDate.day,

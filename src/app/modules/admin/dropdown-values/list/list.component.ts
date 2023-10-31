@@ -91,8 +91,7 @@ export class ListComponent implements OnInit, OnChanges {
 			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
 			this.searchQuery = { status: this.selectedFilter, name: queryParams?.query || '' };
 
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadItems();
+			this.loadItems({ page: +(params.get('page') || '1') });
 		});
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
@@ -111,12 +110,12 @@ export class ListComponent implements OnInit, OnChanges {
 		}
 	}
 
-	loadItems(): void {
+	loadItems(params?: { page: number }): void {
 		this.listService
 			.getList(
 				this.apiPathsObject,
 				{
-					page: this.paginationService.pagination.page || 1,
+					page: params?.page || this.paginationService.pagination.page || 1,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,

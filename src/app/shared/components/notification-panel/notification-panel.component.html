@@ -35,7 +35,7 @@
 							<b class="text-headings fs-14" [ngClass]="{ 'font-weight-light': notification.seen }">{{
 								notification.notification_title
 							}}</b>
-							<span class="fs-12">{{ notification.created_at | date: 'd MMM, y HH:mm' }}</span>
+							<span class="fs-12">{{ notification.created_at | localizedDate: 'd MMM, y HH:mm' }}</span>
 						</div>
 					</div>
 				</li>
