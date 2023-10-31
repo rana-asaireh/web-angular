@@ -71,13 +71,9 @@ export class InterviewersCalendarViewModalComponent implements OnInit {
 	}
 
 	initCalendarDates(): void {
-		if (this.initialDate) {
-			this.startDate = new Date(this.initialDate.getTime());
-			this.endDate = new Date(this.initialDate.getTime());
-		} else {
-			this.startDate = new Date();
-			this.endDate = new Date();
-		}
+		this.startDate = this.initialDate ? new Date(this.initialDate.getTime()) : new Date();
+		this.endDate = this.initialDate ? new Date(this.initialDate.getTime()) : new Date();
+
 		this.startDate.setDate(this.startDate.getDate() - this.startDate.getDay());
 
 		this.endDate.setDate(this.endDate.getDate() + (6 - this.endDate.getDay()));
