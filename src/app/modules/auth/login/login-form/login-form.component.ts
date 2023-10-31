@@ -28,6 +28,7 @@ export class LoginFormComponent implements OnInit {
 	@Input() errorMsg = '';
 	@Input() loginProviders: ServiceProvider[] = [];
 	@Input() isPasswordExpired = false;
+	@Input() isDefaultAuthVisible = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() expiredLinkClicked = new EventEmitter<any>();
 	@Output() facebookLoginSubmitted = new EventEmitter<void>();

@@ -60,7 +60,9 @@ export class JobDetailsComponent implements OnInit {
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettingsData = settings;
-			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
+			if (settings) {
+				this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
+			}
 		});
 
 		this.route.paramMap.subscribe((params: ParamMap) => {

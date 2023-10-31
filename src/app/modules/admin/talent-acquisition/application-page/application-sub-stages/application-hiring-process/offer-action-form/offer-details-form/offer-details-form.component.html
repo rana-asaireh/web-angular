@@ -132,7 +132,7 @@
 						</div>
 					</ng-container>
 				</div>
-				<div class="d-flex" *ngIf="!isOfferEditModeActive && formGroup?.value?.salaryToBeOffer">
+				<div class="d-flex" *ngIf="formGroup?.value?.salaryToBeOffer">
 					<hyr-form-input
 						[input]="showYearlyBenefits"
 						[form]="formGroup"
