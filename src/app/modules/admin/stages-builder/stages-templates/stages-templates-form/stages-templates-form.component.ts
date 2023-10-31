@@ -13,6 +13,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CreatePopupComponent } from '../../../dropdown-values/popups/popup.component';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-stages-templates-form',
@@ -55,6 +56,7 @@ export class StagesTemplatesFormComponent implements OnInit {
 		private router: Router,
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
+		private filterV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -133,5 +135,10 @@ export class StagesTemplatesFormComponent implements OnInit {
 		} else {
 			this.router.navigate([`admin/stages-builder/create`]);
 		}
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filterV2Service.resetFilters($event);
 	}
 }

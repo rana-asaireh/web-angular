@@ -1219,6 +1219,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "form_details" : "Form Details",
         "document_file_upload" : "Document file upload",
         "officer" : "Officer",
         "optional": "Optional",

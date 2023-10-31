@@ -11,6 +11,7 @@ export interface ModalWrapper {
 	type?: modalType;
 	isWithBorder?: boolean;
 	submitButtonSize?: buttonSize;
+	withPadding?: boolean;
 }
 
 export type modalType = 'danger' | 'submit' | 'info';

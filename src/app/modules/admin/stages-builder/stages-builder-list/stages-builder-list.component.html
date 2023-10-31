@@ -1,14 +1,18 @@
-<div class="w-100 h-100">
-	<!-- <div class="page-head">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ 'settings.stages_builder.stages_builder' | translate }}
-		</h2>
-		<div class="d-flex flex-column flex-md-row form-control-md w-100 w-sm-auto align-items-center">
-			<hyr-shared-filters class="mr-1" [filter]="selectedFilter" [hideFilter]="true"></hyr-shared-filters>
-			<hyr-button label="settings.stages_builder.create_new" (click)="createNew()" *ngIf="canCreate">
-			</hyr-button>
-		</div>
-	</div> -->
+<hyr-page-header-wrapper [canShowSearch]="true" *ngIf="!isStageTemplate">
+	<ng-template #item>
+		<hyr-button
+			*ngIf="canCreate"
+			size="btn-lg"
+			label="others.create_new"
+			[block]="true"
+			icon="ri-add-circle-fill"
+			(clicked)="createNew()"
+		>
+		</hyr-button>
+	</ng-template>
+</hyr-page-header-wrapper>
+
+<div class="w-100 h-100" [ngClass]="{ 'py-3': !isStageTemplate }">
 	<hyr-spinner *ngIf="!list"></hyr-spinner>
 	<div *ngIf="list && list.docs && list.docs.length">
 		<div class="row justify-content-between mx-n1">

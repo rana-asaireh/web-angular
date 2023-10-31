@@ -1,5 +1,5 @@
 <div class="d-flex flex-column">
-	<hyr-page-header-wrapper [canShowSearch]="true">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
 			<hyr-button
 				*ngIf="canCreate"
