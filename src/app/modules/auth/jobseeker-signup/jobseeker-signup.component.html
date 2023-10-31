@@ -13,7 +13,7 @@
 			>
 			</hyr-signup-form>
 		</div>
-		<div class="text-center my-4 font-weight-bold text-capitalize">
+		<div class="text-center my-4 font-weight-bold text-capitalize" *ngIf="!isUaePass">
 			<span>{{ 'signup.already_have_account' | translate }}</span>
 			<a routerLink="/auth" id="sing_in"> {{ 'login.sign_in' | translate }}</a>
 		</div>

@@ -19,6 +19,7 @@ export class JobseekerSignupComponent implements OnInit {
 	isLoading = false;
 	registrationFormId: string | null = '';
 	registrationFormData: RegistrationForm | undefined;
+	isUaePass = false
 
 	constructor(
 		private authService: AuthService,
@@ -39,6 +40,7 @@ export class JobseekerSignupComponent implements OnInit {
 		if (this.registrationFormId) {
 			this.getRegistrationFormMainData(this.registrationFormId);
 		}
+		this.isUaePass = !!this.route.snapshot.queryParams?.token;
 	}
 
 	signupFormSubmitted = (loginData: any) => {
