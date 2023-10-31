@@ -15,6 +15,8 @@ import { ChecklistWithUploadModalComponent } from '../../application-page/applic
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -60,6 +62,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -113,8 +116,15 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	confirmRemoveTag(index: number): void {
-		this.applicantData.jobseeker.tags.splice(index as number, 1);
-		this.submitTags(this.applicantData.jobseeker.tags);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			`talent_acquisition.are_you_sure_want_to_remove_this_tag`,
+		);
+		modal.componentInstance.header = this.translateService.instant(`man_power_plan.delete`);
+		modal.result.then(() => {
+			this.applicantData.jobseeker.tags.splice(index as number, 1);
+			this.submitTags(this.applicantData.jobseeker.tags);
+		});
 	}
 
 	showAddTagsModal(): void {
