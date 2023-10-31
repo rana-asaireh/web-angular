@@ -20,6 +20,7 @@ import {
 } from '@shared/constants/inputs';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { FormInputConfig } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-list',
@@ -62,6 +63,7 @@ export class ListComponent implements OnInit, OnChanges {
 	isAgeGroup = false;
 	language = '';
 	nameValidations: Validations = {};
+	nameConfig: FormInputConfig<unknown>['config'] = {};
 
 	constructor(
 		private listService: ListService,
@@ -119,6 +121,9 @@ export class ListComponent implements OnInit, OnChanges {
 			min: 2,
 			max: 100,
 		};
+		this.nameConfig = {
+			custom_hint: 'validation.alpha_num_hint'
+		}
 	}
 
 	loadItems(): void {
@@ -186,6 +191,7 @@ export class ListComponent implements OnInit, OnChanges {
 					inputName: 'translations',
 					inputValue: '',
 					validations: this.nameValidations,
+					config: this.nameConfig,
 					fields: translationFields,
 				};
 			} else {
@@ -286,6 +292,7 @@ export class ListComponent implements OnInit, OnChanges {
 					inputName: 'translations',
 					inputValue: '',
 					validations: this.nameValidations,
+					config: this.nameConfig,
 					fields: translationFields,
 				};
 			} else {

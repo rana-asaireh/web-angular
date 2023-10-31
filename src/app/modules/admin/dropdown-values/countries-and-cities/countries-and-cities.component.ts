@@ -377,6 +377,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 						inputName: 'translations',
 						inputValue: '',
 						...(this.isUniversity && { validations: { pattern: ALPHA_NUM_REGEX, min: 4, max: 100 } }),
+						...(this.isUniversity && { config: { custom_hint: 'validation.alpha_num_hint' } }),
 						fields: translationFields,
 					},
 				])
@@ -446,6 +447,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 				{
 					inputName: 'translations',
 					inputValue: '',
+					...(this.isUniversity && { validations: { pattern: ALPHA_NUM_REGEX, min: 4, max: 100 } }),
+					...(this.isUniversity && { config: { custom_hint: 'validation.alpha_num_hint' } }),
 					fields: translationFields,
 				},
 			])
