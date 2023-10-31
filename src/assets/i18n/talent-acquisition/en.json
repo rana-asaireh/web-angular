@@ -91,7 +91,7 @@
         "number_of_selected_interviewees": "Number of selected interviewees : ",
         "timezone": "Timezone",
         "Invitations_details": "Invitations details",
-        "ends_must_greator_start": "Ends time must be greator than starts time",
+        "end_must_greater_start": "End time must be greater than start time",
         "ends_date_must_greater_than_start_date": "Ends date must be greater than start date",
         "interview_selection_confirmation": "Are you sure that you want to pick the selected time?",
         "select_interview_time": "Select interview time",

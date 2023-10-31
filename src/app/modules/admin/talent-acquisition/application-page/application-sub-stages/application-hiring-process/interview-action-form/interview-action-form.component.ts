@@ -955,7 +955,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		);
 
 		if (endTime <= startTime) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
+			this.toastService.show(this.translateService.instant('talent_acquisition.end_must_greater_start'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
