@@ -222,16 +222,15 @@
 					class="col-12 col-xl-6 d-flex flex-column p-3 flex-grow-auto"
 					*ngFor="let checkListItem of category.check_list; let itemIndex = index"
 				>
-					<div class="d-flex justify-content-between align-items-start bg-primary-5 pt-3 px-3 rounded-top">
-						<div class="d-flex flex-column">
+					<div class="row align-items-start bg-primary-5 pt-3 px-3 m-0 rounded-top">
+						<div class="col-12 col-xxl-8 d-flex flex-column">
 							<h6 class="fs-14 d-flex align-items-center mb-0 font-weight-bolder">
 								{{ checkListItem.name }}
 							</h6>
-							<div class="fs-14 d-flex fs-12" *ngIf="checkListItem.incharge">
+							<div class="fs-14 d-flex" *ngIf="checkListItem.incharge">
 								<span class="fs-14 mr-2">{{ 'settings.stages_builder.in_charge' | translate }}:</span>
-								<span class="fs-14" *ngFor="let item of checkListItem.incharge; let innerLast = last">
-									{{ 'settings.stages_builder.' + item?.toLowerCase() | translate: { Default: item }
-									}}<span class="mr-1" *ngIf="!innerLast">{{ 'others.comma' | translate }}</span>
+								<span class="fs-14">
+									{{ translateUsers(checkListItem.incharge) }}
 								</span>
 							</div>
 							<div class="d-flex fs-12">
@@ -272,9 +271,14 @@
 									{{ '${' + category.name + '_' + checkListItem.name + '}' }}
 								</span>
 							</div>
+							<div class="fs-14 pb-3 flex-grow-auto rounded-bottom">
+								<hyr-checklist-item-criteria-section
+									[checklistItem]="checkListItem"
+								></hyr-checklist-item-criteria-section>
+							</div>
 						</div>
 						<div
-							class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start gap-1"
+							class="col-12 col-xxl-4 d-flex user-actions justify-content-end align-items-start gap-1 mb-2 mb-xxl-0"
 						>
 							<hyr-button
 								type="btn-outline-dark"
@@ -291,11 +295,6 @@
 								ngbTooltip="{{ 'settings.stages_builder.delete_check_list_item' | translate }}"
 							></hyr-button>
 						</div>
-					</div>
-					<div class="bg-primary-5 fs-14 px-3 pb-3 flex-grow-auto rounded-bottom">
-						<hyr-checklist-item-criteria-section
-							[checklistItem]="checkListItem"
-						></hyr-checklist-item-criteria-section>
 					</div>
 				</div>
 			</div>

@@ -787,4 +787,12 @@ export class StageFormComponent implements OnInit {
 	isDaySelected(date: NgbDate): boolean {
 		return !!this.selectedDates.has(`${date.day},${date.month}`);
 	}
+
+	translateUsers(users: string[]): string {
+		return users
+			.map(user => {
+				return this.translate.instant(`settings.stages_builder.${user.toLowerCase()}`);
+			})
+			.join(this.translate.instant('others.comma') + ' ');
+	}
 }
