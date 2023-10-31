@@ -1,5 +1,8 @@
 <div class="border primary-radius light-shadow my-2">
-	<div class="page-head p-2 d-flex justify-content-end" *ngIf="canDelete || (canUpdate && !visa.deleted)">
+	<div
+		class="page-heading-bg-color p-2 d-flex justify-content-end border-bottom"
+		*ngIf="canDelete || (canUpdate && !visa.deleted)"
+	>
 		<label class="text-danger text-capitalize fs-12 mt-2 px-3" *ngIf="visa.deleted">{{
 			'others.deleted' | translate
 		}}</label>
@@ -18,11 +21,11 @@
 			[routerLink]="'./update/' + visa._id"
 		></hyr-button>
 	</div>
-	<div class="d-flex justify-content-between p-3">
+	<div class="d-flex justify-content-between p-3 flex-wrap">
 		<div class="d-flex flex-column">
 			<div class="d-flex align-items-center">
 				<span class="font-weight-bold fs-15">{{ 'settings.visa_management.visa_number' | translate }}:</span>
-				<span class="fs-15 mx-1">{{ visa.visa_number }}</span>
+				<span class="fs-15 mx-1 word-break-all">{{ visa.visa_number }}</span>
 			</div>
 			<div class="d-flex align-items-center">
 				<span class="fs-15 font-weight-bold">{{ 'settings.visa_management.issue_date_v1' | translate }}:</span>

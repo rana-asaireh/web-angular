@@ -10,6 +10,7 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class LanguagesTabsComponent implements OnInit {
 	@Input() selectedLanguage = '';
+	@Input() isLoading = false;
 	@Output() changeLanguage = new EventEmitter<any>();
 	dictionaryLanguages: DictionaryLanguage[] = [];
 
