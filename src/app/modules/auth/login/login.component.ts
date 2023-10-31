@@ -176,10 +176,6 @@ export class LoginComponent implements OnInit {
 						this.authService.uaePassLogout(this.websiteSettings);
 					},
 				);
-			} else if (queryParams.error_description) {
-				this.toastService.show(queryParams.error_description, {
-					classname: 'bg-danger text-light',
-				});
 			} else if (queryParams.token) {
 				this.uaePassAccessToken = queryParams.token;
 			} else if (queryParams.error) {
@@ -198,6 +194,10 @@ export class LoginComponent implements OnInit {
 						},
 						queryParamsHandling: 'merge',
 					});
+				});
+			} else if (queryParams.error_description) {
+				this.toastService.show(queryParams.error_description, {
+					classname: 'bg-danger text-light',
 				});
 			}
 		});
