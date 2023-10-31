@@ -286,7 +286,7 @@
         "custom_duration": "المدة المخصصة (دقيقة)",
         "invite_to_interview": "دعوة لإجراء مقابلة",
         "invitation_to_interview_sent": "تم إرسال دعوة لإجراء مقابلة",
-        "candidate_moved_to_next_stage_successfully": "تم نقل المرشح إلى المرحلة {{next_stage}} بنجاح",
+        "candidate_moved_to_next_stage_successfully_v1": "تم نقل المرشح إلى المرحلة {{next_stage}} بنجاح",
         "reschedule_interview": "طلب إعادة تعيين موعد المقابلة",
         "one_date_should_be_selected_at_least": "يجب تحديد موعد واحد على الأقل",
         "interview_date_and_time": "تاريخ ووقت المقابلة",
