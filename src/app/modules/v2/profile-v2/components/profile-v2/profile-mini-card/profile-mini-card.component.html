@@ -2,13 +2,18 @@
 	<hyr-profile-image [profileLink]="applicantData?.profile_picture"> </hyr-profile-image>
 	<div>
 		<div class="d-flex flex-column flex-md-row">
-			<span class="font-weight-bolder text-heading">
+			<span
+				class="font-weight-bolder text-heading text-truncate-one-line text-wrap"
+				[ngbTooltip]="applicantData?.full_name"
+				placement="top"
+			>
 				{{ applicantData?.full_name }}
 			</span>
 			<span
-				class="text-primary cursor-pointer text-underlined ml-md-1"
+				class="text-primary cursor-pointer text-underlined ml-md-1 col-auto px-0"
 				(click)="viewProfile(applicantData._id)"
-				>{{ 'talent_acquisition.view_profile' | translate }}</span
+			>
+				{{ 'talent_acquisition.view_profile' | translate }}</span
 			>
 		</div>
 		<div>

@@ -4,12 +4,16 @@
 			<div class="col-7">
 				<div>
 					<div class="d-flex flex-column flex-md-row mb-1">
-						<span class="font-weight-bolder fs-18 text-heading">{{
-							sharedOffersItem?.job_post?.basic_details?.title
-						}}</span>
+						<span
+							class="font-weight-bolder fs-18 text-heading text-truncate-one-line text-wrap"
+							[ngbTooltip]="sharedOffersItem?.job_post?.basic_details?.title"
+							placement="top"
+						>
+							{{ sharedOffersItem?.job_post?.basic_details?.title }}
+						</span>
 						<span
 							(click)="viewJobDetails(sharedOffersItem.job_post._id)"
-							class="text-primary cursor-pointer text-underlined ml-md-1"
+							class="text-primary cursor-pointer text-underlined ml-md-1 col-auto px-0"
 						>
 							{{ 'talent_acquisition.view_details' | translate }}
 						</span>
