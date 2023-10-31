@@ -1,7 +1,7 @@
 <div>
 	<div class="d-flex justify-content-between mb-3 align-items-center">
 		<span *ngIf="!layoutId" class="text-capitalize font-weight-bolder fs-18">
-			{{ 'settings.theme.add_new_layout' | translate }}
+			{{ 'settings.theme.create_new_layout' | translate }}
 		</span>
 		<span *ngIf="layoutId" class="text-capitalize font-weight-bolder fs-18">
 			{{ 'settings.theme.update_layout' | translate }}
@@ -37,7 +37,9 @@
 						</div>
 					</div>
 					<div>
-						<h4 class="my-4">{{ 'settings.survey.survey_layout_theme' | translate }}</h4>
+						<h4 class="my-4 fs-18 text-capitalize">
+							{{ 'settings.survey.survey_layout_theme' | translate }}
+						</h4>
 						<div>
 							<hyr-editor
 								(changed)="editorInputChanged($event)"

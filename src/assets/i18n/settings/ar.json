@@ -295,7 +295,7 @@
         "name_of_layout": "إسم التنسيق",
         "layout_delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا التنسيق؟",
         "layout_restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا التنسيق؟",
-        "add_new_layout": "أضف تنسيق جديد",
+        "create_new_layout": "أضف تنسيق جديد",
         "update_layout": "تحديث التنسيق",
         "edit_layout": "تحديث التنسيق",
         "active": "نشط",

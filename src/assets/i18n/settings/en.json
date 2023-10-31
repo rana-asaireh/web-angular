@@ -301,7 +301,7 @@
         "name_of_layout": "Name Of Layout",
         "layout_delete_confirmation": "Are you sure you want to delete this layout?",
         "layout_restore_confirmation": "Are you sure you want to restore this layout?",
-        "add_new_layout": "Add New Layout",
+        "create_new_layout": "Create New Layout",
         "update_layout": "Update Layout",
         "edit_layout": "Edit Layout",
         "active": "Active",
