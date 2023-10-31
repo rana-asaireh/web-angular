@@ -31,6 +31,7 @@
 							this.application?.current_stage?.inviews_job
 						"
 						size="btn-lg"
+						type="btn-secondary"
 						[label]="
 							!inviewsInvitationStatus?.status
 								? 'inviews.generate_inviews_invitation'
@@ -50,8 +51,8 @@
 							inviewsInvitationStatus?.invitation_link
 						"
 						icon="vector"
-						textColor="text-white"
-						background="bg-primary"
+						textColor="text-primary"
+						background="bg-primary-100"
 						label="inviews.copy_link"
 						[valueToCopy]="inviewsInvitationStatus?.invitation_link + ''"
 						class="mt-2"
@@ -65,6 +66,7 @@
 						"
 						label="inviews.withdraw_the_invitation"
 						(clicked)="withdrawInvitation()"
+						type="btn-secondary"
 						class="ml-2 mt-2"
 						[disabled]="isLoading"
 					></hyr-button>
@@ -79,6 +81,7 @@
 						label="inviews.download_report"
 						(clicked)="downloadInviewsReport()"
 						size="btn-lg"
+						type="btn-secondary"
 						icon="ri-download-fill"
 					></hyr-button>
 				</div>
