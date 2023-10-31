@@ -128,7 +128,6 @@ export class UploadCandidateCvModalComponent implements OnInit {
 			icon: 'portrait',
 			classes: 'text-primary fs-40',
 			mainHint: 'job_seeker.profile_picture',
-			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
 		},
 	});
@@ -143,7 +142,6 @@ export class UploadCandidateCvModalComponent implements OnInit {
 			icon: 'upload_file',
 			classes: 'text-primary fs-40',
 			mainHint: 'job_seeker.cv',
-			subHint: 'job_seeker.maximum_upload_3_mb',
 			fileMaxSize: 3,
 		},
 	});

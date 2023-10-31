@@ -230,6 +230,10 @@ ngb-pagination {
 	font-size: 16px;
 }
 
+.text-decoration-underline {
+	text-decoration: underline;
+}
+
 .form-control-md {
 	input,
 	button:not(.btn-sm) {
@@ -294,4 +298,8 @@ ngb-pagination {
 }
 .cursor-not-allowed {
 	cursor: not-allowed;
+}
+
+.min-vh-50 {
+	min-height: 50vh !important;
 }

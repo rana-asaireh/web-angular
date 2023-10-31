@@ -19,6 +19,8 @@ import { JobExtraFieldInput } from './job-extra_fields.model';
 import { User } from './user.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
+import { LogoTheme } from './web-site-settings.model';
+import { InviewsJobIds } from './inviews.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -126,6 +128,8 @@ export interface JobPost {
 	job_extra_fields?: JobExtraFieldInput[];
 	suggested?: boolean;
 	translations: FieldsTranslations;
+	inviews_job?: InviewsJobIds[];
+	stages_clone?: string[];
 }
 
 export interface JobPostField {
@@ -198,7 +202,7 @@ export interface OrgStructure {
 	org_structure: string;
 	unit: string;
 	name?: string;
-	logo: string;
+	logo: LogoTheme;
 }
 
 export interface Admin {
@@ -361,6 +365,7 @@ export interface JobPostGETModel {
 		[key in string]: { job_description: string; job_requirements: string; title: string };
 	};
 	show_nominee_section: boolean;
+	inviews_job: InviewsJobIds[];
 }
 
 export interface JobPosts {

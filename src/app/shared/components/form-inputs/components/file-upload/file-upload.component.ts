@@ -48,7 +48,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 	) {
 		this.input = {
@@ -92,6 +92,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit {
 					this.uploader.setFiles(files);
 				}
 			});
+		} else if (!this.input.value && !this.form.value?.[this.input.key] && this.uploader) {
+			this.uploader.setFiles([]);
 		}
 	}
 

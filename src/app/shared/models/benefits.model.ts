@@ -35,6 +35,7 @@ export interface FilterOptions {
 export interface CalculatedBenefitsResponse {
 	is_converted: string;
 	all_benefits: CalculatedBenefits[];
+	default_all_benefits?: CalculatedBenefits[];
 }
 
 export interface CalculatedBenefits {

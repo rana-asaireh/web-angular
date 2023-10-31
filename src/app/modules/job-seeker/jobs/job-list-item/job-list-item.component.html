@@ -1,10 +1,15 @@
-<div class="d-lg-flex justify-content-lg-between bg-white w-100 primary-radius light-shadow mb-2 p-3">
+<div
+	class="d-lg-flex justify-content-lg-between bg-white w-100 primary-radius light-shadow mb-2 p-3 cursor-pointer"
+	(click)="navigateToJobDetails()"
+>
 	<div class="d-md-flex col-md-9 px-0">
 		<div
-			(click)="navigateToJobDetails()"
 			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer mb-2 mb-md-0 company-avatar"
 		>
-			<hyr-logo [clickable]="false" [logoUrl]="jobPost?.basic_details?.org_structure?.logo"></hyr-logo>
+			<hyr-logo
+				[clickable]="false"
+				[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage]||jobPost?.basic_details?.org_structure?.logo?.logo"
+			></hyr-logo>
 		</div>
 		<div class="d-flex flex-column mx-md-3">
 			<h6 class="font-weight-bold fs-16">
@@ -51,7 +56,7 @@
 		<hyr-button
 			classes="btn-primary ml-2"
 			icon="share"
-			(clicked)="openSocialSharePopup()"
+			(click)="openSocialSharePopup($event)"
 			*ngIf="!isAllShareOptionsOff"
 		></hyr-button>
 	</div>

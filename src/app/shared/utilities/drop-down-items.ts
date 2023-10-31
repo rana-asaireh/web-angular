@@ -2,6 +2,7 @@ export function populateDropDownItem(item: any, index: number, valueKey = 'value
 	return {
 		id: index,
 		value:
+			item.translations?.[language]?.[valueKey] ||
 			item[valueKey] ||
 			item.translations?.[language]?.job_seeker ||
 			item.job_seeker ||

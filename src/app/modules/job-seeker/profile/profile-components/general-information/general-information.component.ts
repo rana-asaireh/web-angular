@@ -60,6 +60,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		twitter_url: { existed: false, type: 'social', icon: 'twitter' },
 		skype_id: { existed: false, type: 'social', icon: 'skype' },
 		employee_id: { existed: false, type: 'text' },
+		uae_pass_profile_id: { existed: false, type: 'text' },
 	};
 	currentWorkExperience: WorkExperience | undefined;
 	listCurrentWorkExperience: WorkExperience[] | undefined;

@@ -20,6 +20,7 @@ import { User } from './user.model';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { Translation } from '@shared/models/translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
+import { InviewsInvitation } from './inviews.model';
 
 export interface JobSeeker {
 	updated_at: Date;
@@ -162,6 +163,7 @@ export interface CurrentStage {
 	actions: StageAction[];
 	comments: any[];
 	stage: Stage;
+	inviews_job: string;
 	by: string;
 	at: Date;
 }
@@ -230,11 +232,13 @@ export interface Applicant {
 	team_feed_count: number;
 	rating_count: number;
 	documents_count: number;
+	inviews_invitations: InviewsInvitation[];
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
 	org_structure?: string;
 	recruiter?: string[];
 	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: Stage[]; reason?: string; by: string };
 	uploaded_by_agency?: UploadedByAgency;
+	matching_score?: number;
 }
 
 export interface UploadedBy {

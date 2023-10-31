@@ -163,6 +163,7 @@ export class SettingsFormComponent implements OnInit {
 		config: {
 			isSearchable: true,
 		},
+		validation: { required: true },
 	});
 	addNationalId = new Checkbox({
 		key: 'show_national_id',
@@ -495,6 +496,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	signUpDomainRestriction: DynamicInput = {
+		key: 'user_domain_restriction',
+		label: 'technical_settings.user_domain_restriction',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -559,6 +570,17 @@ export class SettingsFormComponent implements OnInit {
 	abilityToShowExEmployee: DynamicInput = {
 		key: 'ability_to_show_is_ex_employee',
 		label: 'technical_settings.ability_to_show_is_ex_employee',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold',
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+	loginAndSignupSectionVisibility: DynamicInput = {
+		key: 'login_and_signup_section_visibility',
+		label: 'technical_settings.login_and_signup_section_visibility',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold',
@@ -972,6 +994,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	showLastOrgUnitOnlyInteriewEasyApproval: DynamicInput = {
+		key: 'show_last_org_unit_only_interview_easy_approval',
+		label: 'technical_settings.show_last_org_unit_only_interview_easy_approval',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1171,14 +1205,19 @@ export class SettingsFormComponent implements OnInit {
 			formValue.zoom_api_link = websiteSettings.zoom_settings?.required_fields?.api_link;
 			formValue.zoom_client_id = websiteSettings.zoom_settings?.required_fields?.client_id;
 			formValue.zoom_client_secret = websiteSettings.zoom_settings?.required_fields?.client_secret;
+			formValue.inviews_enabled = !!websiteSettings.inviews_settings?.enabled;
+			formValue.inviews_api_link = websiteSettings.inviews_settings?.required_fields?.api_link;
+			formValue.inviews_secret_key = websiteSettings.inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
+			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
 			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
 			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
+			formValue.login_and_signup_section_visibility = websiteSettings?.login_and_signup_section_visibility;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
@@ -1223,6 +1262,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.matching_score_enabled = websiteSettings.matching_score_enabled;
 			formValue.connect_org_structure_with_job_template = websiteSettings.connect_org_structure_with_job_template;
 			formValue.apply_new_agency_work_flow = websiteSettings.apply_new_agency_work_flow;
+			formValue.show_last_org_unit_only_interview_easy_approval =
+				websiteSettings.show_last_org_unit_only_interview_easy_approval;
 			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
@@ -1260,6 +1301,15 @@ export class SettingsFormComponent implements OnInit {
 			this.companyDomain = {
 				...this.companyDomain,
 				options: websiteSettings?.company_domain?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.signUpDomainRestriction = {
+				...this.signUpDomainRestriction,
+				options: websiteSettings?.user_domain_restriction?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1333,7 +1383,13 @@ export class SettingsFormComponent implements OnInit {
 
 	loadTimeZones(): void {
 		this.timezonesService.loadTimeZones().subscribe(data => {
-			this.interviewTimeZone.options = populateDropDownItems(data);
+			this.interviewTimeZone.options = data.map((timezone, index) => {
+				return {
+					id: index,
+					key: timezone._id,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
+				};
+			});
 		});
 	}
 	loadCurrencies(term: string = ''): Observable<List> {
@@ -1459,6 +1515,9 @@ export class SettingsFormComponent implements OnInit {
 				zoom_api_link: this.formGroup.getRawValue().zoom_api_link,
 				zoom_client_id: this.formGroup.getRawValue().zoom_client_id,
 				zoom_client_secret: this.formGroup.getRawValue().zoom_client_secret,
+				inviews_enabled: this.formGroup.value.inviews_enabled,
+				inviews_api_link: this.formGroup.getRawValue().inviews_api_link,
+				inviews_secret_key: this.formGroup.getRawValue().inviews_secret_key,
 				default_currency: this.formGroup.value.default_currency,
 				...(this.formGroup.value.head_scripts && {
 					head_scripts: this.formGroup.value.head_scripts,
@@ -1476,12 +1535,21 @@ export class SettingsFormComponent implements OnInit {
 						}
 						return domain.label;
 					}),
+				user_domain_restriction: this.formGroup
+					.getRawValue()
+					.user_domain_restriction?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 				filter_by_org: this.formGroup.value.filter_by_org,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,
 				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
 				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
+				login_and_signup_section_visibility: this.formGroup.value.login_and_signup_section_visibility,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
@@ -1523,6 +1591,8 @@ export class SettingsFormComponent implements OnInit {
 				matching_score_enabled: this.formGroup.value.matching_score_enabled,
 				connect_org_structure_with_job_template: this.formGroup.value.connect_org_structure_with_job_template,
 				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
+				show_last_org_unit_only_interview_easy_approval: this.formGroup.value
+					.show_last_org_unit_only_interview_easy_approval,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,

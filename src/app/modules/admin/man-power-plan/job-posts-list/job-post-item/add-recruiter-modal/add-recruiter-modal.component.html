@@ -46,7 +46,7 @@
 		classes="btn-outline-primary"
 		label="others.cancel"
 		(clicked)="activeModal.close(0)"
-		[disabled]="isLoading"
+		[disabled]="isLoading || isSubmitting"
 	></hyr-button>
 	<hyr-button
 		*ngIf="jobsListExists && !isLoading"
@@ -55,5 +55,6 @@
 		label="man_power_plan.approve_job_and_assign_recruiter"
 		(clicked)="onSubmit()"
 		[loading]="isSubmitting"
+		[disabled]="isSubmitting"
 	></hyr-button>
 </div>

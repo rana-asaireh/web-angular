@@ -38,6 +38,7 @@ export class CountriesAndCitiesService {
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<CountriesList> {
+		options.sort = `${type}:asc`;
 		return this.http
 			.get<CountriesList>(`${apiPaths.admin.dropdownValues.countries.list.replace('{type}', type)}`, {
 				params: this.filterOptions(options) as any,
@@ -93,6 +94,7 @@ export class CountriesAndCitiesService {
 		options: FilterOptions = { page: 1, name: '', status: FilterStatusOptions.ACTIVE },
 		type: string,
 	): Observable<CitiesList> {
+		options.sort = `${type}:asc`;
 		return this.http
 			.get<CitiesList>(
 				`${apiPaths.admin.dropdownValues.cities.list
