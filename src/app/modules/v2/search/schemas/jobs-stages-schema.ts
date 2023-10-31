@@ -275,6 +275,24 @@ export const jobsStagesSchema: FiltersSchema[] = [
 		] as DynamicInput[],
 	},
 	{
+		key: 'applications_status',
+		label: 'applications_status',
+		filter_inputs: [
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'application_status',
+				label: 'stage_status',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+		] as DynamicInput[],
+	},
+	{
 		key: 'demographically_information',
 		label: 'Demographically Information',
 		filter_inputs: [
