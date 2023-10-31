@@ -1,5 +1,5 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="form">
-	<ng-container *ngIf="isDefaultAuthVisible">
+	<ng-container *ngIf="isDefaultAuthVisible || isUaePass">
 		<div class="my-3">
 			<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
 		</div>
@@ -8,7 +8,7 @@
 		</div>
 		<div class="d-flex flex-row justify-content-between align-items-center mb-4 fs-11">
 			<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
-			<a routerLink="/auth/forget-password" id="forget-password" class="d-flex flex-column">
+			<a routerLink="/auth/forget-password" id="forget-password" class="d-flex flex-column" *ngIf="!isUaePass || isDefaultAuthVisible">
 				<span>{{ 'login.forget_password' | translate }}</span>
 				<span *ngIf="!websiteSettings.enable_multi_factor_authentication_through_email">{{
 					'login.reset_multi_factor_code' | translate
@@ -69,6 +69,6 @@
 	</ng-container>
 </form>
 
-<div *ngIf="!isDefaultAuthVisible && !loginProviders.length" class="d-flex justify-content-center">
+<div *ngIf="!isDefaultAuthVisible && !loginProviders.length && !isUaePass" class="d-flex justify-content-center">
 	<span>{{ 'technical_settings.no_login_options' | translate }}</span>
 </div>

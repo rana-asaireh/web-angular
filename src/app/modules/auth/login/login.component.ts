@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit, NgZone, OnDestroy } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -22,12 +22,13 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component';
 import { LOGIN_USER_TYPES } from '@shared/constants/users';
+import { Subscription } from 'rxjs';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
 	styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
@@ -39,6 +40,7 @@ export class LoginComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	uaePassAccessToken?: string;
 	isDefaultAuthVisible = false;
+	queryParamsSubscription?: Subscription;
 
 	constructor(
 		private authService: AuthService,
@@ -85,8 +87,14 @@ export class LoginComponent implements OnInit {
 			this.isDefaultAuthVisible =
 				result.login_and_signup_section_visibility ||
 				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
-			this.loadLoginProviders();
 		});
+		this.loadLoginProviders();
+	}
+
+	ngOnDestroy(): void {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
 	}
 
 	loadLoginProviders(): void {
@@ -154,7 +162,10 @@ export class LoginComponent implements OnInit {
 
 	initUaePass(): void {
 		this.uaePassAccessToken = undefined;
-		this.activatedRoute.queryParams.subscribe(queryParams => {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
+		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
 			if (queryParams.code) {
 				this.isLoading = true;
 				this.authService.uaePassLogin(queryParams.code).subscribe(
@@ -185,15 +196,17 @@ export class LoginComponent implements OnInit {
 					this.toastService.show(this.translateService.instant(`login.user_cancelled_login`), {
 						classname: 'bg-danger text-light',
 					});
-					this.router.navigate([], {
-						queryParams: {
-							error: null,
-							state: null,
-							sp: null,
-							tenantDomain: null,
-						},
-						queryParamsHandling: 'merge',
-					});
+					setTimeout(() => {
+						this.router.navigate([], {
+							queryParams: {
+								error: null,
+								state: null,
+								sp: null,
+								tenantDomain: null,
+							},
+							queryParamsHandling: 'merge',
+						});
+					}, TOAST_DEFAULT_DELAY);
 				});
 			} else if (queryParams.error_description) {
 				this.toastService.show(queryParams.error_description, {
