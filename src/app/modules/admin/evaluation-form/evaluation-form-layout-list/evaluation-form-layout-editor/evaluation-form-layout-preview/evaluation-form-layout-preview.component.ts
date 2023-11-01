@@ -77,7 +77,12 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				)
 				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
 				.replace(/\$\{candidate_reference_no\}/g, this.candidate_reference_no)
-				.replace(/\$\{Saudi_ID\}/g, this.jobseeker?.custom_fields?._saudi_id_text_input_float || '')
+				.replace(
+					/\$\{Saudi_ID\}/g,
+					this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
+						this.jobseeker?.custom_fields?.additional_details_?.[0]?.national_id_or_passport_text_input ||
+						'',
+				)
 				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template
