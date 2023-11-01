@@ -166,22 +166,9 @@
 							selectedAction.name === ACTIONS.OFFER_CYCLE
 						"
 					>
-						<div class="w-100 daypicker-container">
-							<ngb-datepicker
-								#dp
-								(dateSelect)="onDateSelection($event)"
-								[startDate]="{ day: 1, month: 8, year: 2022 }"
-								[dayTemplate]="dayTemplate"
-								[minDate]="{ day: 1, month: 8, year: 2022 }"
-								[maxDate]="{ day: 31, month: 8, year: 2022 }"
-							>
-							</ngb-datepicker>
-
-							<ng-template #dayTemplate let-date let-focused="focused">
-								<div class="custom-day" [ngClass]="{ 'bg-primary text-white': isDaySelected(date) }">
-									{{ date.day }}
-								</div>
-							</ng-template>
+						<div class="w-100">
+							<hyr-dynamic-input-painter [inputData]="joiningDates" [formGroup]="form">
+							</hyr-dynamic-input-painter>
 						</div>
 					</div>
 				</div>
@@ -222,31 +209,31 @@
 					class="col-12 col-xl-6 d-flex flex-column p-3 flex-grow-auto"
 					*ngFor="let checkListItem of category.check_list; let itemIndex = index"
 				>
-					<div class="row align-items-start bg-primary-5 pt-3 px-3 m-0 rounded-top">
+					<div class="row align-items-start flex-grow-auto bg-primary-5 pt-3 px-3 m-0 rounded">
 						<div class="col-12 col-xxl-8 d-flex flex-column">
 							<h6 class="fs-14 d-flex align-items-center mb-0 font-weight-bolder">
 								{{ checkListItem.name }}
 							</h6>
-							<div class="fs-14 d-flex" *ngIf="checkListItem.incharge">
+							<div class="fs-14 d-flex mt-2" *ngIf="checkListItem.incharge">
 								<span class="fs-14 mr-2">{{ 'settings.stages_builder.in_charge' | translate }}:</span>
 								<span class="fs-14">
 									{{ translateUsers(checkListItem.incharge) }}
 								</span>
 							</div>
-							<div class="d-flex fs-12">
+							<div class="d-flex fs-12 mt-1">
 								<span class="fs-14 mr-2">
 									{{ 'settings.stages_builder.document_upload' | translate }}:
 									{{ (checkListItem.document ? 'others.yes' : 'others.no') | translate }}
 								</span>
 							</div>
-							<div class="d-flex fs-14" *ngIf="checkListItem.document">
+							<div class="d-flex fs-14 mt-1" *ngIf="checkListItem.document">
 								<span class="mr-2">
 									{{ 'settings.stages_builder.is_two_way_upload' | translate }}:
 									{{ (checkListItem.two_way_upload ? 'others.yes' : 'others.no') | translate }}
 								</span>
 							</div>
 							<div
-								class="d-flex fs-14"
+								class="d-flex fs-14 mt-1"
 								*ngIf="
 									(checkListItem.document && !checkListItem.two_way_upload) ||
 									checkListItem?.input_definition?.type === DYNAMIC_DOCUMENT
@@ -261,17 +248,17 @@
 								</span>
 							</div>
 							<div
-								class="d-flex fs-14"
+								class="d-flex fs-14 mt-1"
 								*ngIf="
 									!checkListItem.document && checkListItem.input_definition?.type !== DYNAMIC_DOCUMENT
 								"
 							>
-								<span class="mr-2 font-italic">
+								<span class="mr-2">
 									{{ 'settings.stages_builder.variable_name' | translate }}:
 									{{ '${' + category.name + '_' + checkListItem.name + '}' }}
 								</span>
 							</div>
-							<div class="fs-14 pb-3 flex-grow-auto rounded-bottom">
+							<div class="fs-14 pb-3 flex-grow-auto mt-1">
 								<hyr-checklist-item-criteria-section
 									[checklistItem]="checkListItem"
 								></hyr-checklist-item-criteria-section>
@@ -301,6 +288,7 @@
 			<div class="py-2 pl-3 d-flex w-100 justify-content-start">
 				<hyr-button
 					*ngIf="canAddNewCheckListItem"
+					type="btn-secondary"
 					(clicked)="openAddNewCheckListItem(category, categoryIndex)"
 					label="settings.stages_builder.add_new_check_list_item"
 				>
@@ -310,6 +298,7 @@
 		<div class="pt-3">
 			<hyr-button
 				*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
+				type="btn-secondary"
 				(clicked)="openAddNewCategoryPopup()"
 				label="settings.stages_builder.add_new_category"
 			>

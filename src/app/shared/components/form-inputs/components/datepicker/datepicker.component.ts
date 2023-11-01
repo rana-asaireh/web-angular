@@ -167,6 +167,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 		this.form.patchValue({
 			[this.input.key]: value,
 		});
+		this.input.value = value as number[];
 	}
 
 	isSelected(date: NgbDateStruct): boolean {

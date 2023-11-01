@@ -145,7 +145,7 @@ export class StagesBuilderService {
 		);
 	}
 
-	formatFormModelToAPIModel(form: any, selectedDates: Set<number>, templateId?: string): StageDto {
+	formatFormModelToAPIModel(form: any, templateId?: string): StageDto {
 		const formValue = form.value;
 		const formRawValue = form.getRawValue();
 		return {
@@ -166,7 +166,7 @@ export class StagesBuilderService {
 			on_site_candidate_signature: !!formValue.on_site_candidate_signature,
 			order: 3,
 			cc_stakeholders_on_reject: !!formValue.cc_stakeholders_on_reject,
-			allowed_joining_days: Array.from(selectedDates) || [],
+			allowed_joining_days: formValue?.allowed_joining_days || [],
 			...(isNotNullable(templateId) && { stage_template: templateId }),
 			offer_letters: formValue.offer_letters,
 			salary_scale_approvers: !!formValue.salary_scale_approvers,
