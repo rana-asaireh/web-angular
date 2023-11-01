@@ -267,19 +267,12 @@ export class FiltersV2Service {
 					: filter.config?.max ?? SLIDER_INITIAL_VALUES.MAX,
 			};
 		} else if (routeParam[filter.key]) {
-			if (filter.schemaConfig?.isMultipleWithSamekeys) {
-				const values = Array.isArray(routeParam[filter.key])
-					? routeParam[filter.key]
-					: [routeParam[filter.key]];
-				filter.answer = values.filter((value: string) => filter.options?.find(option => option._id === value));
-			} else {
-				routeParam[filter.key] instanceof Array
-					? (filter.answer = routeParam[filter.key])
-					: filter.answer?.includes(routeParam[filter.key])
-					? // tslint:disable-next-line:no-unused-expression
-					  ''
-					: filter.answer?.push(routeParam[filter.key]);
-			}
+			routeParam[filter.key] instanceof Array
+				? (filter.answer = routeParam[filter.key])
+				: filter.answer?.includes(routeParam[filter.key])
+				? // tslint:disable-next-line:no-unused-expression
+				  ''
+				: filter.answer?.push(routeParam[filter.key]);
 		} else {
 			filter.answer = [];
 		}

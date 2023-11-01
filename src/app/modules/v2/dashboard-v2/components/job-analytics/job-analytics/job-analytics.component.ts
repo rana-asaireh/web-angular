@@ -26,8 +26,8 @@ import { SelectedFilterTag } from '@shared/models/tag.model';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { Unit } from '@shared/models/org-structure';
+// import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
+// import { Unit } from '@shared/models/org-structure';
 import { CitiesList } from '@shared/models/countries-and-cities.model';
 
 @Component({
@@ -247,7 +247,7 @@ export class JobAnalyticsComponent implements OnInit {
 	isHiringManager = false;
 	dashboardShowMyJobs = false;
 	showMyJobsPermission = false;
-	previousOrgStructureId = '';
+	// previousOrgStructureId = '';
 
 	constructor(
 		private router: Router,
@@ -259,8 +259,7 @@ export class JobAnalyticsComponent implements OnInit {
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
-		private orgStructureService: OrgStructureService,
+		private countriesAndCitiesService: CountriesAndCitiesService, // private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
@@ -275,9 +274,9 @@ export class JobAnalyticsComponent implements OnInit {
 			const params = this.route.snapshot.queryParams;
 			this.dashboardV2Service.prepareApi.call(params);
 			const countryId = params?.country;
-			const orgStructureId = params?.org_structure;
+			// const orgStructureId = params?.org_structure;
 			this.getCityOptions({ countryId });
-			this.getOrgStructure({ orgStructureId });
+			// this.getOrgStructure({ orgStructureId });
 		});
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
@@ -411,30 +410,30 @@ export class JobAnalyticsComponent implements OnInit {
 
 	editDashboardSchema({ isEditCity = true }: { isEditCity?: boolean }): void {
 		if (isEditCity) {
-			this.dashboardSchema[5].filter_inputs[0] = {
-				...this.dashboardSchema[5].filter_inputs[0],
+			this.dashboardSchema[4].filter_inputs[0] = {
+				...this.dashboardSchema[4].filter_inputs[0],
 				options: [...this.cityOptions],
 			};
 			return;
 		}
 
-		if (this.orgStructureLevelSchemas.length) {
-			this.orgStructureLevelSchemas.forEach((item, index) => {
-				this.dashboardSchema[3].filter_inputs[index] = {
-					...this.dashboardSchema[3].filter_inputs[0],
-					label: item.label,
-					options: item.options,
-				};
-			});
-		} else {
-			this.dashboardSchema[3].filter_inputs.forEach((_, index) => {
-				this.dashboardSchema[3].filter_inputs[index] = {
-					...this.dashboardSchema[3].filter_inputs[index],
-					label: '',
-					options: [],
-				};
-			});
-		}
+		// if (this.orgStructureLevelSchemas.length) {
+		// 	this.orgStructureLevelSchemas.forEach((item, index) => {
+		// 		this.dashboardSchema[3].filter_inputs[index] = {
+		// 			...this.dashboardSchema[3].filter_inputs[0],
+		// 			label: item.label,
+		// 			options: item.options,
+		// 		};
+		// 	});
+		// } else {
+		// 	this.dashboardSchema[3].filter_inputs.forEach((_, index) => {
+		// 		this.dashboardSchema[3].filter_inputs[index] = {
+		// 			...this.dashboardSchema[3].filter_inputs[index],
+		// 			label: '',
+		// 			options: [],
+		// 		};
+		// 	});
+		// }
 	}
 
 	generateCityOptions({ citiesList }: { citiesList: CitiesList }): void {
@@ -448,33 +447,33 @@ export class JobAnalyticsComponent implements OnInit {
 			}) || [];
 	}
 
-	generateOrgStructuresLevels(): void {
-		const filter_inputs: DynamicInput[] = [];
-		this.orgStructure.levels.forEach((level: any) => {
-			const schema: DynamicInput = {
-				config: { hideTopLabel: true, isFilterField: true },
-				key: 'org_structure_units',
-				label: level.name,
-				searchable: true,
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				answer: [],
-				schemaConfig: {
-					noTranslationsPrefix: true,
-					isMultipleWithSamekeys: true,
-				},
-				options: level.units.map((unit: Unit) => {
-					return {
-						_id: unit._id,
-						option: unit.name || '',
-						label: unit.name || '',
-					};
-				}),
-			};
+	// generateOrgStructuresLevels(): void {
+	// 	const filter_inputs: DynamicInput[] = [];
+	// 	this.orgStructure.levels.forEach((level: any) => {
+	// 		const schema: DynamicInput = {
+	// 			config: { hideTopLabel: true, isFilterField: true },
+	// 			key: 'org_structure_units',
+	// 			label: level.name,
+	// 			searchable: true,
+	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+	// 			answer: [],
+	// 			schemaConfig: {
+	// 				noTranslationsPrefix: true,
+	// 				isMultipleWithSamekeys: true,
+	// 			},
+	// 			options: level.units.map((unit: Unit) => {
+	// 				return {
+	// 					_id: unit._id,
+	// 					option: unit.name || '',
+	// 					label: unit.name || '',
+	// 				};
+	// 			}),
+	// 		};
 
-			filter_inputs.push(schema);
-		});
-		this.orgStructureLevelSchemas = filter_inputs;
-	}
+	// 		filter_inputs.push(schema);
+	// 	});
+	// 	this.orgStructureLevelSchemas = filter_inputs;
+	// }
 
 	getCityOptions({ countryId }: { countryId: string }): void {
 		if (!countryId && !this.cityOptions.length) {
@@ -496,30 +495,30 @@ export class JobAnalyticsComponent implements OnInit {
 		);
 	}
 
-	getOrgStructure({ orgStructureId }: { orgStructureId: string }): void {
-		if (
-			(!orgStructureId && !this.orgStructureLevelSchemas.length) ||
-			this.previousOrgStructureId === orgStructureId
-		) {
-			return;
-		}
-		if (!orgStructureId) {
-			this.orgStructureLevelSchemas = [];
-			this.editDashboardSchema({ isEditCity: false });
-			return;
-		}
-		this.previousOrgStructureId = orgStructureId;
-		this.orgStructureService.getItem(orgStructureId).subscribe(
-			orgStructure => {
-				this.orgStructure = orgStructure;
-				this.generateOrgStructuresLevels();
-				this.editDashboardSchema({ isEditCity: false });
-			},
-			() => {
-				this.orgStructureLevelSchemas = [];
-			},
-		);
-	}
+	// getOrgStructure({ orgStructureId }: { orgStructureId: string }): void {
+	// 	if (
+	// 		(!orgStructureId && !this.orgStructureLevelSchemas.length) ||
+	// 		this.previousOrgStructureId === orgStructureId
+	// 	) {
+	// 		return;
+	// 	}
+	// 	if (!orgStructureId) {
+	// 		this.orgStructureLevelSchemas = [];
+	// 		this.editDashboardSchema({ isEditCity: false });
+	// 		return;
+	// 	}
+	// 	this.previousOrgStructureId = orgStructureId;
+	// 	this.orgStructureService.getItem(orgStructureId).subscribe(
+	// 		orgStructure => {
+	// 			this.orgStructure = orgStructure;
+	// 			this.generateOrgStructuresLevels();
+	// 			this.editDashboardSchema({ isEditCity: false });
+	// 		},
+	// 		() => {
+	// 			this.orgStructureLevelSchemas = [];
+	// 		},
+	// 	);
+	// }
 
 	sectionsFilterApiTemplate(data: {
 		inputs: DynamicInput[];
