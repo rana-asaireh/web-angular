@@ -1432,7 +1432,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Saudi_ID}',
-				value: this.application?.jobseeker?.custom_fields?._saudi_id_text_input_float || '',
+				value:
+					this.application?.jobseeker?.custom_fields?._saudi_id_text_input_float ||
+					this.application?.jobseeker?.custom_fields?.additional_details_?.[0]
+						?.national_id_or_passport_text_input ||
+					'',
 			},
 		];
 
