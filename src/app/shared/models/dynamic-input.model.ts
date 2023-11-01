@@ -183,4 +183,7 @@ export interface SchemaConfig {
 	isLastPage?: boolean;
 	fullWidth?: boolean;
 	hideSubTitle?: boolean;
+	isSearchable?: boolean;
+	noTranslationsPrefix?: boolean;
+	isMultipleWithSamekeys?: boolean;
 }

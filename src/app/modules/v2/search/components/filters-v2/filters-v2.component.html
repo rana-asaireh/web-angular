@@ -7,11 +7,13 @@
 		(textBoxChanged)="textBoxUpdated($event)"
 		(dropDownChanged)="dropDownUpdated($event)"
 		(dropDownCleared)="dropDownUpdated($event)"
+		(dropDownSearch)="dropDownSearch.emit($event)"
 		(dropdownScrolledToEnd)="dropdownScrolledToEndUpdated($event)"
 		(checkboxUpdated)="checkboxUpdated($event)"
 		(phoneChanged)="phoneUpdated($event)"
 		(sliderRangeChanged)="sliderRangeUpdated($event, searchData)"
 		[keyReference]="searchData.keyReference"
+		[renderCountryWithCity]="false"
 		size="lg"
 	></hyr-dynamic-input-painter>
 

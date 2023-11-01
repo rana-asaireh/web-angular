@@ -19,7 +19,7 @@ export class FiltersV2Component implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
 	@Output() dropdownScrolledToEnd = new EventEmitter();
-
+	@Output() dropDownSearch = new EventEmitter();
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;

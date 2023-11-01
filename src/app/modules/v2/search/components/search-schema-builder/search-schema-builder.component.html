@@ -27,7 +27,10 @@
 								}"
 								ngbPanelToggle
 							>
-								{{ 'fields_list.' + section.label | translate }}
+								{{
+									(!section?.schemaConfig?.noTranslationsPrefix ? 'fields_list.' : '') + section.label
+										| translate
+								}}
 								<div *ngIf="section?.options?.length || section.type !== INPUTS_TYPES.MULTIPLE_CHOICES">
 									<span class="ri-add-line" *ngIf="!opened"> </span>
 									<span class="ri-subtract-line" *ngIf="opened"></span>
@@ -40,8 +43,12 @@
 								[formGroup]="formGroup"
 								(dropdownScrolledToEnd)="
 									section.schemaConfig?.scrollToEndEnabled && section.schemaConfig?.isLastPage
-										? dropdownScrolledToEnd(section)
+										? dropdownScrolledToEnd(section, $event)
 										: ''
+								"
+								(dropDownSearch)="
+									section?.schemaConfig?.isSearchable &&
+										loadingUnElasticData($event?.data?.term || '', section, section.dataSource)
 								"
 							></hyr-filters-v2>
 							<div class="d-flex gap-1 mb-3">

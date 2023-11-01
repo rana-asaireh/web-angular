@@ -18,9 +18,11 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
-import { Role } from '@shared/models/user.model';
+import { Role, UsersList, User } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RolesService } from 'src/app/modules/admin/roles/services/roles.service';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -67,6 +69,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private route: ActivatedRoute,
 		private rolesService: RolesService,
 		private currentUserService: CurrentUserService,
+		private usersService: UsersService,
+		private jobPostListService: JobPostListService,
 	) {}
 
 	ngOnChanges(): void {
@@ -355,10 +359,78 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						(filterInput.keyReference = Math.random());
 				});
 			},
+			recruiterName: () => {
+				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				return this.usersService
+					.getUsersList({ role_key: 'recruiter', name })
+					.subscribe((usersList: UsersList) => {
+						filterInput.options = usersList?.docs?.map((user: User) => {
+							return {
+								_id: user._id,
+								option: user.full_name || '',
+								label: user.full_name,
+							};
+						});
+						const filterOptions = filterInput.options;
+						this.loadDataScroll(
+							filterInput,
+							param.page,
+							loadMoreContent,
+							usersList.nextPage,
+							filterOptions,
+						);
+						filterInput.keyReference = Math.random();
+					});
+			},
+			jobStatus: () => {
+				return this.jobPostListService.getStatuses().subscribe((data: any) => {
+					(filterInput.options = data?.map((status: any) => {
+						return {
+							_id: status._id,
+							option: status?.translations[this.userLanguage]?.[name] || status.name,
+							label: status?.translations[this.userLanguage]?.[name] || status.name,
+						};
+					})),
+						(filterInput.keyReference = Math.random());
+				});
+			},
+			byUser: () => {
+				if (
+					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
+					!this.currentUserService.isSuperAdmin() &&
+					!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS)
+				) {
+					const currentUser = this.currentUserService.getUserData().user;
+					filterInput.options = [currentUser]?.map((user: User) => {
+						return {
+							_id: user._id,
+							option: user.full_name || '',
+							label: user.full_name,
+						};
+					});
+					filterInput.answer = [currentUser._id];
+					filterInput.keyReference = Math.random();
+					return;
+				} else {
+					return this.usersService
+						.getUsersList({ role_key: 'recruiter', name })
+						.subscribe((usersList: UsersList) => {
+							filterInput.options = usersList?.docs?.map((user: User) => {
+								return {
+									_id: user._id,
+									option: user.full_name || '',
+									label: user.full_name,
+								};
+							});
+							filterInput.keyReference = Math.random();
+						});
+				}
+			},
 		};
 
 		return loadData[filterName]();
 	}
+
 	getPageForScroll(filterInput: DynamicInput, loadMoreContent = false): number {
 		let page = 1;
 		if (filterInput.schemaConfig?.scrollToEndEnabled) {
@@ -369,6 +441,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		return page;
 	}
+
 	loadDataScroll(
 		filterInput: DynamicInput,
 		page: number,
@@ -387,6 +460,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		return page;
 	}
+
 	formatDropDownFilterOptions(filterInput: DynamicInput, data: any): void {
 		filterInput.options = data.hits.hits.map((dataList: any) => {
 			return {
@@ -431,8 +505,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 	}
 
-	dropdownScrolledToEnd(filterInput: DynamicInput): void {
-		this.loadingUnElasticData('', filterInput, filterInput?.dataSource, true);
+	dropdownScrolledToEnd(filterInput: DynamicInput, $event: any): void {
+		this.loadingUnElasticData($event.term || '', filterInput, filterInput?.dataSource, true);
 	}
 
 	showDeletedFilterOptions(section: DynamicInput, filter: FiltersSchema): void {
