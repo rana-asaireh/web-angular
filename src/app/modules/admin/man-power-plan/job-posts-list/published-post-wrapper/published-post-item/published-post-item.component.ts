@@ -77,7 +77,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.jobPost.currentValue) {
+		if (simpleChanges?.jobPost?.currentValue) {
 			this.lastStage =
 				simpleChanges.jobPost.currentValue.stages_clone?.find(
 					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,
@@ -88,6 +88,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+		if (!this.currentUserService.isDefaultSystem()) {
+			this.actions = this.actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY);
+		}
 		this.canShareJob();
 		this.canCopyJob();
 		this.agenciesString = this.getAgenciesString(this.jobPost);
