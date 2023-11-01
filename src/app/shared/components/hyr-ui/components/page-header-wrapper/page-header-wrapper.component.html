@@ -1,5 +1,5 @@
-<div class="row align-items-center row-gap-1 no-gutters">
-	<div class="col-12 col-xl-6">
+<div class="d-flex flex-wrap align-items-center gap-1 no-gutters">
+	<div class="col-auto flex-grow-1">
 		<hyr-search-input
 			[canShowFilter]="canShowFilter"
 			[canShowSearch]="canShowSearch"
@@ -10,10 +10,7 @@
 			[value]="searchInputValue"
 		></hyr-search-input>
 	</div>
-	<div
-		*ngIf="itemTemplateRef"
-		class="d-flex flex-column flex-lg-row col-12 col-lg-6 justify-content-xl-end align-self-end align-items-lg-end flex-wrap flex-lg-nowrap gap-1"
-	>
+	<div *ngIf="itemTemplateRef" class="d-flex col-auto gap-1">
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>
 </div>
