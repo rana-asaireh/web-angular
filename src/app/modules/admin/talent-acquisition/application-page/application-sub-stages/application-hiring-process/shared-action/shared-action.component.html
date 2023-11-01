@@ -93,10 +93,7 @@
 					</span>
 				</div>
 				<div class="fs-16 text-primary font-weight-bold align-self-end">
-					<span
-						class="cursor-pointer"
-						[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-						[ngbTooltip]="sharedWithHiringManager[1].reason"
+					<span class="cursor-pointer" (click)="openReasonModal(sharedWithHiringManager[1].reason)"
 						><u>{{ 'talent_acquisition.reason' | translate }}</u></span
 					>
 				</div>
