@@ -69,7 +69,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		if (changes?.selectedItems?.currentValue) {
 			this.updateSelectionCounter();
 		}
-		if (changes?.activeStage?.currentValue) {
+		if (changes?.activeStage?.currentValue || changes?.selectedItems?.currentValue?.length === 0) {
 			this.resetView();
 		}
 	}
