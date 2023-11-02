@@ -49,7 +49,6 @@ export class HeaderComponent implements OnInit {
 			label: isJobseeker ? 'others.switch_to_admin' : 'others.switch_to_jobseeker',
 			key: 'switch_user',
 			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-			value: isJobseeker,
 			config: {
 				hideTopLabel: true,
 				isSwitch: true,
