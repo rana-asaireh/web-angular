@@ -18,7 +18,7 @@
 					section.icon &&
 					section.userType === userType &&
 					section.hasPermission &&
-					!isAllChildrenHaveNotPermission({ section })
+					isSomeChildrenHavePermission({ section })
 				"
 				(click)="activateSection(section)"
 				class="mt-3"
