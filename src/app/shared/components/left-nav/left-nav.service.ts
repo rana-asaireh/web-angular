@@ -581,7 +581,7 @@ export class LeftNavService {
 						// stages list is public as its used in job seeker area, the delete and update is handled inside the list and the forms
 						hasPermission:
 							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.isSiteManager() ||
+							this.currentUserService.isSiteEmployer() ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_LIST) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_CREATE) ||
 							this.currentUserService.hasPermission(ADMIN_ROLES.STAGE_BUILDER_UPDATE) ||

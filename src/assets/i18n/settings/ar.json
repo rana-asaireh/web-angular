@@ -1155,7 +1155,10 @@
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
             "notification_on_publish": "إشعار عند النشر",
             "share_profile": "نشر البيانات",
-            "sla_reminders": "التنبيهات"
+            "sla_reminders": "التنبيهات",
+            "inviews":"انفيوز",
+            "job_post_offer_emails":"البريد الإلكتروني لطلب الوظيفة",
+            "multi_employers_emails":"البريد الإلكتروني لمتعدد اصحاب العمل"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",

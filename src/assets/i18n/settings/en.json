@@ -1184,7 +1184,10 @@
         "share_profile": "Share profile",
         "agency_emails": "Agency emails",
         "job_applications": "Job applications",
-        "sla_reminders": "Sla reminders"
+        "sla_reminders": "Sla reminders",
+         "inviews":"inviews",
+        "job_post_offer_emails":"Job Post Offer Emails",
+        "multi_employers_emails":"Multi Employers Emails"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",

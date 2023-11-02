@@ -140,4 +140,8 @@ export class LeftNavComponent implements OnInit {
 	subNavMouseEnter(): void {
 		clearTimeout(this.subNavMouseleaveTimer);
 	}
+
+	isSomeChildrenHavePermission({ section }: { section: LeftNavItem }) {
+		return section?.children?.length > 0 ? section.children.some(childItem => childItem.hasPermission) : true;
+	}
 }

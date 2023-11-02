@@ -213,7 +213,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 						children: [],
 						options: [],
 						validations: {
-							exists: true,
 							pattern: URL_REGEX,
 							isFloat: false,
 							isEmail: false,
@@ -384,7 +383,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 						children: [],
 						options: [],
 						validations: {
-							exists: true,
 							min: 1,
 						},
 						dependency: [],
@@ -404,7 +402,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 						children: [],
 						options: [],
 						validations: {
-							exists: true,
 							min: 1,
 						},
 						dependency: [],

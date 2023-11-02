@@ -9,6 +9,7 @@ import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
 import { formatStepSectionsFormToApiData } from '@shared/utilities/employer';
 import { environment } from 'src/environments/environment';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-employer-signup',
@@ -80,13 +81,12 @@ export class EmployerSignupComponent implements OnInit {
 			...this.filledData,
 			mother_company_location: null,
 		};
-
 		grecaptcha.enterprise.ready(() => {
 			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'SIGNUP' }).then((token: string) => {
 				this.authService
 					.signupEmployer({
 						step: this.activeStepNumber + 1,
-						...this.profileData,
+						...objectWithoutNullableDataV2(this.profileData),
 						token,
 					})
 					.subscribe(

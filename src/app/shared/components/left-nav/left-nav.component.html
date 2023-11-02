@@ -14,7 +14,12 @@
 		<ng-container *ngFor="let section of leftNavSections; index as i">
 			<li
 				[ngbNavItem]="section.id"
-				*ngIf="section.icon && section.userType === userType && section.hasPermission"
+				*ngIf="
+					section.icon &&
+					section.userType === userType &&
+					section.hasPermission &&
+					isSomeChildrenHavePermission({ section })
+				"
 				(click)="activateSection(section)"
 				class="mt-3"
 			>
