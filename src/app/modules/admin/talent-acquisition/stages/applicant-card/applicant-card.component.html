@@ -82,6 +82,30 @@
 				}}</span>
 			</div>
 		</div>
+		<div
+			class="col-12"
+			*ngIf="
+				applicantData?.jobseeker?.from_internal_database &&
+				applicantData?.jobseeker?.internal_database_fields &&
+				openApplicationDetails
+			"
+		>
+			<div class="d-flex justify-content-between align-items-center border-top border-bottom p-3">
+				<div class="font-weight-bold fs-14">{{ 'candidate_search.internal_database_fields' | translate }}</div>
+				<hyr-button
+					classes="fs-18 btn-sm btn-outline-primary"
+					aria-controls="collapseExample"
+					[attr.aria-expanded]="!internalDatabaseSectionCollapsed"
+					[icon]="internalDatabaseSectionCollapsed ? 'add' : 'remove'"
+					(clicked)="collapse.toggle()"
+				></hyr-button>
+			</div>
+			<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100">
+				<hyr-internal-database-section
+					[candidateData]="applicantData.jobseeker"
+				></hyr-internal-database-section>
+			</div>
+		</div>
 		<div class="row no-gutters w-100 p-2 bg-body border-top border-bottom">
 			<div class="col-md-3">
 				<div
