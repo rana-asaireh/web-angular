@@ -152,7 +152,8 @@
         "users.role": "حدد الدور",
         "users.can_receive_applicant": "استقبال طلب",
         "users.can_request_job": "طلب وظيفة",
-        "users.job_title": "مسمى وظيفي"
+        "users.job_title": "مسمى وظيفي",
+        "users.user_roles_title":"مسمى ادوار المستخدم"
     },
     "dropdown_values": {
         "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
