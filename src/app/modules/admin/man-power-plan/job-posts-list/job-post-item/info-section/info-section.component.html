@@ -71,13 +71,24 @@
 
 	<div class="col-9 d-flex flex-column flex-md-column-reverse">
 		<div class="d-md-flex justify-content-md-end row flex-nowrap m-3">
-			<div
-				class="col-4 fixed-rectangle primary-border mr-md-2 mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
-			>
-				<div class="font-weight-bold text-headings f-16">
-					{{ jobPost.basic_details.number_of_vacancies }}
+			<div class="col-8 d-flex flex-wrap flex-xl-nowrap">
+				<div
+					class="align-items-center d-flex fixed-rectangle flex-column justify-content-center mb-md-0 mb-md-2 mb-xl-0 mr-md-2 p-3 primary-border rounded w-100"
+				>
+					<div class="font-weight-bold text-headings f-16">
+						{{ jobPost?.closed_vacancies || 0 }}
+					</div>
+					<div class="fs-14 text-body">{{ 'man_power_plan.closed_vacancies' | translate }}</div>
 				</div>
-				<div class="fs-14 text-body">{{ 'man_power_plan.number_of_vacancies' | translate }}</div>
+
+				<div
+					class="align-items-center d-flex fixed-rectangle flex-column justify-content-center mb-2 mb-md-0 mr-md-2 p-3 primary-border rounded w-100"
+				>
+					<div class="font-weight-bold text-headings f-16">
+						{{ jobPost.basic_details.number_of_vacancies }}
+					</div>
+					<div class="fs-14 text-body">{{ 'man_power_plan.number_of_vacancies' | translate }}</div>
+				</div>
 			</div>
 
 			<div
