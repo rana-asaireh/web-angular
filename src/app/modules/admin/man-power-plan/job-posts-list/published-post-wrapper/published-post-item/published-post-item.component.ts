@@ -195,7 +195,11 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	performAction(action: any): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.showDetails();
+			if (this.websiteSettings?.show_full_job_details) {
+				this.openJobPostSubmit();
+			} else {
+				this.showDetails();
+			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			this.openExpiryDateModal(action);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB) {

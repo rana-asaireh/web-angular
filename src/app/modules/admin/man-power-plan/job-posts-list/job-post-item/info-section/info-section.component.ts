@@ -215,7 +215,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			});
 		});
 	}
-
+	openJobPostSubmit(): void {
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
+	}
 	jobRequisitionsSentShowDetails(): void {
 		const queryParams = this.route.snapshot.queryParams;
 		this.localStorageService.setLocalStorageItem('path', location.pathname);
@@ -229,7 +231,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
 			if (this.websiteSettings?.show_full_job_details) {
-				this.jobRequisitionsReceivedShowDetails();
+				this.openJobPostSubmit();
 			} else {
 				this.jobRequisitionsSentShowDetails();
 			}
