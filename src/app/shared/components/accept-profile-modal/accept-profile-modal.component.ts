@@ -27,7 +27,6 @@ export class AcceptProfileModalComponent implements OnInit {
 	date: DynamicInput = {
 		key: 'date',
 		label: 'talent_acquisition.interview_suggested_date',
-		placeholder: 'talent_acquisition.interview_suggested_date',
 		type: INPUT_BUILDER_TYPES.DATE,
 		validations: {
 			exists: true,

@@ -21,6 +21,7 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 import { Stage } from '@shared/models/stages.model';
 
 import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -212,5 +213,12 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.activeInterview = this.activeInterview;
 		modalReference.componentInstance.evaluationResults = this.evaluationResults;
 		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
+	}
+
+	openReasonModal(reason: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = reason;
 	}
 }
