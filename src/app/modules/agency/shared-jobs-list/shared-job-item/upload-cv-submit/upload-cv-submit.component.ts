@@ -65,7 +65,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		}
 		this.getWebsiteSettings();
 		this.modalSchema = {
-			title: this.isAgency ? 'agency.upload_cv' : '',
+			title: 'agency.upload_cv',
 			submitLabel: !this.candidateId ? 'agency.upload_now' : 'agency.convert_candidate',
 			isCloseButtonShown: false,
 		};
