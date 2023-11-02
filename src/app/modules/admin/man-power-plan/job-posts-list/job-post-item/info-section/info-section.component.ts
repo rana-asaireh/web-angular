@@ -228,7 +228,11 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.jobRequisitionsSentShowDetails();
+			if (this.websiteSettings?.show_full_job_details) {
+				this.jobRequisitionsReceivedShowDetails();
+			} else {
+				this.jobRequisitionsSentShowDetails();
+			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
 			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {

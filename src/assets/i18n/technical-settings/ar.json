@@ -22,6 +22,7 @@
         "phone_default_country": "الدولة الافتراضية لرقم الهاتف",
         "password_life_time_enabled": "تفعيل كلمة السر المحدودة",
         "show_nomination": "اظهار قسم الترشيح عند انشاء وظيفة",
+        "show_full_job_details": "مدير التوظيف - عرض تفاصيل الوظيفة الكاملة",
         "limited_sessions": "جلسات محدودة",
         "session_excepted_users": "المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time": "العمر الافتراضي لكلمة السر",
