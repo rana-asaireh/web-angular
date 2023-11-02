@@ -41,7 +41,5 @@
 			<span *ngIf="subscription.renewal" class="fs-13"> {{ 'inviews.renewal' | translate }}</span>
 		</div>
 	</div>
-	<span class="fs-15 font-weight-bold text-danger" *ngIf="expired"
-		>{{ 'inviews.invalid_subscription' | translate }}
-	</span>
+	<span class="fs-15 text-danger" *ngIf="expired">{{ 'inviews.invalid_subscription' | translate }} </span>
 </div>
