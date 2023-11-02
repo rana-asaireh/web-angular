@@ -22,7 +22,7 @@
 			>{{ 'talent_acquisition.reference_id' | translate }}:
 			<span class="text-primary">{{ applicantData?.job_seeker_sequential_id }}</span></span
 		>
-		<span class="font-weight-bolder text-heading" *ngIf="applicantData?.full_name">
+		<span class="font-weight-bolder text-heading text-truncate-sm-one-line" *ngIf="applicantData?.full_name">
 			{{ applicantData?.full_name }}
 		</span>
 		<span *ngIf="showJobTitle && applicantData?.job_title">
