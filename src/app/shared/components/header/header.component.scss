@@ -15,9 +15,3 @@
 .nav-container {
 	min-height: $nav-height;
 }
-
-::ng-deep {
-	body {
-		height: calc(100vh - $nav-height);
-	}
-}

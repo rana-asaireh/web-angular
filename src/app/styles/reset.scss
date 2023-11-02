@@ -2,6 +2,7 @@
 
 body {
 	color: var(--text-color);
+	height: calc(100vh - $nav-height);
 }
 
 .page-body-content {
