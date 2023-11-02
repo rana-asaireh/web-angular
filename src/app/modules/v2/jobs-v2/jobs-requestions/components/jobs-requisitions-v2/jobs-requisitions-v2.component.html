@@ -60,7 +60,7 @@
 		class="w-100"
 	>
 		<ng-template #item>
-			<div class="d-flex flex-wrap align-items-center gap-1">
+			<div class="d-flex flex-wrap align-items-center gap-1 no-gutters">
 				<div class="dropdownsizeAlignment">
 					<hyr-form-input
 						*ngIf="type === 'job_requisitions'"
@@ -70,7 +70,7 @@
 						(dropdownChanged)="jobRequisitionTypeChange($event)"
 					></hyr-form-input>
 				</div>
-				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
+				<hyr-job-post-import (importedJobs)="loadPosts()" class="col-12 col-sm-auto"></hyr-job-post-import>
 			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>

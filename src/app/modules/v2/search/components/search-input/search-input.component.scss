@@ -1,0 +1,7 @@
+@import 'variables.scss';
+
+@media (min-width: $lg) {
+	.search-input {
+		max-width: 400px;
+	}
+}
