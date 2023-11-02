@@ -24,3 +24,7 @@
 	line-height: 18px;
 	right: 0;
 }
+
+.border-primary-20 {
+	border-color: color-mix(in srgb, var(--primary), #0000 calc(70%)) !important;
+}

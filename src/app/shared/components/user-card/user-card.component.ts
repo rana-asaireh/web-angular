@@ -8,7 +8,8 @@ import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AuthService } from 'src/app/modules/auth/auth.service';
-import { NotificationsService } from '@shared/services/notifications/notifications.service';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -28,17 +29,18 @@ export class UserCardComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	isJobseekerViewShown = false;
 	USER_TYPES = USER_TYPES;
+	userSwitch!: DynamicInput;
 
 	constructor(
 		public currentUserService: CurrentUserService,
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
-		private notificationsService: NotificationsService,
 	) {}
 
 	ngOnInit(): void {
 		// Todo:: example to be removed
+		this.initializeSwitch();
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
 			this.user = userData.user;
@@ -67,6 +69,19 @@ export class UserCardComponent implements OnInit {
 			}
 		});
 		this.loadWebsiteSettings();
+	}
+
+	initializeSwitch(): void {
+		const isJobseeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.userSwitch = {
+			label: isJobseeker ? 'others.switch_to_admin' : 'others.switch_to_jobseeker',
+			key: 'switch_user',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+				isSwitch: true,
+			},
+		};
 	}
 
 	loadWebsiteSettings(): void {
@@ -99,11 +114,6 @@ export class UserCardComponent implements OnInit {
 	}
 
 	switchUser(): void {
-		this.authService.switchUser().subscribe(user => {
-			this.currentUserService.setUserData(user.userData, true);
-			this.currentUserService?.setToken(user.token);
-			this.notificationsService.disconnectSocket();
-			this.authService.onLoginPassed();
-		});
+		this.authService.switchUser().subscribe();
 	}
 }

@@ -555,6 +555,10 @@ export class AuthService {
 			map((userData: any) => {
 				const token = userData.token;
 				userData = this.prepareUserData(userData);
+				this.currentUserService.setUserData(userData, true);
+				this.currentUserService?.setToken(token);
+				this.notificationService.disconnectSocket();
+				location.replace(this.currentUserService.getUserDefaultPage());
 				return { userData, token };
 			}),
 		);
