@@ -30,7 +30,6 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
-import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
 import { buttonSize } from '@shared/models/button.model';
 
 @Component({
@@ -411,12 +410,8 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		return true;
 	}
 
-	openActionsModal(): void {
-		const modalReference = this.modalService.open(ActionsSheetModalComponent);
-		modalReference.componentInstance.actionsList = this.actions.filter((action: any) => action.isAllowed);
-		modalReference.componentInstance.actionClicked.subscribe(($event: any) => {
-			this.performAction($event.action);
-		});
+	filterActions(): any[] {
+		return this.actions.filter((action: any) => action.isAllowed);
 	}
 
 	performAction(item: { key: string }): void {
@@ -482,6 +477,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	showConfirmModal(actionName: string, message: string): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.header = this.translateService.instant('man_power_plan.action');
 		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
 		modal.componentInstance.modalSchema = {
 			title: this.translateService.instant('talent_acquisition.move'),

@@ -311,6 +311,7 @@
         "approver_can_assign_recruiter":"يمكن للموافق تعيين مسؤولين توظيف",
         "organization_structure":"الهيكل التنظيمي للمستخدم",
         "view_job_details": "عرض تفاصيل الوظيفة",
+        "action":"احداث",
         "no_hiring_managers_selected": "* في حال عدم اختيار مدير توظيف، فقط الادمن يمكنه طلب الوظيفة"
 
     }

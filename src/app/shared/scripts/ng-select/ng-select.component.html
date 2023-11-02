@@ -19,10 +19,9 @@
 					<span class="ng-value-icon" (click)="unselect(item)" aria-hidden="true">×</span>
 					<span
 						[ngClass]="!multiple ? 'single' : ''"
-						class="ng-value-label"
+						class="ng-value-label text-truncate"
 						[ngItemLabel]="checkValue(item.label)"
 						[escape]="escapeHTML"
-						class="text-truncate"
 					></span>
 				</ng-template>
 
