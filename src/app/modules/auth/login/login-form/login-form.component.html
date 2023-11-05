@@ -12,7 +12,7 @@
 				routerLink="/auth/forget-password"
 				id="forget-password"
 				class="d-flex flex-column"
-				*ngIf="!isUaePass || isDefaultAuthVisible"
+				*ngIf="isUaePass || isDefaultAuthVisible"
 			>
 				<span>{{ 'login.forget_password' | translate }}</span>
 				<span *ngIf="!websiteSettings.enable_multi_factor_authentication_through_email">{{
