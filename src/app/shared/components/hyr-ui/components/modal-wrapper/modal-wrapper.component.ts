@@ -12,7 +12,7 @@ export class ModalWrapperComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() subTitle!: string;
 	@Input() subTitleRequiredWithTooltip!: string;
-
+	@Input() submitButtonIsDisabled = false;
 	@Output() submitClicked = new EventEmitter();
 	@Output() closeButtonClicked = new EventEmitter();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;

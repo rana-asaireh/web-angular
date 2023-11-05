@@ -38,7 +38,7 @@
 			<ng-template #headerTemplate>
 				<div class="text-left">
 					<p class="mb-2 font-weight-bold">
-						{{ applicantData.job_post.basic_details?.title }}
+						{{ applicantData?.job_post?.basic_details?.title }}
 						<span
 							class="cursor-pointer mb-2 text-primary text-decoration-underline"
 							(click)="viewJobDetails(applicantData)"
@@ -48,11 +48,11 @@
 					</p>
 					<p class="mb-2 text-color">
 						{{ 'talent_acquisition.posted_on' | translate }} :
-						<hyr-date [date]="applicantData.job_post.publishing_date" formatType="date"></hyr-date>
+						<hyr-date [date]="applicantData?.job_post?.publishing_date" formatType="date"></hyr-date>
 					</p>
 					<p class="mb-2 mb-sm-0 text-color">
 						{{ 'talent_acquisition.rank' | translate }} :
-						<span>{{ applicantData.rank ? applicantData.rank : ('others.not_found' | translate) }}</span>
+						<span>{{ applicantData?.rank ? applicantData.rank : ('others.not_found' | translate) }}</span>
 					</p>
 				</div>
 				<ng-container
@@ -173,6 +173,7 @@
 							class="d-flex flex-wrap align-items-end row-gap-3"
 							*ngIf="applicantData?.jobseeker?.skills?.length"
 						>
+							{{ applicantData.jobseeker.skills.length }}
 							<hyr-chips-tags-list-modal
 								[itemsLength]="applicantData.jobseeker.skills.length"
 								[showMoreLength]="numberOfSkillsToShow"

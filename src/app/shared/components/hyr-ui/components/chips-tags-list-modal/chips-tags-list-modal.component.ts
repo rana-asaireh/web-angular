@@ -15,6 +15,8 @@ export class ChipsTagsListModalComponent implements OnInit {
 	@Input() alignItems: '' | 'align-items-end' = '';
 	@Input() showMoreLabel?: string;
 	@Input() alignMoreButtonWithColAndAlignRight = false;
+	@Input() moreButtonWithW100 = false;
+	@Input() noWrapBreakPoint?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl';
 	@ViewChild('modal') modal: any;
 	@ContentChild('itemTemplate') itemTemplateRef: any;
 	@ContentChild('modalTemplate') modalTemplateRef: any;

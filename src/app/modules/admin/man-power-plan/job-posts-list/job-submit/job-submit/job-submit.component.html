@@ -61,7 +61,7 @@
 	(changeLanguage)="changeLanguage($event)"
 ></hyr-job-post-translation-fields>
 
-<div class="d-flex mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">
+<div class="d-flex justify-content-end w-100 mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">
 	<hyr-button
 		*ngIf="!isFullDetails"
 		type="btn-secondary"

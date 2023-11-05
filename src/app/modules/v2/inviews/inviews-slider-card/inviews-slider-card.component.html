@@ -1,6 +1,6 @@
 <div *ngIf="input" class="h-100 p-4 d-flex flex-column border rounded">
 	<span class="fs-16 text-dark font-weight-bolder">{{ 'inviews.' + input.key + '.' + input.key | translate }}</span>
-	<span class="fs-12 d-block mt-2">{{ 'inviews.' + input.key + '.' + level | translate }}</span>
+	<span class="fs-14 d-block mt-2">{{ 'inviews.' + input.key + '.' + level | translate }}</span>
 	<hyr-dynamic-input-painter
 		[inputData]="input"
 		[formGroup]="formGroup"
@@ -13,12 +13,12 @@
 	<hyr-inviews-slider-viewer [value]="value"></hyr-inviews-slider-viewer>
 	<div
 		[class]="
-			'fs-12 py-3 text-center font-weight-bolder text-' + (level === INVIEWS_LEVEL.HIGH ? 'success' : 'danger')
+			'fs-14 py-3 text-center font-weight-bolder text-' + (level === INVIEWS_LEVEL.HIGH ? 'success' : 'danger')
 		"
 	>
 		{{ 'inviews.' + name + '.' + level + '_' + 'keyword' | translate }}
 	</div>
-	<div class="fs-12 text-center">
+	<div class="fs-14 text-center">
 		{{ 'inviews.' + name + '.' + level | translate }}
 	</div>
 </div>

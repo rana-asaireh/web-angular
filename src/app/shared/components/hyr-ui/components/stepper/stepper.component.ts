@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ContentChild, ElementRef, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ContentChild, ElementRef, TemplateRef, ViewChild } from '@angular/core';
 import { MainNavMenuService } from '../main-nav-menu/main-nav-menu.service';
 
 @Component({
@@ -6,39 +6,34 @@ import { MainNavMenuService } from '../main-nav-menu/main-nav-menu.service';
 	templateUrl: './stepper.component.html',
 	styleUrls: ['./stepper.component.scss'],
 })
-export class StepperComponent implements OnInit, AfterViewInit {
+export class StepperComponent implements AfterViewInit {
 	leftDisabled = false;
 	rightDisabled = false;
 	@ViewChild('stagesListContainer') stagesListContainer!: ElementRef;
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	constructor(private mainNavMenu: MainNavMenuService) {}
 
-	ngOnInit(): void {
-		this.mainNavMenu.displayMainNav$.subscribe(navBarStatus => {
-			this.updateContainerWidth(window.innerWidth, navBarStatus);
-		});
-	}
 	ngAfterViewInit(): void {
-		this.updateContainerWidth(window.innerWidth);
+		this.mainNavMenu.displayMainNav$.subscribe(() => {
+			this.updateContainerWidth();
+		});
+		this.updateContainerWidth();
 		setTimeout(() => {
 			this.checkScroll();
 		}, 1000);
 	}
 
-	onResize($event: any): void {
-		this.updateContainerWidth($event.target.innerWidth);
+	onResize(): void {
+		this.updateContainerWidth();
 		this.checkScroll();
 	}
-	updateContainerWidth(
-		value: number,
-		navBarStatus?: boolean,
-		sideBarStatus: boolean = this.mainNavMenu.hideSlider,
-	): void {
-		const isSideBarClosed = navBarStatus || localStorage.getItem('navbarStatus') === 'true';
+	updateContainerWidth(): void {
 		if (this.stagesListContainer) {
-			this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${value}px - ( 6rem + ${
-				isSideBarClosed ? 48 : 202
-			}px + ${!sideBarStatus ? 316 : 0}px))`;
+			setTimeout(() => {
+				this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${window.innerWidth}px - ( ${
+					document.getElementsByClassName('navbar-container')[0].getBoundingClientRect().width
+				}px + 50px))`;
+			}, 1000);
 		}
 	}
 

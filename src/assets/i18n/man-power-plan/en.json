@@ -179,7 +179,7 @@
         "select_expiry_date": "Select Expiry Date",
         "success": "Success",
         "add_vacancy": "Add Vacancy",
-        "publish_job_post_confirmation_title": "Publish Job Post",
+        "publish_job_post_confirmation_title_v2": "Publish Job Confirmation",
         "publish_job_post_confirmation_body": "Are you sure you want to publish this job post?",
         "share_with_agency": "Share with Agency",
         "interviews": "Interviews",
@@ -365,7 +365,7 @@
         "approver_can_assign_recruiter":"Approver can assign recruiter",
         "organization_structure":"Organization Structure",
         "view_job_details": "View Job Details",
-        "no_hiring_managers_selected": "* If no hiring managers selected, only the admin can request the job"
-
+        "no_hiring_managers_selected": "* If no hiring managers selected, only the admin can request the job",
+        "action":"Action"
     }
 }

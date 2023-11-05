@@ -152,7 +152,8 @@
         "users.role": "حدد الدور",
         "users.can_receive_applicant": "استقبال طلب",
         "users.can_request_job": "طلب وظيفة",
-        "users.job_title": "مسمى وظيفي"
+        "users.job_title": "مسمى وظيفي",
+        "users.user_roles_title":"مسمى ادوار المستخدم"
     },
     "dropdown_values": {
         "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
@@ -295,7 +296,7 @@
         "name_of_layout": "إسم التنسيق",
         "layout_delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا التنسيق؟",
         "layout_restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا التنسيق؟",
-        "add_new_layout": "أضف تنسيق جديد",
+        "create_new_layout": "أضف تنسيق جديد",
         "update_layout": "تحديث التنسيق",
         "edit_layout": "تحديث التنسيق",
         "active": "نشط",

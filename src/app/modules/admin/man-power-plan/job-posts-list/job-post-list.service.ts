@@ -139,6 +139,7 @@ export class JobPostListService {
 			key: JOB_POST_ITEM_ACTIONS.CONVERT_JOB,
 			label: 'man_power_plan.convert_suggested_job',
 			roles: [FIXED_ROLES.recruiter.key],
+			icon: 'ri-briefcase-2-fill',
 		},
 	];
 
@@ -165,6 +166,8 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.publish_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+			icon: 'ri-newspaper-line',
+			isMainActionButton: true,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS,

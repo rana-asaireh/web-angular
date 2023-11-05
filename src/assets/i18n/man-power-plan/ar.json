@@ -245,7 +245,7 @@
         "jobs": "وظائف",
         "select_expiry_date": "حدد تاريخ الانتهاء",
         "success": "تمت العملية بنجاح",
-        "publish_job_post_confirmation_title": "نشر الوظيفة",
+        "publish_job_post_confirmation_title_v2": "تأكيد نشر الوظيفة",
         "publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذه الوظيفة؟",
         "is_visible_on_job_seeker_side": "ظاهر",
         "is_job_request_limited": "طلب الوظيفة محدود",
@@ -311,6 +311,7 @@
         "approver_can_assign_recruiter":"يمكن للموافق تعيين مسؤولين توظيف",
         "organization_structure":"الهيكل التنظيمي للمستخدم",
         "view_job_details": "عرض تفاصيل الوظيفة",
+        "action":"احداث",
         "no_hiring_managers_selected": "* في حال عدم اختيار مدير توظيف، فقط الادمن يمكنه طلب الوظيفة"
 
     }

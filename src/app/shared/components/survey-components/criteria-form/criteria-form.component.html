@@ -11,9 +11,9 @@
 			(textBoxUpdated)="totalCriteriaWeightUpdated()"
 		></hyr-form-input>
 	</div>
-	<div class="px-3 border-top mt-4 pt-4">
+	<div class="border-top mt-4 pt-4">
 		<div *ngFor="let criteria of criterias.controls; let index = index; let last = last">
-			<div [ngClass]="{ 'border-bottom mb-3 pb-3': !last }">
+			<div [ngClass]="{ 'border-bottom mb-4 pb-4': !last }" class="px-3">
 				<div class="d-flex flex-column no-gutters">
 					<div class="d-flex no-gutters">
 						<div
@@ -26,7 +26,13 @@
 								[form]="criteria"
 							></hyr-form-input>
 						</div>
-						<div *ngIf="criterias.controls.length > 1" class="d-flex ml-auto">
+						<div
+							*ngIf="
+								criterias.controls.length > 1 &&
+								criteria?.value?.type !== EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION
+							"
+							class="d-sm-flex d-none ml-auto"
+						>
 							<hyr-button
 								type="btn-outline-danger"
 								icon="ri-delete-bin-fill"
@@ -57,11 +63,27 @@
 								(dropdownChanged)="criterionTypeChanged($event, criteria)"
 							></hyr-form-input>
 						</div>
+						<div
+							*ngIf="
+								criterias.controls.length > 1 &&
+								criteria?.value?.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION
+							"
+							class="ml-auto"
+						>
+							<hyr-button
+								type="btn-outline-danger"
+								icon="ri-delete-bin-fill"
+								size="btn-lg"
+								(clicked)="removeCriteria(index)"
+							>
+							</hyr-button>
+						</div>
 					</div>
 
 					<div
 						class="w-100 mt-4 d-flex justify-content-between"
 						*ngIf="type === evaluationTypes.EVALUATION_FORM || criterias.controls.length > 1"
+						[ngClass]="[type !== evaluationTypes.EVALUATION_FORM ? 'd-flex d-sm-none' : '']"
 					>
 						<hyr-form-input
 							controlName="optional"
@@ -82,10 +104,10 @@
 				</div>
 			</div>
 		</div>
-		<div class="text-warning fs-14 mt-4" *ngIf="showWeightShouldBe100">
+		<div class="text-warning fs-14 mt-4 px-3" *ngIf="showWeightShouldBe100">
 			{{ 'settings.evaluation_form.inner_weights_should_equal' | translate: { score: evaluationFormScore } }}
 		</div>
-		<div class="text-warning fs-14 mt-4" *ngIf="showWeightShouldBeLessThan100">
+		<div class="text-warning fs-14 mt-4 px-3" *ngIf="showWeightShouldBeLessThan100">
 			{{
 				'settings.evaluation_form.inner_weights_should_be_less_than' | translate: { score: evaluationFormScore }
 			}}
