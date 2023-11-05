@@ -267,7 +267,7 @@
          "mother_company_location":"موقع الشركة الأم",
         "cr_number":"رقم السجل التجاري",
         "login_information":"معلومات تسجيل الدخول",
-        "first_name_of_contact_person":"الاسم الأول للمسؤول عن الاتصال",
+        "first_name_of_contact_person_v1":"الاسم الأول للمسؤول عن الاتصال",
         "last_name_of_contact_person":"الاسم الاخير للشخص المسؤول",
         "phone_number":"رقم الهاتف",
         "address_line_1":"العنوان الأول",

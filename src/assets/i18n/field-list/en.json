@@ -267,7 +267,7 @@
          "mother_company_location":"Mother Company Location",
          "cr_number":"CR Number",
         "login_information":"login information",
-        "first_name_of_contact_person":"First Nname Of Contact Person",
+        "first_name_of_contact_person_v1":"First Name Of Contact Person",
         "last_name_of_contact_person":"Last Name Of Contact Person",
         "phone_number":"Phone Number",
         "address_line_1":"Address Line 1",

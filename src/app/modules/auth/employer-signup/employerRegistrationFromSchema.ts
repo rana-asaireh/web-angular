@@ -298,7 +298,7 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
 						key: 'first_name',
-						label: 'first_name_of_contact_person',
+						label: 'first_name_of_contact_person_v1',
 						placeholder: '',
 						children: [],
 						options: [],
