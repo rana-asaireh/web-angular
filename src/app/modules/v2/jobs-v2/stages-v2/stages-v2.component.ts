@@ -120,6 +120,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.selectedApplicantsIds = [];
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
