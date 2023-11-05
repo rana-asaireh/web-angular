@@ -34,7 +34,7 @@
 			field?.key === 'joining_date'
 				? formGroup.getRawValue().immediately
 					? 'col-md-6 px-0'
-					: 'col-md-10 col-lg-7 px-0'
+					: 'col-md-10 col-lg-6 px-0'
 				: ''
 		]"
 	>
@@ -52,7 +52,10 @@
 				>
 			</label>
 		</div>
-		<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
+		<div
+			[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
+			[ngClass]="[field?.key === 'joining_date' ? 'pr-3' : '']"
+		>
 			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
 		</div>
 	</div>

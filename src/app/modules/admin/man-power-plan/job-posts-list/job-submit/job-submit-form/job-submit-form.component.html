@@ -385,6 +385,7 @@
 	<hyr-primary-card-wrapper
 		[showHeader]="false"
 		[withPadding]="true"
+		[withH100]="true"
 		*ngIf="isFullDetails"
 		class="col-12 col-xl-6 pl-xl-2"
 	>
@@ -458,10 +459,10 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-wrap no-gutters row-gap-2">
-				<div class="col-12 col-md-6 pr-md-2">
+				<div class="col-12 col-xl-6 pr-xl-2">
 					<hyr-form-input [input]="similarJobTitles" [form]="form"></hyr-form-input>
 				</div>
-				<div class="col-12 col-md-6 pl-md-2">
+				<div class="col-12 col-xl-6 pl-xl-2">
 					<hyr-form-input [input]="similarMajors" [form]="form"></hyr-form-input>
 				</div>
 			</div>
@@ -479,7 +480,7 @@
 		<ng-template #itemTemplate>
 			<ng-container *ngFor="let inviewsDropdown of inviewsDropdowns; let i = index">
 				<div class="mt-2 d-flex flex-wrap no-gutters row-gap-2">
-					<div class="col-12 col-md-6 pr-md-2">
+					<div class="col-12 col-xl-6 pr-xl-2">
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsDropdown"
 							[formGroup]="form"
@@ -495,7 +496,7 @@
 							"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="col-12 col-md-6 pl-md-2">
+					<div class="col-12 col-xl-6 pl-xl-2">
 						<hyr-dynamic-input-painter
 							[inputData]="inviewsLanguageDropdowns[i]"
 							[formGroup]="form"

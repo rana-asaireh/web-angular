@@ -641,7 +641,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			visibilityField: 'isJoiningDateVisible',
 			children: [
 				{
-					classes: 'col-md-7',
+					classes: 'col-md-6',
 					key: 'joiningDate',
 					placeHolder: 'joining_date',
 					validation: {
@@ -3168,7 +3168,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			} else {
 				field.children = [
 					{
-						classes: 'col-md-7',
+						classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
 						key: 'joiningDate',
 						placeHolder: 'joining_date',
 						validation: { min: this.form.get('jobStartDate')?.value },
