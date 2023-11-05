@@ -92,17 +92,17 @@ export class InputsGeneratorService extends InputBase<string> {
 							required: true,
 						},
 					}),
+					new TextBox({
+						key: 'email',
+						type: 'email',
+						label: 'man_power_plan.email',
+						validation: { required: true },
+					}),
 					new PhoneInput({
 						key: 'phone_number',
 						type: 'phone-input',
 						label: 'man_power_plan.phone_number',
 						value: '',
-						validation: { required: true },
-					}),
-					new TextBox({
-						key: 'email',
-						type: 'email',
-						label: 'man_power_plan.email',
 						validation: { required: true },
 					}),
 				],

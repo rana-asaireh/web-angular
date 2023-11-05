@@ -8,7 +8,9 @@
 			{{ inputSchema.label | translate }}
 			<span *ngIf="inputSchema?.validation?.required" class="text-danger fs-13">*</span>
 		</label>
-		<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
+			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		</div>
 	</div>
 	<hyr-form-input
 		[input]="inputSchema"
@@ -50,7 +52,9 @@
 				>
 			</label>
 		</div>
-		<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
+			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		</div>
 	</div>
 	<div class="row align-items-center">
 		<hyr-form-input

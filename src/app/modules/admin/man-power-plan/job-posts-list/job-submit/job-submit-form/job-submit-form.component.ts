@@ -208,8 +208,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			values: [
-				{ value: true, label: '.yes', spaceBetweenRadioValues: true },
-				{ value: false, label: '.no', spaceBetweenRadioValues: true },
+				{ value: true, label: '.yes' },
+				{ value: false, label: '.no' },
 			],
 			classes: 'flex-grow-0',
 		},
@@ -254,7 +254,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	visibilityOnJobSeekersFields = {
 		isGenderVisible: new Checkbox({
 			key: 'isGenderVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -265,7 +265,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isMonthlySalaryVisible: new Checkbox({
 			key: 'isMonthlySalaryVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -276,7 +276,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isMaritalStatusVisible: new Checkbox({
 			key: 'isMaritalStatusVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -287,7 +287,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isJoiningDateVisible: new Checkbox({
 			key: 'isJoiningDateVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -855,17 +855,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					value: 'yes',
 					label: 'yes',
-					spaceBetweenRadioValues: true,
 				},
 				{
 					value: 'no',
 					label: 'no',
-					spaceBetweenRadioValues: true,
 				},
 				{
 					value: 'both',
 					label: 'both',
-					spaceBetweenRadioValues: true,
 				},
 			],
 			validation: { required: true },
@@ -879,12 +876,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			{
 				value: true,
 				label: 'yes',
-				spaceBetweenRadioValues: true,
 			},
 			{
 				value: false,
 				label: 'no',
-				spaceBetweenRadioValues: true,
 			},
 		],
 		validation: { required: true },
@@ -2169,7 +2164,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.selectedOrgStructure.levels.forEach((level, index) => {
 				const orgStructureVisibilityUnit = new Checkbox({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureVisibilityLevels', level),
-					label: 'man_power_plan.is_visible_on_job_seeker_side',
+					label: 'man_power_plan.visibility',
 					value: false,
 					config: {
 						labelClasses: 'mx-0 ',

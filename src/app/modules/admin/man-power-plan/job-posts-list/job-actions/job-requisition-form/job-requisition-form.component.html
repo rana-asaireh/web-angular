@@ -6,17 +6,21 @@
 	></hyr-form-input>
 </div>
 <div *ngIf="formGroup.getRawValue()?.requisition_type === REQUISITION_TYPES.REPLACEMENT">
-	<div class="mt-2">
-		<hyr-form-input
-			*ngIf="!disabled"
-			[input]="numberOfApplicants"
-			[form]="formGroup"
-			(increment)="addApplicant()"
-			(decrement)="removeLastApplicant()"
-		></hyr-form-input>
-		<div [formGroup]="formGroup">
-			<div formArrayName="applicants_names">
-				<div *ngFor="let input of applicantsNamesInputs" class="mt-2">
+	<div class="mt-2 no-gutters">
+		<div class="col-4">
+			<hyr-form-input
+				*ngIf="!disabled"
+				[input]="numberOfApplicants"
+				[form]="formGroup"
+				(increment)="addApplicant()"
+				(decrement)="removeLastApplicant()"
+			>
+			</hyr-form-input>
+		</div>
+
+		<div [formGroup]="formGroup" class="mt-4 pr-4">
+			<div formArrayName="applicants_names" class="d-flex flex-wrap row-cols-2 row-gap-1 mx-n2">
+				<div *ngFor="let input of applicantsNamesInputs" class="px-2">
 					<hyr-form-input [input]="input" [form]="applicantNamesFormGroup"></hyr-form-input>
 				</div>
 			</div>
