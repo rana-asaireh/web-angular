@@ -100,9 +100,26 @@ export const jobsPublishedSchema: FiltersSchema[] = [
 				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
+					affectedFiltersToReset: ['org_structure_units'],
 				},
 				key: 'org_structure_levels',
 				label: 'org_structure_levels',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				filterConfig: {
+					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+					deletedOptions: [],
+				},
+				key: 'org_structure_units',
+				label: 'org_structure_units',
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],

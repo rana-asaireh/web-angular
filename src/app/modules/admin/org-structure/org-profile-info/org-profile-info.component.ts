@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { LANGUAGE } from '@shared/constants/website-settings';
 import { OrgStructure } from '@shared/models/org-structure';
 
 @Component({
@@ -13,6 +14,7 @@ export class OrgProfileInfoComponent {
 	@Input() clickable = false;
 	@Input() clickableUpToIndex = -1;
 	@Input() showProfile = true;
+	@Input() language = LANGUAGE.EN;
 	@Output() stepSelected = new EventEmitter();
 
 	constructor() {}

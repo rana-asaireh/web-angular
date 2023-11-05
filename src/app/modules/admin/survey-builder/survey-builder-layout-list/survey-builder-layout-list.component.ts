@@ -21,8 +21,11 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 	canDelete = false;
 	canEdit = false;
 	layoutList!: SurveyLayoutList;
-	query = '';
-	selectedFilter = FilterStatusOptions.ACTIVE;
+	searchQuery: any = {
+		name: '',
+		status: FilterStatusOptions.ACTIVE,
+	};
+	isLoading = true;
 
 	constructor(
 		private router: Router,
@@ -40,9 +43,8 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
-			this.selectedFilter = queryParams?.filter || FilterStatusOptions.ACTIVE;
-			this.query = queryParams?.term || '';
-
+			this.searchQuery.status = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery.name = queryParams?.term || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getAllLayouts(this.paginationService.pagination.page);
 		});
@@ -56,11 +58,17 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 
 	getAllLayouts(page = 1): void {
 		this.surveyLayoutService
-			.getAllLayouts({ page, name: this.query, status: this.selectedFilter })
-			.subscribe(data => {
-				this.layoutList = data;
-				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
-			});
+			.getAllLayouts({ page, name: this.searchQuery.name, status: this.searchQuery.status })
+			.subscribe(
+				data => {
+					this.layoutList = data;
+					this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	onEditLayout(layout: SurveyLayoutGetModel): void {
@@ -72,9 +80,11 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 		if (layout.deleted) {
 			// restore
 			modal.componentInstance.body = this.translateService.instant('settings.theme.layout_restore_confirmation');
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			// delete
 			modal.componentInstance.body = this.translateService.instant('settings.theme.layout_delete_confirmation');
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 		modal.result
 			.then(
@@ -108,11 +118,9 @@ export class SurveyBuilderLayoutListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
-	searchSubmitted($event: any): void {
-		this.query = $event.query;
-		this.selectedFilter = $event.filter;
+	createButtonClicked(): void {
+		this.router.navigateByUrl('admin/survey-builder/layout/create');
 	}
 }

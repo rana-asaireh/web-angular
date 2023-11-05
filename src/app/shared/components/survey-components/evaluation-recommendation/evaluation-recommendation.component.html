@@ -1,27 +1,42 @@
-<div class="pb-2 mb-3">
-	<div class="d-flex justify-content-between align-items-center bg-body fs-14 mb-3 p-3 font-weight-bold">
+<div class="text-left">
+	<div class="gray-text-600 font-weight-bold p-3 mb-3 border-bottom">
 		{{ 'settings.evaluation_form.recommendation_options' | translate }}
-		<hyr-button
-			[label]="
-				recommendationOptions.length ? 'settings.evaluation_form.add_more' : 'settings.evaluation_form.add'
-			"
-			(clicked)="addNewRecommendationOption()"
-		>
-		</hyr-button>
 	</div>
 
-	<div class="form-group mb-2" *ngFor="let recommendationOption of recommendationOptions.controls; index as i">
-		<div class="row d-flex align-bottom fs-13 gray-text-600 font-weight-bold">
-			<div class="col-lg-5">
+	<div
+		class="px-3"
+		[ngClass]="{ 'mb-3': !last }"
+		*ngFor="let recommendationOption of recommendationOptions.controls; index as i; let last = last"
+	>
+		<div class="no-gutters d-flex align-items-end">
+			<div class="col-9 col-sm-5 col-md-4 col-lg-5 col-xl-4">
 				<hyr-form-input [input]="optionName" [form]="$any(recommendationOption)"></hyr-form-input>
 			</div>
-			<div class="col-lg-2 mt-2 mt-lg-0">
-				<hyr-button type="btn-outline-primary" icon="delete" (clicked)="removeRecommendationOption(i)">
+			<div class="ml-3">
+				<hyr-button
+					type="btn-outline-danger"
+					icon="ri-delete-bin-fill"
+					size="btn-lg"
+					(clicked)="removeRecommendationOption(i)"
+				>
 				</hyr-button>
 			</div>
 		</div>
 	</div>
-	<div class="text-danger fs-11 my-1" *ngIf="namesDuplicated">
+	<div class="text-danger fs-14 mt-4 px-3" *ngIf="namesDuplicated">
 		{{ 'settings.evaluation_form.option_names_should_be_unique' | translate }}
+	</div>
+	<div class="px-3 pb-3" [ngClass]="{ 'pt-4 mt-4 border-top ': recommendationOptions?.controls?.length }">
+		<hyr-button
+			[label]="
+				recommendationOptions.length ? 'settings.evaluation_form.add_more' : 'settings.evaluation_form.add'
+			"
+			type="btn-secondary"
+			(clicked)="addNewRecommendationOption()"
+			icon="ri-add-circle-fill"
+			size="btn-lg"
+			blockOn="sm"
+		>
+		</hyr-button>
 	</div>
 </div>

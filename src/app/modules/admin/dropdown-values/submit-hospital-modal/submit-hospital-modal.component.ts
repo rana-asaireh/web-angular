@@ -1,12 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Hospital } from '@shared/models/hospital.model';
 import { Language } from '@shared/models/language';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-submit-hospital-modal',
@@ -44,11 +46,18 @@ export class SubmitHospitalModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	modalSchema: ModalWrapper = {};
 
-	constructor(public modal: NgbActiveModal, private fb: FormBuilder) {}
+	constructor(public modal: NgbActiveModal, private fb: FormBuilder, private translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.initializeForm();
+
+		this.modalSchema.title = !this.hospital
+			? this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+					dropdown_value: this.translateService.instant('settings.dropdown_values.hospital'),
+			  })
+			: 'settings.dropdown_values.update';
 	}
 
 	initializeForm(): void {

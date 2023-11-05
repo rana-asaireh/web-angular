@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Folder } from '@shared/models/folder.model';
@@ -26,17 +27,22 @@ export class FolderModalComponent implements OnInit {
 	};
 
 	modalSchema: ModalWrapper = {
-		title: 'talent_acquisition.edit_folder',
+		title: 'settings.dropdown_values.update',
 		type: 'submit',
 	};
-	constructor(public modal: NgbActiveModal) {}
+	constructor(public modal: NgbActiveModal, private translateService: TranslateService) {}
 
 	ngOnInit() {
 		if (this.folder) {
 			this.folderName.answer = [this.folder?.name];
 		} else {
 			this.modalSchema.submitLabel = 'others.create';
-			this.modalSchema.title = 'talent_acquisition.create_new_folder';
+			this.modalSchema.title = this.translateService.instant(
+				'settings.dropdown_values.create_new_dropdown_value',
+				{
+					dropdown_value: this.translateService.instant('talent_acquisition.folder'),
+				},
+			);
 		}
 	}
 

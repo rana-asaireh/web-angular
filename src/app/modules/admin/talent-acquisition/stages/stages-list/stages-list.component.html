@@ -1,26 +1,17 @@
-<div
-	class="mx-n2 d-flex overflow-auto scrollable-stage-container"
-	(window:resize)="onResize($event)"
-	#stagesListContainer
->
-	<div
-		class="m-2 stage-container"
-		[ngClass]="activeStage.name === (stage.fixed_name || stage.name) ? 'active-stage' : ''"
-		[ngbTooltip]="stage?.translations?.[CURRENT_LANGUAGE]?.name || (stage.name | translate)"
-		*ngFor="let stage of stagesList"
-	>
-		<div class="stage-head ml-1 mb-1"></div>
-		<button
-			class="d-flex flex-column fs-13 btn stage p-3 rounded-bottom rounded stage-btn"
-			(click)="stageSelected.emit(stage)"
+<hyr-stepper>
+	<ng-template #itemTemplate>
+		<div
+			class="m-2 stage-container"
+			[ngbTooltip]="stage?.translations?.[CURRENT_LANGUAGE]?.name || (stage.name | translate)"
+			*ngFor="let stage of stagesList"
 		>
-			<span class="text-capitalize text-truncate stage-name">
-				<!--we do this condition to handle [Object Object issue]-->
-				{{ stage?.translations ? stage.translations?.[CURRENT_LANGUAGE]?.name : stage.fixed_name === APPLICATION_STAGES.APPLICATION ? (stage.name | translate) : stage.name }}</span
+			<hyr-folder-shaped-button
+				[activeFolder]="activeStage.name === (stage.fixed_name || stage.name)"
+				[primaryLabel]="stage?.translations ? stage.translations?.[CURRENT_LANGUAGE]?.name : stage.fixed_name === APPLICATION_STAGES.APPLICATION ? (stage.name | translate) : stage.name"
+				[secondaryLabel]="stage.applications_count"
+				(selectedFolder)="stageSelected.emit(stage)"
 			>
-			<span class="font-weight-bold fs-16">
-				{{ stage.applications_count }}
-			</span>
-		</button>
-	</div>
-</div>
+			</hyr-folder-shaped-button>
+		</div>
+	</ng-template>
+</hyr-stepper>

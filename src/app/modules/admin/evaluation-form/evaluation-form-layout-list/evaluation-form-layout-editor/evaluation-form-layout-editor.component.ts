@@ -21,7 +21,15 @@ import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
 })
 export class EvaluationFormLayoutEditorComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	layoutVariables = ['${logo}', '${company_name}', '${content}', '${candidate_name}'];
+	layoutVariables = [
+		'${logo}',
+		'${company_name}',
+		'${content}',
+		'${candidate_name}',
+		'${candidate_reference_no}',
+		'${interviewers}',
+		'${list_of_approvers}',
+	];
 	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
@@ -33,7 +41,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	});
 	activeCheckbox = new Checkbox({
 		key: 'active',
-		label: '',
+		label: 'settings.theme.active',
 		config: {
 			hideTopLabel: true,
 			isSwitch: true,

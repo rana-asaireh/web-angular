@@ -5,18 +5,18 @@
 	<div class="col-md-6">
 		<hyr-form-input [input]="firstName" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-6 pt-3 pt-md-0">
 		<hyr-form-input [input]="lastName" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
 </div>
-<div class="interviewer-information">
-	<div class="mb-2 text-justify" *ngIf="isPreview">
+<div class="interviewer-information d-flex flex-column flex-lg-row no-gutters w-100">
+	<div class="col-12 col-lg-4 pr-lg-3 mb-3 mb-lg-0" *ngIf="isPreview">
 		<hyr-form-input [input]="name" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
-	<div class="mb-2 text-justify">
+	<div class="col-12 pr-lg-3 mb-3 mb-lg-0" [ngClass]="{ 'col-lg-4': isPreview, 'col-lg-6 pt-3': !isPreview }">
 		<hyr-form-input [input]="date" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
-	<div class="mb-2 text-justify">
+	<div class="col-12" [ngClass]="{ 'col-lg-4': isPreview, 'col-lg-6 pl-lg-3 pt-3': !isPreview }">
 		<hyr-form-input [input]="role" [form]="interviewerInformationForm"></hyr-form-input>
 	</div>
 </div>

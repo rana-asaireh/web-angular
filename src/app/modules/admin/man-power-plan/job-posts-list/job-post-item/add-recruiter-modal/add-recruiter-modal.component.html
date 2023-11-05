@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+<hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
 		<div class="mt-2 modal-body fs-14" *ngIf="!jobsListExists">
 			{{ 'man_power_plan.no_job_selected' | translate }}
@@ -30,5 +30,19 @@
 		<div class="fs-14" *ngIf="!bulkApprove">
 			<hyr-form-input [input]="recruiters" [form]="form"></hyr-form-input>
 		</div>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-button
+			type="btn-secondary"
+			label="others.cancel"
+			(clicked)="activeModal.close(0)"
+			[disabled]="isLoading"
+		></hyr-button>
+		<hyr-button
+			*ngIf="jobsListExists"
+			label="man_power_plan.approve_job_and_assign_recruiter"
+			(clicked)="onSubmit()"
+			[disabled]="isLoading"
+		></hyr-button>
 	</ng-template>
 </hyr-modal-wrapper>

@@ -1,22 +1,46 @@
-<div class="d-flex align-items-center light-shadow primary-radius">
-	<div class="d-flex w-auto">
-		<hyr-form-input (checkboxUpdated)="checkboxUpdated($event)" [input]="selectFirstPage" [form]="form">
-		</hyr-form-input>
-		<hyr-form-input
-			*ngIf="showSelectAllPages"
-			(checkboxUpdated)="selectAllCheckboxUpdated($event)"
-			[input]="selectAllPagesInput"
-			[form]="form"
-		>
-		</hyr-form-input>
+<div class="d-flex align-items-center light-shadow primary-radius gap-1 w-100 w-lg-auto">
+	<div class="d-flex flex-wrap flex-lg-nowrap gap-2 w-auto text-color">
+		<div class="d-flex flex-wrap w-100 w-lg-auto">
+			<hyr-form-input
+				class="mr-1"
+				(checkboxUpdated)="checkboxUpdated($event)"
+				[input]="selectFirstPage"
+				[form]="form"
+				*ngIf="showSelectFirstPage"
+				[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
+			>
+			</hyr-form-input>
+			<span class="font-weight-bold" *ngIf="!allSelected && (selectFirstPage.value || selectedItems.length)">
+				({{ selectedItems?.length || selectedCount }})</span
+			>
+		</div>
+		<div class="d-flex flex-wrap w-100 w-lg-auto row-gap-1">
+			<hyr-form-input
+				class="mr-1"
+				*ngIf="showSelectAllPages"
+				(checkboxUpdated)="selectAllCheckboxUpdated($event)"
+				[input]="selectAllPagesInput"
+				[form]="form"
+				[ngbTooltip]="'man_power_plan.select_first_page_tooltip' | translate"
+			>
+			</hyr-form-input>
+			<span
+				class="font-weight-bold"
+				*ngIf="allSelected"
+				[ngbTooltip]="'man_power_plan.all_pages_selected_tooltip' | translate"
+				>( {{ 'man_power_plan.all_pages_selected' | translate }} )</span
+			>
+		</div>
 	</div>
-	<div class="col-2 p-0">
-		<span *ngIf="!allSelected && (selectFirstPage.value || selectedItems.length)"
-			>{{ 'man_power_plan.total_selected' | translate }}{{ ':' }}
-			{{ selectedItems?.length || selectedCount }}</span
-		>
-		<span *ngIf="allSelected" [ngbTooltip]="'man_power_plan.all_pages_selected_tooltip' | translate">{{
-			'man_power_plan.all_pages_selected' | translate
-		}}</span>
+	<div
+		class="d-flex p-0 flex-wrap"
+		*ngIf="allSelected || (selectedCount && selectFirstPage.value) || selectedItems?.length"
+	>
+		<hyr-button
+			*ngFor="let action of actions"
+			classes="btn-outline-primary btn-sm mx-1"
+			[label]="action.label"
+			(clicked)="performAction(action)"
+		></hyr-button>
 	</div>
 </div>

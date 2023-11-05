@@ -1,33 +1,46 @@
-<div class="fs-16">
-	<div class="page-head py-3 fs-16">
-		{{ 'man_power_plan.add_nominee_optional' | translate }}
-	</div>
-	<div class="px-3 pb-3">
-		<div
-			class="p-4 mb-2 border-bottom"
-			*ngFor="let nominatedCandidateFormGroup of nominatedCandidatesFormArray.controls; index as i"
-		>
-			<div class="d-flex justify-content-end">
-				<hyr-button icon="close" (clicked)="removeNominateCandidateForm(i)" [disabled]="disabled"> </hyr-button>
-			</div>
-			<hyr-nominated-candidate-item-wrapper
-				[nominatedCandidateFormGroup]="$any(nominatedCandidateFormGroup)"
-				[formInitialValue]="formInitialValue"
-				[form]="formGroup"
-				[jobPostId]="jobPostId"
-				(fileUploaded)="fileUploaded(i)"
-				(fileRemoved)="fileRemoved(i)"
-				(emailUpdated)="emailUpdated($event, i)"
-				(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
-			></hyr-nominated-candidate-item-wrapper>
-		</div>
-		<div class="d-flex justify-content-end">
-			<hyr-button
-				[label]="nominatedCandidatesFormArray.length ? 'man_power_plan.add_more' : 'man_power_plan.add'"
-				(clicked)="addNewNominateCandidateForm()"
-				[disabled]="disabled"
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<span class="font-weight-bolder"> {{ 'man_power_plan.add_nominee_optional' | translate }} </span>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="py-3">
+			<div
+				class="d-flex justify-content-between mb-3 border-bottom pb-3"
+				*ngFor="let nominatedCandidateFormGroup of nominatedCandidatesFormArray.controls; index as i"
 			>
-			</hyr-button>
+				<hyr-nominated-candidate-item-wrapper
+					[nominatedCandidateFormGroup]="$any(nominatedCandidateFormGroup)"
+					[formInitialValue]="formInitialValue"
+					[form]="formGroup"
+					[jobPostId]="jobPostId"
+					(fileUploaded)="fileUploaded(i)"
+					(fileRemoved)="fileRemoved(i)"
+					(emailUpdated)="emailUpdated($event, i)"
+					(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
+					class="px-2"
+				>
+				</hyr-nominated-candidate-item-wrapper>
+				<div class="px-3">
+					<hyr-button
+						type="btn-outline-danger"
+						icon="ri-delete-bin-line"
+						size="btn-lg"
+						(clicked)="removeNominateCandidateForm(i)"
+						[disabled]="disabled"
+					>
+					</hyr-button>
+				</div>
+			</div>
+			<div class="px-3 justify-content-end d-flex">
+				<hyr-button
+					[label]="nominatedCandidatesFormArray.length ? 'man_power_plan.add_more' : 'man_power_plan.add'"
+					(clicked)="addNewNominateCandidateForm()"
+					[disabled]="disabled"
+					type="btn-secondary"
+					size="btn-lg"
+				>
+				</hyr-button>
+			</div>
 		</div>
-	</div>
-</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

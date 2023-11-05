@@ -1,8 +1,8 @@
 <div
-	class="w-100 bg-white d-flex flex-column justify-content-center align-items-center standard-evaluation-form"
+	class="w-100 bg-white d-flex flex-column justify-content-center align-items-center standard-evaluation-form text-left"
 	*ngIf="!isLoading"
 >
-	<div class="w-100 d-flex flex-column justify-content-center align-items-center px-5 pb-2">
+	<div class="w-100 d-flex flex-column justify-content-center align-items-center px-2 px-lg-5 pb-2">
 		<div class="w-100 mb-2">
 			<hyr-standard-survey-form-head
 				[showTitle]="showTitle"
@@ -25,7 +25,7 @@
 			</div>
 		</form>
 	</div>
-	<div class="w-100 px-5">
+	<div class="w-100 px-2 px-lg-5">
 		<h5 class="d-flex justify-content-start section-head">
 			{{ 'settings.survey.general_comments' | translate }}
 			<span> {{ 'settings.survey.justification' | translate }}</span>

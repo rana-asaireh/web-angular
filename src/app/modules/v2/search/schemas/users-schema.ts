@@ -10,27 +10,13 @@ export const usersSchema: FiltersSchema[] = [
 		filter_inputs: [
 			{
 				config: {
-					hideTopLabel: true,
-					isFilterField: true,
-					translationsPrefix: 'others',
-				},
-				key: 'status',
-				label: 'status',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: SEARCH_BAR_FILTER_OPTIONS.map(({ value }) => {
-					return {
-						_id: value,
-						option: value,
-						label: value,
-					};
-				}),
-			},
-			{
-				config: {
 					checkboxListClasses: 'flex-column filter-style-wrapper',
 					cachedOptions: [],
 					hideTopLabel: true,
 					multiple: true,
+				},
+				schemaConfig: {
+					scrollToEndEnabled: true,
 				},
 				key: 'roles',
 				label: 'role',
@@ -46,12 +32,32 @@ export const usersSchema: FiltersSchema[] = [
 					hideTopLabel: true,
 					multiple: true,
 				},
+				schemaConfig: {
+					scrollToEndEnabled: true,
+				},
 				key: 'org_structures',
 				label: 'organization_structure',
-				dataSource: 'userOrganizationStructure',
+				dataSource: 'orgStructure',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
+			},
+			{
+				config: {
+					hideTopLabel: true,
+					isFilterField: true,
+					translationsPrefix: 'others',
+				},
+				key: 'status',
+				label: 'status',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: SEARCH_BAR_FILTER_OPTIONS.map(({ value }) => {
+					return {
+						_id: value,
+						option: value,
+						label: value,
+					};
+				}),
 			},
 		] as DynamicInput[],
 	},

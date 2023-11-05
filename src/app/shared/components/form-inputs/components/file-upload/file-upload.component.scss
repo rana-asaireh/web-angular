@@ -1,7 +1,7 @@
 @import 'src/app/styles/variables.scss';
 
 .drag-upload {
-	border: dashed 1px $border-color !important;
+	border: dashed 2px $border-color !important;
 	padding: 1rem !important;
 	border-radius: $border-radius-md !important;
 	background-color: $white !important;
@@ -69,17 +69,6 @@
 	}
 }
 
-.doc-image {
-	border-radius: $border-radius-md;
-	padding: 6px;
-	width: fit-content;
-}
-
-.doc-image svg {
-	color: $heading-color;
-	opacity: 0.3;
-}
-
 .with-button {
 	border-radius: 0.75rem;
 	margin: 1rem;
@@ -106,16 +95,26 @@
 		.progress-bar {
 			background-color: var(--primary) !important;
 		}
+		.fs-inherit {
+			font-size: inherit !important;
+		}
+		.as-button {
+			file-drop {
+				margin: 0 !important;
+			}
+		}
 
-		.btn-secondary,
-		.btn-secondary:hover,
-		.btn-secondary:active {
-			background-color: $light-bg2 !important;
-			color: var(--primary) !important;
-			border-style: none !important;
-			box-shadow: none !important;
-			&:focus {
+		.with-button {
+			.btn-secondary,
+			.btn-secondary:hover,
+			.btn-secondary:active {
+				background-color: $light-bg2 !important;
+				color: var(--primary) !important;
+				border-style: none !important;
 				box-shadow: none !important;
+				&:focus {
+					box-shadow: none !important;
+				}
 			}
 		}
 
@@ -269,22 +268,25 @@
 	.drag-container {
 		height: 252px !important;
 		width: auto !important;
-		background-color: $light-bg3;
-		border: dashed 1px #e5e5e5 !important;
+		border: dashed 2px $border-color !important;
 	}
 	.with-buttons-container {
 		min-height: 252px !important;
 		width: auto !important;
-		border: dashed 1px #e5e5e5 !important;
+		border: dashed 2px $border-color !important;
 	}
 	.with-buttons-title {
 		top: -33px;
 	}
 	.drag-image-container {
-		height: 146px;
-		object-fit: scale-down;
+		max-width: 3rem;
+		height: 3rem;
+		border-radius: 0.75rem;
+		object-fit: fill;
 	}
-
+	.image-container {
+		min-width: 3rem;
+	}
 	.with-button-image-container {
 		width: 200px;
 		height: 100px;

@@ -1,10 +1,7 @@
-<div *ngIf="activeInterview" class="bg-white p-3">
-	<h6 class="mb-3 fs-16">
-		{{ 'talent_acquisition.approvers' | translate }}
-	</h6>
+<div *ngIf="activeInterview" class="d-flex flex-column gap-2">
 	<div
 		*ngFor="let approver of activeInterview.approvers"
-		class="d-flex justify-content-between w-100 pb-2 mb-2 border-bottom"
+		class="d-flex justify-content-between w-100 py-3 mb-2 border-bottom"
 	>
 		<div>
 			<h6>{{ approver.approver?.full_name }}</h6>
@@ -48,10 +45,9 @@
 					>{{ 'talent_acquisition.reason' | translate }}</span
 				>
 			</label>
-			<p *ngIf="approver?.at">{{ approver?.at | localizedDate: 'd MMMM, y' }}</p>
+			<p *ngIf="approver?.at"><hyr-date [date]="approver?.at" formatType="date"></hyr-date></p>
 			<div class="d-flex flex-column" *ngIf="approver.status === EVALUATION_APPROVAL_STATUS.PENDING">
 				<label class="d-flex align-items-center mx-1 text-warning">
-					<span class="material-icons fs-18"> pending_actions </span>
 					<span class="font-weight-bold fs-16">
 						{{ 'talent_acquisition.waiting_approver_action' | translate }}
 					</span>

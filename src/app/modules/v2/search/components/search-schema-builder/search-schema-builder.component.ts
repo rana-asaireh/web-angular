@@ -18,9 +18,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
-import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { Role } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { RolesService } from 'src/app/modules/admin/roles/services/roles.service';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -65,7 +65,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private orgStructureService: OrgStructureService,
 		private jobListService: JobPostListService,
 		private route: ActivatedRoute,
-		private usersService: UsersService,
+		private rolesService: RolesService,
 		private currentUserService: CurrentUserService,
 	) {}
 
@@ -263,13 +263,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
 		const loadData = {
 			orgStructure: () => {
-				const param = { name, page: 1 };
-				if (filterInput.schemaConfig?.scrollToEndEnabled) {
-					param.page =
-						filterInput.schemaConfig?.currentPage && loadMoreContent
-							? filterInput.schemaConfig?.currentPage + 1
-							: 1;
-				}
+				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+
 				return this.orgStructureService.getCurrentUserOrgStructures(param).subscribe(data => {
 					const filterOptions = filterInput.options;
 					filterInput.options = data.docs.map((orgStructure: OrgStructure) => {
@@ -279,17 +274,28 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 							option: orgStructure.name,
 						};
 					});
-					if (filterInput?.schemaConfig?.scrollToEndEnabled) {
-						filterInput.schemaConfig.currentPage = param.page;
-						filterInput.schemaConfig.isLastPage = !!data.nextPage;
-					}
-					if (filterInput?.schemaConfig?.scrollToEndEnabled && loadMoreContent) {
-						if (filterOptions?.length) {
-							filterInput.options.push(...filterOptions);
-						}
-					}
+					this.loadDataScroll(filterInput, param.page, loadMoreContent, data.nextPage, filterOptions);
 					filterInput.keyReference = Math.random();
 				});
+			},
+			interviewJobTitle: () => {
+				return this.jobListService
+					.getInterviewJobTitles({
+						term: '',
+						approved: true,
+						active_interview: 'active',
+						...this.route?.snapshot?.queryParams,
+					})
+					.subscribe((data: { title: string; _id: string }[]) => {
+						filterInput.options = data.map((option: { title: string; _id: string }) => {
+							return {
+								_id: option._id,
+								label: option.title,
+								option: option.title,
+							};
+						});
+						filterInput.keyReference = Math.random();
+					});
 			},
 			keyTalent: () => {
 				return this.filtersV2Service.getInternalData('key_talent').subscribe(data => {
@@ -316,15 +322,25 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					});
 			},
 			userRole: () => {
-				return this.usersService.getRolesList().subscribe((data: { docs: Role[] }) => {
-					(filterInput.options = data.docs?.map((role: Role) => {
+				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+
+				return this.rolesService.get(param).subscribe(data => {
+					const filterOptions = filterInput.options;
+					filterInput.options = data.docs?.map((role: Role) => {
 						return {
 							_id: role._id,
-							option: role.translations?.[this.userLanguage]?.name,
-							label: role.translations?.[this.userLanguage]?.name,
+							option:
+								role?.fixed && role?.translations
+									? role.translations?.[this.userLanguage]?.name
+									: role.name,
+							label:
+								role?.fixed && role?.translations
+									? role.translations?.[this.userLanguage]?.name
+									: role.name,
 						};
-					})),
-						(filterInput.keyReference = Math.random());
+					});
+					this.loadDataScroll(filterInput, param.page, loadMoreContent, data.nextPage, filterOptions);
+					filterInput.keyReference = Math.random();
 				});
 			},
 			userOrganizationStructure: () => {
@@ -343,7 +359,34 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 		return loadData[filterName]();
 	}
-
+	getPageForScroll(filterInput: DynamicInput, loadMoreContent = false): number {
+		let page = 1;
+		if (filterInput.schemaConfig?.scrollToEndEnabled) {
+			page =
+				filterInput.schemaConfig?.currentPage && loadMoreContent
+					? filterInput.schemaConfig?.currentPage + 1
+					: 1;
+		}
+		return page;
+	}
+	loadDataScroll(
+		filterInput: DynamicInput,
+		page: number,
+		loadMoreContent = false,
+		nextPage: number,
+		filterOptions?: Option[],
+	): number {
+		if (filterInput?.schemaConfig?.scrollToEndEnabled) {
+			filterInput.schemaConfig.currentPage = page;
+			filterInput.schemaConfig.isLastPage = !!nextPage;
+		}
+		if (filterInput?.schemaConfig?.scrollToEndEnabled && loadMoreContent) {
+			if (filterOptions?.length && filterInput.options) {
+				filterInput.options.push(...filterOptions);
+			}
+		}
+		return page;
+	}
 	formatDropDownFilterOptions(filterInput: DynamicInput, data: any): void {
 		filterInput.options = data.hits.hits.map((dataList: any) => {
 			return {

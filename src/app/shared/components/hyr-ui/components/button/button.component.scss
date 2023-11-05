@@ -82,13 +82,33 @@ $types: primary, success, danger, warning, dark, 'gold';
 	@extend .btn-outline-dark;
 	color: var(--primary) !important;
 }
+.btn-outline-dark-border-primary-icon {
+	@extend .btn-outline-dark;
+	& .btn-icon {
+		color: var(--primary);
+	}
+}
 
 .btn-darkness {
 	background: rgba(0, 0, 0, 0.2);
 	color: white;
 	border: 0 !important;
 }
-
+.btn-pink-light {
+	background: $pink-light;
+	color: $pinkish-red;
+	border: 0 !important;
+}
+.btn-green-light {
+	background: $green-light;
+	color: $green-lime;
+	border: 0 !important;
+}
+.btn-purple-light {
+	background: $purple-light;
+	color: $purple;
+	border: 0 !important;
+}
 .btn-light2 {
 	color: $black;
 	background-color: $gray-100;

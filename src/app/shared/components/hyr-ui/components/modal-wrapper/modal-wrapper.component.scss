@@ -1,3 +1,4 @@
+@import 'variables.scss';
 .modal-header {
 	padding: 1.5rem;
 }
@@ -11,4 +12,10 @@
 
 .modal-body-info {
 	padding-top: 1.5rem;
+}
+
+.modal-title {
+	&::first-letter {
+		text-transform: capitalize;
+	}
 }

@@ -53,14 +53,14 @@
 </hyr-offcanvas-wrapper>
 <div class="col-md-12 p-0">
 	<hyr-page-header-wrapper
-		[canShowFilter]="false"
+		[canShowFilter]="true"
 		[canShowSearch]="true"
 		(filterClicked)="isFilterShown = true"
 		(resetSearch)="reset($event)"
 		class="w-100"
 	>
 		<ng-template #item>
-			<div class="d-flex flex-wrap align-items-center gap-1">
+			<div class="d-flex flex-wrap align-items-center gap-1 no-gutters">
 				<div class="dropdownsizeAlignment">
 					<hyr-form-input
 						*ngIf="type === 'job_requisitions'"
@@ -70,13 +70,13 @@
 						(dropdownChanged)="jobRequisitionTypeChange($event)"
 					></hyr-form-input>
 				</div>
-				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
+				<hyr-job-post-import (importedJobs)="loadPosts()" class="col-12 col-sm-auto"></hyr-job-post-import>
 			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>
 
 	<!-- <hyr-job-post-selection
-		*ngIf="received && jobPostList.docs?.length"
+		*ngIf="received && jobPostList?.docs?.length"
 		[websiteSettings]="websiteSettings"
 		[totalPages]="jobPostList.totalPages"
 		[selectedJobs]="selectedJobs"
@@ -95,7 +95,7 @@
 		label="man_power_plan.no_results_found"
 	>
 	</hyr-no-results-found>
-	<div *ngFor="let jobPost of jobPostList.docs" class="mb-2">
+	<div *ngFor="let jobPost of jobPostList?.docs" class="mb-2">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
 				<div class="d-flex">
@@ -120,13 +120,15 @@
 						[isIconBold]="true"
 						*ngIf="canUpdate"
 					></hyr-button>
-					<hyr-button
-						icon="ri-more-2-fill"
-						type="btn-outline-dark"
-						[isIconBold]="true"
-						(clicked)="openModal(jobPost)"
-					>
-					</hyr-button>
+
+					<hyr-job-actions
+						[jobPost]="jobPost"
+						[type]="type"
+						[received]="received"
+						[websiteSettings]="websiteSettings"
+						(clickedAction)="clickedAction($event)"
+					></hyr-job-actions>
+
 					<hyr-main-job-post-action
 						[jobPost]="jobPost"
 						[websiteSettings]="websiteSettings"
@@ -161,7 +163,7 @@
 		</hyr-primary-card-wrapper>
 	</div>
 	<hyr-pagination
-		*ngIf="jobPostList && jobPostList.totalPages > 1"
+		*ngIf="jobPostList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

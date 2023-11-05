@@ -1,5 +1,12 @@
 <div class="form-inputs-container text-left" *ngIf="input">
-	<label [attr.for]="input.key" [ngClass]="input?.config?.labelSize" *ngIf="!input?.config?.hideTopLabel">
+	<label
+		[attr.for]="input.key"
+		[ngClass]="[
+			input?.config?.labelSize ? input?.config?.labelSize : '',
+			input?.config?.boldLabel ? 'font-weight-bolder' : ''
+		]"
+		*ngIf="!input?.config?.hideTopLabel"
+	>
 		<span *ngIf="input?.config?.translationsPrefix">
 			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}
 		</span>
@@ -124,6 +131,7 @@
 			(uploadStarted)="fileInputUploadStarted($event)"
 			(uploadFailed)="uploadFailed.emit()"
 			[form]="form"
+			[isLoading]="isLoading"
 		>
 		</hyr-file-upload>
 
@@ -135,6 +143,13 @@
 			(inputChange)="phoneInputChanged($event)"
 		>
 		</hyr-phone-input>
+
+		<hyr-wild-slider
+			*ngSwitchCase="CONTROLLER_TYPES.WILD_SLIDER"
+			[input]="input"
+			[form]="form"
+			(valueChanged)="valueChanged.emit($event)"
+		></hyr-wild-slider>
 	</div>
 
 	<!-- Hint message -->

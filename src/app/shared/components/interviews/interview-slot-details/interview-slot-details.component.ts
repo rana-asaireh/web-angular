@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Interviewer } from '@shared/models/interview.model';
@@ -9,9 +9,11 @@ import { LocationGetModel } from '@shared/models/locations.model';
 import { InterviewSlotGET } from '@shared/models/applicant';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { UTCToTimezone } from '@shared/utilities/dates';
-import { listToHtmlTable } from '@shared/utilities/interview-utils';
-import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { getClickableLink } from '@shared/utilities/url';
+import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
+import { SVG_PATH } from '@shared/constants/general';
+import { InterviewDateTimePopUpComponent } from './interview-date-time-pop-up/interview-date-time-pop-up.component';
+
 @Component({
 	selector: 'hyr-interview-slot-details',
 	templateUrl: './interview-slot-details.component.html',
@@ -21,18 +23,22 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 	@Input() activeInterview!: InterviewSlotGET;
 	@Input() interviewForm: FormGroup = new FormGroup({});
 	@Input() jobSeekerView = false;
-	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
+	@Input() isLast = false;
 	interviewersForActiveInterview: Interviewer[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;
 	localizedDatePipe: LocalizedDatePipe;
 	selectedInterview: InterviewSlotGET | null = null;
 	interviewLocation: LocationGetModel | undefined;
-	interviewTimeString = '';
+	interviewTimeString: string[][] = [];
 	interviewerList = '';
-	dateTimeDetailsForInterviewModalReference: any = '';
 	interviewLink?: string;
-
+	meetingType = {
+		[MEETING_LINK_TYPES.ZOOM]: SVG_PATH.ZOOM,
+		[MEETING_LINK_TYPES.MICROSOFT_TEAMS]: SVG_PATH.MICROSOFT_TEAMS,
+		[MEETING_LINK_TYPES.GOOGLE_MEET]: SVG_PATH.GOOGLE_MEET,
+		[MEETING_LINK_TYPES.WEBEX]: SVG_PATH.WEBEX,
+	};
 	constructor(
 		public activeModal: NgbActiveModal,
 		public translateService: TranslateService,
@@ -54,9 +60,11 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 			?.map(
 				interviewer =>
 					this.fullNamePipe.transform(interviewer.interviewer) +
-					(this.jobSeekerView ? '' : ' (' + interviewer.evaluation_form?.name + ')'),
+					(this.jobSeekerView || !interviewer?.evaluation_form
+						? ''
+						: '<span class="text-primary"> (' + interviewer.evaluation_form?.name + ')</span>'),
 			)
-			?.join(',');
+			?.join(', ');
 		this.activeInterview.start_from = UTCToTimezone(
 			this.activeInterview.start_from.toString(),
 			this.activeInterview.timezone || '',
@@ -81,9 +89,9 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 		this.interviewLink = getClickableLink(this.activeInterview.details.online_meetings[0].link);
 	}
 
-	getInterviewTimeString(interview?: InterviewSlotGET): string {
+	getInterviewTimeString(interview?: InterviewSlotGET): void {
 		if (!interview?.time_slots?.length) {
-			return '';
+			return;
 		}
 
 		const timeSlots = interview.time_slots.map((slot: string) => {
@@ -98,10 +106,10 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 			});
 		}
 		const rows: string[][] = [];
-		const headers = [
-			this.translateService.instant('talent_acquisition.time_slots'),
-			this.translateService.instant('talent_acquisition.candidates'),
-		];
+		// const headers = [
+		// 	this.translateService.instant('talent_acquisition.time_slots'),
+		// 	this.translateService.instant('talent_acquisition.candidates'),
+		// ];
 		timeSlots
 			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
 			.forEach(item => {
@@ -110,7 +118,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 					this.getApplicationLink(item),
 				]);
 			});
-		return listToHtmlTable([headers, ...rows]);
+		this.interviewTimeString = rows;
 	}
 
 	getApplicationLink(slot: { time: string; jobseeker?: string; application?: string }): string {
@@ -122,18 +130,13 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 	}
 	openTimeDetailsForInterview(interview: InterviewSlotGET): void {
 		this.selectedInterview = interview;
-		this.interviewTimeString = this.getInterviewTimeString(interview);
-		this.dateTimeDetailsForInterviewModalReference = this.modalService.open(this.interviewDateTimePopup, {
-			centered: true,
-		});
-		this.dateTimeDetailsForInterviewModalReference.result.then(
+		this.getInterviewTimeString(interview);
+		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
+		interviewDateTimePopUp.componentInstance.timeSlots = this.interviewTimeString;
+		interviewDateTimePopUp.result.then(
 			() => {},
 			() => {},
 		);
-	}
-
-	closeInterviewDateTimePopup(): void {
-		this.dateTimeDetailsForInterviewModalReference.close();
 	}
 
 	loadLocation(id: string): void {

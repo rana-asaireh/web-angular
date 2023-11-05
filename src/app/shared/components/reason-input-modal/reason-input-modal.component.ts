@@ -56,7 +56,7 @@ export class ReasonInputModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema = {
-			title: 'talent_acquisition.reason' || this.config.labels.modalTitle,
+			title: this.config.labels.modalTitle || 'talent_acquisition.reason',
 			submitLabel: this.config.labels.confirmButtonLabel,
 			isCloseButtonShown: true,
 		};

@@ -16,11 +16,11 @@
 			<div class="text-primary">{{ formatAdminsStr(approver.admins) }}</div>
 			<div class="text-headings opacity-4 mt-1">
 				<span class="text-capitalize font-italic">{{
-					displayApproverStatus(approver?.status?.status?.name ?? '')
+					displayApproverStatus(approver?.status?.status?.name ?? '') | translate
 				}}</span>
 				<span *ngIf="approver?.status?.at">
-					{{ 'others.on' | translate }} {{ approver?.status?.at | localizedDate: 'd MMMM y, h:mm a' }}</span
-				>
+					{{ 'others.on' | translate }} <hyr-date [date]="approver?.status?.at"></hyr-date>
+				</span>
 			</div>
 			<hr *ngIf="approvers && i !== approvers.length - 1" />
 		</div>

@@ -40,6 +40,9 @@ export class OrgStructureService {
 				map((data: OrgStructure) => {
 					const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 					this.translateUnits(data, currentLanguage);
+					if (!data?.logo) {
+						data.logo = { logo: '', translations: {} };
+					}
 					return data;
 				}),
 			);

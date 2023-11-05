@@ -26,7 +26,6 @@ import { apiPaths } from '@shared/api-paths';
 })
 export class JobTemplatesListComponent implements OnInit {
 	templates!: JobTemplateResponse;
-	noResultsFound = false;
 	searchQuery = {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
@@ -38,6 +37,7 @@ export class JobTemplatesListComponent implements OnInit {
 	canDelete = false;
 	canDownload = false;
 	canUpload = false;
+	isLoading = true;
 
 	constructor(
 		public modalService: NgbModal,
@@ -75,9 +75,13 @@ export class JobTemplatesListComponent implements OnInit {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
-				fileUploadType: 'with-button',
-				buttonClasses: 'btn-primary w-100',
+				fileUploadType: 'as-button',
 				showPreviewContainer: false,
+				showValidationMsg: false,
+				hideLabelOn: 'lg-xl-d-none xl-xxl-d-none xxl-xxxl-d-none',
+				blockOn: 'sm',
+				block: true,
+				fileUploadBtnIcon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					const validateJobTemplateFileObservable = this.jobTemplateService.validateJobTemplateFile(file);
 					validateJobTemplateFileObservable.subscribe(() => {
@@ -131,29 +135,28 @@ export class JobTemplatesListComponent implements OnInit {
 
 	getJobTemplates(page = 1, params = {}): void {
 		this.jobTemplateService.get({ ...params, page, ...this.searchQuery }).subscribe(
-			(templates: any) => {
+			templates => {
 				this.paginationService.setPagination(page, templates.totalDocs, templates.limit);
 				this.templates = templates;
-				this.noResultsFound = !templates.docs.length;
+				this.isLoading = false;
 			},
-			() => (this.noResultsFound = true),
+			() => (this.isLoading = false),
 		);
 	}
 
 	changePage(page: any): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 	}
 
 	deleteModal(template: any): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-
+		modal.componentInstance.header = template.deleted ? 'settings.dropdown_values.restore' : 'settings.delete';
 		modal.componentInstance.body = this.translateService.instant(
 			template.deleted
 				? 'settings.job_templates.restore_form_modal_text'
-				: 'settings.survey.delete_form_modal_text_confirm',
+				: 'settings.job_templates.delete_form_modal_text',
 			{
-				form: template.title,
+				template: template.title,
 			},
 		);
 
@@ -188,5 +191,11 @@ export class JobTemplatesListComponent implements OnInit {
 
 	creatTemplate(): void {
 		this.router.navigateByUrl('/admin/job-templates/create');
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.searchQuery.status = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

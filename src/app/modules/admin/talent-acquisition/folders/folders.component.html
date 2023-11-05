@@ -54,6 +54,7 @@
 							*ngIf="folder.deleted"
 							icon="ri-history-fill"
 							size="btn-sm"
+							type="btn-outline-dark"
 							(clicked)="deleteFolder(folder)"
 						>
 						</hyr-button>
@@ -73,9 +74,7 @@
 						<span *ngIf="folder?.created_by?.full_name">
 							{{ (folder?.created_by?.full_name ? 'others.on' : '') | translate }}
 						</span>
-						<span *ngIf="folder?.created_by?.at">
-							{{ folder?.created_by?.at | localizedDate: 'd MMM, y  h:mm:ss a' }}</span
-						>
+						<hyr-date [date]="folder?.created_at"></hyr-date>
 					</div>
 					<span
 						*ngIf="folder?.updated_by?.full_name || folder?.updated_by?.at"
@@ -92,16 +91,14 @@
 						<span *ngIf="folder?.updated_by?.full_name">
 							{{ (folder?.updated_by?.full_name ? 'others.on' : '') | translate }}
 						</span>
-						<span *ngIf="folder?.updated_by?.at">
-							{{ folder?.updated_by?.at | localizedDate: 'd MMM, y  h:mm:ss a' }}</span
-						>
+						<span *ngIf="folder?.updated_by?.at"> <hyr-date [date]="folder?.updated_at"></hyr-date></span>
 					</div>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
 	<hyr-pagination
-		*ngIf="folderList && folderList.totalPages > 1"
+		*ngIf="folderList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

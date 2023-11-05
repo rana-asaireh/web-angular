@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { Schema } from '@shared/models/registration-form.model';
@@ -19,15 +20,17 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	@Input() isLoading = false;
 	@Input() canEdit = false;
 	@Input() customSection: Schema[] = [];
-	@Input() schemaUtils!: {
-		apiCalls: {
-			[key: string]: any;
-		};
-		dataSource: { [key: string]: any };
-		pipe: { [key: string]: any };
-		actions: { [key: string]: any };
-		changeApiValue: { [key: string]: any };
-	};
+	@Input() schemaUtils!:
+		| {
+				apiCalls?: {
+					[key: string]: any;
+				};
+				dataSource: { [key: string]: any };
+				pipe: { [key: string]: any };
+				actions: { [key: string]: any };
+				changeApiValue: { [key: string]: any };
+		  }
+		| any;
 	@Input() allFieldsArray: DynamicInput[] = [];
 	@Input() activeSectionIndex?: number = undefined;
 	@Output() editModalClicked = new EventEmitter();
@@ -108,6 +111,9 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			if (field.key === registrationField.key) {
 				field.dependency = registrationField.dependency;
 				field._id = registrationField?._id;
+			}
+			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+				field.config = { ...field.config, withDeleted: true };
 			}
 		});
 	}

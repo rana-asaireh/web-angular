@@ -2,6 +2,7 @@
     
 	"candidate_search": {
 		"show_job_details": "اظهار تفاصيل الوظيفة",
+		"export_to_excel": " جار إنشاء التقرير، سيتم إرساله إلى بريدك الالكتروني",
 		"all_candidates": "كل المرشحين",
 		"search_by": "البحث عن طريق المعرف المرجعي ، الهاتف المحمول ...",
 		"show_profile_key": "عرض الملف الشخصي",
@@ -11,6 +12,7 @@
 		"apply": "تطبيق مرشح",
 		"shortlist_against_job": "تقديم لوظيفة",
 		"select_job": "اختر الوظيفة",
+		"select_job_key": "اختر الوظيفة",
 		"no_video_found": "لم يتم تحميل أي فيديو لهذا الملف الشخصي",
 		"candidate_added_to_job_successfully": "تمت إضافة المرشح إلى الوظيفة بنجاح",
 		"candidate_search": "بحث المرشح",
@@ -39,6 +41,7 @@
 		"last_project": "آخر مشروع",
 		"sector": "القطاع",
 		"recommendation": "التوصية",
-		"invite_candidate_to_apply": "دعوة المرشح لتقدم للوظيفة"
+		"invite_candidate_to_apply": "دعوة المرشح لتقدم للوظيفة",
+        "shortlist_against_another_job":"التقديم لوظيفة اخرى"
 	}
 }

@@ -1,9 +1,14 @@
-<div *ngIf="profileFields">
-	<hyr-application-rating-header [profileFields]="profileFields"></hyr-application-rating-header>
-	<div class="mt-3">
-		<hyr-application-rating-reviews
-			[profileFields]="profileFields"
-			(ratingSubmitted)="ratingUpdated($event)"
-		></hyr-application-rating-reviews>
-	</div>
-</div>
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" *ngIf="profileFields">
+	<ng-template #itemTemplate>
+		<div>
+			<hyr-application-rating-header [profileFields]="profileFields"></hyr-application-rating-header>
+			<div class="mt-3">
+				<hyr-application-rating-reviews
+					[profileFields]="profileFields"
+					(ratingSubmitted)="ratingUpdated($event)"
+				>
+				</hyr-application-rating-reviews>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

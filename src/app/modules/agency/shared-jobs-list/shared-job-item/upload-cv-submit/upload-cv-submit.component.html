@@ -1,12 +1,12 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="upload()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="upload()"
+	[isLoading]="isLoading"
+	(closeButtonClicked)="cancel()"
+	[submitButtonIsDisabled]="!(filesUploaded?.cvUploaded && filesUploaded?.profilePictureUploaded)"
+>
 	<ng-template #itemTemplate>
-		<div
-			class="d-flex justify-content-center align-items-center font-weight-bold text-headings p-4 fs-18"
-			*ngIf="!isAgency"
-		>
-			{{ 'agency.upload_cv' | translate }}
-		</div>
-		<div class="bg-white" [ngClass]="{ 'p-4': isAgency, 'p-5': !isAgency }">
+		<div class="bg-white">
 			<hyr-upload-cv-submit-form
 				*ngIf="websiteSettings"
 				[form]="form"
@@ -19,17 +19,11 @@
 				[certificates]="certificates"
 				[websiteSettings]="websiteSettings"
 				[currentOptions]="currentOptions"
+				[candidateId]="candidateId"
 			></hyr-upload-cv-submit-form>
 		</div>
 	</ng-template>
 	<ng-template #buttonsTemplate>
-		<hyr-button label="others.cancel" (clicked)="cancel()"></hyr-button>
-		<hyr-button
-			[label]="!candidateId ? 'agency.upload_now' : 'agency.convert_candidate'"
-			(clicked)="upload()"
-			[loading]="isLoading"
-			[disabled]="isLoading"
-		>
-		</hyr-button>
+		<hyr-button label="others.cancel" type="btn-secondary" (clicked)="cancel()"></hyr-button>
 	</ng-template>
 </hyr-modal-wrapper>

@@ -1,30 +1,36 @@
-<div [ngClass]="'w-100 mb-3 criterion ' + criterion.type">
-	<div class="mt-2">
+<div class="text-left" [ngClass]="'w-100 mb-3 criterion ' + criterion.type">
+	<div class="mb-3">
 		<div *ngIf="criterion.display_name">
-			<div class="d-flex align-items-center criterion-display">
-				<h5 class="question-text mb-0">
-					<span class="d-none question-number mr-1">{{ (criterion?.question_number || 0) + 1 }}-</span>
-					<span class="text-white-space">{{ criterion.display_name }}</span
-					><span
-						*ngIf="!criterion.optional"
-						[ngbTooltip]="'validation.is_required' | translate"
-						class="ml-2 text-danger fs-13"
-						>*</span
-					>
-				</h5>
+			<div class="d-flex align-items-between align-items-center criterion-display">
+				<div class="d-flex w-100">
+					<h5 class="question-text mb-0 text-heading fs-16 font-weight-normal">
+						<span class="d-none question-number mr-1">{{ (criterion?.question_number || 0) + 1 }}-</span>
+						<span class="text-white-space">{{ criterion.display_name }}</span
+						><span
+							*ngIf="!criterion.optional"
+							[ngbTooltip]="'validation.is_required' | translate"
+							class="ml-2 text-danger fs-13"
+							>*</span
+						>
+					</h5>
 
-				<h6 class="opacity-3 mx-2 question-weight mb-0" *ngIf="criterion.weight">
-					({{ criterion.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}
-					<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
-					)
-				</h6>
-				<hyr-dynamic-input-painter
-					*ngIf="!isPreview && canSkipQuestion"
-					class="pl-1 pt-2"
-					[inputData]="criterionSkipValue"
-					[formGroup]="form"
-					(checkboxUpdated)="skipCheckboxUpdated($event)"
-				></hyr-dynamic-input-painter>
+					<h6
+						class="opacity-3 mx-2 question-weight mb-0 text-heading fs-16 font-weight-normal"
+						*ngIf="criterion.weight && !hideQuestionWeight"
+					>
+						({{ criterion.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}
+						<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
+						)
+					</h6>
+				</div>
+				<div>
+					<hyr-dynamic-input-painter
+						*ngIf="!isPreview && canSkipQuestion"
+						[inputData]="criterionSkipValue"
+						[formGroup]="form"
+						(checkboxUpdated)="skipCheckboxUpdated($event)"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 			<span
 				*ngIf="isPreview && criterion.not_calculated && criterion.type !== 'yes_no_question'"
@@ -35,28 +41,32 @@
 		</div>
 		<div *ngIf="!criterion.display_name">
 			<div class="mb-3 w-100 d-flex align-items-center">
-				<div class="mr-2 text-headings free-question-title">
-					<span>{{ 'settings.evaluation_form.question' | translate }}</span>
-					{{ (criterion?.question_number || index) + 1 }}-
-				</div>
-				<hyr-form-input
-					[input]="criterionName"
-					[form]="form"
-					(textBoxUpdated)="criterionNameChanged($event)"
-				></hyr-form-input>
+				<div class="d-flex w-100">
+					<div class="mr-2 text-headings free-question-title">
+						<span>{{ 'settings.evaluation_form.question' | translate }}</span>
+						{{ (criterion?.question_number || index) + 1 }}-
+					</div>
+					<hyr-form-input
+						[input]="criterionName"
+						[form]="form"
+						(textBoxUpdated)="criterionNameChanged($event)"
+					></hyr-form-input>
 
-				<h6 class="opacity-3 mx-2" *ngIf="criterion.weight">
-					({{ criterion.weight | convertScore: evaluationFormScore }}
-					<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
-					)
-				</h6>
-				<hyr-dynamic-input-painter
-					*ngIf="!isPreview && canSkipQuestion"
-					class="pl-1"
-					[inputData]="criterionSkipValue"
-					[formGroup]="form"
-					(checkboxUpdated)="skipCheckboxUpdated($event)"
-				></hyr-dynamic-input-painter>
+					<h6 class="opacity-3 mx-2" *ngIf="criterion.weight && !hideQuestionWeight">
+						({{ criterion.weight | convertScore: evaluationFormScore }}
+						<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
+						)
+					</h6>
+				</div>
+				<div>
+					<hyr-dynamic-input-painter
+						*ngIf="!isPreview && canSkipQuestion"
+						class="pl-1"
+						[inputData]="criterionSkipValue"
+						[formGroup]="form"
+						(checkboxUpdated)="skipCheckboxUpdated($event)"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 	</div>

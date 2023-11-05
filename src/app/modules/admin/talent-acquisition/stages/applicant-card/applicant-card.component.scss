@@ -1,8 +1,22 @@
+@import 'variables.scss';
 .analytic-container {
 	height: 161px;
 }
 
-.icon-container {
-	width: 42px;
-	height: 42px;
+.delete-btn::after {
+	top: 0;
+	content: '';
+	height: 100%;
+	border-color: #e5e5e5;
+	left: 0;
+	position: absolute;
+	border-style: solid;
+	margin: 0;
+	border-width: 0px 0px 0px 1px;
+}
+:host-context([dir='rtl']) {
+	.delete-btn::after {
+		left: unset;
+		right: 0;
+	}
 }

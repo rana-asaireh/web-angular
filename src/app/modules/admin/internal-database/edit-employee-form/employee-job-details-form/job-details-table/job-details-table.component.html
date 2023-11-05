@@ -38,13 +38,13 @@
 		<tr *ngFor="let item of jobDetailsItems; index as i">
 			<td>
 				<span *ngIf="item.job_details_time_frame_from">
-					{{ item.job_details_time_frame_from | localizedDate: 'd MMM, y' }}
+					<hyr-date [date]="item.job_details_time_frame_from" formatType="date"></hyr-date>
 				</span>
 				<span *ngIf="!item.job_details_time_frame_from">-</span>
 			</td>
 			<td>
 				<span *ngIf="item.job_details_time_frame_to">
-					{{ item.job_details_time_frame_to | localizedDate: 'd MMM, y' }}
+					<hyr-date [date]="item.job_details_time_frame_to" formatType="date"></hyr-date>
 				</span>
 				<span *ngIf="!item.job_details_time_frame_to">-</span>
 			</td>
@@ -67,7 +67,7 @@
 			</td>
 			<td>
 				<span *ngIf="item.project_assigned_date">
-					{{ item.project_assigned_date | localizedDate: 'd MMM, y' }}
+					<hyr-date [date]="item.project_assigned_date" formatType="date"></hyr-date>
 				</span>
 				<span *ngIf="!item.project_assigned_date">-</span>
 			</td>

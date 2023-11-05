@@ -6,6 +6,8 @@
         "similar_job_titles": "عناوين الوظائف المتشابهة",
         "similar_majors": "التخصصات المتشابهة",
         "percent": "النسبة المئويه",
+        "percentage": "النسبة المئويه",
+        "percent_v1": "النسبة المئوية",
         "selected_criterias": "المعاير المختارة",
         "total_percentage_should_equal_100": "المجموع الكلي يجب ان يساوي 100",
         "all_scoring_criterias_should_have_percent": "جميع المعاير يجب انت تحتوي على نسبة",
@@ -26,7 +28,8 @@
         "job_title": "المسمى الوظيفي",
         "study_major": "التخصص الدراسي",
         "driving_license": "رخصة القيادة",
-        "age": "العمر"
+        "age": "العمر",
+        "add_items":"إضافة عناصر"
     },
     "exportable_fields": {
         "extra": "حقل اضافي",
@@ -35,7 +38,7 @@
         "exportable_fields": "الحقول المصّدرة",
         "not_exportable_fields": "الحقول المستثناة",
         "updated_successfully": "تم التحديث بنجاح",
-        "update": "تحديث",
+        "update_changes": "تحديث التغييرات",
         "job-post_exportable_fields": "حقول إعلان الوظيفة المصدرة الى قائمة إكسل",
         "job-application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل"
     },
@@ -62,6 +65,7 @@
         "group_deleted_successfully": "تم حذف المجموعة بنجاح",
         "cant_add_field": "لا يمكنك اضافة حقل باستخدام اسم مكرر",
         "are_you_sure_want_to_remove_field": "هل انت متأكد من حذف هذا الحقل؟",
+        "immediately": "فوراً",
         "please_fill_following_fields_before_create_job": "الرجاء تعبئة الحقول الاضافية التالية"
     },
     "reminders": {
@@ -74,7 +78,6 @@
         "Before": "قبل",
         "After": "بعد",
         "show_email_template": "عرض قالب البريد الالكتروني",
-        "delete_reminder": "حذف المنبه",
         "are_you_sure_you_want_to_delete_this_reminder": "هل انت متأكد انك تريد حذف هذا المنبه؟",
         "reminders_list": "قائمة المنبهات",
         "new_reminder_added_successfully": "تم اضافة منبه جديد بنجاح",
@@ -149,9 +152,11 @@
         "users.role": "حدد الدور",
         "users.can_receive_applicant": "استقبال طلب",
         "users.can_request_job": "طلب وظيفة",
-        "users.job_title": "مسمى وظيفي"
+        "users.job_title": "مسمى وظيفي",
+        "users.user_roles_title":"مسمى ادوار المستخدم"
     },
     "dropdown_values": {
+        "create_new_dropdown_value": "إنشاء {{dropdown_value}}",
         "contract_type": "نوع العقود",
         "hospital": "مستشفى",
         "project_field": "مجال المشروع",
@@ -225,14 +230,11 @@
         "experience_to": "الخبرة إلى",
         "departments": "الأقسام",
         "job_types": "أنواع الوظائف",
-        "add": "إضافة",
         "universities_cities_linked_with_country_deleted": "سيتم حذف الجامعات والمدن المرتبطة بهذا البلد تلقائيًا",
         "cities_linked_with_country_deleted": "سيتم حذف المدن المرتبطة بهذا البلد تلقائيًا",
         "hiring_sources": "مصادر التوظيف",
         "hiring_types": "انواع التوظيف",
         "locations": "المواقع",
-        "locations.add_new_location": "أضف موقع جديد",
-        "locations.edit_location": "تعديل الموقع",
         "locations.name": "الاسم",
         "locations.address": "العنوان",
         "locations.created_successfully": "تمت إضافة الموقع بنجاح",
@@ -265,12 +267,15 @@
         "email": "الإيميل",
         "contract_types": "نوع العقود",
         "countries_and_cities_are_ranked_alphabetically":"يتم ترتيب البلدان والمدن أبجديًا",
-        "contract_periods":"مدة العقود"
+        "contract_periods":"مدة العقود",
+        "expected_monthly_salary_percentage_ranges":"نطاق نسبة الراتب الشهري المتوقع",
+        "add_new_submit":"أنشئ الآن"
     },
     "upload_not_done": "الملف قيد التحميل",
     "roles.list.header_text": "قائمة الأدوار",
     "theme": {
         "branding_theme": "العلامة التجارية والموضوع",
+        "you_should_upload" : "الشعار للغة المعتمدة مطلوب",
         "logo_branding": "الشعار و العلامه التجارية",
         "logo_theme": "الشعار و القالب",
         "website_social_media": "الموقع و وسائل التواصل الاجتماعي",
@@ -291,8 +296,9 @@
         "name_of_layout": "إسم التنسيق",
         "layout_delete_confirmation": "هل أنت متأكد أنك تريد حذف هذا التنسيق؟",
         "layout_restore_confirmation": "هل أنت متأكد أنك تريد استرجاع هذا التنسيق؟",
-        "add_new_layout": "أضف تنسيق جديد",
+        "create_new_layout": "أضف تنسيق جديد",
         "update_layout": "تحديث التنسيق",
+        "edit_layout": "تحديث التنسيق",
         "active": "نشط",
         "inactive": "غير نشط",
         "fav_icon": "الايقونة الرئيسية",
@@ -324,6 +330,12 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
+        "jobPost_inviews_jobs" : "وظائف إنفيوز",
+        "inviewsTargetedProfile" : "السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_create" : "إنشاء السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_list" : "قائمة السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_update" : "تعديل السمات الخمس الكبرى لإنفيوز",
+        "inviewsTargetedProfile_delete" : "حذف السمات الخمس الكبرى لإنفيوز",
         "scoringCriteria": "معيار الترتيب",
         "jobApplication_update_approvers": "تحديث المعتمدين لطلب التوظيف",
         "agencies_employees_create": "انشاء موظفي الوكالات",
@@ -740,7 +752,11 @@
         "contractPeriod_update":"تعديل مدة العقد",
         "contractPeriod_delete":"حذف مدة العقد",
         "Officer": "ضابط التهيئة",
-        "candidateSearch_blacklist":"قائمة الحجب للمرشح"
+        "candidateSearch_blacklist":"قائمة الحجب للمرشح",
+        "expectedMonthlySalaryPercentageRanges":"نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_create":"انشاء نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_update":"تعديل نطاق نسبة الراتب الشهري المتوقع",
+        "expectedMonthlySalaryPercentageRanges_delete":"حذف نطاق نسبة الراتب الشهري المتوقع"
 
     },
         "survey": {
@@ -813,7 +829,11 @@
             "role": "الدور",
             "candidate_name": "اسم المرشح",
             "job_title": "عنوان الوظيفة",
-            "failed_to_load_form": "تعذر تحميل الملف"
+            "failed_to_load_form": "تعذر تحميل الملف",
+            "survey_builder_list": "قائمة منشئ الاستبيانات",
+            "update_survey": "تعديل استبيان",
+			"create_survey": "إنشاء استبيان"
+
         },
         "evaluation_form": {
             "skip": "تخطي",
@@ -835,6 +855,7 @@
             "create_new_evaluation_form": "إنشاء نموذج تقييم جديد",
             "create": "إنشاء نموذج تقييم جديد",
             "update": "تحديث استمارة التقييم",
+            "edit": "تحديث استمارة التقييم",
             "total_category_weight_should_equal": "يجب أن يكون إجمالي أوزان الفئات {{score}}",
             "inner_weights_should_equal": "يجب أن يكون مجموع الوزن الداخلي يساوي {{score}} في الفئات التي لا تحتوي على أسئلة حرة",
             "inner_weights_should_be_less_than": "يجب أن يكون مجموع الوزن الداخلي أقل من {{score}} في الفئات ذات الأسئلة الحرة",
@@ -860,7 +881,11 @@
             "ar": "ع",
             "name": "الاسم",
             "value": "القيمة",
-            "evaluation_forms": "نماذج التقيم",
+            "evaluation_forms_new": "نماذج التقييم",
+            "evaluation_form": "نموذج التقييم",
+            "evaluation_forms_list": "قائمة نماذج التقييم",
+        "evaluation_forms_layouts":"تنسيق نماذج التقييم",
+        "evaluation_forms_themes":"مواضيع نماذج التقييم",
             "remove_marking_criterion_confirmation": "هل أنت متأكد من أنك تريد إزالة معيار التمييز هذا؟",
             "add": "إضافة",
             "add_more": "أضف المزيد",
@@ -945,7 +970,7 @@
             "organization": "منظمة {{name}}",
             "organization_details":"تفاصيل المنظمة",
             "approvers": "المعتمدين:",
-            "hiring_managers": "مديري التوظيف:",
+            "hiring_managers": "مدراء التوظيف:",
             "preview": "معاينة",
             "edit_org": "تعديل الهيكل التنظيمي",
             "delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
@@ -1018,20 +1043,16 @@
             "create_new": "انشاء جديد",
             "from": "من",
             "to": "إلى",
-            "add_salary_range": "أضف نطاق الرواتب",
             "delete_salary_range": "حذف نطاق الرواتب",
             "delete_salary_range_message": "هل أنت متأكد أنك تريد حذف نطاق الراتب؟",
             "salary_scale_updated_successfully": "تم تحديث سلم الرواتب بنجاح",
             "level": "مستوى",
             "units": "الوحدات",
             "salary_scale_structures": "هياكل سلم الرواتب",
-            "add_new_unit": "أضف وحدة جديدة",
-            "update_unit": "وحدة التحديث",
-            "delete_unit_confirmation_header": "احذف الوحدة",
+            "unit": "وحدة",
             "delete_unit_confirmation_body": "هل أنت متأكد أنك تريد حذف هذه الوحدة؟",
             "deleted_successfully": "تم حذف الوحدة بنجاح",
             "are_you_sure_want_to_restore_this_unit": "هل أنت متأكد أنك تريد استعادة هذه الوحدة؟",
-            "restore_unit": "وحدة الاستعادة",
             "unit_restored_successfully": "تمت استعادة الوحدة بنجاح",
             "unit.created": "تم إنشاء الوحدة بنجاح",
             "unit.created_fail": "فشل في إنشاء وحدة جديدة",
@@ -1107,13 +1128,11 @@
             "salary_benefits_ar": "مزايا/ خصومات الراتب",
             "show_yearly_benefits": "عرض المزايا/الخصومات السنوية",
             "no_units_found": "لا توجد وحدات",
-            "immediately": "فوراً",
             "in_range_offer_requisition": "طلب العرض وفق النطاق",
             "above_range_offer_requisition": "طلب العرض فوق النطاق",
             "generate_in_candidate_currency": "إنشاء بعملة المرشح",
             "select_benefit": "اختر المزايا/ الخصومات",
             "content_is_required": "المحتوى مطلوب",
-            "edit_salary_range": "تعديل نطاق الرواتب",
             "generate_in_job_currency": "إنشاء بعملة الوظيفة",
             "add_new":"أضف جديد",
             "number_of_levels":"عدد المستويات",
@@ -1129,10 +1148,11 @@
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
+            "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
             "email_templates": "قوالب البريد الإلكتروني",
             "alert_templates": "قوالب الإشعارات",
             "template_editor": "محرر القوالب",
-            "template_editor_hint": "متغير قالب البريد الإلكتروني: مثال: $ {متغير}",
+            "template_editor_hint": "متغير قالب البريد الإلكتروني: مثال: {متغير} $",
             "update": "تحديث",
             "preview": "معاينة",
             "subject": "موضوع",
@@ -1144,12 +1164,17 @@
             "jobseeker_offer_approval": "موافقة الباحث عن العمل على العرض",
             "recruiter_assignment_email": "البريد الإلكتروني لتعيين مسؤول التوظيف",
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
-            "notification_on_publish": "إشعار عند النشر"
+            "notification_on_publish": "إشعار عند النشر",
+            "share_profile": "نشر البيانات",
+            "sla_reminders": "التنبيهات",
+            "inviews": "انفيوز",
+            "job_post_offer_emails": "رسائل البريد الالكتروني لعرض الوظيفة",
+            "reset_all_emails_confirmation_body": "هل أنت متأكد أنك تريد إعادة تعيين كل قوالب البريد الالكتروني؟"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
             "notification_template_updated_successfully": "تم تعديل قالب الإشعار بنجاح",
-            "template_editor_hint": "متغير قالب الإشعار: مثال: $ {متغير}",
+            "template_editor_hint": "متغير قالب الإشعار: مثال: {متغير} $",
             "notification_title": "العنوان"
         },
         "sms_templates": {
@@ -1282,8 +1307,9 @@
          "static_approvers":"الموافقون الثابتون",
           "number_of_approvers":"عدد الموافقين",
            "approver": "الموافق",
-           "hiring manager":"مدير التوظيف"
-
+           "hiring manager":"مدير التوظيف",
+           "level1_incharge": "المستوى 1",
+           "level2_incharge": "المستوى 2"
         },
         "job_questions": {
             "questionnaire": "أسئلة الوظيفة",
@@ -1325,6 +1351,7 @@
             "validation_message": "رسالة التحقق",
             "add": "اضف",
             "add_new_input": "اضف مدخل جديد",
+            "input": "مدخل",
             "update_input": "تحديث المدخل",
             "input_type": "نوع المدخل",
             "answers_list": "قائمة الاجابات",
@@ -1439,7 +1466,7 @@
             "icon": "الايقونة",
             "accepted_types": "الانواع المقبولة",
             "with_bar": "مع شريط",
-            "vertical": "أفقي",
+            "vertical_key": "عمودي",
             "is_unique": "فريد",
             "set_as_background": "وضع كخلفية",
             "composite_contains_field_already_added": "نفس الحقل مضاف من قبل",
@@ -1453,7 +1480,8 @@
             "are_you_sure_you_want_to_copy_this_registration_form": "هل أنت متأكد أنك تريد نسخ نموذج التسجيل؟",
             "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح",
             "select": "اختر",
-            "timePicker" : "منتقي الوقت"
+            "timePicker" : "منتقي الوقت",
+            "add_new_submit":"أنشئ الآن"
         },
         "dictionary": {
             "Jobpost" : "رسائل أخطاء طلب الوظيفة",
@@ -1560,7 +1588,7 @@
             "User settings": "إعدادات المستخدم",
             "Validation": "المصادقة",
             "dictionary": "القاموس",
-            "create_new": "انشاء جديد",
+            "create_New": "انشاء جديد",
             "export_excel_file": "تصدير ملف اكسل",
             "key": "مفتاح",
             "english": "إنجليزي",
@@ -1568,6 +1596,7 @@
             "actions": "أجراءات",
             "add_new_dictionary": "أضف قاموسًا جديدًا",
             "edit_dictionary": "تحرير القاموس",
+            "update_dictionary": "تحديث القاموس",
             "submit": "حفظ",
             "cancel": "الفاء",
             "dictionary_entry_created_successfully": "تم إنشاء إدخال القاموس بنجاح",
@@ -1611,17 +1640,19 @@
             "deleted_successfully": "تم حذف قالب الوظيفة بنجاح",
             "restored_successfully": "تمت استعادة قالب الوظيفة بنجاح",
             "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف {{template}}؟",
-            "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة {{template}}؟?"
+            "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة {{template}}؟?",
+            "create_new_template": "انشاء قالب جديد",
+            "update_template": "تحرير القالب"
         },
         "visa_management": {
             "issue_date": "تاريخ الاصدار",
             "job_seeker_sequential_id": "الرقم المرجعي للباحث عن عمل",
             "candidate": "المرشح",
             "visa_management": "إدارة التأشيرات",
-            "create_new": "إنشاء جديد",
+            "create_new_visa": "إنشاء تأشيرة جديدة",
             "visa_number": "رقم التأشيرة",
             "end_date": "تاريخ الانتهاء",
-            "update": "تحديث",
+            "update_visa": "تحديث التأشيرة",
             "visa_job": "وظيفة تأشيرة",
             "allowed_nationalities": "الجنسيات المسموح بها",
             "visa_status": "حالة التأشيرة",
@@ -1638,12 +1669,16 @@
             "visa_details": "تفاصيل التأشيرة",
             "no_suitable_visas_for_application": "لا توجد تأشيرات مناسبة لهذا الطلب، يرجى إنشاء تأشيرة مناسبة",
             "no_visa_needed_for_application": "لا حاجة لتأشيرة لهذا الطلب",
-            "selected_visa": "التأشيرة المختارة"
+            "selected_visa": "التأشيرة المختارة",
+            "create_visa":"إنشاء تأشيرة",
+            "visa_details_view":"عرض تفاصيل التأشيرة"
         },
         "dynamic_document": {
             "header_text": "المستند الديناميكي",
             "create_new": "إنشاء مستند جديد",
+            "create_new_key": "إنشاء مستند جديد",
             "update": "تحديث المستند",
+            "edit": "تحرير المستند",
             "name": "إسم المستند",
             "content": "المحتوى",
             "dynamic_document_created_successfully": "تم إنشاء مستند ديناميكي بنجاح!",
@@ -1664,7 +1699,8 @@
             "six_days":"بعد ستة أيام",
             "seven_days":"بعد سبعة أيام",
             "send_after":"ارسال بعد",
-            "is_delay":"قابل لتاخير"
+            "is_delay":"قابل لتاخير",
+            "after": "بعد"
 
         },
         "delete_value_modal_text": "هل أنت متأكد أنك تريد حذف {{value}}؟",

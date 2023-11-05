@@ -1,28 +1,53 @@
-<div class="row">
-	<div class="col-md-3">
-		<hyr-search-schema-builder
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="agencySharedApplicationsSchema"
-			(resetSearch)="reset($event)"
-			[websiteSettings]="websiteSettings"
-		></hyr-search-schema-builder>
-	</div>
-	<div class="col-md-9">
+<div class="d-flex flex-column my-3 no-gutters px-2">
+	<hyr-page-header-wrapper
+		[canShowFilter]="true"
+		[canShowSearch]="true"
+		(filterClicked)="isFilterShown = true"
+		(resetSearch)="reset($event)"
+	>
+	</hyr-page-header-wrapper>
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="agencySharedApplicationsSchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
+
+	<div class="col-12 py-1 px-0">
 		<hyr-agency-shared-buttons [jobId]="jobInfo?.jobId"></hyr-agency-shared-buttons>
-		<div *ngIf="applicationList">
-			<hyr-agency-applications-list-item
-				[applicant]="applicant"
-				[isSharedApplication]="!jobInfo"
-				*ngFor="let applicant of applicationList.docs"
-			></hyr-agency-applications-list-item>
+
+		<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 mt-3">
+			<hyr-primary-card-wrapper
+				[showHeader]="false"
+				[withPadding]="false"
+				class="w-100 px-0 py-1 d-block"
+				*ngFor="let applicant of applicationList?.docs"
+			>
+				<ng-template #itemTemplate>
+					<div *ngIf="applicationList">
+						<hyr-agency-applications-list-item
+							[applicant]="applicant"
+							[isSharedApplication]="!jobInfo"
+						></hyr-agency-applications-list-item>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
 		<hyr-no-results-found
-			[noResultsFound]="!applicationList || !applicationList.docs.length"
+			[noResultsFound]="!applicationList || !applicationList?.docs?.length"
 			wraperClasses="min-vh-100"
 		></hyr-no-results-found>
 		<hyr-pagination
-			*ngIf="applicationList && applicationList.totalPages > 1"
+			*ngIf="applicationList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

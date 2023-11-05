@@ -1,12 +1,18 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup, Validators } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
+import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { SystemLanguage } from '@shared/models/system-languages.model';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-theme-form',
@@ -18,10 +24,14 @@ export class ThemeFormComponent implements OnInit {
 	@Input() isDisabled = false;
 	@Input() canUpdate = false;
 	formGroup: FormGroup = new FormGroup({});
-	logo: InputBase<string> = new FileUpload({
+	defaultLanguage = '';
+	selectedLanguage = '';
+	logoData!: LogoTheme;
+	logo: DynamicInput = {
 		key: 'logo',
 		label: 'settings.theme.logo',
 		subLabel: 'settings.theme.upload_high_quality_photo',
+		type: INPUT_BUILDER_TYPES.UPLOAD,
 		config: {
 			hideTopLabel: true,
 			accept: 'image/*',
@@ -29,8 +39,8 @@ export class ThemeFormComponent implements OnInit {
 			showPreviewContainer: true,
 			fileUploadType: 'with-button',
 		},
-		validation: { required: true },
-	});
+		validations: { exists: true },
+	};
 	favIcon: InputBase<string> = new FileUpload({
 		key: 'favicon',
 		label: 'settings.theme.fav_icon',
@@ -42,7 +52,6 @@ export class ThemeFormComponent implements OnInit {
 			showPreviewContainer: true,
 			fileUploadType: 'with-button',
 		},
-		validation: { required: true },
 	});
 	primaryColor: InputBase<string> = new TextBox({
 		key: 'primaryColor',
@@ -84,34 +93,87 @@ export class ThemeFormComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private toastService: ToastService,
+		private translationService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
+		this.getDefaultLanguage();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.primaryColor.value = settings.primary_color;
 			this.secondaryColor.value = settings.secondary_color;
 			this.headingColor.value = settings.heading_color;
 			this.textColor.value = settings.text_color;
-			this.logo.value = settings.logo;
 			this.favIcon.value = settings.favicon;
-			this.logo = { ...this.logo };
 			this.favIcon = { ...this.favIcon };
 			this.formGroup = this.inputsGenerator.generateFormGroup([
 				this.primaryColor,
 				this.secondaryColor,
 				this.headingColor,
 				this.textColor,
-				this.logo,
 				this.favIcon,
 			]);
-			this.formGroup.controls.logo.setValue(settings.logo);
+			if (settings.logo) {
+				this.logoData = settings.logo;
+				this.logo.answer = [settings.logo?.translations?.[this.selectedLanguage]];
+				this.logoForm?.patchValue(settings.logo?.translations?.[this.selectedLanguage]);
+			}
 			this.formGroup.controls.favicon.setValue(settings.favicon);
 		});
 	}
 
+	get logoForm(): AbstractControl {
+		return this.formGroup?.controls?.logo;
+	}
+
+	getDefaultLanguage(): void {
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe((lang: SystemLanguage) => {
+			this.defaultLanguage = lang.abbreviation.toUpperCase();
+			this.selectedLanguage = lang.abbreviation.toUpperCase();
+			this.changeLanguage(this.selectedLanguage);
+		});
+	}
+
+	changeLanguage(language: string) {
+		this.selectedLanguage = language;
+		if (this.selectedLanguage === this.defaultLanguage) {
+			this.logoForm?.addValidators(Validators.required);
+		} else {
+			this.logoForm?.clearValidators();
+		}
+
+		this.logoForm.updateValueAndValidity();
+		this.logo = {
+			...this.logo,
+			answer: [this.logoData.translations?.[language]],
+			validations: { exists: this.selectedLanguage === this.defaultLanguage },
+		};
+		this.logoForm?.patchValue(this.logoData?.translations?.[language]);
+	}
+
+	updateLogo($event: any): void {
+		const fileKey = $event.uploadResponse.file_key;
+		if (this.selectedLanguage === this.defaultLanguage) {
+			this.logoData.logo = fileKey;
+		}
+		this.logoData.translations[this.selectedLanguage] = fileKey;
+	}
+
+	removeLogo(): void {
+		delete this.logoData?.translations?.[this.selectedLanguage];
+	}
+
 	onSubmit(): void {
 		if (this.formGroup.valid) {
-			this.formSubmitted.emit(this.formGroup.value);
+			if (this.logoData?.translations?.[this.defaultLanguage]) {
+				this.formSubmitted.emit({ ...this.formGroup.value, logo: this.logoData });
+			} else {
+				this.toastService.show(this.translationService.instant('settings.theme.you_should_upload'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			}
 		}
 	}
 }

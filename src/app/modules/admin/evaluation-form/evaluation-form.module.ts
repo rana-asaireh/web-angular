@@ -21,6 +21,7 @@ import { EvaluationFormLayoutPreviewComponent } from './evaluation-form-layout-l
 import { ContentViewerComponent } from './dynamic-content-viewer';
 import { EvaluationFormThemeListComponent } from './evaluation-form-theme/evaluation-form-theme-list/evaluation-form-theme-list.component';
 import { EvaluationFormThemeSubmitComponent } from './evaluation-form-theme/evaluation-form-theme-submit/evaluation-form-theme-submit.component';
+import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 
 @NgModule({
 	declarations: [
@@ -49,6 +50,7 @@ import { EvaluationFormThemeSubmitComponent } from './evaluation-form-theme/eval
 		NgbButtonsModule,
 		NgbNavModule,
 		NgbTooltipModule,
+		SettingsV2Module,
 	],
 	exports: [StandardEvaluationFormComponent],
 })

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { buttonBlockOn, buttonSize, buttonType } from '@shared/models/button.model';
+import { buttonBlockOn, buttonSize, buttonType, iconPosition } from '@shared/models/button.model';
 @Component({
 	selector: 'hyr-button',
 	templateUrl: './button.component.html',
@@ -19,8 +19,8 @@ export class ButtonComponent {
 	@Input() buttonType = 'button';
 	@Input() blockOn: buttonBlockOn = 'none';
 	@Input() isCenter = true;
-	@Input() ngbTooltip = '';
 	@Input() img = '';
+	@Input() iconPosition: iconPosition = 'left';
 	@Output() clicked = new EventEmitter<string>();
 
 	constructor() {}

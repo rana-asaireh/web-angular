@@ -13,7 +13,7 @@ import { DictionaryService } from '../services/dictionary.service';
 import { combineLatest, Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -45,6 +45,7 @@ export class DictionaryListComponent implements OnInit {
 		private route: ActivatedRoute,
 		private leftNavService: MainNavMenuService,
 		public paginationService: PaginationService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -69,7 +70,7 @@ export class DictionaryListComponent implements OnInit {
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
-		const modal = this.modalService.open(CreateDictionaryComponent, { centered: true });
+		const modal = this.modalService.open(CreateDictionaryComponent, { size: 'lg' });
 		modal.componentInstance.languages = this.languages;
 		if (formValue) {
 			modal.componentInstance.formValue = formValue;
@@ -157,6 +158,7 @@ export class DictionaryListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.dictionary.delete_dictionary_confirmation_body',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.result
 			.then(
 				() => {
@@ -192,7 +194,6 @@ export class DictionaryListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	syncTranslations(): void {
@@ -224,5 +225,10 @@ export class DictionaryListComponent implements OnInit {
 		this.dictionaryService.getAllLanguages().subscribe(data => {
 			this.languages = data;
 		});
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.router.navigate([], { queryParams: {} });
 	}
 }

@@ -64,6 +64,7 @@ export class EvaluationRecommendationComponent implements OnInit, OnChanges {
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.evaluation_form.remove_recommendation_option_confirmation',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.result
 			.then(
 				() => {

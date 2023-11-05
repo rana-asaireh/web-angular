@@ -18,13 +18,7 @@ import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.servi
 	styleUrls: ['./my-jobs-v2.component.scss'],
 })
 export class MyJobsV2Component implements OnInit {
-	myJobsList: Applicants = {
-		docs: [],
-		page: 1,
-		limit: 10,
-		totalDocs: 0,
-		totalPages: 0,
-	};
+	myJobsList!: Applicants;
 	params: any = {};
 	websiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
@@ -72,7 +66,6 @@ export class MyJobsV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

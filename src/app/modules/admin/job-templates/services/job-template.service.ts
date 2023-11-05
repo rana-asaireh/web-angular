@@ -8,7 +8,7 @@ import * as Excel from 'exceljs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { BULK_UPLOAD_SHEET_NAME, SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { JobPostImportService } from '../../man-power-plan/job-posts-list/job-post-import/job-post-import.service';
@@ -200,21 +200,21 @@ export class JobTemplateService {
 				message = message.replace(regularExpression, '');
 			}
 			if (errorsMap[rowNumber]) {
-				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
+				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal text-danger">${message}</span>`;
 			} else {
-				errorsMap[
-					rowNumber
-				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
-					'row',
-				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
+				errorsMap[rowNumber] = `<div class="d-flex flex-column align-items-center mt-2">
+				 <span class="mb-2 text-capitalize"> ${this.translateService.instant('row')} ${rowNumber}</span>
+				 <span class="fs-14 font-weight-normal  text-danger">${message}</span>`;
 			}
 		});
-		modal.componentInstance.body = `<div> ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {
-			return acc + errorMsg + '</div>';
-		}, '')} </div>`;
+		modal.componentInstance.body = `<div class='d-flex flex-column'> 
+			<i class="ri-error-warning-fill text-danger align-self-center fs-25"></i>
+            ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {
+				return acc + errorMsg + '</div>';
+			}, '')} </div>`;
 
 		modal.componentInstance.header = this.translateService.instant('others.validation_errors');
-		modal.componentInstance.type = MODAL_TYPES.ERROR;
+		modal.componentInstance.isSubmitButtonShown = false;
 	}
 
 	validateBulkCvs(cvs: any): Observable<any> {

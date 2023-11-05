@@ -5,6 +5,10 @@ import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { ProcessLog } from '@shared/models/process-logs.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { OffersListHistoryComponent } from '../../../application-hiring-process/offer-action-form/candidate-offer-letters-list/offers-list-history/offers-list-history.component';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ApplicationDetailService } from '../../../../application-detail.service';
 
 @Component({
 	selector: 'hyr-offer-process-log',
@@ -13,9 +17,19 @@ import { OffersListHistoryComponent } from '../../../application-hiring-process/
 })
 export class OfferProcessLogComponent implements OnInit {
 	@Input() processLog!: ProcessLog;
+	@Input() jobPost!: JobPostGETModel;
+	@Input() last = false;
+	@Input() isProcessLogCollapsed = false;
 	activeOffer?: HireOfferModel;
 	offerHistory?: HireOfferModel[];
-	constructor(private modalService: NgbModal) {}
+	stageName = '';
+
+	constructor(
+		private modalService: NgbModal,
+		public currentUserService: CurrentUserService,
+		private translateService: TranslateService,
+		private applicationDetailService: ApplicationDetailService,
+	) {}
 
 	ngOnInit(): void {
 		if (this.processLog?.offers?.length) {
@@ -23,6 +37,10 @@ export class OfferProcessLogComponent implements OnInit {
 			if (this.processLog.offers.length > 1) {
 				this.offerHistory = this.processLog.offers;
 			}
+
+			this.stageName = this.activeOffer?.stage
+				? this.applicationDetailService.getCurrentStageName(this.jobPost?.stages_clone, this.activeOffer?.stage)
+				: this.translateService.instant('job_seeker.offer');
 		}
 	}
 

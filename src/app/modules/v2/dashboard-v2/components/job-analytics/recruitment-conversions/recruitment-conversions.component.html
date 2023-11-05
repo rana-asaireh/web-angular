@@ -1,0 +1,35 @@
+<div class="d-flex flex-column no-gutters p-2 row-gap-2">
+	<hyr-bread-crumbs
+		[navs]="[
+			{ label: 'dashboard.dashboard', navigation: '/admin/dashboard' },
+			{
+				label: 'dashboard.recruitment_conversions',
+				navigation: '/admin/dashboard/recruiterConversions',
+				isActive: true
+			}
+		]"
+	></hyr-bread-crumbs>
+
+	<div class="col-6">
+		<hyr-search-input [canShowSearch]="true" (resetSearch)="reset($event)" [value]="term"></hyr-search-input>
+	</div>
+
+	<hyr-no-results-found
+		[noResultsFound]="!recruitmentConversionsList?.docs?.length && !isLoading"
+	></hyr-no-results-found>
+
+	<div *ngIf="recruitmentConversionsList?.docs?.length" class="d-flex flex-column row-gap-1">
+		<div class="bg-white p-3 rounded-lg" *ngFor="let conversionsItem of recruitmentConversionsList?.docs">
+			<hyr-recruiter-gradient-bar [data]="conversionsItem"></hyr-recruiter-gradient-bar>
+		</div>
+	</div>
+	<hyr-pagination
+		*ngIf="recruitmentConversionsList && recruitmentConversionsList.totalPages > 1"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="2"
+	></hyr-pagination>
+</div>

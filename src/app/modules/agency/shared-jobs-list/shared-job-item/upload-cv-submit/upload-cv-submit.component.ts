@@ -4,7 +4,6 @@ import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
 import { AgencyService } from '../../../services/agency.service';
@@ -37,15 +36,11 @@ export class UploadCvSubmitComponent implements OnInit {
 	candidateId = '';
 	currentOptions: any;
 	language = '';
-	isEmailRequired: boolean | undefined = undefined;
+	isEmailRequired = true;
 
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
-	modalSchema: ModalWrapper = {
-		title: this.isAgency ? 'agency.upload_cv' : '',
-		submitLabel: 'agency.upload_now',
-		isCloseButtonShown: false,
-	};
+	modalSchema!: ModalWrapper;
 
 	constructor(
 		private location: Location,
@@ -69,6 +64,11 @@ export class UploadCvSubmitComponent implements OnInit {
 			this.filesUploaded.cvUploaded = true;
 		}
 		this.getWebsiteSettings();
+		this.modalSchema = {
+			title: 'agency.upload_cv',
+			submitLabel: !this.candidateId ? 'agency.upload_now' : 'agency.convert_candidate',
+			isCloseButtonShown: false,
+		};
 	}
 
 	loadCandidateInitialValues(): void {
@@ -106,7 +106,6 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	upload(): void {
 		this.form.markAllAsTouched();
-		scrollToFirstInvalidControl();
 		if (this.form.valid) {
 			if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
 				this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
@@ -116,6 +115,7 @@ export class UploadCvSubmitComponent implements OnInit {
 			}
 			this.isLoading = true;
 			const submittedFormValue = this.form.getRawValue();
+			const { expected_monthly_salary_percentage_range } = submittedFormValue;
 			let candidateData: CandidateData = {
 				first_name: submittedFormValue.first_name,
 				last_name: submittedFormValue.last_name,
@@ -141,6 +141,9 @@ export class UploadCvSubmitComponent implements OnInit {
 				sector_experience: submittedFormValue.sector_experience,
 				gender: submittedFormValue.gender,
 				cv_link: submittedFormValue.cv,
+				...(expected_monthly_salary_percentage_range && {
+					expected_monthly_salary_percentage_range,
+				}),
 			};
 
 			// remove nullable object properties

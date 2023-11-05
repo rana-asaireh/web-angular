@@ -100,9 +100,7 @@ export class FoldersComponent implements OnInit {
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			folder.deleted
-				? 'talent_acquisition.restore_folder_confirmation_title'
-				: 'talent_acquisition.delete_folder_confirmation_title',
+			folder.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
 			folder.deleted
@@ -122,15 +120,6 @@ export class FoldersComponent implements OnInit {
 							classname: 'bg-success text-light',
 						},
 					);
-					// load data from the previous page if the deleted element was the last one in the current page
-					if (
-						this.paginationService.pagination.page > 1 &&
-						this.paginationService.pagination.collectionSize ===
-							this.paginationService.pagination.pageSize * this.paginationService.pagination.page -
-								(this.paginationService.pagination.pageSize - 1)
-					) {
-						this.paginationService.pagination.page = this.paginationService.pagination.page - 1;
-					}
 					this.getFolders();
 				});
 			})
@@ -175,7 +164,6 @@ export class FoldersComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	reset($event: FormGroup): void {

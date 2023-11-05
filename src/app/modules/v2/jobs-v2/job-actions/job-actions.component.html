@@ -1,4 +1,14 @@
-<hyr-actions-sheet-modal
-	[actionsList]="actions"
-	(actionClicked)="performAction($event.action)"
-></hyr-actions-sheet-modal>
+<hyr-job-render-action [actions]="actions" (actionClicked)="performAction($event)">
+	<ng-template #itemTemplate>
+		<ng-container *ngFor="let action of actions">
+			<hyr-button
+				*ngIf="!action.isMainActionButton"
+				[icon]="action.icon"
+				type="btn-outline-dark-primary"
+				[ngbTooltip]="action.label | translate"
+				class="d-none d-xl-block"
+				(clicked)="performAction(action)"
+			>
+			</hyr-button>
+		</ng-container> </ng-template
+></hyr-job-render-action>

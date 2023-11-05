@@ -1,54 +1,63 @@
-<div class="h-100 d-flex flex-column mt-2 bg-white">
-	<div class="page-head rounded-bottom align-items-center">
-		<h2 class="text-capitalize fs-20" *ngIf="!visaId">
-			{{ 'settings.visa_management.create_new' | translate }}
-		</h2>
-		<h2 class="text-capitalize fs-20" *ngIf="visaId">
-			{{ 'settings.visa_management.update' | translate }}
-		</h2>
-		<hyr-button label="others.back" (clicked)="goBack()"> </hyr-button>
-	</div>
-	<div class="p-3">
-		<form [formGroup]="form">
-			<div class="row">
-				<div class="col-md-6 my-1">
+<div class="d-flex justify-content-between mb-3 align-items-center">
+	<span class="text-capitalize font-weight-bolder fs-18">
+		{{ (visaId ? 'settings.visa_management.update_visa' : 'settings.visa_management.create_new_visa') | translate }}
+	</span>
+	<hyr-back></hyr-back>
+</div>
+
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<form [formGroup]="form" class="col-12 col-xl-10 col-xxl-9 px-3 pt-3 pb-4">
+			<div class="d-flex flex-column flex-md-row flex-lg-column flex-xl-row mx-n2 mb-3 no-gutters">
+				<div class="col-12 col-md-6 col-lg-12 col-xl-6 px-2 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
 					<hyr-form-input [form]="form" [input]="visaNumber"></hyr-form-input>
 				</div>
-				<div class="col-md-6 my-1">
+				<div class="col-12 col-md-6 col-lg-12 col-xl-6 px-2">
 					<hyr-form-input
 						[form]="form"
 						[input]="visaJob"
 						(dropDownSearch)="loadJobTemplates($event.data.term)"
-					></hyr-form-input>
+					>
+					</hyr-form-input>
 				</div>
-				<div class="col-md-6 my-1">
+			</div>
+
+			<div class="d-flex flex-column flex-md-row flex-lg-column flex-xl-row mx-n2 mb-3 no-gutters">
+				<div class="col-12 col-md-6 col-lg-12 col-xl-6 px-2 mb-3 mb-md-0 mb-lg-3 mb-xl-0">
 					<hyr-form-input
 						[form]="form"
 						[input]="allowedNationality"
 						(dropDownSearch)="loadNationalities($event.data.term)"
-					></hyr-form-input>
+					>
+					</hyr-form-input>
 				</div>
-				<div class="col-md-6 my-1">
-					<hyr-form-input
-						[form]="form"
-						[input]="issueDate"
-						(dateUpdated)="issueDateUpdated()"
-					></hyr-form-input>
-				</div>
-				<div class="col-md-6 my-1">
-					<hyr-form-input [form]="form" [input]="endDate"></hyr-form-input>
-				</div>
-				<div class="col-md-6 my-1">
-					<hyr-form-input [form]="form" [input]="notes"></hyr-form-input>
-				</div>
-				<div class="col-md-6 my-1">
-					<hyr-form-input [form]="form" [input]="visaStatus"></hyr-form-input>
+				<div class="col-12 col-md-6 col-lg-12 col-xl-6 px-2">
+					<hyr-form-input [form]="form" [input]="issueDate" (dateUpdated)="issueDateUpdated()">
+					</hyr-form-input>
 				</div>
 			</div>
-			<div class="d-flex my-2 w-100">
-				<hyr-button label="others.save" [loading]="loading" [disabled]="loading" (clicked)="onSave()">
-				</hyr-button>
+
+			<div class="col-12 col-md-6 col-lg-12 col-xl-6 mb-3 px-0">
+				<hyr-form-input [form]="form" [input]="endDate"></hyr-form-input>
+			</div>
+			<div class="mb-3">
+				<hyr-form-input [form]="form" [input]="visaStatus"></hyr-form-input>
+			</div>
+
+			<div>
+				<hyr-form-input [form]="form" [input]="notes"></hyr-form-input>
 			</div>
 		</form>
-	</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
+
+<div class="d-md-flex justify-content-end mt-3">
+	<hyr-button
+		[label]="visaId ? 'others.update' : 'others.create'"
+		[loading]="loading"
+		[disabled]="loading"
+		(clicked)="onSave()"
+		size="btn-lg"
+	>
+	</hyr-button>
 </div>

@@ -23,6 +23,7 @@ export class RatingReviewFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			rows: 7,
 		},
 	});
 	constructor(private inputsGenerator: InputsGeneratorService, private fb: FormBuilder) {}
@@ -43,5 +44,6 @@ export class RatingReviewFormComponent implements OnInit {
 
 	onSubmit(): void {
 		this.ratingSubmitted.emit(this.formGroup.value);
+		this.formGroup.reset();
 	}
 }

@@ -1,6 +1,6 @@
 <form [formGroup]="formGroup">
 	<!-- type -->
-	<div class="mb-3" *ngIf="inputTypes.options?.length && !hideMainFields">
+	<div class="mb-2" *ngIf="inputTypes.options?.length && !hideMainFields">
 		<hyr-form-input
 			[form]="formGroup"
 			[input]="inputTypes"
@@ -141,7 +141,7 @@
 	</div>
 
 	<!--  Label -->
-	<div class="mb-3" *ngIf="showLabel && !hideMainFields">
+	<div class="mb-2" *ngIf="showLabel && !hideMainFields">
 		<hyr-form-input [form]="formGroup" [input]="inputLabel"></hyr-form-input>
 	</div>
 
@@ -173,7 +173,7 @@
 	</div>
 
 	<div
-		class="d-flex flex-column mt-3 mb-3 w-100 no-gutters"
+		class="d-flex flex-column mt-3 w-100 no-gutters"
 		*ngIf="
 			(formGroup.getRawValue().inputTypes === inputBuilderInputs.MULTIPLE_CHOICES ||
 				formGroup.getRawValue().inputTypes === inputBuilderInputs.SINGLE_CHOICES ||
@@ -181,7 +181,7 @@
 			!hideMainFields
 		"
 	>
-		<div class="d-flex mb-3" *ngIf="formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_LIST">
+		<div class="d-flex mb-2" *ngIf="formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_LIST">
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="multiple"
@@ -191,11 +191,11 @@
 		</div>
 		<div class="col-md-12 pl-0 flex-grow-auto" *ngIf="inputValues.controls.length">
 			<div
-				class="d-flex flex-column align-content-center mb-2 w-100"
-				[ngClass]="{ 'border-bottom pb-3': last }"
+				class="d-flex flex-column align-content-center w-100"
+				[ngClass]="{ ' pb-3': last }"
 				*ngFor="let inputControl of inputValues.controls; let index = index; let last = last"
 			>
-				<div class="d-flex align-items-center justify-content-between mt-3">
+				<div class="d-flex align-items-center justify-content-between">
 					<div class="text-heading">{{ 'settings.form_builder.choices_list' | translate }}</div>
 
 					<div class="d-flex justify-content-end mb-1" *ngIf="this.inputValues.length > 1">
@@ -203,6 +203,8 @@
 							type="btn-outline-danger"
 							icon="ri-delete-bin-fill"
 							size="btn-sm"
+							label="others.delete"
+							hideLabelOn="min-lg-d-none"
 							(clicked)="removeInputValue(index)"
 							*ngIf="
 								!inputData?.pre_defined &&
@@ -229,7 +231,7 @@
 						></hyr-form-input>
 					</div>
 
-					<div class="mb-3 ml-2" *ngIf="showWithCheckbox && defaultCheckboxLabel">
+					<div class="mb-2" *ngIf="showWithCheckbox && defaultCheckboxLabel">
 						<hyr-form-input
 							controlName="withCheckbox"
 							[input]="withCheckbox"
@@ -256,12 +258,14 @@
 				<hyr-dynamic-input-painter [inputData]="withBar" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 			</div>
 		</div>
-		<hyr-button
-			label="settings.form_builder.insert_choice"
-			type="btn-secondary"
-			(clicked)="insertAnswer()"
-			*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"
-		></hyr-button>
+		<div class="d-flex justify-content-end">
+			<hyr-button
+				label="settings.form_builder.insert_choice"
+				type="btn-secondary"
+				(clicked)="insertAnswer()"
+				*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"
+			></hyr-button>
+		</div>
 	</div>
 	<div
 		class="col-md-12 mt-3 px-0"

@@ -19,7 +19,7 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 	evaluationName: InputBase<string> = new TextBox({
 		key: 'evaluationName',
 		label: '',
-		placeholder: 'settings.evaluation_form.enter_evaluation_name',
+		placeholder: 'others.enter',
 		validation: {
 			required: true,
 		},
@@ -37,7 +37,6 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		if (this.fromSurvey) {
 			this.inputLabel = this.translateService.instant('settings.survey.survey_name');
-			this.evaluationName.placeholder = this.translateService.instant('settings.survey.survey_name');
 		} else {
 			this.inputLabel = this.translateService.instant('settings.evaluation_form.name_interview_evaluation_form');
 		}

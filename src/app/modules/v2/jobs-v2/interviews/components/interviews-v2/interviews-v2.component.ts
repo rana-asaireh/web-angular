@@ -12,6 +12,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-interviews-v2',
@@ -57,6 +60,7 @@ export class InterviewsV2Component implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
+			this.jobsInterviewsSchema = [...jobsInterviewsSchema];
 			this.loadInterviews();
 		});
 		this.route.paramMap.subscribe(param => {
@@ -107,10 +111,24 @@ export class InterviewsV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 	reset($event: FormGroup): void {
 		this.filtersV2Service.resetFilters($event);
+	}
+
+	exportExcel(): void {
+		this.talentAcquisitionService
+			.exportExcelInterview(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.queryParams,
+					approved: true,
+					active_interview: 'active',
+					page: undefined,
+				}),
+			)
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
 	}
 }

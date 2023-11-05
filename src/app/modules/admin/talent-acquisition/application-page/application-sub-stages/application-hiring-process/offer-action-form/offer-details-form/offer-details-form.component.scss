@@ -1,45 +1,65 @@
+@import 'variables.scss';
+
 ::ng-deep {
-	.offer-container {
-		figure {
-			margin: auto;
+	hyr-offer-details-form {
+		.offer-container {
+			figure {
+				margin: auto;
+			}
+
+			p,
+			li {
+				text-align: left;
+				line-height: 20px !important;
+			}
+
+			p,
+			ul,
+			li {
+				margin: 0;
+				padding: 0;
+			}
+			span {
+				line-height: 20px !important;
+			}
 		}
 
-		p,
-		li {
-			text-align: left;
-			line-height: 20px !important;
+		.ck-editor {
+			max-width: 21cm;
 		}
 
-		p,
-		ul,
-		li {
-			margin: 0;
-			padding: 0;
+		.ck-content .table {
+			margin: 0 !important;
 		}
-		span {
-			line-height: 20px !important;
+
+		.main-table {
+			border-collapse: separate !important;
+			border-spacing: 5px !important;
+			td,
+			th {
+				min-width: 3em !important;
+				padding: 8px 10px !important;
+				border: 0 !important;
+				font-size: 15px !important;
+				background: $light-bg !important;
+				border-radius: $border-radius-lg !important;
+			}
+			th {
+				font-weight: bolder;
+			}
 		}
-	}
 
-	.ck-editor {
-		max-width: 21cm;
-	}
-
-	.ck-content .table {
-		margin: 0 !important;
-	}
-	.benefits-area,
-	.ck-content .table table {
-		border-collapse: collapse;
-		border-spacing: 0;
-		td,
-		th {
-			min-width: 3em;
-			padding: 0 10px !important;
-			border: 1px solid #bfbfbf;
-			font-size: 15px;
-			font-weight: normal;
-			background: none;
+		.nav {
+			.nav-item {
+				a {
+					padding: 0 !important;
+					color: black;
+					&.active {
+						color: $primary !important;
+						font-weight: bold;
+					}
+				}
+			}
 		}
 	}
 }

@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -138,6 +139,7 @@ export class JobPostListService {
 			key: JOB_POST_ITEM_ACTIONS.CONVERT_JOB,
 			label: 'man_power_plan.convert_suggested_job',
 			roles: [FIXED_ROLES.recruiter.key],
+			icon: 'ri-briefcase-2-fill',
 		},
 	];
 
@@ -164,6 +166,8 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.publish_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
+			icon: 'ri-newspaper-line',
+			isMainActionButton: true,
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS,
@@ -335,7 +339,7 @@ export class JobPostListService {
 		});
 	}
 
-	filterActionsBasedOnJobPostStatus(status: string): any[] {
+	filterActionsBasedOnJobPostStatus(status: string, jobPost?: JobPostItem): any[] {
 		const actionsBasedOnRole = this.getActionsBasedOnRole();
 		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
@@ -429,10 +433,21 @@ export class JobPostListService {
 				return action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB;
 			});
 		} else {
-			// request
-			return actionsBasedOnRole.filter(action => {
-				return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
-			});
+			if (
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) ||
+				jobPost?.basic_details?.hiring_managers?.some((hiringManager: JobPostHiringManager) =>
+					hiringManager?.admins?.some(
+						(admin: Admin) => admin._id === this.currentUserService.getUserData().user?._id,
+					),
+				)
+			) {
+				// request
+				return actionsBasedOnRole.filter(action => {
+					return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
+				});
+			}
+
+			return [];
 		}
 	}
 
@@ -612,5 +627,12 @@ export class JobPostListService {
 	}
 	getJobMainActionButton(status: string): any {
 		return this.filterActionsBasedOnJobPostStatus(status).filter(action => action.isMainActionButton);
+	}
+
+	getInterviewJobTitles(params: any): Observable<{ title: string; _id: string }[]> {
+		delete params?.page;
+		return this.http.get<{ title: string; _id: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, {
+			params,
+		});
 	}
 }

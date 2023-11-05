@@ -237,6 +237,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.offer_settings.are_you_sure_want_to_delete_this_main_benefit',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 
 		// get index of benefit to be deleted from main benefit
 		const indexOfItemToDelete = this.mainBenefits.controls.findIndex((mainBenefit: any) => {

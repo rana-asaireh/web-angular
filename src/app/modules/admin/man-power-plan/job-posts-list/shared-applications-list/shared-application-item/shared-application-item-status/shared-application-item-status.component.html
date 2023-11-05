@@ -16,7 +16,7 @@
 		<span class="ml-1">{{ 'talent_acquisition.profile' | translate }}</span>
 	</a>
 	{{ 'talent_acquisition.on' | translate }}
-	{{ sharedItem.at | localizedDate: 'long' }}
+	<hyr-date [date]="sharedItem.at"></hyr-date>
 	<span class="mx-1">{{ 'talent_acquisition.on_the' | translate }}</span>
 	<a
 		[routerLink]="['/admin/man-power-plan/job-details/' + application.job_post._id]"
@@ -56,7 +56,8 @@
 	</a>
 	<span class="mr-1">{{ 'talent_acquisition.for_approval' | translate }}</span>
 	{{ 'talent_acquisition.on' | translate }}
-	{{ sharedItem.at | localizedDate: 'long' }}
+	<hyr-date [date]="sharedItem.at"></hyr-date>
+
 	<span class="mx-1">{{ 'talent_acquisition.on_the' | translate }}</span>
 	<a
 		[routerLink]="['/admin/man-power-plan/job-details/' + application.job_post._id]"

@@ -12,18 +12,22 @@
 		*ngFor="let jobPost of jobPosts?.docs; let index = index"
 	>
 		<div
-			class="p-3 d-md-flex"
+			class="p-3 d-md-flex cursor-pointer"
 			[ngClass]="{
 				'flex-column': isFlatCard,
 				'bg-light-job-card': isFlatCard && index % 2 === 0,
 				'bg-white': !isFlatCard
 			}"
+			(click)="navigateToJobDetails(jobPost._id)"
 		>
 			<div
 				class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo"
 				*ngIf="!isFlatCard"
 			>
-				<hyr-logo [logoUrl]="jobPost?.basic_details?.org_structure?.logo"></hyr-logo>
+				<hyr-logo
+					[clickable]="false"
+					[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPost?.basic_details?.org_structure?.logo?.logo"
+				></hyr-logo>
 			</div>
 			<div class="line m-3" *ngIf="isFlatCard"></div>
 			<div class="text-truncate job-information m-3">
@@ -41,9 +45,9 @@
 					{{ jobPost.extra_details?.job_city | joinArray }}{{ 'others.comma' | translate }}
 					{{ jobPost.extra_details?.job_country?.job_post }}
 				</div>
-				<div class="text-left">{{ jobPost?.publishing_date | localizedDate: 'd MMM, y' }}</div>
-				<div *ngIf="!isFlatCard" class="fs-12 text-left">
-					<hyr-button label="login.sign_up" [routerLink]="['/auth/signup']"></hyr-button>
+				<div class="text-left"><hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date></div>
+				<div *ngIf="!isFlatCard && !isCurrentUserLoggedIn" class="fs-12 text-left">
+					<hyr-button label="login.sign_up" (click)="navigateToSignup($event)"></hyr-button>
 					{{ 'home_page.to_know_your_matching_percentage' | translate }}
 				</div>
 				<a

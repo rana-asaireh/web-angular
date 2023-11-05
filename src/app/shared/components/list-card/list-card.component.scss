@@ -1,17 +1,20 @@
 @import 'variables.scss';
-.content-max-width {
-	width: calc(100% - 110px);
+.image-container {
+	height: 35px;
+	width: 35px;
+	object-fit: contain;
+	img {
+		height: 35px;
+		width: 35px;
+	}
 }
 
-.image-container {
-	height: 45px;
-	img {
-		height: 100%;
-		width: 45px;
-	}
+.icon-container {
+	height: 40px;
+	width: 40px;
 }
-@media (min-width: $lg) {
-	.label-width {
-		width: 500px;
-	}
+
+.icon-container-with-active-label {
+	height: 58px;
+	width: 58px;
 }

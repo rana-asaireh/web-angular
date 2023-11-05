@@ -2,10 +2,11 @@
 
 body {
 	color: var(--text-color);
+	min-height: calc(100vh - $nav-height);
 }
 
 .page-body-content {
-	margin-top: 77px;
+	margin-top: $nav-height;
 }
 
 //make long dialogs scroll work
@@ -91,8 +92,26 @@ hyr-job-seeker-layout {
 	margin: 0 !important;
 }
 
-button:focus,
-.btn:active:focus {
-	outline: none;
+.btn:active,
+.btn:focus,
+.btn.active {
+	background-image: none;
+	outline: 0;
+	-webkit-box-shadow: none;
 	box-shadow: none;
+	outline: none !important;
+}
+
+.progress {
+	border-radius: 0px 2px 2px 0px !important;
+}
+.progress-bar {
+	border-radius: 0 2px 2px 0;
+}
+
+//For scrollbar style on firefox
+/* Track */
+* {
+	scrollbar-color: var(--primary) var(--primary-100) !important; /* Firefox */
+	scrollbar-width: thin !important; //there is no options for scrollbar in firefox to be in pixles
 }

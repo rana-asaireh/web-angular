@@ -1,12 +1,12 @@
-<div class="mb-4 border-bottom pb-4 evaluation-category">
+<div class="mb-4 border-bottom pb-4 px-4 evaluation-category">
 	<div class="d-flex evaluation-category-header">
-		<div class="d-flex justify-content-center align-items-center category-header">
-			<h4 class="my-2 category-name">{{ category.name }}</h4>
-			<h5 class="m-2 opacity-3 category-weight">
+		<div class="d-flex justify-content-center align-items-center category-header mt-2">
+			<h4 class="category-name">{{ category.name }}</h4>
+			<span *ngIf="!hideQuestionWeight" class="fs-24 text-heading px-2 mb-2 opacity-3 category-weight">
 				({{ category.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}
 				<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>
 				)
-			</h5>
+			</span>
 		</div>
 		<div class="d-none criteria-header">
 			<p *ngFor="let criteria of markingCriteria">
@@ -26,6 +26,7 @@
 			[themeVariables]="themeVariables"
 			[canSkipQuestion]="canSkipQuestion"
 			[evaluationFormScore]="evaluationFormScore"
+			[hideQuestionWeight]="hideQuestionWeight"
 		>
 		</hyr-standard-evaluation-form-criteria>
 	</div>

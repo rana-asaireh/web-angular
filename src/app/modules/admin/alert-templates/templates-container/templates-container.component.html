@@ -1,25 +1,46 @@
-<div class="bg-white light-shadow">
-	<header class="page-head text-headings font-weight-bold">
-		{{ 'settings.templates' | translate }}
-	</header>
-	<div class="d-flex justify-content-start mt-3" *ngIf="canResetAllEmailsTemplate">
-		<hyr-button (click)="resetAllTemplates()" label="settings.email_templates.reset_all_emails"> </hyr-button>
-	</div>
-
-	<div class="row no-gutters justify-content-between h-100" *ngIf="mode === 'edit'">
-		<div class="col-12 col-md-4 col-lg-3 border-right">
-			<hyr-email-templates-side-menu
-				[alertTemplateDetails]="selectedAlertTemplate"
-				[alertTemplateList]="alertTemplatesList"
-				(showEmailClicked)="showAlertTemplate($event)"
-				[websiteSettings]="websiteSettings"
-			>
-			</hyr-email-templates-side-menu>
+<div class="h-100">
+	<div
+		class="d-flex flex-wrap flex-xl-nowrap no-gutters justify-content-between h-100 gap-2 pr-3"
+		*ngIf="mode === 'edit'"
+	>
+		<div class="col-12 col-xl-5">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<header
+						class="d-flex justify-content-start align-items-center text-heading font-weight-bold fs-20 border-bottom p-3"
+					>
+						{{ 'settings.templates' | translate }}
+					</header>
+					<div class="d-flex justify-content-center py-4" *ngIf="canResetAllEmailsTemplate">
+						<hyr-button
+							class="col-12 w-lg-100"
+							[block]="true"
+							(click)="resetAllTemplates()"
+							label="settings.email_templates.reset_all_emails"
+							type="btn-secondary"
+							icon="ri-loop-left-line"
+							iconPosition="right"
+						>
+						</hyr-button>
+					</div>
+					<hyr-scrollable-container-wrapper>
+						<ng-template #itemTemplate>
+							<hyr-email-templates-side-menu
+								[alertTemplateDetails]="selectedAlertTemplate"
+								[alertTemplateList]="alertTemplatesList"
+								(showEmailClicked)="showAlertTemplate($event)"
+								[websiteSettings]="websiteSettings"
+							>
+							</hyr-email-templates-side-menu>
+						</ng-template>
+					</hyr-scrollable-container-wrapper>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-md-8 px-0 pt-3 mr-5" *ngIf="selectedAlertTemplate">
-			<ul ngbNav #nav="ngbNav" class="nav-tabs mb-4 border-bottom">
+		<div class="col-12 col-xl-7" *ngIf="selectedAlertTemplate">
+			<ul ngbNav #nav="ngbNav" class="bg-white rounded p-3 mb-4">
 				<li ngbNavItem>
-					<a ngbNavLink>
+					<a ngbNavLink class="text-heading">
 						{{ 'settings.email_templates.email_templates' | translate }}
 					</a>
 					<ng-template ngbNavContent>
@@ -36,7 +57,7 @@
 					</ng-template>
 				</li>
 				<li ngbNavItem *ngIf="smsEnabled">
-					<a ngbNavLink>
+					<a ngbNavLink class="text-heading">
 						{{ 'settings.sms_templates.sms_templates' | translate }}
 					</a>
 					<ng-template ngbNavContent>
@@ -50,7 +71,7 @@
 					</ng-template>
 				</li>
 				<li ngbNavItem>
-					<a ngbNavLink>
+					<a ngbNavLink class="text-heading">
 						{{ 'settings.notification_templates.notification_templates' | translate }}
 					</a>
 					<ng-template ngbNavContent>
@@ -74,6 +95,7 @@
 			*ngIf="selectedAlertTemplate"
 			[emailTemplateItemDetails]="selectedAlertTemplate"
 			[selectedLanguage]="selectedLanguage"
+			[logo]="logo"
 			(exitPreviewClicked)="exitPreview()"
 		>
 		</hyr-email-template-preview>
