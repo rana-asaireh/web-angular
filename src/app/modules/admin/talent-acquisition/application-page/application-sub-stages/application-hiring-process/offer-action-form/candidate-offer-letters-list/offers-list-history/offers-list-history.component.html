@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal()">
 	<ng-template #itemTemplate>
 		<div class="pt-4 d-flex flex-column row-gap-1">
 			<div
