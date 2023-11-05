@@ -5,7 +5,9 @@ import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { BurgerMenuModel } from '@shared/models/burger-menu.model';
 import { User } from '@shared/models/user.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-burger-menu',
@@ -21,12 +23,24 @@ export class BurgerMenuComponent implements OnInit {
 	userLogo = '';
 	user: User | null = null;
 	userRole = '';
+	websiteSettings!: WebsiteSettings;
 
-	constructor(public currentUserService: CurrentUserService, private router: Router) {}
+	constructor(
+		public currentUserService: CurrentUserService,
+		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
 
 	ngOnInit(): void {
 		this.generateMenuLinksObject();
 		this.userInit();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
+		});
 	}
 
 	/*
