@@ -648,7 +648,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						min: generateDateObject(new Date()),
 					},
 				},
-				{ classes: 'col-md-5', key: 'immediately' },
+				{ classes: 'col-md-5 mt-2', key: 'immediately' },
 			],
 			disabled: false,
 		},
@@ -3173,7 +3173,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						placeHolder: 'joining_date',
 						validation: { min: this.form.get('jobStartDate')?.value },
 					},
-					{ classes: 'col-md-5 p-0', key: 'immediately' },
+					{ classes: 'col-md-5 p-0 mt-2', key: 'immediately' },
 				];
 				this.extraDetailsFields.splice(joiningDateIndex, 1, { ...field });
 				field.disabled = false;
