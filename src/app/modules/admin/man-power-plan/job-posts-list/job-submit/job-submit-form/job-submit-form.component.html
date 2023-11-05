@@ -635,13 +635,23 @@
 							class="ri-checkbox-circle-fill text-primary align-self-end fs-28 position-absolute"
 						></i>
 
-						<div class="benefit-icon" *ngIf="benefit.icon">
+						<div class="benefit-icon" *ngIf="benefit.icon && !benefit.imageLoadError">
 							<img
 								draggable="false"
 								[src]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(benefit.icon))"
 								[alt]="benefitsCheckBoxes[i].label"
 								(error)="benefit.imageLoadError = true"
 							/>
+						</div>
+						<div
+							*ngIf="benefit.icon && benefit.imageLoadError"
+							class="benefit-icon d-flex justify-content-center align-items-center"
+						>
+							<i
+								[ngClass]="['ri-user-2-fill']"
+								[class.font-weight-bolder]="true"
+								class="fs-30 text-primary"
+							></i>
 						</div>
 						<span class="text-color">{{ benefitsCheckBoxes[i].label }}</span>
 					</div>
