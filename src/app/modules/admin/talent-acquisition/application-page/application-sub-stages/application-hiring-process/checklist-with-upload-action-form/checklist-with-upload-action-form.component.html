@@ -4,6 +4,7 @@
 		*ngFor="let category of currentStage?.categories; let categoriesIndex = index"
 	>
 		<hyr-checklist-category
+			*ngIf="category?.check_list?.length"
 			[editableMode]="editableMode"
 			[category]="category"
 			[currentStage]="currentStage"
