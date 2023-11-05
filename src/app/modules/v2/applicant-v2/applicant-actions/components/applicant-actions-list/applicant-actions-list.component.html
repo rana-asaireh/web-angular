@@ -12,6 +12,7 @@
 				(clicked)="action.type !== 'custom' ? showModal(action) : action.action()"
 				type="btn-outline-dark-primary"
 				[ngbTooltip]="action.label | translate"
+				placement="top"
 				class="d-none d-xl-block"
 			>
 			</hyr-button>
