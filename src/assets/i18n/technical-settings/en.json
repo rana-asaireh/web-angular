@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "no_login_options" : "No login options",
         "show_last_org_unit_only_interview_easy_approval" :"Easy approval - interview - hide organization structure",
         "agency": "Agency",
         "apply_new_agency_work_flow": "Apply Agency Candidate Protected Work Flow",
@@ -46,6 +47,7 @@
         "scripts_to_be_added_to_head": "Scripts to be added to head",
         "scripts_to_be_added_to_body": "Scripts to be added to body",
         "company_domain": "Company domain",
+        "user_domain_restriction": "Sign up domain restriction",
         "interviews": "Interviews",
         "interview_time_zone": "Interview Time Zone",
         "show_routing_docs": "Show Routing Docs",
@@ -57,6 +59,8 @@
         "job_post": "Job Post",
         "job_template": "Job Templates",
         "sign_up": "Sign Up",
+        "sign_in": "Sign In",
+        "login_and_signup_section_visibility" : "Login and Signup Section Visibility",
         "submitted_successfully": "Submitted successfully",
         "scripts": "Scripts",
         "landing_page_updated_successfully": "Landing page updated successfully",

@@ -88,7 +88,7 @@
 			[applicantData]="applicantData"
 			[isSelected]="applicantData?.selected"
 			[jobDetails]="jobDetails"
-			(reloadApplication)="getApplicantsList(jobId, activeStage._id, paginationService.pagination.page)"
+			(reloadApplication)="getApplicantsList(jobId, activeStage, paginationService.pagination.page)"
 			(candidateMovedToNextStage)="candidateMovedToNextStage()"
 			[jobApplicationInterview]="jobApplicationInterview"
 			[query]="route.snapshot.queryParams"

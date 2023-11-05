@@ -265,7 +265,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	setAllSelected(): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
 		this.jobPostList?.docs
-			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
 			.map((job: JobPost) => (job.jobSelected = true));
 	}
 
@@ -333,7 +333,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.casAssignRecruiterJobsCount = 0;
 		this.selectedJobs = [];
 		this.jobPostList.docs.forEach((job: JobPost) => {
-			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+			if (event && job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
 				if (job.basic_details.org_structure_units.some(unit => unit.can_assign_recruiter)) {
 					this.casAssignRecruiterJobsCount++;
 				}

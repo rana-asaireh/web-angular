@@ -4,6 +4,7 @@
 			*ngIf="interview.job_application?.jobseeker"
 			[jobSeekerData]="interview.job_application.jobseeker"
 			[applicationDate]="interview.job_application.created_at"
+			[enableShowProfileButton]="hasShowProfilePermission"
 		></hyr-applicant-main-info>
 
 		<div class="col-md-4 d-flex flex-column align-items-md-end px-0">

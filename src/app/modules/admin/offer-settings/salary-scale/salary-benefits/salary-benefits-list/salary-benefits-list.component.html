@@ -37,11 +37,16 @@
 									>{{ 'settings.offer_settings.project_location' | translate }}:</label
 								>
 								<span class="col-md-6 text-body px-3">
-									{{ benefit.city?.job_post || 'All'
-									}}<span *ngIf="benefit.city && benefit.country">{{
-										'others.comma' | translate
-									}}</span>
-									{{ benefit.country?.job_post }}</span
+									{{ benefit.city?.translations?.[currentLanguage]?.job_post || benefit.city?.job_post ||
+										 (benefit.country? ('settings.offer_settings.all_cities' | translate) :('settings.offer_settings.all_countries' | translate))
+
+
+
+
+
+
+									}}<span *ngIf="benefit.country">{{ 'others.comma' | translate }}</span>
+									{{benefit.country?.translations?.[currentLanguage]?.job_post || benefit.country?.job_post }}</span
 								>
 							</div>
 							<div class="row border-bottom py-2 mb-2">
@@ -54,7 +59,9 @@
 								<label class="col-md-6 font-weight-bold text-headings">
 									{{ unit.level.name }}
 								</label>
-								<span class="col-md-6 text-body px-3"> {{ unit.name }}</span>
+								<span class="col-md-6 text-body px-3">
+									{{ unit.translations?.[currentLanguage]?.name|| unit.name }}</span
+								>
 							</div>
 						</div>
 					</div>
