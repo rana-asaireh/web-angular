@@ -12,12 +12,15 @@
 					<strong>{{ 'inviews.job_name' | translate }} :</strong> {{ inviewsJobDetails?.name }}
 				</span>
 			</div>
-			<div class="py-4">
-				<div *ngIf="inviewsInvitationStatus?.status">
-					<div class="fs-16 font-weight-bold">
+			<div class="d-flex flex-column gap-1 py-4">
+				<div *ngIf="inviewsInvitationStatus?.status" class="d-flex flex-column gap-1">
+					<div
+						class="fs-16 font-weight-bold"
+						[ngClass]="{ 'text-gray-light2': inviewsInvitationStatus.status === STATUS.WITHDRAWED }"
+					>
 						{{ 'inviews.' + inviewsInvitationStatus.status | translate }}
 					</div>
-					<div class="fs-16" *ngIf="showInvitationDate">
+					<div class="fs-16 text-gray-light2" *ngIf="showInvitationDate">
 						{{ 'inviews.invited_on' | translate }}
 						{{ inviewsInvitationStatus.invited_on | localizedDate: 'd MMM, y' }}
 					</div>
