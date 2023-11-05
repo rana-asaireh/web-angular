@@ -778,7 +778,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
-			let controlInputValues = formInputValue?.[field.key];
+			let controlInputValues = formInputValue?.[field.label];
 			if (controlInputValues) {
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
 					// change date object to String
@@ -840,6 +840,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 			modalReference.componentInstance.body = this.translateService.instant(title);
+			modalReference.componentInstance.header = this.translateService.instant(
+				'man_power_plan.publish_job_post_confirmation_title_v2',
+			);
+			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.result
 				.then(() => {
 					subscribe.next();

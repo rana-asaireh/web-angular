@@ -1051,10 +1051,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		placeholder: 'others.select',
 		options: [],
 		config: {
-			isTagMenu: true,
 			canClearAll: false,
 			isSearchable: true,
 			multiple: true,
+			addTag: true,
 		},
 	});
 	similarMajors = new Dropdown({
@@ -1063,10 +1063,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		placeholder: 'others.select',
 		options: [],
 		config: {
-			isTagMenu: true,
 			canClearAll: false,
 			isSearchable: true,
 			multiple: true,
+			addTag: true,
 		},
 	});
 	targetedOrgStructures: DynamicInput = {
@@ -1083,7 +1083,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	convertToBePublicDate: DynamicInput = {
 		key: 'convertToBePublicDate',
 		label: '',
-		placeholder: 'man_power_plan.convert_to_be_public_date',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: { hideTopLabel: true },
 	};
