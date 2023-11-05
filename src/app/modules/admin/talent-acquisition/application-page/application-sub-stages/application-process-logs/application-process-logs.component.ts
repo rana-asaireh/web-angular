@@ -73,7 +73,6 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		this.talentAcquisitionService.getProcessLogs(applicationId).subscribe(data => {
 			this.logs = data;
 			this.translateCommentStageName();
-			this.logs.reverse();
 
 			this.logs.forEach((_, index) => {
 				this.isProcessLogCollapsed[index] = true;
