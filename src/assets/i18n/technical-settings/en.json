@@ -27,7 +27,7 @@
         "session_excepted_users":"Session excepted users",
         "number_of_passwords":"Limit of old passwords",
         "can_see_current_process_stage":"Can see current process stage",
-        "enable_jobseeker_view":"Enable jobseeker view",
+        "enable_toggle_user":"Enable jobseeker view",
         "enable_jobseeker_view_as_internal":"Internal Candidates view",
         "can_reschedule_interview" : "Can request reschedule interview",
         "can_update_joining_date": "Can update joining date",

@@ -37,7 +37,7 @@ export const apiPaths = {
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
-		switchToJobseeker: environment.apiPath + '/users/switch',
+		toggleUser: environment.apiPath + '/users/switch',
 	},
 	admin: {
 		users: {

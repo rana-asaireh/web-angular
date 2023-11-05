@@ -550,16 +550,15 @@ export class AuthService {
 		this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 	}
 
-	switchUser(): Observable<any> {
-		return this.http.post(apiPaths.auth.switchToJobseeker, {}).pipe(
-			map((userData: any) => {
+	toggleUser(): Observable<UserData> {
+		return this.http.post<UserData>(apiPaths.auth.toggleUser, {}).pipe(
+			map((userData: EncryptedUserData | UserData) => {
 				const token = userData.token;
 				userData = this.prepareUserData(userData);
 				this.currentUserService.setUserData(userData, true);
 				this.currentUserService?.setToken(token);
-				this.notificationService.disconnectSocket();
 				location.replace(this.currentUserService.getUserDefaultPage());
-				return { userData, token };
+				return { user: userData.user, token };
 			}),
 		);
 	}

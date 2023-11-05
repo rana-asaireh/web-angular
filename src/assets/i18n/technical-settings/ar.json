@@ -22,6 +22,8 @@
         "password_life_time_enabled": "تفعيل كلمة السر المحدودة",
         "show_nomination": "اظهار قسم الترشيح عند انشاء وظيفة",
         "limited_sessions": "جلسات محدودة",
+        "enable_toggle_user":"تفعيل عرض الباحث عن عمل",
+        "enable_jobseeker_view_as_internal":"عرض المرشحين الداخليين",
         "session_excepted_users": "المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time": "العمر الافتراضي لكلمة السر",
         "password_life_time_excepted_users": "المستخدمون المستثنون من كلمة المرور المحدودة",

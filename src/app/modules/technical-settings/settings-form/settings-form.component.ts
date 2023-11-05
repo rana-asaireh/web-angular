@@ -203,9 +203,9 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-	enableJobseekerView: DynamicInput = {
+	enableToggleUser: DynamicInput = {
 		key: 'enable_jobseeker_view',
-		label: 'technical_settings.enable_jobseeker_view',
+		label: 'technical_settings.enable_toggle_user',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {

@@ -69,7 +69,10 @@ export class HeaderComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.systemRemainingDays = settings.system_remaining_days;
-			this.isJobseekerViewShown = settings.enable_jobseeker_view;
+			this.isJobseekerViewShown =
+				settings.enable_jobseeker_view &&
+				this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
+				this.currentUserService.getUserType() !== USER_TYPES.AGENCY;
 			this.isShowSystemExpirationDateMsg =
 				settings.enable_expired_system &&
 				settings.system_remaining_days <= 14 &&
@@ -80,6 +83,6 @@ export class HeaderComponent implements OnInit {
 	}
 
 	switchUser(): void {
-		this.authService.switchUser().subscribe();
+		this.authService.toggleUser().subscribe();
 	}
 }

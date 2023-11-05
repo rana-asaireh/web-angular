@@ -96,6 +96,7 @@ export class UserCardComponent implements OnInit {
 		this.isJobseekerViewShown = !!(
 			this.websiteSettings?.enable_jobseeker_view &&
 			!(
+				currentUserType === USER_TYPES.SYSTEM ||
 				currentUserType === this.userTypes.AGENCY ||
 				(currentUserType === this.userTypes.JOB_SEEKER &&
 					!this.currentUserService.getUserData().user.is_user_switched)
@@ -114,6 +115,6 @@ export class UserCardComponent implements OnInit {
 	}
 
 	switchUser(): void {
-		this.authService.switchUser().subscribe();
+		this.authService.toggleUser().subscribe();
 	}
 }
