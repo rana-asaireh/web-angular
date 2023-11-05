@@ -230,7 +230,10 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			if (this.websiteSettings?.show_full_job_details) {
+			if (
+				this.websiteSettings?.show_full_job_details &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			) {
 				this.openJobPostSubmit();
 			} else {
 				this.jobRequisitionsSentShowDetails();

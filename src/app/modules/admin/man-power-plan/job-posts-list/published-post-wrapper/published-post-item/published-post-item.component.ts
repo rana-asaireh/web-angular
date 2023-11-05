@@ -23,7 +23,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
@@ -195,7 +195,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	performAction(action: any): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			if (this.websiteSettings?.show_full_job_details) {
+			if (
+				this.websiteSettings?.show_full_job_details &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			) {
 				this.openJobPostSubmit();
 			} else {
 				this.showDetails();
