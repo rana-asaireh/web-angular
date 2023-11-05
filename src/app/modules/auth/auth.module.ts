@@ -16,6 +16,7 @@ import { JobsModule } from '../job-seeker/jobs/jobs.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { MultiFactorAuthenticationModalComponent } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
 import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.component';
+import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.component';
 
 @NgModule({
 	declarations: [
@@ -29,6 +30,7 @@ import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.com
 		SignupFormComponent,
 		MultiFactorAuthenticationModalComponent,
 		UaePassModalComponent,
+  		UaePassButtonComponent,
 	],
 	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule, OAuthModule.forRoot()],
 	providers: [AuthService],

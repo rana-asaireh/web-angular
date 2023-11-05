@@ -4,12 +4,24 @@
 <div class="modal-body">
 	<div class="d-flex flex-column justify-content-center">
 		<h4 class="mb-3">{{ 'login.do_you_have_an_account' | translate: { companyName } }}</h4>
+		<div class="d-flex justify-content-center border-0 mb-2">
+			<hyr-button
+				label="login.uae_pass_yes"
+				classes="btn-primary btn-lg mr-2"
+				[disabled]="loading"
+				[loading]="loading"
+				(clicked)="goToLogin()"
+			></hyr-button>
+			<hyr-button
+				label="login.uae_pass_no"
+				classes="btn-primary btn-lg ml-2"
+				[disabled]="loading"
+				[loading]="loading"
+				(clicked)="registerUser()"
+			></hyr-button>
+		</div>
 		<p>* {{ 'login.uae_pass_hint_1' | translate: { companyName } }}</p>
 		<p>** {{ 'login.uae_pass_hint_2' | translate: { companyName } }}</p>
 		<p class="alert alert-warning">{{ 'login.uae_pass_hint_3' | translate }}</p>
 	</div>
-</div>
-<div class="modal-footer justify-content-center border-0">
-	<hyr-button label="login.uae_pass_yes" classes="btn-primary btn-lg mr-2" (clicked)="goToLogin()"></hyr-button>
-	<hyr-button label="login.uae_pass_no" classes="btn-primary btn-lg" (clicked)="goToSignup()"></hyr-button>
 </div>
