@@ -59,6 +59,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusAccepted = false;
 	isCandidateStatusPending = false;
 	isLoading = false;
+	isRequiredApproveOfferFieldsLoading = false;
+
 	constructor(
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
@@ -206,8 +208,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			() => {},
 		);
 	}
-
-	isRequiredApproveOfferFieldsLoading = false;
 
 	openAcceptOfferModal(sharedOffer: SharedOffersModel): void {
 		this.isRequiredApproveOfferFieldsLoading = true;
