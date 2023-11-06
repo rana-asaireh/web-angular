@@ -18,10 +18,8 @@ export class SubmittedOfferStatusCardComponent {
 
 	openReasonModal({ reason }: { reason: string }): void {
 		const modalReference = this.modalService.open(ModalComponent);
-		modalReference.componentInstance.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.reason'),
-			isSubmitButtonShown: false,
-		};
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = reason;
 	}
 }
