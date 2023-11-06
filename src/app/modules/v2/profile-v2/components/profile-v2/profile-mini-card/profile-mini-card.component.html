@@ -2,7 +2,10 @@
 	<hyr-profile-image [profileLink]="applicantData?.profile_picture"> </hyr-profile-image>
 	<div>
 		<div class="d-flex flex-column flex-md-row">
-			<span class="font-weight-bolder text-heading">
+			<span
+				[ngbTooltip]="applicantData?.full_name"
+				class="font-weight-bolder text-heading col-auto col-lg-6 text-truncate pl-0"
+			>
 				{{ applicantData?.full_name }}
 			</span>
 			<span
