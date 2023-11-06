@@ -89,6 +89,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 			// TODO :: should update dependent components
 			this.dropdownChanged.emit({ id, input: this.input });
 		}
+		console.log('this.input', this.input);
 	}
 
 	removed(id: string): void {
