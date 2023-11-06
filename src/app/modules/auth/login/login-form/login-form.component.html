@@ -100,6 +100,6 @@
 	</div>
 </form>
 
-<div *ngIf="!isDefaultAuthVisible && !loginProviders.length && !isUaePass" class="d-flex justify-content-center">
+<div *ngIf="!isDefaultAuthVisible && !loginProviders.length && !uaePassLoginProvider" class="d-flex justify-content-center">
 	<span>{{ 'technical_settings.no_login_options' | translate }}</span>
 </div>
