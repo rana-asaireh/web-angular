@@ -207,17 +207,20 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		);
 	}
 
+	isRequiredApproveOfferFieldsLoading = false;
+
 	openAcceptOfferModal(sharedOffer: SharedOffersModel): void {
+		this.isRequiredApproveOfferFieldsLoading = true;
 		const offerId = sharedOffer._id;
 		const stageName = this.getCurrentStageName(sharedOffer);
-		this.applicationDetailService
-			.requiredApproveOfferFields({ offerId, query: 'signature=true' })
-			.subscribe(data => {
+		this.applicationDetailService.requiredApproveOfferFields({ offerId, query: 'signature=true' }).subscribe(
+			data => {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				modal.componentInstance.stageName = stageName;
+				this.isRequiredApproveOfferFieldsLoading = false;
 				modal.result.then(
 					result => {
 						if (result) {
@@ -227,7 +230,11 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 					},
 					() => {},
 				);
-			});
+			},
+			() => {
+				this.isRequiredApproveOfferFieldsLoading = false;
+			},
+		);
 	}
 
 	rejectOffer(offerId: string, reason: string, stageName: string): void {

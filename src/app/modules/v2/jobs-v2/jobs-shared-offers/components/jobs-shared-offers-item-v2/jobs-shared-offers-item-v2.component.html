@@ -41,7 +41,7 @@
 									label="talent_acquisition.accept"
 									(clicked)="openAcceptOfferModal(sharedOffersItem)"
 									type="btn-success"
-									[disabled]="isLoading"
+									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading"
 								>
 								</hyr-button>
 							</div>
