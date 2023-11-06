@@ -17,6 +17,7 @@ export interface AlertTemplate {
 	category?: string;
 	is_delay?: boolean;
 	delay?: string;
+	pre_defined?: boolean;
 }
 export interface SmsTemplate extends AlertTemplate {
 	sms_content?: string;

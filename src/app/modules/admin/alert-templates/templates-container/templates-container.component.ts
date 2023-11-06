@@ -16,6 +16,8 @@ import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { apiPaths } from '@shared/api-paths';
 import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -35,6 +37,22 @@ export class TemplatesContainerComponent implements OnInit {
 	dictionaryLanguages: DictionaryLanguage[] = [];
 	selectedLanguage = '';
 	logo!: LogoTheme;
+	isCustomTemplates = false;
+	name: DynamicInput = {
+		key: 'action',
+		label: 'settings.email_templates.email_template_name',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		config: {
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	action: DynamicInput = {
+		key: 'name',
+		label: 'settings.email_templates.email_template_action',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: { exists: true },
+	};
 	constructor(
 		private alertTemplatesService: AlertTemplatesService,
 		private smsTemplatesService: SmsTemplatesService,
@@ -66,8 +84,9 @@ export class TemplatesContainerComponent implements OnInit {
 			});
 	}
 
-	getAlertTemplatesList(): void {
-		this.alertTemplatesService.getAll().subscribe((data: AlertTemplateGroup) => {
+	getAlertTemplatesList(payload?: { pre_defined: boolean }): void {
+		this.isCustomTemplates = !(payload?.pre_defined ?? true);
+		this.alertTemplatesService.getAll(payload || { pre_defined: true }).subscribe((data: AlertTemplateGroup) => {
 			this.alertTemplatesList = data;
 		});
 	}

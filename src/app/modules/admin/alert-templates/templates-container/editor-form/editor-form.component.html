@@ -56,7 +56,7 @@
 			</div>
 			<div class="d-flex col-12 justify-content-end border-top mt-4">
 				<hyr-button
-					*ngIf="canResetTemplate"
+					*ngIf="canResetTemplate && templateData._id"
 					classes="btn-primary mt-3 px-3"
 					type="button"
 					label="others.reset"
@@ -73,7 +73,7 @@
 				</hyr-button>
 				<hyr-button
 					*ngIf="canUpdate"
-					label="settings.email_templates.update"
+					[label]="templateData._id ? 'settings.email_templates.update' : 'others.create'"
 					classes="btn-primary mt-3 px-3"
 					[loading]="isLoading"
 					[disabled]="!formGroup.valid || !editorContent"

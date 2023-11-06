@@ -1143,6 +1143,8 @@
         "reset_all_emails_confirmation_header": "Reset All Email Templates",
         "reset_all_emails_confirmation_body": "Are you sure you want to reset all email templates?",
         "email_templates": "Email Templates",
+        "create_template" :"Add New Template",
+        "custom_templates" : "Custom Templates",
         "alert_templates": "Alert Templates",
         "template_editor": "Template Editor",
         "template_editor_hint": "Template Variables that can be used in the Email: Example: ${variable}",

@@ -32,4 +32,10 @@
 			</li>
 		</ul>
 	</div>
+	<hyr-button
+		*ngIf="isCustomTemplates"
+		classes="btn-primary"
+		label="settings.email_templates.create_template"
+		(clicked)="createTemplate()"
+	></hyr-button>
 </div>

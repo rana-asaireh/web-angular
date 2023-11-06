@@ -1116,6 +1116,8 @@
             "agency_emails": "بريد العميل",
             "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
             "email_templates": "قوالب البريد الإلكتروني",
+            "create_template" :"إنشاء قالب جديد",
+            "custom_templates" : "قوالب مخصصة",
             "alert_templates": "قوالب الإشعارات",
             "template_editor": "محرر القوالب",
             "template_editor_hint": "متغير قالب البريد الإلكتروني: مثال: $ {متغير}",

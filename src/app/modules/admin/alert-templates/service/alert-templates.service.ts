@@ -10,8 +10,8 @@ import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 export class AlertTemplatesService {
 	constructor(private http: HttpClient) {}
 
-	getAll(): Observable<AlertTemplateGroup> {
-		return this.http.get<AlertTemplateGroup>(apiPaths.admin.alertTemplates.getAll);
+	getAll(params: { pre_defined: boolean }): Observable<AlertTemplateGroup> {
+		return this.http.get<AlertTemplateGroup>(apiPaths.admin.alertTemplates.getAll, { params });
 	}
 
 	getItem(id: string | null): Observable<AlertTemplate> {
