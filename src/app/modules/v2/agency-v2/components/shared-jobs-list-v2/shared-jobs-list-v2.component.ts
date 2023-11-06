@@ -1,5 +1,5 @@
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
@@ -15,6 +15,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-shared-jobs-list-v2',
@@ -22,6 +23,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 	styleUrls: ['./shared-jobs-list-v2.component.scss'],
 })
 export class SharedJobsListV2Component implements OnInit {
+	@ViewChild('sharedJobsFilterBuilder') sharedJobsFilterBuilder!: SearchSchemaBuilderComponent;
 	agencyId = '';
 	sharedJobsList!: AgencySharedJobsGetModel;
 	noResultsFound = false;
@@ -66,6 +68,7 @@ export class SharedJobsListV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.sharedJobsFilterBuilder.reset();
 	}
 
 	loadSharedJobs(page: number = 1): void {
