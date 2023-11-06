@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -12,17 +12,20 @@ import { MODAL_TYPES } from '../modal/modal.component';
 	templateUrl: './expiry-date-modal.component.html',
 	styleUrls: ['./expiry-date-modal.component.scss'],
 })
-export class ExpiryDateModalComponent {
+export class ExpiryDateModalComponent implements OnInit {
 	constructor(public modal: NgbActiveModal) {}
 	formGroup = new FormGroup({});
 	expiryDate: DynamicInput = {
 		key: 'expiryDate',
-		label: 'test',
+		label: '',
 		type: INPUT_BUILDER_TYPES.DATE,
-		value: generateDateObject(new Date()),
+		value: generateDateObject(new Date().setDate(new Date().getDate() + 1)),
 		validations: {
 			exists: true,
-			min: generateDateObject(new Date()),
+			min: generateDateObject(new Date().setDate(new Date().getDate() + 1)),
+		},
+		config: {
+			defaultEmpty: false,
 		},
 	};
 	modalTypes = MODAL_TYPES;
@@ -30,10 +33,12 @@ export class ExpiryDateModalComponent {
 		title: 'man_power_plan.select_expiry_date',
 		submitLabel: 'others.submit',
 		isCloseButtonShown: false,
-		type: 'danger',
 	};
 
+	ngOnInit(): void {}
+
 	submitForm(): void {
+		this.formGroup.markAllAsTouched();
 		// ::TODO: uncomment if statment
 		if (this.formGroup.valid) {
 			this.modal.close({ data: this.formGroup.value });

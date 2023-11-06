@@ -377,7 +377,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 			case this.inputBuilderTypes.DATE:
 				this.inputSchema = new Datepicker({
 					key: this.inputData.key || this.inputData.label,
-					value: this.generateDateValue(this.inputData.answer),
+					value: this.generateDateValue(this.inputData.answer) || this.inputData?.value,
 					label: this.inputData.label,
 					placeholder: this.inputData.placeholder
 						? this.inputData.placeholder
