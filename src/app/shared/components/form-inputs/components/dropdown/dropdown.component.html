@@ -57,6 +57,9 @@
 					</div>
 				</div>
 			</ng-template>
+			<ng-option [value]="input.config?.allOption?._id" *ngIf="input.config?.allOption">
+				{{ input.config?.allOption?.label }}
+			</ng-option>
 			<ng-option
 				*ngFor="let option of input.options"
 				[value]="option.key"
