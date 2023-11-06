@@ -37,10 +37,18 @@
 			</div>
 		</div>
 		<div class="col-12 col-md-8 px-0 pt-3 mr-5" *ngIf="selectedAlertTemplate">
-			<div *ngIf="isCustomTemplates">
-				<hyr-dynamic-input-painter [inputData]="name"></hyr-dynamic-input-painter>
+			<div *ngIf="isCustomTemplates" class="d-flex pb-5">
+				<hyr-dynamic-input-painter
+					[inputData]="name"
+					[formGroup]="formGroup"
+					class="col-12 col-md-6 pl-0"
+				></hyr-dynamic-input-painter>
 
-				<hyr-dynamic-input-painter [inputData]="action"></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[inputData]="action"
+					[formGroup]="formGroup"
+					class="col-12 col-md-6"
+				></hyr-dynamic-input-painter>
 			</div>
 
 			<ul ngbNav #nav="ngbNav" class="nav-tabs mb-4 border-bottom">
@@ -55,6 +63,7 @@
 							[dictionaryLanguages]="dictionaryLanguages"
 							[(selectedLanguage)]="selectedLanguage"
 							[canResetTemplate]="canResetAllEmailsTemplate"
+							[formGroup]="formGroup"
 							(previewEmailClicked)="preview()"
 							(formSubmitted)="submitAlertTemplate($event)"
 						>
@@ -70,6 +79,7 @@
 							[formGroup]="smsFormGroup"
 							[smsData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
+							[formGroup]="formGroup"
 							(formSubmitted)="submitSmsTemplate($event)"
 						>
 						</hyr-sms-template-editor-form>
@@ -84,6 +94,7 @@
 							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
 							[canResetTemplate]="false"
+							[formGroup]="formGroup"
 							(formSubmitted)="submitAlertTemplate($event, ALERT_TYPE.NOTIFICATION)"
 							[alertType]="ALERT_TYPE.NOTIFICATION"
 						>

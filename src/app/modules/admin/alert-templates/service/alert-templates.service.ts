@@ -41,4 +41,8 @@ export class AlertTemplatesService {
 			emailTemplateData,
 		);
 	}
+
+	create(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
+		return this.http.post<AlertTemplate>(apiPaths.admin.alertTemplates.create, emailTemplateData);
+	}
 }

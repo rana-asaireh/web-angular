@@ -1142,6 +1142,8 @@
         "reset_email_confirmation_body": "Are you sure you want to reset email template?",
         "reset_all_emails_confirmation_header": "Reset All Email Templates",
         "reset_all_emails_confirmation_body": "Are you sure you want to reset all email templates?",
+        "email_template_name": "Email Template Name",
+        "email_template_action" :"Action",
         "email_templates": "Email Templates",
         "create_template" :"Add New Template",
         "custom_templates" : "Custom Templates",

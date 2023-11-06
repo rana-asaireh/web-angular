@@ -4,6 +4,7 @@ import { apiPaths } from '@shared/api-paths';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import {
 	Stage,
+	StageAction,
 	StageDto,
 	StagesList,
 	StageTemplate,
@@ -106,8 +107,8 @@ export class StagesBuilderService {
 		);
 	}
 
-	loadActions(): Observable<any> {
-		return this.http.get(`${apiPaths.admin.stagesBuilder.getActions}`);
+	loadActions(): Observable<StageAction[]> {
+		return this.http.get<StageAction[]>(`${apiPaths.admin.stagesBuilder.getActions}`);
 	}
 
 	getTemplates(params: { [key: string]: string | string[] } = {}): Observable<StageTemplateList> {

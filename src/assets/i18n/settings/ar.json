@@ -1115,6 +1115,8 @@
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
             "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
+            "email_template_name": "اسم قالب البريد الإلكتروني",
+            "email_template_action" :"عمل المرحلة",
             "email_templates": "قوالب البريد الإلكتروني",
             "create_template" :"إنشاء قالب جديد",
             "custom_templates" : "قوالب مخصصة",

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
 import { AlertTemplatesService } from '../service/alert-templates.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
@@ -17,7 +17,9 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { apiPaths } from '@shared/api-paths';
 import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { StageAction } from '@shared/models/stages.model';
+import { StagesBuilderService } from '../../stages-builder/stages-builder.service';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -27,6 +29,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class TemplatesContainerComponent implements OnInit {
 	mode = 'edit';
 	smsFormGroup: FormGroup = new FormGroup({});
+	formGroup: FormGroup = new FormGroup({});
 	alertTemplatesList: AlertTemplateGroup = {};
 	isLoading = false;
 	selectedAlertTemplate?: AlertTemplate;
@@ -38,20 +41,20 @@ export class TemplatesContainerComponent implements OnInit {
 	selectedLanguage = '';
 	logo!: LogoTheme;
 	isCustomTemplates = false;
+	stagesActions!: Option[];
+	currentSystemLanguage = '';
 	name: DynamicInput = {
-		key: 'action',
+		key: 'name',
 		label: 'settings.email_templates.email_template_name',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			isSwitch: true,
-			switchSize: 'sm',
-		},
+		validations: { exists: true },
 	};
 	action: DynamicInput = {
-		key: 'name',
+		key: 'action',
 		label: 'settings.email_templates.email_template_action',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		validations: { exists: true },
+		options: [],
 	};
 	constructor(
 		private alertTemplatesService: AlertTemplatesService,
@@ -62,13 +65,27 @@ export class TemplatesContainerComponent implements OnInit {
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private stageBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentSystemLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getAlertTemplatesList();
 		this.getWebsiteSettings();
 		this.initRoles();
 		this.getDictionaryLanguages();
+		this.getStageActions();
+	}
+
+	getStageActions(): void {
+		this.stageBuilderService.loadActions().subscribe((actions: StageAction[]) => {
+			this.action.options = actions.map(action => {
+				return {
+					_id: action.name,
+					option: action.translations?.[this.currentSystemLanguage]?.name,
+				};
+			});
+		});
 	}
 
 	initRoles(): void {
@@ -84,8 +101,14 @@ export class TemplatesContainerComponent implements OnInit {
 			});
 	}
 
-	getAlertTemplatesList(payload?: { pre_defined: boolean }): void {
-		this.isCustomTemplates = !(payload?.pre_defined ?? true);
+	getAlertTemplatesList(payload: { pre_defined: boolean } = { pre_defined: true }): void {
+		this.isCustomTemplates = !payload?.pre_defined;
+		if (payload.pre_defined) {
+			this.formGroup.get(['name', 'action'])?.clearValidators();
+		} else {
+			this.formGroup.get(['name', 'action'])?.setValidators(Validators.required);
+		}
+		this.formGroup.get(['name', 'action'])?.updateValueAndValidity();
 		this.alertTemplatesService.getAll(payload || { pre_defined: true }).subscribe((data: AlertTemplateGroup) => {
 			this.alertTemplatesList = data;
 		});
@@ -121,6 +144,7 @@ export class TemplatesContainerComponent implements OnInit {
 		if (!this.selectedAlertTemplate) {
 			return;
 		}
+		const formValue = this.formGroup.value;
 		this.isLoading = true;
 		let request: AlertTemplate | null = null;
 		if (alertType === ALERT_TYPE.EMAIL) {
@@ -133,24 +157,47 @@ export class TemplatesContainerComponent implements OnInit {
 				notification_content: alertTemplateData.notification_content,
 			};
 		}
-		this.alertTemplatesService.update(request).subscribe(
-			() => {
-				this.toastService.show(
-					this.translateService.instant(
-						alertType === ALERT_TYPE.EMAIL
-							? 'settings.email_templates.email_template_updated_successfully'
-							: 'settings.notification_templates.notification_template_updated_successfully',
-					),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-				);
-				this.isLoading = false;
-				this.getAlertTemplatesList();
-				this.getAlertTemplateDetails(alertTemplateData._id);
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		if (!request._id) {
+			request.name = formValue.name;
+			request.action = formValue.action;
+			this.alertTemplatesService.create(request).subscribe(
+				(alertTemplate: AlertTemplate) => {
+					this.toastService.show(
+						this.translateService.instant('settings.email_templates.email_template_created_successfully'),
+						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					);
+					this.isLoading = false;
+					this.getAlertTemplatesList();
+					this.getAlertTemplateDetails(alertTemplate._id);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+		} else {
+			if (!alertTemplateData.pre_defined) {
+				request.name = formValue.name;
+				request.action = formValue.action;
+			}
+			this.alertTemplatesService.update(request).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant(
+							alertType === ALERT_TYPE.EMAIL
+								? 'settings.email_templates.email_template_updated_successfully'
+								: 'settings.notification_templates.notification_template_updated_successfully',
+						),
+						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					);
+					this.isLoading = false;
+					this.getAlertTemplatesList();
+					this.getAlertTemplateDetails(alertTemplateData._id);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+		}
 	}
 
 	resetAllTemplates(): void {
