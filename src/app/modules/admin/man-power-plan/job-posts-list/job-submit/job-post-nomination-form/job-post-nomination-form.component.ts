@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 
 @Component({
 	selector: 'hyr-job-post-nomination-form',
@@ -26,6 +27,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 		private inputGeneratorService: InputsGeneratorService,
 		public modalService: NgbModal,
 		private translateService: TranslateService,
+		private jobsV2Service: JobsV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -45,7 +47,7 @@ export class JobPostNominationFormComponent implements OnInit, OnChanges {
 	}
 
 	addNewNominateCandidateForm(formValue?: any): void {
-		const group = this.inputGeneratorService.nominationInputs().reduce((acc, section) => {
+		const group = this.jobsV2Service.nominationInputs().reduce((acc, section) => {
 			return [...section.sectionInputs, ...acc];
 		}, [] as InputBase[]);
 
