@@ -739,7 +739,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							},
 						});
 					} else {
-						this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
