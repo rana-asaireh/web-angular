@@ -41,6 +41,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	uaePassAccessToken?: string;
 	isDefaultAuthVisible = false;
 	queryParamsSubscription?: Subscription;
+	uaePassLoginProvider?: ServiceProvider;
 
 	constructor(
 		private authService: AuthService,
@@ -115,9 +116,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 					this.initUaePass();
 				}
 			}
+			this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
 			this.loginProviders = this.isDefaultAuthVisible
-				? data
-				: data.filter(provider => [LOGIN_PROVIDERS.UAE_PASS, LOGIN_PROVIDERS.SSO].includes(provider.name));
+				? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
+				: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
 		});
 	}
 

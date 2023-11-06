@@ -44,6 +44,9 @@
         "uae_pass_modal_header": "الهوية الرقمية - ربط حساب {{companyName}}",
         "uae_pass_yes": "نعم *",
         "uae_pass_no": "كلا **",
-        "user_cancelled_login": "قام المستخدم بإلغاء تسجيل الدخول"
+        "user_cancelled_login": "قام المستخدم بإلغاء تسجيل الدخول",
+        "uae_pass_login_header": "الهوية الرقمية - ربط حساب {{companyName}}",
+        "uae_pass_login_hint": "(تسجيل الدخول بحساب {{companyName}})",
+        "link_with_uae_pass": "ربط الحساب أعلاه بالهوية الرقمية"
     }
 }
