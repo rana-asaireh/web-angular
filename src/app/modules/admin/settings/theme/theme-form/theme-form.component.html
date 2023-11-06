@@ -8,6 +8,10 @@
 							(changeLanguage)="changeLanguage($event)"
 							[selectedLanguage]="selectedLanguage"
 						></hyr-languages-tabs>
+					</div>
+				</div>
+				<div class="d-flex flex-wrap p-2">
+					<div class="col-12 col-md-6">
 						<hyr-dynamic-input-painter
 							[inputData]="logo"
 							[formGroup]="formGroup"
@@ -15,7 +19,7 @@
 							(fileRemoved)="removeLogo()"
 						></hyr-dynamic-input-painter>
 					</div>
-					<div class="col-12 col-md-6 p-2" *ngIf="selectedLanguage === defaultLanguage">
+					<div class="col-12 col-md-6" *ngIf="selectedLanguage === defaultLanguage">
 						<hyr-form-input [input]="favIcon" [form]="formGroup"></hyr-form-input>
 					</div>
 				</div>
