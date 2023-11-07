@@ -22,3 +22,12 @@
 	height: $input-lg !important;
 	border-radius: 0.25rem;
 }
+
+@supports (-moz-appearance: none) {
+	input[type='number'] {
+		-moz-appearance: textfield;
+		&:hover {
+			-moz-appearance: auto;
+		}
+	}
+}
