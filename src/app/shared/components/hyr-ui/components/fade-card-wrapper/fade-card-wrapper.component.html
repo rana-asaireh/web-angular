@@ -1,3 +1,6 @@
-<div class="rounded-lg bg-fade w-100 no-gutters" [ngClass]="{ 'p-4': withPadding }">
+<div
+	class="rounded-lg bg-fade w-100 no-gutters d-flex align-items-center"
+	[ngClass]="{ 'p-4': withPadding, 'h-100': withH100 }"
+>
 	<ng-container [ngTemplateOutlet]="bodyTemplateRef"></ng-container>
 </div>
