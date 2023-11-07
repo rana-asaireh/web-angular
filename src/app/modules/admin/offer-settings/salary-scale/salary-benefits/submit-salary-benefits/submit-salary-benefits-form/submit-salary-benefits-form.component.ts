@@ -266,7 +266,6 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	onSubmit($event: { benefitsToShow: { [key: string]: FormGroup[] } }): void {
 		this.formGroup.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		console.log(this.formGroup);
 		if (this.formGroup.valid && this.validateVariables()) {
 			this.formSubmitted.emit(this.formGroup.value);
 		} else {
