@@ -25,12 +25,14 @@ export class StepperComponent implements AfterViewInit {
 
 	onResize(): void {
 		this.updateContainerWidth();
-		this.checkScroll();
+		setTimeout(() => {
+			this.checkScroll();
+		}, 1000);
 	}
 	updateContainerWidth(): void {
 		if (this.stagesListContainer) {
 			setTimeout(() => {
-				this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${window.innerWidth}px - ( ${
+				this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${window.outerWidth}px - ( ${
 					document.getElementsByClassName('navbar-container')[0].getBoundingClientRect().width
 				}px + 50px))`;
 			}, 1000);
