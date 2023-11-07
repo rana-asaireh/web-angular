@@ -1185,6 +1185,7 @@
             "joining_date_required": "تاريخ الانضمام مطلوب",
             "candidate_signature_required": "توقيع المرشح مطلوب",
             "final_approver_signature_required": "توقيع الموافق النهائي مطلوب",
+            "manage_notifications" : "إدارة الإشعارات",
             "stages_builder": "منشئ المراحل",
             "stages_builder_settings": "منشئ المراحل",
             "create_new": "انشاء جديد",

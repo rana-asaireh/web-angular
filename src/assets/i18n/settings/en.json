@@ -1218,6 +1218,7 @@
         "joining_date_required": "Joining Date Required",
         "candidate_signature_required": "Candidate Signature Required",
         "final_approver_signature_required": "Final Approver Signature Required",
+        "manage_notifications" : "Manage Notifications",
         "stages_builder": "Stages builder",
         "stages_builder_settings": "Stages Builder",
         "create_new": "Create New",

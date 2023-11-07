@@ -81,7 +81,7 @@ export class TemplatesContainerComponent implements OnInit {
 		this.stageBuilderService.loadActions().subscribe((actions: StageAction[]) => {
 			this.action.options = actions.map(action => {
 				return {
-					_id: action.name,
+					_id: action._id,
 					option: action.translations?.[this.currentSystemLanguage]?.name,
 				};
 			});
@@ -160,6 +160,7 @@ export class TemplatesContainerComponent implements OnInit {
 		if (!request._id) {
 			request.name = formValue.name;
 			request.action = formValue.action;
+			request.category = 'custom_email';
 			this.alertTemplatesService.create(request).subscribe(
 				(alertTemplate: AlertTemplate) => {
 					this.toastService.show(

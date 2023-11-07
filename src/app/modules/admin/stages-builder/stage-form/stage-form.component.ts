@@ -26,6 +26,7 @@ import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetter } from '@shared/models/hiring-offer.model';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { NotificationsStageModalComponent } from '../notifications-stage-modal/notifications-stage-modal.component';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -772,5 +773,9 @@ export class StageFormComponent implements OnInit {
 				this.form?.get(key)?.enable();
 			});
 		}
+	}
+
+	openNotificationsModal(): void {
+		this.modalService.open(NotificationsStageModalComponent);
 	}
 }
