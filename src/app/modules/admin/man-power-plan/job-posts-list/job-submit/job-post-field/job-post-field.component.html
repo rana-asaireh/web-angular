@@ -8,7 +8,9 @@
 			{{ inputSchema.label | translate }}
 			<span *ngIf="inputSchema?.validation?.required" class="text-danger fs-13">*</span>
 		</label>
-		<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
+			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		</div>
 	</div>
 	<hyr-form-input
 		[input]="inputSchema"
@@ -32,7 +34,7 @@
 			field?.key === 'joining_date'
 				? formGroup.getRawValue().immediately
 					? 'col-md-6 px-0'
-					: 'col-md-10 col-lg-7 px-0'
+					: 'col-md-10 col-lg-6 px-0'
 				: ''
 		]"
 	>
@@ -50,9 +52,14 @@
 				>
 			</label>
 		</div>
-		<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		<div
+			[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
+			[ngClass]="[field?.key === 'joining_date' ? 'pr-3' : '']"
+		>
+			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		</div>
 	</div>
-	<div class="row align-items-center">
+	<div class="row">
 		<hyr-form-input
 			*ngFor="let schema of inputSchemas; let index = index"
 			[input]="schema"

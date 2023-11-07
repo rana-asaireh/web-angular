@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -7,6 +7,7 @@ import { ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 import { agencySharedApplicationsSchema } from '@v2/search/schemas/agency-shared-applications-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { combineLatest } from 'rxjs';
@@ -19,6 +20,7 @@ import { RegistrationFormService } from 'src/app/modules/job-seeker/registration
 	styleUrls: ['./agency-applications-list-items.component.scss'],
 })
 export class AgencyApplicationsListItemsComponent implements OnInit {
+	@ViewChild('sharedApplicationsFilterBuilder') sharedApplicationsFilterBuilder!: SearchSchemaBuilderComponent;
 	jobInfo: { jobId: string; jobTitle: string } | undefined;
 	agencyId = '';
 	applicationList!: Applicants;
@@ -109,6 +111,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.sharedApplicationsFilterBuilder.reset();
 	}
 
 	changePage(event: number): void {

@@ -5,6 +5,7 @@
 >
 	<ng-template #itemTemplate>
 		<hyr-search-schema-builder
+			#jobsBudgetFilterBuilder
 			[searchData]="searchData"
 			[withDynamicFilter]="withDynamicFilter"
 			[searchSchema]="budgetVacanciesSchema"
@@ -76,7 +77,7 @@
 				<hyr-button
 					*ngIf="canCreate"
 					icon="ri-add-circle-fill"
-					label="man_power_plan.add_new_job"
+					label="man_power_plan.create_new_job"
 					(clicked)="addBudgetedVacancies()"
 					size="btn-lg"
 					class="w-lg-100"
@@ -122,7 +123,7 @@
 							>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
 						>
 					</span>
-					<div class="d-flex gap-1 flex-row-reverse align-items-center">
+					<div class="d-flex gap-1 flex-row-reverse align-items-center mt-2 mt-sm-0">
 						<hyr-button
 							type="btn-outline-danger"
 							icon="ri-delete-bin-line"
