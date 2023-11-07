@@ -42,7 +42,21 @@
 	>
 		<ng-template #itemTemplate>
 			<div class="py-3">
-				<div *ngIf="activeOffer.shared_with_approvers" class="border-bottom pb-3">
+				<div class="d-flex flex-column flex-wrap px-3 border-bottom pb-3 mb-3">
+					<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
+					<span class="fs-14 mb-1 text-color">
+						{{ 'talent_acquisition.requested_at' | translate }}
+						<hyr-date [date]="activeOffer.created_at" class="text-color"></hyr-date>
+					</span>
+					<span class="d-flex flex-md-nowrap fs-14 text-color">
+						{{ 'talent_acquisition.created_by' | translate }}: {{ activeOffer.created_by | fullName }}
+					</span>
+				</div>
+
+				<div
+					*ngIf="activeOffer.shared_with_approvers && activeOffer?.approvers?.length"
+					class="border-bottom pb-3 mt-3"
+				>
 					<hyr-status-approvals-list [activeOffer]="activeOffer" [stageName]="currentStageName">
 					</hyr-status-approvals-list>
 				</div>
