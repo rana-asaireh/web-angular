@@ -2,14 +2,14 @@
 	<ng-template #itemTemplate>
 		<div class="pt-4 d-flex flex-column row-gap-1">
 			<div
-				class="d-flex justify-content-between w-100 px-3"
+				class="d-flex justify-content-between w-100"
 				[ngClass]="{ 'border-bottom mb-3 pb-3': !last }"
 				*ngFor="let offer of offersList; let last = last"
 			>
 				<div class="d-flex flex-column w-100">
 					<div class="w-100">
-						<div class="w-100 d-flex justify-content-between">
-							<div>
+						<div class="w-100 d-flex justify-content-between flex-wrap row-gap-1">
+							<div class="d-flex flex-column row-gap-1 pr-2">
 								<h6 class="mb-0">{{ offer.offer_letter?.name }}</h6>
 								<hyr-date class="fs-14" [date]="offer.created_at"></hyr-date>
 							</div>
@@ -21,10 +21,10 @@
 							</hyr-button>
 						</div>
 						<div
-							class="w-100 d-flex justify-content-between border-top pt-2 mt-2"
+							class="w-100 d-flex justify-content-between border-top pt-2 mt-2 flex-wrap row-gap-1"
 							*ngIf="withRoutingDoc && offer.routing_doc_file"
 						>
-							<div>
+							<div class="d-flex flex-column row-gap-1 pr-2">
 								<h6 class="mb-0">{{ offer.routing_doc?.name }}</h6>
 								<hyr-date class="fs-14" [date]="offer.created_at"></hyr-date>
 							</div>
