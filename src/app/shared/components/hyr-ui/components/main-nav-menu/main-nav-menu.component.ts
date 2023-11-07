@@ -24,6 +24,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	showMainSideBar = false;
 	userTypes = USER_TYPES;
 	isMenuToggleButtonShown = false;
+	sidebarCanExpand = false;
 	constructor(
 		public mainNavService: MainNavMenuService,
 		public router: Router,
@@ -34,7 +35,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	) {}
 
 	ngAfterViewInit(): void {
-		this.isCollapsed = JSON.parse(localStorage.getItem('navbarStatus') ?? 'true');
+		this.isCollapsed = this.sidebarCanExpand ? JSON.parse(localStorage.getItem('navbarStatus') ?? 'true') : true;
 		this.ref.detectChanges();
 	}
 	ngOnInit(): void {
@@ -72,11 +73,12 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 			document.body.style.overflowY = 'hidden';
 			return this.toggleSlider();
 		}
-
-		this.sidebar?.nativeElement?.classList.toggle('close');
-		this.isCollapsed = !!this.sidebar?.nativeElement.classList.contains('close');
-		localStorage.setItem('navbarStatus', this.isCollapsed.toString());
-		this.mainNavService.triggerMainNavDisplay(this.isCollapsed.toString() === 'true');
+		if (this.sidebarCanExpand) {
+			this.sidebar?.nativeElement?.classList.toggle('close');
+			this.isCollapsed = !!this.sidebar?.nativeElement.classList.contains('close');
+			localStorage.setItem('navbarStatus', this.isCollapsed.toString());
+			this.mainNavService.triggerMainNavDisplay(this.isCollapsed.toString() === 'true');
+		}
 	}
 
 	getMainNavSections(

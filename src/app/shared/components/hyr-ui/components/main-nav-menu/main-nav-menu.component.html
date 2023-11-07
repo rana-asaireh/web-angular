@@ -16,10 +16,20 @@
 			<i
 				(click)="handleMenuToggle()"
 				class="ri-arrow-right-s-line toggle sidebar-arrow position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer align-items-center justify-content-center"
-				[ngClass]="{
-					'd-none d-lg-flex': !(activeSection && activeSection.children && activeSection.children.length),
-					'd-flex': activeSection && activeSection.children && activeSection.children.length
-				}"
+				[ngClass]="[
+					sidebarCanExpand && !(activeSection && activeSection.children && activeSection.children.length)
+						? 'd-none d-lg-flex'
+						: '',
+					sidebarCanExpand && activeSection && activeSection.children && activeSection.children.length
+						? 'd-flex'
+						: '',
+					!sidebarCanExpand && activeSection && activeSection.children && activeSection.children.length
+						? 'd-flex d-lg-none'
+						: '',
+					!(sidebarCanExpand && activeSection && activeSection.children && activeSection.children.length)
+						? 'd-none'
+						: ''
+				]"
 			></i>
 			<ul ngbNav #nav="ngbNav" class="d-flex flex-column list-style-none pl-0" [activeId]="activeSection?.id">
 				<ng-container *ngFor="let section of mainNavSections; index as i">
