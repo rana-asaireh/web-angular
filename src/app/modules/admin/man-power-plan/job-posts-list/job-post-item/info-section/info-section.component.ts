@@ -76,6 +76,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	isAssignRecruiterEnabled = false;
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	document = document;
+	JOBS_TABS = JOBS_TABS;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
