@@ -37,7 +37,10 @@
 		[showHeader]="false"
 		[withPadding]="false"
 		*ngIf="
-			activeOffer && (isOffersListShown || activeOffer.shared_with_candidate || activeOffer.shared_with_approvers)
+			activeOffer &&
+			(isOffersListShown ||
+				activeOffer.shared_with_candidate ||
+				(activeOffer.shared_with_approvers && activeOffer?.approvers?.length))
 		"
 	>
 		<ng-template #itemTemplate>
