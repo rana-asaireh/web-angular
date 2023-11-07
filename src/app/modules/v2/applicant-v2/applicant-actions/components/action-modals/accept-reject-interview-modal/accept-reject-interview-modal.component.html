@@ -1,5 +1,29 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
+		<div class="mt-4">
+			<hyr-job-interview-stage
+				[jobItem]="jobApplication"
+				[rejectedInterview]="rejectedInterview"
+				[acceptedInterview]="acceptedInterview"
+				(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
+				(actionClicked)="closeModal(true)"
+			>
+			</hyr-job-interview-stage>
+		</div>
+
+		<ng-template #buttonsTemplate>
+			<hyr-button label="talent_acquisition.accept" (clicked)="acceptInterview()"></hyr-button>
+			<hyr-button
+				label="talent_acquisition.reject"
+				(clicked)="rejectInterview()"
+				type="btn-secondary"
+			></hyr-button>
+		</ng-template>
+	</ng-template>
+</hyr-modal-wrapper>
+
+<!-- <hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
 		<hyr-job-interview-stage
 			[jobItem]="jobApplication"
 			(actionClicked)="closeModal(true)"
@@ -9,4 +33,4 @@
 			<hyr-button type="btn-outline-primary" icon="close" (clicked)="closeModal(false)"></hyr-button>
 		</ng-template>
 	</ng-template>
-</hyr-modal-wrapper>
+</hyr-modal-wrapper> -->
