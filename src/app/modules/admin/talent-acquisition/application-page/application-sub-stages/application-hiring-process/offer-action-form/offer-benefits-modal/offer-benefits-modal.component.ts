@@ -14,6 +14,7 @@ export class OfferBenefitsModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'settings.offer_settings.select_benefit',
 		isSubmitButtonShown: false,
+		isWithBorder: true,
 	};
 
 	constructor(public activeModal: NgbActiveModal) {}

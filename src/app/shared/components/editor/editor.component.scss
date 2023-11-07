@@ -1,5 +1,12 @@
+@import 'variables.scss';
+
 ::ng-deep {
 	ckeditor {
+		.cke_top {
+			// TODO:handle the  design
+			// background-color: $body;
+			padding-top: 12px !important;
+		}
 		&.without-border {
 			.cke_chrome {
 				border: 0 !important;

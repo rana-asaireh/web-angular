@@ -10,7 +10,13 @@
 					{{ label | translate }}
 				</p>
 			</div>
-			<hyr-form-input [controlName]="controlName" [input]="input" [form]="formGroup"> </hyr-form-input>
+			<hyr-form-input
+				[controlName]="input.key"
+				[input]="input"
+				[form]="formGroup"
+				(checkboxUpdated)="checkboxUpdated.emit()"
+			>
+			</hyr-form-input>
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
