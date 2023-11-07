@@ -1,6 +1,7 @@
-<div *ngIf="!fGroupName">
+<div *ngIf="!fGroupName" class="post">
 	<div
 		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
+		class="position-relative"
 		[formGroup]="form"
 	>
 		<input
