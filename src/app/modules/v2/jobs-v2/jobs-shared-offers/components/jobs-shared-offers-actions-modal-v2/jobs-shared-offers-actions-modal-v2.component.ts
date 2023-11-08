@@ -110,6 +110,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 
 	openActionsModal(): void {
 		const modal = this.modalService.open(ActionsSheetModalComponent, { size: 'md' });
+		modal.componentInstance.header = this.translateService.instant('man_power_plan.action');
 		modal.componentInstance.actionsList = [
 			{
 				key: SHARED_OFFERS_ACTIONS.VIEW_CV,
