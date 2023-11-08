@@ -38,7 +38,7 @@ export class OffersListHistoryComponent implements OnInit {
 				stageName: this.stageName,
 			}),
 			isSubmitButtonShown: false,
-			isWithBorder: true,
+			isHeaderWithBorder: true,
 		};
 	}
 

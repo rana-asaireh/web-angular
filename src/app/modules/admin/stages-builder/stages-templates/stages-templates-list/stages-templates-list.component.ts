@@ -89,10 +89,10 @@ export class StagesTemplatesListComponent implements OnInit {
 		const modalRef = this.modalService.open(CreatePopupComponent);
 		modalRef.componentInstance.inputs = fields;
 		(modalRef.componentInstance.modalSchema as ModalWrapper) = {
-			title: 'settings.stages_builder.templates.create',
+			title: 'settings.stages_builder.templates.create_v1',
 			submitLabel: 'others.ok',
 			closeLabel: 'others.cancel',
-			isWithBorder: true,
+			isHeaderWithBorder: true,
 		};
 		modalRef.result
 			.then((formValue: any) => {

@@ -1,4 +1,4 @@
-<div class="modal-header align-items-center" [ngClass]="{ 'border-0': !modalSchema.isWithBorder }">
+<div class="modal-header align-items-center" [ngClass]="{ 'border-0': !modalSchema.isHeaderWithBorder }">
 	<h5 class="modal-title font-weight-bolder">
 		{{
 			modalSchema.title
@@ -24,7 +24,7 @@
 <div
 	class="modal-footer bg-light px-4 bg-body border-0"
 	*ngIf="modalSchema.type !== MODAL_TYPE.INFO"
-	[ngClass]="{ 'border-0': !modalSchema.isWithBorder }"
+	[ngClass]="{ 'border-0': !modalSchema.isHeaderWithBorder }"
 >
 	<ng-container [ngTemplateOutlet]="buttonsTemplateRef"></ng-container>
 	<hyr-button

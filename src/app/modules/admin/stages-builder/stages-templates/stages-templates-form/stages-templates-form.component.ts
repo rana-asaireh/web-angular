@@ -14,6 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CreatePopupComponent } from '../../../dropdown-values/popups/popup.component';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-stages-templates-form',
@@ -47,6 +48,7 @@ export class StagesTemplatesFormComponent implements OnInit {
 	};
 	templateId?: string;
 	canCreate = false;
+	LANGUAGE = LANGUAGE;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -54,7 +56,7 @@ export class StagesTemplatesFormComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private router: Router,
-		private currentUserService: CurrentUserService,
+		public currentUserService: CurrentUserService,
 		private modalService: NgbModal,
 		private filterV2Service: FiltersV2Service,
 	) {}
@@ -99,7 +101,7 @@ export class StagesTemplatesFormComponent implements OnInit {
 			title: 'settings.stages_builder.templates.update',
 			submitLabel: 'others.update',
 			closeLabel: 'others.cancel',
-			isWithBorder: true,
+			isHeaderWithBorder: true,
 		};
 
 		modalRef.result

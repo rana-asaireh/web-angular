@@ -78,7 +78,10 @@
 						>{{ 'settings.stages_builder.in_charge' | translate }}
 						<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
 					</label>
-					<div class="d-flex flex-column gap-2" *ngIf="!form.value.two_way_upload || !form.value.document">
+					<div
+						class="d-flex flex-column gap-2 text-capitalize"
+						*ngIf="!form.value.two_way_upload || !form.value.document"
+					>
 						<hyr-form-input
 							[input]="uploadFromRecruiter"
 							[form]="form"
@@ -270,9 +273,9 @@
 						[ngClass]="{ 'pb-4': last }"
 					>
 						<label *ngIf="form.value.is_multi_levels_approvers" class="row font-weight-bolder">
-							{{ 'settings.stages_builder.approver' | translate }} -{{ index + 1 }}
+							{{ index + 1 }}- {{ 'settings.stages_builder.approver' | translate }}
 						</label>
-						<div class="d-flex flex-column row gap-2 justify-content-between">
+						<div class="d-flex flex-column row gap-2 justify-content-between text-capitalize">
 							<hyr-dynamic-input-painter
 								[inputData]="recruiterCanConfirm"
 								[formGroup]="levelGroup(index)"

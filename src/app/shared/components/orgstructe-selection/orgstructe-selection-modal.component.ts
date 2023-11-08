@@ -21,7 +21,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	isLoading = false;
 	modalSchema: ModalWrapper = {
 		title: 'others.orgstruct_selection',
-		isWithBorder: true,
+		isHeaderWithBorder: true,
 	};
 
 	constructor(

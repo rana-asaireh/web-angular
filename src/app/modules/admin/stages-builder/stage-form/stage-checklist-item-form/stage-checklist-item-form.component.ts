@@ -44,7 +44,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	@Input() itemObject: CheckListItem | null = null;
 	@Input() editMode = false;
 	form: FormGroup | null = null;
-	modalSchema: ModalWrapper = { isWithBorder: true, withPadding: false };
+	modalSchema: ModalWrapper = { isHeaderWithBorder: true, withPadding: false };
 	availableInputTypes = [
 		INPUT_BUILDER_TYPES.TEXT_INPUT,
 		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -57,7 +57,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	hiddenFields = HIDDEN_FIELDS;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.stages_builder.item_name',
+		label: 'settings.stages_builder.item_name_v1',
 		placeholder: 'settings.stages_builder.enter_item_name',
 		validation: {
 			required: true,
@@ -65,7 +65,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	});
 	projectLocations: InputBase<string> = new Dropdown({
 		key: 'projectLocations',
-		label: 'settings.stages_builder.project_locations',
+		label: 'settings.stages_builder.project_locations_v1',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -95,7 +95,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 	excludeProjectLocations: InputBase<boolean> = new Checkbox({
 		key: 'exclude_project_locations',
-		label: 'settings.stages_builder.exclude_project_locations',
+		label: 'settings.stages_builder.exclude_project_locations_v1',
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
@@ -103,7 +103,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	});
 	candidateNationalities: InputBase<string> = new Dropdown({
 		key: 'candidateNationalities',
-		label: 'settings.stages_builder.candidate_nationalities',
+		label: 'settings.stages_builder.candidate_nationalities_v1',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -112,7 +112,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	});
 	excludeCandidateNationalities: InputBase<boolean> = new Checkbox({
 		key: 'exclude_candidate_nationalities',
-		label: 'settings.stages_builder.exclude_candidate_nationalities',
+		label: 'settings.stages_builder.exclude_candidate_nationalities_v1',
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
@@ -129,7 +129,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	});
 	excludeCountriesOfResidence: InputBase<boolean> = new Checkbox({
 		key: 'exclude_countries_of_residence',
-		label: 'settings.stages_builder.exclude_countries_of_residence',
+		label: 'settings.stages_builder.exclude_countries_of_residence_v1',
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
@@ -304,7 +304,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	approversLevelsCounter = new Counter({
 		key: 'approversLevelsCounter',
-		label: 'settings.stages_builder.number_of_approvers',
+		label: 'settings.stages_builder.number_of_approvers_v1',
 		value: 1,
 		config: {
 			isReadOnly: true,
@@ -388,8 +388,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema.title = this.editMode
-			? 'settings.stages_builder.edit_check_list_item'
-			: 'settings.stages_builder.add_new_check_list_item';
+			? 'settings.stages_builder.edit_check_list_item_v1'
+			: 'settings.stages_builder.add_new_check_list_item_v1';
 		this.modalSchema.submitLabel = this.modalSchema.title;
 		this.showCanApprove =
 			!!this?.itemObject?.document || this?.itemObject?.input_definition?.type === DYNAMIC_DOCUMENT;

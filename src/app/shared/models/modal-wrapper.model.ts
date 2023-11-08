@@ -9,7 +9,7 @@ export interface ModalWrapper {
 	isCloseButtonShown?: boolean;
 	size?: string;
 	type?: modalType;
-	isWithBorder?: boolean;
+	isHeaderWithBorder?: boolean;
 	submitButtonSize?: buttonSize;
 	withPadding?: boolean;
 }
