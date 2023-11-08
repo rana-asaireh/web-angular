@@ -184,6 +184,7 @@
         "more":"مزيد",
         "all_documents": "كل الملفات",
         "create_new": "انشاء جديد",
-        "update_changes": "تحديث التغييرات"
+        "update_changes": "تحديث التغييرات",
+        "type_something":"اطبع شيئا"
     }
 }

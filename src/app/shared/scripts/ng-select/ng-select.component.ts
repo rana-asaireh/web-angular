@@ -111,7 +111,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	@Input() searchWhileComposing = true;
 	@Input() minTermLength = 0;
 	@Input() editableSearchTerm = false;
-	@Input() searchTerm: any;
 	@Input() keyDownFn = (_: KeyboardEvent) => true;
 	@Input() field?: AbstractControl | null;
 	@Input() @HostBinding('class.ng-select-typeahead') typeahead: any;
@@ -206,6 +205,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	itemsList: any;
 	viewPortItems: NgOption[] = [];
+	searchTerm: any;
 	dropdownId = newId();
 	element: HTMLElement;
 	focused: any;
@@ -310,9 +310,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		}
 		if (changes.isOpen) {
 			this._manualOpen = isDefined(changes.isOpen.currentValue);
-		}
-		if (changes?.searchTerm?.currentValue) {
-			this.filter(changes.searchTerm.currentValue);
 		}
 	}
 
