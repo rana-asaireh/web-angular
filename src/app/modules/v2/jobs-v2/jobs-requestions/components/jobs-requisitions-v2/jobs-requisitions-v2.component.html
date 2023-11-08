@@ -88,6 +88,9 @@
 	>
 	</hyr-job-post-selection> -->
 </div>
+<div class="mt-4 font-weight-bold">
+	{{ searchData?.hits?.total?.value }} {{ 'man_power_plan.vacancies' | translate }}
+</div>
 <div class="w-100 mt-4">
 	<hyr-no-results-found
 		[noResultsFound]="jobPostList?.docs?.length === 0"
