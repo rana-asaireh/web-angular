@@ -226,11 +226,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {
-					if (loginData.uae_pass_token) {
-						this.toastService.show(this.translateService.instant('login.account_linked_with_uae_pass'), {
-							classname: 'bg-success text-light',
-						});
-					}
 					this.setUserData(data.userData, data.rememberMe);
 				}
 			},
