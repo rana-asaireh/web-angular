@@ -17,13 +17,17 @@
 	<div class="mt-3">
 		<hyr-primary-card-wrapper [showHeader]="true" class="w-100">
 			<ng-template #headerTemplate>
-				<div class="font-weight-bolder ltr">
-					<span [ngClass]="{ 'ml-3': currentUserService.getCurrentLanguage().toLowerCase() === LANGUAGE.AR }"
-						>EN: {{ stageTemplate?.translations?.EN?.name }}</span
-					>
-					<span [ngClass]="{ 'ml-3': currentUserService.getCurrentLanguage().toLowerCase() === LANGUAGE.EN }"
-						>AR: {{ stageTemplate?.translations?.AR?.name }}
-					</span>
+				<div class="font-weight-bolder">
+					<div class="d-inline-block">
+						<span class="d-inline-block">AR: </span>
+						<span class="d-inline-block">
+							{{ stageTemplate?.translations?.AR?.name }}
+						</span>
+					</div>
+					<div class="d-inline-block mx-3">
+						<span class="d-inline-block">EN: </span>
+						<span class="d-inline-block">{{ stageTemplate?.translations?.EN?.name }}</span>
+					</div>
 				</div>
 			</ng-template>
 
