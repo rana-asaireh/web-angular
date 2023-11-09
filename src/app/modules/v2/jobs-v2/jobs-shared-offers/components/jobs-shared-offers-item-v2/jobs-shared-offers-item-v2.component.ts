@@ -284,14 +284,20 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		}
 	}
 
-	openOfferLetterModal(offerLetterID: string): void {
-		this.offerLetterService.getItem(offerLetterID).subscribe(
+	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
+		this.offerLetterService.getItem(sharedOffersItem.offer_letter._id).subscribe(
 			(offerLetterItemDetails: OfferLetter) => {
 				const modalReference = this.modalService.open(ModalComponent, { size: 'lg' });
 				modalReference.componentInstance.header = this.translateService.instant(
 					'talent_acquisition.offer_preview',
+					{
+						stage_offer_name: sharedOffersItem.routing_doc_file
+							? sharedOffersItem.routing_doc.name
+							: sharedOffersItem.offer_letter.name,
+					},
 				);
 				modalReference.componentInstance.body = offerLetterItemDetails.content;
+				modalReference.componentInstance.isSubmitButtonShown = false;
 			},
 			() => {},
 		);
