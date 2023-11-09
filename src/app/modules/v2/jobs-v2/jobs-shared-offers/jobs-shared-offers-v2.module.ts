@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { ManPowerPlanModule } from 'src/app/modules/admin/man-power-plan/man-power-plan.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
 import { TalentAcquisitionModule } from 'src/app/modules/admin/talent-acquisition/talent-acquisition.module';
@@ -32,6 +32,7 @@ import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 		SharedModule,
 		TalentAcquisitionModule,
 		ProfileV2Module,
+		NgbTooltipModule,
 	],
 	exports: [],
 })

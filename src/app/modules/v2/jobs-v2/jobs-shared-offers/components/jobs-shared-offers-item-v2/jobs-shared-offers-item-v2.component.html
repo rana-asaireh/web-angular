@@ -194,11 +194,12 @@
 										: sharedOffersItem.offer_file
 								)
 							"
-							label="{{ 'talent_acquisition.download' | translate }} {{
+							[ngbTooltip]="
 								sharedOffersItem.routing_doc_file
 									? sharedOffersItem.routing_doc.name
 									: sharedOffersItem.offer_letter.name
-							}}"
+							"
+							[label]="'talent_acquisition.download' | translate"
 							type="btn-outline-primary"
 							icon="ri-download-cloud-line"
 							[block]="true"
@@ -212,11 +213,12 @@
 							type="btn-outline-primary"
 							(clicked)="openOfferLetterModal(sharedOffersItem.offer_letter._id)"
 							icon="ri-eye-line"
-							label="{{ 'talent_acquisition.view' | translate }} {{
+							[ngbTooltip]="
 								sharedOffersItem.routing_doc_file
 									? sharedOffersItem.routing_doc.name
 									: sharedOffersItem.offer_letter.name
-							}}"
+							"
+							[label]="'talent_acquisition.view' | translate"
 							[block]="true"
 							[isCenter]="false"
 						>
