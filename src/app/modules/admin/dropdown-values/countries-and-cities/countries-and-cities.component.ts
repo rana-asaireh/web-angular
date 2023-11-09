@@ -206,8 +206,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 			this.citySearchQuery.name = data.term;
 		}
 		if (data?.[this.filterKey] !== undefined) {
+			console.log(this.citySearchQuery);
 			this.citySearchQuery.status = data[this.filterKey];
 			this.citiesSelectedFilter = this.citySearchQuery.status;
+			console.log(this.citySearchQuery);
 		}
 		this.citiesPagination.page = 1;
 		this.loadCountryCities();
