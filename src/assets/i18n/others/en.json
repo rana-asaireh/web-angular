@@ -193,6 +193,7 @@
         "copy_url": "Copy URL",
         "more":"More",
         "create_new": "Create New",
-        "finish":"finish"
+        "finish":"finish",
+        "type_something":"Type something"
     }
 }

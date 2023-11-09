@@ -185,6 +185,7 @@
         "all_documents": "كل الملفات",
         "create_new": "انشاء جديد",
         "update_changes": "تحديث التغييرات",
-        "finish":"إنهاء"
+        "finish":"إنهاء",
+        "type_something":"اطبع شيئا"
     }
 }
