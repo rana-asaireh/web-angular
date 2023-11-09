@@ -69,12 +69,14 @@ export class HeaderComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.systemRemainingDays = settings.system_remaining_days;
-			this.isJobseekerViewShown = !(
-				this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
-				this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
-				(this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER &&
-					!this.currentUserService?.getUserData().user.is_user_switched)
-			);
+			this.isJobseekerViewShown =
+				settings?.enable_jobseeker_view &&
+				!(
+					this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
+					this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
+					(this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER &&
+						!this.currentUserService?.getUserData().user.is_user_switched)
+				);
 			this.isShowSystemExpirationDateMsg =
 				settings.enable_expired_system &&
 				settings.system_remaining_days <= 14 &&
