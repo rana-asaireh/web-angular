@@ -1204,6 +1204,8 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "email" : "Email Template",
+        "action" : "Action",
         "document_file_upload" : "Document file upload",
         "officer" : "Officer",
         "optional": "Optional",

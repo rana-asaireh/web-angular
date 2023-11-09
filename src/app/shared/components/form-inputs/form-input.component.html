@@ -9,7 +9,7 @@
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
 		<span
 			*ngIf="
-				input && input.validation && input.validation.required && (input.label || input?.config?.mainRadioLabel)
+				input && input.validation && (input.validation.required  || form.controls?.[input.key]?.hasValidator(Validators.required) ) && (input.label || input?.config?.mainRadioLabel)
 			"
 			[ngbTooltip]="'validation.is_required' | translate"
 			class="text-danger fs-13"

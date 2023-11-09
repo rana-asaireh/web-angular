@@ -20,6 +20,11 @@ export interface AlertTemplate {
 	pre_defined?: boolean;
 	action?: string;
 }
+
+export interface AlertTemplateGetModel {
+	docs: AlertTemplate[];
+}
+
 export interface SmsTemplate extends AlertTemplate {
 	sms_content?: string;
 	sms_enabled?: boolean;

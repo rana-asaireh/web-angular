@@ -1174,6 +1174,8 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "email" : "قالب البريد الالكتروني",
+            "action" : "عمل المرحلة",
             "document_file_upload" : "رفع ملف",
             "optional": "اختياري",
             "initial_signature" : "توقيع الأولي",

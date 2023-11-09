@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
-import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplateGetModel, AlertTemplateGroup } from '@shared/models/templates';
 
 @Injectable({
 	providedIn: 'root',
@@ -44,5 +44,11 @@ export class AlertTemplatesService {
 
 	create(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
 		return this.http.post<AlertTemplate>(apiPaths.admin.alertTemplates.create, emailTemplateData);
+	}
+
+	getCustomEmails(): Observable<AlertTemplateGetModel> {
+		return this.http.get<AlertTemplateGetModel>(apiPaths.admin.alertTemplates.search, {
+			params: { limit: 1000, pre_defined: false },
+		});
 	}
 }

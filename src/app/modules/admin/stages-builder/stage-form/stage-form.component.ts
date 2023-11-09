@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
+import { ActionCategory, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
@@ -190,6 +190,7 @@ export class StageFormComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	templateId?: string;
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	customEmails: { email: string; action: string }[] = [];
 
 	constructor(
 		private route: ActivatedRoute,
@@ -249,6 +250,7 @@ export class StageFormComponent implements OnInit {
 			this.selectedAction =
 				actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) || null;
 		}
+		this.customEmails = this.prepareCustomEmails(stageDetails.custom_emails || []);
 		this.setActionsDropdownOptions(actions);
 		this.form?.patchValue({
 			name: stageDetails?.translations?.EN.name || stageDetails.name,
@@ -310,8 +312,25 @@ export class StageFormComponent implements OnInit {
 		}
 		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 	}
+
 	loadStageInfo(id: string): Observable<Stage> {
 		return this.stagesBuilderService.getStageDetails(id);
+	}
+
+	buildFormForCustomEmails(): void {
+		if (this.customEmails) {
+			this.form?.addControl(
+				'custom_emails',
+				new FormArray(
+					this.customEmails?.map(customEmail => {
+						return new FormGroup({
+							email: new FormControl(customEmail.email),
+							action: new FormControl(customEmail.action),
+						});
+					}),
+				),
+			);
+		}
 	}
 
 	buildForm(): void {
@@ -329,6 +348,15 @@ export class StageFormComponent implements OnInit {
 			this.onSiteCandidateSignature,
 			this.initialSigniture,
 		]);
+	}
+
+	prepareCustomEmails(customEmails: CustomEmail[]): { email: string; action: string }[] {
+		return customEmails.map(customEmail => {
+			return {
+				email: (customEmail?.email_list?.[0].email as string) || '',
+				action: customEmail.action + (customEmail.send_to ? ` - ${customEmail.send_to}` : ''),
+			};
+		});
 	}
 
 	loadActions(): Observable<StageAction[]> {
@@ -411,7 +439,11 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.templateId),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(
+					this.form,
+					this.customEmails,
+					this.templateId,
+				),
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
 					: undefined,
@@ -437,7 +469,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.customEmails, undefined),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
@@ -776,6 +808,14 @@ export class StageFormComponent implements OnInit {
 	}
 
 	openNotificationsModal(): void {
-		this.modalService.open(NotificationsStageModalComponent);
+		const modalReference = this.modalService.open(NotificationsStageModalComponent, {
+			size: 'lg',
+			backdrop: 'static',
+			keyboard: false,
+		});
+		modalReference.componentInstance.customEmails = this.customEmails;
+		modalReference.result.then((customEmails: { email: string; action: string }[]) => {
+			this.customEmails = customEmails;
+		});
 	}
 }
