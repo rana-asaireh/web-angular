@@ -11,6 +11,7 @@ export class PageHeaderWrapperComponent {
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
 	@Input() searchInputValue = '';
+	@Input() title = '';
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
 	@Output() TermUpdated = new EventEmitter();
