@@ -50,12 +50,6 @@ export class UaePassModalComponent {
 					(userData: UserData | User) => {
 						this.modal.close();
 						if ('token' in userData && userData?.token) {
-							this.toastService.show(
-								this.translateService.instant('signup.account_created_and_linked_with_uae_pass'),
-								{
-									classname: 'bg-success text-light',
-								},
-							);
 							this.authService.onLoginPassed();
 						} else {
 							this.toastService.show(this.translateService.instant('signup.created_successfully'), {
