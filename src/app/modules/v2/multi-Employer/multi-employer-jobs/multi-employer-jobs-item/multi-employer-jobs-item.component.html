@@ -7,6 +7,7 @@
 			<div class="font-weight-bold text-dark text-truncate title">
 				{{ jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title }}
 			</div>
+			<div>{{ jobPostItem?.employer?.employer_info?.employer_company?.name }}</div>
 			<div>{{ jobPostItem?.employer | fullName }}</div>
 			<div *ngIf="jobPostItem?.extra_details">
 				{{
