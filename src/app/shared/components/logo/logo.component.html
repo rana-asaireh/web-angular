@@ -1,5 +1,5 @@
 <ng-container *ngIf="!failedToLoadImage && logoFullPath; else defaultProfileIcon">
-	<a *ngIf="clickable && clickable !== 'false'" href="/" class="d-flex py-2">
+	<a *ngIf="clickable && clickable !== 'false'" href="/" class="d-flex">
 		<img [src]="logoFullPath" (error)="failedToLoadImage = true" />
 	</a>
 	<span *ngIf="!clickable || clickable === 'false'" class="d-flex">
