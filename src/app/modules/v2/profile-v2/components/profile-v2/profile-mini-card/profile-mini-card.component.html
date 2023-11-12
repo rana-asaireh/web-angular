@@ -8,11 +8,9 @@
 			>
 				{{ applicantData?.full_name }}
 			</span>
-			<span
-				class="text-primary cursor-pointer text-underlined ml-md-1"
-				(click)="viewProfile(applicantData._id)"
-				>{{ 'talent_acquisition.view_profile' | translate }}</span
-			>
+			<span class="text-primary cursor-pointer text-underlined" (click)="viewProfile(applicantData._id)">{{
+				'talent_acquisition.view_profile' | translate
+			}}</span>
 		</div>
 		<div>
 			{{ 'talent_acquisition.reference_id' | translate }}:
