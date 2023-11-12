@@ -276,6 +276,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	openApproversModal(): void {
 		const modalReference = this.modalService.open(ApproversModalV2Component);
 		modalReference.componentInstance.steps = this.steps;
+
 		modalReference.componentInstance.approvers = this.sharedOffersItem.approvers;
 		if (this.isStatusRejected) {
 			modalReference.componentInstance.reasonClicked.subscribe(() => {
@@ -299,10 +300,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	openReasonMessageModal(): void {
 		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
-		modalReference.componentInstance.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.reason'),
-			isSubmitButtonShown: false,
-		};
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.reasonMessage;
 	}
 }
