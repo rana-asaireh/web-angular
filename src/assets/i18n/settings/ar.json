@@ -1174,6 +1174,18 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "move_next_stage_incharge_custom_email" :"مسؤول عن",
+            "move_next_stage_incharge_second_Level_custom_email" : "مسؤول عن - المستوى 2",
+            "move_next_stage_candidate_custom_email" :"مرشح",
+            "shared_with_agency_custom_email":"وكالة",
+            "medical_checkup_candidate_custom_email" :"مرشح",
+            "medical_checkup_hospital_custom_email" :"مستشفى",
+            "approve_custom_email" : "الموافقة",
+            "reject_custom_email" : "الرفض",
+            "approvers_custom_email_enabled" : "البريد الالكتروني المخصصة للموافقة او الرفض",
+            "medical_checkup_cutom_email_enabled" : "البريد الإلكتروني المخصصة للفحص الطبي",
+            "agency_custom_email_enabled" :"البريد الالكتروني المخصص للمشاركة مع الوكالة",
+            "incharge_custom_email_enabled" : "البريد الالكتروني المخصص في مرحلة نقل المرحلة",   
             "email" : "قالب البريد الالكتروني",
             "action" : "عمل المرحلة",
             "document_file_upload" : "رفع ملف",

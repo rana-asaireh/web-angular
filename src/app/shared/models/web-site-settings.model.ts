@@ -118,6 +118,7 @@ export interface WebsiteSettings {
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
 	login_and_signup_section_visibility: boolean;
+	custom_email_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

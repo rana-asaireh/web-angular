@@ -119,6 +119,7 @@ export interface CheckListItem {
 	current_approver: Approver;
 	level1_incharge?: string[];
 	level2_incharge?: string[];
+	custom_emails?: CustomEmail[];
 }
 
 export interface ActionCategory {

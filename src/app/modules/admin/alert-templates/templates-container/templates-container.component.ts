@@ -43,6 +43,7 @@ export class TemplatesContainerComponent implements OnInit {
 	isCustomTemplates = false;
 	stagesActions!: Option[];
 	currentSystemLanguage = '';
+	isCustomEmailsShown = false;
 	name: DynamicInput = {
 		key: 'name',
 		label: 'settings.email_templates.email_template_name',
@@ -119,6 +120,7 @@ export class TemplatesContainerComponent implements OnInit {
 			this.smsEnabled = settings.sms_settings?.enabled;
 			this.websiteSettings = settings;
 			this.logo = settings.logo;
+			this.isCustomEmailsShown = settings?.custom_email_enabled;
 		});
 	}
 

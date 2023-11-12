@@ -172,6 +172,8 @@ export class StageFormComponent implements OnInit {
 		},
 	};
 
+	isManageNotificationsButtonShown = false;
+
 	offerLettersInputKeyRef = Math.random();
 
 	selectedAction: StageAction | null = null;
@@ -216,6 +218,7 @@ export class StageFormComponent implements OnInit {
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.websiteSettings = webSiteSettings;
+			this.isManageNotificationsButtonShown = this.websiteSettings?.custom_email_enabled;
 		});
 	}
 
@@ -428,6 +431,7 @@ export class StageFormComponent implements OnInit {
 							is_multi_levels_approvers: item.is_multi_levels_approvers,
 							level1_incharge: item.level1_incharge,
 							level2_incharge: item.level2_incharge,
+							custom_emails: item.custom_emails,
 						};
 					}),
 				};

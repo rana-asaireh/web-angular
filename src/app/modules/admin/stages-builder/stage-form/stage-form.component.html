@@ -80,7 +80,11 @@
 							*ngIf="!stageDetails?.fixed"
 						></hyr-form-input>
 						<hyr-button
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
+							*ngIf="
+								isManageNotificationsButtonShown &&
+								selectedAction &&
+								selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD
+							"
 							classes="btn-primary"
 							(clicked)="openNotificationsModal()"
 							label="settings.stages_builder.manage_notifications"
