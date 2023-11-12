@@ -570,7 +570,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	moveToThePreviousStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToPreviousStageModalComponent, {
-			size: 'lg',
+			size: 'md',
 			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
@@ -604,7 +604,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	moveToTheNextStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToNextStageModalComponent, {
-			size: 'lg',
+			size: 'md',
 			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
