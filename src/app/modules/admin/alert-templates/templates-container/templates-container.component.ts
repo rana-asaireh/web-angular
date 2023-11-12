@@ -20,6 +20,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { StageAction } from '@shared/models/stages.model';
 import { StagesBuilderService } from '../../stages-builder/stages-builder.service';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -80,12 +81,14 @@ export class TemplatesContainerComponent implements OnInit {
 
 	getStageActions(): void {
 		this.stageBuilderService.loadActions().subscribe((actions: StageAction[]) => {
-			this.action.options = actions.map(action => {
-				return {
-					_id: action._id,
-					option: action.translations?.[this.currentSystemLanguage]?.name,
-				};
-			});
+			this.action.options = actions
+				.filter((action: StageAction) => action.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD)
+				.map((action: StageAction) => {
+					return {
+						_id: action._id,
+						option: action.translations?.[this.currentSystemLanguage]?.name,
+					};
+				});
 		});
 	}
 

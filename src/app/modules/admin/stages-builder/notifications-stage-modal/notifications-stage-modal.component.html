@@ -5,17 +5,17 @@
 	<div class="pt-4 pb-3 border-bottom">
 		<div class="row" *ngFor="let level of formArray.controls; let index = index">
 			<hyr-dynamic-input-painter
-				class="col-12 col-md-5"
-				[inputData]="emailsDropdown"
-				[formGroup]="levelGroup(index)"
-				[keyReference]="keyReference"
-			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
 				class="col-12 col-md-6"
 				[inputData]="actionsDropdown"
 				[formGroup]="levelGroup(index)"
 				(dropDownChanged)="modifyActionOption($event, index, false)"
 				(dropDownCleared)="modifyActionOption($event, index, true)"
+				[keyReference]="keyReference"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-12 col-md-5"
+				[inputData]="emailsDropdown"
+				[formGroup]="levelGroup(index)"
 				[keyReference]="keyReference"
 			></hyr-dynamic-input-painter>
 			<hyr-button
