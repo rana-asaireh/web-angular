@@ -2,11 +2,11 @@
 	<ul
 		ngbNav
 		#nav="ngbNav"
-		class="d-flex align-content-start w-100 row-gap-1 mb-3 stages-tabs m-0 no-gutters"
+		class="d-flex flex-column flex-lg-row align-content-start w-100 row-gap-1 mb-3 stages-tabs m-0 no-gutters"
 		[(activeId)]="activeTab"
 	>
 		<li
-			class="col-12 col-md-auto"
+			class="col-lg-auto"
 			[ngbNavItem]="HIRING_PROCESS"
 			(click)="changeTab(HIRING_PROCESS)"
 			*ngIf="isHiringProcessTabVisible"
@@ -30,7 +30,7 @@
 				></hyr-application-hiring-process>
 			</ng-template>
 		</li>
-		<li class="col-12 col-md-auto" [ngbNavItem]="PROFILE" (click)="changeTab(PROFILE)" *ngIf="isProfileTabVisible">
+		<li class="col-md-auto" [ngbNavItem]="PROFILE" (click)="changeTab(PROFILE)" *ngIf="isProfileTabVisible">
 			<a ngbNavLink>
 				<i class="ri-user-2-line mr-1"></i>
 				<span>
@@ -42,7 +42,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-12 col-md-auto"
+			class="col-md-auto"
 			[ngbNavItem]="PROCESS_LOGS"
 			(click)="changeTab(PROCESS_LOGS)"
 			*ngIf="isProcessLogsTabVisible"
@@ -60,12 +60,7 @@
 				></hyr-application-process-logs>
 			</ng-template>
 		</li>
-		<li
-			class="col-12 col-md-auto"
-			[ngbNavItem]="TEAM_FEEDS"
-			(click)="changeTab(TEAM_FEEDS)"
-			*ngIf="isTeamFeedsTabVisible"
-		>
+		<li class="col-md-auto" [ngbNavItem]="TEAM_FEEDS" (click)="changeTab(TEAM_FEEDS)" *ngIf="isTeamFeedsTabVisible">
 			<a ngbNavLink>
 				<i class="ri-team-line mr-1"></i>
 				<span>
@@ -80,7 +75,7 @@
 				></hyr-application-team-feeds>
 			</ng-template>
 		</li>
-		<li class="col-12 col-md-auto" [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
+		<li class="col-md-auto" [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
 			<a ngbNavLink>
 				<i class="ri-star-half-line mr-1"></i>
 				<span>
@@ -98,7 +93,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-12 col-md-auto"
+			class="col-md-auto"
 			[ngbNavItem]="QUESTIONNAIRE"
 			(click)="changeTab(QUESTIONNAIRE)"
 			*ngIf="isQuestionnaireTabVisible && application?.questionnaire"
@@ -120,12 +115,7 @@
 				</div>
 			</ng-template>
 		</li>
-		<li
-			class="col-12 col-md-auto"
-			[ngbNavItem]="DOCUMENTS"
-			(click)="changeTab(DOCUMENTS)"
-			*ngIf="isDocumentsTabVisible"
-		>
+		<li class="col-md-auto" [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)" *ngIf="isDocumentsTabVisible">
 			<a ngbNavLink class="text-white rounded-right">
 				<i class="ri-article-line mr-1"></i>
 				<span>

@@ -24,23 +24,27 @@
 				></hyr-registration-form-section-form>
 			</div>
 
-			<div class="d-flex border-top pt-3 mt-3">
-				<hyr-button
-					class="move-btn"
-					size="btn-lg"
-					type="btn-outline-primary"
-					(clicked)="back()"
-					label="others.previous"
-					[disabled]="isSubmitDisabled"
-					*ngIf="activeStepNumber"
-				></hyr-button>
-				<hyr-button
-					class="px-2 move-btn"
-					size="btn-lg"
-					(clicked)="submit()"
-					[disabled]="isSubmitDisabled"
-					[label]="stepsCount === activeStepNumber + 1 ? 'others.submit' : 'others.next'"
-				></hyr-button>
+			<div class="d-flex border-top pt-4 mt-4 justify-content-end">
+				<div class="move-btn mr-2">
+					<hyr-button
+						size="btn-lg"
+						type="btn-outline-primary"
+						(clicked)="back()"
+						label="others.back"
+						[disabled]="isSubmitDisabled"
+						*ngIf="activeStepNumber"
+						[block]="true"
+					></hyr-button>
+				</div>
+				<div class="move-btn">
+					<hyr-button
+						size="btn-lg"
+						(clicked)="submit()"
+						[disabled]="isSubmitDisabled"
+						[label]="stepsCount === activeStepNumber + 1 ? 'others.finish' : 'others.next'"
+						[block]="true"
+					></hyr-button>
+				</div>
 			</div>
 		</div>
 	</div>

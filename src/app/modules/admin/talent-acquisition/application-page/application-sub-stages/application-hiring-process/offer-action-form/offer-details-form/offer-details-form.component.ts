@@ -499,7 +499,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						this.offerBenefitsModal.dismiss();
 					}
 					this.offerBenefitsModal = this.modalService.open(OfferBenefitsModalComponent, {
-						size: 'lg',
 						centered: true,
 					});
 					this.offerBenefitsModal.componentInstance.benefits = data.all_benefits;

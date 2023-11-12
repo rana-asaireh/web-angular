@@ -33,11 +33,15 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 })
 export class StageFormComponent implements OnInit {
 	id = '';
+	today = new Date();
 	form: FormGroup | null = null;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.stages_builder.en_stage_name',
+		label: '',
 		placeholder: 'settings.stages_builder.enter_stage_name',
+		config: {
+			hideTopLabel: true,
+		},
 		validation: {
 			required: true,
 		},
@@ -46,6 +50,9 @@ export class StageFormComponent implements OnInit {
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',
 		placeholder: 'settings.stages_builder.enter_stage_name',
+		config: {
+			hideTopLabel: true,
+		},
 		validation: {
 			required: true,
 		},
@@ -77,7 +84,7 @@ export class StageFormComponent implements OnInit {
 		key: 'action',
 		label: 'associated_action',
 		options: [],
-		config: { translationsPrefix: 'settings.stages_builder' },
+		config: { translationsPrefix: 'settings.stages_builder', hideTopLabel: true },
 	});
 	withRoutingDoc: InputBase<boolean> = new Checkbox({
 		key: 'with_routing_doc',
@@ -121,14 +128,6 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-	allowedJoiningDates: DynamicInput = {
-		key: 'allowed_joining_days',
-		label: 'settings.stages_builder.allowed_joining_days',
-		type: INPUT_BUILDER_TYPES.DATE,
-		config: {
-			days: true,
-		},
-	};
 	offerLetters: DynamicInput = {
 		key: 'offer_letters',
 		label: 'settings.stages_builder.offer_letters',
@@ -167,6 +166,17 @@ export class StageFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+		},
+	};
+
+	joiningDates: DynamicInput = {
+		key: 'allowed_joining_days',
+		label: 'settings.stages_builder.salary_to_be_offered',
+		type: INPUT_BUILDER_TYPES.DATE,
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+			days: true,
 		},
 	};
 
@@ -757,5 +767,13 @@ export class StageFormComponent implements OnInit {
 				this.form?.get(key)?.enable();
 			});
 		}
+	}
+
+	translateUsers(users: string[]): string {
+		return users
+			.map(user => {
+				return this.translate.instant(`settings.stages_builder.${user.toLowerCase()}`);
+			})
+			.join(this.translate.instant('others.comma') + ' ');
 	}
 }

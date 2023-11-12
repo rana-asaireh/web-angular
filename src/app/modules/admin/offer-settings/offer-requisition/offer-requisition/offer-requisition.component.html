@@ -8,8 +8,8 @@
 			icon="ri-flow-chart"
 			[formGroup]="formGroup"
 			[input]="inRangeOrgCheckBox"
-			controlName="in_range_org_check"
 			(itemClicked)="orgStructureModal(true)"
+			(checkboxUpdated)="toggleCheckboxInTheSameSectionOff({ checkboxKey: inRangeFixedCheckBox.key })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 
@@ -18,8 +18,8 @@
 			icon="ri-list-settings-line"
 			[formGroup]="formGroup"
 			[input]="inRangeFixedCheckBox"
-			controlName="in_range_fixed_check"
 			(itemClicked)="viewFixed({ inRange: true })"
+			(checkboxUpdated)="toggleCheckboxInTheSameSectionOff({ checkboxKey: inRangeOrgCheckBox.key })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 	</div>
@@ -33,8 +33,8 @@
 			icon="ri-flow-chart"
 			[formGroup]="formGroup"
 			[input]="aboveRangeOrgCheckBox"
-			controlName="above_range_org_check"
 			(itemClicked)="orgStructureModal(false)"
+			(checkboxUpdated)="toggleCheckboxInTheSameSectionOff({ checkboxKey: aboveRangeFixedCheckBox.key })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 
@@ -43,8 +43,8 @@
 			icon="ri-list-settings-line"
 			[formGroup]="formGroup"
 			[input]="aboveRangeFixedCheckBox"
-			controlName="above_range_fixed_check"
 			(itemClicked)="viewFixed({ inRange: false })"
+			(checkboxUpdated)="toggleCheckboxInTheSameSectionOff({ checkboxKey: aboveRangeOrgCheckBox.key })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 	</div>
