@@ -17,7 +17,7 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 		title: '',
 		isSubmitButtonShown: false,
 		isCloseButtonShown: false,
-		isWithBorder: true,
+		isHeaderWithBorder: true,
 	};
 	rejectedInterview = false;
 	acceptedInterview = false;
