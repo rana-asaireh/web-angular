@@ -2,3 +2,19 @@
 .skill-level {
 	font-size: inherit;
 }
+
+.skill {
+	display: flex !important;
+	flex-wrap: wrap !important;
+}
+
+.skiil-name-f {
+	flex-grow: 2;
+	max-width: 66%;
+	word-wrap: break-word;
+}
+
+.skill-level-s {
+	flex-grow: 1;
+	word-wrap: break-word;
+}
