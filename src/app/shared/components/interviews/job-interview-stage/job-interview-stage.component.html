@@ -1,5 +1,5 @@
 <div class="row no-gutters" *ngIf="interview">
-	<div>
+	<div class="d-flex flex-column gap-2">
 		<h6>{{ 'job_seeker.interview_details' | translate }}</h6>
 
 		<div class="mb-1">
@@ -127,14 +127,3 @@
 	<hyr-button (clicked)="selectInterviewTime()" class="mt-auto mx-2" label="others.submit"></hyr-button>
 	<hyr-button class="mt-auto" label="talent_acquisition.reject" (clicked)="rejectBulkInterview()"></hyr-button>
 </div>
-
-<ng-template #interviewDateTimePopup>
-	<div
-		*ngIf="selectedInterview"
-		class="p-3 justify-content-center text-center"
-		[innerHtml]="getInterviewTimeString(selectedInterview)"
-	></div>
-	<div class="d-flex justify-content-center p-3">
-		<hyr-button (clicked)="closeInterviewDateTimePopup()" label="talent_acquisition.cancel"></hyr-button>
-	</div>
-</ng-template>

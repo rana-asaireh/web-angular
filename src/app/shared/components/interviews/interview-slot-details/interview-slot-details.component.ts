@@ -89,38 +89,6 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 		this.interviewLink = getClickableLink(this.activeInterview.details.online_meetings[0].link);
 	}
 
-	getInterviewTimeString(interview?: InterviewSlotGET): void {
-		if (!interview?.time_slots?.length) {
-			return;
-		}
-
-		const timeSlots = interview.time_slots.map((slot: string) => {
-			return { time: slot };
-		});
-		// append the time which is already picked from applications. into the timeslots.
-		if (interview?.applications?.length) {
-			interview.applications.forEach(application => {
-				if (application?.time) {
-					timeSlots.push(application);
-				}
-			});
-		}
-		const rows: string[][] = [];
-		// const headers = [
-		// 	this.translateService.instant('talent_acquisition.time_slots'),
-		// 	this.translateService.instant('talent_acquisition.candidates'),
-		// ];
-		timeSlots
-			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
-			.forEach(item => {
-				rows.push([
-					UTCToTimezone(item.time.toString(), interview.timezone || '', this.localizedDatePipe),
-					this.getApplicationLink(item),
-				]);
-			});
-		this.interviewTimeString = rows;
-	}
-
 	getApplicationLink(slot: { time: string; jobseeker?: string; application?: string }): string {
 		return slot?.application
 			? `<a href='/admin/talent-acquisition/application-details/${slot?.application}'> ${
@@ -130,9 +98,11 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 	}
 	openTimeDetailsForInterview(interview: InterviewSlotGET): void {
 		this.selectedInterview = interview;
-		this.getInterviewTimeString(interview);
+		const timeSlots = interview.time_slots.map((slot: any) => {
+			return { time: slot, link: this.getApplicationLink(slot), timezone: interview.timezone };
+		});
 		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
-		interviewDateTimePopUp.componentInstance.timeSlots = this.interviewTimeString;
+		interviewDateTimePopUp.componentInstance.timeSlots = timeSlots;
 		interviewDateTimePopUp.result.then(
 			() => {},
 			() => {},

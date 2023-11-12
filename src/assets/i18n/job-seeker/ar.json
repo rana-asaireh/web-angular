@@ -233,6 +233,7 @@
         "rejected_interview": "مقابلة مرفوضة",
         "pending_recruiter_action": "في انتظار إجراء مسؤول التوظيف",
         "accept_interview_confirmation_title": "قبول المقابلة",
+        "accept_reject_interview_title": "قبول/رفض المقابلة",
         "accept_interview_confirmation_body": "هل أنت متأكد أنك تريد قبول هذه المقابلة؟",
         "select_time_slot": "اختر وقت مناسب",
         "select_time": "اختر وقت",

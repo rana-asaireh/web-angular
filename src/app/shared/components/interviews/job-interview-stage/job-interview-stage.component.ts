@@ -38,7 +38,7 @@ import { getClickableLink } from '@shared/utilities/url';
 
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { listToHtmlTable } from '@shared/utilities/interview-utils';
+import { InterviewDateTimePopUpComponent } from '../interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -219,33 +219,12 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		}
 	}
 	openTimeDetailsForInterview(interview: InterviewGETModel): void {
-		this.selectedInterview = interview;
-		this.dateTimeDetailsForInterviewModalReference = this.modalService.open(this.interviewDateTimePopup, {
-			size: 'sm',
-			centered: true,
-		});
-		this.dateTimeDetailsForInterviewModalReference.result.then(
+		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
+		interviewDateTimePopUp.componentInstance.timeSlots = interview.slots;
+		interviewDateTimePopUp.result.then(
 			() => {},
 			() => {},
 		);
-	}
-	closeInterviewDateTimePopup(): void {
-		this.dateTimeDetailsForInterviewModalReference.close();
-	}
-	getInterviewTimeString(interview?: InterviewGETModel): string {
-		if (!interview || !interview?.slots?.length) {
-			return '';
-		}
-		const rows: string[][] = [];
-		const headers = [this.translate.instant('talent_acquisition.time_slots')];
-		interview.slots
-			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
-			.forEach(slot => {
-				rows.push([
-					UTCToTimezone(slot.time.toString(), interview.details.timezone || '', this.localizedDatePipe),
-				]);
-			});
-		return listToHtmlTable([headers, ...rows]);
 	}
 
 	rescheduleInterview(): void {
