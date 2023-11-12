@@ -94,7 +94,7 @@ export class UserCardComponent implements OnInit {
 	checkIfCanShowJobseekerViewButton(): void {
 		const currentUserType = this.currentUserService.getUserType();
 		this.isJobseekerViewShown = !!(
-			this.websiteSettings?.enable_jobseeker_view &&
+			this.websiteSettings?.jobseeker_view_enabled &&
 			!(
 				currentUserType === USER_TYPES.SYSTEM ||
 				currentUserType === this.userTypes.AGENCY ||

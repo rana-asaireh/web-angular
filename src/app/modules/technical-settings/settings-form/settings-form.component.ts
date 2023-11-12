@@ -204,7 +204,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	enableToggleUser: DynamicInput = {
-		key: 'enable_jobseeker_view',
+		key: 'jobseeker_view_enabled',
 		label: 'technical_settings.enable_toggle_user',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -1210,7 +1210,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_seeker_can_see_current_process_stage =
 				websiteSettings.job_seeker_can_see_current_process_stage;
 			formValue.job_seeker_can_reschedule_interview = websiteSettings.job_seeker_can_reschedule_interview;
-			formValue.enable_jobseeker_view = websiteSettings.enable_jobseeker_view;
+			formValue.jobseeker_view_enabled = websiteSettings.jobseeker_view_enabled;
 			formValue.enable_jobseeker_view_as_internal = websiteSettings.enable_jobseeker_view_as_internal;
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
@@ -1526,9 +1526,9 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_current_process_stage:
 					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
 				job_seeker_can_reschedule_interview: this.formGroup.value.job_seeker_can_reschedule_interview || false,
-				enable_jobseeker_view: this.formGroup.value.enable_jobseeker_view || false,
+				jobseeker_view_enabled: this.formGroup.value.jobseeker_view_enabled || false,
 				enable_jobseeker_view_as_internal:
-					(this.formGroup.value.enable_jobseeker_view &&
+					(this.formGroup.value.jobseeker_view_enabled &&
 						this.formGroup.value.enable_jobseeker_view_as_internal) ||
 					false,
 				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,

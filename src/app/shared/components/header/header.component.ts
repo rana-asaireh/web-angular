@@ -70,7 +70,7 @@ export class HeaderComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.systemRemainingDays = settings.system_remaining_days;
 			this.isJobseekerViewShown =
-				settings?.enable_jobseeker_view &&
+				settings?.jobseeker_view_enabled &&
 				!(
 					this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
 					this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
