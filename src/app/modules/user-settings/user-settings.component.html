@@ -1,5 +1,5 @@
 <ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="router.url">
-	<li ngbNavItem domId="/user-settings/change-password">
+	<li ngbNavItem domId="/user-settings/change-password" *ngIf="websiteSettings?.login_and_signup_section_visibility">
 		<a ngbNavLink routerLink="change-password">{{ 'user_settings.change_password' | translate }}</a>
 	</li>
 	<li ngbNavItem domId="/user-settings/change-profile-picture" *ngIf="!isSiteEmployer">

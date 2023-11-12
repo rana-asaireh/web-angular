@@ -28,6 +28,9 @@ export class LoginFormComponent implements OnInit {
 	@Input() errorMsg = '';
 	@Input() loginProviders: ServiceProvider[] = [];
 	@Input() isPasswordExpired = false;
+	@Input() isDefaultAuthVisible = false;
+	@Input() isUaePass = false;
+	@Input() uaePassLoginProvider?: ServiceProvider;
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() expiredLinkClicked = new EventEmitter<any>();
 	@Output() facebookLoginSubmitted = new EventEmitter<void>();
@@ -109,16 +112,18 @@ export class LoginFormComponent implements OnInit {
 			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
 		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
 			this.authService.loginToSSO();
-		} else if (loginProvider.name === LOGIN_PROVIDERS.UAE_PASS) {
-			this.loginWithUaePass(loginProvider);
 		}
 	}
 
-	loginWithUaePass(loginProvider: ServiceProvider): void {
-		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${
-			loginProvider.required_fields?.client_id
-		}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
-			window.location.origin
-		}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
+	loginWithUaePass(): void {
+		if (this.uaePassLoginProvider) {
+			window.location.href = `${
+				this.uaePassLoginProvider.required_fields?.url
+			}/idshub/authorize?response_type=code&client_id=${
+				this.uaePassLoginProvider.required_fields?.client_id
+			}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
+				window.location.origin
+			}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
+		}
 	}
 }

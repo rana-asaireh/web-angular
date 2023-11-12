@@ -1,51 +1,75 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="form">
-	<div class="my-3">
-		<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
-	</div>
-	<div class="my-3">
-		<hyr-form-input [input]="password" [form]="form" class="my-5" id="password"></hyr-form-input>
-	</div>
-	<div class="d-flex flex-row justify-content-between align-items-center mb-4 fs-11">
-		<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
-		<a routerLink="/auth/forget-password" id="forget-password" class="d-flex flex-column">
-			<span>{{ 'login.forget_password' | translate }}</span>
-			<span *ngIf="!websiteSettings.enable_multi_factor_authentication_through_email">{{
-				'login.reset_multi_factor_code' | translate
-			}}</span>
-		</a>
-	</div>
-	<span class="text-danger fs-12" *ngIf="errorMsg && !isPasswordExpired">{{
-		'validation.' + errorMsg | translate
-	}}</span>
-	<hyr-button
-		*ngIf="isPasswordExpired"
-		label="login.send_reset_link"
-		type="button"
-		classes="btn-primary w-100 my-3"
-		(clicked)="expiredLinkClicked.emit(form?.value?.email)"
-	></hyr-button>
-	<hyr-button
-		label="login.sign_in"
-		type="submit"
-		class="w-100 my-2"
-		id="submit-btn"
-		[loading]="isLoading"
-		[classes]="'btn-primary w-100'"
-		[disabled]="!form.valid || isLoading"
-	></hyr-button>
-	<div
-		class="login-divider w-100"
-		attr.data-label="{{ 'others.or' | translate }}"
-		*ngIf="loginProviders.length"
-	></div>
+	<ng-container *ngIf="isDefaultAuthVisible || isUaePass">
+		<div class="my-3">
+			<hyr-form-input [input]="email" [form]="form" class="my-5" id="email"></hyr-form-input>
+		</div>
+		<div class="my-3">
+			<hyr-form-input [input]="password" [form]="form" class="my-5" id="password"></hyr-form-input>
+		</div>
+		<div class="d-flex flex-row justify-content-between align-items-center mb-4 fs-11">
+			<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
+			<a
+				routerLink="/auth/forget-password"
+				id="forget-password"
+				class="d-flex flex-column"
+				*ngIf="isUaePass || isDefaultAuthVisible"
+			>
+				<span>{{ 'login.forget_password' | translate }}</span>
+				<span *ngIf="!websiteSettings.enable_multi_factor_authentication_through_email && !isUaePass">{{
+					'login.reset_multi_factor_code' | translate
+				}}</span>
+			</a>
+		</div>
+		<span class="text-danger fs-12" *ngIf="errorMsg && !isPasswordExpired">{{
+			'validation.' + errorMsg | translate
+		}}</span>
+		<hyr-button
+			*ngIf="isPasswordExpired"
+			label="login.send_reset_link"
+			type="button"
+			classes="btn-primary w-100 my-3"
+			(clicked)="expiredLinkClicked.emit(form?.value?.email)"
+		></hyr-button>
+		<hyr-button
+			[label]="isUaePass ? 'login.link_with_uae_pass' : 'login.sign_in'"
+			type="submit"
+			class="w-100 my-2"
+			id="submit-btn"
+			[loading]="isLoading"
+			[classes]="'btn-primary w-100'"
+			[disabled]="!form.valid || isLoading"
+		></hyr-button>
+		<div
+			class="login-divider w-100"
+			attr.data-label="{{ 'others.or' | translate }}"
+			*ngIf="loginProviders.length"
+		></div>
+	</ng-container>
+
+	<ng-container *ngIf="!isDefaultAuthVisible && uaePassLoginProvider && !isUaePass">
+		<hyr-uae-pass-button
+			[currentLanguage]="currentLanguage"
+			[disabled]="isLoading"
+			class="w-100"
+			(click)="loginWithUaePass()"
+		></hyr-uae-pass-button>
+		<div
+			class="login-divider w-100"
+			attr.data-label="{{ 'others.or' | translate }}"
+			*ngIf="loginProviders.length"
+		></div>
+	</ng-container>
+
 	<div class="d-flex flex-column align-items-center" *ngIf="loginProviders.length">
 		<button
-			*ngFor="let loginProvider of loginProviders"
+			*ngFor="let loginProvider of loginProviders; let last = last"
 			[ngClass]="
-				'btn btn-primary social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
+				'btn btn-primary social-login-btn text-white d-flex align-items-center justify-content-center w-100 ' +
 				loginProvider.name +
 				' ' +
-				currentLanguage
+				currentLanguage +
+				' ' +
+				(last ? '' : 'mb-2')
 			"
 			(click)="loginByProvider(loginProvider)"
 			type="button"
@@ -57,14 +81,33 @@
 			/>
 			<span>{{ 'login.continue_with_' + loginProvider.name | translate }}</span>
 		</button>
+		<hyr-uae-pass-button
+			*ngIf="uaePassLoginProvider && isDefaultAuthVisible"
+			[currentLanguage]="currentLanguage"
+			[disabled]="isLoading"
+			class="w-100"
+			(click)="loginWithUaePass()"
+		></hyr-uae-pass-button>
 	</div>
-	<div class="text-center mb-4 font-weight-bold mt-4">
-		<span>{{ 'login.dont_have_account' | translate }}</span>
-		<a
-			[routerLink]="this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'"
-			id="signup"
-		>
-			{{ 'signup.register' | translate }}
-		</a>
+	<ng-container *ngIf="isDefaultAuthVisible">
+		<div class="text-center mb-4 font-weight-bold mt-4">
+			<span>{{ 'login.dont_have_account' | translate }}</span>
+			<a
+				[routerLink]="this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'"
+				id="signup"
+			>
+				{{ 'signup.register' | translate }}
+			</a>
+		</div>
+	</ng-container>
+	<div *ngIf="isUaePass" class="text-center mb-4 mt-4 fs-12">
+		{{ 'login.uae_pass_hint_3' | translate }}
 	</div>
 </form>
+
+<div
+	*ngIf="!isDefaultAuthVisible && !loginProviders.length && !uaePassLoginProvider"
+	class="d-flex justify-content-center"
+>
+	<span>{{ 'technical_settings.no_login_options' | translate }}</span>
+</div>

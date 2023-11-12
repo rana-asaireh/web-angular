@@ -4,15 +4,18 @@
 	</h5>
 </div>
 <div class="modal-body">
-	<div class="d-flex flex-column pt-2 benefits-container" *ngIf="benefits">
-		<div class="p-2 bg-white primary-border mb-2" *ngFor="let benefit of benefits; let index = index">
+	<div class="d-flex flex-column pt-2 benefits-container" *ngIf="calculatedBenefits">
+		<div
+			class="p-2 bg-white primary-border mb-2"
+			*ngFor="let benefit of calculatedBenefits.all_benefits; let index = index"
+		>
 			<div class="d-flex flex-column w-100">
 				<div class="d-flex mb-1 justify-content-between">
 					<label class="font-weight-bold text-headings">
 						{{ 'settings.offer_settings.benefit' | translate }} {{ index + 1 }}
 					</label>
 					<hyr-button
-						(clicked)="activeModal.close(benefit)"
+						(clicked)="activeModal.close({benefits : benefit,defaultBenefits : calculatedBenefits?.default_all_benefits?.[index]})"
 						type="button"
 						classes="btn-primary btn-sm"
 						label="others.select"

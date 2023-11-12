@@ -59,6 +59,7 @@ function moduleHttpLoaderFactory(http: HttpClient): any {
 			{ baseTranslateUrl, moduleName: 'inviews', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'privacy', pathTemplate },
 			{ baseTranslateUrl, moduleName: 'terms-and-conditions', pathTemplate },
+			{ baseTranslateUrl, moduleName: 'nouns', pathTemplate },
 		],
 	};
 	return new ModuleTranslateLoader(http, options);

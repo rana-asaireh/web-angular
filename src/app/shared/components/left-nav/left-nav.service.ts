@@ -89,7 +89,9 @@ export class LeftNavService {
 				id: '5',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
-				link: '/user-settings/change-password',
+				link: `/user-settings/${
+					websiteSettings.login_and_signup_section_visibility ? 'change-password' : 'change-profile-picture'
+				}`,
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
@@ -641,7 +643,7 @@ export class LeftNavService {
 					{
 						title: 'settings.exportable_fields.exportable_fields_menu_item',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EXPORTABLE_FIELDS_LIST),
-						link: '',
+						link: '/admin/exportable-fields',
 						children: [
 							{
 								title: `settings.exportable_fields.${EXPORTABLE_FIELD_TYPE.JOB_POST}_exportable_fields`,

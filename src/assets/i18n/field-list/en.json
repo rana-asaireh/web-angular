@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "saudi_id" : "Saudi ID",
         "job_title":"Job Title",
         "full_name_in_ar" :"Arabic Full Name",
         "first_name_ar" :"Arabic First Name",
@@ -87,6 +88,7 @@
         "mobile_number": "Mobile Number",
         "visual_information": "Visual Information",
         "enter_company_name": "Enter Company Name",
+        "stage_status": "Stage Status",
         "marital_status": "Marital Status",
         "gender": "Gender",
         "title": "Title",

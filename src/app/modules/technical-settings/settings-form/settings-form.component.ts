@@ -496,6 +496,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	signUpDomainRestriction: DynamicInput = {
+		key: 'user_domain_restriction',
+		label: 'technical_settings.user_domain_restriction',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -560,6 +570,17 @@ export class SettingsFormComponent implements OnInit {
 	abilityToShowExEmployee: DynamicInput = {
 		key: 'ability_to_show_is_ex_employee',
 		label: 'technical_settings.ability_to_show_is_ex_employee',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold',
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
+	loginAndSignupSectionVisibility: DynamicInput = {
+		key: 'login_and_signup_section_visibility',
+		label: 'technical_settings.login_and_signup_section_visibility',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			labelClasses: 'font-weight-bold',
@@ -1205,12 +1226,14 @@ export class SettingsFormComponent implements OnInit {
 			formValue.inviews_secret_key = websiteSettings.inviews_settings?.required_fields?.secret_key;
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
+			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
 			formValue.filter_by_org = !!websiteSettings.filter_by_org;
 			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
 			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
 			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
 			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
+			formValue.login_and_signup_section_visibility = websiteSettings?.login_and_signup_section_visibility;
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
@@ -1295,6 +1318,15 @@ export class SettingsFormComponent implements OnInit {
 			this.companyDomain = {
 				...this.companyDomain,
 				options: websiteSettings?.company_domain?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.signUpDomainRestriction = {
+				...this.signUpDomainRestriction,
+				options: websiteSettings?.user_domain_restriction?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1520,12 +1552,21 @@ export class SettingsFormComponent implements OnInit {
 						}
 						return domain.label;
 					}),
+				user_domain_restriction: this.formGroup
+					.getRawValue()
+					.user_domain_restriction?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 				filter_by_org: this.formGroup.value.filter_by_org,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,
 				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
 				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
+				login_and_signup_section_visibility: this.formGroup.value.login_and_signup_section_visibility,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,

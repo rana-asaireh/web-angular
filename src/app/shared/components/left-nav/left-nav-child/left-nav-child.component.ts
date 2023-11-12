@@ -12,7 +12,11 @@ export class LeftNavChildComponent implements OnInit {
 	@Output() clicked = new EventEmitter();
 	constructor(private router: Router) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		if (this.section?.children?.length) {
+			this.hasActiveChild();
+		}
+	}
 
 	isWithChildren(child: LeftNavChild): boolean {
 		return !!(child.children && child.children.length);
@@ -27,6 +31,15 @@ export class LeftNavChildComponent implements OnInit {
 
 	isActiveChild(child: LeftNavChild): boolean {
 		return child.link === this.router.url /*  || this.thereIsActiveChild(child) */;
+	}
+
+	hasActiveChild(): void {
+		const activeChild = (this.section?.children || []).find(child => {
+			return location.pathname.includes(child.link);
+		});
+		if (activeChild) {
+			activeChild.expanded = true;
+		}
 	}
 
 	/* 	thereIsActiveChild(child: LeftNavChild | LeftNavItem) {

@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit, NgZone, OnDestroy } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -21,12 +21,14 @@ import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component';
+import { LOGIN_USER_TYPES } from '@shared/constants/users';
+import { Subscription } from 'rxjs';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
 	styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
@@ -37,6 +39,9 @@ export class LoginComponent implements OnInit {
 	RESET_PASSWORD = 'resetPassword';
 	websiteSettings!: WebsiteSettings;
 	uaePassAccessToken?: string;
+	isDefaultAuthVisible = false;
+	queryParamsSubscription?: Subscription;
+	uaePassLoginProvider?: ServiceProvider;
 
 	constructor(
 		private authService: AuthService,
@@ -78,10 +83,19 @@ export class LoginComponent implements OnInit {
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.loadLoginProviders();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
 			this.websiteSettings = result;
+			this.isDefaultAuthVisible =
+				result.login_and_signup_section_visibility ||
+				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
 		});
+		this.loadLoginProviders();
+	}
+
+	ngOnDestroy(): void {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
 	}
 
 	loadLoginProviders(): void {
@@ -102,7 +116,10 @@ export class LoginComponent implements OnInit {
 					this.initUaePass();
 				}
 			}
-			this.loginProviders = data;
+			this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
+			this.loginProviders = this.isDefaultAuthVisible
+				? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
+				: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
 		});
 	}
 
@@ -147,7 +164,10 @@ export class LoginComponent implements OnInit {
 
 	initUaePass(): void {
 		this.uaePassAccessToken = undefined;
-		this.activatedRoute.queryParams.subscribe(queryParams => {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
+		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
 			if (queryParams.code) {
 				this.isLoading = true;
 				this.authService.uaePassLogin(queryParams.code).subscribe(
@@ -169,10 +189,6 @@ export class LoginComponent implements OnInit {
 						this.authService.uaePassLogout(this.websiteSettings);
 					},
 				);
-			} else if (queryParams.error_description) {
-				this.toastService.show(queryParams.error_description, {
-					classname: 'bg-danger text-light',
-				});
 			} else if (queryParams.token) {
 				this.uaePassAccessToken = queryParams.token;
 			} else if (queryParams.error) {
@@ -182,15 +198,21 @@ export class LoginComponent implements OnInit {
 					this.toastService.show(this.translateService.instant(`login.user_cancelled_login`), {
 						classname: 'bg-danger text-light',
 					});
-					this.router.navigate([], {
-						queryParams: {
-							error: null,
-							state: null,
-							sp: null,
-							tenantDomain: null,
-						},
-						queryParamsHandling: 'merge',
-					});
+					setTimeout(() => {
+						this.router.navigate([], {
+							queryParams: {
+								error: null,
+								state: null,
+								sp: null,
+								tenantDomain: null,
+							},
+							queryParamsHandling: 'merge',
+						});
+					}, TOAST_DEFAULT_DELAY);
+				});
+			} else if (queryParams.error_description) {
+				this.toastService.show(queryParams.error_description, {
+					classname: 'bg-danger text-light',
 				});
 			}
 		});
@@ -204,11 +226,6 @@ export class LoginComponent implements OnInit {
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {
-					if (loginData.uae_pass_token) {
-						this.toastService.show(this.translateService.instant('login.account_linked_with_uae_pass'), {
-							classname: 'bg-success text-light',
-						});
-					}
 					this.setUserData(data.userData, data.rememberMe);
 				}
 			},
