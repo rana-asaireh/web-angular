@@ -74,7 +74,7 @@
 			<div class="col-8 d-flex flex-wrap flex-xl-nowrap align-self-baseline justify-content-end px-0">
 				<div
 					*ngIf="type === JOBS_TABS.JOB_REQUISITIONS"
-					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded padding mr-1 col-lg-4 mb-1 col-12 px-0"
+					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded box-container col-12 col-lg-4 mr-1 mb-1 px-0"
 				>
 					<div class="font-weight-bold text-headings f-16">
 						{{ jobPost?.closed_vacancies || 0 }}
@@ -83,7 +83,7 @@
 				</div>
 
 				<div
-					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded padding col-lg-4 mb-1 col-12 px-0"
+					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded box-container col-12 col-lg-4 mb-1 px-0"
 				>
 					<div class="font-weight-bold text-headings f-16">
 						{{ jobPost.basic_details.number_of_vacancies }}
@@ -97,7 +97,7 @@
 						jobPost.extra_details?.expected_monthly_salary_to ||
 						jobPost.extra_details?.expected_monthly_salary_from
 					"
-					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded padding col-lg-4 mb-1 ml-1 col-12 px-0"
+					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded box-container col-12 col-lg-4 mb-1 ml-1 px-0"
 				>
 					<div class="d-flex">
 						<span class="mr-2">{{
