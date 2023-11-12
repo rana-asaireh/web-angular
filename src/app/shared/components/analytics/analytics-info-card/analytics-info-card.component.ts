@@ -2,11 +2,11 @@ import { Component, Input, ContentChild, TemplateRef } from '@angular/core';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
-	selector: 'hyr-dashboard-info-card',
-	templateUrl: './dashboard-info-card.component.html',
-	styleUrls: ['./dashboard-info-card.component.scss'],
+	selector: 'hyr-analytics-info-card',
+	templateUrl: './analytics-info-card.component.html',
+	styleUrls: ['./analytics-info-card.component.scss'],
 })
-export class DashBoardInfoCardComponent {
+export class AnalyticsInfoCardComponent {
 	@Input() info?: {
 		count: number;
 		description: string;

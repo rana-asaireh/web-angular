@@ -22,12 +22,12 @@
 						</ng-template>
 						<ng-template #itemTemplate>
 							<div class="mt-1">
-								<hyr-dashboard-info-card
+								<hyr-analytics-info-card
 									[info]="{
 										count: allData?.total_number_of_budgeted_vacancies_in_year,
 										description: 'dashboard.no_of_budgeted_vacancies'
 									}"
-								></hyr-dashboard-info-card>
+								></hyr-analytics-info-card>
 							</div>
 						</ng-template>
 					</hyr-primary-card-wrapper>
@@ -41,12 +41,12 @@
 							</span>
 						</ng-template>
 						<ng-template #itemTemplate>
-							<hyr-dashboard-info-card
+							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.avg_days_to_approve,
 									description: 'dashboard.time_to_approve_requisition'
 								}"
-							></hyr-dashboard-info-card>
+							></hyr-analytics-info-card>
 						</ng-template>
 					</hyr-primary-card-wrapper>
 				</div>
@@ -89,13 +89,13 @@
 									<span class="border-bottom pb-3 mb-3 font-weight-bolder px-3">
 										{{ 'dashboard.average_time_to_publish_job' | translate }}
 									</span>
-									<hyr-dashboard-info-card
+									<hyr-analytics-info-card
 										class="px-3"
 										[info]="{
 											count: 531,
 											description: 'dashboard.time_to_publish_job_initial_requisition'
 										}"
-									></hyr-dashboard-info-card>
+									></hyr-analytics-info-card>
 								</div>
 							</div>
 							<div class="col-12 col-xl-5 border-left pl-4 pr-3 pt-3 pb-4 bg-info-5 rounded-bottom">

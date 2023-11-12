@@ -51,6 +51,8 @@ export class TalentAcquisitionService {
 		REVIEWED_STAGES: 'Applications Received By Stage',
 		SUCCESS_RATIO: 'Success Ratio',
 		DAYS_TO_HIRE: 'Days To Hire',
+		RECRUITMENT_FUNNEL: 'Recruitment Funnel',
+		LENGTH_OF_RECRUITMENT_FUNNEL: 'lengthOfRecruitmentProcess',
 	};
 
 	propagatestageToViewObservable(stageToView: Stage): void {
@@ -616,16 +618,36 @@ export class TalentAcquisitionService {
 			this.MORE_ANALYSIS.DAYS_TO_HIRE,
 		];
 
+		const stairsChart = [this.MORE_ANALYSIS.RECRUITMENT_FUNNEL];
+
+		const dropletsChart = [this.MORE_ANALYSIS.LENGTH_OF_RECRUITMENT_FUNNEL];
+
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
 			map((data: any) => {
 				const otherBarsData = data.filter((item: any) => {
 					return otherBars.includes(item.name);
 				});
 
-				const mainBarsData = data.filter((item: any) => {
-					return !otherBars.includes(item.name);
+				const stairsChartData = data.filter((item: any) => {
+					return stairsChart.includes(item.name);
 				});
 
+				const dropletChartsData = data.filter((item: any) => {
+					return dropletsChart.includes(item.name);
+				});
+
+				const mainBarsData = data.filter((item: any) => {
+					return !(
+						otherBars.includes(item.name) ||
+						stairsChart.includes(item.name) ||
+						dropletsChart.includes(item.name)
+					);
+				});
+
+				console.log('othersBarsData', otherBarsData);
+				console.log('mainBarsData', mainBarsData);
+				console.log('stairsChartData', stairsChartData);
+				console.log('dropletChartsData', dropletChartsData);
 				mainBarsData.forEach((item: any) => {
 					item.name = this.translateFieldService.translateField(item, 'name');
 					if (Array.isArray(item.values)) {
@@ -637,26 +659,30 @@ export class TalentAcquisitionService {
 									value.name = this.translateService.instant(`others.${value.name}`);
 								}
 							} else {
-								value.name = this.translateFieldService.translateField(value);
+								const key =
+									item.name === 'Recruitment Funnel' || item.name === 'مخروط التوظيف'
+										? 'name'
+										: 'job_post';
+								value.name = this.translateFieldService.translateField(value, key);
 							}
 						});
 					}
 				});
 				// calculate total and other value
-				mainBarsData.forEach((value: any) => {
-					value.total = 0;
-					value.values.forEach((item: any) => {
-						value.total += Number(item.percentage);
-					});
+				// mainBarsData?.forEach((value: any) => {
+				// 	value.total = 0;
+				// 	value?.values?.forEach((item: any) => {
+				// 		value.total += Number(item.percentage);
+				// 	});
 
-					if (100 - Math.ceil(value.total)) {
-						value.values.push({
-							name: this.translateService.instant('others.other'),
-							percentage: 100 - value.total,
-						});
-					}
-				});
-				return { mainBarsData, otherBarsData };
+				// 	if (100 - Math.ceil(value.total)) {
+				// 		value?.values?.push({
+				// 			name: this.translateService.instant('others.other'),
+				// 			percentage: 100 - value.total,
+				// 		});
+				// 	}
+				// });
+				return { mainBarsData, otherBarsData, stairsChartData, dropletChartsData };
 			}),
 		);
 	}

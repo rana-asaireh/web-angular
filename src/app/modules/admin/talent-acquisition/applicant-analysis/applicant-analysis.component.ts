@@ -4,6 +4,8 @@ import { TalentAcquisitionService } from '../services/talent-acquisition.service
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { print } from '@shared/utilities/print';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-applicant-analysis',
@@ -16,15 +18,17 @@ export class ApplicantAnalysisComponent implements OnInit {
 		private location: Location,
 		private route: ActivatedRoute,
 		public talentAcquisitionService: TalentAcquisitionService,
+		public currentUserService: CurrentUserService,
 	) {}
 
 	analysisData: any;
-
+	currentLang = LANGUAGE.EN;
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			const jobId = params.get('jobId') as string;
 			this.getApplicantAnalysis(jobId);
 		});
+		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	goBack(): void {
