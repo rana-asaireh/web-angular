@@ -44,6 +44,7 @@
 
 
 
+
 									}}<span *ngIf="benefit.country">{{ 'others.comma' | translate }}</span>
 									{{benefit.country?.translations?.[currentLanguage]?.job_post || benefit.country?.job_post }}</span
 								>
@@ -88,6 +89,9 @@
 									</span>
 									<span class="text-body px-3" *ngIf="jobBenefit.details.percentage">
 										{{ jobBenefit.details.percentage }} %
+									</span>
+									<span class="text-body px-3" *ngIf="jobBenefit.details.formula">
+										{{ jobBenefit.details.formula }}
 									</span>
 								</div>
 								<div
