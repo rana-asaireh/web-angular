@@ -10,7 +10,7 @@ import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
 })
 export class ActionsSheetModalComponent implements OnInit {
 	@Input() actionsList?: SheetModalActionsList;
-	@Input() header = '';
+	@Input() header = 'man_power_plan.action';
 	@Output() actionClicked = new EventEmitter();
 	modalSchema: ModalWrapper = {
 		type: 'info',
