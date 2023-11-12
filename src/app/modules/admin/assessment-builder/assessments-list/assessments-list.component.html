@@ -2,14 +2,14 @@
 	<div class="page-head mb-1">
 		<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 			<ng-template #item>
-				<hyr-shared-filters class="mr-1" [filter]="filter.filter" class="w-lg-100"></hyr-shared-filters>
+				<hyr-shared-filters class="mr-1" [filter]="filter.filter" class="w-xl-100"></hyr-shared-filters>
 				<hyr-button
 					label="assessment_builder.assessment.create_new"
 					(clicked)="openCreateNewAssessment()"
 					*ngIf="canCreate"
 					size="btn-lg"
 					icon="ri-add-circle-fill"
-					class="w-lg-100"
+					class="w-xl-100"
 					[block]="true"
 				>
 				</hyr-button>

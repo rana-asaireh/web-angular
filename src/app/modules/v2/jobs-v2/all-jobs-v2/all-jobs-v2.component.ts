@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { JobPosts } from '@shared/models/job-post.model';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -11,6 +11,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -18,6 +19,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 	styleUrls: ['./all-jobs-v2.component.scss'],
 })
 export class AllJobsV2Component implements OnInit {
+	@ViewChild('allJobsFilterBuilder') allJobsFilterBuilder!: SearchSchemaBuilderComponent;
 	jobPosts!: JobPosts;
 	params = {};
 	webSiteSettings!: WebsiteSettings;
@@ -72,6 +74,7 @@ export class AllJobsV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.allJobsFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getJobsList(1);
 		}

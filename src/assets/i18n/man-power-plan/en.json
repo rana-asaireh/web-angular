@@ -179,7 +179,7 @@
         "select_expiry_date": "Select Expiry Date",
         "success": "Success",
         "add_vacancy": "Add Vacancy",
-        "publish_job_post_confirmation_title": "Publish Job Post",
+        "publish_job_post_confirmation_title_v2": "Publish Job Confirmation",
         "publish_job_post_confirmation_body": "Are you sure you want to publish this job post?",
         "share_with_agency": "Share with Agency",
         "interviews": "Interviews",
@@ -221,8 +221,8 @@
         "cv": "CV",
         "visible_to_jobseeker": "Visible To Jobseeker",
         "i_have_driving_license": "I have driving license",
-        "add_new_job": "Add New Job",
-        "edit_job": "Edit Job",
+        "create_new_job": "Create New Job",
+        "update_job": "Update Job",
         "country_of_residence": "Country Of Residence",
         "jobs": "Jobs",
         "import_jobs_new": "Import Jobs",
@@ -243,7 +243,8 @@
         "replacements": "Replacements",
         "applicants_names": "Applicants names",
         "copy_job_success": "job post copied and requested successfully",
-        "is_visible_on_job_seeker_side": "Visibility",
+        "is_visible_on_job_seeker_side_v1": "Is visible on job seeker side",
+        "visibility":"Visibility",
         "is_job_request_limited": "Is job request limited within a date range",
         "assign_recruiter": "The approver can Assign Recruiter/s",
         "job_request_limitation_title": "Job Request Limitations",
@@ -366,6 +367,8 @@
         "organization_structure":"Organization Structure",
         "view_job_details": "View Job Details",
         "no_hiring_managers_selected": "* If no hiring managers selected, only the admin can request the job",
-        "action":"Action"
+        "action":"Action",
+        "candidate_name": "Candidate Name",
+         "immediately": "immediately"
     }
 }

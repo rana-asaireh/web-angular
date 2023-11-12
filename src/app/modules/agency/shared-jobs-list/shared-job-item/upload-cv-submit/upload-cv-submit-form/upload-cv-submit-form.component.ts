@@ -43,7 +43,6 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() isEmailRequired = true;
 	@Input() currentOptions = {};
 	@Input() candidateId = '';
-
 	schemas: InputBase<string>[] = [];
 
 	fileUploadInputs: FileUpload[] = [
@@ -152,6 +151,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'first_name',
 				value: '',
 				label: 'agency.first_name',
+				placeholder: 'others.enter',
 				validation: {
 					required: true,
 				},
@@ -160,6 +160,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'last_name',
 				value: '',
 				label: 'agency.last_name',
+				placeholder: 'others.enter',
 				validation: {
 					required: true,
 				},
@@ -168,12 +169,14 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'email',
 				type: 'email',
 				label: 'agency.email_id',
+				placeholder: 'others.enter',
 				validation: { required: this.isEmailRequired },
 			}),
 			new TextBox({
 				key: 'job_title',
 				value: '',
 				label: 'agency.title',
+				placeholder: 'others.enter',
 				validation: {
 					required: false,
 				},
@@ -181,6 +184,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			new Datepicker({
 				key: 'date_of_birth',
 				label: 'agency.date_of_birth',
+				placeholder: 'others.select',
 				validation: { required: false },
 				config: {
 					hideField: true,
@@ -194,6 +198,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					currentOption: {},
 				},
 				options: [],
+				placeholder: 'others.select',
 				validation: { required: false },
 			}),
 			new Dropdown({
@@ -205,6 +210,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				},
 				options: [],
 				validation: { required: false },
+				placeholder: 'others.select',
 			}),
 			new Dropdown({
 				key: 'highest_education',
@@ -219,11 +225,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_educational_qualification_required
 						: !!upload_cv_educational_qualification_required,
 				},
+				placeholder: 'others.select',
 			}),
 			new Dropdown({
 				key: 'current_country_of_residence',
 				label: 'agency.current_location',
-				placeholder: 'agency.country',
+				placeholder: 'others.select',
 				config: {
 					isSearchable: true,
 					currentOption: {},
@@ -242,6 +249,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				},
 				options: [],
 				validation: { required: false },
+				placeholder: 'others.select',
 			}),
 			new Dropdown({
 				key: 'sector_experience',
@@ -252,6 +260,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					hideField: true,
 				},
 				options: [],
+				placeholder: 'others.select',
 				validation: { required: false },
 			}),
 			new TextBox({
@@ -265,6 +274,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					min: 0,
 					max: 60,
 				},
+				placeholder: 'others.enter',
 			}),
 			new TextBox({
 				key: 'current_salary',
@@ -272,11 +282,13 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.current_salary',
 				validation: { required: false, min: 0, max: 10000000 },
 				config: { hideField: true },
+				placeholder: 'others.enter',
 			}),
 			upload_cv_expected_salary_percentage_range_enabled
 				? new Dropdown({
 						key: 'expected_monthly_salary_percentage_range',
 						label: 'agency.salary_percentage_range',
+						placeholder: 'others.select',
 						config: {
 							isSearchable: true,
 							currentOption: {},
@@ -291,6 +303,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 						label: 'agency.expected_salary',
 						validation: { required: false, min: 0, max: 10000000 },
 						config: { hideField: true },
+						placeholder: 'others.enter',
 				  }),
 
 			new Datepicker({
@@ -298,6 +311,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.availability',
 				validation: { required: false },
 				config: { hideField: true },
+				placeholder: 'others.select',
 			}),
 			new PhoneInput({
 				key: 'mobile_number',
@@ -305,6 +319,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.phone',
 				value: '',
 				validation: { required: false },
+				placeholder: 'others.enter',
 			}),
 			new Dropdown({
 				key: 'visa_status',
@@ -316,11 +331,13 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				},
 				options: [],
 				validation: { required: false },
+				placeholder: 'others.select',
 			}),
 			new Datepicker({
 				key: 'visa_expiry_date',
 				label: 'agency.visa_expiry_date_if_any',
 				config: { defaultEmpty: true, hideField: true },
+				placeholder: 'others.enter',
 			}),
 		];
 	}
@@ -593,21 +610,18 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		const modal = this.modalService.open(CertificatesModalComponent, {
 			size: 'xl',
 		});
+
 		if (isNotNullable(index) && index !== undefined) {
 			modal.componentInstance.sectionData = this.certificates[index];
+			modal.componentInstance.isEdit = true;
 		}
-		modal.result.then(
-			({ certificate, isEdit }) => {
-				if (isEdit && index && this.certificates?.[index]) {
-					this.certificates[index] = certificate;
-				} else {
-					this.certificates.push(certificate);
-				}
-			},
-			() => {
-				console.log(this.certificates);
-			},
-		);
+		modal.result.then(({ certificate, isEdit }) => {
+			if (isEdit && isNotNullable(index) && index !== undefined && this.certificates?.[index]) {
+				this.certificates[index] = certificate;
+			} else {
+				this.certificates.push(certificate);
+			}
+		});
 	}
 
 	checkCountryAndNationality(): void {

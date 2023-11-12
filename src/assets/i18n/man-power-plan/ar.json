@@ -239,15 +239,16 @@
         "cv": "السيرة الذاتية",
         "visible_to_jobseeker": "مرئي للباحث عن عمل",
         "i_have_driving_license": "لدي رخصة قيادة",
-    "add_new_job": "أضف وظيفة جديدة",
-        "edit_job": "تحرير الوظيفة",
+        "create_new_job": "أضف وظيفة جديدة",
+        "update_job": "تعديل الوظيفة",
         "country_of_residence": "بلد الإقامة",
         "jobs": "وظائف",
         "select_expiry_date": "حدد تاريخ الانتهاء",
         "success": "تمت العملية بنجاح",
-        "publish_job_post_confirmation_title": "نشر الوظيفة",
+        "publish_job_post_confirmation_title_v2": "تأكيد نشر الوظيفة",
         "publish_job_post_confirmation_body": "هل أنت متأكد أنك تريد نشر هذه الوظيفة؟",
-        "is_visible_on_job_seeker_side": "ظاهر",
+        "is_visible_on_job_seeker_side_v1": "ظاهر للباحث عن عمل",
+        "visibility":"ظاهر",
         "is_job_request_limited": "طلب الوظيفة محدود",
         "assign_recruiter": "يمكن للموافق تعيين مسؤولين توظيف",
         "job_request_limitation_title": "فترة السماح بطلب التوظيف",
@@ -312,7 +313,8 @@
         "organization_structure":"الهيكل التنظيمي للمستخدم",
         "view_job_details": "عرض تفاصيل الوظيفة",
         "action":"احداث",
-        "no_hiring_managers_selected": "* في حال عدم اختيار مدير توظيف، فقط الادمن يمكنه طلب الوظيفة"
-
+        "no_hiring_managers_selected": "* في حال عدم اختيار مدير توظيف، فقط الادمن يمكنه طلب الوظيفة",
+        "candidate_name": "اسم المرشح",
+        "immediately": "على الفور"
     }
 }

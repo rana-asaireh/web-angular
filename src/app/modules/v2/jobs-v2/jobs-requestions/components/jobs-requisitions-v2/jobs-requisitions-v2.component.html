@@ -5,6 +5,7 @@
 >
 	<ng-template #itemTemplate>
 		<hyr-search-schema-builder
+			#jobsRequisitionsFilterBuilder
 			[searchData]="searchData"
 			[withDynamicFilter]="withDynamicFilter"
 			[searchSchema]="jobsRequestionsSchema"
@@ -53,14 +54,14 @@
 </hyr-offcanvas-wrapper>
 <div class="col-md-12 p-0">
 	<hyr-page-header-wrapper
-		[canShowFilter]="false"
+		[canShowFilter]="true"
 		[canShowSearch]="true"
 		(filterClicked)="isFilterShown = true"
 		(resetSearch)="reset($event)"
 		class="w-100"
 	>
 		<ng-template #item>
-			<div class="d-flex flex-wrap align-items-center gap-1">
+			<div class="d-flex flex-wrap align-items-center gap-1 no-gutters">
 				<div class="dropdownsizeAlignment">
 					<hyr-form-input
 						*ngIf="type === 'job_requisitions'"
@@ -70,7 +71,7 @@
 						(dropdownChanged)="jobRequisitionTypeChange($event)"
 					></hyr-form-input>
 				</div>
-				<hyr-job-post-import (importedJobs)="loadPosts()"></hyr-job-post-import>
+				<hyr-job-post-import (importedJobs)="loadPosts()" class="col-12 col-sm-auto"></hyr-job-post-import>
 			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>
@@ -86,6 +87,9 @@
 		(resetFormData)="resetFormData()"
 	>
 	</hyr-job-post-selection> -->
+</div>
+<div class="mt-4 font-weight-bold">
+	{{ searchData?.hits?.total?.value }} {{ 'man_power_plan.vacancies' | translate }}
 </div>
 <div class="w-100 mt-4">
 	<hyr-no-results-found
@@ -106,7 +110,7 @@
 						>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
 					>
 				</div>
-				<div class="d-flex gap-1 flex-row-reverse align-items-center flex-wrap">
+				<div class="d-flex gap-1 flex-row-reverse align-items-center flex-wrap mt-2 mt-sm-0">
 					<hyr-button
 						type="btn-outline-danger"
 						icon="ri-delete-bin-line"

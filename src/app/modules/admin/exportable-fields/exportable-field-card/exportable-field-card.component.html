@@ -7,7 +7,7 @@
 				class="d-flex align-items-center word-break-all"
 				*ngIf="field?.extra && type === JOP_APPLICATION; else predefineField"
 			>
-				{{ 'fields_list.' + field.translations[language].name | translate }}
+				{{ 'fields_list.' + field?.translations?.[lang].name | translate }}
 			</div>
 			<div>
 				<ng-template #predefineField>
@@ -16,7 +16,7 @@
 							'text-truncate-lg word-break-all': canReorder
 						}"
 					>
-						{{ field.translations[language]?.name || field.name }}</span
+						{{ field?.translations?.[lang].name || field.name }}</span
 					>
 				</ng-template>
 			</div>

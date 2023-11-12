@@ -1,9 +1,6 @@
-<div class="flex-column text-capitalize">
-	<div class="mb-3 px-3 pb-3 border-bottom">
-		<hyr-rating-review *ngFor="let review of profileFields.ratings" class="mt-4" [profileFields]="review">
-		</hyr-rating-review>
-	</div>
-	<div class="px-3 pb-3">
-		<hyr-rating-review-form (ratingSubmitted)="ratingSubmit($event)"> </hyr-rating-review-form>
-	</div>
+<div class="d-flex flex-column row-gap-2 mb-3 px-3 pb-3 border-bottom text-capitalize">
+	<hyr-rating-review *ngFor="let review of profileFields.ratings" [profileFields]="review"> </hyr-rating-review>
+</div>
+<div class="px-3 pb-3">
+	<hyr-rating-review-form (ratingSubmitted)="ratingSubmit($event)"> </hyr-rating-review-form>
 </div>

@@ -102,12 +102,14 @@
 			.mr-#{$breakPoint}-#{$index} {
 				@media (min-width: $value) {
 					margin-left: map-get($spacers, $index) !important;
+					margin-right: 0 !important;
 				}
 			}
 
 			.ml-#{$breakPoint}-#{$index} {
 				@media (min-width: $value) {
 					margin-right: map-get($spacers, $index) !important;
+					margin-left: 0 !important;
 				}
 			}
 

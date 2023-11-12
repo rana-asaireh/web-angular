@@ -22,6 +22,7 @@ export class CertificatesModalComponent implements OnInit {
 		title: 'job_seeker.certificates',
 		submitLabel: 'others.update',
 	};
+	isSubmitButtonDisabled = false;
 	constructor(private modal: NgbActiveModal, private profileSchemaService: ProfileSchemaService) {}
 
 	ngOnInit(): void {
@@ -40,6 +41,10 @@ export class CertificatesModalComponent implements OnInit {
 						field.answer = this.sectionData?.[field.key];
 					}
 				}
+			});
+		} else {
+			this.certificateSchemaFields?.forEach(field => {
+				field.answer = [];
 			});
 		}
 	}

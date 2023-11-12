@@ -208,8 +208,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			values: [
-				{ value: true, label: '.yes', spaceBetweenRadioValues: true },
-				{ value: false, label: '.no', spaceBetweenRadioValues: true },
+				{ value: true, label: '.yes' },
+				{ value: false, label: '.no' },
 			],
 			classes: 'flex-grow-0',
 		},
@@ -254,7 +254,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	visibilityOnJobSeekersFields = {
 		isGenderVisible: new Checkbox({
 			key: 'isGenderVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -265,7 +265,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isMonthlySalaryVisible: new Checkbox({
 			key: 'isMonthlySalaryVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -276,7 +276,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isMaritalStatusVisible: new Checkbox({
 			key: 'isMaritalStatusVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -287,7 +287,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}),
 		isJoiningDateVisible: new Checkbox({
 			key: 'isJoiningDateVisible',
-			label: 'man_power_plan.is_visible_on_job_seeker_side',
+			label: 'man_power_plan.visibility',
 			value: false,
 			config: {
 				labelClasses: 'mx-0 ',
@@ -641,14 +641,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			visibilityField: 'isJoiningDateVisible',
 			children: [
 				{
-					classes: 'col-md-7',
+					classes: 'col-md-6',
 					key: 'joiningDate',
 					placeHolder: 'joining_date',
 					validation: {
 						min: generateDateObject(new Date()),
 					},
 				},
-				{ classes: 'col-md-5', key: 'immediately' },
+				{ classes: 'col-md-5 mt-2', key: 'immediately' },
 			],
 			disabled: false,
 		},
@@ -855,17 +855,14 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				{
 					value: 'yes',
 					label: 'yes',
-					spaceBetweenRadioValues: true,
 				},
 				{
 					value: 'no',
 					label: 'no',
-					spaceBetweenRadioValues: true,
 				},
 				{
 					value: 'both',
 					label: 'both',
-					spaceBetweenRadioValues: true,
 				},
 			],
 			validation: { required: true },
@@ -879,12 +876,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			{
 				value: true,
 				label: 'yes',
-				spaceBetweenRadioValues: true,
 			},
 			{
 				value: false,
 				label: 'no',
-				spaceBetweenRadioValues: true,
 			},
 		],
 		validation: { required: true },
@@ -1051,10 +1046,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		placeholder: 'others.select',
 		options: [],
 		config: {
-			isTagMenu: true,
 			canClearAll: false,
 			isSearchable: true,
 			multiple: true,
+			addTag: true,
 		},
 	});
 	similarMajors = new Dropdown({
@@ -1063,10 +1058,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		placeholder: 'others.select',
 		options: [],
 		config: {
-			isTagMenu: true,
 			canClearAll: false,
 			isSearchable: true,
 			multiple: true,
+			addTag: true,
 		},
 	});
 	targetedOrgStructures: DynamicInput = {
@@ -1083,7 +1078,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	convertToBePublicDate: DynamicInput = {
 		key: 'convertToBePublicDate',
 		label: '',
-		placeholder: 'man_power_plan.convert_to_be_public_date',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: { hideTopLabel: true },
 	};
@@ -2169,7 +2164,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.selectedOrgStructure.levels.forEach((level, index) => {
 				const orgStructureVisibilityUnit = new Checkbox({
 					key: this.jobPostSubmitService.getLevelControlName('orgStructureVisibilityLevels', level),
-					label: 'man_power_plan.is_visible_on_job_seeker_side',
+					label: 'man_power_plan.visibility',
 					value: false,
 					config: {
 						labelClasses: 'mx-0 ',
@@ -3173,12 +3168,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			} else {
 				field.children = [
 					{
-						classes: 'col-md-7',
+						classes: 'col-md-6',
 						key: 'joiningDate',
 						placeHolder: 'joining_date',
 						validation: { min: this.form.get('jobStartDate')?.value },
 					},
-					{ classes: 'col-md-5 p-0', key: 'immediately' },
+					{ classes: 'col-md-5 p-0 mt-2', key: 'immediately' },
 				];
 				this.extraDetailsFields.splice(joiningDateIndex, 1, { ...field });
 				field.disabled = false;

@@ -106,11 +106,9 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 	addApplicant(): void {
 		const input: InputBase<string> = new TextBox({
 			key: this.applicantsNamesInputs.length + '',
-			label: 'man_power_plan.applicants_names',
+			label: 'man_power_plan.candidate_name',
+			placeholder: 'others.enter',
 			validation: { required: true },
-			config: {
-				hideTopLabel: true,
-			},
 		});
 
 		this.applicantNamesField.push(this.inputsGenerator.generateFormControl(input));

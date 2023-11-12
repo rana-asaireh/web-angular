@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { InterviewGETModelPaginated, interviewType } from '@shared/models/interview.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FormGroup } from '@angular/forms';
@@ -15,6 +15,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-interviews-v2',
@@ -22,6 +23,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 	styleUrls: ['./interviews-v2.component.scss'],
 })
 export class InterviewsV2Component implements OnInit {
+	@ViewChild('interviewsFilterBuilder') interviewsFilterBuilder!: SearchSchemaBuilderComponent;
 	interviewList!: InterviewGETModelPaginated;
 	noResultsFound = false;
 	evaluationFormLayoutContent = '';
@@ -115,6 +117,7 @@ export class InterviewsV2Component implements OnInit {
 	}
 	reset($event: FormGroup): void {
 		this.filtersV2Service.resetFilters($event);
+		this.interviewsFilterBuilder.reset();
 	}
 
 	exportExcel(): void {

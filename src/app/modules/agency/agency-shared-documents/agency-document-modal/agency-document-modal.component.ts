@@ -34,7 +34,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 		value: '',
 		config: {
 			hideTopLabel: true,
-			icon: 'upload_file',
+			icon: 'ri-file-upload-line',
 			mainHint: 'agency.documents.upload_document',
 			showPreviewContainer: true,
 		},

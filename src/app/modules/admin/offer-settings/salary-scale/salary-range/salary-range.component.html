@@ -6,6 +6,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#salaryRangeFilterBuilder
 				[withDynamicFilter]="false"
 				[searchSchema]="salaryRangeSchema"
 				(resetSearch)="reset($event)"

@@ -1,3 +1,5 @@
+import { buttonSize } from './button.model';
+
 export interface ModalWrapper {
 	title?: string;
 	submitLabel?: string;
@@ -7,7 +9,9 @@ export interface ModalWrapper {
 	isCloseButtonShown?: boolean;
 	size?: string;
 	type?: ModalType;
-	isWithBorder?: boolean;
+	isHeaderWithBorder?: boolean;
+	submitButtonSize?: buttonSize;
+	withPadding?: boolean;
 }
 
 export type ModalType = 'danger' | 'submit' | 'info';

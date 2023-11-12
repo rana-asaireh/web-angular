@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -21,6 +21,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { ChecklistWithUploadModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { Stage } from '@shared/models/stages.model';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -28,6 +29,7 @@ import { Stage } from '@shared/models/stages.model';
 	styleUrls: ['./advanced-shared-applicants-v2.component.scss'],
 })
 export class AdvancedSharedApplicantsV2Component implements OnInit {
+	@ViewChild('sharedApplicantFilterBuilder') sharedApplicantFilterBuilder!: SearchSchemaBuilderComponent;
 	applicantsList!: Applicants;
 	defaultCurrency = '';
 	currentLanguage = LANGUAGE.EN;
@@ -128,6 +130,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.sharedApplicantFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getApplicantsList();
 		}

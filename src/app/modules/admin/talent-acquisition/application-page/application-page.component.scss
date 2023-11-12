@@ -1,0 +1,6 @@
+@import 'variables.scss';
+@media (min-width: $xl) {
+	.user-info-container {
+		min-width: 465px;
+	}
+}

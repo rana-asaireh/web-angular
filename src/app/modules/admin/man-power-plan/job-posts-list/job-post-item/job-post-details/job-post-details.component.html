@@ -7,7 +7,10 @@
 
 <div class="d-flex flex-column text-left">
 	<div class="text-color fs-14">{{ '#' + jobPost.job_post_number }}</div>
-	<div class="font-weight-bolder fs-24" [ngbTooltip]="jobPost.basic_details.title">
+	<div
+		class="font-weight-bolder fs-24 pr-5 text-truncate-lg-one-line tooltip-lg-none word-break-all"
+		[ngbTooltip]="jobPost.basic_details.title"
+	>
 		{{ jobPost.basic_details.title }}
 	</div>
 	<div class="title-separator my-2"></div>

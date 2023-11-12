@@ -3,6 +3,7 @@
 	(submitClicked)="upload()"
 	[isLoading]="isLoading"
 	(closeButtonClicked)="cancel()"
+	[submitButtonIsDisabled]="!(filesUploaded?.cvUploaded && filesUploaded?.profilePictureUploaded)"
 >
 	<ng-template #itemTemplate>
 		<div class="bg-white">
