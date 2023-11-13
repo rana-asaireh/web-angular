@@ -297,6 +297,7 @@
         "recruiter_name":"Recruiter Name",
         "by_user":"By User",
         "job_status":"Job Status",
-        "CV": "CV"       
+        "CV": "CV",
+        "reference_id": "Reference ID"       
     }
 }
