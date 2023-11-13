@@ -6,7 +6,7 @@
 			*ngFor="let action of actionsList"
 			(click)="actionClickedFunction(action)"
 		>
-			<i [ngClass]="[action.icon]" class="mr-3 fs-22 text-color"></i
+			<i [ngClass]="[action.icon, action.color ? action.color : 'text-color']" class="mr-3 fs-22"></i
 			><span class="fs-20">{{ action.label | translate }}</span>
 		</div>
 	</ng-template>
