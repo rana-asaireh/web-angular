@@ -1174,6 +1174,7 @@
             "submit": "عرض"
         },
         "stages_builder": {
+            "custom_email" : "رسائل البريد الإلكتروني المخصصة",
             "move_next_stage_incharge_custom_email" :"مسؤول عن",
             "move_next_stage_incharge_second_Level_custom_email" : "مسؤول عن - المستوى 2",
             "move_next_stage_candidate_custom_email" :"مرشح",
@@ -1185,7 +1186,8 @@
             "approvers_custom_email_enabled" : "البريد الالكتروني المخصصة للموافقة او الرفض",
             "medical_checkup_cutom_email_enabled" : "البريد الإلكتروني المخصصة للفحص الطبي",
             "agency_custom_email_enabled" :"البريد الالكتروني المخصص للمشاركة مع الوكالة",
-            "incharge_custom_email_enabled" : "البريد الالكتروني المخصص في مرحلة نقل المرحلة",   
+            "incharge_custom_email_enabled" : "البريد الالكتروني المخصص للمسؤول عن في مرحلة نقل المرحلة",
+            "incharge_candidate_custom_email_enabled" : "البريد الالكتروني المخصص للمرشح في مرحلة نقل المرحلة",   
             "email" : "قالب البريد الالكتروني",
             "action" : "عمل المرحلة",
             "document_file_upload" : "رفع ملف",

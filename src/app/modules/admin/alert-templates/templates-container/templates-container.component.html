@@ -13,7 +13,7 @@
 
 	<div class="row no-gutters justify-content-between h-100" *ngIf="mode === 'edit'">
 		<div class="col-12 col-md-4 col-lg-3 border-right">
-			<ul ngbNav #nav="ngbNav" class="nav-tabs mb-4 border-bottom" *ngIf="isCustomEmailsShown">
+			<ul ngbNav #nav="ngbNav" class="nav-tabs border-bottom" *ngIf="isCustomEmailsShown">
 				<li ngbNavItem>
 					<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: true })">
 						{{ 'settings.email_templates.email_templates' | translate }}

@@ -77,11 +77,11 @@ export const STAGE_EMAIL = {
 };
 
 export const EMAIL_ACTION = {
-	MOVE_TO_NEXT_STAGE: 'move to next stage', // candidate , recruiter , incharge
-	REJECTED_CHECK_LIST_ITEM: 'rejected checklist item', // Creator - level
-	SHARE_WITH_APPROVERS: 'share with approvers', // approvers - level
-	MEDICAL_CHECKUP: 'medical checkup', // hospital , candidate
-	SHARE_WITH_AGENCY: 'share with agency', // agency
+	MOVE_TO_NEXT_STAGE: 'move to next stage',
+	REJECTED_CHECK_LIST_ITEM: 'rejected checklist item',
+	SHARE_WITH_APPROVERS: 'share with approvers',
+	MEDICAL_CHECKUP: 'medical checkup',
+	SHARE_WITH_AGENCY: 'share with agency',
 };
 
 export const USER_ACTION = {
@@ -114,7 +114,7 @@ export const CUSTOM_EMAIL_ACTION = {
 	[`${EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM} - ${USER_ACTION.CREATOR}`]: {
 		action: EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM,
 		send_to: USER_ACTION.CREATOR,
-		translations: { EN: 'Rejected Checklist Item', AR: 'عنصر قائمة التحقق المرفوض' },
+		translations: { EN: 'Rejected Item', AR: 'رفض العنصر' },
 	},
 	[`${EMAIL_ACTION.SHARE_WITH_APPROVERS} - ${USER_ACTION.APPROVER}`]: {
 		action: EMAIL_ACTION.SHARE_WITH_APPROVERS,

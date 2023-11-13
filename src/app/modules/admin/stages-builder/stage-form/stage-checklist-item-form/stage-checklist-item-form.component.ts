@@ -362,6 +362,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	inchargeCandidateCustomEmailCheckbox: DynamicInput = {
+		key: 'incharge_candidate_custom_email_enabled',
+		label: 'settings.stages_builder.incharge_candidate_custom_email_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	agencyCustomEmailCheckbox: DynamicInput = {
 		key: 'agency_custom_email_enabled',
 		label: 'settings.stages_builder.agency_custom_email_enabled',
@@ -415,14 +423,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 		key: 'shared_with_agency_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.shared_with_agency_custom_email',
-
 		options: this.customEmailsOptions,
 	};
 	approveCustomEmail: DynamicInput = {
 		key: 'approve_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.approve_custom_email',
-
 		options: this.customEmailsOptions,
 	};
 	RejectCustomEmail: DynamicInput = {
@@ -675,7 +681,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.form?.patchValue({
 			levels,
 			incharge_custom_email_enabled: !!itemObject.custom_emails?.find(
-				(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
+				(emailAction: CustomEmail) =>
+					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE && USER_ACTION.INCHARGE,
 			),
 			move_next_stage_incharge_custom_email: itemObject.custom_emails
 				?.find(
@@ -834,7 +841,19 @@ export class StageChecklistItemFormComponent implements OnInit {
 				'incharge_custom_email_enabled',
 				new FormControl(
 					!!this.itemObject.custom_emails?.find(
-						(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
+						(emailAction: CustomEmail) =>
+							emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
+							emailAction.send_to === USER_ACTION.INCHARGE,
+					),
+				),
+			);
+			this.form.addControl(
+				'incharge_candidate_custom_email_enabled',
+				new FormControl(
+					!!this.itemObject.custom_emails?.find(
+						(emailAction: CustomEmail) =>
+							emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
+							emailAction.send_to === USER_ACTION.CANDIDATE,
 					),
 				),
 			);

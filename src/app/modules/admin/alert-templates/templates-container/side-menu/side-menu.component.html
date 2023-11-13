@@ -1,6 +1,6 @@
 <div class="p-3 emails-list-container custom-scroll-bar">
 	<div class="templates-list-group" *ngFor="let alertTemplateGroup of alertTemplateList | keyvalue">
-		<h5 class="border-bottom py-2 fs-16">
+		<h5 class="border-bottom py-2 fs-16" *ngIf="alertTemplateGroup.key !== CUSTOM_EMAIL_KEY">
 			{{ 'settings.email_templates.' + alertTemplateGroup.key | translate }}
 		</h5>
 		<ul class="list-unstyled fs-14 text-primary">

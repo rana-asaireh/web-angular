@@ -1204,6 +1204,7 @@
         "submit": "Submit"
     },
     "stages_builder": {
+        "custom_email" : "Custom Emails",
         "move_next_stage_incharge_custom_email" :"In Charge",
         "move_next_stage_incharge_second_Level_custom_email" : "In Charge Level 2",
         "move_next_stage_candidate_custom_email" :"Candidate",
@@ -1215,7 +1216,8 @@
         "approvers_custom_email_enabled" : "Approve/Reject Custom Emails",
         "medical_checkup_cutom_email_enabled" : "Medical Checkup Custom Emails",
         "agency_custom_email_enabled" : "Shared with Agency Custom Email",
-        "incharge_custom_email_enabled" : "Moved to Next Stage Custom Emails",
+        "incharge_custom_email_enabled" : "Moved to Next Stage for Incharge Custom Emails",
+        "incharge_candidate_custom_email_enabled" : "Moved to Next Stage for Candidate Custom Emails",
         "email" : "Email Template",
         "action" : "Action",
         "document_file_upload" : "Document file upload",

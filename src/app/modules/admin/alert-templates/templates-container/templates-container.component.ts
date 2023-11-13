@@ -10,7 +10,7 @@ import { SmsTemplatesService } from '../../sms-templates/sms-templates.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { CUSTOM_EMAIL_KEY, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALERT_TYPE } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
@@ -165,7 +165,7 @@ export class TemplatesContainerComponent implements OnInit {
 		if (!request._id) {
 			request.name = formValue.name;
 			request.action = formValue.action;
-			request.category = 'custom_email';
+			request.category = CUSTOM_EMAIL_KEY;
 			this.alertTemplatesService.create(request).subscribe(
 				(alertTemplate: AlertTemplate) => {
 					this.toastService.show(
@@ -173,7 +173,7 @@ export class TemplatesContainerComponent implements OnInit {
 						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 					);
 					this.isLoading = false;
-					this.getAlertTemplatesList();
+					this.getAlertTemplatesList({ pre_defined: !this.isCustomEmailsShown });
 					this.getAlertTemplateDetails(alertTemplate._id);
 				},
 				() => {
@@ -196,7 +196,7 @@ export class TemplatesContainerComponent implements OnInit {
 						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 					);
 					this.isLoading = false;
-					this.getAlertTemplatesList();
+					this.getAlertTemplatesList({ pre_defined: !this.isCustomEmailsShown });
 					this.getAlertTemplateDetails(alertTemplateData._id);
 				},
 				() => {
@@ -221,7 +221,7 @@ export class TemplatesContainerComponent implements OnInit {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.getAlertTemplatesList();
+					this.getAlertTemplatesList({ pre_defined: !this.isCustomEmailsShown });
 					this.showAlertTemplate(res[0]);
 				});
 			})
@@ -237,7 +237,7 @@ export class TemplatesContainerComponent implements OnInit {
 					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 				);
 				this.isLoading = false;
-				this.getAlertTemplatesList();
+				this.getAlertTemplatesList({ pre_defined: !this.isCustomEmailsShown });
 				this.getAlertTemplateDetails(smsTemplateData._id);
 			},
 			error => {

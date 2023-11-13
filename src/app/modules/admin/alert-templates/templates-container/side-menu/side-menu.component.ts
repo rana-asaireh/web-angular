@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { CUSTOM_EMAIL_KEY } from '@shared/constants/general';
 import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -13,6 +14,7 @@ export class SideMenuComponent implements OnInit, OnChanges {
 	@Input() alertTemplateDetails?: AlertTemplate;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isCustomTemplates = false;
+	CUSTOM_EMAIL_KEY = CUSTOM_EMAIL_KEY;
 
 	constructor() {}
 
@@ -51,6 +53,7 @@ export class SideMenuComponent implements OnInit, OnChanges {
 				'item_list',
 			],
 			email_enabled: true,
+			notification_enabled: false,
 			pre_defined: false,
 		});
 	}
