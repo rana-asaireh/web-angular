@@ -48,6 +48,7 @@ export class SideMenuComponent implements OnInit, OnChanges {
 				'recruiter_name',
 				'application_link',
 				'check_list_link',
+				'item_list',
 			],
 			email_enabled: true,
 			pre_defined: false,
