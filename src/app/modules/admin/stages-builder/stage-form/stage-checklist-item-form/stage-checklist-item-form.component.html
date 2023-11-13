@@ -118,11 +118,11 @@
 					<hyr-dynamic-input-painter
 						[inputData]="level1Incharge"
 						[formGroup]="form"
-						class="col-5"
+						class="col-12 col-md-5"
 						(dropDownChanged)="level1InchargeChanged()"
 					></hyr-dynamic-input-painter>
 					<hyr-form-input
-						class="col-5"
+						class="col-12 col-md-5"
 						[input]="inchargeOfficers"
 						[form]="form"
 						(dropdownChanged)="officersListUpdated()"
@@ -132,11 +132,11 @@
 					<hyr-dynamic-input-painter
 						[inputData]="level2Incharge"
 						[formGroup]="form"
-						class="col-5"
+						class="col-12 col-md-5"
 						(dropDownChanged)="level2InchargeChanged()"
 					></hyr-dynamic-input-painter>
 					<hyr-form-input
-						class="col-5"
+						class="col-12 col-md-5"
 						[input]="inchargeOfficers"
 						[form]="form"
 						(dropdownChanged)="officersListUpdated()"
@@ -202,60 +202,64 @@
 	<div *ngIf="isCustomEmailEnabled && form" class="border-bottom pb-2">
 		<label class="mt-2">{{ 'settings.stages_builder.custom_email' | translate }}</label>
 		<div class="row">
-			<hyr-dynamic-input-painter class="col-5" [inputData]="inchargeCustomEmailCheckbox" [formGroup]="form">
-			</hyr-dynamic-input-painter>
-		</div>
-		<div *ngIf="form.value.incharge_custom_email_enabled" class="row">
 			<hyr-dynamic-input-painter
-				class="col-5"
-				[inputData]="moveNextStageInchargeCustomEmail"
+				class="col-12 col-md-5"
+				[inputData]="inchargeCustomEmailCheckbox"
+				[formGroup]="form"
+			>
+			</hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="col-12 col-md-5"
+				*ngIf="form.value.uploadFromCandidate && (!form.value.two_way_upload || !form.value.document)"
+				[inputData]="inchargeCandidateCustomEmailCheckbox"
 				[formGroup]="form"
 				[keyReference]="keyReference"
 			>
 			</hyr-dynamic-input-painter>
+		</div>
+		<div class="row">
 			<hyr-dynamic-input-painter
-				*ngIf="form.value.two_way_upload && form.value.document"
-				class="col-5"
+				class="col-12 col-md-5"
+				[inputData]="moveNextStageInchargeCustomEmail"
+				[formGroup]="form"
+				*ngIf="form.value.incharge_custom_email_enabled"
+				[keyReference]="keyReference"
+			>
+			</hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				*ngIf="form.value.two_way_upload && form.value.document && form.value.incharge_custom_email_enabled"
+				class="col-12 col-md-5"
 				[inputData]="moveNextStageInchargeSecondLevelCustomEmail"
 				[formGroup]="form"
 				[keyReference]="keyReference"
 			>
 			</hyr-dynamic-input-painter>
-		</div>
-		<div>
-			<div class="row">
-				<hyr-dynamic-input-painter
-					class="col-5"
-					*ngIf="form.value.uploadFromCandidate && (!form.value.two_way_upload || !form.value.document)"
-					[inputData]="inchargeCandidateCustomEmailCheckbox"
-					[formGroup]="form"
-					[keyReference]="keyReference"
-				>
-				</hyr-dynamic-input-painter>
-			</div>
-			<div class="row">
-				<hyr-dynamic-input-painter
-					class="col-5"
-					*ngIf="
-						form?.value?.incharge_candidate_custom_email_enabled &&
-						form.value.uploadFromCandidate &&
-						(!form.value.two_way_upload || !form.value.document)
-					"
-					[inputData]="moveNextStageCandidateCustomEmail"
-					[formGroup]="form"
-					[keyReference]="keyReference"
-				>
-				</hyr-dynamic-input-painter>
-			</div>
+
+			<hyr-dynamic-input-painter
+				class="col-12 col-md-5"
+				*ngIf="
+					form?.value?.incharge_candidate_custom_email_enabled &&
+					form.value.uploadFromCandidate &&
+					(!form.value.two_way_upload || !form.value.document)
+				"
+				[inputData]="moveNextStageCandidateCustomEmail"
+				[formGroup]="form"
+				[keyReference]="keyReference"
+			>
+			</hyr-dynamic-input-painter>
 		</div>
 		<ng-container *ngIf="form.value.uploadFromAgency && (!form.value.two_way_upload || !form.value.document)">
 			<div class="row">
-				<hyr-dynamic-input-painter class="col-5" [inputData]="agencyCustomEmailCheckbox" [formGroup]="form">
+				<hyr-dynamic-input-painter
+					class="col-12 col-md-5"
+					[inputData]="agencyCustomEmailCheckbox"
+					[formGroup]="form"
+				>
 				</hyr-dynamic-input-painter>
 			</div>
 			<div class="row">
 				<hyr-dynamic-input-painter
-					class="col-5"
+					class="col-12 col-md-5"
 					*ngIf="form.value.agency_custom_email_enabled"
 					[inputData]="sharedWithAgencyCustomEmail"
 					[formGroup]="form"
@@ -267,20 +271,20 @@
 		<div *ngIf="isCustomEmailEnabled && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value.is_hospital">
 			<div class="row">
 				<hyr-dynamic-input-painter
-					class="col-5"
+					class="col-12 col-md-5"
 					[inputData]="medicalCheckupCustomEmailCheckbox"
 					[formGroup]="form"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="row" *ngIf="form.value.medical_checkup_cutom_email_enabled">
 				<hyr-dynamic-input-painter
-					class="col-5"
+					class="col-12 col-md-5"
 					[inputData]="medicalCheckupHospitalCustomEmail"
 					[formGroup]="form"
 					[keyReference]="keyReference"
 				></hyr-dynamic-input-painter
 				><hyr-dynamic-input-painter
-					class="col-5"
+					class="col-12 col-md-5"
 					[inputData]="medicalCheckupCandidateCustomEmail"
 					[formGroup]="form"
 					[keyReference]="keyReference"
@@ -355,20 +359,20 @@
 							<hyr-dynamic-input-painter
 								[inputData]="approversCustomEmailCheckbox"
 								[formGroup]="levelGroup(index)"
-								class="col-5"
+								class="col-12 col-md-5"
 							></hyr-dynamic-input-painter>
 						</div>
 						<div class="row" *ngIf="levelGroup(index)?.value.approvers_custom_email_enabled">
 							<hyr-dynamic-input-painter
 								[inputData]="approveCustomEmail"
 								[formGroup]="levelGroup(index)"
-								class="col-5"
+								class="col-12 col-lg-5"
 								[keyReference]="keyReference"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
 								[inputData]="RejectCustomEmail"
 								[formGroup]="levelGroup(index)"
-								class="col-5"
+								class="col-12 col-lg-5"
 								[keyReference]="keyReference"
 							></hyr-dynamic-input-painter>
 						</div>
