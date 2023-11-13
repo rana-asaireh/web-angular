@@ -132,7 +132,7 @@ export const CUSTOM_EMAIL_ACTION = {
 		translations: { EN: 'Medical Checkup - Candidate', AR: 'الفحص الطبي - المرشح' },
 	},
 	[`${EMAIL_ACTION.SHARE_WITH_AGENCY} - ${USER_ACTION.AGENCY}`]: {
-		action: EMAIL_ACTION.MEDICAL_CHECKUP,
+		action: EMAIL_ACTION.SHARE_WITH_AGENCY,
 		send_to: USER_ACTION.AGENCY,
 		translations: { EN: 'Share with Agency', AR: 'شارك مع الوكالة' },
 	},
