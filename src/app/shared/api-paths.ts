@@ -418,7 +418,7 @@ export const apiPaths = {
 		},
 		alertTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
-			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
+			getItemByName: `${environment.apiPath}/email-templates/search`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
 			create: `${environment.apiPath}/email-templates/`,

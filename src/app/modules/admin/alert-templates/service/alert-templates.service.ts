@@ -18,10 +18,10 @@ export class AlertTemplatesService {
 		return this.http.get<AlertTemplate>(apiPaths.admin.alertTemplates.getItem.replace('{id}', id as string));
 	}
 
-	getItemByName(name: string | null): Observable<AlertTemplate[]> {
-		return this.http.get<AlertTemplate[]>(
-			apiPaths.admin.alertTemplates.getItemByName.replace('{name}', name as string),
-		);
+	getItemByName(name: string | null): Observable<AlertTemplateGetModel> {
+		return this.http.get<AlertTemplateGetModel>(apiPaths.admin.alertTemplates.getItemByName, {
+			params: { name: name || '', pre_defined: true },
+		});
 	}
 
 	resetAllEmailTemplates(): Observable<AlertTemplate[]> {
