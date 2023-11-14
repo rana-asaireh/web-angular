@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from './input-base';
-import { FormGroup, Validators } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { isNotNullable } from '@shared/utilities/object';
 
@@ -61,7 +61,7 @@ export class FormInputComponent implements OnInit {
 			config: {},
 		};
 	}
-	Validators = Validators;
+
 	// to get input label specially radio input
 	getInputLabel(): string {
 		return this.input.controlType === CONTROLLER_TYPES.RADIO

@@ -28,7 +28,6 @@ export class SideMenuComponent implements OnInit, OnChanges {
 
 	createTemplate(): void {
 		this.showEmailClicked.emit({
-			_id: '',
 			content: '',
 			name: '',
 			subject: '',

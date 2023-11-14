@@ -6,7 +6,7 @@
 		<div class="row my-1" *ngFor="let level of formArray.controls; let index = index">
 			<hyr-dynamic-input-painter
 				class="col-12 col-md-6"
-				[inputData]="actionsDropdown"
+				[inputData]="actionDropdowns[index]"
 				[formGroup]="levelGroup(index)"
 				(dropDownChanged)="modifyActionOption($event, index, false)"
 				(dropDownCleared)="modifyActionOption($event, index, true)"
@@ -14,8 +14,10 @@
 			></hyr-dynamic-input-painter>
 			<hyr-dynamic-input-painter
 				class="col-12 col-md-5"
-				[inputData]="emailsDropdown"
+				[inputData]="emailDropdowns[index]"
 				[formGroup]="levelGroup(index)"
+				(dropDownChanged)="modifyActionOption($event, index, false, false)"
+				(dropDownCleared)="modifyActionOption($event, index, true, false)"
 				[keyReference]="keyReference"
 			></hyr-dynamic-input-painter>
 			<hyr-button
@@ -34,7 +36,7 @@
 			label="job_seeker.add_new"
 			classes="btn-sm btn-primary p-2"
 			(clicked)="addEmail()"
-			[disabled]="(formArray?.controls?.length || 0) >= (actionsDropdown.options?.length || 0)"
+			[disabled]="(formArray?.controls?.length || 0) >= (actionDropdown.options?.length || 0)"
 		>
 		</hyr-button>
 	</div>

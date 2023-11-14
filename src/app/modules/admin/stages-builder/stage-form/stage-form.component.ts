@@ -172,7 +172,7 @@ export class StageFormComponent implements OnInit {
 		},
 	};
 
-	isManageNotificationsButtonShown = false;
+	isManageNotificationsButtonEnabled = false;
 
 	offerLettersInputKeyRef = Math.random();
 
@@ -218,7 +218,7 @@ export class StageFormComponent implements OnInit {
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.websiteSettings = webSiteSettings;
-			this.isManageNotificationsButtonShown = this.websiteSettings?.custom_email_enabled;
+			this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
 		});
 	}
 
@@ -254,7 +254,7 @@ export class StageFormComponent implements OnInit {
 				actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) || null;
 		}
 		this.customEmails = this.prepareCustomEmails(stageDetails.custom_emails || []);
-		this.setActionsDropdownOptions(actions);
+		this.setactionDropdownsOptions(actions);
 		this.form?.patchValue({
 			name: stageDetails?.translations?.EN.name || stageDetails.name,
 			translationName: stageDetails?.translations?.AR.name || stageDetails.name,
@@ -350,7 +350,7 @@ export class StageFormComponent implements OnInit {
 		return this.stagesBuilderService.loadActions();
 	}
 
-	setActionsDropdownOptions(actions: StageAction[]): void {
+	setactionDropdownsOptions(actions: StageAction[]): void {
 		this.associatedAction.options?.splice(
 			0,
 			this.associatedAction.options.length,
@@ -457,7 +457,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.customEmails, undefined),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.customEmails),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {

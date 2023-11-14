@@ -3,13 +3,13 @@
 		<h5 class="border-bottom py-2 fs-16" *ngIf="alertTemplateGroup.key !== CUSTOM_EMAIL_KEY">
 			{{ 'settings.email_templates.' + alertTemplateGroup.key | translate }}
 		</h5>
-		<ul class="list-unstyled fs-14 text-primary">
-			<hyr-button
-				*ngIf="isCustomTemplates"
-				classes="btn-sm btn-primary"
-				label="settings.email_templates.create_template"
-				(clicked)="createTemplate()"
-			></hyr-button>
+		<hyr-button
+			*ngIf="isCustomTemplates"
+			classes="btn-sm btn-primary"
+			label="settings.email_templates.create_template"
+			(clicked)="createTemplate()"
+		></hyr-button>
+		<ul class="list-unstyled fs-14 text-primary pt-2">
 			<li *ngFor="let alertTemplate of alertTemplateGroup.value">
 				<hyr-button
 					*ngIf="alertTemplate.name !== 'your job application has been moved to next stage'"

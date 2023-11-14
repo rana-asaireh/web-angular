@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
-import { AlertTemplate, AlertTemplateGetModel, AlertTemplateGroup } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplatesResponse, AlertTemplateGroup } from '@shared/models/templates';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,8 +18,8 @@ export class AlertTemplatesService {
 		return this.http.get<AlertTemplate>(apiPaths.admin.alertTemplates.getItem.replace('{id}', id as string));
 	}
 
-	getItemByName(name: string | null): Observable<AlertTemplateGetModel> {
-		return this.http.get<AlertTemplateGetModel>(apiPaths.admin.alertTemplates.getItemByName, {
+	getItemByName(name: string | null): Observable<AlertTemplatesResponse> {
+		return this.http.get<AlertTemplatesResponse>(apiPaths.admin.alertTemplates.getItemByName, {
 			params: { name: name || '', pre_defined: true },
 		});
 	}
@@ -35,19 +35,19 @@ export class AlertTemplatesService {
 		);
 	}
 
-	update(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
+	updateEmailTemplate(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
 		return this.http.put<AlertTemplate>(
 			apiPaths.admin.alertTemplates.update.replace('{id}', emailTemplateData._id as string),
 			emailTemplateData,
 		);
 	}
 
-	create(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
+	createEmailTemplate(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
 		return this.http.post<AlertTemplate>(apiPaths.admin.alertTemplates.create, emailTemplateData);
 	}
 
-	getCustomEmails(): Observable<AlertTemplateGetModel> {
-		return this.http.get<AlertTemplateGetModel>(apiPaths.admin.alertTemplates.search, {
+	getCustomEmails(): Observable<AlertTemplatesResponse> {
+		return this.http.get<AlertTemplatesResponse>(apiPaths.admin.alertTemplates.search, {
 			params: { limit: 1000, pre_defined: false },
 		});
 	}

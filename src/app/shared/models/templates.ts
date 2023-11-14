@@ -21,7 +21,7 @@ export interface AlertTemplate {
 	action?: string;
 }
 
-export interface AlertTemplateGetModel {
+export interface AlertTemplatesResponse {
 	docs: AlertTemplate[];
 }
 

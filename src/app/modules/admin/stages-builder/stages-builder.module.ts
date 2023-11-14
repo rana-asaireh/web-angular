@@ -15,6 +15,7 @@ import { StagesTemplatesListComponent } from './stages-templates/stages-template
 import { StagesTemplatesFormComponent } from './stages-templates/stages-templates-form/stages-templates-form.component';
 import { StagesBuilderComponent } from './stages-builder/stages-builder.component';
 import { NotificationsStageModalComponent } from './notifications-stage-modal/notifications-stage-modal.component';
+import { CustomEmailsChecklistComponent } from './stage-form/custom-emails-checklist/custom-emails-checklist.component';
 @NgModule({
 	declarations: [
 		StagesBuilderListComponent,
@@ -26,6 +27,7 @@ import { NotificationsStageModalComponent } from './notifications-stage-modal/no
 		StagesTemplatesFormComponent,
 		StagesBuilderComponent,
 		NotificationsStageModalComponent,
+		CustomEmailsChecklistComponent,
 	],
 	imports: [
 		CommonModule,

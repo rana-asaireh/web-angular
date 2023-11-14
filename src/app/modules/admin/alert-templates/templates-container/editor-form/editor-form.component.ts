@@ -267,7 +267,6 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			if (!this.templateData._id) {
 				updateData.content = this.editorContent;
 				updateData.subject = this.formGroup.controls.subject?.value;
-				delete (updateData as any)._id;
 			}
 			updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		}

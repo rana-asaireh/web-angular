@@ -5,7 +5,7 @@ import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AlertTemplatesService } from '../../alert-templates/service/alert-templates.service';
-import { AlertTemplate, AlertTemplateGetModel } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
@@ -18,13 +18,15 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 	formArray = new FormArray([new FormGroup({})]);
 	keyReference = 0;
 	selectedActions = new Map<number, string>();
-	emailsDropdown: DynamicInput = {
+	emailDropdowns: DynamicInput[] = [];
+	emailDropdown: DynamicInput = {
 		key: 'email',
 		label: 'settings.stages_builder.email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 	};
-	actionsDropdown!: DynamicInput;
+	actionDropdown!: DynamicInput;
+	actionDropdowns: DynamicInput[] = [];
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -33,7 +35,7 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 	) {}
 
 	ngOnInit(): void {
-		this.actionsDropdown = {
+		this.actionDropdown = {
 			key: 'action',
 			label: 'settings.stages_builder.action',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -53,7 +55,6 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 	}
 
 	ngAfterViewInit(): void {
-		console.log(this.customEmails);
 		this.formArray.patchValue(this.customEmails);
 	}
 
@@ -61,30 +62,43 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 		if (this.customEmails.length) {
 			this.formArray = new FormArray(
 				this.customEmails?.map(() => {
+					this.emailDropdowns.push({ ...this.emailDropdown, validations: { exists: true } });
+					this.actionDropdowns.push({ ...this.actionDropdown, validations: { exists: true } });
 					return new FormGroup({
-						email: new FormControl(Validators.required),
-						action: new FormControl(Validators.required),
+						email: new FormControl('', Validators.required),
+						action: new FormControl('', Validators.required),
 					});
 				}),
 			);
+		} else {
+			this.emailDropdowns.push({ ...this.emailDropdown });
+			this.actionDropdowns.push({ ...this.actionDropdown });
 		}
 	}
 
 	loadEmails(): void {
-		this.alertTemplatesService.getCustomEmails().subscribe((emails: AlertTemplateGetModel) => {
-			this.emailsDropdown.options = emails?.docs?.map((email: AlertTemplate) => {
+		this.alertTemplatesService.getCustomEmails().subscribe((emails: AlertTemplatesResponse) => {
+			this.emailDropdown.options = emails?.docs?.map((email: AlertTemplate) => {
 				return {
 					_id: email._id,
 					option: email.name,
 				};
 			});
+			this.emailDropdowns.forEach(dropdown => {
+				dropdown.options = this.emailDropdown.options;
+			});
 			this.keyReference = Math.random();
 		});
 	}
 
-	modifyActionOption(event: { event: { id: string }; input: DynamicInput }, formIndex: number, clear: boolean): void {
+	modifyActionOption(
+		event: { event: { id: string }; input: DynamicInput },
+		formIndex: number,
+		clear: boolean,
+		modifyDisabledOption = true,
+	): void {
 		const currentForm = this.levelGroup(formIndex);
-		if (event.input.options) {
+		if (event.input.options && modifyDisabledOption) {
 			const oldSelectedOption = event.input.options.find(
 				(option: any) => option._id === this.selectedActions.get(formIndex),
 			);
@@ -103,9 +117,14 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 			currentForm?.get('action')?.patchValue(undefined);
 		}
 		if (currentForm.value.email || currentForm.value.action) {
+			this.emailDropdowns[formIndex] = { ...this.emailDropdowns[formIndex], validations: { exists: true } };
+			this.actionDropdowns[formIndex] = { ...this.actionDropdowns[formIndex], validations: { exists: true } };
+
 			currentForm.get('email')?.setValidators(Validators.required);
 			currentForm.get('action')?.setValidators(Validators.required);
 		} else {
+			this.emailDropdowns[formIndex] = { ...this.emailDropdowns[formIndex], validations: { exists: false } };
+			this.actionDropdowns[formIndex] = { ...this.actionDropdowns[formIndex], validations: { exists: false } };
 			currentForm.get('action')?.clearValidators();
 			currentForm.get('email')?.clearValidators();
 		}
@@ -119,14 +138,18 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 
 	addEmail(): void {
 		this.formArray.push(new FormGroup({}));
+		this.emailDropdowns.push(this.emailDropdown);
+		this.actionDropdowns.push(this.actionDropdown);
 	}
 
 	deleteEmail(index: number): void {
 		const value = this.levelGroup(index)?.value?.action;
 		if (value) {
-			this.modifyActionOption({ event: { id: value }, input: this.actionsDropdown }, index, true);
+			this.modifyActionOption({ event: { id: value }, input: this.actionDropdown }, index, true);
 		}
 		this.formArray.removeAt(index);
+		this.emailDropdowns.splice(index, 1);
+		this.actionDropdowns.splice(index, 1);
 	}
 
 	submit(): void {
