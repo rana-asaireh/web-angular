@@ -461,11 +461,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 					value: BAYANATI_GRADE,
 				});
 				this.isCustomEmailEnabled = websiteSettings?.custom_email_enabled;
+				if (this.isCustomEmailEnabled) {
+					this.loadCustomEmail();
+				}
 				this.additionalInputOptions = [...this.additionalInputOptions];
 			}
 		});
 		this.loadOfficers();
-		this.loadCustomEmail();
 		this.ref.detectChanges();
 		if (this.itemObject) {
 			this.fillFormWithCheckListItem(this.itemObject);
