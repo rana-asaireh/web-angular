@@ -1,0 +1,10 @@
+@import 'variables.scss';
+.job-card-border {
+	border-color: $border-color;
+	border-style: solid;
+	border-width: 1px 0;
+
+	@media (min-width: $xxl) {
+		border-width: 0 1px;
+	}
+}

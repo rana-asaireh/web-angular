@@ -33,6 +33,6 @@ import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 		TalentAcquisitionModule,
 		ProfileV2Module,
 	],
-	exports: [],
+	exports: [JobsSharedOffersActionsModalV2Component],
 })
 export class JobsSharedOffersV2Module {}
