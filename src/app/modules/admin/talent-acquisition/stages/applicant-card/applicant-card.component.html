@@ -39,14 +39,37 @@
 				</div>
 				<a class="col-12 col-lg-2" *ngIf="applicantData.jobseeker.skills.length" (click)="openApplication()">
 					<h6 class="pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
-					<div class="d-flex flex-column row-gap-2">
-						<ng-container *ngFor="let field of applicantData.jobseeker.skills">
-							<hyr-skills-languages-form-item
-								[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+					<hyr-chips-tags-list-modal
+						[itemsLength]="applicantData.jobseeker.skills.length"
+						[showMoreLength]="numberOfSkillsToShow"
+						showMoreLabel="fields_list.show_more"
+						alignItems="align-items-end"
+						class="w-100"
+						justifyContent="justify-content-end"
+						title="talent_acquisition.skills"
+					>
+						<ng-template #itemTemplate>
+							<div
+								class="w-100"
+								*ngFor="let field of applicantData.jobseeker.skills?.slice(0, numberOfSkillsToShow)"
 							>
-							</hyr-skills-languages-form-item>
-						</ng-container>
-					</div>
+								<hyr-skills-languages-form-item
+									[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+								>
+								</hyr-skills-languages-form-item>
+							</div>
+						</ng-template>
+						<ng-template #modalTemplate>
+							<div class="d-flex flex-column row-gap-2">
+								<div class="w-100" *ngFor="let field of applicantData.jobseeker.skills">
+									<hyr-skills-languages-form-item
+										[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+									>
+									</hyr-skills-languages-form-item>
+								</div>
+							</div>
+						</ng-template>
+					</hyr-chips-tags-list-modal>
 				</a>
 				<a
 					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xxl-4 gap-1 align-items-center justify-content-center align-items-md-start justify-content-md-start px-3 mx-n2"
