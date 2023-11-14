@@ -368,6 +368,7 @@
         "view_job_details": "View Job Details",
         "no_hiring_managers_selected": "* If no hiring managers selected, only the admin can request the job",
         "action":"Action",
+        "actions":"Actions",
         "candidate_name": "Candidate Name",
          "immediately": "immediately"
     }
