@@ -1,19 +1,18 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div *ngIf="loaded" class="p-3">
-			<div
-				class=" w-100 {{ categoriesIndex ? 'mt-1' : '' }}"
-				*ngFor="let category of currentStage?.categories; let categoriesIndex = index"
-			>
-				<hyr-checklist-category
-					[category]="category"
-					[currentStage]="currentStage"
-					[application]="application"
-					[checklistValues]="checklistValues[category._id]"
-					(checklistItemUpdated)="loadChecklistValues()"
-					[jobPost]="jobPost"
-				></hyr-checklist-category>
-			</div>
+		<div *ngIf="loaded" class="checklist-container">
+			<ng-container *ngFor="let category of currentStage?.categories; let categoriesIndex = index">
+				<div *ngIf="category?.check_list?.length" class="w-100">
+					<hyr-checklist-category
+						[category]="category"
+						[currentStage]="currentStage"
+						[application]="application"
+						[checklistValues]="checklistValues[category._id]"
+						(checklistItemUpdated)="loadChecklistValues()"
+						[jobPost]="jobPost"
+					></hyr-checklist-category>
+				</div>
+			</ng-container>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

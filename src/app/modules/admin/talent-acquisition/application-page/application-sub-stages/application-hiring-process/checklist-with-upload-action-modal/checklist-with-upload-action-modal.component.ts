@@ -21,10 +21,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	checklistValues!: { [key: string]: ChecklistResponse[] };
 	loaded = false;
 	currentLanguage = '';
-	modalSchema: ModalWrapper = {
-		title: this.currentStage?.translations?.[this.currentLanguage]?.name || this.currentStage?.name,
-		isSubmitButtonShown: false,
-	};
+	modalSchema!: ModalWrapper;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -37,6 +34,10 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
 		}
+		this.modalSchema = {
+			title: this.currentStage?.translations?.[this.currentLanguage]?.name || this.currentStage?.name,
+			isSubmitButtonShown: false,
+		};
 	}
 
 	loadChecklistValues(): void {
