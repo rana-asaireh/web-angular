@@ -2,22 +2,20 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-row justify-content-between w-100 no-gutters">
 			<div class="col-7">
-				<div>
-					<div class="d-flex flex-column flex-md-row mb-1">
-						<span
-							class="font-weight-bolder fs-18 text-heading text-truncate-one-line text-wrap"
-							[ngbTooltip]="sharedOffersItem?.org_structure"
-							placement="top"
-						>
-							{{ sharedOffersItem?.org_structure }}
-						</span>
-						<span
-							(click)="viewJobDetails(sharedOffersItem.job_post._id)"
-							class="text-primary cursor-pointer text-underlined ml-md-1 col-auto px-0"
-						>
-							{{ 'talent_acquisition.view_details' | translate }}
-						</span>
-					</div>
+				<div class="d-flex flex-column flex-md-row mb-1 pr-2">
+					<span
+						class="font-weight-bolder fs-18 text-heading text-truncate-one-line text-wrap"
+						[ngbTooltip]="sharedOffersItem?.org_structure"
+						placement="top"
+					>
+						{{ sharedOffersItem?.org_structure }}
+					</span>
+					<span
+						(click)="viewJobDetails(sharedOffersItem.job_post._id)"
+						class="text-primary cursor-pointer text-underlined ml-md-1 col-auto px-0"
+					>
+						{{ 'talent_acquisition.view_details' | translate }}
+					</span>
 				</div>
 				<div class="text-color fs-15">
 					<span> {{ 'talent_acquisition.posted_on' | translate }} </span>
@@ -117,7 +115,7 @@
 
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-column align-items-center align-items-xl-start flex-xl-row flex-wrap no-gutters">
-			<div class="col-12 col-xl-6 col-xxl-4">
+			<div class="col-12 col-xl-6 col-xxl-4 pr-2">
 				<div>
 					<hyr-profile-mini-card [applicantData]="sharedOffersItem.jobseeker"></hyr-profile-mini-card>
 
