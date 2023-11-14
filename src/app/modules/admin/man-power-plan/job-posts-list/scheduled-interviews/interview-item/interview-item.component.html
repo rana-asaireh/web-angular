@@ -11,11 +11,10 @@
 					}}</span>
 				</div>
 				<div>
-					<span class="text-color"
+					<span class="text-color text-truncate-sm-one-line"
 						>{{ 'talent_acquisition.for_the_position_of' | translate }}:
-						<span class="text-info text-capitalize">
-							{{ interview?.job_application?.job_post?.translations?.[currentUserLanguage]?.title ||
-								interview?.job_application?.job_post?.basic_details?.title }}</span
+						<span class="text-info text-capitalize tooltip-sm-none" [ngbTooltip]="interviewTitle">
+							{{ interviewTitle }}</span
 						></span
 					>
 				</div>

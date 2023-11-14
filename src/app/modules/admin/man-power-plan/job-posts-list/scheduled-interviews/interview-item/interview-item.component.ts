@@ -100,6 +100,7 @@ export class InterviewItemComponent implements OnInit {
 	INTERVIEW_TYPES = INTERVIEW_TYPES;
 	currentUserLanguage = '';
 	isApproverView = false;
+	interviewTitle = '';
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -126,6 +127,9 @@ export class InterviewItemComponent implements OnInit {
 		this.hiringManagers = this.orgStructure.fillHiringMangers(this.interview.job_application.job_post);
 		this.recruiters = this.orgStructure.fillRecruiters(this.interview.job_application.job_post);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.interviewTitle =
+			this.interview?.job_application?.job_post?.translations?.[this.currentUserLanguage]?.title ||
+			this.interview?.job_application?.job_post?.basic_details?.title;
 	}
 
 	loadWebsiteSettings(): void {
