@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormArray, FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -318,22 +318,6 @@ export class StageFormComponent implements OnInit {
 
 	loadStageInfo(id: string): Observable<Stage> {
 		return this.stagesBuilderService.getStageDetails(id);
-	}
-
-	buildFormForCustomEmails(): void {
-		if (this.customEmails) {
-			this.form?.addControl(
-				'custom_emails',
-				new FormArray(
-					this.customEmails?.map(customEmail => {
-						return new FormGroup({
-							email: new FormControl(customEmail.email),
-							action: new FormControl(customEmail.action),
-						});
-					}),
-				),
-			);
-		}
 	}
 
 	buildForm(): void {

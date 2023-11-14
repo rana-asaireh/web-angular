@@ -3,7 +3,7 @@
 		'settings.stages_builder.manage_notifications' | translate
 	}}</span>
 	<div class="pt-4 pb-3 border-bottom">
-		<div class="row" *ngFor="let level of formArray.controls; let index = index">
+		<div class="row my-1" *ngFor="let level of formArray.controls; let index = index">
 			<hyr-dynamic-input-painter
 				class="col-12 col-md-6"
 				[inputData]="actionsDropdown"
@@ -32,14 +32,13 @@
 	<div class="d-flex justify-content-end mt-3">
 		<hyr-button
 			label="job_seeker.add_new"
-			classes="btn-primary p-2"
-			type="button"
+			classes="btn-sm btn-primary p-2"
 			(clicked)="addEmail()"
 			[disabled]="(formArray?.controls?.length || 0) >= (actionsDropdown.options?.length || 0)"
 		>
 		</hyr-button>
 	</div>
-	<div class="d-flex justify-content-end mt-4 gap-1">
+	<div class="d-flex justify-content-end mt-5 gap-1">
 		<hyr-button label="others.cancel" classes="btn-outline-primary p-2" type="button" (clicked)="modal.dismiss()">
 		</hyr-button>
 		<hyr-button

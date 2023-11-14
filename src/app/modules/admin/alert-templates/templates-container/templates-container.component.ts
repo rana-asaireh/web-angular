@@ -34,6 +34,7 @@ export class TemplatesContainerComponent implements OnInit {
 	alertTemplatesList: AlertTemplateGroup = {};
 	isLoading = false;
 	selectedAlertTemplate?: AlertTemplate;
+	selectedAlertTemplateForPreview?: AlertTemplate;
 	smsEnabled = false;
 	canResetAllEmailsTemplate = false;
 	ALERT_TYPE = ALERT_TYPE;
@@ -133,7 +134,8 @@ export class TemplatesContainerComponent implements OnInit {
 		});
 	}
 
-	preview(): void {
+	preview(emailTemplateToPreview: AlertTemplate): void {
+		this.selectedAlertTemplateForPreview = emailTemplateToPreview;
 		this.mode = 'preview';
 	}
 

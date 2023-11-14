@@ -2,7 +2,11 @@
 	<header class="page-head text-headings font-weight-bold">
 		{{ 'settings.templates' | translate }}
 	</header>
-	<div class="d-flex justify-content-start mt-3" *ngIf="canResetAllEmailsTemplate">
+	<div
+		class="d-flex justify-content-start mt-3"
+		[ngClass]="{ 'mb-3': isCustomEmailsShown }"
+		*ngIf="canResetAllEmailsTemplate"
+	>
 		<hyr-button
 			classes="btn-sm btn-primary mt-3 ml-3"
 			(click)="resetAllTemplates()"
@@ -62,9 +66,9 @@
 							[isLoading]="isLoading"
 							[dictionaryLanguages]="dictionaryLanguages"
 							[(selectedLanguage)]="selectedLanguage"
-							[canResetTemplate]="canResetAllEmailsTemplate"
+							[canResetTemplate]="canResetAllEmailsTemplate && !isCustomTemplates"
 							[formGroup]="formGroup"
-							(previewEmailClicked)="preview()"
+							(previewEmailClicked)="preview($event)"
 							(formSubmitted)="submitAlertTemplate($event)"
 						>
 						</hyr-alerts-center-editor-form>
@@ -106,10 +110,10 @@
 		</div>
 	</div>
 
-	<div *ngIf="mode === 'preview'">
+	<div *ngIf="mode === 'preview' && selectedAlertTemplateForPreview">
 		<hyr-email-template-preview
 			*ngIf="selectedAlertTemplate"
-			[emailTemplateItemDetails]="selectedAlertTemplate"
+			[emailTemplateItemDetails]="selectedAlertTemplateForPreview"
 			[selectedLanguage]="selectedLanguage"
 			[logo]="logo"
 			(exitPreviewClicked)="exitPreview()"
