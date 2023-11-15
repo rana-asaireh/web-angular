@@ -35,6 +35,17 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initializeActionDropdown();
+		this.loadEmails();
+		this.buildForm();
+	}
+
+	ngAfterViewInit(): void {
+		this.formArray.patchValue(this.customEmails);
+	}
+
+	initializeActionDropdown(): void {
+		let counter = 0;
 		this.actionDropdown = {
 			key: 'action',
 			label: 'settings.stages_builder.action',
@@ -44,18 +55,16 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 					_id: action[0],
 					option: action[1].translations[this.currentUserService.getCurrentLanguage().toUpperCase()],
 					disabled: this.customEmails.some(email => {
-						return action[0] === email.action;
+						if (action[0] === email.action) {
+							this.selectedActions.set(counter++, action[0]);
+							return true;
+						}
+						return false;
 					}),
 				};
 			}),
 		};
 		this.keyReference = Math.random();
-		this.loadEmails();
-		this.buildForm();
-	}
-
-	ngAfterViewInit(): void {
-		this.formArray.patchValue(this.customEmails);
 	}
 
 	buildForm(): void {
@@ -145,7 +154,7 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 	deleteEmail(index: number): void {
 		const value = this.levelGroup(index)?.value?.action;
 		if (value) {
-			this.modifyActionOption({ event: { id: value }, input: this.actionDropdown }, index, true);
+			this.modifyActionOption({ event: { id: '' }, input: this.actionDropdown }, index, true, true);
 		}
 		this.formArray.removeAt(index);
 		this.emailDropdowns.splice(index, 1);

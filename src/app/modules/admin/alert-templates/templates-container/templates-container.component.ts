@@ -104,7 +104,7 @@ export class TemplatesContainerComponent implements OnInit {
 			});
 	}
 
-	getAlertTemplatesList(payload: { pre_defined: boolean } = { pre_defined: true }): void {
+	getAlertTemplatesList(payload: { pre_defined: boolean } = { pre_defined: true }, isSwitch = false): void {
 		this.isCustomTemplates = !payload?.pre_defined;
 		if (payload.pre_defined) {
 			this.formGroup.get('action')?.clearValidators();
@@ -113,9 +113,18 @@ export class TemplatesContainerComponent implements OnInit {
 			this.formGroup.get('name')?.setValidators(Validators.required);
 			this.formGroup.get('action')?.setValidators(Validators.required);
 		}
+		if (isSwitch) {
+			this.selectedAlertTemplate = undefined;
+			this.selectedAlertTemplateForPreview = undefined;
+		}
 		this.formGroup.get(['name', 'action'])?.updateValueAndValidity();
 		this.alertTemplatesService.getAll(payload || { pre_defined: true }).subscribe((data: AlertTemplateGroup) => {
 			this.alertTemplatesList = data;
+			if (this.selectedAlertTemplate) {
+				this.selectedAlertTemplate = this.alertTemplatesList[
+					this.selectedAlertTemplate.category as string
+				].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name);
+			}
 		});
 	}
 
@@ -212,13 +221,14 @@ export class TemplatesContainerComponent implements OnInit {
 		);
 		modalReference.result
 			.then(() => {
-				this.alertTemplatesService.resetAllEmailTemplates().subscribe((res: AlertTemplate[]) => {
+				this.alertTemplatesService.resetAllEmailTemplates().subscribe(() => {
 					this.toastService.show('settings.email_templates.emails_reset_success', {
 						classname: 'bg-success text-light',
 						delay: TOAST_DEFAULT_DELAY,
 					});
-					this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
-					this.showAlertTemplate(res[0]);
+					if (!this.isCustomTemplates) {
+						this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
+					}
 				});
 			})
 			.catch(() => {});

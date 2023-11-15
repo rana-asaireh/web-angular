@@ -11,16 +11,16 @@
 		</hyr-button>
 	</div>
 
-	<div class="row no-gutters justify-content-between h-100" *ngIf="mode === 'edit'">
+	<div class="row no-gutters justify-content-between h-100" [ngClass]="{ 'd-none': mode === 'preview' }">
 		<div class="col-12 col-md-4 col-lg-3 border-right">
 			<ul ngbNav #nav="ngbNav" class="nav-tabs border-bottom mt-3" *ngIf="isCustomEmailsShown">
 				<li ngbNavItem>
-					<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: true })">
+					<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: true }, true)">
 						{{ 'settings.email_templates.email_templates' | translate }}
 					</a>
 				</li>
 				<li ngbNavItem>
-					<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: false })">
+					<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: false }, true)">
 						{{ 'settings.email_templates.custom_templates' | translate }}
 					</a>
 				</li>
