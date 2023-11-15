@@ -25,8 +25,8 @@ export class CircleProgressBarComponent implements OnInit, AfterViewInit {
 		const posX = canvas.width / 2;
 		const posY = canvas.height / 2;
 		const radius = this.size === 'md' ? 50 : 80;
-		const gradient = context.createLinearGradient(0, 40, 0, 160);
 		context.clearRect(0, 0, canvas.width, canvas.height);
+		const gradient = context.createLinearGradient(0, 40, 0, 160);
 		const primaryColor = this.color
 			? this.color
 			: getComputedStyle(document.documentElement).getPropertyValue('--primary');
