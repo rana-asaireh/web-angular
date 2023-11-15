@@ -72,6 +72,13 @@
 			-webkit-line-clamp: 1;
 			overflow: hidden;
 		}
+
+		.table-truncate-cell-#{$name} {
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			max-width: 1px;
+		}
 	}
 }
 
