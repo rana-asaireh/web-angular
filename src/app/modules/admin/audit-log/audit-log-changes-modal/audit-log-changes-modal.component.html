@@ -1,36 +1,41 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div *ngIf="auditLog?.changes" class="pt-4 text-left">
-			<div
-				class="d-flex flex-column row-gap-1"
-				[ngClass]="{ 'border-bottom pb-3 mb-3': !last }"
-				*ngFor="let change of modelChanges; let last = last"
-			>
-				<div class="text-capitalize d-flex font-weight-bold text-color">
-					<span>{{ change.key }}</span>
-					<span class="ml-2" *ngIf="change.indexes?.length">@ {{ change.indexes }}</span>
-				</div>
-				<div class="d-flex">
-					<div class="mr-2 p-2" *ngIf="change.mode === ''">
-						{{ change.before }}
-					</div>
+		<hyr-scrollable-container-wrapper *ngIf="auditLog?.changes">
+			<ng-template #itemTemplate>
+				<div class="pt-4 text-left changes-container">
 					<div
-						*ngIf="change.before !== undefined && change.mode"
-						class="p-2 word-break-all rounded text-danger bg-danger-20"
+						class="d-flex flex-column row-gap-1"
+						[ngClass]="{ 'border-bottom pb-3 mb-3': !last }"
+						*ngFor="let change of modelChanges; let last = last"
 					>
-						<del>
-							{{ change.before }}
-						</del>
-					</div>
-					<div
-						*ngIf="change.after !== undefined && change.mode"
-						class="ml-2 p-2 word-break-all added-change rounded text-success bg-success-20"
-					>
-						{{ change.after }}
+						<div class="text-capitalize d-flex font-weight-bold text-color">
+							<span>{{ change.key }}</span>
+							<span class="ml-2" *ngIf="change.indexes?.length">@ {{ change.indexes }}</span>
+						</div>
+						<div class="d-flex">
+							<div class="mr-2 p-2" *ngIf="change.mode === ''">
+								{{ change.before }}
+							</div>
+							<div
+								*ngIf="change.before !== undefined && change.mode"
+								class="p-2 word-break-all rounded text-danger bg-danger-20"
+							>
+								<del>
+									{{ change.before }}
+								</del>
+							</div>
+							<div
+								*ngIf="change.after !== undefined && change.mode"
+								class="ml-2 p-2 word-break-all added-change rounded text-success bg-success-20"
+							>
+								{{ change.after }}
+							</div>
+						</div>
 					</div>
 				</div>
-			</div>
-		</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
+
 		<hyr-no-results-found
 			*ngIf="!auditLog?.changes"
 			[withMinVH100]="false"
