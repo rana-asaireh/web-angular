@@ -12,6 +12,16 @@
 	</hyr-dynamic-input-painter>
 </div>
 <div class="row">
+	<div
+		class="d-none d-md-flex col-12 col-md-6"
+		*ngIf="
+			!form.value?.incharge_custom_email_enabled &&
+			form.value?.incharge_candidate_custom_email_enabled &&
+			form.value.uploadFromCandidate &&
+			(!form.value.two_way_upload || !form.value.document)
+		"
+	></div>
+
 	<hyr-dynamic-input-painter
 		class="col-12 col-md-6"
 		[inputData]="moveNextStageInchargeCustomEmail"
