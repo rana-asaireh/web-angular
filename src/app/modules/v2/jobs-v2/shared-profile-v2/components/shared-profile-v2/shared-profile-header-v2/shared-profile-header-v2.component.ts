@@ -26,6 +26,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	isActionButtonsShown = false;
 	actionSubmitted = false;
 	approverName = '';
+	document = document;
 	modalConfigInput = {
 		labels: {
 			modalTitle: '',
@@ -54,6 +55,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;
 			},
 		);
+		this.getSharedWithHiringManagerArray();
 	}
 
 	getSharedWithHiringManagerArray(): void {

@@ -1,15 +1,23 @@
-<div *ngIf="profile?.uploaded_by" class="d-flex mt-1 p-2 text-primary bg-primary-100 fit-width-content rounded-lg">
-	<i
-		[ngClass]="[profile?.uploaded_by?.is_internal ? 'ri-arrow-down-fill' : 'ri-arrow-up-fill']"
-		[class.font-weight-bolder]="true"
-		class="fs-14"
-	></i>
-	<span class="ml-2 fs-14">
-		{{ 'talent_acquisition.' + (profile?.uploaded_by?.is_internal ? 'internal' : 'external') | translate }}
-		-
-		{{
-			'talent_acquisition.' + (profile?.uploaded_by?.source === 'admin' ? 'referred_by' : 'registration_form')
-				| translate: profile?.uploaded_by
-		}}</span
-	>
+<div class="d-flex flex-wrap row-gap-1">
+	<div *ngIf="profile?.uploaded_by" class="d-flex mt-1 p-2 text-primary bg-primary-100 fit-width-content rounded">
+		<i
+			[ngClass]="[profile?.uploaded_by?.is_internal ? 'ri-arrow-down-fill' : 'ri-arrow-up-fill']"
+			[class.font-weight-bolder]="true"
+			class="fs-14"
+		></i>
+		<span class="ml-2 fs-14">
+			{{ 'talent_acquisition.' + (profile?.uploaded_by?.is_internal ? 'internal' : 'external') | translate }}
+			-
+			{{
+				'talent_acquisition.' + (profile?.uploaded_by?.source === 'admin' ? 'referred_by' : 'registration_form')
+					| translate: profile?.uploaded_by
+			}}</span
+		>
+	</div>
+
+	<span class="align-items-center bg-danger-10 d-flex fs-14 mt-1 p-2 rounded text-body ml-2">
+		<span class="text-danger">
+			{{ 'talent_acquisition.incomplete_profile' | translate }}
+		</span>
+	</span>
 </div>

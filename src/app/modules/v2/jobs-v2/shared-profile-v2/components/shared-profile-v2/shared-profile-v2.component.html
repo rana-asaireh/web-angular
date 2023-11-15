@@ -21,6 +21,18 @@
 		(filterClicked)="isFilterShown = true"
 		(resetSearch)="reset($event)"
 	>
+		<ng-template #item>
+			<hyr-button
+				class="align-self-end"
+				label="talent_acquisition.export_to_excel"
+				icon="ri-file-excel-2-fill fs-20"
+				size="btn-lg"
+				(clicked)="exportExcel()"
+				[block]="true"
+				class="w-lg-100"
+				type="btn-outline-primary"
+			></hyr-button>
+		</ng-template>
 	</hyr-page-header-wrapper>
 	<div class="d-flex flex-column flex-wrap row-gap-2 mt-3">
 		<ng-container *ngIf="sharedApplicationsList">
@@ -76,6 +88,17 @@
 											[date]="sharedApplication?.jobseeker?.last_login_date"
 											formatType="date"
 										></hyr-date>
+									</p>
+								</div>
+								<div class="mb-3">
+									<p class="mb-2 font-weight-bold">
+										{{ 'talent_acquisition.moved_to_profile_date' | translate }}
+									</p>
+									<p
+										*ngIf="sharedApplication.shared_status?.shared_at; else empty"
+										class="text-color"
+									>
+										<hyr-date [date]="sharedApplication.shared_status?.shared_at"></hyr-date>
 									</p>
 								</div>
 								<hyr-user-tag [profile]="sharedApplication?.jobseeker"></hyr-user-tag>

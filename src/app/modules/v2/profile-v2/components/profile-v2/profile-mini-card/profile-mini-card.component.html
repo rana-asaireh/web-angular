@@ -15,5 +15,8 @@
 			{{ 'talent_acquisition.reference_id' | translate }}:
 			{{ applicantData?.job_seeker_sequential_id }}
 		</div>
+		<div *ngIf="applicantData?.blacklisted" class="text-danger">
+			{{ 'talent_acquisition.blacklisted' | translate }}
+		</div>
 	</div>
 </div>

@@ -10,11 +10,13 @@ import { SharedFilter } from '@shared/models/shared-offers.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 @Component({
 	selector: 'hyr-shared-profile-v2',
 	templateUrl: './shared-profile-v2.component.html',
@@ -90,5 +92,14 @@ export class SharedProfileV2Component implements OnInit {
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
 		this.jobsSharedProfileFilterBuilder.reset();
+	}
+	exportExcel(): void {
+		this.talentAcquisitionService
+			.exportExcelSharedProfile(
+				objectWithoutNullableDataV2({ ...this.params, status: String(this.params?.status), page: undefined }),
+			)
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
 	}
 }
