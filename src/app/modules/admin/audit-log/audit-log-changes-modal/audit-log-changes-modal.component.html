@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<hyr-scrollable-container-wrapper *ngIf="auditLog?.changes">
+		<hyr-scrollable-container-wrapper *ngIf="auditLog?.changes" [withPadding]="false">
 			<ng-template #itemTemplate>
 				<div class="pt-4 text-left changes-container">
 					<div
