@@ -18,7 +18,6 @@ export class GenderCardsComponent implements OnChanges {
 	constructor() {}
 
 	ngOnChanges(): void {
-		console.log(this.data);
 		this.data = this.formatGenderPayload(this.data);
 	}
 
