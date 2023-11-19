@@ -23,11 +23,6 @@
 				[ngClass]="[canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : '']"
 			>
 				<div class="d-flex col-12 col-lg-6">
-					<hyr-form-input
-						[input]="selectApplicant"
-						[form]="formGroup"
-						(checkboxUpdated)="checkboxUpdated($event)"
-					></hyr-form-input>
 					<hyr-profile-general-info-card
 						[applicantData]="applicantData.jobseeker"
 						[currentLanguage]="currentLanguage"

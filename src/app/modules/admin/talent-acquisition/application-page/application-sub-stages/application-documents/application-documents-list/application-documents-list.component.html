@@ -11,9 +11,11 @@
 					?
 					document?.created_by?.roles?.[0]?.translations?.[currentUserService.getCurrentLanguage().toUpperCase()]
 					.name
-					: document?.created_by?.roles?.[0]?.name) ?? ''
-					}}
-					)
+					: document?.created_by?.roles?.[0]?.name) ?? (document?.created_by?.type===USER_TYPES.JOB_SEEKER?USER_TYPES.JOB_SEEKER:'')
+
+
+
+					}})
 				</span>
 			</div>
 			<div class="text-gray-light2 mb-3 fs-14">

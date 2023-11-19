@@ -725,9 +725,12 @@
          "more_details": "مزيد من التفاصيل",
          "contact_information": "معلومات الاتصال",
          "write_your_note_here":"اضف ملاحظاتك هنا",
-         "stage_name_has_been_rejected_reason_v2":"تم رفض {{stageName}}، السبب :{{reason}}", 
+         "stage_name_has_been_rejected_reason_v2":"تم رفض {{stageName}}، السبب :{{reason}}",
          "stage_name_has_been_accepted_reason_v2":"تم قبول {{stageName}}، السبب :{{reason}}",
          "answer ":"الاجابة",
-         "stages_actions_message":"يمكن تحريك المراحل باستخدام الإجراءات السفلية"
+         "stages_actions_message":"يمكن تحريك المراحل باستخدام الإجراءات السفلية",
+         "user_roles":"أدوار المستخدمين",
+        "survey_name":"اسم الاستبيان",
+         "view_skills":"عرض المهارات"
         }
 }
