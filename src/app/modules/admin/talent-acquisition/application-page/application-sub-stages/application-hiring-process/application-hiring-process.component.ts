@@ -295,8 +295,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (!stageToViewId) {
 				stageToViewId = this.application.current_stage.stage._id;
 			}
-			this.isStagesActionsMessageVisible =
-				this.application.current_stage.stage.name === APPLICATION_STAGES.REVIEWED;
+			this.isStagesActionsMessageVisible = this.stageToView
+				? this.stageToView?.name === APPLICATION_STAGES.REVIEWED ||
+				  this.stageToView?.name === APPLICATION_STAGES.APPLIED ||
+				  (!this.stageToView?.actions?.length && !this.stageToView?.fixed)
+				: this.application.current_stage.stage.name === APPLICATION_STAGES.REVIEWED ||
+				  this.application.current_stage.stage.name === APPLICATION_STAGES.APPLIED ||
+				  (!this.application?.current_stage?.actions?.length && !this.application?.current_stage?.stage?.fixed);
 
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
@@ -570,7 +575,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	moveToThePreviousStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToPreviousStageModalComponent, {
-			size: 'lg',
+			size: 'md',
 			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
@@ -604,7 +609,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	moveToTheNextStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToNextStageModalComponent, {
-			size: 'lg',
+			size: 'md',
 			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;

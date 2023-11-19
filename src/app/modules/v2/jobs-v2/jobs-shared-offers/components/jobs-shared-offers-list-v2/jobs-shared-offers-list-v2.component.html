@@ -7,6 +7,7 @@
 >
 	<ng-template #itemTemplate>
 		<hyr-search-schema-builder
+			#jobsSharedOffersFilterBuilder
 			[withDynamicFilter]="false"
 			[searchSchema]="jobsSharedOffersSchema"
 			(resetSearch)="reset($event)"

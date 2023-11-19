@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -18,6 +18,7 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { salaryRangeSchema } from '@v2/search/schemas/salary-range-schema';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -25,6 +26,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./salary-range.component.scss'],
 })
 export class SalaryRangeComponent implements OnInit {
+	@ViewChild('salaryRangeFilterBuilder') salaryRangeFilterBuilder!: SearchSchemaBuilderComponent;
 	websiteSettings!: WebsiteSettings;
 	columns: TableColumn[] = [];
 	rows: TableRow[] = [];
@@ -246,6 +248,7 @@ export class SalaryRangeComponent implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.salaryRangeFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getSalaryScaleLevels();
 		}

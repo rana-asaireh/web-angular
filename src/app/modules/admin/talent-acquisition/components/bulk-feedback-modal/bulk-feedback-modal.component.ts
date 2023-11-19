@@ -53,7 +53,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	@Input() selectedApplicantsIds: string[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.bulk_feedback', submitLabel: 'talent_acquisition.send' };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.bulk_feedback',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+	};
 	showNotifyCandidateInput = true;
 	showPreviousStage = false;
 	nextStage!: Stage;

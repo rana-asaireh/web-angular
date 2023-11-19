@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -17,12 +17,14 @@ import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-jobs-shared-offers-list-v2',
 	templateUrl: './jobs-shared-offers-list-v2.component.html',
 	styleUrls: ['./jobs-shared-offers-list-v2.component.scss'],
 })
 export class JobsSharedOffersListV2Component implements OnInit {
+	@ViewChild('jobsSharedOffersFilterBuilder') jobsSharedOffersFilterBuilder!: SearchSchemaBuilderComponent;
 	isSharedWithCandidate = false;
 	websiteSettings!: WebsiteSettings;
 	sharedOffersList!: SharedOffersModels;
@@ -98,6 +100,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.jobsSharedOffersFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getSharedOffersList();
 		}

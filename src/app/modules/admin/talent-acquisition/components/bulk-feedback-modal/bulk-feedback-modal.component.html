@@ -75,9 +75,9 @@
 				}}
 			</div>
 		</form>
-		<ng-template>
+		<ng-template #buttonsTemplate>
 			<hyr-button
-				type="btn-outline-primary"
+				type="btn-secondary"
 				(clicked)="closeModal.emit()"
 				label="talent_acquisition.cancel"
 				[disabled]="isLoading"

@@ -31,7 +31,9 @@
 						<span class="text-color ml-1">{{
 							(jobDetails?.extra_details?.job_city?.length
 								? (jobDetails?.extra_details?.job_city | joinArray) + ('others.comma' | translate)
-								: '') + jobDetails?.extra_details?.job_country?.job_post
+								: '') +
+								' ' +
+								jobDetails?.extra_details?.job_country?.job_post
 						}}</span>
 					</div>
 					<div *ngIf="canShowDetails" class="d-flex my-2">
@@ -75,7 +77,7 @@
 
 						<hyr-button
 							*ngIf="canShowDetails"
-							label="man_power_plan.edit_job"
+							label="man_power_plan.update_job"
 							type="btn-outline-dark"
 							(clicked)="openJobPostSubmit()"
 						>

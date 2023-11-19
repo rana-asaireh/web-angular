@@ -37,16 +37,18 @@
 			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
 			[dropdownPosition]="input.config?.dropdownPosition ? input.config?.dropdownPosition : 'dropdownPosition'"
 			[markFirst]="!input?.config?.addTag"
-			[searchTerm]="searchBar?.value"
 			[field]="field"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">
 					<input
-						[formControl]="searchBar"
-						[placeholder]="'others.search' | translate"
+						[placeholder]="
+							(input?.config?.multiple ? 'others.type_something' : 'others.search') | translate
+						"
 						class="search-box form-control shadow-none position-relative"
 						type="text"
+						(input)="searchInputUpdated($event)"
+						#searchBarElement
 					/>
 					<div
 						class="input-group-append h-100 top-0 d-flex justify-content-center align-items-center position-absolute"
@@ -57,6 +59,9 @@
 					</div>
 				</div>
 			</ng-template>
+			<ng-option [value]="input.config?.allOption?._id" *ngIf="input.config?.allOption">
+				{{ input.config?.allOption?.label }}
+			</ng-option>
 			<ng-option
 				*ngFor="let option of input.options"
 				[value]="option.key"
@@ -74,7 +79,10 @@
 				</ng-container>
 			</ng-option>
 			<ng-template ng-tag-tmp let-search="searchTerm" *ngIf="input?.config?.addTag">
-				<b class="text-danger">{{ input.config?.customTagHint | translate }}</b>
+				<b
+					class="text-danger"
+					>{{ (input.config?.customTagHint ?? 'others.press_enter_to_add') | translate }}</b
+				>
 				: {{ search }}
 			</ng-template>
 		</ng-select>
@@ -110,11 +118,13 @@
 			(clear)="cleared($event)"
 			dropdownPosition="bottom"
 			[markFirst]="!input?.config?.can_accept_custom_values"
-			[searchTerm]="searchBar.value"
 			[field]="field"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
-				<b class="text-danger text-wrap fs-13">{{ input.config?.customTagHint | translate }}</b>
+				<b
+					class="text-danger text-wrap fs-13"
+					>{{ (input.config?.customTagHint??'others.press_enter_to_add') | translate }}</b
+				>
 				: {{ search }}
 			</ng-template>
 		</ng-select>
@@ -153,17 +163,16 @@
 			(open)="opened($event)"
 			(add)="addTag.emit($event)"
 			[markFirst]="!input?.config?.addTag"
-			[searchTerm]="searchBar.value"
 			[field]="field"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">
 					<input
-						[formControl]="searchBar"
 						[placeholder]="'others.search' | translate"
 						class="search-box form-control shadow-none position-relative"
 						type="text"
-						(ngModelChange)="searched({ term: $event })"
+						(input)="searchInputUpdated($event)"
+						#searchBarElement
 					/>
 					<div
 						class="input-group-append h-100 top-0 d-flex justify-content-center align-items-center position-absolute"

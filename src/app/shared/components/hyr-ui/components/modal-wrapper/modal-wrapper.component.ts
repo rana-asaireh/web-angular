@@ -29,6 +29,7 @@ export class ModalWrapperComponent implements OnInit {
 			isSubmitButtonDisabled: false,
 			isSubmitButtonShown: true,
 			isCloseButtonShown: true,
+			withPadding: true,
 			...this.modalSchema,
 		};
 	}
