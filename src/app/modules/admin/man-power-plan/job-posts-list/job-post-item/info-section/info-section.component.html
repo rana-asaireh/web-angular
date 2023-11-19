@@ -125,8 +125,8 @@
 				{{ 'man_power_plan.view_details' | translate }}
 			</span>
 
-			<div class="mt-2 d-flex flex-wrap justify-content-md-end w-100 row-gap-1 no-gutters">
-				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card">
+			<div class="mt-2 d-flex flex-wrap flex-xl-nowrap justify-content-md-end w-100 row-gap-1 no-gutters">
+				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
 					<ng-template #bodyTemplate>
 						<div>
 							<div class="mb-2 text-heading font-weight-bolder">
@@ -138,7 +138,7 @@
 						</div>
 					</ng-template>
 				</hyr-fade-card-wrapper>
-				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card">
+				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
 					<ng-template #bodyTemplate>
 						<div>
 							<div class="mb-2 text-success font-weight-bolder">
@@ -150,7 +150,7 @@
 						</div>
 					</ng-template>
 				</hyr-fade-card-wrapper>
-				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card">
+				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
 					<ng-template #bodyTemplate>
 						<div>
 							<div class="mb-2 text-danger font-weight-bolder">

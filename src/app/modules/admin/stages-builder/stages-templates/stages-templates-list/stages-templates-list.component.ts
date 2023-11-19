@@ -12,6 +12,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CreatePopupComponent } from '../../../dropdown-values/popups/popup.component';
 import { StagesBuilderService } from '../../stages-builder.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-stages-templates-list',
@@ -35,6 +38,7 @@ export class StagesTemplatesListComponent implements OnInit {
 		private router: Router,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filterV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -84,7 +88,12 @@ export class StagesTemplatesListComponent implements OnInit {
 		];
 		const modalRef = this.modalService.open(CreatePopupComponent);
 		modalRef.componentInstance.inputs = fields;
-		modalRef.componentInstance.header = this.translateService.instant('settings.stages_builder.templates.create');
+		(modalRef.componentInstance.modalSchema as ModalWrapper) = {
+			title: 'settings.stages_builder.templates.create_v1',
+			submitLabel: 'others.ok',
+			closeLabel: 'others.cancel',
+			isHeaderWithBorder: true,
+		};
 		modalRef.result
 			.then((formValue: any) => {
 				const template: StageTemplate = {
@@ -157,5 +166,10 @@ export class StagesTemplatesListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filterV2Service.resetFilters($event);
 	}
 }

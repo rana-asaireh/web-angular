@@ -96,6 +96,7 @@ export class MainJobPostActionComponent implements OnChanges {
 	openConfirmation(action: any): void {
 		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
+		modalReference.componentInstance.header = this.translate.instant(action.label);
 		modalReference.result
 			.then(() => {
 				// perform action on job

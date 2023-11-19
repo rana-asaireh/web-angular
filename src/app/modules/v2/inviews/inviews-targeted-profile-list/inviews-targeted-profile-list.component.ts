@@ -95,6 +95,7 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		if (deleted) {
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.offer_settings.restore_form_modal_text',
 				{
@@ -102,6 +103,7 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 				},
 			);
 		} else {
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.survey.delete_form_modal_text_confirm',
 				{

@@ -186,4 +186,33 @@
 		background-color: rgba($primary, 0.1);
 		color: $text-color;
 	}
+
+	.daypicker-container {
+		::ng-deep {
+			.ngb-dp-month-name,
+			.ngb-dp-header {
+				display: none;
+			}
+
+			.ngb-dp-week {
+				background-color: var(--white) !important;
+			}
+			.ngb-dp-weekday {
+				color: var(--black) !important;
+				opacity: 1;
+			}
+			ngb-datepicker-month {
+				border: 1px solid $border-color;
+			}
+			.ngb-dp-day {
+				&.disabled {
+					.custom-day {
+						background-color: white !important;
+						color: $gray-light !important;
+					}
+					color: $gray-light !important;
+				}
+			}
+		}
+	}
 }

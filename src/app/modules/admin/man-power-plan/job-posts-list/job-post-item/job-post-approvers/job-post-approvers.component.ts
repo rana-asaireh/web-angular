@@ -44,6 +44,6 @@ export class JobPostApproversComponent implements OnInit {
 
 	displayApproverStatus(status: string): string {
 		const arr = status?.split(' - ');
-		return arr?.[1] || 'pending';
+		return arr?.[1] || 'others.pending';
 	}
 }

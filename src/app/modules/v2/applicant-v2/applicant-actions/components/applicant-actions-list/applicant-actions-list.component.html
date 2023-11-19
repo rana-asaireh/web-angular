@@ -12,6 +12,7 @@
 				(clicked)="action.type !== 'custom' ? showModal(action) : action.action()"
 				type="btn-outline-dark-primary"
 				[ngbTooltip]="action.label | translate"
+				placement="top"
 				class="d-none d-xl-block"
 			>
 			</hyr-button>
@@ -80,6 +81,7 @@
 		[currentJobPost]="applicantData?.job_post?._id"
 		[userId]="applicantData.jobseeker._id"
 		(closeModal)="closeModal()"
+		[isLoading]="isLoading"
 		(appliedToJob)="applyToJob($event)"
 		[isLoading]="isLoading"
 	></hyr-apply-to-job-modal>

@@ -12,12 +12,15 @@
 					<strong>{{ 'inviews.job_name' | translate }} :</strong> {{ inviewsJobDetails?.name }}
 				</span>
 			</div>
-			<div class="py-4">
-				<div *ngIf="inviewsInvitationStatus?.status">
-					<div class="fs-16 font-weight-bold">
+			<div class="d-flex flex-column gap-1 py-4">
+				<div *ngIf="inviewsInvitationStatus?.status" class="d-flex flex-column gap-1">
+					<div
+						class="fs-16 font-weight-bold"
+						[ngClass]="{ 'text-gray-light2': inviewsInvitationStatus.status === STATUS.WITHDRAWED }"
+					>
 						{{ 'inviews.' + inviewsInvitationStatus.status | translate }}
 					</div>
-					<div class="fs-16" *ngIf="showInvitationDate">
+					<div class="fs-16 text-gray-light2" *ngIf="showInvitationDate">
 						{{ 'inviews.invited_on' | translate }}
 						{{ inviewsInvitationStatus.invited_on | localizedDate: 'd MMM, y' }}
 					</div>
@@ -31,6 +34,7 @@
 							this.application?.current_stage?.inviews_job
 						"
 						size="btn-lg"
+						type="btn-secondary"
 						[label]="
 							!inviewsInvitationStatus?.status
 								? 'inviews.generate_inviews_invitation'
@@ -50,8 +54,8 @@
 							inviewsInvitationStatus?.invitation_link
 						"
 						icon="vector"
-						textColor="text-white"
-						background="bg-primary"
+						textColor="text-primary"
+						background="bg-primary-100"
 						label="inviews.copy_link"
 						[valueToCopy]="inviewsInvitationStatus?.invitation_link + ''"
 						class="mt-2"
@@ -65,6 +69,7 @@
 						"
 						label="inviews.withdraw_the_invitation"
 						(clicked)="withdrawInvitation()"
+						type="btn-secondary"
 						class="ml-2 mt-2"
 						[disabled]="isLoading"
 					></hyr-button>
@@ -79,6 +84,7 @@
 						label="inviews.download_report"
 						(clicked)="downloadInviewsReport()"
 						size="btn-lg"
+						type="btn-secondary"
 						icon="ri-download-fill"
 					></hyr-button>
 				</div>

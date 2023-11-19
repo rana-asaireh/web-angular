@@ -1,14 +1,14 @@
 <div class="row text-left">
 	<div class="col-12 mb-3">
 		<div class="d-flex flex-wrap justify-content-between row-gap-1 pt-2 pb-4">
-			<div class="d-flex flex-column">
-				<h5 class="mb-0 text-headings font-weight-bold">
+			<div class="d-flex flex-column col-lg-8">
+				<h5 class="mb-0 text-headings font-weight-bold text-wrap">
 					{{ jobDetails?.translations?.[lang]?.title || jobDetails?.basic_details?.title }}
 				</h5>
-				<h6 *ngIf="jobDetails?.basic_details?.org_structure?.name" class="font-weight-bold mb-0">
+				<h6 *ngIf="jobDetails?.basic_details?.org_structure?.name" class="font-weight-bold mb-0 text-wrap">
 					{{ 'man_power_plan.organization_structure' | translate }}
 				</h6>
-				<span *ngIf="jobDetails?.basic_details?.org_structure?.name" class="fs-14 text-body mt-1">
+				<span *ngIf="jobDetails?.basic_details?.org_structure?.name" class="fs-14 text-body mt-1 text-wrap">
 					{{ jobDetails?.basic_details?.org_structure?.name }}</span
 				>
 				<span
@@ -60,6 +60,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#stagesFilterBuilder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="jobsStagesSchema"
@@ -107,18 +108,20 @@
 			</div>
 		</div>
 		<div class="d-flex flex-wrap justify-content-between row-gap-1 align-items-center mb-3 no-gutters">
-			<hyr-selection-bar
-				[activeStage]="activeStage"
-				[showSelectFirstPage]="applicantsList.docs.length > 0"
-				[showSelectAllPages]="applicantsList.totalPages > 1"
-				[selectedItems]="selectedApplicantsIds"
-				[actions]="selectionActions"
-				[form]="formGroup"
-				(selectCurrentPage)="onSelectFirstPage($event)"
-				(selectAllPages)="onSelectAllPages($event)"
-				(actionSubmit)="selectionActionSubmit($event)"
-				class="col-12 col-lg-6"
-			></hyr-selection-bar>
+			<div class="col-12 col-lg-6">
+				<hyr-selection-bar
+					*ngIf="selectionActions?.length || activeStage?._id"
+					[activeStage]="activeStage"
+					[showSelectFirstPage]="applicantsList.docs.length > 0"
+					[showSelectAllPages]="applicantsList.totalPages > 1"
+					[selectedItems]="selectedApplicantsIds"
+					[actions]="selectionActions"
+					[form]="formGroup"
+					(selectCurrentPage)="onSelectFirstPage($event)"
+					(selectAllPages)="onSelectAllPages($event)"
+					(actionSubmit)="selectionActionSubmit($event)"
+				></hyr-selection-bar>
+			</div>
 			<hyr-applicants-top-bar
 				*ngIf="jobDetails"
 				[isLoading]="isLoading"
@@ -135,6 +138,7 @@
 				[stagesList]="stagesList"
 				[websiteSettings]="websiteSettings"
 				[selectedApplicantsIds]="selectedApplicantsIds"
+				class="w-lg-100"
 			></hyr-applicants-top-bar>
 		</div>
 		<div class="bg-white p-4" *ngIf="questionnaireFilters?.filters?.length">

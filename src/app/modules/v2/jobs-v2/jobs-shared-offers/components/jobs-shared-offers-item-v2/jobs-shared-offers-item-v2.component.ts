@@ -59,6 +59,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusAccepted = false;
 	isCandidateStatusPending = false;
 	isLoading = false;
+	isRequiredApproveOfferFieldsLoading = false;
+
 	constructor(
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
@@ -208,16 +210,17 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openAcceptOfferModal(sharedOffer: SharedOffersModel): void {
+		this.isRequiredApproveOfferFieldsLoading = true;
 		const offerId = sharedOffer._id;
 		const stageName = this.getCurrentStageName(sharedOffer);
-		this.applicationDetailService
-			.requiredApproveOfferFields({ offerId, query: 'signature=true' })
-			.subscribe(data => {
+		this.applicationDetailService.requiredApproveOfferFields({ offerId, query: 'signature=true' }).subscribe(
+			data => {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				modal.componentInstance.stageName = stageName;
+				this.isRequiredApproveOfferFieldsLoading = false;
 				modal.result.then(
 					result => {
 						if (result) {
@@ -227,7 +230,11 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 					},
 					() => {},
 				);
-			});
+			},
+			() => {
+				this.isRequiredApproveOfferFieldsLoading = false;
+			},
+		);
 	}
 
 	rejectOffer(offerId: string, reason: string, stageName: string): void {
@@ -269,6 +276,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	openApproversModal(): void {
 		const modalReference = this.modalService.open(ApproversModalV2Component);
 		modalReference.componentInstance.steps = this.steps;
+
 		modalReference.componentInstance.approvers = this.sharedOffersItem.approvers;
 		if (this.isStatusRejected) {
 			modalReference.componentInstance.reasonClicked.subscribe(() => {
@@ -292,10 +300,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	openReasonMessageModal(): void {
 		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
-		modalReference.componentInstance.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.reason'),
-			isSubmitButtonShown: false,
-		};
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.reasonMessage;
 	}
 }

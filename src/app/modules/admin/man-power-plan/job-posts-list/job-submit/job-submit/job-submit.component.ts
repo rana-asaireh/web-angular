@@ -53,6 +53,7 @@ import {
 } from '@shared/models/inviews.model';
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -119,11 +120,13 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private localStorageService: LocalStorageService,
 		private inviewsService: InviewsService,
+		public mainNavService: MainNavMenuService,
 	) {
 		this.jobExtraFields = [];
 	}
 
 	ngOnInit(): void {
+		this.mainNavService.hideSlider = true;
 		this.getDictionaryDefaultLanguage();
 		this.jobPostSubmitService.initPermissions();
 		this.isCopy = this.activatedRoute?.snapshot?.queryParams?.requisition_type;
@@ -739,7 +742,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							},
 						});
 					} else {
-						this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
@@ -778,7 +781,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
-			let controlInputValues = formInputValue?.[field.key];
+			let controlInputValues = formInputValue?.[field.label];
 			if (controlInputValues) {
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
 					// change date object to String
@@ -840,6 +843,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		return new Observable(subscribe => {
 			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
 			modalReference.componentInstance.body = this.translateService.instant(title);
+			modalReference.componentInstance.header = this.translateService.instant(
+				'man_power_plan.publish_job_post_confirmation_title_v2',
+			);
+			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.result
 				.then(() => {
 					subscribe.next();
@@ -894,5 +901,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.jobPostSubmitService.isEditOnBudgetedVacancies = false;
+		this.mainNavService.hideSlider = false;
 	}
 }
