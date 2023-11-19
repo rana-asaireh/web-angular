@@ -19,6 +19,7 @@ export interface AlertTemplate {
 	delay?: string;
 	pre_defined?: boolean;
 	action?: string;
+	deleted?: boolean;
 }
 
 export interface AlertTemplatesResponse {

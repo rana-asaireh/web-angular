@@ -27,6 +27,7 @@ import { OfferLetterService } from '../../offer-settings/offer-letter/service/of
 import { OfferLetter } from '@shared/models/hiring-offer.model';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { NotificationsStageModalComponent } from '../notifications-stage-modal/notifications-stage-modal.component';
+import { AlertTemplate } from '@shared/models/templates';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -192,7 +193,7 @@ export class StageFormComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	templateId?: string;
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-	customEmails: { email: string; action: string }[] = [];
+	customEmails: { email: string; action: string; name: string }[] = [];
 
 	constructor(
 		private route: ActivatedRoute,
@@ -337,11 +338,12 @@ export class StageFormComponent implements OnInit {
 		]);
 	}
 
-	prepareCustomEmails(customEmails: CustomEmail[]): { email: string; action: string }[] {
+	prepareCustomEmails(customEmails: CustomEmail[]): { email: string; action: string; name: string }[] {
 		return customEmails.map(customEmail => {
 			return {
-				email: (customEmail?.email_list?.[0].email as string) || '',
+				email: (customEmail?.email_list?.[0].email as AlertTemplate)?._id || '',
 				action: customEmail.action + (customEmail.send_to ? ` - ${customEmail.send_to}` : ''),
+				name: (customEmail?.email_list?.[0].email as AlertTemplate)?.name,
 			};
 		});
 	}
@@ -802,7 +804,7 @@ export class StageFormComponent implements OnInit {
 			keyboard: false,
 		});
 		modalReference.componentInstance.customEmails = this.customEmails;
-		modalReference.result.then((customEmails: { email: string; action: string }[]) => {
+		modalReference.result.then((customEmails: { email: string; action: string; name: string }[]) => {
 			this.customEmails = customEmails;
 		});
 	}

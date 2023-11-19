@@ -16,8 +16,8 @@
 				class="col-12 col-md-5"
 				[inputData]="emailDropdowns[index]"
 				[formGroup]="levelGroup(index)"
-				(dropDownChanged)="modifyActionOption($event, index, false, false)"
-				(dropDownCleared)="modifyActionOption($event, index, true, false)"
+				(dropDownChanged)="changeValidation(index)"
+				(dropDownCleared)="changeValidation(index)"
 				[keyReference]="keyReference"
 			></hyr-dynamic-input-painter>
 			<hyr-button

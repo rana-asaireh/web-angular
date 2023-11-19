@@ -10,10 +10,11 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class SideMenuComponent implements OnInit, OnChanges {
 	@Input() alertTemplateList: AlertTemplateGroup = {};
-	@Output() showEmailClicked = new EventEmitter<any>();
 	@Input() alertTemplateDetails?: AlertTemplate;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isCustomTemplates = false;
+	@Output() showEmailClicked = new EventEmitter<any>();
+	@Output() deleteEmailClicked = new EventEmitter<AlertTemplate>();
 	CUSTOM_EMAIL_KEY = CUSTOM_EMAIL_KEY;
 
 	constructor() {}

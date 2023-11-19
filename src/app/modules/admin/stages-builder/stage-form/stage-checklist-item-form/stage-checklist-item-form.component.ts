@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase, Option as OptionInputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { List } from '@shared/models/dropdown-values.model';
@@ -358,13 +358,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 		key: 'approve_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.approve_custom_email',
+		config: { currentOption: [] },
 		options: this.customEmailsOptions,
 	};
 	rejectCustomEmail: DynamicInput = {
 		key: 'reject_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.reject_custom_email',
-
+		config: { currentOption: [] },
 		options: this.customEmailsOptions,
 	};
 	dynamicDocumentPage = 1;
@@ -508,6 +509,26 @@ export class StageChecklistItemFormComponent implements OnInit {
 				?.map((officer: User) => officer?._id || officer.toString())
 				?.filter(item => item) || [];
 		const levels = itemObject.can_confirm.map((level: any) => {
+			const approveCustomEmail = itemObject.custom_emails
+				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_APPROVERS)
+				?.email_list?.find(email => email.level === level.order)?.email as AlertTemplate;
+			const rejectCustomEmail = itemObject.custom_emails
+				?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM)
+				?.email_list?.find(email => email.level === level.order)?.email as AlertTemplate;
+			if (approveCustomEmail && this.approveCustomEmail.config?.currentOption) {
+				(this.approveCustomEmail.config.currentOption as OptionInputBase[]).push({
+					id: -1,
+					key: approveCustomEmail._id,
+					value: approveCustomEmail.name,
+				});
+			}
+			if (rejectCustomEmail && this.rejectCustomEmail.config?.currentOption) {
+				(this.rejectCustomEmail.config.currentOption as OptionInputBase[]).push({
+					id: -1,
+					key: rejectCustomEmail._id,
+					value: rejectCustomEmail.name,
+				});
+			}
 			return {
 				approvers_custom_email_enabled: !!itemObject.custom_emails
 					?.find((emailAction: CustomEmail) =>
@@ -516,12 +537,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 						),
 					)
 					?.email_list?.find(email => email.level === level.order),
-				approve_custom_email: itemObject.custom_emails
-					?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_APPROVERS)
-					?.email_list?.find(email => email.level === level.order)?.email,
-				reject_custom_email: itemObject.custom_emails
-					?.find((emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM)
-					?.email_list?.find(email => email.level === level.order)?.email,
+				approve_custom_email: approveCustomEmail?._id,
+				reject_custom_email: rejectCustomEmail?._id,
 				recruiterCanConfirm: !!level.approvers?.find((approver: any) => approver.includes(IN_CHARGE.RECRUITER)),
 				hiringManagerCanConfirm: !!level.approvers?.find((approver: any) =>
 					approver.includes(IN_CHARGE.HIRING_MANAGER),
@@ -605,49 +622,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		this.form?.patchValue({
 			levels,
-			incharge_custom_email_enabled: !!itemObject.custom_emails?.find(
-				(emailAction: CustomEmail) =>
-					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE && USER_ACTION.INCHARGE,
-			),
-			move_next_stage_incharge_custom_email: itemObject.custom_emails
-				?.find(
-					(emailAction: CustomEmail) =>
-						emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
-						emailAction.send_to === USER_ACTION.INCHARGE,
-				)
-				?.email_list?.find(email => email.level === 1)?.email,
-			move_next_stage_incharge_second_Level_custom_email: itemObject.custom_emails
-				?.find(
-					(emailAction: CustomEmail) =>
-						emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
-						emailAction.send_to === USER_ACTION.INCHARGE,
-				)
-				?.email_list?.find(email => email.level === 2)?.email,
-			move_next_stage_candidate_custom_email: itemObject.custom_emails?.find(
-				(emailAction: CustomEmail) =>
-					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
-					emailAction.send_to === USER_ACTION.CANDIDATE,
-			)?.email_list?.[0]?.email,
-
-			agency_custom_email_enabled: !!itemObject.custom_emails?.find(
-				(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_AGENCY,
-			),
-			shared_with_agency_custom_email: itemObject.custom_emails?.find(
-				(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_AGENCY,
-			)?.email_list?.[0]?.email,
-			medical_checkup_cutom_email_enabled: !!itemObject.custom_emails?.find(
-				(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP,
-			),
-			medical_checkup_hospital_custom_email: itemObject.custom_emails?.find(
-				(emailAction: CustomEmail) =>
-					emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.HOSPITAL,
-			)?.email_list?.[0]?.email,
-			medical_checkup_candidate_custom_email: itemObject.custom_emails?.find(
-				(emailAction: CustomEmail) =>
-					emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.CANDIDATE,
-			)?.email_list?.[0]?.email,
 		});
-		this.keyReference = Math.random();
 	}
 
 	buildForm(): void {
@@ -697,61 +672,61 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.form.addControl(
 				'shared_with_agency_custom_email',
 				new FormControl(
-					this.itemObject.custom_emails?.find(
+					(this.itemObject.custom_emails?.find(
 						(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_AGENCY,
-					)?.email_list?.[0]?.email,
+					)?.email_list?.[0]?.email as AlertTemplate)?._id,
 				),
 			);
 			this.form.addControl(
 				'move_next_stage_incharge_custom_email',
 				new FormControl(
-					this.itemObject.custom_emails
+					(this.itemObject.custom_emails
 						?.find(
 							(emailAction: CustomEmail) =>
 								emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
 								emailAction.send_to === USER_ACTION.INCHARGE,
 						)
-						?.email_list?.find(email => email.level === 1)?.email,
+						?.email_list?.find(email => email.level === 1)?.email as AlertTemplate)?._id,
 				),
 			);
 			this.form.addControl(
 				'move_next_stage_incharge_second_Level_custom_email',
 				new FormControl(
-					this.itemObject.custom_emails
+					(this.itemObject.custom_emails
 						?.find(
 							(emailAction: CustomEmail) =>
 								emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
 								emailAction.send_to === USER_ACTION.INCHARGE,
 						)
-						?.email_list?.find(email => email.level === 2)?.email,
+						?.email_list?.find(email => email.level === 2)?.email as AlertTemplate)?._id,
 				),
 			);
 			this.form.addControl(
 				'move_next_stage_candidate_custom_email',
 				new FormControl(
-					this.itemObject.custom_emails?.find(
+					(this.itemObject.custom_emails?.find(
 						(emailAction: CustomEmail) =>
 							emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
 							emailAction.send_to === USER_ACTION.CANDIDATE,
-					)?.email_list?.[0]?.email,
+					)?.email_list?.[0]?.email as AlertTemplate)?._id,
 				),
 			);
 			this.form.addControl(
 				'medical_checkup_hospital_custom_email',
 				new FormControl(
-					this.itemObject.custom_emails?.find(
+					(this.itemObject.custom_emails?.find(
 						(emailAction: CustomEmail) =>
 							emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.HOSPITAL,
-					)?.email_list?.[0]?.email,
+					)?.email_list?.[0]?.email as AlertTemplate)?._id,
 				),
 			);
 			this.form.addControl(
 				'medical_checkup_candidate_custom_email',
 				new FormControl(
-					this.itemObject.custom_emails?.find(
+					(this.itemObject.custom_emails?.find(
 						(emailAction: CustomEmail) =>
 							emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.CANDIDATE,
-					)?.email_list?.[0]?.email,
+					)?.email_list?.[0]?.email as AlertTemplate)?._id,
 				),
 			);
 			this.form.addControl(

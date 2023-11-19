@@ -51,4 +51,13 @@ export class AlertTemplatesService {
 			params: { limit: 1000, pre_defined: false },
 		});
 	}
+
+	deleteCustomEmail(emailData: { id: string; _restore: boolean }): Observable<AlertTemplatesResponse> {
+		return this.http.delete<AlertTemplatesResponse>(
+			apiPaths.admin.alertTemplates.delete.replace('{id}', emailData.id),
+			{
+				params: emailData,
+			},
+		);
+	}
 }

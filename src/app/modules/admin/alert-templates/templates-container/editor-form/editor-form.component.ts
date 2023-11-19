@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -166,8 +166,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	ngOnChanges(): void {
-		this.fillFormData();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.templateData?.currentValue || changes.selectedLanguage?.currentValue) {
+			this.fillFormData();
+		}
 	}
 
 	fillFormData(): void {

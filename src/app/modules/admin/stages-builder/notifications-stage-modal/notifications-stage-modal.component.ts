@@ -14,7 +14,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./notifications-stage-modal.component.scss'],
 })
 export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
-	@Input() customEmails: { email: string; action: string }[] = [];
+	@Input() customEmails: { email: string; action: string; name: string }[] = [];
 	formArray = new FormArray([new FormGroup({})]);
 	keyReference = 0;
 	selectedActions = new Map<number, string>();
@@ -24,6 +24,7 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 		label: 'settings.stages_builder.email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
+		config: {},
 	};
 	actionDropdown!: DynamicInput;
 	actionDropdowns: DynamicInput[] = [];
@@ -93,8 +94,15 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 					option: email.name,
 				};
 			});
-			this.emailDropdowns.forEach(dropdown => {
+			this.emailDropdowns.forEach((dropdown, index) => {
 				dropdown.options = this.emailDropdown.options;
+				if (dropdown.config && this.customEmails?.[index]) {
+					dropdown.config.currentOption = {
+						id: 0,
+						key: this.customEmails[index].email,
+						value: this.customEmails[index].name,
+					};
+				}
 			});
 			this.keyReference = Math.random();
 		});
@@ -125,6 +133,27 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 		if (clear) {
 			currentForm?.get('action')?.patchValue(undefined);
 		}
+		this.changeValidation(formIndex);
+
+		if (currentForm.value.email || currentForm.value.action) {
+			this.emailDropdowns[formIndex] = { ...this.emailDropdowns[formIndex], validations: { exists: true } };
+			this.actionDropdowns[formIndex] = { ...this.actionDropdowns[formIndex], validations: { exists: true } };
+
+			currentForm.get('email')?.setValidators(Validators.required);
+			currentForm.get('action')?.setValidators(Validators.required);
+		} else {
+			this.emailDropdowns[formIndex] = { ...this.emailDropdowns[formIndex], validations: { exists: false } };
+			this.actionDropdowns[formIndex] = { ...this.actionDropdowns[formIndex], validations: { exists: false } };
+			currentForm.get('action')?.clearValidators();
+			currentForm.get('email')?.clearValidators();
+		}
+		currentForm.get('email')?.updateValueAndValidity();
+		currentForm.get('action')?.updateValueAndValidity();
+	}
+
+	changeValidation(formIndex: number): void {
+		const currentForm = this.levelGroup(formIndex);
+
 		if (currentForm.value.email || currentForm.value.action) {
 			this.emailDropdowns[formIndex] = { ...this.emailDropdowns[formIndex], validations: { exists: true } };
 			this.actionDropdowns[formIndex] = { ...this.actionDropdowns[formIndex], validations: { exists: true } };

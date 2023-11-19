@@ -425,6 +425,7 @@ export const apiPaths = {
 			resetAllEmailTemplates: `${environment.apiPath}/email-templates/reset-all-email-template`,
 			resetEmailTemplate: `${environment.apiPath}/email-templates/reset/{id}`,
 			search: `${environment.apiPath}/email-templates/search/`,
+			delete: `${environment.apiPath}/email-templates/{id}`,
 		},
 		smsTemplates: {
 			update: `${environment.apiPath}/email-templates/{id}/sms`,

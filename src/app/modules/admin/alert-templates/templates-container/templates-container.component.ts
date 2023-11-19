@@ -123,7 +123,7 @@ export class TemplatesContainerComponent implements OnInit {
 			if (this.selectedAlertTemplate) {
 				this.selectedAlertTemplate = this.alertTemplatesList[
 					this.selectedAlertTemplate.category as string
-				].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name);
+				].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted);
 			}
 		});
 	}
@@ -254,5 +254,39 @@ export class TemplatesContainerComponent implements OnInit {
 				});
 			},
 		);
+	}
+
+	deleteAlertTemplate(emailTemplate: AlertTemplate): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		if (!!emailTemplate.deleted) {
+			modalReference.componentInstance.header = this.translateService.instant(
+				'settings.email_templates.restore_email_header',
+			);
+			modalReference.componentInstance.body = this.translateService.instant(
+				'settings.email_templates.restore_email_body',
+			);
+		} else {
+			modalReference.componentInstance.header = this.translateService.instant(
+				'settings.email_templates.delete_email_header',
+			);
+			modalReference.componentInstance.body = this.translateService.instant(
+				'settings.email_templates.delete_email_body',
+			);
+		}
+		modalReference.result.then(() => {
+			this.alertTemplatesService
+				.deleteCustomEmail({ id: emailTemplate._id, _restore: !!emailTemplate.deleted })
+				.subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant(
+							!!emailTemplate.deleted
+								? 'settings.email_templates.email_restore_sucess'
+								: 'settings.email_templates.email_deleted_sucess',
+						),
+						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					);
+					this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
+				});
+		});
 	}
 }
