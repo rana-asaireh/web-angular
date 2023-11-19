@@ -43,10 +43,10 @@ import {
 	MEETING_LINK_TYPES,
 	RESCHEDULE_INTERVIEW_STATUS,
 } from '@shared/constants/stages';
-import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RescheduleInterviewRequestModalComponent } from '../reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
 export interface SelectedDates {
 	[key: string]: SelectedDate;
@@ -206,24 +206,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		);
 	}
 
-	doActionOnInterview(): void {
-		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
-			size: 'lg',
-			centered: true,
-		});
-		modalReference.componentInstance.modalHeader = this.translateService.instant(
-			'job_seeker.accept_reject_interview_title',
-		);
-		modalReference.componentInstance.jobApplication = this.application;
-		modalReference.result.then(
-			(data: boolean) => {
-				if (data) {
-					this.refreshApplicant.emit();
-				}
-			},
-			() => {},
-		);
-	}
 	initializeSuggestedDate(): void {
 		this.suggestedDates = {
 			dates: [],
@@ -1043,5 +1025,11 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	viewCalendar(): void {
 		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
+	}
+	openReasonModal(reason: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = reason;
 	}
 }
