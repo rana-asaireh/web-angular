@@ -277,7 +277,7 @@
 												{{ fromNgbDateToDate(dateObject) | localizedDate: 'd MMM, y' }}
 											</div>
 											<i class="ri-add-circle-line" *ngIf="!opened"></i>
-											<i class="ri-delete-bin-5-line tex-danger" *ngIf="opened"></i>
+											<i class="ri-indeterminate-circle-line" *ngIf="opened"></i>
 										</button>
 									</ng-template>
 									<ng-template ngbPanelContent>
