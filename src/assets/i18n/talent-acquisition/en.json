@@ -745,6 +745,7 @@
         "answer ":"Answer",
         "stages_actions_message":"Stages can be moved using bottom actions",
         "user_roles":"User Roles",
-        "survey_name":"Survey Name"
+        "survey_name":"Survey Name",
+        "view_skills":"View Skills"
     }
 }
