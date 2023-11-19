@@ -388,6 +388,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewersDropdown = new Dropdown({
 			key: 'interviewers',
 			label: 'talent_acquisition.interviewers',
+			placeholder: 'others.select',
+
 			config: {
 				multiple: true,
 				isSearchable: true,
@@ -421,6 +423,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
+			placeholder: 'others.enter',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
@@ -432,6 +435,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
+			placeholder: 'others.enter',
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -496,6 +500,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.timeZoneDropdown = new Dropdown({
 			key: 'timeZone',
 			label: 'talent_acquisition.time_zone',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},
