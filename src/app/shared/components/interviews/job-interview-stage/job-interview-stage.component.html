@@ -10,6 +10,7 @@
 				*ngIf="!interview?.details?.response?.accepted && interview.slots.length > 1"
 				(clicked)="openTimeDetailsForInterview(interview)"
 				label="talent_acquisition.open_interview_date_time"
+				size="btn-sm"
 			></hyr-button>
 			<div class="text-color" *ngIf="interview?.details?.response?.accepted || interview?.slots?.length === 1">
 				<hyr-date [date]="interview.details.time" [gmt]="'GMT' + timeZoneOffset"></hyr-date>
