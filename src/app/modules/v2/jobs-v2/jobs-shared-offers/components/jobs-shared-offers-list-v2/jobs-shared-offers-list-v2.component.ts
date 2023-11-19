@@ -69,7 +69,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 					this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 					this.paginationService.pagination.page = +(params.get('page') || '1');
 					this.isSharedWithCandidate = this.route.snapshot.url[0].path === 'with-candidates';
-					this.getSharedOffersList();
+					this.getSharedOffersList(this.paginationService.pagination.page);
 				});
 			});
 	}
