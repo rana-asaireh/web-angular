@@ -27,6 +27,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 		title: this.document?._id ? 'agency.documents.update_document' : 'agency.documents.upload_document',
 		isCloseButtonShown: true,
 		isSubmitButtonShown: true,
+		submitLabel: 'others.add',
 	};
 	documentUpload: InputBase<string> = new FileUpload({
 		key: 'file_key',

@@ -1,10 +1,17 @@
-<div class="d-flex flex-column my-3 no-gutters px-2">
+<div class="d-flex flex-column my-3 no-gutters">
 	<hyr-page-header-wrapper
 		[canShowFilter]="true"
 		[canShowSearch]="true"
 		(filterClicked)="isFilterShown = true"
 		(resetSearch)="reset($event)"
 	>
+		<ng-template #item>
+			<hyr-agency-shared-buttons
+				class="w-lg-100"
+				[jobId]="jobInfo?.jobId"
+				(cvAdded)="loadApplicationList(this.paginationService.pagination.page)"
+			></hyr-agency-shared-buttons>
+		</ng-template>
 	</hyr-page-header-wrapper>
 	<hyr-offcanvas-wrapper
 		[offcanvasSchema]="offcanvasSchema"
@@ -22,39 +29,41 @@
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
-
-	<div class="col-12 py-1 px-0">
-		<hyr-agency-shared-buttons [jobId]="jobInfo?.jobId"></hyr-agency-shared-buttons>
-
-		<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 mt-3">
-			<hyr-primary-card-wrapper
-				[showHeader]="false"
-				[withPadding]="false"
-				class="w-100 px-0 py-1 d-block"
-				*ngFor="let applicant of applicationList?.docs"
-			>
-				<ng-template #itemTemplate>
-					<div *ngIf="applicationList">
-						<hyr-agency-applications-list-item
-							[applicant]="applicant"
-							[isSharedApplication]="!jobInfo"
-						></hyr-agency-applications-list-item>
-					</div>
-				</ng-template>
-			</hyr-primary-card-wrapper>
+	<div class="d-flex flex-wrap no-gutters">
+		<div class="col-12 col-lg-3 pr-lg-3" *ngIf="jobInfo?.jobId">
+			<hyr-agency-profile></hyr-agency-profile>
 		</div>
-		<hyr-no-results-found
-			[noResultsFound]="!applicationList || !applicationList?.docs?.length"
-			wraperClasses="min-vh-100"
-		></hyr-no-results-found>
-		<hyr-pagination
-			*ngIf="applicationList"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
-			[maxSize]="2"
-		></hyr-pagination>
+		<div class="col-12 py-1 px-0" [ngClass]="jobInfo?.jobId ? 'col-lg-9' : ''">
+			<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 mt-3">
+				<hyr-primary-card-wrapper
+					[showHeader]="false"
+					[withPadding]="false"
+					class="w-100 px-0 py-1 d-block"
+					*ngFor="let applicant of applicationList?.docs"
+				>
+					<ng-template #itemTemplate>
+						<div *ngIf="applicationList">
+							<hyr-agency-applications-list-item
+								[applicant]="applicant"
+								[isSharedApplication]="!jobInfo"
+							></hyr-agency-applications-list-item>
+						</div>
+					</ng-template>
+				</hyr-primary-card-wrapper>
+			</div>
+			<hyr-no-results-found
+				[noResultsFound]="!applicationList || !applicationList?.docs?.length"
+				wraperClasses="min-vh-100"
+			></hyr-no-results-found>
+			<hyr-pagination
+				*ngIf="applicationList"
+				(valueChange)="changePage($event)"
+				[page]="paginationService.pagination.page"
+				[collectionSize]="paginationService.pagination.collectionSize"
+				[pageSize]="paginationService.pagination.pageSize"
+				class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
+				[maxSize]="2"
+			></hyr-pagination>
+		</div>
 	</div>
 </div>

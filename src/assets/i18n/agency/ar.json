@@ -101,6 +101,7 @@
         "institute_name":"{{name}} معهد",
         "attachment":"مرفق",
 		"start_date":"تاريخ البدء",
-		"salary_percentage_range":"نسبة الراتب الشهري"
+		"salary_percentage_range":"نسبة الراتب الشهري",
+		"profile":"حساب تعريفي"
 	}
 }

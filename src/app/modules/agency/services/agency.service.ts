@@ -23,20 +23,30 @@ import {
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Params } from '@angular/router';
 import { AgencyCandidate, AgencyCandidates } from '@shared/models/applicant';
+import { UploadCvSubmitComponent } from '../shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { TalentAcquisitionService } from '../../admin/talent-acquisition/services/talent-acquisition.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AgencyService {
 	optionsList: any[] = [];
-
+	websiteSettings!: WebsiteSettings;
 	constructor(
 		private http: HttpClient,
 		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+		private talentAcquisitionService: TalentAcquisitionService,
+	) {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.websiteSettings = data;
+		});
+	}
 
 	fieldsMap: any = {
 		first_name: 'First Name',
@@ -423,5 +433,33 @@ export class AgencyService {
 			return { jobId: params.jobId, jobTitle: params.jobTitle };
 		}
 		return undefined;
+	}
+	openApplyToJobModal({ jobId, isAdmin = false }: { jobId?: string; isAdmin?: boolean }): Promise<any> {
+		const modalReference = this.modalService.open(UploadCvSubmitComponent, { size: 'xl' });
+		modalReference.componentInstance.formValue = {};
+		modalReference.componentInstance.isAgency = true;
+		modalReference.componentInstance.websiteSettings = this.websiteSettings;
+		if (isAdmin) {
+			modalReference.result.then(
+				formData => {
+					const candidateCvData = {
+						jobseeker: formData,
+						job_post: jobId,
+					};
+					this.talentAcquisitionService.uploadCandidateCV(candidateCvData).subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.new_job_seeker_has_been_created'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+					});
+				},
+				() => {},
+			);
+		} else {
+			modalReference.componentInstance.jobPostId = jobId;
+		}
+		return modalReference.result;
 	}
 }

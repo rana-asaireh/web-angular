@@ -1,13 +1,13 @@
-<div class="d-flex flex-column flex-sm-row justify-content-md-between align-items-center mb-2 fs-15 p-3">
+<div class="d-flex flex-column no-gutters flex-sm-row justify-content-md-between mb-2 fs-15 p-3">
 	<div
-		class="d-flex col-12 col-sm-5 justify-content-between align-items-center cursor-pointer mb-2 mb-md-0"
+		class="d-flex w-100 justify-content-between align-items-center cursor-pointer mb-2 mb-md-0 pr-3"
 		[routerLink]="
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
 				: [
 						'/agency/uploaded-job-applications/' +
 							(agencyCandidateProtectedWorkFlow ? 'agency-candidates' : 'applications'),
-						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id }
+						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id, id: agency }
 				  ]
 		"
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
@@ -37,26 +37,36 @@
 				{{ 'agency.assigned_on' | translate }}
 				<hyr-date [date]="sharedJob.created_at" formatType="date"></hyr-date>
 			</div>
+			<div
+				class="d-flex gap-1 flex-wrap flex-xxl-nowrap mt-2"
+				*ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY"
+			>
+				<hyr-button
+					label="agency.upload_a_cv"
+					(clicked)="uploadCVClicked($event)"
+					size="btn-lg"
+					icon="ri-upload-line"
+				></hyr-button>
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="bulkCvs"
+					(fileUpdated)="
+						agenciesService.validateCvsFile(
+							agencyCandidateProtectedWorkFlow,
+							$event,
+							sharedJob.job_post._id
+						)
+					"
+				></hyr-form-input>
+			</div>
 		</div>
 	</div>
-	<div class="d-flex col-12 col-sm-7 justify-content-sm-end align-items-center">
+	<div class="d-flex w-100 justify-content-sm-end align-items-center">
 		<div
-			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg"
+			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg h-100"
 		>
 			<span class="text-heading fs-20 font-weight-bold">{{ sharedJob.cvs_uploaded }}</span>
-			<label class="fs-14 m-0 text-heading">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
-		</div>
-
-		<div class="d-flex flex-column" *ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY">
-			<hyr-button label="agency.upload_a_cv" (clicked)="uploadCVClicked()"></hyr-button>
-			<hyr-form-input
-				[form]="formGroup"
-				[input]="bulkCvs"
-				class="d-flex w-100"
-				(fileUpdated)="
-					agenciesService.validateCvsFile(agencyCandidateProtectedWorkFlow, $event, sharedJob.job_post._id)
-				"
-			></hyr-form-input>
+			<label class="fs-14 m-0 text-heading text-center">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
 		</div>
 	</div>
 </div>

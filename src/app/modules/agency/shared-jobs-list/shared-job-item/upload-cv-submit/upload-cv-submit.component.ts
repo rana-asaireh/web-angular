@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -29,11 +28,11 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() isAgency = true;
 	@Input() emailDisabled = false;
+	@Input() jobPostId = '';
+	@Input() candidateId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
-	jobPostId = '';
-	candidateId = '';
 	currentOptions: any;
 	language = '';
 	isEmailRequired = true;
@@ -43,7 +42,6 @@ export class UploadCvSubmitComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 
 	constructor(
-		private location: Location,
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
@@ -54,8 +52,8 @@ export class UploadCvSubmitComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.jobPostId = this.route?.snapshot?.params?.jobPost;
-		this.candidateId = this.route?.snapshot?.params?.candidate;
+		this.jobPostId = this.jobPostId || this.route?.snapshot?.params?.jobPost;
+		this.candidateId = this.candidateId || this.route?.snapshot?.params?.candidate;
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.candidateId) {
 			this.loadCandidateInitialValues();
@@ -168,12 +166,8 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	cancel(): void {
 		this.isLoading = false;
-		if (this.isAgency) {
-			this.location.back();
-		} else {
-			this.closeModal.emit();
-			this.modal.dismiss();
-		}
+		this.closeModal.emit();
+		this.modal.dismiss();
 	}
 
 	uploadCV(candidateData: CandidateData, isConvert = false): void {
@@ -184,7 +178,7 @@ export class UploadCvSubmitComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.location.back();
+					this.modal.close();
 				},
 				_ => (this.isLoading = false),
 			);
@@ -195,7 +189,7 @@ export class UploadCvSubmitComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('agency.candidate_converted_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.location.back();
+					this.modal.close();
 				},
 				_ => (this.isLoading = false),
 			);
