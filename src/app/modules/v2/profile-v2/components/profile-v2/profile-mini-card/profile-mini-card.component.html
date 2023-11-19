@@ -1,12 +1,12 @@
 <div class="d-flex flex-column flex-md-row">
 	<hyr-profile-image [profileLink]="applicantData?.profile_picture"> </hyr-profile-image>
 	<div>
-		<div class="d-flex flex-column flex-md-row">
-			<span class="font-weight-bolder text-heading">
+		<div class="d-flex no-gutters pr-3">
+			<span class="font-weight-bolder text-heading text-wrap">
 				{{ applicantData?.full_name }}
 			</span>
 			<span
-				class="text-primary cursor-pointer text-underlined ml-md-1"
+				class="text-primary cursor-pointer text-underlined ml-2 col-auto"
 				(click)="viewProfile(applicantData._id)"
 				>{{ 'talent_acquisition.view_profile' | translate }}</span
 			>

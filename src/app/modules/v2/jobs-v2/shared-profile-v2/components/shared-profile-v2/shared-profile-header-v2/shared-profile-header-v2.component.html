@@ -1,12 +1,12 @@
 <div class="d-flex flex-wrap justify-content-between w-100 flex-column-reverse flex-xl-row no-gutters row-gap-2">
-	<div class="d-flex col-12 col-xl-6">
-		<h6 class="font-weight-bolder mb-0">
+	<div class="d-flex flex-wrap flex-xxl-nowrap col-12 col-xl-6 no-gutters gap-1">
+		<h6 class="font-weight-bolder mb-0 col-auto">
 			{{ sharedApplication?.job_post?.basic_details?.title||
             sharedApplication?.job_post?.translations?.[currentLang]?.title}}
 		</h6>
 		<a
 			[href]="'/admin/man-power-plan/details;jobPostId=' + sharedApplication?.job_post?._id"
-			class="ml-2 text-underlined"
+			class="text-underlined col-auto mb-2"
 		>
 			{{ 'talent_acquisition.view_details' | translate }}</a
 		>
