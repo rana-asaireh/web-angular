@@ -6,7 +6,13 @@
 				{{ sharedOffers.job_post_number }}
 			</div>
 			<div class="my-1 font-weight-bolder fs-18">
-				<span class="text-primary"> {{ sharedOffers._id }}</span>
+				<span
+					class="text-primary text-truncate-one-line text-wrap fit-width-content"
+					[ngbTooltip]="sharedOffers._id"
+					placement="top"
+				>
+					{{ sharedOffers._id }}</span
+				>
 			</div>
 			<div class="text-color">
 				<span> {{ 'talent_acquisition.posted_on' | translate }} </span>

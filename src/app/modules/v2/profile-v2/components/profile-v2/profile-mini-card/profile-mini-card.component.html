@@ -3,14 +3,18 @@
 	<div>
 		<div class="d-flex flex-column flex-md-row">
 			<span
+				class="font-weight-bolder text-heading text-truncate-one-line text-wrap"
 				[ngbTooltip]="applicantData?.full_name"
-				class="font-weight-bolder text-heading col-auto col-lg-6 text-truncate pl-0"
+				placement="top"
 			>
 				{{ applicantData?.full_name }}
 			</span>
-			<span class="text-primary cursor-pointer text-underlined" (click)="viewProfile(applicantData._id)">{{
-				'talent_acquisition.view_profile' | translate
-			}}</span>
+			<span
+				class="text-primary cursor-pointer text-underlined ml-md-1 col-auto px-0"
+				(click)="viewProfile(applicantData._id)"
+			>
+				{{ 'talent_acquisition.view_profile' | translate }}</span
+			>
 		</div>
 		<div>
 			{{ 'talent_acquisition.reference_id' | translate }}:
