@@ -24,7 +24,7 @@ import {
 	InjectionToken,
 	Attribute,
 } from '@angular/core';
-import { AbstractControl, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { takeUntil, startWith, tap, debounceTime, map, filter } from 'rxjs/operators';
 import { Subject, merge } from 'rxjs';
 
@@ -112,7 +112,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	@Input() minTermLength = 0;
 	@Input() editableSearchTerm = false;
 	@Input() keyDownFn = (_: KeyboardEvent) => true;
-	@Input() field?: AbstractControl | null;
+	@Input() isInvalid = false;
 	@Input() @HostBinding('class.ng-select-typeahead') typeahead: any;
 	@Input() @HostBinding('class.ng-select-multiple') multiple = false;
 	@Input() @HostBinding('class.ng-select-taggable') addTag: boolean | AddTagFn = false;

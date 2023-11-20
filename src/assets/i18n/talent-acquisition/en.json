@@ -743,6 +743,8 @@
         "stage_name_has_been_rejected_reason_v2":"The {{stageName}} has been rejected, reason: {{reason}}",
         "stage_name_has_been_accepted_reason_v2":"The {{stageName}} has been accepted, reason: {{reason}}",
         "answer ":"Answer",
-        "stages_actions_message":"Stages can be moved using bottom actions"
+        "stages_actions_message":"Stages can be moved using bottom actions",
+        "user_roles":"User Roles",
+        "survey_name":"Survey Name"
     }
 }
