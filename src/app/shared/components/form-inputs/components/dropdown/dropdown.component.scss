@@ -55,7 +55,6 @@
 			font-size: $font-size-base;
 			font-weight: $font-weight-normal;
 		}
-
 		.is-invalid {
 			border-color: $danger-color !important;
 		}
@@ -118,6 +117,11 @@
 			display: flex !important;
 			justify-content: center !important;
 			align-items: center !important;
+		}
+		&.ng-invalid.ng-touched {
+			> .ng-select-container {
+				border-color: $danger-color !important;
+			}
 		}
 	}
 }
