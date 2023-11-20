@@ -166,6 +166,7 @@ export interface CurrentStage {
 	inviews_job: string;
 	by: string;
 	at: Date;
+	stage_clone: Stage;
 }
 
 export interface Stage2 {

@@ -1,15 +1,21 @@
 <div class="d-flex flex-wrap justify-content-between w-100 flex-column-reverse flex-xl-row no-gutters row-gap-2">
-	<div class="d-flex flex-wrap flex-xxl-nowrap col-12 col-xl-6 no-gutters gap-1">
-		<h6 class="font-weight-bolder mb-0 col-auto">
-			{{ sharedApplication?.job_post?.basic_details?.title||
-            sharedApplication?.job_post?.translations?.[currentLang]?.title}}
-		</h6>
-		<a
-			[href]="'/admin/man-power-plan/details;jobPostId=' + sharedApplication?.job_post?._id"
-			class="text-underlined col-auto mb-2"
-		>
-			{{ 'talent_acquisition.view_details' | translate }}</a
-		>
+	<div class="col-12 col-xl-6">
+		<div class="d-flex flex-wrap flex-xxl-nowrap no-gutters gap-1">
+			<h6 class="font-weight-bolder mb-0 col-auto">
+				{{  sharedApplication?.job_post?.translations?.[currentLang]?.title || sharedApplication?.job_post?.basic_details?.title
+				}}
+			</h6>
+			<a
+				[href]="'/admin/man-power-plan/details;jobPostId=' + sharedApplication?.job_post?._id"
+				class="text-underlined col-auto mb-2"
+			>
+				{{ 'talent_acquisition.view_details' | translate }}</a
+			>
+		</div>
+		<p class="text-color mb-0">
+			{{ 'talent_acquisition.posted_on' | translate }}
+			<hyr-date [date]="sharedApplication.job_post.publishing_date"></hyr-date>
+		</p>
 	</div>
 	<div class="d-flex flex-row-reverse flex-row-xl gap-1 w-xl-100">
 		<hyr-jobs-shared-offers-actions-modal-v2
@@ -50,15 +56,20 @@
 		</div>
 	</div>
 </div>
-<div class="d-flex flex-wrap justify-content-between">
+<div class="d-flex flex-column flex-sm-row flex-wrap justify-content-between">
 	<div>
-		<p class="text-color mb-0">{{ 'talent_acquisition.posted_on' | translate }}</p>
 		<p class="mt-1 mb-0 font-weight-bolder" *ngIf="sharedApplication?.org_structure">
 			{{ 'talent_acquisition.org_structure' | translate }}
 		</p>
-		<p class="mt-1 mb-0 text-color" *ngIf="sharedApplication?.org_structure">
+		<p class="mt-1 mb-2 text-color" *ngIf="sharedApplication?.org_structure">
 			{{ sharedApplication?.org_structure }}
 		</p>
+		<a
+			[href]="'/admin/man-power-plan/details;scrollTo=orgStructure;jobPostId=' + sharedApplication?.job_post?._id"
+			class="text-underlined"
+		>
+			<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
+		</a>
 		<p class="mt-1 mb-0 font-weight-bold" *ngIf="sharedApplication?.recruiter?.length">
 			{{ 'talent_acquisition.recruiters' | translate }}
 		</p>
@@ -67,12 +78,18 @@
 		</p>
 	</div>
 	<div class="mt-2">
-		<p *ngIf="sharedApplication?.current_stage?.stage?.name">
+		<p
+			class="m-0 mb-lg-2"
+			*ngIf="sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name"
+		>
 			{{ 'talent_acquisition.current_stage' | translate }}:
-			<span>{{ sharedApplication?.current_stage?.stage?.name }}</span>
+			<span
+				class="text-primary"
+				>{{ sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name }}</span
+			>
 		</p>
 		<div
-			class="d-flex align-items-center text-warning justify-content-end pt-2 pt-md-0"
+			class="d-flex align-items-center text-warning justify-content-sm-end pt-2 pt-md-0"
 			*ngIf="
 				!(shared.length <= 1 && isActionButtonsShown && !actionSubmitted) &&
 				sharedApplication.shared_status?.accepted === undefined

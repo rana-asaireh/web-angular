@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap gap-1">
-	<div *ngIf="profile?.uploaded_by" class="d-flex mt-1 p-2 text-primary bg-primary-100 fit-width-content rounded">
+	<div *ngIf="profile?.uploaded_by" class="d-flex p-2 text-primary bg-primary-100 fit-width-content rounded">
 		<i
 			[ngClass]="[profile?.uploaded_by?.is_internal ? 'ri-arrow-down-fill' : 'ri-arrow-up-fill']"
 			[class.font-weight-bolder]="true"

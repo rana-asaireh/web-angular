@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -26,12 +26,13 @@ import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.s
 import { downloadFile } from '@shared/utilities/download-file';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
+import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
 	styleUrls: ['./job-details-v2.component.scss'],
 })
-export class JobDetailsV2Component implements OnInit {
+export class JobDetailsV2Component implements OnInit, AfterViewInit {
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		public router: Router,
@@ -44,6 +45,14 @@ export class JobDetailsV2Component implements OnInit {
 		public orgStructureService: OrgStructureService,
 		public route: ActivatedRoute,
 	) {}
+	ngAfterViewInit(): void {
+		setTimeout(() => {
+			const scrollTo = this.route.snapshot.paramMap.get('scrollTo');
+			if (scrollTo) {
+				scrollToInvalidInput(document?.getElementById(scrollTo) as Element);
+			}
+		}, 1000);
+	}
 	@Input() isJobDetailsProvided = false;
 	@Input() title? = 'man_power_plan.vacancy_details';
 	mainInfoList: any[] = [];
@@ -146,6 +155,7 @@ export class JobDetailsV2Component implements OnInit {
 	ngOnInit(): void {
 		if (!this.isJobDetailsProvided) {
 			this.jobId = this.route.snapshot.paramMap.get('jobPostId');
+
 			this.getJobDetails(this.jobId);
 		} else {
 			this.jobId = this.route.snapshot.paramMap.get('id');
