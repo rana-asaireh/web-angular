@@ -6,7 +6,7 @@
 		[(activeId)]="activeTab"
 	>
 		<li
-			class="col-lg-auto"
+			class="col-lg-auto col-xxxl"
 			[ngbNavItem]="HIRING_PROCESS"
 			(click)="changeTab(HIRING_PROCESS)"
 			*ngIf="isHiringProcessTabVisible"
@@ -30,7 +30,12 @@
 				></hyr-application-hiring-process>
 			</ng-template>
 		</li>
-		<li class="col-md-auto" [ngbNavItem]="PROFILE" (click)="changeTab(PROFILE)" *ngIf="isProfileTabVisible">
+		<li
+			class="col-md-auto col-xxxl"
+			[ngbNavItem]="PROFILE"
+			(click)="changeTab(PROFILE)"
+			*ngIf="isProfileTabVisible"
+		>
 			<a ngbNavLink>
 				<i class="ri-user-2-line mr-1"></i>
 				<span>
@@ -42,7 +47,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-md-auto"
+			class="col-md-auto col-xxxl"
 			[ngbNavItem]="PROCESS_LOGS"
 			(click)="changeTab(PROCESS_LOGS)"
 			*ngIf="isProcessLogsTabVisible"
@@ -60,7 +65,12 @@
 				></hyr-application-process-logs>
 			</ng-template>
 		</li>
-		<li class="col-md-auto" [ngbNavItem]="TEAM_FEEDS" (click)="changeTab(TEAM_FEEDS)" *ngIf="isTeamFeedsTabVisible">
+		<li
+			class="col-md-auto col-xxxl"
+			[ngbNavItem]="TEAM_FEEDS"
+			(click)="changeTab(TEAM_FEEDS)"
+			*ngIf="isTeamFeedsTabVisible"
+		>
 			<a ngbNavLink>
 				<i class="ri-team-line mr-1"></i>
 				<span>
@@ -75,7 +85,7 @@
 				></hyr-application-team-feeds>
 			</ng-template>
 		</li>
-		<li class="col-md-auto" [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
+		<li class="col-md-auto col-xxxl" [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
 			<a ngbNavLink>
 				<i class="ri-star-half-line mr-1"></i>
 				<span>
@@ -93,7 +103,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-md-auto"
+			class="col-md-auto col-xxxl"
 			[ngbNavItem]="QUESTIONNAIRE"
 			(click)="changeTab(QUESTIONNAIRE)"
 			*ngIf="isQuestionnaireTabVisible && application?.questionnaire"
@@ -115,7 +125,12 @@
 				</div>
 			</ng-template>
 		</li>
-		<li class="col-md-auto" [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)" *ngIf="isDocumentsTabVisible">
+		<li
+			class="col-md-auto col-xxxl"
+			[ngbNavItem]="DOCUMENTS"
+			(click)="changeTab(DOCUMENTS)"
+			*ngIf="isDocumentsTabVisible"
+		>
 			<a ngbNavLink class="text-white rounded-right">
 				<i class="ri-article-line mr-1"></i>
 				<span>
