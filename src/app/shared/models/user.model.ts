@@ -41,6 +41,7 @@ export interface User {
 	job_title?: string;
 	microsoft_authentication?: MicrosoftUserAuthentication;
 	uae_pass_profile_id?: string;
+	is_user_switched?: boolean;
 }
 export interface UsersList {
 	docs?: User[];

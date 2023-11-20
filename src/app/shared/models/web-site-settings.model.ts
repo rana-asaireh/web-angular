@@ -119,6 +119,8 @@ export interface WebsiteSettings {
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
 	login_and_signup_section_visibility: boolean;
+	jobseeker_view_enabled: boolean;
+	enable_jobseeker_view_as_internal: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
