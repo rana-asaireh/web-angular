@@ -19,7 +19,7 @@ export class JobseekerSignupComponent implements OnInit {
 	isLoading = false;
 	registrationFormId: string | null = '';
 	registrationFormData: RegistrationForm | undefined;
-	isUaePass = false
+	isUaePass = false;
 
 	constructor(
 		private authService: AuthService,

@@ -85,7 +85,9 @@ export class LeftNavService {
 				id: '5',
 				icon: '<span class="material-icons">settings</span>',
 				children: [],
-				link: `/user-settings/${websiteSettings.login_and_signup_section_visibility ? 'change-password' : 'change-profile-picture'}`,
+				link: `/user-settings/${
+					websiteSettings.login_and_signup_section_visibility ? 'change-password' : 'change-profile-picture'
+				}`,
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},

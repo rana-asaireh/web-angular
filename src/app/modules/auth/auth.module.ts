@@ -30,7 +30,7 @@ import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.
 		SignupFormComponent,
 		MultiFactorAuthenticationModalComponent,
 		UaePassModalComponent,
-  		UaePassButtonComponent,
+		UaePassButtonComponent,
 	],
 	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule, OAuthModule.forRoot()],
 	providers: [AuthService],
