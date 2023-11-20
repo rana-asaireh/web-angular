@@ -45,6 +45,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 		key: 'description',
 		label: 'agency.documents.description',
 	});
+	loading = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -74,7 +75,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 
 	createOrUpdateDocument(): void {
 		this.formGroup.markAllAsTouched();
-		if (this.uploadInProgress) {
+		if (this.loading) {
 			this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
@@ -82,6 +83,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 			return;
 		}
 		if (this.formGroup.valid) {
+			this.loading = true;
 			const data = {
 				file_key: this.formGroup.value.file_key,
 				file_name: this.formGroup.value.file_name,
@@ -98,6 +100,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 						},
 					);
 					this.activeModal.close();
+					this.loading = false;
 				});
 			} else {
 				this.agencyService.createDocument(data).subscribe(() => {
@@ -109,6 +112,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 						},
 					);
 					this.activeModal.close();
+					this.loading = false;
 				});
 			}
 		}

@@ -27,6 +27,12 @@
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button (clicked)="activeModal.dismiss()" type="button" classes="btn-outline-primary" label="others.cancel">
 	</hyr-button>
-	<hyr-button (clicked)="createOrUpdateDocument()" type="button" classes="btn-primary" label="others.save">
+	<hyr-button
+		(clicked)="createOrUpdateDocument()"
+		type="button"
+		[disabled]="loading"
+		classes="btn-primary"
+		label="others.save"
+	>
 	</hyr-button>
 </div>
