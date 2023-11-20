@@ -92,7 +92,10 @@
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column align-items-center justify-content-center h-100 py-5">
-						<div class="d-flex flex-wrap align-items-center fs-32 font-weight-bold gap-1">
+						<div
+							class="d-flex flex-wrap align-items-center fs-32 font-weight-bold gap-1"
+							*ngIf="analysisData?.avg_cost_per_hire?.avg_cost_per_hire"
+						>
 							<span
 								>{{analysisData?.avg_cost_per_hire?.currency?.[0]?.abbreviation || systemDefaultCurrency }}</span
 							>
@@ -100,6 +103,11 @@
 								analysisData?.avg_cost_per_hire?.avg_cost_per_hire | number: NUMBER_ROUND_2_DIGITS
 							}}</span>
 						</div>
+						<span
+							*ngIf="!analysisData?.avg_cost_per_hire?.avg_cost_per_hire"
+							class="fs-32 font-weight-bold"
+							>{{ 'others.not_found' | translate }}</span
+						>
 						<label class="fs-14 mb-0 mt-2">{{
 							'talent_acquisition.average_cost_hired_candidates' | translate
 						}}</label>
@@ -115,7 +123,9 @@
 							<span *ngIf="analysisData?.days_to_hire !== 'N/A'">{{
 								analysisData?.days_to_hire | number: NUMBER_ROUND_2_DIGITS
 							}}</span>
-							<span *ngIf="analysisData?.days_to_hire === 'N/A'">{{ analysisData?.days_to_hire }}</span>
+							<span *ngIf="analysisData?.days_to_hire === 'N/A'">{{
+								'others.not_found' | translate
+							}}</span>
 						</span>
 						<label class="fs-14 mb-0 mt-2">{{ 'talent_acquisition.days_to_hire' | translate }}</label>
 					</div>
