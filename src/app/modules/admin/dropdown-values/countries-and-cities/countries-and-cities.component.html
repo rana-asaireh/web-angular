@@ -19,7 +19,7 @@
 						</hyr-button>
 					</div>
 
-					<hyr-search-bar class="mr-1" [filter]="countriesSelectedFilter"></hyr-search-bar>
+					<hyr-search-bar class="mr-1 form-control-md" [filter]="countriesSelectedFilter"></hyr-search-bar>
 				</div>
 			</div>
 			<div *ngIf="countriesList && countriesList.docs && countriesList.docs.length">
@@ -97,7 +97,7 @@
 					</div>
 
 					<hyr-search-bar
-						class="mr-1"
+						class="mr-1 form-control-md"
 						[shouldReflectOnUrl]="false"
 						(formSubmitted)="submitCitiesSearch($event)"
 						[filter]="citiesSelectedFilter"
