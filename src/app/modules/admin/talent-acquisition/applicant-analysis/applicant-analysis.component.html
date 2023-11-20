@@ -92,9 +92,14 @@
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column align-items-center justify-content-center h-100 py-5">
-						<span class="fs-32 font-weight-bold gray-text">{{
-							analysisData?.avg_cost_per_hire | number: NUMBER_ROUND_2_DIGITS
-						}}</span>
+						<div class="d-flex flex-wrap align-items-center fs-32 font-weight-bold gap-1">
+							<span
+								>{{analysisData?.avg_cost_per_hire?.currency?.[0]?.abbreviation || systemDefaultCurrency }}</span
+							>
+							<span class="gray-text">{{
+								analysisData?.avg_cost_per_hire?.avg_cost_per_hire | number: NUMBER_ROUND_2_DIGITS
+							}}</span>
+						</div>
 						<label class="fs-14 mb-0 mt-2">{{
 							'talent_acquisition.average_cost_hired_candidates' | translate
 						}}</label>
@@ -118,58 +123,4 @@
 			</hyr-primary-card-wrapper>
 		</div>
 	</div>
-
-	<!-- <div class="mt-2">
-		<div class="bg-white pb-3">
-			<div class="p-3 font-weight-bold text-center border-bottom mb-2">
-				{{ 'talent_acquisition.funnel_analytics' | translate }}
-			</div>
-			<div class="d-md-flex row-cols-md-3 align-items-center align-items-lg-stretch justify-content-between">
-				<ng-container *ngFor="let analysisItem of analysisData?.otherBarsData">
-					<div
-						class="primary-radius bg-white w-100 px-2 mb-2 mb-md-0"
-						*ngIf="analysisItem.name === talentAcquisitionService.MORE_ANALYSIS.REVIEWED_STAGES"
-					>
-						<div class="primary-border h-100 p-4">
-							<hyr-stairs-chart [analysisItem]="analysisItem"></hyr-stairs-chart>
-						</div>
-					</div>
-					<div
-						class="d-flex bg-white primary-radius w-100 px-2 px-md-0 mb-2 mb-md-0"
-						*ngIf="analysisItem.name === talentAcquisitionService.MORE_ANALYSIS.SUCCESS_RATIO"
-					>
-						<div
-							class="d-flex flex-column justify-content-center align-items-center text-center primary-border py-4 w-100 h-100"
-						>
-							<hyr-circle-progress-bar [value]="analysisItem.values" size="lg"></hyr-circle-progress-bar>
-							<label class="mt-2 font-weight-bold text-black fs-16">{{
-								'talent_acquisition.success_ratio' | translate
-							}}</label>
-						</div>
-					</div>
-					<div
-						class="d-flex flex-column justify-content-between w-100 px-2 mb-2 mb-md-0"
-						*ngIf="analysisItem.name === talentAcquisitionService.MORE_ANALYSIS.DAYS_TO_HIRE"
-					>
-						<div
-							class="d-flex flex-column align-items-center justify-content-center bg-white primary-radius font-weight-bold primary-border h-50 p-3"
-						>
-							<label class="fs-14">{{
-								'talent_acquisition.average_cost_hired_candidates' | translate
-							}}</label>
-							<span class="fs-24 font-weight-bold gray-text">-</span>
-						</div>
-						<div
-							class="d-flex flex-column align-items-center justify-content-center bg-white primary-radius font-weight-bold primary-border h-50 p-3 mt-2 mb-3 mb-lg-0"
-						>
-							<label class="fs-14">{{ 'talent_acquisition.days_to_hire' | translate }}</label>
-							<span class="fs-24 font-weight-bold gray-text">{{
-								analysisItem?.values | number: NUMBER_ROUND_2_DIGITS
-							}}</span>
-						</div>
-					</div>
-				</ng-container>
-			</div>
-		</div>
-	</div> -->
 </div>

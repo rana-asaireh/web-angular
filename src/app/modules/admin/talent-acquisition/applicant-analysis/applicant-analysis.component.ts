@@ -5,6 +5,8 @@ import { print } from '@shared/utilities/print';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-applicant-analysis',
@@ -18,16 +20,21 @@ export class ApplicantAnalysisComponent implements OnInit {
 		private route: ActivatedRoute,
 		public talentAcquisitionService: TalentAcquisitionService,
 		public currentUserService: CurrentUserService,
+		private websiteSettingService: WebsiteSettingsService,
 	) {}
 	applicationsStats: any;
 	analysisData: any;
 	currentLang = LANGUAGE.EN;
+	systemDefaultCurrency!: string;
 	ngOnInit(): void {
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			const jobId = params.get('jobId') as string;
 			this.getApplicantAnalysis(jobId);
 		});
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
+			this.systemDefaultCurrency = data.default_currency_obj.abbreviation;
+		});
 	}
 
 	setupAnalysisBarData(allData: any): void {
