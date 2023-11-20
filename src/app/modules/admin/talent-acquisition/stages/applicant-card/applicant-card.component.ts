@@ -42,6 +42,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+	numberOfSkillsToShow = 3;
 
 	constructor(
 		private router: Router,
