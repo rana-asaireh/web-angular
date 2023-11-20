@@ -1,6 +1,6 @@
 <div class="d-flex flex-column no-gutters flex-sm-row justify-content-md-between mb-2 fs-15 p-3">
 	<div
-		class="d-flex w-100 justify-content-between align-items-center cursor-pointer mb-2 mb-md-0 pr-3"
+		class="d-flex w-100 justify-content-between align-items-center cursor-pointer mb-2 mb-md-0 pr-sm-3"
 		[routerLink]="
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
@@ -12,11 +12,11 @@
 		"
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
 	>
-		<div class="text-left">
+		<div class="text-left w-100">
 			<div
 				[ngbTooltip]="sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
 			sharedJob?.job_post?.basic_details?.title"
-				class="font-weight-bold text-capitalize text-black mb-1 text-truncate-sm-one-line"
+				class="font-weight-bold text-capitalize text-black mb-1 text-truncate-sm-one-line text-wrap"
 			>
 				{{
 					sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
@@ -38,18 +38,22 @@
 				<hyr-date [date]="sharedJob.created_at" formatType="date"></hyr-date>
 			</div>
 			<div
-				class="d-flex gap-1 flex-wrap flex-xxl-nowrap mt-2"
+				class="d-flex gap-1 flex-wrap flex-xxxl-nowrap mt-2"
 				*ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY"
+				(click)="$event.stopPropagation()"
 			>
 				<hyr-button
-					label="agency.upload_a_cv"
-					(clicked)="uploadCVClicked($event)"
+					label="agency.upload_cv"
+					(clicked)="uploadCVClicked()"
 					size="btn-lg"
+					class="w-100"
+					[block]="true"
 					icon="ri-upload-line"
 				></hyr-button>
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="bulkCvs"
+					class="w-100"
 					(fileUpdated)="
 						agenciesService.validateCvsFile(
 							agencyCandidateProtectedWorkFlow,

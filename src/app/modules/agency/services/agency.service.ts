@@ -3,7 +3,14 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
+import {
+	Agency,
+	AgencyDocument,
+	AgencyStatistics,
+	BulkCVObject,
+	CandidateData,
+	PaginatedAgencyDocument,
+} from '@shared/models/agency.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -379,8 +386,10 @@ export class AgencyService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	getDocuments(id: string): Observable<AgencyDocument[]> {
-		return this.http.get(apiPaths.agency.documents.getAll.replace('{id}', id)) as Observable<AgencyDocument[]>;
+	getDocuments(data: { id: string; params: any }): Observable<PaginatedAgencyDocument> {
+		return this.http.get(apiPaths.agency.documents.getAll.replace('{id}', data.id), {
+			params: data.params,
+		}) as Observable<PaginatedAgencyDocument>;
 	}
 
 	createDocument(document: AgencyDocument): Observable<AgencyDocument> {

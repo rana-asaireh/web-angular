@@ -51,10 +51,12 @@
 					</ng-template>
 				</hyr-primary-card-wrapper>
 			</div>
-			<hyr-no-results-found
-				[noResultsFound]="!applicationList || !applicationList?.docs?.length"
-				wraperClasses="min-vh-100"
-			></hyr-no-results-found>
+			<hyr-no-results-found [noResultsFound]="noResultFound" wraperClasses="min-vh-100"></hyr-no-results-found>
+			<hyr-primary-spinner
+				*ngIf="!applicationList"
+				class="min-vh-100 text-primary d-flex justify-content-center align-items-center"
+				size="spinner-lg"
+			></hyr-primary-spinner>
 			<hyr-pagination
 				*ngIf="applicationList"
 				(valueChange)="changePage($event)"

@@ -884,7 +884,7 @@ export class MainNavMenuService {
 				id: '16',
 				icon: 'ri-user-fill',
 				children: [],
-				link: `agency-details/${this.currentUserService.getUserData().user._id}/shared-jobs`,
+				link: `agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
 				userType: USER_TYPES.AGENCY,
 				hasPermission: true,
 			},

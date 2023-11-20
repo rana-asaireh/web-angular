@@ -49,6 +49,7 @@ export class SharedJobItemComponent implements OnInit {
 				fileUploadType: 'as-button',
 				buttonClasses: 'btn-primary w-100',
 				showPreviewContainer: false,
+				block: true,
 				fileUploadBtnIcon: 'ri-file-copy-2-line',
 				withoutUploadPrefix: true,
 				showValidationMsg: false,
@@ -67,8 +68,7 @@ export class SharedJobItemComponent implements OnInit {
 		this.getWebsiteSettings();
 	}
 
-	uploadCVClicked($event: any): void {
-		$event.stopPropagation();
+	uploadCVClicked(): void {
 		this.agenciesService
 			.openApplyToJobModal({ jobId: this.sharedJob?.job_post?._id, isAdmin: this.isAdmin })
 			.then(() => {
@@ -81,5 +81,8 @@ export class SharedJobItemComponent implements OnInit {
 			this.websiteSettings = settings;
 			this.agencyCandidateProtectedWorkFlow = settings.apply_new_agency_work_flow;
 		});
+	}
+	log($event: any): void {
+		$event.stopPropagation();
 	}
 }

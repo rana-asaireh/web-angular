@@ -22,13 +22,9 @@ export class AgencyDocumentModalComponent implements OnInit {
 	@Input() agencyId = '';
 	@Input() document?: AgencyDocument;
 	uploadInProgress = false;
+	isSubmitButtonDisabled = false;
 	formGroup: FormGroup = new FormGroup({});
-	modalSchema: ModalWrapper = {
-		title: this.document?._id ? 'agency.documents.update_document' : 'agency.documents.upload_document',
-		isCloseButtonShown: true,
-		isSubmitButtonShown: true,
-		submitLabel: 'others.add',
-	};
+	modalSchema!: ModalWrapper;
 	documentUpload: InputBase<string> = new FileUpload({
 		key: 'file_key',
 		label: '',
@@ -61,6 +57,12 @@ export class AgencyDocumentModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.modalSchema = {
+			title: this.document?._id ? 'agency.documents.update_document' : 'agency.documents.upload_document',
+			isCloseButtonShown: true,
+			isSubmitButtonShown: true,
+			submitLabel: this.document?._id ? 'others.update' : 'others.add',
+		};
 		const formInputs = [this.documentName, this.documentDescription];
 		if (!this.document?._id) {
 			formInputs.push(this.documentUpload);
@@ -94,26 +96,39 @@ export class AgencyDocumentModalComponent implements OnInit {
 				agency: this.agencyId,
 			};
 			if (this.document?._id) {
-				this.agencyService.updateDocument(this.document?._id, data).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('agency.documents.document_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.activeModal.close();
-				});
+				this.isSubmitButtonDisabled = true;
+				this.agencyService.updateDocument(this.document?._id, data).subscribe(
+					() => {
+						this.isSubmitButtonDisabled = false;
+						this.toastService.show(
+							this.translateService.instant('agency.documents.document_updated_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.activeModal.close();
+					},
+					() => {
+						this.isSubmitButtonDisabled = false;
+					},
+				);
 			} else {
-				this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: true };
-				this.agencyService.createDocument(data).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('agency.documents.document_uploaded_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.activeModal.close();
-				});
+				this.isSubmitButtonDisabled = true;
+				this.agencyService.createDocument(data).subscribe(
+					() => {
+						this.isSubmitButtonDisabled = false;
+						this.toastService.show(
+							this.translateService.instant('agency.documents.document_uploaded_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.activeModal.close();
+					},
+					() => {
+						this.isSubmitButtonDisabled = false;
+					},
+				);
 			}
 		}
 	}

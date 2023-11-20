@@ -31,6 +31,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		size: 'lg',
 		isSubmitButtonShown: true,
 	};
+	isSubmitButtonDisabled = false;
 	formGroup!: FormGroup;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
@@ -245,24 +246,31 @@ export class SubmitAgencyModalComponent implements OnInit {
 	createOrUpdateAgency(): void {
 		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
-			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: true };
+			this.isSubmitButtonDisabled = true;
 		}
 		if (this.action === 'create') {
-			this.agencyService.addNewAgency(this.formGroup.value).subscribe(() => {
-				this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
-					classname: 'bg-success text-light',
-				});
-				this.activeModal.close();
-			});
+			this.agencyService.addNewAgency(this.formGroup.value).subscribe(
+				() => {
+					this.isSubmitButtonDisabled = false;
+					this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
+						classname: 'bg-success text-light',
+					});
+					this.activeModal.close();
+				},
+				() => (this.isSubmitButtonDisabled = false),
+			);
 			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
 		} else if (this.agency) {
-			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(() => {
-				this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
-					classname: 'bg-success text-light',
-				});
-				this.activeModal.close();
-			});
-			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
+			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(
+				() => {
+					this.isSubmitButtonDisabled = false;
+					this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
+						classname: 'bg-success text-light',
+					});
+					this.activeModal.close();
+				},
+				() => (this.isSubmitButtonDisabled = false),
+			);
 		}
 	}
 }

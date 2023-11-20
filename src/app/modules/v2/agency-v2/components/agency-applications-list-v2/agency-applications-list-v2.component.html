@@ -6,7 +6,7 @@
 				'agency.view_job_details' | translate
 			}}</span>
 		</div>
-		<hyr-button icon="ri-arrow-left-line" type="btn-outline-dark" (clicked)="goBack()"></hyr-button>
+		<hyr-back></hyr-back>
 	</div>
 	<ng-container *ngIf="jobInfo && agencyCandidateProtectedWorkFlow">
 		<ul ngbNav class="nav-tabs my-4 border-bottom" [activeId]="activeId">
