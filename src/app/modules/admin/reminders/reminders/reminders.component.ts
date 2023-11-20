@@ -34,8 +34,7 @@ export class RemindersComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.getRemindersList();
+			this.getRemindersList(Number(params.get('page')) || 1);
 		});
 		this.initRoles();
 	}
@@ -49,7 +48,7 @@ export class RemindersComponent implements OnInit {
 	getRemindersList(page: number = 1): void {
 		this.remindersService.getAllReminders(page).subscribe((data: Reminders) => {
 			this.remindersList = data;
-			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 		});
 	}
 

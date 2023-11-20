@@ -60,6 +60,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
+		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.showStageToView();
 	}
@@ -188,8 +191,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		} else {
 			const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
 			modal.componentInstance.jobOffer = this.activeOffer;
-			modal.componentInstance.initialSignatureRequired =
-				this.application?.current_stage?.stage?.initial_signature || false;
+			modal.componentInstance.initialSignatureRequired = false;
 			modal.result.then(
 				() => {
 					this.offerUpdated.emit();

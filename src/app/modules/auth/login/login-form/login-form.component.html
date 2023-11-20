@@ -12,10 +12,10 @@
 				routerLink="/auth/forget-password"
 				id="forget-password"
 				class="d-flex flex-column"
-				*ngIf="!isUaePass || isDefaultAuthVisible"
+				*ngIf="isUaePass || isDefaultAuthVisible"
 			>
 				<span>{{ 'login.forget_password' | translate }}</span>
-				<span *ngIf="!websiteSettings.enable_multi_factor_authentication_through_email">{{
+				<span *ngIf="!websiteSettings.enable_multi_factor_authentication_through_email && !isUaePass">{{
 					'login.reset_multi_factor_code' | translate
 				}}</span>
 			</a>
@@ -31,7 +31,7 @@
 			(clicked)="expiredLinkClicked.emit(form?.value?.email)"
 		></hyr-button>
 		<hyr-button
-			label="login.sign_in"
+			[label]="isUaePass ? 'login.link_with_uae_pass' : 'login.sign_in'"
 			type="submit"
 			class="w-100 my-2"
 			id="submit-btn"
@@ -46,14 +46,30 @@
 		></div>
 	</ng-container>
 
+	<ng-container *ngIf="!isDefaultAuthVisible && uaePassLoginProvider && !isUaePass">
+		<hyr-uae-pass-button
+			[currentLanguage]="currentLanguage"
+			[disabled]="isLoading"
+			class="w-100"
+			(click)="loginWithUaePass()"
+		></hyr-uae-pass-button>
+		<div
+			class="login-divider w-100"
+			attr.data-label="{{ 'others.or' | translate }}"
+			*ngIf="loginProviders.length"
+		></div>
+	</ng-container>
+
 	<div class="d-flex flex-column align-items-center" *ngIf="loginProviders.length">
 		<button
-			*ngFor="let loginProvider of loginProviders"
+			*ngFor="let loginProvider of loginProviders; let last = last"
 			[ngClass]="
-				'btn btn-primary social-login-btn text-white d-flex align-items-center justify-content-center w-100 mb-2 ' +
+				'btn btn-primary social-login-btn text-white d-flex align-items-center justify-content-center w-100 ' +
 				loginProvider.name +
 				' ' +
-				currentLanguage
+				currentLanguage +
+				' ' +
+				(last ? '' : 'mb-2')
 			"
 			(click)="loginByProvider(loginProvider)"
 			type="button"
@@ -65,6 +81,13 @@
 			/>
 			<span>{{ 'login.continue_with_' + loginProvider.name | translate }}</span>
 		</button>
+		<hyr-uae-pass-button
+			*ngIf="uaePassLoginProvider && isDefaultAuthVisible"
+			[currentLanguage]="currentLanguage"
+			[disabled]="isLoading"
+			class="w-100"
+			(click)="loginWithUaePass()"
+		></hyr-uae-pass-button>
 	</div>
 	<ng-container *ngIf="isDefaultAuthVisible">
 		<div class="text-center mb-4 font-weight-bold mt-4">
@@ -72,8 +95,14 @@
 			<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'signup.register' | translate }}</a>
 		</div>
 	</ng-container>
+	<div *ngIf="isUaePass" class="text-center mb-4 mt-4 fs-12">
+		{{ 'login.uae_pass_hint_3' | translate }}
+	</div>
 </form>
 
-<div *ngIf="!isDefaultAuthVisible && !loginProviders.length && !isUaePass" class="d-flex justify-content-center">
+<div
+	*ngIf="!isDefaultAuthVisible && !loginProviders.length && !uaePassLoginProvider"
+	class="d-flex justify-content-center"
+>
 	<span>{{ 'technical_settings.no_login_options' | translate }}</span>
 </div>
