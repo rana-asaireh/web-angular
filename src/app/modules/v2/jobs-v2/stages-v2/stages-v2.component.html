@@ -170,6 +170,7 @@
 			[query]="route.snapshot.queryParams"
 			[websiteSettings]="websiteSettings"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
+			[activeStage]="activeStage"
 		></hyr-applicant-card>
 		<hyr-no-results-found
 			[noResultsFound]="!applicantsList?.totalDocs"
