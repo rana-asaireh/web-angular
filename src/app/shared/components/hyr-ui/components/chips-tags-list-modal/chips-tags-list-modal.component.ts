@@ -13,6 +13,7 @@ export class ChipsTagsListModalComponent implements OnInit {
 	@Input() itemsLength!: number;
 	@Input() showMoreLength!: number;
 	@Input() alignItems: '' | 'align-items-end' = '';
+	@Input() justifyContent: '' | 'justify-content-end' = '';
 	@Input() showMoreLabel?: string;
 	@Input() alignMoreButtonWithColAndAlignRight = false;
 	@Input() moreButtonWithW100 = false;
@@ -31,7 +32,8 @@ export class ChipsTagsListModalComponent implements OnInit {
 		};
 	}
 
-	showMoreClicked(): void {
+	showMoreClicked($event: Event): void {
+		$event.stopPropagation();
 		this.modalService.open(this.modal, { centered: true });
 	}
 

@@ -689,7 +689,7 @@
         "posted_on": "Posted on",
         "view_details":"View Details",
         "share_offer_with_candidate_message":"Are you sure you want to share this offer to candidate?",
-        "offer_preview":"Offer Preview",
+        "offer_preview":"{{stage_offer_name}} Preview",
         "approvers_status":"Approvers Status",
         "last_approved_by":"Last Approved by",
         "rejected_by":"Rejected by",
@@ -745,6 +745,7 @@
         "answer ":"Answer",
         "stages_actions_message":"Stages can be moved using bottom actions",
         "user_roles":"User Roles",
-        "survey_name":"Survey Name"
+        "survey_name":"Survey Name",
+        "view_skills":"View Skills"
     }
 }

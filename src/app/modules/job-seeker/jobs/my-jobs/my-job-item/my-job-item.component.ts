@@ -31,6 +31,8 @@ export class MyJobItemComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	candidateCanUpdateJoiningDate = true;
 	language = '';
+	rejectedInterview = false;
+	acceptedInterview = false;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 	lastOffer!: JobOffer | undefined;
 
@@ -151,5 +153,11 @@ export class MyJobItemComponent implements OnInit {
 					},
 				);
 		});
+	}
+	rejectInterview(): void {
+		this.rejectedInterview = true;
+	}
+	acceptInterview(): void {
+		this.acceptedInterview = true;
 	}
 }

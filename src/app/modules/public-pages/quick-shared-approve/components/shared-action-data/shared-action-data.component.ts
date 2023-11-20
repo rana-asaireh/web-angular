@@ -42,7 +42,8 @@ export class SharedActionDataComponent implements OnInit, OnChanges {
 	showCandidateDetails = true;
 	language = '';
 	showlastOrgUnit = true;
-
+	rejectedInterview = false;
+	acceptedInterview = false;
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
@@ -103,5 +104,11 @@ export class SharedActionDataComponent implements OnInit, OnChanges {
 				title: this.translateService.instant('talent_acquisition.interview_invitation'),
 			},
 		};
+	}
+	rejectInterview(): void {
+		this.rejectedInterview = true;
+	}
+	acceptInterview(): void {
+		this.acceptedInterview = true;
 	}
 }
