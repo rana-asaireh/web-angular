@@ -343,7 +343,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-
+	showFullJobDetails: DynamicInput = {
+		key: 'show_full_job_details',
+		label: 'technical_settings.show_full_job_details',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	hideSalaryScale: DynamicInput = {
 		key: 'hide_salary_scale',
 		label: 'technical_settings.hide_salary_scale',
@@ -1222,6 +1233,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.show_nominee_section = websiteSettings.show_nominee_section;
+			formValue.show_full_job_details = websiteSettings.show_full_job_details;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.enable_multi_factor_authentication_through_email =
@@ -1554,6 +1566,7 @@ export class SettingsFormComponent implements OnInit {
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
 				show_nominee_section: this.formGroup.value.show_nominee_section,
+				show_full_job_details: this.formGroup.value.show_full_job_details,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				enable_multi_factor_authentication_through_email: this.formGroup.value
 					.enable_multi_factor_authentication_through_email,

@@ -105,6 +105,7 @@ export interface WebsiteSettings {
 	password_life_time_enabled: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
+	show_full_job_details?: boolean;
 	hiring_manager_suggesting_job: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
