@@ -1,57 +1,72 @@
 <div class="row no-gutters" *ngIf="interview">
-	<div class="col-md-5">
+	<div class="d-flex flex-column gap-2">
 		<h6>{{ 'job_seeker.interview_details' | translate }}</h6>
-		<ul class="list-unstyled fs-14">
-			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_date' | translate }}:
+
+		<div class="mb-1">
+			<label class="font-weight-bolder">
+				{{ 'talent_acquisition.interview_date_and_time' | translate }}
+			</label>
+			<hyr-button
+				*ngIf="!interview?.details?.response?.accepted && interview.slots.length > 1"
+				(clicked)="openTimeDetailsForInterview(interview)"
+				label="talent_acquisition.open_interview_date_time"
+				size="btn-sm"
+			></hyr-button>
+			<div class="text-color" *ngIf="interview?.details?.response?.accepted || interview?.slots?.length === 1">
 				<hyr-date [date]="interview.details.time" [gmt]="'GMT' + timeZoneOffset"></hyr-date>
-			</li>
-			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
-				{{ 'job_seeker.interview_time' | translate }}:
-				<hyr-date [date]="interview.details.time" formatType="time" [gmt]="'GMT' + timeZoneOffset"></hyr-date>
-				-
-				<hyr-date [date]="interviewEndTime" formatType="time" [gmt]="'GMT' + timeZoneOffset"></hyr-date>
-				({{ interview.details.timezone }})
-			</li>
-			<li class="mb-1">
-				<div class="mb-1">
-					{{ 'talent_acquisition.type' | translate }}:
-					<span *ngIf="interview.details.type === interviewChannel.ONLINE">
-						{{ 'job_seeker.online_video_interview' | translate }}
-					</span>
-					<span *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
-						{{ 'talent_acquisition.interview_channel.face_to_face_interview' | translate }}
-					</span>
-				</div>
-				<div *ngIf="interview.details.type === interviewChannel.ONLINE">
-					<div class="mb-1">
-						{{ 'talent_acquisition.interview_link' | translate }}:
-						<a [href]="getClickableLink(interview.details.online_meetings[0].link)" target="_blank">
-							{{ 'talent_acquisition.click_here' | translate }}
-						</a>
-					</div>
-					<div class="mb-1" *ngIf="interview.details.online_meetings[0].passcode">
-						{{ 'talent_acquisition.interview_passcode' | translate }}:
-						{{ interview.details.online_meetings[0].passcode }}
-					</div>
-				</div>
-				<div class="mb-1 d-flex" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
-					{{ 'talent_acquisition.interview_venue' | translate }}:
-					<span *ngIf="interview.details.address && !interview.details.address?.show_on_map" class="ml-1">{{
-						interview.details.address?.address
-					}}</span>
-					<a
-						*ngIf="interview.details.address && interview.details.address?.show_on_map"
-						class="text-primary text-decoration-underline-hover cursor-pointer mx-1"
-						(click)="locationsService.openLocationOnMap(interview.details.address)"
-					>
-						{{ interview.details.address?.address }}
-					</a>
-				</div>
-			</li>
-		</ul>
+			</div>
+		</div>
+
+		<div class="mb-1">
+			<label class="font-weight-bolder m-0"> {{ 'talent_acquisition.duration' | translate }}: </label>
+			<div class="text-color">
+				{{ interview.details.duration }}
+				{{ 'talent_acquisition.min' | translate }}
+			</div>
+		</div>
+		<div class="mb-1">
+			<label class="font-weight-bolder m-0"> {{ 'talent_acquisition.type' | translate }}: </label>
+			<div class="text-color">
+				<span>{{
+					(interview.details.type === interviewChannel.ONLINE
+						? 'talent_acquisition.interview_channel.online_interview'
+						: 'talent_acquisition.interview_channel.face_to_face_interview'
+					) | translate
+				}}</span>
+			</div>
+		</div>
+		<div *ngIf="interview.details.type === interviewChannel.ONLINE" class="mb-1">
+			<div class="mb-1">
+				<label class="font-weight-bolder m-0"> {{ 'talent_acquisition.interview_link' | translate }}: </label>
+				<a [href]="getClickableLink(interview.details.online_meetings[0].link)" target="_blank">
+					{{ 'talent_acquisition.click_here' | translate }}
+				</a>
+			</div>
+			<div class="mb-1" *ngIf="interview.details.online_meetings[0].passcode">
+				<label class="font-weight-bolder m-0">
+					{{ 'talent_acquisition.interview_passcode' | translate }}:
+				</label>
+				{{ interview.details.online_meetings[0].passcode }}
+			</div>
+		</div>
+
+		<div class="mb-1" *ngIf="interview.details.type === interviewChannel.FACE_TO_FACE">
+			<span>{{ 'talent_acquisition.interview_venue' | translate }}:</span>
+			<div>
+				<span *ngIf="interview.details.address && !interview.details.address?.show_on_map" class="ml-1">{{
+					interview.details.address?.address
+				}}</span>
+				<a
+					*ngIf="interview.details.address && interview.details.address?.show_on_map"
+					class="text-primary text-decoration-underline-hover cursor-pointer mx-1"
+					(click)="locationsService.openLocationOnMap(interview.details.address)"
+				>
+					{{ interview.details.address?.address }}
+				</a>
+			</div>
+		</div>
 		<div
-			class="fs-14"
+			class="fs-16 mt-1"
 			*ngIf="
 				interview.type === interviewTimeType.CALENDER &&
 				interview.details.response &&
@@ -61,15 +76,16 @@
 			<span class="mr-1">{{ 'job_seeker.selected_time_slot' | translate }}:</span>
 			{{ selectedSlot }}
 		</div>
-		<div *ngIf="interview.type === 'calender' && !interview.details.response" class="fs-14">
+		<div *ngIf="interview.type === 'calender' && !interview.details.response" class="fs-16">
 			<div class="text-headings">{{ 'job_seeker.select_time_slot' | translate }}:</div>
 			<hyr-form-input *ngIf="slotsRadio" [input]="slotsRadio" [form]="slotForm"> </hyr-form-input>
 		</div>
 	</div>
-	<div *ngIf="!interview.details.response" class="w-100 d-flex border-top mt-4 pt-4">
-		<hyr-button label="job_seeker.reject_interview" (clicked)="rejectInterview()"></hyr-button>
-		<hyr-button label="job_seeker.accept_interview" (clicked)="acceptInterview()"></hyr-button>
-	</div>
+	<ng-container
+		[ngTemplateOutlet]="rejectAcceptInterviewButtonRef"
+		*ngIf="!interview.details.response"
+	></ng-container>
+
 	<div
 		*ngIf="
 			canRescheduleInterview &&

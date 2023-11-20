@@ -69,6 +69,7 @@ export class JobDetailsV2Component implements OnInit {
 	canShowDetails = false;
 	encodeURIComponent = encodeURIComponent;
 	currentUserLanguage = '';
+	isNewWindowTab = false;
 
 	init(): void {
 		this.canShowDetails =
@@ -159,6 +160,7 @@ export class JobDetailsV2Component implements OnInit {
 		}
 		this.getJobDetails(this.jobId);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isNewWindowTab = window.history.length === 1;
 	}
 
 	formatExtraFields(): void {

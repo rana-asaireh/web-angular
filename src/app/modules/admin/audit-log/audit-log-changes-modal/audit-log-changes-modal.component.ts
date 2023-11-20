@@ -3,6 +3,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AUDIT_ARRAY_INDEX_REGEX, DATE_VALIDATION_REGEX } from '@shared/constants/general';
 import { AuditLog, LogChangeItem } from '@shared/models/audit-log.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-audit-log-changes-modal',
@@ -12,6 +13,11 @@ import { AuditLog, LogChangeItem } from '@shared/models/audit-log.model';
 export class AuditLogChangesModalComponent implements OnInit {
 	@Input() auditLog!: AuditLog;
 	modelChanges: LogChangeItem[] = [];
+	modalSchema: ModalWrapper = {
+		title: 'audit_log.changes',
+		isSubmitButtonShown: false,
+		isHeaderWithBorder: true,
+	};
 
 	constructor(public modal: NgbActiveModal, private datePipe: DatePipe) {}
 
@@ -74,7 +80,7 @@ export class AuditLogChangesModalComponent implements OnInit {
 
 	formatDate(data: string | number | null): string | number | null {
 		if (typeof data === 'string' && data.match(DATE_VALIDATION_REGEX)) {
-			return this.datePipe.transform(data, 'medium');
+			return this.datePipe.transform(data, 'd MMMM, y  h:mm a');
 		}
 		return data;
 	}

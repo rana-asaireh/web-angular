@@ -95,7 +95,7 @@
 
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-column align-items-center align-items-xl-start flex-xl-row flex-wrap no-gutters">
-			<div class="col-12 col-xl-6 col-xxl-4">
+			<div class="col-12 col-xl-6 col-xxl-4 pr-2">
 				<div>
 					<div class="d-flex flex-column mb-3">
 						<span class="font-weight-bolder text-heading mb-2">
@@ -193,7 +193,7 @@
 					<div>
 						<hyr-button
 							type="btn-outline-primary"
-							(clicked)="openOfferLetterModal(sharedOffersItem.offer_letter._id)"
+							(clicked)="openOfferLetterModal(sharedOffersItem)"
 							icon="ri-eye-line"
 							[ngbTooltip]="
 								sharedOffersItem.routing_doc_file
