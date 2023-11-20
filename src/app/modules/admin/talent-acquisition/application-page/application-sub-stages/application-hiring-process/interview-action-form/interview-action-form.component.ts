@@ -17,7 +17,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate } from '@shared/utilities/dates';
+import { fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -749,8 +749,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	onDateSelection(date: NgbDate): void {
-		const dateString = this.getDateString(date);
-		const lastSelectedDateString = this.lastSelectedDate && this.getDateString(this.lastSelectedDate);
+		const dateString = getDateString(date);
+		const lastSelectedDateString = this.lastSelectedDate && getDateString(this.lastSelectedDate);
 		// unselect if the current selected date get clicked on it
 		if (this.selectedDates[dateString] && this.lastSelectedDate && lastSelectedDateString === dateString) {
 			this.lastSelectedDate = null;
@@ -802,11 +802,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	isDaySelected(date: any): boolean {
-		return !!this.selectedDates[this.getDateString(date)];
-	}
-
-	getDateString(date: NgbDate): string {
-		return `a${date.day}a${date.month}a${date.year}a`;
+		return !!this.selectedDates[getDateString(date)];
 	}
 
 	getSelectedDateFormGroup(selectedDate: SelectedDate): FormArray {
