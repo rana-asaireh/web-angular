@@ -205,7 +205,7 @@ export class MainNavMenuService {
 				children: [
 					{
 						title: 'job_seeker.all_jobs',
-						link: '/job-seeker/jobs',
+						link: '/job-seeker/jobs/all-jobs',
 						hasPermission: true,
 					},
 					{
@@ -219,7 +219,7 @@ export class MainNavMenuService {
 						hasPermission: true,
 					},
 				],
-				link: '/job-seeker/jobs',
+				link: '/job-seeker/jobs/all-jobs',
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},

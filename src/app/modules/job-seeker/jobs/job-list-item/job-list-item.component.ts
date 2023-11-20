@@ -1,13 +1,15 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -16,11 +18,17 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class JobListItemComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isPublic = false;
+	@Input() isApplied = false;
+	@Input() score: number | undefined;
+	@Input() WebsiteSettings!: WebsiteSettings;
 	isAllShareOptionsOff = false;
 	isVisbilityWebsiteSettingEnabled = false;
 	canSeeStartDate = false;
 	isStartDateBiggerThanTodayDate = true;
 	currentUserLanguage = '';
+	logo: SafeUrl | undefined = undefined;
+	logoError = false;
+
 	constructor(
 		private modalService: NgbModal,
 		public translateService: TranslateService,
@@ -37,6 +45,7 @@ export class JobListItemComponent implements OnInit {
 			this.isVisbilityWebsiteSettingEnabled = settings.show_org_structure_unit;
 		});
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.getLogo();
 	}
 
 	checkStartDateBiggerThanTodayDate(): boolean {
@@ -52,7 +61,7 @@ export class JobListItemComponent implements OnInit {
 
 	openSocialSharePopup(event: MouseEvent): void {
 		event.stopPropagation();
-		const modal = this.modalService.open(SocialButtonsComponent);
+		const modal = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobPost._id}`;
 		modal.componentInstance.jobPostId = this.jobPost._id;
 		modal.result.then(() => {}).catch(() => {});
@@ -78,5 +87,15 @@ export class JobListItemComponent implements OnInit {
 
 	navigateToJobDetails(): void {
 		this.router.navigateByUrl('/jobs/details/' + this.jobPost._id);
+	}
+
+	getLogo(): void {
+		const logoUrl =
+			this.jobPost?.basic_details?.org_structure?.logo?.translations?.[this.currentUserLanguage] ||
+			this.jobPost?.basic_details?.org_structure?.logo?.logo;
+
+		if (logoUrl) {
+			this.logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logoUrl));
+		}
 	}
 }

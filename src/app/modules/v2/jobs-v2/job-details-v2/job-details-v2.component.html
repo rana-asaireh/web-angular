@@ -71,9 +71,14 @@
 							"
 						></hyr-button>
 
-						<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails?.applied">{{
-							'job_seeker.applied' | translate
-						}}</label>
+						<hyr-button
+							*ngIf="jobDetails?.applied"
+							label="job_seeker.applied"
+							icon="ri-checkbox-circle-fill"
+							type="btn-secondary"
+							class="pointer-events-none"
+						>
+						</hyr-button>
 
 						<hyr-button
 							*ngIf="canShowDetails"

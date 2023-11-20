@@ -1,50 +1,9 @@
-<div
-	class="d-md-flex justify-content-md-between bg-white w-100 primary-radius light-shadow mb-2 p-3 cursor-pointer"
-	*ngIf="suggestedJobItem"
-	[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
+<hyr-job-list-item
+	[jobPost]="jobPost"
+	[isPublic]="true"
+	[score]="suggestedJobItem.score"
+	[WebsiteSettings]="WebsiteSettings"
+	[isApplied]="!!suggestedJobItem?.job_applications?.length"
+	class="w-100"
 >
-	<div class="d-md-flex h-100">
-		<div
-			[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
-			class="d-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer company-avatar"
-		>
-			<hyr-logo [clickable]="false"></hyr-logo>
-		</div>
-		<div class="d-flex flex-column mt-2 mt-md-0 mx-md-3">
-			<h6 class="font-weight-bold fs-16">
-				{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}
-			</h6>
-			<span class="font-weight-bold fs-14">{{ jobPost?.basic_details?.org_structure?.name }}</span>
-			<span class="fs-14">
-				{{ jobPost?.extra_details?.job_city | joinArray
-				}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">{{ 'others.comma' | translate }}</span>
-				{{ jobPost?.extra_details?.job_country?.job_post }}</span
-			>
-			<span class="fs-14" *ngIf="jobPost?.publishing_date"
-				>{{ 'job_seeker.job_posted_on' | translate }}
-				<hyr-date [date]="jobPost?.publishing_date"></hyr-date>
-			</span>
-			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
-				>{{ 'job_seeker.closes_on' | translate }}
-				<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
-			</span>
-			<div class="d-flex align-items-center mt-1">
-				<hyr-button
-					label="job_seeker.view_and_apply"
-					[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
-				></hyr-button>
-				<hyr-button
-					type="btn-outline-primary"
-					icon="share"
-					*ngIf="!isAllShareOptionsOff"
-					(click)="openSocialSharePopup($event)"
-				></hyr-button>
-			</div>
-		</div>
-	</div>
-	<div class="d-flex flex-column align-items-md-center">
-		<div class="fs-14 font-weight-bold text-primary" *ngIf="suggestedJobItem.job_applications.length">
-			{{ 'talent_acquisition.applied' | translate }}
-		</div>
-	</div>
-</div>
+</hyr-job-list-item>

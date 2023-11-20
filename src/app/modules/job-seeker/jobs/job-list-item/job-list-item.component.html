@@ -1,60 +1,107 @@
-<div
-	class="d-lg-flex justify-content-lg-between bg-white w-100 primary-radius light-shadow mb-2 p-3 cursor-pointer"
-	(click)="navigateToJobDetails()"
->
-	<div class="d-md-flex col-md-9 px-0">
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+	<ng-template #itemTemplate>
 		<div
-			class="d-inline-flex align-items-center justify-content-center primary-radius primary-border p-2 cursor-pointer mb-2 mb-md-0 company-avatar"
+			class="d-flex flex-column justify-content-between h-100 py-3 cursor-pointer text-capitalize"
+			(click)="navigateToJobDetails()"
 		>
-			<hyr-logo
-				[clickable]="false"
-				[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage]||jobPost?.basic_details?.org_structure?.logo?.logo"
-			></hyr-logo>
-		</div>
-		<div class="d-flex flex-column mx-md-3">
-			<h6 class="font-weight-bold fs-16">
-				{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}
-			</h6>
-			<span class="font-weight-bold fs-14">{{ jobPost?.basic_details?.org_structure?.name }}</span>
-			<span
-				*ngIf="isVisbilityWebsiteSettingEnabled && jobPost?.hidden_fields?.org_structure_units"
-				[innerText]="getOrgStructureUnitsName()"
-			></span>
-			<span class="fs-14">
-				{{ jobPost?.extra_details?.job_city | joinArray
-				}}<span *ngIf="jobPost?.extra_details?.job_country?.job_post">{{ 'others.comma' | translate }}</span>
-				{{ jobPost?.extra_details?.job_country?.job_post }}</span
-			>
-			<span class="fs-14" *ngIf="jobPost?.publishing_date"
-				>{{ 'job_seeker.job_posted_on' | translate }} <hyr-date [date]="jobPost?.publishing_date"></hyr-date>
-			</span>
-			<span class="fs-14" *ngIf="canSeeStartDate && jobPost?.extra_details?.start_date">
-				<ng-container *ngIf="isStartDateBiggerThanTodayDate; else startedOn">
-					{{ 'job_seeker.starts_on' | translate }}
-				</ng-container>
-				<ng-template #startedOn>
-					{{ 'job_seeker.started_on' | translate }}
-				</ng-template>
+			<div class="d-flex justify-content-between px-3">
+				<div class="d-flex flex-column pr-2">
+					<div class="border-gray-light rounded fit-height-content fit-width-content">
+						<div *ngIf="!logoError && logo" class="logo rounded p-1">
+							<img class="w-100 h-100 rounded" (error)="logoError = true" [src]="logo" />
+						</div>
+						<div *ngIf="logoError || !logo" class="bg-white logo rounded p-1">
+							<div
+								class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded h-100"
+							>
+								<i [class.font-weight-bolder]="true" class="ri-building-4-line fs-18"></i>
+							</div>
+						</div>
+					</div>
 
-				<span [ngClass]="isStartDateBiggerThanTodayDate ? 'text-warning' : ''">
-					<hyr-date [date]="jobPost?.extra_details?.start_date"></hyr-date> </span
-			></span>
-			<span class="fs-14" *ngIf="jobPost?.extra_details?.expiry_date"
-				>{{ 'job_seeker.closes_on' | translate }}
-				<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
-			</span>
+					<h6
+						class="font-weight-bold fs-16 text-truncate-one-line text-wrap fit-width-contnet fit-width-content my-2"
+						[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
+						placement="top"
+					>
+						{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}
+					</h6>
+
+					<span
+						class="font-weight-bold fs-14 text-primary text-truncate-one-line text-wrap fit-width-content"
+						[ngbTooltip]="jobPost?.basic_details?.org_structure?.name"
+						placement="top"
+					>
+						{{ jobPost?.basic_details?.org_structure?.name }}
+					</span>
+
+					<span
+						class="fs-14 text-color"
+						*ngIf="isVisbilityWebsiteSettingEnabled && jobPost?.hidden_fields?.org_structure_units"
+						[innerText]="getOrgStructureUnitsName()"
+					>
+					</span>
+
+					<span class="fs-14 text-color">
+						{{ jobPost?.extra_details?.job_city | joinArray }}
+						<span *ngIf="jobPost?.extra_details?.job_country?.job_post">{{
+							'others.comma' | translate
+						}}</span>
+						{{ jobPost?.extra_details?.job_country?.job_post }}
+					</span>
+
+					<span class="fs-14 text-color" *ngIf="jobPost?.publishing_date">
+						{{ 'job_seeker.posted_on' | translate }}
+						<hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date>
+					</span>
+
+					<span
+						class="fs-14"
+						[ngClass]="isStartDateBiggerThanTodayDate ? 'text-warning' : 'text-color'"
+						*ngIf="canSeeStartDate && jobPost?.extra_details?.start_date"
+					>
+						<ng-container *ngIf="isStartDateBiggerThanTodayDate; else startedOn">
+							{{ 'job_seeker.starts_on' | translate }}
+						</ng-container>
+						<ng-template #startedOn>
+							{{ 'job_seeker.started_on' | translate }}
+						</ng-template>
+
+						<hyr-date [date]="jobPost?.extra_details?.start_date" formatType="date"></hyr-date>
+					</span>
+
+					<span class="fs-14 text-color" *ngIf="jobPost?.extra_details?.expiry_date">
+						{{ 'job_seeker.closes_on' | translate }}
+						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
+					</span>
+				</div>
+
+				<div class="text-center mt-auto" *ngIf="WebsiteSettings?.matching_score_enabled && score">
+					<hyr-circle-progress-bar [value]="score" color="#0577E4"></hyr-circle-progress-bar>
+					<span class="text-color fs-14">{{ 'talent_acquisition.matching_score' | translate }}</span>
+				</div>
+			</div>
+
+			<div class="w-100 d-flex align-items-center px-3 pt-3 mt-3 border-top">
+				<hyr-button
+					type="btn-outline-dark"
+					icon="ri-share-forward-line"
+					(click)="openSocialSharePopup($event)"
+					*ngIf="!isAllShareOptionsOff"
+				>
+				</hyr-button>
+
+				<hyr-button
+					[label]="isApplied ? 'job_seeker.applied' : 'job_seeker.view_and_apply'"
+					[icon]="isApplied ? 'ri-checkbox-circle-fill' : ''"
+					[type]="isApplied ? 'btn-secondary' : 'btn-primary'"
+					[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
+					class="mx-2"
+				>
+				</hyr-button>
+
+				<!-- <div class="ml-auto">salary</div> -->
+			</div>
 		</div>
-	</div>
-	<div class="col-lg-3 d-flex align-items-center justify-content-lg-end mt-2 mt-lg-0 px-0">
-		<hyr-button
-			label="job_seeker.view_and_apply"
-			[routerLink]="isPublic ? 'details/' + jobPost._id : '/job-seeker/jobs/details/' + jobPost._id"
-		></hyr-button>
-		<hyr-button
-			type="btn-outline-primary"
-			icon="share"
-			(click)="openSocialSharePopup($event)"
-			*ngIf="!isAllShareOptionsOff"
-		></hyr-button>
-	</div>
-</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
