@@ -66,7 +66,7 @@
 		</p>
 		<a
 			[href]="'/admin/man-power-plan/details;scrollTo=orgStructure;jobPostId=' + sharedApplication?.job_post?._id"
-			class="text-underlined"
+			class="text-underlined fs-14"
 		>
 			<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
 		</a>
@@ -79,7 +79,7 @@
 	</div>
 	<div class="mt-2">
 		<p
-			class="m-0 mb-lg-2"
+			class="m-0 mb-lg-2 d-flex justify-content-end"
 			*ngIf="sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name"
 		>
 			{{ 'talent_acquisition.current_stage' | translate }}:

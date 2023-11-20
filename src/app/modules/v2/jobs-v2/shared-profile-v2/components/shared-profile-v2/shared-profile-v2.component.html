@@ -46,6 +46,7 @@
 						[currentLang]="currentLang"
 						[sharedApplication]="sharedApplication"
 						[websiteSettings]="websiteSettings"
+						(applicationUpdated)="loadSharedApplications(params)"
 					></hyr-shared-profile-header-v2>
 				</ng-template>
 				<ng-template #itemTemplate>

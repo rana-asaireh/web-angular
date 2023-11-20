@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -32,7 +32,7 @@ import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 	templateUrl: './job-details-v2.component.html',
 	styleUrls: ['./job-details-v2.component.scss'],
 })
-export class JobDetailsV2Component implements OnInit, AfterViewInit {
+export class JobDetailsV2Component implements OnInit {
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
 		public router: Router,
@@ -45,14 +45,6 @@ export class JobDetailsV2Component implements OnInit, AfterViewInit {
 		public orgStructureService: OrgStructureService,
 		public route: ActivatedRoute,
 	) {}
-	ngAfterViewInit(): void {
-		setTimeout(() => {
-			const scrollTo = this.route.snapshot.paramMap.get('scrollTo');
-			if (scrollTo) {
-				scrollToInvalidInput(document?.getElementById(scrollTo) as Element);
-			}
-		}, 1000);
-	}
 	@Input() isJobDetailsProvided = false;
 	@Input() title? = 'man_power_plan.vacancy_details';
 	mainInfoList: any[] = [];
@@ -153,10 +145,15 @@ export class JobDetailsV2Component implements OnInit, AfterViewInit {
 	}
 
 	ngOnInit(): void {
+		//TODO:: Remove setTimeout
+		setTimeout(() => {
+			const scrollTo = this.route.snapshot.paramMap.get('scrollTo');
+			if (scrollTo) {
+				scrollToInvalidInput(document?.getElementById(scrollTo) as Element);
+			}
+		}, 1000);
 		if (!this.isJobDetailsProvided) {
 			this.jobId = this.route.snapshot.paramMap.get('jobPostId');
-
-			this.getJobDetails(this.jobId);
 		} else {
 			this.jobId = this.route.snapshot.paramMap.get('id');
 		}
