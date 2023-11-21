@@ -1,5 +1,9 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
+		<hyr-no-results-found
+			*ngIf="!currentStage?.categories?.length"
+			[noResultsFound]="!currentStage?.categories?.length"
+		></hyr-no-results-found>
 		<div *ngIf="loaded" class="p-3">
 			<div
 				class=" w-100 {{ categoriesIndex ? 'mt-1' : '' }}"
