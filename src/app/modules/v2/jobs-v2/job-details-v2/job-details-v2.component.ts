@@ -153,11 +153,9 @@ export class JobDetailsV2Component implements OnInit {
 				scrollToInvalidInput(document?.getElementById(scrollTo) as Element);
 			}
 		}, 1000);
-		if (!this.isJobDetailsProvided) {
-			this.jobId = this.route.snapshot.paramMap.get('jobPostId');
-		} else {
-			this.jobId = this.route.snapshot.paramMap.get('id');
-		}
+		const paramKey = this.isJobDetailsProvided ? 'id' : 'jobPostId';
+		this.jobId = this.route.snapshot.paramMap.get(paramKey);
+
 		this.getJobDetails(this.jobId);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isNewWindowTab = window.history.length === 1;
