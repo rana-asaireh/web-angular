@@ -1134,7 +1134,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	prepareCustomEmails(): CustomEmail[] {
 		const customEmail: CustomEmail[] = [];
-		if (this.form?.value?.incharge_custom_email_enabled) {
+		if (
+			(this.form?.value?.incharge_custom_email_enabled &&
+				(this.form?.value?.uploadFromRecruiter ||
+					this.form?.value?.uploadFromHiringManager ||
+					this.form?.value?.uploadFromOfficer) &&
+				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
+			(this.form?.value?.document && this.form?.value?.two_way_upload)
+		) {
 			const emails = [];
 			if (this.form?.value?.move_next_stage_incharge_custom_email) {
 				emails.push({ email: this.form?.value?.move_next_stage_incharge_custom_email, level: 1 });
