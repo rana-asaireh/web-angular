@@ -7,6 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { AlertTemplatesService } from '../../alert-templates/service/alert-templates.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-notifications-stage-modal',
@@ -194,9 +195,20 @@ export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 		this.formArray.markAllAsTouched();
 		if (this.formArray.valid) {
 			this.modal.close(
-				this.formArray.value.filter((email: { email: string; action: string }) => {
-					return email.email;
-				}),
+				(this.formArray.value as { email: string; action: string }[])
+					.filter(email => {
+						return email.email;
+					})
+					.map(email => {
+						const name = this.customEmails.find(customEmail => {
+							return customEmail?.email === email?.email;
+						})?.name;
+						return {
+							email: email.email,
+							action: email.action,
+							...(isNotNullable(name) && { name }),
+						};
+					}),
 			);
 		}
 	}

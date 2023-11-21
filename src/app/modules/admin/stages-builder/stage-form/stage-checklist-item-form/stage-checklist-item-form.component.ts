@@ -1139,7 +1139,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 			if (this.form?.value?.move_next_stage_incharge_custom_email) {
 				emails.push({ email: this.form?.value?.move_next_stage_incharge_custom_email, level: 1 });
 			}
-			if (this.form?.value?.move_next_stage_incharge_second_Level_custom_email) {
+			if (
+				this.form?.value?.move_next_stage_incharge_second_Level_custom_email &&
+				this.form?.value.two_way_upload &&
+				this.form?.value.document
+			) {
 				emails.push({ email: this.form?.value?.move_next_stage_incharge_second_Level_custom_email, level: 2 });
 			}
 
@@ -1150,7 +1154,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		}
 		if (
-			this.form?.value?.incharge_custom_email_enabled &&
+			this.form?.value?.incharge_candidate_custom_email_enabled &&
 			this.form.value?.uploadFromCandidate &&
 			this.form.value?.move_next_stage_candidate_custom_email
 		) {
