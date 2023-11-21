@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { FilesService } from '@shared/services/files.service';
 
@@ -7,7 +7,7 @@ import { FilesService } from '@shared/services/files.service';
 	templateUrl: './profile-image.component.html',
 	styleUrls: ['./profile-image.component.scss'],
 })
-export class ProfileImageComponent implements OnInit {
+export class ProfileImageComponent implements OnChanges {
 	@Input() profileLink: string | undefined;
 	@Input() height = 40;
 	@Input() width = 40;
@@ -17,7 +17,7 @@ export class ProfileImageComponent implements OnInit {
 
 	constructor(private sanitizer: DomSanitizer, private filesService: FilesService) {}
 
-	ngOnInit(): void {
+	ngOnChanges(): void {
 		if (this.profileLink) {
 			this.getProfileImage();
 		}

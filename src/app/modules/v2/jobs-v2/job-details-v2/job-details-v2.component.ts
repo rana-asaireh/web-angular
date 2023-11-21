@@ -26,6 +26,7 @@ import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.s
 import { downloadFile } from '@shared/utilities/download-file';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
+import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -145,12 +146,16 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	ngOnInit(): void {
-		if (!this.isJobDetailsProvided) {
-			this.jobId = this.route.snapshot.paramMap.get('jobPostId');
-			this.getJobDetails(this.jobId);
-		} else {
-			this.jobId = this.route.snapshot.paramMap.get('id');
-		}
+		//TODO:: Remove setTimeout
+		setTimeout(() => {
+			const scrollTo = this.route.snapshot.paramMap.get('scrollTo');
+			if (scrollTo) {
+				scrollToInvalidInput(document?.getElementById(scrollTo) as Element);
+			}
+		}, 1000);
+		const paramKey = this.isJobDetailsProvided ? 'id' : 'jobPostId';
+		this.jobId = this.route.snapshot.paramMap.get(paramKey);
+
 		this.getJobDetails(this.jobId);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isNewWindowTab = window.history.length === 1;

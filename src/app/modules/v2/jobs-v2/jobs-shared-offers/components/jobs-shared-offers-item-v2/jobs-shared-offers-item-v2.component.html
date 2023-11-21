@@ -2,27 +2,7 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-row justify-content-between w-100 no-gutters">
 			<div class="col-7">
-				<div class="d-flex flex-column flex-md-row mb-1 pr-2">
-					<span
-						class="font-weight-bolder fs-18 text-heading text-truncate-one-line text-wrap"
-						[ngbTooltip]="sharedOffersItem?.org_structure"
-						placement="top"
-					>
-						{{ sharedOffersItem?.org_structure }}
-					</span>
-					<span
-						(click)="viewJobDetails(sharedOffersItem.job_post._id)"
-						class="text-primary cursor-pointer text-underlined ml-md-1 col-auto px-0"
-					>
-						{{ 'talent_acquisition.view_details' | translate }}
-					</span>
-				</div>
-				<div class="text-color fs-15">
-					<span> {{ 'talent_acquisition.posted_on' | translate }} </span>
-					<span>
-						<hyr-date [date]="sharedOffersItem?.job_post?.publishing_date"></hyr-date>
-					</span>
-				</div>
+				<hyr-profile-mini-card [applicantData]="sharedOffersItem.jobseeker"></hyr-profile-mini-card>
 			</div>
 
 			<div class="d-flex flex-column align-items-end col-5">
@@ -33,7 +13,7 @@
 								<hyr-button
 									label="talent_acquisition.reject"
 									(clicked)="openRejectModal(sharedOffersItem)"
-									type="btn-danger"
+									type="btn-pink-light"
 									[disabled]="isLoading"
 								>
 								</hyr-button>
@@ -42,7 +22,7 @@
 								<hyr-button
 									label="talent_acquisition.accept"
 									(clicked)="openAcceptOfferModal(sharedOffersItem)"
-									type="btn-success"
+									type="btn-green-light"
 									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading"
 								>
 								</hyr-button>
@@ -117,9 +97,7 @@
 		<div class="d-flex flex-column align-items-center align-items-xl-start flex-xl-row flex-wrap no-gutters">
 			<div class="col-12 col-xl-6 col-xxl-4 pr-2">
 				<div>
-					<hyr-profile-mini-card [applicantData]="sharedOffersItem.jobseeker"></hyr-profile-mini-card>
-
-					<div class="d-flex flex-column my-2 my-md-3">
+					<div class="d-flex flex-column mb-3">
 						<span class="font-weight-bolder text-heading mb-2">
 							{{ 'talent_acquisition.application_date' | translate }}
 						</span>

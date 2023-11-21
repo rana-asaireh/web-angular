@@ -34,7 +34,7 @@
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
 							label="talent_acquisition.reject"
-							type="btn-danger"
+							type="btn-pink-light"
 							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED)"
 							[block]="true"
 						></hyr-button>
@@ -43,7 +43,7 @@
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
 							label="talent_acquisition.accept"
-							type="btn-success"
+							type="btn-green-light"
 							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED)"
 							[block]="true"
 						></hyr-button>
