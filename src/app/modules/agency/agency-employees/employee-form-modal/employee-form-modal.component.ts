@@ -29,18 +29,21 @@ export class EmployeeFormModalComponent implements OnInit {
 		key: 'first_name',
 		type: 'text',
 		label: 'others.input.label.first_name',
+		placeholder: 'others.enter',
 		validation: { required: true },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'others.input.label.last_name',
+		placeholder: 'others.enter',
 		validation: { required: true },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
 		label: 'others.input.label.email',
+		placeholder: 'others.enter',
 		validation: { required: true },
 		config: {
 			isDisabled: false,
