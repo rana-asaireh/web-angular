@@ -3,9 +3,12 @@
 ::ng-deep {
 	ckeditor {
 		.cke_top {
-			// TODO:handle the  design
-			// background-color: $body;
+			background-color: $light-blue;
 			padding-top: 12px !important;
+			border-color: $border-color !important;
+		}
+		.cke_chrome {
+			border-color: $border-color !important;
 		}
 		&.without-border {
 			.cke_chrome {
@@ -19,6 +22,10 @@
 			.cke_bottom {
 				display: none !important;
 			}
+		}
+		.cke_bottom {
+			border-color: $border-color !important;
+			background-color: $light-blue !important;
 		}
 	}
 }

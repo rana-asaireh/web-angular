@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SearchV2Module } from '@v2/search/search-v2.module';
 import { ManPowerPlanModule } from 'src/app/modules/admin/man-power-plan/man-power-plan.module';
-import { TranslateModule } from '@ngx-translate/core';
 import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from '@shared/shared.module';
@@ -13,6 +12,7 @@ import { JobsSharedOffersActionsModalV2Component } from './components/jobs-share
 import { ApproversModalV2Component } from './components/approvers-modal-v2/approvers-modal-v2.component';
 import { JobsSharedOffersGroupV2Component } from './components/jobs-shared-offers-group-v2/jobs-shared-offers-group-v2.component';
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
 	declarations: [
@@ -26,14 +26,14 @@ import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 		CommonModule,
 		SearchV2Module,
 		ManPowerPlanModule,
-		TranslateModule,
 		NgbNavModule,
 		RouterModule,
 		SharedModule,
 		TalentAcquisitionModule,
 		ProfileV2Module,
 		NgbTooltipModule,
+		TranslateModule,
 	],
-	exports: [],
+	exports: [JobsSharedOffersActionsModalV2Component],
 })
 export class JobsSharedOffersV2Module {}

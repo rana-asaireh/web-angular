@@ -1,7 +1,7 @@
 <div class="text-left mt-2">
 	<div class="d-flex mb-2 font-weight-bolder fs-18 justify-content-between align-items-center">
 		<h5>{{ title! | translate }}</h5>
-		<hyr-back></hyr-back>
+		<hyr-back *ngIf="!isNewWindowTab"></hyr-back>
 	</div>
 
 	<hyr-primary-card-wrapper [showHeader]="false">
@@ -200,7 +200,7 @@
 	</div>
 
 	<ng-container *ngIf="canShowDetails">
-		<hyr-primary-card-wrapper [showHeader]="false">
+		<hyr-primary-card-wrapper [showHeader]="false" id="orgStructure">
 			<ng-template #itemTemplate>
 				<h5 class="mb-3">{{ 'talent_acquisition.org_structure' | translate }}</h5>
 				<hyr-secondary-stepper [steps]="levels" [title]="'talent_acquisition.level'"></hyr-secondary-stepper>

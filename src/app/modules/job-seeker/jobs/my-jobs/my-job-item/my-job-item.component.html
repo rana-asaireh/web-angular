@@ -48,7 +48,7 @@
 				*ngIf="jobItem.job_post?.latest_status?.status"
 				[status]="jobItem.job_post.latest_status.status"
 			></hyr-job-post-pretty-status>
-			<div class="d-md-flex align-items-center">
+			<div class="d-md-flex align-items-center gap-1">
 				<hyr-button
 					*ngIf="
 						isStage(stageActions.TEST) ||
@@ -100,8 +100,22 @@
 			<div class="py-1" *ngIf="isStage(stageActions.INTERVIEW)">
 				<hyr-job-interview-stage
 					[jobItem]="jobItem"
+					[rejectedInterview]="rejectedInterview"
+					[acceptedInterview]="acceptedInterview"
+					(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
 					[canRescheduleInterview]="canRescheduleInterview"
-				></hyr-job-interview-stage>
+				>
+					<ng-template #rejectAcceptInterviewButton>
+						<div class="w-100 d-flex border-top mt-4 pt-4 gap-1 justify-content-end">
+							<hyr-button label="job_seeker.accept_interview" (clicked)="acceptInterview()"></hyr-button>
+							<hyr-button
+								label="job_seeker.reject_interview"
+								(clicked)="rejectInterview()"
+								type="btn-secondary"
+							></hyr-button>
+						</div>
+					</ng-template>
+				</hyr-job-interview-stage>
 			</div>
 			<div class="py-1" *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
 				<hyr-my-job-selected-stage [jobItem]="jobItem"></hyr-my-job-selected-stage>

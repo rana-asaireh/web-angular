@@ -35,8 +35,22 @@
 			[interview]="interview"
 			[interviewSlot]="interviewSlot"
 			[approver]="approver"
+			[rejectedInterview]="rejectedInterview"
+			[acceptedInterview]="acceptedInterview"
+			(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
 			(actionClicked)="actionClickedEvent()"
-		></hyr-job-interview-stage>
+		>
+			<ng-template #rejectAcceptInterviewButton>
+				<div class="w-100 d-flex border-top mt-4 pt-4 gap-1 justify-content-end">
+					<hyr-button label="job_seeker.accept_interview" (clicked)="acceptInterview()"></hyr-button>
+					<hyr-button
+						label="job_seeker.reject_interview"
+						(clicked)="rejectInterview()"
+						type="btn-secondary"
+					></hyr-button>
+				</div>
+			</ng-template>
+		</hyr-job-interview-stage>
 	</div>
 	<div
 		class="col-lg-8 px-0"

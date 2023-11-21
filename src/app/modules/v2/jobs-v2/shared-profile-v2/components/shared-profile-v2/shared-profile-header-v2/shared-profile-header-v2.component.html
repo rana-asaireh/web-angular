@@ -1,0 +1,145 @@
+<div class="d-flex flex-wrap justify-content-between w-100 flex-column-reverse flex-xl-row no-gutters row-gap-2">
+	<div class="col-12 col-xl-6">
+		<div class="d-flex flex-wrap flex-xxl-nowrap no-gutters gap-1">
+			<h6 class="font-weight-bolder mb-0 col-auto">
+				{{  sharedApplication?.job_post?.translations?.[currentLang]?.title || sharedApplication?.job_post?.basic_details?.title
+				}}
+			</h6>
+			<a
+				[href]="'/admin/man-power-plan/details;jobPostId=' + sharedApplication?.job_post?._id"
+				class="text-underlined col-auto mb-2"
+			>
+				{{ 'talent_acquisition.view_details' | translate }}</a
+			>
+		</div>
+		<p class="text-color mb-0">
+			{{ 'talent_acquisition.posted_on' | translate }}
+			<hyr-date [date]="sharedApplication.job_post.publishing_date"></hyr-date>
+		</p>
+	</div>
+	<div class="d-flex flex-row-reverse flex-row-xl gap-1 w-xl-100">
+		<hyr-jobs-shared-offers-actions-modal-v2
+			[jobApplication]="sharedApplication"
+			[jobSeeker]="sharedApplication.jobseeker"
+			[isSharedProfile]="true"
+			[jobPost]="sharedApplication.job_post"
+			[canViewEvaluationForms]="!!(shared.length <= 1 && isActionButtonsShown && !actionSubmitted)"
+		></hyr-jobs-shared-offers-actions-modal-v2>
+
+		<div
+			class="d-flex gap-1"
+			*ngIf="
+				shared.length <= 1 &&
+				isActionButtonsShown &&
+				!actionSubmitted &&
+				sharedApplication.shared_status?.accepted === undefined
+			"
+		>
+			<hyr-button
+				*ngIf="websiteSettings?.must_view_profile_before_action"
+				label="talent_acquisition.view_profile_and_take_action"
+				type="btn-outline-dark"
+				(clicked)="openCandidateProfileForAccept(sharedApplication.jobseeker)"
+			></hyr-button>
+			<hyr-button
+				*ngIf="!websiteSettings?.must_view_profile_before_action"
+				label="talent_acquisition.accept"
+				(clicked)="openAcceptRejectModal(true)"
+				type="btn-green-light"
+			></hyr-button>
+			<hyr-button
+				*ngIf="!websiteSettings?.must_view_profile_before_action"
+				label="talent_acquisition.reject"
+				(clicked)="openAcceptRejectModal(false)"
+				type="btn-pink-light"
+			></hyr-button>
+		</div>
+	</div>
+</div>
+<div class="d-flex flex-column flex-sm-row flex-wrap justify-content-between">
+	<div>
+		<p class="mt-1 mb-0 font-weight-bolder" *ngIf="sharedApplication?.org_structure">
+			{{ 'talent_acquisition.org_structure' | translate }}
+		</p>
+		<p class="mt-1 mb-2 text-color" *ngIf="sharedApplication?.org_structure">
+			{{ sharedApplication?.org_structure }}
+		</p>
+		<a
+			[href]="'/admin/man-power-plan/details;scrollTo=orgStructure;jobPostId=' + sharedApplication?.job_post?._id"
+			class="text-underlined fs-14"
+		>
+			<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
+		</a>
+		<p class="mt-1 mb-0 font-weight-bold" *ngIf="sharedApplication?.recruiter?.length">
+			{{ 'talent_acquisition.recruiters' | translate }}
+		</p>
+		<p class="mt-1 mb-0" *ngIf="sharedApplication?.recruiter?.length">
+			<hyr-name-container background="bg-purple-100" [names]="sharedApplication?.recruiter"> </hyr-name-container>
+		</p>
+	</div>
+	<div class="mt-2">
+		<p
+			class="m-0 mb-lg-2 d-flex justify-content-end"
+			*ngIf="sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name"
+		>
+			{{ 'talent_acquisition.current_stage' | translate }}:
+			<span
+				class="text-primary"
+				>{{ sharedApplication?.current_stage?.stage_clone?.translations?.[currentLang].name || sharedApplication?.current_stage?.stage_clone?.name }}</span
+			>
+		</p>
+		<div
+			class="d-flex align-items-center text-warning justify-content-sm-end pt-2 pt-md-0"
+			*ngIf="
+				!(shared.length <= 1 && isActionButtonsShown && !actionSubmitted) &&
+				sharedApplication.shared_status?.accepted === undefined
+			"
+		>
+			<span class="font-weight-bold">
+				{{ 'talent_acquisition.skipped' | translate }}
+			</span>
+		</div>
+		<div
+			class="d-flex align-items-center pl-1 justify-content-end"
+			*ngIf="sharedApplication.shared_status?.accepted === false"
+		>
+			<span class="font-weight-bold text-danger">
+				{{ 'talent_acquisition.rejected' | translate }}
+			</span>
+		</div>
+		<div
+			class="d-flex align-items-center pl-1 justify-content-end"
+			*ngIf="sharedApplication.shared_status?.accepted"
+		>
+			<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
+		</div>
+
+		<span class="d-flex align-items-center pl-1 pt-2 justify-content-end text-headings" *ngIf="approverName">
+			<p class="mb-1 text-color">
+				{{
+					(sharedApplication.shared_status?.accepted
+						? 'talent_acquisition.approved_by'
+						: 'talent_acquisition.rejected_by'
+					) | translate
+				}}: <span class="text-primary">{{ approverName }}</span>
+			</p>
+		</span>
+		<span
+			class="d-flex align-items-center pl-1 justify-content-end cursor-pointer fs-13 text-underlined text-color font-weight-bold"
+			[placement]="document.dir === 'rtl' ? 'bottom-left' : 'bottom-right'"
+			[ngbTooltip]="sharedApplication?.shared_status?.reason"
+			*ngIf="sharedApplication?.shared_status?.reason"
+		>
+			{{ 'talent_acquisition.reason?' | translate }}
+		</span>
+		<div
+			class="d-flex flex-wrap align-items-end justify-content-end text-color"
+			*ngIf="sharedApplication?.shared_status?.at"
+		>
+			<span class="text-headings">{{ 'talent_acquisition.action_date' | translate }}:</span>
+			<span class="ml-1">
+				<hyr-date [date]="sharedApplication?.shared_status?.at"></hyr-date>
+			</span>
+		</div>
+	</div>
+</div>
