@@ -5,6 +5,7 @@
 >
 	<ng-template #itemTemplate>
 		<hyr-search-schema-builder
+			#jobsRequisitionsFilterBuilder
 			[searchData]="searchData"
 			[withDynamicFilter]="withDynamicFilter"
 			[searchSchema]="jobsRequestionsSchema"
@@ -87,6 +88,9 @@
 	>
 	</hyr-job-post-selection> -->
 </div>
+<div class="mt-4 font-weight-bold">
+	{{ searchData?.hits?.total?.value }} {{ 'man_power_plan.vacancies' | translate }}
+</div>
 <div class="w-100 mt-4">
 	<hyr-no-results-found
 		[noResultsFound]="jobPostList?.docs?.length === 0"
@@ -106,19 +110,19 @@
 						>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
 					>
 				</div>
-				<div class="d-flex gap-1 flex-row-reverse align-items-center flex-wrap">
+				<div class="d-flex gap-1 flex-row-reverse align-items-center flex-wrap mt-2 mt-sm-0">
 					<hyr-button
 						type="btn-outline-danger"
 						icon="ri-delete-bin-line"
 						(clicked)="deleteJobPostItem(jobPost._id)"
-						*ngIf="canDelete"
+						*ngIf="canDelete && !received"
 					></hyr-button>
 					<hyr-button
 						icon="ri-pencil-fill"
 						(clicked)="openJobPostSubmit(jobPost._id, false)"
 						type="btn-outline-dark"
 						[isIconBold]="true"
-						*ngIf="canUpdate"
+						*ngIf="canUpdate && !received"
 					></hyr-button>
 
 					<hyr-job-actions

@@ -32,7 +32,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'candidate_search.shortlist_against_another_job',
 		isSubmitButtonDisabled: !this.formGroup.valid || this.isLoading ? true : false,
-		submitLabel: 'others.update',
+		submitLabel: 'others.submit',
 		closeLabel: 'others.cancel',
 	};
 

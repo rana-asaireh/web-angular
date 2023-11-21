@@ -44,6 +44,7 @@
 		[editableMode]="editableMode"
 		[jobPost]="jobPost"
 		[isLoading]="isLoading"
+		[fullWidth]="true"
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
@@ -147,6 +148,7 @@
 							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -159,6 +161,7 @@
 								editableMode &&
 								!activeInterview?.shared_with_approvers
 							"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -171,6 +174,7 @@
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
 							(clicked)="moveToTheNextStage()"
 							[disabled]="isLoading"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -186,6 +190,7 @@
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -201,9 +206,12 @@
 									? 'talent_acquisition.re_invite_to_assessment'
 									: 'talent_acquisition.invite_to_assessment'
 							"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
+							type="btn-secondary"
+							size="btn-lg"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
 							(clicked)="openMoveToUnsuccessfulModal()"
 							*ngIf="

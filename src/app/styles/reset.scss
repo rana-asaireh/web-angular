@@ -103,10 +103,10 @@ hyr-job-seeker-layout {
 }
 
 .progress {
-	border-radius: 0px 2px 2px 0px !important;
+	border-radius: 2px !important;
 }
 .progress-bar {
-	border-radius: 0 2px 2px 0;
+	border-radius: 2px;
 }
 
 //For scrollbar style on firefox
@@ -114,4 +114,34 @@ hyr-job-seeker-layout {
 * {
 	scrollbar-color: var(--primary) var(--primary-100) !important; /* Firefox */
 	scrollbar-width: thin !important; //there is no options for scrollbar in firefox to be in pixles
+}
+
+// For Drag and Drop cards
+.draggable {
+	border: 1px dashed var(--primary) !important;
+	border-radius: 0.5rem;
+	hyr-list-card {
+		border-left-style: dashed !important;
+		border-left-color: var(--primary) !important;
+	}
+}
+
+:host-context([dir='rtl']) {
+	.draggable {
+		hyr-list-card {
+			border-right-style: dashed !important;
+			border-right-color: var(--primary) !important;
+			border-left-style: inherit !important;
+			border-left-color: inherit !important;
+		}
+	}
+}
+
+.list-dnd-placeholder {
+	background: #fff;
+	border-radius: 0.5rem;
+	border: 1px solid var(--primary) !important;
+	margin-left: -4px !important;
+	margin-right: -4px !important;
+	min-height: 60px;
 }

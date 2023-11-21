@@ -609,6 +609,11 @@ export class ProfileSchemaService {
 						fullWidth: true,
 						hideSubTitle: true,
 					},
+					config: {
+						rows: 7,
+						autoResize: true,
+						maxRows: 20,
+					},
 					validations: {
 						exists: true,
 					},

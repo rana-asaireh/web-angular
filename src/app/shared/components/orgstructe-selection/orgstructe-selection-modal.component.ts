@@ -23,7 +23,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 		title: 'others.orgstruct_selection',
 		submitLabel: 'others.submit',
 		closeLabel: 'others.cancel',
-		isWithBorder: true,
+		isHeaderWithBorder: true,
 	};
 
 	constructor(

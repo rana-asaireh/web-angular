@@ -1,7 +1,7 @@
 <div
 	class="input-group datepicker date border single"
-	[ngClass]="'datepicker-' + size"
-	*ngIf="input.config?.dateType === 'single' || !input.config?.dateType"
+	[ngClass]="[size?'datepicker-' + size : '',this.form.controls?.[this.input.key]?.invalid && this.form.controls?.[this.input.key]?.touched? 'border-danger':'']"
+	*ngIf="(input.config?.dateType === 'single' || !input.config?.dateType) && !input.config?.multiple"
 	[formGroup]="form"
 >
 	<input
@@ -103,3 +103,25 @@
 		<span class="ri-calendar-line" (click)="date.toggle()"> </span>
 	</div>
 </ng-template>
+
+<ng-container *ngIf="input.config?.multiple">
+	<ngb-datepicker
+		#dp
+		(dateSelect)="onDayClicked($event)"
+		[dayTemplate]="dayTemplate"
+		[maxDate]="
+			input.config?.days
+				? { year: 2022, month: 8, day: 31 }
+				: input.validation?.max || { year: 2040, month: 1, day: 1 }
+		"
+		[startDate]="{ year: 2022, month: 8, day: 1 }"
+		[ngClass]="{ 'daypicker-container date': input.config?.days }"
+	>
+	</ngb-datepicker>
+
+	<ng-template #dayTemplate let-date let-focused="focused">
+		<div class="custom-day rounded-circle" [ngClass]="{ 'bg-primary text-white': isSelected(date) }">
+			{{ date.day }}
+		</div>
+	</ng-template>
+</ng-container>

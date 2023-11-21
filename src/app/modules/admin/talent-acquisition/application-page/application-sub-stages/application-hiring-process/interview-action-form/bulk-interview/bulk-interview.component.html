@@ -1,9 +1,11 @@
 <hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 	<ng-template #itemTemplate>
 		<div class="w-100 text-left">
-			<div class="d-flex flex-column flex-sm-row justify-content-between align-items-center py-4 border-bottom">
+			<div class="d-flex flex-column flex-sm-row justify-content-between align-items-center py-3 border-bottom">
 				<h6 class="col-12 col-sm-3 my-0">{{ 'talent_acquisition.interviewers_details' | translate }}</h6>
-				<div class="d-flex justify-content-start justify-content-sm-end gap-1 pt-3 pt-sm-0 w-100 px-3">
+				<div
+					class="d-flex justify-content-start justify-content-sm-end gap-1 pt-3 pt-sm-0 w-100 px-3 flex-wrap flex-md-nowrap"
+				>
 					<hyr-button
 						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
 						type="btn-secondary"
@@ -38,6 +40,41 @@
 					></hyr-button>
 				</div>
 			</div>
+
+			<div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="pb-4">
+				<div class="w-100 mb-4 py-3">
+					<div class="d-flex justify-content-end px-3">
+						<h6
+							class="text-success"
+							*ngIf="activeInterview.details.response && activeInterview.details.response.accepted"
+						>
+							{{ 'talent_acquisition.approved' | translate }}
+						</h6>
+						<h6
+							class="text-danger cursor-pointer"
+							*ngIf="activeInterview.details.response && !activeInterview.details.response.accepted"
+							(click)="openReasonModal(activeInterview.details.response.reason)"
+						>
+							{{ 'talent_acquisition.rejected' | translate }}
+						</h6>
+					</div>
+					<div class="d-flex justify-content-between">
+						<hyr-interview-details class="col-sm-9" [interview]="activeInterview"></hyr-interview-details>
+					</div>
+					<div class="border-top mt-2 pt-4" *ngIf="canRecruiterAcceptInterview()">
+						<div class="col-sm-6">
+							<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
+						</div>
+						<hyr-interview-action-behalf-of-candidate
+							[interview]="activeInterview"
+							[editableMode]="editableMode"
+							[application]="application"
+							(refreshApplicant)="refreshApplicant.emit()"
+						></hyr-interview-action-behalf-of-candidate>
+					</div>
+				</div>
+			</div>
+
 			<div
 				[formGroup]="interviewForm"
 				*ngIf="interviewTabInitialized && editMode"
@@ -64,46 +101,6 @@
 					></hyr-form-input>
 				</div>
 
-				<div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="pb-4 px-3">
-					<div class="w-100 mb-4 p-3">
-						<div class="d-flex justify-content-between">
-							<h6 class="col-sm-3">{{ 'talent_acquisition.interview_details' | translate }}</h6>
-							<h6
-								class="text-success"
-								*ngIf="activeInterview.details.response && activeInterview.details.response.accepted"
-							>
-								{{ 'talent_acquisition.approved' | translate }}
-							</h6>
-							<h6
-								class="text-danger"
-								*ngIf="activeInterview.details.response && !activeInterview.details.response.accepted"
-								[ngbTooltip]="activeInterview.details.response.reason"
-							>
-								{{ 'talent_acquisition.rejected' | translate }}
-							</h6>
-						</div>
-						<div class="d-flex justify-content-between">
-							<hyr-interview-details
-								class="col-sm-9"
-								[interview]="activeInterview"
-							></hyr-interview-details>
-						</div>
-						<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
-							<div class="col-sm-6">
-								<hyr-interview-action-details
-									[interview]="activeInterview"
-								></hyr-interview-action-details>
-							</div>
-							<hyr-interview-action-behalf-of-candidate
-								[interview]="activeInterview"
-								[editableMode]="editableMode"
-								[application]="application"
-								(refreshApplicant)="refreshApplicant.emit()"
-							></hyr-interview-action-behalf-of-candidate>
-						</div>
-					</div>
-				</div>
-
 				<div class="d-flex flex-wrap px-3 mb-3" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 					<p
 						*ngIf="!evaluationFormInputs?.length"
@@ -113,7 +110,7 @@
 						<span>{{ 'interview.no_interviewers_selected' | translate }}</span>
 					</p>
 					<div
-						class="d-flex align-items-end w-100 mb-3 px-0 gap-2"
+						class="d-flex align-items-end w-100 mb-3 px-0 gap-2 flex-wrap flex-md-nowrap"
 						*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 					>
 						<div class="d-flex flex-column w-50 bg-gray-600 p-2 rounded-lg col-12 col-md-6 px-0">
@@ -149,7 +146,7 @@
 						[disabled]="!editableMode"
 					></hyr-dynamic-input-painter>
 				</div>
-				<div class="col-10 px-3 pb-3">
+				<div class="w-100 px-3 pb-3 border-bottom">
 					<label class="text-black font-weight-bold text-capitalize mb-3 w-100">{{
 						'talent_acquisition.interview_duration' | translate
 					}}</label>
@@ -181,7 +178,7 @@
 						</label>
 					</div>
 				</div>
-				<div class="border-bottom w-100"></div>
+
 				<div
 					class="mt-4 px-3"
 					[ngClass]="{ 'col-12 ': fullWidth, 'col-md-8': !fullWidth }"
@@ -227,16 +224,16 @@
 						*ngIf="interviewForm.get('interviewTimeType')?.value === INTERVIEW_TIME_TYPE.CALENDER"
 						class="mt-3"
 					>
-						<div class="col-12 col-md-5 col-xl-4 px-3">
+						<div class="px-3">
 							<ng-container [ngTemplateOutlet]="itemTemplate"></ng-container>
 						</div>
 						<div class="d-flex flex-wrap flex-xl-nowrap p-3">
 							<div>
 								<ngb-datepicker
 									#dp
-									(dateSelect)="onDateSelection($event)"
 									[dayTemplate]="dayTemplate"
 									[minDate]="minDate"
+									(dateSelect)="onDateSelection($event)"
 									class="custom-ngb-date-picker"
 								>
 								</ngb-datepicker>
@@ -277,7 +274,7 @@
 												{{ fromNgbDateToDate(dateObject) | localizedDate: 'd MMM, y' }}
 											</div>
 											<i class="ri-add-circle-line" *ngIf="!opened"></i>
-											<i class="ri-delete-bin-5-line tex-danger" *ngIf="opened"></i>
+											<i class="ri-indeterminate-circle-line" *ngIf="opened"></i>
 										</button>
 									</ng-template>
 									<ng-template ngbPanelContent>

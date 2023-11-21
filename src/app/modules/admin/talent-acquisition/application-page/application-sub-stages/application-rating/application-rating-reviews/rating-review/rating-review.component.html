@@ -6,9 +6,7 @@
 			<span *ngIf="role?.name && i < profileFields?.by?.roles.length - 1">|</span>
 		</span>
 	</div>
-	<div class="my-1">
-		<hyr-rating [rate]="profileFields.rating" [classes]="['fs-25']" [showText]="true"> </hyr-rating>
-	</div>
+	<hyr-rating [rate]="profileFields.rating" [classes]="['fs-25']" [showText]="true"> </hyr-rating>
 	<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content">
 		{{ profileFields.comment }}
 	</div>
