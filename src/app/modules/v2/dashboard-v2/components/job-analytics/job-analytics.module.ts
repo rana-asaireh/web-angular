@@ -3,9 +3,7 @@ import { CommonModule } from '@angular/common';
 import { SharedModule } from '@shared/shared.module';
 import { JobAnalyticsComponent } from './job-analytics/job-analytics.component';
 import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
-import { SharedAnalyticsModule } from '../shared-analytics/shared-analytics-module.module';
 import { JobAnalyticsRoutingModule } from './job-analytics-routing.module';
-import { DropletInfoListComponent } from '../shared-analytics/droplet-info-list/droplet-info-list.component';
 import { RecruiterGradientBarComponent } from '../shared-analytics/recruiter-gradient-bar/recruiter-gradient-bar.component';
 import { VacancyAnalysisComponent } from './vacancy-analysis/vacancy-analysis.component';
 import { RecruitmentConversionsComponent } from './recruitment-conversions/recruitment-conversions.component';
@@ -19,7 +17,6 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 @NgModule({
 	declarations: [
 		JobAnalyticsComponent,
-		DropletInfoListComponent,
 		RecruiterGradientBarComponent,
 		VacancyAnalysisComponent,
 		RecruitmentConversionsComponent,
@@ -30,7 +27,6 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 		JobAnalyticsRoutingModule,
 		SharedModule,
 		AnalyticsModule,
-		SharedAnalyticsModule,
 		SearchV2Module,
 		TalentAcquisitionModule,
 		NgbTooltipModule,
