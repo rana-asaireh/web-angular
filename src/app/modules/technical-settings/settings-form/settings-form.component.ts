@@ -1223,6 +1223,10 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_seeker_can_reschedule_interview = websiteSettings.job_seeker_can_reschedule_interview;
 			formValue.jobseeker_view_enabled = websiteSettings.jobseeker_view_enabled;
 			formValue.enable_jobseeker_view_as_internal = websiteSettings.enable_jobseeker_view_as_internal;
+			this.enableJobseekerViewAsInternal = {
+				...this.enableJobseekerViewAsInternal,
+				value: !!websiteSettings.enable_jobseeker_view_as_internal,
+			};
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
