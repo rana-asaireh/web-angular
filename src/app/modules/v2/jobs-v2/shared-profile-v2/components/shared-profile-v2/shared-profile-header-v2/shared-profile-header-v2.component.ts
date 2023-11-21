@@ -5,7 +5,7 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { Applicant, JobSeeker } from '@shared/models/applicant';
+import { Applicant, JobSeeker, sharedApplication } from '@shared/models/applicant';
 import { StageAction } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -22,7 +22,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	@Input() currentLang = LANGUAGE.EN;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() applicationUpdated = new EventEmitter();
-	shared: any[] = [];
+	shared: sharedApplication[] = [];
 	isActionButtonsShown = false;
 	actionSubmitted = false;
 	approverName = '';
@@ -70,7 +70,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 				this.shared.shift();
 			} else if (!this.shared.length) {
 				this.shared = [];
-				const sharedStageArrays: any[] = [[]];
+				const sharedStageArrays: sharedApplication[][] = [[]];
 				let index = 0;
 				let currSharedStageId = this.sharedApplication?.shared[0].stage;
 				this.sharedApplication?.shared.forEach(sharedItem => {
@@ -83,7 +83,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 						sharedStageArrays[index].push(sharedItem);
 					}
 				});
-				sharedStageArrays.forEach((sharedStageArray: any[]) => {
+				sharedStageArrays.forEach(sharedStageArray => {
 					if (sharedStageArray.length) {
 						if (sharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
 							// if we have an action from the hiring manager show the action

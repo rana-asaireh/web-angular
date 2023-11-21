@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
-import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
+import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Admin } from '@shared/models/admin.model';

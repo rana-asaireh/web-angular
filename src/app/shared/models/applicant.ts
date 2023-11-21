@@ -334,3 +334,12 @@ export interface ApplicantDocument {
 	roles: string;
 	translations: Translation;
 }
+
+export interface sharedApplication {
+	reason: string;
+	accepted?: boolean;
+	by?: string;
+	at: string;
+	stage: string;
+	shared_at: string;
+}
