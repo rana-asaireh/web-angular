@@ -6,13 +6,11 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { CountriesAndCitiesService } from '../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AgencyService } from '../services/agency.service';
 import { Agency } from '@shared/models/agency.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ListService } from '../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
@@ -104,11 +102,9 @@ export class SubmitAgencyModalComponent implements OnInit {
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private inputsGenerator: InputsGeneratorService,
-		public activeModal: NgbActiveModal,
 		private agencyService: AgencyService,
 		private ref: ChangeDetectorRef,
 		private listService: ListService,
-		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}
 
@@ -251,23 +247,20 @@ export class SubmitAgencyModalComponent implements OnInit {
 		if (this.action === 'create') {
 			this.agencyService.addNewAgency(this.formGroup.value).subscribe(
 				() => {
-					this.isSubmitButtonDisabled = false;
-					this.toastService.show(this.translateService.instant('agency.agency_added_successfully'), {
-						classname: 'bg-success text-light',
+					this.agencyService.modalApiSuccessMessage({
+						message: 'agency.agency_added_successfully',
+						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
 					});
-					this.activeModal.close();
 				},
 				() => (this.isSubmitButtonDisabled = false),
 			);
-			this.modalSchema = { ...this.modalSchema, isSubmitButtonDisabled: false, isCloseButtonShown: true };
 		} else if (this.agency) {
 			this.agencyService.updateAgency(this.formGroup.value, this.agency._id).subscribe(
 				() => {
-					this.isSubmitButtonDisabled = false;
-					this.toastService.show(this.translateService.instant('agency.agency_updated_successfully'), {
-						classname: 'bg-success text-light',
+					this.agencyService.modalApiSuccessMessage({
+						message: 'agency.agency_updated_successfully',
+						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
 					});
-					this.activeModal.close();
 				},
 				() => (this.isSubmitButtonDisabled = false),
 			);

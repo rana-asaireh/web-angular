@@ -82,7 +82,4 @@ export class SharedJobItemComponent implements OnInit {
 			this.agencyCandidateProtectedWorkFlow = settings.apply_new_agency_work_flow;
 		});
 	}
-	log($event: any): void {
-		$event.stopPropagation();
-	}
 }

@@ -1,16 +1,14 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { TranslateService } from '@ngx-translate/core';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { AgencyEmployee } from '@shared/models/agency.model';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyEmployeeService } from '../../services/agency-employee.service';
 
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { AgencyService } from '../../services/agency.service';
 
 @Component({
 	selector: 'hyr-employee-form-modal',
@@ -52,11 +50,9 @@ export class EmployeeFormModalComponent implements OnInit {
 	});
 
 	constructor(
-		public activeModal: NgbActiveModal,
 		private inputsGenerator: InputsGeneratorService,
 		private agencyEmployeeService: AgencyEmployeeService,
-		private toastService: ToastService,
-		private translateService: TranslateService,
+		private agencyService: AgencyService,
 	) {}
 
 	ngOnInit(): void {
@@ -104,28 +100,20 @@ export class EmployeeFormModalComponent implements OnInit {
 		if (this.employee?._id) {
 			this.agencyEmployeeService.update(this.employee._id, data).subscribe(
 				() => {
-					this.isSubmitButtonDisabled = false;
-					this.toastService.show(
-						this.translateService.instant('agency.employees.employee_updated_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.activeModal.close(true);
+					this.agencyService.modalApiSuccessMessage({
+						message: 'agency.employees.employee_updated_successfully',
+						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+					});
 				},
 				() => (this.isSubmitButtonDisabled = false),
 			);
 		} else {
 			this.agencyEmployeeService.create(data).subscribe(
 				() => {
-					this.isSubmitButtonDisabled = false;
-					this.toastService.show(
-						this.translateService.instant('agency.employees.employee_added_successfully'),
-						{
-							classname: 'bg-success text-light',
-						},
-					);
-					this.activeModal.close(true);
+					this.agencyService.modalApiSuccessMessage({
+						message: 'agency.employees.employee_added_successfully',
+						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+					});
 				},
 				() => (this.isSubmitButtonDisabled = false),
 			);

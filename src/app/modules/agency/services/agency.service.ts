@@ -471,4 +471,11 @@ export class AgencyService {
 		}
 		return modalReference.result;
 	}
+	modalApiSuccessMessage(data: { message: string; isSubmitButtonDisabled: boolean }): void {
+		data.isSubmitButtonDisabled = false;
+		this.toastService.show(this.translateService.instant(data.message), {
+			classname: 'bg-success text-light',
+		});
+		this.modalService.dismissAll();
+	}
 }
