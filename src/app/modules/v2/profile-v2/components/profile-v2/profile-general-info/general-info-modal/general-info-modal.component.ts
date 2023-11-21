@@ -26,23 +26,23 @@ import { ProfileService } from '@v2/profile-v2/services/profile.service';
 export class GeneralInfoModalComponent implements OnInit {
 	profile!: Profile;
 	isLoading = false;
+	isSubmitButtonDisabled = false;
+
 	constructor(
 		private profileService: ProfileService,
 		private currentUserService: CurrentUserService,
 		private localStorageService: LocalStorageService,
 		private toastService: ToastService,
-		private modal: NgbActiveModal,
+		public modal: NgbActiveModal,
 	) {}
 
 	formGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
-		submitLabel: 'others.submit',
 		size: '',
 		type: 'submit',
 		isSubmitButtonDisabled: false,
-		isSubmitButtonShown: true,
-		isCloseButtonShown: true,
-		closeLabel: 'others.cancel',
+		isCloseButtonShown: false,
+		isSubmitButtonShown: false,
 		title: 'job_seeker.general_information',
 	};
 	email: DynamicInput = {
@@ -227,12 +227,10 @@ export class GeneralInfoModalComponent implements OnInit {
 	}
 
 	disableSubmitButton(): void {
-		this.modalSchema.isSubmitButtonDisabled = true;
-		this.modalSchema = { ...this.modalSchema };
+		this.isSubmitButtonDisabled = true;
 	}
 
 	enableSubmitButton(): void {
-		this.modalSchema.isSubmitButtonDisabled = false;
-		this.modalSchema = { ...this.modalSchema };
+		this.isSubmitButtonDisabled = false;
 	}
 }

@@ -2,14 +2,13 @@
 
 .drag-upload {
 	border: dashed 2px $border-color !important;
-	padding: 1rem !important;
+	padding: 3rem 1rem 1rem 1rem !important;
 	border-radius: $border-radius-md !important;
 	background-color: $white !important;
 	min-height: 15.7rem !important;
 	min-width: 100% !important;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
 	align-items: center;
 }
 .upload-btn-on-image {

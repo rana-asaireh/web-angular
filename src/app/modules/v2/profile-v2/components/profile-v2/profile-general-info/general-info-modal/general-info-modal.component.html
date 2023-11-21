@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()" [isLoading]="isLoading">
+<hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap row-gap-2 mx-n2">
 			<hyr-dynamic-input-painter
@@ -76,5 +76,17 @@
 				(uploadEnded)="enableSubmitButton()"
 			></hyr-dynamic-input-painter>
 		</div>
+	</ng-template>
+
+	<ng-template #buttonsTemplate>
+		<hyr-button label="others.cancel" type="btn-secondary" (clicked)="modal.dismiss()"></hyr-button>
+		<hyr-button
+			[disabled]="!!isSubmitButtonDisabled || isLoading"
+			[type]="modalSchema.type === 'danger' ? 'btn-danger' : 'btn-primary'"
+			label="others.submit"
+			[size]="modalSchema.submitButtonSize || 'btn-md'"
+			(clicked)="submit()"
+			[loading]="isLoading"
+		></hyr-button>
 	</ng-template>
 </hyr-modal-wrapper>
