@@ -31,6 +31,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
+	noResultFound = false;
 
 	constructor(
 		public agencyService: AgencyService,
@@ -84,6 +85,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 				data[0]?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
+			this.noResultFound = !this.applicationList.docs.length;
 			scrollTo();
 		});
 	}
@@ -106,6 +108,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 				data?.hits?.total?.value,
 				this.paginationService.pagination.pageSize,
 			);
+			this.noResultFound = !this.applicationList.docs.length;
 		});
 	}
 

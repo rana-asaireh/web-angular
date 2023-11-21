@@ -1,4 +1,8 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="createOrUpdateAgency()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="createOrUpdateAgency()"
+	[isLoading]="isSubmitButtonDisabled"
+>
 	<ng-template #itemTemplate>
 		<form class="row row-gap-2" [formGroup]="formGroup">
 			<div class="col-md-6">
