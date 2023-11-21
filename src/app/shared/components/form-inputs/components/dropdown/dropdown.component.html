@@ -19,7 +19,7 @@
 			(remove)="removed($event)"
 			(clear)="cleared($event)"
 			(open)="opened($event)"
-			[readonly]="input?.config?.isDisabled"
+			[readonly]="input?.config?.isDisabled || input?.config?.isReadOnly"
 			[placeholder]="
 				input['placeholder']
 					? input?.config?.translationsPrefix
@@ -37,7 +37,7 @@
 			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
 			[dropdownPosition]="input.config?.dropdownPosition ? input.config?.dropdownPosition : 'dropdownPosition'"
 			[markFirst]="!input?.config?.addTag"
-			[field]="field"
+			[isInvalid]="!!(field?.invalid && (field?.dirty || field?.touched))"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">
@@ -118,7 +118,7 @@
 			(clear)="cleared($event)"
 			dropdownPosition="bottom"
 			[markFirst]="!input?.config?.can_accept_custom_values"
-			[field]="field"
+			[isInvalid]="!!(field?.invalid && (field?.dirty || field?.touched))"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
 				<b
@@ -163,7 +163,7 @@
 			(open)="opened($event)"
 			(add)="addTag.emit($event)"
 			[markFirst]="!input?.config?.addTag"
-			[field]="field"
+			[isInvalid]="!!(field?.invalid && (field?.dirty || field?.touched))"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">

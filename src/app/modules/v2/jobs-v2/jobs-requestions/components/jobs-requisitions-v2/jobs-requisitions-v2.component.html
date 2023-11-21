@@ -115,14 +115,14 @@
 						type="btn-outline-danger"
 						icon="ri-delete-bin-line"
 						(clicked)="deleteJobPostItem(jobPost._id)"
-						*ngIf="canDelete"
+						*ngIf="canDelete && !received"
 					></hyr-button>
 					<hyr-button
 						icon="ri-pencil-fill"
 						(clicked)="openJobPostSubmit(jobPost._id, false)"
 						type="btn-outline-dark"
 						[isIconBold]="true"
-						*ngIf="canUpdate"
+						*ngIf="canUpdate && !received"
 					></hyr-button>
 
 					<hyr-job-actions
