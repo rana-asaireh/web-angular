@@ -6,8 +6,9 @@ import { Component, Input, OnChanges } from '@angular/core';
 	styleUrls: ['./gender-cards.component.scss'],
 })
 export class GenderCardsComponent implements OnChanges {
-	@Input() data: any;
-	@Input() total: any;
+	@Input() genderData?: any[];
+	@Input() total?: number;
+	//TODO:: Merge all Objects into one.
 	GENDERS_ARABIC_TRANSLATION = { ذكر: 'Male', انثى: 'Female', 'غير محدد': 'Not Specified' };
 	GENDERS_ICON = {
 		Male: { icon: 'ri-men-fill', color: 'text-purple' },
@@ -18,15 +19,17 @@ export class GenderCardsComponent implements OnChanges {
 	constructor() {}
 
 	ngOnChanges(): void {
-		this.data = this.formatGenderPayload(this.data);
+		if (this.genderData) {
+			this.genderData = this.formatGenderPayload(this.genderData);
+		}
 	}
 
 	formatGenderPayload(
 		gender: any[],
-	): { key: string; percentage: number; iconClass: { icon: string; color: string }; class: string }[] {
+	): { key?: string; percentage?: number; iconClass: { icon?: string; color?: string }; class?: string }[] {
 		return gender?.map((bucket: any) => {
 			const percentage = Number(
-				bucket?.percentage || ((bucket.value?.buckets[0].doc_count / this.total) * 100).toFixed(1),
+				bucket?.percentage || ((bucket.value?.buckets[0].doc_count / (this.total ?? 1)) * 100).toFixed(1),
 			);
 
 			return {

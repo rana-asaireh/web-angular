@@ -25,7 +25,7 @@
 						></hyr-analysis-bars>
 						<hyr-gender-cards
 							*ngIf="analysisItem.name === 'dashboard.by_gender'"
-							[data]="analysisItem?.path"
+							[genderData]="analysisItem?.path"
 							[total]="analysisItem?.total"
 						>
 						</hyr-gender-cards>
@@ -46,7 +46,7 @@
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-lg-6 col-xxl-4 px-2">
-			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false" [withPadding]="false">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder">{{ 'dashboard.length_of_recruitment_process' | translate }}</span>
 				</ng-template>
@@ -120,10 +120,10 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-column align-items-center justify-content-center h-100 py-5">
 						<span class="fs-32 font-weight-bold gray-text">
-							<span *ngIf="analysisData?.days_to_hire !== 'N/A'">{{
+							<span *ngIf="analysisData?.days_to_hire !== NOT_AVAILABLE">{{
 								analysisData?.days_to_hire | number: NUMBER_ROUND_2_DIGITS
 							}}</span>
-							<span *ngIf="analysisData?.days_to_hire === 'N/A'">{{
+							<span *ngIf="analysisData?.days_to_hire === NOT_AVAILABLE">{{
 								'others.not_found' | translate
 							}}</span>
 						</span>

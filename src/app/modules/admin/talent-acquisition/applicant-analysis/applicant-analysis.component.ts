@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { print } from '@shared/utilities/print';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { NOT_AVAILABLE, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -15,14 +15,14 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class ApplicantAnalysisComponent implements OnInit {
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
-
+	NOT_AVAILABLE = NOT_AVAILABLE;
 	constructor(
 		private route: ActivatedRoute,
 		public talentAcquisitionService: TalentAcquisitionService,
 		public currentUserService: CurrentUserService,
 		private websiteSettingService: WebsiteSettingsService,
 	) {}
-	applicationsStats: any;
+	applicationsStats!: { name: string; path: any; total?: number }[];
 	analysisData: any;
 	currentLang = LANGUAGE.EN;
 	systemDefaultCurrency!: string;

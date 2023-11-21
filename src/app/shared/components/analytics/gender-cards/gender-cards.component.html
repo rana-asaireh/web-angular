@@ -1,5 +1,9 @@
 <div class="d-flex flex-wrap no-gutters row-gap-2 text-left">
-	<div [ngClass]="[isLast ? '' : 'col-xxl-6']" class="col-12 px-1" *ngFor="let gender of data; let isLast = last">
+	<div
+		[ngClass]="[isLast ? '' : 'col-xxl-6']"
+		class="col-12 px-1"
+		*ngFor="let gender of genderData; let isLast = last"
+	>
 		<div [ngClass]="[gender?.class ?? '']" class="d-flex p-3 align-items-center gap-1 rounded-lg">
 			<i class="fs-45" [ngClass]="[gender?.iconClass?.color ?? '',gender?.iconClass?.icon ?? '']"></i>
 			<div>
@@ -13,7 +17,7 @@
 <hyr-no-results-found
 	[withMinVH100]="false"
 	[withPadding]="true"
-	[noResultsFound]="!data?.length"
+	[noResultsFound]="!genderData?.length"
 	label="dashboard.no_statistics_available"
-	*ngIf="!data?.length"
+	*ngIf="!genderData?.length"
 ></hyr-no-results-found>

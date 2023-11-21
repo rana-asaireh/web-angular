@@ -8,7 +8,11 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 	styleUrls: ['./cards-with-percentages.component.scss'],
 })
 export class CardsWithPercentagesComponent {
-	@Input() data: any;
+	@Input() data?: {
+		percentage: number;
+		order: number;
+		translations: { AR: { name: string }; EN: { name: string } };
+	}[];
 	@Input() currentLang = LANGUAGE.EN;
 	STAGE_ORDER = STAGE_ORDER;
 	constructor() {}

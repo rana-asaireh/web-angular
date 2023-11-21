@@ -8,7 +8,7 @@ import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 })
 export class AnalyticsInfoCardComponent {
 	@Input() info?: {
-		count: number;
+		count?: number;
 		description: string;
 		background?: string;
 		countTextColor?: string;
