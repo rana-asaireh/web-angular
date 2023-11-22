@@ -30,7 +30,7 @@
 	<hyr-button
 		(clicked)="createOrUpdateDocument()"
 		type="button"
-		[disabled]="loading"
+		[disabled]="loading || uploadInProgress"
 		classes="btn-primary"
 		label="others.save"
 	>
