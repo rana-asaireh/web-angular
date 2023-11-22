@@ -164,7 +164,7 @@
         "view_cv": "مشاهدة ملف السيرة الذاتية",
         "error_in_form_please_check_your_data": "خطأ في الشكل الرجاء التحقق من البيانات المدخلة!",
         "all_jobs": "جميع الوظائف",
-        "view_and_apply": "عرض وتطبيق",
+        "view_and_apply_v2": "عرض و تقديم",
         "job_posted_on": "تم نشر الوظيفة في",
         "posted_on":"نشرت في",
         "closes_on": "يغلق في",
@@ -221,7 +221,7 @@
         "confirm_new_password": "تأكيد كلمة المرور الجديدة",
         "password_changed_successfully": "!تم تغيير كلمة المرور بنجاح",
         "change_password": "تغيير كلمة المرور",
-        "applied": "تنفيذ",
+        "applied_v2": "متقدم",
         "interview_accepted_successfully": "!تم قبول المقابلة بنجاح",
         "interview_rejected_successfully": "!تم رفض المقابلة بنجاح",
         "reason_for_rejection_title": "سبب الرفض",
@@ -276,6 +276,12 @@
         "candidate_details":"تفاصيل المرشح",
         "create_tags":"انشاء #العلامات",
         "social_media":"وسائل التواصل الاجتماعي",
-        "select_social_media":"اختر وسائل التواصل الاجتماعي"
+        "select_social_media":"اختر وسائل التواصل الاجتماعي",
+        "days_ago":"قبل {{days}} يوم/ايام",
+        "hr_and_min_ago":"قبل {{hrs}} ساعة/ات و {{mins}} دقيقة/دقائق",
+        "hr_ago":"قبل {{hrs}} ساعة/ساعات",
+        "min_ago":"قبل {{mins}} دقيقة/دقائق",
+        "matching_score": "نتيجة المطابقة",
+        "month":"شهر"
     }
 }

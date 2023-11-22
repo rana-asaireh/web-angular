@@ -44,6 +44,7 @@ export class JobDetailsV2Component implements OnInit {
 		public orgStructureService: OrgStructureService,
 		public route: ActivatedRoute,
 	) {}
+
 	@Input() isJobDetailsProvided = false;
 	@Input() title? = 'man_power_plan.vacancy_details';
 	mainInfoList: any[] = [];
@@ -69,6 +70,8 @@ export class JobDetailsV2Component implements OnInit {
 	encodeURIComponent = encodeURIComponent;
 	currentUserLanguage = '';
 	isNewWindowTab = false;
+	isCurrentUserLoggedIn = false;
+	isJobSeeker = false;
 
 	init(): void {
 		this.canShowDetails =
@@ -78,6 +81,8 @@ export class JobDetailsV2Component implements OnInit {
 			this.websiteSettingsData = settings;
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 		});
+		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
+		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 
 		this.formatExtraFields();
 		// translate main sections

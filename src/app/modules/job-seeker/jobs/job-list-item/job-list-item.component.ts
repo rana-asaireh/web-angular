@@ -9,6 +9,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
 import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 @Component({
 	selector: 'hyr-job-list-item',
@@ -28,11 +29,17 @@ export class JobListItemComponent implements OnInit {
 	currentUserLanguage = '';
 	logo: SafeUrl | undefined = undefined;
 	logoError = false;
+	monthlySalaryRange = '';
+	convertedMonthlySalaryRange = '';
+	publishingDatedDays = 0;
+	publishingDateHours = 0;
+	publishingDateMinutes = 0;
+	publishingDate!: Date;
 
 	constructor(
 		private modalService: NgbModal,
 		public translateService: TranslateService,
-		private websiteSettingsService: WebsiteSettingsService,
+		public websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
 	) {}
@@ -46,6 +53,32 @@ export class JobListItemComponent implements OnInit {
 		});
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
+		this.getMonthlySalaryRange();
+		this.generatePublishDateTime();
+	}
+
+	getMonthlySalaryRange(): void {
+		this.monthlySalaryRange = `
+		 ${this.jobPost?.extra_details?.expected_monthly_salary_from} -
+		 ${this.jobPost?.extra_details?.expected_monthly_salary_to}`;
+
+		this.convertedMonthlySalaryRange = this.jobPost?.extra_details?.converted_expected_monthly_salary_from
+			? `${this.jobPost?.extra_details?.converted_expected_monthly_salary_from} -
+			 ${this.jobPost?.extra_details?.converted_expected_monthly_salary_to}`
+			: '';
+	}
+
+	generatePublishDateTime(): void {
+		const publishingDate = this.jobPost.publishing_date;
+		if (!publishingDate) {
+			return;
+		}
+		this.publishingDate = new Date(publishingDate);
+		const now = new Date();
+		const differenceInMSeconds = getDifferenceInMS(this.publishingDate, now);
+		this.publishingDatedDays = getDifferenceInDays(this.publishingDate, now);
+		this.publishingDateHours = getHours(differenceInMSeconds);
+		this.publishingDateMinutes = getMinutes(differenceInMSeconds);
 	}
 
 	checkStartDateBiggerThanTodayDate(): boolean {
