@@ -275,6 +275,17 @@
         "candidate_details":"تفاصيل المرشح",
         "create_tags":"انشاء #العلامات",
         "social_media":"وسائل التواصل الاجتماعي",
-        "select_social_media":"اختر وسائل التواصل الاجتماعي"
-    }
+        "select_social_media":"اختر وسائل التواصل الاجتماعي",
+        "applied_on":"قدم في",
+        "accept":"قبول",
+        "reject":"رفض",
+        "you_have_no_scheduled_assessments_yet": "ليس لديك أي تقييمات مجدولة حتى الآن ",
+        "you_have_accepted_this_assessment": "لقد قبلت هذا التقييم",
+        "you_have_rejected_this_assessment": "لقد رفضت هذا التقييم",
+        "accept_assessment_confirmation_title":"قبول التقييم",
+        "accept_assessment_confirmation_body": "هل انت متأكد أنك تريد قبول التقييم ؟",
+        "assessment_accepted_successfully": "تم قبول التقييم !",
+        "assessment_rejected_successfully": "تم رفض التقييم !",
+        "start_assessment":"بدء التقييم"
+        }
 }

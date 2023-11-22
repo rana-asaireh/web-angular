@@ -1,14 +1,14 @@
 <div class="mb-3">
-	<hyr-search-input
+	<hyr-page-header-wrapper
 		[canShowFilter]="true"
 		[canShowSearch]="true"
 		(filterClicked)="isFilterShown = true"
 		(resetSearch)="reset($event)"
-	></hyr-search-input>
+	></hyr-page-header-wrapper>
 	<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
 </div>
 <div class="mx-1">
-	<div class="d-flex flex-column flex-md-row">
+	<div class="d-flex flex-column flex-md-row w-100">
 		<hyr-offcanvas-wrapper
 			[offcanvasSchema]="offcanvasSchema"
 			(offcanvasClicked)="isFilterShown = false"
@@ -25,7 +25,7 @@
 				></hyr-search-schema-builder>
 			</ng-template>
 		</hyr-offcanvas-wrapper>
-		<div class="col-md-8 col-lg-9">
+		<div class="d-flex flex-column w-100 row-gap-2">
 			<hyr-no-results-found
 				[noResultsFound]="!myJobsList?.totalDocs"
 				wraperClasses="min-vh-100"

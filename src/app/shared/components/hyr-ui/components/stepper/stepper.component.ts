@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ContentChild, ElementRef, TemplateRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ContentChild, ElementRef, Input, TemplateRef, ViewChild } from '@angular/core';
 import { MainNavMenuService } from '../main-nav-menu/main-nav-menu.service';
 
 @Component({
@@ -9,6 +9,7 @@ import { MainNavMenuService } from '../main-nav-menu/main-nav-menu.service';
 export class StepperComponent implements AfterViewInit {
 	leftDisabled = false;
 	rightDisabled = false;
+	@Input() externalPadding = 0;
 	@ViewChild('stagesListContainer') stagesListContainer!: ElementRef;
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
 	constructor(private mainNavMenu: MainNavMenuService) {}
@@ -18,23 +19,18 @@ export class StepperComponent implements AfterViewInit {
 			this.updateContainerWidth();
 		});
 		this.updateContainerWidth();
-		setTimeout(() => {
-			this.checkScroll();
-		}, 1000);
 	}
 
 	onResize(): void {
 		this.updateContainerWidth();
-		setTimeout(() => {
-			this.checkScroll();
-		}, 1000);
 	}
 	updateContainerWidth(): void {
 		if (this.stagesListContainer) {
 			setTimeout(() => {
-				this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${window.outerWidth}px - ( ${
+				this.stagesListContainer.nativeElement.style.maxWidth = `calc( 100vw - ( ${
 					document.getElementsByClassName('navbar-container')[0].getBoundingClientRect().width
-				}px + 50px))`;
+				}px + 56px + ${this.externalPadding}px ))`;
+				this.checkScroll();
 			}, 1000);
 		}
 	}

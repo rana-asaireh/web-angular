@@ -18,3 +18,9 @@ export const CALENDAR_AVAILABILITY = {
 	BUSY: 1,
 	UNKNOWN: -1,
 };
+
+export const JOB_SEEKER_ACTIONS_KEYS = {
+	WITHDRAW_APPLICATION: 'withdraw_application',
+	JOB_DETAILS: 'job_details',
+	VIEW_DOCUMENTS: 'view_documents',
+};

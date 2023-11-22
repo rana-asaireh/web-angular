@@ -294,6 +294,9 @@
         "candidate_details":"Candidate Details",
         "create_tags":"Create #Tags",
         "social_media":"Social Media",
-        "select_social_media":"Select Social Media"
+        "select_social_media":"Select Social Media",
+        "applied_on":"Applied On:",
+        "accept":"Accept",
+        "reject":"Reject"
     }
 }

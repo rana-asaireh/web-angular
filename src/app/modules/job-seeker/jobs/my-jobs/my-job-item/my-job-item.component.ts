@@ -8,11 +8,14 @@ import { Applicant, JobOffer, Stage2 } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { USER_TYPES } from '@shared/constants/users';
+import { JOB_SEEKER_ACTIONS_KEYS, USER_TYPES } from '@shared/constants/users';
 
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
+import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
+import { Router } from '@angular/router';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -34,7 +37,10 @@ export class MyJobItemComponent implements OnInit {
 	rejectedInterview = false;
 	acceptedInterview = false;
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
+	@ViewChild('interviewStage') interviewStage: any;
 	lastOffer!: JobOffer | undefined;
+	userActions?: SheetModalActionsList;
+	jobDetailsCard: any;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -43,6 +49,7 @@ export class MyJobItemComponent implements OnInit {
 		private toastService: ToastService,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -58,6 +65,7 @@ export class MyJobItemComponent implements OnInit {
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
 		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
 		this.getWebsiteSettings();
+		this.setUpJobDetailsCard();
 	}
 
 	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {
@@ -86,6 +94,7 @@ export class MyJobItemComponent implements OnInit {
 			this.canSeeCurrentProcessStage = settings.job_seeker_can_see_current_process_stage;
 			this.candidateCanUpdateJoiningDate = settings.job_seeker_can_update_joining_date;
 			this.canRescheduleInterview = settings.job_seeker_can_reschedule_interview;
+			this.setUpActionList();
 		});
 	}
 
@@ -159,5 +168,65 @@ export class MyJobItemComponent implements OnInit {
 	}
 	acceptInterview(): void {
 		this.acceptedInterview = true;
+	}
+
+	mapKeysToActions(event: { key: string }): void {
+		switch (event.key) {
+			case JOB_SEEKER_ACTIONS_KEYS.JOB_DETAILS:
+				this.router.navigate(['/jobs/details/' + this.jobItem.job_post._id]);
+				break;
+
+			case JOB_SEEKER_ACTIONS_KEYS.VIEW_DOCUMENTS:
+				this.openDocsModal();
+				break;
+
+			case JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION:
+				this.withdrawJobApplication();
+				break;
+			default:
+				break;
+		}
+	}
+
+	setUpActionList(): void {
+		this.userActions = [
+			{
+				label: 'job_seeker.withdraw_button_title',
+				icon: 'ri-close-circle-fill',
+				key: JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION,
+				isAllowed: this.jobItem?.current_stage?.stage?.order === 1,
+			},
+			{
+				label: 'job_seeker.view_job_details_button',
+				icon: 'ri-article-line',
+				key: JOB_SEEKER_ACTIONS_KEYS.JOB_DETAILS,
+			},
+			{
+				label: 'job_seeker.view_documents',
+				icon: 'ri-eye-line',
+				key: JOB_SEEKER_ACTIONS_KEYS.VIEW_DOCUMENTS,
+				isAllowed: this.canSeeAllUploadedDocuments,
+			},
+		];
+		this.userActions = this.userActions.filter(action => {
+			return (isNotNullable(action.isAllowed) && action.isAllowed) || action.isAllowed === undefined;
+		});
+	}
+
+	setUpJobDetailsCard(): void {
+		this.jobDetailsCard = [
+			{
+				title: 'job_seeker.job_posted_on',
+				value: this.jobItem?.job_post?.publishing_date,
+			},
+			{
+				title: 'job_seeker.closes_on',
+				value: this.jobItem?.job_post?.extra_details?.expiry_date,
+			},
+			{
+				title: 'job_seeker.applied_on',
+				value: this.jobItem?.created_at,
+			},
+		];
 	}
 }

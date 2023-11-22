@@ -1,6 +1,7 @@
 import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
+import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
 import { Applicant } from '@shared/models/applicant';
 
 @Component({
@@ -9,7 +10,7 @@ import { Applicant } from '@shared/models/applicant';
 	styleUrls: ['./job-render-action.component.scss'],
 })
 export class JobRenderActionComponent {
-	@Input() actions: any[] = [];
+	@Input() actions?: SheetModalActionsList;
 	@Input() applicantData!: Applicant;
 	@Output() actionClicked = new EventEmitter();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
