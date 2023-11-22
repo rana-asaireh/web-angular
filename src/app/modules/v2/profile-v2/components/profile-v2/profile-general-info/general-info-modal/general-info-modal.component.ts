@@ -38,8 +38,6 @@ export class GeneralInfoModalComponent implements OnInit {
 
 	formGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
-		size: '',
-		type: 'submit',
 		isSubmitButtonDisabled: false,
 		isCloseButtonShown: false,
 		isSubmitButtonShown: false,

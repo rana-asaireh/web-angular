@@ -82,9 +82,9 @@
 		<hyr-button label="others.cancel" type="btn-secondary" (clicked)="modal.dismiss()"></hyr-button>
 		<hyr-button
 			[disabled]="!!isSubmitButtonDisabled || isLoading"
-			[type]="modalSchema.type === 'danger' ? 'btn-danger' : 'btn-primary'"
+			type="btn-primary"
 			label="others.submit"
-			[size]="modalSchema.submitButtonSize || 'btn-md'"
+			size="btn-md"
 			(clicked)="submit()"
 			[loading]="isLoading"
 		></hyr-button>
