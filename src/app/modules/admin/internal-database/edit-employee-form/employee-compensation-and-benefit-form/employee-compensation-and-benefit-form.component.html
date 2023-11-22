@@ -1,32 +1,53 @@
-<div class="p-4 fs-15">
-	<div [class.mt-4]="isEditMode">
-		<div class="d-flex justify-content-between align-items-center pb-3">
-			<h6 class="fs-17 mb-4">{{ 'internal_database.compensation_and_benefit' | translate }}</h6>
-			<hyr-button
-				*ngIf="isEditMode"
-				class="ml-auto mr-2"
-				(click)="showFormModal(false)"
-				label="internal_database.add_more"
-			></hyr-button>
-			<hyr-button
-				[icon]="cardsCollapsed ? 'add' : 'remove'"
-				[ngClass]="{ 'ml-auto mr-1': !isEditMode }"
-				(click)="collapse.toggle()"
-				[attr.aria-expanded]="!cardsCollapsed"
-				aria-controls="collapseExample"
-			></hyr-button>
+<div>
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-between align-items-center">
+				<div class="font-weight-bold">
+					{{ 'internal_database.compensation_and_benefit' | translate }}
+				</div>
+				<div class="d-flex">
+					<hyr-button
+						[icon]="cardsCollapsed ? 'ri-add-fill' : 'ri-subtract-line'"
+						type="btn-secondary"
+						(click)="collapse.toggle()"
+						[attr.aria-expanded]="!cardsCollapsed"
+						aria-controls="collapseExample"
+					>
+					</hyr-button>
+					<hyr-button
+						*ngIf="isEditMode"
+						(click)="showFormModal(false)"
+						label="internal_database.add_more"
+						class="ml-2"
+					></hyr-button>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+	<div #collapse="ngbCollapse" [(ngbCollapse)]="cardsCollapsed" class="w-100">
+		<div class="mt-1">
+			<ng-container *ngIf="compensationAndBenefitItems.length">
+				<hyr-scrollable-container-wrapper [withPadding]="false" [rounded]="true">
+					<ng-template #itemTemplate>
+						<div class="d-flex flex-column row-gap-1 benefits-cards-container">
+							<hyr-compensation-and-benefit-card
+								*ngFor="let compensationAndBenefitItem of compensationAndBenefitItems; index as i"
+								[compensationAndBenefitItem]="compensationAndBenefitItem"
+								[isEditMode]="isEditMode"
+								(edit)="onEdit(i)"
+								(delete)="onDelete(i)"
+							>
+							</hyr-compensation-and-benefit-card>
+						</div>
+					</ng-template>
+				</hyr-scrollable-container-wrapper>
+			</ng-container>
+			<hyr-no-results-found
+				[withMinVH100]="false"
+				[noResultsFound]="!compensationAndBenefitItems?.length"
+				*ngIf="!compensationAndBenefitItems?.length"
+			>
+			</hyr-no-results-found>
 		</div>
-		<div #collapse="ngbCollapse" [(ngbCollapse)]="cardsCollapsed" class="w-100">
-			<hyr-compensation-and-benefit-card
-				*ngFor="let compensationAndBenefitItem of compensationAndBenefitItems; index as i"
-				[compensationAndBenefitItem]="compensationAndBenefitItem"
-				[isEditMode]="isEditMode"
-				(edit)="onEdit(i)"
-				(delete)="onDelete(i)"
-			></hyr-compensation-and-benefit-card>
-		</div>
-	</div>
-	<div class="text-warning fs-14" *ngIf="!isEditMode && !compensationAndBenefitItems.length">
-		{{ 'internal_database.no_items_added' | translate }}
 	</div>
 </div>

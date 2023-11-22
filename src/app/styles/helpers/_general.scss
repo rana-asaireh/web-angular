@@ -149,8 +149,8 @@
 		}
 
 		td {
-			padding: 8px;
-			@media (min-width: $lg) {
+			padding: 16px 6px;
+			@media (min-width: $xl) {
 				padding: 16px;
 			}
 			vertical-align: inherit;
@@ -165,8 +165,8 @@
 			border-radius: 0 $border-radius-md 0 0;
 		}
 		background-color: var(--primary-100);
-		padding: 8px;
-		@media (min-width: $lg) {
+		padding: 16px 6px;
+		@media (min-width: $xl) {
 			padding: 16px;
 		}
 		border: 0;

@@ -1,252 +1,269 @@
-<div class="mt-3">
-	<div
-		class="d-flex align-items-center"
-		[ngClass]="{
-			'justify-content-between':
-				compensationAndBenefitItem.benefit_time_frame_from && compensationAndBenefitItem.benefit_time_frame_to,
-			'justify-content-end':
-				!compensationAndBenefitItem.benefit_time_frame_from || !compensationAndBenefitItem.benefit_time_frame_to
-		}"
-	>
-		<div
-			class="text-headings fs-16"
-			[class.mb-1]="!isEditMode"
-			*ngIf="
-				compensationAndBenefitItem.benefit_time_frame_from || compensationAndBenefitItem.benefit_time_frame_to
-			"
-		>
-			<hyr-date [date]="compensationAndBenefitItem.benefit_time_frame_from" formatType="date"></hyr-date>
-			<span
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<div class="d-flex align-items-center w-100">
+			<div
+				class="d-flex flex-wrap fs-12 font-weight-bold heading-color"
 				*ngIf="
-					compensationAndBenefitItem.benefit_time_frame_from &&
+					compensationAndBenefitItem.benefit_time_frame_from ||
 					compensationAndBenefitItem.benefit_time_frame_to
 				"
-				>-</span
 			>
-			<hyr-date [date]="compensationAndBenefitItem.benefit_time_frame_to" formatType="date"></hyr-date>
+				<hyr-date [date]="compensationAndBenefitItem.benefit_time_frame_from" formatType="date"></hyr-date>
+				<span
+					*ngIf="
+						compensationAndBenefitItem.benefit_time_frame_from &&
+						compensationAndBenefitItem.benefit_time_frame_to
+					"
+					class="mx-1"
+				>
+					-
+				</span>
+				<hyr-date [date]="compensationAndBenefitItem.benefit_time_frame_to" formatType="date"></hyr-date>
+			</div>
+
+			<div class="d-flex ml-auto" *ngIf="isEditMode">
+				<hyr-button type="btn-outline-dark" icon="ri-pencil-fill" (clicked)="edit.emit()"></hyr-button>
+				<hyr-button class="ml-2" type="btn-outline-danger" icon="ri-delete-bin-fill" (clicked)="delete.emit()">
+				</hyr-button>
+			</div>
 		</div>
-		<div class="d-flex" *ngIf="isEditMode">
-			<hyr-button type="btn-outline-primary" icon="edit" (clicked)="edit.emit()"></hyr-button>
-			<hyr-button type="btn-outline-primary" icon="delete" (clicked)="delete.emit()"></hyr-button>
-		</div>
-	</div>
-	<div class="px-3">
-		<div class="row pt-2 bg-body fs-14">
-			<div class="col-12 justify-content-start">
-				<span class="text-headings">{{ 'internal_database.currency' | translate }} </span>:
-				<span class="">
+	</ng-template>
+
+	<ng-template #itemTemplate>
+		<div class="p-3">
+			<div class="fs-12 heading-color">
+				<span class="font-weight-bold">{{ 'internal_database.currency' | translate }} </span>:
+				<span>
 					{{ compensationAndBenefitItem.currency?.abbreviation || '-' }}
 				</span>
 			</div>
+
+			<div class="d-flex flex-wrap no-gutters mx-n2 row-gap-2 fs-12 mt-2 text-color">
+				<div class="col-md-3 d-flex flex-column justify-content-between px-2">
+					<div class="flex-grow-1 d-flex flex-column row-gap-1 bg-primary-5 p-2 rounded">
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{ 'internal_database.basic_salary' | translate }}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.basic_salary | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.basic_salary &&
+										compensationAndBenefitItem.basic_salary !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{ 'internal_database.fixed_ot' | translate }}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.fixed_ot | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.fixed_ot &&
+										compensationAndBenefitItem.fixed_ot !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{
+								'internal_database.monthly_fixed_allowance' | translate
+							}}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.monthly_fixed_allowance | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.monthly_fixed_allowance &&
+										compensationAndBenefitItem.monthly_fixed_allowance !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+					</div>
+					<div class="d-flex justify-content-between text-color mt-2">
+						<span class="font-weight-bold">{{ 'internal_database.base_pay' | translate }}</span>
+						<span class="font-weight-bold d-flex justify-content-end">
+							{{ compensationAndBenefitItem.base_pay | number: '1.2-2' }}
+							<span
+								*ngIf="
+									!compensationAndBenefitItem.base_pay && compensationAndBenefitItem.base_pay !== 0
+								"
+								>-</span
+							>
+						</span>
+					</div>
+				</div>
+
+				<div class="col-md-3 d-flex flex-column justify-content-between px-2">
+					<div class="flex-grow-1 d-flex flex-column row-gap-1 bg-primary-5 p-2 rounded">
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{ 'internal_database.site_allowance' | translate }}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.site_allowance | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.site_allowance &&
+										compensationAndBenefitItem.site_allowance !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{
+								'internal_database.position_allowance' | translate
+							}}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.position_allowance | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.position_allowance &&
+										compensationAndBenefitItem.position_allowance !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{
+								'internal_database.certification_allowance' | translate
+							}}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.certification_allowance | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.certification_allowance &&
+										compensationAndBenefitItem.certification_allowance !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+					</div>
+					<div class="d-flex justify-content-between text-color mt-2">
+						<span class="font-weight-bold">{{ 'internal_database.fixed_monthly_cash' | translate }}</span>
+						<span class="font-weight-bold d-flex justify-content-end">
+							{{ compensationAndBenefitItem.fixed_monthly_cash | number: '1.2-2' }}
+							<span
+								*ngIf="
+									!compensationAndBenefitItem.fixed_monthly_cash &&
+									compensationAndBenefitItem.fixed_monthly_cash !== 0
+								"
+								>-</span
+							>
+						</span>
+					</div>
+				</div>
+
+				<div class="col-md-3 d-flex flex-column justify-content-between px-2">
+					<div class="flex-grow-1 d-flex flex-column row-gap-1 bg-primary-5 p-2 rounded">
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{ 'internal_database.incentive' | translate }}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.incentive | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.incentive &&
+										compensationAndBenefitItem.incentive !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+					</div>
+					<div class="d-flex justify-content-between text-color mt-2">
+						<span class="font-weight-bold">{{ 'internal_database.total_earnings' | translate }}</span>
+						<span class="font-weight-bold d-flex justify-content-end">
+							{{ compensationAndBenefitItem.total_earnings | number: '1.2-2' }}
+							<span
+								*ngIf="
+									!compensationAndBenefitItem.total_earnings &&
+									compensationAndBenefitItem.total_earnings !== 0
+								"
+								>-</span
+							>
+						</span>
+					</div>
+				</div>
+
+				<div class="d-flex flex-column col-md-3 px-2">
+					<div class="flex-grow-1 d-flex flex-column row-gap-1 bg-primary-5 p-2 rounded">
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">
+								{{ 'internal_database.hardship_allowance' | translate }}
+							</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.hardship_allowance | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.hardship_allowance &&
+										compensationAndBenefitItem.hardship_allowance !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{
+								'internal_database.accommodation_live_out_allowance' | translate
+							}}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.accommodation_live_out_allowance | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.accommodation_live_out_allowance &&
+										compensationAndBenefitItem.accommodation_live_out_allowance !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{ 'internal_database.signing_bonus' | translate }}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.signing_bonus | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.signing_bonus &&
+										compensationAndBenefitItem.signing_bonus !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+						<div class="d-flex justify-content-between">
+							<span class="font-weight-bold">{{ 'internal_database.others' | translate }}</span>
+							<span class="d-flex justify-content-end">
+								{{ compensationAndBenefitItem.others | number: '1.2-2' }}
+								<span
+									*ngIf="
+										!compensationAndBenefitItem.others && compensationAndBenefitItem.others !== 0
+									"
+									>-</span
+								>
+							</span>
+						</div>
+					</div>
+					<div class="d-flex justify-content-between text-color mt-2">
+						<span class="font-weight-bold">
+							{{ 'internal_database.total_remuneration' | translate }}
+						</span>
+						<span class="font-weight-bold d-flex justify-content-end">
+							{{ compensationAndBenefitItem.total_remuneration | number: '1.2-2' }}
+							<span
+								*ngIf="
+									!compensationAndBenefitItem.total_remuneration &&
+									compensationAndBenefitItem.total_remuneration !== 0
+								"
+								>-</span
+							>
+						</span>
+					</div>
+				</div>
+			</div>
 		</div>
-		<div class="row bg-body fs-14 py-3">
-			<div class="col-md-3 d-flex flex-column justify-content-between border-right">
-				<div>
-					<div class="row my-2">
-						<span class="col-md-8 text-headings">{{ 'internal_database.basic_salary' | translate }}</span>
-						<span class="col-md-4 d-flex justify-content-end">
-							{{ compensationAndBenefitItem.basic_salary | number: '1.2-2' }}
-							<span
-								*ngIf="
-									!compensationAndBenefitItem.basic_salary &&
-									compensationAndBenefitItem.basic_salary !== 0
-								"
-								>-</span
-							>
-						</span>
-					</div>
-					<div class="row my-2">
-						<span class="col-md-8 text-headings">{{ 'internal_database.fixed_ot' | translate }}</span>
-						<span class="col-md-4 d-flex justify-content-end">
-							{{ compensationAndBenefitItem.fixed_ot | number: '1.2-2' }}
-							<span
-								*ngIf="
-									!compensationAndBenefitItem.fixed_ot && compensationAndBenefitItem.fixed_ot !== 0
-								"
-								>-</span
-							>
-						</span>
-					</div>
-					<div class="row my-2">
-						<span class="col-md-8 text-headings">{{
-							'internal_database.monthly_fixed_allowance' | translate
-						}}</span>
-						<span class="col-md-4 d-flex justify-content-end">
-							{{ compensationAndBenefitItem.monthly_fixed_allowance | number: '1.2-2' }}
-							<span
-								*ngIf="
-									!compensationAndBenefitItem.monthly_fixed_allowance &&
-									compensationAndBenefitItem.monthly_fixed_allowance !== 0
-								"
-								>-</span
-							>
-						</span>
-					</div>
-				</div>
-				<div class="row my-2 text-primary">
-					<span class="col-md-8 font-weight-bold">{{ 'internal_database.base_pay' | translate }}</span>
-					<span class="col-md-4 font-weight-bold d-flex justify-content-end">
-						{{ compensationAndBenefitItem.base_pay | number: '1.2-2' }}
-						<span *ngIf="!compensationAndBenefitItem.base_pay && compensationAndBenefitItem.base_pay !== 0"
-							>-</span
-						>
-					</span>
-				</div>
-			</div>
-			<div class="col-md-3 d-flex flex-column justify-content-between border-right">
-				<div>
-					<div class="row my-2">
-						<span class="col-md-8 text-headings">{{ 'internal_database.site_allowance' | translate }}</span>
-						<span class="col-md-4 d-flex justify-content-end">
-							{{ compensationAndBenefitItem.site_allowance | number: '1.2-2' }}
-							<span
-								*ngIf="
-									!compensationAndBenefitItem.site_allowance &&
-									compensationAndBenefitItem.site_allowance !== 0
-								"
-								>-</span
-							>
-						</span>
-					</div>
-					<div class="row my-2">
-						<span class="col-md-8 text-headings">{{
-							'internal_database.position_allowance' | translate
-						}}</span>
-						<span class="col-md-4 d-flex justify-content-end">
-							{{ compensationAndBenefitItem.position_allowance | number: '1.2-2' }}
-							<span
-								*ngIf="
-									!compensationAndBenefitItem.position_allowance &&
-									compensationAndBenefitItem.position_allowance !== 0
-								"
-								>-</span
-							>
-						</span>
-					</div>
-					<div class="row my-2">
-						<span class="col-md-8 text-headings">{{
-							'internal_database.certification_allowance' | translate
-						}}</span>
-						<span class="col-md-4 d-flex justify-content-end">
-							{{ compensationAndBenefitItem.certification_allowance | number: '1.2-2' }}
-							<span
-								*ngIf="
-									!compensationAndBenefitItem.certification_allowance &&
-									compensationAndBenefitItem.certification_allowance !== 0
-								"
-								>-</span
-							>
-						</span>
-					</div>
-				</div>
-				<div class="row my-2 text-primary">
-					<span class="col-md-8 font-weight-bold">{{
-						'internal_database.fixed_monthly_cash' | translate
-					}}</span>
-					<span class="col-md-4 font-weight-bold d-flex justify-content-end">
-						{{ compensationAndBenefitItem.fixed_monthly_cash | number: '1.2-2' }}
-						<span
-							*ngIf="
-								!compensationAndBenefitItem.fixed_monthly_cash &&
-								compensationAndBenefitItem.fixed_monthly_cash !== 0
-							"
-							>-</span
-						>
-					</span>
-				</div>
-			</div>
-			<div class="col-md-3 d-flex flex-column justify-content-between border-right">
-				<div class="row my-2">
-					<span class="col-md-8 text-headings">{{ 'internal_database.incentive' | translate }}</span>
-					<span class="col-md-4 d-flex justify-content-end">
-						{{ compensationAndBenefitItem.incentive | number: '1.2-2' }}
-						<span
-							*ngIf="!compensationAndBenefitItem.incentive && compensationAndBenefitItem.incentive !== 0"
-							>-</span
-						>
-					</span>
-				</div>
-				<div class="row my-2 text-primary">
-					<span class="col-md-8 font-weight-bold">{{ 'internal_database.total_earnings' | translate }}</span>
-					<span class="col-md-4 font-weight-bold d-flex justify-content-end">
-						{{ compensationAndBenefitItem.total_earnings | number: '1.2-2' }}
-						<span
-							*ngIf="
-								!compensationAndBenefitItem.total_earnings &&
-								compensationAndBenefitItem.total_earnings !== 0
-							"
-							>-</span
-						>
-					</span>
-				</div>
-			</div>
-			<div class="col-md-3">
-				<div class="row my-2">
-					<span class="col-md-8 text-headings">{{ 'internal_database.hardship_allowance' | translate }}</span>
-					<span class="col-md-4 d-flex justify-content-end">
-						{{ compensationAndBenefitItem.hardship_allowance | number: '1.2-2' }}
-						<span
-							*ngIf="
-								!compensationAndBenefitItem.hardship_allowance &&
-								compensationAndBenefitItem.hardship_allowance !== 0
-							"
-							>-</span
-						>
-					</span>
-				</div>
-				<div class="row my-2">
-					<span class="col-md-8 text-headings">{{
-						'internal_database.accommodation_live_out_allowance' | translate
-					}}</span>
-					<span class="col-md-4 d-flex justify-content-end">
-						{{ compensationAndBenefitItem.accommodation_live_out_allowance | number: '1.2-2' }}
-						<span
-							*ngIf="
-								!compensationAndBenefitItem.accommodation_live_out_allowance &&
-								compensationAndBenefitItem.accommodation_live_out_allowance !== 0
-							"
-							>-</span
-						>
-					</span>
-				</div>
-				<div class="row my-2">
-					<span class="col-md-8 text-headings">{{ 'internal_database.signing_bonus' | translate }}</span>
-					<span class="col-md-4 d-flex justify-content-end">
-						{{ compensationAndBenefitItem.signing_bonus | number: '1.2-2' }}
-						<span
-							*ngIf="
-								!compensationAndBenefitItem.signing_bonus &&
-								compensationAndBenefitItem.signing_bonus !== 0
-							"
-							>-</span
-						>
-					</span>
-				</div>
-				<div class="row my-2">
-					<span class="col-md-8 text-headings">{{ 'internal_database.others' | translate }}</span>
-					<span class="col-md-4 d-flex justify-content-end">
-						{{ compensationAndBenefitItem.others | number: '1.2-2' }}
-						<span *ngIf="!compensationAndBenefitItem.others && compensationAndBenefitItem.others !== 0"
-							>-</span
-						>
-					</span>
-				</div>
-				<div class="row my-2 text-primary">
-					<span class="col-md-8 font-weight-bold">{{
-						'internal_database.total_remuneration' | translate
-					}}</span>
-					<span class="col-md-4 font-weight-bold d-flex justify-content-end">
-						{{ compensationAndBenefitItem.total_remuneration | number: '1.2-2' }}
-						<span
-							*ngIf="
-								!compensationAndBenefitItem.total_remuneration &&
-								compensationAndBenefitItem.total_remuneration !== 0
-							"
-							>-</span
-						>
-					</span>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

@@ -1,36 +1,46 @@
-<div class="bg-white">
-	<div class="page-head p-4 fs-18">
-		<span class="text-headings" *ngIf="isEditMode">{{ 'internal_database.edit_employee' | translate }}</span>
-		<span class="text-headings" *ngIf="!isEditMode">{{ 'internal_database.view_employee' | translate }}</span>
-		<hyr-button label="others.back" (clicked)="goBack()"></hyr-button>
+<div class="d-flex flex-column row-gap-3 text-left">
+	<div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+		<span class="text-capitalize font-weight-bold" *ngIf="isEditMode">
+			{{ 'internal_database.edit_employee' | translate }}
+		</span>
+		<span class="text-capitalize font-weight-bold" *ngIf="!isEditMode">
+			{{ 'internal_database.view_employee' | translate }}
+		</span>
+		<hyr-back></hyr-back>
 	</div>
-	<div class="border-bottom">
-		<hyr-employee-additional-information-section
-			[form]="form"
-			[isEditMode]="isEditMode"
-			[selectedTalents]="selectedTalents"
-			[internalDatabaseFields]="internalDatabaseFields"
-		></hyr-employee-additional-information-section>
-	</div>
-	<div class="border-bottom">
-		<hyr-employee-compensation-and-benefit-form
-			[form]="form"
-			[isEditMode]="isEditMode"
-			[compensationAndBenefitItems]="compensationAndBenefitItems"
-		></hyr-employee-compensation-and-benefit-form>
-	</div>
-	<div class="border-bottom">
-		<hyr-employee-job-details-form
-			[form]="form"
-			[isEditMode]="isEditMode"
-			[jobDetailsItems]="jobDetailsItems"
-		></hyr-employee-job-details-form>
-	</div>
-	<div class="border-bottom">
-		<hyr-employee-specialties-section [form]="form" [isEditMode]="isEditMode" [specialtyItems]="specialtyItems">
-		</hyr-employee-specialties-section>
-	</div>
-	<div class="d-flex justify-content-end p-4" *ngIf="isEditMode">
-		<hyr-button label="others.submit" (clicked)="onSubmit()" [loading]="loading" [disabled]="loading"></hyr-button>
+
+	<hyr-employee-additional-information-section
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[selectedTalents]="selectedTalents"
+		[internalDatabaseFields]="internalDatabaseFields"
+	>
+	</hyr-employee-additional-information-section>
+
+	<hyr-employee-compensation-and-benefit-form
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[compensationAndBenefitItems]="compensationAndBenefitItems"
+	>
+	</hyr-employee-compensation-and-benefit-form>
+
+	<hyr-employee-job-details-form
+		[form]="form"
+		[isEditMode]="isEditMode"
+		[jobDetailsItems]="jobDetailsItems"
+	></hyr-employee-job-details-form>
+
+	<hyr-employee-specialties-section [form]="form" [isEditMode]="isEditMode" [specialtyItems]="specialtyItems">
+	</hyr-employee-specialties-section>
+
+	<div class="d-md-flex justify-content-end mt-3" *ngIf="isEditMode">
+		<hyr-button
+			blockOn="sm"
+			size="btn-lg"
+			label="others.submit"
+			(clicked)="onSubmit()"
+			[loading]="loading"
+			[disabled]="loading"
+		></hyr-button>
 	</div>
 </div>
