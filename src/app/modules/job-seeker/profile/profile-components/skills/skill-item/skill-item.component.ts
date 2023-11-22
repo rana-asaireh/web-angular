@@ -35,7 +35,7 @@ export class SkillItemComponent implements OnInit {
 	}
 
 	translateSkills(): void {
-		if (this.field?.skill) {
+		if (this.field?.skill.translations?.AR) {
 			this.field.skill.job_seeker = this.field.skill.translations?.AR?.job_seeker;
 			this.field.skill.job_post = this.field.skill.translations?.AR?.job_post;
 		}
