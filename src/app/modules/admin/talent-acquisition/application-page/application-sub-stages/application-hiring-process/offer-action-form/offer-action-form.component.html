@@ -2,13 +2,13 @@
 	<div
 		*ngIf="
 			(!activeOffer ||
-				activeOffer.approved_by_jobseeker.approved === 0 ||
-				activeOffer.approved_by_approvers === 0 ||
-				(this.activeOffer.shared_with_approvers &&
-					!this.activeOffer.shared_with_candidate &&
-					this.activeOffer.approved_by_approvers === 1 &&
+				activeOffer?.approved_by_jobseeker?.approved === 0 ||
+				activeOffer?.approved_by_approvers === 0 ||
+				(this.activeOffer?.shared_with_approvers &&
+					!this.activeOffer?.shared_with_candidate &&
+					this.activeOffer?.approved_by_approvers === 1 &&
 					!this.activeOffer?.approvers?.length) ||
-				(!activeOffer.shared_with_approvers && !activeOffer.shared_with_candidate)) &&
+				(!activeOffer?.shared_with_approvers && !activeOffer?.shared_with_candidate)) &&
 			!isOffersListShown
 		"
 	>
