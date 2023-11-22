@@ -170,9 +170,7 @@
 							></hyr-form-input>
 						</div>
 					</div>
-					<div
-						class="d-flex flex-lg-nowrap flex-md-nowrap flex-wrap flex-xxxl-wrap mx-n2 no-gutters px-3 row-gap-2"
-					>
+					<div class="d-flex flex-wrap mx-n2 no-gutters px-3 row-gap-2">
 						<div class="w-100" *ngIf="editableMode && !isMatchedBenefitsClicked">
 							<hyr-button
 								label="talent_acquisition.get_matched_benefits"
@@ -185,7 +183,7 @@
 						</div>
 
 						<div
-							class="w-100 px-md-1"
+							class="flex-grow-1 px-md-1"
 							*ngIf="!isOfferEditModeActive && editableMode && isMatchedBenefitsClicked"
 						>
 							<hyr-button
@@ -200,7 +198,7 @@
 						</div>
 
 						<div
-							class="w-100 px-md-1"
+							class="flex-grow-1 px-md-1"
 							[ngClass]="[isOfferEditModeActive ? 'w-100' : '']"
 							*ngIf="editableMode && isMatchedBenefitsClicked"
 						>

@@ -41,7 +41,7 @@ export class MyJobItemComponent implements OnInit {
 	lastOffer!: JobOffer | undefined;
 	userActions?: SheetModalActionsList;
 	jobDetailsCard: any;
-
+	JOINING_DATE_KEY = 'joining_date';
 	constructor(
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
@@ -65,7 +65,6 @@ export class MyJobItemComponent implements OnInit {
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
 		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
 		this.getWebsiteSettings();
-		this.setUpJobDetailsCard();
 	}
 
 	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {
@@ -95,6 +94,7 @@ export class MyJobItemComponent implements OnInit {
 			this.candidateCanUpdateJoiningDate = settings.job_seeker_can_update_joining_date;
 			this.canRescheduleInterview = settings.job_seeker_can_reschedule_interview;
 			this.setUpActionList();
+			this.setUpJobDetailsCard();
 		});
 	}
 
@@ -183,6 +183,9 @@ export class MyJobItemComponent implements OnInit {
 			case JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION:
 				this.withdrawJobApplication();
 				break;
+			case this.JOINING_DATE_KEY:
+				this.openUpdateJoiningDateModal();
+				break;
 			default:
 				break;
 		}
@@ -218,14 +221,32 @@ export class MyJobItemComponent implements OnInit {
 			{
 				title: 'job_seeker.job_posted_on',
 				value: this.jobItem?.job_post?.publishing_date,
+				canShow: true,
 			},
 			{
 				title: 'job_seeker.closes_on',
 				value: this.jobItem?.job_post?.extra_details?.expiry_date,
+				canShow: true,
 			},
 			{
 				title: 'job_seeker.applied_on',
 				value: this.jobItem?.created_at,
+				canShow: true,
+			},
+			{
+				title: 'job_seeker.joining_date_new',
+				value: this.lastOffer?.approved_by_jobseeker?.joining_date,
+				canShow:
+					this.lastOffer &&
+					this.lastOffer?.approved_by_jobseeker?.joining_date &&
+					this.currentStage?.actions?.length &&
+					this.jobItem?.job_offers?.length &&
+					this.candidateCanUpdateJoiningDate,
+				action: {
+					label: 'others.update',
+					icon: 'ri-calendar-event-line',
+					key: this.JOINING_DATE_KEY,
+				},
 			},
 		];
 	}

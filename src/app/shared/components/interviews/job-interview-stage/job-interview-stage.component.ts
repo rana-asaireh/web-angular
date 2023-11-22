@@ -292,6 +292,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				ariaLabelledBy: 'modal-basic-title',
 				centered: true,
 			});
+			modalReference.componentInstance.submitLabel = 'others.accept';
 			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.componentInstance.header = this.translate.instant(
 				'job_seeker.accept_interview_confirmation_title',

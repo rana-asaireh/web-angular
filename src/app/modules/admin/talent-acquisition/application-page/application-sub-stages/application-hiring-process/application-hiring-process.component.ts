@@ -52,7 +52,6 @@ import { EVALUATION_APPROVAL_STATUS, INACTIVE_INVIEWS_ACCOUNT } from '@shared/co
 import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import {
-	APPLICATION_STAGES,
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_SOURCE,
@@ -296,13 +295,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				stageToViewId = this.application.current_stage.stage._id;
 			}
 			this.isStagesActionsMessageVisible = this.stageToView
-				? this.stageToView?.name === APPLICATION_STAGES.REVIEWED ||
-				  this.stageToView?.name === APPLICATION_STAGES.APPLIED ||
-				  (!this.stageToView?.actions?.length && !this.stageToView?.fixed)
-				: this.application.current_stage.stage.name === APPLICATION_STAGES.REVIEWED ||
-				  this.application.current_stage.stage.name === APPLICATION_STAGES.APPLIED ||
-				  (!this.application?.current_stage?.actions?.length && !this.application?.current_stage?.stage?.fixed);
-
+				? !this.stageToView?.actions?.length
+				: !this.application?.current_stage?.actions?.length;
+			console.log(this.application?.current_stage);
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
 				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)

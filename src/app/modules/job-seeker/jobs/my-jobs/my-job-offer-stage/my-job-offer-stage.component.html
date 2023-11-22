@@ -1,15 +1,14 @@
 <div class="d-flex flex-wrap no-gutters p-3 row-gap-3 text-left" *ngIf="jobItem && activeOffer">
-	<div
-		class="d-flex flex-column align-items-center text-capitalize w-100 py-4 justify-content-center col-md-5 mt-5 bg-body"
-		*ngIf="!activeOffer.shared_with_candidate"
-	>
-		<i class="ri-article-line fs-60"></i>
-		<span class="font-weight-bold text-center w-100">
-			{{ 'job_seeker.no_shared_offers' | translate }}
+	<div class="d-flex flex-wrap align-items-center" *ngIf="!activeOffer.shared_with_candidate">
+		<div class="d-flex align-items-center bg-gray-700-light px-2 py-1 rounded">
+			<i class="ri-article-line fs-24"></i>
+		</div>
+		<span class="font-weight-bold mx-2">
+			{{ 'job_seeker.no_shared_offers_new' | translate }}
 		</span>
 	</div>
 	<div *ngIf="activeOffer.shared_with_candidate && checkIfCanSeeOffer()">
-		<div class="d-flex flex-row bg-body">
+		<div class="d-flex">
 			<div class="d-flex align-items-center bg-primary-5 px-2 rounded">
 				<i class="ri-article-line fs-24 text-primary"></i>
 			</div>
@@ -44,6 +43,7 @@
 			type="btn-secondary"
 			[block]="true"
 			class="w-lg-100"
+			*ngIf="activeOffer.shared_with_candidate && checkIfCanSeeOffer()"
 			(clicked)="previewOffer()"
 		></hyr-button>
 		<ng-container
@@ -81,7 +81,7 @@
 		*ngIf="activeOffer.approved_by_jobseeker.approved === 1 || activeOffer.approved_by_jobseeker.approved === 0"
 	>
 		<div class="d-flex align-items-center" *ngIf="activeOffer.approved_by_jobseeker.approved === 1">
-			<i class="ri-checkbox-circle-fill text-success fs-18 mr=1" aria-hidden="true"></i>
+			<i class="ri-checkbox-circle-fill text-success fs-18 mr-1" aria-hidden="true"></i>
 
 			<span class="text-success font-weight-bold">{{ 'job_seeker.accepted' | translate }}</span>
 		</div>

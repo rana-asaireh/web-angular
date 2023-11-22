@@ -22,6 +22,29 @@ export class MyJobsStatisticsComponent implements OnInit {
 	getStatistics(): void {
 		this.jobsService.getMyJobsStatistics().subscribe(data => {
 			this.statistics = data;
+			this.statistics = this.statistics.map((statistic: TranslatedStatisticsItem, index) => {
+				return this.getStatisticsCardStyle({ statistic, index });
+			});
 		});
+	}
+	getStatisticsCardStyle(data: { statistic: TranslatedStatisticsItem; index: number }): TranslatedStatisticsItem {
+		let styleObject!: { background: string; color: string };
+		switch (data.index) {
+			case 0:
+				styleObject = { background: 'bg-purple-100', color: 'text-purple' };
+				break;
+			case 1:
+				styleObject = { background: 'bg-warning-10', color: 'text-warning' };
+				break;
+			case 2:
+				styleObject = { background: 'bg-success-10', color: 'text-success' };
+				break;
+			case 3:
+				styleObject = { background: 'bg-danger-10', color: 'text-danger' };
+		}
+		return {
+			...data.statistic,
+			...styleObject,
+		};
 	}
 }
