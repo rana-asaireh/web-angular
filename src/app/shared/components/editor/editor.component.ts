@@ -12,7 +12,8 @@ import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 interface Window {
 	CKEDITOR_TRANSLATIONS?: any;
 }
-declare let CKEDITOR: CKEditor4.Editor;
+// eslint-disable-next-line
+declare var CKEDITOR: CKEditor4.Editor;
 @Component({
 	selector: 'hyr-editor',
 	templateUrl: './editor.component.html',
