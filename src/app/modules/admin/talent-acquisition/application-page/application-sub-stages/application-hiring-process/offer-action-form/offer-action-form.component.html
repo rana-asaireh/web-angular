@@ -1,54 +1,56 @@
 <section class="bg-white border-top h-100">
-	<div
-		*ngIf="
-			(!activeOffer ||
-				activeOffer?.approved_by_jobseeker?.approved === 0 ||
-				activeOffer?.approved_by_approvers === 0 ||
-				(this.activeOffer?.shared_with_approvers &&
-					!this.activeOffer?.shared_with_candidate &&
-					this.activeOffer?.approved_by_approvers === 1 &&
-					!this.activeOffer?.approvers?.length) ||
-				(!activeOffer?.shared_with_approvers && !activeOffer?.shared_with_candidate)) &&
-			!isOffersListShown
-		"
-	>
-		<hyr-offer-details-form
-			[editableMode]="editableMode"
-			[applicationId]="applicationId"
-			[jobPost]="jobPost"
-			[application]="application"
-			[isGenerateNewOfferDisabled]="isGenerateNewOfferDisabled"
-			[isGeneratingNewOfferLabel]="isGeneratingNewOfferLabel"
-			[isOfferEditModeActive]="isOfferEditModeActive"
-			(formSubmitted)="offerSubmitted($event)"
-			(isGenerateChanged)="isGenerateChanged($event)"
-			[stageName]="currentStageName"
-		></hyr-offer-details-form>
-	</div>
-	<div *ngIf="activeOffer && isOffersListShown">
-		<hyr-candidate-offer-letters-list
-			[stageToView]="stageToView"
-			[editableMode]="editableMode"
-			(offerShared)="offerShared($event)"
-			(offerApproversUpdated)="offerApproversUpdated($event)"
-			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
-			(offerUpdated)="getApplicationOffers()"
-			[activeOffer]="activeOffer"
-			[applicationId]="applicationId"
-			[application]="application"
-			[jobPost]="jobPost"
-			[currentStageId]="application.current_stage.stage._id"
-			[stageName]="currentStageName"
-		></hyr-candidate-offer-letters-list>
-	</div>
-	<div *ngIf="activeOffer && activeOffer.shared_with_approvers">
-		<hyr-status-approvals-list
-			[activeOffer]="activeOffer"
-			[stageName]="currentStageName"
-		></hyr-status-approvals-list>
-	</div>
-	<div *ngIf="activeOffer && activeOffer.shared_with_candidate">
-		<hyr-submitted-offer-status-card [activeOffer]="activeOffer" [stageName]="currentStageName">
-		</hyr-submitted-offer-status-card>
-	</div>
+	<ng-container *ngIf="loaded">
+		<div
+			*ngIf="
+				(!activeOffer ||
+					activeOffer.approved_by_jobseeker.approved === 0 ||
+					activeOffer.approved_by_approvers === 0 ||
+					(this.activeOffer.shared_with_approvers &&
+						!this.activeOffer.shared_with_candidate &&
+						this.activeOffer.approved_by_approvers === 1 &&
+						!this.activeOffer?.approvers?.length) ||
+					(!activeOffer.shared_with_approvers && !activeOffer.shared_with_candidate)) &&
+				!isOffersListShown
+			"
+		>
+			<hyr-offer-details-form
+				[editableMode]="editableMode"
+				[applicationId]="applicationId"
+				[jobPost]="jobPost"
+				[application]="application"
+				[isGenerateNewOfferDisabled]="isGenerateNewOfferDisabled"
+				[isGeneratingNewOfferLabel]="isGeneratingNewOfferLabel"
+				[isOfferEditModeActive]="isOfferEditModeActive"
+				(formSubmitted)="offerSubmitted($event)"
+				(isGenerateChanged)="isGenerateChanged($event)"
+				[stageName]="currentStageName"
+			></hyr-offer-details-form>
+		</div>
+		<div *ngIf="activeOffer && isOffersListShown">
+			<hyr-candidate-offer-letters-list
+				[stageToView]="stageToView"
+				[editableMode]="editableMode"
+				(offerShared)="offerShared($event)"
+				(offerApproversUpdated)="offerApproversUpdated($event)"
+				(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
+				(offerUpdated)="getApplicationOffers()"
+				[activeOffer]="activeOffer"
+				[applicationId]="applicationId"
+				[application]="application"
+				[jobPost]="jobPost"
+				[currentStageId]="application.current_stage.stage._id"
+				[stageName]="currentStageName"
+			></hyr-candidate-offer-letters-list>
+		</div>
+		<div *ngIf="activeOffer && activeOffer.shared_with_approvers">
+			<hyr-status-approvals-list
+				[activeOffer]="activeOffer"
+				[stageName]="currentStageName"
+			></hyr-status-approvals-list>
+		</div>
+		<div *ngIf="activeOffer && activeOffer.shared_with_candidate">
+			<hyr-submitted-offer-status-card [activeOffer]="activeOffer" [stageName]="currentStageName">
+			</hyr-submitted-offer-status-card>
+		</div>
+	</ng-container>
 </section>
