@@ -35,7 +35,9 @@
 					*ngFor="let lang of languages"
 					class="text-headings border-bottom border-primary border-top-0"
 				>
-					{{ lang.name }}
+					<span *ngIf="lang.name === 'Arabic'">{{ 'settings.dictionary.new_arabic' | translate }}</span>
+					<span *ngIf="lang.name === 'English'">{{ 'settings.dictionary.english' | translate }}</span>
+					<span *ngIf="lang.name != 'English' && lang.name != 'Arabic'">{{ lang.name }}</span>
 				</th>
 				<th scope="col" class="text-headings border-bottom border-primary border-top-0 text-right">
 					{{ 'settings.dictionary.actions' | translate }}

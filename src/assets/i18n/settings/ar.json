@@ -1552,6 +1552,7 @@
             "key": "مفتاح",
             "english": "إنجليزي",
             "arabic": "عربى",
+            "new_arabic": "عربي",
             "actions": "أجراءات",
             "add_new_dictionary": "أضف قاموسًا جديدًا",
             "edit_dictionary": "تحرير القاموس",
