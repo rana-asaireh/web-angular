@@ -32,6 +32,7 @@ export class EvaluationFormsListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	noEvaluationForms = false;
 
 	constructor(
 		private evaluationForms: EvaluationFormService,
@@ -80,10 +81,27 @@ export class EvaluationFormsListComponent implements OnInit {
 						forms.totalDocs,
 						forms.limit,
 					);
-					this.loading = false;
-					this.loaded = true;
-					this.forms = forms;
-					this.noResultsFound = !this.forms.docs.length;
+					this.evaluationForms
+						.getAll({
+							page: this.paginationService.pagination.page,
+							status: 'all',
+							name: '',
+						})
+						.subscribe((items: EvaluationForms) => {
+							this.noEvaluationForms = items?.totalDocs === 0;
+							this.loading = false;
+							this.loaded = true;
+							this.forms = forms;
+							this.noResultsFound = !forms?.docs || !forms?.docs?.length;
+						}),
+						() => {
+							this.loaded = true;
+							this.loading = false;
+							this.alertType = ALERT_TYPES.ERROR;
+							this.alertMessage = this.translateService.instant(
+								'settings.evaluation_form.loading_failed_message',
+							);
+						};
 				},
 				() => {
 					this.loaded = true;

@@ -1,4 +1,4 @@
-<div *ngIf="loaded && !forms?.docs?.length && !searchQuery.name" class="h-100 bg-white">
+<div *ngIf="loaded && !forms?.docs?.length && !searchQuery.name && noEvaluationForms" class="h-100 bg-white">
 	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
 	<div class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize">
 		<div class="fs-20 mb-5 text-headings">{{ 'settings.evaluation_form.list.header_text' | translate }}</div>
@@ -60,8 +60,8 @@
 				[canRestore]="canDelete"
 			></hyr-list-card>
 		</div>
-		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	</ng-container>
+	<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="forms"
 		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
