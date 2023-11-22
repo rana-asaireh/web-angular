@@ -15,6 +15,14 @@
 }
 
 ::ng-deep {
+	.multiple-days {
+		.ngb-dp-day {
+			margin: 0.5px;
+		}
+		.custom-day {
+			padding-top: 6px;
+		}
+	}
 	.date {
 		.dropdown-menu {
 			border-radius: $border-radius-lg !important;
@@ -46,6 +54,7 @@
 			font-weight: $font-weight-lighter !important;
 			opacity: 0.5;
 		}
+
 		.ngb-dp-weekdays {
 			background-color: var(--primary) !important;
 			padding: 0 0.813rem 0 0.813rem;
