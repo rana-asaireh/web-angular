@@ -206,7 +206,6 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.dateSelected.emit({ date: this.fromDate, input: this.input });
 			this.dateSelected.emit({ date: this.toDate, input: this.input });
 		}
-		console.log(this.dateSelected);
 	}
 
 	isHovered(date: NgbDate) {

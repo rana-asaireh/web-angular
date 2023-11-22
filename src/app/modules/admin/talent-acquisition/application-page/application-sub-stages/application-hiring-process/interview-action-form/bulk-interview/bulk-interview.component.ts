@@ -18,7 +18,7 @@ import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate, generateDateObject, getDateString } from '@shared/utilities/dates';
-import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
@@ -29,7 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
@@ -47,10 +47,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RescheduleInterviewRequestModalComponent } from '../reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
-export interface SelectedDates {
-	[key: string]: SelectedDate;
-}
+
 @Component({
 	selector: 'hyr-bulk-interview',
 	templateUrl: './bulk-interview.component.html',
