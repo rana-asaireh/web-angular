@@ -15,8 +15,6 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { SHARED_OFFERS_ACTIONS } from '@shared/constants/jobs';
-import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-actions-modal-v2',
@@ -33,7 +31,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() canViewEvaluationForms = false;
 	@Output() openAcceptOfferModal: EventEmitter<any> = new EventEmitter();
 	@Output() openRejectModal: EventEmitter<any> = new EventEmitter();
-
+	actionList!: { key: string; label: string; icon: string; color?: string }[];
 	canViewApplicationDocuments = false;
 	SharedOffersActions = {
 		[SHARED_OFFERS_ACTIONS.VIEW_CV]: () => this.downloadCV(this.jobSeeker?.cvs[0]?.file),
@@ -53,12 +51,66 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		private currentUserService: CurrentUserService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-		private modalService: NgbModal,
 		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
+	}
+
+	setUpActionsList(): void {
+		this.actionList = [
+			{
+				key: SHARED_OFFERS_ACTIONS.VIEW_CV,
+				label: 'man_power_plan.view_cv',
+				icon: 'ri-file-text-fill',
+			},
+			{
+				key: SHARED_OFFERS_ACTIONS.VIEW_PROFILE,
+				label: 'talent_acquisition.view_profile',
+				icon: 'ri-user-fill',
+			},
+			{
+				key: SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS,
+				label: 'talent_acquisition.view_job_details',
+				icon: 'ri-briefcase-4-fill',
+			},
+
+			...(this.canViewEvaluationForms
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM,
+							label: 'talent_acquisition.view_evaluation_forms',
+							icon: 'ri-file-2-fill',
+						},
+				  ]
+				: []),
+			...(this.canViewApplicationDocuments && !this.isSharedProfile
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS,
+							label: 'talent_acquisition.view_uploaded_documents',
+							icon: 'ri-file-copy-2-fill',
+						},
+				  ]
+				: []),
+			...(this.isCanAcceptRejectOffer && !this.isSharedWithCandidate && !this.isSharedProfile
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.ACCEPT,
+							label: 'talent_acquisition.accept',
+							icon: 'ri-checkbox-circle-fill',
+							color: 'text-success',
+						},
+						{
+							key: SHARED_OFFERS_ACTIONS.REJECT,
+							label: 'talent_acquisition.reject',
+							icon: 'ri-close-circle-fill',
+							color: 'text-danger',
+						},
+				  ]
+				: []),
+		];
 	}
 
 	initRoles(): void {
@@ -68,6 +120,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		this.canViewApplicationDocuments = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
 		);
+		this.setUpActionsList();
 	}
 
 	viewProfile(userId: string): void {
@@ -107,64 +160,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 				this.talentAcquisitionService.openApplicantDocumentsService(documents);
 			});
 	}
-
-	openActionsModal(): void {
-		const modal = this.modalService.open(ActionsSheetModalComponent, { size: 'md' });
-		modal.componentInstance.actionsList = [
-			{
-				key: SHARED_OFFERS_ACTIONS.VIEW_CV,
-				label: 'man_power_plan.view_cv',
-				icon: 'ri-file-text-line',
-			},
-			{
-				key: SHARED_OFFERS_ACTIONS.VIEW_PROFILE,
-				label: 'talent_acquisition.view_profile',
-				icon: 'ri-user-line',
-			},
-			{
-				key: SHARED_OFFERS_ACTIONS.VIEW_JOB_DETAILS,
-				label: 'talent_acquisition.view_job_details',
-				icon: 'ri-briefcase-4-fill',
-			},
-
-			...(this.canViewEvaluationForms
-				? [
-						{
-							key: SHARED_OFFERS_ACTIONS.VIEW_EVALUATION_FORM,
-							label: 'talent_acquisition.view_evaluation_forms',
-							icon: 'ri-file-2-line',
-						},
-				  ]
-				: []),
-			...(this.canViewApplicationDocuments && !this.isSharedProfile
-				? [
-						{
-							key: SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS,
-							label: 'talent_acquisition.view_uploaded_documents',
-							icon: 'ri-file-copy-2-line',
-						},
-				  ]
-				: []),
-			...(this.isCanAcceptRejectOffer && !this.isSharedWithCandidate && !this.isSharedProfile
-				? [
-						{
-							key: SHARED_OFFERS_ACTIONS.ACCEPT,
-							label: 'talent_acquisition.accept',
-							icon: 'ri-checkbox-circle-fill',
-							color: 'text-success',
-						},
-						{
-							key: SHARED_OFFERS_ACTIONS.REJECT,
-							label: 'talent_acquisition.reject',
-							icon: 'ri-close-circle-fill',
-							color: 'text-danger',
-						},
-				  ]
-				: []),
-		];
-
-		modal.componentInstance.actionClicked.subscribe(({ action }: { action: { key: string } }) => {
-			this.SharedOffersActions[action?.key]?.();
-		});
+	actionClicked({ action }: { action: { key: string } }): void {
+		this.SharedOffersActions[action?.key]?.();
 	}
 }

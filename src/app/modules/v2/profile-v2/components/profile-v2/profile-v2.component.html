@@ -26,5 +26,25 @@
 			(actionClicked)="actionLookup($event)"
 			[activeSectionIndex]="activeSectionIndex"
 		></hyr-profile-schema-builder>
+		<hyr-primary-card-wrapper class="action-bar" *ngIf="applicationId" [withPadding]="false" [showHeader]="false">
+			<ng-template #itemTemplate>
+				<div class="position-stickey w-100 p-3 bg-white d-flex justify-content-end">
+					<div class="mr-2">
+						<hyr-button
+							label="talent_acquisition.accept"
+							type="btn-green-light"
+							(clicked)="openAcceptRejectModal(true)"
+						></hyr-button>
+					</div>
+					<div>
+						<hyr-button
+							label="talent_acquisition.reject"
+							type="btn-pink-light"
+							(clicked)="openAcceptRejectModal(false)"
+						></hyr-button>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 </div>

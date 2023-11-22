@@ -35,6 +35,8 @@ export class AcceptProfileModalComponent implements OnInit {
 	};
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.accept_profile',
+		submitLabel: 'others.save',
+		closeLabel: 'others.cancel',
 	};
 	comment: DynamicInput | undefined;
 

@@ -366,6 +366,7 @@
         "submit_for_approvers": "إرسال للمعتمدين",
         "generate_new_offer_letter": "إنشاء خطاب عرض جديد",
         "reason": "سبب",
+        "reason?": "السبب؟",
         "status_of_approvals": "حالة الموافقات",
         "offer_information": "معلومات العرض",
         "select_offer_letter": "اختيار خطاب العرض",
