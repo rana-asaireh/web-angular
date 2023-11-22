@@ -243,3 +243,4 @@ export const PROFILE_SOCIAL_MEDIA = {
 
 export const LAZY_LOADING_SECTION = 'lazy-loading-section';
 export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
+export const NOT_AVAILABLE = 'N/A';
