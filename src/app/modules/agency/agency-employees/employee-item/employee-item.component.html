@@ -20,7 +20,7 @@
 		</hyr-button>
 		<hyr-button
 			(clicked)="deleteEmployee.emit(employee)"
-			type="btn-outline-danger"
+			[type]="employee.deleted ? 'btn-outline-dark' : 'btn-outline-danger'"
 			[icon]="employee.deleted ? 'ri-history-fill' : 'ri-delete-bin-5-fill'"
 		>
 		</hyr-button>
