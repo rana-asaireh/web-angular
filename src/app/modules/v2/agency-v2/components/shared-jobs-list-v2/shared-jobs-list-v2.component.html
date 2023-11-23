@@ -1,10 +1,26 @@
-<div class="d-flex flex-column my-3 no-gutters px-2">
+<div class="d-flex flex-column my-3 no-gutters">
 	<hyr-page-header-wrapper
 		[canShowFilter]="true"
 		[canShowSearch]="true"
 		(filterClicked)="isFilterShown = true"
 		(resetSearch)="reset($event)"
 	>
+		<ng-template #item>
+			<div
+				class="d-flex justify-content-end w-lg-100"
+				*ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY"
+			>
+				<hyr-button
+					label="agency.download_cv_template"
+					type="btn-secondary"
+					size="btn-lg"
+					class="w-lg-100"
+					[block]="true"
+					icon="ri-download-line"
+					(clicked)="downloadBulkCvTemplate()"
+				></hyr-button>
+			</div>
+		</ng-template>
 	</hyr-page-header-wrapper>
 	<hyr-offcanvas-wrapper
 		[offcanvasSchema]="offcanvasSchema"
@@ -13,6 +29,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#sharedJobsFilterBuilder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="agencySharedJobsSchema"
@@ -21,28 +38,33 @@
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
+	<hyr-primary-spinner
+		*ngIf="!sharedJobsList"
+		class="d-flex align-items-center justify-content-center min-vh-100 text-primary"
+		size="spinner-lg"
+	></hyr-primary-spinner>
 	<div class="col-12">
-		<div class="d-flex justify-content-end" *ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY">
-			<hyr-button
-				class="w-100 w-sm-auto mt-2 mt-md-0"
-				label="agency.download_cv_template"
-				(clicked)="downloadBulkCvTemplate()"
-			></hyr-button>
-		</div>
-		<hyr-spinner *ngIf="!sharedJobsList"></hyr-spinner>
-		<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-2 row-cols-xxl-2 mt-3 mx-n2">
+		<div class="d-md-flex flex-md-wrap align-items-stretch row-cols-xl-2 mt-3 mx-n3 px-2">
 			<hyr-primary-card-wrapper
 				[showHeader]="false"
 				[withPadding]="false"
-				class="w-100 px-2 py-1 d-block"
+				class="w-100 py-1 px-2 d-block"
 				*ngFor="let sharedJob of sharedJobsList?.docs"
 			>
 				<ng-template #itemTemplate>
-					<hyr-shared-job-item [sharedJob]="sharedJob" [agency]="agencyId"></hyr-shared-job-item>
+					<hyr-shared-job-item
+						[sharedJob]="sharedJob"
+						[agency]="agencyId"
+						(cvAdded)="this.loadSharedJobs(paginationService.pagination.page)"
+					></hyr-shared-job-item>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="h-100"></hyr-no-results-found>
+		<hyr-no-results-found
+			[noResultsFound]="noResultsFound"
+			wraperClasses="h-100"
+			class="mt-3"
+		></hyr-no-results-found>
 		<hyr-pagination
 			*ngIf="sharedJobsList"
 			(valueChange)="changePage($event)"

@@ -4,7 +4,7 @@
 	[class.ng-has-value]="hasValue"
 	class="ng-select-container dropdown-lg"
 	[class.fit-height-content]="multiple"
-	[ngClass]="[field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : 'is-untouched']"
+	[ngClass]="[isInvalid ? 'is-invalid' : 'is-untouched']"
 >
 	<div class="ng-value-container">
 		<div class="ng-placeholder">{{ placeholder | translate }}</div>
@@ -134,7 +134,7 @@
 		</div>
 
 		<div
-			class="ng-option fs-15 px-1"
+			class="ng-option fs-15 px-3"
 			[class.ng-option-marked]="!itemsList.markedItem"
 			(mouseover)="itemsList.unmarkItem()"
 			role="option"

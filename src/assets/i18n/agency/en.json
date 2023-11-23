@@ -101,6 +101,7 @@
         "institute_name":"{{name}} institute",
         "attachment":"Attachment",
         "start_date":"Start Date",
-        "salary_percentage_range":"Salary percentage range"
+        "salary_percentage_range":"Salary percentage range",
+        "profile":"Profile"
     }
 }

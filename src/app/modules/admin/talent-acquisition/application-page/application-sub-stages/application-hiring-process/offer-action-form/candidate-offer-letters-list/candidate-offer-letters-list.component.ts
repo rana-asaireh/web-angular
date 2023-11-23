@@ -61,6 +61,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
+		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
+			return stage._id === this.application?.current_stage.stage._id;
+		});
 		this.showStageToView();
 	}
 

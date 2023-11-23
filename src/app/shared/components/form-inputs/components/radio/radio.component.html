@@ -1,5 +1,5 @@
 <div
-	class="d-flex"
+	class="d-flex row-gap-1"
 	[ngClass]="[
 		input.config?.direction || '',
 		input.config?.vertical ? 'flex-column' : 'flex-row',
@@ -10,7 +10,8 @@
 	[formGroup]="form"
 	*ngIf="!input.config?.isNgbRadio"
 >
-	<div
+	<label
+		[for]="radio.key"
 		class="custom-control custom-radio"
 		[ngClass]="{
 			'mr-4': !last && input.config?.radioStyle !== 'individualBackground',
@@ -56,7 +57,7 @@
 			</span>
 			<img style="height: 32px" *ngIf="radio.imageSrc" [src]="radio.imageSrc" />
 		</label>
-	</div>
+	</label>
 </div>
 
 <!-- ngb radio -->

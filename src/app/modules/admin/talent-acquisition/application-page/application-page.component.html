@@ -127,7 +127,7 @@
 							</p>
 							<p class="text-color"><hyr-date [date]="application?.jobseeker?.created_at"></hyr-date></p>
 						</div>
-						<div>
+						<div *ngIf="application?.jobseeker?.last_login_date">
 							<p class="font-weight-bold mb-1">{{ 'talent_acquisition.last_seen' | translate }}</p>
 							<p class="text-color">
 								<hyr-date [date]="application?.jobseeker?.last_login_date"></hyr-date>

@@ -21,7 +21,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { upperCase } from '@shared/utilities/string';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
@@ -49,8 +48,11 @@ export class TalentAcquisitionService {
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
 		REVIEWED_STAGES: 'Applications Received By Stage',
-		SUCCESS_RATIO: 'Success Ratio',
-		DAYS_TO_HIRE: 'Days To Hire',
+		SUCCESS_RATIO: 'success_ratio',
+		DAYS_TO_HIRE: 'days_to_hire',
+		AVG_COST_PER_HIRE: 'avg_cost_per_hire',
+		RECRUITMENT_FUNNEL: 'Recruitment Funnel',
+		LENGTH_OF_RECRUITMENT_FUNNEL: 'lengthOfRecruitmentProcess',
 	};
 
 	propagatestageToViewObservable(stageToView: Stage): void {
@@ -60,7 +62,6 @@ export class TalentAcquisitionService {
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
-		private translateFieldService: TranslateFieldService,
 		private translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
 		private modalService: NgbModal,
@@ -610,53 +611,13 @@ export class TalentAcquisitionService {
 	}
 
 	getApplicantAnalysis(jobId: string): Observable<any> {
-		const otherBars = [
-			this.MORE_ANALYSIS.REVIEWED_STAGES,
-			this.MORE_ANALYSIS.SUCCESS_RATIO,
-			this.MORE_ANALYSIS.DAYS_TO_HIRE,
-		];
-
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
 			map((data: any) => {
-				const otherBarsData = data.filter((item: any) => {
-					return otherBars.includes(item.name);
+				let idealObject = {};
+				data.forEach((item: any): any => {
+					idealObject = { ...idealObject, ...item };
 				});
-
-				const mainBarsData = data.filter((item: any) => {
-					return !otherBars.includes(item.name);
-				});
-
-				mainBarsData.forEach((item: any) => {
-					item.name = this.translateFieldService.translateField(item, 'name');
-					if (Array.isArray(item.values)) {
-						item.values?.forEach((value: any) => {
-							if (value.name === 'Unknown') {
-								value.name = this.translateService.instant('others.unknown');
-							} else if (!value.translations) {
-								if (item.name !== 'Applications Received By Age Group') {
-									value.name = this.translateService.instant(`others.${value.name}`);
-								}
-							} else {
-								value.name = this.translateFieldService.translateField(value);
-							}
-						});
-					}
-				});
-				// calculate total and other value
-				mainBarsData.forEach((value: any) => {
-					value.total = 0;
-					value.values.forEach((item: any) => {
-						value.total += Number(item.percentage);
-					});
-
-					if (100 - Math.ceil(value.total)) {
-						value.values.push({
-							name: this.translateService.instant('others.other'),
-							percentage: 100 - value.total,
-						});
-					}
-				});
-				return { mainBarsData, otherBarsData };
+				return idealObject;
 			}),
 		);
 	}

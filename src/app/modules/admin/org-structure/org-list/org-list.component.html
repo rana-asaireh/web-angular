@@ -30,8 +30,12 @@
 			<div class="col-12 px-0 py-2" *ngFor="let orgItem of organizationList.docs; let index = index">
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true">
 					<ng-template #itemTemplate>
-						<div class="d-flex justify-content-between gap-2 py-2 text-left">
-							<hyr-org-profile-info [orgItem]="orgItem" [steps]="orgItem.levels"></hyr-org-profile-info>
+						<div class="d-flex justify-content-between gap-2 py-2 text-left w-100">
+							<hyr-org-profile-info
+								[orgItem]="orgItem"
+								[steps]="orgItem.levels"
+								class="w-100"
+							></hyr-org-profile-info>
 							<div class="d-flex flex-row justify-content-md-end mt-3 mt-md-0">
 								<div class="mx-1" *ngIf="canUpdateUnit && !orgItem.deleted">
 									<hyr-button

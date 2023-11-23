@@ -177,10 +177,6 @@ export class JobAnalyticsComponent implements OnInit {
 				},
 			];
 
-			this.percentagesGender = this.dashboardV2Service.formatGenderPayload(
-				this.allData?.percentages?.applications?.gender?.buckets,
-			);
-
 			this.allData.common_keywords = this.allData?.search?.common_keywords?.docs?.map((item: any) => {
 				return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
 			});

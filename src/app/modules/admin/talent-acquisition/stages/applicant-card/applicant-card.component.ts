@@ -1,9 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { Stage } from '@shared/models/stages.model';
@@ -15,6 +12,8 @@ import { ChecklistWithUploadModalComponent } from '../../application-page/applic
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -25,7 +24,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() applicantData!: Applicant;
 	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
-	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
 	@Input() openApplicationDetails = true;
 	@Input() hideTags = false;
@@ -41,30 +39,22 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
 	hasPendingInterview = false;
-	selectApplicant = new Checkbox({
-		key: 'selectApplicant',
-		label: '',
-		value: this.isSelected,
-		config: {
-			hideTopLabel: true,
-		},
-	});
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+	numberOfSkillsToShow = 3;
 
 	constructor(
 		private router: Router,
-		private inputsGenerator: InputsGeneratorService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
 		this.canViewApplicantDetails =
@@ -90,11 +80,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		if (simpleChanges.applicantData) {
 			this.setCurrentStage();
 		}
-
-		if (simpleChanges?.isSelected?.currentValue !== undefined) {
-			this.selectApplicant.value = simpleChanges.isSelected.currentValue;
-			this.formGroup?.controls?.selectApplicant?.setValue(simpleChanges.isSelected.currentValue);
-		}
 	}
 
 	setCurrentStage(): void {
@@ -113,8 +98,15 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	confirmRemoveTag(index: number): void {
-		this.applicantData.jobseeker.tags.splice(index as number, 1);
-		this.submitTags(this.applicantData.jobseeker.tags);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			`talent_acquisition.are_you_sure_want_to_remove_this_tag`,
+		);
+		modal.componentInstance.header = this.translateService.instant(`man_power_plan.delete`);
+		modal.result.then(() => {
+			this.applicantData.jobseeker.tags.splice(index as number, 1);
+			this.submitTags(this.applicantData.jobseeker.tags);
+		});
 	}
 
 	showAddTagsModal(): void {
@@ -138,6 +130,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	submitTags(tags: any): void {
+		this.closeModal();
 		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe(
 			(data: any) => {
 				this.formatTags(data);
@@ -163,12 +156,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			item?.name ||
 			''
 		);
-	}
-
-	checkboxUpdated(event: any): void {
-		this.applicantData.selected = event.control.value;
-		this.isSelected = event.control.value;
-		this.applicantToggled.emit(this.applicantData._id);
 	}
 
 	openApplication(): void {

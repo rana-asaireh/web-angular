@@ -13,8 +13,6 @@ import { PublishedPostItemComponent } from './job-posts-list/published-post-wrap
 import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { InterviewItemComponent } from './job-posts-list/scheduled-interviews/interview-item/interview-item.component';
-import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
-import { SharedApplicationItemComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item.component';
 import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
 import { NominatedCandidateItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/nominated-candidate-item/nominated-candidate-item.component';
 import { JobSubmitComponent } from './job-posts-list/job-submit/job-submit/job-submit.component';
@@ -22,8 +20,7 @@ import { VacancySubmitFormComponent } from './job-posts-list/job-submit/job-subm
 import { JobPostNominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/job-post-nomination-form.component';
 import { JobPostFieldComponent } from './job-posts-list/job-submit/job-post-field/job-post-field.component';
 import { NominatedCandidateItemWrapperComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/nominated-candidate-item-wrapper.component';
-import { HiringManagerEvaluationResultsComponent } from './job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
-import { SharedApplicationItemStatusComponent } from './job-posts-list/shared-applications-list/shared-application-item/shared-application-item-status/shared-application-item-status.component';
+import { HiringManagerEvaluationResultsComponent } from './job-posts-list/shared-applications-list/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { CopyJobPostModalComponent } from './job-posts-list/job-actions/copy-job-post-modal/copy-job-post-modal.component';
 import { JobPostImportComponent } from './job-posts-list/job-post-import/job-post-import.component';
 import { JobPostImportModalComponent } from './job-posts-list/job-post-import/job-post-import-modal/job-post-import-modal.component';
@@ -60,8 +57,6 @@ const components = [
 	JobPostDetailsPageComponent,
 	ReasonForRejectionComponent,
 	InterviewItemComponent,
-	SharedApplicationsListComponent,
-	SharedApplicationItemComponent,
 	JobPostNominationFormComponent,
 	NominatedCandidateItemComponent,
 	NominatedCandidateItemActionsComponent,
@@ -69,7 +64,6 @@ const components = [
 	VacancySubmitFormComponent,
 	NominatedCandidateItemWrapperComponent,
 	HiringManagerEvaluationResultsComponent,
-	SharedApplicationItemStatusComponent,
 	CopyJobPostModalComponent,
 	JobPostImportComponent,
 	JobPostImportModalComponent,

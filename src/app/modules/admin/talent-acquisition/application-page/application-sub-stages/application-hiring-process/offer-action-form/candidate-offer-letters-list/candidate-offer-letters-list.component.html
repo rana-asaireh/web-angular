@@ -1,68 +1,54 @@
 <div class="w-100" *ngIf="activeOffer">
-	<div class="d-flex flex-column row-gap-2 w-100">
-		<div class="d-flex flex-column flex-wrap">
-			<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
-			<span class="fs-14 mb-1">
-				{{ 'talent_acquisition.requested_at' | translate }}
-				<hyr-date [date]="activeOffer.created_at"></hyr-date>
-			</span>
-			<span class="d-flex flex-md-nowrap fs-14">
-				{{ 'talent_acquisition.created_by' | translate }}: {{ activeOffer.created_by | fullName }}
-			</span>
-		</div>
-		<div class="d-flex flex-wrap gap-2 mt-3 mt-lg-0 px-md-0">
-			<hyr-button
-				[label]="'job_seeker.preview_offer_stage' | translate: { stageName }"
-				(clicked)="previewOffer(OFFER_TYPE.OFFER_LETTER)"
-				type="btn-secondary"
-				size="btn-lg"
-			>
-			</hyr-button>
-			<hyr-button
-				*ngIf="withRoutingDoc && activeOffer.routing_doc_file"
-				label="job_seeker.preview_routing_doc"
-				(clicked)="previewOffer(OFFER_TYPE.ROUTING_DOC)"
-				type="btn-secondary"
-				size="btn-lg"
-			>
-			</hyr-button>
-			<hyr-button
-				*ngIf="canShareOfferToApprovers() && editableMode"
-				label="talent_acquisition.share_with_approvers"
-				(clicked)="showShareOfferModal(activeOffer._id, true)"
-				type="btn-secondary"
-				size="btn-lg"
-			></hyr-button>
-			<hyr-button
-				*ngIf="canShareOfferToCandidate() && editableMode"
-				label="talent_acquisition.share_with_candidate"
-				(clicked)="showShareOfferModal(activeOffer._id, false)"
-				type="btn-secondary"
-				size="btn-lg"
-			></hyr-button>
-			<hyr-button
-				*ngIf="
-					canShareOfferToCandidate() && this.currentStageClone?.on_site_candidate_signature && editableMode
-				"
-				label="talent_acquisition.on_site_candidate_signature"
-				(clicked)="showSignatureModal(activeOffer._id)"
-				type="btn-secondary"
-				size="btn-lg"
-			></hyr-button>
-			<hyr-button
-				[label]="'talent_acquisition.re_generate_new_stage_name' | translate: {stageName}"
-				*ngIf="canGenerateNewOffer() && editableMode"
-				(clicked)="regenerateNewOffer()"
-				type="btn-secondary"
-				size="btn-lg"
-			></hyr-button>
-			<hyr-button
-				[label]="'talent_acquisition.stage_name_offers_history' | translate: {stageName}"
-				(clicked)="showOffersHistoryModal()"
-				type="btn-secondary"
-				size="btn-lg"
-			></hyr-button>
-		</div>
+	<div class="d-flex flex-wrap gap-2 mt-3 mt-lg-0 px-md-0">
+		<hyr-button
+			[label]="'job_seeker.preview_offer_stage' | translate: { stageName }"
+			(clicked)="previewOffer(OFFER_TYPE.OFFER_LETTER)"
+			type="btn-secondary"
+			size="btn-lg"
+		>
+		</hyr-button>
+		<hyr-button
+			*ngIf="withRoutingDoc && activeOffer.routing_doc_file"
+			label="job_seeker.preview_routing_doc"
+			(clicked)="previewOffer(OFFER_TYPE.ROUTING_DOC)"
+			type="btn-secondary"
+			size="btn-lg"
+		>
+		</hyr-button>
+		<hyr-button
+			*ngIf="canShareOfferToApprovers() && editableMode"
+			label="talent_acquisition.share_with_approvers"
+			(clicked)="showShareOfferModal(activeOffer._id, true)"
+			type="btn-secondary"
+			size="btn-lg"
+		></hyr-button>
+		<hyr-button
+			*ngIf="canShareOfferToCandidate() && editableMode"
+			label="talent_acquisition.share_with_candidate"
+			(clicked)="showShareOfferModal(activeOffer._id, false)"
+			type="btn-secondary"
+			size="btn-lg"
+		></hyr-button>
+		<hyr-button
+			*ngIf="canShareOfferToCandidate() && this.currentStageClone?.on_site_candidate_signature && editableMode"
+			label="talent_acquisition.on_site_candidate_signature"
+			(clicked)="showSignatureModal(activeOffer._id)"
+			type="btn-secondary"
+			size="btn-lg"
+		></hyr-button>
+		<hyr-button
+			[label]="'talent_acquisition.re_generate_new_stage_name' | translate: {stageName}"
+			*ngIf="canGenerateNewOffer() && editableMode"
+			(clicked)="regenerateNewOffer()"
+			type="btn-secondary"
+			size="btn-lg"
+		></hyr-button>
+		<hyr-button
+			[label]="'talent_acquisition.stage_name_offers_history' | translate: {stageName}"
+			(clicked)="showOffersHistoryModal()"
+			type="btn-secondary"
+			size="btn-lg"
+		></hyr-button>
 	</div>
 
 	<!--offers history modal-->
