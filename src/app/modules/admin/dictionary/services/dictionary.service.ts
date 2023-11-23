@@ -2,8 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { CategoryDictionaryItemsGetModel, Dictionary, DictionaryLanguage } from '@shared/models/dictionary.model';
+import {
+	CategoryDictionaryItemsGetModel,
+	Dictionary,
+	DictionaryCategory,
+	DictionaryItemGetModel,
+	DictionaryLanguage,
+} from '@shared/models/dictionary.model';
 import { Injectable } from '@angular/core';
+import { removeNonWord, sentenceCase } from '@shared/utilities/string';
 const en = require('src/assets/dist/en.json');
 const ar = require('src/assets/dist/ar.json');
 
@@ -45,10 +52,15 @@ export class DictionaryService {
 		);
 	}
 
-	getCategories(): Observable<string[]> {
-		return this.http.get(apiPaths.admin.dictionary.categories).pipe(
-			map((data: any) => {
-				return data;
+	getCategories(): Observable<DictionaryCategory[]> {
+		return this.http.get<string[]>(apiPaths.admin.dictionary.categories).pipe(
+			map((data: string[]) => {
+				return data.map(category => {
+					return {
+						label: sentenceCase(removeNonWord(category, ' ')),
+						category,
+					};
+				});
 			}),
 		);
 	}
@@ -97,5 +109,18 @@ export class DictionaryService {
 				return data;
 			}),
 		);
+	}
+
+	getTranslations(params: { [key: string]: string | number }): Observable<CategoryDictionaryItemsGetModel> {
+		return this.http
+			.get<CategoryDictionaryItemsGetModel>(apiPaths.admin.dictionary.getTranslations, { params })
+			.pipe(
+				map((data: CategoryDictionaryItemsGetModel) => {
+					data.docs.forEach((value: DictionaryItemGetModel) => {
+						value.category = sentenceCase(removeNonWord(value.category, ' '));
+					});
+					return data;
+				}),
+			);
 	}
 }

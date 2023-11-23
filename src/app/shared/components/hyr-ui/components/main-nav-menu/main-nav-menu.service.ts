@@ -1,4 +1,4 @@
-import { EventEmitter, Injectable, Output } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { MainNavItem } from '@shared/models/main-nav.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
@@ -18,16 +18,8 @@ export class MainNavMenuService {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
-
 	dictionaryCategories: string[] = [];
-	getMainNavSections(
-		dictionaryCategories: {
-			link: string;
-			title: string;
-		}[],
-		websiteSettings: WebsiteSettings,
-	): MainNavItem[] {
+	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
 		return [
 			{
 				section: 'dashboard',
@@ -796,14 +788,6 @@ export class MainNavMenuService {
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
-						children: dictionaryCategories.map(category => {
-							return {
-								title: `settings.dictionary.${category.title}`,
-								link: `/admin/dictionary/${category.link}`,
-								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
-								isDictionaryCategory: true,
-							};
-						}),
 					},
 					{
 						title: 'assessment_builder.assessment_builder',
@@ -899,10 +883,6 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 		];
-	}
-
-	reloadDictionaryCategories(): void {
-		this.reloadDictionaryCategoriesEvent.emit();
 	}
 
 	triggerMainNavDisplay(showMainNav: boolean): void {

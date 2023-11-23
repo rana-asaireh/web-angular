@@ -2,6 +2,9 @@
 	<ng-template #itemTemplate>
 		<div class="text-headings">
 			<div class="my-3">
+				<hyr-dynamic-input-painter [inputData]="category" [formGroup]="form"></hyr-dynamic-input-painter>
+			</div>
+			<div class="my-3">
 				<hyr-form-input [input]="key" [form]="form"></hyr-form-input>
 			</div>
 			<div class="my-3" *ngFor="let languageSchema of languageSchemas">

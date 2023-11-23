@@ -581,6 +581,7 @@ export const apiPaths = {
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
 			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
+			getTranslations: `${environment.apiPath}/dictionary/translations`
 		},
 		evaluationFormLayouts: {
 			create: `${environment.apiPath}/evaluation-from-layouts`,
