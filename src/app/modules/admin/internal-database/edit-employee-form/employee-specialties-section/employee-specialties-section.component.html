@@ -1,90 +1,101 @@
 <div>
-	<hyr-primary-card-wrapper [showHeader]="false">
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex justify-content-between align-items-center">
-				<div class="font-weight-bold">
-					{{ 'internal_database.specialties' | translate }}
+			<div class="py-3">
+				<div class="d-flex justify-content-between align-items-center px-3">
+					<div class="font-weight-bold">
+						{{ 'internal_database.specialties' | translate }}
+					</div>
+					<div class="d-flex">
+						<hyr-button
+							[icon]="tableCollapsed ? 'ri-add-fill' : 'ri-subtract-line'"
+							type="btn-secondary"
+							(click)="collapse.toggle()"
+							[attr.aria-expanded]="!tableCollapsed"
+							aria-controls="collapseExample"
+						></hyr-button>
+						<hyr-button
+							*ngIf="isEditMode"
+							(click)="showFormModal(false)"
+							label="internal_database.add_more"
+							class="ml-2"
+						></hyr-button>
+					</div>
 				</div>
-				<div class="d-flex">
-					<hyr-button
-						[icon]="tableCollapsed ? 'ri-add-fill' : 'ri-subtract-line'"
-						type="btn-secondary"
-						(click)="collapse.toggle()"
-						[attr.aria-expanded]="!tableCollapsed"
-						aria-controls="collapseExample"
-					></hyr-button>
-					<hyr-button
-						*ngIf="isEditMode"
-						(click)="showFormModal(false)"
-						label="internal_database.add_more"
-						class="ml-2"
-					></hyr-button>
+				<div #collapse="ngbCollapse" [(ngbCollapse)]="tableCollapsed" class="w-100">
+					<div class="table-responsive px-3 pt-3">
+						<table class="w-100 table-container fs-12" *ngIf="specialtyItems?.length">
+							<tr>
+								<th scope="col" class="heading-color table-header-item text-capitalize">
+									<div class="width-max-content">
+										{{ 'internal_database.specialty' | translate }}
+									</div>
+								</th>
+								<th scope="col" class="heading-color table-header-item text-capitalize">
+									<div class="width-max-content">
+										{{ 'internal_database.specialty_type' | translate }}
+									</div>
+								</th>
+								<th scope="col" class="heading-color table-header-item text-capitalize">
+									<div class="width-max-content">
+										{{ 'internal_database.specialty_level' | translate }}
+									</div>
+								</th>
+								<th
+									scope="col"
+									class="heading-color table-header-item text-capitalize text-right"
+									*ngIf="isEditMode"
+								>
+									<div class="width-max-content ml-auto">
+										{{ 'internal_database.action' | translate }}
+									</div>
+								</th>
+							</tr>
+							<tbody>
+								<tr *ngFor="let specialtyItem of specialtyItems; index as i" class="table-row">
+									<td
+										class="text-color table-truncate-cell-lg"
+										[title]="specialtyItem.specialty.name"
+									>
+										{{ specialtyItem.specialty.name || '-' }}
+									</td>
+									<td
+										class="text-color table-truncate-cell-lg"
+										[title]="specialtyItem.specialty_type.name"
+									>
+										{{ specialtyItem.specialty_type.name || '-' }}
+									</td>
+									<td
+										class="text-color table-truncate-cell-lg"
+										[title]="specialtyItem.specialty_level.name"
+									>
+										{{ specialtyItem.specialty_level.name || '-' }}
+									</td>
+									<td class="d-flex justify-content-end text-right" *ngIf="isEditMode">
+										<hyr-button
+											class="mx-2"
+											type="btn-outline-dark"
+											icon="ri-pencil-fill"
+											(clicked)="onEditItem(i)"
+										></hyr-button>
+										<hyr-button
+											type="btn-outline-danger"
+											icon="ri-delete-bin-fill"
+											(clicked)="removeItem(i)"
+										></hyr-button>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<hyr-no-results-found
+							[withMinVH100]="false"
+							[noResultsFound]="!specialtyItems?.length"
+							*ngIf="!specialtyItems?.length"
+						>
+						</hyr-no-results-found>
+					</div>
 				</div>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-	<div #collapse="ngbCollapse" [(ngbCollapse)]="tableCollapsed" class="w-100">
-		<div class="table-responsive mt-1 fs-12">
-			<table class="w-100 table-container" *ngIf="specialtyItems?.length">
-				<tr>
-					<th scope="col" class="heading-color table-header-item text-capitalize">
-						<div class="width-max-content">
-							{{ 'internal_database.specialty' | translate }}
-						</div>
-					</th>
-					<th scope="col" class="heading-color table-header-item text-capitalize">
-						<div class="width-max-content">
-							{{ 'internal_database.specialty_type' | translate }}
-						</div>
-					</th>
-					<th scope="col" class="heading-color table-header-item text-capitalize">
-						<div class="width-max-content">
-							{{ 'internal_database.specialty_level' | translate }}
-						</div>
-					</th>
-					<th
-						scope="col"
-						class="heading-color table-header-item text-capitalize text-right"
-						*ngIf="isEditMode"
-					>
-						<div class="width-max-content ml-auto">
-							{{ 'internal_database.action' | translate }}
-						</div>
-					</th>
-				</tr>
-				<tbody>
-					<tr *ngFor="let specialtyItem of specialtyItems; index as i" class="table-row">
-						<td class="text-color table-truncate-cell-lg" [title]="specialtyItem.specialty.name">
-							{{ specialtyItem.specialty.name || '-' }}
-						</td>
-						<td class="text-color table-truncate-cell-lg" [title]="specialtyItem.specialty_type.name">
-							{{ specialtyItem.specialty_type.name || '-' }}
-						</td>
-						<td class="text-color table-truncate-cell-lg" [title]="specialtyItem.specialty_level.name">
-							{{ specialtyItem.specialty_level.name || '-' }}
-						</td>
-						<td class="d-flex justify-content-end text-right" *ngIf="isEditMode">
-							<hyr-button
-								class="mx-2"
-								type="btn-outline-dark"
-								icon="ri-pencil-fill"
-								(clicked)="onEditItem(i)"
-							></hyr-button>
-							<hyr-button
-								type="btn-outline-danger"
-								icon="ri-delete-bin-fill"
-								(clicked)="removeItem(i)"
-							></hyr-button>
-						</td>
-					</tr>
-				</tbody>
-			</table>
-			<hyr-no-results-found
-				[withMinVH100]="false"
-				[noResultsFound]="!specialtyItems?.length"
-				*ngIf="!specialtyItems?.length"
-			>
-			</hyr-no-results-found>
-		</div>
-	</div>
 </div>

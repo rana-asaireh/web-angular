@@ -1,4 +1,4 @@
-<hyr-primary-card-wrapper [withPadding]="false">
+<hyr-primary-card-wrapper [withPadding]="false" [withShadow]="false" [withOuterBorder]="true">
 	<ng-template #headerTemplate>
 		<div class="d-flex align-items-center w-100">
 			<div
@@ -39,7 +39,7 @@
 			</div>
 
 			<div class="d-flex flex-wrap no-gutters mx-n2 row-gap-2 fs-12 mt-2 text-color">
-				<div class="col-md-3 d-flex flex-column justify-content-between px-2">
+				<div class="col-md-6 col-lg-3 d-flex flex-column justify-content-between px-2">
 					<div class="flex-grow-1 d-flex flex-column row-gap-1 bg-primary-5 p-2 rounded">
 						<div class="d-flex justify-content-between">
 							<span class="font-weight-bold">{{ 'internal_database.basic_salary' | translate }}</span>
@@ -97,7 +97,7 @@
 					</div>
 				</div>
 
-				<div class="col-md-3 d-flex flex-column justify-content-between px-2">
+				<div class="col-md-6 col-lg-3 d-flex flex-column justify-content-between px-2">
 					<div class="flex-grow-1 d-flex flex-column row-gap-1 bg-primary-5 p-2 rounded">
 						<div class="d-flex justify-content-between">
 							<span class="font-weight-bold">{{ 'internal_database.site_allowance' | translate }}</span>
@@ -158,7 +158,7 @@
 					</div>
 				</div>
 
-				<div class="col-md-3 d-flex flex-column justify-content-between px-2">
+				<div class="col-md-6 col-lg-3 d-flex flex-column justify-content-between px-2">
 					<div class="flex-grow-1 d-flex flex-column row-gap-1 bg-primary-5 p-2 rounded">
 						<div class="d-flex justify-content-between">
 							<span class="font-weight-bold">{{ 'internal_database.incentive' | translate }}</span>
@@ -189,7 +189,7 @@
 					</div>
 				</div>
 
-				<div class="d-flex flex-column col-md-3 px-2">
+				<div class="d-flex flex-column col-md-6 col-lg-3 px-2">
 					<div class="flex-grow-1 d-flex flex-column row-gap-1 bg-primary-5 p-2 rounded">
 						<div class="d-flex justify-content-between">
 							<span class="font-weight-bold">

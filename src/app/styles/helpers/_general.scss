@@ -145,7 +145,7 @@
 		}
 
 		&:nth-child(even) {
-			background-color: $body;
+			@extend .bg-primary-5;
 		}
 
 		td {
@@ -164,7 +164,7 @@
 		&:last-child {
 			border-radius: 0 $border-radius-md 0 0;
 		}
-		background-color: var(--primary-100);
+		@extend .bg-primary-5;
 		padding: 16px 6px;
 		@media (min-width: $xl) {
 			padding: 16px;

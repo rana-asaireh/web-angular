@@ -21,81 +21,101 @@
 						></hyr-button>
 					</div>
 				</div>
+				<div #collapse="ngbCollapse" [(ngbCollapse)]="tableCollapsed" class="w-100">
+					<div class="table-responsive px-3 pt-3">
+						<table class="w-100 table-container fs-12" *ngIf="selectedTalents?.length">
+							<tr>
+								<th scope="col" class="heading-color table-header-item text-capitalize">
+									<div class="width-max-content">
+										{{ 'internal_database.key_talent' | translate }}
+									</div>
+								</th>
+								<th scope="col" class="heading-color table-header-item text-capitalize">
+									<div class="width-max-content">
+										{{ 'internal_database.remark' | translate }}
+									</div>
+								</th>
+								<th scope="col" class="heading-color table-header-item text-capitalize">
+									<div class="width-max-content">
+										{{ 'internal_database.performance_result' | translate }}
+									</div>
+								</th>
+								<th scope="col" class="heading-color table-header-item text-capitalize">
+									<div class="width-max-content">
+										{{ 'internal_database.remark' | translate }}
+									</div>
+								</th>
+								<th scope="col" class="heading-color table-header-item text-capitalize">
+									<div class="width-max-content">
+										{{ 'internal_database.year' | translate }}
+									</div>
+								</th>
+								<th
+									scope="col"
+									class="heading-color table-header-item text-capitalize"
+									*ngIf="isEditMode"
+								>
+									<div class="width-max-content ml-auto">
+										{{ 'internal_database.action' | translate }}
+									</div>
+								</th>
+							</tr>
+							<tbody>
+								<tr *ngFor="let selectedTalent of selectedTalents; index as i" class="table-row">
+									<td
+										class="text-color table-truncate-cell-lg"
+										[title]="selectedTalent.keyTalent.name"
+									>
+										{{ selectedTalent.keyTalent.name || '-' }}
+									</td>
+									<td
+										class="text-color table-truncate-cell-lg"
+										[title]="selectedTalent.keyTalentRemark"
+									>
+										{{ selectedTalent.keyTalentRemark || '-' }}
+									</td>
+									<td
+										class="text-color table-truncate-cell-lg"
+										[title]="selectedTalent.performanceResult.name"
+									>
+										{{ selectedTalent.performanceResult.name || '-' }}
+									</td>
+									<td
+										class="text-color table-truncate-cell-lg"
+										[title]="selectedTalent.performanceResultRemark"
+									>
+										{{ selectedTalent.performanceResultRemark || '-' }}
+									</td>
+									<td class="text-color table-truncate-cell-lg" [title]="selectedTalent.year || ' '">
+										{{ selectedTalent.year || '-' }}
+									</td>
+									<td class="d-flex justify-content-end" *ngIf="isEditMode">
+										<hyr-button
+											type="btn-outline-dark"
+											icon="ri-pencil-fill"
+											(clicked)="onEditTalent(i)"
+										>
+										</hyr-button>
+										<hyr-button
+											*ngIf="isEditMode"
+											type="btn-outline-danger"
+											icon="ri-delete-bin-fill"
+											(clicked)="removeTalent(i)"
+											class="ml-2"
+										></hyr-button>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<hyr-no-results-found
+							[withMinVH100]="false"
+							[noResultsFound]="!selectedTalents?.length"
+							*ngIf="!selectedTalents?.length"
+						>
+						</hyr-no-results-found>
+					</div>
+				</div>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-	<div #collapse="ngbCollapse" [(ngbCollapse)]="tableCollapsed" class="w-100">
-		<div class="table-responsive mt-1">
-			<table class="w-100 table-container fs-12" *ngIf="selectedTalents?.length">
-				<tr>
-					<th scope="col" class="heading-color table-header-item text-capitalize">
-						<div class="width-max-content">
-							{{ 'internal_database.key_talent' | translate }}
-						</div>
-					</th>
-					<th scope="col" class="heading-color table-header-item text-capitalize">
-						<div class="width-max-content">
-							{{ 'internal_database.remark' | translate }}
-						</div>
-					</th>
-					<th scope="col" class="heading-color table-header-item text-capitalize">
-						<div class="width-max-content">
-							{{ 'internal_database.performance_result' | translate }}
-						</div>
-					</th>
-					<th scope="col" class="heading-color table-header-item text-capitalize">
-						<div class="width-max-content">
-							{{ 'internal_database.remark' | translate }}
-						</div>
-					</th>
-					<th scope="col" class="heading-color table-header-item text-capitalize">
-						<div class="width-max-content">
-							{{ 'internal_database.year' | translate }}
-						</div>
-					</th>
-					<th scope="col" class="heading-color table-header-item text-capitalize" *ngIf="isEditMode">
-						<div class="width-max-content ml-auto">
-							{{ 'internal_database.action' | translate }}
-						</div>
-					</th>
-				</tr>
-				<tbody>
-					<tr *ngFor="let selectedTalent of selectedTalents; index as i" class="table-row">
-						<td class="text-color table-truncate-cell-lg" [title]="selectedTalent.keyTalent.name">
-							{{ selectedTalent.keyTalent.name || '-' }}
-						</td>
-						<td class="text-color table-truncate-cell-lg" [title]="selectedTalent.keyTalentRemark">
-							{{ selectedTalent.keyTalentRemark || '-' }}
-						</td>
-						<td class="text-color table-truncate-cell-lg" [title]="selectedTalent.performanceResult.name">
-							{{ selectedTalent.performanceResult.name || '-' }}
-						</td>
-						<td class="text-color table-truncate-cell-lg" [title]="selectedTalent.performanceResultRemark">
-							{{ selectedTalent.performanceResultRemark || '-' }}
-						</td>
-						<td class="text-color table-truncate-cell-lg" [title]="selectedTalent.year || ' '">
-							{{ selectedTalent.year || '-' }}
-						</td>
-						<td class="d-flex justify-content-end" *ngIf="isEditMode">
-							<hyr-button type="btn-outline-dark" icon="ri-pencil-fill" (clicked)="onEditTalent(i)">
-							</hyr-button>
-							<hyr-button
-								*ngIf="isEditMode"
-								type="btn-outline-danger"
-								icon="ri-delete-bin-fill"
-								(clicked)="removeTalent(i)"
-								class="ml-2"
-							></hyr-button>
-						</td>
-					</tr>
-				</tbody>
-			</table>
-			<hyr-no-results-found
-				[withMinVH100]="false"
-				[noResultsFound]="!selectedTalents?.length"
-				*ngIf="!selectedTalents?.length"
-			>
-			</hyr-no-results-found>
-		</div>
-	</div>
 </div>
