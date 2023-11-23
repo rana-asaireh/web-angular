@@ -1255,6 +1255,7 @@
             "templates": {
                 "header": "قوالب المراحل",
                 "create": "انشاء قال جديد",
+                "new_create": "انشاء قالب جديد",
                 "update": "تعديل القالب",
                 "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
                 "template_updated_msg": "تم تعديل القالب بنجاح",
