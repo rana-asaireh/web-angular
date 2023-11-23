@@ -65,15 +65,6 @@ export class DictionaryService {
 		);
 	}
 
-	getItemsByCategory(category: string, options: any): Observable<CategoryDictionaryItemsGetModel> {
-		const url = `${apiPaths.admin.dictionary.getByCategory.replace('{name}', category)}`;
-		return this.http.get(url, { params: options }).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-
 	syncTranslations(): Observable<any> {
 		const translations = {
 			en: this.prepareTranslationsForSync(en),
