@@ -41,6 +41,20 @@
 						[ngClass]="isMenuActive ? 'menu-dropdown light-shadow bg-white py-1 px-3' : 'd-none'"
 					>
 						<li
+							class="my-2 border-bottom font-weight-bold d-flex d-lg-none align-items-center"
+							*ngIf="isJobseekerViewShown"
+							(click)="switchUser()"
+						>
+							<span class="material-icons fs-19"> visibility </span>
+							<span class="fs-14 px-2"
+								><ng-container *ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER">
+									{{ 'others.switch_to_jobseeker' | translate }} </ng-container
+								><ng-container *ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER">
+									{{ 'others.switch_to_admin' | translate }}
+								</ng-container></span
+							>
+						</li>
+						<li
 							class="my-2 border-bottom font-weight-bold d-flex flex-row align-items-center"
 							*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 							[routerLink]="currentUserService.getUserDefaultPage()"
@@ -62,7 +76,12 @@
 								currentUserService.isProfileCompleted() ||
 								currentUserService.getUserType() !== userTypes.JOB_SEEKER
 							"
-							routerLink="/user-settings/change-password"
+							[routerLink]="
+								'/user-settings/' +
+								(websiteSettings.login_and_signup_section_visibility
+									? 'change-password'
+									: 'change-profile-picture')
+							"
 						>
 							<span class="material-icons fs-19"> settings </span>
 							<span class="fs-14 px-2 text-body">{{ 'others.settings' | translate }}</span>

@@ -203,6 +203,28 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	enableToggleUser: DynamicInput = {
+		key: 'jobseeker_view_enabled',
+		label: 'technical_settings.enable_toggle_user',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	enableJobseekerViewAsInternal: DynamicInput = {
+		key: 'enable_jobseeker_view_as_internal',
+		label: 'technical_settings.enable_jobseeker_view_as_internal',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	canRescheduleInterview: DynamicInput = {
 		key: 'job_seeker_can_reschedule_interview',
 		label: 'technical_settings.can_reschedule_interview',
@@ -343,7 +365,18 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-
+	showFullJobDetails: DynamicInput = {
+		key: 'show_full_job_details',
+		label: 'technical_settings.show_full_job_details',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	hideSalaryScale: DynamicInput = {
 		key: 'hide_salary_scale',
 		label: 'technical_settings.hide_salary_scale',
@@ -1202,6 +1235,12 @@ export class SettingsFormComponent implements OnInit {
 			formValue.job_seeker_can_see_current_process_stage =
 				websiteSettings.job_seeker_can_see_current_process_stage;
 			formValue.job_seeker_can_reschedule_interview = websiteSettings.job_seeker_can_reschedule_interview;
+			formValue.jobseeker_view_enabled = websiteSettings.jobseeker_view_enabled;
+			formValue.enable_jobseeker_view_as_internal = websiteSettings.enable_jobseeker_view_as_internal;
+			this.enableJobseekerViewAsInternal = {
+				...this.enableJobseekerViewAsInternal,
+				value: !!websiteSettings.enable_jobseeker_view_as_internal,
+			};
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
 			formValue.body_scripts = websiteSettings.body_scripts;
@@ -1236,6 +1275,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.show_nominee_section = websiteSettings.show_nominee_section;
+			formValue.show_full_job_details = websiteSettings.show_full_job_details;
 			formValue.hide_salary_scale = websiteSettings.hide_salary_scale;
 			formValue.multi_factor_authentication = websiteSettings.multi_factor_authentication;
 			formValue.enable_multi_factor_authentication_through_email =
@@ -1517,6 +1557,11 @@ export class SettingsFormComponent implements OnInit {
 				job_seeker_can_see_current_process_stage:
 					this.formGroup.value.job_seeker_can_see_current_process_stage || false,
 				job_seeker_can_reschedule_interview: this.formGroup.value.job_seeker_can_reschedule_interview || false,
+				jobseeker_view_enabled: this.formGroup.value.jobseeker_view_enabled || false,
+				enable_jobseeker_view_as_internal:
+					(this.formGroup.value.jobseeker_view_enabled &&
+						this.formGroup.value.enable_jobseeker_view_as_internal) ||
+					false,
 				job_seeker_can_update_joining_date: this.formGroup.value.job_seeker_can_update_joining_date || true,
 				show_applications_by_hiring_manager: this.formGroup.value.show_applications_by_hiring_manager,
 				can_assign_recruiter: this.formGroup.value.can_assign_recruiter || false,
@@ -1569,6 +1614,7 @@ export class SettingsFormComponent implements OnInit {
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
 				show_nominee_section: this.formGroup.value.show_nominee_section,
+				show_full_job_details: this.formGroup.value.show_full_job_details,
 				multi_factor_authentication: this.formGroup.value.multi_factor_authentication,
 				enable_multi_factor_authentication_through_email: this.formGroup.value
 					.enable_multi_factor_authentication_through_email,

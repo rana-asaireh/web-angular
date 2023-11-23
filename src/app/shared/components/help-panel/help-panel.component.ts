@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-help-panel',
@@ -8,8 +10,13 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 export class HelpPanelComponent implements OnInit {
 	@Input() isHelpPanelShown = false;
 	@Output() showHelpPanelClicked = new EventEmitter();
+	isDefaultAuthVisible = true;
 
-	constructor() {}
+	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.isDefaultAuthVisible = websiteSettings.login_and_signup_section_visibility;
+		});
+	}
 }

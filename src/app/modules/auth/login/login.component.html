@@ -1,6 +1,12 @@
 <div class="login-container d-flex flex-column justify-content-center align-items-md-center">
 	<div class="col-md-5 col-xl-4 p-4 mt-2 mt-md-0 bg-white primary-radius light-shadow">
-		<h3 class="text-center mb-4 mt-2">{{ 'login.sign_in' | translate }}</h3>
+		<h3 class="text-center mb-4 mt-2" *ngIf="!uaePassAccessToken">{{ 'login.sign_in' | translate }}</h3>
+		<h5 class="text-center mt-2" *ngIf="uaePassAccessToken">
+			{{ 'login.uae_pass_login_header' | translate: { companyName: websiteSettings.company_name } }}
+		</h5>
+		<p class="text-center text-primary mb-4 mt-2" *ngIf="uaePassAccessToken">
+			{{ 'login.uae_pass_login_hint' | translate: { companyName: websiteSettings.company_name } }}
+		</p>
 		<span
 			class="badge badge-danger text-wrap text-center w-100 fs-14 mb-3 mt-2 py-2 font-weight-normal"
 			*ngIf="sessionInterruptedError"
@@ -26,6 +32,7 @@
 			[isPasswordExpired]="isPasswordExpired"
 			[isDefaultAuthVisible]="isDefaultAuthVisible"
 			[isUaePass]="!!uaePassAccessToken"
+			[uaePassLoginProvider]="uaePassLoginProvider"
 			id="login-form"
 		>
 		</hyr-login-form>

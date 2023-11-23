@@ -20,6 +20,7 @@
 			[inputValue]="searchInputValue"
 			(submitSearch)="searchSubmit($event)"
 			(resetSearch)="reset($event)"
+			class="form-control-md"
 		></hyr-search-input>
 		<div *ngIf="candidates" class="text-headings mt-2">
 			<span>{{ 'candidate_search.results' | translate }}: </span>
