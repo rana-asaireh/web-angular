@@ -138,7 +138,10 @@
 						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.SCHEDULED"
 						>{{ 'talent_acquisition.pending' | translate }}
 					</span>
-
+					<div class="fs-14" *ngIf="evaluationFilled">
+						{{ 'talent_acquisition.completed_on' | translate }}
+						<hyr-date [date]="interview?.updated_at"></hyr-date>
+					</div>
 					<p class="fs-12 text-color" *ngIf="daysUntilInterview >= 1; else hrs_and_min">
 						{{
 							'talent_acquisition.days_later'

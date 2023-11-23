@@ -732,6 +732,7 @@
          "stages_actions_message":"يمكن تحريك المراحل باستخدام الإجراءات السفلية",
          "user_roles":"أدوار المستخدمين",
         "survey_name":"اسم الاستبيان",
-         "view_skills":"عرض المهارات"
+         "view_skills":"عرض المهارات",
+         "completed_on": "اكتملت في"
         }
 }
