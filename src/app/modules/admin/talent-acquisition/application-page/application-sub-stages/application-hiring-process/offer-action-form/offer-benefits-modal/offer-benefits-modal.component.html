@@ -10,13 +10,10 @@
 						<div class="font-weight-bold text-headings">
 							{{ 'settings.offer_settings.benefit' | translate }} {{ index + 1 }}
 						</div>
-						<div class="fs-14" *ngFor="let jobBenefit of benefit.benefits">
+						<div class="fs-14 mr-2" *ngFor="let jobBenefit of benefit.benefits">
 							<div>
 								<span class="text-color fs-14 font-weight-bold text-capitalize">
-									{{ jobBenefit.name }} :
-								</span>
-								<span class="text-color fs-14">
-									{{ jobBenefit.value | number: '1.0-2' }} {{ currency }}
+									{{ jobBenefit.name }} : {{ jobBenefit.value | number: '1.0-2' }} {{ currency }}
 									{{ jobBenefit.percentage ? '(' + jobBenefit.percentage + ')' : '' }}
 								</span>
 							</div>
