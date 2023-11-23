@@ -3,10 +3,12 @@
 .profile-image {
 	width: 108px;
 	min-height: 108px;
-	object-fit: cover;
 	@media (min-width: $md) {
 		width: 216px;
 		min-height: 216px;
+	}
+	> img {
+		object-fit: cover;
 	}
 }
 
