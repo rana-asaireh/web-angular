@@ -114,8 +114,8 @@ export class JobsSharedOffersListV2Component implements OnInit {
 		this.talentAcquisitionService
 			.exportExcelSharedOffer(
 				objectWithoutNullableDataV2({
-					...this.route.snapshot.params,
-					status: String(this.route.snapshot.params?.status),
+					...this.route.snapshot.queryParams,
+					status: String(this.route.snapshot.queryParams?.status),
 					page: undefined,
 				}),
 			)
