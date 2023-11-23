@@ -17,6 +17,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
+import { APPLICATION_STAGES } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -55,6 +56,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+	APPLICATION_STAGES = APPLICATION_STAGES;
 
 	constructor(
 		private router: Router,

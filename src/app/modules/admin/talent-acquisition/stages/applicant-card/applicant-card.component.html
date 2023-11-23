@@ -24,7 +24,7 @@
 			>
 				<div class="d-flex col-12 col-lg-6">
 					<hyr-form-input
-						*ngIf="activeStage.name !== 'Applications'"
+						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION"
 						[input]="selectApplicant"
 						[form]="formGroup"
 						(checkboxUpdated)="checkboxUpdated($event)"
