@@ -1027,9 +1027,23 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
 	showLastOrgUnitOnlyInteriewEasyApproval: DynamicInput = {
 		key: 'show_last_org_unit_only_interview_easy_approval',
 		label: 'technical_settings.show_last_org_unit_only_interview_easy_approval',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	customEmails: DynamicInput = {
+		key: 'custom_email_enabled',
+		label: 'technical_settings.custom_email_enabled',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1304,6 +1318,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.apply_new_agency_work_flow = websiteSettings.apply_new_agency_work_flow;
 			formValue.show_last_org_unit_only_interview_easy_approval =
 				websiteSettings.show_last_org_unit_only_interview_easy_approval;
+			formValue.custom_email_enabled = websiteSettings.custom_email_enabled;
 			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
@@ -1639,6 +1654,7 @@ export class SettingsFormComponent implements OnInit {
 				apply_new_agency_work_flow: this.formGroup.value.apply_new_agency_work_flow,
 				show_last_org_unit_only_interview_easy_approval: this.formGroup.value
 					.show_last_org_unit_only_interview_easy_approval,
+				custom_email_enabled: this.formGroup.value.custom_email_enabled,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,

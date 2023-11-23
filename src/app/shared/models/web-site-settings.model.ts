@@ -121,6 +121,7 @@ export interface WebsiteSettings {
 	login_and_signup_section_visibility: boolean;
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
+	custom_email_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

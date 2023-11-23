@@ -419,11 +419,14 @@ export const apiPaths = {
 		},
 		alertTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
-			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
+			getItemByName: `${environment.apiPath}/email-templates/search`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
+			create: `${environment.apiPath}/email-templates/`,
 			resetAllEmailTemplates: `${environment.apiPath}/email-templates/reset-all-email-template`,
 			resetEmailTemplate: `${environment.apiPath}/email-templates/reset/{id}`,
+			search: `${environment.apiPath}/email-templates/search/`,
+			delete: `${environment.apiPath}/email-templates/{id}`,
 		},
 		smsTemplates: {
 			update: `${environment.apiPath}/email-templates/{id}/sms`,

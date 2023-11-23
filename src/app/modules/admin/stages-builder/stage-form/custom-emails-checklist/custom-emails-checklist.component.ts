@@ -1,0 +1,170 @@
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { CheckListItem, CustomEmail } from '@shared/models/stages.model';
+import { AlertTemplate } from '@shared/models/templates';
+
+@Component({
+	selector: 'hyr-custom-emails-checklist',
+	templateUrl: './custom-emails-checklist.component.html',
+	styleUrls: ['./custom-emails-checklist.component.scss'],
+})
+export class CustomEmailsChecklistComponent implements OnChanges {
+	@Input() form = new FormGroup({});
+	@Input() itemObject: CheckListItem | null = null;
+	@Input() customEmailsOptions?: Option[];
+	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
+	medicalCheckupCustomEmailCheckbox: DynamicInput = {
+		key: 'medical_checkup_cutom_email_enabled',
+		label: 'settings.stages_builder.medical_checkup_cutom_email_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	inchargeCustomEmailCheckbox: DynamicInput = {
+		key: 'incharge_custom_email_enabled',
+		label: 'settings.stages_builder.incharge_custom_email_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	inchargeCandidateCustomEmailCheckbox: DynamicInput = {
+		key: 'incharge_candidate_custom_email_enabled',
+		label: 'settings.stages_builder.incharge_candidate_custom_email_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+	agencyCustomEmailCheckbox: DynamicInput = {
+		key: 'agency_custom_email_enabled',
+		label: 'settings.stages_builder.agency_custom_email_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
+	medicalCheckupCandidateCustomEmail: DynamicInput = {
+		key: 'medical_checkup_candidate_custom_email',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'settings.stages_builder.medical_checkup_candidate_custom_email',
+		options: [],
+		config: {},
+	};
+	medicalCheckupHospitalCustomEmail: DynamicInput = {
+		key: 'medical_checkup_hospital_custom_email',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'settings.stages_builder.medical_checkup_hospital_custom_email',
+		options: [],
+		config: {},
+	};
+	moveNextStageCandidateCustomEmail: DynamicInput = {
+		key: 'move_next_stage_candidate_custom_email',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'settings.stages_builder.move_next_stage_candidate_custom_email',
+		options: [],
+		config: {},
+	};
+	moveNextStageInchargeCustomEmail: DynamicInput = {
+		key: 'move_next_stage_incharge_custom_email',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'settings.stages_builder.move_next_stage_incharge_custom_email',
+		options: [],
+		config: {},
+	};
+	moveNextStageInchargeSecondLevelCustomEmail: DynamicInput = {
+		key: 'move_next_stage_incharge_second_Level_custom_email',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'settings.stages_builder.move_next_stage_incharge_second_Level_custom_email',
+		options: [],
+		config: {},
+	};
+	sharedWithAgencyCustomEmail: DynamicInput = {
+		key: 'shared_with_agency_custom_email',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'settings.stages_builder.shared_with_agency_custom_email',
+		options: [],
+		config: {},
+	};
+	keyReference = 0;
+
+	constructor() {}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.customEmailsOptions.currentValue && this.customEmailsOptions) {
+			this.sharedWithAgencyCustomEmail.options = this.customEmailsOptions;
+			this.moveNextStageCandidateCustomEmail.options = this.customEmailsOptions;
+			this.moveNextStageInchargeCustomEmail.options = this.customEmailsOptions;
+			this.moveNextStageInchargeSecondLevelCustomEmail.options = this.customEmailsOptions;
+			this.medicalCheckupCandidateCustomEmail.options = this.customEmailsOptions;
+			this.medicalCheckupHospitalCustomEmail.options = this.customEmailsOptions;
+			if (this.itemObject) {
+				this.patchValue(this.itemObject);
+			}
+			this.keyReference = Math.random();
+		}
+	}
+
+	patchValue(itemObject: CheckListItem): void {
+		const inchargeCustomEmail = itemObject.custom_emails
+			?.find(
+				(emailAction: CustomEmail) =>
+					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
+					emailAction.send_to === USER_ACTION.INCHARGE,
+			)
+			?.email_list?.find(email => email.level === 1)?.email as AlertTemplate;
+
+		const secondInchargeCustomEmail = itemObject.custom_emails
+			?.find(
+				(emailAction: CustomEmail) =>
+					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
+					emailAction.send_to === USER_ACTION.INCHARGE,
+			)
+			?.email_list?.find(email => email.level === 2)?.email as AlertTemplate;
+		const moveToNextStageCandidateCustomEmail = itemObject.custom_emails?.find(
+			(emailAction: CustomEmail) =>
+				emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE && emailAction.send_to === USER_ACTION.CANDIDATE,
+		)?.email_list?.[0]?.email as AlertTemplate;
+		const sharedWithAgencyCustomEmail = itemObject.custom_emails?.find(
+			(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_AGENCY,
+		)?.email_list?.[0]?.email as AlertTemplate;
+		const medicalCheckupHospitalCustomEmail = itemObject.custom_emails?.find(
+			(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.HOSPITAL,
+		)?.email_list?.[0]?.email as AlertTemplate;
+		const medicalCheckupCandidateCustomEmail = itemObject.custom_emails?.find(
+			(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.CANDIDATE,
+		)?.email_list?.[0]?.email as AlertTemplate;
+
+		this.form?.patchValue({
+			incharge_custom_email_enabled: !!inchargeCustomEmail,
+			move_next_stage_incharge_custom_email: inchargeCustomEmail?._id,
+			move_next_stage_incharge_second_Level_custom_email: secondInchargeCustomEmail?._id,
+			move_next_stage_candidate_custom_email: moveToNextStageCandidateCustomEmail?._id,
+			agency_custom_email_enabled: !!sharedWithAgencyCustomEmail,
+			shared_with_agency_custom_email: sharedWithAgencyCustomEmail?._id,
+			medical_checkup_cutom_email_enabled: !!(
+				medicalCheckupHospitalCustomEmail || medicalCheckupCandidateCustomEmail
+			),
+			medical_checkup_hospital_custom_email: medicalCheckupHospitalCustomEmail?._id,
+			medical_checkup_candidate_custom_email: medicalCheckupCandidateCustomEmail?._id,
+		});
+		this.addCurrentOption(this.sharedWithAgencyCustomEmail, sharedWithAgencyCustomEmail);
+		this.addCurrentOption(this.moveNextStageInchargeCustomEmail, inchargeCustomEmail);
+		this.addCurrentOption(this.moveNextStageInchargeSecondLevelCustomEmail, secondInchargeCustomEmail);
+		this.addCurrentOption(this.moveNextStageCandidateCustomEmail, moveToNextStageCandidateCustomEmail);
+		this.addCurrentOption(this.medicalCheckupHospitalCustomEmail, medicalCheckupHospitalCustomEmail);
+		this.addCurrentOption(this.medicalCheckupCandidateCustomEmail, medicalCheckupCandidateCustomEmail);
+		this.keyReference = Math.random();
+	}
+
+	addCurrentOption(input: DynamicInput, email: AlertTemplate): void {
+		if (input.config && email) {
+			input.config.currentOption = { id: -1, key: email?._id, value: email?.name };
+		}
+	}
+}

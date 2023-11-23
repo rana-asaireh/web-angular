@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
-import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplatesResponse, AlertTemplateGroup } from '@shared/models/templates';
 
 @Injectable({
 	providedIn: 'root',
@@ -10,18 +10,18 @@ import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 export class AlertTemplatesService {
 	constructor(private http: HttpClient) {}
 
-	getAll(): Observable<AlertTemplateGroup> {
-		return this.http.get<AlertTemplateGroup>(apiPaths.admin.alertTemplates.getAll);
+	getAll(params: { pre_defined: boolean }): Observable<AlertTemplateGroup> {
+		return this.http.get<AlertTemplateGroup>(apiPaths.admin.alertTemplates.getAll, { params });
 	}
 
 	getItem(id: string | null): Observable<AlertTemplate> {
 		return this.http.get<AlertTemplate>(apiPaths.admin.alertTemplates.getItem.replace('{id}', id as string));
 	}
 
-	getItemByName(name: string | null): Observable<AlertTemplate[]> {
-		return this.http.get<AlertTemplate[]>(
-			apiPaths.admin.alertTemplates.getItemByName.replace('{name}', name as string),
-		);
+	getItemByName(name: string | null): Observable<AlertTemplatesResponse> {
+		return this.http.get<AlertTemplatesResponse>(apiPaths.admin.alertTemplates.getItemByName, {
+			params: { name: name || '', pre_defined: true },
+		});
 	}
 
 	resetAllEmailTemplates(): Observable<AlertTemplate[]> {
@@ -35,10 +35,29 @@ export class AlertTemplatesService {
 		);
 	}
 
-	update(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
+	updateEmailTemplate(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
 		return this.http.put<AlertTemplate>(
 			apiPaths.admin.alertTemplates.update.replace('{id}', emailTemplateData._id as string),
 			emailTemplateData,
+		);
+	}
+
+	createEmailTemplate(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
+		return this.http.post<AlertTemplate>(apiPaths.admin.alertTemplates.create, emailTemplateData);
+	}
+
+	getCustomEmails(): Observable<AlertTemplatesResponse> {
+		return this.http.get<AlertTemplatesResponse>(apiPaths.admin.alertTemplates.search, {
+			params: { limit: 1000, pre_defined: false },
+		});
+	}
+
+	deleteCustomEmail(emailData: { id: string; _restore: boolean }): Observable<AlertTemplatesResponse> {
+		return this.http.delete<AlertTemplatesResponse>(
+			apiPaths.admin.alertTemplates.delete.replace('{id}', emailData.id),
+			{
+				params: emailData,
+			},
 		);
 	}
 }

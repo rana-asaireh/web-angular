@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { CUSTOM_EMAIL_KEY } from '@shared/constants/general';
 import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -9,9 +10,12 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class SideMenuComponent implements OnInit, OnChanges {
 	@Input() alertTemplateList: AlertTemplateGroup = {};
-	@Output() showEmailClicked = new EventEmitter<any>();
 	@Input() alertTemplateDetails?: AlertTemplate;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isCustomTemplates = false;
+	@Output() showEmailClicked = new EventEmitter<any>();
+	@Output() deleteEmailClicked = new EventEmitter<AlertTemplate>();
+	CUSTOM_EMAIL_KEY = CUSTOM_EMAIL_KEY;
 
 	constructor() {}
 
@@ -21,5 +25,36 @@ export class SideMenuComponent implements OnInit, OnChanges {
 
 	showEmailTemplate(emailTemplateData: AlertTemplate): void {
 		this.showEmailClicked.emit(emailTemplateData);
+	}
+
+	createTemplate(): void {
+		this.showEmailClicked.emit({
+			content: '',
+			name: '',
+			subject: '',
+			email_variables: [
+				'user_name',
+				'company_name',
+				'position_title',
+				'job_title',
+				'stage_name',
+				'my_jobs',
+				'arabic_my_jobs',
+				'job_code',
+				'job_reference_id',
+				'jobseeker_myjobs_page_link',
+				'candidate_name',
+				'candidate_refrence_id',
+				'hospital_name',
+				'hospital_location',
+				'recruiter_name',
+				'application_link',
+				'check_list_link',
+				'item_list',
+			],
+			email_enabled: true,
+			notification_enabled: false,
+			pre_defined: false,
+		});
 	}
 }

@@ -70,6 +70,7 @@
 					>{{ 'settings.stages_builder.in_charge' | translate }}
 					<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
 				</label>
+
 				<div
 					class="d-flex justify-content-between border-bottom"
 					*ngIf="!form.value.two_way_upload || !form.value.document"
@@ -113,15 +114,15 @@
 						></hyr-form-input>
 					</div>
 				</div>
-				<div class="d-flex border-bottom pb-2" *ngIf="form.value.document && form.value.two_way_upload">
+				<div class="row border-bottom pb-2" *ngIf="form.value.document && form.value.two_way_upload">
 					<hyr-dynamic-input-painter
 						[inputData]="level1Incharge"
 						[formGroup]="form"
-						class="mr-3 col-4"
+						class="col-12 col-md-6"
 						(dropDownChanged)="level1InchargeChanged()"
 					></hyr-dynamic-input-painter>
 					<hyr-form-input
-						class="col-4"
+						class="col-12 col-md-6"
 						[input]="inchargeOfficers"
 						[form]="form"
 						(dropdownChanged)="officersListUpdated()"
@@ -131,11 +132,11 @@
 					<hyr-dynamic-input-painter
 						[inputData]="level2Incharge"
 						[formGroup]="form"
-						class="col-4"
+						class="col-12 col-md-6"
 						(dropDownChanged)="level2InchargeChanged()"
 					></hyr-dynamic-input-painter>
 					<hyr-form-input
-						class="col-4"
+						class="col-12 col-md-6"
 						[input]="inchargeOfficers"
 						[form]="form"
 						(dropdownChanged)="officersListUpdated()"
@@ -198,6 +199,13 @@
 			></hyr-dynamic-input-painter>
 		</div>
 	</div>
+	<div *ngIf="isCustomEmailEnabled && form" class="border-bottom pb-4">
+		<hyr-custom-emails-checklist
+			[form]="form"
+			[customEmailsOptions]="customEmailsOptions"
+			[itemObject]="itemObject"
+		></hyr-custom-emails-checklist>
+	</div>
 	<div class="my-2" *ngIf="form && !form.value.document">
 		<hyr-input-builder-form
 			[formGroup]="form"
@@ -259,6 +267,29 @@
 				<div *ngFor="let level of levels?.controls; let index = index; let last = last">
 					<div *ngIf="form.value.is_multi_levels_approvers">
 						{{ 'settings.stages_builder.approver' | translate }} {{ index + 1 }}
+					</div>
+					<div class="pb-2" *ngIf="isCustomEmailEnabled">
+						<div class="row">
+							<hyr-dynamic-input-painter
+								[inputData]="approversCustomEmailCheckbox"
+								[formGroup]="levelGroup(index)"
+								class="col-12 col-md-6"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div class="row" *ngIf="levelGroup(index)?.value.approvers_custom_email_enabled">
+							<hyr-dynamic-input-painter
+								[inputData]="approveCustomEmail"
+								[formGroup]="levelGroup(index)"
+								class="col-12 col-lg-6"
+								[keyReference]="keyReference"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								[inputData]="rejectCustomEmail"
+								[formGroup]="levelGroup(index)"
+								class="col-12 col-lg-6"
+								[keyReference]="keyReference"
+							></hyr-dynamic-input-painter>
+						</div>
 					</div>
 					<div class="d-flex justify-content-between mb-2" [ngClass]="{ 'border-bottom ': !last }">
 						<hyr-dynamic-input-painter
