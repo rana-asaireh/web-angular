@@ -1,5 +1,9 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
+		<hyr-no-results-found
+			label="others.no_form_found"
+			[noResultsFound]="!currentStage || !currentStage?.categories?.length"
+		></hyr-no-results-found>
 		<div *ngIf="loaded" class="checklist-container">
 			<ng-container *ngFor="let category of currentStage?.categories; let categoriesIndex = index">
 				<div *ngIf="category?.check_list?.length" class="w-100">

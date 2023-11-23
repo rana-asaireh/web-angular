@@ -88,6 +88,7 @@ export class ProfileV2Component implements OnInit {
 	action?: string;
 	approver?: Admin;
 	websiteSettings!: WebsiteSettings;
+	showBack = true;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -104,6 +105,7 @@ export class ProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.showBack = window.history.length !== 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
 		const id = this.route.snapshot.params.id;
 		this.applicationId = this.route.snapshot.queryParams.application;
