@@ -192,6 +192,10 @@ export class DashboardService {
 				key: 'job_title',
 			},
 			{
+				header: 'dashboard.application_details',
+				key: 'application_details',
+			},
+			{
 				header: 'dashboard.candidate_profile',
 				key: 'candidate_profile',
 			},
@@ -216,6 +220,13 @@ export class DashboardService {
 				highest_education:
 					applicant?._source?.jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
 				job_title: applicant?._source?.job_post?.basic_details?.title,
+				application_details: {
+					isButton: true,
+					icon: 'visibility',
+					clicked: () => {
+						window.open(`/admin/talent-acquisition/application-details/${applicant?._id}`);
+					},
+				},
 				candidate_profile: {
 					isButton: true,
 					icon: 'visibility',
