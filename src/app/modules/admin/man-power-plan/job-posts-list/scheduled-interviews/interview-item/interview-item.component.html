@@ -94,7 +94,7 @@
 					>
 						<hyr-button
 							label="talent_acquisition.fill_evaluation"
-							icon="ri-lock-2-line"
+							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-line' }}"
 							(clicked)="openEvaluationFormModal()"
 							[block]="true"
 						></hyr-button>
