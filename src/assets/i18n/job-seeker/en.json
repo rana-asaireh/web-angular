@@ -132,6 +132,7 @@
         "personal_information_update_success": "Personal Information updated successfully",
         "general_information_update_success": "General Information updated successfully",
         "residency_id": "Residency Id",
+        "residency_id_new": "Residency Id",
         "address": "address",
         "cv": "cv",
         "cv_new": "CV",

@@ -212,7 +212,7 @@ export class ProfileSchemaService {
 				{
 					key: 'residency_id',
 					value: '',
-					label: 'job_seeker.residency_id',
+					label: 'job_seeker.residency_id_new',
 					validations: {
 						exists: true,
 					},
@@ -255,9 +255,6 @@ export class ProfileSchemaService {
 					key: 'country_of_issue',
 					label: 'job_seeker.country_of_issue',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-					validations: {
-						exists: true,
-					},
 					dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 					formatterKey: 'text',
