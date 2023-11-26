@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable, Output } from '@angular/core';
-import { LeftNavItem } from '@shared/models/left-nav.model';
+import { LeftNavChild, LeftNavItem } from '@shared/models/left-nav.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
 import { distinctUntilChanged } from 'rxjs/operators';
@@ -27,7 +27,7 @@ export class LeftNavService {
 		}[],
 		websiteSettings: WebsiteSettings,
 	): LeftNavItem[] {
-		return [
+		const leftNavItems = [
 			{
 				section: 'dashboard',
 				title: 'dashboard.dashboard',
@@ -144,7 +144,6 @@ export class LeftNavService {
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
-				hasPermission: true,
 				children: [
 					{
 						title: 'settings.admin.users.user_roles',
@@ -165,12 +164,14 @@ export class LeftNavService {
 						title: 'settings.dropdown_values.dropdown_values',
 						link: '/admin/dropdown-values',
 						// drop downs always will have list permission
-						hasPermission: true,
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST),
 						children: [
 							{
 								title: 'settings.dropdown_values.job_seeker',
 								link: '/admin/dropdown-values/job-seeker',
-								hasPermission: true,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST),
 								children: [
 									{
 										title: 'settings.dropdown_values.sectors',
@@ -267,7 +268,7 @@ export class LeftNavService {
 							{
 								title: 'settings.dropdown_values.job_post',
 								link: '/admin/dropdown-values/job-post',
-								hasPermission: true,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST),
 								children: [
 									{
 										title: 'settings.dropdown_values.sectors',
@@ -709,6 +710,15 @@ export class LeftNavService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 		];
+		const settingsNavItem = leftNavItems.find(
+			(navItem: LeftNavItem) => navItem.section === 'settings' && navItem.userType === USER_TYPES.ADMIN,
+		);
+		if (settingsNavItem) {
+			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(
+				(navItem: LeftNavChild) => navItem.hasPermission,
+			);
+		}
+		return leftNavItems;
 	}
 
 	reloadDictionaryCategories(): void {
