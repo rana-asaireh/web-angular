@@ -1,5 +1,6 @@
 {
     "user_settings": {
+        "user_settings":"إعدادات المستخدم",
         "change_password": "تعديل كلمة السر",
         "change_profile_picture": "تغيير الصورة الشخصية",
         "multi_factor_settings": "اعدادت المصادقة متعددة العوامل",

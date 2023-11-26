@@ -1,23 +1,43 @@
-<ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="router.url">
-	<li ngbNavItem domId="/user-settings/change-password">
-		<a ngbNavLink routerLink="change-password">{{ 'user_settings.change_password' | translate }}</a>
-	</li>
-	<li ngbNavItem domId="/user-settings/change-profile-picture">
-		<a ngbNavLink routerLink="change-profile-picture">{{ 'user_settings.change_profile_picture' | translate }}</a>
-	</li>
-	<li
-		ngbNavItem
-		domId="/user-settings/change-security-settings"
-		*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email"
-	>
-		<a ngbNavLink routerLink="change-security-settings">{{ 'technical_settings.security_settings' | translate }}</a>
-	</li>
-	<li
-		ngbNavItem
-		domId="/user-settings/integration-settings"
-		*ngIf="currentUserService.getUserType() === USER_TYPES.ADMIN"
-	>
-		<a ngbNavLink routerLink="integration-settings">{{ 'user_settings.integration_settings' | translate }}</a>
-	</li>
-</ul>
-<router-outlet></router-outlet>
+<hyr-primary-card-wrapper [withShadow]="false" [withPadding]="false" [withH100]="true">
+	<ng-template #headerTemplate>
+		<span class="font-weight-bolder text-heading"> {{ 'user_settings.user_settings' | translate }} </span>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="text-left">
+			<div class="tabs-container fs-14 mb-4 py-3 px-3">
+				<ul ngbNav [activeId]="router.url">
+					<li ngbNavItem domId="/user-settings/change-password">
+						<a ngbNavLink routerLink="change-password">{{ 'user_settings.change_password' | translate }}</a>
+					</li>
+					<li ngbNavItem domId="/user-settings/change-profile-picture">
+						<a ngbNavLink routerLink="change-profile-picture">
+							{{ 'user_settings.change_profile_picture' | translate }}
+						</a>
+					</li>
+					<li
+						ngbNavItem
+						domId="/user-settings/change-security-settings"
+						*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email"
+					>
+						<a ngbNavLink routerLink="change-security-settings">
+							{{ 'technical_settings.security_settings' | translate }}
+						</a>
+					</li>
+					<li
+						ngbNavItem
+						domId="/user-settings/integration-settings"
+						*ngIf="currentUserService.getUserType() === USER_TYPES.ADMIN"
+					>
+						<a ngbNavLink routerLink="integration-settings">
+							{{ 'user_settings.integration_settings' | translate }}
+						</a>
+					</li>
+				</ul>
+			</div>
+
+			<div class="px-3">
+				<router-outlet></router-outlet>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

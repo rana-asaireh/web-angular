@@ -1,5 +1,6 @@
 {
     "user_settings": {
+        "user_settings":"User Settings",
         "change_password": "Change Password",
         "change_profile_picture": "Change profile picture",
         "multi_factor_settings": "Multi-Factor Authentication Settings",

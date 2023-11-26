@@ -4,7 +4,7 @@
 			<span class="font-weight-bolder"> {{ 'man_power_plan.job_information' | translate }} </span>
 		</ng-template>
 		<ng-template #itemTemplate>
-			<div class="languages-tabs-container py-3 px-3 mb-3 border-none">
+			<div class="tabs-container py-3 px-3 mb-3 border-none">
 				<hyr-languages-tabs
 					(changeLanguage)="changeLanguage.emit($event)"
 					[selectedLanguage]="selectedLanguage"
