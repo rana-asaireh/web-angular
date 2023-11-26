@@ -13,7 +13,7 @@ COPY . .
 
 RUN npm run lint
 #RUN npm run test
-RUN npm run buildProd
+RUN npm run buildProd --base-href=/alpha
 
 # production
 FROM nginx:1.15 AS production
