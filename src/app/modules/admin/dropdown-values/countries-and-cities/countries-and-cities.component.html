@@ -24,7 +24,7 @@
 						(TermUpdated)="submitCountriesSearch($event)"
 					>
 						<ng-template #item>
-							<div class="col-12 col-lg-8 p-0">
+							<div class="col-12 p-0">
 								<hyr-shared-filters
 									[filter]="countriesSelectedFilter"
 									[functionProvided]="true"
@@ -117,7 +117,7 @@
 							(TermUpdated)="submitCitiesSearch($event)"
 						>
 							<ng-template #item>
-								<div class="col-12 col-lg-8 p-0">
+								<div class="col-12 p-0">
 									<hyr-shared-filters
 										(formSubmitted)="submitCitiesSearch($event)"
 										[filter]="citiesSelectedFilter"
