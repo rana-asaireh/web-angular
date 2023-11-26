@@ -127,6 +127,7 @@
         "rejection_reason": "سبب الرفض",
         "rejected_offers":"العروض المرفوضة",
         "shared_offer_v2": "العرض المُشارَك",
-        "published-active_jobs":"الوظائف الشاغرة"
+        "published-active_jobs":"الوظائف الشاغرة",
+        "access_denied": "غير مسموح لك الاطلاع على تفاصيل الطلب"
         }
 }

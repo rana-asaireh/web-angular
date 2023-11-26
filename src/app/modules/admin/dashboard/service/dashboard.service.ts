@@ -25,11 +25,14 @@ import { DashboardModalComponent } from '@shared/components/dashboard-modal/dash
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { DecimalPipe, formatDate } from '@angular/common';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { NUMBER_ROUND_2_DIGITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { HiringManagerPermissionService } from './hiring-manager-permission.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -39,8 +42,11 @@ export class DashboardService {
 		private http: HttpClient,
 		private translateFieldService: TranslateFieldService,
 		private currentUserService: CurrentUserService,
+		private hiringManagerPermissionService: HiringManagerPermissionService,
 		private modalRefrance: NgbModal,
 		private agePipe: AgePipe,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	getAnalyticsDetails(data: any): Observable<any> {
@@ -224,7 +230,23 @@ export class DashboardService {
 					isButton: true,
 					icon: 'visibility',
 					clicked: () => {
-						window.open(`/admin/talent-acquisition/application-details/${applicant?._id}`);
+						if (
+							!this.currentUserService.isSuperAdmin() &&
+							!this.currentUserService.isHiringManager() &&
+							!this.currentUserService.isRecruiter()
+						) {
+							this.toastService.show(this.translateService.instant('dashboard.access_denied'), {
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							});
+							return;
+						}
+						window.open(
+							this.hiringManagerPermissionService.hiringManagerPermission(
+								applicant?._source?.job_post?._id,
+								applicant?._id,
+							),
+						);
 					},
 				},
 				candidate_profile: {
