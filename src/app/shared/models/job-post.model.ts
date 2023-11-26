@@ -21,6 +21,7 @@ import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
 import { LogoTheme } from './web-site-settings.model';
 import { InviewsJobIds } from './inviews.model';
+import { SortingCriteriaModel } from './sorting-criteria.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -366,6 +367,7 @@ export interface JobPostGETModel {
 	};
 	show_nominee_section: boolean;
 	inviews_job: InviewsJobIds[];
+	scoring_criteria_clone: SortingCriteriaModel[];
 }
 
 export interface JobPosts {

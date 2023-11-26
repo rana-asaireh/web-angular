@@ -61,7 +61,7 @@
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="px-md-3 fs-12 text-center">
+			<div class="px-md-3 fs-12 text-center" *ngIf="jobDetails?.scoring_criteria_clone?.length">
 				<hyr-circle-progress-bar
 					[value]="
 						applicantData.scoring_criteria_percentage
