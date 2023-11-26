@@ -133,6 +133,7 @@
         "personal_information_update_success": "!تم تحديث المعلومات الشخصية بنجاح",
         "general_information_update_success": "!تم تحديث المعلومات العامة بنجاح",
         "residency_id": "معرف الإقامة",
+        "residency_id_new": "معرف الإقامة",
         "address": "العنوان",
         "cv": "السيرة الذاتية",
         "cv_new": "السيرة الذاتية",
