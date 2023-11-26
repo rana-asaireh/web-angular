@@ -9,6 +9,7 @@ import { AgencyEmployeeService } from '../../services/agency-employee.service';
 
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { AgencyService } from '../../services/agency.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-employee-form-modal',
@@ -53,6 +54,7 @@ export class EmployeeFormModalComponent implements OnInit {
 		private inputsGenerator: InputsGeneratorService,
 		private agencyEmployeeService: AgencyEmployeeService,
 		private agencyService: AgencyService,
+		private modal: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
@@ -103,6 +105,7 @@ export class EmployeeFormModalComponent implements OnInit {
 					this.agencyService.modalApiSuccessMessage({
 						message: 'agency.employees.employee_updated_successfully',
 						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+						modalInstance: this.modal,
 					});
 				},
 				() => (this.isSubmitButtonDisabled = false),
@@ -113,6 +116,7 @@ export class EmployeeFormModalComponent implements OnInit {
 					this.agencyService.modalApiSuccessMessage({
 						message: 'agency.employees.employee_added_successfully',
 						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+						modalInstance: this.modal,
 					});
 				},
 				() => (this.isSubmitButtonDisabled = false),
