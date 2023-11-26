@@ -68,4 +68,7 @@ export class TextareaComponent implements OnInit {
 		const textarea = event.target as HTMLTextAreaElement;
 		this.resizeTextarea(textarea);
 	}
+	get field(): any {
+		return this.form.get(this.input.key);
+	}
 }
