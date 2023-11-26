@@ -23,5 +23,5 @@ RUN echo "deb http://archive.debian.org/debian stretch main contrib non-free" > 
 RUN apt-get update -qq  &&\
     apt-get install -y gettext
 
-COPY --from=build-stage /app/dist /usr/share/nginx/html
-COPY --from=build-stage /app/parsed-dictionary.json /usr/share/nginx/html
+COPY --from=build-stage /app/dist /usr/share/nginx/html/alpha/
+COPY --from=build-stage /app/parsed-dictionary.json /usr/share/nginx/html/alpha/
