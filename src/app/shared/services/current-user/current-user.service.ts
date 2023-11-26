@@ -144,11 +144,17 @@ export class CurrentUserService {
 	}
 
 	isSiteManager(user?: User): boolean {
-		return this.getUserData()?.user?.is_site_manager || this.hasPermission(ADMIN_ROLES.SITE_MANAGER_ADMIN, user);
+		return (
+			this.getUserData()?.user?.multi_employer_enabled &&
+			(this.getUserData()?.user?.is_site_manager || this.hasPermission(ADMIN_ROLES.SITE_MANAGER_ADMIN, user))
+		);
 	}
 
 	isSiteEmployer(user?: User): boolean {
-		return !!this.getUserData()?.user?.employer_info || this.hasPermission(ADMIN_ROLES.EMPLOYER_ADMIN, user);
+		return (
+			this.getUserData()?.user?.multi_employer_enabled &&
+			(!!this.getUserData()?.user?.employer_info || this.hasPermission(ADMIN_ROLES.EMPLOYER_ADMIN, user))
+		);
 	}
 
 	isEmployerSystem(): boolean {
