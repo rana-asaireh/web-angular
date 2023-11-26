@@ -21,7 +21,7 @@ export class ButtonComponent {
 	@Input() isCenter = true;
 	@Input() img = '';
 	@Input() iconPosition: iconPosition = 'left';
-	@Output() clicked = new EventEmitter<string>();
+	@Output() clicked = new EventEmitter();
 
 	constructor() {}
 

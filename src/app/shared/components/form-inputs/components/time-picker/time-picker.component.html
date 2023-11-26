@@ -20,6 +20,7 @@
 		<hyr-button
 			[label]="!isPM ? 'others.am' : 'others.pm'"
 			type="btn-secondary"
+			size="btn-lg"
 			(clicked)="toggleTime()"
 			[disabled]="this.input.config?.isReadOnly"
 		></hyr-button>

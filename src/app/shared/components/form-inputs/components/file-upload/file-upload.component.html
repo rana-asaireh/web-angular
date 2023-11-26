@@ -113,6 +113,12 @@
 						[label]="
 							input?.config?.fileUploadBtnWithoutInputLabel
 								? ('others.upload' | translate)
+								: input?.config?.withoutUploadPrefix
+								? input?.config?.uploadButtonLabel
+									? (input?.config?.uploadButtonLabel | translate)
+									: input?.config?.translationsPrefix
+									? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+									: (input['label'] | translate)
 								: ('others.upload_key'
 								  | translate
 										: {

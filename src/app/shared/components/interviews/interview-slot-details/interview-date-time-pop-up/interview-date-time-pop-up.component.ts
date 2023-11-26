@@ -12,7 +12,7 @@ export class InterviewDateTimePopUpComponent {
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.time_slots_key',
 		isSubmitButtonShown: false,
-		closeLabel: 'others.cancel',
+		closeLabel: 'others.close',
 	};
 
 	constructor(public modal: NgbActiveModal) {}

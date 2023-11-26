@@ -1,4 +1,4 @@
-<div class="modal-header align-items-center" [ngClass]="{ 'border-0': !modalSchema.isWithBorder }">
+<div class="modal-header align-items-center" [ngClass]="{ 'border-0': !modalSchema.isHeaderWithBorder }">
 	<div>
 		<h5 class="modal-title font-weight-bolder text-left">
 			{{
@@ -27,13 +27,16 @@
 		icon="ri-close-line"
 	></hyr-button>
 </div>
-<div class="modal-body text-left" [ngClass]="{ 'modal-body-info': modalSchema.type === MODAL_TYPE.INFO }">
+<div
+	class="modal-body text-left"
+	[ngClass]="{ 'modal-body-info': modalSchema.type === MODAL_TYPE.INFO, 'modal-body': modalSchema.withPadding }"
+>
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 </div>
 <div
-	class="modal-footer bg-light px-4 bg-body border-0"
+	class="modal-footer bg-light px-4 bg-body"
 	*ngIf="modalSchema.type !== MODAL_TYPE.INFO"
-	[ngClass]="{ 'border-0': !modalSchema.isWithBorder }"
+	[ngClass]="{ 'border-0': !modalSchema.isHeaderWithBorder }"
 >
 	<ng-container [ngTemplateOutlet]="buttonsTemplateRef"></ng-container>
 	<hyr-button
@@ -47,6 +50,7 @@
 		[disabled]="!!modalSchema.isSubmitButtonDisabled || isLoading || submitButtonIsDisabled"
 		[type]="modalSchema.type === 'danger' ? 'btn-danger' : 'btn-primary'"
 		[label]="modalSchema.submitLabel ? modalSchema.submitLabel : 'others.save_changes'"
+		[size]="modalSchema.submitButtonSize || 'btn-md'"
 		(clicked)="onSubmitClick()"
 		[loading]="isLoading"
 	></hyr-button>

@@ -6,7 +6,7 @@
 	</div>
 	<hyr-spinner *ngIf="!includedList.length && !excludeList.length"></hyr-spinner>
 	<div *ngIf="includedList.length || excludeList.length" class="row d-flex justify-content-between py-4">
-		<div class="col-12 col-md-6 px-3 px-md-2">
+		<div class="col-12 col-md-6 px-3 px-md-2 text-left">
 			<div class="justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2">
 				{{ 'settings.exportable_fields.exportable_fields' | translate }}
 			</div>
@@ -76,7 +76,7 @@
 			></hyr-button>
 		</div>
 
-		<div class="col-12 col-md-5 px-3 px-md-2 justify-content-between">
+		<div class="col-12 col-md-5 px-3 px-md-2 justify-content-between text-left">
 			<div class="justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2">
 				{{ 'settings.exportable_fields.not_exportable_fields' | translate }}
 			</div>

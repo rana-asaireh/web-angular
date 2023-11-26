@@ -1,7 +1,7 @@
 <div class="row text-left">
 	<div class="col-12 mb-3">
 		<div class="d-flex flex-wrap justify-content-between row-gap-1 pt-2 pb-4">
-			<div class="d-flex flex-column">
+			<div class="d-flex flex-column col-lg-8">
 				<h5 class="mb-0 text-headings font-weight-bold text-wrap">
 					{{ jobDetails?.translations?.[lang]?.title || jobDetails?.basic_details?.title }}
 				</h5>
@@ -60,6 +60,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#stagesFilterBuilder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="jobsStagesSchema"

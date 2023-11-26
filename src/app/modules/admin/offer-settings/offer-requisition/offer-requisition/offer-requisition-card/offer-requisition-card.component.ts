@@ -12,8 +12,8 @@ export class offerRequisitionCardComponent {
 	constructor(public modal: NgbActiveModal) {}
 	@Input() formGroup!: FormGroup;
 	@Input() input!: InputBase<any>;
-	@Input() controlName!: string;
 	@Input() label!: string;
 	@Input() icon!: string;
 	@Output() itemClicked = new EventEmitter<any>();
+	@Output() checkboxUpdated = new EventEmitter<any>();
 }

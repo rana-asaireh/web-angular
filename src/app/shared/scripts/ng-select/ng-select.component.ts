@@ -24,7 +24,7 @@ import {
 	InjectionToken,
 	Attribute,
 } from '@angular/core';
-import { AbstractControl, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { takeUntil, startWith, tap, debounceTime, map, filter } from 'rxjs/operators';
 import { Subject, merge } from 'rxjs';
 
@@ -111,9 +111,8 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	@Input() searchWhileComposing = true;
 	@Input() minTermLength = 0;
 	@Input() editableSearchTerm = false;
-	@Input() searchTerm: any;
 	@Input() keyDownFn = (_: KeyboardEvent) => true;
-	@Input() field?: AbstractControl | null;
+	@Input() isInvalid = false;
 	@Input() @HostBinding('class.ng-select-typeahead') typeahead: any;
 	@Input() @HostBinding('class.ng-select-multiple') multiple = false;
 	@Input() @HostBinding('class.ng-select-taggable') addTag: boolean | AddTagFn = false;
@@ -206,6 +205,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	itemsList: any;
 	viewPortItems: NgOption[] = [];
+	searchTerm: any;
 	dropdownId = newId();
 	element: HTMLElement;
 	focused: any;
@@ -278,7 +278,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	// Check if the selected item is mongo id then it should be hidden
 	checkValue(value: any): string {
 		const isMongoId = this.isMongoId(value);
-		return isMongoId ? value : value;
+		return isMongoId ? '' : value;
 	}
 
 	get selectedValues() {
@@ -310,9 +310,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		}
 		if (changes.isOpen) {
 			this._manualOpen = isDefined(changes.isOpen.currentValue);
-		}
-		if (changes?.searchTerm?.currentValue) {
-			this.filter(changes.searchTerm.currentValue);
 		}
 	}
 

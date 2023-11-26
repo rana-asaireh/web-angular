@@ -15,6 +15,14 @@
 }
 
 ::ng-deep {
+	.multiple-days {
+		.ngb-dp-day {
+			margin: 0.5px;
+		}
+		.custom-day {
+			padding-top: 6px;
+		}
+	}
 	.date {
 		.dropdown-menu {
 			border-radius: $border-radius-lg !important;
@@ -46,6 +54,7 @@
 			font-weight: $font-weight-lighter !important;
 			opacity: 0.5;
 		}
+
 		.ngb-dp-weekdays {
 			background-color: var(--primary) !important;
 			padding: 0 0.813rem 0 0.813rem;
@@ -185,5 +194,34 @@
 	.custom-day.faded {
 		background-color: rgba($primary, 0.1);
 		color: $text-color;
+	}
+
+	.daypicker-container {
+		::ng-deep {
+			.ngb-dp-month-name,
+			.ngb-dp-header {
+				display: none;
+			}
+
+			.ngb-dp-week {
+				background-color: var(--white) !important;
+			}
+			.ngb-dp-weekday {
+				color: var(--black) !important;
+				opacity: 1;
+			}
+			ngb-datepicker-month {
+				border: 1px solid $border-color;
+			}
+			.ngb-dp-day {
+				&.disabled {
+					.custom-day {
+						background-color: white !important;
+						color: $gray-light !important;
+					}
+					color: $gray-light !important;
+				}
+			}
+		}
 	}
 }

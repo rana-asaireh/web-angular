@@ -1,22 +1,14 @@
-<div class="d-flex justify-content-between flex-wrap no-gutters">
-	<div
-		class="align-items-md-center justify-content-md-between col-12"
-		[ngClass]="[
-			item.document || (item.input_definition?.type === DYNAMIC_DOCUMENT && !item.input_definition?.is_hospital)
-				? 'col-md-8'
-				: 'col-md-5'
-		]"
-	>
+<div class="d-flex justify-content-between flex-wrap flex-lg-nowrap no-gutters">
+	<div class="align-items-md-center justify-content-md-between w-100">
 		<div *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
 			<label class="mr-4 mb-0 min-width-100">
 				{{ item.name }}
 			</label>
-			<div class="d-flex flex-wrap"></div>
 		</div>
 		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
-			<div class="d-flex w-100" *ngIf="isFileUploaded() && !item.input_definition?.type">
+			<div class="d-flex" *ngIf="isFileUploaded() && !item.input_definition?.type">
 				<ng-container>
-					<hyr-button label="talent_acquisition.view" (clicked)="viewFile()"></hyr-button>
+					<hyr-button label="talent_acquisition.view" size="btn-lg" (clicked)="viewFile()"></hyr-button>
 					<hyr-button
 						label="talent_acquisition.confirm"
 						(clicked)="checklistItemApproval(true)"
@@ -100,14 +92,14 @@
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.approve"
-						type="btn-success"
+						type="btn-green-light"
 						(clicked)="checklistItemApproval(true)"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 						size="btn-lg"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.reject"
-						type="btn-danger"
+						type="btn-pink-light"
 						(clicked)="showChecklistItemRejectionModal()"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 						size="btn-lg"
@@ -175,75 +167,78 @@
 	</div>
 	<!-- STATUS -->
 	<ng-container *ngIf="!isBayanatiGrade">
-		<label
-			class="font-weight-bold mb-0 d-flex flex-column align-items-end row-gap-1 col-12"
-			*ngIf="
-				((item.document && !isFileUploaded()) ||
-					(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
-					(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
-					!lastAction) &&
-				(!isVisaDropdown || (needsVisa && !isCandidate))
-			"
-		>
-			<span class="text-warning">{{ 'talent_acquisition.pending' | translate }}</span>
-			<span class="fs-12 font-italic">
-				{{ 'talent_acquisition.waiting_to_be_handled' | translate: { incharge: waitingMessage } }}
-			</span>
-			<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
-				{{ 'talent_acquisition.first' | translate }}
-			</span>
-		</label>
-		<label
-			class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
-			[ngClass]="{ 'align-self-center': item.document }"
-			*ngIf="
-				(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
-				(!isVisaDropdown || needsVisa) &&
-				(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
-				lastAction?.created_by?._id !== currentUserObject?._id
-			"
-		>
-			{{
-				'talent_acquisition.handled_by'
-					| translate: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
-			}}
-		</label>
-		<label
-			class="mb-0 px-2 fs-12 font-italic align-self-end"
-			[ngClass]="{ 'align-self-center': item.document }"
-			*ngIf="
-				lastAction &&
-				getFieldStatus() === CHECKLIST_STATUS.PENDING &&
-				item.can_confirm?.length &&
-				(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file)
-			"
-		>
-			<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
-		</label>
-		<label
-			class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
-			[ngClass]="{ 'align-self-center': item.document }"
-			*ngIf="isConfirmedStatusVisible()"
-		>
-			{{
-				'talent_acquisition.confirmed_by'
-					| translate
-						: {
-								confirmedBy: lastAction?.response?.by?.name
-						  }
-			}}
-			({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
-		</label>
-		<div *ngIf="isFieldStatusVisible()">
-			<label class="font-weight-bold text-danger px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
-				>{{ 'talent_acquisition.rejected' | translate }}
-				<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
+		<div class="d-flex flex-column row-gap-1 w-100 ml-lg-3 text-right">
+			<label
+				class="font-weight-bold mb-0 d-flex flex-column row-gap-1 align-items-end"
+				*ngIf="
+					((item.document && !isFileUploaded()) ||
+						(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
+						(item.document && item.two_way_upload && !isSecondUploaderDone()) ||
+						!lastAction) &&
+					(!isVisaDropdown || (needsVisa && !isCandidate))
+				"
 			>
-			<label class="text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
-				>{{ 'talent_acquisition.approved_by' | translate }}
-				{{ lastAction?.response?.by?.name }}
+				<span class="text-warning">{{ 'talent_acquisition.pending' | translate }}</span>
+				<span class="fs-12 font-italic">
+					{{ 'talent_acquisition.waiting_to_be_handled' | translate: { incharge: waitingMessage } }}
+				</span>
+				<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
+					{{ 'talent_acquisition.first' | translate }}
+				</span>
+			</label>
+			<label
+				class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
+				*ngIf="
+					(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
+					(!isVisaDropdown || needsVisa) &&
+					(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file) &&
+					lastAction?.created_by?._id !== currentUserObject?._id
+				"
+			>
+				{{
+					'talent_acquisition.handled_by'
+						| translate: { handledBy: lastAction?.created_by?.name || lastAction?.created_by?.full_name }
+				}}
+			</label>
+			<label
+				class="mb-0 px-2 fs-12 font-italic align-self-end"
+				[ngClass]="{ 'align-self-center': item.document }"
+				*ngIf="
+					lastAction &&
+					getFieldStatus() === CHECKLIST_STATUS.PENDING &&
+					item.can_confirm?.length &&
+					(item.input_definition?.type !== DYNAMIC_DOCUMENT || lastAction?.file)
+				"
+			>
+				<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
+			</label>
+			<label
+				class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
+				[ngClass]="{ 'align-self-center': item.document }"
+				*ngIf="isConfirmedStatusVisible()"
+			>
+				{{
+					'talent_acquisition.confirmed_by'
+						| translate
+							: {
+									confirmedBy: lastAction?.response?.by?.name
+							  }
+				}}
 				({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
 			</label>
+			<div *ngIf="isFieldStatusVisible()">
+				<label
+					class="font-weight-bold text-danger px-2 mb-0"
+					*ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
+					>{{ 'talent_acquisition.rejected' | translate }}
+					<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
+				>
+				<label class="text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
+					>{{ 'talent_acquisition.approved_by' | translate }}
+					{{ lastAction?.response?.by?.name }}
+					({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
+				</label>
+			</div>
 		</div>
 	</ng-container>
 </div>

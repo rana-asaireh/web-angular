@@ -11,11 +11,10 @@
 					}}</span>
 				</div>
 				<div>
-					<span class="text-color"
+					<span class="text-color text-truncate-sm-one-line"
 						>{{ 'talent_acquisition.for_the_position_of' | translate }}:
-						<span class="text-info text-capitalize">
-							{{ interview?.job_application?.job_post?.translations?.[currentUserLanguage]?.title ||
-								interview?.job_application?.job_post?.basic_details?.title }}</span
+						<span class="text-info text-capitalize tooltip-sm-none" [ngbTooltip]="interviewTitle">
+							{{ interviewTitle }}</span
 						></span
 					>
 				</div>
@@ -35,7 +34,7 @@
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
 							label="talent_acquisition.reject"
-							type="btn-danger"
+							type="btn-pink-light"
 							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED)"
 							[block]="true"
 						></hyr-button>
@@ -44,7 +43,7 @@
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
 							label="talent_acquisition.accept"
-							type="btn-success"
+							type="btn-green-light"
 							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED)"
 							[block]="true"
 						></hyr-button>
@@ -140,7 +139,7 @@
 						>{{ 'talent_acquisition.pending' | translate }}
 					</span>
 
-					<p class="fs-14" *ngIf="daysUntilInterview >= 1; else hrs_and_min">
+					<p class="fs-12 text-color" *ngIf="daysUntilInterview >= 1; else hrs_and_min">
 						{{
 							'talent_acquisition.days_later'
 								| translate
@@ -150,7 +149,7 @@
 						}}
 					</p>
 					<ng-template #hrs_and_min>
-						<p class="fs-14" *ngIf="hoursUntilInterview && minutesUntilInterview; else hrs">
+						<p class="fs-12 text-color" *ngIf="hoursUntilInterview && minutesUntilInterview; else hrs">
 							{{
 								'talent_acquisition.hr_and_min_later'
 									| translate
@@ -162,7 +161,7 @@
 						</p>
 					</ng-template>
 					<ng-template #hrs>
-						<p class="fs-14" *ngIf="hoursUntilInterview; else min">
+						<p class="fs-12 text-color" *ngIf="hoursUntilInterview; else min">
 							{{
 								'talent_acquisition.hr_later'
 									| translate
@@ -173,7 +172,7 @@
 						</p>
 					</ng-template>
 					<ng-template #min>
-						<p class="fs-14" *ngIf="minutesUntilInterview">
+						<p class="fs-12 text-color" *ngIf="minutesUntilInterview">
 							{{
 								'talent_acquisition.min_later'
 									| translate
@@ -190,7 +189,7 @@
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap text-left py-4">
 			<div class="col-12 col-md-6 col-border-seperator">
-				<h5 class="mb-4">{{ 'talent_acquisition.job_details' | translate }}</h5>
+				<h5 class="mb-4 fs-18">{{ 'talent_acquisition.job_details' | translate }}</h5>
 				<div class="mt-3">
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.position' | translate
@@ -231,7 +230,7 @@
 				</div>
 			</div>
 			<div class="col-12 col-md-6 py-4 py-md-0 px-md-4">
-				<h5 class="mb-4 text-capitalize">{{ 'talent_acquisition.interview_details' | translate }}</h5>
+				<h5 class="mb-4 text-capitalize fs-18">{{ 'talent_acquisition.interview_details' | translate }}</h5>
 				<div class="mt-3">
 					<span class="text-capitalize font-weight-bold">{{
 						'talent_acquisition.day_and_time' | translate

@@ -5,7 +5,6 @@ import { JobDetailsComponent } from '../../job-seeker/jobs/job-details/job-detai
 import { JobTabsGuard } from './job-posts-list/guards/job-tabs.guard';
 import { JobCreateGuard } from './job-posts-list/job-submit/guards/job-create.guard';
 import { JobUpdateGuard } from './job-posts-list/job-submit/guards/job-update.guard';
-import { SharedApplicationsListComponent } from './job-posts-list/shared-applications-list/shared-applications-list.component';
 import { JobsBudgetVacanciesV2Component } from '@v2/jobs-v2/jobs-budget-vacancies/components/jobs-budget-vacancies-v2/jobs-budget-vacancies-v2.component';
 import { JobsRoutingListComponent } from '@v2/jobs-v2/jobs-routing-list/jobs-routing-list.component';
 import { JobsRequisitionsV2Component } from '@v2/jobs-v2/jobs-requestions/components/jobs-requisitions-v2/jobs-requisitions-v2.component';
@@ -16,7 +15,8 @@ import { JobDetailsV2Component } from '@v2/jobs-v2/job-details-v2/job-details-v2
 import { JobsSharedOffersListV2Component } from '@v2/jobs-v2/jobs-shared-offers/components/jobs-shared-offers-list-v2/jobs-shared-offers-list-v2.component';
 import { JobSuggestGuard } from './job-posts-list/job-submit/guards/job-suggest.guard';
 import { JobConvertGuard } from './job-posts-list/job-submit/guards/job-convert.guard';
-import { ViewSharedProfilesGuard } from './job-posts-list/shared-applications-list/guards/view-shared-profiles.guard';
+import { ViewSharedProfilesGuard } from '@v2/jobs-v2/shared-profile-v2/guards/view-shared-profiles.guard';
+import { SharedProfileV2Component } from '@v2/jobs-v2/shared-profile-v2/components/shared-profile-v2/shared-profile-v2.component';
 
 const routes: Routes = [
 	{
@@ -31,7 +31,7 @@ const routes: Routes = [
 			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
 			{
 				path: 'shared-profiles',
-				component: SharedApplicationsListComponent,
+				component: SharedProfileV2Component,
 				canActivate: [ViewSharedProfilesGuard],
 			},
 			{

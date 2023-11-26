@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
+import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 
 @Component({
 	selector: 'hyr-update-nomination-form-modal',
@@ -13,10 +14,14 @@ import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 export class UpdateNominationFormModalComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
 	formGroup: FormGroup = new FormGroup({});
-	schemas = this.inputsGeneratorService.nominationInputs();
+	schemas = this.jobsV2Service.nominationInputs();
 	isUpdateButtonDisabled = false;
 
-	constructor(private inputsGeneratorService: InputsGeneratorService, public activeModal: NgbActiveModal) {}
+	constructor(
+		private inputsGeneratorService: InputsGeneratorService,
+		public activeModal: NgbActiveModal,
+		private jobsV2Service: JobsV2Service,
+	) {}
 
 	ngOnInit(): void {
 		const group = this.schemas.reduce((acc, section) => {

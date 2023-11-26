@@ -1,7 +1,9 @@
 <hyr-scrollable-container-wrapper [withPadding]="false">
 	<ng-template #itemTemplate>
-		<div class="template-container">
-			<div class="page-head fs-16 font-weight-bold">{{ title || analysisItem?.name | translate }}</div>
+		<div class="template-container text-left">
+			<div class="page-head fs-16 font-weight-bold" *ngIf="withTitle">
+				{{ title || analysisItem?.name | translate }}
+			</div>
 			<div class="body-container">
 				<div class="d-flex flex-column" [ngClass]="[itemsRowGap]">
 					<div

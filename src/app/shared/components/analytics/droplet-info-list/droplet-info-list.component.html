@@ -2,7 +2,7 @@
 	<ng-template #itemTemplate>
 		<div style="max-height: 300px" [ngClass]="items?.[0] ? 'p-3' : ''">
 			<ng-container *ngFor="let item of items?.[0] | keyvalue; let index = index">
-				<div class="d-flex gap-3 mb-3 align-items-center" *ngIf="item.value">
+				<div class="d-flex gap-3 mb-3 align-items-center text-left" *ngIf="item.value">
 					<div
 						class="droplet-shape rounded-pill"
 						[ngClass]="[

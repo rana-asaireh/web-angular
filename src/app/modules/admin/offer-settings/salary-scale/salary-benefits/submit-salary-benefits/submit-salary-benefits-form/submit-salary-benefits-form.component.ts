@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { SalaryBenefitsService } from '../../service/salary-benefits.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -136,7 +136,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								this.availableLanguages.map((language: Language) => {
 									return new FormGroup({
 										[language.abbreviation]: new FormGroup({
-											name: new FormControl(),
+											name: new FormControl(undefined, Validators.required),
 										}),
 									});
 								}),
@@ -156,7 +156,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 											this.availableLanguages.map((language: Language) => {
 												return new FormGroup({
 													[language.abbreviation]: new FormGroup({
-														name: new FormControl(),
+														name: new FormControl(undefined, Validators.required),
 													}),
 												});
 											}),
@@ -172,7 +172,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								this.availableLanguages.map((language: Language) => {
 									return new FormGroup({
 										[language.abbreviation]: new FormGroup({
-											name: new FormControl(),
+											name: new FormControl(undefined, Validators.required),
 										}),
 									});
 								}),
@@ -192,7 +192,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								this.availableLanguages.map((language: Language) => {
 									return new FormGroup({
 										[language.abbreviation]: new FormGroup({
-											name: new FormControl(),
+											name: new FormControl(undefined, Validators.required),
 										}),
 									});
 								}),
@@ -212,7 +212,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 								this.availableLanguages.map((language: Language) => {
 									return new FormGroup({
 										[language.abbreviation]: new FormGroup({
-											name: new FormControl(),
+											name: new FormControl(undefined, Validators.required),
 										}),
 									});
 								}),
