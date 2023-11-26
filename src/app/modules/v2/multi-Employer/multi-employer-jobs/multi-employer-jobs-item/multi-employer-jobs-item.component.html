@@ -4,7 +4,10 @@
 			<div class="d-flex align-items-center">
 				<div>{{ '#' + jobPostItem.job_post_number }}</div>
 			</div>
-			<div class="font-weight-bold text-dark text-truncate title">
+			<div
+				class="font-weight-bold text-dark text-truncate title"
+				[ngbTooltip]="jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title"
+			>
 				{{ jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title }}
 			</div>
 			<div>{{ jobPostItem?.employer?.employer_info?.employer_company?.name }}</div>

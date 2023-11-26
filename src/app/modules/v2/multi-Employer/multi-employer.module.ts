@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { SharedModule } from '@shared/shared.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MultiEmployerRoutingListComponent } from './multi-employer-routing-list/multi-employer-routing-list.component';
@@ -30,6 +30,7 @@ import { MultiEmployerJobsItemDetailsComponent } from './multi-employer-jobs/mul
 		SharedModule,
 		ReactiveFormsModule,
 		NgbNavModule,
+		NgbTooltipModule,
 		JobsModule,
 		SearchV2Module,
 	],
