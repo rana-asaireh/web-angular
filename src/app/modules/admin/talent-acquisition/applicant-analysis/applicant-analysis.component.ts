@@ -33,7 +33,7 @@ export class ApplicantAnalysisComponent implements OnInit {
 		});
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.systemDefaultCurrency = data.default_currency_obj.abbreviation;
+			this.systemDefaultCurrency = data?.default_currency_obj?.abbreviation;
 		});
 	}
 
@@ -49,7 +49,7 @@ export class ApplicantAnalysisComponent implements OnInit {
 			},
 			{
 				name: 'dashboard.by_gender',
-				path: allData?.percentages?.applications?.gender?.buckets,
+				path: allData?.percentages?.applications?.gender,
 				total: allData?.percentages?.total,
 			},
 		];

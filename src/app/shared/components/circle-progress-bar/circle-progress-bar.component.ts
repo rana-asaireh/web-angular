@@ -7,7 +7,6 @@ import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '
 })
 export class CircleProgressBarComponent implements OnInit, AfterViewInit {
 	constructor() {}
-
 	@Input() size = 'md';
 	@Input() value = 0;
 	@Input() color = '';
@@ -26,7 +25,8 @@ export class CircleProgressBarComponent implements OnInit, AfterViewInit {
 		const posY = canvas.height / 2;
 		const radius = this.size === 'md' ? 50 : 80;
 		context.clearRect(0, 0, canvas.width, canvas.height);
-		const gradient = context.createLinearGradient(0, 40, 0, 160);
+		const gradientFunctionParams = this.size !== 'lg' ? [0, 40, 0, 160] : [0, 100, 0, 210];
+		const gradient = context.createLinearGradient(...gradientFunctionParams);
 		const primaryColor = this.color
 			? this.color
 			: getComputedStyle(document.documentElement).getPropertyValue('--primary');
