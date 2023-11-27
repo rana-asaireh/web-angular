@@ -1487,7 +1487,7 @@
         "please_make_sure_all_dependencies_are_valid": "Please Make Sure All Dependencies Are Valid",
         "please_fill_registration_form_name": "Please Fill Registration Form Name",
         "please_make_sure_all_sections_have_titles_and_fields": "Please Make Sure All Sections Have Titles And Fields",
-        "please_make_sure_all_steps_contains_sections": "Please Make Sure All Steps Contains Sections",
+        "please_make_sure_all_steps_contains_sections_and_titles": "Please Make Sure All Steps Contains Sections and title",
         "please_make_sure_you_filled_all_required_fields": "Please make sure you filled all required fields",
         "image": "Image",
         "icon": "Icon",
@@ -1505,7 +1505,8 @@
         "are_you_sure_you_want_to_copy_this_registration_form": "Are you sure you want to copy this registration form?",
         "registration_form_copied_successfully": "Registration form copied successfully!",
         "select":"Select",
-        "timePicker" : "Time Picker"
+        "timePicker" : "Time Picker",
+        "step_title": "Step title"
     },
     "dictionary": {
         "Jobpost" : "JobPost Toast Errors",

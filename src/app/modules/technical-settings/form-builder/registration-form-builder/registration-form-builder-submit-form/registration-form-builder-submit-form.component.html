@@ -17,7 +17,7 @@
 					<hyr-button
 						type="btn-outline-primary"
 						(clicked)="openAdvancedRegistrationFormSettingsModal()"
-						icon="settings"
+						icon="ri-settings-line"
 						label="settings.form_builder.advanced_settings"
 					></hyr-button>
 				</div>
@@ -28,6 +28,7 @@
 						[activeStepNumber]="activeStepNumber"
 						[isClickable]="true"
 						[canAdd]="true"
+						[formStepsArray]="formStepsArray"
 						(addStepClicked)="addNewStep()"
 						(stepClicked)="stepClicked($event)"
 					>

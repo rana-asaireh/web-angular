@@ -1,6 +1,6 @@
 <div class="stepper d-flex flex-md-column justify-content-end">
 	<div
-		class="step d-flex flex-column align-items-start text-center px-2 px-md-0 mb-md-5 position-relative"
+		class="step d-flex align-items-center text-center px-2 px-md-0 mb-md-5 position-relative"
 		*ngFor="let step of stepsNumberArray; let index = index"
 	>
 		<a
@@ -21,6 +21,19 @@
 				'd-md-block': index !== stepsNumberArray.length - 1
 			}"
 		></div>
+		<h5
+			*ngIf="!canAdd && steps?.[index]?.title"
+			class="text-capitalize fs-16 ml-4 mb-0 text-left"
+			[ngClass]="{ 'text-secondary': activeStepNumber < index }"
+		>
+			{{ 'fields_list.' + steps?.[index]?.title | translate }}
+		</h5>
+		<hyr-dynamic-input-painter
+			*ngIf="canAdd"
+			class="ml-4"
+			[inputData]="stepTitleInputArray[index]"
+			[formGroup]="getStepFormGroup(index)"
+		></hyr-dynamic-input-painter>
 	</div>
 
 	<a class="d-flex align-items-start cursor-pointer font-weight-bold" (click)="addNewStep()" *ngIf="canAdd">
