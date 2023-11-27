@@ -32,7 +32,7 @@
 						(clicked)="previewOffer(OFFER_TYPE.ROUTING_DOC)"
 					></hyr-button>
 				</div>
-				<div *ngIf="canShareOfferToApprovers() || canShareOfferToCandidate()">
+				<div *ngIf="(canShareOfferToApprovers() || canShareOfferToCandidate()) && isViewJobApplication">
 					<hyr-button
 						*ngIf="canShareOfferToApprovers() && editableMode"
 						label="talent_acquisition.share_with_approvers"
@@ -60,7 +60,7 @@
 					<hyr-button
 						[label]="'talent_acquisition.re_generate_new_stage_name' | translate: {stageName}"
 						classes="btn-sm btn-primary mt-2 mx-1"
-						*ngIf="canGenerateNewOffer() && editableMode"
+						*ngIf="canGenerateNewOffer() && editableMode && isViewJobApplication"
 						(clicked)="regenerateNewOffer()"
 					></hyr-button>
 					<hyr-button

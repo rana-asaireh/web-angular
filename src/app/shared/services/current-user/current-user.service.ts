@@ -360,4 +360,12 @@ export class CurrentUserService {
 		const rememberMe = !!currentUserData;
 		this.setUserData(currentUserData, rememberMe);
 	}
+
+	isViewJobApplication(): boolean {
+		return (
+			this.isSuperAdmin() ||
+			this.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+		);
+	}
 }

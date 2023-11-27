@@ -7,6 +7,7 @@ import { TeamFeed } from '@shared/models/team-feeds.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-application-team-feeds',
@@ -19,6 +20,7 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		public translate: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() applicationId = '';
@@ -36,10 +38,16 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 			classes: 'fs-14',
 		},
 	});
+	isViewJobApplication = false;
 
 	ngOnInit(): void {
 		this.formGroup.addControl('notesTextArea', this.inputsGenerator.generateFormControl(this.notesTextArea));
 		this.getTeamFeeds();
+		this.initRole();
+	}
+
+	initRole() {
+		this.isViewJobApplication = this.currentUserService.isViewJobApplication();
 	}
 
 	onSubmit(): void {
