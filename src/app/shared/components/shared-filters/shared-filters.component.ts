@@ -77,16 +77,28 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
 		private router: Router,
-		private activatedRoute: ActivatedRoute,
 		private route: ActivatedRoute,
 		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		if (!this.functionProvided) {
-			this.activatedRoute.queryParams.subscribe(param => {
-				this.filterInput.value = param.filter || 'active';
+			this.route.queryParams.subscribe(param => {
+				this.filterInput.value = this.filterKey
+					? this.formData[this.filterKey] || FilterStatusOptions.ACTIVE
+					: param?.filter || FilterStatusOptions.ACTIVE;
+				this.rangeFrom.value = param?.rangeFrom || '';
+				this.rangeTo.value = param?.rangeTo || '';
 				this.filterInput = { ...this.filterInput };
+				if (this.shouldReflectOnUrl) {
+					this.form.controls.filter.setValue(this.filterInput.value);
+				}
+				if (this.showRangeFrom) {
+					this.form.controls.rangeFrom.setValue(this.rangeFrom.value);
+				}
+				if (this.showRangeTo) {
+					this.form.controls.rangeTo.setValue(this.rangeTo.value);
+				}
 			});
 		}
 		this.generateFilterInput();
@@ -95,23 +107,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			item.value = `settings.admin.status.${item.key}`;
 			return item;
 		});
-		this.route.queryParams.subscribe(param => {
-			this.filterInput.value = this.filterKey
-				? this.formData[this.filterKey] || FilterStatusOptions.ACTIVE
-				: param?.filter || FilterStatusOptions.ACTIVE;
-			this.rangeFrom.value = param?.rangeFrom || '';
-			this.rangeTo.value = param?.rangeTo || '';
-			this.filterInput = { ...this.filterInput };
-			if (this.shouldReflectOnUrl) {
-				this.form.controls.filter.setValue(this.filterInput.value);
-			}
-			if (this.showRangeFrom) {
-				this.form.controls.rangeFrom.setValue(this.rangeFrom.value);
-			}
-			if (this.showRangeTo) {
-				this.form.controls.rangeTo.setValue(this.rangeTo.value);
-			}
-		});
+
 		this.filterInput.options =
 			this.filterOptions && this.filterOptions.length ? this.filterOptions : SEARCH_BAR_FILTER_OPTIONS;
 	}
@@ -213,8 +209,8 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			return this.onSubmit();
 		}
 		this.router.navigate([], {
-			relativeTo: this.activatedRoute,
-			queryParams: { ...this.activatedRoute.snapshot.queryParams, [$event.input.key]: $event.id, page: 1 },
+			relativeTo: this.route,
+			queryParams: { ...this.route.snapshot.queryParams, [$event.input.key]: $event.id, page: 1 },
 		});
 	}
 }
