@@ -2,11 +2,11 @@
 	<ul
 		ngbNav
 		#nav="ngbNav"
-		class="d-flex flex-column flex-lg-row align-content-start w-100 row-gap-1 mb-3 stages-tabs m-0 no-gutters"
+		class="d-flex flex-column flex-xxl-row align-content-start w-100 row-gap-1 mb-3 stages-tabs m-0 no-gutters"
 		[(activeId)]="activeTab"
 	>
 		<li
-			class="col-lg-auto"
+			class="col-xxl-auto"
 			[ngbNavItem]="HIRING_PROCESS"
 			(click)="changeTab(HIRING_PROCESS)"
 			*ngIf="isHiringProcessTabVisible"

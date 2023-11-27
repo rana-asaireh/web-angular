@@ -34,7 +34,7 @@ export class StepperComponent implements AfterViewInit {
 			setTimeout(() => {
 				this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${window.outerWidth}px - ( ${
 					document.getElementsByClassName('navbar-container')[0].getBoundingClientRect().width
-				}px + 50px))`;
+				}px + 48px))`;
 			}, 1000);
 		}
 	}
