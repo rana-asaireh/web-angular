@@ -13,6 +13,10 @@
 	-webkit-clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
 	clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 10% 50%, 0% 0%);
 	margin-left: -10px !important;
+
+	.step-name {
+		max-width: 100px;
+	}
 }
 :host-context([dir='rtl']) {
 	.stepper-item {
