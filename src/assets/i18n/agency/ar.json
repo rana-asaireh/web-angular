@@ -94,7 +94,8 @@
 			"update_document": "تعديل الملف",
 			"upload_document": "رفع ملف",
 			"document_updated_successfully": "تم تعديل الملف بنجاح",
-			"document_uploaded_successfully": "تم رفع الملف بنجاح"
+			"document_uploaded_successfully": "تم رفع الملف بنجاح",
+			"file": "الملف"
 		},
 		"upload_certificate":"رفع شهادة",
         "certificate_name":"{{name}} شهادة",

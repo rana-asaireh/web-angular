@@ -8,7 +8,6 @@
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup">
 			<div class="mx-1 mb-3" *ngIf="!document?._id">
-				<sup class="text-danger fs-14">*</sup>
 				<hyr-form-input
 					class="w-100"
 					[input]="documentUpload"
