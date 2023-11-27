@@ -7,7 +7,9 @@
 			<div class="tabs-container fs-14 mb-4 py-3 px-3">
 				<ul ngbNav [activeId]="router.url">
 					<li ngbNavItem domId="/user-settings/change-password">
-						<a ngbNavLink routerLink="change-password">{{ 'user_settings.change_password' | translate }}</a>
+						<a ngbNavLink routerLink="change-password">
+							{{ 'user_settings.change_password_v1' | translate }}
+						</a>
 					</li>
 					<li ngbNavItem domId="/user-settings/change-profile-picture">
 						<a ngbNavLink routerLink="change-profile-picture">
@@ -20,7 +22,7 @@
 						*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email"
 					>
 						<a ngbNavLink routerLink="change-security-settings">
-							{{ 'technical_settings.security_settings' | translate }}
+							{{ 'technical_settings.security_settings_v1' | translate }}
 						</a>
 					</li>
 					<li
