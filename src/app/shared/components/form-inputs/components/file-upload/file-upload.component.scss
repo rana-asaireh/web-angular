@@ -305,6 +305,11 @@
 			left: 0;
 		}
 	}
+	.is-invalid {
+		.drag-upload {
+			border-color: #fd6b6d !important;
+		}
+	}
 }
 ::ng-deep {
 	#dropZone {

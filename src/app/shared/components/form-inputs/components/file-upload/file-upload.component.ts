@@ -241,4 +241,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	ngOnDestroy(): void {
 		this.closeListenerSubscription?.unsubscribe();
 	}
+	get field(): any {
+		return this.form.get(this.input.key);
+	}
 }
