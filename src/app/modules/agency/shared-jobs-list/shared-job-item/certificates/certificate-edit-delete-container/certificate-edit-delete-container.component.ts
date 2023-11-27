@@ -16,7 +16,7 @@ export class CertificateEditDeleteContainerComponent {
 
 	constructor(private router: Router, private route: ActivatedRoute) {}
 
-	downloadORViewFile(fileKey: any): void {
+	downloadOrViewFile(fileKey: any): void {
 		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey)) {
 			viewFile(fileUrl, fileKey, this.route, this.router);
