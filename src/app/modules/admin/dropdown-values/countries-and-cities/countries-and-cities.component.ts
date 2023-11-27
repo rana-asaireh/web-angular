@@ -267,13 +267,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 			dropdown_value: this.translate.instant('settings.dropdown_values.country'),
 		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(translateTitle, [
-				{
-					inputName: 'translations',
-					inputValue: '',
-					fields: translationFields,
-				},
-			])
+			.openCreatePopup(
+				translateTitle,
+				[
+					{
+						inputName: 'translations',
+						inputValue: '',
+						fields: translationFields,
+					},
+				],
+				undefined,
+				'others.submit',
+			)
 			.result.then(
 				(result: any) => {
 					this.loading = true;
@@ -315,18 +320,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 			};
 		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(
-				this.translate.instant('settings.dropdown_values.update'),
-				[
-					{
-						inputName: 'translations',
-						inputValue: '',
-						fields: translationFields,
-					},
-				],
-				undefined,
-				true,
-			)
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
+				{
+					inputName: 'translations',
+					inputValue: '',
+					fields: translationFields,
+				},
+			])
 			.result.then(
 				(result: any) => {
 					this.loading = true;
@@ -417,13 +417,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 				),
 			});
 			this.dropdownValuesPopupService
-				.openCreatePopup(translateTitle, [
-					{
-						inputName: 'translations',
-						inputValue: '',
-						fields: translationFields,
-					},
-				])
+				.openCreatePopup(
+					translateTitle,
+					[
+						{
+							inputName: 'translations',
+							inputValue: '',
+							fields: translationFields,
+						},
+					],
+					undefined,
+					'others.submit',
+				)
 				.result.then(
 					(result: any) => {
 						this.loading = true;
@@ -485,18 +490,13 @@ export class CountriesAndCitiesComponent implements OnInit {
 		});
 
 		this.dropdownValuesPopupService
-			.openCreatePopup(
-				this.translate.instant('settings.dropdown_values.update'),
-				[
-					{
-						inputName: 'translations',
-						inputValue: '',
-						fields: translationFields,
-					},
-				],
-				undefined,
-				true,
-			)
+			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
+				{
+					inputName: 'translations',
+					inputValue: '',
+					fields: translationFields,
+				},
+			])
 			.result.then(
 				(result: any) => {
 					result.name = result.translations?.EN || '';

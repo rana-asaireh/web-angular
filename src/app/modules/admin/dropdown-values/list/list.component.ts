@@ -202,7 +202,7 @@ export class ListComponent implements OnInit, OnChanges {
 				dropdown_value: this.translate.instant(this.headerTitle),
 			});
 			this.dropdownValuesPopupService
-				.openCreatePopup(translateTitle, [...extraInputFields, nameFields], this.extraFields)
+				.openCreatePopup(translateTitle, [...extraInputFields, nameFields], this.extraFields, 'others.submit')
 				.result.then(
 					(result: any) => {
 						let objectToSave = {};
@@ -299,7 +299,6 @@ export class ListComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.dropdown_values.update'),
 					[...extraInputFields, nameFields],
 					this.extraFields,
-					true,
 				)
 				.result.then(
 					(result: any) => {
