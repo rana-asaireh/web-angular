@@ -69,9 +69,10 @@ export class JobsService {
 	}
 
 	getSuggestedJobs(page: number): Observable<SuggestedJobs> {
+		const currentLanguage = this.currentUserService.getCurrentLanguage();
 		return this.http.get(`${apiPaths.jobSeeker.suggestedJobs}?page=${page}`).pipe(
 			map((data: any) => {
-				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
+				if (currentLanguage !== LANGUAGE.EN) {
 					data.docs?.forEach((item: SuggestedJobItem) => {
 						translateDropDownField(item?.job_post?.extra_details?.job_country);
 						item?.job_post?.extra_details?.job_city?.forEach((jobCity: City) => {

@@ -23,7 +23,7 @@ export class JobListItemComponent implements OnInit {
 	@Input() score: number | undefined;
 	@Input() WebsiteSettings!: WebsiteSettings;
 	isAllShareOptionsOff = false;
-	isVisbilityWebsiteSettingEnabled = false;
+	isVisibilityWebsiteSettingEnabled = false;
 	canSeeStartDate = false;
 	isStartDateBiggerThanTodayDate = true;
 	currentUserLanguage = '';
@@ -31,9 +31,11 @@ export class JobListItemComponent implements OnInit {
 	logoError = false;
 	monthlySalaryRange = '';
 	convertedMonthlySalaryRange = '';
-	publishingDatedDays = 0;
-	publishingDateHours = 0;
-	publishingDateMinutes = 0;
+	publishingTime = {
+		publishingDatedDays: 0,
+		publishingDateHours: 0,
+		publishingDateMinutes: 0,
+	};
 	publishingDate!: Date;
 
 	constructor(
@@ -49,7 +51,7 @@ export class JobListItemComponent implements OnInit {
 		this.isStartDateBiggerThanTodayDate = this.checkStartDateBiggerThanTodayDate();
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-			this.isVisbilityWebsiteSettingEnabled = settings.show_org_structure_unit;
+			this.isVisibilityWebsiteSettingEnabled = settings.show_org_structure_unit;
 		});
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
@@ -76,9 +78,9 @@ export class JobListItemComponent implements OnInit {
 		this.publishingDate = new Date(publishingDate);
 		const now = new Date();
 		const differenceInMSeconds = getDifferenceInMS(this.publishingDate, now);
-		this.publishingDatedDays = getDifferenceInDays(this.publishingDate, now);
-		this.publishingDateHours = getHours(differenceInMSeconds);
-		this.publishingDateMinutes = getMinutes(differenceInMSeconds);
+		this.publishingTime.publishingDatedDays = getDifferenceInDays(this.publishingDate, now);
+		this.publishingTime.publishingDateHours = getHours(differenceInMSeconds);
+		this.publishingTime.publishingDateMinutes = getMinutes(differenceInMSeconds);
 	}
 
 	checkStartDateBiggerThanTodayDate(): boolean {
@@ -101,18 +103,15 @@ export class JobListItemComponent implements OnInit {
 	}
 
 	getOrgStructureUnitsName(): string {
-		let orgStructureUnits = '';
+		const orgStructureUnits: string[] = [];
 		const language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.jobPost.basic_details?.org_structure_units?.forEach(unit => {
 			unit.name = this.translateField(unit, 'name', language);
 			if (this.jobPost.hidden_fields?.org_structure_units?.includes(unit._id)) {
-				orgStructureUnits += unit?.name + ' , ';
+				orgStructureUnits.push(`${unit?.name.trim()}`);
 			}
 		});
-		// to remove last comma with it's space
-		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
-
-		return orgStructureUnits;
+		return orgStructureUnits.join(`${this.translateService.instant('others.comma')} `);
 	}
 	translateField(item: any, key: string, language: string): string {
 		return item.translations?.[language]?.[key] || item.name;

@@ -8,7 +8,12 @@
 				<div class="d-flex flex-column pr-2">
 					<div class="border-gray-light rounded fit-height-content fit-width-content">
 						<div *ngIf="!logoError && logo" class="logo rounded p-1">
-							<img class="w-100 h-100 rounded" (error)="logoError = true" [src]="logo" />
+							<img
+								class="w-100 h-100 rounded"
+								(error)="logoError = true"
+								[src]="logo"
+								[alt]="'others.logo' | translate"
+							/>
 						</div>
 						<div *ngIf="logoError || !logo" class="bg-white logo rounded p-1">
 							<div
@@ -20,7 +25,7 @@
 					</div>
 
 					<h6
-						class="font-weight-bold fs-16 text-truncate-one-line text-wrap fit-width-contnet fit-width-content my-2"
+						class="font-weight-bold fs-16 text-truncate-one-line text-wrap fit-width-contnet my-2"
 						[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
 						placement="top"
 					>
@@ -35,18 +40,18 @@
 						{{ jobPost?.basic_details?.org_structure?.name }}
 					</span>
 
-					<!-- <span
+					<span
 						class="fs-14 text-color"
-						*ngIf="isVisbilityWebsiteSettingEnabled && jobPost?.hidden_fields?.org_structure_units"
-						[innerText]="getOrgStructureUnitsName()"
+						*ngIf="isVisibilityWebsiteSettingEnabled && jobPost?.hidden_fields?.org_structure_units"
 					>
-					</span> -->
+						{{ getOrgStructureUnitsName() }}
+					</span>
 
-					<span class="fs-14 text-color">
+					<span class="d-flex fs-14 text-color">
 						{{ jobPost?.extra_details?.job_city | joinArray }}
-						<span *ngIf="jobPost?.extra_details?.job_country?.job_post">{{
-							'others.comma' | translate
-						}}</span>
+						<span class="mr-1" *ngIf="jobPost?.extra_details?.job_country?.job_post">
+							{{ 'others.comma' | translate }}
+						</span>
 						{{ jobPost?.extra_details?.job_country?.job_post }}
 					</span>
 
@@ -75,45 +80,50 @@
 						<hyr-date [date]="jobPost?.extra_details?.expiry_date" formatType="date"></hyr-date>
 					</span> -->
 					<div class="fs-14 text-color">
-						<span *ngIf="publishingDatedDays >= 1; else hrs_and_min">
+						<span *ngIf="publishingTime.publishingDatedDays >= 1; else hrs_and_min">
 							{{
 								'job_seeker.days_ago'
 									| translate
 										: {
-												days: publishingDatedDays
+												days: publishingTime.publishingDatedDays
 										  }
 							}}
 						</span>
 						<ng-template #hrs_and_min>
-							<span *ngIf="publishingDateHours && publishingDateMinutes; else hrs">
+							<span
+								*ngIf="
+									publishingTime.publishingDateHours && publishingTime.publishingDateMinutes;
+									else hrs
+								"
+							>
 								{{
 									'job_seeker.hr_and_min_ago'
 										| translate
 											: {
-													hrs: publishingDateHours,
-													mins: publishingDateMinutes
+													hrs: publishingTime.publishingDateHours,
+													mins: publishingTime.publishingDateMinutes
 											  }
 								}}
 							</span>
 						</ng-template>
 						<ng-template #hrs>
-							<span *ngIf="publishingDateHours; else min">
+							<span *ngIf="publishingTime.publishingDateHours; else min">
 								{{
 									'job_seeker.hr_ago'
 										| translate
 											: {
-													hrs: publishingDateHours
+													hrs: publishingTime.publishingDateHours
 											  }
 								}}
 							</span>
 						</ng-template>
 						<ng-template #min>
-							<span *ngIf="publishingDateMinutes">
+							<span *ngIf="publishingTime.publishingDateMinutes">
 								{{
 									'job_seeker.min_ago'
 										| translate
 											: {
-													mins: publishingDateMinutes
+													mins: publishingTime.publishingDateMinutes
 											  }
 								}}
 							</span>

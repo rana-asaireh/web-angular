@@ -59,7 +59,7 @@ export class AllJobsV2Component implements OnInit {
 			public_jobs: true,
 		};
 		this.jobSeekerJobsService.getPublicJobsList(this.params).subscribe(
-			(data: any) => {
+			data => {
 				this.searchData = data;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 				this.jobPosts = this.filtersV2Service.formatElasticHits(data.hits);

@@ -194,6 +194,7 @@
         "more":"More",
         "create_new": "Create New",
         "finish":"finish",
-        "type_something":"Type something"
+        "type_something":"Type something",
+        "logo":"Logo"
     }
 }
