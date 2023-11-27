@@ -299,6 +299,7 @@ export class ListComponent implements OnInit, OnChanges {
 					this.translate.instant('settings.dropdown_values.update'),
 					[...extraInputFields, nameFields],
 					this.extraFields,
+					true,
 				)
 				.result.then(
 					(result: any) => {

@@ -103,7 +103,7 @@ export class DropdownListComponent implements OnInit {
 					dropdown_value: this.translateService.instant(this.headerTitle),
 			  });
 
-		this.dropdownValuesPopupService.openCreatePopup(translateTitle, [nameFields]).result.then(
+		this.dropdownValuesPopupService.openCreatePopup(translateTitle, [nameFields], undefined, !!item).result.then(
 			(result: any) => {
 				// create or update
 				const payload: { name: string; translations: any } = { name: '', translations: {} };

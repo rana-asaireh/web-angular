@@ -315,13 +315,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 			};
 		});
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
-				{
-					inputName: 'translations',
-					inputValue: '',
-					fields: translationFields,
-				},
-			])
+			.openCreatePopup(
+				this.translate.instant('settings.dropdown_values.update'),
+				[
+					{
+						inputName: 'translations',
+						inputValue: '',
+						fields: translationFields,
+					},
+				],
+				undefined,
+				true,
+			)
 			.result.then(
 				(result: any) => {
 					this.loading = true;
@@ -480,13 +485,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 		});
 
 		this.dropdownValuesPopupService
-			.openCreatePopup(this.translate.instant('settings.dropdown_values.update'), [
-				{
-					inputName: 'translations',
-					inputValue: '',
-					fields: translationFields,
-				},
-			])
+			.openCreatePopup(
+				this.translate.instant('settings.dropdown_values.update'),
+				[
+					{
+						inputName: 'translations',
+						inputValue: '',
+						fields: translationFields,
+					},
+				],
+				undefined,
+				true,
+			)
 			.result.then(
 				(result: any) => {
 					result.name = result.translations?.EN || '';

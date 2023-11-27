@@ -98,6 +98,9 @@ export class CreatePopupComponent implements OnInit {
 		if (this.header) {
 			this.modalSchema.title = this.header;
 		}
+		if (!this.isUpdate) {
+			this.modalSchema.submitLabel = 'others.submit';
+		}
 		this.dictonaryService.getAllLanguages().subscribe();
 		this.inputNames = this.inputs.map(input => input.inputName);
 		const inputsArray: InputBase<any>[] = [];
