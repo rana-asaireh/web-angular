@@ -15,6 +15,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { formatDate } from '@angular/common';
 import { map } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
+import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -390,7 +391,7 @@ export class DashboardV2Service {
 					(isRejectedByApprovers
 						? rejectedOfferData?.approvers?.action_at
 						: rejectedOfferData?.approved_by_jobseeker.action_at) || '',
-					'dd MMM, yyyy',
+					DEFAULT_DATE_FORMAT,
 					'en-US',
 				),
 				rejection_reason:
