@@ -431,7 +431,7 @@ export class InterviewItemComponent implements OnInit {
 
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[], evaluation: Evaluation): boolean {
 		const evaluerId = evaluation.by._id;
-		return !!interviewers.filter(interviewer => interviewer.interviewer._id === evaluerId).length;
+		return !!interviewers?.filter(interviewer => interviewer?.interviewer?._id === evaluerId).length;
 	}
 
 	redirectToJobDetails(): void {
