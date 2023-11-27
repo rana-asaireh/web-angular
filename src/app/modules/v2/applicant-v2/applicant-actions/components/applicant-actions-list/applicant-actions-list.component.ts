@@ -84,6 +84,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: ApplicantAction[] = [];
 	activeModalAction = '';
+	document = document;
 	actionsMethods = {
 		shortlist: () => this.moveToShortList(),
 		shareToHiringManager: () => this.shareToHiringManager(),
@@ -191,7 +192,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
-				icon: 'ri-arrow-right-line',
+				icon: this.document.dir === 'rtl' ? 'ri-arrow-left-line' : 'ri-arrow-right-line',
 				modal: this.moveCandidateToNextStageModal,
 				label: 'talent_acquisition.move_candidate_to_next_stage',
 				isAllowed: this.permissionsService.isAllowedAction(
