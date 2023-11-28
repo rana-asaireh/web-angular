@@ -1,4 +1,4 @@
-@import 'src/app/styles/variables.scss';
+@import 'variables.scss';
 
 .drag-upload {
 	border: dashed 2px $border-color !important;
@@ -307,7 +307,7 @@
 	}
 	.is-invalid {
 		.drag-upload {
-			border-color: #fd6b6d !important;
+			border-color: $danger !important;
 		}
 	}
 }
