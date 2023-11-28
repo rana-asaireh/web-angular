@@ -5,6 +5,7 @@ export interface Surveys {
 	docs: Survey[];
 	totalDocs: number;
 	limit: number;
+	isEmpty: boolean;
 }
 
 export interface SurveyPayload {

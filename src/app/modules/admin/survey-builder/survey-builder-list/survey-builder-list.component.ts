@@ -31,6 +31,7 @@ export class SurveyBuilderListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
+	noServeyRecords = false;
 
 	constructor(
 		private surveyService: SurveyService,
@@ -83,6 +84,7 @@ export class SurveyBuilderListComponent implements OnInit {
 					this.loaded = true;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
+					this.noServeyRecords = this.forms.isEmpty;
 				},
 				() => {
 					this.loaded = true;
