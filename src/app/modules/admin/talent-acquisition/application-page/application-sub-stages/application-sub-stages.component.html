@@ -1,107 +1,128 @@
 <div class="mb-3 p-2">
-	<ul ngbNav #nav="ngbNav" class="mb-2 fs-16 mx-n1" [(activeId)]="activeTab">
-		<li [ngbNavItem]="HIRING_PROCESS" (click)="changeTab(HIRING_PROCESS)" *ngIf="isHiringProcessTabVisible">
-			<a ngbNavLink>
-				{{ 'talent_acquisition.hiring_process' | translate }}
-			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
-			<ng-template ngbNavContent>
-				<hyr-application-hiring-process
-					*ngIf="application && jobPost && stages"
-					[application]="application"
-					[stages]="stages"
-					[jobPost]="jobPost"
-					[stageToView]="stageToView"
-					(refreshApplicant)="emitRefreshApplicant()"
-					(documentUpdated)="updateDocumentCounter($event)"
-					(offerUpdated)="updateDocumentCounter($event)"
-				></hyr-application-hiring-process>
-			</ng-template>
-		</li>
-		<li [ngbNavItem]="PROFILE" (click)="changeTab(PROFILE)" *ngIf="isProfileTabVisible">
-			<a ngbNavLink>
-				{{ 'talent_acquisition.profile' | translate }}
-			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
-			<ng-template ngbNavContent>
-				<hyr-application-profile [fields]="profileFields"></hyr-application-profile>
-			</ng-template>
-		</li>
-		<li [ngbNavItem]="PROCESS_LOGS" (click)="changeTab(PROCESS_LOGS)" *ngIf="isProcessLogsTabVisible">
-			<a ngbNavLink>
-				{{ 'talent_acquisition.process_logs' | translate }}
-			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
-			<ng-template ngbNavContent>
-				<hyr-application-process-logs
-					[application]="application"
-					[jobPost]="jobPost"
-				></hyr-application-process-logs>
-			</ng-template>
-		</li>
-		<li [ngbNavItem]="TEAM_FEEDS" (click)="changeTab(TEAM_FEEDS)" *ngIf="isTeamFeedsTabVisible">
-			<a ngbNavLink>
-				{{ 'talent_acquisition.team_feeds' | translate }}
-				<span class="text-primary"> ({{ application.team_feed_count }}) </span>
-			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
-			<ng-template ngbNavContent>
-				<hyr-application-team-feeds
-					[applicationId]="application._id"
-					(TeamFeedUpdated)="updateTeamFeedsCounter($event)"
-				></hyr-application-team-feeds>
-			</ng-template>
-		</li>
-		<li [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
-			<a ngbNavLink>
-				{{ 'talent_acquisition.rating' | translate }}
-				<span class="text-primary"> ({{ application.rating_count }}) </span>
-			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
-			<ng-template ngbNavContent>
-				<hyr-application-rating
-					*ngIf="profileFields"
-					[profileFields]="profileFields"
-					(ratingSubmitted)="emitRefreshApplicant()"
-				></hyr-application-rating>
-			</ng-template>
-		</li>
-		<li
-			[ngbNavItem]="QUESTIONNAIRE"
-			(click)="changeTab(QUESTIONNAIRE)"
-			*ngIf="isQuestionnaireTabVisible && application.questionnaire"
-		>
-			<a ngbNavLink>
-				{{ 'talent_acquisition.questionnaire' | translate }}
-			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
-			<ng-template ngbNavContent>
-				<div class="bg-white p-3">
-					<h5 class="border-bottom pb-3">{{ application.questionnaire.name }}</h5>
-					<div class="mb-3" *ngFor="let input of questionsList; index as i">
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[disabled]="true"
-							[inputData]="input"
-							[index]="i"
-						></hyr-dynamic-input-painter>
+	<div class="d-flex justify-content-between">
+		<ul ngbNav #nav="ngbNav" class="mb-2 fs-16 mx-n1" [(activeId)]="activeTab">
+			<li [ngbNavItem]="HIRING_PROCESS" (click)="changeTab(HIRING_PROCESS)" *ngIf="isHiringProcessTabVisible">
+				<a ngbNavLink>
+					{{ 'talent_acquisition.hiring_process' | translate }}
+				</a>
+				<span class="separator font-weight-normal opacity-2">|</span>
+				<ng-template ngbNavContent>
+					<hyr-application-hiring-process
+						*ngIf="application && jobPost && stages"
+						[application]="application"
+						[stages]="stages"
+						[jobPost]="jobPost"
+						[stageToView]="stageToView"
+						(refreshApplicant)="emitRefreshApplicant()"
+						(documentUpdated)="updateDocumentCounter($event)"
+						(offerUpdated)="updateDocumentCounter($event)"
+					></hyr-application-hiring-process>
+				</ng-template>
+			</li>
+			<li [ngbNavItem]="PROFILE" (click)="changeTab(PROFILE)" *ngIf="isProfileTabVisible">
+				<a ngbNavLink>
+					{{ 'talent_acquisition.profile' | translate }}
+				</a>
+				<span class="separator font-weight-normal opacity-2">|</span>
+				<ng-template ngbNavContent>
+					<hyr-application-profile [fields]="profileFields"></hyr-application-profile>
+				</ng-template>
+			</li>
+			<li [ngbNavItem]="PROCESS_LOGS" (click)="changeTab(PROCESS_LOGS)" *ngIf="isProcessLogsTabVisible">
+				<a ngbNavLink>
+					{{ 'talent_acquisition.process_logs' | translate }}
+				</a>
+				<span class="separator font-weight-normal opacity-2">|</span>
+				<ng-template ngbNavContent>
+					<hyr-application-process-logs
+						[application]="application"
+						[jobPost]="jobPost"
+					></hyr-application-process-logs>
+				</ng-template>
+			</li>
+			<li [ngbNavItem]="TEAM_FEEDS" (click)="changeTab(TEAM_FEEDS)" *ngIf="isTeamFeedsTabVisible">
+				<a ngbNavLink>
+					{{ 'talent_acquisition.team_feeds' | translate }}
+					<span class="text-primary"> ({{ application.team_feed_count }}) </span>
+				</a>
+				<span class="separator font-weight-normal opacity-2">|</span>
+				<ng-template ngbNavContent>
+					<hyr-application-team-feeds
+						[applicationId]="application._id"
+						(TeamFeedUpdated)="updateTeamFeedsCounter($event)"
+					></hyr-application-team-feeds>
+				</ng-template>
+			</li>
+			<li [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
+				<a ngbNavLink>
+					{{ 'talent_acquisition.rating' | translate }}
+					<span class="text-primary"> ({{ application.rating_count }}) </span>
+				</a>
+				<span class="separator font-weight-normal opacity-2">|</span>
+				<ng-template ngbNavContent>
+					<hyr-application-rating
+						*ngIf="profileFields"
+						[profileFields]="profileFields"
+						(ratingSubmitted)="emitRefreshApplicant()"
+					></hyr-application-rating>
+				</ng-template>
+			</li>
+			<li
+				[ngbNavItem]="QUESTIONNAIRE"
+				(click)="changeTab(QUESTIONNAIRE)"
+				*ngIf="isQuestionnaireTabVisible && application.questionnaire"
+			>
+				<a ngbNavLink>
+					{{ 'talent_acquisition.questionnaire' | translate }}
+				</a>
+				<span class="separator font-weight-normal opacity-2">|</span>
+				<ng-template ngbNavContent>
+					<div class="bg-white p-3">
+						<h5 class="border-bottom pb-3">{{ application.questionnaire.name }}</h5>
+						<div class="mb-3" *ngFor="let input of questionsList; index as i">
+							<hyr-dynamic-input-painter
+								[formGroup]="formGroup"
+								[disabled]="true"
+								[inputData]="input"
+								[index]="i"
+							></hyr-dynamic-input-painter>
+						</div>
 					</div>
-				</div>
-			</ng-template>
-		</li>
-		<li [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)" *ngIf="isDocumentsTabVisible">
-			<a ngbNavLink>
-				{{ 'talent_acquisition.documents' | translate }}
-				<span class="text-primary"> ({{ application.documents_count }}) </span>
-			</a>
-			<span class="separator font-weight-normal opacity-2">|</span>
-			<ng-template ngbNavContent>
-				<hyr-application-documents
-					[applicationId]="application._id"
-					(documentUpdated)="updateDocumentCounter($event)"
-				></hyr-application-documents>
-			</ng-template>
-		</li>
-	</ul>
+				</ng-template>
+			</li>
+			<li [ngbNavItem]="DOCUMENTS" (click)="changeTab(DOCUMENTS)" *ngIf="isDocumentsTabVisible">
+				<a ngbNavLink>
+					{{ 'talent_acquisition.documents' | translate }}
+					<span class="text-primary"> ({{ application.documents_count }}) </span>
+				</a>
+				<span class="separator font-weight-normal opacity-2">|</span>
+				<ng-template ngbNavContent>
+					<hyr-application-documents
+						[applicationId]="application._id"
+						(documentUpdated)="updateDocumentCounter($event)"
+					></hyr-application-documents>
+				</ng-template>
+			</li>
+		</ul>
+		<div class="d-flex justify-content-between flex-wrap gap-1">
+			<hyr-button
+				label="talent_acquisition.previous"
+				type="button"
+				(clicked)="moveToAnotherApplication(JOB_APPLICATION_NAVIGATION.PREVIOUS)"
+				[disabled]="isLoading"
+				classes="btn-lg btn-outline-primary"
+			>
+			</hyr-button>
+
+			<hyr-button
+				label="talent_acquisition.next"
+				type="button"
+				(clicked)="moveToAnotherApplication(JOB_APPLICATION_NAVIGATION.NEXT)"
+				[disabled]="isLoading"
+				classes="btn-lg btn-outline-primary"
+			>
+			</hyr-button>
+		</div>
+	</div>
 	<div [ngbNavOutlet]="nav"></div>
 </div>

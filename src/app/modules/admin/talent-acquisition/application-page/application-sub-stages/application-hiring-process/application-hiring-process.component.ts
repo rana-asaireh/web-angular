@@ -78,6 +78,7 @@ import {
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -167,6 +168,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private checklistItemService: ChecklistItemService,
 		private ref: ChangeDetectorRef,
 		private inviewsService: InviewsService,
+		private router: Router,
 	) {}
 
 	loadChecklistValues(): void {
@@ -555,6 +557,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					},
 				);
 				this.closeModal();
+				this.router.navigate([], { queryParams: {} });
 				this.refreshApplicant.emit({});
 			},
 			_ => {
@@ -584,6 +587,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
+							this.router.navigate([], { queryParams: {} });
 							this.refreshApplicant.emit({});
 						},
 						() => {
@@ -681,6 +685,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	submitMoveToStage(): void {
+		this.router.navigate([], { queryParams: {} });
 		this.refreshApplicant.emit({});
 		this.isLoading = false;
 	}

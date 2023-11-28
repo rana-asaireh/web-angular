@@ -74,7 +74,9 @@
 				[profileFields]="profile"
 				[application]="application"
 				[jobPost]="jobPost"
+				[isLoading]="isLoading"
 				(refreshApplicant)="loadApplication()"
+				(navigateToAnotherApplication)="loadAnotherApplication($event)"
 			></hyr-application-sub-stages>
 		</div>
 	</div>
