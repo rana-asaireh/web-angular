@@ -7,7 +7,11 @@
 				form.value?.uploadFromHiringManager ||
 				form.value?.uploadFromOfficer) &&
 				(!form.value?.document || !form.value?.two_way_upload)) ||
-			(form.value?.document && form.value?.two_way_upload)
+			(form.value?.document &&
+				form.value?.two_way_upload &&
+				(form.value?.level1_incharge?.includes(IN_CHARGE.RECRUITER) ||
+					form.value?.level1_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
+					form.value?.level1_incharge?.includes(IN_CHARGE.OFFICER)))
 		"
 	>
 		<hyr-dynamic-input-painter [inputData]="inchargeCustomEmailCheckbox" [formGroup]="form">
@@ -22,7 +26,13 @@
 	</div>
 	<div
 		class="col-12 col-md-6"
-		*ngIf="form.value.uploadFromCandidate && (!form.value.two_way_upload || !form.value.document)"
+		*ngIf="
+			(form.value.uploadFromCandidate && (!form.value.two_way_upload || !form.value.document)) ||
+			(form.value.two_way_upload &&
+				form.value.document &&
+				form.value.level1_incharge?.includes(IN_CHARGE.CANDIDATE)) ||
+			form.value.level2_incharge?.includes(IN_CHARGE.CANDIDATE)
+		"
 	>
 		<hyr-dynamic-input-painter
 			[inputData]="inchargeCandidateCustomEmailCheckbox"
@@ -31,11 +41,7 @@
 		>
 		</hyr-dynamic-input-painter>
 		<hyr-dynamic-input-painter
-			*ngIf="
-				form?.value?.incharge_candidate_custom_email_enabled &&
-				form.value.uploadFromCandidate &&
-				(!form.value.two_way_upload || !form.value.document)
-			"
+			*ngIf="form?.value?.incharge_candidate_custom_email_enabled"
 			[inputData]="moveNextStageCandidateCustomEmail"
 			[formGroup]="form"
 			[keyReference]="keyReference"
@@ -44,7 +50,14 @@
 	</div>
 	<div class="col-12 col-md-6 d-flex align-items-end">
 		<hyr-dynamic-input-painter
-			*ngIf="form.value.two_way_upload && form.value.document && form.value.incharge_custom_email_enabled"
+			*ngIf="
+				form.value.incharge_custom_email_enabled &&
+				form.value?.document &&
+				form.value?.two_way_upload &&
+				(form.value?.level2_incharge?.includes(IN_CHARGE.RECRUITER) ||
+					form.value?.level2_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
+					form.value?.level2_incharge?.includes(IN_CHARGE.OFFICER))
+			"
 			class="w-100"
 			[inputData]="moveNextStageInchargeSecondLevelCustomEmail"
 			[formGroup]="form"
@@ -53,7 +66,15 @@
 		</hyr-dynamic-input-painter>
 	</div>
 </div>
-<ng-container *ngIf="form.value.uploadFromAgency && (!form.value.two_way_upload || !form.value.document)">
+<ng-container
+	*ngIf="
+		(form.value.uploadFromAgency && (!form.value.two_way_upload || !form.value.document)) ||
+		(form.value.two_way_upload &&
+			form.value.document &&
+			(form.value.level1_incharge?.includes(IN_CHARGE.AGENCY) ||
+				form.value.level2_incharge?.includes(IN_CHARGE.AGENCY)))
+	"
+>
 	<div class="row">
 		<hyr-dynamic-input-painter class="col-12 col-md-6" [inputData]="agencyCustomEmailCheckbox" [formGroup]="form">
 		</hyr-dynamic-input-painter>

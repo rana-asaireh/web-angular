@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
+import { IN_CHARGE } from '@shared/constants/users';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { CheckListItem, CustomEmail } from '@shared/models/stages.model';
 import { AlertTemplate } from '@shared/models/templates';
@@ -16,6 +17,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 	@Input() itemObject: CheckListItem | null = null;
 	@Input() customEmailsOptions?: Option[];
 	DYNAMIC_DOCUMENT = DYNAMIC_DOCUMENT;
+	IN_CHARGE = IN_CHARGE;
 	medicalCheckupCustomEmailCheckbox: DynamicInput = {
 		key: 'medical_checkup_cutom_email_enabled',
 		label: 'settings.stages_builder.medical_checkup_cutom_email_enabled',

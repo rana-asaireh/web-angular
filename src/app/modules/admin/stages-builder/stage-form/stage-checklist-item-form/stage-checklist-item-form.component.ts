@@ -1161,31 +1161,57 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		}
 		if (
-			this.form?.value?.incharge_candidate_custom_email_enabled &&
-			this.form.value?.uploadFromCandidate &&
-			this.form.value?.move_next_stage_candidate_custom_email
+			(this.form?.value?.incharge_candidate_custom_email_enabled &&
+				this.form.value?.uploadFromCandidate &&
+				this.form.value?.move_next_stage_candidate_custom_email) ||
+			(this.form?.value?.document &&
+				this.form?.value?.two_way_upload &&
+				(this.form?.value.level2_incharge.includes(IN_CHARGE.CANDIDATE) ||
+					this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE)))
 		) {
+			let level = 1;
+			if (
+				this.form.value?.document &&
+				this.form.value?.two_way_upload &&
+				this.form.value.level2_incharge.includes(IN_CHARGE.CANDIDATE)
+			) {
+				level = 2;
+			}
 			customEmail.push({
 				action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
 				send_to: USER_ACTION.CANDIDATE,
 				email_list: [
 					{
 						email: this.form.value.move_next_stage_candidate_custom_email,
+						level,
 					},
 				],
 			});
 		}
 		if (
-			this.form?.value?.agency_custom_email_enabled &&
-			this.form?.value?.uploadFromAgency &&
-			this.form?.value?.shared_with_agency_custom_email
+			(this.form?.value?.agency_custom_email_enabled &&
+				this.form?.value?.uploadFromAgency &&
+				this.form?.value?.shared_with_agency_custom_email) ||
+			(this.form?.value?.document &&
+				this.form?.value?.two_way_upload &&
+				(this.form?.value.level2_incharge.includes(IN_CHARGE.AGENCY) ||
+					this.form?.value.level1_incharge.includes(IN_CHARGE.AGENCY)))
 		) {
+			let level = 1;
+			if (
+				this.form.value?.document &&
+				this.form.value?.two_way_upload &&
+				this.form.value.level2_incharge.includes(IN_CHARGE.AGENCY)
+			) {
+				level = 2;
+			}
 			customEmail.push({
 				action: EMAIL_ACTION.SHARE_WITH_AGENCY,
 				send_to: USER_ACTION.AGENCY,
 				email_list: [
 					{
 						email: this.form.value.shared_with_agency_custom_email,
+						level,
 					},
 				],
 			});
