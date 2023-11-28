@@ -72,7 +72,7 @@
 							>
 							</hyr-button>
 							<hyr-button
-								*ngIf="canDelete && !user.deleted"
+								*ngIf="canDelete && !user.deleted && !user.fixed_user"
 								(clicked)="deleteModal(user, false)"
 								classes="btn-sm btn-delete p-0 primary-border"
 								icon="delete"
@@ -80,7 +80,7 @@
 							>
 							</hyr-button>
 							<hyr-button
-								*ngIf="canDelete && user.deleted"
+								*ngIf="canDelete && user.deleted && !user.fixed_user"
 								(clicked)="deleteModal(user, true)"
 								classes="btn-sm btn-delete p-0 primary-border"
 								icon="restore"
