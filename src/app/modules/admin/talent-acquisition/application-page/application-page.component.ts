@@ -204,7 +204,9 @@ export class ApplicationPageComponent implements OnInit {
 			})
 			.subscribe((applicationId: string) => {
 				applicationId
-					? this.router.navigate([`/admin/talent-acquisition/application-details/${applicationId}`])
+					? this.router.navigate([`/admin/talent-acquisition/application-details/${applicationId}`], {
+							queryParams: this.route.snapshot.queryParams,
+					  })
 					: this.toastService.show(
 							this.translateService.instant(`talent_acquisition.${navigatorDirection}_application_error`),
 							{
