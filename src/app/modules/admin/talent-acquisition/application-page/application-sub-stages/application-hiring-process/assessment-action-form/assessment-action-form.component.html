@@ -2,7 +2,11 @@
 	<div *ngIf="!editMode && activeAssessment" class="bg-body pb-4">
 		<hyr-assessment-details [assessment]="activeAssessment"></hyr-assessment-details>
 	</div>
-	<div *ngIf="editMode" [formGroup]="assessmentForm" class="d-flex flex-column align-items-start bg-white py-3">
+	<div
+		*ngIf="editMode && isViewJobApplication"
+		[formGroup]="assessmentForm"
+		class="d-flex flex-column align-items-start bg-white py-3"
+	>
 		<hyr-dynamic-input-painter
 			[inputData]="assessmentInput"
 			[formGroup]="assessmentForm"
