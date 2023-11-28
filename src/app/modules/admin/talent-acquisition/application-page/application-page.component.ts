@@ -122,7 +122,7 @@ export class ApplicationPageComponent implements OnInit {
 				this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
 					return stage._id === this.application?.current_stage.stage._id;
 				});
-				// this.checkIfHasNextAndPreviousApplication();
+				this.checkIfHasNextAndPreviousApplication();
 				this.loadProfile(data.jobseeker._id);
 				this.loadJobPost(data.job_post._id);
 			});
