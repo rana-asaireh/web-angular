@@ -675,7 +675,7 @@
         "posted_on": "تم النشر في",
         "view_details":"مشاهدة التفاصيل",
         "share_offer_with_candidate_message":"هل انت متاكد من مشاركة هاد العرض مع المرشح",
-        "offer_preview":"معاينة {{stage_offer_name}}",
+        "offer_preview_v1":"معاينة {{stage_offer_name}}",
         "approvers_status":"حالة المعتمدين",
         "last_approved_by":"الموافقة الأخيرة تمت من قبل",
         "rejected_by":"تم الرفض من قبل ",
