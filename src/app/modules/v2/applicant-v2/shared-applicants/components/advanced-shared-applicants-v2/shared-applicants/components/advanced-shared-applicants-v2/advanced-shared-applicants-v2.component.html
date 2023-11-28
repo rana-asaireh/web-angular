@@ -203,7 +203,7 @@
 									<div
 										class="col-12"
 										*ngFor="let field of applicantData?.jobseeker?.skills; let last = last"
-										[ngClass]="{ 'mb-3': !last }"
+										[ngClass]="{ 'mb-4': !last }"
 									>
 										<hyr-skills-languages-form-item
 											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
