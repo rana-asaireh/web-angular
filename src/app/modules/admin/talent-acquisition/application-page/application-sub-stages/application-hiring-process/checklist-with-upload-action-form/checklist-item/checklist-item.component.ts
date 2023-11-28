@@ -58,6 +58,7 @@ import { ChecklistItemApproversModalComponent } from './checklist-item-approvers
 })
 export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() editableMode = true;
+	@Input() isViewJobApplication = true;
 	@Input() item!: CheckListItem;
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;
@@ -102,7 +103,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	};
 	isLoading = false;
 	haveApprovers = false;
-	isViewJobApplication = false;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -153,11 +153,6 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.loadWaitingMessage();
 			this.ref.detectChanges();
 		}, 1000);
-		this.initRole();
-	}
-
-	initRole() {
-		this.isViewJobApplication = this.currentUserService.isViewJobApplication();
 	}
 
 	loadWaitingMessage(): void {

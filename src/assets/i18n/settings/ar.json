@@ -370,7 +370,7 @@
         "formField_delete": "حذف حقل النموذج",
         "jobApplication_skip_stage": "طلب وظيفة - تخطي المرحلة",
         "jobApplication_export": "تصدير طلب التوظيف",
-        "jobApplication_view_job_application": "اظهار طلب الوظيفة",
+        "jobApplication_view_job_application": "مدير التوظيف - عرض طلب الوظيفة فقط",
         "interview_slots_create": "انشاء خانات المقابلات",
         "interview_slots_list": "قائمة خانات المقابلات",
         "candidateInterviewSlot": "خانة مقابلة المرشح",

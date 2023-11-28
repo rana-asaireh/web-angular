@@ -19,6 +19,7 @@
 				[itemValue]="getChecklistItemValueById(item._id)"
 				(checklistItemUpdated)="checklistItemUpdated.emit()"
 				(documentUpdated)="documentUpdated.emit($event)"
+				[isViewJobApplication]="isViewJobApplication"
 			></hyr-checklist-item>
 		</div>
 	</ng-container>
