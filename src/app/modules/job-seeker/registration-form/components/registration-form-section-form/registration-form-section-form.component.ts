@@ -522,17 +522,16 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 									...field,
 									controlType: undefined,
 									subLabel: undefined,
-									type: field.validations?.isFloat
+									type: subGroupItem.validations?.isFloat
 										? 'number'
-										: field.validations?.isEmail
+										: subGroupItem.validations?.isEmail
 										? 'email'
 										: 'text',
-									validation: field.validations,
+									validation: { ...subGroupItem.validations },
 								} as InputBase),
 						  ),
 			});
 		});
-
 		return compositeFieldsGroup;
 	}
 

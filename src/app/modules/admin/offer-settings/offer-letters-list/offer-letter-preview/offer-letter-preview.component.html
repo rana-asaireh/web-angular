@@ -5,7 +5,7 @@
 		</div>
 		<div class="mb-5 word-break-all">
 			<h4 class="text-center my-5 fs-18">{{ offerLetterItemDetails.name }}</h4>
-			<hyr-html-preview [HTML]="offerLetterItemDetails.content | safeHtml"></hyr-html-preview>
+			<hyr-html-preview [HTML]="offerLetterItemDetails?.content || '' | safeHtml"></hyr-html-preview>
 		</div>
 	</div>
 	<div class="d-flex w-100">

@@ -1,23 +1,31 @@
-<h6 class="font-weight-bold text-headings mt-10">
-	{{ 'user_settings.multi_factor_settings' | translate }}
-</h6>
-<div *ngIf="!currentUserService.isMultiFactorAuthenticated()">
-	<hyr-button
-		label="user_settings.multi_factor_authentication_enable_button_label"
-		(clicked)="enableMultiFactorAuthentication()"
-		[loading]="isLoading"
-	>
-	</hyr-button>
-</div>
-<div *ngIf="currentUserService.isMultiFactorAuthenticated()">
-	<hyr-button
-		label="user_settings.multi_factor_authentication_disable_button_label"
-		[disabled]="
-			webSiteSettingsMultiFactorIsEnabled &&
-			[userType.ADMIN, userType.AGENCY, userType.OFFICER].includes(userData.user.type)
-		"
-		(clicked)="disableMultiFactorAuthentication()"
-		[loading]="isLoading"
-	>
-	</hyr-button>
+<div class="fs-14">
+	<div class="font-weight-bold text-heading mb-3">
+		{{ 'user_settings.multi_factor_settings' | translate }}
+	</div>
+
+	<div *ngIf="!currentUserService.isMultiFactorAuthenticated()">
+		<hyr-button
+			size="btn-lg"
+			blockOn="sm"
+			label="user_settings.multi_factor_authentication_enable_button_label"
+			(clicked)="enableMultiFactorAuthentication()"
+			[loading]="isLoading"
+		>
+		</hyr-button>
+	</div>
+
+	<div *ngIf="currentUserService.isMultiFactorAuthenticated()">
+		<hyr-button
+			size="btn-lg"
+			blockOn="sm"
+			label="user_settings.multi_factor_authentication_disable_button_label"
+			[disabled]="
+				webSiteSettingsMultiFactorIsEnabled &&
+				[userType.ADMIN, userType.AGENCY, userType.OFFICER].includes(userData.user.type)
+			"
+			(clicked)="disableMultiFactorAuthentication()"
+			[loading]="isLoading"
+		>
+		</hyr-button>
+	</div>
 </div>

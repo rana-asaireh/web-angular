@@ -19,7 +19,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
@@ -52,7 +51,6 @@ import { EVALUATION_APPROVAL_STATUS, INACTIVE_INVIEWS_ACCOUNT } from '@shared/co
 import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import {
-	APPLICATION_STAGES,
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_SOURCE,
@@ -79,6 +77,7 @@ import {
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
+import { SelectedDates } from '@shared/models/dynamic-input.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -296,13 +295,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				stageToViewId = this.application.current_stage.stage._id;
 			}
 			this.isStagesActionsMessageVisible = this.stageToView
-				? this.stageToView?.name === APPLICATION_STAGES.REVIEWED ||
-				  this.stageToView?.name === APPLICATION_STAGES.APPLIED ||
-				  (!this.stageToView?.actions?.length && !this.stageToView?.fixed)
-				: this.application.current_stage.stage.name === APPLICATION_STAGES.REVIEWED ||
-				  this.application.current_stage.stage.name === APPLICATION_STAGES.APPLIED ||
-				  (!this.application?.current_stage?.actions?.length && !this.application?.current_stage?.stage?.fixed);
-
+				? !this.stageToView?.actions?.length
+				: !this.application?.current_stage?.actions?.length;
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
 				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)

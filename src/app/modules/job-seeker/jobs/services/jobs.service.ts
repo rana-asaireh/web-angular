@@ -4,13 +4,17 @@ import { apiPaths } from '@shared/api-paths';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { StatisticsItem } from '@shared/models/my-jobs-statistics.model';
-import { SuggestedJobs } from '@shared/models/suggested-jobs.model';
+import { SuggestedJobItem, SuggestedJobs } from '@shared/models/suggested-jobs.model';
+import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { City } from '@shared/models/countries-and-cities.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class JobsService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
 
 	getMyJobs(jobSeekerId: string, params = {}): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.getJobs.replace('{jobSeekerId}', jobSeekerId)}`, { params }).pipe(
@@ -65,8 +69,17 @@ export class JobsService {
 	}
 
 	getSuggestedJobs(page: number): Observable<SuggestedJobs> {
+		const currentLanguage = this.currentUserService.getCurrentLanguage();
 		return this.http.get(`${apiPaths.jobSeeker.suggestedJobs}?page=${page}`).pipe(
 			map((data: any) => {
+				if (currentLanguage !== LANGUAGE.EN) {
+					data.docs?.forEach((item: SuggestedJobItem) => {
+						translateDropDownField(item?.job_post?.extra_details?.job_country);
+						item?.job_post?.extra_details?.job_city?.forEach((jobCity: City) => {
+							translateDropDownField(jobCity);
+						});
+					});
+				}
 				return data as SuggestedJobs;
 			}),
 		);

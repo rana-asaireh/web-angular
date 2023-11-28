@@ -75,7 +75,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.loadPermissions();
 		this.generateApproverSteps();
 		this.generateApprovers();
-		this.generatereasonMessage();
 
 		if (!this.isSharedWithCandidate) {
 			this.isCanAcceptRejectOffer =
@@ -105,6 +104,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.isCandidateStatusPending =
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING;
 		}
+		this.generatereasonMessage();
 	}
 
 	getCurrentStageName(sharedOffer: SharedOffersModel): string {

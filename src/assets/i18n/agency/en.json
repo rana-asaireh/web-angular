@@ -94,13 +94,15 @@
             "update_document": "Update document",
             "upload_document": "Upload document",
             "document_updated_successfully": "Document was updated successfully!",
-            "document_uploaded_successfully": "Document was uploaded successfully!"
+            "document_uploaded_successfully": "Document was uploaded successfully!",
+            "file": "File"
         },
         "upload_certificate":"Upload Certificate",
         "certificate_name":"{{name}} Certificate",
         "institute_name":"{{name}} institute",
         "attachment":"Attachment",
         "start_date":"Start Date",
-        "salary_percentage_range":"Salary percentage range"
+        "salary_percentage_range":"Salary percentage range",
+        "profile":"Profile"
     }
 }

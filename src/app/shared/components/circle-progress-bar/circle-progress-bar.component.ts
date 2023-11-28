@@ -1,18 +1,32 @@
-import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 
 @Component({
 	selector: 'hyr-circle-progress-bar',
 	templateUrl: './circle-progress-bar.component.html',
 	styleUrls: ['./circle-progress-bar.component.scss'],
 })
-export class CircleProgressBarComponent implements OnInit, AfterViewInit {
-	constructor() {}
-	@Input() size = 'md';
+export class CircleProgressBarComponent implements AfterViewInit {
+	@Input() size: 'sm' | 'md' | 'lg' = 'md';
 	@Input() value = 0;
 	@Input() color = '';
 	@ViewChild('canvas', { read: ElementRef }) canvas!: ElementRef;
+	sizeRadius = {
+		sm: 35,
+		md: 50,
+		lg: 80,
+	};
 
-	ngOnInit(): void {}
+	sizeHeight = {
+		sm: 75,
+		md: 111,
+		lg: 180,
+	};
+
+	sizeFont = {
+		sm: 'fs-14',
+		md: 'fs-18',
+		lg: 'fs-36',
+	};
 
 	ngAfterViewInit(): void {
 		this.drawBar();
@@ -23,7 +37,7 @@ export class CircleProgressBarComponent implements OnInit, AfterViewInit {
 		const context = canvas.getContext('2d');
 		const posX = canvas.width / 2;
 		const posY = canvas.height / 2;
-		const radius = this.size === 'md' ? 50 : 80;
+		const radius = this.sizeRadius[this.size];
 		context.clearRect(0, 0, canvas.width, canvas.height);
 		const gradientFunctionParams = this.size !== 'lg' ? [0, 40, 0, 160] : [0, 100, 0, 210];
 		const gradient = context.createLinearGradient(...gradientFunctionParams);

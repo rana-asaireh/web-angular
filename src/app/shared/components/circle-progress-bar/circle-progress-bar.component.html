@@ -1,4 +1,4 @@
 <div class="d-flex position-relative justify-content-center mb-1" [ngClass]="size">
-	<canvas id="canvas" [width]="size === 'md' ? 111 : 180" [height]="size === 'md' ? 111 : 180" #canvas></canvas>
-	<span id="value" [ngClass]="size === 'md' ? 'fs-18' : 'fs-36'">{{ value | number: '1.0-0' }}%</span>
+	<canvas id="canvas" [width]="sizeHeight[size]" [height]="sizeHeight[size]" #canvas></canvas>
+	<span id="value" [ngClass]="sizeFont[size]">{{ value | number: '1.0-0' }}%</span>
 </div>

@@ -52,6 +52,7 @@ export class MyJobAssessmentStageComponent implements OnInit {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.header = this.translateService.instant(
 			'job_seeker.accept_assessment_confirmation_title',
 		);

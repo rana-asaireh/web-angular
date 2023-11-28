@@ -18,7 +18,7 @@ import {
 import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
-import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { fromNgbDateToDate, generateDateObject, getDateString, yearMonthDay } from '@shared/utilities/dates';
 import { formInputSize } from '@shared/models/form-input.model';
 import { CustomDatepickerI18nService } from './datepicker-18n';
 
@@ -29,7 +29,6 @@ import { CustomDatepickerI18nService } from './datepicker-18n';
 	providers: [{ provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService }],
 })
 export class DatepickerComponent implements OnInit, DoCheck {
-	dateModel: NgbDateStruct | null;
 	@Input() input: InputBase<string | number[]>;
 	@Input() disabled = false;
 	@Input() form: FormGroup = new FormGroup({});
@@ -40,6 +39,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	maxErrorMsg = false;
 	minDateFormatted = '';
 	maxDateFormatted = '';
+	dateModel = generateDateObject(new Date());
 
 	// for months range datePicker
 	hoveredDate: NgbDate | null = null;
@@ -56,8 +56,6 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	) {
 		this.fromDate = calendar.getToday();
 		this.toDate = calendar.getNext(calendar.getToday(), 'd', 10);
-
-		this.dateModel = generateDateObject(new Date());
 		this.input = {
 			value: generateDateObject(new Date()),
 			controlType: '',
@@ -155,8 +153,10 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.validateMax();
 		}
 	}
-
-	onDayClicked(date: NgbDateStruct): void {
+	dateSelect(date: NgbDateStruct): void {
+		if (!this.input.config?.days) {
+			this.dateSelected.emit({ date, input: this.input });
+		}
 		const value = [...(this.input.value || [])];
 		const index = value.indexOf(date.day);
 		if (index === -1) {
@@ -170,12 +170,17 @@ export class DatepickerComponent implements OnInit, DoCheck {
 		this.input.value = value as number[];
 	}
 
-	isSelected(date: NgbDateStruct): boolean {
-		const currentValue = this.form.value[this.input.key];
-		if (currentValue) {
-			return currentValue.findIndex((day: number) => day === date.day) >= 0;
+	isSelected(date: NgbDate): boolean {
+		if (this.input.config?.days) {
+			const currentValue = this.form.value[this.input.key];
+			if (currentValue) {
+				return currentValue.findIndex((day: number) => day === date.day) >= 0;
+			}
+		} else {
+			if (this.input.config?.selectedDates) {
+				return !!this.input.config?.selectedDates[getDateString(date)];
+			}
 		}
-
 		return false;
 	}
 
