@@ -39,7 +39,9 @@
             "questions":"Questions",
             "question_num":"Question {{num}}",
             "create_new_assesment": "Create New Assessment",
-            "update_assesment":"Update Assessment"
+            "update_assesment":"Update Assessment",
+            "start_time":"Start Time",
+            "end_time":"End Time"
         }
     }
 }

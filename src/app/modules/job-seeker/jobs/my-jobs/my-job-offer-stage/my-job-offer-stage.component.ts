@@ -119,6 +119,7 @@ export class MyJobOfferStageComponent implements OnInit {
 			.subscribe(
 				() => {
 					this.isOfferActionButtonShown = false;
+					this.offerUpdated.emit();
 					this.toastService.show(
 						this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
 							stageName: capitalizeSentences(this.stageName),
@@ -163,6 +164,9 @@ export class MyJobOfferStageComponent implements OnInit {
 				modal.componentInstance.isJoiningDateRequired = data.joining_date;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 				modal.componentInstance.stageName = this.stageName;
+				modal.componentInstance.config.labels.confirmButtonLabel = this.translateService.instant(
+					'job_seeker.accept',
+				);
 
 				this.isActionButtonDisabled = true;
 				if (data.joining_date) {

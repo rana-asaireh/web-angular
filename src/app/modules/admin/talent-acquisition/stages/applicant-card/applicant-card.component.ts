@@ -156,6 +156,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			(data: any) => {
 				this.formatTags(data);
 				this.isTagSubmitButtonDisabled = false;
+				this.closeModal();
 			},
 			() => {
 				this.isTagSubmitButtonDisabled = false;

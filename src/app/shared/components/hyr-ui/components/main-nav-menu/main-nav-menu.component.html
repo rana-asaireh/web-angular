@@ -65,7 +65,13 @@
 	</nav>
 
 	<div
-		*ngIf="canShowSecondaryMenuBar()"
+		*ngIf="
+			!this.isMenuCollapsed &&
+			this.activeSection &&
+			this.activeSection.children &&
+			this.activeSection.children.length &&
+			!this.mainNavService.hideSlider
+		"
 		class="primary-scrollbar slider bg-white shadow-sm ml-3 my-3"
 		[ngClass]="[isMenuCollapsed ? 'slide-in' : 'slide-out', mainNavService.showMainNav ? '' : 'd-none d-lg-block']"
 		id="slider"

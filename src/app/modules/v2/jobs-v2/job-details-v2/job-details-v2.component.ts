@@ -363,10 +363,7 @@ export class JobDetailsV2Component implements OnInit {
 			return false;
 		}
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
-			return false;
-		}
-		return true;
+		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]);
 	}
 
 	checkFieldIfExists(item: any): boolean {
@@ -376,11 +373,7 @@ export class JobDetailsV2Component implements OnInit {
 		}
 
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false) {
-			return false;
-		}
-
-		return true;
+		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false);
 	}
 
 	// formatDropDownList(): void {

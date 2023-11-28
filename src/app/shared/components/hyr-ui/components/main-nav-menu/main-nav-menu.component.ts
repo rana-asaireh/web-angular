@@ -167,14 +167,4 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 			});
 		}
 	}
-	canShowSecondaryMenuBar(): boolean {
-		const checkIfCanShowSecondaryMenuBar = !!(
-			!this.isMenuCollapsed &&
-			this.activeSection &&
-			this.activeSection.children &&
-			this.activeSection.children.length &&
-			!this.mainNavService.hideSlider
-		);
-		return checkIfCanShowSecondaryMenuBar;
-	}
 }
