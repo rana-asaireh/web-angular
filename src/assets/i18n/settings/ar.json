@@ -1194,6 +1194,7 @@
             "medical_checkup_cutom_email_enabled" : "البريد الإلكتروني المخصصة للفحص الطبي",
             "agency_custom_email_enabled" :"البريد الالكتروني المخصص للمشاركة مع الوكالة",
             "incharge_custom_email_enabled" : "البريد الالكتروني المخصص للمسؤول عن في مرحلة نقل المرحلة",
+            "incharge_level2_custom_email_enabled" : "البريد الالكتروني المخصص في المرحلة الثانية للمسؤول عن في مرحلة نقل المرحلة",
             "incharge_candidate_custom_email_enabled" : "البريد الالكتروني المخصص للمرشح في مرحلة نقل المرحلة",   
             "email" : "قالب البريد الالكتروني",
             "action" : "عمل المرحلة",

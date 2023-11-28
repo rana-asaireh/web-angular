@@ -743,7 +743,19 @@ export class StageChecklistItemFormComponent implements OnInit {
 					!!this.itemObject.custom_emails?.find(
 						(emailAction: CustomEmail) =>
 							emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
-							emailAction.send_to === USER_ACTION.INCHARGE,
+							emailAction.send_to === USER_ACTION.INCHARGE &&
+							emailAction.email_list?.[0]?.level === 1,
+					),
+				),
+			);
+			this.form.addControl(
+				'incharge_level2_custom_email_enabled',
+				new FormControl(
+					!!this.itemObject.custom_emails?.find(
+						(emailAction: CustomEmail) =>
+							emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
+							emailAction.send_to === USER_ACTION.INCHARGE &&
+							emailAction.email_list?.[0]?.level === 2,
 					),
 				),
 			);

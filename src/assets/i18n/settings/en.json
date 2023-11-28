@@ -1224,6 +1224,7 @@
         "medical_checkup_cutom_email_enabled" : "Medical Checkup Custom Emails",
         "agency_custom_email_enabled" : "Shared with Agency Custom Email",
         "incharge_custom_email_enabled" : "Moved to Next Stage for Incharge Custom Emails",
+        "incharge_level2_custom_email_enabled" : "Moved to Next Stage Level 2 for Incharge Custom Emails",
         "incharge_candidate_custom_email_enabled" : "Moved to Next Stage for Candidate Custom Emails",
         "email" : "Email Template",
         "action" : "Action",

@@ -34,6 +34,14 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			hideTopLabel: true,
 		},
 	};
+	inchargeLevel2CustomEmailCheckbox: DynamicInput = {
+		key: 'incharge_level2_custom_email_enabled',
+		label: 'settings.stages_builder.incharge_level2_custom_email_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	inchargeCandidateCustomEmailCheckbox: DynamicInput = {
 		key: 'incharge_candidate_custom_email_enabled',
 		label: 'settings.stages_builder.incharge_candidate_custom_email_enabled',
@@ -121,6 +129,13 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			)
 			?.email_list?.find(email => email.level === 1)?.email as AlertTemplate;
 
+		const inchargeLevel2CustomEmail = itemObject.custom_emails
+			?.find(
+				(emailAction: CustomEmail) =>
+					emailAction.action === EMAIL_ACTION.MOVE_TO_NEXT_STAGE &&
+					emailAction.send_to === USER_ACTION.INCHARGE,
+			)
+			?.email_list?.find(email => email.level === 2)?.email as AlertTemplate;
 		const secondInchargeCustomEmail = itemObject.custom_emails
 			?.find(
 				(emailAction: CustomEmail) =>
@@ -144,6 +159,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 
 		this.form?.patchValue({
 			incharge_custom_email_enabled: !!inchargeCustomEmail,
+			incharge_level2_custom_email_enabled: !!inchargeLevel2CustomEmail,
 			move_next_stage_incharge_custom_email: inchargeCustomEmail?._id,
 			move_next_stage_incharge_second_Level_custom_email: secondInchargeCustomEmail?._id,
 			move_next_stage_candidate_custom_email: moveToNextStageCandidateCustomEmail?._id,
