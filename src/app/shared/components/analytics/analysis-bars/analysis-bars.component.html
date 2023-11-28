@@ -15,7 +15,7 @@
 							<span [ngClass]="[textBold ? 'font-weight-bold' : '']" class="col-10 text-break">
 								{{ value?.name || value?.value?.buckets[0]?.key || value?.key || value._id }}</span
 							>
-							<span>
+							<span class="col-auto">
 								{{
 									value?.percentage || ((value?.doc_count || value?.count) / total) * 100
 										| number: NUMBER_ROUND_2_DIGITS

@@ -3,7 +3,7 @@
 		<div class="position-relative mb-1 p-3 text-left" style="max-height: 300px">
 			<div class="d-flex flex-column justify-content-center px-1">
 				<div
-					class="my-1 primary-radius p-2 rounded-right border"
+					class="my-1 primary-radius p-2 rounded-right border fs-14"
 					style="min-width: 110px"
 					[ngStyle]="{ width: item.percentage + '%' }"
 					[ngClass]="[
@@ -19,13 +19,13 @@
 							>({{ item.percentage | number: NUMBER_ROUND_2_DIGITS }}%)</span
 						></span
 					>
-					<p class="m-0 text-wrap">{{ item?.translations?.[currentLang]?.name || item.name }}</p>
+					<p class="m-0 line-break-auto">{{ item?.translations?.[currentLang]?.name || item.name }}</p>
 					<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
 				</div>
 			</div>
 			<div class="d-flex flex-wrap mt-2 row-gap-2 pb-4">
 				<ng-container *ngFor="let item of analysisItem">
-					<div class="col-12 col-xl-6 col-xxxl-3 px-1" *ngIf="item.rejected > 0">
+					<div class="col-12 col-xl-6 col-xxxl-3 px-1 fs-14" *ngIf="item.rejected > 0">
 						<div class="text-danger p-2 border-dashed-danger rounded-lg">
 							<p class="m-0">{{ item.rejected }}</p>
 							<p class="m-0">{{ item?.translations?.[currentLang]?.name || item.name }}</p>
