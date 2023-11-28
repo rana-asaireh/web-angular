@@ -336,6 +336,7 @@ export class AuthService {
 				loginUrl: ssoProvider.required_fields.login_url,
 				logoutUrl: ssoProvider.required_fields.logout_url,
 				skipIssuerCheck: true,
+				requireHttps: false,
 			};
 			this.oAuthService.configure(authCodeFlowConfig);
 			this.oAuthService
