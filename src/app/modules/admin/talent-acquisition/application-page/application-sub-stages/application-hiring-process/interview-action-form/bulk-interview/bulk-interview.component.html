@@ -229,23 +229,12 @@
 						</div>
 						<div class="d-flex flex-wrap flex-xl-nowrap p-3">
 							<div>
-								<ngb-datepicker
-									#dp
-									[dayTemplate]="dayTemplate"
-									[minDate]="minDate"
-									(dateSelect)="onDateSelection($event)"
+								<hyr-form-input
 									class="custom-ngb-date-picker"
-								>
-								</ngb-datepicker>
-
-								<ng-template #dayTemplate let-date let-focused="focused">
-									<div
-										class="custom-day rounded-circle h-100"
-										[ngClass]="{ 'bg-primary text-white': isDaySelected(date) }"
-									>
-										{{ date.day }}
-									</div>
-								</ng-template>
+									[form]="interviewForm"
+									[input]="calendar"
+									(dateUpdated)="onDateSelection($event)"
+								></hyr-form-input>
 							</div>
 							<ngb-accordion
 								*ngIf="!!selectedDatesAsAnArray.length"

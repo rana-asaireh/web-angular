@@ -133,9 +133,7 @@ export class CandidateCardComponent implements OnInit {
 	}
 
 	viewProfile(): void {
-		this.router.navigateByUrl(
-			`/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`,
-		);
+		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`);
 	}
 
 	getWebsiteSettings(): void {

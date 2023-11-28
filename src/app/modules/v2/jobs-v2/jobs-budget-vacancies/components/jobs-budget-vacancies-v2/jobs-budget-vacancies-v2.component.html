@@ -101,8 +101,8 @@
 	(resetFormData)="resetFormData()"
 >
 </hyr-job-post-selection>
-<div class="mt-4 font-weight-bold">
-	{{ searchData?.hits?.total?.value }} {{ 'man_power_plan.vacancies' | translate }}
+<div class="mt-4 font-weight-bold text-left">
+	{{ searchData?.hits?.total?.value }} <span class="text-color">{{ 'man_power_plan.vacancies' | translate }}</span>
 </div>
 <div class="w-100 mt-4">
 	<hyr-no-results-found

@@ -5,6 +5,7 @@ import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 import { fileUpload } from './file-upload.model';
 import { DropdownPosition } from '@ng-select/ng-select';
 import { breakPoints } from '@shared/constants/general';
+import { FormArray } from '@angular/forms';
 
 export interface DynamicInput {
 	_id?: string;
@@ -81,6 +82,7 @@ export interface DynamicInputConfigs {
 	withDeleted?: boolean;
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
+	selectedDates?: SelectedDates; // Used for select multiple dates
 	can_accept_custom_values?: boolean;
 	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
@@ -155,13 +157,13 @@ export interface Dependency {
 	other_field_to_be_equaled: any;
 }
 
-export interface FieldData {
-	dependency: Dependency[];
-	checkboxTargetValue?: any;
-	inputType: string;
-	value: string | string[];
-	options?: any[];
-	mainCompositeFieldIndex?: number;
+export interface SelectedDate extends NgbDate {
+	slots: FormArray;
+	dateString: string;
+}
+
+export interface SelectedDates {
+	[key: string]: SelectedDate;
 }
 
 export interface SearchEvent {

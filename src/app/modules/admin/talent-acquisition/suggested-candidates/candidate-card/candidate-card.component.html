@@ -15,7 +15,10 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-2 p-3 text-left">
+		<div
+			class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-2 p-3 text-left cursor-pointer"
+			(click)="viewProfile()"
+		>
 			<div
 				class="col-12 col-lg-8 col-xl-6 col-xxl-5 d-flex flex-column flex-md-row align-items-md-center no-gutters"
 			>
@@ -42,11 +45,6 @@
 							[ngbTooltip]="profile | fullName"
 							>{{ profile | fullName }}</span
 						>
-						<a (click)="viewProfile()">
-							<span class="text-dark cursor-pointer">
-								{{ 'talent_acquisition.view_profile' | translate }}
-							</span>
-						</a>
 					</div>
 					<div class="text-capitalize my-1 fs-15 font-weight-bold">
 						<span class="text-dark"> {{ 'talent_acquisition.reference_id' | translate }}: </span>
@@ -98,7 +96,7 @@
 				>
 					<hyr-fade-card-wrapper [withPadding]="false">
 						<ng-template #bodyTemplate>
-							<div class="d-flex justify-content-between p-3">
+							<div class="d-flex justify-content-between p-3 w-100">
 								<span class="text-color">{{ 'talent_acquisition.highest_education' | translate }}</span>
 								<span
 									*ngIf="profile?.expected_monthly_salary"
@@ -113,7 +111,7 @@
 
 					<hyr-fade-card-wrapper [withPadding]="false">
 						<ng-template #bodyTemplate>
-							<div class="d-flex justify-content-between p-3">
+							<div class="d-flex justify-content-between p-3 w-100">
 								<span class="text-color">{{
 									'talent_acquisition.years_of_experience' | translate
 								}}</span>
@@ -129,7 +127,7 @@
 
 					<hyr-fade-card-wrapper [withPadding]="false">
 						<ng-template #bodyTemplate>
-							<div class="d-flex justify-content-between p-3">
+							<div class="d-flex justify-content-between p-3 w-100">
 								<span class="text-color">{{
 									'talent_acquisition.salary_expectations' | translate
 								}}</span>
@@ -146,7 +144,7 @@
 
 					<hyr-fade-card-wrapper [withPadding]="false">
 						<ng-template #bodyTemplate>
-							<div class="d-flex justify-content-between p-3">
+							<div class="d-flex justify-content-between p-3 w-100">
 								<span class="text-color">{{ 'talent_acquisition.nationality' | translate }}</span>
 								<span
 									*ngIf="profile?.nationality?.job_seeker"

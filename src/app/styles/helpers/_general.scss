@@ -172,3 +172,28 @@
 		border: 0;
 	}
 }
+
+.tabs-container {
+	@extend .bg-primary-5;
+	.nav {
+		border-bottom: 0 !important;
+		.nav-link,
+		.nav-link.active {
+			border: 0 !important;
+			border-top-left-radius: 0 !important;
+			border-top-right-radius: 0 !important;
+			border-color: var(--primary-300) !important;
+			padding: 8px 0 !important;
+			margin-right: 20px;
+			background-color: unset !important;
+		}
+		.nav-link.active {
+			background-color: unset !important;
+			color: $primary !important;
+			font-weight: 500 !important;
+		}
+		.nav-link {
+			@extend .text-color;
+		}
+	}
+}

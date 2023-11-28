@@ -17,8 +17,8 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate } from '@shared/utilities/dates';
-import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { fromNgbDateToDate, generateDateObject, getDateString } from '@shared/utilities/dates';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
@@ -29,7 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
@@ -47,10 +47,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RescheduleInterviewRequestModalComponent } from '../reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
-export interface SelectedDates {
-	[key: string]: SelectedDate;
-}
+
 @Component({
 	selector: 'hyr-bulk-interview',
 	templateUrl: './bulk-interview.component.html',
@@ -171,7 +168,20 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	};
-
+	today = new Date();
+	calendar = new Datepicker({
+		key: 'calendar',
+		label: '',
+		validation: {
+			required: true,
+			min: generateDateObject(new Date()),
+		},
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+			customDateNames: true,
+		},
+	});
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -192,8 +202,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		const today = new Date();
-		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
+		this.minDate = { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
 	}
@@ -733,9 +742,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 	}
 
-	onDateSelection(date: NgbDate): void {
-		const dateString = this.getDateString(date);
-		const lastSelectedDateString = this.lastSelectedDate && this.getDateString(this.lastSelectedDate);
+	onDateSelection(event: any): void {
+		const date = event.date;
+		const dateString = getDateString(date);
+		const lastSelectedDateString = this.lastSelectedDate && getDateString(this.lastSelectedDate);
 		// unselect if the current selected date get clicked on it
 		if (this.selectedDates[dateString] && this.lastSelectedDate && lastSelectedDateString === dateString) {
 			this.lastSelectedDate = null;
@@ -784,14 +794,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				this.expandedDates.push(dateString);
 			}
 		}
-	}
-
-	isDaySelected(date: any): boolean {
-		return !!this.selectedDates[this.getDateString(date)];
-	}
-
-	getDateString(date: NgbDate): string {
-		return `a${date.day}a${date.month}a${date.year}a`;
+		this.calendar.config = {
+			...this.calendar.config,
+			selectedDates: this.selectedDates,
+		};
 	}
 
 	getSelectedDateFormGroup(selectedDate: SelectedDate): FormArray {

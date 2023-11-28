@@ -31,7 +31,7 @@
 	<ng-container [ngTemplateOutlet]="datePickerButton" [ngTemplateOutletContext]="{ $implicit: date }"> </ng-container>
 
 	<ng-template #dayTemplate let-date="date" let-focused="focused">
-		<span class="day" [class.focused]="focused" [class.selected]="isSelected(date)" (click)="onDayClicked(date)">
+		<span class="day" [class.focused]="focused" [class.selected]="isSelected(date)" (click)="dateSelect(date)">
 			{{ date.day }}
 		</span>
 	</ng-template>
@@ -107,20 +107,22 @@
 <ng-container *ngIf="input.config?.multiple">
 	<ngb-datepicker
 		#dp
-		(dateSelect)="onDayClicked($event)"
+		(dateSelect)="dateSelect($event)"
 		[dayTemplate]="dayTemplate"
+		[minDate]="input.config?.days ? { year: 2022, month: 8, day: input.validation?.min } : input.validation?.min"
 		[maxDate]="
 			input.config?.days
 				? { year: 2022, month: 8, day: 31 }
 				: input.validation?.max || { year: 2040, month: 1, day: 1 }
 		"
-		[startDate]="{ year: 2022, month: 8, day: 1 }"
+		[startDate]="input.config?.days ? { year: 2022, month: 8, day: 1 } : dateModel"
 		[ngClass]="{ 'daypicker-container date': input.config?.days }"
+		class="multiple-days"
 	>
 	</ngb-datepicker>
 
 	<ng-template #dayTemplate let-date let-focused="focused">
-		<div class="custom-day rounded-circle" [ngClass]="{ 'bg-primary text-white': isSelected(date) }">
+		<div class="custom-day rounded-circle h-100" [ngClass]="{ 'bg-primary text-white': isSelected(date) }">
 			{{ date.day }}
 		</div>
 	</ng-template>

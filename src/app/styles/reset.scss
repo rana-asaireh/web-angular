@@ -84,7 +84,8 @@ body {
 hyr-admin-layout,
 hyr-public-pages-layout,
 hyr-job-seeker-layout,
-hyr-agency-layout {
+hyr-agency-layout,
+hyr-user-settings-layout {
 	.page-body-content {
 		background-color: $body;
 	}
@@ -104,10 +105,10 @@ hyr-agency-layout {
 }
 
 .progress {
-	border-radius: 2px !important;
+	border-radius: 4px !important;
 }
 .progress-bar {
-	border-radius: 2px;
+	border-radius: 4px;
 }
 
 //For scrollbar style on firefox

@@ -111,3 +111,6 @@ export function getSeconds(ms: number): number {
 export function convertTo12HFormat(hour: number): number {
 	return hour > 12 ? hour - 12 : hour;
 }
+export function getDateString(date: NgbDate): string {
+	return `a${date.day}a${date.month}a${date.year}a`;
+}

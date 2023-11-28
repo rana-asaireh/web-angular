@@ -1,9 +1,9 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
 	<ng-template #itemTemplate>
-		<p *ngIf="qrCode">{{ 'login.scan_qr_Code' | translate }}</p>
-		<p *ngIf="!qrCode">{{ 'login.enter_code' | translate }}</p>
+		<p *ngIf="qrCode" class="text-color fs-14">{{ 'login.scan_qr_code_v1' | translate }}</p>
+		<p *ngIf="!qrCode" class="text-color fs-14">{{ 'login.enter_code_v1' | translate }}</p>
 		<form [formGroup]="formGroup" class="text-left d-flex justify-content-center align-items-md-center flex-column">
-			<img [src]="qrCode" alt="QR code that needs to be scanned through google authenticator" *ngIf="qrCode" />
+			<img [src]="qrCode" alt="{{ 'login.qr_message' | translate }}" *ngIf="qrCode" />
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="multiFactorAuthenticationCode"

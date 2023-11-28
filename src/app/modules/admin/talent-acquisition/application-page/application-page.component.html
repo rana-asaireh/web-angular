@@ -82,7 +82,11 @@
 									{{ application?.jobseeker?.job_seeker_sequential_id }}
 								</span>
 							</span>
-							<span class="font-weight-bold mb-1">{{ application?.jobseeker?.full_name }}</span>
+							<span
+								[ngbTooltip]="application?.jobseeker?.full_name"
+								class="font-weight-bold mb-1 text-truncate-md-one-line tooltip-md-none"
+								>{{ application?.jobseeker?.full_name }}</span
+							>
 							<span *ngIf="application?.jobseeker?.job_title">
 								{{ application?.jobseeker?.job_title }}
 							</span>

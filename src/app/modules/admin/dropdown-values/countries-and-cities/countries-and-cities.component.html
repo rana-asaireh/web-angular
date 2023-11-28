@@ -24,11 +24,10 @@
 						(TermUpdated)="submitCountriesSearch($event)"
 					>
 						<ng-template #item>
-							<div class="col-12 col-lg-8 p-0">
+							<div class="justify-content-end w-lg-100">
 								<hyr-shared-filters
 									[filter]="countriesSelectedFilter"
 									[functionProvided]="true"
-									class="d-xxl-flex justify-content-xxl-end"
 								></hyr-shared-filters>
 							</div>
 						</ng-template>
@@ -117,14 +116,13 @@
 							(TermUpdated)="submitCitiesSearch($event)"
 						>
 							<ng-template #item>
-								<div class="col-12 col-lg-8 p-0">
+								<div class="justify-content-end w-lg-100">
 									<hyr-shared-filters
 										(formSubmitted)="submitCitiesSearch($event)"
 										[filter]="citiesSelectedFilter"
 										[shouldReflectOnUrl]="false"
 										[functionProvided]="true"
 										[filterKey]="filterKey"
-										class="d-xxl-flex justify-content-xxl-end"
 									></hyr-shared-filters>
 								</div>
 							</ng-template>

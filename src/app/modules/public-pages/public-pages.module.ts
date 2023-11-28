@@ -14,6 +14,7 @@ import { SharedApprverApproverInfoComponent } from './quick-shared-approve/compo
 import { JobsV2Module } from '@v2/jobs-v2/jobs-v2.module';
 import { CareerFairEventRegistrationComponent } from './career-fair-event-registration/career-fair-event-registration.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { PublicAllJobsComponent } from './public-all-jobs/public-all-jobs.component';
 
 @NgModule({
 	declarations: [
@@ -25,6 +26,7 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 		SharedActionDataComponent,
 		SharedApprverApproverInfoComponent,
 		CareerFairEventRegistrationComponent,
+		PublicAllJobsComponent,
 	],
 	imports: [
 		CommonModule,
