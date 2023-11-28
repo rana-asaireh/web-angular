@@ -129,6 +129,6 @@
     "rejected_offers":"Rejected Offers",
     "shared_offer_v2":"Shared Offer",
     "published-active_jobs":"Jobs Vacancies",
-    "access_denied": "you are not authorized to see the application details"
+    "you_are_not_authorized_to_see_the_application_details": "You are not authorized to see the application details"
 }
 }

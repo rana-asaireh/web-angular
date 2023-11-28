@@ -235,10 +235,15 @@ export class DashboardService {
 							!this.currentUserService.isHiringManager() &&
 							!this.currentUserService.isRecruiter()
 						) {
-							this.toastService.show(this.translateService.instant('dashboard.access_denied'), {
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							});
+							this.toastService.show(
+								this.translateService.instant(
+									'dashboard.you_are_not_authorized_to_see_the_application_details',
+								),
+								{
+									classname: 'bg-danger text-light',
+									delay: TOAST_DEFAULT_DELAY,
+								},
+							);
 							return;
 						}
 						window.open(
