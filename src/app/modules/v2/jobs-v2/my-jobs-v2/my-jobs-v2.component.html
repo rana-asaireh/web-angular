@@ -1,12 +1,10 @@
-<div class="mb-3">
-	<hyr-page-header-wrapper
-		[canShowFilter]="true"
-		[canShowSearch]="true"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
-	></hyr-page-header-wrapper>
-	<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
-</div>
+<hyr-page-header-wrapper
+	[canShowFilter]="true"
+	[canShowSearch]="true"
+	(filterClicked)="isFilterShown = true"
+	(resetSearch)="reset($event)"
+></hyr-page-header-wrapper>
+<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
 <div>
 	<div class="d-flex flex-column flex-md-row w-100">
 		<hyr-offcanvas-wrapper

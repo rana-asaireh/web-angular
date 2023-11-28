@@ -7,8 +7,8 @@ import { MainNavMenuService } from '../main-nav-menu/main-nav-menu.service';
 	styleUrls: ['./stepper.component.scss'],
 })
 export class StepperComponent implements AfterViewInit {
-	leftDisabled = false;
-	rightDisabled = false;
+	leftDisabled = true;
+	rightDisabled = true;
 	@Input() externalPadding = 0;
 	@ViewChild('stagesListContainer') stagesListContainer!: ElementRef;
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;

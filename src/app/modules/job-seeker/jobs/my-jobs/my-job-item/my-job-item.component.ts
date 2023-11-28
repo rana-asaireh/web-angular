@@ -36,11 +36,20 @@ export class MyJobItemComponent implements OnInit {
 	language = '';
 	rejectedInterview = false;
 	acceptedInterview = false;
-	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
-	@ViewChild('interviewStage') interviewStage: any;
+	@ViewChild('viewDocumentsModal') viewDocumentsModal!: Element;
+	@ViewChild('interviewStage') interviewStage!: Element;
 	lastOffer!: JobOffer | undefined;
 	userActions?: SheetModalActionsList;
-	jobDetailsCard: any;
+	jobDetailsCard!: {
+		canShow: boolean;
+		title: string;
+		value?: Date | string;
+		action?: {
+			label: string;
+			icon: string;
+			key: string;
+		};
+	}[];
 	JOINING_DATE_KEY = 'joining_date';
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -170,7 +179,7 @@ export class MyJobItemComponent implements OnInit {
 		this.acceptedInterview = true;
 	}
 
-	mapKeysToActions(event: { key: string }): void {
+	actionClicked(event: { key: string }): void {
 		switch (event.key) {
 			case JOB_SEEKER_ACTIONS_KEYS.JOB_DETAILS:
 				this.router.navigate(['/jobs/details/' + this.jobItem.job_post._id]);
@@ -219,7 +228,7 @@ export class MyJobItemComponent implements OnInit {
 	setUpJobDetailsCard(): void {
 		this.jobDetailsCard = [
 			{
-				title: 'job_seeker.job_posted_on',
+				title: 'job_seeker.posted_on',
 				value: this.jobItem?.job_post?.publishing_date,
 				canShow: true,
 			},
@@ -236,12 +245,13 @@ export class MyJobItemComponent implements OnInit {
 			{
 				title: 'job_seeker.joining_date_new',
 				value: this.lastOffer?.approved_by_jobseeker?.joining_date,
-				canShow:
+				canShow: !!(
 					this.lastOffer &&
 					this.lastOffer?.approved_by_jobseeker?.joining_date &&
 					this.currentStage?.actions?.length &&
 					this.jobItem?.job_offers?.length &&
-					this.candidateCanUpdateJoiningDate,
+					this.candidateCanUpdateJoiningDate
+				),
 				action: {
 					label: 'others.update',
 					icon: 'ri-calendar-event-line',

@@ -21,10 +21,11 @@
 							<p class="mb-2 d-flex">
 								{{ detail.title | translate }}
 								<span
+									*ngIf="detail?.action"
 									class="text-primary cursor-pointer fs-14 ml-auto"
-									(click)="mapKeysToActions({ key: detail?.action?.key })"
-									><i *ngIf="detail?.action?.icon" [ngClass]="detail?.action?.icon"></i>
-									{{ detail?.action?.label | translate }}</span
+									(click)="actionClicked({ key: detail.action!.key })"
+									><i *ngIf="detail.action!.icon" [ngClass]="[detail.action!.icon]"></i>
+									{{ detail.action!.label | translate }}</span
 								>
 							</p>
 							<p class="mb-0"><hyr-date [date]="detail.value" [formatType]="'date'"></hyr-date></p>
@@ -139,7 +140,7 @@
 							[icon]="action.icon"
 							type="btn-outline-dark-border-primary-icon"
 							[ngbTooltip]="action.label | translate"
-							(clicked)="mapKeysToActions({ key: action.key })"
+							(clicked)="actionClicked({ key: action.key })"
 						>
 						</hyr-button>
 					</ng-container>

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { TranslatedStatisticsItem } from '@shared/models/my-jobs-statistics.model';
+import { CardStylesObject, TranslatedStatisticsItem } from '@shared/models/my-jobs-statistics.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobsService } from '../../services/jobs.service';
 
@@ -28,7 +28,7 @@ export class MyJobsStatisticsComponent implements OnInit {
 		});
 	}
 	getStatisticsCardStyle(data: { statistic: TranslatedStatisticsItem; index: number }): TranslatedStatisticsItem {
-		let styleObject!: { background: string; color: string };
+		let styleObject!: CardStylesObject;
 		switch (data.index) {
 			case 0:
 				styleObject = { background: 'bg-purple-100', color: 'text-purple' };

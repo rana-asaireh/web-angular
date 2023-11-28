@@ -288,6 +288,9 @@
         "accept_assessment_confirmation_body": "هل انت متأكد أنك تريد قبول التقييم ؟",
         "assessment_accepted_successfully": "تم قبول التقييم !",
         "assessment_rejected_successfully": "تم رفض التقييم !",
-        "start_assessment":"بدء التقييم"
+        "start_assessment":"بدء التقييم",
+        "view_documents":"عرض الوثائق",
+        "posted_on":"تم النشر في"
+
         }
 }

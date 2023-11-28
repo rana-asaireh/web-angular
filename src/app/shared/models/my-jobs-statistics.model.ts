@@ -10,3 +10,8 @@ export interface StatisticsItem {
 export interface TranslatedStatisticsItem extends StatisticsItem {
 	translations?: Translation;
 }
+
+export interface CardStylesObject {
+	background: string;
+	color: string;
+}
