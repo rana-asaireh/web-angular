@@ -12,6 +12,7 @@ import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,12 +20,16 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 export class JobSeekerJobsService {
 	mainInfoList: any[] = [];
 	optionsList: any[] = [];
+	currentLanguage = '';
 
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private translateFieldService: TranslateFieldService,
-	) {}
+		private translateService: TranslateService,
+	) {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 
 	/**
 	 * get all jobs items
@@ -105,6 +110,10 @@ export class JobSeekerJobsService {
 		this.mainInfoList = [];
 	}
 
+	getTranslatedValue(data: any): string {
+		return data?.translations?.[this.currentLanguage]?.job_post || data?.job_post;
+	}
+
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
 		if (
@@ -136,19 +145,21 @@ export class JobSeekerJobsService {
 		} else if (name === 'languages' && preferable?.languages?.length) {
 			this.mainInfoList.push({
 				label: name,
-				value: preferable.languages.map((language: any) => {
-					return ` ${language.job_post}`;
-				}),
+				value: preferable.languages
+					.map((language: any) => {
+						return this.getTranslatedValue(language);
+					})
+					.join(`${this.translateService.instant('others.comma')} `),
 			});
 		} else if (name === 'gender' || (name === 'marital_status' && preferable[name]?.job_post)) {
 			this.mainInfoList.push({
 				label: name,
-				value: preferable[name]?.job_post,
+				value: this.getTranslatedValue(preferable[name]),
 			});
 		} else if (name === 'driving_license') {
 			this.mainInfoList.push({
 				label: name,
-				value: preferable[name],
+				value: this.getTranslatedValue(preferable[name]),
 			});
 		} else if (name === 'joining_date') {
 			this.mainInfoList.push({
@@ -158,7 +169,7 @@ export class JobSeekerJobsService {
 		} else {
 			this.mainInfoList.push({
 				label: name,
-				value: extraDetails[name]?.job_post,
+				value: this.getTranslatedValue(extraDetails[name]),
 			});
 		}
 		return this.mainInfoList;
