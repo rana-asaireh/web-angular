@@ -25,7 +25,7 @@ import { DownloadProfileService } from '../../../services/download-profile.servi
 import { MoveToUnsuccessfulModalComponent } from '../../../application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { ApplicantAction } from '@shared/models/applicant-action';
-import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { JOB_APPLICATION_NAVIGATION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -65,6 +65,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	@Output() candidateMovedToNextStage = new EventEmitter();
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() loadCandidateData = new EventEmitter();
+	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -152,6 +153,26 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	generateActionsList(): void {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
+				icon: 'navigate_before',
+				type: 'custom',
+				action: () => {
+					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
+				},
+				title: 'talent_acquisition.move_to_previous_application',
+				isAllowed: true,
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
+				icon: 'navigate_next',
+				type: 'custom',
+				action: () => {
+					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
+				},
+				title: 'talent_acquisition.move_to_next_application',
+				isAllowed: true,
+			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'no_accounts',

@@ -1,7 +1,7 @@
 {
     "talent_acquisition": {
-        "previous" : "Prev",
-        "next" :"Next",
+        "move_to_previous_application" : "Move to the previous application",
+        "move_to_next_application" :"Move to the next application",
         "next_application_error":"Your current application is the last application",
         "previous_application_error":"Your current application is the first application",
         "get_matched_benefits" : "Check Matched Benefits",

@@ -57,6 +57,8 @@ export class ApplicationPageComponent implements OnInit {
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+		APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
+		APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;
@@ -109,19 +111,41 @@ export class ApplicationPageComponent implements OnInit {
 	}
 
 	loadApplication(): void {
-		this.isLoading = true;
-		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
-			this.application = data;
-			// stageToview = current stage after move application to next/previous stage
-			this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
-				return stage._id === this.application?.current_stage.stage._id;
+		this.talentAcquisitionService
+			.getApplicationById(this.applicationId, {
+				...this.route.snapshot.queryParams,
+				with_navigators: true,
+			})
+			.subscribe(data => {
+				this.application = data;
+				// stageToview = current stage after move application to next/previous stage
+				this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
+					return stage._id === this.application?.current_stage.stage._id;
+				});
+				// this.checkIfHasNextAndPreviousApplication();
+				this.loadProfile(data.jobseeker._id);
+				this.loadJobPost(data.job_post._id);
 			});
-			setTimeout(() => {
-				this.isLoading = false;
-			}, 500);
-			this.loadProfile(data.jobseeker._id);
-			this.loadJobPost(data.job_post._id);
-		});
+	}
+
+	checkIfHasNextAndPreviousApplication(): void {
+		const moveToNextApplicationIndex = this.actions.findIndex(
+			action => action === APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
+		);
+		const moveToPreviousApplicationIndex = this.actions.findIndex(
+			action => action === APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
+		);
+
+		if (this.application.next_application && moveToNextApplicationIndex === -1) {
+			this.actions.push(APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION);
+		} else if (!this.application.next_application && moveToNextApplicationIndex !== -1) {
+			this.actions.splice(moveToNextApplicationIndex, 1);
+		}
+		if (this.application.previous_application && moveToPreviousApplicationIndex === -1) {
+			this.actions.push(APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION);
+		} else if (!this.application.previous_application && moveToPreviousApplicationIndex !== -1) {
+			this.actions.splice(moveToPreviousApplicationIndex, 1);
+		}
 	}
 
 	loadJobPost(id: string): void {
@@ -203,17 +227,20 @@ export class ApplicationPageComponent implements OnInit {
 				navigator: navigatorDirection,
 			})
 			.subscribe((applicationId: string) => {
-				applicationId
-					? this.router.navigate([`/admin/talent-acquisition/application-details/${applicationId}`], {
-							queryParams: this.route.snapshot.queryParams,
-					  })
-					: this.toastService.show(
-							this.translateService.instant(`talent_acquisition.${navigatorDirection}_application_error`),
-							{
-								classname: 'bg-danger text-light',
-								delay: TOAST_DEFAULT_DELAY,
-							},
-					  );
+				if (applicationId) {
+					this.router.navigate([`/admin/talent-acquisition/application-details/${applicationId}`], {
+						queryParams: this.route.snapshot.queryParams,
+					});
+				} else {
+					this.toastService.show(
+						this.translateService.instant(`talent_acquisition.${navigatorDirection}_application_error`),
+						{
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.loadApplication();
+				}
 			});
 	}
 }

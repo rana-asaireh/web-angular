@@ -21,7 +21,6 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() stageToView: Stage | undefined;
 	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-	@Output() navigateToAnotherApplication: EventEmitter<string> = new EventEmitter();
 	JOB_APPLICATION_NAVIGATION = JOB_APPLICATION_NAVIGATION;
 	HIRING_PROCESS = 'hiring_process';
 	PROFILE = 'profile';
@@ -87,9 +86,5 @@ export class ApplicationSubStagesComponent implements OnInit {
 		} else if ($event.type === 'updateCounter') {
 			this.application.documents_count += $event.count;
 		}
-	}
-
-	moveToAnotherApplication(navigatorDirection: string): void {
-		this.navigateToAnotherApplication.emit(navigatorDirection);
 	}
 }

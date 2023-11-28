@@ -403,8 +403,8 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getApplicationById(id: string): Observable<Applicant> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
+	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

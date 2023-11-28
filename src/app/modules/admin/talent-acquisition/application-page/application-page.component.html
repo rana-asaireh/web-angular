@@ -49,6 +49,7 @@
 				[actions]="actions"
 				(tagsAdded)="addTags($event)"
 				(loadCandidateData)="loadApplication()"
+				(navigateToAnotherApplication)="loadAnotherApplication($event)"
 			></hyr-applicant-actions-list>
 		</div>
 	</div>
@@ -76,7 +77,6 @@
 				[jobPost]="jobPost"
 				[isLoading]="isLoading"
 				(refreshApplicant)="loadApplication()"
-				(navigateToAnotherApplication)="loadAnotherApplication($event)"
 			></hyr-application-sub-stages>
 		</div>
 	</div>
