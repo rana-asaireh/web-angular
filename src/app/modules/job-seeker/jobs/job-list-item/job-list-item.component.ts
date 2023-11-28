@@ -29,8 +29,8 @@ export class JobListItemComponent implements OnInit {
 	currentUserLanguage = '';
 	logo: SafeUrl | undefined = undefined;
 	logoError = false;
-	monthlySalaryRange = '';
-	convertedMonthlySalaryRange = '';
+	// monthlySalaryRange = '';
+	// convertedMonthlySalaryRange = '';
 	publishingTime = {
 		publishingDatedDays: 0,
 		publishingDateHours: 0,
