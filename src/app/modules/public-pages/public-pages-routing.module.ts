@@ -3,12 +3,12 @@ import { Routes, RouterModule } from '@angular/router';
 import { JobDetailsComponent } from '../job-seeker/jobs/job-details/job-details.component';
 import { FillSurveyComponent } from './fill-survey/fill-survey.component';
 import { QuickSharedApproveComponent } from './quick-shared-approve/quick-shared-approve.component';
-import { AllJobsV2Component } from '@v2/jobs-v2/all-jobs-v2/all-jobs-v2.component';
 import { PublicCandidateProfileViewGuard } from './guards/public-candidate-profile-view.guard';
 import { ProfileV2Component } from '@v2/profile-v2/components/profile-v2/profile-v2.component';
 import { CareerFairEventRegistrationComponent } from './career-fair-event-registration/career-fair-event-registration.component';
+import { PublicAllJobsComponent } from './public-all-jobs/public-all-jobs.component';
 const routes: Routes = [
-	{ path: '', component: AllJobsV2Component },
+	{ path: '', component: PublicAllJobsComponent },
 	{ path: 'details/:id', component: JobDetailsComponent },
 	{ path: 'survey/:id', component: FillSurveyComponent },
 	{ path: 'shared-profile-action', component: QuickSharedApproveComponent },
