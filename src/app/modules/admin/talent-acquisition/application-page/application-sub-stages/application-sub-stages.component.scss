@@ -19,7 +19,7 @@
 				}
 			}
 
-			@media (min-width: $lg) {
+			@media (min-width: $xxl) {
 				&:first-of-type {
 					.nav-link {
 						border-radius: $border-radius-lg 0 0 $border-radius-lg !important;
@@ -32,7 +32,7 @@
 				}
 			}
 
-			@media (max-width: $lg) {
+			@media (max-width: $xxl) {
 				.nav-link {
 					border-radius: $border-radius-lg !important;
 				}
@@ -53,14 +53,16 @@
 	[dir='rtl'] {
 		.stages-tabs {
 			.nav-item {
-				&:first-of-type {
-					.nav-link {
-						border-radius: 0 $border-radius-lg $border-radius-lg 0 !important;
+				@media (min-width: $xxl) {
+					&:first-of-type {
+						.nav-link {
+							border-radius: 0 $border-radius-lg $border-radius-lg 0 !important;
+						}
 					}
-				}
-				&:last-of-type {
-					.nav-link {
-						border-radius: $border-radius-lg 0 0 $border-radius-lg !important;
+					&:last-of-type {
+						.nav-link {
+							border-radius: $border-radius-lg 0 0 $border-radius-lg !important;
+						}
 					}
 				}
 			}
