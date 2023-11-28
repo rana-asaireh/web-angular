@@ -445,7 +445,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		}
 		switch (action.type) {
 			case 'confirmation':
-				this.showConfirmModal(action.actionName, action.message);
+				this.showConfirmModal({
+					actionName: action.actionName,
+					message: action.message,
+					modalHeader: action.label,
+				});
 				break;
 			case 'link':
 				// show applicant cv
@@ -475,10 +479,10 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			.catch(() => {});
 	}
 
-	showConfirmModal(actionName: string, message: string): void {
+	showConfirmModal(data: { actionName: string; message: string; modalHeader: string }): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.header = this.translateService.instant('man_power_plan.action');
-		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
+		modal.componentInstance.header = this.translateService.instant(data.modalHeader);
+		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${data.message}`);
 		modal.componentInstance.modalSchema = {
 			title: this.translateService.instant('talent_acquisition.move'),
 			submitLabel: 'others.yes',
@@ -488,7 +492,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.actionsMethods[actionName]();
+					this.actionsMethods[data.actionName]();
 				}
 			})
 			.catch(() => {})
