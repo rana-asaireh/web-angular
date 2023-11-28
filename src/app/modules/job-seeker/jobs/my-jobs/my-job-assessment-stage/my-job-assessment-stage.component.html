@@ -1,60 +1,79 @@
-<div class="row no-gutters mt-3" *ngIf="submission">
-	<div class="col-md-5">
+<div class="d-flex flex-wrap p-3 row-gap-3 no-gutters text-left" *ngIf="submission">
+	<div>
 		<h6 class="font-weight-bold">{{ 'assessment_builder.assessment_details' | translate }}</h6>
-		<div class="d-flex">
-			<div class="d-flex flex-column mr-2">
+		<div class="d-flex flex-column row-gap-1">
+			<div>
 				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.name' | translate }}: </label>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.time' | translate }}: </label>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.score' | translate }}: </label>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.pass_score' | translate }}: </label>
-				<label class="font-weight-bold"> {{ 'talent_acquisition.start_time' | translate }}: </label>
-				<label class="font-weight-bold"> {{ 'talent_acquisition.end_time' | translate }}: </label>
+				<p class="mb-0">{{ submission.assessment?.name }}</p>
 			</div>
-			<div class="d-flex flex-column">
-				<div class="mb-2">
-					{{ submission.assessment?.name }}
-				</div>
-				<div class="mb-2">
-					{{ submission.assessment?.time }}
-				</div>
-				<div class="mb-2">
-					{{ submission.assessment?.score }}
-				</div>
-				<div class="mb-2">
-					{{ submission.assessment?.pass_score }}
-				</div>
-				<div class="mb-2">
+			<div>
+				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.time_new' | translate }}: </label>
+				<p class="mb-0">{{ submission.assessment?.time }}</p>
+			</div>
+			<div>
+				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.score' | translate }}: </label>
+				<p class="mb-0">{{ submission.assessment?.score }}</p>
+			</div>
+			<div>
+				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.pass_score' | translate }}: </label>
+				<p class="mb-0">{{ submission.assessment?.pass_score }}</p>
+			</div>
+			<div>
+				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.start_time' | translate }}: </label>
+				<p class="mb-0">
 					<hyr-date
 						[date]="submission.start_time"
 						[gmt]="'GMT+' + TIME_ZONES[submission.timezone]"
 					></hyr-date>
-				</div>
-				<div class="mb-2">
+				</p>
+			</div>
+			<div>
+				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.end_time' | translate }}: </label>
+				<p class="mb-0">
 					<hyr-date [date]="submission.end_time" [gmt]="'GMT+' + TIME_ZONES[submission.timezone]"></hyr-date>
-				</div>
+				</p>
 			</div>
 		</div>
 	</div>
-	<div *ngIf="!submission.response" class="w-100 d-flex border-top mt-4 pt-4">
-		<hyr-button label="job_seeker.reject_assessment" (clicked)="rejectAssessment()"></hyr-button>
-		<hyr-button label="job_seeker.accept_assessment" (clicked)="acceptAssessment()"></hyr-button>
+	<div *ngIf="!submission.response" class="ml-auto d-flex flex-wrap gap-1 w-lg-100">
+		<hyr-button
+			label="job_seeker.reject"
+			(clicked)="rejectAssessment()"
+			type="btn-secondary"
+			[block]="true"
+			class="w-lg-100"
+		></hyr-button>
+		<hyr-button
+			label="job_seeker.accept"
+			(clicked)="acceptAssessment()"
+			[block]="true"
+			class="w-lg-100"
+		></hyr-button>
 	</div>
 	<div
 		*ngIf="submission.response"
-		class="w-100 d-flex justify-content-between align-items-center border-top mt-4 pt-4"
+		class="w-100 d-flex flex-wrap justify-content-between align-items-center border-top pt-4 row-gap-1"
 	>
 		<div>
-			<div *ngIf="submission.response.accepted" class="text-success opacity-3">
+			<div *ngIf="submission.response.accepted" class="d-flex flex-wrap row-gap-1 text-success">
+				<i class="ri-checkbox-circle-fill fs-18 mr-1" aria-hidden="true"></i>
 				{{ 'job_seeker.you_have_accepted_this_assessment' | translate }}
 			</div>
-			<div *ngIf="!submission.response.accepted" class="text-danger opacity-3">
-				<span> {{ 'job_seeker.you_have_rejected_this_assessment' | translate }}, </span>
+			<div *ngIf="!submission.response.accepted" class="d-flex flex-wrap row-gap-1 text-danger">
+				<i class="ri-close-circle-fill fs-18 mr-1"> </i>
+				<span> {{ 'job_seeker.you_have_rejected_this_assessment' | translate }}</span>
 			</div>
 		</div>
-		<hyr-button label="job_seeker.start_assessment" (clicked)="startAssessment()" *ngIf="canStartAssessment()">
+		<hyr-button
+			class="w-lg-100"
+			[block]="true"
+			label="job_seeker.start_assessment"
+			(clicked)="startAssessment()"
+			*ngIf="canStartAssessment()"
+		>
 		</hyr-button>
 	</div>
 </div>
-<div *ngIf="!submission" class="text-headings fs-16">
+<div *ngIf="!submission" class="text-headings fs-16 p-3">
 	{{ 'job_seeker.you_have_no_scheduled_assessments_yet' | translate }}
 </div>

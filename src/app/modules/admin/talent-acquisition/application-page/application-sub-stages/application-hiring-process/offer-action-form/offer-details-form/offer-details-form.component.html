@@ -183,7 +183,7 @@
 						</div>
 
 						<div
-							class="w-100 px-md-1"
+							class="flex-grow-1 px-md-1"
 							*ngIf="!isOfferEditModeActive && editableMode && isMatchedBenefitsClicked"
 						>
 							<hyr-button
@@ -198,7 +198,7 @@
 						</div>
 
 						<div
-							class="w-100 px-md-1"
+							class="flex-grow-1 px-md-1"
 							[ngClass]="[isOfferEditModeActive ? 'w-100' : '']"
 							*ngIf="editableMode && isMatchedBenefitsClicked"
 						>
@@ -249,7 +249,6 @@
 					#nav="ngbNav"
 					[activeId]="activeOfferTypeTab"
 					class="p-3 border-bottom gap-2"
-					[activeId]="activeOfferTypeTab"
 					[(activeId)]="activeOfferTypeTab"
 					*ngIf="withRoutingDoc"
 				>

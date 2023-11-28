@@ -15,6 +15,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class SuggestedJobItemComponent implements OnInit {
 	@Input() suggestedJobItem!: SuggestedJobItem;
+	@Input() WebsiteSettings!: WebsiteSettings;
 	jobPost!: JobPostGETModel;
 	isAllShareOptionsOff = false;
 	currentUserLanguage = '';

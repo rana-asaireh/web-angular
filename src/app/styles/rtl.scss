@@ -134,6 +134,10 @@
 			.text-#{$breakPoint}-right {
 				text-align: left !important;
 			}
+			.ml-#{$breakPoint}-auto {
+				margin-right: auto !important;
+				margin-left: initial !important;
+			}
 		}
 	}
 	.mr-auto {
@@ -187,8 +191,8 @@
 	.input-group > .input-group-append:last-child > .input-group-text:not(:last-child) {
 		border-top-right-radius: 4px !important;
 		border-bottom-right-radius: 4px !important;
-		border-top-left-radius: 0px !important;
-		border-bottom-left-radius: 0px !important;
+		border-top-left-radius: 0 !important;
+		border-bottom-left-radius: 0 !important;
 	}
 
 	.input-group > .input-group-append > .btn,
@@ -226,7 +230,7 @@
 		border-bottom-left-radius: 0;
 	}
 
-	.languages-tabs-container {
+	.tabs-container {
 		.nav-tabs {
 			.nav-link,
 			.nav-link.active {

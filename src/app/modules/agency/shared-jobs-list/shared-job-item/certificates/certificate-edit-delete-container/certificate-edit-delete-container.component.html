@@ -12,10 +12,14 @@
 					{{ 'agency.start_date' | translate }}:
 					<span> {{ certificate?.start_date | localizedDate: 'd MMM, y' }}</span>
 				</p>
-				<div class="d-flex text-primary">
-					<i class="ri-attachment-2"></i>
-					<p class="mb-0 mx-2">{{ 'agency.attachment' | translate }}</p>
-				</div>
+				<hyr-button
+					class="fit-width-content"
+					icon="ri-attachment-2"
+					label="agency.attachment"
+					type="btn-secondary"
+					(clicked)="downloadOrViewFile(certificate?.document)"
+				>
+				</hyr-button>
 			</div>
 			<div class="d-flex flex-column gap-1 col-2 align-items-end">
 				<hyr-button

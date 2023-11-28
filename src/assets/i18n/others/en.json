@@ -195,6 +195,7 @@
         "create_new": "Create New",
         "finish":"finish",
         "type_something":"Type something",
-        "job_seeker":"Job Seeker"
+        "job_seeker":"Job Seeker",
+        "logo":"Logo"
     }
 }

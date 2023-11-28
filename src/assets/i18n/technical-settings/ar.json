@@ -112,7 +112,7 @@
         "can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
         "default_language": "اللغة الافتراضية",
         "mfa_enable": "تفعيل المصادقة متعددة العوامل",
-        "security_settings": "اعدادات الامن",
+        "security_settings_v1": "إعدادات الأمان",
         "offer_acceptance_reason_required": "سبب قبول العرض هو حقل اجباري",
         "acceptance_reason_required": "سبب القبول هو حقل اجباري",
         "sharing_settings": "اعدادت المشاركة",
