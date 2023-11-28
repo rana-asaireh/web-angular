@@ -308,18 +308,19 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				});
 			},
 			jobTitle: () => {
-				return this.jobListService
-					.getOfferJobTitles({ term: '' })
-					.subscribe((data: { docs: { title: string }[] }) => {
-						filterInput.options = data.docs.map((option: { title: string }) => {
-							return {
-								_id: option.title,
-								label: option.title,
-								option: option.title,
-							};
-						});
-						filterInput.keyReference = Math.random();
+				const param = { term: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				return this.jobListService.getOfferJobTitles(param).subscribe((data: any) => {
+					const filterOptions = filterInput.options;
+					filterInput.options = data.docs.map((option: { title: string }) => {
+						return {
+							_id: option.title,
+							label: option.title,
+							option: option.title,
+						};
 					});
+					this.loadDataScroll(filterInput, param.page, loadMoreContent, data.nextPage, filterOptions);
+					filterInput.keyReference = Math.random();
+				});
 			},
 			userRole: () => {
 				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
