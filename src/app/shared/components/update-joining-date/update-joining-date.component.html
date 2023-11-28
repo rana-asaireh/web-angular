@@ -1,8 +1,5 @@
-<div class="modal-header border-0">
-	<h5 class="modal-title m-auto" id="modal-title">{{ 'job_seeker.update_joining_date' | translate }}</h5>
-</div>
-<div class="modal-body">
-	<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="form">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+	<ng-template #itemTemplate>
 		<div class="d-flex flex-column w-100">
 			<hyr-dynamic-input-painter
 				*ngIf="joiningDate"
@@ -10,14 +7,5 @@
 				[inputData]="joiningDate"
 			></hyr-dynamic-input-painter>
 		</div>
-	</form>
-</div>
-
-<div class="modal-footer justify-content-center border-0 py-3">
-	<button class="btn btn-outline-primary" (click)="activeModal.dismiss(false)">
-		{{ 'others.cancel' | translate }}
-	</button>
-	<button ngbAutofocus class="btn btn-primary" (click)="onSubmit()">
-		{{ 'others.update' | translate }}
-	</button>
-</div>
+	</ng-template>
+</hyr-modal-wrapper>

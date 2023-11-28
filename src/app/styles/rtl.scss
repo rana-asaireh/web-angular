@@ -134,6 +134,10 @@
 			.text-#{$breakPoint}-right {
 				text-align: left !important;
 			}
+			.ml-#{$breakPoint}-auto {
+				margin-right: auto !important;
+				margin-left: initial !important;
+			}
 		}
 	}
 	.mr-auto {

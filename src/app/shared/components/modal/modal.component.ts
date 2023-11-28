@@ -38,8 +38,6 @@ export class ModalComponent implements OnInit {
 			type: this.confirmationType,
 			isSubmitButtonShown: this.isSubmitButtonShown,
 		};
-		console.log(this.modalSchema);
-		console.log(this.inputs);
 	}
 
 	submitForm(): void {
