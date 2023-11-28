@@ -164,7 +164,7 @@
         "view_cv": "View CV",
         "error_in_form_please_check_your_data": "Error in form, please check your data.",
         "all_jobs": "All Jobs",
-        "view_and_apply": "View & Apply",
+        "view_and_apply_v2": "View & Apply",
         "job_posted_on": "Job posted on:",
         "closes_on": "Closes on:",
         "apply_now": "Apply Now",
@@ -219,7 +219,7 @@
         "confirm_new_password": "Confirm New Password",
         "password_changed_successfully": "Password Changed Successfully",
         "change_password": "Change Password",
-        "applied": "Applied",
+        "applied_v2": "Applied",
         "interview_accepted_successfully": "Interview Accepted Successfully",
         "interview_rejected_successfully": "Interview Rejected Successfully",
         "reason_for_rejection_title": "Reason For Rejection",
@@ -295,6 +295,12 @@
         "candidate_details":"Candidate Details",
         "create_tags":"Create #Tags",
         "social_media":"Social Media",
-        "select_social_media":"Select Social Media"
+        "select_social_media":"Select Social Media",
+        "days_ago":"{{days}} Days Ago",
+        "hr_and_min_ago":"{{hrs}} Hr and {{mins}} Min Ago",
+        "hr_ago":"{{hrs}} Hour Ago",
+        "min_ago":"{{mins}} Min Ago",
+        "matching_score": "Matching Score",
+        "month":"Month"
     }
 }

@@ -1,6 +1,7 @@
 {
     "user_settings": {
-        "change_password": "Change Password",
+        "user_settings":"User Settings",
+        "change_password_v1": "Change Password",
         "change_profile_picture": "Change profile picture",
         "multi_factor_settings": "Multi-Factor Authentication Settings",
         "multi_factor_authentication_enable_button_label":"Enable Multi-Factor authentication",

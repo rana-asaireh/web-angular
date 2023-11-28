@@ -119,7 +119,7 @@
         "can_assign_recruiter": "The approver can assign recruiter to the Job",
         "default_language": "Default Language",
         "mfa_enable": "Enable Multi-factor authentication",
-        "security_settings": "Security Settings",
+        "security_settings_v1": "Security Settings",
         "sharing_settings": "Sharing Settings",
         "show_facebook_icon": "Share through Facebook ",
         "show_twitter_icon": "Share through Twitter ",
