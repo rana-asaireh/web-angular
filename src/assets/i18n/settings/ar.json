@@ -1117,7 +1117,7 @@
             "agency_emails": "بريد العميل",
             "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
             "reset_all_emails_confirmation_header": "إعادة تعيين جميع قوالب البريد الالكتروني",
-            "reset_all_emails_confirmation_body": "هل انت متأكد انك تريدإعادة تعيين جميع قوالب البريد الالكتروني?",
+            "reset_all_emails_confirmation_body": "هل انت متأكد انك تريدإعادة تعيين جميع قوالب البريد الالكتروني ؟",
             "email_template_name": "اسم قالب البريد الإلكتروني",
             "email_template_action" :"عمل المرحلة",
             "email_templates": "قوالب البريد الإلكتروني",
