@@ -78,7 +78,7 @@
 						>
 						{{ fields?.current_country_of_residence?.job_seeker }}</span
 					>
-					<span class="text-body" *ngIf="schema.email">{{ fields.email }}</span>
+					<span class="text-body text-capitalize" *ngIf="schema.email">{{ fields.email }}</span>
 					<span class="text-body ltr" *ngIf="schema.mobile_number">{{ fields?.mobile_number }}</span>
 					<span class="text-body" *ngIf="schema.created_at && fields?.created_at">
 						{{ 'job_seeker.registration_date' | translate }}:
