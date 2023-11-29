@@ -368,6 +368,7 @@ export interface JobPostGETModel {
 	show_nominee_section: boolean;
 	inviews_job: InviewsJobIds[];
 	scoring_criteria_clone: SortingCriteriaModel[];
+	scoring_criteria_size: number;
 }
 
 export interface JobPosts {
