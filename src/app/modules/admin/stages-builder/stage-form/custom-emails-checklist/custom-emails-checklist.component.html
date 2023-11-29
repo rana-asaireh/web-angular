@@ -73,7 +73,10 @@
 <ng-container
 	*ngIf="
 		(form.value.uploadFromAgency && (!form.value.two_way_upload || !form.value.document)) ||
-		(form.value.two_way_upload && form.value.document && form.value.level1_incharge?.includes(IN_CHARGE.AGENCY))
+		(form.value.two_way_upload &&
+			form.value.document &&
+			(form.value.level1_incharge?.includes(IN_CHARGE.AGENCY) ||
+				form.value?.level2_incharge?.includes(IN_CHARGE.AGENCY)))
 	"
 >
 	<div class="row">
