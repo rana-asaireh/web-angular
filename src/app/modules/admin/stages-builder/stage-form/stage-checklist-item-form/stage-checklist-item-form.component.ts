@@ -1206,24 +1206,14 @@ export class StageChecklistItemFormComponent implements OnInit {
 				this.form?.value?.shared_with_agency_custom_email) ||
 			(this.form?.value?.document &&
 				this.form?.value?.two_way_upload &&
-				(this.form?.value.level2_incharge.includes(IN_CHARGE.AGENCY) ||
-					this.form?.value.level1_incharge.includes(IN_CHARGE.AGENCY)))
+				this.form?.value.level1_incharge.includes(IN_CHARGE.AGENCY))
 		) {
-			let level = 1;
-			if (
-				this.form.value?.document &&
-				this.form.value?.two_way_upload &&
-				this.form.value.level2_incharge.includes(IN_CHARGE.AGENCY)
-			) {
-				level = 2;
-			}
 			customEmail.push({
 				action: EMAIL_ACTION.SHARE_WITH_AGENCY,
 				send_to: USER_ACTION.AGENCY,
 				email_list: [
 					{
 						email: this.form.value.shared_with_agency_custom_email,
-						level,
 					},
 				],
 			});
