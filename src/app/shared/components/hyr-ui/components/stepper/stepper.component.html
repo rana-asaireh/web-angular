@@ -11,7 +11,7 @@
 		#stagesListContainer
 		(scroll)="onScroll()"
 	>
-		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+		<ng-container [ngTemplateOutlet]="itemTemplateRef" *ngIf="itemTemplateRef"></ng-container>
 	</div>
 	<a
 		*ngIf="!rightDisabled"
