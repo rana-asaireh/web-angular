@@ -35,7 +35,6 @@ export class ApplicationPageComponent implements OnInit {
 	isAdmin = false;
 	isAgency = false;
 	JOB_APPLICATION_NAVIGATION = JOB_APPLICATION_NAVIGATION;
-	isLoading = false;
 	actions: string[] = [
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
 		APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
