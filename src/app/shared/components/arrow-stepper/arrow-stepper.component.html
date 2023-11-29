@@ -1,4 +1,4 @@
-<hyr-stepper [externalPadding]="externalPadding">
+<hyr-stepper *ngIf="steps?.length">
 	<ng-template #itemTemplate>
 		<ul class="d-flex flex-row stepper mb-0 pt-2 px-0">
 			<li
