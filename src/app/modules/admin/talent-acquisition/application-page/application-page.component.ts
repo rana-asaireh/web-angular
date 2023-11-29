@@ -57,8 +57,6 @@ export class ApplicationPageComponent implements OnInit {
 		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
-		APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
-		APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
 	];
 	query = this.route.snapshot.queryParams;
 	lang!: string;
@@ -146,6 +144,7 @@ export class ApplicationPageComponent implements OnInit {
 		} else if (!this.application.previous_application && moveToPreviousApplicationIndex !== -1) {
 			this.actions.splice(moveToPreviousApplicationIndex, 1);
 		}
+		this.actions = [...this.actions];
 	}
 
 	loadJobPost(id: string): void {

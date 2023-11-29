@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	Output,
+	SimpleChanges,
+	ViewChild,
+} from '@angular/core';
 import { PermissionsService } from '../../../services/permissions.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -98,9 +107,14 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	isFirstLoad = true;
 
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
-	ngOnChanges(): void {
+	ngOnChanges(changes: SimpleChanges): void {
 		if (!this.isFirstLoad) {
 			this.updateBlacklistActions();
+			if (changes?.actions?.currentValue) {
+				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
+					this.actions.includes(action.key),
+				);
+			}
 		}
 	}
 
@@ -139,7 +153,14 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	updateBlacklistActions(): void {
 		// generate the black list actions after action done and data refreshed from the parent
-		[0, 1].forEach(index => {
+		[
+			this.generatedActions.findIndex(
+				action => action.key === APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
+			),
+			this.generatedActions.findIndex(
+				action => action.key === APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+			),
+		].forEach(index => {
 			this.generatedActions[index] = {
 				...this.generatedActions[index],
 				isAllowed: this.permissionsService.isAllowedAction(this.generatedActions[index].key, {
