@@ -6,7 +6,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { USER_TYPES } from '@shared/constants/users';
-import { JOB_APPLICATION_NAVIGATION } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-application-sub-stages',
@@ -21,7 +20,6 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() stageToView: Stage | undefined;
 	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
-	JOB_APPLICATION_NAVIGATION = JOB_APPLICATION_NAVIGATION;
 	HIRING_PROCESS = 'hiring_process';
 	PROFILE = 'profile';
 	PROCESS_LOGS = 'process_logs';

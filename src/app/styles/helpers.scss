@@ -16,12 +16,6 @@
 	}
 }
 
-@for $i from 1 to 4 {
-	.gap-#{$i} {
-		gap: $i * 0.5rem !important;
-	}
-}
-
 /* shadows and borders */
 .primary-shadow {
 	box-shadow: $box-shadow;
