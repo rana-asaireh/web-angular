@@ -202,11 +202,8 @@ export class JobTemplateService {
 			if (errorsMap[rowNumber]) {
 				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			} else {
-				errorsMap[
-					rowNumber
-				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
-					'row',
-				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
+				errorsMap[rowNumber] = `<div class="d-flex flex-column align-items-start mb-3">
+				${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			}
 		});
 		modal.componentInstance.body = `<div> ${Object.values(errorsMap).reduce((acc: string, errorMsg) => {
