@@ -3,7 +3,7 @@
         "no_login_options" : "لا يوجد خيارات لتسجيل الدخول",
         "show_last_org_unit_only_interview_easy_approval" :"سهولة الموافقة - المقابلة - إخفاء الهيكل التنظيمي",
         "custom_email_enabled": "رسائل البريد الإلكتروني المخصصة",
-        "show_last_org_unit_only_offer_easy_approval" :"سهولة الموافقة - العرض - إخفاء الهيكل التنظيمي",
+        "hide_org_easy_offer_approval" :"سهولة الموافقة - العرض - إخفاء الهيكل التنظيمي",
         "agency": "الوكالة",
         "apply_new_agency_work_flow": "تفعيل  تغيير آلية عمل الوكيل",
         "hiring_manager_suggesting_job": "تمكين إنشاء وظائف مقترحة من مدير التوظيف",
