@@ -1,0 +1,165 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { Applicant, JobSeeker, sharedApplication } from '@shared/models/applicant';
+import { StageAction } from '@shared/models/stages.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+
+@Component({
+	selector: 'hyr-shared-profile-header-v2',
+	templateUrl: './shared-profile-header-v2.component.html',
+	styleUrls: ['./shared-profile-header-v2.component.scss'],
+})
+export class SharedProfileHeaderV2Component implements OnInit {
+	@Input() sharedApplication!: Applicant;
+	@Input() currentLang = LANGUAGE.EN;
+	@Input() websiteSettings!: WebsiteSettings;
+	@Output() applicationUpdated = new EventEmitter();
+	shared: sharedApplication[] = [];
+	isActionButtonsShown = false;
+	actionSubmitted = false;
+	approverName = '';
+	document = document;
+	modalConfigInput = {
+		labels: {
+			modalTitle: '',
+			textAreaLabel: '',
+			confirmButtonLabel: 'talent_acquisition.save',
+			cancelButtonLabel: 'talent_acquisition.cancel',
+		},
+		validation: {
+			required: true,
+			min: 10,
+			max: 255,
+		},
+	};
+	sharedProfileAction = '';
+	isApproveReasonRequired = false;
+	constructor(
+		private modalService: NgbModal,
+		private router: Router,
+		private talentAcquisitionService: TalentAcquisitionService,
+		private toastService: ToastService,
+	) {}
+
+	ngOnInit(): void {
+		this.isActionButtonsShown = this.sharedApplication?.current_stage?.actions?.some(
+			(currentStageAction: StageAction) => {
+				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;
+			},
+		);
+		this.getSharedWithHiringManagerArray();
+	}
+
+	getSharedWithHiringManagerArray(): void {
+		// TODO: enhancement of the recieved data in back and front
+		if (this.sharedApplication) {
+			// get the items that are in the current stage
+			this.shared = this.sharedApplication?.shared.filter(sharedItem => {
+				return sharedItem.stage === this.sharedApplication?.current_stage.stage;
+			});
+			if (this.shared.length === 2) {
+				// if shared has 2 items show the second one => the second one has the hiring manager's action
+				this.shared.shift();
+			} else if (!this.shared.length) {
+				this.shared = [];
+				const sharedStageArrays: sharedApplication[][] = [[]];
+				let index = 0;
+				let currSharedStageId = this.sharedApplication?.shared[0].stage;
+				this.sharedApplication?.shared.forEach(sharedItem => {
+					if (sharedItem.stage === currSharedStageId) {
+						sharedStageArrays[index].push(sharedItem);
+					} else {
+						currSharedStageId = sharedItem.stage;
+						sharedStageArrays.push([]);
+						index++;
+						sharedStageArrays[index].push(sharedItem);
+					}
+				});
+				sharedStageArrays.forEach(sharedStageArray => {
+					if (sharedStageArray.length) {
+						if (sharedStageArray.some(sharedItem => sharedItem.hasOwnProperty('accepted'))) {
+							// if we have an action from the hiring manager show the action
+							this.shared.push(sharedStageArray[1]);
+						} else {
+							this.shared.push(sharedStageArray[0]);
+						}
+					}
+				});
+			}
+			if (
+				this.sharedApplication?.shared_status?.accepted !== undefined &&
+				this.sharedApplication?.shared_status?.by
+			) {
+				this.approverName = this.getHiringManagerName(this.sharedApplication?.shared_status?.by);
+			}
+			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));
+		}
+	}
+
+	getHiringManagerName(hiringMgrId: string): string {
+		const fullNamePipe = new FullNamePipe();
+		return fullNamePipe.transform(this.sharedApplication?.by?.find(admin => admin._id === hiringMgrId));
+	}
+
+	openAcceptRejectModal(accept: boolean): void {
+		let modalReference: NgbModalRef;
+		if (accept) {
+			this.sharedProfileAction = PROFILE_SHARE_STATUS.ACCEPTED;
+			modalReference = this.modalService.open(AcceptProfileModalComponent, { centered: true });
+			this.modalConfigInput.validation.required = this.isApproveReasonRequired;
+			modalReference.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+		} else {
+			this.modalConfigInput.labels.modalTitle = 'talent_acquisition.reject_profile';
+			this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reason_for_rejection';
+			this.modalConfigInput.validation.required = true;
+			modalReference = this.modalService.open(ReasonInputModalComponent);
+			modalReference.componentInstance.config = this.modalConfigInput;
+			this.sharedProfileAction = PROFILE_SHARE_STATUS.REJECTED;
+		}
+		modalReference.result.then((result: { comment: string; dates?: Date[]; timezone?: string }) => {
+			// accept returns  event: {comment:string,dates?:Date[],timezone?:string}
+			this.modalConfirmed(result);
+		});
+	}
+
+	openCandidateProfileForAccept(jobseeker: JobSeeker): void {
+		this.router.navigate([`/admin/talent-acquisition/candidate-search/profile/${jobseeker._id}`], {
+			queryParams: {
+				application: this.sharedApplication?._id,
+			},
+		});
+	}
+
+	modalConfirmed(event: { comment: string; dates?: Date[]; timezone?: string }): void {
+		if (this.sharedProfileAction === PROFILE_SHARE_STATUS.ACCEPTED && this.sharedApplication) {
+			// accept
+			this.talentAcquisitionService
+				.acceptApplicant(this.sharedApplication._id, event.comment, {
+					dates: event.dates,
+					timezone: event.timezone,
+				})
+				.subscribe(() => {
+					this.toastService.show('talent_acquisition.profile_accepted_successfully', {
+						classname: 'bg-success text-light',
+					});
+					this.applicationUpdated.emit();
+				});
+		} else if (this.sharedApplication) {
+			// reject
+			this.talentAcquisitionService.rejectApplicant(this.sharedApplication._id, event.comment).subscribe(() => {
+				this.toastService.show('talent_acquisition.profile_rejected_successfully', {
+					classname: 'bg-success text-light',
+				});
+				this.applicationUpdated.emit();
+			});
+		}
+	}
+}

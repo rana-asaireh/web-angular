@@ -1,10 +1,8 @@
-import { Location } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CandidateData } from '@shared/models/agency.model';
 import { AgencyService } from '../../../services/agency.service';
@@ -30,25 +28,20 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() isLoading = false;
 	@Input() isAgency = true;
 	@Input() emailDisabled = false;
+	@Input() jobPostId = '';
+	@Input() candidateId = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	form: FormGroup = new FormGroup({});
-	jobPostId = '';
-	candidateId = '';
 	currentOptions: any;
 	language = '';
-	isEmailRequired: boolean | undefined = undefined;
+	isEmailRequired = true;
 
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
-	modalSchema: ModalWrapper = {
-		title: this.isAgency ? 'agency.upload_cv' : '',
-		submitLabel: 'agency.upload_now',
-		isCloseButtonShown: false,
-	};
+	modalSchema!: ModalWrapper;
 
 	constructor(
-		private location: Location,
 		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private toastService: ToastService,
@@ -59,8 +52,8 @@ export class UploadCvSubmitComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.jobPostId = this.route?.snapshot?.params?.jobPost;
-		this.candidateId = this.route?.snapshot?.params?.candidate;
+		this.jobPostId = this.jobPostId || this.route?.snapshot?.params?.jobPost;
+		this.candidateId = this.candidateId || this.route?.snapshot?.params?.candidate;
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		if (this.candidateId) {
 			this.loadCandidateInitialValues();
@@ -69,6 +62,11 @@ export class UploadCvSubmitComponent implements OnInit {
 			this.filesUploaded.cvUploaded = true;
 		}
 		this.getWebsiteSettings();
+		this.modalSchema = {
+			title: 'agency.upload_cv',
+			submitLabel: !this.candidateId ? 'agency.upload_now' : 'agency.convert_candidate',
+			isCloseButtonShown: false,
+		};
 	}
 
 	loadCandidateInitialValues(): void {
@@ -106,7 +104,6 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	upload(): void {
 		this.form.markAllAsTouched();
-		scrollToFirstInvalidControl();
 		if (this.form.valid) {
 			if (!this.filesUploaded.profilePictureUploaded || !this.filesUploaded.cvUploaded) {
 				this.toastService.show(this.translateService.instant('agency.file_upload_not_complete'), {
@@ -116,6 +113,7 @@ export class UploadCvSubmitComponent implements OnInit {
 			}
 			this.isLoading = true;
 			const submittedFormValue = this.form.getRawValue();
+			const { expected_monthly_salary_percentage_range } = submittedFormValue;
 			let candidateData: CandidateData = {
 				first_name: submittedFormValue.first_name,
 				last_name: submittedFormValue.last_name,
@@ -141,6 +139,9 @@ export class UploadCvSubmitComponent implements OnInit {
 				sector_experience: submittedFormValue.sector_experience,
 				gender: submittedFormValue.gender,
 				cv_link: submittedFormValue.cv,
+				...(expected_monthly_salary_percentage_range && {
+					expected_monthly_salary_percentage_range,
+				}),
 			};
 
 			// remove nullable object properties
@@ -165,12 +166,8 @@ export class UploadCvSubmitComponent implements OnInit {
 
 	cancel(): void {
 		this.isLoading = false;
-		if (this.isAgency) {
-			this.location.back();
-		} else {
-			this.closeModal.emit();
-			this.modal.dismiss();
-		}
+		this.closeModal.emit();
+		this.modal.dismiss();
 	}
 
 	uploadCV(candidateData: CandidateData, isConvert = false): void {
@@ -181,7 +178,7 @@ export class UploadCvSubmitComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('agency.cv_uploaded_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.location.back();
+					this.modal.close();
 				},
 				_ => (this.isLoading = false),
 			);
@@ -192,7 +189,7 @@ export class UploadCvSubmitComponent implements OnInit {
 					this.toastService.show(this.translateService.instant('agency.candidate_converted_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.location.back();
+					this.modal.close();
 				},
 				_ => (this.isLoading = false),
 			);

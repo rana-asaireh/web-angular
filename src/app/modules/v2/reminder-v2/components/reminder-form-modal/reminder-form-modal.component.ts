@@ -204,6 +204,7 @@ export class ReminderFormModalComponent implements OnInit {
 
 	submitReminder(): void {
 		this.isLoading = true;
+		this.formGroup.markAllAsTouched();
 		if (this.reminderId) {
 			this.remindersService
 				.updateReminder({

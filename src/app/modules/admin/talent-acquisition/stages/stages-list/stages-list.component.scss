@@ -1,87 +1,35 @@
 @import 'variables.scss';
 
-::-webkit-scrollbar-track {
-	background-color: $border-color;
-}
-
 ::-webkit-scrollbar {
 	height: 4px !important	;
 }
 
-::-webkit-scrollbar-thumb {
-	background-color: var(--primary);
+.scrollable-stage-container {
+	scrollbar-color: var(--primary) $border-color;
+	scroll-behavior: smooth;
 }
 
-@mixin active-state() {
-	background-color: var(--primary);
-	color: white;
-	outline: none;
+@mixin arrow-hover-state() {
+	background-color: var(--primary) !important;
+	color: $white !important;
 }
 
-.stage {
-	width: 175px;
-	border-left: 2px;
-	border-radius: 0;
+.scrollbar-arrows {
+	background: #d2d4e5;
+	width: 14px;
+	height: 75px;
+	z-index: 2;
+	bottom: 10px;
 }
-
-.stage-container {
+.left-arrow {
+	left: -10px;
 	&:hover {
-		.stage,
-		.stage-head,
-		.stage-head::after,
-		.stage-head::before {
-			@include active-state;
-		}
+		@include arrow-hover-state();
 	}
 }
-
-.stage-head {
-	width: 60px;
-	height: 5px;
-	position: relative;
-	background-color: $stage-header;
-	border-top-right-radius: 3px;
-
-	&::before {
-		content: '';
-		clip-path: polygon(75% 0, 100% 100%, 100% 100%, 0 100%, 0 0);
-		position: absolute;
-		top: -6px;
-		left: 0;
-		width: 39px;
-		height: 8px;
-		background: $stage-header;
-		border-top-left-radius: 2px;
-		margin: 0;
+.right-arrow {
+	right: -10px;
+	&:hover {
+		@include arrow-hover-state();
 	}
-
-	&::after {
-		content: '';
-		position: absolute;
-		top: -5px;
-		left: 0;
-		width: 1px;
-		height: 8px;
-		background: $stage-header;
-		margin: 0;
-		border-top-left-radius: 1px;
-	}
-}
-
-.active-stage {
-	&::after,
-	::before,
-	.stage-head,
-	.stage-head::after,
-	.stage {
-		@include active-state;
-	}
-}
-
-.stage-name {
-	max-width: 175px;
-}
-
-.stage-btn {
-	background: $white;
 }

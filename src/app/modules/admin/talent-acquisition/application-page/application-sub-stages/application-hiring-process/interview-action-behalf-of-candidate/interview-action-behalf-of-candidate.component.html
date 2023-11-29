@@ -1,6 +1,6 @@
 <div *ngIf="canRecruiterAcceptInterview()">
 	<div class="py-2" *ngIf="!interview.details.response">
-		<div class="col-sm-6">
+		<div class="col-sm-6 text-color">
 			{{ ('talent_acquisition.accept_reject_the_interview_on_behalf_of_the_candidate' | translate) + ': ' }}
 		</div>
 		<div class="w-100 d-flex mt-2 col-sm-6">
@@ -8,6 +8,9 @@
 				*ngIf="editableMode"
 				label="others.take_action_on_interview"
 				(clicked)="doActionOnInterview()"
+				class="w-lg-100"
+				[block]="true"
+				type="btn-secondary"
 			></hyr-button>
 		</div>
 	</div>

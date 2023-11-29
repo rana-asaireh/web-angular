@@ -52,6 +52,9 @@ import { NgOptionComponent } from './ng-option.component';
 import { SelectionModelFactory } from './selection-model';
 import { NgSelectConfig } from './config.service';
 import { NgDropdownPanelService } from './ng-dropdown-panel.service';
+import { SanitizerService } from '@shared/services/sanitizer/sanitizer.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 export const SELECTION_MODEL_FACTORY = new InjectionToken<SelectionModelFactory>('ng-select-selection-model');
 export type AddTagFn = (term: string) => any | Promise<any>;
@@ -108,9 +111,8 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	@Input() searchWhileComposing = true;
 	@Input() minTermLength = 0;
 	@Input() editableSearchTerm = false;
-	@Input() searchTerm: any;
 	@Input() keyDownFn = (_: KeyboardEvent) => true;
-
+	@Input() isInvalid = false;
 	@Input() @HostBinding('class.ng-select-typeahead') typeahead: any;
 	@Input() @HostBinding('class.ng-select-multiple') multiple = false;
 	@Input() @HostBinding('class.ng-select-taggable') addTag: boolean | AddTagFn = false;
@@ -203,6 +205,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	itemsList: any;
 	viewPortItems: NgOption[] = [];
+	searchTerm: any;
 	dropdownId = newId();
 	element: HTMLElement;
 	focused: any;
@@ -241,6 +244,9 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		_elementRef: ElementRef<HTMLElement>,
 		private _cd: ChangeDetectorRef,
 		private _console: ConsoleService,
+		private sanitizer: SanitizerService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {
 		this._mergeGlobalConfig(config);
 		this.itemsList = new ItemsList(this, newSelectionModel());
@@ -271,9 +277,8 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	// Check if the selected item is mongo id then it should be hidden
 	checkValue(value: any): string {
-		console.log(this.selectedItems);
 		const isMongoId = this.isMongoId(value);
-		return isMongoId ? value : value;
+		return isMongoId ? '' : value;
 	}
 
 	get selectedValues() {
@@ -305,9 +310,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		}
 		if (changes.isOpen) {
 			this._manualOpen = isDefined(changes.isOpen.currentValue);
-		}
-		if (changes?.searchTerm?.currentValue) {
-			this.filter(changes.searchTerm.currentValue);
 		}
 	}
 
@@ -391,11 +393,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 			this.focus();
 		}
 
-		if (this.searchable) {
-			this.open();
-		} else {
-			this.toggle();
-		}
+		this.toggle();
 	}
 
 	handleArrowClick() {
@@ -544,10 +542,22 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	selectTag() {
 		let tag;
+		const sanitizedTerm = this.sanitizer.sanitize({ text: this.searchTerm, withEscape: false });
+		if (
+			this.sanitizer.isHTML(this.searchTerm) ||
+			this.sanitizer.unEscapeHtml(this.searchTerm) !== this.searchTerm ||
+			!sanitizedTerm
+		) {
+			this.toastService.show(this.translateService.instant('others.data_not_allowed'), {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
+
 		if (isFunction(this.addTag)) {
-			tag = (<AddTagFn>this.addTag)(this.searchTerm);
+			tag = (<AddTagFn>this.addTag)(sanitizedTerm);
 		} else {
-			tag = this._primitive ? this.searchTerm : { [this.bindLabel]: this.searchTerm };
+			tag = this._primitive ? sanitizedTerm : { [this.bindLabel]: sanitizedTerm };
 		}
 
 		const handleTag = (item: any) =>
@@ -612,7 +622,6 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (this._isComposing && !this.searchWhileComposing) {
 			return;
 		}
-		console.log('term', term);
 		this.searchTerm = term;
 		if (this._isTypeahead && (this._validTerm || this.minTermLength === 0)) {
 			this.typeahead.next(term);

@@ -2,6 +2,7 @@
 	<div
 		[ngClass]="{
 			'last-step': steps && index === steps.length - 1,
+			'first-step': steps && index === 0,
 			'bg-primary text-white': index === highlightedStep,
 			'cursor-pointer': clickable && index <= clickableUpToIndex
 		}"

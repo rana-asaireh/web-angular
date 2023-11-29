@@ -16,6 +16,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -34,6 +35,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
+	@Input() stageName = '';
+
 	canUpdateApprovers = false;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
 	currentStageClone?: Stage;
@@ -44,7 +47,6 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		OFFER_LETTER: 'offer_file',
 		ROUTING_DOC: 'routing_doc_file',
 	};
-	stageName!: string;
 
 	constructor(
 		public modalService: NgbModal,
@@ -58,14 +60,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getWebsiteSettings();
+		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
-		this.stageName =
-			this.currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()].name ||
-			this.currentStageClone?.name ||
-			'';
-		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.showStageToView();
 	}
 
@@ -118,6 +116,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		modal.componentInstance.approversUpdated = this.activeOffer.approvers_updated;
 		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.componentInstance.isApproversFirstFromActiveOffer = this.activeOffer.approvers_first;
+		modal.componentInstance.stageName = capitalizeSentences(this.stageName);
 		modal.result
 			.then((data: any) => {
 				this.offerApproversUpdated.emit({

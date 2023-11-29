@@ -102,6 +102,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 			hideTopLabel: true,
 		},
 	});
+	EVALUATION_FORM_QUESTION_TYPES = EVALUATION_FORM_QUESTION_TYPES;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,

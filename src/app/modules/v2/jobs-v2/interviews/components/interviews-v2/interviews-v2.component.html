@@ -6,6 +6,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#interviewsFilterBuilder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="jobsInterviewsSchema"
@@ -20,7 +21,18 @@
 			(resetSearch)="reset($event)"
 			(filterClicked)="isFilterShown = true"
 			[searchInputValue]="searchInputValue"
-		></hyr-page-header-wrapper>
+		>
+			<ng-template #item>
+				<hyr-button
+					class="align-self-end"
+					label="talent_acquisition.export_to_excel"
+					icon="ri-file-excel-2-fill fs-20"
+					size="btn-lg"
+					(clicked)="exportExcel()"
+					type="btn-outline-primary"
+				></hyr-button>
+			</ng-template>
+		</hyr-page-header-wrapper>
 
 		<div class="d-flex justify-content-center align-items-center mt-2 bg-white" *ngIf="noResultsFound">
 			<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
@@ -41,7 +53,7 @@
 		</div>
 
 		<hyr-pagination
-			*ngIf="interviewList && interviewList.totalPages && interviewList.totalPages > 1"
+			*ngIf="interviewList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

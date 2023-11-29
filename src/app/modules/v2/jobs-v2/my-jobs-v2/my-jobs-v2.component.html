@@ -1,14 +1,12 @@
-<div class="mb-3">
-	<hyr-search-input
-		[canShowFilter]="true"
-		[canShowSearch]="true"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
-	></hyr-search-input>
-	<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
-</div>
-<div class="mx-1">
-	<div class="d-flex flex-column flex-md-row">
+<hyr-page-header-wrapper
+	[canShowFilter]="true"
+	[canShowSearch]="true"
+	(filterClicked)="isFilterShown = true"
+	(resetSearch)="reset($event)"
+></hyr-page-header-wrapper>
+<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
+<div>
+	<div class="d-flex flex-column flex-md-row w-100">
 		<hyr-offcanvas-wrapper
 			[offcanvasSchema]="offcanvasSchema"
 			(offcanvasClicked)="isFilterShown = false"
@@ -16,6 +14,7 @@
 		>
 			<ng-template #itemTemplate>
 				<hyr-search-schema-builder
+					#myJobsFilterBuilder
 					[searchData]="searchData"
 					[withDynamicFilter]="withDynamicFilter"
 					[searchSchema]="myJobsSchema"
@@ -24,18 +23,18 @@
 				></hyr-search-schema-builder>
 			</ng-template>
 		</hyr-offcanvas-wrapper>
-		<div class="col-md-8 col-lg-9">
+		<div class="d-flex flex-column w-100 row-gap-2">
 			<hyr-no-results-found
-				[noResultsFound]="!myJobsList.totalDocs"
+				[noResultsFound]="!myJobsList?.totalDocs"
 				wraperClasses="min-vh-100"
 			></hyr-no-results-found>
 			<hyr-my-job-item
 				[jobItem]="jobItem"
-				*ngFor="let jobItem of myJobsList.docs"
+				*ngFor="let jobItem of myJobsList?.docs"
 				(offerUpdated)="loadMyJobs(paginationService.pagination.page)"
 			></hyr-my-job-item>
 			<hyr-pagination
-				*ngIf="myJobsList && myJobsList.totalPages > 1"
+				*ngIf="myJobsList"
 				class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"

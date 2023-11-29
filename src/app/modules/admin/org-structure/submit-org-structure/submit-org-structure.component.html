@@ -10,9 +10,11 @@
 	</header>
 
 	<hyr-submit-org-structure-form
+		*ngIf="selectedLanguage"
 		(formSubmitted)="submitOrgStructureForm($event)"
 		[action]="action"
 		[isLoading]="isLoading"
+		[selectedLanguage]="selectedLanguage"
 		[orgItemDetails]="orgItemDetails"
 	></hyr-submit-org-structure-form>
 </div>

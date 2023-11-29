@@ -1,29 +1,63 @@
-<hyr-form-input
-	*ngIf="!inputSchemas.length"
-	[input]="inputSchema"
-	[form]="formGroup"
-	(dropDownSearch)="dropDownSearch.emit($event)"
-	(dropdownChanged)="dropdownChanged.emit($event)"
-	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
-	(dropdownScrolled)="dropdownScrolled.emit($event)"
-	(radioUpdated)="radioUpdated.emit($event)"
-	(textBoxUpdated)="textBoxChanged($event, inputSchema)"
-	(textBoxChange)="textBoxChanged($event, inputSchema)"
-	(dateUpdated)="dateUpdated.emit($event)"
->
-</hyr-form-input>
+<div *ngIf="!inputSchemas.length">
+	<div
+		*ngIf="visibilityField || inputSchema?.key === 'drivingLicense'"
+		class="d-flex justify-content-between"
+		[ngClass]="{ 'mb-2': inputSchema?.key === 'drivingLicense' }"
+	>
+		<label>
+			{{ inputSchema.label | translate }}
+			<span *ngIf="inputSchema?.validation?.required" class="text-danger fs-13">*</span>
+		</label>
+		<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
+			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		</div>
+	</div>
+	<hyr-form-input
+		[input]="inputSchema"
+		[form]="formGroup"
+		(dropDownSearch)="dropDownSearch.emit($event)"
+		(dropdownChanged)="dropdownChanged.emit($event)"
+		(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit()"
+		(dropdownScrolled)="dropdownScrolled.emit($event)"
+		(radioUpdated)="radioUpdated.emit($event)"
+		(textBoxUpdated)="textBoxChanged($event, inputSchema)"
+		(textBoxChange)="textBoxChanged($event, inputSchema)"
+		(dateUpdated)="dateUpdated.emit($event)"
+	>
+	</hyr-form-input>
+</div>
 
 <ng-container *ngIf="inputSchemas.length">
-	<div *ngIf="field && field.groupLabel">
-		<label [for]="inputSchemas[0].key">
-			{{ 'man_power_plan.' + field.groupLabel | translate }}
-			<span
-				*ngIf="field?.validation?.required"
-				[ngbTooltip]="'validation.is_required' | translate"
-				class="text-danger fs-13"
-				>*</span
+	<div
+		class="d-flex justify-content-between"
+		[ngClass]="[
+			field?.key === 'joining_date'
+				? formGroup.getRawValue().immediately
+					? 'col-md-6 px-0'
+					: 'col-md-10 col-lg-6 px-0'
+				: ''
+		]"
+	>
+		<div *ngIf="field && field.groupLabel">
+			<label
+				[for]="inputSchemas[0].key"
+				[ngClass]="{ 'mb-3': field?.key === 'joining_date' && formGroup.getRawValue().immediately }"
 			>
-		</label>
+				{{ 'man_power_plan.' + field.groupLabel | translate }}
+				<span
+					*ngIf="field?.validation?.required"
+					[ngbTooltip]="'validation.is_required' | translate"
+					class="text-danger fs-13"
+					>*</span
+				>
+			</label>
+		</div>
+		<div
+			[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
+			[ngClass]="[field?.key === 'joining_date' ? 'pr-3' : '']"
+		>
+			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
+		</div>
 	</div>
 	<div class="row">
 		<hyr-form-input

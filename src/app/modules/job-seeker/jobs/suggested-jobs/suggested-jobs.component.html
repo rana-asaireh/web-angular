@@ -1,24 +1,27 @@
-<div class="d-flex flex-column">
-	<!-- TODO: add filters when ready from BE -->
-	<div class="col-12">
-		<div class="row no-gutters flex-column w-100" *ngIf="suggestedJobs">
-			<hyr-suggested-job-item
-				[suggestedJobItem]="suggestedJob"
-				*ngFor="let suggestedJob of suggestedJobs.docs"
-			></hyr-suggested-job-item>
-		</div>
+<div class="d-flex flex-column text-left">
+	<div
+		class="d-flex flex-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-2 mx-n2 row-gap-2"
+		*ngIf="!isLoading && suggestedJobs?.docs?.length"
+	>
+		<hyr-suggested-job-item
+			[suggestedJobItem]="suggestedJob"
+			[WebsiteSettings]="WebsiteSettings"
+			class="w-100 px-2 d-block"
+			*ngFor="let suggestedJob of suggestedJobs.docs"
+		></hyr-suggested-job-item>
 	</div>
+
 	<hyr-no-results-found
-		[noResultsFound]="!suggestedJobs || !suggestedJobs.docs.length"
-		wraperClasses="min-vh-100"
+		*ngIf="!isLoading && !suggestedJobs?.docs?.length"
+		[noResultsFound]="!suggestedJobs?.docs?.length"
 	></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="suggestedJobs && suggestedJobs.totalPages > 1"
+		*ngIf="!isLoading && suggestedJobs?.docs?.length"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
-		class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-2"
-		[maxSize]="2"
+		[maxSize]="5"
 	></hyr-pagination>
 </div>

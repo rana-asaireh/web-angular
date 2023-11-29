@@ -33,7 +33,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		return translation !== key && translation !== '';
 	}
 
-	sendToastMessage(errorMessage: string): void {
+	sendToastMessage(errorMessage: string, isSessionOrExpiredMessage: boolean): void {
 		this.domSanitizer.bypassSecurityTrustHtml(errorMessage);
 		const translatedErrorMessage = this.translateService?.instant('validation.' + errorMessage);
 		if (!translatedErrorMessage.includes('validation.')) {
@@ -47,8 +47,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				html: true,
 			});
 		}
-
-		if (errorMessage === 'expired_system') {
+		if (isSessionOrExpiredMessage) {
 			this.isShowErrorMessage = false;
 		}
 	}
@@ -59,6 +58,9 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				const isSessionOrExpiredMessage = ['expired_system', 'session_interrupted'].includes(
+					error?.error?.message,
+				);
 				// to handle when user session is interrupted or expired system
 				if (['session_interrupted', 'Invalid token', 'expired_system'].includes(error?.error?.message)) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
@@ -71,7 +73,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						})
 						.then(() => {
 							// because there is a delayed requests and we need to show expired error message one time
-							if (error?.error?.message === 'expired_system') {
+							if (isSessionOrExpiredMessage) {
 								setTimeout(() => {
 									this.isShowErrorMessage = true;
 								}, 5000);
@@ -80,7 +82,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					this.modalService.dismissAll();
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
-				if (error.status !== 401 && !suppressErrors && error?.error?.error !== 'session_interrupted') {
+				if (error.status !== 401 && !suppressErrors) {
 					let errorMessage = error?.error?.errors?.length ? '' : error?.error?.message;
 					if (error?.error?.errors?.length) {
 						error?.error?.errors.forEach((er: any, index: number) => {
@@ -90,12 +92,12 @@ export class ErrorsInterceptor implements HttpInterceptor {
 									this.hasTranslation('validation.' + er?.msg) ? 'validation.' + er?.msg : er?.msg,
 									{ value: er?.value },
 								);
-								this.sendToastMessage(errorMessage);
+								this.sendToastMessage(errorMessage, isSessionOrExpiredMessage);
 							}
 							return;
 						});
 					} else {
-						this.sendToastMessage(errorMessage);
+						this.sendToastMessage(errorMessage, isSessionOrExpiredMessage);
 					}
 				}
 				return throwError(error);

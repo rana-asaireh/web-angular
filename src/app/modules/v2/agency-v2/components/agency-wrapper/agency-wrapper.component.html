@@ -1,69 +1,38 @@
-<div class="h-100" *ngIf="agency">
-	<div class="light-shadow">
-		<div class="d-flex justify-content-between fs-16 p-3">
-			<div class="d-flex justify-content-center align-items-center font-weight-bold text-headings">
-				{{ agency.name }}
-				<span class="material-icons text-success mx-1"> verified </span>
-			</div>
-			<div class="d-flex">
-				<hyr-button
-					[icon]="agency.deleted ? 'restore' : 'delete'"
-					*ngIf="canDelete"
-					(clicked)="deleteAgency()"
-				></hyr-button>
-				<hyr-button
-					type="btn-outline-primary"
-					icon="edit"
-					*ngIf="canUpdate"
-					(clicked)="showEditAgencyModal()"
-				></hyr-button>
-			</div>
+<div class="d-lg-flex h-100 mx-n1 w-100">
+	<div class="col-12 col-lg-3 px-1">
+		<div class="d-flex d-lg-none w-100 justify-content-end mt-3 mt-lg-0">
+			<hyr-back></hyr-back>
 		</div>
-		<div class="bg-white d-sm-flex justify-content-sm-between align-items-center p-3 fs-16">
-			<div class="d-flex justify-content-md-center align-items-center mb-2 mb-md-0">
-				<div class="bg-body fixed-square mr-3 d-flex justify-content-center align-items-center">
-					<span class="material-icons opacity-3"> view_module </span>
-				</div>
-				<div>
-					<div class="text-headings fs-16">
-						{{ agency.city?.job_post }}{{ 'others.comma' | translate }} {{ agency.country?.job_post }}
-					</div>
-					<div class="text-headings fs-16">
-						{{ agency.email }}
-					</div>
-					<div class="text-headings fs-16">
-						{{ agency.phone_number }}
-					</div>
-				</div>
-			</div>
-
-			<div class="d-md-flex">
-				<div
-					class="fixed-rectangle bg-body p-4 mr-md-2 mb-2 mb-md-0 px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
-				>
-					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
-						{{ agencyStatistics.jobs_assigned }}
-					</div>
-					<div class="opacity-4 fs-14">{{ 'agency.no_of_jobs_assigned' | translate }}</div>
-				</div>
-				<div
-					class="fixed-rectangle bg-body mr-md-2 mb-2 mb-md-0 px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
-				>
-					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
-						{{ agencyStatistics.jobs_active }}
-					</div>
-					<div class="opacity-4 fs-14">{{ 'agency.no_of_jobs_active' | translate }}</div>
-				</div>
-				<div
-					class="fixed-rectangle bg-body px-3 d-flex flex-column justify-content-center align-items-center w-100 w-sm-auto"
-				>
-					<div class="font-weight-bold fs-16 text-headings" *ngIf="agencyStatistics">
-						{{ agencyStatistics.profiles_uploaded }}
-					</div>
-					<div class="opacity-4 fs-14">{{ 'agency.no_of_profiles_uploaded' | translate }}</div>
-				</div>
-			</div>
-		</div>
+		<hyr-agency-profile></hyr-agency-profile>
 	</div>
-	<router-outlet></router-outlet>
+	<div class="d-flex flex-column mt-3 w-100 ml-lg-3">
+		<div class="d-flex justify-content-between align-items-center">
+			<h5 class="mb-0 text-left">{{ 'man_power_plan.details' | translate }}</h5>
+			<div class="d-none d-lg-block">
+				<hyr-back></hyr-back>
+			</div>
+		</div>
+		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" class="w-100 py-1 d-block">
+			<ng-template #itemTemplate>
+				<ul
+					ngbNav
+					class="d-flex flex-column justify-content-between flex-md-row px-2 no-gutters w-100"
+					[activeId]="activeId"
+				>
+					<li
+						*ngFor="let route of routing; index as i"
+						ngbNavItem
+						[domId]="route.route"
+						class="agency-tab col-12 col-md-auto text-md-center flex-grow-1 py-2"
+					>
+						<a ngbNavLink [routerLink]="route.route" class="text-heading fs-14 cursor-pointer">{{
+							'fields_list.' + route.label | translate
+						}}</a>
+					</li>
+				</ul>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+
+		<router-outlet></router-outlet>
+	</div>
 </div>

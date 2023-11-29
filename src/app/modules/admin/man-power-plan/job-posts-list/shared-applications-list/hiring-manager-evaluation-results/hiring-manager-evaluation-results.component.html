@@ -1,0 +1,64 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="fs-15">
+			<div class="d-flex mb-2">
+				<div class="col-md-5">{{ 'talent_acquisition.applicant' | translate }}:</div>
+				<span>{{ activeInterview.job_application.jobseeker | fullName }}</span>
+			</div>
+			<div class="scroll custom-scroll-bar">
+				<div class="bg-body p-2 mb-2" *ngFor="let evaluationResult of allEvaluationResults">
+					<div class="d-flex">
+						<div class="col-md-5">{{ 'talent_acquisition.evaluator' | translate }}:</div>
+						<span>{{ evaluationResult.by | fullName }}</span>
+					</div>
+					<div class="d-flex">
+						<div class="col-md-5">{{ 'talent_acquisition.score' | translate }}:</div>
+						<span *ngIf="evaluationResult.score">{{
+							evaluationResult.score / 20 | number: NUMBER_ROUND_2_DIGITS
+						}}</span>
+						<span *ngIf="!evaluationResult.score">-</span>
+					</div>
+					<div class="d-flex">
+						<div class="col-md-5">{{ 'talent_acquisition.date_submitted' | translate }}:</div>
+						<span *ngIf="evaluationResult.created_at">
+							<hyr-date [date]="evaluationResult.created_at" formatType="date"></hyr-date>
+						</span>
+						<span *ngIf="!evaluationResult.created_at">-</span>
+					</div>
+					<div class="d-flex">
+						<div class="col-md-5">{{ 'talent_acquisition.status' | translate }}:</div>
+						<span class="text-success" *ngIf="evaluationResult.score">{{
+							'talent_acquisition.completed' | translate
+						}}</span>
+						<span class="text-warning" *ngIf="!evaluationResult.score">{{
+							'talent_acquisition.pending' | translate
+						}}</span>
+					</div>
+					<div class="w-100 my-2" *ngIf="evaluationResult.score">
+						<hyr-button
+							class="w-100"
+							label="talent_acquisition.view_evaluation_form"
+							(clicked)="
+								evaluationResultsService.viewEvaluationForm(
+									evaluationResult,
+									false,
+									true,
+									evaluationFormLayoutContent,
+									applicant,
+									activeInterview.interviewers
+								)
+							"
+						>
+						</hyr-button>
+					</div>
+				</div>
+			</div>
+			<div class="d-flex mt-3">
+				<div class="col-md-5">{{ 'talent_acquisition.average_score' | translate }}:</div>
+				<span class="font-weight-bold"
+					>{{ averageScore | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark }}</span
+				>
+			</div>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

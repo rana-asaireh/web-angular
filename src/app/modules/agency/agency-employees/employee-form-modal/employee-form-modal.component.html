@@ -1,11 +1,15 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="createOrUpdateEmployee()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="createOrUpdateEmployee()"
+	[isLoading]="isSubmitButtonDisabled"
+>
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup">
 			<div class="my-1 row">
 				<hyr-form-input class="col-md-6" [input]="firstName" [form]="formGroup"></hyr-form-input>
 				<hyr-form-input class="col-md-6" [input]="lastName" [form]="formGroup"></hyr-form-input>
 			</div>
-			<div class="my-1 row">
+			<div class="my-3 row">
 				<hyr-form-input class="col-md-6" [input]="email" [form]="formGroup"></hyr-form-input>
 				<hyr-form-input class="col-md-6" [input]="phoneNumber" [form]="formGroup"></hyr-form-input>
 			</div>

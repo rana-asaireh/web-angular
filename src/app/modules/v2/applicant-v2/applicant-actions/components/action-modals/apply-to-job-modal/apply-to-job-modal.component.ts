@@ -22,7 +22,7 @@ export class ApplyToJobModalComponent implements OnInit {
 	formGroup = new FormGroup({});
 	jobsList: InputBase<string> = new Dropdown({
 		key: 'jobsList',
-		label: 'candidate_search.select_job',
+		label: 'candidate_search.select_job_key',
 		placeholder: 'others.select',
 		validation: { required: true },
 		config: {
@@ -30,7 +30,7 @@ export class ApplyToJobModalComponent implements OnInit {
 		},
 	});
 	modalSchema: ModalWrapper = {
-		title: 'candidate_search.shortlist_against_job',
+		title: 'candidate_search.shortlist_against_another_job',
 		isSubmitButtonDisabled: !this.formGroup.valid || this.isLoading ? true : false,
 		submitLabel: 'others.submit',
 		closeLabel: 'others.cancel',

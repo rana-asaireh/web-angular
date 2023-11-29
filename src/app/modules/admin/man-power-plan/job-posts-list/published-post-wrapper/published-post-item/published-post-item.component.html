@@ -1,31 +1,31 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
-		<div class="d-flex flex-column row-gap-1 text-left">
-			<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-			<div class="font-weight-bolder fs-17 text-capitalize cursor-pointer text-wrap" (click)="showDetails()">
-				{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
+		<div class="d-flex flex-column w-100">
+			<div class="d-flex justify-content-between row-gap-1 text-left align-items-center">
+				<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
+				<hyr-job-actions
+					[jobPost]="jobPost"
+					[type]="type"
+					[websiteSettings]="websiteSettings"
+				></hyr-job-actions>
 			</div>
-		</div>
-		<div class="d-flex flex-column align-items-end row-gap-1">
-			<hyr-button
-				icon="ri-more-2-fill"
-				type="btn-outline-dark"
-				size="btn-sm"
-				[isIconBold]="true"
-				(clicked)="openModal(jobPost)"
-			>
-			</hyr-button>
-			<div class="d-flex flex-wrap align-items-center gap-1 justify-content-end">
-				<hyr-job-post-pretty-status
-					[status]="jobPost.latest_status.status"
-					[showInRow]="true"
-				></hyr-job-post-pretty-status>
-				<div class="font-weight-bold fs-16" *ngIf="jobPost.last_stage">
-					<span class="text-headings mr-1">{{ 'agency.last_stage' | translate }}:</span>
-					<span
-						class="text-color"
-						>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
-					>
+			<div class="d-flex justify-content-between row-gap-1 align-items-center mt-2">
+				<div class="font-weight-bolder fs-17 text-capitalize cursor-pointer text-wrap" (click)="showDetails()">
+					{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
+				</div>
+
+				<div class="d-flex flex-wrap align-items-center gap-1 justify-content-end">
+					<hyr-job-post-pretty-status
+						[status]="jobPost.latest_status.status"
+						[showInRow]="true"
+					></hyr-job-post-pretty-status>
+					<div class="font-weight-bold fs-16" *ngIf="jobPost.last_stage">
+						<span class="text-headings mr-1">{{ 'agency.last_stage' | translate }}:</span>
+						<span
+							class="text-color"
+							>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
+						>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -44,7 +44,7 @@
 				>
 					<div class="mb-1 text-color">
 						{{ 'man_power_plan.posted_on' | translate }}
-						{{ jobPost?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
+						<hyr-date [date]="jobPost?.publishing_date"></hyr-date>
 					</div>
 
 					<div class="d-flex align-items-center text-capitalize">
@@ -60,7 +60,7 @@
 					</div>
 					<div class="text-color">
 						{{ 'man_power_plan.expires_on' | translate }}
-						{{ jobPost?.extra_details?.expiry_date | localizedDate: 'd MMM, y  h:mm a' }}
+						<hyr-date [date]="jobPost?.extra_details?.expiry_date"></hyr-date>
 					</div>
 				</div>
 				<div>
@@ -103,7 +103,7 @@
 								<div class="mb-2 text-heading font-weight-bolder">
 									{{ jobPost?.basic_details?.number_of_vacancies || 0 }}
 								</div>
-								<div class="text-color">
+								<div class="text-color text-truncate">
 									{{ 'man_power_plan.no_of_vacancies' | translate }}
 								</div>
 							</div>
@@ -116,7 +116,7 @@
 								<div class="mb-2 text-heading font-weight-bolder">
 									{{ this.jobPost?.closed_vacancies || 0 }}
 								</div>
-								<div class="text-color">
+								<div class="text-color text-truncate">
 									{{ 'man_power_plan.closed_vacancies' | translate }}
 								</div>
 							</div>
@@ -135,7 +135,7 @@
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ jobPost?.views || 0 }}
 									</div>
-									<div class="text-color">
+									<div class="text-color text-truncate">
 										{{ 'man_power_plan.no_of_views' | translate }}
 									</div>
 								</div>
@@ -154,7 +154,7 @@
 							<div class="mb-2 text-white font-weight-bolder">
 								{{ jobPost?.applicants_count || 0 }}
 							</div>
-							<div class="text-white">
+							<div class="text-white text-truncate">
 								{{ 'man_power_plan.no_of_applications' | translate }}
 							</div>
 						</div>
@@ -167,7 +167,7 @@
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ jobPost?.closed_vacancies || 0 }}
 									</div>
-									<div class="text-color">
+									<div class="text-color text-truncate">
 										{{ 'man_power_plan.application_ratio' | translate }}
 									</div>
 								</div>
@@ -182,7 +182,7 @@
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ numberOfDaysOpen || 0 }}
 									</div>
-									<div class="text-color">
+									<div class="text-color text-truncate">
 										{{ 'man_power_plan.no_of_days_open' | translate }}
 									</div>
 								</div>

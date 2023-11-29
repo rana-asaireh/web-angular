@@ -69,6 +69,9 @@
 .opacity-50 {
 	opacity: 0.5;
 }
+.opacity-10 {
+	opacity: 0.1;
+}
 
 .svg-fill-to-primary-color {
 	fill: var(--primary);
@@ -78,6 +81,16 @@
 	.w-#{$breakPoint}-auto {
 		@media (min-width: $value) {
 			width: auto !important;
+		}
+		.h-#{$breakPoint}-100 {
+			@media (min-width: $value) {
+				height: 100% !important;
+			}
+		}
+	}
+	.h-#{$breakPoint}-100 {
+		@media (min-width: $value) {
+			height: 100%;
 		}
 	}
 }
@@ -89,7 +102,13 @@
 		}
 	}
 }
-
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.tooltip-#{$name}-none {
+			pointer-events: none;
+		}
+	}
+}
 .h-sm {
 	height: $input-sm;
 }
@@ -100,6 +119,81 @@
 	height: $input-lg;
 }
 
+.cursor-not-allowed {
+	cursor: not-allowed;
+}
+.min-vh-50 {
+	min-height: 50vh !important;
+}
+
+.min-width-fit-content {
+	min-width: fit-content !important;
+}
+
 .pointer-events-none {
 	pointer-events: none;
+}
+
+.width-max-content {
+	width: max-content;
+}
+
+.table-container {
+	.table-row {
+		&:nth-child(odd) {
+			background-color: $white;
+		}
+
+		&:nth-child(even) {
+			background-color: $body;
+		}
+
+		td {
+			padding: 8px;
+			@media (min-width: $lg) {
+				padding: 16px;
+			}
+			vertical-align: inherit;
+		}
+	}
+
+	.table-header-item {
+		&:first-child {
+			border-radius: $border-radius-md 0 0 0;
+		}
+		&:last-child {
+			border-radius: 0 $border-radius-md 0 0;
+		}
+		background-color: var(--primary-100);
+		padding: 8px;
+		@media (min-width: $lg) {
+			padding: 16px;
+		}
+		border: 0;
+	}
+}
+
+.tabs-container {
+	@extend .bg-primary-5;
+	.nav {
+		border-bottom: 0 !important;
+		.nav-link,
+		.nav-link.active {
+			border: 0 !important;
+			border-top-left-radius: 0 !important;
+			border-top-right-radius: 0 !important;
+			border-color: var(--primary-300) !important;
+			padding: 8px 0 !important;
+			margin-right: 20px;
+			background-color: unset !important;
+		}
+		.nav-link.active {
+			background-color: unset !important;
+			color: $primary !important;
+			font-weight: 500 !important;
+		}
+		.nav-link {
+			@extend .text-color;
+		}
+	}
 }

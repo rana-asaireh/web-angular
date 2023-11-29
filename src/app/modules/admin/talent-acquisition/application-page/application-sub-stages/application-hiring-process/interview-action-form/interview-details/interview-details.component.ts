@@ -6,12 +6,12 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import { TranslateService } from '@ngx-translate/core';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { UTCToTimezone } from '@shared/utilities/dates';
-import { getClickableLink, listToHtmlTable } from '@shared/utilities/interview-utils';
 import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { TIME_ZONES } from '@shared/constants/general';
-
+import { Admin } from '@shared/models/admin.model';
+import { getClickableLink } from '@shared/utilities/url';
+import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 @Component({
 	selector: 'hyr-interview-details',
 	templateUrl: './interview-details.component.html',
@@ -30,6 +30,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	localizedDatePipe: LocalizedDatePipe;
 	timeZoneOffset?: string;
 	interviewLink?: string;
+	Interviewers?: Admin[];
 	constructor(
 		public modalService: NgbModal,
 		public locationsService: LocationsService,
@@ -50,38 +51,18 @@ export class InterviewDetailsComponent implements OnChanges {
 			if (this.interview.details.online_meetings?.length) {
 				this.interviewLink = getClickableLink(this.interview.details.online_meetings[0].link);
 			}
+			this.Interviewers = this.interview.interviewers.map(interview => {
+				return { ...interview.interviewer, full_name: this.fullNamePipe.transform(interview.interviewer) };
+			});
 		}
 	}
 
 	openTimeDetailsForInterview(interview: InterviewGETModel): void {
-		this.selectedInterview = interview;
-		this.dateTimeDetailsForInterviewModalReference = this.modalService.open(this.interviewDateTimePopup, {
-			size: 'sm',
-			centered: true,
-		});
-		this.dateTimeDetailsForInterviewModalReference.result.then(
+		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
+		interviewDateTimePopUp.componentInstance.timeSlots = interview.slots;
+		interviewDateTimePopUp.result.then(
 			() => {},
 			() => {},
 		);
-	}
-
-	getInterviewTimeString(interview?: InterviewGETModel): string {
-		if (!interview || !interview?.slots?.length) {
-			return '';
-		}
-		const rows: string[][] = [];
-		const headers = [this.translateService.instant('talent_acquisition.time_slots')];
-		interview.slots
-			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
-			.forEach(slot => {
-				rows.push([
-					UTCToTimezone(slot.time.toString(), interview.details.timezone || '', this.localizedDatePipe),
-				]);
-			});
-		return listToHtmlTable([headers, ...rows]);
-	}
-
-	closeInterviewDateTimePopup(): void {
-		this.dateTimeDetailsForInterviewModalReference.close();
 	}
 }

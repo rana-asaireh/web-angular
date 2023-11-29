@@ -1,8 +1,8 @@
-<section class="bg-white p-4">
-	<form [formGroup]="formGroup">
-		<div class="row">
-			<div class="col-lg-4 fs-10">
-				<div class="mb-xl-4">
+<div class="d-flex flex-column row-gap-2 text-left">
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<form [formGroup]="formGroup">
+				<div class="border-bottom pb-4 mb-4 pt-3 px-3">
 					<hyr-form-top-section
 						[evaluationNameVal]="surveyDetails?.name || ''"
 						[formGroup]="formGroup"
@@ -19,45 +19,66 @@
 					*ngIf="canCreate || canUpdate"
 				>
 				</hyr-select-category>
-			</div>
-			<div class="col-lg-8">
-				<hyr-marking-criteria-form
-					[formGroup]="formGroup"
-					[surveyFormDetails]="$any(surveyDetails)"
-					[namesDuplicated]="markingCriteriaNamesDuplicated"
-					[valuesDuplicated]="markingCriteriaValuesDuplicated"
-					[fromSurvey]="true"
-					[evaluationFormScore]="100"
-				></hyr-marking-criteria-form>
+			</form>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper *ngIf="criteriaFormsList?.categories?.length" [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<div
+				[ngClass]="{ 'border-top': !first }"
+				*ngFor="let criteriaForm of criteriaFormsList.categories; let first = first"
+			>
 				<hyr-criteria-form
 					[evaluationFormDetails]="surveyDetails"
 					[formGroup]="formGroup"
 					[action]="action"
-					*ngFor="let criteriaForm of criteriaFormsList.categories"
 					[criteriaFormItem]="criteriaForm"
 					[evaluationFormScore]="100"
-				></hyr-criteria-form>
-				<hyr-evaluation-recommendation
-					[formGroup]="formGroup"
-					[surveyDetails]="surveyDetails"
-					[namesDuplicated]="recommendationOptionsNamesDuplicated"
-				></hyr-evaluation-recommendation>
-			</div>
-			<div class="d-md-flex col-12 justify-content-md-end">
-				<hyr-button
-					[label]="action === 'create' ? 'settings.survey.create' : 'settings.survey.update'"
-					(clicked)="onSubmit()"
-					*ngIf="canCreate || canUpdate"
+					(removeSectionClicked)="removeSection($event)"
 				>
-				</hyr-button>
+				</hyr-criteria-form>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 
-				<hyr-button
-					label="settings.survey.survey_preview"
-					(clicked)="previewSurvey()"
-					*ngIf="criteriaFormsList.categories.length"
-				>
-				</hyr-button>
-			</div>
-		</div>
-	</form>
-</section>
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<hyr-marking-criteria-form
+				[formGroup]="formGroup"
+				[surveyFormDetails]="$any(surveyDetails)"
+				[namesDuplicated]="markingCriteriaNamesDuplicated"
+				[valuesDuplicated]="markingCriteriaValuesDuplicated"
+				[fromSurvey]="true"
+				[evaluationFormScore]="100"
+			></hyr-marking-criteria-form>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<hyr-evaluation-recommendation
+				[formGroup]="formGroup"
+				[surveyDetails]="surveyDetails"
+				[namesDuplicated]="recommendationOptionsNamesDuplicated"
+			></hyr-evaluation-recommendation>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+</div>
+
+<div class="d-flex mt-3 justify-content-end">
+	<hyr-button
+		[label]="action === 'create' ? 'settings.survey.create_survey' : 'settings.survey.update_survey'"
+		(clicked)="onSubmit()"
+		*ngIf="canCreate || canUpdate"
+		class="mr-2"
+	>
+	</hyr-button>
+
+	<hyr-button
+		label="settings.survey.survey_preview"
+		(clicked)="previewSurvey()"
+		*ngIf="criteriaFormsList.categories.length"
+	>
+	</hyr-button>
+</div>

@@ -17,7 +17,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate } from '@shared/utilities/dates';
+import { fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -29,7 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
@@ -46,10 +46,8 @@ import {
 } from '@shared/constants/stages';
 import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
-type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
-export interface SelectedDates {
-	[key: string]: SelectedDate;
-}
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+
 @Component({
 	selector: 'hyr-interview-action-form',
 	templateUrl: './interview-action-form.component.html',
@@ -72,6 +70,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	@Input() isLoading = false;
 	@Output() refreshApplicant: EventEmitter<void> = new EventEmitter();
 	@Output() rescheduleInterviewRequested = new EventEmitter();
+	@Output() viewInterviewersCalendarClicked = new EventEmitter();
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	interviewersForActiveInterview: Interviewer[] = [];
 	modal: NgbActiveModal;
@@ -122,12 +121,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	websiteSettings!: WebsiteSettings;
 	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
 	selectedInterviewees = 0;
+	microsoftSettingsEnabled = false;
+	language = '';
 	meetingLinkSource: DynamicInput = {
 		key: 'meetingLinkSource',
 		label: 'talent_acquisition.meeting_link_source',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		config: {
 			radioListClasses: 'flex-row',
+			radioStyle: 'containerBackground',
 		},
 		validations: {
 			exists: true,
@@ -149,10 +151,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	evaluationFormsFormGroup = new FormGroup({});
 	evaluationFormOptions: Option[] = [];
 	evaluationFormInputs: DynamicInput[] = [];
+	interviewListenersFormInputs: DynamicInput[] = [];
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
-
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.bulk_interview',
+		submitLabel: 'others.ok',
+		closeLabel: 'others.cancel',
+	};
 	approvers: DynamicInput = {
 		key: 'approvers',
 		label: 'talent_acquisition.approvers',
@@ -184,6 +191,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		const today = new Date();
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
@@ -228,6 +236,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.websiteSettings = data;
+			this.microsoftSettingsEnabled = data.microsoft_settings?.enabled;
 			if (this.websiteSettings.interview_evaluation_approval_enabled) {
 				this.loadApprovers();
 			}
@@ -405,6 +414,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
 				],
+				radioStyle: 'containerBackground',
 			},
 			validation: { required: true },
 		});
@@ -493,7 +503,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: timezone.name,
-					value: timezone.name,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
 				};
 			}),
 			config: {
@@ -553,6 +563,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 						label: 'talent_acquisition.other',
 					},
 				],
+				radioStyle: 'individualBackground',
 			},
 			validation: { required: true },
 		});
@@ -735,8 +746,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	onDateSelection(date: NgbDate): void {
-		const dateString = this.getDateString(date);
-		const lastSelectedDateString = this.lastSelectedDate && this.getDateString(this.lastSelectedDate);
+		const dateString = getDateString(date);
+		const lastSelectedDateString = this.lastSelectedDate && getDateString(this.lastSelectedDate);
 		// unselect if the current selected date get clicked on it
 		if (this.selectedDates[dateString] && this.lastSelectedDate && lastSelectedDateString === dateString) {
 			this.lastSelectedDate = null;
@@ -788,11 +799,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	isDaySelected(date: any): boolean {
-		return !!this.selectedDates[this.getDateString(date)];
-	}
-
-	getDateString(date: NgbDate): string {
-		return `a${date.day}a${date.month}a${date.year}a`;
+		return !!this.selectedDates[getDateString(date)];
 	}
 
 	getSelectedDateFormGroup(selectedDate: SelectedDate): FormArray {
@@ -850,15 +857,24 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersDropdownChanged(): void {
 		const evaluationFormInput: DynamicInput = {
 			key: '',
-			label: '',
+			label: 'talent_acquisition.evaluation_form',
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.evaluationFormOptions,
 			validations: {
 				exists: true,
 			},
 			config: {
+				classes: 'w-100',
+			},
+		};
+		const interviewListener: DynamicInput = {
+			key: '',
+			label: '',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
 				hideTopLabel: true,
 				classes: 'w-100',
+				isSwitch: true,
 			},
 		};
 		const oldSelectedInterviewers = this.evaluationFormInputs.map(input => input.key.replace('evaluationForm', ''));
@@ -872,15 +888,23 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				key: `evaluationForm${interviewerId}`,
 				label: 'talent_acquisition.evaluation_form',
 			});
+			this.interviewListenersFormInputs.push({
+				...interviewListener,
+				key: `listener${interviewerId}`,
+				label: 'talent_acquisition.is_listener',
+			});
 		});
 
 		removedInterviewers.forEach(interviewerId => {
 			const inputKey = `evaluationForm${interviewerId}`;
+			const listenerInputKey = `listener${interviewerId}`;
 			const evaluationFormInputIndex = this.evaluationFormInputs.findIndex(input => input.key === inputKey);
 			if (evaluationFormInputIndex !== -1) {
 				this.evaluationFormInputs.splice(evaluationFormInputIndex, 1);
 				this.interviewersLabels.splice(evaluationFormInputIndex, 1);
+				this.interviewListenersFormInputs.splice(evaluationFormInputIndex, 1);
 				this.evaluationFormsFormGroup.removeControl(inputKey);
+				this.evaluationFormsFormGroup.removeControl(listenerInputKey);
 			}
 		});
 		addedInterviewers.forEach(interviewerId => {
@@ -889,6 +913,13 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.interviewersLabels.push(interviewerObject.value);
 			}
 		});
+	}
+
+	interviewListenerChanged($event: any, index: number): void {
+		const evaluationFormControl = this.evaluationFormsFormGroup.get(this.evaluationFormInputs[index].key);
+		$event.event?.control?.value
+			? (evaluationFormControl?.disable(), evaluationFormControl?.patchValue(undefined))
+			: (evaluationFormControl?.enable(), evaluationFormControl?.reset());
 	}
 
 	loadLocations(name = ''): Observable<LocationList> {
@@ -925,11 +956,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		}
 		if (this.interviewForm.valid) {
 			const formValue = this.interviewForm.value;
-			const interviewers: { interviewer: string; evaluation_form: string }[] = [];
+			const interviewers: { interviewer: string; evaluation_form: string; listener: boolean }[] = [];
 			formValue.interviewers.forEach((interviewer: string) => {
 				interviewers.push({
 					interviewer,
-					evaluation_form: formValue.evaluationForms[`evaluationForm${interviewer}`],
+					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
 				});
 			});
 			formValue.interviewers = interviewers;
@@ -997,5 +1029,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		modal.result.then((result: { accept: boolean; reason?: string }) => {
 			this.rescheduleInterviewRequested.emit(result);
 		});
+	}
+
+	viewCalendar(): void {
+		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
 	}
 }

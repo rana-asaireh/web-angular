@@ -1,47 +1,55 @@
-<div class="modal-header">
-	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.offers_history_list' | translate }}
-	</h6>
-</div>
-<div class="modal-body">
-	<div
-		class="d-flex justify-content-between w-100 border-bottom mb-3 pb-2"
-		[ngClass]="{ 'border-bottom': !last }"
-		*ngFor="let offer of offersList; let last = last"
-	>
-		<div class="d-flex justify-content-between w-100 align-items-start">
-			<div class="col-md-8">
-				<div class="w-100 mb-2">
-					<h6 class="mb-0">{{ offer.offer_letter?.name }}</h6>
-					<span class="fs-13">
-						{{ offer.created_at | localizedDate: 'd MMM, y h:mm' }}
-					</span>
-					<hyr-button label="job_seeker.preview_offer" (clicked)="previewOffer(offer)"></hyr-button>
-				</div>
-				<div class="w-100" *ngIf="withRoutingDoc && offer.routing_doc_file">
-					<h6 class="mb-0">{{ offer.routing_doc?.name }}</h6>
-					<span class="fs-13">
-						{{ offer.created_at | localizedDate: 'd MMM, y h:mm' }}
-					</span>
-					<hyr-button
-						label="job_seeker.preview_routing_doc"
-						(clicked)="previewRoutingDoc(offer)"
-					></hyr-button>
-				</div>
-			</div>
-			<div class="d-flex justify-content-end flex-column col-4">
-				<div class="ml-2 text-right">
-					<span *ngIf="offer.active_offer" class="text-success fs-13">{{
-						'talent_acquisition.active' | translate
-					}}</span>
-					<span *ngIf="!offer.active_offer" class="text-danger fs-13">{{
-						'talent_acquisition.inactive' | translate
-					}}</span>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal()">
+	<ng-template #itemTemplate>
+		<div class="pt-4 d-flex flex-column row-gap-1">
+			<div
+				class="d-flex justify-content-between w-100"
+				[ngClass]="{ 'border-bottom mb-3 pb-3': !last }"
+				*ngFor="let offer of offersList; let last = last"
+			>
+				<div class="d-flex flex-column w-100">
+					<div class="w-100">
+						<div class="w-100 d-flex justify-content-between flex-wrap row-gap-1">
+							<div class="d-flex flex-column row-gap-1 pr-2">
+								<h6 class="mb-0">{{ offer.offer_letter?.name }}</h6>
+								<hyr-date class="fs-14" [date]="offer.created_at"></hyr-date>
+							</div>
+
+							<hyr-button
+								[label]="'job_seeker.preview_offer_stage' | translate :{ stageName }"
+								(clicked)="previewOffer(offer)"
+								type="btn-secondary"
+								size="btn-lg"
+							>
+							</hyr-button>
+						</div>
+						<div
+							class="w-100 d-flex justify-content-between border-top pt-3 mt-3 flex-wrap row-gap-1"
+							*ngIf="withRoutingDoc && offer.routing_doc_file"
+						>
+							<div class="d-flex flex-column row-gap-1 pr-2">
+								<h6 class="mb-0">{{ offer.routing_doc?.name }}</h6>
+								<hyr-date class="fs-14" [date]="offer.created_at"></hyr-date>
+							</div>
+
+							<hyr-button
+								label="job_seeker.preview_routing_doc"
+								(clicked)="previewRoutingDoc(offer)"
+								type="btn-secondary"
+								size="btn-lg"
+							>
+							</hyr-button>
+						</div>
+					</div>
+					<div class="mt-2">
+						<span *ngIf="offer.active_offer" class="text-success fs-14">
+							{{ 'talent_acquisition.active' | translate }}
+						</span>
+						<span *ngIf="!offer.active_offer" class="text-danger fs-14">
+							{{ 'talent_acquisition.inactive' | translate }}
+						</span>
+					</div>
 				</div>
 			</div>
 		</div>
-	</div>
-</div>
-<div class="modal-footer d-flex justify-content-center">
-	<hyr-button (clicked)="closeModal()" label="others.close"></hyr-button>
-</div>
+	</ng-template>
+</hyr-modal-wrapper>

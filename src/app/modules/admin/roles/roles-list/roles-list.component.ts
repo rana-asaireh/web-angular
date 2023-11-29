@@ -20,7 +20,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 })
 export class RolesListComponent implements OnInit {
 	formGroup = new FormGroup({});
-	roles: Roles = { docs: [], totalDocs: 0, limit: 0 };
+	roles!: Roles;
 	isLoading = false;
 	searchQuery: any = {
 		status: FilterStatusOptions.ACTIVE,
@@ -67,17 +67,19 @@ export class RolesListComponent implements OnInit {
 			.subscribe(
 				roles => {
 					this.isLoading = true;
-					this.roles.docs = roles.docs.map((role: Role) => {
-						return {
-							...role,
-							name:
-								((role.is_super || role.fixed) &&
-									role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
-										?.name) ||
-								role.name,
-						};
-					});
-					this.roles.totalDocs = roles?.totalDocs;
+					this.roles = {
+						...roles,
+						docs: roles.docs.map((role: Role) => {
+							return {
+								...role,
+								name:
+									((role.is_super || role.fixed) &&
+										role?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]
+											?.name) ||
+									role.name,
+							};
+						}),
+					};
 					this.paginationService.setPagination(roles.page, roles.totalDocs, roles.limit);
 					this.isLoading = false;
 				},
@@ -95,7 +97,6 @@ export class RolesListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	onDelete(role: Role): void {

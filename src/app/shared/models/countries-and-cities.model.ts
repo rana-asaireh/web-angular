@@ -6,6 +6,7 @@ export interface FilterOptions {
 	name?: string;
 	status?: FilterStatusOptions;
 	limit?: number;
+	sort?: string;
 }
 export interface Country {
 	name?: string;
@@ -15,6 +16,7 @@ export interface Country {
 	deleted?: boolean;
 	translations?: Translation;
 	is_other?: boolean;
+	inviews_id?: string;
 }
 export interface City {
 	name?: string;

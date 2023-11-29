@@ -1,7 +1,7 @@
-<div class="categories-list pr-md-4">
-	<header class="gray-text-600 font-weight-bold fs-14 mb-2 py-2">
+<div class="d-flex flex-column text-left">
+	<span class="font-weight-bold text-color mb-2 px-3">
 		{{ 'settings.evaluation_form.select_category' | translate }}
-	</header>
+	</span>
 	<form [formGroup]="formGroup">
 		<!--Modal to add category name-->
 		<ng-template #content let-modal>
@@ -9,25 +9,33 @@
 			</hyr-add-category-form>
 		</ng-template>
 
-		<div *ngFor="let category of categoryListArrayForm?.controls; let index = index">
-			<hyr-form-input
-				[controlName]="'name'"
-				[input]="categoriesList[index]"
-				(checkboxUpdated)="categoryItemClicked($event)"
-				[fGroupName]="'category'"
-				[form]="getCategoryItem(index)"
-			>
-			</hyr-form-input>
+		<div class="d-sm-flex flex-sm-wrap align-items-stretch row-cols-sm-2 row-cols-xxl-4 mx-n2 mb-3 px-3">
+			<div class="w-100 d-block p-1" *ngFor="let category of categoryListArrayForm?.controls; let index = index">
+				<div class="p-3 rounded bg-primary-100">
+					<hyr-form-input
+						[controlName]="'name'"
+						[input]="categoriesList[index]"
+						(checkboxUpdated)="categoryItemClicked($event)"
+						[fGroupName]="'category'"
+						[form]="getCategoryItem(index)"
+					>
+					</hyr-form-input>
+				</div>
+			</div>
 		</div>
-		<hyr-button
-			type="btn-outline-primary"
-			icon="add"
-			label="settings.evaluation_form.add_new"
-			(clicked)="openAddCategoryModal(content)"
-		>
-		</hyr-button>
-		<div class="text-danger fs-11 mt-2" *ngIf="atLeastOneCriteriaFormError">
-			{{ 'settings.evaluation_form.at_least_one_category_should_be_selected' | translate }}
+		<div class="d-flex flex-column px-3 p-3 border-top w-100">
+			<hyr-button
+				icon="ri-add-circle-fill"
+				blockOn="sm"
+				type="btn-secondary"
+				size="btn-lg"
+				label="settings.evaluation_form.add_new_category"
+				(clicked)="openAddCategoryModal(content)"
+			>
+			</hyr-button>
+			<div class="text-danger fs-14 px-3 mt-3" *ngIf="atLeastOneCriteriaFormError">
+				{{ 'settings.evaluation_form.at_least_one_category_should_be_selected' | translate }}
+			</div>
 		</div>
 	</form>
 </div>

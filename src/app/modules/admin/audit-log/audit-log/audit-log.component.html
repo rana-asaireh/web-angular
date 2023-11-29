@@ -1,39 +1,54 @@
-<div class="h-100 light-shadow bg-white">
-	<header class="page-head">
-		<div>
-			<h2 class="fs-20 m-0">
-				{{ 'audit_log.audit_log' | translate }}
-			</h2>
-			<span class="text-warning fs-12">{{ 'audit_log.data_will_be_saved_for_three_months' | translate }}</span>
+<div class="h-100 text-left">
+	<hyr-page-header-wrapper
+		[canShowSearch]="true"
+		[canShowFilter]="true"
+		[searchInputValue]="searchInputValue"
+		(resetSearch)="reset($event)"
+		(filterClicked)="isFilterShown = true"
+	>
+	</hyr-page-header-wrapper>
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				#sharedJobsFilterBuilder
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="auditLogSchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
+
+	<div class="d-flex flex-column mt-3" *ngIf="auditLogList?.docs?.length && !isLoading">
+		<ngb-alert type="warning" [dismissible]="false">
+			<div class="d-flex align-items-center">
+				<i class="ri-error-warning-line text-warning fs-18"></i>
+				<span class="text-warning font-weight-bold ml-1">
+					{{ 'audit_log.data_will_be_saved_for_three_months' | translate }}
+				</span>
+			</div>
+		</ngb-alert>
+		<div class="table-responsive">
+			<hyr-audit-log-table [data]="auditLogList?.docs || []"></hyr-audit-log-table>
 		</div>
-		<div class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center">
-			<hyr-shared-filters
-				class="mr-1"
-				(formSubmitted)="submitSearch($event)"
-				[hideFilter]="true"
-				[hasReset]="true"
-				[extraFilters]="filters"
-				(searchReset)="submitSearch({})"
-				[shouldReflectOnUrl]="false"
-			></hyr-shared-filters>
-		</div>
-	</header>
-	<div class="p-3">
-		<hyr-audit-log-table
-			[data]="auditLogList?.docs || []"
-			(viewChangesClicked)="viewChanges($event)"
-		></hyr-audit-log-table>
-		<div *ngIf="auditLogList?.docs?.length === 0" class="text-headings d-flex justify-content-center opacity-2 m-5">
-			{{ 'settings.offer_settings.no_results_found' | translate }}
-		</div>
-		<hyr-pagination
-			*ngIf="auditLogList && auditLogList.totalPages > 1"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			class="mt-1 d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="2"
-		></hyr-pagination>
 	</div>
+
+	<hyr-no-results-found
+		*ngIf="!auditLogList?.docs?.length && !isLoading"
+		[noResultsFound]="!auditLogList?.docs?.length && !isLoading"
+	></hyr-no-results-found>
+
+	<hyr-pagination
+		*ngIf="auditLogList?.docs?.length && !isLoading"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="mt-1 d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

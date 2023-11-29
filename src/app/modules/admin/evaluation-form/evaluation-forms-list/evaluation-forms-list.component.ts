@@ -19,7 +19,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 	styleUrls: ['./evaluation-forms-list.component.scss'],
 })
 export class EvaluationFormsListComponent implements OnInit {
-	forms: EvaluationForms = { docs: [], totalDocs: 0, limit: 0 };
+	forms!: EvaluationForms;
 	loading = false;
 	searchQuery: any = {
 		name: '',
@@ -97,12 +97,11 @@ export class EvaluationFormsListComponent implements OnInit {
 	}
 
 	onEdit(id: string): void {
-		this.router.navigate([`admin/evaluation-form/update/${id}`]);
+		this.router.navigate([`admin/evaluation-form/list/update/${id}`]);
 	}
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		this.loading = true;
 	}
 
@@ -117,7 +116,9 @@ export class EvaluationFormsListComponent implements OnInit {
 				value: name,
 			},
 		);
-
+		modal.componentInstance.header = this.translateService.instant(
+			!form.deleted ? 'settings.dropdown_values.delete' : 'settings.dropdown_values.restore',
+		);
 		modal.result
 			.then(result => {
 				if (result) {
@@ -144,5 +145,9 @@ export class EvaluationFormsListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	createClicked(): void {
+		this.router.navigate(['admin/evaluation-form/list/create']);
 	}
 }

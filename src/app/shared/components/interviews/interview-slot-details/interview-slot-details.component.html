@@ -1,7 +1,7 @@
-<div *ngIf="activeInterview" class="bg-body pb-4">
-	<div class="card w-100 mb-4 p-3">
-		<div class="d-flex justify-content-between align-items-center">
-			<h6>
+<div *ngIf="activeInterview">
+	<div class="w-100" [ngClass]="{ ' border-bottom pb-4 mb-4': !isLast }">
+		<div class="d-flex justify-content-between align-items-center" class="mb-4">
+			<h6 class="font-weight-bolder">
 				{{ 'talent_acquisition.interview_details' | translate }}
 			</h6>
 			<h6
@@ -20,48 +20,60 @@
 			</h6>
 		</div>
 
-		<div class="d-flex">
-			<div class="d-flex flex-column mr-2">
-				<label class="mb-4" *ngIf="!jobSeekerView">
+		<div class="d-flex flex-column mr-2 w-100 row-gap-2">
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label class="mb-0 w-lg-100 w-25 font-weight-bolder" *ngIf="!jobSeekerView">
 					{{ 'talent_acquisition.interview_date_and_time' | translate }}:
 				</label>
-				<label *ngIf="interviewerList"> {{ 'talent_acquisition.interviewers' | translate }}: </label>
-				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.start_time' | translate }}: </label>
-				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.end_time' | translate }}: </label>
-				<label> {{ 'talent_acquisition.timezone' | translate }}: </label>
-				<label> {{ 'talent_acquisition.duration' | translate }}: </label>
-				<label> {{ 'talent_acquisition.type' | translate }}: </label>
-				<label *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
-					{{ 'talent_acquisition.interview_link' | translate }}:
-				</label>
-				<label *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
-					{{ 'talent_acquisition.interview_venue' | translate }}:
-				</label>
-				<label *ngIf="!jobSeekerView"> {{ 'talent_acquisition.status' | translate }}: </label>
-			</div>
-			<div class="d-flex flex-column">
 				<hyr-button
 					*ngIf="!jobSeekerView && activeInterview.time_slots.length"
 					(clicked)="openTimeDetailsForInterview(activeInterview)"
+					type="btn-secondary"
 					label="talent_acquisition.open_interview_date_time"
 				></hyr-button>
-				<div class="mb-2" *ngIf="interviewerList">
-					{{ interviewerList }}
-				</div>
-				<div class="mb-2" *ngIf="!jobSeekerView">
+			</div>
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label class="w-lg-100 w-25 font-weight-bolder" *ngIf="interviewerList">
+					{{ 'talent_acquisition.interviewers' | translate }}:
+				</label>
+				<div *ngIf="interviewerList" [innerHTML]="interviewerList"></div>
+			</div>
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label class="w-lg-100 w-25 font-weight-bolder" *ngIf="!jobSeekerView">
+					{{ 'talent_acquisition.start_time' | translate }}:
+				</label>
+				<div *ngIf="!jobSeekerView">
 					{{ activeInterview.start_from }}
 				</div>
-				<div class="mb-2" *ngIf="!jobSeekerView">
+			</div>
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label class="w-lg-100 w-25 font-weight-bolder" *ngIf="!jobSeekerView">
+					{{ 'talent_acquisition.end_time' | translate }}:
+				</label>
+				<div class="" *ngIf="!jobSeekerView">
 					{{ activeInterview.ends_at }}
 				</div>
-				<div class="mb-2">
-					{{ activeInterview.timezone }}
+			</div>
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label class="w-lg-100 w-25 font-weight-bolder">
+					{{ 'talent_acquisition.timezone' | translate }}:
+				</label>
+				<div>
+					{{ 'interview.timezone.' + activeInterview.timezone | translate }}
 				</div>
-				<div class="mb-2">
+			</div>
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label class="w-lg-100 w-25 font-weight-bolder">
+					{{ 'talent_acquisition.duration' | translate }}:
+				</label>
+				<div class="">
 					{{ activeInterview.details.duration }}
 					{{ 'talent_acquisition.min' | translate }}
 				</div>
-				<div class="mb-2">
+			</div>
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label class="w-lg-100 w-25 font-weight-bolder"> {{ 'talent_acquisition.type' | translate }}: </label>
+				<div class="">
 					<span>{{
 						(activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE
 							? 'talent_acquisition.interview_channel.online_interview'
@@ -69,12 +81,34 @@
 						) | translate
 					}}</span>
 				</div>
-				<div class="mb-2" *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
-					<a [href]="interviewLink" target="_blank">
-						{{ 'talent_acquisition.click_here' | translate }}
-					</a>
+			</div>
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label
+					class="w-lg-100 w-25 font-weight-bolder"
+					*ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE"
+				>
+					{{ 'talent_acquisition.interview_link' | translate }}:
+				</label>
+				<label
+					class="w-lg-100 w-25 font-weight-bolder"
+					*ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE"
+				>
+					{{ 'talent_acquisition.interview_venue' | translate }}:
+				</label>
+				<div class="" *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.ONLINE">
+					<div class="d-flex align-items-center gap-1">
+						<img
+							style="height: 24px"
+							*ngIf="meetingType[activeInterview.details.online_meetings[0].type]"
+							[src]="meetingType[activeInterview.details.online_meetings[0].type]"
+						/>
+						<span>{{ activeInterview.details.online_meetings[0].type }} </span>
+						<a [href]="interviewLink" class="text-underlined" target="_blank">{{
+							'talent_acquisition.click_here' | translate
+						}}</a>
+					</div>
 				</div>
-				<div class="mb-2" *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
+				<div class="" *ngIf="activeInterview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
 					<span *ngIf="!interviewLocation">{{ activeInterview.details.address }}</span>
 					<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{
 						interviewLocation.address
@@ -87,7 +121,12 @@
 						{{ interviewLocation.address }}
 					</a>
 				</div>
-				<div class="mb-2 text-warning" *ngIf="!jobSeekerView">
+			</div>
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
+				<label class="w-lg-100 w-25 font-weight-bolder" *ngIf="!jobSeekerView">
+					{{ 'talent_acquisition.status' | translate }}:
+				</label>
+				<div class="text-warning" *ngIf="!jobSeekerView">
 					{{
 						(activeInterview?.applications?.length
 							? 'talent_acquisition.pending_acceptance'
@@ -99,14 +138,3 @@
 		</div>
 	</div>
 </div>
-
-<ng-template #interviewDateTimePopup>
-	<div
-		*ngIf="selectedInterview"
-		class="p-3 justify-content-center text-center"
-		[innerHtml]="interviewTimeString"
-	></div>
-	<div class="d-flex justify-content-center p-3">
-		<hyr-button (clicked)="closeInterviewDateTimePopup()" label="talent_acquisition.cancel"></hyr-button>
-	</div>
-</ng-template>

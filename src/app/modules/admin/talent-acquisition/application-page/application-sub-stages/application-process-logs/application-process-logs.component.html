@@ -1,132 +1,212 @@
-<div class="text-headings fs-14">
-	<div class="d-flex page-head fs-16 text-headings">
-		{{ 'talent_acquisition.logs' | translate }}
-		<hyr-button
-			*ngIf="logs"
-			classes="btn-sm p-1 m-1 border text-primary"
-			[ngbTooltip]="'talent_acquisition.download' | translate"
-			icon="download"
-			(clicked)="downloadProcessLogs()"
-		></hyr-button>
-	</div>
+<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column row-gap-2 border-bottom overflow-auto process-logs-container">
+			<div class="border-bottom d-flex flex-column" *ngFor="let log of logs; let last = last; let index = index">
+				<div class="d-flex flex-column flex-lg-row justify-content-lg-between p-3 row-gap-1">
+					<div>
+						<hyr-date class="fs-12 text-color mb-1" [date]="log.created_at"></hyr-date>
+						<div *ngIf="log.created_by?._id; else elseBlock" class="d-flex flex-column">
+							<span class="font-weight-bold text-capitalize">
+								{{ log.created_by.first_name + ' ' + log.created_by.last_name }}
+							</span>
+							<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
+								<span>
+									{{
+										(log.moved_back
+											? 'talent_acquisition.moved_back_to'
+											: 'talent_acquisition.moved_to'
+										) | translate
+									}}
+								</span>
+								<span>
+									{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}
+								</span>
+							</div>
+						</div>
 
-	<div *ngIf="logs" class="scroll custom-scroll-bar">
-		<div class="p-3 border-bottom d-flex flex-column bg-white mb-2" *ngFor="let log of logs; last as isLast">
-			<span class="fs-13 opacity-2">{{ log.created_at | localizedDate: 'd MMM, y - h:mm a' }}</span>
-			<div *ngIf="log.created_by?._id; else elseBlock" class="font-weight-bold">
-				<span class="font-weight-bold">{{
-					(log.moved_back ? 'talent_acquisition.moved_back_to' : 'talent_acquisition.moved_to') | translate
-				}}</span>
-				<span class="font-weight-bold text-primary">
-					{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}
-				</span>
-				<span class="font-weight-bold" [ngClass]="{ 'mr-1': lang === enLanguage }">{{
-					'talent_acquisition.by' | translate
-				}}</span>
-				<span class="font-weight-bold text-capitalize mr-1">{{
-					log.created_by.first_name + ' ' + log.created_by.last_name
-				}}</span>
-			</div>
-			<ng-template #elseBlock>
-				<div>
-					<span class="font-weight-bold mr-1 text-capitalize">
-						{{ application.jobseeker.first_name + ' ' + application.jobseeker.last_name }}
-					</span>
-					<span
-						class="font-weight-bold text-primary mr-1"
-						>{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}</span
-					>
-				</div>
-			</ng-template>
-			<div *ngFor="let comment of log.comments">
-				<div class="d-flex flex-column mt-2 ml-3">
-					<span class="text-capitalize font-weight-bold">
-						{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}</span
-					>
-					<span class="fs-13 opacity-2">{{ comment.at | localizedDate: 'd MMM, y h:mm a' }}</span>
-					<div *ngIf="comment.comment.includes('talent_acquisition.uploaded_document'); else shareOffer">
-						<span>"</span>
-						<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
-						<span>"</span>
-						<a
-							class="font-italic opacity-4 text-primary cursor-pointer"
-							*ngIf="comment.reason"
-							[href]="apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(comment.reason))"
-						>
-							{{ comment.reason }}
-						</a>
+						<ng-template #elseBlock>
+							<div>
+								<span class="font-weight-bold mr-1 text-capitalize">
+									{{ application.jobseeker.first_name + ' ' + application.jobseeker.last_name }}
+								</span>
+								<span class="font-weight-bold text-primary mr-1">
+									{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}
+								</span>
+							</div>
+						</ng-template>
+
+						<div *ngIf="log?.comments?.length" class="d-flex flex-column row-gap-1 mt-4">
+							<div *ngFor="let comment of log.comments; let index = index" class="ml-4">
+								<div class="d-flex flex-column">
+									<span class="text-capitalize font-weight-bold mb-1">
+										{{ comment.by && comment.by.first_name + ' ' + comment.by.last_name }}
+									</span>
+									<hyr-date class="fs-12 text-color mb-2" [date]="comment.at"></hyr-date>
+
+									<div
+										*ngIf="
+											comment.comment.includes('talent_acquisition.uploaded_document');
+											else shareOffer
+										"
+										class="fs-14 text-color font-italic p-3 bg-border rounded fit-width-content"
+									>
+										<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
+										<a
+											class="font-italic cursor-pointer text-underlined"
+											*ngIf="comment.reason"
+											[href]="
+												apiPaths.files.getFile.replace(
+													'{file_key}',
+													encodeURIComponent(comment.reason)
+												)
+											"
+										>
+											{{ comment.reason }}
+										</a>
+									</div>
+
+									<ng-template #shareOffer>
+										<div
+											*ngIf="
+												comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.SHARE_OFFER;
+												else offerAction
+											"
+											class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content"
+										>
+											<span
+												*ngFor="let item of comment.comment; first as first"
+												class="font-italic"
+												[ngClass]="first ? 'text-primary' : ''"
+											>
+												{{ item | translate: { stageName: getCurrentStageName(log) } }}
+											</span>
+										</div>
+									</ng-template>
+
+									<ng-template #offerAction>
+										<span
+											*ngIf="
+												comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER ||
+													comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER;
+												else elseBlock
+											"
+										>
+											<span
+												*ngFor="let item of comment.comment; first as first"
+												class="font-italic"
+												[ngClass]="first ? 'text-primary' : ''"
+											>
+												{{ item | translate: { stageName: getCurrentStageName(log) } }}
+											</span>
+
+											<p
+												class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2"
+												*ngIf="comment.reason"
+											>
+												<ng-container
+													*ngIf="
+														comment.type ===
+														APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER
+													"
+												>
+													{{ 'talent_acquisition.accept_reason' | translate }}: "{{
+														comment.reason
+													}}
+												</ng-container>
+												<ng-container
+													*ngIf="
+														comment.type ===
+														APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER
+													"
+												>
+													{{ 'talent_acquisition.reject_reason' | translate }}: "{{
+														comment.reason
+													}}
+												</ng-container>
+											</p>
+										</span>
+									</ng-template>
+
+									<ng-template #elseBlock>
+										<div
+											*ngIf="comment.comment"
+											class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content"
+										>
+											<span
+												*ngIf="
+													comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS
+												"
+											>
+												{{ 'talent_acquisition.team_feeds' | translate }} :
+											</span>
+
+											<span *ngFor="let item of comment.comment; let isLast = last">
+												{{ item | translate: { stageName: getCurrentStageName(log) } }}
+												<ng-container
+													*ngIf="index===log.comments.length-1 && isLast && log?.inviews?.length && log.inviews?.[log.inviews.length-1]?.report_done &&log.inviews?.[log.inviews.length-1]?.invitation_id"
+												>
+													<a
+														class="cursor-pointer text-primary"
+														(click)="getInviewsReport(log.inviews?.[log.inviews.length-1])"
+														target="_blank"
+													>
+														{{ 'inviews.click_here_to_download' | translate }}</a
+													>
+												</ng-container>
+											</span>
+										</div>
+										<span class="font-italic" *ngIf="comment.caused_by">
+											{{ 'talent_acquisition.caused_by' | translate }}:
+											{{ 'talent_acquisition.' + comment.caused_by | translate }}
+										</span>
+										<span class="font-italic" *ngIf="comment.reason">
+											{{ 'talent_acquisition.reason' | translate }}: "{{ comment.reason }}"
+										</span>
+										<div class="mt-2" *ngIf="comment?.suggested_dates?.length">
+											<span class="text-capitalize font-weight-bold"
+												>{{ 'talent_acquisition.interview_suggested_date' | translate }}
+											</span>
+											<hyr-date
+												*ngFor="let date of comment.suggested_dates"
+												class="font-italic d-block"
+												[date]="date"
+											></hyr-date>
+										</div>
+									</ng-template>
+								</div>
+							</div>
+						</div>
+
+						<div class="mt-4">
+							<span class="text-capitalize text-primary">
+								{{ 'talent_acquisition.at_stage' | translate }}:
+							</span>
+							<span class="text-primary font-weight-bold text-capitalize">
+								{{log?.stage?.translations?.[lang]?.name || log?.stage?.name}}
+							</span>
+						</div>
 					</div>
-					<ng-template #shareOffer>
-						<span
-							*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.SHARE_OFFER; else offerAction"
-						>
-							<span
-								*ngFor="let item of comment.comment; first as first"
-								class="font-italic opacity-4"
-								[ngClass]="first ? 'text-primary' : ''"
-								>{{ item | translate }}
-							</span>
-						</span>
-					</ng-template>
-					<ng-template #offerAction>
-						<span
-							*ngIf="
-								comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER ||
-									comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER;
-								else elseBlock
-							"
-						>
-							<span
-								*ngFor="let item of comment.comment; first as first"
-								class="font-italic opacity-4"
-								[ngClass]="first ? 'text-primary' : ''"
-							>
-								{{ item | translate }}
-							</span>
-							<p class="font-italic opacity-4" *ngIf="comment.reason">
-								<ng-container
-									*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.ACCEPT_OFFER"
-								>
-									{{ 'talent_acquisition.accept_reason' | translate }}: "{{ comment.reason }}"
-								</ng-container>
-								<ng-container
-									*ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.REJECT_OFFER"
-								>
-									{{ 'talent_acquisition.reject_reason' | translate }}: "{{ comment.reason }}"
-								</ng-container>
-							</p>
-						</span>
-					</ng-template>
 
-					<ng-template #elseBlock>
-						<div *ngIf="comment.comment" class="font-italic opacity-4">
-							<span *ngIf="comment.type === APPLICATION_PROCESS_LOGS_COMMENT_TYPE.TEAM_FEEDS"
-								>{{ 'talent_acquisition.team_feeds' | translate }} :
-							</span>
-
-							<span>"</span>
-							<span *ngFor="let item of comment.comment">{{ item | translate }} </span>
-							<span>"</span>
-						</div>
-						<span class="font-italic opacity-4" *ngIf="comment.caused_by">
-							{{ 'talent_acquisition.caused_by' | translate }}:
-							{{ 'talent_acquisition.' + comment.caused_by | translate }}
-						</span>
-						<span class="font-italic opacity-4" *ngIf="comment.reason">
-							{{ 'talent_acquisition.reason' | translate }}: "{{ comment.reason }}"
-						</span>
-						<div class="mt-2" *ngIf="comment?.suggested_dates?.length">
-							<span class="text-capitalize font-weight-bold">{{
-								'talent_acquisition.interview_suggested_date' | translate
-							}}</span>
-							<span *ngFor="let date of comment.suggested_dates" class="font-italic opacity-4 d-block">
-								{{ date | localizedDate: 'd MMM, y h:mm a' }}
-							</span>
-						</div>
-					</ng-template>
+					<hyr-button
+						*ngIf="hasStageInfo(log)"
+						label="talent_acquisition.view_stage_details"
+						[icon]="!isProcessLogCollapsed[index] ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
+						type="btn-secondary"
+						blockOn="sm"
+						(clicked)="processLogCollapsedChange(index)"
+					>
+					</hyr-button>
+				</div>
+				<div class="bg-body px-3" [ngClass]="{ 'border-top': !isProcessLogCollapsed[index] }">
+					<hyr-process-log-stage-info
+						[processLog]="log"
+						[jobPost]="jobPost"
+						[last]="last"
+						[isProcessLogCollapsed]="isProcessLogCollapsed[index]"
+					>
+					</hyr-process-log-stage-info>
 				</div>
 			</div>
-			<hyr-process-log-stage-info [processLog]="log"></hyr-process-log-stage-info>
 		</div>
-	</div>
-</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

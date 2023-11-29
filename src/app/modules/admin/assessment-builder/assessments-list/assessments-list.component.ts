@@ -11,6 +11,7 @@ import { AssessmentsService } from '../services/assessments.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-assessments-list',
@@ -91,9 +92,7 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			!assessment.deleted
-				? 'assessment_builder.delete_assessment_confirmation_title'
-				: 'assessment_builder.restore_assessment_confirmation_title',
+			!assessment.deleted ? 'settings.dropdown_values.delete' : 'settings.dropdown_values.restore',
 		);
 		modalReference.componentInstance.body = this.translateService.instant(
 			!assessment.deleted ? 'settings.delete_value_modal_text_confirm' : 'settings.restore_value_modal_text',
@@ -122,6 +121,11 @@ export class AssessmentsListComponent implements OnInit, OnDestroy {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
+	}
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filter.query = 'active';
+		this.filter = { ...this.filter };
+		this.router.navigate([], { queryParams: {} });
 	}
 }

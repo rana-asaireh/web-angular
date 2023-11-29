@@ -1,5 +1,7 @@
 {
     "candidate_search": {
+        "export_to_excel": "Generating report, It will be sent to your email.",
+        "invite_candidate_to_apply" :"Invite Candidate to Apply",
         "show_job_details": "Show job details",
         "all_candidates": "All candidates",
         "search_by": "Search by Reference ID, Mobile ...",
@@ -10,6 +12,7 @@
         "apply": "Apply candidate",
         "shortlist_against_job": "Shortlist Against Job",
         "select_job": "Select job",
+        "select_job_key": "Select Job",
         "no_video_found": "no video was uploaded for this profile",
         "candidate_added_to_job_successfully": "Candidate added to job successfully",
         "candidate_search": "Candidate Search",
@@ -34,7 +37,7 @@
         "last_project": "Last Project",
         "sector": "Sector",
         "recommendation": "Recommendation",
-        "Shortlist_Against_Job":"Shortlist Against a Job"
+        "shortlist_against_another_job":"Shortlist Against Another Job"
 
     }
 }

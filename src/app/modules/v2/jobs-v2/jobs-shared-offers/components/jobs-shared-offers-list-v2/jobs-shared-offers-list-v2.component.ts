@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -13,12 +13,18 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-schema';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-jobs-shared-offers-list-v2',
 	templateUrl: './jobs-shared-offers-list-v2.component.html',
 	styleUrls: ['./jobs-shared-offers-list-v2.component.scss'],
 })
 export class JobsSharedOffersListV2Component implements OnInit {
+	@ViewChild('jobsSharedOffersFilterBuilder') jobsSharedOffersFilterBuilder!: SearchSchemaBuilderComponent;
 	isSharedWithCandidate = false;
 	websiteSettings!: WebsiteSettings;
 	sharedOffersList!: SharedOffersModels;
@@ -41,6 +47,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 		private route: ActivatedRoute,
 		private router: Router,
 		public filtersV2Service: FiltersV2Service,
+		private talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -62,7 +69,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 					this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 					this.paginationService.pagination.page = +(params.get('page') || '1');
 					this.isSharedWithCandidate = this.route.snapshot.url[0].path === 'with-candidates';
-					this.getSharedOffersList();
+					this.getSharedOffersList(this.paginationService.pagination.page);
 				});
 			});
 	}
@@ -89,11 +96,11 @@ export class JobsSharedOffersListV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.jobsSharedOffersFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getSharedOffersList();
 		}
@@ -101,5 +108,19 @@ export class JobsSharedOffersListV2Component implements OnInit {
 
 	offerUpdated(): void {
 		this.getSharedOffersList();
+	}
+
+	exportExcel(): void {
+		this.talentAcquisitionService
+			.exportExcelSharedOffer(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.queryParams,
+					status: String(this.route.snapshot.queryParams?.status),
+					page: undefined,
+				}),
+			)
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
 	}
 }

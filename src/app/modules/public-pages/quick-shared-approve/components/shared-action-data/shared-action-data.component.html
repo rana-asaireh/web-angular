@@ -1,6 +1,6 @@
 <div class="container-fluid">
 	<div class="d-flex align-items-center border-bottom pb-3">
-		<h2 class="fs-18 heading-color" *ngIf="actionModalInit">
+		<h2 class="fs-18 heading-color text-capitalize" *ngIf="actionModalInit">
 			{{ actionModalInit[actionType]?.title }}
 		</h2>
 	</div>
@@ -22,6 +22,7 @@
 			[approver]="approver"
 			[jobPost]="jobPost"
 			[recruiters]="recruiters"
+			[showlastOrgUnit]="showlastOrgUnit"
 		></hyr-shared-approve-job-info>
 	</div>
 	<div
@@ -34,8 +35,22 @@
 			[interview]="interview"
 			[interviewSlot]="interviewSlot"
 			[approver]="approver"
+			[rejectedInterview]="rejectedInterview"
+			[acceptedInterview]="acceptedInterview"
+			(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
 			(actionClicked)="actionClickedEvent()"
-		></hyr-job-interview-stage>
+		>
+			<ng-template #rejectAcceptInterviewButton>
+				<div class="w-100 d-flex border-top mt-4 pt-4 gap-1 justify-content-end">
+					<hyr-button label="job_seeker.accept_interview" (clicked)="acceptInterview()"></hyr-button>
+					<hyr-button
+						label="job_seeker.reject_interview"
+						(clicked)="rejectInterview()"
+						type="btn-secondary"
+					></hyr-button>
+				</div>
+			</ng-template>
+		</hyr-job-interview-stage>
 	</div>
 	<div
 		class="col-lg-8 px-0"
@@ -44,6 +59,7 @@
 		<hyr-shared-approve-offer-info
 			[offer]="offer"
 			[currentStageName]="currentStageName"
+			[offerStage]="offerStage"
 		></hyr-shared-approve-offer-info>
 	</div>
 </div>

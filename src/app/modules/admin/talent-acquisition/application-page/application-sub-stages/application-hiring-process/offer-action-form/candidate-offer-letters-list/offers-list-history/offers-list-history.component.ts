@@ -5,6 +5,7 @@ import { ApplicationDetailService } from '../../../../../application-detail.serv
 import { TranslateService } from '@ngx-translate/core';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-offers-list-history',
@@ -17,6 +18,9 @@ export class OffersListHistoryComponent implements OnInit {
 	@Input() withRoutingDoc = false;
 	@Input() withDeleted = false;
 	@Input() offersList!: HiringOfferModel[];
+	@Input() stageName = '';
+
+	modalSchema!: ModalWrapper;
 
 	constructor(
 		public modalService: NgbModal,
@@ -28,6 +32,14 @@ export class OffersListHistoryComponent implements OnInit {
 		if (!this.offersList?.length) {
 			this.getOffersList();
 		}
+
+		this.modalSchema = {
+			title: this.translateService.instant('talent_acquisition.stage_name_offers_history_list', {
+				stageName: this.stageName,
+			}),
+			isSubmitButtonShown: false,
+			isHeaderWithBorder: true,
+		};
 	}
 
 	getOffersList(): void {

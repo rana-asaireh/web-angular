@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MODAL_TYPE } from '@shared/constants/general';
-import { modalType, ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { ModalType, ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { environment } from 'src/environments/environment';
 
 @Component({
@@ -27,7 +27,7 @@ export class MapComponent implements OnInit, OnChanges {
 		this.srcUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
 			`${environment.googleMapsApiPath}?key=${this.apiKey}&q=${this.placeToSearchFor}`,
 		);
-		this.modalSchema.type = (this.isModalMode ? MODAL_TYPE.SUBMIT : MODAL_TYPE.INFO) as modalType;
+		this.modalSchema.type = (this.isModalMode ? MODAL_TYPE.SUBMIT : MODAL_TYPE.INFO) as ModalType;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

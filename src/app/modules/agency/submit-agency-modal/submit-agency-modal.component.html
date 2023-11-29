@@ -1,10 +1,14 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="createOrUpdateAgency()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="createOrUpdateAgency()"
+	[isLoading]="isSubmitButtonDisabled"
+>
 	<ng-template #itemTemplate>
-		<form class="row" [formGroup]="formGroup">
-			<div class="col-md-6 mb-2">
+		<form class="row row-gap-2" [formGroup]="formGroup">
+			<div class="col-md-6">
 				<hyr-form-input [form]="formGroup" [input]="name"></hyr-form-input>
 			</div>
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="country"
@@ -13,7 +17,7 @@
 					(dropdownCleared)="countryCleared()"
 				></hyr-form-input>
 			</div>
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6">
 				<hyr-form-input
 					[form]="formGroup"
 					[input]="city"
@@ -26,10 +30,10 @@
 			<div class="col-md-6">
 				<hyr-form-input [form]="formGroup" [input]="lastName"></hyr-form-input>
 			</div>
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6">
 				<hyr-form-input [form]="formGroup" [input]="email"></hyr-form-input>
 			</div>
-			<div class="col-md-6 mb-2">
+			<div class="col-md-6">
 				<hyr-form-input [form]="formGroup" [input]="phoneNumber"></hyr-form-input>
 			</div>
 		</form>

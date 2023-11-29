@@ -6,6 +6,7 @@ import { DropdownListItem } from './dropdown-list-item.model';
 import { ExcelOrgStructureAdminsUnit, HiringManager } from './job-post.model';
 import { Approver } from './approver.model';
 import { Admin } from './admin.model';
+import { CreatedBy } from './hiring-offer.model';
 
 export interface JobTemplates extends PaginatedResponse {
 	docs: JobTemplate[];
@@ -32,6 +33,7 @@ export interface JobTemplate {
 	recruiters?: Admin[];
 	approvers?: Approver[];
 	hiring_managers?: HiringManager[];
+	created_by?: CreatedBy;
 	translations: {
 		[key in string]: { job_description: string; job_requirements: string; job_title: string };
 	};

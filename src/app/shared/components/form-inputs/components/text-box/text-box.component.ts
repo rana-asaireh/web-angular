@@ -6,12 +6,12 @@ import {
 	Output,
 	KeyValueDiffer,
 	KeyValueDiffers,
+	OnChanges,
 	ElementRef,
 	ViewChild,
 	AfterViewInit,
-	OnChanges,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
@@ -31,6 +31,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
 	@Output() inputBlur = new EventEmitter<any>();
+	@Output() inputKeypress = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 	@ViewChild('inputElement') private inputElement: ElementRef | undefined;
@@ -125,6 +126,10 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		}
 	};
 
+	keypress(event: any): void {
+		this.inputKeypress.emit(event);
+	}
+
 	keyup = () => {
 		if (this.input?.type === 'number') {
 			this.minErrorMsg = false;
@@ -173,10 +178,6 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		if (this.input.type !== CONTROLLER_TYPES.EMAIL) {
 			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGEX });
 		}
-
-		if (!this.input.value && this.input?.config?.isFilterField) {
-			this.form.patchValue({ [this.input.key]: this.input.value });
-		}
 	}
 
 	validationChanged(changes: any): void {
@@ -217,7 +218,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		this.onChange();
 	}
 
-	get field(): any {
+	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
 	}
 }

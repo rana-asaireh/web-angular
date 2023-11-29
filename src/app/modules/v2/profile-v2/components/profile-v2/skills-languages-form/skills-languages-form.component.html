@@ -16,6 +16,6 @@
 				[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
 			></hyr-skills-languages-form-item>
 		</div>
-		<span *ngIf="!profile?.skills?.length">{{ 'others.not_found' | translate }}</span>
+		<span *ngIf="!profile?.skills?.length" class="text-color">{{ 'others.not_found' | translate }}</span>
 	</ng-template>
 </hyr-primary-card-wrapper>

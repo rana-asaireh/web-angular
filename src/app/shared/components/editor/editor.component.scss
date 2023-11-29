@@ -1,71 +1,31 @@
-// @import 'src/app/styles/variables';
+@import 'variables.scss';
 
-// ::ng-deep {
-// 	.ck .ck-toolbar__items {
-// 		background-color: $body-bg !important;
-// 	}
-// 	.ck-rounded-corners .ck.ck-editor__top .ck-sticky-panel .ck-toolbar {
-// 		border-color: $body-bg !important;
-// 	}
-// 	.ck.ck-editor__main > .ck-editor__editable {
-// 		border-color: $border-color !important;
-// 	}
-
-// 	.height-md {
-// 		.ck-rounded-corners .ck.ck-editor__main > .ck-editor__editable,
-// 		.ck.ck-editor__main > .ck-editor__editable.ck-rounded-corners {
-// 			min-height: 400px;
-// 		}
-// 	}
-
-// 	.ck-content {
-// 		ul,
-// 		p {
-// 			margin: 0;
-// 		}
-// 		li,
-// 		span {
-// 			line-height: 20px !important;
-// 		}
-// 		li {
-// 			font-size: 15px;
-// 			font-weight: 400;
-// 			margin-bottom: 0;
-// 		}
-// 		p {
-// 			display: block !important;
-// 			margin-block-start: 4px;
-// 			margin-block-end: 4px;
-// 			margin-inline-start: 0px;
-// 			margin-inline-end: 0px;
-// 			line-height: 20px !important;
-// 			margin: 0;
-// 			padding: 0;
-// 			border-width: 0;
-// 			border-style: initial;
-// 			border-color: initial;
-// 			border-image: initial;
-// 			font-size: 15px;
-// 		}
-// 	}
-
-// 	.separator-container {
-// 		position: absolute;
-// 		min-width: 100%;
-// 		height: 0;
-// 		display: block;
-// 		left: 0;
-// 		right: 0;
-// 		top: 38px;
-// 	}
-
-// 	.separator-item {
-// 		height: 1px;
-// 		width: 100%;
-// 		border: 1px dashed $black;
-// 	}
-
-// 	.ck-read-only {
-// 		background-color: $body-bg !important;
-// 	}
-// }
+::ng-deep {
+	ckeditor {
+		.cke_top {
+			background-color: $light-blue;
+			padding-top: 12px !important;
+			border-color: $border-color !important;
+		}
+		.cke_chrome {
+			border-color: $border-color !important;
+		}
+		&.without-border {
+			.cke_chrome {
+				border: 0 !important;
+			}
+		}
+		&.without-bottom {
+			#cke_1_bottom {
+				display: none !important;
+			}
+			.cke_bottom {
+				display: none !important;
+			}
+		}
+		.cke_bottom {
+			border-color: $border-color !important;
+			background-color: $light-blue !important;
+		}
+	}
+}

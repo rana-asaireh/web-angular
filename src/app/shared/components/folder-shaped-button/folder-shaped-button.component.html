@@ -1,0 +1,15 @@
+<div class="folder-container" [ngClass]="activeFolder ? 'active-folder' : ''">
+	<div class="folder-head ml-1 mb-1"></div>
+	<button
+		class="d-flex flex-column fs-13 btn folder p-3 rounded-bottom rounded folder-btn"
+		(click)="selectedFolder.emit()"
+	>
+		<span class="text-capitalize text-truncate folder-name pr-4">
+			<!--we do this condition to handle [Object Object issue]-->
+			{{ primaryLabel }}
+		</span>
+		<span class="font-weight-bold fs-16">
+			{{ secondaryLabel }}
+		</span>
+	</button>
+</div>

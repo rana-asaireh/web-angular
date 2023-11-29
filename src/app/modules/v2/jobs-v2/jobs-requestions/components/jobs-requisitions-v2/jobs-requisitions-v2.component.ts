@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy, ViewChild } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -24,18 +24,19 @@ import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
-import { JobPostGETModel } from '@shared/models/job-post.model';
+import { Option } from '@shared/components/form-inputs/input-base';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
 	styleUrls: ['./jobs-requisitions-v2.component.scss'],
 })
 export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
+	@ViewChild('jobsRequisitionsFilterBuilder') jobsRequisitionsFilterBuilder!: SearchSchemaBuilderComponent;
 	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any = {};
+	jobPostList: any;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -63,6 +64,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	type = JOBS_TABS.JOB_REQUISITIONS;
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
+	currentOrgStructureOption: Option | undefined;
 	queryParams: any;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
@@ -89,7 +91,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('posts', this.postsFormGroup);
-		this.checkPermissions();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedOrgStructId = this.queryParams?.org;
@@ -98,7 +99,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					? false
 					: true;
 			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
+			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 
+			this.checkPermissions();
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadOrganizationStructures();
 			this.loadPosts();
@@ -116,9 +119,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
-				this.form.controls.jobRequisitionType.setValue(
-					this.queryParams?.requisitionType || JOB_POST_GENERAL.RECEIVED,
-				);
+				this.form.controls.jobRequisitionType.setValue(JOB_POST_GENERAL.RECEIVED);
 			});
 			this.form.controls.jobRequisitionType.disable();
 			this.received = true;
@@ -128,7 +129,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.queryParams?.requisitionType || JOB_POST_GENERAL.SENT,
 				);
 			});
-			this.received = false;
+			this.received = this.queryParams?.requisitionType === JOB_POST_GENERAL.RECEIVED;
 		}
 	}
 
@@ -153,13 +154,36 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				} else {
 					this.isOrgStructureLastPage = true;
 				}
-				this.initUserOrgStructuresDropdown();
+				// if current organization structure not is not exist in organization structure dropdown option
+				if (
+					this.selectedOrgStructId &&
+					!this.userOrgStructures.some(orgStructure => {
+						return orgStructure._id === this.selectedOrgStructId;
+					})
+				) {
+					this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
+						orgStructure => {
+							this.currentOrgStructureOption = {
+								id: -1,
+								key: orgStructure._id,
+								value: orgStructure.name,
+							};
+							this.initUserOrgStructuresDropdown();
+						},
+						() => {
+							this.initUserOrgStructuresDropdown();
+						},
+					);
+				} else {
+					this.initUserOrgStructuresDropdown();
+				}
 			});
 		}
 	}
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.jobsRequisitionsFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadPosts();
 		}
@@ -194,9 +218,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				};
 			}),
 			value: this.selectedOrgStructId || null,
-			config: {
-				hideTopLabel: true,
-			},
+			config: { hideTopLabel: true, currentOption: this.currentOrgStructureOption },
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -258,7 +280,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 
@@ -344,9 +365,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 
 	deleteJobPostItem(jobPostId: string): void {
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
-		modalReference.componentInstance.header = this.translate.instant(
-			'man_power_plan.delete_job_post_confirmation_title',
-		);
+		modalReference.componentInstance.header = this.translate.instant('settings.dropdown_values.delete');
 		modalReference.componentInstance.body = this.translate.instant(
 			'man_power_plan.delete_job_post_confirmation_body',
 		);
@@ -362,26 +381,14 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			() => {},
 		);
 	}
-	openModal(jobPost: JobPostGETModel): void {
-		const modal = this.modalService.open(JobActionsComponent);
-		modal.componentInstance.type = this.type;
-		modal.componentInstance.received = this.received;
-		modal.componentInstance.jobPost = jobPost;
-		modal.componentInstance.websiteSettings = this.websiteSettings;
-		modal.result
-			.then((result: { action: string; jobPost?: JobPost; requestJob?: boolean }) => {
-				if (result?.action === 'update') {
-					this.jobPostUpdated();
-				} else if (result?.action === 'editJob' && result.jobPost) {
-					this.openJobPostSubmit(result.jobPost._id, result.requestJob);
-				} else if (result?.action === 'openModal' && result.jobPost) {
-					this.openDetails(result.jobPost);
-				}
-			})
-			.catch(_ => {
-				{
-				}
-			});
+	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+		if (result?.action === 'update') {
+			this.jobPostUpdated();
+		} else if (result?.action === 'editJob' && result.jobPost) {
+			this.openJobPostSubmit(result.jobPost._id, result.requestJob);
+		} else if (result?.action === 'openModal' && result.jobPost) {
+			this.openDetails(result.jobPost);
+		}
 	}
 	openDetails(jobPost: JobPost): void {
 		this.selectedJobPost = jobPost;

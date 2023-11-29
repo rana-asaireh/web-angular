@@ -1,6 +1,7 @@
 <div *ngIf="!fGroupName">
 	<div
 		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
+		class="position-relative"
 		[formGroup]="form"
 	>
 		<input
@@ -26,6 +27,7 @@
 			"
 			aria-label="text-box"
 			(keydown)="keyDown($event)"
+			(keypress)="keypress($event)"
 			(keyup)="keyup()"
 			(change)="onChange()"
 			(blur)="onBlur()"
@@ -37,6 +39,7 @@
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
 			(selectItem)="onItemSelected($event)"
 			[pattern]="input?.validation?.pattern || '.*'"
+			[maxlength]="input?.validation?.maxNumberLength ? input?.validation?.maxNumberLength : null"
 		/>
 	</div>
 	<ng-container [ngTemplateOutlet]="errorMsg"> </ng-container>

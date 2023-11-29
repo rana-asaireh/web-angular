@@ -1,0 +1,18 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="modal.close()">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-column" *ngIf="timeSlots?.length">
+			<p
+				[ngClass]="{ 'border-bottom': !last }"
+				class="py-3 m-0"
+				*ngFor="let timeSlot of timeSlots; let last = last"
+			>
+				<hyr-date
+					[date]="timeSlot?.time"
+					formatType="dateAndTime"
+					[gmt]="'GMT' + timeSlot?.timezone"
+				></hyr-date>
+				<span *ngIf="timeSlot?.link">{{ timeSlot?.link }}</span>
+			</p>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

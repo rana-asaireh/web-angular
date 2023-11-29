@@ -1,18 +1,25 @@
-<div
-	*ngIf="interview.details.response"
-	[ngClass]="interview.details.response?.accepted ? 'text-success' : 'text-danger'"
-	class="opacity-3"
->
-	<span *ngIf="isAdmin">{{ interview.details.response?.by?.name }} </span>
-	<span> {{ interview.details.response?.accepted ? acceptedMessage : rejectedMessage }}, </span>
-	<span>
-		{{
-			('others.at' | translate) +
-				':  ' +
-				(interview.details.response?.by?.at | localizedDate: 'd/MM/y  h:mm a':'GMT+')
-		}}
-	</span>
-	<span *ngIf="!interview.details.response?.accepted">
-		{{ ' , ' + ('job_seeker.pending_recruiter_action' | translate) }}
-	</span>
+<div *ngIf="interview.details.response" class="d-flex flex-column">
+	<hyr-date class="fs-12 text-color mb-1" [date]="interview.details.response?.by?.at" [gmt]="'GMT+'"></hyr-date>
+
+	<span *ngIf="isAdmin" class="font-weight-bold mb-1 fs-17">{{ interview.details.response?.by?.name }} </span>
+	<div>
+		<span *ngIf="interview.details.response?.accepted">
+			<span class="text-capitalize primary-text d-flex align-items-center fs-17">
+				<i class="ri-checkbox-circle-fill fs-17 mr-1 text-success"></i>
+				<span class="text-truncate-lg-one-line text-success">{{ acceptedMessage }}</span>
+			</span>
+		</span>
+		<span *ngIf="!interview.details.response?.accepted">
+			<span class="text-capitalize primary-text d-flex align-items-center fs-17">
+				<i class="ri-close-circle-fill fs-17 mr-1 text-danger"></i>
+				<span class="text-truncate-lg-one-line text-danger">{{ rejectedMessage }}</span>
+			</span>
+		</span>
+	</div>
+	<div
+		class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-1"
+		*ngIf="!interview.details.response?.accepted"
+	>
+		{{ 'job_seeker.pending_recruiter_action' | translate }}
+	</div>
 </div>

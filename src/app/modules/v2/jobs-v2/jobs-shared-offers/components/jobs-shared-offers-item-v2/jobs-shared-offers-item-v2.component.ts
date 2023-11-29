@@ -16,6 +16,7 @@ import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-l
 import { OfferLetter } from '@shared/models/offer-letter';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal-v2.component';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-jobs-shared-offers-item-v2',
@@ -58,6 +59,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusAccepted = false;
 	isCandidateStatusPending = false;
 	isLoading = false;
+	isRequiredApproveOfferFieldsLoading = false;
+
 	constructor(
 		private modalService: NgbModal,
 		private applicationDetailService: ApplicationDetailService,
@@ -72,7 +75,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		this.loadPermissions();
 		this.generateApproverSteps();
 		this.generateApprovers();
-		this.generatereasonMessage();
 
 		if (!this.isSharedWithCandidate) {
 			this.isCanAcceptRejectOffer =
@@ -102,6 +104,14 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.isCandidateStatusPending =
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING;
 		}
+		this.generatereasonMessage();
+	}
+
+	getCurrentStageName(sharedOffer: SharedOffersModel): string {
+		return this.applicationDetailService.getCurrentStageName(
+			sharedOffer?.job_post?.stages_clone,
+			sharedOffer.stage._id,
+		);
 	}
 
 	loadPermissions(): void {
@@ -156,6 +166,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	acceptOffer(
 		offerId: string,
 		approveData: { pad_signature?: string; signature_image: string; reason?: string },
+		stageName: string,
 	): void {
 		if (!this.websiteSettings?.acceptance_reason_required && !approveData.reason) {
 			// if the reason is not required & empty, we should not send the reason to the server so the server does not apply validation to it
@@ -165,7 +176,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			() => {
 				this.offerUpdated.emit();
 				this.toastService.show(
-					this.translateService.instant('talent_acquisition.offer_approved_successfully'),
+					this.translateService.instant('talent_acquisition.stage_name_approved_successfully', {
+						stageName: capitalizeSentences(stageName),
+					}),
 					{
 						classname: 'bg-success text-light',
 					},
@@ -177,7 +190,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		);
 	}
 
-	openRejectModal(offerId: string): void {
+	openRejectModal(sharedOffer: SharedOffersModel): void {
 		this.modalConfigInput.labels.textAreaLabel = 'talent_acquisition.reject_reason';
 		this.modalConfigInput.labels.confirmButtonLabel = 'talent_acquisition.reject';
 		this.modalConfigInput.validation.required = true;
@@ -186,36 +199,45 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		modalReference.componentInstance.enableNotifyCandidate = false;
 		modalReference.result.then(
 			(result: { comment: string }) => {
+				const stageName = this.getCurrentStageName(sharedOffer);
 				if (result) {
 					this.isLoading = true;
-					this.rejectOffer(offerId, result.comment);
+					this.rejectOffer(sharedOffer._id, result.comment, stageName);
 				}
 			},
 			() => {},
 		);
 	}
 
-	openAcceptOfferModal(offerId: string): void {
-		this.applicationDetailService
-			.requiredApproveOfferFields({ offerId, query: 'signature=true' })
-			.subscribe(data => {
+	openAcceptOfferModal(sharedOffer: SharedOffersModel): void {
+		this.isRequiredApproveOfferFieldsLoading = true;
+		const offerId = sharedOffer._id;
+		const stageName = this.getCurrentStageName(sharedOffer);
+		this.applicationDetailService.requiredApproveOfferFields({ offerId, query: 'signature=true' }).subscribe(
+			data => {
 				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
 				modal.componentInstance.isSignatureRequired = data.signature;
 				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
 				modal.componentInstance.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+				modal.componentInstance.stageName = stageName;
+				this.isRequiredApproveOfferFieldsLoading = false;
 				modal.result.then(
 					result => {
 						if (result) {
 							this.isLoading = true;
-							this.acceptOffer(offerId, result);
+							this.acceptOffer(offerId, result, stageName);
 						}
 					},
 					() => {},
 				);
-			});
+			},
+			() => {
+				this.isRequiredApproveOfferFieldsLoading = false;
+			},
+		);
 	}
 
-	rejectOffer(offerId: string, reason: string): void {
+	rejectOffer(offerId: string, reason: string, stageName: string): void {
 		this.applicationDetailService
 			.offerActionForApprovers({
 				status: 0,
@@ -226,7 +248,9 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				() => {
 					this.offerUpdated.emit();
 					this.toastService.show(
-						this.translateService.instant('talent_acquisition.offer_rejected_successfully'),
+						this.translateService.instant('talent_acquisition.stage_name_rejected_successfully', {
+							stageName: capitalizeSentences(stageName),
+						}),
 						{
 							classname: 'bg-success text-light',
 						},
@@ -240,7 +264,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	findMoveToOfferStageTime(sharedOffer: SharedOffersModel): Date | undefined {
 		const offerStage = sharedOffer.job_application.stages?.find(stage => {
-			return stage.stage === sharedOffer.stage;
+			return stage.stage === sharedOffer.stage._id;
 		});
 		return offerStage?.at;
 	}
@@ -252,6 +276,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	openApproversModal(): void {
 		const modalReference = this.modalService.open(ApproversModalV2Component);
 		modalReference.componentInstance.steps = this.steps;
+
 		modalReference.componentInstance.approvers = this.sharedOffersItem.approvers;
 		if (this.isStatusRejected) {
 			modalReference.componentInstance.reasonClicked.subscribe(() => {
@@ -260,14 +285,20 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		}
 	}
 
-	openOfferLetterModal(offerLetterID: string): void {
-		this.offerLetterService.getItem(offerLetterID).subscribe(
+	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
+		this.offerLetterService.getItem(sharedOffersItem.offer_letter._id).subscribe(
 			(offerLetterItemDetails: OfferLetter) => {
 				const modalReference = this.modalService.open(ModalComponent, { size: 'lg' });
 				modalReference.componentInstance.header = this.translateService.instant(
-					'talent_acquisition.offer_preview',
+					'talent_acquisition.offer_preview_v1',
+					{
+						stage_offer_name: sharedOffersItem.routing_doc_file
+							? sharedOffersItem.routing_doc.name
+							: sharedOffersItem.offer_letter.name,
+					},
 				);
 				modalReference.componentInstance.body = offerLetterItemDetails.content;
+				modalReference.componentInstance.isSubmitButtonShown = false;
 			},
 			() => {},
 		);
@@ -275,10 +306,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	openReasonMessageModal(): void {
 		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
-		modalReference.componentInstance.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.reason'),
-			isSubmitButtonShown: false,
-		};
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.reasonMessage;
 	}
 }

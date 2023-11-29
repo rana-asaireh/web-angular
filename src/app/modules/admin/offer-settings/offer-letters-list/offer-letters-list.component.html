@@ -17,7 +17,7 @@
 				<hyr-button
 					*ngIf="canCreate"
 					routerLink="./create"
-					label="settings.offer_settings.add_new"
+					label="others.create_new"
 					icon="ri-add-circle-fill"
 					size="btn-lg"
 				>
@@ -26,23 +26,21 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 
-	<div *ngIf="!isLoading && offerLettersList?.totalDocs" class="d-flex flex-column">
-		<div
-			class="d-flex flex-wrap row-cols-sm-2 my-3 row-cols-xl-3 mx-n2"
-			*ngIf="!isLoading && offerLettersList?.totalDocs"
+	<div
+		class="d-flex flex-wrap row-cols-sm-2 my-3 row-cols-xl-3 mx-n2"
+		*ngIf="(!isLoading && offerLettersList?.totalDocs) || searchQuery.status === 'deleted' || searchQuery.name"
+	>
+		<hyr-offer-letters-item
+			[canUpdate]="canUpdate"
+			[canDelete]="canDelete"
+			[canRestore]="canDelete"
+			[offerLetterItem]="offerLetterItem"
+			(deleteRestoreClicked)="onDeleteRestore(offerLetterItem)"
+			[offerType]="offerType"
+			class="w-100 w-sm-auto p-2"
+			*ngFor="let offerLetterItem of offerLettersList?.docs; index as i"
 		>
-			<hyr-offer-letters-item
-				[canUpdate]="canUpdate"
-				[canDelete]="canDelete"
-				[canRestore]="canDelete"
-				[offerLetterItem]="offerLetterItem"
-				(deleteRestoreClicked)="onDeleteRestore(offerLetterItem)"
-				[offerType]="offerType"
-				class="w-100 w-sm-auto p-2"
-				*ngFor="let offerLetterItem of offerLettersList.docs; index as i"
-			>
-			</hyr-offer-letters-item>
-		</div>
+		</hyr-offer-letters-item>
 	</div>
 
 	<hyr-no-results-found
@@ -51,7 +49,7 @@
 	></hyr-no-results-found>
 
 	<hyr-pagination
-		*ngIf="offerLettersList.docs && offerLettersList.totalDocs"
+		*ngIf="offerLettersList"
 		class="d-flex align-items-end justify-content-end text-capitalize"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"

@@ -1,109 +1,102 @@
-<div class="bg-white primary-radius light-shadow px-3 pb-2 pt-3 mb-2" *ngIf="jobItem && jobItem.job_post">
-	<div class="d-lg-flex justify-content-lg-between mb-2">
-		<div class="d-flex flex-column">
-			<a href="/jobs/details/{{ jobItem.job_post._id }}"
-				><h6 class="font-weight-bold fs-16 text-capitalize">
-					{{ jobItem?.job_post?.translations?.[language]?.title || jobItem?.job_post?.basic_details?.title }}
-				</h6></a
-			>
-
+<hyr-primary-card-wrapper [withPadding]="false" class="text-left">
+	<ng-template #itemTemplate>
+		<div class="text-left p-3">
+			<h6 class="font-weight-bold fs-16 text-capitalize">
+				{{ jobItem?.job_post?.translations?.[language]?.title || jobItem?.job_post?.basic_details?.title }}
+			</h6>
+			<p class="text-primary font-weight-bold mb-0">
+				{{ jobItem?.job_post?.basic_details?.org_structure?.name }}
+			</p>
 			<span class="fs-14">
 				{{ jobItem.job_post.extra_details.job_city | joinArray
 				}}<span *ngIf="jobItem.job_post.extra_details.job_country.job_post">{{
 					'others.comma' | translate
 				}}</span>
-				{{ jobItem.job_post.extra_details.job_country.job_post }}
+				{{ jobItem.job_post.extra_details.job_country?.translations?.[language]?.job_post }}
 			</span>
-			<span class="fs-14"
-				>{{ 'job_seeker.job_posted_on' | translate }}
-				{{ jobItem.job_post.publishing_date | localizedDate: 'd MMM, y' }}</span
-			>
-			<span class="fs-14"
-				>{{ 'job_seeker.closes_on' | translate }}
-				{{ jobItem.job_post.extra_details.expiry_date | localizedDate: 'd MMM, y' }}</span
-			>
-			<span
-				class="fs-14 d-flex align-items-center"
-				[title]="'job_seeker.update_joining_date' | translate"
-				*ngIf="
-					lastOffer &&
-					lastOffer?.approved_by_jobseeker?.joining_date &&
-					currentStage?.actions?.length &&
-					jobItem?.job_offers?.length &&
-					candidateCanUpdateJoiningDate
-				"
-				(click)="openUpdateJoiningDateModal()"
-				>{{ 'job_seeker.joining_date' | translate }}:
-				{{ lastOffer?.approved_by_jobseeker?.joining_date | localizedDate: 'd MMM, y' }}
-				<div class="d-flex align-items-center">
-					<span class="material-icons fs-18 cursor-pointer mx-1 text-primary">event</span>
-					<span class="fs-14 text-primary cursor-pointer">{{ 'job_seeker.change' | translate }}</span>
-				</div>
-			</span>
-		</div>
-		<div class="d-flex flex-column align-items-md-end">
-			<label class="text-primary text-capitalize fs-14 font-weight-bold" *ngIf="canSeeCurrentProcessStage">{{
-				currentStage && currentStage.translations?.[language]?.name || currentStage?.name}}</label>
-			<hyr-job-post-pretty-status
-				*ngIf="jobItem.job_post?.latest_status?.status"
-				[status]="jobItem.job_post.latest_status.status"
-			></hyr-job-post-pretty-status>
-			<div class="d-md-flex align-items-center">
-				<hyr-button
-					*ngIf="
-						isStage(stageActions.TEST) ||
-						isStage(stageActions.INTERVIEW) ||
-						isStage(stageActions.CHECKLIST_WITH_UPLOAD) ||
-						isStage(stageActions.OFFER_CYCLE) ||
-						isStage(stageActions.ASSESSMENT)
-					"
-					[label]="isCollapsed ? 'job_seeker.view_employer_feedback' : 'job_seeker.hide_employer_feedback'"
-					(click)="collapse.toggle()"
-					[attr.aria-expanded]="!isCollapsed"
-					aria-controls="collapseExample"
-				></hyr-button>
-				<hyr-button
-					type="btn-outline-primary"
-					label="job_seeker.withdraw_button_title"
-					icon="cancel"
-					*ngIf="this.jobItem?.current_stage?.stage?.order === 1"
-					(clicked)="withdrawJobApplication()"
-				></hyr-button>
-				<hyr-button
-					type="btn-outline-primary"
-					label="job_seeker.view_job_details_button"
-					icon="visibility"
-					[routerLink]="'/jobs/details/' + jobItem.job_post._id"
-				></hyr-button>
-				<hyr-button
-					type="btn-outline-primary"
-					label="job_seeker.view_documents"
-					icon="description"
-					(clicked)="openDocsModal()"
-					*ngIf="canSeeAllUploadedDocuments"
-				></hyr-button>
+			<div class="d-flex flex-wrap flex-xl-nowrap gap-2 mt-3">
+				<ng-container *ngFor="let detail of jobDetailsCard">
+					<div *ngIf="detail.canShow" class="w-100">
+						<div class="border p-3 rounded-lg">
+							<p class="mb-2 d-flex">
+								{{ detail.title | translate }}
+								<span
+									*ngIf="detail?.action"
+									class="text-primary cursor-pointer fs-14 ml-auto"
+									(click)="actionClicked({ key: detail.action!.key })"
+									><i *ngIf="detail.action!.icon" [ngClass]="[detail.action!.icon]"></i>
+									{{ detail.action!.label | translate }}</span
+								>
+							</p>
+							<p class="mb-0"><hyr-date [date]="detail.value" [formatType]="'date'"></hyr-date></p>
+						</div>
+					</div>
+				</ng-container>
 			</div>
 		</div>
-	</div>
-	<div class="w-100 border-top mt-2">
-		<hyr-arrow-stepper
-			*ngIf="canSeeStages"
-			[steps]="jobItem.job_post.stages_clone"
-			size="sm"
-			[activatePrevious]="true"
-			[activeStepIndex]="getActiveStageIndex()"
-		></hyr-arrow-stepper>
+		<div class="stepper-container border-top" *ngIf="canSeeStages">
+			<div class="p-3">
+				<hyr-arrow-stepper
+					[steps]="jobItem.job_post.stages_clone"
+					size="sm"
+					[externalPadding]="25"
+					[activatePrevious]="true"
+					[activeStepIndex]="getActiveStageIndex()"
+				></hyr-arrow-stepper>
+			</div>
+		</div>
+		<div
+			class="d-flex flex-wrap justify-content-between p-3 align-items-baseline cursor-pointer"
+			[ngClass]="{ 'border-bottom': !isCollapsed }"
+			(click)="collapse.toggle()"
+			*ngIf="
+				isStage(stageActions.TEST) ||
+				isStage(stageActions.INTERVIEW) ||
+				isStage(stageActions.CHECKLIST_WITH_UPLOAD) ||
+				isStage(stageActions.OFFER_CYCLE) ||
+				isStage(stageActions.ASSESSMENT)
+			"
+		>
+			<div class="d-flex gap-1">
+				<span class="font-weight-bold">{{
+					(isCollapsed ? 'job_seeker.view_employer_feedback' : 'job_seeker.hide_employer_feedback')
+						| translate
+				}}</span>
+				<i [ngClass]="{ 'ri-arrow-down-s-line': isCollapsed, 'ri-arrow-up-s-line': !isCollapsed }"></i>
+			</div>
+			<div
+				*ngIf="isCollapsed"
+				class="p-3 text-white bg-danger rounded-circle d-flex justify-content-center align-items-center employer-feedback-circle"
+			>
+				1
+			</div>
+			<hyr-button *ngIf="!isCollapsed" icon="ri-close-fill" type="btn-secondary" [curve]="true"></hyr-button>
+		</div>
 		<div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="w-100">
 			<div class="py-1" *ngIf="isStage(stageActions.TEST)">
 				<hyr-button label="job_seeker.take_test"></hyr-button>
 			</div>
-			<div class="py-1" *ngIf="isStage(stageActions.INTERVIEW)">
+			<div class="d-flex flex-wrap py-3 px-3" *ngIf="isStage(stageActions.INTERVIEW)">
 				<hyr-job-interview-stage
+					[ngClass]="{ 'w-100': interviewStage?.interview?.details?.response }"
 					[jobItem]="jobItem"
+					[rejectedInterview]="rejectedInterview"
+					[acceptedInterview]="acceptedInterview"
+					(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
 					[canRescheduleInterview]="canRescheduleInterview"
-				></hyr-job-interview-stage>
+					#interviewStage
+				>
+				</hyr-job-interview-stage>
+				<div class="d-flex flex-wrap gap-1 ml-sm-auto" *ngIf="!interviewStage?.interview?.details?.response">
+					<hyr-button
+						label="job_seeker.reject"
+						(clicked)="rejectInterview()"
+						type="btn-secondary"
+					></hyr-button>
+					<hyr-button label="job_seeker.accept" (clicked)="acceptInterview()"></hyr-button>
+				</div>
 			</div>
-			<div class="py-1" *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
+			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
 				<hyr-my-job-selected-stage [jobItem]="jobItem"></hyr-my-job-selected-stage>
 			</div>
 			<div class="py-1" *ngIf="isStage(stageActions.OFFER_CYCLE)">
@@ -114,6 +107,7 @@
 					[websiteSettings]="websiteSettings"
 				></hyr-my-job-offer-stage>
 			</div>
+
 			<div *ngIf="isStage(stageActions.CHECKLIST_WITH_UPLOAD)">
 				<hyr-checklist-with-upload-action-form
 					*ngIf="jobItem.job_post.stages_clone"
@@ -129,12 +123,42 @@
 				></hyr-my-job-assessment-stage>
 			</div>
 		</div>
-	</div>
-</div>
+	</ng-template>
+	<ng-template #headerTemplate>
+		<div class="border org-img-container rounded-lg d-flex justify-content-center align-items-center p-1">
+			<hyr-logo
+				[clickable]="false"
+				[logoUrl]="jobItem?.job_post?.basic_details?.org_structure?.logo?.translations?.[language] || jobItem?.job_post?.basic_details?.org_structure?.logo?.logo "
+				[loadDefaultLogo]="true"
+			></hyr-logo>
+		</div>
+		<div class="d-flex flex-wrap gap-1 align-items-baseline">
+			<hyr-job-render-action [actions]="userActions">
+				<ng-template #itemTemplate>
+					<ng-container *ngFor="let action of userActions">
+						<hyr-button
+							[icon]="action.icon"
+							type="btn-outline-dark-border-primary-icon"
+							[ngbTooltip]="action.label | translate"
+							(clicked)="actionClicked({ key: action.key })"
+						>
+						</hyr-button>
+					</ng-container>
+				</ng-template>
+			</hyr-job-render-action>
+
+			<hyr-job-post-pretty-status
+				*ngIf="jobItem.job_post?.latest_status?.status"
+				[status]="jobItem.job_post.latest_status.status"
+				[showInRow]="true"
+			></hyr-job-post-pretty-status>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
 
 <ng-template #viewDocumentsModal>
-	<hyr-application-documents [applicationId]="jobItem._id"></hyr-application-documents>
-	<div class="modal-footer justify-content-right mt-3">
-		<hyr-button label="others.cancel" (clicked)="closeViewDocumentsModal()"></hyr-button>
-	</div>
+	<hyr-application-documents
+		[applicationId]="jobItem._id"
+		(closeButtonClicked)="closeViewDocumentsModal()"
+	></hyr-application-documents>
 </ng-template>

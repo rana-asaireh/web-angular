@@ -6,13 +6,17 @@
 				{{ sharedOffers.job_post_number }}
 			</div>
 			<div class="my-1 font-weight-bolder fs-18">
-				<span class="text-primary"> {{ sharedOffers._id }}</span>
+				<span
+					class="text-primary text-truncate-one-line text-wrap fit-width-content"
+					[ngbTooltip]="sharedOffers._id"
+					placement="top"
+				>
+					{{ sharedOffers._id }}</span
+				>
 			</div>
 			<div class="text-color">
 				<span> {{ 'talent_acquisition.posted_on' | translate }} </span>
-				<span>
-					{{ sharedOffers.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
-				</span>
+				<hyr-date [date]="sharedOffers.publishing_date"></hyr-date>
 			</div>
 		</div>
 		<div class="col-12 col-lg-4 d-flex justify-content-lg-end mt-2 mt-lg-0">

@@ -1,41 +1,68 @@
-<div class="light-shadow bg-white">
-	<header class="page-head">
-		<span *ngIf="!layoutId">{{ 'settings.theme.add_new_layout' | translate }}</span>
-		<span *ngIf="layoutId">{{ 'settings.theme.update_layout' | translate }}</span>
-		<hyr-back></hyr-back>
-	</header>
+<div class="text-left">
+	<div class="d-flex flex-wrap justify-content-center justify-content-lg-between mb-3 align-items-center row-gap-1">
+		<span *ngIf="!layoutId" class="text-capitalize font-weight-bolder fs-18">
+			{{ 'settings.theme.add_new_layout' | translate }}
+		</span>
+		<span *ngIf="layoutId" class="text-capitalize font-weight-bolder fs-18">
+			{{ 'settings.theme.edit_layout' | translate }}
+		</span>
+		<hyr-back class="w-lg-100"></hyr-back>
+	</div>
 
-	<section class="bg-white p-4 border-top h-100">
-		<form [formGroup]="formGroup" class="h-100">
-			<div class="row justify-content-between h-100">
-				<div class="col-12 col-md-4 border-right">
-					<hyr-form-input [input]="layoutName" [form]="formGroup"></hyr-form-input>
-					<div class="d-flex align-items-center my-3">
-						<span class="mr-1">{{ 'settings.theme.active' | translate }}:</span>
-						<hyr-form-input [input]="activeCheckbox" [form]="formGroup"></hyr-form-input>
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<form [formGroup]="formGroup">
+				<div class="d-flex flex-column">
+					<div class="no-gutters">
+						<div class="col-12 col-sm-6">
+							<hyr-form-input [input]="layoutName" [form]="formGroup"></hyr-form-input>
+						</div>
+
+						<div class="my-3">
+							<hyr-form-input [input]="activeCheckbox" [form]="formGroup"></hyr-form-input>
+						</div>
+						<div class="mt-4">
+							<span class="text-headings">
+								{{ 'settings.offer_settings.list_of_variables' | translate }}</span
+							>
+							<div class="d-flex flex-wrap row-gap-1 mt-1">
+								<hyr-copy
+									[valueToCopy]="variable"
+									[label]="variable"
+									*ngFor="let variable of layoutVariables"
+									class="mr-2"
+								>
+								</hyr-copy>
+							</div>
+						</div>
 					</div>
-					<div class="mt-3">
-						<label>{{ 'settings.offer_settings.list_of_variables' | translate }}</label>
-						<div
-							class="variable-wrapper text-headings p-3 primary-border primary-radius mb-2"
-							*ngFor="let variable of layoutVariables"
-						>
-							<span>{{ variable }}</span>
+					<div>
+						<h4 class="my-4">{{ 'settings.theme.evaluation_form_layout' | translate }}</h4>
+						<div>
+							<hyr-editor
+								(changed)="editorInputChanged($event)"
+								[editorData]="editorContent"
+							></hyr-editor>
 						</div>
 					</div>
 				</div>
-				<div class="col-12 col-md-8 pt-3">
-					<h4 class="text-center my-5">{{ 'settings.theme.evaluation_form_layout' | translate }}</h4>
-
-					<div class="my-5">
-						<hyr-editor (changed)="editorInputChanged($event)" [editorData]="editorContent"></hyr-editor>
-					</div>
-				</div>
-				<div class="d-flex col-12 justify-content-end border-top mt-4">
-					<hyr-button label="settings.offer_settings.preview" (clicked)="preview()"> </hyr-button>
-					<hyr-button label="settings.offer_settings.save" (clicked)="onSave()"></hyr-button>
-				</div>
-			</div>
-		</form>
-	</section>
+			</form>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+	<div class="d-flex flex-wrap gap-1 mt-4 justify-content-end">
+		<hyr-button
+			label="settings.offer_settings.preview"
+			type="btn-secondary"
+			(clicked)="preview()"
+			class="w-lg-100"
+			[block]="true"
+		>
+		</hyr-button>
+		<hyr-button
+			label="settings.offer_settings.save"
+			(clicked)="onSave()"
+			class="w-lg-100"
+			[block]="true"
+		></hyr-button>
+	</div>
 </div>

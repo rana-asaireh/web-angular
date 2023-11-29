@@ -13,7 +13,7 @@
 
 	<div class="col-12 col-md-8 justify-content-end">
 		<div class="d-flex flex-column justify-content-end align-items-md-end mb-3 mt-2">
-			<hyr-job-post-status [jobPost]="jobPost" [showStepper]="!!status"></hyr-job-post-status>
+			<hyr-job-post-status [jobPost]="jobPost" [showStepper]="!status"></hyr-job-post-status>
 			<span class="text-danger" *ngIf="!status; else pending">
 				{{ 'man_power_plan.not_requested' | translate }}
 			</span>
@@ -61,11 +61,12 @@
 					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
-						{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
-					>
+						<hyr-date formatType="date" [date]="jobPost?.latest_status?.at"></hyr-date>
+					</span>
 					<span class="ml-1"
-						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | localizedDate: 'h:mm a' }}</span
-					>
+						>{{ 'others.at' | translate }}
+						<hyr-date formatType="time" [date]="jobPost?.latest_status?.at"></hyr-date
+					></span>
 				</div>
 			</ng-template>
 			<ng-template #cancelled>
@@ -87,11 +88,12 @@
 					<span class="text-primary ml-1">{{ jobPost?.latest_status?.by?.full_name }}</span>
 					<span class="ml-1"
 						>{{ 'others.on' | translate }}
-						{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
-					>
+						<hyr-date [date]="jobPost?.latest_status?.at" formatType="date"></hyr-date>
+					</span>
 					<span class="ml-1"
-						>{{ 'others.at' | translate }} {{ jobPost?.latest_status?.at | localizedDate: 'h:mm a' }}</span
-					>
+						>{{ 'others.at' | translate }}
+						<hyr-date [date]="jobPost?.latest_status?.at" formatType="time"></hyr-date>
+					</span>
 				</div>
 			</ng-template>
 			<ng-template #expired>
@@ -109,8 +111,8 @@
 							</span>
 							<span class="ml-1"
 								>{{ 'others.on' | translate }}
-								{{ jobPost?.latest_status?.at | localizedDate: 'd MMMM, y' }}</span
-							>
+								<hyr-date [date]="jobPost?.latest_status?.at" formatType="date"></hyr-date>
+							</span>
 						</div>
 					</ng-container>
 				</div>
@@ -123,8 +125,8 @@
 				{{ 'man_power_plan.view_details' | translate }}
 			</span>
 
-			<div class="mt-2 d-flex flex-wrap justify-content-md-end w-100 row-gap-1 no-gutters">
-				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card">
+			<div class="mt-2 d-flex flex-wrap flex-xl-nowrap justify-content-md-end w-100 row-gap-1 no-gutters">
+				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
 					<ng-template #bodyTemplate>
 						<div>
 							<div class="mb-2 text-heading font-weight-bolder">
@@ -136,7 +138,7 @@
 						</div>
 					</ng-template>
 				</hyr-fade-card-wrapper>
-				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card">
+				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
 					<ng-template #bodyTemplate>
 						<div>
 							<div class="mb-2 text-success font-weight-bolder">
@@ -148,7 +150,7 @@
 						</div>
 					</ng-template>
 				</hyr-fade-card-wrapper>
-				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card">
+				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
 					<ng-template #bodyTemplate>
 						<div>
 							<div class="mb-2 text-danger font-weight-bolder">

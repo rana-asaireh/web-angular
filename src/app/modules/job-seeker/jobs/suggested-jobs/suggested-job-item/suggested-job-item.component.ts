@@ -15,6 +15,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class SuggestedJobItemComponent implements OnInit {
 	@Input() suggestedJobItem!: SuggestedJobItem;
+	@Input() WebsiteSettings!: WebsiteSettings;
 	jobPost!: JobPostGETModel;
 	isAllShareOptionsOff = false;
 	currentUserLanguage = '';
@@ -34,8 +35,9 @@ export class SuggestedJobItemComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	openSocialSharePopup(): void {
-		const modal = this.modalService.open(SocialButtonsComponent, { centered: true });
+	openSocialSharePopup(event: MouseEvent): void {
+		event.stopPropagation();
+		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobPost._id}`;
 		modal.componentInstance.jobPostId = this.jobPost._id;
 		modal.result.then(() => {}).catch(() => {});

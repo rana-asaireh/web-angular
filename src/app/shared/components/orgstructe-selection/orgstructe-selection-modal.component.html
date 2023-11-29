@@ -1,7 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
 	<ng-template #itemTemplate>
-		<div class="form-group">
-			<hyr-skeleton-loader *ngIf="isLoading"></hyr-skeleton-loader>
+		<hyr-skeleton-loader *ngIf="isLoading"></hyr-skeleton-loader>
+		<div class="pt-3">
 			<hyr-form-input
 				[input]="orgStructDropdown"
 				[form]="formGroup"

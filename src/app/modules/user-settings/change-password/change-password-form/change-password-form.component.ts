@@ -19,17 +19,20 @@ export class ChangePasswordFormComponent implements OnInit, OnChanges {
 		key: 'currentPassword',
 		type: 'password',
 		label: 'job_seeker.current_password',
+		placeholder: 'others.enter',
 		validation: { required: true, min: 8 },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',
 		type: 'password',
+		placeholder: 'others.enter',
 		label: 'job_seeker.new_password',
 		validation: { required: true, min: 8 },
 	});
 	confirmPassword: InputBase<string> = new TextBox({
 		key: 'confirmPassword',
 		type: 'password',
+		placeholder: 'others.enter',
 		label: 'job_seeker.confirm_new_password',
 		validation: { required: true, shouldMatch: 'password', min: 8 },
 	});

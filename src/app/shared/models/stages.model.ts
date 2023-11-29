@@ -109,6 +109,8 @@ export interface CheckListItem {
 	document_upload?: { checked: boolean; file_key: string };
 	is_multi_levels_approvers: boolean;
 	current_approver: Approver;
+	level1_incharge?: string[];
+	level2_incharge?: string[];
 }
 
 export interface ActionCategory {
@@ -126,6 +128,7 @@ export interface StageTemplate {
 	name: string;
 	translations: Translation;
 	deleted?: boolean;
+	created_at?: string;
 }
 
 export interface StageTemplateList {
@@ -164,11 +167,23 @@ export interface StageDto {
 	on_site_candidate_signature: boolean;
 	order: number;
 	cc_stakeholders_on_reject: boolean;
-	allowed_joining_days: boolean;
+	allowed_joining_days: number[];
 	stage_template?: string;
 	offer_letters: string[];
 	salary_scale_approvers: boolean;
 	skip_candidate_action: boolean;
 	all_approvers_signature_required: boolean;
 	salary_to_be_offered: boolean;
+}
+export interface BulkFeedbackUploadTemplate {
+	bulk_back_to_stage: boolean;
+	new_application_stage: string;
+	current_application_stage: string;
+	job_post: string;
+	emails: string[];
+}
+
+export interface BulkFeedbackFileUploadCandidatesEmailListCheck {
+	success: { email: string; message: string; job_application: string }[];
+	failed: { key: string; emails: string[]; message: string }[];
 }

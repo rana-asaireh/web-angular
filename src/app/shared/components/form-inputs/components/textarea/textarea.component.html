@@ -3,6 +3,10 @@
 		class="form-control shadow-none"
 		[rows]="input?.config?.rows || 3"
 		[id]="input['key']"
+		[ngClass]="[
+				input.config?.textInputSize || '',
+				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : '',
+			]"
 		[formControlName]="input['key']"
 		[placeholder]="
 			input['placeholder']

@@ -1,0 +1,922 @@
+import { Injectable } from '@angular/core';
+import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
+import {
+	INPUT_BUILDER_TYPES,
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	GRADES,
+	PDF_EXTENSIONS,
+} from '@shared/constants/inputs';
+import { Schema } from '@shared/models/registration-form.model';
+import { generateDateObject } from '@shared/utilities/dates';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+@Injectable({
+	providedIn: 'root',
+})
+export class ProfileSchemaService {
+	constructor(private currentUserService: CurrentUserService) {}
+
+	schema: Schema[] = [
+		{
+			title: 'job_seeker.professional_experience',
+			fields: [
+				{
+					key: 'sector_experience',
+					value: '',
+					label: 'job_seeker.sector_experience',
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: true,
+					},
+					dropdown_values_key: DROPDOWN_VALUES.SECTORS,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+					formatterKey: 'text',
+				},
+				{
+					key: 'functional_area',
+					value: '',
+					label: 'job_seeker.functional_area',
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: true,
+					},
+					dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+					formatterKey: 'text',
+				},
+				{
+					key: 'years_of_experience',
+					value: '',
+					label: 'job_seeker.year_of_experience',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					validations: {
+						exists: true,
+						min: 0,
+						isFloat: true,
+					},
+					formatterKey: 'text',
+				},
+				{
+					key: 'experience_level',
+					value: '',
+					label: 'job_seeker.experience_level',
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: true,
+					},
+					dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+					formatterKey: 'text',
+				},
+				{
+					key: 'highest_education',
+					value: '',
+					label: 'job_seeker.highest_education',
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: true,
+					},
+					dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+					formatterKey: 'text',
+				},
+				{
+					key: 'current_job_type',
+					value: '',
+					label: 'job_seeker.current_job_type',
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: true,
+					},
+					dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
+					formatterKey: 'text',
+				},
+				{
+					key: 'preferred_currency',
+					value: '',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					label: 'job_seeker.preferred_currency',
+					dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
+					formatterKey: 'text',
+					validations: {
+						exists: true,
+					},
+				},
+				{
+					key: 'last_month_salary',
+					value: '',
+					label: 'job_seeker.last_month_salary',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					validations: {
+						exists: true,
+						min: 0,
+					},
+					formatterKey: 'text',
+				},
+				{
+					key: 'expected_monthly_salary',
+					value: '',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					label: 'job_seeker.expected_monthly_salary',
+					validations: {
+						exists: true,
+						min: 0,
+					},
+					formatterKey: 'text',
+				},
+				{
+					key: 'notice_period',
+					value: '',
+					label: 'job_seeker.notice_period',
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: true,
+					},
+					dropdown_values_key: DROPDOWN_VALUES.NOTICE_PERIODS,
+					formatterKey: 'text',
+				},
+				...(this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter()
+					? [
+							{
+								key: 'expected_monthly_salary_percentage_range',
+								value: '',
+								label: 'job_seeker.expected_monthly_salary_percentage_range',
+								options: [],
+								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+								validations: {
+									exists: true,
+								},
+								dropdown_values_key: DROPDOWN_VALUES.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES,
+								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+								formatterKey: 'text',
+							},
+					  ]
+					: []),
+			],
+			apiCallKey: 'professionalInformation',
+		},
+		{
+			title: 'job_seeker.personal_information',
+			fields: [
+				{
+					key: 'nationality',
+					value: '',
+					label: 'job_seeker.nationality',
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: true,
+					},
+					dropdown_values_key: DROPDOWN_VALUES.NATIONALITIES,
+					formatterKey: 'text',
+				},
+				{
+					key: 'marital_status',
+					value: '',
+					label: 'job_seeker.marital_status',
+					options: [],
+					validations: {
+						exists: true,
+					},
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
+					formatterKey: 'text',
+				},
+				{
+					key: 'gender',
+					value: '',
+					label: 'job_seeker.gender',
+					options: [],
+					validations: {
+						exists: true,
+					},
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.GENDERS,
+					formatterKey: 'text',
+				},
+				{
+					key: 'visa_status',
+					value: '',
+					label: 'job_seeker.visa_status',
+					options: [],
+					validations: {
+						exists: true,
+					},
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.VISA_STATUSES,
+					formatterKey: 'text',
+				},
+				{
+					key: 'residency_id',
+					value: '',
+					label: 'job_seeker.residency_id_new',
+					validations: {
+						exists: true,
+					},
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					formatterKey: 'text',
+				},
+				{
+					key: 'date_of_birth',
+					label: 'job_seeker.date_of_birth',
+					value: '',
+					validations: {
+						exists: true,
+						max: generateDateObject(new Date()),
+					},
+					type: INPUT_BUILDER_TYPES.DATE,
+					formatterKey: 'date',
+				},
+				{
+					key: 'home_address',
+					value: '',
+					label: 'job_seeker.home_address',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					formatterKey: 'text',
+				},
+				{
+					key: 'driving_license',
+					value: false,
+					type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+					label: 'job_seeker.driving_license',
+					config: {
+						classes: 'mt-2',
+					},
+					options: [
+						{ _id: 'true', option: 'true', label: 'fields_list.true' },
+						{ _id: 'false', option: 'false', label: 'fields_list.false' },
+					],
+					formatterKey: 'booleanType',
+				},
+				{
+					key: 'country_of_issue',
+					label: 'job_seeker.country_of_issue',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+					formatterKey: 'text',
+				},
+				{
+					key: 'employee_email',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					label: 'job_seeker.second_email',
+					formatterKey: 'text',
+					schemaConfig: {
+						dependsOnWebsiteSettingKeys: ['internal_database'],
+						fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					},
+				},
+				{
+					key: 'middle_name',
+					label: 'job_seeker.middle_name',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					formatterKey: 'text',
+					schemaConfig: {
+						dependsOnWebsiteSettingKeys: ['internal_database'],
+						fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					},
+				},
+				{
+					key: 'second_nationality',
+					label: 'job_seeker.second_nationality',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					validations: {
+						exists: false,
+					},
+					options: [],
+					dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+					formatterKey: 'text',
+					schemaConfig: {
+						dependsOnWebsiteSettingKeys: ['internal_database'],
+						fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					},
+				},
+				{
+					key: 'home_number',
+					label: 'job_seeker.home_number',
+					type: INPUT_BUILDER_TYPES.PHONE,
+					formatterKey: 'text',
+					schemaConfig: {
+						dependsOnWebsiteSettingKeys: ['internal_database'],
+						fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					},
+				},
+				{
+					key: 'national_security_id',
+					label: 'job_seeker.national_security_id',
+					type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+					formatterKey: 'text',
+					schemaConfig: {
+						dependsOnWebsiteSettingKeys: ['internal_database'],
+						fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					},
+				},
+				{
+					key: 'joining_date',
+					label: 'job_seeker.joining_date',
+					type: INPUT_BUILDER_TYPES.DATE,
+					formatterKey: 'date',
+					config: {
+						defaultEmpty: true,
+					},
+					schemaConfig: {
+						dependsOnWebsiteSettingKeys: ['internal_database'],
+						fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					},
+				},
+				{
+					key: 'languages',
+					label: 'languages',
+					is_card: true,
+					multiple: true,
+					type: 'composite',
+					config: {
+						translationsPrefix: 'fields_list',
+					},
+					formatterKey: 'language',
+					children: [
+						{
+							type: 'dropdown_values',
+							key: 'language',
+							label: 'language',
+							options: [],
+							validations: {
+								exists: true,
+							},
+							dropdown_values_key: 'languages',
+							dependency: [],
+							config: {
+								translationsPrefix: 'fields_list',
+								isFlat: true,
+								hideTopLabel: true,
+							},
+						},
+						{
+							type: 'dropdown_list',
+							key: 'level',
+							label: 'level',
+							options: [
+								{
+									_id: 'beginner',
+									option: 'beginner',
+								},
+								{
+									_id: 'intermediate',
+									option: 'intermediate',
+								},
+								{
+									_id: 'expert',
+									option: 'expert',
+								},
+							],
+							validations: {
+								exists: true,
+							},
+							config: {
+								hideTopLabel: true,
+								enum: true,
+								isFlat: true,
+								translationsPrefix: 'fields_list',
+							},
+							dependency: [],
+						},
+						{
+							key: 'expected_monthly_salary_percentage_range',
+							label: 'expected_monthly_salary_percentage_range',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							config: {
+								translationsPrefix: 'fields_list',
+							},
+						},
+						//TODO:: implement expected_monthly_salary_percentage new requirement
+						// ...((this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter()) && {
+						// 	expected_monthly_salary_percentage_range: { existed: false, type: PROFILE_FIELD_TYPES.DROPDOWN },
+						// }),
+					],
+				},
+			],
+			apiCallKey: 'personalInformation',
+		},
+		{
+			title: 'job_seeker.work_experiences',
+			section: 'work_experiences',
+			fields: [
+				{
+					key: 'work_experiences',
+					label: 'work_experiences',
+					type: 'composite',
+					multiple: true,
+					children: [
+						{
+							key: 'company',
+							label: 'job_seeker.company',
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'job',
+							label: 'job_seeker.job_title',
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'sector',
+							label: 'job_seeker.sector',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.SECTORS,
+							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'country',
+							label: 'job_seeker.country',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'city',
+							label: 'job_seeker.city',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.CITIES,
+							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'start_date',
+							label: 'job_seeker.start_date',
+							type: INPUT_BUILDER_TYPES.DATE,
+							formatterKey: 'date',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'end_date',
+							label: 'job_seeker.end_date',
+							type: INPUT_BUILDER_TYPES.DATE,
+							formatterKey: 'date',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'currently_working',
+							label: 'job_seeker.currently_working',
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+							value: 'false',
+							validations: {
+								exists: false,
+								isFloat: false,
+								isEmail: false,
+								isBoolean: true,
+							},
+							options: [
+								{ _id: 'true', option: 'true', label: 'fields_list.true' },
+								{ _id: 'false', option: 'false', label: 'fields_list.false' },
+							],
+							formatterKey: 'booleanType',
+						},
+						{
+							key: 'default',
+							label: 'job_seeker.default',
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+							value: false,
+							config: {
+								isSwitch: true,
+							},
+							options: [
+								{ _id: 'true', option: 'true', label: 'fields_list.true' },
+								{ _id: 'false', option: 'false', label: 'fields_list.false' },
+							],
+							formatterKey: 'booleanType',
+						},
+						{
+							key: 'roles_and_responsibilities',
+							label: 'job_seeker.roles_and_responsibilities',
+							type: INPUT_BUILDER_TYPES.FREE_TEXT,
+							schemaConfig: {
+								fullWidth: true,
+							},
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'project_field',
+							label: 'job_seeker.project_field',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							validations: {
+								exists: false,
+							},
+							options: [],
+							formatterKey: 'text',
+							dropdown_values_key: DROPDOWN_VALUES.PROJECT_FIELD,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+							schemaConfig: {
+								dependsOnWebsiteSettingKeys: ['internal_database'],
+								fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							},
+						},
+						{
+							key: 'project_sub_field',
+							label: 'job_seeker.project_subfield',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							validations: {
+								exists: false,
+							},
+							options: [],
+							formatterKey: 'text',
+
+							dropdown_values_key: DROPDOWN_VALUES.PROJECT_SUBFIELD,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+							schemaConfig: {
+								dependsOnWebsiteSettingKeys: ['internal_database'],
+								fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							},
+						},
+						{
+							key: 'project_product',
+							label: 'job_seeker.project_product',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							validations: {
+								exists: false,
+							},
+							formatterKey: 'text',
+
+							options: [],
+							dropdown_values_key: DROPDOWN_VALUES.PRODUCT,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+							schemaConfig: {
+								dependsOnWebsiteSettingKeys: ['internal_database'],
+								fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+							},
+						},
+						{
+							key: 'remark',
+							label: 'job_seeker.remark',
+							type: INPUT_BUILDER_TYPES.FREE_TEXT,
+							validations: {
+								exists: false,
+							},
+							formatterKey: 'text',
+							schemaConfig: {
+								dependsOnWebsiteSettingKeys: ['internal_database'],
+								fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+								fullWidth: true,
+							},
+						},
+					],
+				},
+			],
+			customView: {
+				mainTitle: { title: 'job', formatterKey: 'text' },
+				fields: [
+					{ fields: ['company'], formatterKey: 'text' },
+					{ fields: ['sector'], formatterKey: 'text' },
+					{
+						fields: ['country', 'city'],
+						separator: 'others.comma',
+						withSpacing: 'mr-1',
+						formatterKey: 'text',
+					},
+					{
+						fields: ['start_date', 'end_date'],
+						separator: '-',
+						withSpacing: 'mx-1',
+						formatterKey: 'date',
+					},
+					{
+						fields: ['currently_working'],
+						title: 'job_seeker.currently_working',
+						formatterKey: 'booleanType',
+					},
+					{
+						fields: ['default'],
+						title: 'job_seeker.default',
+						formatterKey: 'booleanType',
+					},
+					{
+						fields: ['roles_and_responsibilities'],
+						formatterKey: 'rolesAndResponsibilities',
+						isList: true,
+					},
+				],
+			},
+			apiCallKey: 'workExperiences',
+		},
+		{
+			title: 'job_seeker.summary',
+			fields: [
+				{
+					key: 'summary',
+					label: 'job_seeker.summary',
+					type: INPUT_BUILDER_TYPES.FREE_TEXT,
+					formatterKey: 'text',
+					schemaConfig: {
+						fullWidth: true,
+						hideSubTitle: true,
+					},
+					config: {
+						rows: 7,
+						autoResize: true,
+						maxRows: 20,
+					},
+					validations: {
+						exists: true,
+					},
+				},
+			],
+			fullWidth: true,
+			apiCallKey: 'summary',
+		},
+		{
+			title: 'job_seeker.education',
+			section: 'education_information',
+			fields: [
+				{
+					key: 'education_information',
+					label: 'education',
+					type: 'composite',
+					multiple: true,
+					children: [
+						{
+							key: 'country',
+							label: 'job_seeker.country',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'city',
+							label: 'job_seeker.city',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.CITIES,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'university_or_school',
+							label: 'job_seeker.university_or_school',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.UNIVERSITIES,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							config: {
+								isTagMenu: true,
+								canClearAll: true,
+								can_accept_custom_values: true,
+								submitNewValueOnInsert: true,
+								customTagHint: 'others.press_enter_to_add',
+							},
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'field_of_study',
+							label: 'job_seeker.field_of_study',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.STUDY_MAJORS,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'educational_qualification',
+							label: 'job_seeker.educational_qualification',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+							dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+							dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'grading_system',
+							label: 'job_seeker.grading_system',
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							options: GRADES.map(grade => {
+								return {
+									_id: `${grade}`,
+									option: `${grade}`,
+								};
+							}),
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'grade',
+							label: 'job_seeker.grade',
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							validations: {
+								isFloat: true,
+								exists: true,
+							},
+						},
+						{
+							key: 'start_date',
+							label: 'job_seeker.start_date',
+							type: INPUT_BUILDER_TYPES.DATE,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'end_date',
+							label: 'job_seeker.end_date',
+							type: INPUT_BUILDER_TYPES.DATE,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'currently_studying',
+							label: 'job_seeker.currently_studying',
+							type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+							validations: {
+								exists: true,
+								isFloat: false,
+								isEmail: false,
+								isBoolean: true,
+							},
+							options: [
+								{ _id: 'true', option: 'true', label: 'fields_list.true' },
+								{ _id: 'false', option: 'false', label: 'fields_list.false' },
+							],
+						},
+					],
+				},
+			],
+			customView: {
+				mainTitle: {
+					title: 'university_or_school',
+					formatterKey: 'text',
+				},
+				fields: [
+					{
+						fields: ['currently_studying'],
+						title: 'job_seeker.currently_studying',
+						formatterKey: 'booleanType',
+					},
+					{
+						fields: ['start_date', 'end_date'],
+						separator: '-',
+						withSpacing: 'mx-2',
+						formatterKey: 'date',
+					},
+					{
+						title: 'job_seeker.grading_system',
+						fields: ['grade', 'grading_system'],
+						separator: '/',
+						formatterKey: 'text',
+					},
+					{
+						fields: ['educational_qualification'],
+						formatterKey: 'text',
+					},
+					{ fields: ['field_of_study'], formatterKey: 'text' },
+					{
+						fields: ['city', 'country'],
+						separator: 'others.comma',
+						withSpacing: 'mr-1',
+						formatterKey: 'text',
+					},
+				],
+			},
+			apiCallKey: 'education',
+		},
+		{
+			title: 'job_seeker.certificates',
+			section: 'certificates',
+			fields: [
+				{
+					key: 'certificates',
+					label: 'Certificates',
+					type: 'composite',
+					multiple: true,
+					children: [
+						{
+							key: 'certificate',
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							label: 'fields_list.Certificate',
+							validations: { exists: true },
+						},
+						{
+							key: 'institute_name',
+							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+							label: 'job_seeker.institute_name',
+							validations: { exists: true },
+						},
+						{
+							key: 'start_date',
+							label: 'job_seeker.start_date',
+							value: '',
+							type: 'date',
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'end_date',
+							label: 'job_seeker.end_date',
+							value: '',
+							type: INPUT_BUILDER_TYPES.DATE,
+							validations: {
+								exists: true,
+							},
+						},
+						{
+							key: 'document',
+							label: 'fields_list.Document',
+							value: '',
+							type: INPUT_BUILDER_TYPES.UPLOAD,
+							config: {
+								hideTopLabel: true,
+								showPreviewContainer: true,
+								accept: '.pdf',
+								extensions: PDF_EXTENSIONS,
+								icon: 'ri-file-pdf-line',
+								fileMaxSize: '3',
+							},
+							schemaConfig: {
+								fullWidth: true,
+							},
+							validations: { exists: true },
+						},
+					],
+				},
+			],
+			apiCallKey: 'certificates',
+			customView: {
+				mainTitle: { title: 'certificate', formatterKey: 'text' },
+				fields: [
+					{ fields: ['institute_name'], formatterKey: 'text' },
+					{
+						fields: ['start_date', 'end_date'],
+						separator: '-',
+						withSpacing: 'mx-1',
+						formatterKey: 'date',
+					},
+				],
+				actionButton: {
+					icon: 'ri-eye-line',
+					label: 'job_seeker.view_certificate',
+					actionKey: 'downloadFile',
+				},
+			},
+		},
+		{
+			title: 'job_seeker.tags',
+			section: 'tags',
+			fields: [
+				{
+					key: 'tags',
+					label: 'job_seeker.tags_label',
+					value: '',
+					dataSource: 'tags',
+					config: {
+						isSearchable: true,
+						addTag: true,
+						multiple: true,
+					},
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					formatterKey: 'text',
+					schemaConfig: {
+						fullWidth: true,
+					},
+				},
+			],
+			apiCallKey: 'tags',
+			fullWidth: true,
+			modalTitle: 'job_seeker.create_tags',
+		},
+	];
+
+	getProfileSchema(): Schema[] {
+		return this.schema;
+	}
+}

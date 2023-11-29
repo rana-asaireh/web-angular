@@ -1,16 +1,6 @@
+@import 'variables.scss';
 .selected {
 	font-weight: bold;
 	background-color: var(--primary-100) !important;
 	color: var(--primary) !important;
-}
-::ng-deep {
-	hyr-countries-and-cities {
-		hyr-shared-filters {
-			form {
-				.status-container {
-					width: 12rem !important;
-				}
-			}
-		}
-	}
 }

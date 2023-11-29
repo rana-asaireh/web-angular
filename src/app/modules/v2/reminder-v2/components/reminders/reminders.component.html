@@ -18,12 +18,12 @@
 
 <div class="row mx-n1">
 	<div class="p-1 col-md-6" *ngFor="let reminder of remindersList?.docs">
-		<hyr-primary-card-wrapper [showHeader]="false">
+		<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 			<ng-template #itemTemplate>
-				<div class="d-flex justify-content-between align-items-md-center text-left">
-					<div class="d-flex flex-wrap">
+				<div class="d-flex justify-content-between text-left">
+					<div class="d-xxl-flex flex-wrap">
 						<div
-							class="d-flex justify-content-center rounded-lg align-items-center icon-container bg-primary-100 text-primary mr-2 mb-2 mb-md-0"
+							class="d-flex justify-content-center rounded-lg align-items-center icon-container bg-primary-100 text-primary mr-2 mb-2"
 						>
 							<i class="ri-notification-3-line"></i>
 						</div>
@@ -31,7 +31,7 @@
 							<p class="m-0 font-weight-bold">{{ getReminderAction(reminder) }}</p>
 							<div class="mt-1 text-color">
 								{{ 'settings.created_on' | translate }}:
-								{{ getReminderCreationDate(reminder) | localizedDate: 'd MMM, y' }}
+								<hyr-date [date]="getReminderCreationDate(reminder)" formatType="date"></hyr-date>
 							</div>
 						</div>
 					</div>
@@ -55,7 +55,7 @@
 	</div>
 	<div class="col-12">
 		<hyr-pagination
-			*ngIf="remindersList && remindersList.totalPages > 1"
+			*ngIf="remindersList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

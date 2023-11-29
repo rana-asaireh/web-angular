@@ -19,7 +19,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
-import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
@@ -56,7 +55,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	ApplicationRatioCardInfoSchema!: InfoSectionCard;
 	numberOfDaysOpenCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
-
+	type = JOBS_TABS.PUBLISHED_JOBS;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private modalService: NgbModal,
@@ -88,7 +87,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges.jobPost.currentValue) {
+		if (simpleChanges?.jobPost?.currentValue) {
 			this.lastStage =
 				simpleChanges.jobPost.currentValue.stages_clone?.find(
 					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,
@@ -227,7 +226,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 		for (const status of this.jobPost.status_history) {
-			if (status.status.name === JOB_STATUS.PUBLISHED_ACTIVE) {
+			if (status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE) {
 				publishedActiveDate = new Date(status.at);
 				isPreviousPublishedJobIsActive = true;
 			} else if (isPreviousPublishedJobIsActive) {
@@ -252,12 +251,5 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	jobPostUpdated(): void {
 		this.loadJobPost();
-	}
-
-	openModal(jobPost: JobPost): void {
-		const modal = this.modalService.open(JobActionsComponent, { size: 'sm' });
-		modal.componentInstance.type = JOBS_TABS.PUBLISHED_JOBS;
-		modal.componentInstance.jobPost = jobPost;
-		modal.componentInstance.websiteSettings = this.websiteSettings;
 	}
 }

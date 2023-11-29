@@ -81,6 +81,7 @@
         "remove": "حذف",
         "remove_upload_key": "حذف {{label}}",
         "upload_key": "تحميل {{label}}",
+        "upload": "تحميل",
         "not_found": "غير متاح",
         "range_from": "تتراوح من",
         "range_to": "النطاق إلى",
@@ -162,7 +163,6 @@
         "copy":"نسخ",
         "copied":"تم النسخ",
         "unable_to_copy_text":"لا يمكن نسخ النص",
-         "alert":"تنبيه",
          "crop":"قص",
         "no_form_found":"لم يتم العثور على النموذج ",
         "proceed_anyway": "المتابعة على أي حال",
@@ -176,7 +176,18 @@
         "am":"صباحاً",
         "system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {{days}} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك.",
         "renew":"تجديد",
-        "comma":"،",
-        "warning": "تنويه"
+        "warning": "تنويه",
+        "restore": "استرجاع",
+        "view_details":"مشاهدة التفاصيل",
+        "copy_url": "نسخ الرابط",
+        "data_not_allowed": "البيانات التي تحاول ادخالها غير مسموحة",
+        "more":"مزيد",
+        "all_documents": "كل الملفات",
+        "create_new": "انشاء جديد",
+        "update_changes": "تحديث التغييرات",
+        "finish":"إنهاء",
+        "type_something":"اطبع شيئا",
+        "job_seeker":"باحث عن عمل",
+        "logo":"الشعار"
     }
 }

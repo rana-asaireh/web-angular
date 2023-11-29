@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant, Applicants } from '@shared/models/applicant';
@@ -21,6 +21,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { ChecklistWithUploadModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { Stage } from '@shared/models/stages.model';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-advanced-shared-applicants-v2',
@@ -28,9 +29,11 @@ import { Stage } from '@shared/models/stages.model';
 	styleUrls: ['./advanced-shared-applicants-v2.component.scss'],
 })
 export class AdvancedSharedApplicantsV2Component implements OnInit {
+	@ViewChild('sharedApplicantFilterBuilder') sharedApplicantFilterBuilder!: SearchSchemaBuilderComponent;
 	applicantsList!: Applicants;
 	defaultCurrency = '';
 	currentLanguage = LANGUAGE.EN;
+	formGroup: FormGroup = new FormGroup({});
 	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
 	actions = [
@@ -50,13 +53,16 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		key: 'shared_date',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		label: '',
-		options: [
-			{ _id: '1', option: 'shared_date:1', label: this.translateService.instant('others.asc') },
-			{ _id: '2', option: 'shared_date:-1', label: this.translateService.instant('others.desc') },
-		],
+		config: {
+			isNgbRadio: true,
+			values: [
+				{ value: 'shared_date:1', label: this.translateService.instant('others.asc') },
+				{ value: 'shared_date:-1', label: this.translateService.instant('others.desc') },
+			],
+		},
 		answer: ['shared_date:-1'],
 	};
-
+	numberOfSkillsToShow = 5;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		private websiteSettingsService: WebsiteSettingsService,
@@ -77,6 +83,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.searchQuery.page = this.paginationService.pagination.page;
 			this.searchQuery.sort = params.get('sort') || 'shared_date:-1';
 			this.sortInput.answer = [this.searchQuery.sort];
+			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });
 			this.getApplicantsList();
 		});
 	}
@@ -118,12 +125,12 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.sharedApplicantFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getApplicantsList();
 		}

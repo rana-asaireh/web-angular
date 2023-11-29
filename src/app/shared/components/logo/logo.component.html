@@ -1,5 +1,5 @@
 <ng-container *ngIf="!failedToLoadImage && logoFullPath; else defaultProfileIcon">
-	<a *ngIf="clickable && clickable !== 'false'" href="/" class="d-flex py-2">
+	<a *ngIf="clickable && clickable !== 'false'" href="/" class="d-flex">
 		<img [src]="logoFullPath" (error)="failedToLoadImage = true" />
 	</a>
 	<span *ngIf="!clickable || clickable === 'false'" class="d-flex">
@@ -7,5 +7,5 @@
 	</span>
 </ng-container>
 <ng-template #defaultProfileIcon>
-	<i class="ri-building-4-line fs-29 default-icon"></i>
+	<i class="ri-building-4-line fs-29 default-icon d-flex px-lg-3 align-items-center jusitify-content-center"></i>
 </ng-template>

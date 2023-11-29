@@ -11,24 +11,17 @@
 
 			<div class="p-4">
 				<div class="d-flex flex-column mb-3">
-					<span class="text-heading font-weight-bold mb-2">{{ offerLetterItem.name }}</span>
+					<span
+						class="text-heading font-weight-bold mb-2 text-truncate-one-line text-wrap"
+						[ngbTooltip]="offerLetterItem.name"
+						placement="top"
+					>
+						{{ offerLetterItem.name }}</span
+					>
 					<div class="mb-1 fs-14">
-						<span class="text-color"> {{ 'settings.created_on' | translate }}</span>
-						<span class="text-heading">
-							{{ offerLetterItem.created_at | localizedDate: 'd MMMM, y' }}
-						</span>
-					</div>
-
-					<div class="fs-14">
-						<span class="text-color"> {{ 'settings.offer_settings.offer_type' | translate }}:</span>
-						<span class="text-heading">
-							{{
-								(offerLetterItem.is_document
-									? 'settings.offer_settings.offer_type.document'
-									: 'settings.offer_settings.offer_type.text'
-								) | translate
-							}}
-						</span>
+						<span class="text-color mr-1"> {{ 'settings.created_on' | translate }}</span>
+						<hyr-date class="text-heading" [date]="offerLetterItem.created_at" formatType="date">
+						</hyr-date>
 					</div>
 				</div>
 

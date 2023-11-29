@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -29,12 +29,15 @@ import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
 	styleUrls: ['./stages-v2.component.scss'],
 })
 export class StagesV2Component implements OnInit, OnDestroy {
+	@ViewChild('stagesFilterBuilder') stagesFilterBuilder!: SearchSchemaBuilderComponent;
+
 	stagesList: Stage[] = [];
 	actions: string[] = [];
 	applicantsList!: Applicants;
@@ -119,6 +122,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			this.selectedApplicantsIds = [];
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
@@ -187,6 +191,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.activeStage = this.stagesList.find(stage => stage._id === this.selectedStageInUrl) || this.defaultStage;
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
+		this.checkAndFillInterviewStageActions();
 	}
 
 	getStage(actionName: string): Stage | null {
@@ -203,22 +208,20 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	}
 
 	stageSelected(stage: Stage): void {
+		// if it's the same stage don't do anything as it's not new.
+		if (this.activeStage === stage) {
+			return;
+		}
 		this.stageUpdated = true;
 		this.selectedApplicantsIds = [];
 		this.selectedApplicantsIdsForBulkInterview = [];
 		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
+		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
-		if (this.interviewStage) {
-			this.selectionActions.push({
-				key: BULK_ACTIONS.INTERVIEW,
-				label: 'talent_acquisition.bulk_interview',
-				roles: [FIXED_ROLES.recruiter.key],
-			});
-		}
-		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
+		this.checkAndFillInterviewStageActions();
 	}
 
 	getApplicantsList(
@@ -278,7 +281,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 
@@ -327,6 +329,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		if (this.leftSideFilterFormValue) {
 			this.leftSideFilterFormValue.isOnLoad = false;
 		}
+		console.log(this.questionnaireFilters);
 	}
 
 	closeModal(): void {
@@ -361,6 +364,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		caused_by?: string;
 		notify_candidate?: boolean;
 		bulk_back_to_stage: boolean;
+		file_upload_selected_applicantsIds?: string[];
 	}): void {
 		const params = {};
 		if ($event.filter) {
@@ -387,7 +391,10 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			current_application_stage: this.activeStage._id,
 			job_post: this.jobId,
 			selection_criteria: $event.selectionCriteria,
-			selected_applications: this.selectedApplicantsIds,
+			selected_applications:
+				$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
+					? $event.file_upload_selected_applicantsIds
+					: this.selectedApplicantsIds,
 			all_applications: !!this.selectedAll,
 			search_query: this.searchQuery,
 			rejection_reason: $event.rejection_reason,
@@ -416,6 +423,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	searchReset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.stagesFilterBuilder.reset();
 		this.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getApplicantsList(this.jobId, this.activeStage?._id, 1, this.urlParams);
@@ -503,6 +511,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	openBulkInterview(allowedSelectedIds: number): void {
 		const modalReference = this.modalService.open(InterviewActionComponent, {
 			centered: true,
+			size: 'lg',
 		});
 		modalReference.componentInstance.editMode = true;
 		modalReference.componentInstance.bulkInterview = true;
@@ -596,7 +605,32 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		});
 	}
 
+	checkAndFillInterviewStageActions(): void {
+		const interviewBulkFeedbackObject = {
+			key: BULK_ACTIONS.INTERVIEW,
+			label: 'talent_acquisition.bulk_interview',
+			roles: [FIXED_ROLES.recruiter.key],
+		};
+		if (
+			this.interviewStage &&
+			!this.selectionActions.some(action => action.key === interviewBulkFeedbackObject.key)
+		) {
+			this.selectionActions.push(interviewBulkFeedbackObject);
+		}
+	}
+
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
+	}
+
+	checkIfInterviewStage(): void {
+		const bulkInterviewObject = {
+			key: BULK_ACTIONS.INTERVIEW,
+			label: 'talent_acquisition.bulk_interview_scheduling',
+			roles: [FIXED_ROLES.recruiter.key],
+		};
+		if (this.interviewStage && !this.selectionActions.includes(bulkInterviewObject)) {
+			this.selectionActions.push(bulkInterviewObject);
+		}
 	}
 }

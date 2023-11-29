@@ -31,6 +31,7 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 	};
 	pagination: Pagination = getPaginationInitials();
 	selectedFolderId = '';
+	selectedFolderIndex = 0;
 	folderToEditId = '';
 	showNoSelectedFolderMsg = false;
 	form = new FormGroup({});
@@ -87,9 +88,10 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 		this.createNewFolderModalReference?.dismiss();
 	}
 
-	folderCLicked(folder: Folder): void {
+	folderCLicked(folder: Folder, index: number): void {
 		this.selectedFolderId = folder._id;
 		this.showNoSelectedFolderMsg = false;
+		this.selectedFolderIndex = index;
 	}
 
 	moveToFolder(): void {

@@ -1,37 +1,13 @@
-<div class="d-flex">
-	<div>
-		<!-- TODO: get admin profile image -->
-		<!-- <img  class="reviewer-image rounded-circle" src="" alt="reviewr image"> -->
-		<div class="rounded-circle border p-2">
-			<span
-				class="reviewer-image text-primary fs-26 material-icons d-flex justify-content-center align-items-center"
-				>person_outline</span
-			>
-		</div>
+<div class="d-flex flex-column w-100">
+	<span class="font-weight-bold">{{ profileFields.by | fullName }}</span>
+	<div class="text-body-color" *ngIf="profileFields?.by?.roles?.length">
+		<span *ngFor="let role of profileFields?.by?.roles; let i = index">
+			{{ role?.name }}
+			<span *ngIf="role?.name && i < profileFields?.by?.roles.length - 1">|</span>
+		</span>
 	</div>
-	<div class="d-flex flex-column my-1 ml-2 w-100">
-		<!-- header -->
-		<div class="d-flex justify-content-between">
-			<div class="d-flex flex-column">
-				<span class="font-weight-bold">{{ profileFields.by | fullName }}</span>
-				<div class="text-body-color">
-					<span *ngFor="let role of profileFields?.by?.roles; let i = index">
-						{{ role?.name }}
-						<span *ngIf="role?.name && i < profileFields?.by?.roles.length - 1">|</span>
-					</span>
-				</div>
-			</div>
-			<div class="d-flex flex-column review-rating">
-				<hyr-rating
-					[rate]="profileFields.rating"
-					class="text-primary"
-					[classes]="['text-primary']"
-				></hyr-rating>
-				<span>{{ 'talent_acquisition.fields_rating' | translate: { rating: profileFields.rating } }}</span>
-			</div>
-		</div>
-		<div class="bg-body px-2 py-1 font-italic border text-body-color fs-14 rating-review">
-			{{ profileFields.comment }}
-		</div>
+	<hyr-rating [rate]="profileFields.rating" [classes]="['fs-25']" [showText]="true"> </hyr-rating>
+	<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content">
+		{{ profileFields.comment }}
 	</div>
 </div>

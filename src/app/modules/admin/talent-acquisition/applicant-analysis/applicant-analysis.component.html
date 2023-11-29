@@ -1,70 +1,136 @@
 <div class="d-flex justify-content-between border-bottom py-2 mb-3">
 	<div class="fs-20 text-headings">{{ 'talent_acquisition.applicant_analysis' | translate }}</div>
-	<div class="d-flex">
-		<hyr-button label="others.print" (clicked)="print()"> </hyr-button>
-		<hyr-button label="talent_acquisition.back" (clicked)="goBack()"> </hyr-button>
+	<div class="d-flex gap-1">
+		<hyr-button label="others.print" type="btn-secondary" icon="ri-printer-fill" (clicked)="print()"> </hyr-button>
+		<hyr-back></hyr-back>
 	</div>
 </div>
 
 <div id="analytics-area">
-	<div class="d-md-flex flex-md-wrap row-cols-md-3 mx-n2">
-		<div class="w-100 p-2" *ngFor="let analysisItem of analysisData?.mainBarsData">
-			<div class="bg-white primary-radius light-shadow h-100">
-				<hyr-analysis-bars [analysisItem]="analysisItem"></hyr-analysis-bars>
-			</div>
+	<div class="d-flex flex-wrap row-gap-2">
+		<div class="col-12 col-lg-6 col-xxl-4 px-2" *ngFor="let analysisItem of applicationsStats">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
+				<ng-template #headerTemplate>
+					<span class="font-weight-bolder">{{ analysisItem.name | translate }}</span>
+				</ng-template>
+				<ng-template #itemTemplate>
+					<div class="py-4" [ngClass]="{ 'px-2': analysisItem.name === 'dashboard.by_gender' }">
+						<hyr-analysis-bars
+							*ngIf="analysisItem.name !== 'dashboard.by_gender'"
+							[analysisItem]="analysisItem.path"
+							itemsRowGap="row-gap-3"
+							itemRowGap="row-gap-1"
+							[textBold]="true"
+							[total]="analysisData?.percentages?.total"
+						></hyr-analysis-bars>
+						<hyr-gender-cards
+							*ngIf="analysisItem.name === 'dashboard.by_gender'"
+							[genderData]="analysisItem?.path"
+							[total]="analysisItem?.total"
+						>
+						</hyr-gender-cards>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
 	</div>
-	<div class="mt-2">
-		<div class="bg-white pb-3">
-			<div class="p-3 font-weight-bold text-center border-bottom mb-2">
-				{{ 'talent_acquisition.funnel_analytics' | translate }}
-			</div>
-			<div class="d-md-flex row-cols-md-3 align-items-center align-items-lg-stretch justify-content-between">
-				<ng-container *ngFor="let analysisItem of analysisData?.otherBarsData">
+	<div class="d-flex flex-wrap py-3 row-gap-2">
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
+				<ng-template #headerTemplate>
+					<span class="font-weight-bolder">{{ 'dashboard.recruitment_funnel' | translate }}</span>
+				</ng-template>
+				<ng-template #itemTemplate>
+					<hyr-stairs-chart [analysisItem]="analysisData?.recruitment_funnel"></hyr-stairs-chart>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
+				<ng-template #headerTemplate>
+					<span class="font-weight-bolder">{{ 'dashboard.length_of_recruitment_process' | translate }}</span>
+				</ng-template>
+				<ng-template #itemTemplate>
+					<hyr-droplet-info-list
+						[items]="[analysisData?.length_of_recruitment_process]"
+					></hyr-droplet-info-list>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
+				<ng-template #headerTemplate>
+					<span class="font-weight-bolder">{{ 'dashboard.recruitment_funnel' | translate }}</span>
+				</ng-template>
+				<ng-template #itemTemplate>
+					<hyr-cards-with-percentages
+						[data]="analysisData?.recruitment_funnel"
+						[currentLang]="currentLang"
+					></hyr-cards-with-percentages>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
+			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false" [showHeader]="false">
+				<ng-template #itemTemplate>
 					<div
-						class="primary-radius bg-white w-100 px-2 mb-2 mb-md-0"
-						*ngIf="analysisItem.name === talentAcquisitionService.MORE_ANALYSIS.REVIEWED_STAGES"
+						class="d-flex flex-column justify-content-center align-items-center text-center primary-border p-5 w-100 h-100"
 					>
-						<div class="primary-border h-100 p-4">
-							<hyr-stairs-chart [analysisItem]="analysisItem"></hyr-stairs-chart>
-						</div>
+						<hyr-circle-progress-bar
+							[value]="analysisData?.success_ratio"
+							size="lg"
+						></hyr-circle-progress-bar>
+						<label class="mt-2 font-weight-bold text-black fs-16">{{
+							'talent_acquisition.success_ratio' | translate
+						}}</label>
 					</div>
-					<div
-						class="d-flex bg-white primary-radius w-100 px-2 px-md-0 mb-2 mb-md-0"
-						*ngIf="analysisItem.name === talentAcquisitionService.MORE_ANALYSIS.SUCCESS_RATIO"
-					>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-column align-items-center justify-content-center h-100 py-5">
 						<div
-							class="d-flex flex-column justify-content-center align-items-center text-center primary-border py-4 w-100 h-100"
+							class="d-flex flex-wrap align-items-center fs-32 font-weight-bold gap-1"
+							*ngIf="analysisData?.avg_cost_per_hire?.avg_cost_per_hire"
 						>
-							<hyr-circle-progress-bar [value]="analysisItem.values" size="lg"></hyr-circle-progress-bar>
-							<label class="mt-2 font-weight-bold text-black fs-16">{{
-								'talent_acquisition.success_ratio' | translate
-							}}</label>
-						</div>
-					</div>
-					<div
-						class="d-flex flex-column justify-content-between w-100 px-2 mb-2 mb-md-0"
-						*ngIf="analysisItem.name === talentAcquisitionService.MORE_ANALYSIS.DAYS_TO_HIRE"
-					>
-						<div
-							class="d-flex flex-column align-items-center justify-content-center bg-white primary-radius font-weight-bold primary-border h-50 p-3"
-						>
-							<label class="fs-14">{{
-								'talent_acquisition.average_cost_hired_candidates' | translate
-							}}</label>
-							<span class="fs-24 font-weight-bold gray-text">-</span>
-						</div>
-						<div
-							class="d-flex flex-column align-items-center justify-content-center bg-white primary-radius font-weight-bold primary-border h-50 p-3 mt-2 mb-3 mb-lg-0"
-						>
-							<label class="fs-14">{{ 'talent_acquisition.days_to_hire' | translate }}</label>
-							<span class="fs-24 font-weight-bold gray-text">{{
-								analysisItem?.values | number: NUMBER_ROUND_2_DIGITS
+							<span
+								>{{analysisData?.avg_cost_per_hire?.currency?.[0]?.abbreviation || systemDefaultCurrency }}</span
+							>
+							<span class="gray-text">{{
+								analysisData?.avg_cost_per_hire?.avg_cost_per_hire | number: NUMBER_ROUND_2_DIGITS
 							}}</span>
 						</div>
+						<span
+							*ngIf="!analysisData?.avg_cost_per_hire?.avg_cost_per_hire"
+							class="fs-32 font-weight-bold"
+							>{{ 'others.not_found' | translate }}</span
+						>
+						<label class="fs-14 mb-0 mt-2">{{
+							'talent_acquisition.average_cost_hired_candidates' | translate
+						}}</label>
 					</div>
-				</ng-container>
-			</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+				<ng-template #itemTemplate>
+					<div class="d-flex flex-column align-items-center justify-content-center h-100 py-5">
+						<span class="fs-32 font-weight-bold gray-text">
+							<span *ngIf="analysisData?.days_to_hire !== NOT_AVAILABLE">{{
+								analysisData?.days_to_hire | number: NUMBER_ROUND_2_DIGITS
+							}}</span>
+							<span *ngIf="analysisData?.days_to_hire === NOT_AVAILABLE">{{
+								'others.not_found' | translate
+							}}</span>
+						</span>
+						<label class="fs-14 mb-0 mt-2">{{ 'talent_acquisition.days_to_hire' | translate }}</label>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
 		</div>
 	</div>
 </div>

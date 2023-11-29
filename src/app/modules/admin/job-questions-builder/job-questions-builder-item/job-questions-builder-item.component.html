@@ -5,7 +5,7 @@
 				<div class="text-heading font-weight-bolder text-wrap">{{ jobQuestionsGroupItem.name }}</div>
 				<div class="fs-12 text-color my-1">
 					{{ 'settings.questions_builder.created_on' | translate }}
-					{{ jobQuestionsGroupItem.created_at | localizedDate: 'd MMMM, y' }}
+					<hyr-date [date]="jobQuestionsGroupItem.created_at" formatType="date"></hyr-date>
 				</div>
 				<hyr-update-delete-restore
 					[canDelete]="canDelete && !jobQuestionsGroupItem.deleted"
@@ -20,7 +20,7 @@
 			<div>
 				<hyr-fade-card-wrapper>
 					<ng-template #bodyTemplate>
-						<div class="d-flex align-items-center justify-content-center fs-24">
+						<div class="d-flex align-items-center justify-content-center fs-24 w-100">
 							{{ jobQuestionsGroupItem.questions.length }}
 						</div>
 					</ng-template>

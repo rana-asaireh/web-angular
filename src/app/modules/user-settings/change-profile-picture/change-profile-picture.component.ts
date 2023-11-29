@@ -30,7 +30,7 @@ export class ChangeProfilePictureComponent implements OnInit {
 			accept: 'image/*',
 			extensions: IMAGE_EXTENSIONS,
 			hideTopLabel: true,
-			icon: 'upload_file',
+			icon: 'ri-image-line',
 			classes: 'text-primary fs-40',
 			mainHint: 'user_settings.change_profile_picture',
 			disableDeleteButton: false,

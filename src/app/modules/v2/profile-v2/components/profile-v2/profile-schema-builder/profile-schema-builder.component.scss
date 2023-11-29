@@ -1,3 +1,4 @@
+@import 'variables.scss';
 :host::ng-deep {
 	#card-body-container > .custom-view-container:last-child {
 		margin: 0px !important;
@@ -8,5 +9,10 @@
 	list-style-type: square;
 	& > li::marker {
 		color: var(--primary);
+	}
+}
+@media (min-width: $lg) {
+	.tags-container {
+		max-width: 200px;
 	}
 }

@@ -1,64 +1,52 @@
-<div class="row no-gutters">
-	<div class="col-md-5" *ngIf="jobItem && activeOffer">
-		<div
-			class="d-flex flex-column align-items-center text-capitalize w-100 py-4 justify-content-center col-md-5 mt-5 bg-body"
-			*ngIf="!activeOffer.shared_with_candidate"
-		>
-			<span class="material-icons fs-60"> description </span>
-			<span class="font-weight-bold text-center w-100">
-				{{ 'job_seeker.no_shared_offers' | translate }}
-			</span>
+<div class="d-flex flex-wrap no-gutters p-3 row-gap-3 text-left" *ngIf="jobItem && activeOffer">
+	<div class="d-flex flex-wrap align-items-center" *ngIf="!activeOffer.shared_with_candidate">
+		<div class="d-flex align-items-center bg-gray-700-light px-2 py-1 rounded">
+			<i class="ri-article-line fs-24"></i>
 		</div>
-		<div *ngIf="activeOffer.shared_with_candidate && checkIfCanSeeOffer()">
-			<h6>{{ 'job_seeker.employer_feedback' | translate }}</h6>
-			<div class="mt-4">
-				<div class="d-flex flex-row p-3 mt-3 bg-body">
-					<div class="d-flex align-items-center bg-light-blue p-3 primary-radius">
-						<span class="material-icons fs-64 text-primary"> description </span>
-					</div>
-					<div class="d-flex flex-column justify-content-center mx-2 mx-md-4">
-						<h6>{{ 'job_seeker.offer_letter' | translate }}</h6>
-						<hyr-button label="job_seeker.preview" (clicked)="previewOffer()"></hyr-button>
-						<div class="fs-13">
-							<span>{{ 'job_seeker.shared_at' | translate }}: </span>
-							<span>
-								{{ activeOffer.approved_by_jobseeker.shared_at | localizedDate: 'd MMM, y h:mm a' }}
-							</span>
-						</div>
-					</div>
+		<span class="font-weight-bold mx-2">
+			{{ 'job_seeker.no_shared_offers_new' | translate }}
+		</span>
+	</div>
+	<div *ngIf="activeOffer.shared_with_candidate && checkIfCanSeeOffer()">
+		<div class="d-flex">
+			<div class="d-flex align-items-center bg-primary-5 px-2 rounded">
+				<i class="ri-article-line fs-24 text-primary"></i>
+			</div>
+			<div class="d-flex flex-column justify-content-center mx-2">
+				<h6 class="text-capitalize mb-1">{{ stageName }}</h6>
+				<div class="fs-14 text-color">
+					<span>{{ 'job_seeker.shared_at' | translate }}: </span>
+					<hyr-date [date]="activeOffer.approved_by_jobseeker.shared_at"></hyr-date>
 				</div>
 			</div>
 		</div>
-		<div
-			class="d-flex align-items-center alert alert-info mt-2"
-			role="alert"
-			*ngIf="
-				activeOffer.shared_with_candidate &&
-				!checkIfCanSeeOffer() &&
-				this.currentStage?.candidate_signature_required &&
-				this.activeOffer?.approved_by_jobseeker?.approved === 1
-			"
-		>
-			<span class="material-icons text-success fs-14" aria-hidden="true"> check_circle </span>
-			<div class="px-2">
-				{{ 'job_seeker.offer_signed_on_site' | translate }}
-			</div>
-		</div>
-		<div class="w-100 mt-4 pt-4">
-			<div class="d-flex align-items-center" *ngIf="activeOffer.approved_by_jobseeker.approved === 1">
-				<span class="material-icons text-success" aria-hidden="true"> check_circle </span>
-				<span class="text-success font-weight-bold">{{ 'job_seeker.accepted' | translate }}</span>
-			</div>
-			<div class="d-flex align-items-center" *ngIf="activeOffer.approved_by_jobseeker.approved === 0">
-				<span class="material-icons text-danger fs-18"> cancel </span>
-				<span class="text-danger font-weight-bold">{{ 'job_seeker.rejected' | translate }} </span>
-			</div>
+	</div>
+	<div
+		class="d-flex align-items-center alert alert-info mt-2"
+		role="alert"
+		*ngIf="
+			activeOffer.shared_with_candidate &&
+			!checkIfCanSeeOffer() &&
+			this.currentStage?.candidate_signature_required &&
+			this.activeOffer?.approved_by_jobseeker?.approved === 1
+		"
+	>
+		<span class="material-icons text-success fs-14" aria-hidden="true"> check_circle </span>
+		<div class="px-2">
+			{{ 'job_seeker.offer_signed_on_site' | translate }}
 		</div>
 	</div>
 
-	<div class="w-100 border-top mt-4 pt-4" *ngIf="jobItem && activeOffer">
-		<div
-			class="d-flex"
+	<div class="d-flex ml-lg-auto gap-1 w-lg-100 flex-wrap">
+		<hyr-button
+			label="job_seeker.preview"
+			type="btn-secondary"
+			[block]="true"
+			class="w-lg-100"
+			*ngIf="activeOffer.shared_with_candidate && checkIfCanSeeOffer()"
+			(clicked)="previewOffer()"
+		></hyr-button>
+		<ng-container
 			*ngIf="
 				(activeOffer.shared_with_approvers &&
 					activeOffer.approved_by_approvers === 1 &&
@@ -70,20 +58,38 @@
 			"
 		>
 			<hyr-button
-				label="job_seeker.reject_offer"
+				[label]="'job_seeker.stage_name_reject_offer' |translate:{ stageName }"
 				(clicked)="openRejectModal()"
 				*ngIf="isOfferActionButtonShown"
+				[block]="true"
+				class="w-lg-100"
+				type="btn-secondary"
 				[disabled]="isActionButtonDisabled"
 			></hyr-button>
 			<hyr-button
-				label="job_seeker.accept_offer"
+				[label]="'job_seeker.stage_name_accept_offer'  |translate:{ stageName }"
 				(clicked)="openAcceptOfferModal(activeOffer._id)"
 				*ngIf="isOfferActionButtonShown"
 				[disabled]="isActionButtonDisabled"
+				[block]="true"
+				class="w-lg-100"
 			></hyr-button>
+		</ng-container>
+	</div>
+	<div
+		class="w-100 border-top mt-4 pt-4"
+		*ngIf="activeOffer.approved_by_jobseeker.approved === 1 || activeOffer.approved_by_jobseeker.approved === 0"
+	>
+		<div class="d-flex align-items-center" *ngIf="activeOffer.approved_by_jobseeker.approved === 1">
+			<i class="ri-checkbox-circle-fill text-success fs-18 mr-1" aria-hidden="true"></i>
+
+			<span class="text-success font-weight-bold">{{ 'job_seeker.accepted' | translate }}</span>
+		</div>
+		<div class="d-flex align-items-center" *ngIf="activeOffer.approved_by_jobseeker.approved === 0">
+			<i class="ri-close-circle-fill text-danger fs-18 mr-1"> </i>
+			<span class="text-danger font-weight-bold">{{ 'job_seeker.rejected' | translate }} </span>
 		</div>
 	</div>
-
 	<ng-template #reasonModal>
 		<hyr-reason-input-modal
 			[enableNotifyCandidate]="false"

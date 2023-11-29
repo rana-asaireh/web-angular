@@ -22,13 +22,11 @@
 				<span *ngIf="approver?.approved === SHARED_ITEM_STATUS.REJECTED">
 					{{ 'talent_acquisition.rejected' | translate }} {{ 'talent_acquisition.on' | translate }}
 				</span>
-				<span>
-					{{ approver?.action_at | localizedDate: 'd MMM, y  h:mm a' }}
-				</span>
+				<hyr-date [date]="approver?.action_at"></hyr-date>
 				<span
 					*ngIf="approver?.approved === SHARED_ITEM_STATUS.REJECTED"
 					(click)="reasonClicked.emit()"
-					class="cursor-pointer font-weight-bolder text-black"
+					class="cursor-pointer"
 				>
 					({{ 'talent_acquisition.reason' | translate }} {{ 'others.question_mark' | translate }})
 				</span>

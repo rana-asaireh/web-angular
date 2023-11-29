@@ -14,6 +14,10 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { TagsService } from '@v2/profile-v2/services/tags.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { TranslateService } from '@ngx-translate/core';
+import { APPLICATION_STAGES } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -33,6 +37,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() interviewStage = false;
 	@Input() query: any;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() activeStage!: Stage;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
 	@Output() candidateMovedToNextStage = new EventEmitter();
@@ -51,6 +56,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+	numberOfSkillsToShow = 3;
+	APPLICATION_STAGES = APPLICATION_STAGES;
 
 	constructor(
 		private router: Router,
@@ -58,6 +65,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private tagsService: TagsService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -68,7 +77,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.canViewApplicantDetails =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
 			this.hasPendingInterview = true;
@@ -112,8 +120,15 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	}
 
 	confirmRemoveTag(index: number): void {
-		this.applicantData.jobseeker.tags.splice(index as number, 1);
-		this.submitTags(this.applicantData.jobseeker.tags);
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			`talent_acquisition.are_you_sure_want_to_remove_this_tag`,
+		);
+		modal.componentInstance.header = this.translateService.instant(`man_power_plan.delete`);
+		modal.result.then(() => {
+			this.applicantData.jobseeker.tags.splice(index as number, 1);
+			this.submitTags(this.applicantData.jobseeker.tags);
+		});
 	}
 
 	showAddTagsModal(): void {
@@ -129,27 +144,11 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		}
 		return false;
 	}
-	concatenateTags($event: any): void {
+
+	generateTags($event: any): void {
 		this.isTagSubmitButtonDisabled = true;
-		if ($event.tags.length) {
-			$event.tags = $event.tags.map((tag: any) => {
-				if (typeof tag === 'string') {
-					return { name: tag };
-				}
-				return {
-					name: tag?.label,
-				};
-			});
-		}
-
-		const oldTags = this.applicantData.jobseeker?.tags?.map((tag: Tag) => {
-			return {
-				name: tag.name,
-			};
-		});
-
-		const newTags = $event.tags ? [...$event.tags] : [];
-		this.submitTags([...oldTags, ...newTags]);
+		const tags = this.tagsService.generateTags($event);
+		this.submitTags(tags);
 	}
 
 	submitTags(tags: any): void {

@@ -1,30 +1,26 @@
-<div class="card">
-	<!-- Category Item -->
-	<div class="card-header">
-		<h6>{{ category.name }}</h6>
-	</div>
-	<div class="p-3" *ngIf="!category?.check_list?.length">{{ 'others.no_items_found' | translate }}</div>
-
-	<ng-container *ngFor="let item of category.check_list; let itemsIndex = index; trackBy: trackById">
-		<div class="p-3" [ngClass]="[itemsIndex ? 'border-top' : '']">
-			<!-- Checklist item -->
-			<hyr-checklist-item
-				*ngIf="currentStage"
-				[editableMode]="editableMode"
-				[jobPost]="jobPost"
-				[item]="item"
-				[currentStage]="currentStage"
-				[currentCategory]="category"
-				[application]="application"
-				[itemValue]="getChecklistItemValueById(item._id)"
-				(checklistItemUpdated)="checklistItemUpdated.emit()"
-				(documentUpdated)="documentUpdated.emit($event)"
-			></hyr-checklist-item>
-		</div>
-	</ng-container>
+<div class="border-bottom">
+	<hyr-primary-card-wrapper [withPadding]="false">
+		<ng-template #headerTemplate>
+			<h6 class="m-0">{{ category.name }}</h6>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<ng-container *ngFor="let item of category.check_list; let itemsIndex = index; trackBy: trackById">
+				<div class="p-3" [ngClass]="[itemsIndex ? 'border-top' : '']">
+					<!-- Checklist item -->
+					<hyr-checklist-item
+						*ngIf="currentStage"
+						[editableMode]="editableMode"
+						[jobPost]="jobPost"
+						[item]="item"
+						[currentStage]="currentStage"
+						[currentCategory]="category"
+						[application]="application"
+						[itemValue]="getChecklistItemValueById(item._id)"
+						(checklistItemUpdated)="checklistItemUpdated.emit()"
+						(documentUpdated)="documentUpdated.emit($event)"
+					></hyr-checklist-item>
+				</div>
+			</ng-container>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>
-<hyr-no-results-found
-	label="others.no_form_found"
-	[noResultsFound]="!category?.check_list?.length"
-	wraperClasses="min-vh-100"
-></hyr-no-results-found>

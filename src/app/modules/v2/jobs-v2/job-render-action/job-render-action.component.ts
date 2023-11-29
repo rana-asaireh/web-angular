@@ -1,0 +1,27 @@
+import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
+import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
+import { Applicant } from '@shared/models/applicant';
+
+@Component({
+	selector: 'hyr-job-render-action',
+	templateUrl: './job-render-action.component.html',
+	styleUrls: ['./job-render-action.component.scss'],
+})
+export class JobRenderActionComponent {
+	@Input() actions?: SheetModalActionsList;
+	@Input() applicantData!: Applicant;
+	@Output() actionClicked = new EventEmitter();
+	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+
+	constructor(private modalService: NgbModal) {}
+
+	openActionsModal(): void {
+		const modalReference = this.modalService.open(ActionsSheetModalComponent);
+		modalReference.componentInstance.actionsList = this.actions;
+		modalReference.componentInstance.actionClicked.subscribe(($event: any) => {
+			this.actionClicked.emit($event.action);
+		});
+	}
+}

@@ -1,4 +1,10 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()" [isLoading]="isLoading">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	subTitleRequiredWithTooltip="job_seeker.skills_and_Levels_are_required"
+	subTitle="job_seeker.add_3_to_5_skills"
+	(submitClicked)="submit()"
+	[isLoading]="isLoading"
+>
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup">
 			<hyr-skills-form [formGroup]="formGroup" [sectionFormData]="sectionData"></hyr-skills-form>

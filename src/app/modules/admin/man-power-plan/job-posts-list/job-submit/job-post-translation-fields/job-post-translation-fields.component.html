@@ -1,37 +1,59 @@
-<div class="p-3 w-100 bg-white no-gutters">
-	<div class="col-md-6">
-		<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
-	</div>
+<div class="w-100 d-flex flex-wrap row-gap-2">
+	<hyr-primary-card-wrapper [withPadding]="false" class="w-100">
+		<ng-template #headerTemplate>
+			<span class="font-weight-bolder text-capitalize">
+				{{ 'man_power_plan.job_information' | translate }}
+			</span>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<div class="tabs-container p-3 mb-2 border-none">
+				<hyr-languages-tabs
+					(changeLanguage)="changeLanguage.emit($event)"
+					[selectedLanguage]="selectedLanguage"
+				>
+				</hyr-languages-tabs>
+			</div>
+			<div class="col-md-6 py-3">
+				<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
-		<div class="page-head py-3">
-			<h2 class="fs-16 m-0">
-				{{ 'man_power_plan.job_description' | translate }}
-			</h2>
-		</div>
-		<div class="col-12 p-3">
+	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+		<ng-template #headerTemplate>
+			<div>
+				<span class="font-weight-bolder text-capitalize">
+					{{ 'man_power_plan.job_description' | translate }}
+				</span>
+				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+			</div>
+		</ng-template>
+		<ng-template #itemTemplate>
 			<hyr-editor
 				[editorConfig]="editorConfig"
 				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 				[editorData]="(jobDescription && jobDescription.value) || ''"
 				(changed)="jobDescriptionChanged($event)"
 			></hyr-editor>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 
-	<div class="bg-white primary-border primary-radius light-shadow mt-3" *ngIf="isFullDetails">
-		<div class="page-head py-3">
-			<h2 class="fs-16 text-capitalize">
-				{{ 'man_power_plan.job_requirements' | translate }}
-			</h2>
-		</div>
-		<div class="col-12 p-3">
+	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+		<ng-template #headerTemplate>
+			<div>
+				<span class="font-weight-bolder text-capitalize">
+					{{ 'man_power_plan.job_requirements' | translate }}
+				</span>
+				<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span>
+			</div>
+		</ng-template>
+		<ng-template #itemTemplate>
 			<hyr-editor
 				[editorConfig]="editorConfig"
 				[isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"
 				[editorData]="(jobRequirements && jobRequirements.value) || ''"
 				(changed)="jobRequirementsChanged($event)"
 			></hyr-editor>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

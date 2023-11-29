@@ -1,5 +1,36 @@
-<div class="bg-white">
-	<hyr-interview-action-form
+<div class="h-100 d-flex flex-column">
+	<hyr-primary-card-wrapper
+		[withH100]="true"
+		[showHeader]="false"
+		class="flex-grow-1 stages-actions-message"
+		*ngIf="isStagesActionsMessageVisible"
+	>
+		<ng-template #itemTemplate>
+			<div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center">
+				<div class="icon-container bg-primary-100 d-flex align-items-center justify-content-center">
+					<i class="ri-arrow-right-line text-primary fs-30"></i>
+				</div>
+				<span class="text-color mt-4">{{ 'talent_acquisition.stages_actions_message' | translate }}</span>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+	<hyr-primary-card-wrapper
+		[withH100]="true"
+		[showHeader]="false"
+		class="flex-grow-1"
+		*ngIf="canShowAddSurveysButton() && editableMode"
+	>
+		<ng-template #itemTemplate>
+			<hyr-button
+				[label]="'talent_acquisition.add_surveys' | translate"
+				(clicked)="openAddSurveyModal()"
+				type="btn-secondary"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-bulk-interview
 		*ngIf="isInterviewActionVisible && !hasActiveInterview"
 		[application]="application"
 		[stageToView]="stageToView"
@@ -13,9 +44,14 @@
 		[editableMode]="editableMode"
 		[jobPost]="jobPost"
 		[isLoading]="isLoading"
+		[fullWidth]="true"
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
-	></hyr-interview-action-form>
+		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
+		class="h-100"
+	>
+	</hyr-bulk-interview>
+
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action
 			[interviewForm]="interviewForm"
@@ -25,6 +61,7 @@
 			(refreshApplicant)="refreshApplicant.emit({})"
 		></hyr-interview-slot-details-with-action>
 	</div>
+
 	<hyr-checklist-with-upload-action-form
 		[editableMode]="editableMode"
 		[currentStage]="currentStage"
@@ -35,6 +72,7 @@
 		(documentUpdated)="documentUpdated.emit($event)"
 	>
 	</hyr-checklist-with-upload-action-form>
+
 	<hyr-offer-action-form
 		*ngIf="isOfferCycleActionVisible"
 		[applicationId]="application._id"
@@ -44,6 +82,7 @@
 		[editableMode]="editableMode"
 		(offerApproved)="offerApproved($event)"
 		(offerUpdated)="offerUpdated.emit($event)"
+		class="h-100"
 	>
 	</hyr-offer-action-form>
 
@@ -57,35 +96,48 @@
 		[jobPost]="jobPost"
 		[activeAssessment]="activeAssessment"
 		[editMode]="assessmentEditMode"
+		class="h-100"
 	>
 	</hyr-assessment-action-form>
 
-	<div class="row no-gutters p-3">
-		<hyr-button
-			*ngIf="canShowAddSurveysButton() && editableMode"
-			[label]="'talent_acquisition.add_surveys' | translate"
-			(clicked)="openAddSurveyModal()"
-		></hyr-button>
-		<div class="col-12">
-			<div *ngIf="canShowAddSurveysButton()" class="mb-3">
-				<hyr-survey-table
-					[applicationId]="application._id"
-					[addSurveyClicked]="addSurveyClicked"
-				></hyr-survey-table>
-			</div>
-			<hyr-shared-action
-				*ngIf="isProfileApprovalActionVisible"
-				[application]="application"
-				[stageToView]="stageToView"
-				[editableMode]="editableMode"
-				[jobPost]="jobPost"
-				(refreshApplicant)="refreshApplicant.emit({})"
-				[websiteSettings]="websiteSettings"
-			></hyr-shared-action>
+	<hyr-inviews-action-form
+		*ngIf="isInviewsActionVisible"
+		[editableMode]="editableMode"
+		[application]="application"
+		[inviewsInterviewResult]="inviewsInterviewResult"
+		[inviewsJobDetails]="inviewsJobDetails"
+		[inviewsInvitationStatus]="inviewsInvitationStatus"
+		[isInviewsLoading]="isInviewsLoading"
+		[isLoading]="isLoading"
+		[subscription]="inviewsSubscription"
+		(sendInvitation)="sendInvitation($event)"
+		(refreshStatus)="loadInviewsStatus()"
+		(downloadReport)="downloadInviewsReport()"
+		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
+	></hyr-inviews-action-form>
+	<hyr-shared-action
+		class="flex-grow-1"
+		*ngIf="isProfileApprovalActionVisible"
+		[application]="application"
+		[stageToView]="stageToView"
+		[editableMode]="editableMode"
+		[jobPost]="jobPost"
+		(refreshApplicant)="refreshApplicant.emit({})"
+		[websiteSettings]="websiteSettings"
+	>
+	</hyr-shared-action>
+	<hyr-primary-card-wrapper [showHeader]="false" class="pt-4">
+		<ng-template #itemTemplate>
+			<div class="row no-gutters">
+				<div class="col-12">
+					<div *ngIf="canShowAddSurveysButton()" class="mb-3">
+						<hyr-survey-table
+							[applicationId]="application._id"
+							[addSurveyClicked]="addSurveyClicked"
+						></hyr-survey-table>
+					</div>
 
-			<div class="pt-3">
-				<div class="d-md-flex justify-content-md-end">
-					<div class="d-flex">
+					<div class="d-flex flex-wrap justify-content-md-end gap-1">
 						<hyr-button
 							*ngIf="
 								isCurrentUseAJobPostRecruiter() &&
@@ -96,12 +148,12 @@
 							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
 							(clicked)="shareWithApprovers()"
 							label="talent_acquisition.share_with_approvers"
-							classes="btn-primary mr-2"
 							[disabled]="isLoading"
 							*ngIf="
 								canShareInterview &&
@@ -109,6 +161,7 @@
 								editableMode &&
 								!activeInterview?.shared_with_approvers
 							"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -121,6 +174,7 @@
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
 							(clicked)="moveToTheNextStage()"
 							[disabled]="isLoading"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -136,6 +190,7 @@
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -151,23 +206,26 @@
 									? 'talent_acquisition.re_invite_to_assessment'
 									: 'talent_acquisition.invite_to_assessment'
 							"
+							size="btn-lg"
+						>
+						</hyr-button>
+						<hyr-button
+							type="btn-secondary"
+							size="btn-lg"
+							[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
+							(clicked)="openMoveToUnsuccessfulModal()"
+							*ngIf="
+								unsuccessfulStage &&
+								isCurrentUseAJobPostRecruiter() &&
+								!application.current_stage.stage.final_stage &&
+								editableMode
+							"
+							[disabled]="isLoading"
 						>
 						</hyr-button>
 					</div>
-					<hyr-button
-						[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
-						(clicked)="openMoveToUnsuccessfulModal()"
-						*ngIf="
-							unsuccessfulStage &&
-							isCurrentUseAJobPostRecruiter() &&
-							!application.current_stage.stage.final_stage &&
-							editableMode
-						"
-						[disabled]="isLoading"
-					>
-					</hyr-button>
 				</div>
 			</div>
-		</div>
-	</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

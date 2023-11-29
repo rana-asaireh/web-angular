@@ -40,8 +40,10 @@ export class AuthInterceptor implements HttpInterceptor {
 						if (token) {
 							return this.refreshToken(requestWithAuthHeader, next, token);
 						}
-						// otherwise logout and redirect to login page
-						return this.logoutAndRedirect(err);
+						if (!this.router?.url.startsWith('/auth/uae-pass')) {
+							// otherwise logout and redirect to login page
+							return this.logoutAndRedirect(err);
+						}
 					} // in case of 403 http error
 					if (err instanceof HttpErrorResponse && err.status === 403) {
 						// nothing to do here

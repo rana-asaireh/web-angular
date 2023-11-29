@@ -5,47 +5,54 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="d-flex flex-column row-gap-1 flex-wrap pb-4">
-				<div class="w-50 p-3">
+				<div class="col-xl-8 p-3">
+					<hyr-languages-tabs
+						(changeLanguage)="changeLanguage($event)"
+						[selectedLanguage]="selectedLanguage"
+					></hyr-languages-tabs>
 					<hyr-dynamic-input-painter
 						[inputData]="logoUpload"
 						[formGroup]="formGroup"
 						(uploadStarted)="uploadStatus({ isUploading: true })"
 						(uploadEnded)="uploadStatus({ isUploading: false })"
+						(fileRemoved)="removeLogo()"
+						(fileUpdated)="updateLogo($event)"
 					>
 					</hyr-dynamic-input-painter>
 				</div>
+				<ng-container *ngIf="selectedLanguage === defaultLanguage">
+					<div class="d-flex flex-wrap row-gap-1">
+						<div class="col-12 col-lg-6 col-xl-4">
+							<hyr-form-input [input]="name" [form]="formGroup" size="lg"></hyr-form-input>
+						</div>
 
-				<div class="d-flex flex-wrap row-gap-1">
-					<div class="col-12 col-lg-4">
-						<hyr-form-input [input]="name" [form]="formGroup" size="lg"></hyr-form-input>
-					</div>
-
-					<div class="col-12 col-lg-4">
-						<hyr-form-input
-							[input]="orgLevelsCounter"
-							(decrement)="removeLastLevel()"
-							(increment)="addLevel()"
-							[form]="formGroup"
-							size="lg"
-						></hyr-form-input>
-					</div>
-				</div>
-
-				<div class="d-flex flex-wrap">
-					<div class="col-12 col-lg-4" *ngFor="let level of levels.controls; let index = index">
-						<div class="form-group">
-							<label class="col-12 px-0 text-left">
-								{{ 'settings.org_structure.level' | translate }} {{ index + 1 }}
-							</label>
+						<div class="col-12 col-lg-6 col-xl-4">
 							<hyr-form-input
-								controlName="name"
-								[input]="levelName"
-								[form]="levelGroup(index)"
+								[input]="orgLevelsCounter"
+								(decrement)="removeLastLevel()"
+								(increment)="addLevel()"
+								[form]="formGroup"
 								size="lg"
 							></hyr-form-input>
 						</div>
 					</div>
-				</div>
+
+					<div class="d-flex flex-wrap">
+						<div class="col-12 col-lg-4" *ngFor="let level of levels.controls; let index = index">
+							<div class="form-group">
+								<label class="col-12 px-0 text-left">
+									{{ 'settings.org_structure.level' | translate }} {{ index + 1 }}
+								</label>
+								<hyr-form-input
+									controlName="name"
+									[input]="levelName"
+									[form]="levelGroup(index)"
+									size="lg"
+								></hyr-form-input>
+							</div>
+						</div>
+					</div>
+				</ng-container>
 
 				<div class="d-flex col-12">
 					<hyr-button

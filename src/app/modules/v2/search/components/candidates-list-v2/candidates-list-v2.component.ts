@@ -15,6 +15,8 @@ import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition
 import { ToastService } from '@shared/services/toast/toast.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-candidates-list-v2',
@@ -32,7 +34,7 @@ export class CandidatesListV2Component implements OnInit {
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 	@ViewChild('candidateSearchFilterBuilder') candidateSearchFilterBuilder!: SearchSchemaBuilderComponent;
-	isFilterShown = true;
+	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	numberOfApplications: DynamicInput = {
 		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
@@ -65,6 +67,7 @@ export class CandidatesListV2Component implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		private toastService: ToastService,
 		private route: ActivatedRoute,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -99,15 +102,7 @@ export class CandidatesListV2Component implements OnInit {
 	}
 
 	addTags(event: { tags: (string | { label: string })[] }, candidate: JobSeeker): void {
-		if (event.tags.length) {
-			event.tags = event.tags.map(tag => {
-				if (typeof tag === 'string') {
-					return { label: tag };
-				}
-				return tag;
-			});
-		}
-		const tags = this.tagsService.concatenateTags(event, candidate);
+		const tags = this.tagsService.generateTags(event);
 		this.submitTags(tags, candidate._id);
 	}
 
@@ -118,5 +113,28 @@ export class CandidatesListV2Component implements OnInit {
 			});
 			this.searchSubmitted.emit();
 		});
+	}
+	exportExcel(): void {
+		this.candidateSearchService
+			.exportExcelCandidateSearch(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.queryParams,
+				}),
+			)
+			.subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('candidate_search.export_to_excel'), {
+						classname: 'bg-success text-light',
+					});
+				},
+				() => {
+					this.toastService.show(
+						this.translateService.instant('dashboard.data_loading_failed_pls_try_again'),
+						{
+							classname: 'bg-danger text-light',
+						},
+					);
+				},
+			);
 	}
 }

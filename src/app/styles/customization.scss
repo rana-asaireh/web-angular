@@ -1,16 +1,9 @@
+@import 'variables.scss';
+
 // popover bootstrap component custom class
 .popover {
 	&-sm {
 		max-width: 200px;
-	}
-}
-hyr-job-submit,
-hyr-job-templates-submit {
-	.languages-tabs-container {
-		background-color: #fbfcfe;
-		.nav-tabs {
-			border-bottom: 0 !important;
-		}
 	}
 }
 

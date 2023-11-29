@@ -1,4 +1,4 @@
-<div class="w-100 h-100">
+<div class="w-100 h-100 pb-3">
 	<div class="page-head mb-2">
 		<hyr-page-header-wrapper
 			[canShowFilter]="false"
@@ -20,7 +20,10 @@
 		</hyr-page-header-wrapper>
 	</div>
 	<div class="mb-2" *ngIf="showLettersFilter">
-		<hyr-letters-selector (letterSelected)="letterSelected($event)"></hyr-letters-selector>
+		<hyr-letters-selector
+			(letterSelected)="letterSelected($event)"
+			[selectedLetter]="startWith"
+		></hyr-letters-selector>
 	</div>
 	<hyr-no-results-found [noResultsFound]="!list?.docs?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<div *ngIf="list && list.docs && list.docs.length">
@@ -64,7 +67,7 @@
 				<hyr-primary-card-wrapper
 					[showHeader]="false"
 					[withPadding]="false"
-					class="col-12 col-lg-4 px-1"
+					class="col-12 px-1"
 					*ngFor="let item of list.docs; index as i"
 				>
 					<ng-template #itemTemplate>
@@ -76,7 +79,7 @@
 							(dndMoved)="onDragged(item, list.docs, 'move')"
 							(dndCanceled)="onDragged(item, list.docs, 'none')"
 						>
-							<div class="d-flex align-items-stretch pr-5 pl-0 p-md-0 col-2 flex-row">
+							<div class="d-flex align-items-stretch pl-0 p-md-0 mr-3 flex-row">
 								<span class="ri-drag-move-2-line mx-1 cursor-move"> </span>
 								<span>{{ i + 1 }}</span>
 							</div>
@@ -96,14 +99,14 @@
 				</hyr-primary-card-wrapper>
 			</div>
 		</div>
-		<hyr-pagination
-			*ngIf="list.docs && list.totalDocs && !isDragAndDrop"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="5"
-		></hyr-pagination>
 	</div>
+	<hyr-pagination
+		*ngIf="list && !isDragAndDrop"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

@@ -87,7 +87,7 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 		};
 		this.timeInput = {
 			key: 'time',
-			label: 'assessment_builder.assessment.time',
+			label: 'assessment_builder.assessment.time_new',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			validations: {
 				exists: true,
@@ -247,9 +247,7 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 				ariaLabelledBy: 'modal-basic-title',
 				centered: true,
 			});
-			modalReference.componentInstance.header = this.translateService.instant(
-				'assessment_builder.delete_question_confirmation_title',
-			);
+			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 			modalReference.componentInstance.body = this.translateService.instant(
 				'assessment_builder.delete_question_confirmation_body',
 			);

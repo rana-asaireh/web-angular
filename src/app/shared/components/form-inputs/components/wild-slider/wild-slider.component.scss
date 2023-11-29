@@ -1,0 +1,90 @@
+@import 'variables.scss';
+::ng-deep {
+	hyr-wild-slider {
+		.range-slider {
+			width: 100%;
+			margin: 0 auto;
+			position: relative;
+			margin-top: 2.5rem;
+			direction: ltr;
+		}
+
+		#range {
+			-webkit-appearance: none;
+			width: 100%;
+		}
+		#range:focus {
+			outline: none;
+		}
+
+		#range::-moz-range-track {
+			width: 100%;
+			height: 1rem;
+			cursor: pointer;
+			animate: 0.2s;
+			background: linear-gradient(90deg, $primary var(--range-progress), $gray-soft var(--range-progress));
+			border-radius: 1rem;
+		}
+
+		#range::-webkit-slider-runnable-track {
+			width: 100%;
+			height: 1rem;
+			cursor: pointer;
+			animate: 0.2s;
+			background: linear-gradient(90deg, $primary var(--range-progress), $gray-soft var(--range-progress));
+			border-radius: 1rem;
+		}
+
+		#range::-webkit-slider-thumb {
+			-webkit-appearance: none;
+			border: 0.25rem solid $primary;
+			box-shadow: 0 1px 3px $primary;
+			border-radius: 50%;
+			background: #fff;
+			cursor: pointer;
+			height: 32px;
+			width: 32px;
+			transform: translateY(calc(-50% + 8px));
+		}
+		#range::-moz-range-thumb {
+			-webkit-appearance: none;
+			border: 0.25rem solid #7f97f7;
+			box-shadow: 0 1px 3px $primary;
+			border-radius: 50%;
+			background: #fff;
+			cursor: pointer;
+			height: 20px;
+			width: 20px;
+		}
+
+		#tooltip {
+			position: absolute;
+			top: -2.5rem;
+		}
+		#tooltip span {
+			width: 50px;
+			position: absolute;
+			text-align: center;
+			display: block;
+			line-height: 1;
+			padding: 0.125rem 0.25rem;
+			color: #fff;
+			border-radius: 0.225rem;
+			background: $black;
+			font-size: 1.25rem;
+			left: 50%;
+			transform: translate(-50%, 0);
+		}
+		#tooltip span:before {
+			position: absolute;
+			content: '';
+			left: 50%;
+			bottom: -8px;
+			transform: translateX(-50%);
+			width: 0;
+			height: 0;
+			border: 4px solid transparent;
+			border-top-color: $black;
+		}
+	}
+}

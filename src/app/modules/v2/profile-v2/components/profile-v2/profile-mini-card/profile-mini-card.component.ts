@@ -1,8 +1,7 @@
 import { Component, Input } from '@angular/core';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { JobSeeker } from '@shared/models/applicant';
-import { FilesService } from '@shared/services/files.service';
 
 @Component({
 	selector: 'hyr-profile-mini-card',
@@ -13,16 +12,7 @@ export class ProfileMiniCardComponent {
 	@Input() applicantData!: JobSeeker;
 	applicantAvatar?: SafeUrl;
 
-	constructor(private filesService: FilesService, private sanitizer: DomSanitizer, private router: Router) {}
-
-	getProfileImage(): void {
-		if (this.applicantData?.profile_picture) {
-			this.filesService.getFile(this.applicantData?.profile_picture).subscribe(res => {
-				const objectURL = URL.createObjectURL(res);
-				this.applicantAvatar = this.sanitizer.bypassSecurityTrustUrl(objectURL);
-			});
-		}
-	}
+	constructor(private router: Router) {}
 
 	viewProfile(userId: string): void {
 		this.router.navigateByUrl(`/admin/talent-acquisition/candidate-search/profile/${userId}`);

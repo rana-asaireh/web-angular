@@ -2,25 +2,7 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-row justify-content-between w-100 no-gutters">
 			<div class="col-7">
-				<div>
-					<div class="d-flex flex-column flex-md-row mb-1">
-						<span class="font-weight-bolder fs-18 text-heading">{{
-							sharedOffersItem?.job_post?.basic_details?.title
-						}}</span>
-						<span
-							(click)="viewJobDetails(sharedOffersItem.job_post._id)"
-							class="text-primary cursor-pointer text-underlined ml-md-1"
-						>
-							{{ 'talent_acquisition.view_details' | translate }}
-						</span>
-					</div>
-				</div>
-				<div class="text-color fs-15">
-					<span> {{ 'talent_acquisition.posted_on' | translate }} </span>
-					<span>
-						{{ sharedOffersItem?.job_post?.publishing_date | localizedDate: 'd MMM, y  h:mm a' }}
-					</span>
-				</div>
+				<hyr-profile-mini-card [applicantData]="sharedOffersItem.jobseeker"></hyr-profile-mini-card>
 			</div>
 
 			<div class="d-flex flex-column align-items-end col-5">
@@ -30,8 +12,8 @@
 							<div>
 								<hyr-button
 									label="talent_acquisition.reject"
-									(clicked)="openRejectModal(sharedOffersItem._id)"
-									type="btn-danger"
+									(clicked)="openRejectModal(sharedOffersItem)"
+									type="btn-pink-light"
 									[disabled]="isLoading"
 								>
 								</hyr-button>
@@ -39,9 +21,9 @@
 							<div class="ml-2">
 								<hyr-button
 									label="talent_acquisition.accept"
-									(clicked)="openAcceptOfferModal(sharedOffersItem._id)"
-									type="btn-success"
-									[disabled]="isLoading"
+									(clicked)="openAcceptOfferModal(sharedOffersItem)"
+									type="btn-green-light"
+									[disabled]="isLoading || isRequiredApproveOfferFieldsLoading"
 								>
 								</hyr-button>
 							</div>
@@ -52,12 +34,12 @@
 						<hyr-jobs-shared-offers-actions-modal-v2
 							[jobPost]="sharedOffersItem.job_post"
 							[jobApplication]="sharedOffersItem.job_application"
-							[jobSeeker]="sharedOffersItem.job_seeker"
+							[jobSeeker]="sharedOffersItem.jobseeker"
 							[isCanAcceptRejectOffer]="isCanAcceptRejectOffer"
 							[isSharedWithCandidate]="isSharedWithCandidate"
 							[canViewEvaluationForms]="canViewEvaluationForms"
-							(openAcceptOfferModal)="openAcceptOfferModal(sharedOffersItem._id)"
-							(openRejectModal)="openRejectModal(sharedOffersItem._id)"
+							(openAcceptOfferModal)="openAcceptOfferModal(sharedOffersItem)"
+							(openRejectModal)="openRejectModal(sharedOffersItem)"
 						></hyr-jobs-shared-offers-actions-modal-v2>
 					</div>
 				</div>
@@ -72,7 +54,7 @@
 						"
 					>
 						<span class="text-danger mr-1"> {{ 'talent_acquisition.rejected' | translate }}</span>
-						<span class="text-primary">
+						<span class="text-danger">
 							({{ 'talent_acquisition.reason' | translate }} {{ 'others.question_mark' | translate }})
 						</span>
 					</div>
@@ -113,16 +95,17 @@
 
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-column align-items-center align-items-xl-start flex-xl-row flex-wrap no-gutters">
-			<div class="col-12 col-xl-6 col-xxl-4">
+			<div class="col-12 col-xl-6 col-xxl-4 pr-2">
 				<div>
-					<hyr-profile-mini-card [applicantData]="sharedOffersItem.job_seeker"></hyr-profile-mini-card>
-
-					<div class="d-flex flex-column my-2 my-md-3">
+					<div class="d-flex flex-column mb-3">
 						<span class="font-weight-bolder text-heading mb-2">
 							{{ 'talent_acquisition.application_date' | translate }}
 						</span>
 						<span class="text-color" *ngIf="sharedOffersItem?.job_application?.created_at">
-							{{ sharedOffersItem?.job_application?.created_at | localizedDate: 'd MMM, y' }}
+							<hyr-date
+								[date]="sharedOffersItem?.job_application?.created_at"
+								formatType="date"
+							></hyr-date>
 						</span>
 					</div>
 
@@ -138,7 +121,7 @@
 						*ngIf="sharedOffersItem?.recruiters && sharedOffersItem.recruiters.length"
 					>
 						<div class="font-weight-bolder text-headings mb-2">
-							{{ 'talent_acquisition.recruiter' | translate }}
+							{{ 'man_power_plan.recruiters' | translate }}
 						</div>
 						<hyr-name-container background="bg-primary-100" [names]="sharedOffersItem.recruiters">
 						</hyr-name-container>
@@ -159,20 +142,26 @@
 
 			<div class="col-12 col-xl-6 col-xxl-4 py-3 py-xl-0 my-3 my-xl-0 px-xl-4 job-card-border align-self-stretch">
 				<div class="d-flex flex-column">
-					<span class="font-weight-bolder mb-2"
-						>{{ 'talent_acquisition.moved_to_offer_date' | translate }}
+					<span class="font-weight-bolder mb-2 text-capitalize"
+						>{{
+							'talent_acquisition.stage_name_moved_to_offer_date'
+								| translate: { stageName: getCurrentStageName(sharedOffersItem) }
+						}}
 					</span>
-					<span class="text-color">{{
-						findMoveToOfferStageTime(sharedOffersItem) | localizedDate: 'd MMM, y h:mm:ss a'
-					}}</span>
+					<span class="text-color">
+						<hyr-date [date]="findMoveToOfferStageTime(sharedOffersItem)"></hyr-date
+					></span>
 				</div>
 
 				<div class="d-flex flex-column my-3">
-					<span class="font-weight-bolder mb-2">
-						{{ 'talent_acquisition.generated_offer_date' | translate }}
+					<span class="font-weight-bolder mb-2 text-capitalize">
+						{{
+							'talent_acquisition.stage_name_generated_offer_date'
+								| translate: { stageName: getCurrentStageName(sharedOffersItem) }
+						}}
 					</span>
 					<span class="text-color">
-						{{ sharedOffersItem.created_at | localizedDate: 'd MMM, y h:mm:ss a' }}
+						<hyr-date [date]="sharedOffersItem.created_at"></hyr-date>
 					</span>
 				</div>
 
@@ -187,11 +176,12 @@
 										: sharedOffersItem.offer_file
 								)
 							"
-							label="{{ 'talent_acquisition.download' | translate }} {{
+							[ngbTooltip]="
 								sharedOffersItem.routing_doc_file
 									? sharedOffersItem.routing_doc.name
 									: sharedOffersItem.offer_letter.name
-							}}"
+							"
+							[label]="'talent_acquisition.download' | translate"
 							type="btn-outline-primary"
 							icon="ri-download-cloud-line"
 							[block]="true"
@@ -203,13 +193,14 @@
 					<div>
 						<hyr-button
 							type="btn-outline-primary"
-							(clicked)="openOfferLetterModal(sharedOffersItem.offer_letter._id)"
+							(clicked)="openOfferLetterModal(sharedOffersItem)"
 							icon="ri-eye-line"
-							label="{{ 'talent_acquisition.view' | translate }} {{
+							[ngbTooltip]="
 								sharedOffersItem.routing_doc_file
 									? sharedOffersItem.routing_doc.name
 									: sharedOffersItem.offer_letter.name
-							}}"
+							"
+							[label]="'talent_acquisition.view' | translate"
 							[block]="true"
 							[isCenter]="false"
 						>
@@ -223,7 +214,7 @@
 			>
 				<ng-container *ngIf="!isSharedWithCandidate">
 					<div class="text-color mb-1">{{ 'talent_acquisition.approvers_status' | translate }}</div>
-					<ng-container *ngIf="sharedOffersItem.approvers.length">
+					<ng-container *ngIf="sharedOffersItem?.approvers?.length">
 						<div class="d-flex justify-content-xxl-end mb-1">
 							<hyr-colored-arrow-stepper [steps]="steps"></hyr-colored-arrow-stepper>
 						</div>
@@ -245,7 +236,7 @@
 							</span>
 							<span class="mb-1">
 								{{ 'talent_acquisition.on' | translate }}
-								{{ approvedApprover?.action_at | localizedDate: 'd MMM, y  h:mm a' }}
+								<hyr-date [date]="approvedApprover?.action_at"></hyr-date>
 							</span>
 						</div>
 
@@ -259,7 +250,7 @@
 							</span>
 							<span>
 								{{ 'talent_acquisition.on' | translate }}
-								{{ rejectedApprover?.action_at | localizedDate: 'd MMM, y  h:mm a' }}
+								<hyr-date [date]="rejectedApprover?.action_at"></hyr-date>
 							</span>
 						</div>
 
@@ -269,7 +260,7 @@
 							</span>
 						</div>
 					</ng-container>
-					<div class="text-gray-light2" *ngIf="!sharedOffersItem.approvers.length">
+					<div class="text-gray-light2" *ngIf="!sharedOffersItem?.approvers?.length">
 						{{ 'others.not_found' | translate }}
 					</div>
 				</ng-container>
@@ -282,7 +273,7 @@
 							{{ 'talent_acquisition.offer_rejected_by_candidate_on' | translate }}
 						</span>
 						<span>
-							{{ sharedOffersItem.approved_by_jobseeker.action_at | localizedDate: 'd MMM, y  h:mm a' }}
+							<hyr-date [date]="sharedOffersItem.approved_by_jobseeker.action_at"></hyr-date>
 						</span>
 					</div>
 
@@ -294,7 +285,7 @@
 							{{ 'talent_acquisition.offer_accepted_by_candidate_on' | translate }}
 						</span>
 						<span>
-							{{ sharedOffersItem.approved_by_jobseeker.action_at | localizedDate: 'd MMM, y  h:mm a' }}
+							<hyr-date [date]="sharedOffersItem.approved_by_jobseeker.action_at"></hyr-date>
 						</span>
 					</div>
 

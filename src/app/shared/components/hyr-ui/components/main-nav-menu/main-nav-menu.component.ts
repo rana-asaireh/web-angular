@@ -24,6 +24,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	showMainSideBar = false;
 	userTypes = USER_TYPES;
 	isMenuToggleButtonShown = false;
+	sidebarCanExpand = false;
 	constructor(
 		public mainNavService: MainNavMenuService,
 		public router: Router,
@@ -34,7 +35,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	) {}
 
 	ngAfterViewInit(): void {
-		this.isCollapsed = JSON.parse(localStorage.getItem('navbarStatus') ?? 'true');
+		this.isCollapsed = this.sidebarCanExpand ? JSON.parse(localStorage.getItem('navbarStatus') ?? 'true') : true;
 		this.ref.detectChanges();
 	}
 	ngOnInit(): void {
@@ -69,13 +70,15 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 
 	handleMenuToggle(): void {
 		if (window.innerWidth <= BREAK_POINTS.lg) {
+			document.body.style.overflowY = 'hidden';
 			return this.toggleSlider();
 		}
-
-		this.sidebar?.nativeElement?.classList.toggle('close');
-		this.isCollapsed = !!this.sidebar?.nativeElement.classList.contains('close');
-		localStorage.setItem('navbarStatus', this.isCollapsed.toString());
-		this.mainNavService.triggerMainNavDisplay(this.isCollapsed.toString() === 'true');
+		if (this.sidebarCanExpand) {
+			this.sidebar?.nativeElement?.classList.toggle('close');
+			this.isCollapsed = !!this.sidebar?.nativeElement.classList.contains('close');
+			localStorage.setItem('navbarStatus', this.isCollapsed.toString());
+			this.mainNavService.triggerMainNavDisplay(this.isCollapsed.toString() === 'true');
+		}
 	}
 
 	getMainNavSections(
@@ -100,7 +103,8 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		return MainNav.find((section: MainNavItem) => {
 			if (
 				(section.link && currentRout.includes(section?.link) && currentRout.includes(section?.section)) ||
-				section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection))
+				(section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection)) &&
+					!section.linksNotToInclude?.some(otherSection => currentRout.includes(otherSection)))
 			) {
 				return true;
 			} else if (section.children && section.children.length) {
@@ -144,7 +148,10 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		this.currentUserService.logoutAndRedirect();
 	}
 
-	toggleSlider(): void {
+	toggleSlider(close_btn = false): void {
+		if (close_btn) {
+			document.body.style.overflowY = 'scroll';
+		}
 		const slider = document.getElementById('slider');
 		slider?.classList.toggle('open');
 	}

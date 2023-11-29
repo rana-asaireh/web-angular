@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { AgencyDocument } from '@shared/models/agency.model';
+import { AgencyDocument, PaginatedAgencyDocument } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
@@ -12,6 +12,9 @@ import { AgencyDocumentModalComponent } from './agency-document-modal/agency-doc
 import { ADMIN_ROLES } from '@shared/constants/roles';
 
 import { ActivatedRoute } from '@angular/router';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-agency-shared-documents',
@@ -20,11 +23,11 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class AgencySharedDocumentsComponent implements OnInit {
 	agencyId = '';
-	documents: AgencyDocument[] = [];
+	documents?: PaginatedAgencyDocument;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-
+	params = {};
 	constructor(
 		private agencyService: AgencyService,
 		private modalService: NgbModal,
@@ -32,11 +35,16 @@ export class AgencySharedDocumentsComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
+		private filterV2Service: FiltersV2Service,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
-		this.loadDocuments();
+		this.activatedRoute.queryParams.subscribe(params => {
+			this.params = params;
+			this.loadDocuments();
+		});
 		this.initRoles();
 	}
 
@@ -47,8 +55,9 @@ export class AgencySharedDocumentsComponent implements OnInit {
 	}
 
 	loadDocuments(): void {
-		this.agencyService.getDocuments(this.agencyId).subscribe(data => {
+		this.agencyService.getDocuments({ id: this.agencyId, params: this.params }).subscribe(data => {
 			this.documents = data;
+			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 		});
 	}
 
@@ -94,5 +103,12 @@ export class AgencySharedDocumentsComponent implements OnInit {
 				encodeURIComponent(document.file_key) + `&file_name=${document.file_name}`,
 			),
 		);
+	}
+	resetSearch($event: FormGroup): void {
+		$event.reset();
+		this.filterV2Service.resetFilters($event);
+	}
+	changePage($event: any): void {
+		this.paginationService.changePage($event);
 	}
 }

@@ -1,18 +1,26 @@
-<hyr-modal-wrapper
-	[modalSchema]="modalSchema"
-	(submitClicked)="submitTags.emit(formGroup.value)"
-	(closeButtonClicked)="onClose()"
-	[isLoading]="isDisabled"
->
+<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
 		<form [formGroup]="formGroup" class="mb-5">
-			<hyr-form-input
+			<hyr-dynamic-input-painter
 				*ngIf="tags"
 				(dropDownSearch)="autoTagsSearch($event)"
-				[controlName]="'tags'"
-				[input]="tags"
-				[form]="formGroup"
-			></hyr-form-input>
+				[formGroup]="formGroup"
+				[inputData]="tags"
+			></hyr-dynamic-input-painter>
 		</form>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-button
+			(clicked)="closeModal.emit()"
+			type="btn-outline-primary"
+			label="talent_acquisition.cancel"
+		></hyr-button>
+		<hyr-button
+			[disabled]="
+				isDisabled || (jobSeekerData?.tags?.length === 0 && formGroup?.getRawValue()?.tags?.length === 0)
+			"
+			(clicked)="submitTags.emit(formGroup.value)"
+			[label]="jobSeekerData.tags.length ? 'others.update' : 'others.add'"
+		></hyr-button>
 	</ng-template>
 </hyr-modal-wrapper>

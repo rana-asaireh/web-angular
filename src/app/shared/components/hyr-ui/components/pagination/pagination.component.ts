@@ -15,6 +15,7 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 	@Input() collectionSize = getPaginationInitials().collectionSize;
 	@Input() maxSize = getPaginationInitials().collectionSize;
 	@Input() size!: 'lg' | 'sm';
+	@Input() isWithScrollTo = true;
 	@Output() valueChange = new EventEmitter();
 	window = window;
 	BREAK_POINTS = BREAK_POINTS;
@@ -24,7 +25,9 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 	ngOnChanges(): void {}
 
 	pageChange(event: any): void {
-		scrollTo();
+		if (this.isWithScrollTo) {
+			scrollTo();
+		}
 		if (this.page !== event) {
 			this.page = event;
 			this.valueChange.emit(this.page);

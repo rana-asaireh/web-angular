@@ -1,12 +1,12 @@
-<div class="m-3 border d-flex justify-content-between align-items-center p-3" *ngIf="user">
-	<div>
-		<p class="font-weight-bold text-headings mb-0">
+<div *ngIf="user" class="fs-14">
+	<div class="mb-3">
+		<p class="font-weight-bold text-heading mb-0">
 			{{ 'user_settings.mircosot_authentication' | translate }}
 		</p>
 		<p *ngIf="user.microsoft_authentication?.at">
-			<span class="fs-12">
+			<span class="fs-12 text-color">
 				{{ 'user_settings.authenticated_at' | translate }}
-				<span class="font-weight-bold">{{ user.microsoft_authentication?.at | date }}</span>
+				<hyr-date class="fs-12" [date]="user.microsoft_authentication?.at"></hyr-date>
 			</span>
 		</p>
 	</div>
@@ -14,8 +14,9 @@
 	<hyr-button
 		*ngIf="!user.microsoft_authentication?.at"
 		label="user_settings.login"
+		size="btn-lg"
+		blockOn="sm"
 		(clicked)="enableMsLogin()"
-		classes="btn-primary"
 		[loading]="loading"
 		[disabled]="loading"
 	>
@@ -23,8 +24,9 @@
 	<hyr-button
 		*ngIf="user.microsoft_authentication?.at"
 		label="user_settings.logout"
+		size="btn-lg"
+		blockOn="sm"
 		(clicked)="revokeMsLogin()"
-		classes="btn-outline-primary"
 		[loading]="loading"
 		[disabled]="loading"
 	>

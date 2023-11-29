@@ -10,6 +10,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { DynamicDocumentService } from '../dynamic-document.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-dynamic-documents-list',
@@ -33,6 +35,7 @@ export class DynamicDocumentsListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -74,11 +77,13 @@ export class DynamicDocumentsListComponent implements OnInit {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.dynamic_document.dynamic_document_restore_confirmation',
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			// delete
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.dynamic_document.dynamic_document_delete_confirmation',
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 		modal.result
 			.then(
@@ -112,11 +117,15 @@ export class DynamicDocumentsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	searchSubmitted($event: any): void {
 		this.query = $event.query;
 		this.selectedFilter = $event.filter;
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filtersV2Service.resetFilters($event);
 	}
 }

@@ -1,10 +1,12 @@
-<form class="row justify-content-center" [formGroup]="formGroup">
-	<hyr-form-input
-		*ngFor="let schema of schemas"
-		class="col-md-6 my-2"
-		[input]="schema"
-		[form]="formGroup"
-		(uploadStarted)="uploadStarted.emit()"
-		(fileUpdated)="fileUpdated.emit()"
-	></hyr-form-input>
+<form class="d-flex flex-wrap row-gap-2 no-gutters" [formGroup]="formGroup">
+	<div *ngFor="let section of schemas" [ngClass]="section.classes || ''">
+		<hyr-form-input
+			*ngFor="let input of section.sectionInputs"
+			[ngClass]="[input.key === 'cv' ? 'w-100 mt-md-0' : 'col-12 col-xl-6  p-2']"
+			[input]="input"
+			[form]="formGroup"
+			(uploadStarted)="uploadStarted.emit()"
+			(fileUpdated)="fileUpdated.emit()"
+		></hyr-form-input>
+	</div>
 </form>

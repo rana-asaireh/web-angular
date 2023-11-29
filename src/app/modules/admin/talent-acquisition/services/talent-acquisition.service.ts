@@ -1,6 +1,6 @@
-import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
@@ -8,7 +8,11 @@ import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applica
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Stage } from '@shared/models/stages.model';
+import {
+	BulkFeedbackFileUploadCandidatesEmailListCheck,
+	BulkFeedbackUploadTemplate,
+	Stage,
+} from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
@@ -17,7 +21,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { upperCase } from '@shared/utilities/string';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
 import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
@@ -33,6 +36,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
+import { ApplicantHistory } from '@shared/models/applicant-history';
 
 @Injectable({
 	providedIn: 'root',
@@ -44,8 +48,11 @@ export class TalentAcquisitionService {
 	optionsList: any[] = [];
 	MORE_ANALYSIS = {
 		REVIEWED_STAGES: 'Applications Received By Stage',
-		SUCCESS_RATIO: 'Success Ratio',
-		DAYS_TO_HIRE: 'Days To Hire',
+		SUCCESS_RATIO: 'success_ratio',
+		DAYS_TO_HIRE: 'days_to_hire',
+		AVG_COST_PER_HIRE: 'avg_cost_per_hire',
+		RECRUITMENT_FUNNEL: 'Recruitment Funnel',
+		LENGTH_OF_RECRUITMENT_FUNNEL: 'lengthOfRecruitmentProcess',
 	};
 
 	propagatestageToViewObservable(stageToView: Stage): void {
@@ -55,7 +62,6 @@ export class TalentAcquisitionService {
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
-		private translateFieldService: TranslateFieldService,
 		private translateService: TranslateService,
 		private processFilterService: ProcessFiltersService,
 		private modalService: NgbModal,
@@ -276,7 +282,7 @@ export class TalentAcquisitionService {
 	}
 
 	createFolder(folder: { name: string }): Observable<any> {
-		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, folder).pipe(
+		return this.http.post(apiPaths.admin.talentAcquisition.createFolder, folder).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -366,15 +372,17 @@ export class TalentAcquisitionService {
 	 * get candidate history
 	 * @return Observable
 	 */
-	getCandidateHistory(jobSeekerId: string): Observable<ElasticResponse> {
+	getCandidateHistory(jobSeekerId: string): Observable<ApplicantHistory[]> {
 		return this.http
-			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`)
+			.get<ApplicantHistory[]>(
+				`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`,
+			)
 			.pipe(
-				map((data: ElasticResponse) => {
+				map((data: ApplicantHistory[]) => {
 					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-						data.hits?.hits?.forEach((hit: Hit) => {
-							translateDropDownField(hit._source?.job_post?.extra_details?.job_country);
-							hit._source?.job_post?.extra_details?.job_city?.forEach((jobCity: JobCity) => {
+						data.forEach((applicantHistory: ApplicantHistory) => {
+							translateDropDownField(applicantHistory?.job_post?.extra_details?.job_country);
+							applicantHistory?.job_post?.extra_details?.job_city?.forEach((jobCity: JobCity) => {
 								translateDropDownField(jobCity);
 							});
 						});
@@ -603,53 +611,13 @@ export class TalentAcquisitionService {
 	}
 
 	getApplicantAnalysis(jobId: string): Observable<any> {
-		const otherBars = [
-			this.MORE_ANALYSIS.REVIEWED_STAGES,
-			this.MORE_ANALYSIS.SUCCESS_RATIO,
-			this.MORE_ANALYSIS.DAYS_TO_HIRE,
-		];
-
 		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplicantAnalysis.replace('{id}', jobId)}`).pipe(
 			map((data: any) => {
-				const otherBarsData = data.filter((item: any) => {
-					return otherBars.includes(item.name);
+				let idealObject = {};
+				data.forEach((item: any): any => {
+					idealObject = { ...idealObject, ...item };
 				});
-
-				const mainBarsData = data.filter((item: any) => {
-					return !otherBars.includes(item.name);
-				});
-
-				mainBarsData.forEach((item: any) => {
-					item.name = this.translateFieldService.translateField(item, 'name');
-					if (Array.isArray(item.values)) {
-						item.values?.forEach((value: any) => {
-							if (value.name === 'Unknown') {
-								value.name = this.translateService.instant('others.unknown');
-							} else if (!value.translations) {
-								if (item.name !== 'Applications Received By Age Group') {
-									value.name = this.translateService.instant(`others.${value.name}`);
-								}
-							} else {
-								value.name = this.translateFieldService.translateField(value);
-							}
-						});
-					}
-				});
-				// calculate total and other value
-				mainBarsData.forEach((value: any) => {
-					value.total = 0;
-					value.values.forEach((item: any) => {
-						value.total += Number(item.percentage);
-					});
-
-					if (100 - Math.ceil(value.total)) {
-						value.values.push({
-							name: this.translateService.instant('others.other'),
-							percentage: 100 - value.total,
-						});
-					}
-				});
-				return { mainBarsData, otherBarsData };
+				return idealObject;
 			}),
 		);
 	}
@@ -855,5 +823,36 @@ export class TalentAcquisitionService {
 				},
 			);
 		}
+	}
+
+	bulkFeedBackDownloadFile(): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.bulkFeedBackDownloadTemplate).pipe(
+			map(data => {
+				return data;
+			}),
+		);
+	}
+
+	bulkFeedBackUploadTemplateFile({
+		payload,
+	}: {
+		payload: BulkFeedbackUploadTemplate;
+	}): Observable<BulkFeedbackFileUploadCandidatesEmailListCheck> {
+		return this.http.post<BulkFeedbackFileUploadCandidatesEmailListCheck>(
+			apiPaths.admin.talentAcquisition.bulkFeedBackUploadTemplate,
+			payload,
+		);
+	}
+
+	exportExcelSharedOffer(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportSharedOffer, { params });
+	}
+
+	exportExcelSharedProfile(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportSharedProfile, { params });
+	}
+
+	exportExcelInterview(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportInterviews, { params });
 	}
 }

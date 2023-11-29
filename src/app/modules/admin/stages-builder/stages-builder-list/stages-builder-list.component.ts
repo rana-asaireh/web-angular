@@ -24,6 +24,7 @@ import { Subscription } from 'rxjs';
 })
 export class StagesBuilderListComponent implements OnInit, OnDestroy {
 	@Input() hideDragPlaceholder = false;
+	@Input() isStageTemplate = false;
 	list: StagesList | null = null;
 	canCreate = false;
 	canUpdate = false;
@@ -108,7 +109,6 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	createNew(): void {
