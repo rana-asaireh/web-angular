@@ -14,6 +14,7 @@ export class AnalyticsInfoCardComponent {
 		countTextColor?: string;
 		postfix?: string;
 		rounded?: boolean;
+		withH100?: boolean;
 		alignItems?: 'align-items-center';
 	};
 	@Input() isCentered = false;
