@@ -69,6 +69,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 				page: this.paginationService.pagination.page,
 				name: this.searchQuery.query || '',
 				status: this.searchQuery.filter || FilterStatusOptions.ACTIVE,
+				limit: 12
 			})
 			.subscribe((data: JobExtraFields) => {
 				this.extraFieldsList = data.docs;
