@@ -52,6 +52,7 @@ export class JobDetailsV2Component implements OnInit {
 	jobId: string | null = '';
 	jobDetails!: JobPostGETModel;
 	isLoading = false;
+	isEasyApproval = false;
 	apiPaths = apiPaths;
 	type = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
@@ -158,6 +159,7 @@ export class JobDetailsV2Component implements OnInit {
 				scrollToInvalidInput(document?.getElementById(scrollTo) as Element);
 			}
 		}, 1000);
+		this.isEasyApproval = !!this.route.snapshot.paramMap.get('approval');
 		const paramKey = this.isJobDetailsProvided ? 'id' : 'jobPostId';
 		this.jobId = this.route.snapshot.paramMap.get(paramKey);
 

@@ -12,7 +12,7 @@
 							}}
 						</h6>
 						<a
-							[href]="'/admin/man-power-plan/details;jobPostId=' + jobApplication?.job_post?._id"
+							[href]="'/jobs/details/' + jobApplication?.job_post?._id + ';approval=true'"
 							class="text-underlined col-auto mb-2"
 						>
 							{{ 'talent_acquisition.view_details' | translate }}</a
@@ -57,10 +57,7 @@
 						{{ jobApplication?.job_post?.basic_details?.org_structure?.name }}
 					</p>
 					<a
-						[href]="
-							'/admin/man-power-plan/details;scrollTo=orgStructure;jobPostId=' +
-							jobApplication?.job_post?._id
-						"
+						[href]="'/jobs/details/' + jobApplication?.job_post?._id + ';approval=true'"
 						class="text-underlined fs-14"
 					>
 						<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
@@ -119,8 +116,8 @@
 							<p class="mb-2 font-weight-bold">
 								{{ 'talent_acquisition.moved_to_profile_date' | translate }}
 							</p>
-							<p *ngIf="jobApplication.shared_status?.shared_at; else empty" class="text-color">
-								<hyr-date [date]="jobApplication.shared_status?.shared_at"></hyr-date>
+							<p *ngIf="jobApplication?.shared_status?.[0]?.shared_at; else empty" class="text-color">
+								<hyr-date [date]="jobApplication?.shared_status?.[0]?.shared_at"></hyr-date>
 							</p>
 						</div>
 						<hyr-user-tag [profile]="jobApplication?.jobseeker"></hyr-user-tag>
