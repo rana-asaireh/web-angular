@@ -30,24 +30,31 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { HiringManagerPermissionService } from './hiring-manager-permission.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DashboardService {
+	showApplicationsByHiringManager = false;
+
 	constructor(
 		private http: HttpClient,
 		private translateFieldService: TranslateFieldService,
 		private currentUserService: CurrentUserService,
-		private hiringManagerPermissionService: HiringManagerPermissionService,
 		private modalRefrance: NgbModal,
 		private agePipe: AgePipe,
 		private toastService: ToastService,
 		private translateService: TranslateService,
-	) {}
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.showApplicationsByHiringManager = data.show_applications_by_hiring_manager;
+		});
+	}
 
 	getAnalyticsDetails(data: any): Observable<any> {
 		return this.http.get(
@@ -230,28 +237,7 @@ export class DashboardService {
 					isButton: true,
 					icon: 'visibility',
 					clicked: () => {
-						if (
-							!this.currentUserService.isSuperAdmin() &&
-							!this.currentUserService.isHiringManager() &&
-							!this.currentUserService.isRecruiter()
-						) {
-							this.toastService.show(
-								this.translateService.instant(
-									'dashboard.you_are_not_authorized_to_see_the_application_details',
-								),
-								{
-									classname: 'bg-danger text-light',
-									delay: TOAST_DEFAULT_DELAY,
-								},
-							);
-							return;
-						}
-						window.open(
-							this.hiringManagerPermissionService.hiringManagerPermission(
-								applicant?._source?.job_post?._id,
-								applicant?._id,
-							),
-						);
+						this.hiringManagerPermission(applicant?._source?.job_post?._id, applicant?._id);
 					},
 				},
 				candidate_profile: {
@@ -471,5 +457,33 @@ export class DashboardService {
 				},
 			};
 		});
+	}
+
+	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
+		if (
+			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isRecruiter()
+		) {
+			this.toastService.show(
+				this.translateService.instant('dashboard.you_are_not_authorized_to_see_the_application_details'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isRecruiter()
+		) {
+			window.open(`/admin/talent-acquisition/application-details/${applicant_id}`);
+		} else if (this.showApplicationsByHiringManager && this.currentUserService.isHiringManager()) {
+			window.open(`/admin/talent-acquisition/application/${job_id}`);
+		} else {
+			window.open(`admin/man-power-plan/published-jobs`);
+		}
 	}
 }
