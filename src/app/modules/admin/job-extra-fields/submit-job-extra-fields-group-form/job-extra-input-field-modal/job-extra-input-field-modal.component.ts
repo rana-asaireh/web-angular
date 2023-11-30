@@ -7,7 +7,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { JobPostField } from '@shared/models/job-post.model';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 
 @Component({
 	selector: 'hyr-job-extra-input-field-modal',

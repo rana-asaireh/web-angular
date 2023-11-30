@@ -16,7 +16,7 @@ import { Language } from '@shared/models/languages.model';
 import { MetaService } from '@shared/services/meta.service';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
