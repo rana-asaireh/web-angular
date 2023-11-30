@@ -57,6 +57,8 @@ export interface SharedOffersModel {
 	hiring_managers: string[];
 	approvers: Approver[];
 	stage: Stage;
+	offer_letter_content?: string;
+	routing_doc_content?: string;
 }
 
 export interface SharedOffersModels extends PaginatedResponse {
