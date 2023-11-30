@@ -11,7 +11,7 @@
 	</div>
 	<hyr-no-results-found [noResultsFound]="!documents?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
 	<div class="d-flex flex-wrap" *ngIf="documents?.length">
-		<div *ngFor="let document of documents" class="col-12 col-md-4 col-lg-3 p-2">
+		<div *ngFor="let document of documents" class="col-12 col-md-4 col-lg-3 pl-0">
 			<hyr-list-card
 				[label]="
 					'<div class=\'fs-18\'>' +
@@ -30,4 +30,13 @@
 			></hyr-list-card>
 		</div>
 	</div>
+	<hyr-pagination
+		*ngIf="documents"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+	></hyr-pagination>
 </div>
