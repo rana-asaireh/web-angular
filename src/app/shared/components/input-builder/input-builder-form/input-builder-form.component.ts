@@ -65,6 +65,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
+		placeholder: 'others.select',
 		options: Object.values(DROPDOWN_VALUES).map((value: string, index: number) => {
 			return {
 				id: index,
@@ -260,7 +261,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	minAge: DynamicInput = {
 		key: 'minAge',
 		label: 'settings.form_builder.minimum_age',
-		placeholder: 'other.select',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',

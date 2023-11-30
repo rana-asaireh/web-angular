@@ -23,7 +23,10 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 
-	<hyr-no-results-found [noResultsFound]="!isLoading && !jobExtraFieldsList.docs.length" wraperClasses="min-vh-100">
+	<hyr-no-results-found
+		*ngIf="!isLoading && !jobExtraFieldsList.docs.length"
+		[noResultsFound]="!isLoading && !jobExtraFieldsList.docs.length"
+	>
 	</hyr-no-results-found>
 
 	<div
@@ -43,7 +46,6 @@
 	</div>
 
 	<hyr-pagination
-		*ngIf="jobExtraFieldsList && jobExtraFieldsList.totalPages > 1"
 		class="d-flex align-items-end justify-content-end text-capitalize"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
