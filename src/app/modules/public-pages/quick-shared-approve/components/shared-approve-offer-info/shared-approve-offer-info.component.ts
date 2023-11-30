@@ -76,7 +76,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	}
 	viewJobDetails(jobId?: string): void {
 		if (jobId) {
-			this.router.navigateByUrl(`/jobs/details/${jobId}`);
+			this.router.navigateByUrl(`/jobs/details/${jobId};approval=true`);
 		}
 	}
 }
