@@ -297,10 +297,13 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isStagesActionsMessageVisible = this.stageToView
 				? !this.stageToView?.actions?.length &&
 				  this.stageToView?.order !== STAGE_ORDER.SUCCESSFUL &&
-				  this.stageToView?.order !== STAGE_ORDER.UNSUCCESSFUL
+				  this.stageToView?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				  this.stageToView?.order !== STAGE_ORDER.JUNK
 				: !this.application?.current_stage?.actions?.length &&
 				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.SUCCESSFUL &&
-				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.UNSUCCESSFUL;
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.JUNK;
+
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
 				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)
