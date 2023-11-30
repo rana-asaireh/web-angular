@@ -1,6 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { apiPaths } from '@shared/api-paths';
+import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { Stage } from '@shared/models/stages.model';
+import { downloadFile } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 
 @Component({
@@ -10,8 +14,12 @@ import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string
 })
 export class SharedApproveOfferInfoComponent implements OnInit {
 	@Input() offer!: HireOfferModel;
+	@Input() jobApplication!: Applicant;
+	@Input() jobSeeker!: JobSeeker;
 	@Input() currentStageName!: string;
 	@Input() offerStage?: Stage;
+	@Input() currentLang!: string;
+	constructor(private router: Router) {}
 	ngOnInit(): void {
 		this.replaceOfferVariables();
 	}
@@ -52,6 +60,23 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		}
 		if (this.offerStage?.with_routing_doc && this.offer.routing_doc_content) {
 			this.offer.routing_doc_content = this.replaceOfferLetterVariables(this.offer.routing_doc_content);
+		}
+	}
+
+	findMoveToOfferStageTime(sharedOffer: Applicant): Date | undefined {
+		const offerStage = sharedOffer?.stages?.find(stage => {
+			return stage.stage === this.offerStage?._id;
+		});
+		return offerStage?.at;
+	}
+	previewOffer(fileName?: string): void {
+		if (fileName) {
+			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+		}
+	}
+	viewJobDetails(jobId?: string): void {
+		if (jobId) {
+			this.router.navigateByUrl(`/jobs/details/${jobId}`);
 		}
 	}
 }
