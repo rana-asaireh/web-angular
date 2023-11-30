@@ -336,7 +336,7 @@ export interface ExternalShare {
 export interface JobPostGETModel {
 	deleted: boolean;
 	_id: string;
-	current_approvers: string[];
+	current_approvers: Admin[];
 	basic_details: BasicDetailsPopulated;
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;

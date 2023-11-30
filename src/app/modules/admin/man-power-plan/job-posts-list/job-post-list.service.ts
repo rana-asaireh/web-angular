@@ -498,7 +498,7 @@ export class JobPostListService {
 
 	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
 		const currentUserId = this.currentUserService.getUserData().user._id.toString();
-		return jobPost?.current_approvers?.some(admin => admin === currentUserId);
+		return jobPost?.current_approvers?.some(admin => admin._id === currentUserId);
 	}
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
