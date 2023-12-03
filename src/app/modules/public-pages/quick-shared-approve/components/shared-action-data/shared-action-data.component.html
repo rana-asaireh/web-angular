@@ -36,3 +36,9 @@
 		></hyr-shared-approve-offer-info>
 	</div>
 </div>
+<div class="px-0 pb-2" *ngIf="actionType === pageActions.PROFILE_ACTION">
+	<hyr-shared-approve-profile-info
+		[jobApplication]="jobItem"
+		[currentLang]="language"
+	></hyr-shared-approve-profile-info>
+</div>

@@ -19,6 +19,7 @@ import { JobsSharedOffersV2Module } from '@v2/jobs-v2/jobs-shared-offers/jobs-sh
 import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 import { SharedApproveInterviewComponent } from './quick-shared-approve/components/shared-approve-interview/shared-approve-interview.component';
 import { ManPowerPlanModule } from '../admin/man-power-plan/man-power-plan.module';
+import { SharedApproveProfileInfoComponent } from './quick-shared-approve/components/shared-approve-profile-info/shared-approve-profile-info.component';
 
 @NgModule({
 	declarations: [
@@ -32,6 +33,7 @@ import { ManPowerPlanModule } from '../admin/man-power-plan/man-power-plan.modul
 		CareerFairEventRegistrationComponent,
 		PublicAllJobsComponent,
 		SharedApproveInterviewComponent,
+		SharedApproveProfileInfoComponent,
 	],
 	imports: [
 		CommonModule,
@@ -44,6 +46,7 @@ import { ManPowerPlanModule } from '../admin/man-power-plan/man-power-plan.modul
 		JobsSharedOffersV2Module,
 		ProfileV2Module,
 		ManPowerPlanModule,
+		ProfileV2Module,
 	],
 })
 export class PublicPagesModule {}

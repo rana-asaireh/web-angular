@@ -734,6 +734,7 @@
         "survey_name":"اسم الاستبيان",
          "view_skills":"عرض المهارات",
          "completed_on": "اكتملت في",
+         "download_cv":"تحميل السيرة الذاتية",
          "job_approval":"الموافقة على الوظيفة",
          "preview_offer_stage": "مراجعة {{stageName}}",
          "preview_routing_doc": "مراجعة مستند التوجيه"
