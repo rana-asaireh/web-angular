@@ -11,7 +11,7 @@ import {
 	ViewChild,
 	AfterViewInit,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
 import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
@@ -218,7 +218,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		this.onChange();
 	}
 
-	get field(): any {
+	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
 	}
 }
