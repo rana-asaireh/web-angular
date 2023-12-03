@@ -577,10 +577,10 @@ export const apiPaths = {
 			update: `${environment.apiPath}/dictionary/{id}`,
 			delete: `${environment.apiPath}/dictionary/{id}`,
 			categories: `${environment.apiPath}/dictionary/categories`,
-			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`,
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
 			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
+			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
 			create: `${environment.apiPath}/evaluation-from-layouts`,
