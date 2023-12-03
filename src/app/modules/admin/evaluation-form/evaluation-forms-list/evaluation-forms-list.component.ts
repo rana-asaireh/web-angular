@@ -85,7 +85,6 @@ export class EvaluationFormsListComponent implements OnInit {
 					this.loaded = true;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
-					console.log(this.forms);
 					this.noEvaluationRecord = this.forms?.isEmpty;
 				},
 				() => {
