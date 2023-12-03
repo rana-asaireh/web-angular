@@ -49,6 +49,7 @@ import {
 import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
+import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -102,6 +103,7 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	};
 	isLoading = false;
 	haveApprovers = false;
+	DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_TIME_FORMAT
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
