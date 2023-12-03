@@ -9,6 +9,7 @@ import { JobDetailsItem } from '@shared/models/internal-database.model';
 import { fromNgbDateToDate, generateDateObject } from '@shared/utilities/dates';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-employee-job-details-form-modal',
@@ -27,18 +28,25 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	showFormEmptyMsg = false;
 	showStartDateShouldBeLessThanEndDateMsg = false;
 	showFillBothDatesMsg = false;
-
+	modalSchema: ModalWrapper = {
+		title: 'internal_database.job_details',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+	};
 	projectName = new TextBox({
 		key: 'project_name',
 		label: 'internal_database.project_name',
+		placeholder: 'others.enter',
 	});
 	projectLocation = new TextBox({
 		key: 'project_location',
 		label: 'internal_database.project_location',
+		placeholder: 'others.enter',
 	});
 	projectAssignedDate = new Datepicker({
 		key: 'project_assigned_date',
 		label: 'internal_database.pjt_assigned_date',
+		placeholder: 'others.select',
 		value: '',
 		config: {
 			defaultEmpty: true,
@@ -46,7 +54,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	});
 	category: DynamicInput = {
 		key: 'category',
-		placeholder: '',
+		placeholder: 'others.select',
 		label: 'internal_database.category',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.CATEGORY,
@@ -58,7 +66,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	};
 	product: DynamicInput = {
 		key: 'product',
-		placeholder: '',
+		placeholder: 'others.select',
 		label: 'internal_database.product',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.PRODUCT,
@@ -70,7 +78,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	};
 	specialty: DynamicInput = {
 		key: 'specialty',
-		placeholder: '',
+		placeholder: 'others.select',
 		label: 'internal_database.specialty',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 		dropdown_values_key: DROPDOWN_VALUES.SPECIALTY,
@@ -106,7 +114,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	};
 	remark: DynamicInput = {
 		key: 'remark',
-		placeholder: '',
+		placeholder: 'others.enter',
 		label: 'internal_database.remark_recommendation',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		validations: {
@@ -135,10 +143,13 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	projectCode = new TextBox({
 		key: 'project_code',
 		label: 'internal_database.project_code',
+		placeholder: 'others.enter',
 	});
 	vacation = new TextBox({
 		key: 'vacation',
 		label: 'internal_database.vacation_rotation',
+		placeholder: 'others.enter',
+
 		type: 'number',
 		validation: { min: 0 },
 	});
