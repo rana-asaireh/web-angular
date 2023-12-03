@@ -733,6 +733,7 @@
          "user_roles":"أدوار المستخدمين",
         "survey_name":"اسم الاستبيان",
          "view_skills":"عرض المهارات",
-         "completed_on": "اكتملت في"
+         "completed_on": "اكتملت في",
+         "job_approval":"الموافقة على الوظيفة"
         }
 }

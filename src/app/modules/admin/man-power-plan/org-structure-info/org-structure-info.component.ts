@@ -16,11 +16,11 @@ export class OrgStructureInfoComponent implements OnChanges {
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() lang = '';
 	@Input() showAs: ORG_STRUCTURE_SHOW_AS_OPTIONS = 'withCommas';
-	@Input() showLastOrgUnit = false;
 	@ViewChild('orgModal') orgModal: any;
 	hiringManagers: string[] = [];
 	recruiters: string[] = [];
 	formattedUnits: string[] = [];
+	formattedUnitsAndLevels?: { unitName: any; levelName?: string }[] = [];
 	NUMBER_OF_LEVELS_TO_SHOW = 3;
 	lastOrgUnit?: string;
 	modalSchema!: ModalWrapper;
@@ -31,13 +31,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 		if (change.jobPost) {
 			this.fillHiringMangers();
 			this.fillRecruiters();
-			if (this.showLastOrgUnit) {
-				this.lastOrgUnit =
-					this.jobPost.basic_details.org_structure_units.slice(-1)[0].translations?.[this.lang].name ||
-					this.jobPost.basic_details.org_structure_units.slice(-1)[0]?.name;
-			} else {
-				this.formatUnits();
-			}
+			this.formatUnits();
 		}
 	}
 
@@ -72,10 +66,13 @@ export class OrgStructureInfoComponent implements OnChanges {
 					.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma')),
 			);
 		} else {
-			this.formattedUnits = this.jobPost?.basic_details?.org_structure_units.map(
-				unit =>
-					(unit.translations && unit.translations?.[this.lang] && unit.translations?.[this.lang].name) ||
-					unit.name,
+			this.jobPost?.basic_details?.org_structure_units.forEach(unit =>
+				this.formattedUnitsAndLevels?.push({
+					unitName:
+						(unit.translations && unit.translations?.[this.lang] && unit.translations?.[this.lang].name) ||
+						unit.name,
+					levelName: unit.level?.name,
+				}),
 			);
 		}
 	}

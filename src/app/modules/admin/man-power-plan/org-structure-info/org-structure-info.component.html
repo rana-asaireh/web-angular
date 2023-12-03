@@ -2,40 +2,32 @@
 	<span class="text-primary font-weight-bold">{{ 'man_power_plan.org_structure' | translate }}</span>
 	<span class="heading-color">{{ jobPost?.basic_details?.org_structure?.name }}</span>
 </div>
-<ng-container *ngIf="!showLastOrgUnit">
-	<div
-		class="d-flex flex-column heading-color fs-16 mb-2 text-left"
-		*ngIf="showAs === 'withCommas' && formattedUnits?.length"
-	>
-		<span class="font-weight-bold">{{ 'man_power_plan.units' | translate }}</span>
-		<div class="d-flex flex-wrap">
-			<span class="mr-1" *ngFor="let unit of formattedUnits">
-				{{ unit }}
-			</span>
-		</div>
+<div
+	class="d-flex flex-column heading-color fs-16 mb-2 text-left"
+	*ngIf="showAs === 'withCommas' && formattedUnits?.length"
+>
+	<span class="font-weight-bold">{{ 'man_power_plan.units' | translate }}</span>
+	<div class="d-flex flex-wrap">
+		<span class="mr-1" *ngFor="let unit of formattedUnits">
+			{{ unit }}
+		</span>
 	</div>
-	<div
-		class="d-flex flex-column heading-color fs-16 mb-2 text-left"
-		*ngIf="showAs === 'list' && formattedUnits?.length"
-	>
-		<div class="mb-2" *ngFor="let unit of formattedUnits.slice(0, NUMBER_OF_LEVELS_TO_SHOW); let i = index">
-			<span class="font-weight-bold">{{
-				'man_power_plan.org_structure_level_number' | translate: { num: i + 1 }
-			}}</span>
-			<p class="text-color mb-0">{{ unit }}</p>
-		</div>
-		<span
-			*ngIf="formattedUnits.length > NUMBER_OF_LEVELS_TO_SHOW"
-			class="text-info text-underlined cursor-pointer fit-width-content"
-			(click)="openOrgModal()"
-			><span>+</span>{{ 'others.more' | translate }}</span
-		>
+</div>
+<div
+	class="d-flex flex-column heading-color fs-16 mb-2 text-left"
+	*ngIf="showAs === 'list' && formattedUnitsAndLevels?.length"
+>
+	<div class="mb-2" *ngFor="let unit of formattedUnitsAndLevels!.slice(0, NUMBER_OF_LEVELS_TO_SHOW); let i = index">
+		<span class="font-weight-bold">{{ unit.levelName }}</span>
+		<p class="text-color mb-0">{{ unit.unitName }}</p>
 	</div>
-</ng-container>
-<ng-container *ngIf="showLastOrgUnit && jobPost?.basic_details?.org_structure_units">
-	<span class="font-weight-bold">{{ 'man_power_plan.org_structure_last_unit' | translate }}</span>
-	<p>{{ lastOrgUnit }}</p>
-</ng-container>
+	<span
+		*ngIf="formattedUnits.length > NUMBER_OF_LEVELS_TO_SHOW"
+		class="text-info text-underlined cursor-pointer fit-width-content"
+		(click)="openOrgModal()"
+		><span>+</span>{{ 'others.more' | translate }}</span
+	>
+</div>
 <div
 	*ngIf="jobPost?.basic_details?.recruiters?.length || jobPost?.basic_details?.hiring_managers?.length"
 	class="border-bottom"
@@ -57,11 +49,9 @@
 	<hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal()">
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-column heading-color fs-16 text-left">
-				<div class="mb-2" *ngFor="let unit of formattedUnits; let i = index">
-					<span class="font-weight-bold">{{
-						'man_power_plan.org_structure_level_number' | translate: { num: i + 1 }
-					}}</span>
-					<p class="text-color mb-0">{{ unit }}</p>
+				<div class="mb-2" *ngFor="let unit of formattedUnitsAndLevels">
+					<span class="font-weight-bold">{{ unit.levelName }}</span>
+					<p class="text-color mb-0">{{ unit.unitName }}</p>
 				</div>
 			</div>
 		</ng-template>

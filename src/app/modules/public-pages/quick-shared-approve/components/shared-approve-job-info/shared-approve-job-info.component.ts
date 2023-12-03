@@ -42,7 +42,7 @@ export class SharedApproveJobInfoComponent implements OnInit {
 			this.approver?.type === USER_TYPES.JOB_SEEKER
 				? '/job-seeker/jobs/details/'
 				: 'admin/man-power-plan/job-details/',
-			this.jobPost._id,
+			this.jobPost._id + 'approval=true',
 		]);
 	}
 }

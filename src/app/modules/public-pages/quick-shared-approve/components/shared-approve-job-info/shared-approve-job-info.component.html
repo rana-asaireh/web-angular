@@ -1,5 +1,5 @@
 <div class="text-left">
-	<h5 class="font-weight-bolder mb-4">{{ 'talent_acquisition.interview_invitation' | translate }}</h5>
+	<h5 class="font-weight-bolder mb-4">{{ 'talent_acquisition.job_approval' | translate }}</h5>
 	<hyr-primary-card-wrapper>
 		<ng-template #headerTemplate>
 			<span class="text-color text-truncate-md-one-line word-break-all"
@@ -9,13 +9,18 @@
 					>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
 				>
 			</span>
-			<hyr-button icon="ri-eye-fill" type="btn-outline-dark" (clicked)="navigateUser()"></hyr-button>
+			<hyr-button
+				icon="ri-eye-fill"
+				class="tooltip-md-none"
+				[ngbTooltip]="'talent_acquisition.view_job_details' | translate"
+				type="btn-outline-dark"
+				(clicked)="navigateUser()"
+			></hyr-button>
 		</ng-template>
 		<ng-template #itemTemplate>
 			<div class="d-flex bg-white justify-content-between flex-wrap text-left no-gutters">
 				<div class="col-12 col-xl-3">
 					<hyr-org-structure-info
-						[showLastOrgUnit]="showLastOrgUnit"
 						showAs="list"
 						[jobPost]="jobPost"
 						[lang]="currentUserLanguage"
