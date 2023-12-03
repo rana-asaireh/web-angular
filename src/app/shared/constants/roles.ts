@@ -1,3 +1,5 @@
+import { EXPORTABLE_FIELD_TYPE } from './general';
+
 export const ADMIN_ROLES = {
 	JOB_EXTRA_FIELDS_LIST: 'job_extra_fields_list',
 	JOB_EXTRA_FIELDS_CREATE: 'job_extra_fields_create',
@@ -380,4 +382,50 @@ export const APPLICANT_ACTIONS_KEYS = {
 	SHOW_EVALUATION_FORMS: 'show_evaluation_form',
 	MOVE_CANDIDATE_TO_BLACKLIST: 'move_candidate_to_blacklist',
 	REMOVE_CANDIDATE_FROM_BLACKLIST: 'remove_candidate_from_blacklist',
+};
+
+export const ROLES_NAVIGATIONS = {
+	[ADMIN_ROLES.DROPDOWN_VALUES_LIST]: '/admin/dropdown-values/job-seeker',
+	[ADMIN_ROLES.JOB_POST_TAB_VIEW]: '/admin/man-power-plan',
+	[ADMIN_ROLES.FOLDERS_LIST]: '/admin/talent-acquisition/folders',
+	[ADMIN_ROLES.AGENCY_LIST]: '/admin/agency/list',
+	[ADMIN_ROLES.CANDIDATE_SEARCH_LIST]: '/admin/talent-acquisition/candidate-search',
+	[ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST]: '/admin/career-fair-events',
+	[ADMIN_ROLES.ROLES_LIST]: '/admin/roles',
+	[ADMIN_ROLES.ADMINS_LIST]: '/admin/users',
+	[ADMIN_ROLES.ORG_STRUCTURE_LIST]: '/admin/org-structure',
+	[ADMIN_ROLES.OFFER_LETTER_LIST]: '/admin/offer-settings/offer-letter',
+	[ADMIN_ROLES.OFFER_REQUISITION_CREATE]: '/admin/offer-settings/offer-requisition',
+	[ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE]: '/admin/offer-settings/salary-scale/structure',
+	[ADMIN_ROLES.SALARY_RANGE_LIST]: '/admin/offer-settings/salary-scale/salary-range',
+	[ADMIN_ROLES.SALARY_BENEFITS_LIST]: '/admin/offer-settings/salary-scale/benefits',
+	[ADMIN_ROLES.EMAIL_TEMPLATES_LIST]: '/admin/alert-templates',
+	[ADMIN_ROLES.JOB_TEMPLATES_LIST]: '/admin/job-templates',
+	[ADMIN_ROLES.DYNAMIC_DOCUMENT_LIST]: '/admin/dynamic-documents',
+	[ADMIN_ROLES.STAGE_BUILDER_LIST]: '/admin/stages-builder',
+	[ADMIN_ROLES.STAGE_BUILDER_CREATE]: '/admin/stages-builder',
+	[ADMIN_ROLES.STAGE_BUILDER_DELETE]: '/admin/stages-builder',
+	[ADMIN_ROLES.STAGE_BUILDER_UPDATE]: '/admin/stages-builder',
+	[ADMIN_ROLES.THEME_SETTINGS_LIST]: '/admin/evaluation-form/theme',
+	[ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST]: '/admin/evaluation-form/layout',
+	[ADMIN_ROLES.QUESTIONNAIRE_LIST]: '/admin/job-question-builder',
+	[ADMIN_ROLES.EVALUATION_FORM_LIST]: '/admin/evaluation-form',
+	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: '/admin/inviews',
+	[ADMIN_ROLES.SURVEY_LIST]: '/admin/survey-builder',
+	[ADMIN_ROLES.VISA_MANAGEMENT_LIST]: '/admin/visa-management',
+	[ADMIN_ROLES.SLA_REMINDER_LIST]: '/admin/reminders',
+	[ADMIN_ROLES.JOB_EXTRA_FIELDS_LIST]: '/admin/job-extra-fields',
+	[ADMIN_ROLES.EXPORTABLE_FIELDS_LIST]: '/admin/exportable-fields/' + EXPORTABLE_FIELD_TYPE.JOB_POST,
+	[ADMIN_ROLES.SCORING_CRITERIA]: '/admin/sorting-criteria',
+	[ADMIN_ROLES.DICTIONARY_LIST]: '/admin/dictionary/agency',
+	[ADMIN_ROLES.ASSESSMENTS_LIST]: '/admin/assessment-builder',
+	[ADMIN_ROLES.AUDIT_LOG_LIST]: '/admin/audit-log',
+};
+
+export const ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS = {
+	[ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST]: { link: '/admin/career-fair-events', key: 'career_fair_enabled' },
+	[ADMIN_ROLES.DROPDOWN_LIST]: { link: '/admin/dropdown-values/internal-database', key: 'internal_database' },
+	[ADMIN_ROLES.ROUTING_DOC_LIST]: { link: '/admin/offer-settings/routing-docs', key: 'show_routing_docs' },
+	[ADMIN_ROLES.INVIEWS_TARGETED_PROFILE_LIST]: { link: '/admin/inviews', key: 'inviews_settings' },
+	[ADMIN_ROLES.DROPDOWN_LIST]: { link: '/admin/dropdown-values/internal-database', key: 'internal_database' },
 };

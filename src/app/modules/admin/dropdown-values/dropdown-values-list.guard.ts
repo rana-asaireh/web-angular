@@ -16,6 +16,6 @@ export class DropdownValuesListGuard implements CanActivate {
 		) {
 			return true;
 		}
-		return this.router.parseUrl('/admin/no-permission');
+		return this.router.parseUrl(this.currentUserService.getUserDefaultPage());
 	}
 }
