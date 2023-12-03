@@ -1,0 +1,11 @@
+@import 'variables.scss';
+.col-border-seperator {
+	border-right: 1px solid $border-color;
+}
+
+@media (max-width: $md) {
+	.col-border-seperator {
+		border-right: 0px !important;
+		border-bottom: 1px solid $border-color;
+	}
+}
