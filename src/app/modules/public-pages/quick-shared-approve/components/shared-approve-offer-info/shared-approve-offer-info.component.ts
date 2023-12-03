@@ -22,6 +22,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	constructor(private router: Router) {}
 	ngOnInit(): void {
 		this.replaceOfferVariables();
+		this.currentLang = this.currentLang.toUpperCase();
 	}
 	replaceOfferLetterVariables(offerLetterContent: string): string {
 		return [
