@@ -122,20 +122,43 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.generateActionsList();
 		// check from settings if we able to apply candidate or invite him to the job
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.actionsList.push({
-				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
-				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'fact_check',
-				title: settings.can_apply_candidate_to_job
-					? 'candidate_search.shortlist_against_a_job'
-					: 'candidate_search.invite_candidate_to_apply',
-				message: settings.can_apply_candidate_to_job
-					? 'supre_to_move_this_candidate_to_applied'
-					: 'invite_candidate_to_apply',
-				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
-			});
+			this.actionsList.push(
+				{
+					actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
+					key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+					icon: 'fact_check',
+					title: settings.can_apply_candidate_to_job
+						? 'candidate_search.shortlist_against_a_job'
+						: 'candidate_search.invite_candidate_to_apply',
+					message: settings.can_apply_candidate_to_job
+						? 'supre_to_move_this_candidate_to_applied'
+						: 'invite_candidate_to_apply',
+					modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
+					isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+				},
+				{
+					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
+					icon: 'navigate_before',
+					type: 'custom',
+					action: () => {
+						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
+					},
+					title: 'talent_acquisition.move_to_previous_application',
+					isAllowed: true,
+				},
+				{
+					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
+					icon: 'navigate_next',
+					type: 'custom',
+					action: () => {
+						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
+					},
+					title: 'talent_acquisition.move_to_next_application',
+					isAllowed: true,
+				},
+			);
 		});
+
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
 			// if no actions were passed all action list will be assigned
@@ -174,26 +197,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	generateActionsList(): void {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
-			{
-				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
-				icon: 'navigate_before',
-				type: 'custom',
-				action: () => {
-					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
-				},
-				title: 'talent_acquisition.move_to_previous_application',
-				isAllowed: true,
-			},
-			{
-				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
-				icon: 'navigate_next',
-				type: 'custom',
-				action: () => {
-					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
-				},
-				title: 'talent_acquisition.move_to_next_application',
-				isAllowed: true,
-			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'no_accounts',

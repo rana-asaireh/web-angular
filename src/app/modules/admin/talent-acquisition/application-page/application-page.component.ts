@@ -16,6 +16,7 @@ import { JOB_APPLICATION_NAVIGATION, TOAST_DEFAULT_DELAY } from '@shared/constan
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { TranslateService } from '@ngx-translate/core';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-application-page',
@@ -111,6 +112,9 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService
 			.getApplicationById(this.applicationId, {
 				...this.route.snapshot.queryParams,
+				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
+					stage: this.route.snapshot.queryParams?.['selected-stage'],
+				}),
 				with_navigators: true,
 			})
 			.subscribe(data => {
@@ -221,6 +225,9 @@ export class ApplicationPageComponent implements OnInit {
 		this.talentAcquisitionService
 			.getNextApplication(this.applicationId, {
 				...this.route.snapshot.queryParams,
+				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
+					stage: this.route.snapshot.queryParams?.['selected-stage'],
+				}),
 				job_post: this.application.job_post._id,
 				navigator: navigatorDirection,
 			})
