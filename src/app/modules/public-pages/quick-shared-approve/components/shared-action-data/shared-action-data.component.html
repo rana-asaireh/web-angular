@@ -1,10 +1,5 @@
-<div class="container-fluid">
-	<div class="d-flex align-items-center border-bottom pb-3">
-		<h2 class="fs-18 heading-color text-capitalize" *ngIf="actionModalInit">
-			{{ actionModalInit[actionType]?.title }}
-		</h2>
-	</div>
-	<div class="bg-white row mt-4">
+<div>
+	<div class="bg-white row mt-4" *ngIf="showCandidateDetails || actionType === pageActions.APPROVER_OFFER_ACTION">
 		<div class="col-lg-8 border-bottom pb-3 mb-3 pr-1" *ngIf="showCandidateDetails">
 			<hyr-shared-approve-user-info
 				[jobSeeker]="jobSeeker"
@@ -17,12 +12,11 @@
 			<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>
 		</div>
 	</div>
-	<div class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8">
+	<div class="px-0 mb-3 mt-8" *ngIf="actionType === pageActions.JOB_REQUISITION_ACTION">
 		<hyr-shared-approve-job-info
 			[approver]="approver"
 			[jobPost]="jobPost"
-			[recruiters]="recruiters"
-			[showlastOrgUnit]="showlastOrgUnit"
+			[showLastOrgUnit]="showLastOrgUnit"
 		></hyr-shared-approve-job-info>
 	</div>
 	<div

@@ -14,9 +14,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class SharedApproveJobInfoComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() approver!: Admin | JobSeeker;
-	@Input() recruiters = '';
-	@Input() showlastOrgUnit = false;
+	@Input() showLastOrgUnit = false;
 	currentUserLanguage = '';
+	numberOfVacanciesStillOpen!: number;
 
 	constructor(
 		private translateFieldService: TranslateFieldService,
@@ -26,6 +26,10 @@ export class SharedApproveJobInfoComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.numberOfVacanciesStillOpen =
+			this.jobPost?.basic_details?.number_of_vacancies - this.jobPost?.closed_vacancies <= 0
+				? 0
+				: this.jobPost?.basic_details?.number_of_vacancies - this.jobPost?.closed_vacancies;
 	}
 
 	getFieldTranslation(item: any): string {

@@ -1,66 +1,72 @@
-<div class="row">
-	<div class="d-flex col-md-12 mb-4 justify-content-between">
-		<h3 class="fs-18">{{ 'talent_acquisition.job_information' | translate }}</h3>
-		<hyr-button
-			classes="btn-primary px-4"
-			(click)="navigateUser()"
-			label="talent_acquisition.view_job_details"
-		></hyr-button>
-	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="jobPost.basic_details.title">
-		<label for="jobName" class="form-label text-headings">{{ 'man_power_plan.job_name' | translate }}</label>
-		<input
-			disabled
-			type="text"
-			class="form-control"
-			id="jobName"
-			[value]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
-		/>
-	</div>
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="!showlastOrgUnit && jobPost.basic_details.org_structure.name">
-		<label for="jobOrgStructureName" class="form-label text-headings">{{
-			'man_power_plan.job_org_str_name' | translate
-		}}</label>
-		<input
-			disabled
-			type="text"
-			class="form-control"
-			id="jobOrgStructureName"
-			[value]="jobPost.basic_details.org_structure.name"
-		/>
-	</div>
-	<ng-container *ngIf="!showlastOrgUnit">
-		<div
-			class="col-lg-4 col-md-12 mb-3"
-			*ngFor="let unit of jobPost.basic_details.org_structure_units; let i = index"
-		>
-			<label for="OrgStructureUnit" class="form-label text-headings"
-				>{{ 'man_power_plan.org_structure_unit' | translate }} {{ +(i + 1) }}</label
-			>
-			<input
-				disabled
-				type="text"
-				class="form-control"
-				id="OrgStructureUnit"
-				[value]="getFieldTranslation(unit)"
-			/>
-		</div>
-	</ng-container>
-	<div *ngIf="jobPost?.basic_details?.org_structure_units?.length && showlastOrgUnit" class="col-lg-4 col-md-12 mb-3">
-		<label class="form-label text-headings">{{ 'man_power_plan.org_structure_last_unit' | translate }}</label>
-		<input
-			disabled
-			type="text"
-			class="form-control"
-			id="OrgStructureUnit"
-			[value]="getFieldTranslation(jobPost.basic_details.org_structure_units.slice(-1)[0])"
-		/>
-	</div>
+<div class="text-left">
+	<h5 class="font-weight-bolder mb-4">{{ 'talent_acquisition.interview_invitation' | translate }}</h5>
+	<hyr-primary-card-wrapper>
+		<ng-template #headerTemplate>
+			<span class="text-color text-truncate-md-one-line word-break-all"
+				>#{{ jobPost.job_post_number }}:<span
+					class="ml-1 fs-17 font-weight-bolder tooltip-md-none text-heading"
+					[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
+					>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
+				>
+			</span>
+			<hyr-button icon="ri-eye-fill" type="btn-outline-dark" (clicked)="navigateUser()"></hyr-button>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<div class="d-flex bg-white justify-content-between flex-wrap text-left no-gutters">
+				<div class="col-12 col-xl-3">
+					<hyr-org-structure-info
+						[showLastOrgUnit]="showLastOrgUnit"
+						showAs="list"
+						[jobPost]="jobPost"
+						[lang]="currentUserLanguage"
+					></hyr-org-structure-info>
+				</div>
 
-	<div class="col-lg-4 col-md-12 mb-3" *ngIf="recruiters" [ngbTooltip]="recruiters">
-		<label for="OrgStructureUnit" class="form-label text-headings">{{
-			'talent_acquisition.recruiters' | translate
-		}}</label>
-		<input disabled type="text" class="form-control text-truncate" [value]="recruiters" />
-	</div>
+				<div class="col-12 col-xl-7 justify-content-end">
+					<div class="d-flex flex-column justify-content-end align-items-md-end mb-3 mt-2">
+						<div
+							class="mt-2 d-flex flex-wrap flex-xl-nowrap justify-content-md-end w-100 row-gap-1 no-gutters"
+						>
+							<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
+								<ng-template #bodyTemplate>
+									<div>
+										<div class="mb-2 text-heading font-weight-bolder">
+											{{ jobPost.basic_details?.number_of_vacancies || 0 }}
+										</div>
+										<div class="text-color">
+											{{ 'man_power_plan.total_budgeted_vacancies' | translate }}
+										</div>
+									</div>
+								</ng-template>
+							</hyr-fade-card-wrapper>
+							<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
+								<ng-template #bodyTemplate>
+									<div>
+										<div class="mb-2 text-success font-weight-bolder">
+											{{ numberOfVacanciesStillOpen }}
+										</div>
+										<div class="text-color">
+											{{ 'man_power_plan.vacancies_still_open' | translate }}
+										</div>
+									</div>
+								</ng-template>
+							</hyr-fade-card-wrapper>
+							<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
+								<ng-template #bodyTemplate>
+									<div>
+										<div class="mb-2 text-danger font-weight-bolder">
+											{{ jobPost?.closed_vacancies || 0 }}
+										</div>
+										<div class="text-color">
+											{{ 'man_power_plan.vacancies_filled' | translate }}
+										</div>
+									</div>
+								</ng-template>
+							</hyr-fade-card-wrapper>
+						</div>
+					</div>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>
