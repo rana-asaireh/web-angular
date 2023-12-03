@@ -58,7 +58,7 @@ import { ChecklistItemApproversModalComponent } from './checklist-item-approvers
 })
 export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() editableMode = true;
-	@Input() isViewJobApplication = true;
+	@Input() canDoActionOnJobApplication = true;
 	@Input() item!: CheckListItem;
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;

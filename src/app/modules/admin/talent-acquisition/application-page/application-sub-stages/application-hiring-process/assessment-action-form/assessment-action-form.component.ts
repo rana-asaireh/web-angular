@@ -52,7 +52,7 @@ export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 	timeZone: DynamicInput | undefined;
 	timezones: Timezone[] = [];
 	language = '';
-	isViewJobApplication = false;
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private assessmentService: AssessmentsService,
@@ -66,11 +66,11 @@ export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 		if (changes?.editMode?.currentValue) {
 			this.initialInputs();
 		}
-		this.initRols();
+		this.initRoles();
 	}
 
-	initRols() {
-		this.isViewJobApplication = this.currentUserService.isViewJobApplication();
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	initialAssessmentDropDown(): void {

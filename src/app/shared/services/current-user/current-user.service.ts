@@ -361,7 +361,7 @@ export class CurrentUserService {
 		this.setUserData(currentUserData, rememberMe);
 	}
 
-	isViewJobApplication(): boolean {
+	canDoActionOnJobApplication(): boolean {
 		return (
 			this.isSuperAdmin() ||
 			this.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||

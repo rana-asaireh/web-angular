@@ -3,7 +3,7 @@
 		<hyr-assessment-details [assessment]="activeAssessment"></hyr-assessment-details>
 	</div>
 	<div
-		*ngIf="editMode && isViewJobApplication"
+		*ngIf="editMode && canDoActionOnJobApplication"
 		[formGroup]="assessmentForm"
 		class="d-flex flex-column align-items-start bg-white py-3"
 	>

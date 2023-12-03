@@ -81,7 +81,7 @@
 	</div>
 	<div
 		[formGroup]="interviewForm"
-		*ngIf="interviewTabInitialized && editMode && isViewJobApplication"
+		*ngIf="interviewTabInitialized && editMode && canDoActionOnJobApplication"
 		class="d-flex flex-column align-items-start bg-white"
 		[ngClass]="{ 'p-5': fullWidth, 'p-3': !fullWidth }"
 	>

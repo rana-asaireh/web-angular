@@ -13,7 +13,7 @@ import { ChecklistItemService } from '../checklist-item/checklist-item.service';
 })
 export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() editableMode = true;
-	@Input() isViewJobApplication = true;
+	@Input() canDoActionOnJobApplication = true;
 	@Input() category!: ActionCategory;
 	@Input() currentStage: Stage | null = null;
 	@Input() application!: Applicant;

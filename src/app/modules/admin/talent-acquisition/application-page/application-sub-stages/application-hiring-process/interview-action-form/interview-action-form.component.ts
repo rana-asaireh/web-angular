@@ -166,7 +166,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	};
-	isViewJobApplication = false;
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -193,11 +193,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
-		this.initRole();
+		this.initRoles();
 	}
 
-	initRole() {
-		this.isViewJobApplication = this.currentUserService.isViewJobApplication();
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	canRecruiterAcceptInterview(): boolean {

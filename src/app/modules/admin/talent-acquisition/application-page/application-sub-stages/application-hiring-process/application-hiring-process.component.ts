@@ -148,7 +148,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
 	isInviewsInActive = true;
-	isViewJobApplication = false;
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -201,14 +201,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (this.application._id && this.currentStage._id) {
 			this.loadChecklistValues();
 		}
-		this.initRole();
+		this.initRoles();
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
 	}
 
-	initRole() {
-		this.isViewJobApplication = this.currentUserService.isViewJobApplication();
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	getInterviewSlotDetails(): void {

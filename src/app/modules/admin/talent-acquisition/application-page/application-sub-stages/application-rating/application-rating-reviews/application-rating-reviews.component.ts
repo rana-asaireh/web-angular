@@ -13,7 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class ApplicationRatingReviewsComponent implements OnInit {
 	@Input() profileFields!: any;
 	@Output() ratingSubmitted = new EventEmitter();
-	isViewJobApplicationOnly = false;
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private ratingService: ApplicationRatingService,
@@ -36,6 +36,6 @@ export class ApplicationRatingReviewsComponent implements OnInit {
 	}
 
 	initRoles(): void {
-		this.isViewJobApplicationOnly = this.currentUserService.isViewJobApplication();
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 }

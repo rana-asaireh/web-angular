@@ -21,7 +21,7 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	@Output() documentUpdated = new EventEmitter();
 	checklistValues!: ChecklistResponse[];
 	loaded = false;
-	isViewJobApplication = false;
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private checklistActionService: ChecklistActionService,
@@ -34,11 +34,11 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
 		}
-		this.initRole();
+		this.initRoles();
 	}
 
-	initRole() {
-		this.isViewJobApplication = this.currentUserService.isViewJobApplication();
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	getStageToView(): void {

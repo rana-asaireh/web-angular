@@ -79,7 +79,7 @@
 
 	<div class="row no-gutters p-3">
 		<hyr-button
-			*ngIf="canShowAddSurveysButton() && editableMode && isViewJobApplication"
+			*ngIf="canShowAddSurveysButton() && editableMode && canDoActionOnJobApplication"
 			classes="btn-primary mr-md-2 btn-sm"
 			type="button"
 			[label]="'talent_acquisition.add_surveys' | translate"
@@ -111,7 +111,7 @@
 								previousStage &&
 								canShowMoveToPreviousStageButton(application.current_stage) &&
 								editableMode &&
-								isViewJobApplication
+								canDoActionOnJobApplication
 							"
 							type="button"
 							classes="btn-primary mr-md-2"
@@ -130,7 +130,7 @@
 								isCurrentUseAJobPostRecruiter() &&
 								editableMode &&
 								!activeInterview?.shared_with_approvers &&
-								isViewJobApplication
+								canDoActionOnJobApplication
 							"
 						>
 						</hyr-button>
@@ -140,7 +140,7 @@
 								nextStage &&
 								canShowMoveToNextStageButton(application.current_stage) &&
 								editableMode &&
-								isViewJobApplication
+								canDoActionOnJobApplication
 							"
 							type="button"
 							classes="btn-primary mr-2"
@@ -151,16 +151,16 @@
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2"
-							*ngIf="isInterviewActionVisible && editableMode && isViewJobApplication"
+							*ngIf="isInterviewActionVisible && editableMode && canDoActionOnJobApplication"
 							(clicked)="
-								(activeInterview && !interviewActionFromEditMode && isViewJobApplication) ||
+								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 								hasActiveInterview
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
 							[disabled]="inviteBtnDisabled"
 							[label]="
-								(activeInterview && !interviewActionFromEditMode && isViewJobApplication) ||
+								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 								hasActiveInterview
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
@@ -169,7 +169,7 @@
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2"
-							*ngIf="canViewInviteAssessmentButton() && editableMode && isViewJobApplication"
+							*ngIf="canViewInviteAssessmentButton() && editableMode && canDoActionOnJobApplication"
 							(clicked)="
 								hasActiveAssessment && !assessmentEditMode
 									? enableAssessmentEditMode()
@@ -194,7 +194,7 @@
 							isCurrentUseAJobPostRecruiter() &&
 							!application.current_stage.stage.final_stage &&
 							editableMode &&
-							isViewJobApplication
+							canDoActionOnJobApplication
 						"
 						[disabled]="isLoading"
 					>

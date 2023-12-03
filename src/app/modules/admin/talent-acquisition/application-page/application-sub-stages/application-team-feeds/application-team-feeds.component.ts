@@ -38,16 +38,16 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 			classes: 'fs-14',
 		},
 	});
-	isViewJobApplication = false;
+	canDoActionOnJobApplication = false;
 
 	ngOnInit(): void {
 		this.formGroup.addControl('notesTextArea', this.inputsGenerator.generateFormControl(this.notesTextArea));
 		this.getTeamFeeds();
-		this.initRole();
+		this.initRoles();
 	}
 
-	initRole() {
-		this.isViewJobApplication = this.currentUserService.isViewJobApplication();
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	onSubmit(): void {
