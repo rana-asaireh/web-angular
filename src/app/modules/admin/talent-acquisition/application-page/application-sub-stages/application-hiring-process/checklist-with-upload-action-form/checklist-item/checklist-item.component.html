@@ -236,7 +236,7 @@
 				<label class="text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
 					>{{ 'talent_acquisition.approved_by' | translate }}
 					{{ lastAction?.response?.by?.name }}
-					({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
+					(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 				</label>
 			</div>
 		</div>
