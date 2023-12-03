@@ -19,6 +19,7 @@ export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 	@Input() rejectedInterview!: boolean;
 	@Input() acceptedInterview!: boolean;
 	@Input() currentLang!: string;
+	@Input() showLastOrgUnit = false;
 	@Output() actionClicked = new EventEmitter();
 	@Output() interviewAccepted = new EventEmitter();
 	@Output() interviewRejected = new EventEmitter();
