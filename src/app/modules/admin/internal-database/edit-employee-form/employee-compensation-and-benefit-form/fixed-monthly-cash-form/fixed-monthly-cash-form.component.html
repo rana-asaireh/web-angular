@@ -1,33 +1,33 @@
-<div class="border-bottom pb-4 mb-4">
-	<div class="row mb-3">
-		<div class="col-md-3">
-			<hyr-form-input
-				[form]="form"
-				[input]="siteAllowance"
-				(textBoxUpdated)="valuesChanged.emit()"
-				(textBoxChange)="valuesChanged.emit()"
-			></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input
-				[form]="form"
-				[input]="positionAllowance"
-				(textBoxUpdated)="valuesChanged.emit()"
-				(textBoxChange)="valuesChanged.emit()"
-			></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input
-				[form]="form"
-				[input]="certificationAllowance"
-				(textBoxUpdated)="valuesChanged.emit()"
-				(textBoxChange)="valuesChanged.emit()"
-			></hyr-form-input>
-		</div>
+<div class="d-flex flex-wrap row-gap-2 mx-n2">
+	<div class="col-12 col-xl-6 px-2">
+		<hyr-form-input
+			[form]="form"
+			[input]="siteAllowance"
+			(textBoxUpdated)="valuesChanged.emit()"
+			(textBoxChange)="valuesChanged.emit()"
+		></hyr-form-input>
 	</div>
-	<div class="row">
-		<div class="col-md-6">
-			<hyr-form-input [form]="form" [input]="fixedMonthlyCash"></hyr-form-input>
+	<div class="col-12 col-xl-6 px-2">
+		<hyr-form-input
+			[form]="form"
+			[input]="positionAllowance"
+			(textBoxUpdated)="valuesChanged.emit()"
+			(textBoxChange)="valuesChanged.emit()"
+		></hyr-form-input>
+	</div>
+	<div class="col-12 col-xl-6 px-2">
+		<hyr-form-input
+			[form]="form"
+			[input]="certificationAllowance"
+			(textBoxUpdated)="valuesChanged.emit()"
+			(textBoxChange)="valuesChanged.emit()"
+		></hyr-form-input>
+	</div>
+	<div class="col-12 px-2">
+		<div class="mb-2">
+			<span class="font-weight-bold">{{ 'internal_database.fixed_monthly_cash' | translate }}</span>
+			<span class="text-color fs-14"> {{ 'internal_database.fixed_monthly_cash_description' | translate }}</span>
 		</div>
+		<hyr-form-input [form]="form" [input]="fixedMonthlyCash"></hyr-form-input>
 	</div>
 </div>

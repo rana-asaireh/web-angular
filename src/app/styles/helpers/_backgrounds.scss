@@ -83,7 +83,7 @@
 	background-color: $gold;
 }
 .bg-primary-5 {
-	background-color: rgba($primary, 0.05);
+	background-color: color-mix(in srgb, var(--primary), #0000 95%);
 }
 .bg-info-5 {
 	background-color: rgba($blue, 0.05);
@@ -91,7 +91,6 @@
 
 @for $i from 1 through 9 {
 	.bg-primary-#{$i*10} {
-		// background-color: rgba($local-primary, calc($i / 10));
 		background-color: color-mix(in srgb, var(--primary), #0000 calc(90% - ($i * 10%)));
 	}
 	.bg-danger-#{$i*10} {

@@ -159,7 +159,7 @@
 					</span>
 					<span class="fs-12" *ngIf="getCreatedAtFromLatestAction()">
 						{{ 'settings.job_templates.bayanati_grade_pushed_at' | translate }}:
-						{{ getCreatedAtFromLatestAction() | date: 'dd MMM, yyyy - HH:mma' }}
+						{{ getCreatedAtFromLatestAction() | date: DEFAULT_DATE_TIME_FORMAT }}
 					</span>
 				</div>
 			</div>
@@ -224,7 +224,7 @@
 									confirmedBy: lastAction?.response?.by?.name
 							  }
 				}}
-				({{ lastAction?.response?.at | date: 'dd MMM, yyyy - HH:mma' }})
+				({{ lastAction?.response?.at | date: DEFAULT_DATE_TIME_FORMAT }})
 			</label>
 			<div *ngIf="isFieldStatusVisible()">
 				<label

@@ -252,4 +252,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	jobPostUpdated(): void {
 		this.loadJobPost();
 	}
+	clickedAction(result: { action: string }): void {
+		if (result?.action === 'update') {
+			this.jobPostUpdated();
+		}
+	}
 }

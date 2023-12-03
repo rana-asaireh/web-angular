@@ -1,7 +1,7 @@
 <div
 	class="overflow-auto scrollable-container"
 	(scroll)="onContainerScroll($event)"
-	[ngClass]="[withPadding ? 'pb-5' : '']"
+	[ngClass]="[withPadding ? 'pb-5' : '', rounded ? 'rounded-lg' : '']"
 >
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"> </ng-container>
 </div>
