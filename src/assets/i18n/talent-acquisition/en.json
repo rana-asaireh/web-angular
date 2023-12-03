@@ -748,6 +748,7 @@
         "survey_name":"Survey Name",
         "view_skills":"View Skills",
         "completed_on": "Completed On",
+        "job_approval":"Job Approval",
         "preview_offer_stage": "Preview {{stageName}}",
         "preview_routing_doc": "Preview Routing Doc"
     }

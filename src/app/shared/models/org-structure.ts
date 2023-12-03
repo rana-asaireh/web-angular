@@ -63,7 +63,7 @@ export interface HiringManager {
 export interface Unit {
 	approvers?: any[];
 	hiring_managers?: any[];
-	level?: string;
+	level?: { name: string; _id: string };
 	parent?: string;
 	name?: string;
 	levels?: Unit[];

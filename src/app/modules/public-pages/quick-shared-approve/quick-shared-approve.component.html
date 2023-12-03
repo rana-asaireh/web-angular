@@ -1,4 +1,4 @@
-<div class="p-5 container">
+<div class="container p-5">
 	<div *ngIf="invalidStage">
 		<span class="w-100 text-center fs-20">{{ 'talent_acquisition.you_cant_submit_feedback_now' | translate }}</span>
 	</div>
@@ -66,6 +66,7 @@
 		</hyr-button>
 		<hyr-button
 			label="others.accept"
+			size="btn-lg"
 			[disabled]="isActionButtonDisabled"
 			(clicked)="openActionModal(actionType, true)"
 			size="btn-lg"

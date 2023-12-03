@@ -1,4 +1,11 @@
 <div>
+	<div class="px-0 mb-3 mt-8" *ngIf="actionType === pageActions.JOB_REQUISITION_ACTION">
+		<hyr-shared-approve-job-info
+			[approver]="approver"
+			[jobPost]="jobPost"
+			[showLastOrgUnit]="showLastOrgUnit"
+		></hyr-shared-approve-job-info>
+	</div>
 	<div class="pb-3 px-0 mb-3 mt-8" *ngIf="actionType === pageActions.INTERVIEW_ACTION">
 		<hyr-shared-approve-interview
 			[jobItem]="jobItem"
@@ -10,7 +17,7 @@
 			(actionClicked)="actionClickedEvent()"
 			(interviewAccepted)="acceptInterview()"
 			(interviewRejected)="rejectInterview()"
-			[showLastOrgUnit]="showlastOrgUnit"
+			[showLastOrgUnit]="showLastOrgUnit"
 			[currentLang]="language"
 		>
 		</hyr-shared-approve-interview>

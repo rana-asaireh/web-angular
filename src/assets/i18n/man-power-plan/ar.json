@@ -316,6 +316,9 @@
         "actions":"إجراءات",
         "no_hiring_managers_selected": "* في حال عدم اختيار مدير توظيف، فقط الادمن يمكنه طلب الوظيفة",
         "candidate_name": "اسم المرشح",
-        "immediately": "على الفور"
+        "immediately": "على الفور",
+        "org_structure_name_details":"تفاصيل {{orgStructureName}}",
+        "org_structure_level_number":"م{{num}}"
+
     }
 }

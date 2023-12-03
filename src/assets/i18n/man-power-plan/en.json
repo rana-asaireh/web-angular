@@ -370,6 +370,8 @@
         "action":"Action",
         "actions":"Actions",
         "candidate_name": "Candidate Name",
-         "immediately": "immediately"
+        "immediately": "immediately",
+        "org_structure_name_details":"{{orgStructureName}}'s Details",
+        "org_structure_level_number":"L{{num}}"
     }
 }

@@ -1564,7 +1564,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					(acc: any, current) => {
 						const key = this.jobPostSubmitService.getLevelControlName('salaryScaleLevels', current);
 						const salaryScaleUnit = template.salary_scale_units?.find((unit: Unit) => {
-							return unit.level === current._id;
+							return unit.level?._id === current._id;
 						});
 						if (salaryScaleUnit) {
 							acc[key] = salaryScaleUnit._id;
