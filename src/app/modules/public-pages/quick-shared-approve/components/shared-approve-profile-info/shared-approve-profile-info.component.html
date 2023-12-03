@@ -56,6 +56,24 @@
 					>
 						{{ jobApplication?.job_post?.basic_details?.org_structure?.name }}
 					</p>
+					<div
+						class="d-flex flex-column heading-color fs-16 text-left mb-2"
+						*ngIf="jobApplication?.job_post?.basic_details?.org_structure_units?.length"
+					>
+						<span class="font-weight-bold mb-2">{{ 'man_power_plan.units' | translate }}</span>
+						<div class="d-flex flex-wrap">
+							<span
+								class="mr-1 text-color"
+								*ngFor="
+									let unit of jobApplication?.job_post?.basic_details?.org_structure_units;
+									let isLast = last
+								"
+							>
+								{{ unit?.translations?.[currentLang]?.name  ||  unit?.name }}
+								<span *ngIf="!isLast">{{ 'others.comma' | translate }}</span>
+							</span>
+						</div>
+					</div>
 					<a
 						[href]="'/jobs/details/' + jobApplication?.job_post?._id + ';approval=true'"
 						class="text-underlined fs-14"
@@ -176,6 +194,7 @@
 							showMoreLabel="fields_list.show_more"
 							alignItems="align-items-end"
 							class="w-100"
+							title="talent_acquisition.skills"
 							[alignMoreButtonWithColAndAlignRight]="true"
 						>
 							<ng-template #itemTemplate>
