@@ -52,6 +52,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		console.log(this.form);
 		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
 		this.form.addControl('selectAllPagesInput', this.inputsGenerator.generateFormControl(this.selectAllPagesInput));
 		this.fillActions();
@@ -147,6 +148,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	selectAllCheckboxUpdated(event: any): void {
 		this.checkboxUpdated({ control: { value: false, selectAll: true } });
 		this.allSelected = event.control.value;
+		this.selectAllPagesInput.value = this.allSelected;
 		this.selectAllPages.emit({ checked: this.allSelected });
 	}
 }
