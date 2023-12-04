@@ -16,7 +16,7 @@
 						[ngClass]="schema?.fullWidth ? 'col-12' : 'col-12 col-lg-6 col-xl-4 px-2'"
 						*ngIf="!checkIfHiddenField(field.key)"
 					>
-						<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+						<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 							<ng-template #itemTemplate>
 								<ng-container
 									*ngTemplateOutlet="
