@@ -7,11 +7,11 @@
 					{{ 'login.welcome_bake' | translate }}
 					<span class="text-primary">{{ 'login.hyrdd' | translate }}</span>
 				</h1>
-				<span class="fs-18 mt-3"
-					>{{ 'login.login_note' | translate }}
-					<span routerLink="/auth/signup" class="text-primary cursor-pointer">{{
-						'signup.register' | translate
-					}}</span></span
+				<span class="fs-18 mt-3" *ngIf="isDefaultAuthVisible">
+					{{ 'login.login_note' | translate }}
+					<span routerLink="/auth/signup" class="text-primary cursor-pointer">
+						{{ 'signup.register' | translate }}
+					</span></span
 				>
 			</ng-template>
 		</hyr-auth-info-section>
@@ -135,12 +135,6 @@
 					(click)="loginWithUaePass()"
 				></hyr-uae-pass-button>
 			</div>
-			<ng-container *ngIf="isDefaultAuthVisible">
-				<div class="text-center mb-4 font-weight-bold mt-4">
-					<span>{{ 'login.dont_have_account' | translate }}</span>
-					<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'signup.register' | translate }}</a>
-				</div>
-			</ng-container>
 			<div *ngIf="isUaePass" class="text-center mb-4 mt-4 fs-12">
 				{{ 'login.uae_pass_hint_3' | translate }}
 			</div>
