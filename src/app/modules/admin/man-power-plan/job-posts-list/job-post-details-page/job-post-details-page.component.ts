@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobPost } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../job-post-list.service';
@@ -22,7 +22,7 @@ import { USER_TYPES } from '@shared/constants/users';
 	templateUrl: './job-post-details-page.component.html',
 	styleUrls: ['./job-post-details-page.component.scss'],
 })
-export class JobPostDetailsPageComponent implements OnInit, OnDestroy {
+export class JobPostDetailsPageComponent implements OnInit {
 	jobPost!: JobPost;
 	websiteSettings!: WebsiteSettings;
 	id = '';
@@ -142,9 +142,5 @@ export class JobPostDetailsPageComponent implements OnInit, OnDestroy {
 
 	goBack(): void {
 		this.location.back();
-	}
-
-	ngOnDestroy(): void {
-		this.titleService.setTitle(this.websiteSettings.main_site_title || this.websiteSettings.company_name);
 	}
 }
