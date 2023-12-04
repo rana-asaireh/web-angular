@@ -22,6 +22,7 @@ import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { INPUT_ACTION } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -254,7 +255,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
-		if (result?.action === 'update') {
+		if (result?.action === INPUT_ACTION.UPDATE) {
 			this.loadJobPost();
 		}
 	}

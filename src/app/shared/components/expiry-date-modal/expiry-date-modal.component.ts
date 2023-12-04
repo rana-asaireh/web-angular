@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -12,7 +12,7 @@ import { MODAL_TYPES } from '../modal/modal.component';
 	templateUrl: './expiry-date-modal.component.html',
 	styleUrls: ['./expiry-date-modal.component.scss'],
 })
-export class ExpiryDateModalComponent implements OnInit {
+export class ExpiryDateModalComponent {
 	constructor(public modal: NgbActiveModal) {}
 	formGroup = new FormGroup({});
 	expiryDate: DynamicInput = {
@@ -20,6 +20,7 @@ export class ExpiryDateModalComponent implements OnInit {
 		label: '',
 		type: INPUT_BUILDER_TYPES.DATE,
 		value: generateDateObject(new Date().setDate(new Date().getDate() + 1)),
+		answer: generateDateObject(new Date().setDate(new Date().getDate() + 1)),
 		validations: {
 			exists: true,
 			min: generateDateObject(new Date().setDate(new Date().getDate() + 1)),
@@ -34,8 +35,6 @@ export class ExpiryDateModalComponent implements OnInit {
 		submitLabel: 'others.submit',
 		isCloseButtonShown: false,
 	};
-
-	ngOnInit(): void {}
 
 	submitForm(): void {
 		this.formGroup.markAllAsTouched();
