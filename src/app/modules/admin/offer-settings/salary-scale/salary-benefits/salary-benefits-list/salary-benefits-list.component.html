@@ -41,11 +41,8 @@
 										 (benefit.country? ('settings.offer_settings.all_cities' | translate) :('settings.offer_settings.all_countries' | translate))
 
 
-
-
-
-
-									}}<span *ngIf="benefit.country">{{ 'others.comma' | translate }}</span>
+									}}
+									<span *ngIf="benefit.country">{{ 'others.comma' | translate }}</span>
 									{{benefit.country?.translations?.[currentLanguage]?.job_post || benefit.country?.job_post }}</span
 								>
 							</div>

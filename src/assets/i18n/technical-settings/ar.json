@@ -2,6 +2,7 @@
     "technical_settings": {
         "no_login_options" : "لا يوجد خيارات لتسجيل الدخول",
         "show_last_org_unit_only_interview_easy_approval" :"سهولة الموافقة - المقابلة - إخفاء الهيكل التنظيمي",
+        "custom_email_enabled": "رسائل البريد الإلكتروني المخصصة",
         "agency": "الوكالة",
         "apply_new_agency_work_flow": "تفعيل  تغيير آلية عمل الوكيل",
         "hiring_manager_suggesting_job": "تمكين إنشاء وظائف مقترحة من مدير التوظيف",
@@ -22,7 +23,10 @@
         "phone_default_country": "الدولة الافتراضية لرقم الهاتف",
         "password_life_time_enabled": "تفعيل كلمة السر المحدودة",
         "show_nomination": "اظهار قسم الترشيح عند انشاء وظيفة",
+        "show_full_job_details": "مدير التوظيف - عرض تفاصيل الوظيفة الكاملة",
         "limited_sessions": "جلسات محدودة",
+        "enable_toggle_user":"تفعيل عرض الباحث عن عمل",
+        "enable_jobseeker_view_as_internal":"عرض المرشحين الداخليين",
         "session_excepted_users": "المستخدمون المستثنون من الجلسة المحدودة",
         "password_life_time": "العمر الافتراضي لكلمة السر",
         "password_life_time_excepted_users": "المستخدمون المستثنون من كلمة المرور المحدودة",

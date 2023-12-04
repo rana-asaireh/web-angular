@@ -38,6 +38,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Output() reloadApplication = new EventEmitter();
 	@Output() candidateMovedToNextStage = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
+	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
 	hasPendingInterview = false;

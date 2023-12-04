@@ -35,7 +35,7 @@
 			</p>
 			<div class="variables-list">
 				<div
-					class="d-inline-block gray-text primary-radius py-1 px-2 mr-2 fs-13"
+					class="d-inline-block gray-text primary-radius py-1 px-2 mr-2 my-1 fs-13"
 					*ngFor="let variable of emailTemplateVariables"
 				>
 					{{ variable }}
@@ -56,7 +56,7 @@
 			</div>
 			<div class="d-flex col-12 justify-content-end border-top mt-4">
 				<hyr-button
-					*ngIf="canResetTemplate"
+					*ngIf="canResetTemplate && templateData._id"
 					classes="btn-primary mt-3 px-3"
 					type="button"
 					label="others.reset"
@@ -73,7 +73,7 @@
 				</hyr-button>
 				<hyr-button
 					*ngIf="canUpdate"
-					label="settings.email_templates.update"
+					[label]="templateData._id ? 'settings.email_templates.update' : 'others.create'"
 					classes="btn-primary mt-3 px-3"
 					[loading]="isLoading"
 					[disabled]="!formGroup.valid || !editorContent"

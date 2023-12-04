@@ -36,6 +36,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerApproved = new EventEmitter<boolean>();
 	isOffersListShown = false;
+	loaded = false;
 	isGenerateNewOfferDisabled = true;
 	isGeneratingNewOfferLabel = false;
 	isOfferApprovedByApprovers = false;
@@ -165,6 +166,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 								}
 							}
 						}
+						this.loaded = true;
 					});
 			}
 		}

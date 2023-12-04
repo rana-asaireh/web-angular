@@ -14,6 +14,8 @@ import { ChecklistItemCriteriaSectionComponent } from './stage-form/checklist-it
 import { StagesTemplatesListComponent } from './stages-templates/stages-templates-list/stages-templates-list.component';
 import { StagesTemplatesFormComponent } from './stages-templates/stages-templates-form/stages-templates-form.component';
 import { StagesBuilderComponent } from './stages-builder/stages-builder.component';
+import { NotificationsStageModalComponent } from './notifications-stage-modal/notifications-stage-modal.component';
+import { CustomEmailsChecklistComponent } from './stage-form/custom-emails-checklist/custom-emails-checklist.component';
 @NgModule({
 	declarations: [
 		StagesBuilderListComponent,
@@ -24,6 +26,8 @@ import { StagesBuilderComponent } from './stages-builder/stages-builder.componen
 		StagesTemplatesListComponent,
 		StagesTemplatesFormComponent,
 		StagesBuilderComponent,
+		NotificationsStageModalComponent,
+		CustomEmailsChecklistComponent,
 	],
 	imports: [
 		CommonModule,

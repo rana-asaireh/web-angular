@@ -73,6 +73,10 @@ export class NotificationsService {
 		return this.http.put<void>(apiPaths.notifications.markAllAsSeen, {});
 	}
 
+	disconnectSocket(): void {
+		this.socket?.disconnect();
+	}
+
 	handleInternalMessages({ actionName }: { actionName: string }): void {
 		if (!this.currentUserService.isCurrentUserLoggedIn()) {
 			return;

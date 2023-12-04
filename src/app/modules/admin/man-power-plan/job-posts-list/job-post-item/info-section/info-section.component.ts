@@ -76,6 +76,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	isAssignRecruiterEnabled = false;
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	document = document;
+	JOBS_TABS = JOBS_TABS;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -224,7 +225,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			});
 		});
 	}
-
+	openJobPostSubmit(): void {
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
+	}
 	jobRequisitionsSentShowDetails(): void {
 		const queryParams = this.route.snapshot.queryParams;
 		this.localStorageService.setLocalStorageItem('path', location.pathname);
@@ -237,7 +240,14 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.jobRequisitionsSentShowDetails();
+			if (
+				this.websiteSettings?.show_full_job_details &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			) {
+				this.openJobPostSubmit();
+			} else {
+				this.jobRequisitionsSentShowDetails();
+			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
 			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {

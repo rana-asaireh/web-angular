@@ -137,10 +137,24 @@
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
-				<div class="col-md-6 col-lg-4 d-flex align-items-end">
+				<div class="d-flex col-md-6 col-lg-4 d-flex align-items-end">
+					<hyr-button
+						*ngIf="
+							isManageNotificationsButtonEnabled &&
+							selectedAction &&
+							selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD
+						"
+						classes="btn-sm btn-primary"
+						class="mx-1"
+						(clicked)="openNotificationsModal()"
+						label="settings.stages_builder.manage_notifications"
+						[loading]="creatingNewStage"
+					>
+					</hyr-button>
 					<hyr-button
 						*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
-						classes="btn-primary mt-4"
+						classes="btn-sm btn-primary mt-4"
+						class="mx-1"
 						(clicked)="openAddNewCategoryPopup()"
 						label="settings.stages_builder.add_new_category"
 					>

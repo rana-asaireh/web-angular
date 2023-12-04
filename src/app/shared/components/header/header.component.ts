@@ -5,6 +5,9 @@ import { NotificationsService } from '@shared/services/notifications/notificatio
 import { NotificationsList } from '@shared/models/notification.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { AuthService } from 'src/app/modules/auth/auth.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -21,18 +24,36 @@ export class HeaderComponent implements OnInit {
 	systemExpirationDateMsg = '';
 	isShowSystemExpirationDateMsg = false;
 	systemRemainingDays = 0;
+	isJobseekerViewShown = false;
+	userSwitch!: DynamicInput;
 
 	constructor(
 		private currentUserService: CurrentUserService,
 		private leftNavService: LeftNavService,
 		private notificationsService: NotificationsService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private authService: AuthService,
 	) {}
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
 		this.loadNotificationsPermissions();
 		this.getWebsiteSettings();
+		this.initializeSwitch();
+	}
+
+	initializeSwitch(): void {
+		const isJobseeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+
+		this.userSwitch = {
+			label: isJobseeker ? 'others.switch_to_admin' : 'others.switch_to_jobseeker',
+			key: 'switch_user',
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+				isSwitch: true,
+			},
+		};
 	}
 
 	loadNotificationsPermissions(): void {
@@ -48,6 +69,14 @@ export class HeaderComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.systemRemainingDays = settings.system_remaining_days;
+			this.isJobseekerViewShown =
+				settings?.jobseeker_view_enabled &&
+				!(
+					this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
+					this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
+					(this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER &&
+						!this.currentUserService?.getUserData().user.is_user_switched)
+				);
 			this.isShowSystemExpirationDateMsg =
 				settings.enable_expired_system &&
 				settings.system_remaining_days <= 14 &&
@@ -55,5 +84,9 @@ export class HeaderComponent implements OnInit {
 				this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
 				this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
 		});
+	}
+
+	switchUser(): void {
+		this.authService.toggleUser().subscribe();
 	}
 }

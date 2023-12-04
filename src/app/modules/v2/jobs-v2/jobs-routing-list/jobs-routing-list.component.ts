@@ -15,7 +15,7 @@ export class JobsRoutingListComponent {
 		{
 			route: 'budget-vacancies',
 			name: 'budgetedVacancies',
-			label: 'budget_vacancies',
+			label: 'budgeted_vacancies',
 		},
 		{
 			route: 'jobs-requisitions',
