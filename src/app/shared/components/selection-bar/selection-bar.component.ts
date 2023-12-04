@@ -52,7 +52,6 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		console.log(this.form);
 		this.form.addControl('selectFirstPage', this.inputsGenerator.generateFormControl(this.selectFirstPage));
 		this.form.addControl('selectAllPagesInput', this.inputsGenerator.generateFormControl(this.selectAllPagesInput));
 		this.fillActions();
