@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { CalculatedBenefits } from '@shared/models/benefits.model';
+import { CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -9,7 +9,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./offer-benefits-modal.component.scss'],
 })
 export class OfferBenefitsModalComponent implements OnInit {
-	@Input() benefits: CalculatedBenefits[] = [];
+	@Input() calculatedBenefits!: CalculatedBenefitsResponse;
 	@Input() currency = '';
 	modalSchema: ModalWrapper = {
 		title: 'settings.offer_settings.select_benefit',

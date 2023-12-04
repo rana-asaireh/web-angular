@@ -25,6 +25,7 @@ export class EvaluationResultsModalComponent {
 		isSubmitButtonShown: false,
 	};
 	@Input() interview?: InterviewGETModel;
+	@Input() showApprovers = false;
 
 	constructor(public modal: NgbActiveModal) {}
 	averageScoreCalculated($event: { score: number; scoreFullMark: number }): void {

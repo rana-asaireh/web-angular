@@ -9,7 +9,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { Admin } from '@shared/models/admin.model';
 import { USER_TYPES } from '@shared/constants/users';
-import { JOB_STATUS } from '@shared/constants/jobs';
+import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobApproversModalComponent } from '../job-approvers-modal/job-approvers-modal.component';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -54,6 +54,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	isAssignRecruiterEnabled = false;
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	document = document;
+	JOBS_TABS = JOBS_TABS;
+
 	constructor(private modalService: NgbModal, private currentUserService: CurrentUserService) {}
 
 	ngOnChanges(changes: SimpleChanges): void {

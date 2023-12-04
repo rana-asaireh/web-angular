@@ -160,6 +160,8 @@ export const EMAIL = {
 		'your job application has been moved to unsuccessful stage',
 };
 
+export const CUSTOM_EMAIL_KEY = 'custom_email';
+
 export enum EVALUATION_APPROVAL_STATUS {
 	PENDING = 2,
 	ACCEPTED = 1,

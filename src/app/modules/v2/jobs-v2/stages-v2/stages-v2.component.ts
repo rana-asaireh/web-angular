@@ -20,7 +20,13 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
-import { APPLICATION_STAGES, BULK_ACTIONS, MEETING_LINK_SOURCE, MEETING_LINK_TYPES } from '@shared/constants/stages';
+import {
+	APPLICATION_STAGES,
+	BULK_ACTIONS,
+	MEETING_LINK_SOURCE,
+	MEETING_LINK_TYPES,
+	STAGE_ACTIONS,
+} from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -29,6 +35,7 @@ import { jobsStagesSchema } from '@v2/search/schemas/jobs-stages-schema';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { isNotNullable } from '@shared/utilities/object';
 import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-stages-v2',
@@ -85,6 +92,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		questionnaire_filters?: string;
 		limit?: number;
 		page_load?: boolean;
+		stage_action?: string;
 	} = {};
 	websiteSettings!: WebsiteSettings;
 	questionnaireFilters: JobQuestionsFilterResult | undefined;
@@ -121,6 +129,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
+		scrollTo();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedApplicantsIds = [];
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -144,7 +153,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			this.setupStagesList(data.stages_clone);
 			this.getApplicantsList(
 				this.jobId,
-				this.activeStage?._id,
+				this.activeStage,
 				this.paginationService.pagination.page,
 				this.urlParams,
 			);
@@ -218,7 +227,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.selectionActions = [];
 		this.activeStage = stage;
 		this.selectionBarInfo = { stage_id: stage._id, job_post: this.jobId };
-		this.filtersV2Service.submitSearch({ key: 'selected-stage', value: this.activeStage._id });
+
+		if (this.filtersV2Service.latestActiveFilter === 'application_status') {
+			this.filtersV2Service.latestActiveFilter = '';
+		}
+		this.filtersV2Service.submitSearch([
+			{ key: 'selected-stage', value: this.activeStage._id },
+			{ key: 'application_status', value: undefined },
+		]);
 		this.interviewStage =
 			this.activeStage?.actions?.some(action => action.name === APPLICATION_STAGES.INTERVIEW) || false;
 		this.checkAndFillInterviewStageActions();
@@ -226,7 +242,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	getApplicantsList(
 		jobId: string,
-		stageId: string = '',
+		stage: Stage,
 		page: number = 1,
 		params: { lang: string } = { lang: LANGUAGE.EN },
 	): void {
@@ -240,10 +256,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			...this.route.snapshot.queryParams,
 			...params,
 		};
-		if (stageId) {
+		if (stage._id) {
 			this.searchQuery = {
 				...this.searchQuery,
-				stage: stageId,
+				stage: stage._id,
+				...(isNotNullable(stage?.actions?.[0]?.name) &&
+					[STAGE_ACTIONS.INTERVIEW, STAGE_ACTIONS.OFFER_CYCLE, STAGE_ACTIONS.PROFILE_APPROVAL].includes(
+						stage?.actions?.[0]?.name || '',
+					) && { stage_action: stage?.actions?.[0]?.name }),
 			};
 		}
 
@@ -276,7 +296,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		if (this.applicationsLimits > LIMIT_10) {
 			this.paginationService.pagination.page = 1;
 		}
-		this.getApplicantsList(this.jobId, this.activeStage?._id, undefined, this.urlParams);
+		this.getApplicantsList(this.jobId, this.activeStage, undefined, this.urlParams);
 	}
 
 	changePage(page: number): void {
@@ -316,12 +336,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			...this.urlParams,
 			sort: $event.rank ? `${$event.rank}:${$event.sortType}` : null,
 		};
-		this.getApplicantsList(
-			this.jobId,
-			this.activeStage?._id,
-			this.paginationService.pagination.page,
-			this.urlParams,
-		);
+		this.getApplicantsList(this.jobId, this.activeStage, this.paginationService.pagination.page, this.urlParams);
 	}
 
 	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
@@ -426,7 +441,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.stagesFilterBuilder.reset();
 		this.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
-			this.getApplicantsList(this.jobId, this.activeStage?._id, 1, this.urlParams);
+			this.getApplicantsList(this.jobId, this.activeStage, 1, this.urlParams);
 		}
 	}
 

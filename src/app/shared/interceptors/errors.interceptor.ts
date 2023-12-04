@@ -9,6 +9,7 @@ import { SUPPRESS_ERRORS_FLAG } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
@@ -23,6 +24,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
 		private modalService: NgbModal,
+		private localStorageService: LocalStorageService,
 	) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
@@ -61,8 +63,16 @@ export class ErrorsInterceptor implements HttpInterceptor {
 				const isSessionOrExpiredMessage = ['expired_system', 'session_interrupted'].includes(
 					error?.error?.message,
 				);
+				if (error?.error?.message === 'login.needed') {
+					suppressErrors = true;
+					this.localStorageService.setSessionStorageItem('routeToRedirect', window.location.pathname);
+				}
 				// to handle when user session is interrupted or expired system
-				if (['session_interrupted', 'Invalid token', 'expired_system'].includes(error?.error?.message)) {
+				if (
+					['session_interrupted', 'Invalid token', 'expired_system', 'login.needed'].includes(
+						error?.error?.message,
+					)
+				) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.router
 						.navigate(['auth'], {

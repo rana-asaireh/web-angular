@@ -17,7 +17,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
+import { dateToTimeZoneUTC, fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -424,6 +424,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
+				max: 2000,
 			},
 			config: {
 				isDisabled: !this.editableMode,
@@ -946,10 +947,31 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			);
 			return;
 		}
-		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
-		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
+		const startTime = dateToTimeZoneUTC(
+			Date.UTC(
+				this.interviewForm.value.date.year,
+				this.interviewForm.value.date.month - 1,
+				this.interviewForm.value.date.day,
+				this.interviewForm.value.time.hour,
+				this.interviewForm.value.time.minute,
+				0,
+			),
+			this.interviewForm.value.timeZone,
+		);
+		const endTime = dateToTimeZoneUTC(
+			Date.UTC(
+				this.interviewForm.value.toDate.year,
+				this.interviewForm.value.toDate.month - 1,
+				this.interviewForm.value.toDate.day,
+				this.interviewForm.value.toTime.hour,
+				this.interviewForm.value.toTime.minute,
+				0,
+			),
+			this.interviewForm.value.timeZone,
+		);
+
 		if (endTime <= startTime) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
+			this.toastService.show(this.translateService.instant('talent_acquisition.end_must_greater_start'), {
 				classname: 'bg-danger text-light',
 			});
 			return;

@@ -43,6 +43,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() defaultLanguage = '';
+	@Input() isLoading = false;
 	@Input() selectedLanguage = '';
 	@Output() formSubmitted = new EventEmitter();
 	@Output() changeLanguage = new EventEmitter();

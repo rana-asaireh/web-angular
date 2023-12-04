@@ -17,6 +17,7 @@ import { AuthInfoSectionComponent } from './components/auth-info-section/auth-in
 import { ResetSuccessComponent } from './components/reset-success/reset-success.component';
 import { MultiFactorAuthComponent } from './components/multi-factor-auth/multi-factor-auth.component';
 import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.component';
+import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.component';
 
 @NgModule({
 	declarations: [
@@ -31,6 +32,7 @@ import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.com
 		ResetSuccessComponent,
 		MultiFactorAuthComponent,
 		UaePassModalComponent,
+		UaePassButtonComponent,
 	],
 	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule, OAuthModule.forRoot()],
 	providers: [AuthService],

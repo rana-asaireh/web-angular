@@ -18,6 +18,7 @@ export class ApplicantMainInfoComponent implements OnInit {
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() applicationData!: Applicant;
 	@Input() applicationDate = new Date();
+	@Input() enableShowProfileButton = false;
 	applicantAvatar = '';
 	currentCompany!: WorkExperience;
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;

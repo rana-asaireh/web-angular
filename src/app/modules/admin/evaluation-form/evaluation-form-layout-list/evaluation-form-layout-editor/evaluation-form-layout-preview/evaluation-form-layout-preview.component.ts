@@ -20,6 +20,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { print } from '@shared/utilities/print';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { DatePipe } from '@angular/common';
+import { JobSeeker } from '@shared/models/applicant';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -53,6 +54,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() interviewers: Interviewer[] = [];
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
+	@Input() jobseeker?: JobSeeker;
 	contentToBeViewed: any = null;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
@@ -99,6 +101,12 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				)
 				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
 				.replace(/\$\{candidate_reference_no\}/g, `<div class="d-none">${this.candidate_reference_no}</div>`)
+				.replace(
+					/\$\{Saudi_ID\}/g,
+					this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
+						this.jobseeker?.custom_fields?.additional_details_?.[0]?.national_id_or_passport_text_input ||
+						'',
+				)
 				.replace(
 					/\$\{logo\}/g,
 					'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',

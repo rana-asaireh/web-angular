@@ -233,6 +233,7 @@
 	</hyr-primary-card-wrapper>
 
 	<div class="d-sm-flex justify-content-end">
-		<hyr-button [label]="label | translate" buttonType="submit" size="btn-lg" blockOn="sm"> </hyr-button>
+		<hyr-button [label]="label | translate" buttonType="submit" size="btn-lg" blockOn="sm" [disabled]="isLoading">
+		</hyr-button>
 	</div>
 </form>

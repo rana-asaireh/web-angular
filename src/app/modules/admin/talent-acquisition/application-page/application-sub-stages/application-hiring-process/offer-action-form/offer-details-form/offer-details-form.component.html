@@ -162,7 +162,7 @@
 							>
 							</hyr-dynamic-input-painter>
 						</div>
-						<div *ngIf="!isOfferEditModeActive && formGroup?.value?.salaryToBeOffer" class="mt-2">
+						<div *ngIf="formGroup?.value?.salaryToBeOffer" class="mt-2">
 							<hyr-form-input
 								[input]="showYearlyBenefits"
 								[form]="formGroup"

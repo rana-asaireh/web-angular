@@ -294,7 +294,14 @@ export class JobActionsComponent implements OnInit {
 	performAction(action: any): void {
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.jobRequisitionsSentShowDetails();
+			if (
+				this.websiteSettings?.show_full_job_details &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			) {
+				this.openJobPostSubmit();
+			} else {
+				this.jobRequisitionsSentShowDetails();
+			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
 			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
@@ -393,5 +400,9 @@ export class JobActionsComponent implements OnInit {
 				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
 			});
 		}
+	}
+
+	openJobPostSubmit(): void {
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
 	}
 }

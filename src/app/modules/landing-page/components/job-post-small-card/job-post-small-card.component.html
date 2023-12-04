@@ -46,7 +46,7 @@
 					{{ jobPost.extra_details?.job_country?.job_post }}
 				</div>
 				<div class="text-left"><hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date></div>
-				<div *ngIf="!isFlatCard && !isCurrentUserLoggedIn" class="fs-12 text-left">
+				<div *ngIf="!isFlatCard && !isCurrentUserLoggedIn && isSignupVisible" class="fs-12 text-left">
 					<hyr-button label="login.sign_up" (click)="navigateToSignup($event)"></hyr-button>
 					{{ 'home_page.to_know_your_matching_percentage' | translate }}
 				</div>

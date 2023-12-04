@@ -106,6 +106,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() isPublish = false;
 	@Input() suggestedJob = JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 	@Input() selectedInviewsData!: SelectedInviewsData;
+	@Input() isLoading = false;
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();
@@ -1800,6 +1801,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		if (changes.formInitialValue?.currentValue?.recruitersItem) {
 			this.jobRecruiters = changes.formInitialValue?.currentValue.recruitersItem;
 		}
+
+		if (changes.formInitialValue?.currentValue?.levelsApproversItem) {
+			this.jobApprovers = this.formInitialValue.levelsApproversItem;
+		}
+
 		if (changes?.formInitialValue?.currentValue?.countryOfTheJobItem) {
 			this.selectedCountry = changes?.formInitialValue?.currentValue?.countryOfTheJobItem?._id;
 			this.selectedInviewsData.country =
@@ -1883,13 +1889,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					...this.orgStructureLevelApproverSchemas[index],
 					config: {
 						...this.orgStructureLevelApproverSchemas[index].config,
-						currentOption: (this.jobApprovers || [])[index]?.admins?.map((admin: Admin) => {
-							return {
-								id: 0,
-								key: admin._id,
-								value: admin.full_name,
-							};
-						}),
+						currentOption: (this.jobApprovers || [])
+							.find(
+								(unitLevel: Approver) =>
+									unitLevel?.unit_id ===
+									this.orgStructureLevelControlLevels?.get(
+										this.jobPostSubmitService?.getLevelControlName('orgStructureLevels', level),
+									)?.value,
+							)
+							?.admins?.map((admin: Admin) => {
+								return {
+									id: 0,
+									key: admin._id,
+									value: admin.full_name,
+								};
+							}),
 					},
 				};
 				this.orgStructureLevelHiringManagersSchemas[index] = {

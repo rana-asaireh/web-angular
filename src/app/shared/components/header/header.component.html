@@ -18,6 +18,15 @@
 			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>
 		</div>
 		<div class="d-flex align-items-center px-3 px-lg-0">
+			<div
+				*ngIf="isAuthenticated && isJobseekerViewShown"
+				class="d-none d-lg-flex border rounded p-3 toggle-user-border"
+			>
+				<hyr-dynamic-input-painter
+					[inputData]="userSwitch"
+					(checkboxUpdated)="switchUser()"
+				></hyr-dynamic-input-painter>
+			</div>
 			<hyr-language-selector
 				class="d-lg-block shadow-none"
 				[ngClass]="{ 'd-none': isAuthenticated }"

@@ -177,6 +177,8 @@
         "system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {{days}} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك.",
         "renew":"تجديد",
         "warning": "تنويه",
+        "switch_to_jobseeker" :"تبديل الى باحث عن العمل",
+        "switch_to_admin" :"تبديل الى المسؤول",
         "restore": "استرجاع",
         "view_details":"مشاهدة التفاصيل",
         "copy_url": "نسخ الرابط",

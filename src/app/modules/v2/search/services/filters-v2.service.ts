@@ -292,28 +292,43 @@ export class FiltersV2Service {
 		}
 	}
 
-	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
+	submitSearch(
+		searchQuery: { key: string; value?: any; type?: string } | { key: string; value?: any; type?: string }[],
+	): void {
 		this.paginationService.pagination.page = 1;
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams:
-				searchQuery.type === this.queryKeyTypes.RANGE
+				!Array.isArray(searchQuery) && searchQuery.type === this.queryKeyTypes.RANGE
 					? {
 							...searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
 								page: this.paginationService.pagination.page,
 							}),
 					  }
-					: {
+					: !Array.isArray(searchQuery)
+					? {
 							[searchQuery.key]: searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
 								page: this.paginationService.pagination.page,
 							}),
-					  },
+					  }
+					: this.convertArrayToObject(searchQuery),
 			queryParamsHandling: 'merge',
 			skipLocationChange: false,
 			replaceUrl: false,
 		});
+	}
+
+	convertArrayToObject(searchQueries: { key: string; value?: any; type?: string }[]): { [key: string]: string } {
+		const convertedObject: { [key: string]: string } = {};
+		searchQueries.forEach(searchQuery => {
+			convertedObject[searchQuery?.key] = searchQuery.value;
+		});
+		if (this.route?.snapshot?.queryParamMap?.get('page')) {
+			convertedObject.page = this.paginationService?.pagination?.page + '';
+		}
+		return convertedObject;
 	}
 
 	resetFilters(event: FormGroup): void {

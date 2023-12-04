@@ -8,8 +8,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
-import { AlertTemplate } from '@shared/models/templates';
 import { DownloadProfileService } from 'src/app/modules/admin/talent-acquisition/services/download-profile.service';
+import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_EMAIL, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -66,8 +66,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	getEmailTemplate(): void {
 		this.alertTemplatesService
 			.getItemByName(this.getStageName(this.nextStage))
-			.subscribe((data: AlertTemplate[]) => {
-				this.alertTemplate = data[0];
+			.subscribe((data: AlertTemplatesResponse) => {
+				this.alertTemplate = data.docs?.[0];
 			});
 	}
 
