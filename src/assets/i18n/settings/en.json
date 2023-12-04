@@ -508,7 +508,7 @@
         "jobApplication_rate_applicant" : "Job Application - Rate Applicant",
         "jobApplication_show_applicant_history" : "Job Application - Show Application History",
         "jobApplication_reject_applicant": "Job Application - Reject Application",
-        "jobApplication_view_job_application": "Hiring Manager - View Job Application Only",
+        "jobApplication_view_job_application": "View Job Application",
         "jobOffer_generate": "Job Offer - Generate",
         "jobOffer_approver_action": "Job Offer - Approver Action",
         "jobOffer_initial_signature": "Job Offer - Can Add Initial Signature",
