@@ -5,4 +5,7 @@
 	.row-gap-#{$i} {
 		row-gap: calc($i * 0.5) + rem !important;
 	}
+	.col-gap-#{$i} {
+		column-gap: calc($i * 0.5) + rem !important;
+	}
 }

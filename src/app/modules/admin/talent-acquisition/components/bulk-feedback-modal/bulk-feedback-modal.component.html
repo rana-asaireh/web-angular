@@ -16,36 +16,42 @@
 				></hyr-dynamic-input-painter>
 			</div>
 			<div
-				class="col-12 mt-2 border-top"
+				class="col-12"
 				*ngIf="formGroup.getRawValue().selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
 			>
+				<hr class="mt-0" />
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="filter"
 					(checkboxUpdated)="filterChanged()"
 				></hyr-dynamic-input-painter>
 			</div>
+
 			<div
-				class="col-12 d-flex mt-4"
+				class="col-12 px-3 pb-4"
 				*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD"
 			>
-				<hyr-button
-					type="btn-outline-primary"
-					label="talent_acquisition.download_bulk_feedback_template_v2"
-					icon="file_download"
-					(clicked)="downloadBulkFeedBackTemplate()"
-				></hyr-button>
-				<div class="mx-2">
+				<hr class="mt-0 mb-4" />
+				<div class="d-flex flex-wrap flex-md-nowrap col-gap-2 row-gap-1">
+					<hyr-button
+						type="btn-secondary"
+						icon="ri-download-fill"
+						label="talent_acquisition.download_bulk_feedback_template_v2"
+						[block]="true"
+						class="w-100"
+						(clicked)="downloadBulkFeedBackTemplate()"
+					></hyr-button>
 					<hyr-form-input
 						[form]="formGroup"
 						[input]="bulkFileUpload"
 						(fileUpdated)="validateBulkUploadFile($event)"
 						[isLoading]="isLoading"
+						class="w-100"
 					></hyr-form-input>
 				</div>
 			</div>
 			<div
-				class="col-12 my-3"
+				class="col-12 mt-3 mb-4"
 				*ngIf="formGroup.value.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILTER_BY"
 			>
 				<hyr-slider-range
@@ -55,7 +61,8 @@
 					(changed)="sliderRangeChanged($event)"
 				></hyr-slider-range>
 			</div>
-			<div class="col-12 my-2 pt-3 border-top">
+			<div class="col-12">
+				<hr class="mt-0" />
 				<hyr-dynamic-input-painter
 					*ngIf="showNotifyCandidateInput"
 					[inputData]="notifyCandidate"
