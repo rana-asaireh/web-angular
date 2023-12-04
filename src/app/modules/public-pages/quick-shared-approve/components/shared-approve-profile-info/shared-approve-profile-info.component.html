@@ -22,10 +22,61 @@
 						{{ 'talent_acquisition.posted_on' | translate }}
 						<hyr-date [date]="jobApplication.job_post.publishing_date"></hyr-date>
 					</p>
+					<div>
+						<p
+							class="mt-1 mb-0 font-weight-bolder"
+							*ngIf="jobApplication?.job_post?.basic_details?.org_structure?.name"
+						>
+							{{ 'talent_acquisition.org_structure' | translate }}
+						</p>
+						<p
+							class="mt-1 mb-2 text-color"
+							*ngIf="jobApplication?.job_post?.basic_details?.org_structure?.name"
+						>
+							{{ jobApplication?.job_post?.basic_details?.org_structure?.name }}
+						</p>
+						<div
+							class="d-flex flex-column heading-color fs-16 text-left mb-2"
+							*ngIf="jobApplication?.job_post?.basic_details?.org_structure_units?.length"
+						>
+							<span class="font-weight-bold mb-2">{{ 'man_power_plan.units' | translate }}</span>
+							<div class="d-flex flex-wrap">
+								<span
+									class="mr-1 text-color"
+									*ngFor="
+										let unit of jobApplication?.job_post?.basic_details?.org_structure_units;
+										let isLast = last
+									"
+								>
+									{{ unit?.translations?.[currentLang]?.name  ||  unit?.name }}
+									<span *ngIf="!isLast">{{ 'others.comma' | translate }}</span>
+								</span>
+							</div>
+						</div>
+						<a
+							[href]="'/jobs/details/' + jobApplication?.job_post?._id + ';approval=true'"
+							class="text-underlined fs-14"
+						>
+							<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
+						</a>
+						<p
+							class="mt-1 mb-0 font-weight-bold"
+							*ngIf="jobApplication?.job_post?.basic_details?.recruiters?.length"
+						>
+							{{ 'talent_acquisition.recruiters' | translate }}
+						</p>
+						<p class="mt-1 mb-0" *ngIf="jobApplication?.job_post?.basic_details?.recruiters?.length">
+							<hyr-name-container
+								background="bg-purple-100"
+								[names]="jobApplication?.job_post?.basic_details?.recruiters"
+							>
+							</hyr-name-container>
+						</p>
+					</div>
 				</div>
 				<div>
 					<p
-						class="m-0 mb-lg-2 d-flex justify-content-xl-end"
+						class="m-0 mb-2 d-flex justify-content-xl-end"
 						*ngIf="jobApplication?.current_stage?.stage?.translations?.[currentLang]?.name || jobApplication?.current_stage?.stage?.name"
 					>
 						{{ 'talent_acquisition.current_stage' | translate }}:
@@ -35,64 +86,29 @@
 						>
 					</p>
 					<hyr-button
-						class="d-flex justify-content-xl-end"
+						class="d-flex justify-content-xl-end mb-2"
 						type="btn-secondary"
+						[block]="true"
 						label="talent_acquisition.download_cv"
 						(clicked)="downloadCV(this.jobApplication?.jobseeker?.cvs?.[0]?.file)"
 					></hyr-button>
-				</div>
-			</div>
-			<div class="d-flex flex-column flex-sm-row flex-wrap justify-content-between">
-				<div>
-					<p
-						class="mt-1 mb-0 font-weight-bolder"
-						*ngIf="jobApplication?.job_post?.basic_details?.org_structure?.name"
+					<hyr-button
+						label="talent_acquisition.view_evaluation_forms"
+						class="d-flex justify-content-xl-end mb-2"
+						[block]="true"
+						(click)="viewEvaluationForms()"
+						*ngIf="interviews?.length"
+						type="btn-secondary"
 					>
-						{{ 'talent_acquisition.org_structure' | translate }}
-					</p>
-					<p
-						class="mt-1 mb-2 text-color"
-						*ngIf="jobApplication?.job_post?.basic_details?.org_structure?.name"
-					>
-						{{ jobApplication?.job_post?.basic_details?.org_structure?.name }}
-					</p>
-					<div
-						class="d-flex flex-column heading-color fs-16 text-left mb-2"
-						*ngIf="jobApplication?.job_post?.basic_details?.org_structure_units?.length"
-					>
-						<span class="font-weight-bold mb-2">{{ 'man_power_plan.units' | translate }}</span>
-						<div class="d-flex flex-wrap">
-							<span
-								class="mr-1 text-color"
-								*ngFor="
-									let unit of jobApplication?.job_post?.basic_details?.org_structure_units;
-									let isLast = last
-								"
-							>
-								{{ unit?.translations?.[currentLang]?.name  ||  unit?.name }}
-								<span *ngIf="!isLast">{{ 'others.comma' | translate }}</span>
-							</span>
-						</div>
-					</div>
-					<a
-						[href]="'/jobs/details/' + jobApplication?.job_post?._id + ';approval=true'"
-						class="text-underlined fs-14"
-					>
-						<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
-					</a>
-					<p
-						class="mt-1 mb-0 font-weight-bold"
-						*ngIf="jobApplication?.job_post?.basic_details?.recruiters?.length"
-					>
-						{{ 'talent_acquisition.recruiters' | translate }}
-					</p>
-					<p class="mt-1 mb-0" *ngIf="jobApplication?.job_post?.basic_details?.recruiters?.length">
-						<hyr-name-container
-							background="bg-purple-100"
-							[names]="jobApplication?.job_post?.basic_details?.recruiters"
-						>
-						</hyr-name-container>
-					</p>
+					</hyr-button>
+					<hyr-button
+						label="talent_acquisition.view_uploaded_documents"
+						class="d-flex justify-content-xl-end mb-2"
+						(click)="viewUploadedDocuments()"
+						*ngIf="documents?.length"
+						[block]="true"
+						type="btn-secondary"
+					></hyr-button>
 				</div>
 			</div>
 		</ng-template>
