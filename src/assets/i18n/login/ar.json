@@ -47,6 +47,7 @@
         "user_cancelled_login": "قام المستخدم بإلغاء تسجيل الدخول",
         "uae_pass_login_header": "الهوية الرقمية - ربط حساب {{companyName}}",
         "uae_pass_login_hint": "(تسجيل الدخول بحساب {{companyName}})",
-        "link_with_uae_pass": "ربط الحساب أعلاه بالهوية الرقمية"
+        "link_with_uae_pass": "ربط الحساب أعلاه بالهوية الرقمية",
+        "continue_with_saml sso": "الإستمرار عن طريق الSSO"
     }
 }

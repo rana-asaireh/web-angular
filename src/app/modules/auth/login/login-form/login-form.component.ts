@@ -112,6 +112,8 @@ export class LoginFormComponent implements OnInit {
 			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
 		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
 			this.authService.loginToSSO();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.SAML_SSO) {
+			this.loginWithSaml();
 		}
 	}
 
@@ -125,5 +127,11 @@ export class LoginFormComponent implements OnInit {
 				window.location.origin
 			}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
 		}
+	}
+
+	loginWithSaml(): void {
+		this.authService.getSamlLoginUrl().subscribe((url: { login_url: string }) => {
+			window.location.href = url.login_url;
+		});
 	}
 }

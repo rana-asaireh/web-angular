@@ -38,6 +38,10 @@ export const apiPaths = {
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
+		saml: {
+			getLoginUrl: environment.apiPath + '/auth/saml',
+			login: environment.apiPath + '/auth/saml-login'
+		}
 	},
 	admin: {
 		users: {

@@ -75,7 +75,7 @@
 			type="button"
 		>
 			<img
-				*ngIf="loginProvider.name !== LOGIN_PROVIDERS.SSO"
+				*ngIf="loginProvider.name !== LOGIN_PROVIDERS.SSO && loginProvider.name !== LOGIN_PROVIDERS.SAML_SSO"
 				[src]="'/assets/images/login/' + loginProvider.name + '.svg'"
 				class="mr-3"
 			/>

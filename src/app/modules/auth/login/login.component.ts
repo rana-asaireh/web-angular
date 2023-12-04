@@ -116,6 +116,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 					this.initUaePass();
 				}
 			}
+
+			if (this.activatedRoute.routeConfig?.path === 'saml') {
+				this.initSamlLogin();
+			}
 			this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
 			this.loginProviders = this.isDefaultAuthVisible
 				? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
@@ -214,6 +218,25 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.toastService.show(queryParams.error_description, {
 					classname: 'bg-danger text-light',
 				});
+			}
+		});
+	}
+
+	initSamlLogin(): void {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
+		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
+			if (queryParams.SAMLResponse) {
+				this.isLoading = true;
+				this.authService.samlLogin({ saml_response: queryParams.SAMLResponse }).subscribe(
+					() => {
+						this.authService.onLoginPassed(this.returnUrl);
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			}
 		});
 	}
