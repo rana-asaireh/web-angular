@@ -32,7 +32,6 @@ export class EvaluationFormsListComponent implements OnInit {
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
-	noEvaluationRecord = false;
 
 	constructor(
 		private evaluationForms: EvaluationFormService,
@@ -85,7 +84,6 @@ export class EvaluationFormsListComponent implements OnInit {
 					this.loaded = true;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
-					this.noEvaluationRecord = this.forms?.isEmpty;
 				},
 				() => {
 					this.loaded = true;

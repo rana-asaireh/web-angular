@@ -1,29 +1,3 @@
-<div *ngIf="loaded && !forms?.docs?.length && !searchQuery.name && noEvaluationRecord" class="h-100 bg-white">
-	<hyr-alert *ngIf="alertMessage" [alertType]="alertType" [message]="alertMessage"></hyr-alert>
-	<div class="d-flex flex-column align-items-center justify-content-center h-100 text-center text-capitalize">
-		<div class="fs-20 mb-5 text-headings">{{ 'settings.evaluation_form.list.header_text' | translate }}</div>
-		<div class="d-flex flex-column flex-md-row mt-5 main-actions">
-			<div class="card px-4 py-3 mx-2">
-				<a class="text-decoration-none" routerLink="./create">
-					<div class="card-body">
-						<img src="/assets/svg/icon-evaluation.svg" alt="evaluation" />
-						<p class="standard-action card-text mt-3 fs-15 text-headings">
-							{{ 'settings.evaluation_form.standard_form_label' | translate }}
-						</p>
-					</div>
-				</a>
-			</div>
-			<div class="card px-4 py-3 mx-2">
-				<a class="text-decoration-none" routerLink="./create">
-					<div class="card-body">
-						<span class="material-icons fs-40"> add </span>
-						<p class="add-action card-text mt-3">{{ 'settings.evaluation_form.add_new' | translate }}</p>
-					</div>
-				</a>
-			</div>
-		</div>
-	</div>
-</div>
 <div class="h-100 d-flex flex-column">
 	<div class="page-head">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">

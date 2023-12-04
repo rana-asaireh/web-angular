@@ -4,7 +4,6 @@ export interface EvaluationForms {
 	docs: EvaluationForm[];
 	totalDocs: number;
 	limit: number;
-	isEmpty: boolean;
 }
 export interface EvaluationForm {
 	_id: string;
