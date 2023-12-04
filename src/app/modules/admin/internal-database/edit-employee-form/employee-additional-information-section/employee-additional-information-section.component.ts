@@ -37,6 +37,7 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	};
 	eclJoiningDate = new Datepicker({
 		key: 'ecl_joining_date',
+		placeholder: 'others.select',
 		label: 'internal_database.ecl_joining_date',
 		value: '',
 		config: {
@@ -45,6 +46,7 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	});
 	demobDatePlanned = new Datepicker({
 		key: 'demobilization_date_planned',
+		placeholder: 'others.select',
 		label: 'internal_database.demob_date_planned',
 		value: '',
 		config: {
@@ -53,6 +55,7 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	});
 	demobDateConfirmed = new Datepicker({
 		key: 'demobilization_date_confirmed',
+		placeholder: 'others.select',
 		label: 'internal_database.demob_date_confirmed',
 		value: '',
 		config: {
@@ -61,10 +64,13 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	});
 	newProjectName = new TextBox({
 		key: 'new_project_name',
+		placeholder: 'others.enter',
 		label: 'internal_database.new_project_name',
 	});
 	plannedJoiningDate = new Datepicker({
 		key: 'planned_joining_date',
+		placeholder: 'others.select',
+
 		label: 'internal_database.planned_joining_date',
 		value: '',
 		config: {
@@ -73,11 +79,14 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	});
 	lastGrade = new TextBox({
 		key: 'last_grade',
+		placeholder: 'others.enter',
+
 		label: 'internal_database.last_grade',
 	});
 	performanceMeasurement: DynamicInput = {
 		key: 'performance_measurement',
 		label: 'internal_database.performance_measurement',
+		placeholder: 'others.enter',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,
@@ -98,6 +107,7 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	orgStructure: DynamicInput = {
 		key: 'org_structure',
 		label: 'internal_database.org_structure',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 	};

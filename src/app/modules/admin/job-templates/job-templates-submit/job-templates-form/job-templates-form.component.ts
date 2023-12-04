@@ -359,7 +359,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			const salaryScaleUnits = {};
 			changes.formValue.currentValue.salary_scale_units?.forEach((unit: Unit) => {
 				if (this.salaryScaleLevels) {
-					salaryScaleUnits[unit.level || ''] = unit._id;
+					salaryScaleUnits[unit.level?._id || ''] = unit._id;
 				}
 			});
 			this.ref.detectChanges();

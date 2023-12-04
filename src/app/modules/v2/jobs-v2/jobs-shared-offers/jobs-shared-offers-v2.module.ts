@@ -34,6 +34,6 @@ import { TranslateModule } from '@ngx-translate/core';
 		NgbTooltipModule,
 		TranslateModule,
 	],
-	exports: [JobsSharedOffersActionsModalV2Component],
+	exports: [JobsSharedOffersActionsModalV2Component, JobsSharedOffersItemV2Component],
 })
 export class JobsSharedOffersV2Module {}

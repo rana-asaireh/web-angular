@@ -301,6 +301,7 @@
         "by_user":"By User",
         "job_status":"Job Status",
         "CV": "CV",
-        "reference_id": "Reference ID"       
+        "reference_id": "Reference ID",
+        "category": "Category"
     }
 }

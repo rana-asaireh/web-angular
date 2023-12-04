@@ -11,7 +11,6 @@ import { Admin } from '@shared/models/admin.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { JobApproversModalComponent } from '../job-approvers-modal/job-approvers-modal.component';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-info-section',
@@ -19,12 +18,10 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	styleUrls: ['./info-section.component.scss'],
 })
 export class InfoSectionComponent implements OnInit, OnChanges {
-	@Input() type = '';
 	@Input() received = false;
 	@Input() showActions = true;
 	@Input() jobPost!: JobPost;
 	@Input() isSelected = false;
-	@Input() websiteSettings: WebsiteSettings | null = null;
 	@Input() form: FormGroup = new FormGroup({});
 	@Output() selectedUpdated = new EventEmitter<any>();
 	numberOfVacanciesStillOpen!: number;

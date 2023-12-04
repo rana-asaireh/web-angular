@@ -1657,7 +1657,16 @@
             "Studymajors": "التخصصات الدراسية",
             "Universities": "الجامعات",
             "Visastatuses": "حالة التأشيرة",
-            "Career fair events": "معارض الوظائف"
+            "Career fair events": "معارض الوظائف",
+            "category": "الفئة",
+            "Fahr": "FAHR",
+            "Inviews": "انفيوز",
+            "Nouns": "Nouns",
+            "Ntis": "NTIS",
+            "Privacy": "الخصوصةي",
+            "Snb": "SNB",
+            "Tadawul": "تداول",
+            "Terms and conditions": "الشروط واﻷحكام"
         },
         "job_templates": {
             "job_templates": "قوالب الوظائف",

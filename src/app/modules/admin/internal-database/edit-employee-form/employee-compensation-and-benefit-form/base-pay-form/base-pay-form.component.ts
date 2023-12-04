@@ -15,18 +15,21 @@ export class BasePayFormComponent implements OnInit {
 	basicSalary = new TextBox({
 		key: 'basic_salary',
 		label: 'internal_database.basic_salary',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: { min: 0 },
 	});
 	fixedOT = new TextBox({
 		key: 'fixed_ot',
 		label: 'internal_database.fixed_ot',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: { min: 0 },
 	});
 	monthlyFixedAllowance = new TextBox({
 		key: 'monthly_fixed_allowance',
 		label: 'internal_database.monthly_fixed_allowance',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: { min: 0 },
 	});
@@ -36,7 +39,7 @@ export class BasePayFormComponent implements OnInit {
 		type: 'number',
 		config: {
 			isDisabled: true,
-			description: 'internal_database.base_pay_description',
+			hideTopLabel: true,
 		},
 		validation: { min: 0 },
 	});

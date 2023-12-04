@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import {
+	DEFAULT_DATE_TIME_FORMAT,
 	DEFAULT_EVALUATION_FORM_SCORE,
 	EVALUATION_APPROVAL_STATUS,
 	NUMBER_ROUND_2_DIGITS,
@@ -167,7 +168,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					table +
 					`<tr><td>${approver.approver?.full_name}</td><td>${this.datePipe.transform(
 						approver.at,
-						'dd MMM y hh:mm a',
+						DEFAULT_DATE_TIME_FORMAT,
 						undefined,
 						this.currentUserService.getCurrentLanguage()?.toLowerCase(),
 					)}</td></tr>`

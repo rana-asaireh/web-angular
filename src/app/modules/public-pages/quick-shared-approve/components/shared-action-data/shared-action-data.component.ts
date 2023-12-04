@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { LANGUAGE } from '@shared/constants/website-settings';
 import { Applicant, ApplicantDocument, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -36,12 +35,11 @@ export class SharedActionDataComponent implements OnInit, OnChanges {
 	@Input() currentStageName!: string;
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
-	recruiters = '';
 	pageTitle = '';
 	actionModalInit!: any;
 	showCandidateDetails = true;
 	language = '';
-	showlastOrgUnit = true;
+	showLastOrgUnit = true;
 	rejectedInterview = false;
 	acceptedInterview = false;
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
@@ -52,29 +50,14 @@ export class SharedActionDataComponent implements OnInit, OnChanges {
 		this.translateService.getTranslation(this.language).subscribe(() => {
 			this.setPageDetails();
 		});
-		this.fillRecruiters();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.websiteSettings?.currentValue) {
-			this.showlastOrgUnit = !!(
+			this.showLastOrgUnit = !!(
 				this.websiteSettings?.show_last_org_unit_only_interview_easy_approval &&
 				this.actionType === this.pageActions.INTERVIEW_ACTION
 			);
-		}
-	}
-
-	fillRecruiters(): void {
-		const recruitersObject =
-			this.actionType === this.pageActions.JOB_REQUISITION_ACTION
-				? this.jobPost?.basic_details?.recruiters
-				: this.actionType === this.pageActions.APPROVER_OFFER_ACTION
-				? this.jobItem?.job_post?.basic_details?.recruiters
-				: undefined;
-		if (recruitersObject) {
-			this.recruiters = recruitersObject
-				.map(recruiter => recruiter.full_name)
-				.join(this.language === LANGUAGE.AR ? ' ، ' : ' , ');
 		}
 	}
 

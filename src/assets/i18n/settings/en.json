@@ -1679,7 +1679,16 @@
         "Universities": "Universities",
         "Visastatuses": "Visastatuses",
         "Default":"Default",
-        "Career fair events": "Career Fair Events"
+        "Career fair events": "Career Fair Events",
+        "category": "Category",
+        "Fahr": "FAHR",
+        "Inviews": "Inviews",
+        "Nouns": "Nouns",
+        "Ntis": "NTIS",
+        "Privacy": "Privacy",
+        "Snb": "SNB",
+        "Tadawul": "Tadawul",
+        "Terms and conditions": "Terms and Conditions"
     },
     "job_templates": {
         "download_job_templates": "Download Job Templates",

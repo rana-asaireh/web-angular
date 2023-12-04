@@ -373,6 +373,7 @@ export interface JobPostGETModel {
 	};
 	show_nominee_section: boolean;
 	inviews_job: InviewsJobIds[];
+	closed_vacancies: number;
 }
 
 export interface JobPosts {
