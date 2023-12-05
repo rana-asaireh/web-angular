@@ -20,14 +20,12 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 })
 export class EvaluationFormsListComponent implements OnInit {
 	forms!: EvaluationForms;
-	loading = false;
 	searchQuery: any = {
 		name: '',
 		status: FilterStatusOptions.ACTIVE,
 	};
 	alertMessage = '';
 	alertType = ALERT_TYPES.SUCCESS;
-	loaded = false;
 	noResultsFound = false;
 	canCreate = false;
 	canUpdate = false;
@@ -45,7 +43,6 @@ export class EvaluationFormsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loading = true;
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
@@ -80,14 +77,10 @@ export class EvaluationFormsListComponent implements OnInit {
 						forms.totalDocs,
 						forms.limit,
 					);
-					this.loading = false;
-					this.loaded = true;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
 				},
 				() => {
-					this.loaded = true;
-					this.loading = false;
 					this.alertType = ALERT_TYPES.ERROR;
 					this.alertMessage = this.translateService.instant(
 						'settings.evaluation_form.loading_failed_message',
@@ -102,7 +95,6 @@ export class EvaluationFormsListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.loading = true;
 	}
 
 	deleteModal(form: EvaluationForm): void {
@@ -120,7 +112,6 @@ export class EvaluationFormsListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.loading = true;
 					this.evaluationForms.delete(form._id, form.deleted || false).subscribe(
 						() => {
 							this.toastService.show(
@@ -131,12 +122,9 @@ export class EvaluationFormsListComponent implements OnInit {
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
 						},
-						() => {
-							this.loading = false;
-						},
+						() => {},
 						() => {
 							this.getEvaluationFormsList();
-							this.loading = false;
 						},
 					);
 				}
