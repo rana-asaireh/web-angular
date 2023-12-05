@@ -1,17 +1,14 @@
-<table class="w-100 mt-3" *ngIf="rows.length">
-	<thead class="w-100 border-bottom border-primary">
+<table class="w-100 rounded-lg" *ngIf="rows.length">
+	<thead class="w-100 bg-primary-5">
 		<tr>
-			<th
-				*ngFor="let column of columnLabels; index as i"
-				class="column-header py-3 px-2 page-heading-bg-color text-headings"
-			>
+			<th *ngFor="let column of columnLabels; index as i" class="column-header p-3 text-headings">
 				{{ column.label }}
 			</th>
 		</tr>
 	</thead>
 	<tbody>
 		<tr *ngFor="let row of rows; index as i">
-			<td *ngFor="let cell of row" class="row-cell py-3 px-2">
+			<td *ngFor="let cell of row" class="row-cell p-3">
 				<span
 					*ngIf="!cell?.isLink"
 					[ngClass]="{

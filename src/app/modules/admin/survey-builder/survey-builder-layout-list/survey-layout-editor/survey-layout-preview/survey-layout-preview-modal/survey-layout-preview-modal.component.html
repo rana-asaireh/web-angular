@@ -1,0 +1,22 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="print()">
+	<ng-template #itemTemplate>
+		<hyr-survey-layout-preview
+			id="survey"
+			[categories]="categories"
+			[form]="form"
+			[isPreview]="isPreview"
+			[formValue]="formValue"
+			[disableForm]="disableForm"
+			[totalScore]="totalScore"
+			[content]="content"
+			[markingCriteria]="markingCriteria"
+			[recommendationOptions]="recommendationOptions"
+			[surveyName]="surveyName"
+			[interviewId]="interviewId"
+			[themeContent]="themeContent"
+			[surveyId]="surveyId"
+			[layoutVariables]="layoutVariables"
+			[contentToBeViewed]="contentToBeViewed"
+		></hyr-survey-layout-preview>
+	</ng-template>
+</hyr-modal-wrapper>

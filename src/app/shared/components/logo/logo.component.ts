@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { apiPaths } from '../../api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,16 +8,25 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './logo.component.html',
 	styleUrls: ['./logo.component.scss'],
 })
-export class LogoComponent implements OnChanges {
+export class LogoComponent implements OnChanges, OnInit {
 	@Input() clickable: boolean | string = true;
 	@Input() logoUrl? = '';
 	@Input() loadDefaultLogo = false;
 	failedToLoadImage = false;
 	logoName = '';
+	ngOnChangedCalled = false;
 	logoFullPath: any = undefined;
 	constructor(private themeService: ThemeService, private currentUserService: CurrentUserService) {}
 	ngOnChanges(): void {
+		this.ngOnChangedCalled = true;
 		this.loadImage();
+	}
+	ngOnInit(): void {
+		// To Handle case where no inputs sent to logo component such as Evaluation Form
+		if (!this.ngOnChangedCalled) {
+			this.loadDefaultLogo = true;
+			this.loadImage();
+		}
 	}
 
 	loadImage() {

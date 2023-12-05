@@ -5,7 +5,6 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import {
 	SurveyGetModel,
@@ -18,6 +17,7 @@ import { removeSpaces } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, SURVEY_QUESTION_TYPES } from '@shared/constants/general';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { SurveyLayoutPreviewModalComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
 
 @Component({
 	selector: 'hyr-submit-survey-form',
@@ -280,7 +280,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			return;
 		}
 		const categories = this.generateSurveyPayload().categories;
-		const modal = this.modalService.open(SurveyLayoutPreviewComponent, {
+		const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
