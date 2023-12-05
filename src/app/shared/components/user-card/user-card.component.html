@@ -11,7 +11,7 @@
 					<div class="d-flex justify-content-end menu-title align-items-center">
 						<div class="px-3 font-weight-bold d-none d-md-block">
 							<div class="font-weight-bold gray-text fs-14">
-								{{ user?.full_name }}
+								{{ user?.type !== userTypes.AGENCY ? user.full_name : user.name || user.full_name }}
 							</div>
 							<div class="user-role fs-12 text-body">{{ userRole }}</div>
 						</div>
