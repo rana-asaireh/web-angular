@@ -31,7 +31,6 @@
 		</div>
 	</div>
 	<hyr-pagination
-		*ngIf="documents"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"
