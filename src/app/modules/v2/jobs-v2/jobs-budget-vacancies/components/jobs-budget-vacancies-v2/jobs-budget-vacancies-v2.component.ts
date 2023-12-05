@@ -4,7 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
@@ -38,7 +38,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any;
+	jobPostList: JobPostList | undefined = undefined;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -355,7 +355,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		this.selectAllJobs = false;
 		this.casAssignRecruiterJobsCount = 0;
 		this.selectedJobs = [];
-		this.jobPostList.docs.forEach((job: JobPost) => {
+		this.jobPostList?.docs.forEach((job: JobPost) => {
 			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
 				if (job.basic_details.org_structure_units.some(unit => unit.can_assign_recruiter)) {
 					this.casAssignRecruiterJobsCount++;

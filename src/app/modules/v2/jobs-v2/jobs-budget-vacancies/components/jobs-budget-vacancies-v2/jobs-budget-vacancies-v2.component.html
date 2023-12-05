@@ -115,15 +115,16 @@
 	<div *ngFor="let jobPost of jobPostList?.docs" class="mb-2">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
-				<div class="align-items-center d-flex flex-md-nowrap flex-wrap w-100 justify-content-between">
-					<span class="text-truncate-md-one-line word-break-all"
-						>#{{ jobPost.job_post_number }}:<span
-							class="ml-1 fs-17 font-weight-bolder tooltip-md-none"
+				<div class="align-items-center d-flex flex-sm-nowrap flex-wrap w-100 justify-content-between">
+					<div class="d-flex flex-column w-100">
+						<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
+						<span
 							[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
+							class="fs-17 text-capitalize text-left text-truncate-sm-one-line tooltip-sm-none"
 							>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
 						>
-					</span>
-					<div class="d-flex gap-1 flex-row-reverse align-items-center mt-2 mt-sm-0">
+					</div>
+					<div class="d-flex gap-1 flex-row-reverse align-items-center mt-2 mt-sm-0 w-100">
 						<hyr-button
 							type="btn-outline-danger"
 							icon="ri-delete-bin-line"
