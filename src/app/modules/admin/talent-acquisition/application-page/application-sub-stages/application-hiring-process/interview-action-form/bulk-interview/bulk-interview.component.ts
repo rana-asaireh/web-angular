@@ -499,7 +499,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: timezone.name,
-					value: timezone.name,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
 				};
 			}),
 			config: {
