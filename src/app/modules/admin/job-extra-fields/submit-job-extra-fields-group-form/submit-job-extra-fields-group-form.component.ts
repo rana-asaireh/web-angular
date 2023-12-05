@@ -54,9 +54,8 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 		this.initRoles();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
-			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = {
-				...queryParams,
+				...this.route.snapshot.queryParams,
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobExtraFieldsGroupsList();
@@ -69,7 +68,7 @@ export class SubmitJobExtraFieldsGroupFormComponent implements OnInit {
 				page: this.paginationService.pagination.page,
 				name: this.searchQuery.query || '',
 				status: this.searchQuery.filter || FilterStatusOptions.ACTIVE,
-				limit: 12
+				limit: 12,
 			})
 			.subscribe((data: JobExtraFields) => {
 				this.extraFieldsList = data.docs;
