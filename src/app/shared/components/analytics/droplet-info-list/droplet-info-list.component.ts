@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { allObjectPropertiesAreNull } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-droplet-info-list',
@@ -6,6 +7,7 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./droplet-info-list.component.scss'],
 })
 export class DropletInfoListComponent {
+	allObjectPropertiesAreNull = allObjectPropertiesAreNull;
 	@Input() items!: {
 		[key: string]: number | null;
 	}[];
