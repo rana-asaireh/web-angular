@@ -90,7 +90,7 @@
 </hyr-page-header-wrapper>
 
 <hyr-job-post-selection
-	*ngIf="received && jobPostList?.docs?.length"
+	*ngIf="jobPostList && received && jobPostList?.docs?.length"
 	]
 	[websiteSettings]="websiteSettings"
 	[totalPages]="jobPostList.totalPages"

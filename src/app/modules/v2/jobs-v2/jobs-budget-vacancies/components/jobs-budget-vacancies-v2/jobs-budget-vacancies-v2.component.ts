@@ -38,7 +38,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: JobPostList | undefined = undefined;
+	jobPostList?: JobPostList;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
