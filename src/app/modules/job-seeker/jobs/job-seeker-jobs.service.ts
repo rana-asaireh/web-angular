@@ -13,6 +13,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { TranslateService } from '@ngx-translate/core';
+import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -110,7 +111,7 @@ export class JobSeekerJobsService {
 		this.mainInfoList = [];
 	}
 
-	getTranslatedValue(data: any): string {
+	getTranslatedValue(data: DropdownListItem): string {
 		return data?.translations?.[this.currentLanguage]?.job_post || data?.job_post;
 	}
 
@@ -146,7 +147,7 @@ export class JobSeekerJobsService {
 			this.mainInfoList.push({
 				label: name,
 				value: preferable.languages
-					.map((language: any) => {
+					.map((language: DropdownListItem) => {
 						return this.getTranslatedValue(language);
 					})
 					.join(`${this.translateService.instant('others.comma')} `),
