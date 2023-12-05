@@ -86,6 +86,10 @@
 				</ngb-accordion>
 			</ng-container>
 		</div>
+		<ng-container
+			*ngIf="advancedSchemaFilterTemplate"
+			[ngTemplateOutlet]="advancedSchemaFilterTemplate"
+		></ng-container>
 	</form>
 	<hyr-button
 		label="others.reset"

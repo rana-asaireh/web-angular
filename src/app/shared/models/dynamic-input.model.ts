@@ -199,5 +199,5 @@ export interface SchemaConfig {
 	hideSubTitle?: boolean;
 	isSearchable?: boolean;
 	noTranslationsPrefix?: boolean;
-	// isMultipleWithSamekeys?: boolean;
+	deleteParamsWithPrefix?: string;
 }

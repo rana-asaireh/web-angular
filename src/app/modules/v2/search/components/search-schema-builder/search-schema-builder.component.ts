@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output } from '@angular/core';
+import { Component, ContentChild, EventEmitter, Input, OnChanges, OnDestroy, Output, TemplateRef } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -37,6 +37,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchData!: ElasticResponse;
 	@Input() withDynamicFilter = false;
 	@Input() websiteSettings!: WebsiteSettings;
+	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
+
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {
@@ -132,7 +134,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				/*for resitting affected filters on case of hide condition*/
 				if (!filterInput.answer?.length && filterInput?.schemaConfig?.affectedFiltersToReset?.length) {
 					filterInput?.schemaConfig?.affectedFiltersToReset.forEach(filterKey => {
-						this.filtersV2Service.deleteQueryParameterFromCurrentRoute(filterKey);
+						this.filtersV2Service.deleteQueryParameterFromCurrentRoute(filterKey, filterInput);
 					});
 				}
 			});

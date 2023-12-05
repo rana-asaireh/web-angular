@@ -56,49 +56,7 @@ export const getDashboardSchema = ({
 				},
 			] as DynamicInput[],
 		},
-		{
-			key: 'org_structure',
-			label: 'org_structure',
-			filter_inputs: [
-				{
-					config: { hideTopLabel: true, isDisabled: isOrgStructureDisabled },
-					key: 'org_structure',
-					label: 'org_structure',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-					answer: [],
-					dataSource: 'orgStructure',
-					schemaConfig: {
-						scrollToEndEnabled: true,
-						isSearchable: true,
-						affectedFiltersToReset: ['org_structure_units'],
-					},
-				},
-			] as DynamicInput[],
-		},
-		// {
-		// 	key: 'org_structure_units',
-		// 	label: 'org_structure_units',
-		// 	// TODO:to be optimized depending on the number of uints
-		// 	filter_inputs: [
-		// 		...new Array(10).fill(1).map(() => {
-		// 			return {
-		// 				config: { hideTopLabel: true },
-		// 				key: 'org_structure_units',
-		// 				label: '',
-		// 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		// 				answer: [],
-		// 				options: [],
-		// 				schemaConfig: {
-		// 					scrollToEndEnabled: true,
-		// 					isSearchable: true,
-		// 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
-		// 					noTranslationsPrefix: true,
-		// 					isMultipleWithSamekeys: true,
-		// 				},
-		// 			};
-		// 		}),
-		// 	] as DynamicInput[],
-		// },
+
 		{
 			key: 'country',
 			label: 'country',
@@ -206,6 +164,51 @@ export const getDashboardSchema = ({
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 					dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
 					answer: [],
+				},
+			] as DynamicInput[],
+		},
+
+		// {
+		// 	key: 'org_structure_units',
+		// 	label: 'org_structure_units',
+		// 	// TODO:to be optimized depending on the number of uints
+		// 	filter_inputs: [
+		// 		...new Array(10).fill(1).map(() => {
+		// 			return {
+		// 				config: { hideTopLabel: true },
+		// 				key: 'org_structure_units',
+		// 				label: '',
+		// 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		// 				answer: [],
+		// 				options: [],
+		// 				schemaConfig: {
+		// 					scrollToEndEnabled: true,
+		// 					isSearchable: true,
+		// 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
+		// 					noTranslationsPrefix: true,
+		// 					isMultipleWithSamekeys: true,
+		// 				},
+		// 			};
+		// 		}),
+		// 	] as DynamicInput[],
+		// },
+		{
+			key: 'org_structure',
+			label: 'org_structure',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true, isDisabled: isOrgStructureDisabled },
+					key: 'org_structure',
+					label: 'org_structure',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					answer: [],
+					dataSource: 'orgStructure',
+					schemaConfig: {
+						scrollToEndEnabled: true,
+						isSearchable: true,
+						affectedFiltersToReset: ['org_structure_units'],
+						deleteParamsWithPrefix: 'org_structure_units',
+					},
 				},
 			] as DynamicInput[],
 		},
