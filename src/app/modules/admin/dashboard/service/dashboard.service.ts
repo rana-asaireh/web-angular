@@ -205,12 +205,12 @@ export class DashboardService {
 				key: 'job_title',
 			},
 			{
-				header: 'dashboard.application_details',
-				key: 'application_details',
-			},
-			{
 				header: 'dashboard.candidate_profile',
 				key: 'candidate_profile',
+			},
+			{
+				header: 'dashboard.application_details',
+				key: 'application_details',
 			},
 		];
 		return modal;
