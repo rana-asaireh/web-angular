@@ -1,21 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" *ngIf="this.isModalMode">
-	<ng-template #itemTemplate>
-		<div [ngClass]="{ 'd-none': errorOcurred }">
-			<iframe
-				[width]="width"
-				[height]="height"
-				style="border: 0"
-				loading="lazy"
-				allowfullscreen
-				[src]="srcUrl"
-				(error)="onError()"
-			>
-			</iframe>
-		</div>
-	</ng-template>
-</hyr-modal-wrapper>
-
-<div [ngClass]="{ 'd-none': errorOcurred }" *ngIf="!this.isModalMode" class="mt-3 mx-5">
+<div [ngClass]="{ 'd-none': errorOcurred }">
 	<iframe
 		[width]="width"
 		[height]="height"

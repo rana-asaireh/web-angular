@@ -26,7 +26,7 @@
 				(clicked)="searchForAddress(formGroup.value.address)"
 			></hyr-button>
 		</div>
-		<div *ngIf="formGroup.value.showOnMap" class="px-2">
+		<div *ngIf="formGroup.value.showOnMap" class="pt-3">
 			<hyr-map width="100%" height="300" [placeToSearchFor]="placeToSearchFor"></hyr-map>
 		</div>
 	</ng-template>
