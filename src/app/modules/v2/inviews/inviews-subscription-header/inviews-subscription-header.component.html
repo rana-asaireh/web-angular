@@ -1,9 +1,4 @@
-<div
-	*ngIf="subscription"
-	[class]="
-		'p-3 ' + (subscriptionClass ? (document.dir === 'rtl' ? subscriptionClass + '-rtl' : subscriptionClass) : '')
-	"
->
+<div *ngIf="subscription" [class]="'w-100 rounded p-3 ' + subscriptionClass">
 	<div>
 		<span class="text-dark font-weight-bold">
 			{{ subscription?.plan_title || ('inviews.custom_plan' | translate) }}
@@ -46,7 +41,5 @@
 			<span *ngIf="subscription.renewal" class="fs-13"> {{ 'inviews.renewal' | translate }}</span>
 		</div>
 	</div>
-	<span class="fs-15 font-weight-bold text-danger" *ngIf="expired"
-		>{{ 'inviews.invalid_subscription' | translate }}
-	</span>
+	<span class="fs-15 text-danger" *ngIf="expired">{{ 'inviews.invalid_subscription' | translate }} </span>
 </div>

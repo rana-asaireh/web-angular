@@ -10,6 +10,7 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { JobExtraFieldItem } from '@shared/models/job-extra_fields.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { INPUT_ACTION } from '@shared/constants/general';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-job-extra-input-field-modal',
@@ -58,6 +59,7 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 		public activeModal: NgbActiveModal,
 		private inputBuilderService: InputBuilderService,
 		private inputsGenerator: InputsGeneratorService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -71,11 +73,14 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 			'visible_to_jobseeker',
 			this.inputsGenerator.generateFormControl(this.isVisibleForJobSeeker),
 		);
+
 		this.modalSchema = {
 			title:
 				this.action === this.INPUT_ACTION.CREATE
-					? 'settings.form_builder.add_new_input'
-					: 'settings.form_builder.update_input',
+					? this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+							dropdown_value: this.translateService.instant('settings.form_builder.input'),
+					  })
+					: 'settings.dropdown_values.update',
 			type: 'submit',
 			submitLabel: this.action === this.INPUT_ACTION.CREATE ? 'others.create' : 'others.update',
 		};

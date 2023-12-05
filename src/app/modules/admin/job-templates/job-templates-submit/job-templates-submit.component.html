@@ -1,6 +1,6 @@
 <div class="d-flex justify-content-between mb-3 align-items-center">
 	<span class="text-capitalize font-weight-bolder fs-18">
-		{{ 'settings.job_templates.' + (id ? 'edit' : 'add_new') | translate }}
+		{{ 'settings.job_templates.' + (id ? 'update_template' : 'create_new_template') | translate }}
 	</span>
 	<hyr-back></hyr-back>
 </div>
@@ -13,6 +13,7 @@
 	[selectedLanguage]="selectedLanguage"
 	[websiteSettings]="websiteSettings"
 	[defaultLanguage]="defaultLanguage"
+	[isLoading]="isLoading"
 	(changeLanguage)="changeLanguage($event)"
 ></hyr-job-templates-form>
 

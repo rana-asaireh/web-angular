@@ -147,4 +147,8 @@ export class OfferRequisitionComponent implements OnInit {
 			queryParams: { approvers_first: this.formGroup.controls.approvers_first.value, in_range: inRange },
 		});
 	}
+
+	toggleCheckboxInTheSameSectionOff(data: { checkboxKey: string }): void {
+		this.formGroup?.controls?.[data.checkboxKey]?.patchValue(false);
+	}
 }

@@ -1,6 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbActiveModal, NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { JOBS_TABS, JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
@@ -37,7 +37,7 @@ export class JobActionsComponent implements OnInit {
 	@Input() actions: any[] = [];
 	@Input() type = '';
 	@Input() jobPost!: JobPost;
-	@Input() received = '';
+	@Input() received = false;
 	@Input() status: any;
 	@Input() websiteSettings!: WebsiteSettings;
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
@@ -46,6 +46,7 @@ export class JobActionsComponent implements OnInit {
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	canAssignRecruiter: any;
 	addRecruiterModalRef: NgbModalRef | null = null;
+	@Output() clickedAction = new EventEmitter();
 
 	constructor(
 		private jobPostListService: JobPostListService,
@@ -56,7 +57,6 @@ export class JobActionsComponent implements OnInit {
 		private translate: TranslateService,
 		private orgStructureUnitsService: OrgStructureUnitsService,
 		private router: Router,
-		private activeModal: NgbActiveModal,
 		private localStorageService: LocalStorageService,
 		private route: ActivatedRoute,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -87,7 +87,10 @@ export class JobActionsComponent implements OnInit {
 			) {
 				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(JOB_STATUS.SUGGESTED_JOB);
 			} else {
-				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(
+					this.status?.name,
+					this.jobPost,
+				);
 			}
 		}
 		this.canShareJob();
@@ -121,7 +124,7 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	jobRequisitionsReceivedShowDetails(): void {
-		this.activeModal.close({ action: 'openModal', jobPost: this.jobPost });
+		this.clickedAction.emit({ action: 'openModal', jobPost: this.jobPost });
 	}
 
 	shareToAgency(): void {
@@ -181,9 +184,9 @@ export class JobActionsComponent implements OnInit {
 				action === JOB_POST_ITEM_ACTIONS.APPROVE_JOB ||
 				action === JOB_POST_ITEM_ACTIONS.REJECT_JOB
 			) {
-				this.activeModal.close({ action: 'update' });
+				this.clickedAction.emit({ action: 'update' });
 			} else {
-				this.activeModal.close({ action: 'update' });
+				this.clickedAction.emit({ action: 'update' });
 			}
 
 			this.init();
@@ -211,10 +214,10 @@ export class JobActionsComponent implements OnInit {
 		modalReference.componentInstance.responses = responses;
 		modalReference.result.then(
 			() => {
-				this.activeModal.close({ action: 'update' });
+				this.clickedAction.emit({ action: 'update' });
 			},
 			() => {
-				this.activeModal.close({ action: 'update' });
+				this.clickedAction.emit({ action: 'update' });
 			},
 		);
 	}
@@ -278,6 +281,7 @@ export class JobActionsComponent implements OnInit {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
+		modalReference.componentInstance.header = this.translate.instant('man_power_plan.action');
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
 		modalReference.result
 			.then(() => {
@@ -287,16 +291,23 @@ export class JobActionsComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	performAction(action: { key: string }): void {
+	performAction(action: any): void {
 		// ::TODO: Convert to Object keys and values
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.jobRequisitionsSentShowDetails();
+			if (
+				this.websiteSettings?.show_full_job_details &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			) {
+				this.openJobPostSubmit();
+			} else {
+				this.jobRequisitionsSentShowDetails();
+			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
 			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
 			this.shareToAgency();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB) {
-			this.activeModal.close({
+			this.clickedAction.emit({
 				jobPost: this.jobPost,
 				requestJob: true,
 				action: 'editJob',
@@ -389,5 +400,9 @@ export class JobActionsComponent implements OnInit {
 				return action.key !== JOB_POST_ITEM_ACTIONS.COPY_JOB_POST;
 			});
 		}
+	}
+
+	openJobPostSubmit(): void {
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
 	}
 }

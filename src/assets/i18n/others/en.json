@@ -185,13 +185,20 @@
         "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
         "renew":"Renew",
         "warning": "Warning",
+        "switch_to_jobseeker" :"Swtich to Jobseeker",
+        "switch_to_admin" :"Switch to Admin",
         "all":"All",
         "data_not_allowed": "The data you are trying to enter is not allowed",
         "update_changes":"Update Changes",
         "restore": "restore",
         "view_details":"View Details",
         "copy_url": "Copy URL",
-        "data_not_allowed": "The data you are trying to enter is not allowed",
-        "create_new": "Create New"
+        "more":"More",
+        "create_new": "Create New",
+        "finish":"finish",
+        "type_something":"Type something",
+        "job_seeker":"Job Seeker",
+        "logo":"Logo",
+        "type_something_v1":"Type something"
     }
 }

@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="w-100 p-1">
+		<div class="w-100 p-1 overflow-x-auto">
 			<hyr-html-preview
 				id="dynamic-document"
 				[HTML]="dynamicDocument?.content || '' | safeHtml"

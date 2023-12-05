@@ -108,23 +108,25 @@ export class WebsiteSettingsService {
 	}
 
 	isAllSharingOptionsOff(data: any): boolean {
-		const {
-			show_facebook_icon,
-			show_twitter_icon,
-			show_whatsapp_icon,
-			show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
-			show_email_icon,
-		} = data?.social_media || {};
-		if (
-			!show_facebook_icon &&
-			!show_twitter_icon &&
-			!show_whatsapp_icon &&
-			!show_linkedIn_icon && // eslint-disable-line  @typescript-eslint/naming-convention
-			(!show_email_icon || !this.currentUserService.isCurrentUserLoggedIn())
-		) {
-			return true;
-		} else {
+		if (data?.social_media) {
+			const {
+				show_facebook_icon,
+				show_twitter_icon,
+				show_whatsapp_icon,
+				show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
+				show_email_icon,
+			} = data?.social_media || {};
+			if (
+				!show_facebook_icon &&
+				!show_twitter_icon &&
+				!show_whatsapp_icon &&
+				!show_linkedIn_icon && // eslint-disable-line  @typescript-eslint/naming-convention
+				(!show_email_icon || !this.currentUserService.isCurrentUserLoggedIn())
+			) {
+				return true;
+			}
 			return false;
 		}
+		return false;
 	}
 }

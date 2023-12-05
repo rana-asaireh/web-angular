@@ -21,11 +21,11 @@ import {
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { DashboardModalComponent } from '@shared/components/dashboard-modal/dashboard-modal.component';
+import { DashboardModalComponent } from '@v2/dashboard-v2/components/shared-analytics/dashboard-modal/dashboard-modal.component';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { DecimalPipe, formatDate } from '@angular/common';
-import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -409,7 +409,7 @@ export class DashboardService {
 					(isRejectedByApprovers
 						? rejectedOfferData?.approvers?.action_at
 						: rejectedOfferData?.approved_by_jobseeker.action_at) || '',
-					'dd MMM, yyyy',
+					DEFAULT_DATE_FORMAT,
 					'en-US',
 				),
 				rejection_reason:

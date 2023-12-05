@@ -1,9 +1,9 @@
 <div class="h-100">
 	<div
-		class="d-flex flex-wrap flex-lg-nowrap no-gutters justify-content-between h-100 gap-2 pr-3"
+		class="d-flex flex-wrap flex-xl-nowrap no-gutters justify-content-between h-100 gap-2 pr-3"
 		*ngIf="mode === 'edit'"
 	>
-		<div class="col-12 col-lg-6 col-xl-4">
+		<div class="col-12 col-xl-5">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<header
@@ -11,7 +11,7 @@
 					>
 						{{ 'settings.templates' | translate }}
 					</header>
-					<div class="d-flex justify-content-center px-3 py-4" *ngIf="canResetAllEmailsTemplate">
+					<div class="d-flex justify-content-center py-4" *ngIf="canResetAllEmailsTemplate">
 						<hyr-button
 							class="col-12 w-lg-100"
 							[block]="true"
@@ -23,13 +23,27 @@
 						>
 						</hyr-button>
 					</div>
+					<ul ngbNav #nav="ngbNav" class="nav-tabs border-bottom mt-3" *ngIf="isCustomEmailsShown">
+						<li ngbNavItem>
+							<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: true }, true)">
+								{{ 'settings.email_templates.email_templates' | translate }}
+							</a>
+						</li>
+						<li ngbNavItem>
+							<a ngbNavLink (click)="getAlertTemplatesList({ pre_defined: false }, true)">
+								{{ 'settings.email_templates.custom_templates' | translate }}
+							</a>
+						</li>
+					</ul>
 					<hyr-scrollable-container-wrapper>
 						<ng-template #itemTemplate>
 							<hyr-email-templates-side-menu
 								[alertTemplateDetails]="selectedAlertTemplate"
 								[alertTemplateList]="alertTemplatesList"
-								(showEmailClicked)="showAlertTemplate($event)"
+								[isCustomTemplates]="isCustomTemplates"
 								[websiteSettings]="websiteSettings"
+								(showEmailClicked)="showAlertTemplate($event)"
+								(deleteEmailClicked)="deleteAlertTemplate($event)"
 							>
 							</hyr-email-templates-side-menu>
 						</ng-template>
@@ -37,7 +51,20 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-lg-6 col-xl-8" *ngIf="selectedAlertTemplate">
+		<div class="col-12 col-xl-7" *ngIf="selectedAlertTemplate">
+			<div *ngIf="isCustomTemplates" class="d-flex pb-5">
+				<hyr-dynamic-input-painter
+					[inputData]="name"
+					[formGroup]="formGroup"
+					class="col-12 col-md-6 pl-0"
+				></hyr-dynamic-input-painter>
+
+				<hyr-dynamic-input-painter
+					[inputData]="associatedAction"
+					[formGroup]="formGroup"
+					class="col-12 col-md-6"
+				></hyr-dynamic-input-painter>
+			</div>
 			<ul ngbNav #nav="ngbNav" class="bg-white rounded p-3 mb-4">
 				<li ngbNavItem>
 					<a ngbNavLink class="text-heading">
@@ -49,8 +76,9 @@
 							[isLoading]="isLoading"
 							[dictionaryLanguages]="dictionaryLanguages"
 							[(selectedLanguage)]="selectedLanguage"
-							[canResetTemplate]="canResetAllEmailsTemplate"
-							(previewEmailClicked)="preview()"
+							[canResetTemplate]="canResetAllEmailsTemplate && !isCustomTemplates"
+							[formGroup]="formGroup"
+							(previewEmailClicked)="preview($event)"
 							(formSubmitted)="submitAlertTemplate($event)"
 						>
 						</hyr-alerts-center-editor-form>
@@ -65,6 +93,7 @@
 							[formGroup]="smsFormGroup"
 							[smsData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
+							[formGroup]="formGroup"
 							(formSubmitted)="submitSmsTemplate($event)"
 						>
 						</hyr-sms-template-editor-form>
@@ -79,6 +108,7 @@
 							[templateData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
 							[canResetTemplate]="false"
+							[formGroup]="formGroup"
 							(formSubmitted)="submitAlertTemplate($event, ALERT_TYPE.NOTIFICATION)"
 							[alertType]="ALERT_TYPE.NOTIFICATION"
 						>
@@ -90,10 +120,10 @@
 		</div>
 	</div>
 
-	<div *ngIf="mode === 'preview'">
+	<div *ngIf="mode === 'preview' && selectedAlertTemplateForPreview">
 		<hyr-email-template-preview
 			*ngIf="selectedAlertTemplate"
-			[emailTemplateItemDetails]="selectedAlertTemplate"
+			[emailTemplateItemDetails]="selectedAlertTemplateForPreview"
 			[selectedLanguage]="selectedLanguage"
 			[logo]="logo"
 			(exitPreviewClicked)="exitPreview()"

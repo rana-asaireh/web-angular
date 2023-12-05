@@ -29,7 +29,7 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.modalSchema.title = this.editMode
-			? 'settings.stages_builder.edit_category'
+			? 'settings.stages_builder.edit_category_v1'
 			: 'settings.stages_builder.add_new_category';
 		this.modalSchema.submitLabel = this.modalSchema.title;
 		this.buildForm();

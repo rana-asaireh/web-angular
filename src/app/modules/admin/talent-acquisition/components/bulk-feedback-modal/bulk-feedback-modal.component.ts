@@ -53,7 +53,11 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	@Input() selectedApplicantsIds: string[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.bulk_feedback', submitLabel: 'talent_acquisition.send' };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.bulk_feedback',
+		isSubmitButtonShown: false,
+		isCloseButtonShown: false,
+	};
 	showNotifyCandidateInput = true;
 	showPreviousStage = false;
 	nextStage!: Stage;
@@ -294,7 +298,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 			let modalReference: NgbModalRef;
 			if (unsuccessfulStage?._id === this.formGroup.value.stage) {
 				modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent);
-				modalReference.componentInstance.stage = unsuccessfulStage?.name;
+				modalReference.componentInstance.stage = unsuccessfulStage;
 				modalReference.result.then(
 					(rejectionReason: { reason?: string; caused_by: string; rejection_reason: string }) => {
 						this.submitForm(rejectionReason);

@@ -15,7 +15,13 @@ import { SharedModule } from '@shared/shared.module';
 import { TopWordsSearchComponent } from './top-words-search/top-words-search.component';
 import { AnalyticsDetailsModalComponent } from './analytics-details-modal/analytics-details-modal.component';
 import { RouterModule } from '@angular/router';
-
+import { DropletInfoListComponent } from './droplet-info-list/droplet-info-list.component';
+import { GradientBarComponent } from './gradient-bar/gradient-bar.component';
+import { InfoWithIconComponent } from './info-with-icon/info-with-icon.component';
+import { VersusBarComponent } from './versus-bar/versus-bar.component';
+import { CardsWithPercentagesComponent } from './cards-with-percentages/cards-with-percentages.component';
+import { AnalyticsInfoCardComponent } from './analytics-info-card/analytics-info-card.component';
+import { GenderCardsComponent } from './gender-cards/gender-cards.component';
 const components = [
 	SimpleInfoCardComponent,
 	InfoCardListComponent,
@@ -24,6 +30,13 @@ const components = [
 	AnalysisBarsComponent,
 	StairsChartComponent,
 	CircleProgressBarComponent,
+	DropletInfoListComponent,
+	GradientBarComponent,
+	InfoWithIconComponent,
+	VersusBarComponent,
+	CardsWithPercentagesComponent,
+	AnalyticsInfoCardComponent,
+	GenderCardsComponent,
 ];
 
 @NgModule({

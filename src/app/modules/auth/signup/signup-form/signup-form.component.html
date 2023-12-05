@@ -64,7 +64,7 @@
 				<hyr-form-input [input]="confirmPassword" [form]="form" id="confirmPassword" size="lg"></hyr-form-input>
 			</div>
 		</div>
-		<span class="text-danger fs-12" *ngIf="errorMsg">{{ errorMsg | translate }}</span>
+		<span class="text-danger fs-12 text-transform-none" *ngIf="errorMsg">{{ errorMsg | translate }}</span>
 		<div class="row mt-4">
 			<div class="col-xs-12 col-lg-6 col-xl-3 mb-3 signup-btn">
 				<hyr-button
@@ -74,7 +74,7 @@
 					[loading]="isLoading"
 					[disabled]="!form.valid || isLoading || weakPassword"
 					[block]="true"
-					(clicked)="signupFormSubmitted()"
+					buttonType="submit"
 				></hyr-button>
 			</div>
 		</div>

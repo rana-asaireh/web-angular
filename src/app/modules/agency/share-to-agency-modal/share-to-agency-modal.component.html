@@ -1,15 +1,13 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="activeModal.close(formGroup.value)">
 	<ng-template #itemTemplate>
-		<div class="modal-body">
-			<form [formGroup]="formGroup" *ngIf="formGroup && agencies">
-				<hyr-form-input
-					[form]="formGroup"
-					[input]="agencies"
-					(dropDownSearch)="dropDownSearch($event)"
-					(dropdownScrolledToEnd)="dropdownScrolledToEnd()"
-				></hyr-form-input>
-			</form>
-		</div>
+		<form [formGroup]="formGroup" *ngIf="formGroup && agencies">
+			<hyr-form-input
+				[form]="formGroup"
+				[input]="agencies"
+				(dropDownSearch)="dropDownSearch($event)"
+				(dropdownScrolledToEnd)="dropdownScrolledToEnd()"
+			></hyr-form-input>
+		</form>
 	</ng-template>
 </hyr-modal-wrapper>
 <!-- <TODO>check what to sent instead of .close(form.value)</TODO> -->

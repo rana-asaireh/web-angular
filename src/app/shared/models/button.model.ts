@@ -26,6 +26,7 @@ export type buttonType =
 	| 'btn-dark-green'
 	| 'btn-outline-dark-danger-text'
 	| 'btn-pink-light'
+	| 'btn-green-light'
 	| 'btn-purple-light';
 
 export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg' | 'btn-xl';

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -136,7 +136,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							this.availableLanguages.map((language: Language) => {
 								return new FormGroup({
 									[language.abbreviation]: new FormGroup({
-										name: new FormControl(),
+										name: new FormControl(undefined, Validators.required),
 									}),
 								});
 							}),
@@ -160,7 +160,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							this.availableLanguages.map((language: Language) => {
 								return new FormGroup({
 									[language.abbreviation]: new FormGroup({
-										name: new FormControl(),
+										name: new FormControl(undefined, Validators.required),
 									}),
 								});
 							}),
@@ -186,7 +186,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							this.availableLanguages.map((language: Language) => {
 								return new FormGroup({
 									[language.abbreviation]: new FormGroup({
-										name: new FormControl(),
+										name: new FormControl(undefined, Validators.required),
 									}),
 								});
 							}),
@@ -212,7 +212,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 							this.availableLanguages.map((language: Language) => {
 								return new FormGroup({
 									[language.abbreviation]: new FormGroup({
-										name: new FormControl(),
+										name: new FormControl(undefined, Validators.required),
 									}),
 								});
 							}),
@@ -237,6 +237,7 @@ export class MainBenefitItemsFormComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.offer_settings.are_you_sure_want_to_delete_this_main_benefit',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 
 		// get index of benefit to be deleted from main benefit
 		const indexOfItemToDelete = this.mainBenefits.controls.findIndex((mainBenefit: any) => {

@@ -4,6 +4,7 @@
 	[class.ng-has-value]="hasValue"
 	class="ng-select-container dropdown-lg"
 	[class.fit-height-content]="multiple"
+	[ngClass]="[isInvalid ? 'is-invalid' : 'is-untouched']"
 >
 	<div class="ng-value-container">
 		<div class="ng-placeholder">{{ placeholder | translate }}</div>
@@ -18,7 +19,7 @@
 					<span class="ng-value-icon" (click)="unselect(item)" aria-hidden="true">×</span>
 					<span
 						[ngClass]="!multiple ? 'single' : ''"
-						class="ng-value-label"
+						class="ng-value-label text-truncate"
 						[ngItemLabel]="checkValue(item.label)"
 						[escape]="escapeHTML"
 					></span>
@@ -133,7 +134,7 @@
 		</div>
 
 		<div
-			class="ng-option fs-15 px-1"
+			class="ng-option fs-15 px-3"
 			[class.ng-option-marked]="!itemsList.markedItem"
 			(mouseover)="itemsList.unmarkItem()"
 			role="option"

@@ -39,7 +39,8 @@
 				uploader.files.length ? 'd-none' : 'd-flex',
 				!input?.config?.asButton ? 'uploader-wrapper' : '',
 				input.config?.fileUploadType === 'as-button' ? 'as-button' : '',
-				input.config?.fileUploadType === 'with-button' ? 'with-button' : ''
+				input.config?.fileUploadType === 'with-button' ? 'with-button' : '',
+				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : ''
 			]"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 			[enableCropper]="input?.config?.isCropEnabled"
@@ -53,7 +54,7 @@
 				#dropzoneTemplate
 				[ngClass]="
 					input.config?.fileUploadType === 'with-button' && !uploader.files?.length
-						? 'with-buttons-container rounded-lg px-4 pt-3'
+						? 'with-buttons-container rounded-lg px-4 d-flex flex-column justify-content-between'
 						: 'justify-content-center'
 				"
 			>
@@ -65,6 +66,7 @@
 						input.config?.fileUploadType !== 'as-button' &&
 						!uploader!.files.length
 					"
+					[ngClass]="input.config?.fileUploadType === 'with-button' && !uploader.files?.length ? 'mt-3' : ''"
 				>
 					<h5 class="font-weight-bold">
 						{{
@@ -112,6 +114,12 @@
 						[label]="
 							input?.config?.fileUploadBtnWithoutInputLabel
 								? ('others.upload' | translate)
+								: input?.config?.withoutUploadPrefix
+								? input?.config?.uploadButtonLabel
+									? (input?.config?.uploadButtonLabel | translate)
+									: input?.config?.translationsPrefix
+									? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+									: (input['label'] | translate)
 								: ('others.upload_key'
 								  | translate
 										: {
@@ -180,7 +188,17 @@
 								"
 								[src]="sanitizeURL(fileItem.file)"
 								class="w-100 drag-image-container"
+								(error)="isImgBroken = true"
 							/>
+						</span>
+						<span
+							*ngIf="
+								isImgBroken ||
+								!(uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image'))
+							"
+							class="drag-drop-icon"
+						>
+							<i class="ri-file-damage-line upload-icon text-primary position-absolute"></i>
 						</span>
 					</ng-template>
 					<span class="mt-3 fs-21 font-weight-bold">
@@ -261,9 +279,9 @@
 			!input.config?.disabled
 		"
 		[ngClass]="uploader.uploadType === 'single' ? 'w-100' : 'drag-preview'"
-		class="d-flex w-100 flex-wrap flex-column with-buttons-container justify-content-center rounded-lg p-4"
+		class="d-flex w-100 flex-wrap flex-column with-buttons-container justify-content-between rounded-lg pb-5 px-4"
 	>
-		<div class="with-buttons-title position-relative my-3">
+		<div class="my-3">
 			<h5 class="font-weight-bold">
 				{{
 					input?.config?.translationsPrefix
@@ -364,7 +382,7 @@
 		<span class="drag-drop-text drag-drop-hint"
 			>{{ 'others.only' | translate }}
 			<span [title]="uploader.fileExtensions.toString()">{{
-				' ' + truncate(uploader.fileExtensions.join(', '), 35)
+				' ' + truncate(uploader.fileExtensions.join(', '), 26)
 			}}</span>
 			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
 		>
@@ -395,3 +413,32 @@
 		</div>
 	</div>
 </ng-template>
+
+<!-- //TODO:: implement button with icon -->
+<!-- <div class="d-flex btn-container mb-1 mb-md-0 mt-md-0">
+	<button
+		hyrFocusRemover
+		class="d-flex align-items-center justify-content-center btn text-capitalize"
+		[ngClass]="input.config?.buttonClasses || 'btn-primary'"
+		[disabled]="isButtonDisabled || input.config?.isReadOnly"
+		*ngIf="input.config?.asButton"
+	>
+		<span class="d-flex mx-1 label text-capitalize fs-14" *ngIf="input.label">
+			<span class="mx-1"> {{ input.label | translate }} </span
+			><span
+				class="material-icons fs-18 align-self-center cursor-pointer"
+				placement="bottom bottom-left bottom-right"
+				[ngbTooltip]="tooltipHint"
+			>
+				info
+			</span>
+		</span>
+	</button>
+</div> -->
+<!-- <ng-template #tooltipHint>
+	<span class="fs-11"
+		>{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}<br />
+
+		{{ 'job_seeker.allowed_formats' | translate }} {{ (input.config?.extensions || ALL_EXTENSIONS).join(', ') }}
+	</span>
+</ng-template> -->

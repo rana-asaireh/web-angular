@@ -138,6 +138,9 @@ export class AgenciesListV2Component implements OnInit {
 				? 'agency.are_you_sure_want_to_restore_this_agency'
 				: 'agency.are_you_sure_want_to_remove_this_agency',
 		);
+		modal.componentInstance.header = this.translateService.instant(
+			$event.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
+		);
 
 		modal.result
 			.then(result => {

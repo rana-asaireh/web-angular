@@ -119,9 +119,7 @@ export class SalaryScaleUnitsComponent implements OnInit {
 			centered: true,
 		});
 		modalReference.componentInstance.header = this.translate.instant(
-			unit.deleted
-				? 'settings.offer_settings.restore_unit'
-				: 'settings.offer_settings.delete_unit_confirmation_header',
+			unit.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
 		);
 		modalReference.componentInstance.body = this.translate.instant(
 			unit.deleted

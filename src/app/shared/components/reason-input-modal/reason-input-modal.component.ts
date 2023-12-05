@@ -6,7 +6,7 @@ import { TextArea } from '../form-inputs/components/textarea/textarea';
 import { InputBase } from '../form-inputs/input-base';
 import { InputsGeneratorService } from '../form-inputs/services/inputs-generator.service';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
-import { AlertTemplate } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { EMAIL } from '@shared/constants/general';
@@ -56,7 +56,7 @@ export class ReasonInputModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema = {
-			title: 'talent_acquisition.reason' || this.config.labels.modalTitle,
+			title: this.config.labels.modalTitle || 'talent_acquisition.reason',
 			submitLabel: this.config.labels.confirmButtonLabel,
 			isCloseButtonShown: true,
 		};
@@ -78,8 +78,8 @@ export class ReasonInputModalComponent implements OnInit {
 	getEmailTemplate(): void {
 		this.alertTemplatesService
 			.getItemByName(EMAIL.YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE)
-			.subscribe((data: AlertTemplate[]) => {
-				this.alertTemplate = data[0];
+			.subscribe((data: AlertTemplatesResponse) => {
+				this.alertTemplate = data.docs?.[0];
 			});
 	}
 	confirmClicked(): void {

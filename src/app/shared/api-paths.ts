@@ -37,6 +37,7 @@ export const apiPaths = {
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
+		toggleUser: environment.apiPath + '/users/switch',
 	},
 	admin: {
 		users: {
@@ -272,6 +273,7 @@ export const apiPaths = {
 			},
 			currencies: {
 				list: `${environment.apiPath}/currency`,
+				get: environment.apiPath + '/currency/{id}',
 			},
 			list: `${environment.apiPath}/drop-downs?q={type}`,
 			create: `${environment.apiPath}/drop-downs?q={type}`,
@@ -418,11 +420,14 @@ export const apiPaths = {
 		},
 		alertTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
-			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
+			getItemByName: `${environment.apiPath}/email-templates/search`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
+			create: `${environment.apiPath}/email-templates/`,
 			resetAllEmailTemplates: `${environment.apiPath}/email-templates/reset-all-email-template`,
 			resetEmailTemplate: `${environment.apiPath}/email-templates/reset/{id}`,
+			search: `${environment.apiPath}/email-templates/search/`,
+			delete: `${environment.apiPath}/email-templates/{id}`,
 		},
 		smsTemplates: {
 			update: `${environment.apiPath}/email-templates/{id}/sms`,
@@ -576,10 +581,10 @@ export const apiPaths = {
 			update: `${environment.apiPath}/dictionary/{id}`,
 			delete: `${environment.apiPath}/dictionary/{id}`,
 			categories: `${environment.apiPath}/dictionary/categories`,
-			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`,
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
 			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
+			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
 			create: `${environment.apiPath}/evaluation-from-layouts`,
@@ -729,6 +734,7 @@ export const apiPaths = {
 		apply: `${environment.apiPath}/candidate-search/apply`,
 		getSuggestions: `${environment.apiPath}/candidate-search/suggest?term={term}&field={field}`,
 		internalBenchmark: `${environment.apiPath}/candidate-search/internal-benchmark`,
+		exportCandidatesDetails: `${environment.apiPath}/candidate-search/export-candidates-details`,
 	},
 	timezones: `${environment.apiPath}/timezones`,
 	agency: {
@@ -790,6 +796,21 @@ export const apiPaths = {
 		exportJobPostDetailsToExcel: `${environment.apiPath}/dashboard/export-job-post-details/{status}`,
 		exportApplicationsDetailsToExcel: `${environment.apiPath}/dashboard/export-job-applications-details`,
 		exportRjectedOffersToExcel: `${environment.apiPath}/dashboard/export-rejected-offers`,
+		jobVsApplications: `${environment.apiPath}/dashboard/jobs-vs-applications`,
+		vacanciesCountryCity: `${environment.apiPath}/dashboard/vacancies-country-city`,
+		jobsByCountry: `${environment.apiPath}/dashboard/jobs-by-country`,
+		lastActivities: `${environment.apiPath}/dashboard/latest-activities`,
+		currentHiringStatus: `${environment.apiPath}/dashboard/current-hiring-status`,
+		recruitmentPath: `${environment.apiPath}/dashboard/recruitment-process`,
+		jobPostSearch: `${environment.apiPath}/dashboard/job-post-search?limit=30`,
+		recruitmentConversions: `${environment.apiPath}/dashboard/recruitment-conversions`,
+		vacanciesAnalysis: `${environment.apiPath}/dashboard/vacancies-analysis`,
+		exportDashboardJobs: `${environment.apiPath}/job-post/export-dashboard-jobs`,
+		jobRequisitions: {
+			budgetedVacancies: `${environment.apiPath}/dashboard/job-requisitions-budgeted-vacancies`,
+			requisitionCalculation: `${environment.apiPath}/dashboard/requisition-calculation`,
+			vacancieStats: `${environment.apiPath}/dashboard/requested-vacancies-stats`,
+		},
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

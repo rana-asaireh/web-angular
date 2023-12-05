@@ -18,7 +18,6 @@ import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component'
 import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
 import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
 import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
-import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-gdp-program.component';
 import { InviewsGuard } from '@v2/inviews/guards/inviews.guard';
 
 const routes: Routes = [
@@ -43,17 +42,14 @@ const routes: Routes = [
 		children: [{ path: '', component: TermsOfServiceComponent }],
 	},
 	{
-		path: 'kabi-gdp-program',
-		component: KabiGdpProgramComponent,
-	},
-	{
 		path: 'admin',
 		component: AdminLayoutComponent,
 		canActivate: [AuthenticatedGuard, IsAdminGuard],
 		children: [
 			{
 				path: 'dashboard',
-				loadChildren: () => import('./modules/admin/dashboard/dashboard.module').then(m => m.DashboardModule),
+				loadChildren: () =>
+					import('./modules/v2/dashboard-v2/dashboard-v2.module').then(m => m.DashboardV2Module),
 			},
 			{
 				path: 'users',

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy, ViewChild } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -24,15 +24,15 @@ import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { JobActionsComponent } from '@v2/jobs-v2/job-actions/job-actions.component';
-import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Option } from '@shared/components/form-inputs/input-base';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
 	styleUrls: ['./jobs-requisitions-v2.component.scss'],
 })
 export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
+	@ViewChild('jobsRequisitionsFilterBuilder') jobsRequisitionsFilterBuilder!: SearchSchemaBuilderComponent;
 	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -183,6 +183,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.jobsRequisitionsFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadPosts();
 		}
@@ -273,7 +274,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	setAllSelected(): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
 		this.jobPostList?.docs
-			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
 			.map((job: JobPost) => (job.jobSelected = true));
 	}
 
@@ -341,7 +342,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.casAssignRecruiterJobsCount = 0;
 		this.selectedJobs = [];
 		this.jobPostList.docs.forEach((job: JobPost) => {
-			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+			if (event && job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
 				if (job.basic_details.org_structure_units.some(unit => unit.can_assign_recruiter)) {
 					this.casAssignRecruiterJobsCount++;
 				}
@@ -364,9 +365,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 
 	deleteJobPostItem(jobPostId: string): void {
 		const modalReference = this.modalService.open(ModalComponent, { centered: true });
-		modalReference.componentInstance.header = this.translate.instant(
-			'man_power_plan.delete_job_post_confirmation_title',
-		);
+		modalReference.componentInstance.header = this.translate.instant('settings.dropdown_values.delete');
 		modalReference.componentInstance.body = this.translate.instant(
 			'man_power_plan.delete_job_post_confirmation_body',
 		);
@@ -382,26 +381,14 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			() => {},
 		);
 	}
-	openModal(jobPost: JobPostGETModel): void {
-		const modal = this.modalService.open(JobActionsComponent);
-		modal.componentInstance.type = this.type;
-		modal.componentInstance.received = this.received;
-		modal.componentInstance.jobPost = jobPost;
-		modal.componentInstance.websiteSettings = this.websiteSettings;
-		modal.result
-			.then((result: { action: string; jobPost?: JobPost; requestJob?: boolean }) => {
-				if (result?.action === 'update') {
-					this.jobPostUpdated();
-				} else if (result?.action === 'editJob' && result.jobPost) {
-					this.openJobPostSubmit(result.jobPost._id, result.requestJob);
-				} else if (result?.action === 'openModal' && result.jobPost) {
-					this.openDetails(result.jobPost);
-				}
-			})
-			.catch(_ => {
-				{
-				}
-			});
+	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {
+		if (result?.action === 'update') {
+			this.jobPostUpdated();
+		} else if (result?.action === 'editJob' && result.jobPost) {
+			this.openJobPostSubmit(result.jobPost._id, result.requestJob);
+		} else if (result?.action === 'openModal' && result.jobPost) {
+			this.openDetails(result.jobPost);
+		}
 	}
 	openDetails(jobPost: JobPost): void {
 		this.selectedJobPost = jobPost;

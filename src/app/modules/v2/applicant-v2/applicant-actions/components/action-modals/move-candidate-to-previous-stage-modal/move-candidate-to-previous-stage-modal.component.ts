@@ -24,7 +24,6 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	modalBody = '';
 	warningMessage = '';
 	modalSchema: ModalWrapper = {
-		title: this.modalHeader,
 		submitLabel: 'others.yes',
 		isCloseButtonShown: false,
 		isSubmitButtonShown: false,
@@ -50,10 +49,14 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 
 	getModalData(): void {
 		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.modalHeader = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_header', {
-			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage]?.name || this.previousStage.name,
-		});
-		this.modalBody = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_body', {
+		this.modalSchema.title = this.translateService.instant(
+			'talent_acquisition.back_to_stage_confirmation_popup_header_key',
+			{
+				previous_stage:
+					this.previousStage?.translations?.[this.cuurentLanguage]?.name || this.previousStage.name,
+			},
+		);
+		this.modalBody = this.translateService.instant('talent_acquisition.back_to_stage_confirmation_popup_body_key', {
 			previous_stage: this.previousStage?.translations?.[this.cuurentLanguage]?.name || this.previousStage.name,
 		});
 		this.warningMessage = this.translateService.instant('talent_acquisition.back_to_stage_warning_msg');

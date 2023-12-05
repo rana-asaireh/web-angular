@@ -1,4 +1,4 @@
-import { EventEmitter, Injectable, Output } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { MainNavItem } from '@shared/models/main-nav.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
@@ -18,16 +18,8 @@ export class MainNavMenuService {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
-
 	dictionaryCategories: string[] = [];
-	getMainNavSections(
-		dictionaryCategories: {
-			link: string;
-			title: string;
-		}[],
-		websiteSettings: WebsiteSettings,
-	): MainNavItem[] {
+	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
 		return [
 			{
 				section: 'dashboard',
@@ -35,7 +27,7 @@ export class MainNavMenuService {
 				id: '1',
 				icon: 'ri-dashboard-3-fill',
 				children: [],
-				link: '/admin/dashboard',
+				link: '/admin/dashboard/job-analytics',
 				userType: USER_TYPES.ADMIN,
 				hasPermission:
 					this.currentUserService.isSuperAdmin() ||
@@ -205,7 +197,7 @@ export class MainNavMenuService {
 				children: [
 					{
 						title: 'job_seeker.all_jobs',
-						link: '/job-seeker/jobs',
+						link: '/job-seeker/jobs/all-jobs',
 						hasPermission: true,
 					},
 					{
@@ -219,7 +211,7 @@ export class MainNavMenuService {
 						hasPermission: true,
 					},
 				],
-				link: '/job-seeker/jobs',
+				link: '/job-seeker/jobs/all-jobs',
 				userType: USER_TYPES.JOB_SEEKER,
 				hasPermission: true,
 			},
@@ -693,9 +685,31 @@ export class MainNavMenuService {
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.QUESTIONNAIRE_LIST),
 					},
 					{
-						title: 'settings.evaluation_form.evaluation_forms',
-						link: '/admin/evaluation-form',
+						title: 'settings.evaluation_form.evaluation_forms_new',
+						link: '/admin/evaluation-form/list',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+
+						children: [
+							{
+								title: 'settings.evaluation_form.evaluation_forms_list',
+								link: '/admin/evaluation-form/list',
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.EVALUATION_FORM_LIST),
+							},
+							{
+								title: 'settings.evaluation_form.evaluation_forms_layouts',
+								link: '/admin/evaluation-form/layout',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EVALUATION_FORM_LAYOUTS_LIST,
+								),
+							},
+							{
+								title: 'settings.evaluation_form.evaluation_forms_themes',
+								link: '/admin/evaluation-form/theme',
+								hasPermission: this.currentUserService.hasPermission(
+									ADMIN_ROLES.EVALUATION_FORM_THEME_LIST,
+								),
+							},
+						],
 					},
 					{
 						title: 'inviews.inviews_targeted_profile',
@@ -774,14 +788,6 @@ export class MainNavMenuService {
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
-						children: dictionaryCategories.map(category => {
-							return {
-								title: `settings.dictionary.${category.title}`,
-								link: `/admin/dictionary/${category.link}`,
-								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
-								isDictionaryCategory: true,
-							};
-						}),
 					},
 					{
 						title: 'assessment_builder.assessment_builder',
@@ -857,42 +863,12 @@ export class MainNavMenuService {
 				],
 			},
 			{
-				section: 'shared_jobs',
-				title: 'agency.shared_jobs',
+				section: 'agency_profile',
+				title: 'agency.profile',
 				id: '16',
-				icon: 'ri-briefcase-4-fill',
+				icon: 'ri-user-fill',
 				children: [],
-				link: `agency-details/${this.currentUserService.getUserData().user._id}/shared-jobs`,
-				userType: USER_TYPES.AGENCY,
-				hasPermission: true,
-			},
-			{
-				section: 'shared_applications',
-				title: 'agency.shared_applications',
-				id: '17',
-				icon: 'ri-todo-fill',
-				children: [],
-				link: `agency-details/${this.currentUserService.getUserData().user._id}/shared-applications`,
-				userType: USER_TYPES.AGENCY,
-				hasPermission: true,
-			},
-			{
-				section: 'employess',
-				title: 'agency.employees.employees',
-				id: '18',
-				icon: 'ri-group-fill',
-				children: [],
-				link: `agency-details/${this.currentUserService.getUserData().user._id}/employees`,
-				userType: USER_TYPES.AGENCY,
-				hasPermission: true,
-			},
-			{
-				section: 'shared_documents',
-				title: 'agency.shared_documents',
-				id: '19',
-				icon: 'ri-file-word-2-fill',
-				children: [],
-				link: `agency-details/${this.currentUserService.getUserData().user._id}/shared-documents`,
+				link: `agency-details/${this.currentUserService?.getUserData()?.user._id}/shared-jobs`,
 				userType: USER_TYPES.AGENCY,
 				hasPermission: true,
 			},
@@ -909,16 +885,13 @@ export class MainNavMenuService {
 		];
 	}
 
-	reloadDictionaryCategories(): void {
-		this.reloadDictionaryCategoriesEvent.emit();
-	}
-
 	triggerMainNavDisplay(showMainNav: boolean): void {
 		this.triggerShowMainNavSubject.next(showMainNav);
 	}
 
 	triggerMainSideBarDisplay(): void {
 		this.showMainNav = !this.showMainNav;
+		this.triggerMainNavDisplay(this.showMainNav);
 	}
 	get displayMainNav$(): Observable<boolean> {
 		return this.triggerShowMainNavSubject.asObservable().pipe(distinctUntilChanged());

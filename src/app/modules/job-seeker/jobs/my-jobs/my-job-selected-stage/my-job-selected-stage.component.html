@@ -1,4 +1,4 @@
-<form [formGroup]="form" (ngSubmit)="uploadDocuments()">
+<form [formGroup]="form" (ngSubmit)="uploadDocuments()" class="py-1" *ngIf="documentList?.length">
 	<div class="row no-gutters" *ngIf="jobItem">
 		<div class="col-md-5">
 			<ul class="list-unstyled text-headings font-weight-bold fs-16">

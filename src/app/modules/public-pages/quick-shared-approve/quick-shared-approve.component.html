@@ -1,4 +1,4 @@
-<div class="bg-white p-5">
+<div class="container p-5">
 	<div *ngIf="invalidStage">
 		<span class="w-100 text-center fs-20">{{ 'talent_acquisition.you_cant_submit_feedback_now' | translate }}</span>
 	</div>
@@ -18,6 +18,7 @@
 			[currentStageName]="currentStageName"
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
 			[offerStage]="offerStage"
+			[websiteSettings]="websiteSettings"
 			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
 	</div>
@@ -48,7 +49,7 @@
 		</hyr-button>
 	</div>
 	<div
-		class="col-lg-8 d-flex justify-content-end mt-5"
+		class="gap-1 d-flex justify-content-end mt-2"
 		*ngIf="
 			showPublicAction &&
 			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
@@ -57,27 +58,18 @@
 		"
 	>
 		<hyr-button
-			label="talent_acquisition.view_profile_and_take_action"
-			classes="btn-outline-primary"
-			[disabled]="isActionButtonDisabled"
-			(click)="viewProfileAndTakeAction()"
+			label="others.reject"
+			type="btn-secondary"
+			(clicked)="openActionModal(actionType, false)"
+			size="btn-lg"
 		>
 		</hyr-button>
-	</div>
-	<div
-		class="col-lg-8 d-flex justify-content-end mt-5"
-		*ngIf="
-			showPublicAction &&
-			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
-			(actionType !== PUBLIC_PAGE_ACTIONS.PROFILE_ACTION || !websiteSettings.must_view_profile_before_action) &&
-			!invalidStage
-		"
-	>
-		<hyr-button label="others.reject" (clicked)="openActionModal(actionType, false)"> </hyr-button>
 		<hyr-button
 			label="others.accept"
+			size="btn-lg"
 			[disabled]="isActionButtonDisabled"
 			(clicked)="openActionModal(actionType, true)"
+			size="btn-lg"
 		>
 		</hyr-button>
 	</div>

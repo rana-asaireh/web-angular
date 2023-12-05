@@ -1,6 +1,14 @@
 <div class="border-top text-left">
+	<div class="mb-2">
+		<hyr-button
+			*ngIf="isCustomTemplates"
+			classes="btn-sm btn-primary"
+			label="settings.email_templates.create_template"
+			(clicked)="createTemplate()"
+		></hyr-button>
+	</div>
 	<div *ngFor="let alertTemplateGroup of alertTemplateList | keyvalue">
-		<h5 class="border-bottom p-3 fs-16 font-weight-bold">
+		<h5 class="border-bottom p-3 fs-16 font-weight-bold" *ngIf="alertTemplateGroup.key !== CUSTOM_EMAIL_KEY">
 			{{ 'settings.email_templates.' + alertTemplateGroup.key | translate }}
 		</h5>
 		<ul class="list-unstyled fs-15 text-heading px-3 my-0 border-bottom text-capitalize">
@@ -12,8 +20,12 @@
 				<span
 					class="text-truncate-lg-one-line"
 					*ngIf="alertTemplate.name !== 'your job application has been moved to next stage'"
-					(click)="showEmailTemplate(alertTemplate)"
+					(click)="!alertTemplate.deleted && showEmailTemplate(alertTemplate)"
 					[ngbTooltip]="alertTemplate.name | titlecase"
+					[ngClass]="{
+						'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name,
+						'cursor-not-allowed': !!alertTemplate.deleted
+					}"
 					>{{ alertTemplate.name }}</span
 				>
 				<span
@@ -25,8 +37,29 @@
 					"
 					(click)="showEmailTemplate(alertTemplate)"
 					[ngbTooltip]="alertTemplate.name | titlecase"
+					[ngClass]="{ 'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name }"
 					>{{ alertTemplate.name }}</span
 				>
+				<div class="d-flex" *ngIf="isCustomTemplates && !alertTemplate.pre_defined">
+					<hyr-button
+						*ngIf="!alertTemplate.deleted"
+						classes="btn-sm p-0 primary-border mr-1"
+						icon="delete"
+						font="p-2 fs-16 text-danger"
+						class="align-self-center"
+						(clicked)="deleteEmailClicked.emit(alertTemplate)"
+					>
+					</hyr-button>
+					<hyr-button
+						*ngIf="alertTemplate.deleted"
+						classes="btn-sm p-0 primary-border mr-1"
+						icon="restore"
+						font="p-2 fs-16"
+						class="align-self-center"
+						(clicked)="deleteEmailClicked.emit(alertTemplate)"
+					>
+					</hyr-button>
+				</div>
 			</li>
 		</ul>
 	</div>

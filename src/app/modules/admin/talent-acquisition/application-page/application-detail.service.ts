@@ -24,7 +24,7 @@ export class ApplicationDetailService {
 	) {}
 
 	getCurrentStageName(stages_clone: Stage[], id: string): string {
-		const currentStageClone = stages_clone.find(stage => stage._id === id);
+		const currentStageClone = stages_clone?.find(stage => stage._id === id);
 		return (
 			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
 			currentStageClone?.name ||
@@ -137,6 +137,7 @@ export class ApplicationDetailService {
 		currentStageId: string,
 		active: boolean = true,
 		withDeleted: boolean = false,
+		sort?: string,
 	): Observable<any> {
 		return this.http.get<HiringOfferModel[]>(
 			apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
@@ -144,6 +145,7 @@ export class ApplicationDetailService {
 				params: {
 					stage: currentStageId,
 					active,
+					...(sort && { sort }),
 					with_deleted: withDeleted,
 				},
 			},

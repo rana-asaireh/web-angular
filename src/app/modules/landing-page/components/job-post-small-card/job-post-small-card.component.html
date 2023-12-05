@@ -12,18 +12,20 @@
 		*ngFor="let jobPost of jobPosts?.docs; let index = index"
 	>
 		<div
-			class="p-3 d-md-flex"
+			class="p-3 d-md-flex cursor-pointer"
 			[ngClass]="{
 				'flex-column': isFlatCard,
 				'bg-light-job-card': isFlatCard && index % 2 === 0,
 				'bg-white': !isFlatCard
 			}"
+			(click)="navigateToJobDetails(jobPost._id)"
 		>
 			<div
 				class="d-flex justify-content-center align-items-center border mr-2 text-left site-logo"
 				*ngIf="!isFlatCard"
 			>
 				<hyr-logo
+					[clickable]="false"
 					[logoUrl]="jobPost?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobPost?.basic_details?.org_structure?.logo?.logo"
 				></hyr-logo>
 			</div>
@@ -44,15 +46,15 @@
 					{{ jobPost.extra_details?.job_country?.job_post }}
 				</div>
 				<div class="text-left"><hyr-date [date]="jobPost?.publishing_date" formatType="date"></hyr-date></div>
-				<div *ngIf="!isFlatCard && !isCurrentUserLoggedIn" class="fs-12 text-left">
-					<hyr-button label="login.sign_up" [routerLink]="['/auth/signup']"></hyr-button>
+				<div *ngIf="!isFlatCard && !isCurrentUserLoggedIn && isSignupVisible" class="fs-12 text-left">
+					<hyr-button label="login.sign_up" (click)="navigateToSignup($event)"></hyr-button>
 					{{ 'home_page.to_know_your_matching_percentage' | translate }}
 				</div>
 				<a
 					*ngIf="isFlatCard"
 					[href]="['/jobs/details/' + jobPost._id]"
 					class="mt-3 mt-lg-5 font-weight-600 text-dark d-block"
-					>{{ 'job_seeker.view_and_apply' | translate }}
+					>{{ 'job_seeker.view_and_apply_v2' | translate }}
 					<svg
 						width="10"
 						height="12"
@@ -74,7 +76,7 @@
 			</div>
 		</div>
 		<div class="p-3 bg-body d-flex" *ngIf="!isFlatCard">
-			<hyr-button label="job_seeker.view_and_apply" [routerLink]="['/jobs/details', jobPost._id]"></hyr-button>
+			<hyr-button label="job_seeker.view_and_apply_v2" [routerLink]="['/jobs/details', jobPost._id]"></hyr-button>
 		</div>
 	</div>
 </div>

@@ -27,7 +27,7 @@ export class CreatePopupComponent implements OnInit {
 	}[] = [];
 	@Input() extraFields?: DynamicInput[];
 	@Input() isUpdate = false;
-	modalSchema: ModalWrapper = {};
+	@Input() modalSchema: ModalWrapper = {};
 	inputNames: string[] = [];
 	form: FormGroup = new FormGroup({});
 	showFromToErrorMsg = false;
@@ -95,11 +95,9 @@ export class CreatePopupComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.modalSchema = {
-			...this.modalSchema,
-			title: this.isUpdate ? 'settings.dropdown_values.update' : 'settings.dropdown_values.create_new',
-			submitLabel: this.isUpdate ? 'settings.dropdown_values.update' : 'settings.dropdown_values.add_new_submit',
-		};
+		if (this.header) {
+			this.modalSchema.title = this.header;
+		}
 		this.dictonaryService.getAllLanguages().subscribe();
 		this.inputNames = this.inputs.map(input => input.inputName);
 		const inputsArray: InputBase<any>[] = [];

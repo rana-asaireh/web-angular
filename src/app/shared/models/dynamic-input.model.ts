@@ -5,6 +5,7 @@ import { DROPDOWN_VALUES } from '@shared/constants/inputs';
 import { fileUpload } from './file-upload.model';
 import { DropdownPosition } from '@ng-select/ng-select';
 import { breakPoints } from '@shared/constants/general';
+import { FormArray } from '@angular/forms';
 
 export interface DynamicInput {
 	_id?: string;
@@ -44,9 +45,11 @@ export interface DynamicInput {
 	schemaConfig?: SchemaConfig;
 	is_card?: boolean;
 	formatterKey?: string; // used to format profile schema builder fields
+	isNew?: boolean;
 }
 
 export interface DynamicInputConfigs {
+	mainHint?: string;
 	hideTopLabel?: boolean;
 	classes?: string;
 	addTag?: boolean;
@@ -79,6 +82,7 @@ export interface DynamicInputConfigs {
 	withDeleted?: boolean;
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
+	selectedDates?: SelectedDates; // Used for select multiple dates
 	can_accept_custom_values?: boolean;
 	submitNewValueOnInsert?: boolean;
 	withCheckboxes?: boolean;
@@ -110,9 +114,11 @@ export interface DynamicInputConfigs {
 	maxRows?: number;
 	setCurrentTimeAsValueForTimePicker?: boolean;
 	customTagHint?: string;
+	dropdownTextTurncate?: boolean;
 	boldLabel?: boolean;
 	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
 	horizontalOn?: breakPoints;
+	dateType?: 'range' | 'single';
 }
 
 export interface Validations {
@@ -149,6 +155,15 @@ export interface Dependency {
 	affecting_field_value: any;
 	condition: any;
 	other_field_to_be_equaled: any;
+}
+
+export interface SelectedDate extends NgbDate {
+	slots: FormArray;
+	dateString: string;
+}
+
+export interface SelectedDates {
+	[key: string]: SelectedDate;
 }
 
 export interface SearchEvent {

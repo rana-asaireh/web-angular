@@ -13,6 +13,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#sharedApplicantFilterBuilder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="sharedApplicantsSchema"
@@ -38,7 +39,7 @@
 			<ng-template #headerTemplate>
 				<div class="text-left">
 					<p class="mb-2 font-weight-bold">
-						{{ applicantData.job_post.basic_details?.title }}
+						{{ applicantData?.job_post?.basic_details?.title }}
 						<span
 							class="cursor-pointer mb-2 text-primary text-decoration-underline"
 							(click)="viewJobDetails(applicantData)"
@@ -48,11 +49,11 @@
 					</p>
 					<p class="mb-2 text-color">
 						{{ 'talent_acquisition.posted_on' | translate }} :
-						<hyr-date [date]="applicantData.job_post.publishing_date" formatType="date"></hyr-date>
+						<hyr-date [date]="applicantData?.job_post?.publishing_date" formatType="date"></hyr-date>
 					</p>
 					<p class="mb-2 mb-sm-0 text-color">
 						{{ 'talent_acquisition.rank' | translate }} :
-						<span>{{ applicantData.rank ? applicantData.rank : ('others.not_found' | translate) }}</span>
+						<span>{{ applicantData?.rank ? applicantData.rank : ('others.not_found' | translate) }}</span>
 					</p>
 				</div>
 				<ng-container
@@ -176,14 +177,16 @@
 							<hyr-chips-tags-list-modal
 								[itemsLength]="applicantData.jobseeker.skills.length"
 								[showMoreLength]="numberOfSkillsToShow"
+								[title]="'talent_acquisition.view_skills'"
 								showMoreLabel="fields_list.show_more"
 								alignItems="align-items-end"
 								class="w-100"
 								[alignMoreButtonWithColAndAlignRight]="true"
+								title="talent_acquisition.skills"
 							>
 								<ng-template #itemTemplate>
 									<div
-										class="col-12 col-xxl-4 px-3"
+										class="col-12 col-xxl-4 px-3 mb-3"
 										*ngFor="
 											let field of applicantData?.jobseeker?.skills?.slice(
 												0,

@@ -310,6 +310,9 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		removeSectionModalReference.componentInstance.body = this.translate.instant(
 			'settings.form_builder.are_you_sure_want_to_delete_this_section',
 		);
+		removeSectionModalReference.componentInstance.header = this.translate.instant(
+			'settings.dropdown_values.delete',
+		);
 		removeSectionModalReference.result
 			.then(() => {
 				this.removeCategory(this.criteriaFormsList.categories[index].name);

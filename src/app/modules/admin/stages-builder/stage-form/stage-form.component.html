@@ -1,50 +1,75 @@
-<div class="page-head">
+<div class="page-head text-left d-flex justify-content-between flex-wrap">
 	<h2 class="fs-20 text-capitalize mb-2 mb-lg-0">
 		{{ 'settings.stages_builder.stages_builder' | translate }}
 	</h2>
-	<div class="d-flex flex-column flex-md-row form-control-md">
-		<hyr-back></hyr-back>
-	</div>
+	<hyr-back class="w-lg-100"></hyr-back>
 </div>
-<div *ngIf="form" class="bg-white p-3">
+<div *ngIf="form" class="bg-white rounded p-3 mt-3">
 	<div class="row">
 		<div class="col-md-12">
-			<div class="row align-items-end">
-				<hyr-form-input [input]="name" [form]="form" class="col-md-6 col-lg-4"></hyr-form-input>
-				<hyr-form-input [input]="ccStakeholders" [form]="form" class="col-auto mt-md-4"></hyr-form-input>
-			</div>
-			<div class="row mt-4 align-items-end">
-				<hyr-form-input [input]="arabicName" [form]="form" class="col-md-6 col-lg-4"></hyr-form-input>
-			</div>
-			<div class="row mt-4 align-items-end">
-				<hyr-form-input
-					[input]="associatedAction"
-					[form]="form"
-					class="col-md-6 col-lg-4"
-					(dropdownChanged)="associatedActionDropdownChanged($event)"
-					*ngIf="!stageDetails?.fixed"
-				></hyr-form-input>
-				<hyr-form-input
-					[input]="canBeSkipped"
-					[form]="form"
-					class="col-auto mt-md-4"
-					*ngIf="!stageDetails?.fixed"
-				></hyr-form-input>
-				<div class="d-flex flex-wrap w-100 mt-2">
-					<div class="col-md-6 col-lg-4">
-						<hyr-dynamic-input-painter
-							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
-							[inputData]="offerLetters"
-							[formGroup]="form"
-							[keyReference]="offerLettersInputKeyRef"
-							(dropDownSearch)="offerLettersSearch($event)"
-							(dropDownCleared)="offerLettersSearch()"
-							(dropDownChanged)="offerLettersSearch()"
-						></hyr-dynamic-input-painter>
+			<div class="row d-flex flex-wrap">
+				<div class="d-flex flex-column col-12 col-xl-5 mt-4">
+					<div class="d-flex justify-content-between pb-2">
+						<span class="align-self-center"
+							>{{ 'settings.stages_builder.en_stage_name' | translate
+							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
+								*</span
+							></span
+						>
+						<hyr-form-input [input]="ccStakeholders" [form]="form"></hyr-form-input>
 					</div>
+					<hyr-form-input [input]="name" [form]="form"></hyr-form-input>
 				</div>
+				<div class="col-12 col-xl-5 d-flex flex-column justify-content-end mt-4">
+					<div class="d-flex justify-content-between pb-2">
+						<span class="align-self-center"
+							>{{ 'settings.stages_builder.ar_stage_name' | translate
+							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
+								*</span
+							></span
+						>
+					</div>
+					<hyr-form-input [input]="arabicName" [form]="form"></hyr-form-input>
+				</div>
+			</div>
+
+			<div class="row d-flex flex-wrap" *ngIf="!stageDetails?.fixed">
+				<div class="d-flex flex-column col-12 col-xl-5 mt-4">
+					<div class="d-flex justify-content-between pb-2">
+						<span class="align-self-center"
+							>{{ 'settings.stages_builder.associated_action' | translate
+							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
+								*</span
+							></span
+						>
+						<hyr-form-input
+							[input]="canBeSkipped"
+							[form]="form"
+							*ngIf="!stageDetails?.fixed"
+						></hyr-form-input>
+					</div>
+					<hyr-form-input
+						[input]="associatedAction"
+						[form]="form"
+						(dropdownChanged)="associatedActionDropdownChanged($event)"
+						*ngIf="!stageDetails?.fixed"
+					></hyr-form-input>
+				</div>
+				<div class="d-flex flex-column col-12 col-xl-5 mt-4 justify-content-end">
+					<hyr-dynamic-input-painter
+						*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
+						[inputData]="offerLetters"
+						[formGroup]="form"
+						[keyReference]="offerLettersInputKeyRef"
+						(dropDownSearch)="offerLettersSearch($event)"
+						(dropDownCleared)="offerLettersSearch()"
+						(dropDownChanged)="offerLettersSearch()"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+			<div class="row mt-4 align-items-end">
 				<div class="d-flex flex-wrap w-100 mt-2">
-					<div class="col-md-3">
+					<div class="col-12 col-xl-5 col-xxl-3 d-flex flex-column gap-2">
 						<hyr-dynamic-input-painter
 							[inputData]="salaryScaleApprovers"
 							[formGroup]="form"
@@ -58,6 +83,7 @@
 								stageFlagValueChanged(skipCandidateAction.key, candidateSignatureRequired.key)
 							"
 						></hyr-dynamic-input-painter>
+
 						<hyr-dynamic-input-painter
 							[inputData]="allApproversSignaturesRequired"
 							[formGroup]="form"
@@ -69,16 +95,19 @@
 							"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 						></hyr-dynamic-input-painter>
+
 						<hyr-dynamic-input-painter
 							[inputData]="salaryToBeOffered"
 							[formGroup]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 						></hyr-dynamic-input-painter>
+
 						<hyr-form-input
 							[input]="informCandidateToResign"
 							[form]="form"
 							*ngIf="!stageDetails?.fixed"
 						></hyr-form-input>
+
 						<hyr-form-input
 							[input]="withRoutingDoc"
 							[form]="form"
@@ -88,12 +117,14 @@
 								websiteSettings.show_routing_docs
 							"
 						></hyr-form-input>
+
 						<hyr-form-input
 							[input]="candidateSignatureRequired"
 							[form]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 							(checkboxUpdated)="toggleSkipCandidateAction()"
 						></hyr-form-input>
+
 						<hyr-form-input
 							[input]="finalApproverSignatureRequired"
 							[form]="form"
@@ -105,6 +136,7 @@
 								)
 							"
 						></hyr-form-input>
+
 						<hyr-form-input
 							[input]="onSiteCandidateSignature"
 							*ngIf="
@@ -114,159 +146,188 @@
 							"
 							[form]="form"
 						></hyr-form-input>
+
 						<hyr-form-input
 							[input]="initialSigniture"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 							[form]="form"
 						></hyr-form-input>
-					</div>
-					<div class="col-md-3">
+
 						<hyr-form-input
 							[input]="joiningDateRequired"
 							[form]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 						></hyr-form-input>
-						<hyr-dynamic-input-painter
-							*ngIf="
-								this.form.value.joining_date_required &&
-								selectedAction &&
-								selectedAction.name === ACTIONS.OFFER_CYCLE
-							"
-							[inputData]="allowedJoiningDates"
-							[formGroup]="form"
-						></hyr-dynamic-input-painter>
 					</div>
-				</div>
-				<div class="col-md-6 col-lg-4 d-flex align-items-end">
-					<hyr-button
-						*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
-						(clicked)="openAddNewCategoryPopup()"
-						label="settings.stages_builder.add_new_category"
+					<div
+						class="col-12 col-xl-3 mt-3 mt-xl-0"
+						*ngIf="
+							this.form.value.joining_date_required &&
+							selectedAction &&
+							selectedAction.name === ACTIONS.OFFER_CYCLE
+						"
 					>
-					</hyr-button>
+						<div class="w-100">
+							<hyr-dynamic-input-painter [inputData]="joiningDates" [formGroup]="form">
+							</hyr-dynamic-input-painter>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
-		<div class="col-md-12 d-flex align-items-end justify-content-end">
-			<hyr-button *ngIf="id" (clicked)="updateStage()" label="settings.stages_builder.update"> </hyr-button>
-		</div>
 	</div>
-	<div class="border-top mt-3" *ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD">
-		<div *ngFor="let category of categories; let categoryIndex = index" class="mt-3 col-12 col-md-6">
-			<div class="d-flex justify-content-between">
-				<h3>
+	<div
+		class="border-top row mt-4"
+		*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
+	></div>
+	<div class="mt-4" *ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD">
+		<div *ngFor="let category of categories; let categoryIndex = index" class="mt-3 col-12 border rounded px-0">
+			<div class="d-flex justify-content-between py-2 px-3 border-bottom">
+				<span class="fs-15 font-weight-bolder align-self-center">
 					{{ category.name }}
-				</h3>
-				<div class="d-flex justify-content-md-end justify-content-sm-start align-items-start">
+				</span>
+				<div class="d-flex justify-content-md-end justify-content-sm-start align-items-start gap-1">
 					<hyr-button
-						type="btn-outline-primary"
+						type="btn-outline-dark"
 						*ngIf="canEditCategory"
 						(clicked)="editCategory(categoryIndex)"
-						icon="create"
-						ngbTooltip="{{ 'settings.stages_builder.edit_category' | translate }}"
+						icon="ri-pencil-fill"
+						ngbTooltip="{{ 'settings.stages_builder.edit_category_v1' | translate }}"
 					>
 					</hyr-button>
 					<hyr-button
-						type="btn-outline-primary"
+						type="btn-outline-danger"
 						*ngIf="canDeleteCategory"
 						(clicked)="deleteCategory(categoryIndex)"
-						icon="delete"
+						icon="ri-delete-bin-fill"
 						ngbTooltip="{{ 'settings.stages_builder.delete_category' | translate }}"
 					>
 					</hyr-button>
 				</div>
 			</div>
-			<div
-				class="p-3 mb-3 bg-body"
-				*ngFor="let checkListItem of category.check_list; let itemIndex = index; let outerLast = last"
-				[ngClass]="!outerLast ? 'border-bottom pb-1' : ''"
-			>
-				<div class="d-flex justify-content-between align-items-start">
-					<div class="d-flex flex-column">
-						<h6 class="d-flex align-items-center mb-0">
-							{{ checkListItem.name }}
-						</h6>
-						<div class="d-flex fs-12" *ngIf="checkListItem.incharge">
-							<span class="mr-2">{{ 'settings.stages_builder.in_charge' | translate }}:</span>
-							<span *ngFor="let item of checkListItem.incharge; let innerLast = last">
-								{{ 'settings.stages_builder.' + item?.toLowerCase() | translate: { Default: item }
-								}}<span class="mr-1" *ngIf="!innerLast">{{ 'others.comma' | translate }}</span>
-							</span>
-						</div>
-						<div class="d-flex fs-12">
-							<span class="mr-2">
-								{{ 'settings.stages_builder.document_upload' | translate }}:
-								{{ (checkListItem.document ? 'others.yes' : 'others.no') | translate }}
-							</span>
-						</div>
-						<div class="d-flex fs-12" *ngIf="checkListItem.document">
-							<span class="mr-2">
-								{{ 'settings.stages_builder.is_two_way_upload' | translate }}:
-								{{ (checkListItem.two_way_upload ? 'others.yes' : 'others.no') | translate }}
-							</span>
+			<div class="row m-0">
+				<div
+					class="col-12 col-xl-6 d-flex flex-column p-3 flex-grow-auto"
+					*ngFor="let checkListItem of category.check_list; let itemIndex = index"
+				>
+					<div class="row align-items-start flex-grow-auto bg-primary-5 pt-3 px-3 m-0 rounded">
+						<div class="col-12 col-xxl-8 d-flex flex-column">
+							<h6 class="fs-14 d-flex align-items-center mb-0 font-weight-bolder">
+								{{ checkListItem.name }}
+							</h6>
+							<div class="fs-14 d-flex mt-2" *ngIf="checkListItem.incharge">
+								<span class="fs-14 mr-2">{{ 'settings.stages_builder.in_charge' | translate }}:</span>
+								<span class="fs-14">
+									{{ translateUsers(checkListItem.incharge) }}
+								</span>
+							</div>
+							<div class="d-flex fs-12 mt-1">
+								<span class="fs-14 mr-2">
+									{{ 'settings.stages_builder.document_upload' | translate }}:
+									{{ (checkListItem.document ? 'others.yes' : 'others.no') | translate }}
+								</span>
+							</div>
+							<div class="d-flex fs-14 mt-1" *ngIf="checkListItem.document">
+								<span class="mr-2">
+									{{ 'settings.stages_builder.is_two_way_upload' | translate }}:
+									{{ (checkListItem.two_way_upload ? 'others.yes' : 'others.no') | translate }}
+								</span>
+							</div>
+							<div
+								class="d-flex fs-14 mt-1"
+								*ngIf="
+									(checkListItem.document && !checkListItem.two_way_upload) ||
+									checkListItem?.input_definition?.type === DYNAMIC_DOCUMENT
+								"
+							>
+								<span class="fs-14 mr-2">
+									{{ 'settings.stages_builder.available_for_job_seeker' | translate }}:
+									{{
+										(checkListItem.available_for_job_seeker ? 'others.yes' : 'others.no')
+											| translate
+									}}
+								</span>
+							</div>
+							<div
+								class="d-flex fs-14 mt-1"
+								*ngIf="
+									!checkListItem.document && checkListItem.input_definition?.type !== DYNAMIC_DOCUMENT
+								"
+							>
+								<span class="mr-2">
+									{{ 'settings.stages_builder.variable_name' | translate }}:
+									{{ '${' + category.name + '_' + checkListItem.name + '}' }}
+								</span>
+							</div>
+							<div class="fs-14 pb-3 flex-grow-auto mt-1 text-left">
+								<hyr-checklist-item-criteria-section
+									[checklistItem]="checkListItem"
+								></hyr-checklist-item-criteria-section>
+							</div>
 						</div>
 						<div
-							class="d-flex fs-12"
-							*ngIf="
-								(checkListItem.document && !checkListItem.two_way_upload) ||
-								checkListItem?.input_definition?.type === DYNAMIC_DOCUMENT
-							"
+							class="col-12 col-xxl-4 d-flex user-actions justify-content-end align-items-start gap-1 mb-2 mb-xxl-0"
 						>
-							<span class="mr-2">
-								{{ 'settings.stages_builder.available_for_job_seeker' | translate }}:
-								{{ (checkListItem.available_for_job_seeker ? 'others.yes' : 'others.no') | translate }}
-							</span>
-						</div>
-						<div
-							class="d-flex fs-12"
-							*ngIf="!checkListItem.document && checkListItem.input_definition?.type !== DYNAMIC_DOCUMENT"
-						>
-							<span class="mr-2 font-italic">
-								{{ 'settings.stages_builder.variable_name' | translate }}:
-								{{ '${' + category.name + '_' + checkListItem.name + '}' }}
-							</span>
+							<hyr-button
+								type="btn-outline-dark"
+								*ngIf="canEditCheckListItem"
+								(clicked)="editCheckListItem(category, checkListItem, itemIndex)"
+								icon="ri-pencil-fill"
+								ngbTooltip="{{ 'settings.stages_builder.edit_check_list_item_v1' | translate }}"
+							></hyr-button>
+							<hyr-button
+								type="btn-outline-danger"
+								*ngIf="canDeleteCheckListItem"
+								(clicked)="deleteCheckListItem(category, itemIndex)"
+								icon="ri-delete-bin-fill"
+								ngbTooltip="{{ 'settings.stages_builder.delete_check_list_item_v1' | translate }}"
+							></hyr-button>
 						</div>
 					</div>
-					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
-						<hyr-button
-							type="btn-outline-primary"
-							*ngIf="canEditCheckListItem"
-							(clicked)="editCheckListItem(category, checkListItem, itemIndex)"
-							icon="create"
-							ngbTooltip="{{ 'settings.stages_builder.edit_check_list_item' | translate }}"
-						></hyr-button>
-						<hyr-button
-							type="btn-outline-primary"
-							*ngIf="canDeleteCheckListItem"
-							(clicked)="deleteCheckListItem(category, itemIndex)"
-							icon="delete"
-							ngbTooltip="{{ 'settings.stages_builder.delete_check_list_item' | translate }}"
-						></hyr-button>
-					</div>
-				</div>
-				<div class="fs-13">
-					<hyr-checklist-item-criteria-section
-						[checklistItem]="checkListItem"
-					></hyr-checklist-item-criteria-section>
 				</div>
 			</div>
-			<div class="mt-3 d-flex w-100 justify-content-end">
+			<div
+				class="pb-4 pl-3 d-flex w-100 justify-content-start"
+				[ngClass]="[category.check_list.length ? 'pt-2' : 'pt-4']"
+			>
 				<hyr-button
 					*ngIf="canAddNewCheckListItem"
+					type="btn-secondary"
 					(clicked)="openAddNewCheckListItem(category, categoryIndex)"
-					label="settings.stages_builder.add_new_check_list_item"
+					label="settings.stages_builder.add_new_check_list_item_v1"
 				>
 				</hyr-button>
 			</div>
 		</div>
+		<div class="pt-3">
+			<hyr-button
+				*ngIf="
+					isManageNotificationsButtonEnabled &&
+					selectedAction &&
+					selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD
+				"
+				class="mx-1"
+				type="btn-secondary"
+				(clicked)="openNotificationsModal()"
+				label="settings.stages_builder.manage_notifications"
+				[loading]="creatingNewStage"
+			>
+			</hyr-button>
+			<hyr-button
+				*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
+				type="btn-secondary"
+				(clicked)="openAddNewCategoryPopup()"
+				label="settings.stages_builder.add_new_category"
+			>
+			</hyr-button>
+		</div>
 	</div>
-	<div class="d-flex w-100 align-items-end mt-3">
-		<hyr-button
-			*ngIf="!id"
-			(clicked)="createStage()"
-			label="settings.stages_builder.create"
-			[loading]="creatingNewStage"
-		>
-		</hyr-button>
-	</div>
+</div>
+<div class="d-flex w-100 justify-content-end align-items-end mt-3">
+	<hyr-button
+		(clicked)="id ? updateStage() : createStage()"
+		[label]="id ? 'settings.stages_builder.update' : 'settings.stages_builder.create'"
+		[loading]="creatingNewStage"
+	>
+	</hyr-button>
 </div>

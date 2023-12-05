@@ -44,5 +44,6 @@ export class RatingReviewFormComponent implements OnInit {
 
 	onSubmit(): void {
 		this.ratingSubmitted.emit(this.formGroup.value);
+		this.formGroup.reset();
 	}
 }

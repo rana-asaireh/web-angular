@@ -5,8 +5,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 
 const I18N_VALUES = {
 	[LANGUAGE.EN]: {
-		weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-		months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Agu', 'Sep', 'Oct', 'Nov', 'Dec'],
+		weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+		months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 	},
 	[LANGUAGE.AR]: {
 		weekdays: ['اثنـ', 'ثلا', 'اربـ', 'خميـ', 'جمعـ', 'سبت', 'احد'],

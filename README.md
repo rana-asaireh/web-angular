@@ -1,10 +1,12 @@
 # Master-web
+
 ## Git and Branching
 
 1. each branch should have ticket number with ticket title, for example **HYR-37-setup-the-environment-and-the-main-layout **
 2. each commit should contain **ticket number **, notice that we should always use **main ticket ** number not sub ticket.
 3. notice that we have a pre-commit hook that will do prettier format and tslint, and pre-push hook that will do ng build, so you will notice some delay when pushing.
-4. when you create a branch, make sure you take it from release, and when you create a pull request to add all front-end devs as a reviewers and the pr should be to staging. 
+4. when you create a branch, make sure you take it from release, and when you create a pull request to add all front-end devs as a reviewers and the pr should be to staging.
+
 ## File Structure
 
 1. we will have file structur as folllows, we have main moduels: admin and jobseeker and authintication (login)
@@ -12,7 +14,7 @@
 3. we will have also a three main layouts: authinticated, not found and unauthinticated, they will hold the basic layout in each case.
 4. anything can be shared should be in shared folder, components, pips, constants and services.
 5. no template in the same component.ts file, we should use separate html file for ts
-6. we will use angular-cli as much as we can, this will provide consistency . 
+6. we will use angular-cli as much as we can, this will provide consistency .
    📦src
 
 ┣ 📂app

@@ -31,7 +31,6 @@ export class ExportableFieldCardComponent implements OnInit {
 	});
 	lang!: string;
 	JOP_APPLICATION = 'job-application';
-	language = LANGUAGE.EN.toUpperCase();
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
@@ -40,7 +39,7 @@ export class ExportableFieldCardComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.form.addControl('selectCard', this.inputsGeneratorService.generateFormControl(this.selectCard));
-		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase() || LANGUAGE.EN;
 	}
 
 	onSelect(event: any): void {

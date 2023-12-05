@@ -97,6 +97,7 @@ export interface InterviewGETModel {
 	approvers: InterviewApprover[];
 	shared_with_approvers: boolean;
 	reminder?: string;
+	updated_at?: string;
 }
 
 export interface RescheduleInterviewBody {

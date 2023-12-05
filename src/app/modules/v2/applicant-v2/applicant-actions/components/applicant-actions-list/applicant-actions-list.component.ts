@@ -30,7 +30,6 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
-import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
 import { buttonSize } from '@shared/models/button.model';
 
 @Component({
@@ -85,6 +84,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	shareToAgencyModalReference: NgbModalRef | null = null;
 	actionsList: ApplicantAction[] = [];
 	activeModalAction = '';
+	document = document;
 	actionsMethods = {
 		shortlist: () => this.moveToShortList(),
 		shareToHiringManager: () => this.shareToHiringManager(),
@@ -158,9 +158,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'ri-user-forbid-fill',
-				title: 'talent_acquisition.move_to_blacklist',
 				type: 'confirmation',
 				message: 'sure_to_move_this_candidate_to_blacklist',
+				label: 'talent_acquisition.move_to_blacklist_v1',
 				actionName: 'moveToBlacklist',
 				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
 					applicationData: this.applicantData,
@@ -170,7 +170,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			{
 				key: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
 				icon: 'ri-user-follow-line',
-				title: 'talent_acquisition.remove_from_blacklist',
+				label: 'talent_acquisition.remove_from_blacklist_v1',
 				type: 'confirmation',
 				message: 'sure_to_remove_this_candidate_from_blacklist',
 				actionName: 'removeFromBlacklist',
@@ -192,7 +192,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
-				icon: 'ri-arrow-right-line',
+				icon: this.document.dir === 'rtl' ? 'ri-arrow-left-line' : 'ri-arrow-right-line',
 				modal: this.moveCandidateToNextStageModal,
 				label: 'talent_acquisition.move_candidate_to_next_stage',
 				isAllowed: this.permissionsService.isAllowedAction(
@@ -411,12 +411,8 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		return true;
 	}
 
-	openActionsModal(): void {
-		const modalReference = this.modalService.open(ActionsSheetModalComponent);
-		modalReference.componentInstance.actionsList = this.actions.filter((action: any) => action.isAllowed);
-		modalReference.componentInstance.actionClicked.subscribe(($event: any) => {
-			this.performAction($event.action);
-		});
+	filterActions(): any[] {
+		return this.actions.filter((action: any) => action.isAllowed);
 	}
 
 	performAction(item: { key: string }): void {
@@ -450,7 +446,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		}
 		switch (action.type) {
 			case 'confirmation':
-				this.showConfirmModal(action.actionName, action.message);
+				this.showConfirmModal({
+					actionName: action.actionName,
+					message: action.message,
+					modalHeader: action.label,
+				});
 				break;
 			case 'link':
 				// show applicant cv
@@ -480,9 +480,10 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			.catch(() => {});
 	}
 
-	showConfirmModal(actionName: string, message: string): void {
+	showConfirmModal(data: { actionName: string; message: string; modalHeader: string }): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${message}`);
+		modal.componentInstance.header = this.translateService.instant(data.modalHeader);
+		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${data.message}`);
 		modal.componentInstance.modalSchema = {
 			title: this.translateService.instant('talent_acquisition.move'),
 			submitLabel: 'others.yes',
@@ -492,7 +493,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.actionsMethods[actionName]();
+					this.actionsMethods[data.actionName]();
 				}
 			})
 			.catch(() => {})
@@ -807,7 +808,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			stage => stage.order === STAGE_ORDER.UNSUCCESSFUL,
 		);
 		if (unsuccessfulStage) {
-			ref.componentInstance.stage = unsuccessfulStage?.name;
+			ref.componentInstance.stage = unsuccessfulStage;
 		}
 		ref.result
 			.then(reason => {

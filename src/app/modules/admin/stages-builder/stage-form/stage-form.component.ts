@@ -9,7 +9,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { ActionCategory, Stage, StageAction } from '@shared/models/stages.model';
+import { ActionCategory, CustomEmail, Stage, StageAction } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
@@ -25,6 +25,8 @@ import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetter } from '@shared/models/hiring-offer.model';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
+import { NotificationsStageModalComponent } from '../notifications-stage-modal/notifications-stage-modal.component';
+import { AlertTemplate } from '@shared/models/templates';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -33,11 +35,15 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 })
 export class StageFormComponent implements OnInit {
 	id = '';
+	today = new Date();
 	form: FormGroup | null = null;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.stages_builder.en_stage_name',
+		label: '',
 		placeholder: 'settings.stages_builder.enter_stage_name',
+		config: {
+			hideTopLabel: true,
+		},
 		validation: {
 			required: true,
 		},
@@ -46,6 +52,9 @@ export class StageFormComponent implements OnInit {
 		key: 'translationName',
 		label: 'settings.stages_builder.ar_stage_name',
 		placeholder: 'settings.stages_builder.enter_stage_name',
+		config: {
+			hideTopLabel: true,
+		},
 		validation: {
 			required: true,
 		},
@@ -77,7 +86,7 @@ export class StageFormComponent implements OnInit {
 		key: 'action',
 		label: 'associated_action',
 		options: [],
-		config: { translationsPrefix: 'settings.stages_builder' },
+		config: { translationsPrefix: 'settings.stages_builder', hideTopLabel: true },
 	});
 	withRoutingDoc: InputBase<boolean> = new Checkbox({
 		key: 'with_routing_doc',
@@ -121,14 +130,6 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
-	allowedJoiningDates: DynamicInput = {
-		key: 'allowed_joining_days',
-		label: 'settings.stages_builder.allowed_joining_days',
-		type: INPUT_BUILDER_TYPES.DATE,
-		config: {
-			days: true,
-		},
-	};
 	offerLetters: DynamicInput = {
 		key: 'offer_letters',
 		label: 'settings.stages_builder.offer_letters',
@@ -170,6 +171,19 @@ export class StageFormComponent implements OnInit {
 		},
 	};
 
+	isManageNotificationsButtonEnabled = false;
+
+	joiningDates: DynamicInput = {
+		key: 'allowed_joining_days',
+		label: 'settings.stages_builder.salary_to_be_offered',
+		type: INPUT_BUILDER_TYPES.DATE,
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+			days: true,
+		},
+	};
+
 	offerLettersInputKeyRef = Math.random();
 
 	selectedAction: StageAction | null = null;
@@ -188,6 +202,7 @@ export class StageFormComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	templateId?: string;
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	customEmails: { email: string; action: string; name: string }[] = [];
 
 	constructor(
 		private route: ActivatedRoute,
@@ -213,6 +228,7 @@ export class StageFormComponent implements OnInit {
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
 			this.websiteSettings = webSiteSettings;
+			this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
 		});
 	}
 
@@ -247,7 +263,8 @@ export class StageFormComponent implements OnInit {
 			this.selectedAction =
 				actions.find(action => action._id === (stageDetails.actions && stageDetails.actions[0]._id)) || null;
 		}
-		this.setActionsDropdownOptions(actions);
+		this.customEmails = this.prepareCustomEmails(stageDetails.custom_emails || []);
+		this.setactionDropdownsOptions(actions);
 		this.form?.patchValue({
 			name: stageDetails?.translations?.EN.name || stageDetails.name,
 			translationName: stageDetails?.translations?.AR.name || stageDetails.name,
@@ -308,6 +325,7 @@ export class StageFormComponent implements OnInit {
 		}
 		this.categories = this.stageDetails ? this.parseCategoriesFromAPIToFormModel(this.stageDetails) : [];
 	}
+
 	loadStageInfo(id: string): Observable<Stage> {
 		return this.stagesBuilderService.getStageDetails(id);
 	}
@@ -329,11 +347,21 @@ export class StageFormComponent implements OnInit {
 		]);
 	}
 
+	prepareCustomEmails(customEmails: CustomEmail[]): { email: string; action: string; name: string }[] {
+		return customEmails.map(customEmail => {
+			return {
+				email: (customEmail?.email_list?.[0].email as AlertTemplate)?._id || '',
+				action: customEmail.action + (customEmail.send_to ? ` - ${customEmail.send_to}` : ''),
+				name: (customEmail?.email_list?.[0].email as AlertTemplate)?.name,
+			};
+		});
+	}
+
 	loadActions(): Observable<StageAction[]> {
 		return this.stagesBuilderService.loadActions();
 	}
 
-	setActionsDropdownOptions(actions: StageAction[]): void {
+	setactionDropdownsOptions(actions: StageAction[]): void {
 		this.associatedAction.options?.splice(
 			0,
 			this.associatedAction.options.length,
@@ -398,6 +426,7 @@ export class StageFormComponent implements OnInit {
 							is_multi_levels_approvers: item.is_multi_levels_approvers,
 							level1_incharge: item.level1_incharge,
 							level2_incharge: item.level2_incharge,
+							custom_emails: item.custom_emails,
 						};
 					}),
 				};
@@ -409,7 +438,11 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.templateId),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(
+					this.form,
+					this.customEmails,
+					this.templateId,
+				),
 				categories: this.categories?.length
 					? this.categories.map((category: any) => this.getCategoryPayload(category))
 					: undefined,
@@ -434,7 +467,7 @@ export class StageFormComponent implements OnInit {
 		this.form?.markAllAsTouched();
 		if (this.form?.valid) {
 			const payload = {
-				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form),
+				stage: this.stagesBuilderService.formatFormModelToAPIModel(this.form, this.customEmails),
 			};
 			this.stagesBuilderService.updateStage(this.id, payload as any).subscribe(
 				_ => {
@@ -757,5 +790,25 @@ export class StageFormComponent implements OnInit {
 				this.form?.get(key)?.enable();
 			});
 		}
+	}
+
+	openNotificationsModal(): void {
+		const modalReference = this.modalService.open(NotificationsStageModalComponent, {
+			size: 'lg',
+			backdrop: 'static',
+			keyboard: false,
+		});
+		modalReference.componentInstance.customEmails = this.customEmails;
+		modalReference.result.then((customEmails: { email: string; action: string; name: string }[]) => {
+			this.customEmails = customEmails;
+		});
+	}
+
+	translateUsers(users: string[]): string {
+		return users
+			.map(user => {
+				return this.translate.instant(`settings.stages_builder.${user.toLowerCase()}`);
+			})
+			.join(this.translate.instant('others.comma') + ' ');
 	}
 }

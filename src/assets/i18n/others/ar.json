@@ -177,13 +177,20 @@
         "system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {{days}} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك.",
         "renew":"تجديد",
         "warning": "تنويه",
+        "switch_to_jobseeker" :"تبديل الى باحث عن العمل",
+        "switch_to_admin" :"تبديل الى المسؤول",
         "restore": "استرجاع",
         "view_details":"مشاهدة التفاصيل",
         "copy_url": "نسخ الرابط",
         "data_not_allowed": "البيانات التي تحاول ادخالها غير مسموحة",
+        "more":"مزيد",
         "all_documents": "كل الملفات",
         "create_new": "انشاء جديد",
-        "data_not_allowed": "البيانات التي تحاول ادخالها غير مسموحة",
-        "update_changes": "تحديث التغييرات"
+        "update_changes": "تحديث التغييرات",
+        "finish":"إنهاء",
+        "type_something":"اطبع شيئا",
+        "job_seeker":"باحث عن عمل",
+        "logo":"الشعار",
+        "type_something_v1":"اكتب شيئا"
     }
 }

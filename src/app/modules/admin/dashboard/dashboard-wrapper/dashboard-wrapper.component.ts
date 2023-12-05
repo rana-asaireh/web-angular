@@ -10,6 +10,7 @@ import { Subject } from 'rxjs';
 import { DashboardDataModel, MonthlyDashboard, MonthlyData } from '@shared/models/dashboard-data.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -17,6 +18,19 @@ import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 	styleUrls: ['./dashboard-wrapper.component.scss'],
 })
 export class DashboardWrapperComponent implements OnInit, OnDestroy {
+	specialtyLevel = {
+		key: 'specialty_level',
+		placeholder: '',
+		label: 'internal_database.specialty_level',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+		dropdown_values_key: DROPDOWN_VALUES.SPECIALTY_LEVEL,
+		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE,
+		validations: {
+			exists: false,
+		},
+		options: [],
+	};
+
 	analytics!: DashboardDataModel;
 	countriesData: any[] = [];
 	requisitionStatistics = {};
@@ -307,9 +321,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	openRjectedOffersModal(): void {
 		this.modal = this.dashboardService.openRejectedOffersModal();
 		this.modal.componentInstance.pagination = this.pagination;
-		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
-			.generateQueryString(this.formGroup)
-			.toString();
+		this.modal.componentInstance.dashboardFilterQueryString = this.searchQuery;
 		this.modal.componentInstance.isShowSearchInput = false;
 		this.loadRejectedOffers({ page: 1 });
 		this.modal.componentInstance.searchButtonClicked.subscribe(
@@ -341,17 +353,18 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
-		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.formGroup).toString();
 		this.modal.componentInstance.loading = true;
-		this.dashboardService.getRejectedOffersData({ params, dashboardFilterQueryString }).subscribe(data => {
-			if (this.modal) {
-				this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
-				this.modal.componentInstance.loading = false;
-				this.pagination.page = params.page || 1;
-				this.pagination.collectionSize = data.totalDocs;
-				this.pagination.pageSize = 10;
-			}
-		});
+		this.dashboardService
+			.getRejectedOffersData({ params, dashboardFilterQueryString: this.searchQuery })
+			.subscribe(data => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
+					this.modal.componentInstance.loading = false;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.totalDocs;
+					this.pagination.pageSize = 10;
+				}
+			});
 	}
 
 	ngOnDestroy(): void {

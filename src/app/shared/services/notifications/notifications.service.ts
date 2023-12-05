@@ -50,4 +50,8 @@ export class NotificationsService {
 	markAllAsSeen(): Observable<void> {
 		return this.http.put<void>(apiPaths.notifications.markAllAsSeen, {});
 	}
+
+	disconnectSocket(): void {
+		this.socket?.disconnect();
+	}
 }

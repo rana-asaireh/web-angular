@@ -1,14 +1,45 @@
-<div class="position-relative">
-	<div class="stairs-chart-overlay h-100 w-100 position-absolute"></div>
-	<div class="d-flex flex-column justify-content-center align-items-center">
-		<div
-			class="bg-primary text-center text-white my-1 primary-radius py-2"
-			[ngStyle]="{ width: 100 - i * 10 + '%' }"
-			*ngFor="let item of analysisItem.values; index as i"
-		>
-			{{ item.count }} {{ item.name }}
-			<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
-			<span *ngIf="item.percentage">({{ item.percentage | number: NUMBER_ROUND_2_DIGITS }}%)</span>
+<hyr-scrollable-container-wrapper *ngIf="analysisItem?.length">
+	<ng-template #itemTemplate>
+		<div class="position-relative mb-1 p-3 text-left" style="max-height: 300px">
+			<div class="d-flex flex-column justify-content-center px-1">
+				<div
+					class="my-1 primary-radius p-2 rounded-right border fs-14"
+					style="min-width: 110px"
+					[ngStyle]="{ width: item.percentage + '%' }"
+					[ngClass]="[
+				i === 0 ? 'bg-primary-90 text-white' : '',
+				i !== 0 && item.order !== STAGE_ORDER.UNSUCCESSFUL ? 'bg-primary-' + (100 - (i + 1) * 10) + ' text-black' : '',
+				item.order === STAGE_ORDER.UNSUCCESSFUL ? 'bg-danger-100 text-danger' : '',
+			]"
+					*ngFor="let item of analysisItem; index as i"
+				>
+					<span class="font-weight-bold"
+						>{{ item.count }}
+						<span *ngIf="item.percentage"
+							>({{ item.percentage | number: NUMBER_ROUND_2_DIGITS }}%)</span
+						></span
+					>
+					<p class="m-0 line-break-auto">{{ item?.translations?.[currentLang]?.name || item.name }}</p>
+					<span *ngIf="item.total_applications">({{ item.total_applications }})</span>
+				</div>
+			</div>
+			<div class="d-flex flex-wrap mt-2 row-gap-2 pb-4">
+				<ng-container *ngFor="let item of analysisItem">
+					<div class="col-12 col-xl-6 col-xxxl-3 px-1 fs-14" *ngIf="item.rejected > 0">
+						<div class="text-danger p-2 border-dashed-danger rounded-lg">
+							<p class="m-0">{{ item.rejected }}</p>
+							<p class="m-0">{{ item?.translations?.[currentLang]?.name || item.name }}</p>
+						</div>
+					</div>
+				</ng-container>
+			</div>
 		</div>
-	</div>
-</div>
+	</ng-template>
+</hyr-scrollable-container-wrapper>
+<hyr-no-results-found
+	[withMinVH100]="false"
+	[withPadding]="true"
+	[noResultsFound]="!analysisItem?.length"
+	*ngIf="!analysisItem?.length"
+	label="dashboard.no_statistics_available"
+></hyr-no-results-found>

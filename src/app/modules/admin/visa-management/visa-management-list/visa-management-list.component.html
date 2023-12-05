@@ -6,15 +6,13 @@
 		[searchInputValue]="searchQuery"
 	>
 		<ng-template #item>
-			<div class="d-flex flex-column flex-sm-row justify-content-lg-end align-items-lg-end row-gap-1 no-gutters">
+			<div class="d-flex gap-1 justify-content-end">
 				<hyr-shared-filters
-					class="mr-sm-2"
 					[filter]="searchFilter"
 					(formSubmitted)="searchSubmitted($event)"
 				></hyr-shared-filters>
 
 				<hyr-button
-					class="mr-sm-2"
 					label="talent_acquisition.export_to_excel"
 					(clicked)="exportToExcel()"
 					size="btn-lg"
@@ -48,12 +46,12 @@
 			[visa]="visa"
 			[canUpdate]="canUpdate"
 			[canDelete]="canDelete"
-			(visaDeleted)="getAllVisas()"
+			(visaDeleted)="getAllVisas(paginationService.pagination.page)"
 		>
 		</hyr-visa-management-item>
 	</div>
 	<hyr-pagination
-		*ngIf="visaList && visaList.totalPages > 1"
+		*ngIf="visaList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

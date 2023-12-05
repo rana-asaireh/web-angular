@@ -1,14 +1,169 @@
-<ng-container *ngIf="offer.offer_letter_content">
-	<div class="py-3">
-		{{
-			'talent_acquisition.' + (offer.routing_doc ? 'routing_doc' : 'offer_information_stage')
-				| translate: { stageName: currentStageName }
-		}}
+<div class="text-left">
+	<h5 class="font-weight-bolder mb-4">{{ 'talent_acquisition.offer_approval' | translate }}</h5>
+	<div class="d-flex flex-wrap row-gap-1 mb-3">
+		<div>
+			<p class="mb-1 text-color">
+				<span>#</span><span>{{ jobApplication?.job_post?.job_post_number }}</span>
+			</p>
+			<h5 class="text-primary">
+				{{jobApplication?.job_post?.translations?.[currentLang]?.title || jobApplication?.job_post?.basic_details?.title }}
+			</h5>
+			<p class="mb-0 text-color">
+				<span>{{ 'talent_acquisition.posted_on' | translate }}:</span
+				><hyr-date [date]="jobApplication?.job_post?.publishing_date"></hyr-date>
+			</p>
+		</div>
+		<hyr-button
+			class="ml-auto align-self-end"
+			label="talent_acquisition.view_job_details"
+			type="btn-outline-dark"
+			(clicked)="viewJobDetails(jobApplication?.job_post?._id)"
+		></hyr-button>
 	</div>
+	<hyr-primary-card-wrapper>
+		<ng-template #headerTemplate>
+			<hyr-profile-mini-card [applicantData]="jobSeeker"></hyr-profile-mini-card>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<div class="d-flex flex-column align-items-center align-items-xl-start flex-xl-row flex-wrap no-gutters">
+				<div class="col-12 col-xl-6 pr-2">
+					<div class="d-flex flex-column row-gap-2">
+						<div class="d-flex flex-column">
+							<span class="font-weight-bolder text-heading mb-2">
+								{{ 'talent_acquisition.application_date' | translate }}
+							</span>
+							<span class="text-color" *ngIf="jobApplication?.created_at">
+								<hyr-date [date]="jobApplication?.created_at" formatType="date"></hyr-date>
+							</span>
+						</div>
 
-	<iframe
-		class="w-100 p-3 mb-5 border rounded overflow-auto"
-		[srcdoc]="offer.routing_doc ? (offer.routing_doc_content | safeHtml) : (offer.offer_letter_content | safeHtml)"
-		style="border: none; height: 500px"
-	></iframe>
-</ng-container>
+						<div class="d-flex flex-column">
+							<span class="font-weight-bolder text-heading mb-2">
+								{{ 'talent_acquisition.org_structure' | translate }}</span
+							>
+							<span class="text-color">{{
+								jobApplication?.job_post?.basic_details?.org_structure?.name
+							}}</span>
+						</div>
+
+						<div
+							class="d-flex flex-column heading-color fs-16 text-left"
+							*ngIf="jobApplication?.job_post?.basic_details?.org_structure_units?.length"
+						>
+							<span class="font-weight-bold mb-2">{{ 'man_power_plan.units' | translate }}</span>
+							<div class="d-flex flex-wrap">
+								<span
+									class="mr-1 text-color"
+									*ngFor="
+										let unit of jobApplication?.job_post?.basic_details?.org_structure_units;
+										let isLast = last
+									"
+								>
+									{{ unit?.translations?.[currentLang]?.name  ||  unit?.name }}
+									<span *ngIf="!isLast">{{ 'others.comma' | translate }}</span>
+								</span>
+							</div>
+						</div>
+						<div
+							class="d-flex flex-column"
+							*ngIf="
+								jobApplication?.job_post?.basic_details?.recruiters &&
+								jobApplication?.job_post?.basic_details?.recruiters?.length
+							"
+						>
+							<div class="font-weight-bolder text-headings mb-2">
+								{{ 'talent_acquisition.recruiter' | translate }}
+							</div>
+							<hyr-name-container
+								background="bg-primary-100"
+								[names]="jobApplication?.job_post?.basic_details?.recruiters"
+							>
+							</hyr-name-container>
+						</div>
+
+						<div
+							class="d-flex flex-column"
+							*ngIf="
+								jobApplication?.job_post?.basic_details?.hiring_managers &&
+								jobApplication?.job_post?.basic_details?.hiring_managers?.length
+							"
+						>
+							<div class="font-weight-bolder text-headings mb-2">
+								{{ 'talent_acquisition.hiring_managers' | translate }}
+							</div>
+							<hyr-name-container
+								background="bg-success-100"
+								[names]="jobApplication?.job_post?.basic_details?.hiring_managers"
+							>
+							</hyr-name-container>
+						</div>
+					</div>
+				</div>
+
+				<div
+					class="col-12 col-xl-6 col-xxl-4 py-3 py-xl-0 my-3 my-xl-0 px-xl-4 job-card-border align-self-stretch"
+				>
+					<div class="d-flex flex-column" *ngIf="jobApplication?.job_post">
+						<span class="font-weight-bolder mb-2 text-capitalize"
+							>{{
+								'talent_acquisition.stage_name_moved_to_offer_date'
+									| translate: { stageName: currentStageName }
+							}}
+						</span>
+						<span class="text-color">
+							<hyr-date [date]="findMoveToOfferStageTime(jobApplication)"></hyr-date
+						></span>
+					</div>
+
+					<div class="d-flex flex-column my-3">
+						<span class="font-weight-bolder mb-2 text-capitalize">
+							{{
+								'talent_acquisition.stage_name_generated_offer_date'
+									| translate: { stageName: currentStageName }
+							}}
+						</span>
+						<span class="text-color">
+							<hyr-date [date]="jobApplication?.created_at"></hyr-date>
+						</span>
+					</div>
+
+					<div class="d-flex flex-column fit-width-content">
+						<div class="mb-2">
+							<hyr-button
+								*ngIf="offer?.offer_letter || offer?.routing_doc"
+								(click)="
+									previewOffer(offer?.routing_doc_file ? offer?.routing_doc_file : offer?.offer_file)
+								"
+								[ngbTooltip]="
+									offer?.routing_doc_file ? offer?.routing_doc?.name : offer?.offer_letter?.name
+								"
+								[label]="'talent_acquisition.download' | translate"
+								type="btn-outline-primary"
+								icon="ri-download-cloud-line"
+								[block]="true"
+								[isCenter]="false"
+							>
+							</hyr-button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<ng-container *ngIf="offer?.offer_letter_content">
+		<h5 class="pt-5 text-left font-weight-bold">
+			{{
+				'talent_acquisition.' + (offer.routing_doc ? 'preview_routing_doc' : 'preview_offer_stage')
+					| translate: { stageName: currentStageName }
+			}}
+		</h5>
+		<iframe
+			class="w-100 p-3 rounded overflow-auto bg-white"
+			[srcdoc]="
+				offer.routing_doc ? (offer.routing_doc_content | safeHtml) : (offer.offer_letter_content | safeHtml)
+			"
+			style="border: none; height: 500px"
+		></iframe>
+	</ng-container>
+</div>

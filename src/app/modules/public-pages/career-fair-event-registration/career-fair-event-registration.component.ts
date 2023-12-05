@@ -25,7 +25,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 		id: new FormControl(''),
 		sections: new FormArray([]),
 	});
-	regitrationResultMessage = '';
+	registrationResultMessage = '';
 
 	get sectionsFormArray(): FormArray {
 		return this.registrationStepFormGroup.controls.sections as FormArray;
@@ -49,7 +49,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 	loadCareerFairRegistrationForm(id: string): void {
 		this.careerFairEventsService.getForm(id).subscribe(
 			(data: CareerFairEvent) => {
-				this.regitrationResultMessage = '';
+				this.registrationResultMessage = '';
 				this.careerFairEvent = data;
 				if (data.registration_form) {
 					this.registrationForm = data.registration_form;
@@ -61,7 +61,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 				}
 			},
 			(error: HttpErrorResponse) => {
-				this.regitrationResultMessage = error?.error?.message ? error?.error?.message : 'others.api_error';
+				this.registrationResultMessage = error?.error?.message ? error?.error?.message : 'others.api_error';
 			},
 		);
 	}
@@ -78,7 +78,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 			this.profileService
 				.careerFairEventSignup(this.careerFairEvent?._id || '', this.registrationStepFormGroup.value)
 				.subscribe((msg: { message: string }) => {
-					this.regitrationResultMessage = msg.message;
+					this.registrationResultMessage = msg.message;
 				});
 		}
 	}

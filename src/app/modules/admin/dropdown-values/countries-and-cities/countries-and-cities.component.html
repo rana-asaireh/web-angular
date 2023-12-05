@@ -24,11 +24,10 @@
 						(TermUpdated)="submitCountriesSearch($event)"
 					>
 						<ng-template #item>
-							<div class="col-12 col-lg-8 p-0">
+							<div class="justify-content-end w-lg-100">
 								<hyr-shared-filters
 									[filter]="countriesSelectedFilter"
 									[functionProvided]="true"
-									class="d-xxl-flex justify-content-xxl-end"
 								></hyr-shared-filters>
 							</div>
 						</ng-template>
@@ -78,9 +77,9 @@
 
 					<hyr-pagination
 						(valueChange)="changeCountriesPage($event)"
-						[page]="paginationService.pagination.page"
+						[page]="countriesPagination.page"
 						[collectionSize]="countriesPagination.collectionSize"
-						[pageSize]="paginationService.pagination.pageSize"
+						[pageSize]="countriesPagination.pageSize"
 						class="d-flex align-items-end justify-content-end flex-fill text-capitalize px-2"
 						[maxSize]="2"
 						*ngIf="countriesList.totalPages > 1"
@@ -117,14 +116,13 @@
 							(TermUpdated)="submitCitiesSearch($event)"
 						>
 							<ng-template #item>
-								<div class="col-12 col-lg-8 p-0">
+								<div class="justify-content-end w-lg-100">
 									<hyr-shared-filters
 										(formSubmitted)="submitCitiesSearch($event)"
 										[filter]="citiesSelectedFilter"
 										[shouldReflectOnUrl]="false"
 										[functionProvided]="true"
 										[filterKey]="filterKey"
-										class="d-xxl-flex justify-content-xxl-end"
 									></hyr-shared-filters>
 								</div>
 							</ng-template>

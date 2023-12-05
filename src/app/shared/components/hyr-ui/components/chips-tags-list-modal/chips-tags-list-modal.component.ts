@@ -13,8 +13,11 @@ export class ChipsTagsListModalComponent implements OnInit {
 	@Input() itemsLength!: number;
 	@Input() showMoreLength!: number;
 	@Input() alignItems: '' | 'align-items-end' = '';
+	@Input() justifyContent: '' | 'justify-content-end' = '';
 	@Input() showMoreLabel?: string;
 	@Input() alignMoreButtonWithColAndAlignRight = false;
+	@Input() moreButtonWithW100 = false;
+	@Input() noWrapBreakPoint?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl';
 	@ViewChild('modal') modal: any;
 	@ContentChild('itemTemplate') itemTemplateRef: any;
 	@ContentChild('modalTemplate') modalTemplateRef: any;
@@ -29,7 +32,8 @@ export class ChipsTagsListModalComponent implements OnInit {
 		};
 	}
 
-	showMoreClicked(): void {
+	showMoreClicked($event: Event): void {
+		$event.stopPropagation();
 		this.modalService.open(this.modal, { centered: true });
 	}
 

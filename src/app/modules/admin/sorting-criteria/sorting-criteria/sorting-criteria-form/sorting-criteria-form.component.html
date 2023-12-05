@@ -1,5 +1,5 @@
-<form class="row h-100 text-left row-gap-3" [ngClass]="isModal ? 'mx-n4' : ''">
-	<div class="col-12 col-xl-4 h-lg-100" *ngIf="selectCriteria.options?.length">
+<form class="row h-100 text-left row-gap-3" [ngClass]="isModal ? 'mx-n4' : 'min-vh-100'">
+	<div class="col-12 col-xl-4" *ngIf="selectCriteria.options?.length">
 		<div class="bg-white h-100 rounded">
 			<h6 class="col-12 py-3">{{ 'settings.sorting_criteria.add_items' | translate }}</h6>
 			<div class="col-12 mb-3">
@@ -31,13 +31,13 @@
 			</div>
 		</div>
 	</div>
-	<div class="col-12 col-xl-8 h-lg-100" *ngIf="selectedCriterias?.controls?.length">
-		<div class="bg-white rounded h-100 px-2">
-			<div class="d-none d-lg-flex pt-4">
-				<div class="col-md-9 col-lg-6 col-xxl-9 py-2 font-weight-bold">
+	<div class="col-12 col-xl-8" *ngIf="selectedCriterias?.controls?.length">
+		<div class="bg-white rounded h-100">
+			<div class="d-none d-lg-flex pt-4 pb-2">
+				<div class="col-md-9 col-lg-6 col-xxl-9 font-weight-bold">
 					{{ 'settings.sorting_criteria.selected_criterias' | translate }}
 				</div>
-				<div class="col-md-3 col-lg-6 col-xxl-3 py-2 font-weight-bold">
+				<div class="col-md-3 col-lg-6 col-xxl-3 font-weight-bold">
 					{{ 'settings.sorting_criteria.percent' | translate }}
 				</div>
 			</div>
@@ -49,17 +49,16 @@
 					{{ 'settings.sorting_criteria.selected_criterias' | translate }}
 				</div>
 				<div class="col-12 col-lg-6 col-xxl-9">
-					<span class="bg-primary-10 align-items-center d-flex rounded p-3 h-100">{{
+					<span class="bg-primary-10 align-items-center d-flex py-3 py-lg-0 rounded px-3 h-100">{{
 						selectedCriteriaGroup(index)?.value?.label | translate
 					}}</span>
 				</div>
 				<div class="col-12 py-2 font-weight-bold d-lg-none">
-					{{ 'settings.sorting_criteria.percent' | translate }}
+					{{ 'settings.sorting_criteria.percent_v1' | translate }}
 				</div>
 
 				<div
-					class="col-12 col-lg-6 col-xxl-3 d-flex flex-wrap flex-md-nowrap row-gap-2 align-items-center"
-					[ngClass]="isModal ? 'pr-0' : ''"
+					class="col-12 col-lg-6 col-xxl-3 d-flex flex-wrap flex-md-nowrap row-gap-2 align-items-center gap-2"
 				>
 					<hyr-form-input
 						class="w-100"
@@ -68,7 +67,7 @@
 						[form]="selectedCriteriaGroup(index)"
 						(textBoxUpdated)="subPercentUpdated($event)"
 					></hyr-form-input>
-					<div class="ml-0 ml-md-2 mr-0 mr-md-1 w-md-100">
+					<div class="w-md-100">
 						<hyr-button
 							size="btn-lg"
 							type="btn-outline-danger"

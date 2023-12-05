@@ -23,7 +23,6 @@ export class AppComponent implements OnInit {
 		private phoneInputService: PhoneInputService,
 		private modalConfig: NgbModalConfig,
 		private toolTipConfig: NgbTooltipConfig,
-		private ngbModalConfig: NgbModalConfig,
 	) {}
 
 	ngOnInit(): void {
@@ -88,15 +87,17 @@ export class AppComponent implements OnInit {
 
 	loadModalDefaultConfig(): void {
 		this.modalConfig.centered = true;
-		this.ngbModalConfig.backdropClass = 'w-100 h-100';
-		this.ngbModalConfig.backdrop = 'static';
-		this.ngbModalConfig.keyboard = false;
+		this.modalConfig.backdropClass = 'w-100 h-100';
+		this.modalConfig.backdrop = 'static';
+		this.modalConfig.keyboard = false;
 	}
 
 	loadToolTipConfig(): void {
 		this.toolTipConfig.placement = `${
 			this.currentUserService.getCurrentLanguage().toUpperCase() === 'AR' ? 'left' : 'right'
 		} auto`;
+		//displayed when the user hovers over the element
+		this.toolTipConfig.triggers = 'hover';
 		// used to make sure the ngToolTip overflow over an element
 		this.toolTipConfig.container = 'body';
 	}

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -19,6 +19,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-career-fair-event-details',
@@ -26,6 +27,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 	styleUrls: ['./career-fair-event-details.component.scss'],
 })
 export class CareerFairEventDetailsComponent implements OnInit {
+	@ViewChild('careerFairFilterBuilder') careerFairFilterBuilder!: SearchSchemaBuilderComponent;
 	id!: string;
 	careerFairEvent!: CareerFairEvent;
 	canUpdate = false;
@@ -92,6 +94,8 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	deleteEvent(event: CareerFairEvent): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('career_fair_events.delete_confirmation_msg');
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+
 		modal.result.then(() => {
 			this.careerFairEventsService.deleteEvent(event._id, !!event.deleted).subscribe(() => {
 				this.toastService.show(this.translateService.instant('career_fair_events.event_deleted_successfully'), {
@@ -151,6 +155,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.careerFairFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadCandidates();
 		}

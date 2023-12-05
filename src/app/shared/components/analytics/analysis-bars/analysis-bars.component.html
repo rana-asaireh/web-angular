@@ -1,32 +1,43 @@
-<div>
-	<div class="page-head fs-16 font-weight-bold">{{ title || analysisItem?.name | translate }}</div>
-	<div class="px-3 py-2 body-container">
-		<div class="items-list px-1">
-			<div class="my-2" *ngFor="let value of valuesToPopulate">
-				<div class="d-flex justify-content-between fs-13">
-					<span>{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span>
-					<span
-						>{{
-							value?.percentage || (value?.doc_count / total) * 100 | number: NUMBER_ROUND_2_DIGITS
-						}}%</span
+<hyr-scrollable-container-wrapper [withPadding]="false">
+	<ng-template #itemTemplate>
+		<div class="template-container text-left">
+			<div class="page-head fs-16 font-weight-bold" *ngIf="withTitle">
+				{{ title || analysisItem?.name | translate }}
+			</div>
+			<div class="body-container">
+				<div class="d-flex flex-column" [ngClass]="[itemsRowGap]">
+					<div
+						*ngFor="let value of valuesToPopulate"
+						class="d-flex flex-column"
+						[ngClass]="[itemRowGap, withPadding ? 'px-3' : '']"
 					>
+						<div class="d-flex justify-content-between fs-13 no-gutters">
+							<span [ngClass]="[textBold ? 'font-weight-bold' : '']" class="col-10 text-break">
+								{{ value?.name || value?.value?.buckets[0]?.key || value?.key || value._id }}</span
+							>
+							<span class="col-auto">
+								{{
+									value?.percentage || ((value?.doc_count || value?.count) / total) * 100
+										| number: NUMBER_ROUND_2_DIGITS
+								}}
+								<span *ngIf="!value?.percentage && total === 0"> 0 </span>
+								%
+							</span>
+						</div>
+						<ngb-progressbar
+							height="8px"
+							[value]="value?.percentage || ((value?.doc_count || value?.count) / total) * 100"
+						></ngb-progressbar>
+					</div>
 				</div>
-				<ngb-progressbar
-					height="6px"
-					[value]="value?.percentage || (value?.doc_count / total) * 100"
-				></ngb-progressbar>
+				<hyr-no-results-found
+					label="dashboard.no_statistics_available"
+					labelClasses="fs-18"
+					[icon]="{ size: 'fs-35', name: 'show_chart' }"
+					[noResultsFound]="!valuesToPopulate?.length"
+					[withMinVH100]="false"
+				></hyr-no-results-found>
 			</div>
 		</div>
-		<hyr-button
-			*ngIf="analysisItem?.values?.length > defaultListLimit || analysisItem?.buckets?.length > defaultListLimit"
-			(clicked)="limit === defaultListLimit ? showMore() : showLess()"
-			[label]="limit === defaultListLimit ? 'dashboard.show_more' : 'dashboard.show_less'"
-		></hyr-button>
-		<hyr-no-results-found
-			label="dashboard.no_statistics_available"
-			labelClasses="fs-18"
-			[icon]="{ size: 'fs-35', name: 'show_chart' }"
-			[noResultsFound]="!valuesToPopulate.length"
-		></hyr-no-results-found>
-	</div>
-</div>
+	</ng-template>
+</hyr-scrollable-container-wrapper>

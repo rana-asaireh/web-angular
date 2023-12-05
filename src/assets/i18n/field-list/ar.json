@@ -1,5 +1,6 @@
 {
     "fields_list": {
+        "saudi_id" : "رقم الهوية السعودية",
         "job_title":"المسمى الوظيفي",
         "full_name_in_ar" :"الاسم الكامل بالعربية",
         "first_name_ar" :"الاسم الأول بالعربية",
@@ -32,6 +33,7 @@
         "show_less_new": "عرض اقل ...",
         "search": "ابحث",
         "budget_vacancies": "الوظائف الشاغرة ضمن الميزانية",
+        "budgeted_vacancies": "الوظائف الشاغرة ضمن الميزانية",
         "jobs_requisitions": "طلبات العمل",
         "published_jobs": "الوظائف المنشورة",
         "interviews": "المقابلات",
@@ -87,6 +89,7 @@
         "mobile_number": "رقم الهاتف المحمول",
         "visual_information": "المعلومات البصرية",
         "enter_company_name": "أدخل اسم الشركة",
+        "stage_status": "حالة المرحلة الوظيفية",
         "marital_status": " الحالة الإجتماعية",
         "gender": "الجنس",
         "title": "لقب",
@@ -291,6 +294,14 @@
         "active_offers":"العروض الفعالة",
         "rejection_date_to":"تاريخ الرفض إلى",
         "rejection_date_from":"تاريخ الرفض من",
-        "org_structure_units":"وحدات الهيكل التنظيمي"
+        "org_structure_units":"وحدات الهيكل التنظيمي",
+        "from":"من",
+        "to":"الى",
+        "recruiter_name":"اسم مسؤول التوظيف",
+        "by_user":"من قبل المستخدم",
+        "job_status":"حالة الوظيفة",
+        "CV": "السيرة الذاتية",
+        "reference_id": "الرقم المرجعي",
+        "category": "الفئة"
 }
 }

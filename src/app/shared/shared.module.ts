@@ -114,7 +114,7 @@ import { NameContainerComponent } from './components/hyr-ui/components/name-cont
 import { FadeCardWrapperComponent } from './components/hyr-ui/components/fade-card-wrapper/fade-card-wrapper.component';
 import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
 import { InfoCardComponent } from './components/info-card/info-card.component';
-import { DashboardModalComponent } from './components/dashboard-modal/dashboard-modal.component';
+import { DashboardModalComponent } from '../modules/v2/dashboard-v2/components/shared-analytics/dashboard-modal/dashboard-modal.component';
 import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
@@ -135,18 +135,28 @@ import { SignatureFormComponent } from '../modules/admin/talent-acquisition/appl
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
 import { ScrollableContainerWrapperComponent } from './components/hyr-ui/components/scrollable-container-wrapper/scrollable-container-wrapper.component';
+import { FlatCardWrapperComponent } from './components/hyr-ui/components/flat-card-wrapper/flat-card-wrapper.component';
 import { FolderShapedButtonComponent } from './components/folder-shaped-button/folder-shaped-button.component';
 import { IconCardComponent } from './components/icon-card/icon-card.component';
 import { ProfileImageComponent } from '@v2/profile-v2/components/profile-v2/profile-image/profile-image.component';
 import { InterviewDateTimePopUpComponent } from './components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { DateComponent } from './components/date/date.component';
 import { HtmlPreviewComponent } from './components/html-preview/html-preview.component';
-import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
+import { DashboardExportComponent } from '../modules/v2/dashboard-v2/components/shared-analytics/dashboard-export/dashboard-export.component';
 import { SocialMediaButtonsComponent } from './components/hyr-ui/components/social-media-buttons/social-media-buttons.component';
 import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 import { StepperComponent } from './components/hyr-ui/components/stepper/stepper.component';
 import { MapModalComponent } from './components/map/map-modal/map-modal.component';
+import { BreadCrumbsComponent } from './components/hyr-ui/components/bread-crumbs/bread-crumbs.component';
+import { ScrollLazyLoadingComponent } from './components/hyr-ui/components/scroll-lazy-loading-wrapper/scroll-lazy-loading-wrapper.component';
+import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/lazy-loading-template/lazy-loading-template.component';
+import { ObserveVisibilityDirective } from './directives/observe-visibility.directive';
+import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
+import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
+
 const components = [
+	LazyLoadingTemplateComponent,
+	ScrollLazyLoadingComponent,
 	secondaryStepperComponent,
 	PrimarySpinnerComponent,
 	PrimaryCardWrapperComponent,
@@ -271,6 +281,7 @@ const components = [
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
 	ScrollableContainerWrapperComponent,
+	FlatCardWrapperComponent,
 	FolderShapedButtonComponent,
 	IconCardComponent,
 	DateComponent,
@@ -278,10 +289,16 @@ const components = [
 	SocialMediaButtonsComponent,
 	WildSliderComponent,
 	StepperComponent,
+	BreadCrumbsComponent,
+	ObserveVisibilityDirective,
+	JobRenderActionComponent,
+	InterviewDateTimePopUpComponent,
+	PluralTranslatePipe,
+	MapModalComponent,
 ];
 
 @NgModule({
-	declarations: [components, InterviewDateTimePopUpComponent, MapModalComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

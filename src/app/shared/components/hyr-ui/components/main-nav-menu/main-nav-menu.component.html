@@ -16,10 +16,20 @@
 			<i
 				(click)="handleMenuToggle()"
 				class="ri-arrow-right-s-line toggle sidebar-arrow position-absolute rounded-circle border bg-white fs-22 shadow-sm cursor-pointer align-items-center justify-content-center"
-				[ngClass]="{
-					'd-none d-lg-flex': !(activeSection && activeSection.children && activeSection.children.length),
-					'd-flex': activeSection && activeSection.children && activeSection.children.length
-				}"
+				[ngClass]="[
+					sidebarCanExpand && !(activeSection && activeSection.children && activeSection.children.length)
+						? 'd-none d-lg-flex'
+						: '',
+					sidebarCanExpand && activeSection && activeSection.children && activeSection.children.length
+						? 'd-flex'
+						: '',
+					!sidebarCanExpand && activeSection && activeSection.children && activeSection.children.length
+						? 'd-flex d-lg-none'
+						: '',
+					!(sidebarCanExpand && activeSection && activeSection.children && activeSection.children.length)
+						? 'd-none'
+						: ''
+				]"
 			></i>
 			<ul ngbNav #nav="ngbNav" class="d-flex flex-column list-style-none pl-0" [activeId]="activeSection?.id">
 				<ng-container *ngFor="let section of mainNavSections; index as i">
@@ -27,8 +37,8 @@
 						[ngbNavItem]="section.id"
 						*ngIf="section.icon && section.userType === userType && section.hasPermission"
 						(click)="activateSection(section)"
-						class="d-flex align-items-center mt-3 cursor-pointer"
-						[ngbTooltip]="section.title || '' | translate"
+						class="d-flex align-items-center mt-3 cursor-pointer w-100"
+						[ngbTooltip]="isCollapsed && (section.title || '' | translate)"
 					>
 						<a
 							ngbNavLink
@@ -55,7 +65,13 @@
 	</nav>
 
 	<div
-		*ngIf="canShowSecondaryMenuBar()"
+		*ngIf="
+			!this.isMenuCollapsed &&
+			this.activeSection &&
+			this.activeSection.children &&
+			this.activeSection.children.length &&
+			!this.mainNavService.hideSlider
+		"
 		class="primary-scrollbar slider bg-white shadow-sm ml-3 my-3"
 		[ngClass]="[isMenuCollapsed ? 'slide-in' : 'slide-out', mainNavService.showMainNav ? '' : 'd-none d-lg-block']"
 		id="slider"

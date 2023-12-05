@@ -1,15 +1,55 @@
-<div class="row">
-	<div class="bg-white mb-2 col-md-4 p-0 pl-2">
-		<div class="page-head rounded-bottom align-items-center">
-			<h2 class="text-capitalize fs-20 m-0">
-				{{ 'settings.stages_builder.templates.update' | translate }}
-			</h2>
+<div class="text-left">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<ng-template #item>
+			<hyr-button
+				*ngIf="canCreate"
+				size="btn-lg"
+				label="others.create_new"
+				[block]="true"
+				icon="ri-add-circle-fill"
+				(clicked)="createStage()"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-page-header-wrapper>
+
+	<div class="font-weight-bolder mt-3">{{ 'settings.stages_builder.templates.update' | translate }}</div>
+	<div class="mt-3">
+		<hyr-primary-card-wrapper [showHeader]="true" class="w-100">
+			<ng-template #headerTemplate>
+				<div class="font-weight-bolder">
+					<div class="d-inline-block">
+						<span class="d-inline-block">AR: </span>
+						<span class="d-inline-block">
+							{{ stageTemplate?.translations?.AR?.name }}
+						</span>
+					</div>
+					<div class="d-inline-block mx-3">
+						<span class="d-inline-block">EN: </span>
+						<span class="d-inline-block">{{ stageTemplate?.translations?.EN?.name }}</span>
+					</div>
+				</div>
+			</ng-template>
+
+			<ng-template #itemTemplate>
+				<div>
+					<hyr-button
+						*ngIf="canCreate"
+						type="btn-secondary"
+						label="settings.stages_builder.templates.edit_template_details"
+						(clicked)="updateTemplate()"
+					>
+					</hyr-button>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+	<div class="w-100 mt-5">
+		<div class="font-weight-bolder align-self-center">
+			{{ 'settings.stages_builder.stages_builder' | translate }}
 		</div>
-		<div class="p-3">
-			<hyr-dynamic-input-painter [inputData]="arName" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter [inputData]="enName" [formGroup]="formGroup"></hyr-dynamic-input-painter>
-			<hyr-button label="others.submit" classes="btn-primary" (clicked)="updateTemplate()"></hyr-button>
+		<div class="mt-2">
+			<hyr-stages-builder-list [hideDragPlaceholder]="true" [isStageTemplate]="true"></hyr-stages-builder-list>
 		</div>
 	</div>
-	<hyr-stages-builder-list class="col-md-8" [hideDragPlaceholder]="true"></hyr-stages-builder-list>
 </div>

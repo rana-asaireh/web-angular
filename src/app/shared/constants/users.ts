@@ -5,6 +5,9 @@ export const USER_TYPES = {
 	SYSTEM: 'SystemUser',
 	OFFICER: 'Officer',
 };
+export const LOGIN_USER_TYPES = {
+	ADMIN: 'admin-login',
+};
 export const DEFAULT_USER_LOGO_CLASS = 'person_outline';
 export const IN_CHARGE = {
 	RECRUITER: 'Recruiter',
@@ -17,4 +20,10 @@ export const CALENDAR_AVAILABILITY = {
 	FREE: 0,
 	BUSY: 1,
 	UNKNOWN: -1,
+};
+
+export const JOB_SEEKER_ACTIONS_KEYS = {
+	WITHDRAW_APPLICATION: 'withdraw_application',
+	JOB_DETAILS: 'job_details',
+	VIEW_DOCUMENTS: 'view_documents',
 };

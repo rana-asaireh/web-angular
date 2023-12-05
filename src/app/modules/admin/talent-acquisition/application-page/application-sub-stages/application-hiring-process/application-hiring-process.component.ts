@@ -19,7 +19,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ToastService } from '@shared/services/toast/toast.service';
 import { combineLatest, Observable } from 'rxjs';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { SelectedDates } from './interview-action-form/interview-action-form.component';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
@@ -52,7 +51,6 @@ import { EVALUATION_APPROVAL_STATUS, INACTIVE_INVIEWS_ACCOUNT } from '@shared/co
 import { DYNAMIC_DOCUMENT, TIME_PICKER_KEYS, VISA_MANAGEMENT } from '@shared/constants/inputs';
 import { CALENDAR_AVAILABILITY } from '@shared/constants/users';
 import {
-	APPLICATION_STAGES,
 	INTERVIEW_CHANNEL,
 	INTERVIEW_TIME_TYPE,
 	MEETING_LINK_SOURCE,
@@ -79,6 +77,7 @@ import {
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
+import { SelectedDates } from '@shared/models/dynamic-input.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -295,8 +294,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			if (!stageToViewId) {
 				stageToViewId = this.application.current_stage.stage._id;
 			}
-			this.isStagesActionsMessageVisible =
-				this.application.current_stage.stage.name === APPLICATION_STAGES.REVIEWED;
+			this.isStagesActionsMessageVisible = this.stageToView
+				? !this.stageToView?.actions?.length &&
+				  this.stageToView?.order !== STAGE_ORDER.SUCCESSFUL &&
+				  this.stageToView?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				  this.stageToView?.order !== STAGE_ORDER.JUNK
+				: !this.application?.current_stage?.actions?.length &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.SUCCESSFUL &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.JUNK;
 
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
@@ -552,9 +558,11 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(
 			_ => {
 				this.toastService.show(
-					this.translateService
-						.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
-						.replace('{next_stage}', this.unsuccessfulStage?.name),
+					this.translateService.instant('talent_acquisition.candidate_moved_to_next_stage_successfully_v1', {
+						next_stage:
+							this.unsuccessfulStage?.translations?.[this.cuurentLanguage]?.name ||
+							this.unsuccessfulStage?.name,
+					}),
 					{
 						classname: 'bg-success text-light',
 					},
@@ -570,7 +578,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	moveToThePreviousStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToPreviousStageModalComponent, {
-			size: 'lg',
+			size: 'md',
 			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
@@ -604,7 +612,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	moveToTheNextStage(): void {
 		const modalReference = this.modalService.open(MoveCandidateToNextStageModalComponent, {
-			size: 'lg',
+			size: 'md',
 			centered: true,
 		});
 		modalReference.componentInstance.jobDetails = this.jobPost;
@@ -1090,8 +1098,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	openMoveToUnsuccessfulModal(): void {
 		const modalReference = this.modalService.open(MoveToUnsuccessfulModalComponent, { centered: true });
 		modalReference.componentInstance.enableNotifyCandidate = true;
-		modalReference.componentInstance.stage =
-			this.unsuccessfulStage?.translations?.[this.cuurentLanguage].name || this.unsuccessfulStage?.name;
+		modalReference.componentInstance.stage = this.unsuccessfulStage;
 		modalReference.componentInstance.notifyCandidateWebsiteSettings = this.websiteSettings.notify_candidate;
 		modalReference.result.then(
 			(rejectionReason: {

@@ -212,7 +212,7 @@ export class ProfileSchemaService {
 				{
 					key: 'residency_id',
 					value: '',
-					label: 'job_seeker.residency_id',
+					label: 'job_seeker.residency_id_new',
 					validations: {
 						exists: true,
 					},
@@ -255,9 +255,6 @@ export class ProfileSchemaService {
 					key: 'country_of_issue',
 					label: 'job_seeker.country_of_issue',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-					validations: {
-						exists: true,
-					},
 					dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 					dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 					formatterKey: 'text',
@@ -419,12 +416,18 @@ export class ProfileSchemaService {
 							label: 'job_seeker.company',
 							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
 						},
 						{
 							key: 'job',
 							label: 'job_seeker.job_title',
 							type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
 						},
 						{
 							key: 'sector',
@@ -432,6 +435,9 @@ export class ProfileSchemaService {
 							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 							dropdown_values_key: DROPDOWN_VALUES.SECTORS,
 							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
 						},
 						{
 							key: 'country',
@@ -439,6 +445,9 @@ export class ProfileSchemaService {
 							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 							dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
 						},
 						{
 							key: 'city',
@@ -446,18 +455,27 @@ export class ProfileSchemaService {
 							type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 							dropdown_values_key: DROPDOWN_VALUES.CITIES,
 							formatterKey: 'text',
+							validations: {
+								exists: true,
+							},
 						},
 						{
 							key: 'start_date',
 							label: 'job_seeker.start_date',
 							type: INPUT_BUILDER_TYPES.DATE,
 							formatterKey: 'date',
+							validations: {
+								exists: true,
+							},
 						},
 						{
 							key: 'end_date',
 							label: 'job_seeker.end_date',
 							type: INPUT_BUILDER_TYPES.DATE,
 							formatterKey: 'date',
+							validations: {
+								exists: true,
+							},
 						},
 						{
 							key: 'currently_working',
@@ -494,6 +512,12 @@ export class ProfileSchemaService {
 							key: 'roles_and_responsibilities',
 							label: 'job_seeker.roles_and_responsibilities',
 							type: INPUT_BUILDER_TYPES.FREE_TEXT,
+							schemaConfig: {
+								fullWidth: true,
+							},
+							validations: {
+								exists: true,
+							},
 						},
 						{
 							key: 'project_field',
@@ -556,6 +580,7 @@ export class ProfileSchemaService {
 							schemaConfig: {
 								dependsOnWebsiteSettingKeys: ['internal_database'],
 								fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+								fullWidth: true,
 							},
 						},
 					],
@@ -608,6 +633,11 @@ export class ProfileSchemaService {
 					schemaConfig: {
 						fullWidth: true,
 						hideSubTitle: true,
+					},
+					config: {
+						rows: 7,
+						autoResize: true,
+						maxRows: 20,
 					},
 					validations: {
 						exists: true,

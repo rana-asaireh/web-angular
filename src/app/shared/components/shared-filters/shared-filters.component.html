@@ -1,12 +1,12 @@
 <form
 	(ngSubmit)="onSubmit()"
-	class="d-lg-flex flex-xl-row align-content-start align-items-md-stretch fs-16"
+	class="d-xl-flex flex-xl-row align-content-start align-items-md-stretch fs-16"
 	[formGroup]="form"
 >
 	<!-- TODO add input class here -->
 	<hyr-dynamic-input-painter
 		*ngFor="let extraFilter of extraFilters"
-		class="mr-0 mr-sm-1 mb-1 mb-lg-0"
+		class="mr-0 mr-sm-1 mb-1 mb-xl-0"
 		[inputData]="extraFilter"
 		[formGroup]="form"
 		size="lg"

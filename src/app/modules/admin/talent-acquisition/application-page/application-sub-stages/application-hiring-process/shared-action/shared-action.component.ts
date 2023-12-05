@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { Observable } from 'rxjs';
-import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/shared-application-item/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
+import { HiringManagerEvaluationResultsComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/shared-applications-list/hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { Admin } from '@shared/models/admin.model';
@@ -21,6 +21,7 @@ import { AcceptProfileModalComponent } from '@shared/components/accept-profile-m
 import { Stage } from '@shared/models/stages.model';
 
 import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-shared-action',
@@ -212,5 +213,12 @@ export class SharedActionComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.activeInterview = this.activeInterview;
 		modalReference.componentInstance.evaluationResults = this.evaluationResults;
 		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
+	}
+
+	openReasonModal(reason: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = reason;
 	}
 }

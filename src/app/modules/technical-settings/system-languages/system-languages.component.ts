@@ -73,7 +73,11 @@ export class SystemLanguagesComponent implements OnInit {
 			ariaLabelledBy: 'add-settings-language_modal',
 		});
 		modalReference.componentInstance.header = this.translateService.instant(
-			item ? 'technical_settings.update_language' : 'technical_settings.add_language',
+			item
+				? 'settings.dropdown_values.update'
+				: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+						dropdown_value: this.translateService.instant('fields_list.language'),
+				  }),
 		);
 		if (item) {
 			modalReference.componentInstance.language = item;

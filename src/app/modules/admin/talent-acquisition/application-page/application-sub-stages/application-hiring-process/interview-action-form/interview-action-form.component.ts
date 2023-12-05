@@ -17,7 +17,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate } from '@shared/utilities/dates';
+import { dateToTimeZoneUTC, fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -29,7 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
@@ -47,10 +47,7 @@ import {
 import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
-export interface SelectedDates {
-	[key: string]: SelectedDate;
-}
+
 @Component({
 	selector: 'hyr-interview-action-form',
 	templateUrl: './interview-action-form.component.html',
@@ -125,6 +122,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	MEETING_LINK_SOURCE = MEETING_LINK_SOURCE;
 	selectedInterviewees = 0;
 	microsoftSettingsEnabled = false;
+	language = '';
 	meetingLinkSource: DynamicInput = {
 		key: 'meetingLinkSource',
 		label: 'talent_acquisition.meeting_link_source',
@@ -193,6 +191,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		const today = new Date();
+		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
@@ -425,6 +424,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
+				max: 2000,
 			},
 			config: {
 				isDisabled: !this.editableMode,
@@ -504,7 +504,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: timezone.name,
-					value: timezone.name,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
 				};
 			}),
 			config: {
@@ -747,8 +747,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	onDateSelection(date: NgbDate): void {
-		const dateString = this.getDateString(date);
-		const lastSelectedDateString = this.lastSelectedDate && this.getDateString(this.lastSelectedDate);
+		const dateString = getDateString(date);
+		const lastSelectedDateString = this.lastSelectedDate && getDateString(this.lastSelectedDate);
 		// unselect if the current selected date get clicked on it
 		if (this.selectedDates[dateString] && this.lastSelectedDate && lastSelectedDateString === dateString) {
 			this.lastSelectedDate = null;
@@ -800,11 +800,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	isDaySelected(date: any): boolean {
-		return !!this.selectedDates[this.getDateString(date)];
-	}
-
-	getDateString(date: NgbDate): string {
-		return `a${date.day}a${date.month}a${date.year}a`;
+		return !!this.selectedDates[getDateString(date)];
 	}
 
 	getSelectedDateFormGroup(selectedDate: SelectedDate): FormArray {
@@ -951,10 +947,31 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			);
 			return;
 		}
-		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
-		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
+		const startTime = dateToTimeZoneUTC(
+			Date.UTC(
+				this.interviewForm.value.date.year,
+				this.interviewForm.value.date.month - 1,
+				this.interviewForm.value.date.day,
+				this.interviewForm.value.time.hour,
+				this.interviewForm.value.time.minute,
+				0,
+			),
+			this.interviewForm.value.timeZone,
+		);
+		const endTime = dateToTimeZoneUTC(
+			Date.UTC(
+				this.interviewForm.value.toDate.year,
+				this.interviewForm.value.toDate.month - 1,
+				this.interviewForm.value.toDate.day,
+				this.interviewForm.value.toTime.hour,
+				this.interviewForm.value.toTime.minute,
+				0,
+			),
+			this.interviewForm.value.timeZone,
+		);
+
 		if (endTime <= startTime) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
+			this.toastService.show(this.translateService.instant('talent_acquisition.end_must_greater_start'), {
 				classname: 'bg-danger text-light',
 			});
 			return;
