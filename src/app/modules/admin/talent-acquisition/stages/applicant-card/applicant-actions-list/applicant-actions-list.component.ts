@@ -105,6 +105,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	isLoading = false;
 	generatedActions: ApplicantAction[] = [];
 	isFirstLoad = true;
+	document = document;
 
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
 	ngOnChanges(changes: SimpleChanges): void {
@@ -138,7 +139,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				},
 				{
 					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
-					icon: 'navigate_before',
+					icon: this.document.dir === 'rtl' ? 'navigate_next' : 'navigate_before',
 					type: 'custom',
 					action: () => {
 						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
@@ -148,7 +149,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				},
 				{
 					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
-					icon: 'navigate_next',
+					icon: this.document.dir === 'rtl' ? 'navigate_before' : 'navigate_next',
 					type: 'custom',
 					action: () => {
 						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
