@@ -117,7 +117,9 @@
             "uaepass": "UAE PASS",
             "linkedin": "LinkedIn",
             "facebook" :"Facebook",
-            "sso": "Single sign-on"
+            "sso": "Single sign-on",
+            "saml sso": "SAML Single Sign-on",
+            "app_id_url": "App Id URL"
         },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",
