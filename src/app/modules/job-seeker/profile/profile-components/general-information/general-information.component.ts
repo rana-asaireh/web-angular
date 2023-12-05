@@ -146,4 +146,11 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 				};
 			});
 	}
+
+	sanitizeUrl(url: string): string {
+		if (!url.startsWith('http://')) {
+			url = 'https://' + url;
+		}
+		return url;
+	}
 }
