@@ -2,9 +2,7 @@
     "assessment_builder": {
         "assessment_builder": "منشئ التقييمات",
         "delete_assessment_confirmation_title": "حذف التقييم",
-        "restore_assessment_confirmation_title": "استرجاع التقييم",
         "delete_assessment_confirmation_body": "هل أنت متأكد أنك تريد حذف التقيم؟",
-        "delete_question_confirmation_title": "حذف سؤال",
         "delete_question_confirmation_body": "هل أنت متأكد أنك تريد حذف هذا السؤال؟",
         "assessment_deleted_successfully": "تم حذف التقييم بنجاح!",
         "assessment_restored_successfully": "تم استعادة التقييم بنجاح!",
@@ -39,8 +37,11 @@
             },
             "create_new": "إنشاء جديد",
             "questions":"الأسئلة",
-            "question_num":"سؤال {{num}}"
-
+            "question_num":"سؤال {{num}}",
+            "create_new_assesment": "انشاء تقييم جديد",
+            "update_assesment":"تحديث التقييم",
+            "start_time":"وقت البدء",
+            "end_time":"وقت الانتهاء"
         }
     }
 }

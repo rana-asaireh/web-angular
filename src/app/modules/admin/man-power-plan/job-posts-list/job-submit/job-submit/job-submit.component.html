@@ -3,7 +3,7 @@
 		class="text-capitalize font-weight-bolder fs-18"
 		*ngIf="suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
 	>
-		{{ id ? ('man_power_plan.edit_job' | translate) : ('man_power_plan.add_new_job' | translate) }}
+		{{ id ? ('man_power_plan.update_job' | translate) : ('man_power_plan.create_new_job' | translate) }}
 	</span>
 	<span
 		class="text-capitalize font-weight-bolder fs-18"
@@ -48,6 +48,7 @@
 	(extraFieldUploadStarted)="inProgressFileUploads = inProgressFileUploads + 1"
 	(extraFieldUploadEnded)="inProgressFileUploads = inProgressFileUploads - 1"
 	[selectedInviewsData]="selectedInviewsData"
+	[isLoading]="isLoading"
 ></hyr-job-submit-form>
 
 <hyr-job-post-translation-fields
@@ -59,9 +60,10 @@
 	[isPublish]="isPublish"
 	[selectedLanguage]="selectedLanguage"
 	(changeLanguage)="changeLanguage($event)"
+	[isLoading]="isLoading"
 ></hyr-job-post-translation-fields>
 
-<div class="d-flex mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">
+<div class="d-flex justify-content-end w-100 mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">
 	<hyr-button
 		*ngIf="!isFullDetails"
 		type="btn-secondary"
@@ -72,7 +74,6 @@
 		class="mr-2"
 	></hyr-button>
 	<hyr-button
-		(clicked)="submitJobForm()"
 		*ngIf="!isCopy && !hideSaveButton && suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION"
 		(clicked)="checkForCommentAndSubmitJobForm()"
 		[label]="

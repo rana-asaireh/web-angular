@@ -1,5 +1,4 @@
 <label class="w-100">
-	<span class="text-headings">{{ 'job_seeker.add_3_5_skills' | translate }} </span>
 	<span
 		class="text-danger fs-13"
 		*ngIf="skill?.validation?.isRequired"
@@ -8,42 +7,40 @@
 	>
 </label>
 <div class="form-group" *ngFor="let skillControl of skills.controls; let index = index">
-	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
-		<ng-template #itemTemplate>
-			<div class="d-flex">
-				<hyr-form-input
-					[controlName]="'skill'"
-					[input]="skill"
-					(dropDownSearch)="getSkillsList($event)"
-					(dropdownOpened)="resetSkillsList()"
-					(dropdownCleared)="resetSkillsList()"
-					[form]="skillGroup(index)"
+	<hyr-flat-card-wrapper>
+		<ng-template #flatItemTemplate>
+			<hyr-form-input
+				[controlName]="'skill'"
+				[input]="skill"
+				(dropDownSearch)="getSkillsList($event)"
+				(dropdownOpened)="resetSkillsList()"
+				(dropdownCleared)="resetSkillsList()"
+				[form]="skillGroup(index)"
+				class="skill"
+			></hyr-form-input>
+			<div class="d-flex align-baseline align-items-baseline no-gutters level">
+				<hyr-dynamic-input-painter
+					[inputData]="levels"
+					[formGroup]="skillGroup(index)"
 					class="w-100"
-				></hyr-form-input>
-				<div class="d-flex w-75 align-items-center no-gutters">
-					<hyr-dynamic-input-painter
-						[inputData]="levels"
-						[formGroup]="skillGroup(index)"
-						class="col-10"
-					></hyr-dynamic-input-painter>
-					<hyr-button
-						type="btn-danger-light"
-						size="btn-sm"
-						[curve]="true"
-						icon="ri-close-line"
-						class="col-2"
-						(clicked)="removeSkill(index)"
-					></hyr-button>
-				</div>
+				></hyr-dynamic-input-painter>
+				<hyr-button
+					type="btn-danger-light"
+					size="btn-sm"
+					[curve]="true"
+					class="composite-delete-btn px-2"
+					icon="ri-close-line"
+					(clicked)="removeSkill(index)"
+				></hyr-button>
 			</div>
 		</ng-template>
-	</hyr-primary-card-wrapper>
+	</hyr-flat-card-wrapper>
 </div>
 <div class="d-flex col-12 px-0 justify-content-start" *ngIf="skills.length < 5">
 	<hyr-button
 		type="btn-outline-primary"
 		label="job_seeker.add_new"
-		class="w-100"
+		class="w-25"
 		[block]="true"
 		(clicked)="addNewSkill()"
 	>

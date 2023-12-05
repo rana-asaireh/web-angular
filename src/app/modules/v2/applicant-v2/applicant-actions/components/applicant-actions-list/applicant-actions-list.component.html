@@ -1,129 +1,123 @@
-<div class="d-flex flex-wrap align-self-end text-left gap-1">
-	<hyr-button
-		class="d-md-none"
-		(clicked)="openActionsModal()"
-		icon="ri-more-2-fill"
-		type="btn-outline-dark"
-		[size]="size"
-		[isIconBold]="true"
-		container="body"
+<hyr-job-render-action
+	[actions]="filterActions()"
+	(actionClicked)="performAction($event)"
+	[applicantData]="applicantData"
+>
+	<ng-template #itemTemplate>
+		<ng-container *ngFor="let action of actions">
+			<hyr-button
+				*ngIf="action.isAllowed"
+				[icon]="action.icon"
+				[disabled]="!action.isAllowed || (action.actionName === 'shareToAgency' && !!applicantData.shared_with)"
+				(clicked)="action.type !== 'custom' ? showModal(action) : action.action()"
+				type="btn-outline-dark-primary"
+				[ngbTooltip]="action.label | translate"
+				placement="top"
+			>
+			</hyr-button>
+		</ng-container>
+	</ng-template>
+</hyr-job-render-action>
+<!--Profile video modal-->
+<ng-template #videoModal>
+	<hyr-profile-video-modal
+		[video]="applicantData?.jobseeker?.profile_video"
+		(closeModal)="closeModal()"
+		(shareVideo)="shareProfileVideo()"
+	></hyr-profile-video-modal>
+</ng-template>
+
+<!--Rating modal-->
+<ng-template #ratingModal>
+	<hyr-rating-modal
+		(closeModal)="closeModal()"
+		(confirmRating)="rateJobSeeker($event)"
+		[jobSeekerData]="applicantData.jobseeker"
+		[candidateRating]="candidateRating"
+	></hyr-rating-modal>
+</ng-template>
+
+<!--Add tag modal-->
+<ng-template #addTagModal>
+	<hyr-candidate-tags-modal
+		[jobSeekerData]="applicantData.jobseeker"
+		(closeModal)="closeModal()"
+		(submitTags)="addTags($event)"
+	></hyr-candidate-tags-modal>
+</ng-template>
+
+<!--Short to a job modal-->
+<ng-template #shortToJobModal>
+	<hyr-short-to-job-modal (closeModal)="closeModal()" (shortedToJob)="shortToJob($event)"></hyr-short-to-job-modal>
+</ng-template>
+
+<!--Candidate history modal-->
+<ng-template #candidateHistoryModal>
+	<hyr-candidate-history-modal
+		[jobSeekerData]="applicantData.jobseeker"
+		[applicant]="applicantData"
+		(closeModal)="closeModal()"
+	></hyr-candidate-history-modal>
+</ng-template>
+
+<!--Move to folder modal-->
+<ng-template #addToFolderModal>
+	<hyr-add-to-folder-modal
+		[applicantId]="applicantData.jobseeker._id"
+		[folderList]="folderList"
+		(closeModal)="closeFolderModal()"
+		(addToFolder)="addToFolder($event)"
+		(createFolder)="createFolder($event)"
+		(folderDeleted)="deleteFolder($event)"
+		(pageChanged)="folderPageChanged($event)"
+		(folderUpdated)="updateFolder($event)"
+	></hyr-add-to-folder-modal>
+</ng-template>
+
+<!--apply to a job modal-->
+<ng-template #applyToJobModal>
+	<hyr-apply-to-job-modal
+		[currentJobPost]="applicantData?.job_post?._id"
+		[userId]="applicantData.jobseeker._id"
+		(closeModal)="closeModal()"
+		[isLoading]="isLoading"
+		(appliedToJob)="applyToJob($event)"
+		[isLoading]="isLoading"
+	></hyr-apply-to-job-modal>
+</ng-template>
+
+<!--invite candidate to apply job modal-->
+<ng-template #inviteCandidateToJobModal>
+	<hyr-invite-candidate-to-job-modal
+		[currentJobPost]="applicantData?.job_post?._id"
+		(closeModal)="closeModal()"
+		(invitedToJob)="inviteCandidateToApply($event)"
+	></hyr-invite-candidate-to-job-modal>
+</ng-template>
+
+<!--rank an application modal-->
+<ng-template #rankApplicationModal>
+	<hyr-add-rank-modal
+		[applicationId]="applicantData._id"
+		[applicationRank]="applicantData.rank"
+		(rankSubmitted)="rankApplication($event)"
+		(closeModal)="closeModal()"
+	></hyr-add-rank-modal>
+</ng-template>
+
+<ng-template #viewDocumentsModal>
+	<hyr-application-documents
+		[applicationId]="applicantData._id"
+		(closeButtonClicked)="closeModal()"
+	></hyr-application-documents>
+</ng-template>
+
+<ng-template #moveCandidateToNextStageModal>
+	<hyr-move-candidate-to-next-stage-modal
+		(closeModal)="closeModal()"
+		(candidateMovedToNextStage)="moveCandidateToNextStage($event)"
+		[jobDetails]="jobDetails"
+		[applicantData]="applicantData"
 	>
-	</hyr-button>
-	<ng-container *ngFor="let item of actions">
-		<hyr-button
-			*ngIf="item.isAllowed"
-			[icon]="item.icon"
-			[disabled]="!item.isAllowed || (item.actionName === 'shareToAgency' && !!applicantData.shared_with)"
-			(clicked)="item.type !== 'custom' ? showModal(item) : item.action()"
-			type="btn-outline-dark-primary"
-			[ngbTooltip]="item.label | translate"
-			class="d-none d-md-block"
-		>
-		</hyr-button>
-	</ng-container>
-	<!--Profile video modal-->
-	<ng-template #videoModal>
-		<hyr-profile-video-modal
-			[video]="applicantData?.jobseeker?.profile_video"
-			(closeModal)="closeModal()"
-			(shareVideo)="shareProfileVideo()"
-		></hyr-profile-video-modal>
-	</ng-template>
-
-	<!--Rating modal-->
-	<ng-template #ratingModal>
-		<hyr-rating-modal
-			(closeModal)="closeModal()"
-			(confirmRating)="rateJobSeeker($event)"
-			[jobSeekerData]="applicantData.jobseeker"
-			[candidateRating]="candidateRating"
-		></hyr-rating-modal>
-	</ng-template>
-
-	<!--Add tag modal-->
-	<ng-template #addTagModal>
-		<hyr-candidate-tags-modal
-			[jobSeekerData]="applicantData.jobseeker"
-			(closeModal)="closeModal()"
-			(submitTags)="addTags($event)"
-		></hyr-candidate-tags-modal>
-	</ng-template>
-
-	<!--Short to a job modal-->
-	<ng-template #shortToJobModal>
-		<hyr-short-to-job-modal
-			(closeModal)="closeModal()"
-			(shortedToJob)="shortToJob($event)"
-		></hyr-short-to-job-modal>
-	</ng-template>
-
-	<!--Candidate history modal-->
-	<ng-template #candidateHistoryModal>
-		<hyr-candidate-history-modal
-			[jobSeekerData]="applicantData.jobseeker"
-			[applicant]="applicantData"
-			(closeModal)="closeModal()"
-		></hyr-candidate-history-modal>
-	</ng-template>
-
-	<!--Move to folder modal-->
-	<ng-template #addToFolderModal>
-		<hyr-add-to-folder-modal
-			[applicantId]="applicantData.jobseeker._id"
-			[folderList]="folderList"
-			(closeModal)="closeFolderModal()"
-			(addToFolder)="addToFolder($event)"
-			(createFolder)="createFolder($event)"
-			(folderDeleted)="deleteFolder($event)"
-			(pageChanged)="folderPageChanged($event)"
-			(folderUpdated)="updateFolder($event)"
-		></hyr-add-to-folder-modal>
-	</ng-template>
-
-	<!--apply to a job modal-->
-	<ng-template #applyToJobModal>
-		<hyr-apply-to-job-modal
-			[currentJobPost]="applicantData?.job_post?._id"
-			[userId]="applicantData.jobseeker._id"
-			(closeModal)="closeModal()"
-			(appliedToJob)="applyToJob($event)"
-			[isLoading]="isLoading"
-		></hyr-apply-to-job-modal>
-	</ng-template>
-
-	<!--invite candidate to apply job modal-->
-	<ng-template #inviteCandidateToJobModal>
-		<hyr-invite-candidate-to-job-modal
-			[currentJobPost]="applicantData?.job_post?._id"
-			(closeModal)="closeModal()"
-			(invitedToJob)="inviteCandidateToApply($event)"
-		></hyr-invite-candidate-to-job-modal>
-	</ng-template>
-
-	<!--rank an application modal-->
-	<ng-template #rankApplicationModal>
-		<hyr-add-rank-modal
-			[applicationId]="applicantData._id"
-			[applicationRank]="applicantData.rank"
-			(rankSubmitted)="rankApplication($event)"
-			(closeModal)="closeModal()"
-		></hyr-add-rank-modal>
-	</ng-template>
-
-	<ng-template #viewDocumentsModal>
-		<hyr-application-documents
-			[applicationId]="applicantData._id"
-			(closeButtonClicked)="closeModal()"
-		></hyr-application-documents>
-	</ng-template>
-
-	<ng-template #moveCandidateToNextStageModal>
-		<hyr-move-candidate-to-next-stage-modal
-			(closeModal)="closeModal()"
-			(candidateMovedToNextStage)="moveCandidateToNextStage($event)"
-			[jobDetails]="jobDetails"
-			[applicantData]="applicantData"
-		>
-		</hyr-move-candidate-to-next-stage-modal>
-	</ng-template>
-</div>
+	</hyr-move-candidate-to-next-stage-modal>
+</ng-template>

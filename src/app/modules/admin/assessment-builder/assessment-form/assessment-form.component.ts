@@ -247,9 +247,7 @@ export class AssessmentFormComponent implements OnInit, OnDestroy {
 				ariaLabelledBy: 'modal-basic-title',
 				centered: true,
 			});
-			modalReference.componentInstance.header = this.translateService.instant(
-				'assessment_builder.delete_question_confirmation_title',
-			);
+			modalReference.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 			modalReference.componentInstance.body = this.translateService.instant(
 				'assessment_builder.delete_question_confirmation_body',
 			);

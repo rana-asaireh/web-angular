@@ -2,6 +2,7 @@
 
 .user-image-container {
 	width: 72px;
+	height: 58px;
 	img {
 		object-fit: cover;
 	}
@@ -12,6 +13,6 @@
 	}
 }
 .item {
-	height: 2.2rem;
-	max-width: 250px;
+	min-height: 2.2rem;
+	// max-width: 250px;
 }

@@ -94,6 +94,9 @@ export class JobQuestionsBuilderListComponent implements OnInit {
 			},
 		);
 
+		modal.componentInstance.header = this.translateService.instant(
+			!form.deleted ? 'settings.dropdown_values.delete' : 'settings.dropdown_values.restore',
+		);
 		modal.result
 			.then(result => {
 				if (result) {

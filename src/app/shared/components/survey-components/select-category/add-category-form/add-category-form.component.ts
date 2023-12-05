@@ -4,6 +4,7 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { FormGroup } from '@angular/forms';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-add-category-form',
@@ -12,7 +13,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 })
 export class AddCategoryFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
-	constructor(private inputsGenerator: InputsGeneratorService) {}
+	constructor(private inputsGenerator: InputsGeneratorService, private translateService: TranslateService) {}
 	@Output() newCategoryAdded = new EventEmitter<any>();
 	@Output() cancel = new EventEmitter<any>();
 	modalSchema!: ModalWrapper;
@@ -41,8 +42,11 @@ export class AddCategoryFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.formGroup.addControl('categoryName', this.inputsGenerator.generateFormControl(this.categoryName));
+
 		this.modalSchema = {
-			title: 'settings.evaluation_form.add_new_category',
+			title: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
+				dropdown_value: this.translateService.instant('internal_database.category'),
+			}),
 			isCloseButtonShown: false,
 			isSubmitButtonShown: false,
 		};

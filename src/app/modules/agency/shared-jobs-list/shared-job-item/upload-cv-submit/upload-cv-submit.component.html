@@ -3,13 +3,13 @@
 	(submitClicked)="upload()"
 	[isLoading]="isLoading"
 	(closeButtonClicked)="cancel()"
+	[submitButtonIsDisabled]="!(filesUploaded?.cvUploaded && filesUploaded?.profilePictureUploaded)"
 >
 	<ng-template #itemTemplate>
 		<div class="bg-white">
 			<hyr-upload-cv-submit-form
 				*ngIf="websiteSettings"
 				[form]="form"
-				[isAgency]="true"
 				[emailDisabled]="emailDisabled"
 				[isEmailRequired]="isEmailRequired"
 				[filesUploaded]="filesUploaded"

@@ -162,7 +162,7 @@
 							>
 							</hyr-dynamic-input-painter>
 						</div>
-						<div *ngIf="!isOfferEditModeActive && formGroup?.value?.salaryToBeOffer" class="mt-2">
+						<div *ngIf="formGroup?.value?.salaryToBeOffer" class="mt-2">
 							<hyr-form-input
 								[input]="showYearlyBenefits"
 								[form]="formGroup"
@@ -170,19 +170,20 @@
 							></hyr-form-input>
 						</div>
 					</div>
-					<div class="d-flex flex-wrap gap-2 px-3">
-						<div class="flex-grow-1" *ngIf="editableMode && !isMatchedBenefitsClicked">
+					<div class="d-flex flex-wrap mx-n2 no-gutters px-3 row-gap-1">
+						<div class="w-100" *ngIf="editableMode && !isMatchedBenefitsClicked">
 							<hyr-button
 								label="talent_acquisition.get_matched_benefits"
-								type="btn-outline-primary"
+								type="btn-secondary"
 								(clicked)="getMatchedBenefits()"
 								[block]="true"
+								size="btn-lg"
 							>
 							</hyr-button>
 						</div>
 
 						<div
-							class="flex-grow-1"
+							class="flex-grow-1 px-md-1"
 							*ngIf="!isOfferEditModeActive && editableMode && isMatchedBenefitsClicked"
 						>
 							<hyr-button
@@ -197,7 +198,7 @@
 						</div>
 
 						<div
-							class="flex-grow-1"
+							class="flex-grow-1 px-md-1"
 							[ngClass]="[isOfferEditModeActive ? 'w-100' : '']"
 							*ngIf="editableMode && isMatchedBenefitsClicked"
 						>
@@ -248,55 +249,48 @@
 					#nav="ngbNav"
 					[activeId]="activeOfferTypeTab"
 					class="p-3 border-bottom gap-2"
-					[activeId]="activeOfferTypeTab"
 					[(activeId)]="activeOfferTypeTab"
+					*ngIf="withRoutingDoc"
 				>
 					<li ngbNavItem="offer_letter">
-						<a ngbNavLink *ngIf="withRoutingDoc">{{ 'talent_acquisition.offer_letter' | translate }}</a>
-						<ng-template ngbNavContent>
-							<h4 class="text-center my-3 mx-2 fs-18">
-								{{
-							'talent_acquisition.offer_letter_stage' | translate: { stageName }
-								}}
-							</h4>
-							<div *ngIf="!currentOfferLetter?.is_document">
-								<hyr-editor
-									[editorConfig]="editorConfig"
-									(changed)="offerEditorInputChanged($event)"
-									[editorData]="offerEditorContent"
-									[isDisabled]="!isOfferEditModeActive"
-									[withBorder]="false"
-									[withBottom]="false"
-								>
-								</hyr-editor>
-								<label class="text-danger fs-13 my-2" *ngIf="!offerEditorContent && submitted">
-									{{ 'validation.is_required' | translate }}
-								</label>
-							</div>
-						</ng-template>
+						<a ngbNavLink>{{ 'talent_acquisition.offer_letter' | translate }}</a>
 					</li>
-					<li ngbNavItem="routing_doc" *ngIf="withRoutingDoc">
+					<li ngbNavItem="routing_doc">
 						<a ngbNavLink>{{ 'talent_acquisition.routing_doc' | translate }}</a>
-						<ng-template ngbNavContent>
-							<h4 class="text-center my-3 mx-2 fs-18">
-								{{ 'talent_acquisition.routing_doc' | translate }}
-							</h4>
-							<div *ngIf="!currentRoutingDoc?.is_document">
-								<hyr-editor
-									(changed)="routingDocEditorInputChanged($event)"
-									[editorData]="routingDocEditorContent"
-									[isDisabled]="!isOfferEditModeActive"
-									[withBorder]="false"
-									[withBottom]="false"
-								></hyr-editor>
-								<label class="text-danger fs-13 my-2" *ngIf="!routingDocEditorContent && submitted">
-									{{ 'validation.is_required' | translate }}
-								</label>
-							</div>
-						</ng-template>
 					</li>
 				</ul>
-				<div [ngbNavOutlet]="nav" class="mt-2"></div>
+				<div>
+					<ng-container *ngIf="activeOfferTypeTab === 'offer_letter'">
+						<div *ngIf="!currentOfferLetter?.is_document">
+							<hyr-editor
+								[editorConfig]="editorConfig"
+								(changed)="offerEditorInputChanged($event)"
+								[editorData]="offerEditorContent"
+								[isDisabled]="!isOfferEditModeActive"
+								[withBorder]="false"
+								[withBottom]="false"
+							>
+							</hyr-editor>
+							<label class="text-danger fs-13 my-2" *ngIf="!offerEditorContent && submitted">
+								{{ 'validation.is_required' | translate }}
+							</label>
+						</div>
+					</ng-container>
+					<ng-container *ngIf="activeOfferTypeTab === 'routing_doc'">
+						<div *ngIf="!currentRoutingDoc?.is_document">
+							<hyr-editor
+								(changed)="routingDocEditorInputChanged($event)"
+								[editorData]="routingDocEditorContent"
+								[isDisabled]="!isOfferEditModeActive"
+								[withBorder]="false"
+								[withBottom]="false"
+							></hyr-editor>
+							<label class="text-danger fs-13 my-2" *ngIf="!routingDocEditorContent && submitted">
+								{{ 'validation.is_required' | translate }}
+							</label>
+						</div>
+					</ng-container>
+				</div>
 				<div *ngIf="!isOfferEditModeActive && isThereBenefits">
 					<h6 class="mt-3 pt-3 px-3 border-top">
 						{{ 'settings.offer_settings.benefits_list' | translate }}
@@ -307,27 +301,10 @@
 
 					<div
 						#benefitsEditor
-						class="p-3 primary-border primary-radius benefits-area"
+						class="p-3 primary-border primary-radius benefits-area word-break-all"
 						contenteditable
 						[innerHTML]="benefits.value | safeHtml"
 					></div>
-					<div *ngIf="activeOffer" class="border-top p-3 mt-3">
-						<hyr-candidate-offer-letters-list
-							[stageToView]="stageToView"
-							[editableMode]="editableMode"
-							[activeOffer]="activeOffer"
-							[applicationId]="applicationId"
-							[application]="application"
-							[jobPost]="jobPost"
-							[currentStageId]="application.current_stage.stage._id"
-							[stageName]="stageName"
-							(offerShared)="(offerShared.emit)"
-							(offerApproversUpdated)="offerApproversUpdated.emit($event)"
-							(regenerateNewOfferClicked)="regenerateNewOfferClicked.emit()"
-							(offerUpdated)="offerUpdated.emit()"
-						>
-						</hyr-candidate-offer-letters-list>
-					</div>
 				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>

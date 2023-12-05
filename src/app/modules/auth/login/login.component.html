@@ -7,17 +7,24 @@
 					{{ 'login.welcome_bake' | translate }}
 					<span class="text-primary">{{ 'login.hyrdd' | translate }}</span>
 				</h1>
-				<span class="fs-18 mt-3"
-					>{{ 'login.login_note' | translate }}
-					<span routerLink="/auth/signup" class="text-primary cursor-pointer">{{
-						'signup.register' | translate
-					}}</span></span
+				<span class="fs-18 mt-3" *ngIf="isDefaultAuthVisible">
+					{{ 'login.login_note' | translate }}
+					<span routerLink="/auth/signup" class="text-primary cursor-pointer">
+						{{ 'signup.register' | translate }}
+					</span></span
 				>
 			</ng-template>
 		</hyr-auth-info-section>
 	</div>
 	<div class="col-md-4 px-0">
 		<form class="w-100" (ngSubmit)="onSubmit()" [formGroup]="form">
+			<h3 class="text-center mb-4 mt-2" *ngIf="!uaePassAccessToken">{{ 'login.sign_in' | translate }}</h3>
+			<h5 class="text-center mt-2" *ngIf="uaePassAccessToken">
+				{{ 'login.uae_pass_login_header' | translate: { companyName: websiteSettings.company_name } }}
+			</h5>
+			<p class="text-center text-primary mb-4 mt-2" *ngIf="uaePassAccessToken">
+				{{ 'login.uae_pass_login_hint' | translate: { companyName: websiteSettings.company_name } }}
+			</p>
 			<span
 				class="badge badge-danger text-wrap w-100 fs-14 mb-3 mt-2 p-3 text-white font-weight-normal d-flex align-items-center text-left"
 				*ngIf="sessionInterruptedError"
@@ -29,53 +36,70 @@
 				*ngIf="InviewsAccountInActiveError"
 				>{{ 'inviews.inviews_account_inactive' | translate }}</span
 			>
-			<span class="alert alert-danger bg-danger d-flex text-white" *ngIf="isPasswordExpired">{{
-				'forget_password.password_expired_message' | translate
-			}}</span>
+			<span class="alert alert-danger bg-danger d-flex text-white" *ngIf="isPasswordExpired"
+				>{{ 'forget_password.password_expired_message' | translate }}
+			</span>
+			<ng-container *ngIf="isDefaultAuthVisible || isUaePass">
+				<div class="my-3">
+					<hyr-form-input [input]="email" [form]="form" class="my-5" id="email" size="lg"></hyr-form-input>
+				</div>
+				<div class="mb-4">
+					<div class="d-flex justify-content-between mb-2">
+						<span>{{ 'login.password' | translate }} <sup class="fs-14 text-danger">*</sup></span>
+						<a
+							routerLink="/auth/forget-password/password"
+							id="forget-password"
+							class="text-decoration-none"
+						>
+							<span class="fs-16 text-primary">{{ 'login.forget_password' | translate }}</span>
+						</a>
+					</div>
 
-			<div class="my-3">
-				<hyr-form-input [input]="email" [form]="form" class="my-5" id="email" size="lg"></hyr-form-input>
-			</div>
-			<div class="mb-4">
-				<div class="d-flex justify-content-between mb-2">
-					<span>{{ 'login.password' | translate }} <sup class="fs-14 text-danger">*</sup></span>
-					<a routerLink="/auth/forget-password/password" id="forget-password" class="text-decoration-none">
-						<span class="fs-16 text-primary">{{ 'login.forget_password' | translate }}</span>
+					<hyr-form-input [input]="password" [form]="form" id="password" size="lg"></hyr-form-input>
+				</div>
+				<div class="d-flex justify-content-between align-items-center mt-3 mb-4">
+					<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
+					<a routerLink="/auth/forget-password/mfa" id="forget-password" class="text-decoration-none">
+						<span
+							*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email && !isUaePass"
+							class="fs-16 text-primary"
+						>
+							{{ 'login.reset_multi_factor_code' | translate }}</span
+						>
 					</a>
 				</div>
+				<span class="text-danger fs-11" *ngIf="errorMsg && !isPasswordExpired">{{
+					'validation.' + errorMsg | translate
+				}}</span>
+				<hyr-button
+					buttonType="submit"
+					[label]="isUaePass ? 'login.link_with_uae_pass' : 'login.sign_in'"
+					id="submit-btn"
+					class="submit-btn"
+					size="btn-lg"
+					[block]="true"
+					[loading]="isLoading"
+					[disabled]="!form.valid || isLoading"
+				></hyr-button>
+				<div class="mt-3" *ngIf="isPasswordExpired">
+					<hyr-button
+						size="btn-lg"
+						label="login.send_reset_link"
+						type="btn-primary"
+						[block]="true"
+						(clicked)="onResetLinkClicked(form?.value?.email)"
+					></hyr-button>
+				</div>
+			</ng-container>
 
-				<hyr-form-input [input]="password" [form]="form" id="password" size="lg"></hyr-form-input>
-			</div>
-			<div class="d-flex justify-content-between align-items-center mt-3 mb-4">
-				<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
-				<a routerLink="/auth/forget-password/mfa" id="forget-password" class="text-decoration-none">
-					<span
-						*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email"
-						class="fs-16 text-primary"
-						>{{ 'login.reset_multi_factor_code' | translate }}</span
-					>
-				</a>
-			</div>
-			<span class="text-danger fs-11" *ngIf="errorMsg && !isPasswordExpired">{{
-				'validation.' + errorMsg | translate
-			}}</span>
-			<hyr-button
-				buttonType="submit"
-				label="login.sign_in"
-				id="submit-btn"
-				class="submit-btn"
-				size="btn-lg"
-				[block]="true"
-				[loading]="isLoading"
-				[disabled]="!form.valid || isLoading"
-			></hyr-button>
-			<hyr-button
-				*ngIf="isPasswordExpired"
-				label="login.send_reset_link"
-				type="btn-primary"
-				(clicked)="onResetLinkClicked(form?.value?.email)"
-			></hyr-button>
-
+			<ng-container *ngIf="!isDefaultAuthVisible && uaePassLoginProvider && !isUaePass">
+				<hyr-uae-pass-button
+					[currentLanguage]="currentLanguage"
+					[disabled]="isLoading"
+					class="w-100"
+					(click)="loginWithUaePass()"
+				></hyr-uae-pass-button>
+			</ng-container>
 			<div
 				*ngIf="!uaePassAccessToken && loginProviders.length"
 				class="line-with-text w-100 text-center border-bottom mt-5"
@@ -103,9 +127,24 @@
 						style="width: 40px; height: 40px"
 					/>
 				</button>
+				<hyr-uae-pass-button
+					*ngIf="uaePassLoginProvider && isDefaultAuthVisible"
+					[currentLanguage]="currentLanguage"
+					[disabled]="isLoading"
+					class="w-100"
+					(click)="loginWithUaePass()"
+				></hyr-uae-pass-button>
 			</div>
-
+			<div *ngIf="isUaePass" class="text-center mb-4 mt-4 fs-12">
+				{{ 'login.uae_pass_hint_3' | translate }}
+			</div>
 			<!--TODO: handle our buttn to get children and change this code using hyr-button instead of button -->
 		</form>
+	</div>
+	<div
+		*ngIf="!isDefaultAuthVisible && !loginProviders.length && !uaePassLoginProvider"
+		class="d-flex justify-content-center"
+	>
+		<span>{{ 'technical_settings.no_login_options' | translate }}</span>
 	</div>
 </div>

@@ -1,0 +1,9 @@
+@import 'src/app/styles/variables';
+
+::ng-deep {
+	hyr-notifications-stage-modal {
+		.ng-value-container .ng-value-disabled .ng-value-label {
+			color: var(--black);
+		}
+	}
+}

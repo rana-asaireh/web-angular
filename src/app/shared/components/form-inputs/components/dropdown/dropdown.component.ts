@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, OnChanges, SimpleChanges } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { InputBase, Option } from '../../input-base';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Subject } from 'rxjs';
@@ -30,11 +30,11 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@Input() controlName: any;
 	@Input() size: formInputSize = 'md';
 	@ViewChild('select') select!: any;
+	@ViewChild('searchBarElement') searchBarElement: any;
 	searchChanged: Subject<string> = new Subject<string>();
 	term = '';
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
-	searchBar: FormControl = new FormControl('');
 	constructor(private skillService: SkillsService) {
 		this.input = {
 			value: '',
@@ -55,13 +55,12 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	searched(event: any): any {
 		// scroll all the way up before firing the dropdownSearch event
-		const scrollContainer = this.select.element.querySelector('.ng-dropdown-panel-items');
+		const scrollContainer = this.select?.element?.querySelector('.ng-dropdown-panel-items');
 		scrollContainer?.scrollTo({
 			left: 0,
 			top: 0,
 			behavior: 'auto',
 		});
-
 		if (this.searchChanged.observers.length === 0) {
 			this.searchChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
 				this.dropdownSearch.emit({ data: { term: filterQuery, items: event.items }, input: this.input });
@@ -99,11 +98,15 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 	cleared(id: string): void {
 		this.dropdownCleared.emit({ id, input: this.input });
-		this.searchBar.reset();
 	}
 
 	opened(id: string): void {
-		this.searchBar.setValue('');
+		setTimeout(() => {
+			if (this.searchBarElement) {
+				this.searchBarElement.nativeElement.focus();
+			}
+		});
+
 		this.dropdownOpened.emit({ id, input: this.input });
 	}
 
@@ -198,7 +201,10 @@ export class DropdownComponent implements OnInit, OnChanges {
 		}
 	}
 
-	get field(): any {
+	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
+	}
+	searchInputUpdated(event: any): void {
+		this.select.filter(event.target.value);
 	}
 }

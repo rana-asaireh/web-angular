@@ -384,7 +384,8 @@
             "queation_about_heading_2": "كابي؟",
             "contact_us": "تواصل معنا",
             "copyright": "حقوق النشر © 2023 KABi. كل الحقوق محفوظة.",
-            "copyright_variable_date": "الحقوق محفوظ © {{date}}، كابي التقنيات لتقنية المعلومات",
+            "copyright_variable_date": "الحقوق محفوظة © {{date}}، كابي التقنيات لتقنية المعلومات",
+            "copyright_variable_date_key": "© {{date}}، كابي التقنيات لتقنية المعلومات",
             "gdp_prgram":"برنامج تطوير الخريجين"
         }
 

@@ -55,21 +55,19 @@ export class StatusApprovalsListComponent implements OnInit {
 
 	openReasonModal({ reason, isApproved }: { reason: string; isApproved: boolean }): void {
 		const modalReference = this.modalService.open(ModalComponent);
-		modalReference.componentInstance.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.reason'),
-			isSubmitButtonShown: false,
-		};
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
 
 		let body = '';
 		if (isApproved) {
 			body = this.translateService.instant(
 				reason
-					? 'talent_acquisition.stage_name_has_been_accepted_reason'
+					? 'talent_acquisition.stage_name_has_been_accepted_reason_v2'
 					: 'talent_acquisition.approver_offer_accepted',
 				{ stageName: this.stageName, reason },
 			);
 		} else {
-			body = this.translateService.instant('talent_acquisition.stage_name_has_been_rejected_reason', {
+			body = this.translateService.instant('talent_acquisition.stage_name_has_been_rejected_reason_v2', {
 				stageName: this.stageName,
 				reason,
 			});

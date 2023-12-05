@@ -1,12 +1,19 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="onSubmit()"
+	[submitButtonIsDisabled]="isSubmitButtonDisabled"
+>
 	<ng-template #itemTemplate>
 		<div class="d-flex flex-wrap no-gutters row-gap-2">
 			<hyr-dynamic-input-painter
-				class="col-lg-6 px-2"
+				[ngClass]="[last && index % 2 === 0 ? 'col-12' : 'col-lg-6']"
+				class="px-2"
 				[inputData]="field"
 				[formGroup]="formGroup"
 				(dateChanged)="onDateChange({ key: field.key, dateValue: $event.event.date })"
-				*ngFor="let field of certificateSchemaFields"
+				(uploadStarted)="isSubmitButtonDisabled = true"
+				(uploadEnded)="isSubmitButtonDisabled = false"
+				*ngFor="let field of certificateSchemaFields; let index = index; let last = last"
 			>
 			</hyr-dynamic-input-painter>
 		</div>

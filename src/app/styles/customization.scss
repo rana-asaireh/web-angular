@@ -6,36 +6,6 @@
 		max-width: 200px;
 	}
 }
-hyr-job-submit,
-hyr-job-templates-submit {
-	.languages-tabs-container {
-		background-color: var(--primary-300) !important;
-		.nav-tabs {
-			border-bottom: 0 !important;
-			.nav-link,
-			.nav-link.active {
-				border: 0 !important;
-				border-top-left-radius: 0 !important;
-				border-top-right-radius: 0 !important;
-				border-color: var(--primary-300) !important;
-				padding: 8px 0 !important;
-				margin-right: 20px;
-				a {
-					background-color: var(--primary-300) !important;
-					font-size: 14px !important;
-				}
-			}
-			.nav-link.active {
-				background-color: inherit !important;
-				color: $primary !important;
-				font-weight: 500 !important;
-			}
-			.nav-link {
-				color: $gray-400 !important;
-			}
-		}
-	}
-}
 
 .form-control::placeholder {
 	color: var(--placeholder-color);

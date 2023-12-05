@@ -21,7 +21,9 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 	isLoading = false;
 	modalSchema: ModalWrapper = {
 		title: 'others.orgstruct_selection',
-		isWithBorder: true,
+		submitLabel: 'others.submit',
+		closeLabel: 'others.cancel',
+		isHeaderWithBorder: true,
 	};
 
 	constructor(
@@ -38,6 +40,7 @@ export class OrgStructeSelectionModalComponent implements OnInit {
 				this.orgStructDropdown = new Dropdown({
 					key: 'orgStructDropdown',
 					label: 'man_power_plan.org_structure',
+					placeholder: 'others.enter',
 					value: data?.[0]?._id,
 					options:
 						data?.docs.map((value: any, index: any) => {

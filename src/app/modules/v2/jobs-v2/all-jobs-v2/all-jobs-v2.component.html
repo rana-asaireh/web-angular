@@ -1,4 +1,13 @@
-<div class="d-flex flex-column flex-md-row">
+<div class="d-flex flex-column text-left">
+	<hyr-page-header-wrapper
+		[canShowFilter]="true"
+		[canShowSearch]="true"
+		[searchInputValue]="searchInputValue"
+		(filterClicked)="isFilterShown = true"
+		(resetSearch)="reset($event)"
+	>
+	</hyr-page-header-wrapper>
+
 	<hyr-offcanvas-wrapper
 		[offcanvasSchema]="offcanvasSchema"
 		(offcanvasClicked)="isFilterShown = false"
@@ -6,6 +15,7 @@
 	>
 		<ng-template #itemTemplate>
 			<hyr-search-schema-builder
+				#allJobsFilterBuilder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
 				[searchSchema]="allJobsSchema"
@@ -14,38 +24,33 @@
 			></hyr-search-schema-builder>
 		</ng-template>
 	</hyr-offcanvas-wrapper>
-	<div class="col-md-8 col-lg-9">
-		<hyr-search-input
-			[canShowFilter]="true"
-			[canShowSearch]="true"
-			(filterClicked)="isFilterShown = true"
-			(resetSearch)="reset($event)"
-		></hyr-search-input>
-		<div class="d-flex flex-wrap pl-3 py-2">
-			<h6 class="ml-3 align-self-end">{{ 'job_seeker.all_jobs' | translate }}</h6>
-		</div>
-		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">
-			<hyr-job-list-item
-				[jobPost]="jobPost"
-				[isPublic]="true"
-				class="d-flex w-100"
-				*ngFor="let jobPost of jobPosts.docs"
-			>
-			</hyr-job-list-item>
-		</div>
-		<hyr-no-results-found
-			[noResultsFound]="!jobPosts?.docs?.length"
-			wraperClasses="min-vh-100"
-		></hyr-no-results-found>
 
-		<hyr-pagination
-			*ngIf="jobPosts"
-			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			[maxSize]="5"
-		></hyr-pagination>
+	<div
+		class="d-flex flex-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-2 mt-3 mx-n2 row-gap-2"
+		*ngIf="!isLoading && jobPosts?.docs?.length"
+	>
+		<hyr-job-list-item
+			[jobPost]="jobPost"
+			[isPublic]="true"
+			[WebsiteSettings]="webSiteSettings"
+			class="w-100 px-2 d-block"
+			*ngFor="let jobPost of jobPosts.docs"
+		>
+		</hyr-job-list-item>
 	</div>
+
+	<hyr-no-results-found
+		*ngIf="!isLoading && !jobPosts?.docs?.length"
+		[noResultsFound]="!jobPosts?.docs?.length"
+	></hyr-no-results-found>
+
+	<hyr-pagination
+		*ngIf="!isLoading && jobPosts?.docs?.length"
+		class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+	></hyr-pagination>
 </div>

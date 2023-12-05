@@ -79,7 +79,12 @@
 						currentUserService.isProfileCompleted() ||
 						currentUserService.getUserType() !== userTypes.JOB_SEEKER
 					"
-					routerLink="/user-settings/change-password"
+					[routerLink]="
+						'/user-settings/' +
+						(websiteSettings.login_and_signup_section_visibility
+							? 'change-password'
+							: 'change-profile-picture')
+					"
 				>
 					<span class="fs-16 text-dark font-weight-600">{{ 'others.settings' | translate }}</span>
 				</li>

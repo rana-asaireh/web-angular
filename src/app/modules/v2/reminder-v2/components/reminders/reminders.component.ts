@@ -56,13 +56,13 @@ export class RemindersComponent implements OnInit {
 	getRemindersList(page: number = 1, term: string = ''): void {
 		this.remindersService.getAllReminders(page, term).subscribe((data: Reminders) => {
 			this.remindersList = data;
-			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 		});
 	}
 
 	deleteReminder(id: string): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.header = this.translateService.instant('settings.reminders.delete_reminder');
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.reminders.are_you_sure_you_want_to_delete_this_reminder',
 		);

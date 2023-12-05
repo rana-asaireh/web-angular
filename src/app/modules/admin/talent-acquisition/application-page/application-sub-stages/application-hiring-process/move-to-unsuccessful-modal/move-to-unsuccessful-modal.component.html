@@ -16,7 +16,7 @@
 				[formGroup]="formGroup"
 				*ngIf="formGroup.value.rejection_reason === ALL_OPTIONS_ID"
 			></hyr-dynamic-input-painter>
-			<div class="d-flex w-100" *ngIf="enableNotifyCandidate && emailTemplate.email_enabled">
+			<div class="d-flex w-100" *ngIf="enableNotifyCandidate && alertTemplate?.email_enabled">
 				<hyr-dynamic-input-painter
 					[inputData]="notifyCandidate"
 					[formGroup]="formGroup"

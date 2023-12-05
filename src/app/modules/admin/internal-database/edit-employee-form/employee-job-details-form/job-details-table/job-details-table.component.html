@@ -1,88 +1,127 @@
-<table class="table fs-14">
-	<tr class="bg-body text-headings">
-		<th>
-			{{ 'internal_database.from' | translate }}
+<table class="w-100 table-container fs-12">
+	<tr>
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.from' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.to' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.to' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.project_details' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.project_details' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.pjt_assigned_date' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.pjt_assigned_date' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.category' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.category' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.product' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.product' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.specialty' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.specialty' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.recommendation' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.recommendation' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.remark' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.remark' | translate }}
+			</div>
 		</th>
-		<th>
-			{{ 'internal_database.vacation_rotation' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ 'internal_database.vacation_rotation' | translate }}
+			</div>
 		</th>
-		<th class="text-right" *ngIf="isEditMode">
-			{{ 'internal_database.action' | translate }}
+		<th scope="col" class="heading-color table-header-item text-capitalize text-right" *ngIf="isEditMode">
+			<div class="width-max-content ml-auto">
+				{{ 'internal_database.action' | translate }}
+			</div>
 		</th>
 	</tr>
 	<tbody>
-		<tr *ngFor="let item of jobDetailsItems; index as i">
-			<td>
+		<tr *ngFor="let item of jobDetailsItems; index as i" class="table-row">
+			<td
+				class="text-color table-truncate-cell-lg"
+				[title]="(item.job_details_time_frame_from | localizedDate: 'd MMMM, y  h:mm a') || ''"
+				[ngStyle]="{ 'min-width': item.job_details_time_frame_from ? '60px' : 'unset' }"
+			>
 				<span *ngIf="item.job_details_time_frame_from">
 					<hyr-date [date]="item.job_details_time_frame_from" formatType="date"></hyr-date>
 				</span>
 				<span *ngIf="!item.job_details_time_frame_from">-</span>
 			</td>
-			<td>
+			<td
+				class="text-color table-truncate-cell-lg"
+				[title]="(item.job_details_time_frame_to | localizedDate: 'd MMMM, y  h:mm a') || ''"
+				[ngStyle]="{ 'min-width': item.job_details_time_frame_to ? '60px' : 'unset' }"
+			>
 				<span *ngIf="item.job_details_time_frame_to">
 					<hyr-date [date]="item.job_details_time_frame_to" formatType="date"></hyr-date>
 				</span>
 				<span *ngIf="!item.job_details_time_frame_to">-</span>
 			</td>
-			<td>
-				<div>
-					<span class="mr-1 text-uppercase">{{ 'internal_database.code' | translate }}:</span>
-					{{ item.project_code }}
-					<span *ngIf="!item.project_code">-</span>
-				</div>
-				<div>
-					<span class="mr-1">{{ 'internal_database.project_name' | translate }}:</span>
-					{{ item.project_name }}
-					<span *ngIf="!item.project_name">-</span>
-				</div>
-				<div>
-					<span class="mr-1">{{ 'internal_database.project_location' | translate }}:</span>
-					{{ item.project_location }}
-					<span *ngIf="!item.project_location">-</span>
-				</div>
+			<td class="text-color table-truncate-cell-lg" [title]="getProjectDetails({item })">
+				{{ getProjectDetails({ item }) }}
+				<span *ngIf="!item.project_name && !item.project_code && !item.project_location">-</span>
 			</td>
-			<td>
+			<td
+				class="text-color table-truncate-cell-lg"
+				[title]="(item.project_assigned_date | localizedDate: 'd MMMM, y  h:mm a') || ''"
+			>
 				<span *ngIf="item.project_assigned_date">
 					<hyr-date [date]="item.project_assigned_date" formatType="date"></hyr-date>
 				</span>
 				<span *ngIf="!item.project_assigned_date">-</span>
 			</td>
-			<td>{{ item.category?.name }}<span *ngIf="!item.category?.name">-</span></td>
-			<td>{{ item.product?.name }}<span *ngIf="!item.product?.name">-</span></td>
-			<td class="text-primary">{{ item.specialty?.name }}<span *ngIf="!item.specialty?.name">-</span></td>
-			<td>
+			<td class="text-color table-truncate-cell-lg" [title]="item.category?.name">
+				{{ item.category?.name || '-' }}
+			</td>
+			<td class="text-color table-truncate-cell-lg" [title]="item.product?.name">
+				{{ item.product?.name || '-' }}
+			</td>
+			<td class="text-color table-truncate-cell-lg" [title]="item.specialty?.name">
+				{{ item.specialty?.name || '-' }}
+			</td>
+			<td
+				class="text-color table-truncate-cell-lg"
+				[title]="item.recommendation ? ('internal_database.' + item.recommendation | translate) : ''"
+			>
 				<span *ngIf="item.recommendation">{{ 'internal_database.' + item.recommendation | translate }}</span>
 				<span *ngIf="!item.recommendation">-</span>
 			</td>
-			<td>{{ item.remark }}<span *ngIf="!item.remark">-</span></td>
-			<td>{{ item.vacation }}<span *ngIf="!item.vacation && item.vacation !== 0">-</span></td>
+			<td class="text-color table-truncate-cell-lg" [title]="item.remark || ''">
+				{{ item.remark || '-' }}
+			</td>
+			<td class="text-color table-truncate-cell-lg" [title]="item.vacation || ''">
+				{{ item.vacation }}
+				<span *ngIf="!item.vacation && item.vacation !== 0">-</span>
+			</td>
 			<td class="d-flex justify-content-end text-right" *ngIf="isEditMode">
-				<hyr-button type="btn-outline-primary" icon="edit" (clicked)="edit.emit(i)"></hyr-button>
-				<hyr-button type="btn-outline-primary" icon="delete" (clicked)="delete.emit(i)"></hyr-button>
+				<hyr-button
+					class="mx-2"
+					type="btn-outline-dark"
+					icon="ri-pencil-fill"
+					(clicked)="edit.emit(i)"
+				></hyr-button>
+				<hyr-button type="btn-outline-danger" icon="ri-delete-bin-fill" (clicked)="delete.emit(i)"></hyr-button>
 			</td>
 		</tr>
 	</tbody>

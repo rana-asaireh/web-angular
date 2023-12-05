@@ -1,26 +1,35 @@
-<div class="d-flex flex-column flex-sm-row justify-content-md-between align-items-center mb-2 fs-15 p-3">
+<div class="d-flex flex-column no-gutters flex-sm-row justify-content-md-between mb-2 fs-15 p-3">
 	<div
-		class="d-flex col-12 col-sm-5 justify-content-between align-items-center cursor-pointer mb-2 mb-md-0"
+		class="d-flex w-100 justify-content-between align-items-center cursor-pointer mb-2 mb-md-0 pr-sm-3"
 		[routerLink]="
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
 				: [
 						'/agency/uploaded-job-applications/' +
 							(agencyCandidateProtectedWorkFlow ? 'agency-candidates' : 'applications'),
-						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id }
+						{ jobTitle: sharedJob.job_post.basic_details.title, jobId: sharedJob.job_post._id, id: agency }
 				  ]
 		"
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
 	>
-		<div class="text-left">
-			<div class="font-weight-bold text-capitalize text-black mb-1">
+		<div class="text-left w-100">
+			<div
+				[ngbTooltip]="sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
+			sharedJob?.job_post?.basic_details?.title"
+				class="font-weight-bold text-capitalize text-black mb-1 text-truncate-sm-one-line text-wrap"
+			>
 				{{
 					sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
 						sharedJob?.job_post?.basic_details?.title
 				}}
 			</div>
-			<div class="text-capitalize fs-14 mb-1">{{ sharedJob.job_post.basic_details.org_structure.name }}</div>
-			<div class="fs-14 mb-1">
+			<div class="text-capitalize fs-14 mb-1 text-truncate-sm-one-line">
+				{{ sharedJob.job_post.basic_details.org_structure.name }}
+			</div>
+			<div
+				[ngbTooltip]="sharedJob.job_post.extra_details.job_country.job_post"
+				class="fs-14 mb-1 text-truncate-sm-one-line"
+			>
 				{{ sharedJob.job_post.extra_details.job_city | joinArray }}{{ 'others.comma' | translate }}
 				{{ sharedJob.job_post.extra_details.job_country.job_post }}
 			</div>
@@ -28,26 +37,40 @@
 				{{ 'agency.assigned_on' | translate }}
 				<hyr-date [date]="sharedJob.created_at" formatType="date"></hyr-date>
 			</div>
+			<div
+				class="d-flex gap-1 flex-wrap flex-xxxl-nowrap mt-2"
+				*ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY"
+				(click)="$event.stopPropagation()"
+			>
+				<hyr-button
+					label="agency.upload_cv"
+					(clicked)="uploadCVClicked()"
+					size="btn-lg"
+					class="w-100"
+					[block]="true"
+					icon="ri-upload-line"
+				></hyr-button>
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="bulkCvs"
+					class="w-100"
+					(fileUpdated)="
+						agenciesService.validateCvsFile(
+							agencyCandidateProtectedWorkFlow,
+							$event,
+							sharedJob.job_post._id
+						)
+					"
+				></hyr-form-input>
+			</div>
 		</div>
 	</div>
-	<div class="d-flex col-12 col-sm-7 justify-content-sm-end align-items-center">
+	<div class="d-flex w-100 justify-content-sm-end align-items-center">
 		<div
-			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg"
+			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg h-100"
 		>
 			<span class="text-heading fs-20 font-weight-bold">{{ sharedJob.cvs_uploaded }}</span>
-			<label class="fs-14 m-0 text-heading">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
-		</div>
-
-		<div class="d-flex flex-column" *ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY">
-			<hyr-button label="agency.upload_a_cv" (clicked)="uploadCVClicked()"></hyr-button>
-			<hyr-form-input
-				[form]="formGroup"
-				[input]="bulkCvs"
-				class="d-flex w-100"
-				(fileUpdated)="
-					agenciesService.validateCvsFile(agencyCandidateProtectedWorkFlow, $event, sharedJob.job_post._id)
-				"
-			></hyr-form-input>
+			<label class="fs-14 m-0 text-heading text-center">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
 		</div>
 	</div>
 </div>

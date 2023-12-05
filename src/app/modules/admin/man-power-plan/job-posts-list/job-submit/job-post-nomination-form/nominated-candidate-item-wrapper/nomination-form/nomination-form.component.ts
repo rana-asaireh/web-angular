@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
+import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 
 @Component({
 	selector: 'hyr-nomination-form',
@@ -14,9 +15,9 @@ export class NominationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Output() uploadStarted = new EventEmitter<any>();
 	@Output() fileUpdated = new EventEmitter<any>();
-	schemas = this.inputsGeneratorService.nominationInputs();
+	schemas = this.jobsV2Service.nominationInputs();
 
-	constructor(private inputsGeneratorService: InputsGeneratorService) {}
+	constructor(private inputsGeneratorService: InputsGeneratorService, private jobsV2Service: JobsV2Service) {}
 
 	ngOnInit(): void {
 		if (!Object.keys(this.formGroup.controls).length) {

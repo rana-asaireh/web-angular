@@ -115,6 +115,7 @@ export class OfferLettersListComponent implements OnInit {
 					form: name,
 				},
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 		} else {
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.survey.delete_form_modal_text_confirm',
@@ -122,6 +123,7 @@ export class OfferLettersListComponent implements OnInit {
 					form: name,
 				},
 			);
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		}
 
 		modal.result

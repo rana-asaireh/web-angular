@@ -22,8 +22,9 @@
 				class="d-flex flex-wrap p-3 justify-content-between row-gap-2 no-gutters"
 				[ngClass]="[canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : '']"
 			>
-				<div class="d-flex col-12 col-lg-5">
+				<div class="d-flex col-12 col-lg-6">
 					<hyr-form-input
+						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION"
 						[input]="selectApplicant"
 						[form]="formGroup"
 						(checkboxUpdated)="checkboxUpdated($event)"
@@ -37,19 +38,42 @@
 					>
 					</hyr-profile-general-info-card>
 				</div>
-				<a class="col-12 col-lg-3" *ngIf="applicantData.jobseeker.skills.length" (click)="openApplication()">
+				<a class="col-12 col-lg-2" *ngIf="applicantData.jobseeker.skills.length" (click)="openApplication()">
 					<h6 class="pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
-					<div class="d-flex flex-column row-gap-2">
-						<ng-container *ngFor="let field of applicantData.jobseeker.skills">
-							<hyr-skills-languages-form-item
-								[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+					<hyr-chips-tags-list-modal
+						[itemsLength]="applicantData.jobseeker.skills.length"
+						[showMoreLength]="numberOfSkillsToShow"
+						showMoreLabel="fields_list.show_more"
+						alignItems="align-items-end"
+						class="w-100"
+						justifyContent="justify-content-end"
+						title="talent_acquisition.skills"
+					>
+						<ng-template #itemTemplate>
+							<div
+								class="w-100"
+								*ngFor="let field of applicantData.jobseeker.skills?.slice(0, numberOfSkillsToShow)"
 							>
-							</hyr-skills-languages-form-item>
-						</ng-container>
-					</div>
+								<hyr-skills-languages-form-item
+									[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+								>
+								</hyr-skills-languages-form-item>
+							</div>
+						</ng-template>
+						<ng-template #modalTemplate>
+							<div class="d-flex flex-column row-gap-2">
+								<div class="w-100" *ngFor="let field of applicantData.jobseeker.skills">
+									<hyr-skills-languages-form-item
+										[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+									>
+									</hyr-skills-languages-form-item>
+								</div>
+							</div>
+						</ng-template>
+					</hyr-chips-tags-list-modal>
 				</a>
 				<a
-					class="d-flex flex-wrap flex-lg-nowrap col-12 col-lg-4 gap-1 align-items-center justify-content-center align-items-md-start justify-content-md-start px-3 mx-n2"
+					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xxl-4 gap-1 align-items-center justify-content-center align-items-md-start justify-content-md-start px-3 mx-n2"
 					(click)="openApplication()"
 				>
 					<div class="fs-12 text-center bg-primary-5 analytic-container p-2 rounded-lg col-12 col-lg-6">
@@ -69,15 +93,16 @@
 						*ngIf="websiteSettings?.matching_score_enabled"
 					>
 						<hyr-circle-progress-bar
-							[value]="applicantData?.jobseeker?.score || 0"
+							[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
 							color="#0577E4"
 						></hyr-circle-progress-bar>
 						<span class="text-headings fs-14">{{ 'talent_acquisition.matching_score' | translate }}</span>
 					</div>
 				</a>
 			</div>
+
 			<div class="d-flex flex-column bg-primary-5 w-100 p-3 gap-2 border-top border-bottom rounded-0">
-				<div class="d-flex gap-2 flex-wrap flex-lg-nowrap">
+				<div class="d-flex gap-2 flex-wrap flex-xxl-nowrap">
 					<hyr-icon-card
 						class="w-100"
 						icon="ri-medal-line"
@@ -112,7 +137,7 @@
 					>
 					</hyr-icon-card>
 				</div>
-				<div class="d-flex gap-2 flex-wrap flex-lg-nowrap">
+				<div class="d-flex gap-2 flex-wrap flex-xxl-nowrap">
 					<hyr-icon-card
 						class="w-100"
 						icon="ri-graduation-cap-line"
@@ -166,6 +191,32 @@
 				<a class="cursor-pointer" (click)="showAddTagsModal()">{{
 					'talent_acquisition.add_new_tag' | translate
 				}}</a>
+			</div>
+			<div
+				class="w-100"
+				*ngIf="
+					applicantData?.jobseeker?.from_internal_database &&
+					applicantData?.jobseeker?.internal_database_fields &&
+					openApplicationDetails
+				"
+			>
+				<div class="d-flex justify-content-between align-items-center border-top border-bottom p-3">
+					<div class="font-weight-bold fs-14">
+						{{ 'candidate_search.internal_database_fields' | translate }}
+					</div>
+					<hyr-button
+						classes="fs-18 btn-sm btn-outline-primary"
+						aria-controls="collapseExample"
+						[attr.aria-expanded]="!internalDatabaseSectionCollapsed"
+						[icon]="internalDatabaseSectionCollapsed ? 'add' : 'remove'"
+						(clicked)="collapse.toggle()"
+					></hyr-button>
+				</div>
+				<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100">
+					<hyr-internal-database-section
+						[candidateData]="applicantData.jobseeker"
+					></hyr-internal-database-section>
+				</div>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>

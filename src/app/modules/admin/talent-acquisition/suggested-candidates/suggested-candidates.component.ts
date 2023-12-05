@@ -25,6 +25,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 	currency = '';
 	suggestedCandidates!: SuggestedCandidates;
 	currentUserLanguage = '';
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private location: Location,
@@ -55,6 +56,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 		});
 
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettings = settings;
 			this.currency = settings.default_currency;
 		});
 	}
@@ -84,7 +86,6 @@ export class SuggestedCandidatesComponent implements OnInit {
 			this.toastService.show('candidate_search.tags_success', {
 				classname: 'bg-success text-light',
 			});
-			this.closeModal();
 		});
 	}
 

@@ -26,6 +26,8 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	@Output() closeModal = new EventEmitter<any>();
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.add_surveys',
+		submitLabel: 'others.submit',
+		closeLabel: 'others.cancel',
 	};
 	formArrays: FormArray = new FormArray([]);
 	surveyInputs: DynamicInput[] = [];
@@ -39,28 +41,20 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 	isApplicationHasOnboardingOfficer = false;
 	userRolesInput: DynamicInput = {
 		key: 'userRoles',
-		label: 'User Roles',
+		label: 'talent_acquisition.user_roles',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		validations: {
 			exists: true,
-		},
-		config: {
-			hideTopLabel: true,
-			classes: 'w-100',
 		},
 	};
 	surveyInput: DynamicInput = {
 		key: 'survey',
-		label: 'Survey Name',
+		label: 'talent_acquisition.survey_name',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		validations: {
 			exists: true,
-		},
-		config: {
-			hideTopLabel: true,
-			classes: 'w-100',
 		},
 	};
 	constructor(
@@ -146,6 +140,7 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 		this.userRolesInput.options = this.userRolesOptions;
 		this.surveyInput.options = this.surveyOptions;
 		this.formReady = true;
+		this.addSurvey();
 	}
 
 	loadSurveys(params = {}): Observable<Surveys> {

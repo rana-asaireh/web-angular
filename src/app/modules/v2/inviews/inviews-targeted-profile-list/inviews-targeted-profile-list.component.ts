@@ -12,6 +12,7 @@ import { InviewsTargetedProfiles } from '@shared/models/inviews.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { InviewsService } from '../services/inviews.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-inviews-targeted-profile-list',
@@ -38,6 +39,7 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
 		private inviewsServices: InviewsService,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
@@ -85,7 +87,6 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	onDelete(form: any): void {
@@ -94,6 +95,7 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
 		if (deleted) {
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.restore');
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.offer_settings.restore_form_modal_text',
 				{
@@ -101,6 +103,7 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 				},
 			);
 		} else {
+			modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 			modal.componentInstance.body = this.translateService.instant(
 				'settings.survey.delete_form_modal_text_confirm',
 				{
@@ -137,5 +140,10 @@ export class InviewsTargetedProfileListComponent implements OnInit {
 			})
 			.catch(() => {})
 			.finally();
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filtersV2Service.resetFilters($event);
 	}
 }

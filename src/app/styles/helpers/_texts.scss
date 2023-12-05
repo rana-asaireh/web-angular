@@ -2,9 +2,6 @@
 .heading-color {
 	color: var(--heading) !important;
 }
-.text-color {
-	color: var(--text) !important;
-}
 .text-primary {
 	color: var(--primary) !important;
 }
@@ -25,6 +22,9 @@
 }
 .text-gray-light2 {
 	color: $gray-light2 !important;
+}
+.text-gray {
+	color: $text-color !important;
 }
 
 .text-decoration-underline {
@@ -56,21 +56,46 @@
 	text-decoration: none !important;
 }
 
+@mixin text-truncate-one-line {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
+}
+
+.text-truncate-one-line {
+	@include text-truncate-one-line;
+}
+
+@mixin text-truncate {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+@mixin table-truncate-cell {
+	@include text-truncate;
+	max-width: 1px;
+}
+
+.table-truncate-cell {
+	@include table-truncate-cell;
+}
+
 @each $name, $value in $break-points {
 	@media (min-width: $value) {
 		.text-#{$name}-truncate {
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
+			@include text-truncate;
 			white-space-collapse: collapse;
 			//text-wrap: nowrap;
 		}
 
 		.text-truncate-#{$name}-one-line {
-			display: -webkit-box;
-			-webkit-box-orient: vertical;
-			-webkit-line-clamp: 1;
-			overflow: hidden;
+			@include text-truncate-one-line;
+		}
+
+		.table-truncate-cell-#{$name} {
+			@include table-truncate-cell;
 		}
 	}
 }
@@ -96,12 +121,7 @@
 .text-purple {
 	color: $purple;
 }
-.table-truncate-cell {
-	white-space: nowrap;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	max-width: 1px;
-}
+
 .text-ltr {
 	direction: ltr !important;
 }

@@ -88,20 +88,20 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		this.initControl();
 
 		// update if its affected field for other dependency field
-		if (
-			changes.keyReference &&
-			changes.keyReference.currentValue !== changes.keyReference.previousValue &&
-			(((this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) &&
-				this.selectedCountry) ||
-				(this.dropdownKey !== DROPDOWN_VALUES.CITIES && this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES))
-		) {
+		if (changes.keyReference && changes.keyReference.currentValue !== changes.keyReference.previousValue) {
 			this.fieldSchema = {
 				...new Dropdown({
 					...this.inputSchema,
 					options: this.fieldSchema ? this.fieldSchema.options : [],
 				}),
 			};
-			this.loadList();
+			if (
+				((this.dropdownKey === DROPDOWN_VALUES.CITIES || this.dropdownKey === DROPDOWN_VALUES.UNIVERSITIES) &&
+					this.selectedCountry) ||
+				(this.dropdownKey !== DROPDOWN_VALUES.CITIES && this.dropdownKey !== DROPDOWN_VALUES.UNIVERSITIES)
+			) {
+				this.loadList();
+			}
 		}
 	}
 

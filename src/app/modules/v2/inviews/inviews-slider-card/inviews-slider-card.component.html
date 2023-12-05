@@ -1,6 +1,6 @@
-<div *ngIf="input" class="p-4 bg-white">
-	<span class="fs-16 text-dark font-weight-bold">{{ 'inviews.' + input.key + '.' + input.key | translate }}</span>
-	<span class="fs-13 d-block mt-2">{{ 'inviews.' + input.key + '.' + level | translate }}</span>
+<div *ngIf="input" class="h-100 p-4 d-flex flex-column border rounded">
+	<span class="fs-16 text-dark font-weight-bolder">{{ 'inviews.' + input.key + '.' + input.key | translate }}</span>
+	<span class="fs-14 d-block mt-2">{{ 'inviews.' + input.key + '.' + level | translate }}</span>
 	<hyr-dynamic-input-painter
 		[inputData]="input"
 		[formGroup]="formGroup"
@@ -8,13 +8,17 @@
 	></hyr-dynamic-input-painter>
 </div>
 
-<div *ngIf="value !== -1" class="p-4 bg-white">
-	<h5 class="font-weight-600 text-center">{{ 'inviews.' + name + '.' + name | translate }}</h5>
+<div *ngIf="value !== -1" class="h-100 p-4 bg-white border rounded">
+	<h5 class="fs-16 font-weight-bolder text-center">{{ 'inviews.' + name + '.' + name | translate }}</h5>
 	<hyr-inviews-slider-viewer [value]="value"></hyr-inviews-slider-viewer>
-	<div [class]="'mt-3 text-center font-weight-600 text-' + (level === INVIEWS_LEVEL.HIGH ? 'success' : 'danger')">
+	<div
+		[class]="
+			'fs-14 py-3 text-center font-weight-bolder text-' + (level === INVIEWS_LEVEL.HIGH ? 'success' : 'danger')
+		"
+	>
 		{{ 'inviews.' + name + '.' + level + '_' + 'keyword' | translate }}
 	</div>
-	<div class="text-color fs-14 text-center">
+	<div class="fs-14 text-center">
 		{{ 'inviews.' + name + '.' + level | translate }}
 	</div>
 </div>

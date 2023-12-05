@@ -1,10 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { SelectedTalent } from '@shared/models/internal-database.model';
-import { InternalDatabaseService } from '../../../service/internal-database.service';
 import { EmployeeTalentFormModalComponent } from '../employee-talent-form-modal/employee-talent-form-modal.component';
 
 @Component({
@@ -12,24 +11,20 @@ import { EmployeeTalentFormModalComponent } from '../employee-talent-form-modal/
 	templateUrl: './employee-talent-form.component.html',
 	styleUrls: ['./employee-talent-form.component.scss'],
 })
-export class EmployeeTalentFormComponent implements OnInit {
+export class EmployeeTalentFormComponent {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isEditMode = false;
 	@Input() selectedTalents: SelectedTalent[] = [];
 	public tableCollapsed = false;
 	formEmpty = false;
 
-	constructor(
-		private modalService: NgbModal,
-		private translateService: TranslateService,
-		private internalDatabaseService: InternalDatabaseService,
-	) {}
-
-	ngOnInit(): void {}
+	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
 
 	removeTalent(index: number): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('internal_database.remove_talent_confirmation');
+		modal.componentInstance.header = 'others.delete';
+
 		modal.result.then(
 			() => {
 				this.selectedTalents.splice(index, 1);
@@ -43,10 +38,7 @@ export class EmployeeTalentFormComponent implements OnInit {
 	}
 
 	showFormModal(isEditMode: boolean, indexOfItemForEdit: number = 0): void {
-		const modal = this.modalService.open(
-			EmployeeTalentFormModalComponent,
-			this.internalDatabaseService.getModalConfigOptions(),
-		);
+		const modal = this.modalService.open(EmployeeTalentFormModalComponent, { size: 'lg' });
 		modal.componentInstance.form = this.form;
 		modal.componentInstance.isEditMode = isEditMode;
 		if (isEditMode) {

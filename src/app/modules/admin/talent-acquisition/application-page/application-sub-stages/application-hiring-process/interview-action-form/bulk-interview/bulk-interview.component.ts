@@ -17,8 +17,8 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate } from '@shared/utilities/dates';
-import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { fromNgbDateToDate, generateDateObject, getDateString } from '@shared/utilities/dates';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { populateDropDownItems } from '@shared/utilities/drop-down-items';
@@ -29,7 +29,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { DynamicInput, Option, SearchEvent } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
@@ -43,14 +43,11 @@ import {
 	MEETING_LINK_TYPES,
 	RESCHEDULE_INTERVIEW_STATUS,
 } from '@shared/constants/stages';
-import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RescheduleInterviewRequestModalComponent } from '../reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
-type SelectedDate = NgbDate & { slots: FormArray; dateString: string };
-export interface SelectedDates {
-	[key: string]: SelectedDate;
-}
+import { ModalComponent } from '@shared/components/modal/modal.component';
+
 @Component({
 	selector: 'hyr-bulk-interview',
 	templateUrl: './bulk-interview.component.html',
@@ -171,7 +168,20 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	};
-
+	today = new Date();
+	calendar = new Datepicker({
+		key: 'calendar',
+		label: '',
+		validation: {
+			required: true,
+			min: generateDateObject(new Date()),
+		},
+		config: {
+			hideTopLabel: true,
+			multiple: true,
+			customDateNames: true,
+		},
+	});
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -192,8 +202,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
-		const today = new Date();
-		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
+		this.minDate = { year: this.today.getFullYear(), month: this.today.getMonth() + 1, day: this.today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
 	}
@@ -206,24 +215,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		);
 	}
 
-	doActionOnInterview(): void {
-		const modalReference = this.modalService.open(AcceptRejectInterviewModalComponent, {
-			size: 'lg',
-			centered: true,
-		});
-		modalReference.componentInstance.modalHeader = this.translateService.instant(
-			'job_seeker.accept_reject_interview_title',
-		);
-		modalReference.componentInstance.jobApplication = this.application;
-		modalReference.result.then(
-			(data: boolean) => {
-				if (data) {
-					this.refreshApplicant.emit();
-				}
-			},
-			() => {},
-		);
-	}
 	initializeSuggestedDate(): void {
 		this.suggestedDates = {
 			dates: [],
@@ -388,6 +379,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewersDropdown = new Dropdown({
 			key: 'interviewers',
 			label: 'talent_acquisition.interviewers',
+			placeholder: 'others.select',
+
 			config: {
 				multiple: true,
 				isSearchable: true,
@@ -421,6 +414,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
+			placeholder: 'others.enter',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
@@ -432,6 +426,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
+			placeholder: 'others.enter',
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -496,6 +491,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.timeZoneDropdown = new Dropdown({
 			key: 'timeZone',
 			label: 'talent_acquisition.time_zone',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},
@@ -746,9 +742,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 	}
 
-	onDateSelection(date: NgbDate): void {
-		const dateString = this.getDateString(date);
-		const lastSelectedDateString = this.lastSelectedDate && this.getDateString(this.lastSelectedDate);
+	onDateSelection(event: any): void {
+		const date = event.date;
+		const dateString = getDateString(date);
+		const lastSelectedDateString = this.lastSelectedDate && getDateString(this.lastSelectedDate);
 		// unselect if the current selected date get clicked on it
 		if (this.selectedDates[dateString] && this.lastSelectedDate && lastSelectedDateString === dateString) {
 			this.lastSelectedDate = null;
@@ -797,14 +794,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				this.expandedDates.push(dateString);
 			}
 		}
-	}
-
-	isDaySelected(date: any): boolean {
-		return !!this.selectedDates[this.getDateString(date)];
-	}
-
-	getDateString(date: NgbDate): string {
-		return `a${date.day}a${date.month}a${date.year}a`;
+		this.calendar.config = {
+			...this.calendar.config,
+			selectedDates: this.selectedDates,
+		};
 	}
 
 	getSelectedDateFormGroup(selectedDate: SelectedDate): FormArray {
@@ -1038,5 +1031,11 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 	viewCalendar(): void {
 		this.viewInterviewersCalendarClicked.emit(this.interviewForm.value.interviewers || []);
+	}
+	openReasonModal(reason: string): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = reason;
 	}
 }

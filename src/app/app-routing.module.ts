@@ -18,7 +18,6 @@ import { AuthLayoutComponent } from './layout/auth-layout/auth-layout.component'
 import { FilesViewerComponent } from '@shared/components/files-viewer/files-viewer.component';
 import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
 import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
-import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-gdp-program.component';
 import { InviewsGuard } from '@v2/inviews/guards/inviews.guard';
 
 const routes: Routes = [
@@ -41,10 +40,6 @@ const routes: Routes = [
 		path: 'terms-and-conditions',
 		component: AuthLayoutComponent,
 		children: [{ path: '', component: TermsOfServiceComponent }],
-	},
-	{
-		path: 'kabi-gdp-program',
-		component: KabiGdpProgramComponent,
 	},
 	{
 		path: 'admin',

@@ -7,6 +7,7 @@
 >
 	<ng-template #itemTemplate>
 		<hyr-search-schema-builder
+			#jobsSharedOffersFilterBuilder
 			[withDynamicFilter]="false"
 			[searchSchema]="jobsSharedOffersSchema"
 			(resetSearch)="reset($event)"
@@ -30,6 +31,10 @@
 				<hyr-button
 					class="align-self-end"
 					label="talent_acquisition.export_to_excel"
+					icon="ri-file-excel-2-fill fs-20"
+					size="btn-lg"
+					class="w-lg-100"
+					[block]="true"
 					(clicked)="exportExcel()"
 					type="btn-outline-primary"
 				></hyr-button> </ng-template

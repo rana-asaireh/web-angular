@@ -1,8 +1,8 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column benefits-container" *ngIf="benefits">
+		<div class="d-flex flex-column benefits-container pt-3" *ngIf="calculatedBenefits">
 			<div
-				*ngFor="let benefit of benefits; let index = index; let last = last"
+				*ngFor="let benefit of calculatedBenefits.all_benefits; let index = index; let last = last"
 				[ngClass]="{ 'border-bottom pb-3 mb-3': !last }"
 			>
 				<div class="d-flex justify-content-between w-100">
@@ -10,13 +10,10 @@
 						<div class="font-weight-bold text-headings">
 							{{ 'settings.offer_settings.benefit' | translate }} {{ index + 1 }}
 						</div>
-						<div class="fs-14" *ngFor="let jobBenefit of benefit.benefits">
+						<div class="fs-14 mr-2" *ngFor="let jobBenefit of benefit.benefits">
 							<div>
 								<span class="text-color fs-14 font-weight-bold text-capitalize">
-									{{ jobBenefit.name }} :
-								</span>
-								<span class="text-color fs-14">
-									{{ jobBenefit.value | number: '1.0-2' }} {{ currency }}
+									{{ jobBenefit.name }} : {{ jobBenefit.value | number: '1.0-2' }} {{ currency }}
 									{{ jobBenefit.percentage ? '(' + jobBenefit.percentage + ')' : '' }}
 								</span>
 							</div>
@@ -39,7 +36,13 @@
 							</div>
 						</div>
 					</div>
-					<hyr-button (clicked)="activeModal.close(benefit)" label="others.select"> </hyr-button>
+					<hyr-button
+						(clicked)="activeModal.close({benefits : benefit,defaultBenefits : calculatedBenefits?.default_all_benefits?.[index]})"
+						label="others.select"
+						type="btn-secondary"
+						size="btn-lg"
+					>
+					</hyr-button>
 				</div>
 			</div>
 		</div>

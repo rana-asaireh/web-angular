@@ -10,14 +10,12 @@ import { JobPostListService } from '../job-post-list.service';
 	styleUrls: ['./job-post-item.component.scss'],
 })
 export class JobPostItemComponent implements OnInit {
-	@Input() type = '';
 	@Input() received = false;
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() userOrgStructures: OrgStructure[] = [];
-	@Input() websiteSettings: any = null;
 	@Output() editJobPostItem: EventEmitter<EditJobPostEvent> = new EventEmitter();
 	@Output() deleteJobPostItem: EventEmitter<JobPost> = new EventEmitter();
 	@Output() jobPostUpdated = new EventEmitter<any>();

@@ -96,7 +96,7 @@ export class ListComponent implements OnInit, OnChanges {
 			this.searchQuery = { status: this.selectedFilter, name: queryParams?.term || '' };
 			this.searchInputValue = queryParams?.term || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadItems();
+			this.loadItems({ page: +(params.get('page') || '1') });
 		});
 		this.initRoles();
 		this.dictionaryService.getAllLanguages().subscribe(result => {
@@ -115,12 +115,12 @@ export class ListComponent implements OnInit, OnChanges {
 		}
 	}
 
-	loadItems(): void {
+	loadItems(params?: { page: number }): void {
 		this.listService
 			.getList(
 				this.apiPathsObject,
 				{
-					page: this.paginationService.pagination.page || 1,
+					page: params?.page || this.paginationService.pagination.page || 1,
 					name: this.searchQuery.name,
 					status: this.searchQuery.status,
 					start_with: this.startWith,
@@ -198,12 +198,11 @@ export class ListComponent implements OnInit, OnChanges {
 				field.value = '';
 			});
 
+			const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
+				dropdown_value: this.translate.instant(this.headerTitle),
+			});
 			this.dropdownValuesPopupService
-				.openCreatePopup(
-					this.translate.instant('settings.dropdown_values.add'),
-					[...extraInputFields, nameFields],
-					this.extraFields,
-				)
+				.openCreatePopup(translateTitle, [...extraInputFields, nameFields], this.extraFields)
 				.result.then(
 					(result: any) => {
 						let objectToSave = {};

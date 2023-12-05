@@ -195,7 +195,7 @@
 				[ngClass]="{ ' pb-3': last }"
 				*ngFor="let inputControl of inputValues.controls; let index = index; let last = last"
 			>
-				<div class="d-flex align-items-center justify-content-between">
+				<div class="d-flex align-items-center justify-content-between mb-2">
 					<div class="text-heading">{{ 'settings.form_builder.choices_list' | translate }}</div>
 
 					<div class="d-flex justify-content-end mb-1" *ngIf="this.inputValues.length > 1">
@@ -258,12 +258,14 @@
 				<hyr-dynamic-input-painter [inputData]="withBar" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 			</div>
 		</div>
-		<hyr-button
-			label="settings.form_builder.insert_choice"
-			type="btn-secondary"
-			(clicked)="insertAnswer()"
-			*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"
-		></hyr-button>
+		<div class="d-flex justify-content-end">
+			<hyr-button
+				label="settings.form_builder.insert_choice"
+				type="btn-secondary"
+				(clicked)="insertAnswer()"
+				*ngIf="!inputData?.pre_defined && !inputData?.validations?.isBoolean"
+			></hyr-button>
+		</div>
 	</div>
 	<div
 		class="col-md-12 mt-3 px-0"

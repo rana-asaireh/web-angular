@@ -335,6 +335,7 @@ export class AuthService {
 				loginUrl: ssoProvider.required_fields.login_url,
 				logoutUrl: ssoProvider.required_fields.logout_url,
 				skipIssuerCheck: true,
+				requireHttps: false,
 			};
 			this.oAuthService.configure(authCodeFlowConfig);
 			this.oAuthService
@@ -547,5 +548,18 @@ export class AuthService {
 
 	navigateToDefaultPage(): void {
 		this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+	}
+
+	toggleUser(): Observable<UserData> {
+		return this.http.post<UserData>(apiPaths.auth.toggleUser, {}).pipe(
+			map((userData: EncryptedUserData | UserData) => {
+				const token = userData.token;
+				userData = this.prepareUserData(userData);
+				this.currentUserService.setUserData(userData, true);
+				this.currentUserService?.setToken(token);
+				location.replace(this.currentUserService.getUserDefaultPage());
+				return { user: userData.user, token };
+			}),
+		);
 	}
 }

@@ -26,7 +26,7 @@
 				<span
 					*ngIf="approver?.approved === SHARED_ITEM_STATUS.REJECTED"
 					(click)="reasonClicked.emit()"
-					class="cursor-pointer font-weight-bolder text-black"
+					class="cursor-pointer"
 				>
 					({{ 'talent_acquisition.reason' | translate }} {{ 'others.question_mark' | translate }})
 				</span>

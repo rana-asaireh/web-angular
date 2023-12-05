@@ -39,14 +39,14 @@
 				</span></ng-template
 			>
 			<ng-template #itemTemplate>
-				<hyr-dashboard-info-card
+				<hyr-analytics-info-card
 					[info]="{
 						count: allData?.total_published_jobs,
 						description: 'dashboard.no_of_published_jobs',
 						rounded: true
 					}"
 				>
-				</hyr-dashboard-info-card>
+				</hyr-analytics-info-card>
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 					<hyr-info-with-icon
 						class="col-xl-6 col-12"
@@ -92,13 +92,13 @@
 
 				<hr class="mx-n3" />
 				<h6 class="mb-3">{{ 'dashboard.active_jobs_ageing_v2' | translate }}</h6>
-				<hyr-dashboard-info-card
+				<hyr-analytics-info-card
 					[info]="{
 						count: allData?.job_analysis?.total?.active_count,
 						description: 'dashboard.no_of_active_jobs',
 						rounded: true
 					}"
-				></hyr-dashboard-info-card>
+				></hyr-analytics-info-card>
 				<div class="mt-3">
 					<hyr-gradient-bar [data]="allData?.active_jobs_ageing"></hyr-gradient-bar>
 				</div>
@@ -112,13 +112,13 @@
 				</span></ng-template
 			>
 			<ng-template #itemTemplate>
-				<hyr-dashboard-info-card
+				<hyr-analytics-info-card
 					[info]="{
 						count: allData?.job_analysis?.active_vacancies_breakdown?.number_of_vacancies,
 						description: 'dashboard.no_of_vacancies',
 						rounded: true
 					}"
-				></hyr-dashboard-info-card>
+				></hyr-analytics-info-card>
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 					<hyr-info-with-icon
 						class="col-12"
@@ -200,7 +200,7 @@
 				><span class="font-weight-bolder">{{ 'dashboard.expired_jobs_status' | translate }}</span></ng-template
 			>
 			<ng-template #itemTemplate>
-				<hyr-dashboard-info-card
+				<hyr-analytics-info-card
 					[info]="{
 						count: allData?.job_analysis?.expired_vacancies_breakdown?.number_of_vacancies,
 						description: 'dashboard.no_of_expired_jobs',
@@ -208,7 +208,7 @@
 						countTextColor: 'text-danger',
 						rounded: true
 					}"
-				></hyr-dashboard-info-card>
+				></hyr-analytics-info-card>
 
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 					<hyr-info-with-icon
@@ -235,12 +235,12 @@
 				<hr class="mx-n3" />
 				<div>
 					<h6 class="mb-3">{{ 'dashboard.candidate_searches' | translate }}</h6>
-					<hyr-dashboard-info-card
+					<hyr-analytics-info-card
 						[info]="{
 							count: allData?.search?.total_searches,
 							description: 'dashboard.no_of_candidate_searches_run'
 						}"
-					></hyr-dashboard-info-card>
+					></hyr-analytics-info-card>
 				</div>
 				<div class="d-flex justify-content-between align-items-baseline mt-3">
 					<h6 class="mb-3">{{ 'dashboard.top_keywords_searched' | translate }}</h6>
@@ -340,36 +340,36 @@
 				</div>
 				<div class="border-right my-n3"></div>
 				<div class="d-flex flex-wrap row-gap-1 w-100 pt-3 pt-xl-0 px-xl-2">
-					<hyr-dashboard-info-card
+					<hyr-analytics-info-card
 						class="col-12 col-lg-6 px-xl-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.total_number_of_views,
 							description: 'dashboard.total_no_of_job_views',
 							countTextColor: 'text-heading'
 						}"
-					></hyr-dashboard-info-card>
-					<hyr-dashboard-info-card
+					></hyr-analytics-info-card>
+					<hyr-analytics-info-card
 						class="col-12 col-lg-6 px-xl-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.job_applications,
 							description: 'dashboard.total_no_of_applications'
 						}"
-					></hyr-dashboard-info-card>
-					<hyr-dashboard-info-card
+					></hyr-analytics-info-card>
+					<hyr-analytics-info-card
 						class="col-12 col-lg-6 px-xl-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.avg_views_per_job_post,
 							description: 'dashboard.avg_no_of_views_job'
 						}"
-					></hyr-dashboard-info-card>
-					<hyr-dashboard-info-card
+					></hyr-analytics-info-card>
+					<hyr-analytics-info-card
 						class="col-12 col-lg-6 px-xl-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.avg,
 							description: 'dashboard.avg_no_of_applications_job'
 						}"
-					></hyr-dashboard-info-card>
-					<hyr-dashboard-info-card
+					></hyr-analytics-info-card>
+					<hyr-analytics-info-card
 						class="col-12 px-xl-2"
 						[isCentered]="true"
 						[info]="{
@@ -377,7 +377,7 @@
 							description: 'dashboard.application_ratio',
 							postfix: '%'
 						}"
-					></hyr-dashboard-info-card>
+					></hyr-analytics-info-card>
 				</div>
 			</div>
 		</ng-template>
@@ -392,12 +392,12 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex flex-wrap flex-lg-nowrap no-gutters row-gap-2">
 						<div class="mr-5">
-							<hyr-dashboard-info-card
+							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.jobs_by_country_total_count,
 									description: 'dashboard.no_of_jobs_by_countries'
 								}"
-							></hyr-dashboard-info-card>
+							></hyr-analytics-info-card>
 						</div>
 						<div
 							class="d-flex flex-wrap flex-xxl-nowrap ml-auto justify-content-end row-gap-2 flex-grow-1 no-gutters"
@@ -531,27 +531,11 @@
 					><span class="font-weight-bolder">{{ 'dashboard.by_gender' | translate }}</span></ng-template
 				>
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-wrap no-gutters row-gap-2">
-						<div
-							[ngClass]="[isLast ? '' : 'col-xxl-6']"
-							class="col-12 px-1"
-							*ngFor="let gender of percentagesGender; let isLast = last"
-						>
-							<div
-								[ngClass]="[gender?.class ?? '']"
-								class="d-flex p-3 align-items-center gap-1 rounded-lg"
-							>
-								<i
-									class="fs-45"
-									[ngClass]="[gender?.iconClass?.color ?? '',gender?.iconClass?.icon ?? '']"
-								></i>
-								<div>
-									<p class="font-weight-bold fs-34 mb-1">{{ gender?.percentage }}%</p>
-									<p class="m-0">{{ gender?.key }}</p>
-								</div>
-							</div>
-						</div>
-					</div>
+					<hyr-gender-cards
+						[genderData]="this.allData?.percentages?.applications?.gender"
+						[total]="this.allData?.percentages?.total"
+					>
+					</hyr-gender-cards>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
@@ -575,7 +559,7 @@
 				>
 					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 						<ng-template #itemTemplate>
-							<hyr-dashboard-info-card
+							<hyr-analytics-info-card
 								[info]="{
 									count: jobDetail.total,
 									description: jobDetail.description,
@@ -592,7 +576,7 @@
 										></i>
 									</div>
 								</ng-template>
-							</hyr-dashboard-info-card>
+							</hyr-analytics-info-card>
 						</ng-template>
 					</hyr-primary-card-wrapper>
 				</div>
@@ -703,35 +687,10 @@
 					<span class="font-weight-bolder">{{ 'dashboard.recruitment_metrics' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-scrollable-container-wrapper *ngIf="allData?.funnel_analytics?.length">
-						<ng-template #itemTemplate>
-							<div class="d-flex flex-wrap no-gutters p-3" style="max-height: 300px">
-								<div
-									class="col-12 p-2"
-									[ngClass]="[last && index % 2 === 0 ? '' : 'col-lg-6']"
-									*ngFor="let item of allData?.funnel_analytics; let last = last; let index = index"
-								>
-									<hyr-dashboard-info-card
-										class="rounded-lg"
-										[info]="{
-											count: item?.percentage,	
-											countTextColor: item.order === STAGE_ORDER.UNSUCCESSFUL ? 'text-danger' : '',
-											description: item?.translations?.[currentLang]?.name,
-											postfix: '%',
-											background: item.order === STAGE_ORDER.UNSUCCESSFUL ? 'bg-danger-100' : undefined,
-											rounded: true
-										}"
-									></hyr-dashboard-info-card>
-								</div>
-							</div>
-						</ng-template>
-					</hyr-scrollable-container-wrapper>
-					<hyr-no-results-found
-						[withMinVH100]="false"
-						[withPadding]="true"
-						[noResultsFound]="!allData?.funnel_analytics?.length"
-						*ngIf="!allData?.funnel_analytics?.length"
-					></hyr-no-results-found>
+					<hyr-cards-with-percentages
+						[data]="allData?.funnel_analytics"
+						[currentLang]="currentLang"
+					></hyr-cards-with-percentages>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>

@@ -14,6 +14,21 @@
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
+	<hyr-primary-card-wrapper
+		[withH100]="true"
+		[showHeader]="false"
+		class="flex-grow-1"
+		*ngIf="canShowAddSurveysButton() && editableMode"
+	>
+		<ng-template #itemTemplate>
+			<hyr-button
+				[label]="'talent_acquisition.add_surveys' | translate"
+				(clicked)="openAddSurveyModal()"
+				type="btn-secondary"
+			>
+			</hyr-button>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 
 	<hyr-bulk-interview
 		*ngIf="isInterviewActionVisible && !hasActiveInterview"
@@ -29,9 +44,11 @@
 		[editableMode]="editableMode"
 		[jobPost]="jobPost"
 		[isLoading]="isLoading"
+		[fullWidth]="true"
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
 		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
+		class="h-100"
 	>
 	</hyr-bulk-interview>
 
@@ -79,6 +96,7 @@
 		[jobPost]="jobPost"
 		[activeAssessment]="activeAssessment"
 		[editMode]="assessmentEditMode"
+		class="h-100"
 	>
 	</hyr-assessment-action-form>
 
@@ -97,17 +115,20 @@
 		(downloadReport)="downloadInviewsReport()"
 		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
 	></hyr-inviews-action-form>
-
-	<hyr-primary-card-wrapper [showHeader]="false" class="mt-auto pt-4">
+	<hyr-shared-action
+		class="flex-grow-1"
+		*ngIf="isProfileApprovalActionVisible"
+		[application]="application"
+		[stageToView]="stageToView"
+		[editableMode]="editableMode"
+		[jobPost]="jobPost"
+		(refreshApplicant)="refreshApplicant.emit({})"
+		[websiteSettings]="websiteSettings"
+	>
+	</hyr-shared-action>
+	<hyr-primary-card-wrapper [showHeader]="false" class="pt-4">
 		<ng-template #itemTemplate>
 			<div class="row no-gutters">
-				<hyr-button
-					*ngIf="canShowAddSurveysButton() && editableMode"
-					[label]="'talent_acquisition.add_surveys' | translate"
-					(clicked)="openAddSurveyModal()"
-				>
-				</hyr-button>
-
 				<div class="col-12">
 					<div *ngIf="canShowAddSurveysButton()" class="mb-3">
 						<hyr-survey-table
@@ -115,16 +136,6 @@
 							[addSurveyClicked]="addSurveyClicked"
 						></hyr-survey-table>
 					</div>
-					<hyr-shared-action
-						*ngIf="isProfileApprovalActionVisible"
-						[application]="application"
-						[stageToView]="stageToView"
-						[editableMode]="editableMode"
-						[jobPost]="jobPost"
-						(refreshApplicant)="refreshApplicant.emit({})"
-						[websiteSettings]="websiteSettings"
-					>
-					</hyr-shared-action>
 
 					<div class="d-flex flex-wrap justify-content-md-end gap-1">
 						<hyr-button
@@ -137,6 +148,7 @@
 							[label]="'talent_acquisition.back_to_stage' | translate: { stage: previousStage?.translations?.[cuurentLanguage]?.name || previousStage?.name }"
 							(clicked)="moveToThePreviousStage()"
 							[disabled]="isLoading"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -149,6 +161,7 @@
 								editableMode &&
 								!activeInterview?.shared_with_approvers
 							"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -161,6 +174,7 @@
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: nextStage?.translations?.[cuurentLanguage]?.name || nextStage?.name }"
 							(clicked)="moveToTheNextStage()"
 							[disabled]="isLoading"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -176,6 +190,7 @@
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
@@ -191,9 +206,12 @@
 									? 'talent_acquisition.re_invite_to_assessment'
 									: 'talent_acquisition.invite_to_assessment'
 							"
+							size="btn-lg"
 						>
 						</hyr-button>
 						<hyr-button
+							type="btn-secondary"
+							size="btn-lg"
 							[label]="'talent_acquisition.move_to_stage' | translate: { stage: unsuccessfulStage?.translations?.[cuurentLanguage]?.name || unsuccessfulStage?.name }"
 							(clicked)="openMoveToUnsuccessfulModal()"
 							*ngIf="

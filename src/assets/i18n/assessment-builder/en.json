@@ -2,9 +2,7 @@
     "assessment_builder": {
         "assessment_builder": "Assessment Builder",
         "delete_assessment_confirmation_title": "Delete Assessment",
-        "restore_assessment_confirmation_title": "Restore Assessment",
         "delete_assessment_confirmation_body": "Are you sure you want to delete this assessment?",
-        "delete_question_confirmation_title": "Delete Question",
         "delete_question_confirmation_body": "Are you sure you want to delete this question?",
         "assessment_deleted_successfully": "Assessment Deleted Successfully",
         "assessment_restored_successfully": "Assessment Restored Successfully",
@@ -39,7 +37,11 @@
             },
             "create_new":"Create New",
             "questions":"Questions",
-            "question_num":"Question {{num}}"
+            "question_num":"Question {{num}}",
+            "create_new_assesment": "Create New Assessment",
+            "update_assesment":"Update Assessment",
+            "start_time":"Start Time",
+            "end_time":"End Time"
         }
     }
 }

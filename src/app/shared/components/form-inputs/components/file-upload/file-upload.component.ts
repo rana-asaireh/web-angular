@@ -12,7 +12,7 @@ import {
 	ViewChild,
 } from '@angular/core';
 import { InputBase } from '../../input-base';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { UploaderCaptions, ValidationError } from 'ngx-awesome-uploader';
 import { FileUploadAdapter } from './file-upload.adapter';
@@ -73,7 +73,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private sanitizer: DomSanitizer,
 	) {
@@ -240,5 +240,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 
 	ngOnDestroy(): void {
 		this.closeListenerSubscription?.unsubscribe();
+	}
+	get field(): AbstractControl | null {
+		return this.form.get(this.input.key);
 	}
 }

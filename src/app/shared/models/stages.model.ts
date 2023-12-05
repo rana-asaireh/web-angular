@@ -2,6 +2,7 @@ import { DynamicInput } from './dynamic-input.model';
 import { Translation } from '@shared/models/translations.model';
 import { User } from './user.model';
 import { OfferLetter } from './hiring-offer.model';
+import { AlertTemplate } from './templates';
 
 export interface Stage {
 	total_job_applications?: number;
@@ -35,6 +36,13 @@ export interface Stage {
 	skip_candidate_action?: boolean;
 	all_approvers_signature_required?: boolean;
 	salary_to_be_offered?: boolean;
+	custom_emails?: CustomEmail[];
+}
+
+export interface CustomEmail {
+	action: string;
+	send_to: string;
+	email_list?: { email: string | AlertTemplate; level?: number }[];
 }
 
 export interface StagesList {
@@ -111,6 +119,7 @@ export interface CheckListItem {
 	current_approver: Approver;
 	level1_incharge?: string[];
 	level2_incharge?: string[];
+	custom_emails?: CustomEmail[];
 }
 
 export interface ActionCategory {
@@ -128,6 +137,7 @@ export interface StageTemplate {
 	name: string;
 	translations: Translation;
 	deleted?: boolean;
+	created_at?: string;
 }
 
 export interface StageTemplateList {
@@ -166,13 +176,14 @@ export interface StageDto {
 	on_site_candidate_signature: boolean;
 	order: number;
 	cc_stakeholders_on_reject: boolean;
-	allowed_joining_days: boolean;
+	allowed_joining_days: number[];
 	stage_template?: string;
 	offer_letters: string[];
 	salary_scale_approvers: boolean;
 	skip_candidate_action: boolean;
 	all_approvers_signature_required: boolean;
 	salary_to_be_offered: boolean;
+	custom_emails?: CustomEmail[];
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;

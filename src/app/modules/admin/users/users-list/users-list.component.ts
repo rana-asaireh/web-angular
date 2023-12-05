@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { UsersList, User } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -16,12 +16,14 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { usersSchema } from '@v2/search/schemas/users-schema';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
 	styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
+	@ViewChild('usersFilterBuilder') usersFilterBuilder!: SearchSchemaBuilderComponent;
 	usersList!: UsersList;
 	websiteSettings!: WebsiteSettings;
 	searchLoading = false;
@@ -155,6 +157,7 @@ export class UsersListComponent implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.usersFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadUsers();
 		}

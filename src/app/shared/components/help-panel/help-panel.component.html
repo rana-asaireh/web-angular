@@ -5,7 +5,7 @@
 >
 	<ng-template #itemTemplate>
 		<ul class="p-0 list-unstyled">
-			<li class="border-bottom p-3">
+			<li class="border-bottom p-3" *ngIf="isDefaultAuthVisible">
 				<div class="d-flex flex-column">
 					<span class="font-weight-bold fs-14 mb-3">{{ 'others.create_strong_password' | translate }}</span>
 					<span class="fs-14 mb-3">{{ 'others.strong_password_intro' | translate }}</span>
@@ -17,13 +17,13 @@
 					</ul>
 				</div>
 			</li>
-			<li class="border-bottom p-3">
+			<li class="border-bottom p-3" *ngIf="isDefaultAuthVisible">
 				<div class="d-flex flex-column">
 					<span class="font-weight-bold fs-14 mb-3">{{ 'others.avoid_password_reuse' | translate }}</span>
 					<span class="fs-14 mb-3">{{ 'others.avoid_password_reuse_warning' | translate }}</span>
 				</div>
 			</li>
-			<li class="border-bottom p-3">
+			<li class="border-bottom p-3" *ngIf="isDefaultAuthVisible">
 				<div class="d-flex flex-column">
 					<span class="font-weight-bold fs-14 mb-3">{{
 						'others.changing_your_password_periodically' | translate

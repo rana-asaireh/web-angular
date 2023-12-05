@@ -1,45 +1,27 @@
-import { AfterViewInit, Component, ContentChild, ElementRef, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { MainNavMenuService } from '../main-nav-menu/main-nav-menu.service';
+import { AfterViewInit, Component, ContentChild, ElementRef, TemplateRef, ViewChild } from '@angular/core';
 
 @Component({
 	selector: 'hyr-stepper',
 	templateUrl: './stepper.component.html',
 	styleUrls: ['./stepper.component.scss'],
 })
-export class StepperComponent implements OnInit, AfterViewInit {
-	leftDisabled = false;
-	rightDisabled = false;
+export class StepperComponent implements AfterViewInit {
 	@ViewChild('stagesListContainer') stagesListContainer!: ElementRef;
-	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
-	constructor(private mainNavMenu: MainNavMenuService) {}
+	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<ElementRef>;
+	leftDisabled = true;
+	rightDisabled = true;
+	constructor() {}
 
-	ngOnInit(): void {
-		this.mainNavMenu.displayMainNav$.subscribe(navBarStatus => {
-			this.updateContainerWidth(window.innerWidth, navBarStatus);
-		});
-	}
-	ngAfterViewInit(): void {
-		this.updateContainerWidth(window.innerWidth);
-		setTimeout(() => {
-			this.checkScroll();
-		}, 1000);
-	}
-
-	onResize($event: any): void {
-		this.updateContainerWidth($event.target.innerWidth);
+	ngAfterViewInit() {
+		/* Note: If the passed data is fetched or need sometime to be available
+		make sure to add ngIf with the condition of this data to properly checkScroll(show arrows)
+		ex: <hyr-stepper *ngIf='data?.length'></hyr-stepper>
+		*/
 		this.checkScroll();
 	}
-	updateContainerWidth(
-		value: number,
-		navBarStatus?: boolean,
-		sideBarStatus: boolean = this.mainNavMenu.hideSlider,
-	): void {
-		const isSideBarClosed = navBarStatus || localStorage.getItem('navbarStatus') === 'true';
-		if (this.stagesListContainer) {
-			this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${value}px - ( 6rem + ${
-				isSideBarClosed ? 48 : 202
-			}px + ${!sideBarStatus ? 316 : 0}px))`;
-		}
+
+	onResize(): void {
+		this.checkScroll();
 	}
 
 	scrollLeft(): void {

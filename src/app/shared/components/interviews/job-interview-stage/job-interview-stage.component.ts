@@ -1,4 +1,15 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+	Component,
+	ContentChild,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+	TemplateRef,
+	ViewChild,
+} from '@angular/core';
 import { Applicant, InterviewSlotGET, JobSeeker } from '@shared/models/applicant';
 import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
 import { InterviewGETModel, Slot, RescheduleInterviewBody } from '@shared/models/interview.model';
@@ -27,6 +38,7 @@ import { getClickableLink } from '@shared/utilities/url';
 
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { InterviewDateTimePopUpComponent } from '../interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -34,7 +46,7 @@ import { InterviewService } from 'src/app/modules/admin/talent-acquisition/servi
 	styleUrls: ['./job-interview-stage.component.scss'],
 	providers: [DatePipe],
 })
-export class JobInterviewStageComponent implements OnInit {
+export class JobInterviewStageComponent implements OnInit, OnChanges {
 	@Input() jobItem!: Applicant;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	@Input() approver!: Admin | JobSeeker;
@@ -42,6 +54,14 @@ export class JobInterviewStageComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
 	@Input() easyApproval = false;
 	@Input() canRescheduleInterview = false;
+	@Input() rejectedInterview = false;
+	@Input() acceptedInterview = false;
+	@ContentChild('rejectAcceptInterviewButton') rejectAcceptInterviewButtonRef!: TemplateRef<any>;
+	@Output() rejectAcceptInterviewDefault: EventEmitter<any> = new EventEmitter();
+	@ViewChild('interviewDateTimePopup') interviewDateTimePopup: any;
+	selectedInterview: InterviewGETModel | null = null;
+	dateTimeDetailsForInterviewModalReference: any;
+
 	RESCHEDULE_INTERVIEW_STATUS = RESCHEDULE_INTERVIEW_STATUS;
 	isLoading = false;
 	interviewEndTime!: Date;
@@ -87,6 +107,16 @@ export class JobInterviewStageComponent implements OnInit {
 		public locationsService: LocationsService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
+	}
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.acceptedInterview?.currentValue) {
+			this.acceptInterview();
+			this.rejectAcceptInterviewDefault.emit();
+		}
+		if (changes?.rejectedInterview?.currentValue) {
+			this.rejectInterview();
+			this.rejectAcceptInterviewDefault.emit();
+		}
 	}
 
 	ngOnInit(): void {
@@ -170,7 +200,7 @@ export class JobInterviewStageComponent implements OnInit {
 				value: false,
 				label: '',
 				config: {
-					classes: 'flex-column',
+					vertical: true,
 					values: this.slots.map((slot: Slot) => {
 						return {
 							value: slot._id,
@@ -187,6 +217,14 @@ export class JobInterviewStageComponent implements OnInit {
 				this.interview.details.timezone,
 			);
 		}
+	}
+	openTimeDetailsForInterview(interview: InterviewGETModel): void {
+		const interviewDateTimePopUp = this.modalService.open(InterviewDateTimePopUpComponent);
+		interviewDateTimePopUp.componentInstance.timeSlots = interview.slots;
+		interviewDateTimePopUp.result.then(
+			() => {},
+			() => {},
+		);
 	}
 
 	rescheduleInterview(): void {
@@ -254,6 +292,8 @@ export class JobInterviewStageComponent implements OnInit {
 				ariaLabelledBy: 'modal-basic-title',
 				centered: true,
 			});
+			modalReference.componentInstance.submitLabel = 'others.accept';
+			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.componentInstance.header = this.translate.instant(
 				'job_seeker.accept_interview_confirmation_title',
 			);

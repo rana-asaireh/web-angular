@@ -166,6 +166,7 @@ export interface CurrentStage {
 	inviews_job: string;
 	by: string;
 	at: Date;
+	stage_clone: Stage;
 }
 
 export interface Stage2 {
@@ -238,6 +239,7 @@ export interface Applicant {
 	recruiter?: string[];
 	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: Stage[]; reason?: string; by: string };
 	uploaded_by_agency?: UploadedByAgency;
+	matching_score?: number;
 }
 
 export interface UploadedBy {
@@ -331,4 +333,13 @@ export interface ApplicantDocument {
 	created_by: User;
 	roles: string;
 	translations: Translation;
+}
+
+export interface sharedApplication {
+	reason: string;
+	accepted?: boolean;
+	by?: string;
+	at: string;
+	stage: string;
+	shared_at: string;
 }

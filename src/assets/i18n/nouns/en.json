@@ -1,0 +1,9 @@
+{
+    "nouns": {
+        "year": {
+            "none": "",
+            "singular": "1 Year",
+            "plural": "{{count}} Years"
+        }
+    }
+}

@@ -37,7 +37,7 @@ export class SortingCriteriaFormComponent implements OnChanges {
 	keyReference = 0;
 	mainPercent: DynamicInput = {
 		key: 'main_percent',
-		label: 'settings.sorting_criteria.percent',
+		label: 'settings.sorting_criteria.percent_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,

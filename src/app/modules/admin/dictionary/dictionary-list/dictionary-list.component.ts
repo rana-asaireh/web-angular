@@ -15,9 +15,11 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { dictionarySchema } from '../schemas/dictionary-schema';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -32,9 +34,12 @@ export class DictionaryListComponent implements OnInit {
 	category = '';
 	dictionaryItemsList!: CategoryDictionaryItemsGetModel;
 	searchQuery = '';
-	form: FormGroup = new FormGroup({});
 	noResultsFound = false;
 	languages: DictionaryLanguage[] = [];
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter_new' };
+	dictionarySchema = dictionarySchema;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -43,9 +48,9 @@ export class DictionaryListComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private route: ActivatedRoute,
-		private leftNavService: MainNavMenuService,
 		public paginationService: PaginationService,
 		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -53,20 +58,17 @@ export class DictionaryListComponent implements OnInit {
 		this.canEdit = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_UPDATE);
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_DELETE);
 		this.canSync = this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_SYNC);
+		this.route.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search query from url if exist
+			const queryParams = this.route.snapshot.queryParams;
+			this.searchQuery = queryParams?.term || '';
+			this.category = queryParams?.category || '';
 
-		this.route.paramMap.subscribe((param: ParamMap) => {
-			this.category = param.get('category') as string;
-			this.form.reset();
-			this.route.queryParamMap.subscribe((params: ParamMap) => {
-				// read selected filter or search query from url if exist
-				const queryParams = this.route.snapshot.queryParams;
-				this.searchQuery = queryParams?.term || '';
-
-				this.paginationService.pagination.page = +(params.get('page') || '1');
-				this.loadDictionaryItems(this.paginationService.pagination.page);
-			});
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadDictionaryItems(this.paginationService.pagination.page);
 		});
 		this.getAllLanguages();
+		this.getWebsiteSettings();
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
@@ -96,6 +98,7 @@ export class DictionaryListComponent implements OnInit {
 	openEditDictionaryModal(dictionaryItem: DictionaryItemGetModel): void {
 		const formValue = {
 			key: dictionaryItem.key,
+			category: dictionaryItem.category,
 		};
 		dictionaryItem.value.forEach(langValue => {
 			formValue[langValue.lang._id] = langValue.value;
@@ -106,10 +109,10 @@ export class DictionaryListComponent implements OnInit {
 	createDictionaryItem(formValue: any): void {
 		const requests: Observable<any>[] = [];
 		Object.keys(formValue).forEach(formValueKey => {
-			if (formValueKey !== 'key') {
+			if (formValueKey !== 'key' && formValueKey !== 'category') {
 				const dictionaryEntry: Dictionary = {
 					lang: formValueKey,
-					category: this.category,
+					category: formValue.category,
 					key: formValue.key,
 					value: formValue[formValueKey],
 				};
@@ -131,7 +134,7 @@ export class DictionaryListComponent implements OnInit {
 		this.languages.forEach(language => {
 			const dictionaryEntry: Dictionary = {
 				lang: language._id,
-				category: this.category,
+				category: dictionaryItem.category,
 				key: dictionaryItem.key,
 				value: formValue[language._id],
 			};
@@ -158,6 +161,7 @@ export class DictionaryListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			'settings.dictionary.delete_dictionary_confirmation_body',
 		);
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.result
 			.then(
 				() => {
@@ -183,7 +187,12 @@ export class DictionaryListComponent implements OnInit {
 
 	loadDictionaryItems(page?: number): void {
 		this.dictionaryService
-			.getItemsByCategory(this.category, { sort: 'key:asc', page: page || 1, term: this.searchQuery })
+			.getTranslations({
+				sort: 'category:asc,key:asc',
+				page: page || 1,
+				term: this.searchQuery,
+				category: this.category,
+			})
 			.subscribe(res => {
 				this.dictionaryItemsList = res;
 				this.noResultsFound = !res.docs.length;
@@ -202,8 +211,6 @@ export class DictionaryListComponent implements OnInit {
 				{ classname: 'bg-success text-light' },
 			);
 			this.refreshTranslations();
-			// let left-nav component reload dictionary categories after sync
-			this.leftNavService.reloadDictionaryCategories();
 			this.loadDictionaryItems();
 		});
 	}
@@ -223,6 +230,12 @@ export class DictionaryListComponent implements OnInit {
 	getAllLanguages(): void {
 		this.dictionaryService.getAllLanguages().subscribe(data => {
 			this.languages = data;
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
 		});
 	}
 

@@ -15,18 +15,21 @@ export class FixedMonthlyCashFormComponent implements OnInit {
 	siteAllowance = new TextBox({
 		key: 'site_allowance',
 		label: 'internal_database.site_allowance',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: { min: 0 },
 	});
 	positionAllowance = new TextBox({
 		key: 'position_allowance',
 		label: 'internal_database.position_allowance',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: { min: 0 },
 	});
 	certificationAllowance = new TextBox({
 		key: 'certification_allowance',
 		label: 'internal_database.certification_allowance',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: { min: 0 },
 	});
@@ -35,8 +38,8 @@ export class FixedMonthlyCashFormComponent implements OnInit {
 		label: 'internal_database.fixed_monthly_cash',
 		type: 'number',
 		config: {
+			hideTopLabel: true,
 			isDisabled: true,
-			description: 'internal_database.fixed_monthly_cash_description',
 		},
 		validation: { min: 0 },
 	});

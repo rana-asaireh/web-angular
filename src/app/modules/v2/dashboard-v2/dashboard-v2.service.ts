@@ -15,6 +15,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { formatDate } from '@angular/common';
 import { map } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
+import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -28,34 +29,7 @@ export class DashboardV2Service {
 	) {}
 	allData?: any;
 	allDataObservable$ = new Subject();
-	GENDERS_ARABIC_TRANSLATION = { ذكر: 'Male', انثى: 'Female', 'غير محدد': 'Not Specified' };
-	GENDERS_ICON = {
-		Male: { icon: 'ri-men-fill', color: 'text-purple' },
-		Female: { icon: 'ri-women-fill', color: 'text-danger' },
-	};
-	GENDERS_CLASSES = { Male: 'bg-purple-100', Female: 'bg-danger-100', 'Not Specified': 'border' };
-	formatGenderPayload(
-		gender: any[],
-	): { key: string; percentage: number; iconClass: { icon: string; color: string }; class: string }[] {
-		return gender?.map((bucket: any) => {
-			const percentage = Number(
-				((bucket.value?.buckets[0].doc_count / this.allData?.percentages?.total) * 100).toFixed(1),
-			);
 
-			return {
-				key: bucket.value?.buckets[0].key,
-				percentage: isNaN(percentage) ? 0 : percentage,
-				iconClass:
-					(this.GENDERS_ICON?.[bucket.value?.buckets[0].key] ||
-						this.GENDERS_ICON?.[this.GENDERS_ARABIC_TRANSLATION[bucket.value?.buckets[0].key]]) ??
-					'',
-				class:
-					(this.GENDERS_CLASSES?.[bucket.value?.buckets[0].key] ||
-						this.GENDERS_CLASSES?.[this.GENDERS_ARABIC_TRANSLATION[bucket.value?.buckets[0].key]]) ??
-					'',
-			};
-		});
-	}
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
@@ -417,7 +391,7 @@ export class DashboardV2Service {
 					(isRejectedByApprovers
 						? rejectedOfferData?.approvers?.action_at
 						: rejectedOfferData?.approved_by_jobseeker.action_at) || '',
-					'dd MMM, yyyy',
+					DEFAULT_DATE_FORMAT,
 					'en-US',
 				),
 				rejection_reason:

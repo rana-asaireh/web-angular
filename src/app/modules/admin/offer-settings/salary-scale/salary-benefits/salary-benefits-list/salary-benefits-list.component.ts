@@ -44,8 +44,9 @@ export class SalaryBenefitsListComponent implements OnInit {
 	defaultCurrency = '';
 	searchQuery = { status: FilterStatusOptions.ACTIVE, name: '' };
 	SALARY_BENEFITS_TYPES_LIST = SALARY_BENEFITS;
-	currentLanguage = this.currentUserService.defaultLanguage;
+	currentLanguage = '';
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
@@ -56,7 +57,6 @@ export class SalaryBenefitsListComponent implements OnInit {
 		});
 		this.initRoles();
 		this.getWebsiteSettings();
-		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
 	getWebsiteSettings(): void {
@@ -92,7 +92,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 				? 'settings.offer_settings.are_you_sure_want_to_restore_this_benefit'
 				: 'settings.offer_settings.are_you_sure_want_to_delete_this_benefit',
 		);
-
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.result
 			.then(result => {
 				if (result) {
@@ -116,7 +116,7 @@ export class SalaryBenefitsListComponent implements OnInit {
 		return (
 			benefit?.candidate_nationalities
 				?.map((nationality: DropdownListItem) => {
-					return nationality.translations?.[this.currentLanguage]?.job_post;
+					return nationality.translations?.[this.currentLanguage]?.job_post || nationality.job_post;
 				})
 				.join(', ') || 'others.all'
 		);
