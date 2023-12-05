@@ -259,8 +259,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.formGroup.reset();
 		this.resetSearch.emit(event);
 	}
-	dropDownSearch(data: { term: string }, filterInput: DynamicInput): void {
-		this.loadingUnElasticData(data?.term, filterInput, filterInput?.dataSource, false);
+	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {
+		this.loadingUnElasticData(event?.data?.term, event.filterInput, event.filterInput?.dataSource, false);
 	}
 
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {

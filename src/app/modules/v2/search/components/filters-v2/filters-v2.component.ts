@@ -19,7 +19,7 @@ export class FiltersV2Component implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
 	@Output() dropdownScrolledToEnd = new EventEmitter();
-	@Output() filterDropDownSearch = new EventEmitter();
+	@Output() filterDropDownSearched = new EventEmitter();
 
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
@@ -59,8 +59,8 @@ export class FiltersV2Component implements OnInit {
 			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
 		});
 	}
-	dropDownSearch($event: any): void {
-		this.filterDropDownSearch.emit($event);
+	dropDownSearched($event: any): void {
+		this.filterDropDownSearched.emit($event);
 	}
 	phoneUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
