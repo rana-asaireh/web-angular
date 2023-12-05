@@ -38,11 +38,16 @@ export class GeneralInfoModalComponent implements OnInit {
 
 	formGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
+		submitLabel: 'others.submit',
+		size: '',
+		type: 'submit',
 		isSubmitButtonDisabled: false,
-		isCloseButtonShown: false,
-		isSubmitButtonShown: false,
+		isSubmitButtonShown: true,
+		isCloseButtonShown: true,
+		closeLabel: 'others.cancel',
 		title: 'job_seeker.general_information',
 	};
+
 	email: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		key: 'email',
