@@ -30,6 +30,7 @@
 			[canUpdate]="canUpdate"
 			[canDelete]="canDelete"
 			[showDeleteButton]="candidates.totalDocs === 0"
+			(deleteClicked)="deleteEvent($event)"
 		></hyr-career-fair-event-item>
 		<div class="my-2">
 			<hyr-career-fair-event-candidates [candidates]="candidates"></hyr-career-fair-event-candidates>
