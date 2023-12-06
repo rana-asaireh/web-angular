@@ -1,10 +1,9 @@
-// import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-// the index of  city (index = 3) and org_structure_units (index = 5) should not be changed or
+// the index of  city (index = 3)  should not be changed or
 // you should check the method @editDashboardSchema on JobAnalyticsComponent that depends on
-// theses indexes to have a direct indexing
+// this indexe to have a direct indexing
 
 export const getDashboardSchema = ({
 	isByUserDisabled,
@@ -167,31 +166,6 @@ export const getDashboardSchema = ({
 				},
 			] as DynamicInput[],
 		},
-
-		// {
-		// 	key: 'org_structure_units',
-		// 	label: 'org_structure_units',
-		// 	// TODO:to be optimized depending on the number of uints
-		// 	filter_inputs: [
-		// 		...new Array(10).fill(1).map(() => {
-		// 			return {
-		// 				config: { hideTopLabel: true },
-		// 				key: 'org_structure_units',
-		// 				label: '',
-		// 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		// 				answer: [],
-		// 				options: [],
-		// 				schemaConfig: {
-		// 					scrollToEndEnabled: true,
-		// 					isSearchable: true,
-		// 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
-		// 					noTranslationsPrefix: true,
-		// 					isMultipleWithSamekeys: true,
-		// 				},
-		// 			};
-		// 		}),
-		// 	] as DynamicInput[],
-		// },
 		{
 			key: 'org_structure',
 			label: 'org_structure',
@@ -206,7 +180,6 @@ export const getDashboardSchema = ({
 					schemaConfig: {
 						scrollToEndEnabled: true,
 						isSearchable: true,
-						affectedFiltersToReset: ['org_structure_units'],
 						deleteParamsWithPrefix: 'org_structure_units',
 					},
 				},

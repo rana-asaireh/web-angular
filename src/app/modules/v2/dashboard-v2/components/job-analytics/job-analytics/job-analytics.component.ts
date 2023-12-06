@@ -121,7 +121,7 @@ export class JobAnalyticsComponent implements OnInit {
 		key: 'jobs_by_country_from',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
-		placeholder: 'from',
+		placeholder: 'others.from',
 		config: {
 			hideTopLabel: true,
 			canClearAll: false,
@@ -134,7 +134,7 @@ export class JobAnalyticsComponent implements OnInit {
 		key: 'jobs_by_country_from',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
-		placeholder: 'to',
+		placeholder: 'others.to',
 		config: {
 			hideTopLabel: true,
 			canClearAll: false,
@@ -413,14 +413,11 @@ export class JobAnalyticsComponent implements OnInit {
 		});
 	}
 
-	editDashboardSchema({ isEditCity = true }: { isEditCity?: boolean }): void {
-		if (isEditCity) {
-			this.dashboardSchema[4].filter_inputs[0] = {
-				...this.dashboardSchema[4].filter_inputs[0],
-				options: [...this.cityOptions],
-			};
-			return;
-		}
+	fillCityDashboardSchema(): void {
+		this.dashboardSchema[3].filter_inputs[0] = {
+			...this.dashboardSchema[3].filter_inputs[0],
+			options: [...this.cityOptions],
+		};
 	}
 
 	generateCityOptions({ citiesList }: { citiesList: CitiesList }): void {
@@ -440,13 +437,13 @@ export class JobAnalyticsComponent implements OnInit {
 		}
 		if (!countryId) {
 			this.cityOptions = [];
-			this.editDashboardSchema({});
+			this.fillCityDashboardSchema();
 			return;
 		}
 		this.countriesAndCitiesService.getCitiesList(countryId, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(
 			citiesList => {
 				this.generateCityOptions({ citiesList });
-				this.editDashboardSchema({});
+				this.fillCityDashboardSchema();
 			},
 			() => {
 				this.cityOptions = [];
@@ -463,7 +460,6 @@ export class JobAnalyticsComponent implements OnInit {
 			orgStructure => {
 				this.selectedOrgStructure = orgStructure;
 				this.generateOrgStructuresLevels();
-				this.editDashboardSchema({ isEditCity: false });
 			},
 			() => {
 				this.orgStructureLevelSchemas = [];
@@ -473,7 +469,7 @@ export class JobAnalyticsComponent implements OnInit {
 
 	generateOrgStructuresLevels(): void {
 		const params = this.route.snapshot.queryParams;
-		const filter_inputs: DynamicInput[] = [];
+		const filterInputs: DynamicInput[] = [];
 		this.selectedOrgStructure?.levels.forEach((level: any) => {
 			const value = params[`org_structure_units_${level.name}`];
 			const schema: DynamicInput = {
@@ -492,9 +488,9 @@ export class JobAnalyticsComponent implements OnInit {
 				}),
 			};
 
-			filter_inputs.push(schema);
+			filterInputs.push(schema);
 		});
-		this.orgStructureLevelSchemas = filter_inputs;
+		this.orgStructureLevelSchemas = [...filterInputs];
 	}
 
 	sectionsFilterApiTemplate(data: {
@@ -737,7 +733,6 @@ export class JobAnalyticsComponent implements OnInit {
 	resetSearch(): void {
 		this.cityOptions = [];
 		this.orgStructureLevelSchemas = [];
-		this.editDashboardSchema({});
-		this.editDashboardSchema({ isEditCity: false });
+		this.fillCityDashboardSchema();
 	}
 }

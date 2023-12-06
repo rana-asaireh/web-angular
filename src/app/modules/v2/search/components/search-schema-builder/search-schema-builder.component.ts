@@ -38,7 +38,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() withDynamicFilter = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
-
 	@Output() resetSearch = new EventEmitter();
 
 	inputSchema: InputBase = {

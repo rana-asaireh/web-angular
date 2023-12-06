@@ -198,6 +198,5 @@ export interface SchemaConfig {
 	fullWidth?: boolean;
 	hideSubTitle?: boolean;
 	isSearchable?: boolean;
-	noTranslationsPrefix?: boolean;
 	deleteParamsWithPrefix?: string;
 }

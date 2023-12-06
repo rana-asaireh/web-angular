@@ -27,10 +27,8 @@
 								}"
 								ngbPanelToggle
 							>
-								{{
-									(!section?.schemaConfig?.noTranslationsPrefix ? 'fields_list.' : '') + section.label
-										| translate
-								}}
+								{{ 'fields_list.' + section.label | translate }}
+
 								<div *ngIf="section?.options?.length || section.type !== INPUTS_TYPES.MULTIPLE_CHOICES">
 									<span class="ri-add-line" *ngIf="!opened"> </span>
 									<span class="ri-subtract-line" *ngIf="opened"></span>
