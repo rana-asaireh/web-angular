@@ -751,6 +751,7 @@
         "download_cv":"Download CV",
         "job_approval":"Job Approval",
         "preview_offer_stage": "Preview {{stageName}}",
-        "preview_routing_doc": "Preview Routing Doc"
+        "preview_routing_doc": "Preview Routing Doc",
+        "passcode":"passcode"
     }
 }
