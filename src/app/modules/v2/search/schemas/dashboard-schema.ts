@@ -1,9 +1,6 @@
 import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-// the index of  city (index = 3)  should not be changed or
-// you should check the method @editDashboardSchema on JobAnalyticsComponent that depends on
-// this indexe to have a direct indexing
 
 export const getDashboardSchema = ({
 	isByUserDisabled,
@@ -79,9 +76,12 @@ export const getDashboardSchema = ({
 					config: { hideTopLabel: true },
 					key: 'city',
 					label: 'city',
-					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.CITIES,
 					answer: [],
-					schemaConfig: {},
+					schemaConfig: {
+						countryKey: 'country',
+					},
 					options: [],
 				},
 			] as DynamicInput[],

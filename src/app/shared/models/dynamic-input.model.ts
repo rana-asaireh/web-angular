@@ -199,4 +199,5 @@ export interface SchemaConfig {
 	hideSubTitle?: boolean;
 	isSearchable?: boolean;
 	deleteParamsWithPrefix?: string;
+	countryKey?: string;
 }

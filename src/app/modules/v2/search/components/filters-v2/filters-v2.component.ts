@@ -4,11 +4,13 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
 	CONTROLLER_TYPES,
+	DROPDOWN_VALUES,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
 	SLIDER_INITIAL_VALUES,
 } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-filters-v2',
@@ -20,11 +22,13 @@ export class FiltersV2Component implements OnInit {
 	@Input() searchData!: DynamicInput;
 	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() filterDropDownSearched = new EventEmitter();
-	@Output() dropDownSearch = new EventEmitter();
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
 	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
-	constructor(private filtersV2Service: FiltersV2Service) {}
+	DROPDOWN_VALUES = DROPDOWN_VALUES;
+
+	constructor(private filtersV2Service: FiltersV2Service, private route: ActivatedRoute) {}
+
 	ngOnInit(): void {
 		if (this.searchData.config) {
 			this.searchData.config.filterStyle = true;
@@ -109,5 +113,9 @@ export class FiltersV2Component implements OnInit {
 
 	dropdownScrolledToEndUpdated($event: any): void {
 		this.dropdownScrolledToEnd.emit($event);
+	}
+
+	getCountryId({ countryKey }: { countryKey: string }): string {
+		return this.route.snapshot.queryParams?.[countryKey];
 	}
 }

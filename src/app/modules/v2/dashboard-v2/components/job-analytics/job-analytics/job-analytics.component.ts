@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { getDashboardSchema } from '@v2/search/schemas/dashboard-schema';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
@@ -25,10 +25,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { SelectedFilterTag } from '@shared/models/tag.model';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
-import { CountriesAndCitiesService } from 'src/app/modules/admin/dropdown-values/countries-and-cities/countries-and-cities.service';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
-import { CitiesList } from '@shared/models/countries-and-cities.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -241,7 +239,6 @@ export class JobAnalyticsComponent implements OnInit {
 		title: 'dashboard.side_filter',
 	};
 	isFilterOpen = false;
-	cityOptions: Option[] = [];
 	orgStructure: any | undefined;
 	orgStructureLevelSchemas: DynamicInput[] = [];
 	isHiringManager = false;
@@ -260,7 +257,6 @@ export class JobAnalyticsComponent implements OnInit {
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private countriesAndCitiesService: CountriesAndCitiesService,
 		private orgStructureService: OrgStructureService,
 	) {}
 
@@ -281,9 +277,7 @@ export class JobAnalyticsComponent implements OnInit {
 				}
 			}
 			this.dashboardV2Service.prepareApi.call({ ...params, org_structure_units });
-			const countryId = params?.country;
 			const orgStructureId = params?.org_structure;
-			this.getCityOptions({ countryId });
 			this.getOrgStructure({ orgStructureId });
 		});
 
@@ -411,44 +405,6 @@ export class JobAnalyticsComponent implements OnInit {
 				!this.showMyJobsPermission,
 			isOrgStructureDisabled: !this.dashboardShowMyJobs && !this.isHiringManager && !this.showMyJobsPermission,
 		});
-	}
-
-	fillCityDashboardSchema(): void {
-		this.dashboardSchema[3].filter_inputs[0] = {
-			...this.dashboardSchema[3].filter_inputs[0],
-			options: [...this.cityOptions],
-		};
-	}
-
-	generateCityOptions({ citiesList }: { citiesList: CitiesList }): void {
-		this.cityOptions =
-			citiesList?.docs?.map((city: any) => {
-				return {
-					_id: city._id,
-					option: city?.translations?.[this.currentLang]?.job_post || city.job_post,
-					label: city?.translations?.[this.currentLang]?.job_post || city.job_post,
-				};
-			}) || [];
-	}
-
-	getCityOptions({ countryId }: { countryId: string }): void {
-		if (!countryId && !this.cityOptions.length) {
-			return;
-		}
-		if (!countryId) {
-			this.cityOptions = [];
-			this.fillCityDashboardSchema();
-			return;
-		}
-		this.countriesAndCitiesService.getCitiesList(countryId, {}, DROPDOWN_VALUES_SECTION_TYPES.JOB_POST).subscribe(
-			citiesList => {
-				this.generateCityOptions({ citiesList });
-				this.fillCityDashboardSchema();
-			},
-			() => {
-				this.cityOptions = [];
-			},
-		);
 	}
 
 	getOrgStructure({ orgStructureId }: { orgStructureId: string }): void {
@@ -731,8 +687,6 @@ export class JobAnalyticsComponent implements OnInit {
 	}
 
 	resetSearch(): void {
-		this.cityOptions = [];
 		this.orgStructureLevelSchemas = [];
-		this.fillCityDashboardSchema();
 	}
 }

@@ -45,10 +45,6 @@
 										? dropdownScrolledToEnd(section, $event)
 										: ''
 								"
-								(dropDownSearch)="
-									section?.schemaConfig?.isSearchable &&
-										loadingUnElasticData($event?.data?.term || '', section, section.dataSource)
-								"
 							></hyr-filters-v2>
 							<div class="d-flex gap-1 mb-3">
 								<p

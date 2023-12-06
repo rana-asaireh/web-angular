@@ -273,7 +273,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.resetSearch.emit(event);
 	}
 	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {
-		this.loadingUnElasticData(event?.data?.term, event.filterInput, event.filterInput?.dataSource, false);
+		this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
 	}
 
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
@@ -385,8 +385,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			recruiterName: () => {
 				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
 				return this.usersService
-					.getUsersList({ role_key: 'recruiter', name })
+					.getUsersList({ role_key: 'recruiter', ...param })
 					.subscribe((usersList: UsersList) => {
+						const filterOptions = filterInput.options;
 						filterInput.options = usersList?.docs?.map((user: User) => {
 							return {
 								_id: user._id,
@@ -394,7 +395,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 								label: user.full_name,
 							};
 						});
-						const filterOptions = filterInput.options;
 						this.loadDataScroll(
 							filterInput,
 							param.page,
@@ -435,9 +435,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 					return;
 				} else {
+					const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+
 					return this.usersService
-						.getUsersList({ role_key: 'recruiter', name })
+						.getUsersList({ role_key: 'recruiter', ...param })
 						.subscribe((usersList: UsersList) => {
+							const filterOptions = filterInput.options;
 							filterInput.options = usersList?.docs?.map((user: User) => {
 								return {
 									_id: user._id,
@@ -445,6 +448,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 									label: user.full_name,
 								};
 							});
+							this.loadDataScroll(
+								filterInput,
+								param.page,
+								loadMoreContent,
+								usersList.nextPage,
+								filterOptions,
+							);
 							filterInput.keyReference = Math.random();
 						});
 				}
