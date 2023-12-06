@@ -197,3 +197,6 @@ export const CALENDAR_EVENTS_COLORS = [
 	'#C18ADB',
 	'#DB8ABD',
 ];
+export const REMINDER_CATEGORY = {
+	GENERAL: 'General'
+}
