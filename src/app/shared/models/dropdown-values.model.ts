@@ -15,6 +15,7 @@ export interface FilterOptions {
 	exact_match?: boolean;
 	selectedCountry?: string;
 	template?: string;
+	query?: string;
 }
 
 export interface Item {
