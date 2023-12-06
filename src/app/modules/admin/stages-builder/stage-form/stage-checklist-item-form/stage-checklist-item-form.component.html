@@ -205,7 +205,15 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
-		<div *ngIf="isCustomEmailEnabled && form" class="border-bottom pb-4">
+		<div
+			*ngIf="
+				isCustomEmailEnabled &&
+				form &&
+				(getInCharge(this.form?.getRawValue())?.length ||
+					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital))
+			"
+			class="border-bottom px-4 pt-3"
+		>
 			<hyr-custom-emails-checklist
 				[form]="form"
 				[customEmailsOptions]="customEmailsOptions"
@@ -272,16 +280,16 @@
 			</div>
 
 			<div>
-				<div class="col-md-6 col-lg-12">
+				<div class="col-12">
 					<div
 						*ngFor="let level of levels?.controls; let index = index; let last = last"
 						class="px-2 pt-4"
 						[ngClass]="{ 'pb-4': last }"
 					>
-						<label *ngIf="form.value.is_multi_levels_approvers" class="row font-weight-bolder">
+						<label *ngIf="form.value.is_multi_levels_approvers" class="row font-weight-bolder mb-3">
 							{{ index + 1 }}- {{ 'settings.stages_builder.approver' | translate }}
 						</label>
-						<div class="pb-2" *ngIf="isCustomEmailEnabled">
+						<div class="pb-3 mx-row" *ngIf="isCustomEmailEnabled">
 							<div class="row">
 								<hyr-dynamic-input-painter
 									[inputData]="approversCustomEmailCheckbox"
@@ -289,7 +297,7 @@
 									class="col-12 col-md-6"
 								></hyr-dynamic-input-painter>
 							</div>
-							<div class="row" *ngIf="levelGroup(index)?.value.approvers_custom_email_enabled">
+							<div class="row mt-3" *ngIf="levelGroup(index)?.value.approvers_custom_email_enabled">
 								<hyr-dynamic-input-painter
 									[inputData]="approveCustomEmail"
 									[formGroup]="levelGroup(index)"
