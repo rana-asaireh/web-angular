@@ -133,7 +133,10 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				/*for resitting affected filters on case of hide condition*/
 				if (!filterInput.answer?.length && filterInput?.schemaConfig?.affectedFiltersToReset?.length) {
 					filterInput?.schemaConfig?.affectedFiltersToReset.forEach(filterKey => {
-						this.filtersV2Service.deleteQueryParameterFromCurrentRoute(filterKey, filterInput);
+						this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
+							filterName: filterKey,
+							input: filterInput,
+						});
 					});
 				}
 			});
@@ -400,12 +403,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					});
 			},
 			jobStatus: () => {
-				return this.jobPostListService.getStatuses().subscribe((data: any) => {
-					(filterInput.options = data?.map((status: any) => {
+				return this.jobPostListService.getStatuses().subscribe(data => {
+					(filterInput.options = data?.map(status => {
 						return {
 							_id: status._id,
-							option: status?.translations[this.userLanguage]?.[name] || status.name,
-							label: status?.translations[this.userLanguage]?.[name] || status.name,
+							option: status?.translations?.[this.userLanguage]?.[name] || status.name,
+							label: status?.translations?.[this.userLanguage]?.[name] || status.name,
 						};
 					})),
 						(filterInput.keyReference = Math.random());

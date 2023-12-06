@@ -47,10 +47,10 @@ export class FiltersV2Component implements OnInit {
 			key: $event.event.input.key,
 			value: $event.event.id
 				? $event.event.id
-				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute(
-						$event.event.input.key,
-						$event.event.input,
-				  ),
+				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
+						filterName: $event.event.input.key,
+						input: $event.event.input,
+				  }),
 		});
 	}
 
@@ -68,10 +68,10 @@ export class FiltersV2Component implements OnInit {
 			key: $event.event.input.key,
 			value: $event.event.control.value
 				? $event.event.control.value
-				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute(
-						$event.event.input.key,
-						$event.event.input,
-				  ),
+				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
+						filterName: $event.event.input.key,
+						input: $event.event.input,
+				  }),
 		});
 	}
 
@@ -93,7 +93,10 @@ export class FiltersV2Component implements OnInit {
 			key: $event.input.key,
 			value: $event.event.control.value
 				? $event.event.control.value
-				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute($event.input.key, $event.input),
+				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
+						filterName: $event.input.key,
+						input: $event.input,
+				  }),
 		});
 	}
 

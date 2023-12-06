@@ -15,8 +15,7 @@
 							>
 								{{ level.label | translate }}
 								<div>
-									<span class="ri-add-line" *ngIf="!opened"> </span>
-									<span class="ri-subtract-line" *ngIf="opened"></span>
+									<span [ngClass]="[opened ? 'ri-subtract-line' : 'ri-add-line']"></span>
 								</div>
 							</button>
 						</ng-template>

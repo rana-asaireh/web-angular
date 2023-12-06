@@ -212,11 +212,11 @@ export class JobPostListService {
 		return this.http.post(`${apiPaths.admin.jobPosting.getOrgStructuresRecruiters}`, data);
 	}
 
-	getStatuses(): Observable<any> {
-		return this.http.get(apiPaths.admin.jobPosting.getStatuses).pipe(
-			map((data: any) => {
+	getStatuses(): Observable<DropdownListItem[]> {
+		return this.http.get<DropdownListItem[]>(apiPaths.admin.jobPosting.getStatuses).pipe(
+			map(data => {
 				if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-					data.forEach((item: DropdownListItem) => {
+					data.forEach(item => {
 						if (item.translations) {
 							item.name = item.translations[upperCase(this.currentUserService.getCurrentLanguage())].name;
 						}

@@ -364,7 +364,7 @@ export class FiltersV2Service {
 		};
 	}
 
-	deleteQueryParameterFromCurrentRoute(filterName: string, input: any): void {
+	deleteQueryParameterFromCurrentRoute({ filterName, input }: { filterName: string; input: any }): void {
 		let updated = false;
 		const params = { ...this.route.snapshot.queryParams };
 		const deleteParamsWithPrefix = input?.schemaConfig?.deleteParamsWithPrefix;
