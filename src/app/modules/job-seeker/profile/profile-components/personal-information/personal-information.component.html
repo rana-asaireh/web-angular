@@ -28,7 +28,7 @@
 					<span class="text-body-color">{{
 						'job_seeker.' + (field.value.label || field.key) | translate
 					}}</span>
-					<span class="font-weight-bold ltr" *ngIf="field?.value?.type !== 'date'">{{ fieldValue }}</span>
+					<span class="font-weight-bold" *ngIf="field?.value?.type !== 'date'">{{ fieldValue }}</span>
 					<span class="font-weight-bold" *ngIf="field?.value?.type === 'date'">{{
 						fieldValue | localizedDate
 					}}</span>
