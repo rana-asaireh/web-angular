@@ -135,7 +135,11 @@
 					class="d-flex flex-column align-items-center"
 					*ngIf="WebsiteSettings?.matching_score_enabled && score"
 				>
-					<hyr-circle-progress-bar [value]="score" size="md"></hyr-circle-progress-bar>
+					<hyr-circle-progress-bar
+						*ngIf="score || score === 0"
+						[value]="score"
+						size="md"
+					></hyr-circle-progress-bar>
 					<span class="text-color fs-14">{{ 'job_seeker.matching_score' | translate }}</span>
 				</div>
 			</div>

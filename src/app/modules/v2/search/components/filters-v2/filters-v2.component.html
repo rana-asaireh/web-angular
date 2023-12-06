@@ -3,6 +3,7 @@
 		*ngIf="searchData.type !== extendedInputBuilderTypes.SLIDER"
 		[formGroup]="formGroup"
 		[inputData]="searchData"
+		(dropDownSearch)="dropDownSearched($event)"
 		(dateChanged)="dateUpdated($event)"
 		(textBoxChanged)="textBoxUpdated($event)"
 		(dropDownChanged)="dropDownUpdated($event)"
