@@ -270,6 +270,8 @@ export class JobAnalyticsComponent implements OnInit {
 		this.getDashboardSchema();
 		this.route.queryParamMap.subscribe(() => {
 			const params = this.route.snapshot.queryParams;
+			const orgStructureId = params?.org_structure;
+			this.getOrgStructure({ orgStructureId });
 			const org_structure_units: string[] = [];
 			for (const param in params) {
 				if (param.includes('org_structure_units')) {
@@ -277,8 +279,6 @@ export class JobAnalyticsComponent implements OnInit {
 				}
 			}
 			this.dashboardV2Service.prepareApi.call({ ...params, org_structure_units });
-			const orgStructureId = params?.org_structure;
-			this.getOrgStructure({ orgStructureId });
 		});
 
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {

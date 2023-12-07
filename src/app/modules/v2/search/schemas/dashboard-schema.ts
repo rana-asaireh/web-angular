@@ -180,6 +180,7 @@ export const getDashboardSchema = ({
 					schemaConfig: {
 						scrollToEndEnabled: true,
 						isSearchable: true,
+						affectedFiltersToReset: ['org_structure_units'],
 						deleteParamsWithPrefix: 'org_structure_units',
 					},
 				},

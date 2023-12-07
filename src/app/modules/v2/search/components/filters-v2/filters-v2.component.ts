@@ -46,6 +46,7 @@ export class FiltersV2Component implements OnInit {
 		this.filtersV2Service.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });
 	}
 
+	// TODO:check calling deleteQueryParameterFromCurrentRoute method inside submitSearch,because both of them has navigate
 	dropDownUpdated($event: any): void {
 		this.setLatestActiveFilter($event.event.input.key);
 		this.filtersV2Service.submitSearch({
@@ -54,7 +55,7 @@ export class FiltersV2Component implements OnInit {
 				? $event.event.id
 				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
 						filterName: $event.event.input.key,
-						input: $event.event.input,
+						input: $event.input,
 				  }),
 		});
 	}
@@ -77,7 +78,7 @@ export class FiltersV2Component implements OnInit {
 				? $event.event.control.value
 				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
 						filterName: $event.event.input.key,
-						input: $event.event.input,
+						input: $event.input,
 				  }),
 		});
 	}
