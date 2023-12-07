@@ -33,7 +33,7 @@ export class TopKeywordsSearchedComponent implements OnInit {
 	}
 
 	getTopKeywordsSearchedList(page = 1): void {
-		this.dashboardV2Service.getTopKeywordsSearchedList({ page, term: this.term }).subscribe(
+		this.dashboardV2Service.getTopKeywordsSearchedList({ page, term: this.term, limit: '12' }).subscribe(
 			response => {
 				this.TopKeywordsSearchedList = response?.search?.common_keywords;
 				this.values = response?.search?.common_keywords?.docs?.map((item: any) => {
