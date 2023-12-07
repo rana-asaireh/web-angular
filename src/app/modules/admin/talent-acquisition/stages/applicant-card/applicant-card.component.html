@@ -100,7 +100,8 @@
 							*ngIf="
 								applicantData?.jobseeker?.score ||
 								applicantData?.matching_score ||
-								applicantData?.jobseeker?.score === 0 || applicantData?.matching_score === 0
+								applicantData?.jobseeker?.score === 0 ||
+								applicantData?.matching_score === 0
 							"
 							[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
 							color="#0577E4"
