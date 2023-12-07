@@ -1,48 +1,93 @@
-<div class="d-flex flex-column fs-16 row-gap-1">
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.current_last_project' | translate }}:</div>
-	<hyr-internal-database-item [item]="latestProject"></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.function' | translate }}:</div>
-	<hyr-internal-database-item [item]="sector"></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.subfunction' | translate }}:</div>
-	<hyr-internal-database-item [item]="functionalArea"></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.position' | translate }}:</div>
-	<hyr-internal-database-item [item]="latestPosition"></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.grade' | translate }}:</div>
-	<hyr-internal-database-item
-		[item]="candidateData.internal_database_fields?.additional_info?.last_grade"
-	></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.latest_key_talent' | translate }}:</div>
-	<hyr-internal-database-item [item]="latestKeyTalent"></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.latest_evaluation_rating' | translate }}:</div>
-	<hyr-internal-database-item [item]="latestPerformanceResult"></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.base_salary' | translate }}:</div>
-	<hyr-internal-database-item [item]="latestBaseSalary"></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.recommendation_yes_no' | translate }}:</div>
-	<div class="text-capitalize">
-		<hyr-internal-database-item [item]="latestRecommendation" [isYesNo]="true"></hyr-internal-database-item>
+<div class="d-flex flex-column flex-wrap fs-16" [ngClass]="[isProfile ? ' row-gap-1' : 'items-container row-gap-3']">
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.current_last_project_v1' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="latestProject"></hyr-internal-database-item>
 	</div>
 
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.demob_date' | translate }}:</div>
-	<hyr-internal-database-item
-		[item]="candidateData.internal_database_fields?.additional_info?.demobilization_date_confirmed"
-		[isDate]="true"
-	></hyr-internal-database-item>
-
-	<div class="text-headings font-weight-bold">
-		{{ 'candidate_search.new_project_nomination_assignment' | translate }}:
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.function' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="sector"></hyr-internal-database-item>
 	</div>
-	<hyr-internal-database-item
-		[item]="candidateData.internal_database_fields?.additional_info?.new_project_name"
-	></hyr-internal-database-item>
 
-	<div class="text-headings font-weight-bold">{{ 'candidate_search.status' | translate }}:</div>
-	<hyr-internal-database-item [item]="status"></hyr-internal-database-item>
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.subfunction' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="functionalArea"></hyr-internal-database-item>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.position' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="latestPosition"></hyr-internal-database-item>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.grade' | translate }}
+		</div>
+		<hyr-internal-database-item
+			[item]="candidateData.internal_database_fields?.additional_info?.last_grade"
+		></hyr-internal-database-item>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.latest_key_talent' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="latestKeyTalent"></hyr-internal-database-item>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.latest_evaluation_rating' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="latestPerformanceResult"></hyr-internal-database-item>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.base_salary' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="latestBaseSalary"></hyr-internal-database-item>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.recommendation_yes_no' | translate }}
+		</div>
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="text-capitalize">
+			<hyr-internal-database-item [item]="latestRecommendation" [isYesNo]="true"></hyr-internal-database-item>
+		</div>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.demob_date' | translate }}
+		</div>
+		<hyr-internal-database-item
+			[item]="candidateData.internal_database_fields?.additional_info?.demobilization_date_confirmed"
+			[isDate]="true"
+		></hyr-internal-database-item>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.new_project_nomination_assignment_v1' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="candidateData.internal_database_fields?.additional_info?.new_project_name">
+		</hyr-internal-database-item>
+	</div>
+
+	<div class="d-flex flex-column row-gap-1">
+		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
+			{{ 'candidate_search.status' | translate }}
+		</div>
+		<hyr-internal-database-item [item]="status"></hyr-internal-database-item>
+	</div>
 </div>
