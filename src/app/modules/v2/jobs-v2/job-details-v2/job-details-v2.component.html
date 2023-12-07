@@ -1,6 +1,6 @@
-<div class="text-left mt-2">
-	<div class="d-flex mb-2 font-weight-bolder fs-18 justify-content-between align-items-center">
-		<h5>{{ title! | translate }}</h5>
+<div class="text-left pt-3">
+	<div class="d-flex mb-3 font-weight-bolder fs-18 justify-content-between align-items-center">
+		<h5 class="m-0">{{ title! | translate }}</h5>
 		<hyr-back *ngIf="!isNewWindowTab"></hyr-back>
 	</div>
 
@@ -18,7 +18,11 @@
 					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">
 						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
 					</div>
-					<div class="mb-2 font-weight-bolder fs-24 text-wrap">
+					<div
+						class="mb-2 font-weight-bolder fs-24 text-truncate-one-line text-wrap"
+						[ngbTooltip]="jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title"
+						placement="top"
+					>
 						{{ jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title }}
 					</div>
 
@@ -38,9 +42,9 @@
 					</div>
 					<div *ngIf="canShowDetails" class="d-flex my-2">
 						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
-						<span class="text-headings mx-1 font-weight-bold">{{
-							'man_power_plan.posted_by' | translate
-						}}</span>
+						<span class="text-headings mx-1 font-weight-bold">
+							{{ 'man_power_plan.posted_by' | translate }}
+						</span>
 						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
 					</div>
 					<div
@@ -59,7 +63,7 @@
 							[showInRow]="true"
 						></hyr-job-post-pretty-status>
 					</div>
-					<div class="d-flex align-items-center mt-3 gap-1">
+					<div class="d-flex align-items-center mt-3 gap-1" *ngIf="!isEasyApproval">
 						<hyr-button
 							label="job_seeker.apply_now"
 							[loading]="isLoading"
@@ -71,9 +75,14 @@
 							"
 						></hyr-button>
 
-						<label class="badge-success px-3 py-2 primary-radius mb-0" *ngIf="jobDetails?.applied">{{
-							'job_seeker.applied' | translate
-						}}</label>
+						<hyr-button
+							*ngIf="jobDetails?.applied"
+							label="job_seeker.applied_v2"
+							icon="ri-checkbox-circle-fill"
+							type="btn-secondary"
+							class="pointer-events-none"
+						>
+						</hyr-button>
 
 						<hyr-button
 							*ngIf="canShowDetails"
@@ -131,9 +140,11 @@
 							<div class="text-color">
 								<span class="text-color">
 									<hyr-date [date]="jobDetails?.created_at" formatType="date"></hyr-date>
-									{{ 'others.by' | translate }}
 								</span>
-								<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
+								<span *ngIf="isCurrentUserLoggedIn && !isJobSeeker">
+									<span class="text-color"> {{ 'others.by' | translate }} </span>
+									<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
+								</span>
 							</div>
 						</div>
 					</div>
@@ -154,9 +165,11 @@
 							<div>
 								<span class="text-color">
 									<hyr-date [date]="jobDetails?.publishing_date" formatType="date"></hyr-date>
-									{{ 'others.by' | translate }}
 								</span>
-								<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
+								<span *ngIf="isCurrentUserLoggedIn && !isJobSeeker">
+									<span class="text-color"> {{ 'others.by' | translate }} </span>
+									<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
+								</span>
 							</div>
 						</div>
 					</div>

@@ -1,13 +1,14 @@
-<div class="d-flex flex-wrap row-gap-2 no-gutters text-left text-wrap">
+<div class="d-flex flex-wrap row-gap-2 no-gutters text-left">
 	<hyr-primary-card-wrapper [withPadding]="false" *ngIf="finishAddingBasicDetailsControls" class="w-100">
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder"> {{ 'man_power_plan.job_information' | translate }} </span>
 		</ng-template>
 		<ng-template #itemTemplate>
-			<div class="languages-tabs-container py-3 px-3 mb-3 border-none">
+			<div class="tabs-container py-3 px-3 mb-3 border-none">
 				<hyr-languages-tabs
 					(changeLanguage)="changeLanguage.emit($event)"
 					[selectedLanguage]="selectedLanguage"
+					[isLoading]="isLoading"
 				></hyr-languages-tabs>
 			</div>
 			<div class="pb-2">

@@ -301,6 +301,19 @@
 		</div>
 		<div class="pt-3">
 			<hyr-button
+				*ngIf="
+					isManageNotificationsButtonEnabled &&
+					selectedAction &&
+					selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD
+				"
+				class="mx-1"
+				type="btn-secondary"
+				(clicked)="openNotificationsModal()"
+				label="settings.stages_builder.manage_notifications"
+				[loading]="creatingNewStage"
+			>
+			</hyr-button>
+			<hyr-button
 				*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
 				type="btn-secondary"
 				(clicked)="openAddNewCategoryPopup()"

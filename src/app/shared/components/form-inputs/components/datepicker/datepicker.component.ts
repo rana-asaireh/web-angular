@@ -21,12 +21,19 @@ import { FormGroup } from '@angular/forms';
 import { fromNgbDateToDate, generateDateObject, getDateString, yearMonthDay } from '@shared/utilities/dates';
 import { formInputSize } from '@shared/models/form-input.model';
 import { CustomDatepickerI18nService } from './datepicker-18n';
+import { CustomDateParserFormatter } from './adapters/custom-date-parser-formatter';
 
 @Component({
 	selector: 'hyr-datepicker',
 	templateUrl: './datepicker.component.html',
 	styleUrls: ['./datepicker.component.scss'],
-	providers: [{ provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService }],
+	providers: [
+		{ provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService },
+		{
+			provide: NgbDateParserFormatter,
+			useClass: CustomDateParserFormatter,
+		},
+	],
 })
 export class DatepickerComponent implements OnInit, DoCheck {
 	@Input() input: InputBase<string | number[]>;
@@ -198,8 +205,6 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.toDate = null;
 			this.fromDate = date;
 		}
-		console.log('from date', this.fromDate);
-		console.log('to date', this.toDate);
 		if (this.fromDate && !this.toDate) {
 			this.dateSelected.emit({ date: this.fromDate, input: this.input });
 		} else {

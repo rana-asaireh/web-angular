@@ -45,12 +45,14 @@ export class JobDetailsV2Component implements OnInit {
 		public orgStructureService: OrgStructureService,
 		public route: ActivatedRoute,
 	) {}
+
 	@Input() isJobDetailsProvided = false;
 	@Input() title? = 'man_power_plan.vacancy_details';
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
 	jobDetails!: JobPostGETModel;
 	isLoading = false;
+	isEasyApproval = false;
 	apiPaths = apiPaths;
 	type = '';
 	inputBuilderModalReference: NgbModalRef | null = null;
@@ -70,6 +72,8 @@ export class JobDetailsV2Component implements OnInit {
 	encodeURIComponent = encodeURIComponent;
 	currentUserLanguage = '';
 	isNewWindowTab = false;
+	isCurrentUserLoggedIn = false;
+	isJobSeeker = false;
 
 	init(): void {
 		this.canShowDetails =
@@ -79,6 +83,8 @@ export class JobDetailsV2Component implements OnInit {
 			this.websiteSettingsData = settings;
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 		});
+		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
+		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 
 		this.formatExtraFields();
 		// translate main sections
@@ -153,6 +159,7 @@ export class JobDetailsV2Component implements OnInit {
 				scrollToInvalidInput(document?.getElementById(scrollTo) as Element);
 			}
 		}, 1000);
+		this.isEasyApproval = !!this.route.snapshot.paramMap.get('approval');
 		const paramKey = this.isJobDetailsProvided ? 'id' : 'jobPostId';
 		this.jobId = this.route.snapshot.paramMap.get(paramKey);
 
@@ -346,9 +353,7 @@ export class JobDetailsV2Component implements OnInit {
 
 	openSocialSharePopup(): void {
 		const modal = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
-		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobDetails._id}`;
 		modal.componentInstance.jobPostId = this.jobDetails._id;
-
 		modal.result.then(() => {}).catch(() => {});
 	}
 
@@ -358,10 +363,7 @@ export class JobDetailsV2Component implements OnInit {
 			return false;
 		}
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
-			return false;
-		}
-		return true;
+		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]);
 	}
 
 	checkFieldIfExists(item: any): boolean {
@@ -371,11 +373,7 @@ export class JobDetailsV2Component implements OnInit {
 		}
 
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false) {
-			return false;
-		}
-
-		return true;
+		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false);
 	}
 
 	// formatDropDownList(): void {

@@ -21,6 +21,9 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { Role } from '@shared/models/user.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { RolesService } from 'src/app/modules/admin/roles/services/roles.service';
+import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
+import { TranslateService } from '@ngx-translate/core';
+import { DictionaryCategory } from '@shared/models/dictionary.model';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -67,6 +70,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		private route: ActivatedRoute,
 		private rolesService: RolesService,
 		private currentUserService: CurrentUserService,
+		private dictionaryService: DictionaryService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnChanges(): void {
@@ -259,11 +264,14 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.formGroup.reset();
 		this.resetSearch.emit(event);
 	}
+	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {
+		this.loadingUnElasticData(event?.data?.term, event.filterInput, event.filterInput?.dataSource, false);
+	}
 
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {
 		const loadData = {
 			orgStructure: () => {
-				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				const param = { search: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
 
 				return this.orgStructureService.getCurrentUserOrgStructures(param).subscribe(data => {
 					const filterOptions = filterInput.options;
@@ -353,6 +361,17 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						};
 					})),
 						(filterInput.keyReference = Math.random());
+				});
+			},
+			dictionaryCategory: () => {
+				return this.dictionaryService.getCategories().subscribe((data: DictionaryCategory[]) => {
+					filterInput.options = data.map(category => {
+						return {
+							_id: category.category,
+							option: this.translateService.instant(`settings.dictionary.${category.label}`),
+						};
+					});
+					filterInput.keyReference = Math.random();
 				});
 			},
 		};

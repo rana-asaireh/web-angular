@@ -26,7 +26,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 	modalSchema!: ModalWrapper;
 	documentUpload: InputBase<string> = new FileUpload({
 		key: 'file_key',
-		label: '',
+		label: 'agency.documents.file',
 		value: '',
 		config: {
 			hideTopLabel: true,

@@ -38,6 +38,7 @@
 							<hyr-filters-v2
 								[searchData]="section"
 								[formGroup]="formGroup"
+								(filterDropDownSearched)="dropDownSearched({ data: $event.data, filterInput: section })"
 								(dropdownScrolledToEnd)="
 									section.schemaConfig?.scrollToEndEnabled && section.schemaConfig?.isLastPage
 										? dropdownScrolledToEnd(section)

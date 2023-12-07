@@ -4,7 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { CompensationAndBenefitItem } from '@shared/models/internal-database.model';
-import { InternalDatabaseService } from '../../service/internal-database.service';
 import { EmployeeCompensationAndBenefitFormModalComponent } from './employee-compensation-and-benefit-form-modal/employee-compensation-and-benefit-form-modal.component';
 @Component({
 	selector: 'hyr-employee-compensation-and-benefit-form',
@@ -17,11 +16,7 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	@Input() compensationAndBenefitItems: CompensationAndBenefitItem[] = [];
 	public cardsCollapsed = false;
 
-	constructor(
-		private modalService: NgbModal,
-		private translateService: TranslateService,
-		private internalDatabaseService: InternalDatabaseService,
-	) {}
+	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
 
 	ngOnInit(): void {}
 
@@ -32,6 +27,7 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	onDelete(index: number): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.body = this.translateService.instant('internal_database.remove_item_confirmation');
+		modal.componentInstance.header = 'others.delete';
 		modal.result.then(
 			() => {
 				this.compensationAndBenefitItems.splice(index, 1);
@@ -41,10 +37,7 @@ export class EmployeeCompensationAndBenefitFormComponent implements OnInit {
 	}
 
 	showFormModal(isEditMode: boolean, indexOfItemForEdit: number = 0): void {
-		const modal = this.modalService.open(
-			EmployeeCompensationAndBenefitFormModalComponent,
-			this.internalDatabaseService.getModalConfigOptions(),
-		);
+		const modal = this.modalService.open(EmployeeCompensationAndBenefitFormModalComponent, { size: 'lg' });
 		modal.componentInstance.form = this.form;
 		modal.componentInstance.isEditMode = isEditMode;
 		if (isEditMode) {

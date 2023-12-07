@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
-import { RegistrationForm } from '@shared/models/registration-form.model';
+import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { map } from 'rxjs/operators';
 
 @Injectable({
@@ -35,6 +35,10 @@ export class RegistrationFormService {
 				return data;
 			}),
 		);
+	}
+
+	getRegistrationFormSteps(): Observable<RegistrationFormStep[]> {
+		return this.http.get<RegistrationFormStep[]>(`${apiPaths.jobSeeker.registrationForm.getStepsList}`);
 	}
 
 	/**

@@ -104,6 +104,12 @@
 			</div>
 			<div class="mb-2">
 				<hyr-dynamic-input-painter
+					[inputData]="signUpDomainRestriction"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
 					[inputData]="companyName"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
@@ -172,6 +178,17 @@
 				<div class="mb-2 d-flex">
 					<hyr-dynamic-input-painter
 						[inputData]="abilityToShowExEmployee"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
+		<div class="row my-3">
+			<h6 class="fs-16 px-3">{{ 'technical_settings.sign_in' | translate }}:</h6>
+			<div class="col-md-12">
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="loginAndSignupSectionVisibility"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
@@ -329,6 +346,16 @@
 				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 				<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
 				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter [inputData]="enableToggleUser" [formGroup]="formGroup">
+				</hyr-dynamic-input-painter>
+
+				<hyr-dynamic-input-painter
+					[inputData]="enableJobseekerViewAsInternal"
+					[formGroup]="formGroup"
+					class="ml-5"
+					*ngIf="this.formGroup.value?.jobseeker_view_enabled"
+				>
+				</hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter [inputData]="canRescheduleInterview" [formGroup]="formGroup">
 				</hyr-dynamic-input-painter>
 				<hyr-form-input [input]="canSeeAllUploadedDocuments" [form]="formGroup"></hyr-form-input>
@@ -393,9 +420,12 @@
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
 		</div>
+		<div class="d-flex w-100 my-3">
+			<hyr-dynamic-input-painter [inputData]="customEmails" [formGroup]="formGroup"></hyr-dynamic-input-painter>
+		</div>
 		<div class="border-top mt-4 mb-3 pt-3">
 			<h6 class="fs-16">
-				{{ 'technical_settings.security_settings' | translate }}
+				{{ 'technical_settings.security_settings_v1' | translate }}
 			</h6>
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter
@@ -526,6 +556,12 @@
 			<h6 class="fs-16">
 				{{ 'technical_settings.hiring_manager_settings' | translate }}
 			</h6>
+			<div class="d-flex w-100">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="showFullJobDetails"
+				></hyr-dynamic-input-painter>
+			</div>
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"

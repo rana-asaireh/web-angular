@@ -1,4 +1,4 @@
-<hyr-scrollable-container-wrapper *ngIf="items?.[0]">
+<hyr-scrollable-container-wrapper *ngIf="!allObjectPropertiesAreNull(items?.[0])">
 	<ng-template #itemTemplate>
 		<div style="max-height: 300px" [ngClass]="items?.[0] ? 'p-3' : ''">
 			<ng-container *ngFor="let item of items?.[0] | keyvalue; let index = index">
@@ -27,8 +27,8 @@
 	</ng-template>
 </hyr-scrollable-container-wrapper>
 <hyr-no-results-found
-	*ngIf="!items?.[0]"
-	[noResultsFound]="!items?.[0]"
+	*ngIf="allObjectPropertiesAreNull(items?.[0])"
+	[noResultsFound]="allObjectPropertiesAreNull(items?.[0])"
 	[withPadding]="true"
 	[withMinVH100]="false"
 ></hyr-no-results-found>

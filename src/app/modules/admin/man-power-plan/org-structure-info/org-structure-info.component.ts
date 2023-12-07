@@ -1,6 +1,10 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { ORG_STRUCTURE_SHOW_AS_OPTIONS } from '@shared/constants/general';
 import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPostGETModel } from '@shared/models/job-post.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 
 @Component({
@@ -9,13 +13,19 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 	styleUrls: ['./org-structure-info.component.scss'],
 })
 export class OrgStructureInfoComponent implements OnChanges {
-	@Input() jobPost!: JobPost;
+	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() lang = '';
+	@Input() showAs: ORG_STRUCTURE_SHOW_AS_OPTIONS = 'withCommas';
+	@ViewChild('orgModal') orgModal: any;
 	hiringManagers: string[] = [];
 	recruiters: string[] = [];
 	formattedUnits: string[] = [];
-
-	constructor(public translateService: TranslateService) {}
+	formattedUnitsAndLevels?: { unitName: any; levelName?: string }[] = [];
+	NUMBER_OF_LEVELS_TO_SHOW = 3;
+	lastOrgUnit?: string;
+	modalSchema!: ModalWrapper;
+	activeModal?: NgbModalRef;
+	constructor(public translateService: TranslateService, private modal: NgbModal) {}
 
 	ngOnChanges(change: SimpleChanges): void {
 		if (change.jobPost) {
@@ -46,10 +56,38 @@ export class OrgStructureInfoComponent implements OnChanges {
 	}
 
 	formatUnits(): void {
-		this.formattedUnits = this.jobPost?.basic_details?.org_structure_units.map((unit, i, unitsArr) =>
-			((unit.translations && unit.translations?.[this.lang] && unit.translations?.[this.lang].name) || unit.name)
-				.trim()
-				.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma')),
-		);
+		if (this.showAs === 'withCommas') {
+			this.formattedUnits = this.jobPost?.basic_details?.org_structure_units.map((unit, i, unitsArr) =>
+				(
+					(unit.translations && unit.translations?.[this.lang] && unit.translations?.[this.lang].name) ||
+					unit.name
+				)
+					.trim()
+					.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma')),
+			);
+		} else {
+			this.jobPost?.basic_details?.org_structure_units.forEach(unit =>
+				this.formattedUnitsAndLevels?.push({
+					unitName:
+						(unit.translations && unit.translations?.[this.lang] && unit.translations?.[this.lang].name) ||
+						unit.name,
+					levelName: unit.level?.name,
+				}),
+			);
+		}
+	}
+
+	openOrgModal(): void {
+		this.modalSchema = {
+			isSubmitButtonShown: false,
+			title: this.translateService.instant('man_power_plan.org_structure_name_details', {
+				orgStructureName: this.jobPost?.basic_details?.org_structure?.name,
+			}),
+			closeLabel: 'others.close',
+		};
+		this.activeModal = this.modal.open(this.orgModal);
+	}
+	closeModal(): void {
+		this.activeModal?.close();
 	}
 }

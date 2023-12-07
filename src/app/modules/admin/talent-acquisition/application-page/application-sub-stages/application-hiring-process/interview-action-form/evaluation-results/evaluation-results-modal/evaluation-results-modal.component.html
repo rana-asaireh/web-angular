@@ -8,6 +8,13 @@
 			(averageScoreCalculated)="averageScoreCalculated($event)"
 			[interview]="interview"
 		></hyr-evaluation-results>
+		<div class="border">
+			<hyr-evaluation-approvers
+				*ngIf="showApprovers"
+				[activeInterview]="interview"
+				[editableMode]="false"
+			></hyr-evaluation-approvers>
+		</div>
 	</ng-template>
 	<ng-template #buttonsTemplate>
 		<div class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg">

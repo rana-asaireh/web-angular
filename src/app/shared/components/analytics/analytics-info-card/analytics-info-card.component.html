@@ -1,4 +1,8 @@
-<div class="d-flex" *ngIf="info" [ngClass]="[info.background ?? 'bg-primary-100',info.rounded ? 'rounded-lg':'']">
+<div
+	class="d-flex"
+	*ngIf="info"
+	[ngClass]="[info.background ?? 'bg-primary-100',info.rounded ? 'rounded-lg':'',info?.alignItems ?? '',info?.withH100 ? 'h-100' : '',]"
+>
 	<div
 		class="d-flex flex-column rounded-lg w-100 no-gutters p-3"
 		[ngClass]="[isCentered ? 'align-items-center' : '']"
@@ -8,7 +12,7 @@
 			[ngClass]="info.countTextColor ?? ''"
 			*ngIf="info?.count !== undefined || info?.count !== null"
 		>
-			<span *ngIf="info.count && checkIfNumber(info.count) && info.count >= 0"
+			<span *ngIf="info.count !== undefined && checkIfNumber(info.count) && info.count >= 0"
 				>{{ info.count | number: '1.0-0' }}<span *ngIf="info?.postfix">{{ info.postfix }}</span></span
 			>
 			<span *ngIf="!checkIfNumber(info.count)">{{ info.count }}</span>

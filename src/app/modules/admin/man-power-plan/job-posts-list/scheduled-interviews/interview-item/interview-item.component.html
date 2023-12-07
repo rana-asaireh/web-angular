@@ -6,9 +6,12 @@
 					<span *ngIf="interview?.job_application?.jobseeker" class="fs-17 font-weight-bolder">{{
 						interview.job_application.jobseeker | fullName
 					}}</span>
-					<span (click)="redirectToProfile()" class="ml-1 text-primary text-underlined cursor-pointer">{{
-						'talent_acquisition.view_profile' | translate
-					}}</span>
+					<span
+						(click)="redirectToProfile()"
+						class="ml-1 text-primary text-underlined cursor-pointer"
+						*ngIf="hasShowProfilePermission"
+						>{{ 'talent_acquisition.view_profile' | translate }}</span
+					>
 				</div>
 				<div>
 					<span class="text-color text-truncate-sm-one-line"
@@ -93,7 +96,7 @@
 					>
 						<hyr-button
 							label="talent_acquisition.fill_evaluation"
-							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-fill' }}"
+							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-line' }}"
 							(clicked)="openEvaluationFormModal()"
 							[block]="true"
 						></hyr-button>

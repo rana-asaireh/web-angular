@@ -15,6 +15,7 @@ export class JobPostTranslationFieldsComponent {
 	@Input() canEditOnPublish = true;
 	@Input() isPublish = false;
 	@Input() selectedLanguage = '';
+	@Input() isLoading = false;
 	@Output() changeLanguage = new EventEmitter<any>();
 
 	title: InputBase<string> = new TextBox({

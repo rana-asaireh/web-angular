@@ -22,6 +22,7 @@ import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 })
 export class RegistrationFormComponent implements OnInit {
 	profileData!: Profile;
+	steps: RegistrationFormStep[] = [];
 	registrationFormStep: RegistrationFormStep | undefined;
 	registrationStepFormGroup = new FormGroup({
 		id: new FormControl(''),
@@ -49,6 +50,7 @@ export class RegistrationFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.getRegistrationFormData();
+		this.getRegistrationFormSteps();
 		const userData = this.currentUserService.getUserData();
 		if (!userData.user.registration_form?.dynamic_registration_form) {
 			this.router.navigate(['/job-seeker/complete-registration']);
@@ -64,6 +66,7 @@ export class RegistrationFormComponent implements OnInit {
 			this.websiteSettings = settings;
 		});
 	}
+
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
 			if (!data.completed) {
@@ -77,6 +80,12 @@ export class RegistrationFormComponent implements OnInit {
 			} else {
 				this.navigateToProfile();
 			}
+		});
+	}
+
+	getRegistrationFormSteps(): void {
+		this.registrationFormService.getRegistrationFormSteps().subscribe((steps: RegistrationFormStep[]) => {
+			this.steps = steps;
 		});
 	}
 
@@ -107,7 +116,7 @@ export class RegistrationFormComponent implements OnInit {
 
 	submit(): void {
 		this.sectionsFormArray.markAllAsTouched();
-		this.isSubmitDisabled = true;
+				this.isSubmitDisabled = true;
 		const formValues = this.registrationStepFormGroup.getRawValue();
 
 		// format all dates to strings and dropdown list in multiple case

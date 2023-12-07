@@ -39,7 +39,8 @@
 				uploader.files.length ? 'd-none' : 'd-flex',
 				!input?.config?.asButton ? 'uploader-wrapper' : '',
 				input.config?.fileUploadType === 'as-button' ? 'as-button' : '',
-				input.config?.fileUploadType === 'with-button' ? 'with-button' : ''
+				input.config?.fileUploadType === 'with-button' ? 'with-button' : '',
+				field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : ''
 			]"
 			[customValidator]="input.config?.customValidator ? input.config?.customValidator : defaultValidator"
 			[enableCropper]="input?.config?.isCropEnabled"
@@ -53,7 +54,7 @@
 				#dropzoneTemplate
 				[ngClass]="
 					input.config?.fileUploadType === 'with-button' && !uploader.files?.length
-						? 'with-buttons-container rounded-lg px-4 pt-3'
+						? 'with-buttons-container rounded-lg px-4 d-flex flex-column justify-content-between'
 						: 'justify-content-center'
 				"
 			>
@@ -65,6 +66,7 @@
 						input.config?.fileUploadType !== 'as-button' &&
 						!uploader!.files.length
 					"
+					[ngClass]="input.config?.fileUploadType === 'with-button' && !uploader.files?.length ? 'mt-3' : ''"
 				>
 					<h5 class="font-weight-bold">
 						{{
@@ -277,9 +279,9 @@
 			!input.config?.disabled
 		"
 		[ngClass]="uploader.uploadType === 'single' ? 'w-100' : 'drag-preview'"
-		class="d-flex w-100 flex-wrap flex-column with-buttons-container justify-content-center rounded-lg p-4"
+		class="d-flex w-100 flex-wrap flex-column with-buttons-container justify-content-between rounded-lg pb-5 px-4"
 	>
-		<div class="with-buttons-title position-relative my-3">
+		<div class="my-3">
 			<h5 class="font-weight-bold">
 				{{
 					input?.config?.translationsPrefix

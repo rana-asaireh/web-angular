@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { InputBase } from '../../input-base';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-textarea',
@@ -68,7 +68,7 @@ export class TextareaComponent implements OnInit {
 		const textarea = event.target as HTMLTextAreaElement;
 		this.resizeTextarea(textarea);
 	}
-	get field(): any {
+	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
 	}
 }

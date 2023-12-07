@@ -21,6 +21,7 @@ import { apiPaths } from '@shared/api-paths';
 export class ApplicationDetailsComponent implements OnChanges {
 	@Input() stagesCount!: FunnelAnalytics[] | undefined;
 	@Input() dashboardFormGroup!: FormGroup;
+	@Input() dashboardFilterQueryString = '';
 	@Input() websiteSettings!: WebsiteSettings;
 	modal!: NgbModalRef;
 	pagination = getPaginationInitials();
@@ -65,7 +66,7 @@ export class ApplicationDetailsComponent implements OnChanges {
 	}
 
 	loadStagesCount(): void {
-		const urlParameters = this.dashboardService.generateQueryString(this.dashboardFormGroup);
+		const urlParameters = new URLSearchParams(this.dashboardFilterQueryString);
 		urlParameters.set('stage_template', this.dashboardFormGroup.value.application_stage_template || '');
 		this.dashboardService.getFunnelAnalytics(urlParameters.toString()).subscribe(data => {
 			data.shift();
@@ -75,9 +76,7 @@ export class ApplicationDetailsComponent implements OnChanges {
 
 	openApplicationsModal(stage: FunnelAnalytics): void {
 		this.modal = this.dashboardService.openJobApplicationsModal(stage.name as string);
-		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
-			.generateQueryString(this.dashboardFormGroup)
-			.toString();
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardFilterQueryString;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage._id as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
@@ -91,10 +90,9 @@ export class ApplicationDetailsComponent implements OnChanges {
 	}
 
 	loadApplications(params: { stage: string; page?: number; email?: string }): void {
-		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
-			.getApplicationsDetails(objectWithoutNullableDataV2(params), dashboardFilterQueryString.toString())
+			.getApplicationsDetails(objectWithoutNullableDataV2(params), this.dashboardFilterQueryString)
 			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);

@@ -6,10 +6,11 @@
 			</span>
 		</ng-template>
 		<ng-template #itemTemplate>
-			<div class="languages-tabs-container p-3 mb-2 border-none">
+			<div class="tabs-container p-3 mb-2 border-none">
 				<hyr-languages-tabs
 					(changeLanguage)="changeLanguage.emit($event)"
 					[selectedLanguage]="selectedLanguage"
+					[isLoading]="isLoading"
 				>
 				</hyr-languages-tabs>
 			</div>

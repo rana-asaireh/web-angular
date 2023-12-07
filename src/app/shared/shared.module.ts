@@ -151,6 +151,8 @@ import { ScrollLazyLoadingComponent } from './components/hyr-ui/components/scrol
 import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/lazy-loading-template/lazy-loading-template.component';
 import { ObserveVisibilityDirective } from './directives/observe-visibility.directive';
 import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
+import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
+
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -289,10 +291,12 @@ const components = [
 	BreadCrumbsComponent,
 	ObserveVisibilityDirective,
 	JobRenderActionComponent,
+	InterviewDateTimePopUpComponent,
+	PluralTranslatePipe,
 ];
 
 @NgModule({
-	declarations: [components, InterviewDateTimePopUpComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

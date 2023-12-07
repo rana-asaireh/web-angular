@@ -50,6 +50,7 @@ export class CertificatesModalComponent implements OnInit {
 	}
 
 	onSubmit(): void {
+		this.formGroup.markAllAsTouched();
 		if (this.formGroup.valid) {
 			const formattedResponse = {};
 			Object.keys(this.formGroup.value).forEach((key: string) => {

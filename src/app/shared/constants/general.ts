@@ -160,6 +160,8 @@ export const EMAIL = {
 		'your job application has been moved to unsuccessful stage',
 };
 
+export const CUSTOM_EMAIL_KEY = 'custom_email';
+
 export enum EVALUATION_APPROVAL_STATUS {
 	PENDING = 2,
 	ACCEPTED = 1,
@@ -244,3 +246,7 @@ export const PROFILE_SOCIAL_MEDIA = {
 export const LAZY_LOADING_SECTION = 'lazy-loading-section';
 export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export const NOT_AVAILABLE = 'N/A';
+export const DEFAULT_DATE_FORMAT = 'd MMMM, y';
+export const DEFAULT_TIME_FORMAT = 'hh:mm a';
+export const DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_FORMAT + ' ' + DEFAULT_TIME_FORMAT;
+export type ORG_STRUCTURE_SHOW_AS_OPTIONS = 'list' | 'withCommas';

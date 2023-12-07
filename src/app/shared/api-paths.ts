@@ -37,6 +37,7 @@ export const apiPaths = {
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
+		toggleUser: environment.apiPath + '/users/switch',
 	},
 	admin: {
 		users: {
@@ -419,11 +420,14 @@ export const apiPaths = {
 		},
 		alertTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
-			getItemByName: `${environment.apiPath}/email-templates/?name={name}`,
+			getItemByName: `${environment.apiPath}/email-templates/search`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
+			create: `${environment.apiPath}/email-templates/`,
 			resetAllEmailTemplates: `${environment.apiPath}/email-templates/reset-all-email-template`,
 			resetEmailTemplate: `${environment.apiPath}/email-templates/reset/{id}`,
+			search: `${environment.apiPath}/email-templates/search/`,
+			delete: `${environment.apiPath}/email-templates/{id}`,
 		},
 		smsTemplates: {
 			update: `${environment.apiPath}/email-templates/{id}/sms`,
@@ -577,10 +581,10 @@ export const apiPaths = {
 			update: `${environment.apiPath}/dictionary/{id}`,
 			delete: `${environment.apiPath}/dictionary/{id}`,
 			categories: `${environment.apiPath}/dictionary/categories`,
-			getByCategory: `${environment.apiPath}/dictionary/categories/{name}`,
 			sync: `${environment.apiPath}/dictionary/sync`,
 			getAllLanguages: `${environment.apiPath}/dictionary-languages`,
 			uploadTranslationsData: `${environment.apiPath}/dictionary/upload-template`,
+			getTranslations: `${environment.apiPath}/dictionary/translations`,
 		},
 		evaluationFormLayouts: {
 			create: `${environment.apiPath}/evaluation-from-layouts`,
@@ -702,6 +706,7 @@ export const apiPaths = {
 		withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
 		registrationForm: {
 			getStepData: environment.apiPath + '/job-seeker/step',
+			getStepsList: environment.apiPath + '/job-seeker/steps',
 		},
 		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
 		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',

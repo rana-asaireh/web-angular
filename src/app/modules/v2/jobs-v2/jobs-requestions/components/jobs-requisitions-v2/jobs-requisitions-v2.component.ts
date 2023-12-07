@@ -3,7 +3,7 @@ import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { JobPost } from '@shared/models/job-post-item.model';
+import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
@@ -36,7 +36,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any;
+	jobPostList: JobPostList | undefined = undefined;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -94,10 +94,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedOrgStructId = this.queryParams?.org;
-			this.received =
+			this.received = !(
 				this.queryParams?.requisitionType === JOB_POST_GENERAL.SENT || !this.queryParams?.requisitionType
-					? false
-					: true;
+			);
 			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
 			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 
@@ -274,7 +273,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	setAllSelected(): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
 		this.jobPostList?.docs
-			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
 			.map((job: JobPost) => (job.jobSelected = true));
 	}
 
@@ -341,8 +340,8 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.selectAllJobs = false;
 		this.casAssignRecruiterJobsCount = 0;
 		this.selectedJobs = [];
-		this.jobPostList.docs.forEach((job: JobPost) => {
-			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+		this.jobPostList?.docs.forEach((job: JobPost) => {
+			if (event && job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
 				if (job.basic_details.org_structure_units.some(unit => unit.can_assign_recruiter)) {
 					this.casAssignRecruiterJobsCount++;
 				}

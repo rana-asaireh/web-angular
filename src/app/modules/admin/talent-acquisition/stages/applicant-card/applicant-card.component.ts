@@ -42,6 +42,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Output() reloadApplication = new EventEmitter();
 	@Output() candidateMovedToNextStage = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
+	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
 	hasPendingInterview = false;
@@ -156,6 +157,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 			(data: any) => {
 				this.formatTags(data);
 				this.isTagSubmitButtonDisabled = false;
+				this.closeModal();
 			},
 			() => {
 				this.isTagSubmitButtonDisabled = false;

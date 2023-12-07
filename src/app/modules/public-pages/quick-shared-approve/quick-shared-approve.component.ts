@@ -328,6 +328,9 @@ export class QuickSharedApproveComponent implements OnInit {
 				ariaLabelledBy: 'modal-basic-title',
 				centered: true,
 			});
+			modalReference.componentInstance.confirmationType = 'submit';
+			modalReference.componentInstance.submitLabel = 'others.accept';
+
 			modalReference.componentInstance.header = this.translateService.instant(
 				this.modalConfigInput.labels.modalTitle,
 			);

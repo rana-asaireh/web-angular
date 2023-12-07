@@ -1,4 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
+import { LANGUAGE } from '@shared/constants/website-settings';
+import { FormattedGender, GenderResponse, Gender } from '@shared/models/analytics-model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-gender-cards',
@@ -6,47 +9,36 @@ import { Component, Input, OnChanges } from '@angular/core';
 	styleUrls: ['./gender-cards.component.scss'],
 })
 export class GenderCardsComponent implements OnChanges {
-	@Input() genderData?: any[];
+	@Input() genderData?: GenderResponse;
 	@Input() total?: number;
-	//TODO:: Merge all Objects into one.
-	GENDERS_ARABIC_TRANSLATION = { ذكر: 'Male', انثى: 'Female', 'غير محدد': 'Not Specified' };
-	GENDERS_ICON = {
-		Male: { icon: 'ri-men-fill', color: 'text-purple' },
-		Female: { icon: 'ri-women-fill', color: 'text-danger' },
+	formattedGenderData?: FormattedGender[];
+	currentLang = LANGUAGE.EN;
+	GENDERS_PROPERTIES = {
+		male: { icon: 'ri-men-fill', color: 'text-purple', class: 'bg-purple-100' },
+		female: { icon: 'ri-women-fill', color: 'text-danger', class: 'bg-danger-100' },
+		not_specified: { icon: '', color: '', class: 'border' },
 	};
-	GENDERS_CLASSES = { Male: 'bg-purple-100', Female: 'bg-danger-100', 'Not Specified': 'border' };
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {
+		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
 
 	ngOnChanges(): void {
 		if (this.genderData) {
-			this.genderData = this.formatGenderPayload(this.genderData);
+			this.formattedGenderData = this.formatGenderPayload(this.genderData);
 		}
 	}
 
-	formatGenderPayload(
-		gender: any[],
-	): { key?: string; percentage?: number; iconClass: { icon?: string; color?: string }; class?: string }[] {
-		return gender?.map((bucket: any) => {
-			const percentage = Number(
-				bucket?.percentage || ((bucket.value?.buckets[0].doc_count / (this.total ?? 1)) * 100).toFixed(1),
-			);
+	formatGenderPayload(gender: GenderResponse): FormattedGender[] {
+		return Object.entries(gender)?.map(([key, value]: [string, Gender]) => {
+			const percentage = Number(((value.doc_count / (this.total ?? 1)) * 100).toFixed(1));
 
 			return {
-				key: bucket.value?.buckets[0].key || bucket?.name,
+				key: value?.translations?.[this.currentLang]?.job_post || value?.translations?.[this.currentLang],
 				percentage: isNaN(percentage) ? 0 : percentage,
-				iconClass:
-					(this.GENDERS_ICON?.[bucket.value?.buckets[0].key || bucket?.name] ||
-						this.GENDERS_ICON?.[
-							this.GENDERS_ARABIC_TRANSLATION[bucket.value?.buckets[0].key || bucket?.name]
-						]) ??
-					'',
-				class:
-					(this.GENDERS_CLASSES?.[bucket.value?.buckets[0].key || bucket?.name] ||
-						this.GENDERS_CLASSES?.[
-							this.GENDERS_ARABIC_TRANSLATION[bucket.value?.buckets[0].key || bucket?.name]
-						]) ??
-					'',
+				icon: this.GENDERS_PROPERTIES?.[key]?.icon,
+				color: this.GENDERS_PROPERTIES?.[key]?.color,
+				class: this.GENDERS_PROPERTIES?.[key]?.class,
 			};
 		});
 	}

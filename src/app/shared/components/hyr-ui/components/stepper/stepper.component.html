@@ -11,13 +11,12 @@
 		#stagesListContainer
 		(scroll)="onScroll()"
 	>
-		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
-
-		<a
-			*ngIf="!rightDisabled"
-			(click)="scrollRight()"
-			class="d-flex align-items-center justify-content-center position-absolute scrollbar-arrows cursor-pointer rounded-pill ri-arrow-right-s-fill text-primary right-arrow"
-		>
-		</a>
+		<ng-container [ngTemplateOutlet]="itemTemplateRef" *ngIf="itemTemplateRef"></ng-container>
 	</div>
+	<a
+		*ngIf="!rightDisabled"
+		(click)="scrollRight()"
+		class="d-flex align-items-center justify-content-center position-absolute scrollbar-arrows cursor-pointer rounded-pill ri-arrow-right-s-fill text-primary right-arrow"
+	>
+	</a>
 </div>

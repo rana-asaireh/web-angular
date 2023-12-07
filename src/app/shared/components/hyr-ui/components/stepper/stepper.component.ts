@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, ContentChild, ElementRef, TemplateRef, ViewChild } from '@angular/core';
-import { MainNavMenuService } from '../main-nav-menu/main-nav-menu.service';
 
 @Component({
 	selector: 'hyr-stepper',
@@ -7,36 +6,22 @@ import { MainNavMenuService } from '../main-nav-menu/main-nav-menu.service';
 	styleUrls: ['./stepper.component.scss'],
 })
 export class StepperComponent implements AfterViewInit {
-	leftDisabled = false;
-	rightDisabled = false;
 	@ViewChild('stagesListContainer') stagesListContainer!: ElementRef;
-	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
-	constructor(private mainNavMenu: MainNavMenuService) {}
+	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<ElementRef>;
+	leftDisabled = true;
+	rightDisabled = true;
+	constructor() {}
 
-	ngAfterViewInit(): void {
-		this.mainNavMenu.displayMainNav$.subscribe(() => {
-			this.updateContainerWidth();
-		});
-		this.updateContainerWidth();
-		setTimeout(() => {
-			this.checkScroll();
-		}, 1000);
+	ngAfterViewInit() {
+		/* Note: If the passed data is fetched or need sometime to be available
+		make sure to add ngIf with the condition of this data to properly checkScroll(show arrows)
+		ex: <hyr-stepper *ngIf='data?.length'></hyr-stepper>
+		*/
+		this.checkScroll();
 	}
 
 	onResize(): void {
-		this.updateContainerWidth();
-		setTimeout(() => {
-			this.checkScroll();
-		}, 1000);
-	}
-	updateContainerWidth(): void {
-		if (this.stagesListContainer) {
-			setTimeout(() => {
-				this.stagesListContainer.nativeElement.style.maxWidth = `calc( ${window.outerWidth}px - ( ${
-					document.getElementsByClassName('navbar-container')[0].getBoundingClientRect().width
-				}px + 50px))`;
-			}, 1000);
-		}
+		this.checkScroll();
 	}
 
 	scrollLeft(): void {

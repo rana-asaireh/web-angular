@@ -39,8 +39,9 @@
             "questions":"الأسئلة",
             "question_num":"سؤال {{num}}",
             "create_new_assesment": "انشاء تقييم جديد",
-            "update_assesment":"تحديث التقييم"
-
+            "update_assesment":"تحديث التقييم",
+            "start_time":"وقت البدء",
+            "end_time":"وقت الانتهاء"
         }
     }
 }

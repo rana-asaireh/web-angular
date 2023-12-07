@@ -81,7 +81,7 @@
 <div class="d-flex no-gutters justify-content-end px-0 mt-3 gap-1">
 	<hyr-button
 		type="btn-secondary"
-		*ngIf="canResetTemplate"
+		*ngIf="canResetTemplate && templateData._id"
 		label="others.reset"
 		(clicked)="resetEmailTemplate()"
 	></hyr-button>
@@ -95,7 +95,7 @@
 	</hyr-button>
 	<hyr-button
 		*ngIf="canUpdate"
-		label="settings.email_templates.update"
+		[label]="templateData._id ? 'settings.email_templates.update' : 'others.create'"
 		[loading]="isLoading"
 		[disabled]="!formGroup.valid || !editorContent"
 		(clicked)="onSubmit()"

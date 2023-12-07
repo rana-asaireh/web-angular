@@ -113,6 +113,23 @@
 		ngbDropdownItem
 		class="d-flex flex-row align-items-center px-0 py-2"
 		[ngClass]="actionsClass"
+		(click)="switchUser()"
+		*ngIf="isJobseekerViewShown"
+	>
+		<i class="ri-eye-fill fs-16 px-2" [ngClass]="iconClass"></i>
+		<span class="fs-16 px-2">
+			<ng-container *ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER">
+				{{ 'others.switch_to_jobseeker' | translate }}
+			</ng-container>
+			<ng-container *ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER">
+				{{ 'others.switch_to_admin' | translate }}
+			</ng-container>
+		</span>
+	</button>
+	<button
+		ngbDropdownItem
+		class="d-flex flex-row align-items-center px-0 py-2"
+		[ngClass]="actionsClass"
 		*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
 		[routerLink]="currentUserService.getUserDefaultPage()"
 	>

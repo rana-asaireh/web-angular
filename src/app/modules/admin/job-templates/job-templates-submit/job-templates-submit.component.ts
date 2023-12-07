@@ -29,6 +29,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	selectedLanguage = '';
 	currentUserLanguage = '';
 	defaultLanguage = '';
+	isLoading = false;
 
 	constructor(
 		private templateService: JobTemplateService,
@@ -113,24 +114,41 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 			// if event.years_of_experience_to is empty set it to null so that BE can detect it as null
 			event.years_of_experience_to = null;
 		}
+		this.isLoading = true;
 		if (this.id) {
-			this.templateService.update(this.id, event).subscribe(() => {
-				this.toastService.show(this.translateService.instant('settings.job_templates.updated_successfully'), {
-					classname: 'bg-success text-light',
-				});
-				setTimeout(() => {
-					this.router.navigate(['/admin/job-templates']);
-				}, REDIRECT_AFTER_TIME);
-			});
+			this.templateService.update(this.id, event).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('settings.job_templates.updated_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					setTimeout(() => {
+						this.router.navigate(['/admin/job-templates']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		} else {
-			this.templateService.create(event).subscribe(() => {
-				this.toastService.show(this.translateService.instant('settings.job_templates.created_successfully'), {
-					classname: 'bg-success text-light',
-				});
-				setTimeout(() => {
-					this.router.navigate(['/admin/job-templates']);
-				}, REDIRECT_AFTER_TIME);
-			});
+			this.templateService.create(event).subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('settings.job_templates.created_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					setTimeout(() => {
+						this.router.navigate(['/admin/job-templates']);
+					}, REDIRECT_AFTER_TIME);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		}
 	}
 
