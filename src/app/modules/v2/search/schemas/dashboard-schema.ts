@@ -2,162 +2,189 @@ import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 
-export const dashboardSchema: FiltersSchema[] = [
-	{
-		key: 'date',
-		label: 'Date',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'posted_from',
-				label: 'from',
-				type: INPUT_BUILDER_TYPES.DATE,
-				answer: [],
-				schemaConfig: {},
-			},
-			{
-				config: { hideTopLabel: true },
-				key: 'posted_to',
-				label: 'to',
-				type: INPUT_BUILDER_TYPES.DATE,
-				answer: [],
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
-	// {
-	// 	key: 'org_structure',
-	// 	label: 'org_structure',
-	// 	filter_inputs: [
-	// 		{
-	// 			key: 'recruiter_name',
-	// 			label: 'recruiter_name',
-	// 			filter_inputs: [
-	// 				{
-	// 					config: { hideTopLabel: true },
-	// 					key: 'recruiter_name',
-	// 					label: 'recruiter_name',
-	// 					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-	// 					answer: [],
-	// 					dropdown_values_key: DROPDOWN_VALUES.LOCATIONS,
-	// 					schemaConfig: {},
-	// 				},
-	// 			] as DynamicInput[],
-	// 		},
-	// 		{
-	// 			config: { hideTopLabel: true },
-	// 			key: 'org_structure',
-	// 			label: 'org_structure',
-	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-	// 			answer: [],
-	// 			dataSource: 'orgStructure',
-	// 			schemaConfig: {},
-	// 		},
-	// 	] as DynamicInput[],
-	// },
-	// {
-	// 	key: 'country',
-	// 	label: 'country',
-	// 	filter_inputs: [
-	// 		{
-	// 			config: { hideTopLabel: true },
-	// 			key: 'country',
-	// 			label: 'country',
-	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-	// 			dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
-	// 			answer: [],
-	// 			schemaConfig: {},
-	// 		},
-	// 	] as DynamicInput[],
-	// },
-	// {
-	// 	key: 'city',
-	// 	label: 'city',
-	// 	filter_inputs: [
-	// 		{
-	// 			config: { hideTopLabel: true },
-	// 			key: 'city',
-	// 			label: 'city',
-	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-	// 			dropdown_values_key: DROPDOWN_VALUES.CITIES,
-	// 			answer: [],
-	// 			schemaConfig: {},
-	// 		},
-	// 	] as DynamicInput[],
-	// },
-	{
-		key: 'sector',
-		label: 'sector',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'sector',
-				label: 'sector',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.SECTORS,
-				answer: [],
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
-	{
-		key: 'functional_area',
-		label: 'functional_area',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'functional_area',
-				label: 'functional_area',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-				answer: [],
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
-	// {
-	// 	key: 'by_user',
-	// 	label: 'by_user',
-	// 	filter_inputs: [
-	// 		{
-	// 			config: { hideTopLabel: true },
-	// 			key: 'by_user',
-	// 			label: 'by_user',
-	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-	// 			dropdown_values_key: ,
-	// 			answer: [],
-	// 			schemaConfig: {},
-	// 		},
-	// 	] as DynamicInput[],
-	// },
-	// {
-	// 	key: 'job_status',
-	// 	label: 'job_status',
-	// 	filter_inputs: [
-	// 		{
-	// 			config: { hideTopLabel: true },
-	// 			key: 'job_status',
-	// 			label: 'job_status',
-	// 			type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-	// 			dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-	// 			answer: [],
-	// 			schemaConfig: {},
-	// 		},
-	// 	] as DynamicInput[],
-	// },
-	{
-		key: 'job_type',
-		label: 'job_type',
-		filter_inputs: [
-			{
-				config: { hideTopLabel: true },
-				key: 'job_type',
-				label: 'job_type',
-				type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-				dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
-				answer: [],
-				schemaConfig: {},
-			},
-		] as DynamicInput[],
-	},
-];
+export const getDashboardSchema = ({
+	isByUserDisabled,
+	isOrgStructureDisabled,
+}: {
+	isByUserDisabled: boolean;
+	isOrgStructureDisabled: boolean;
+}): FiltersSchema[] => {
+	return [
+		{
+			key: 'date',
+			label: 'Date',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true },
+					key: 'posted_from',
+					label: 'from',
+					type: INPUT_BUILDER_TYPES.DATE,
+					answer: [],
+					schemaConfig: {},
+				},
+				{
+					config: { hideTopLabel: true },
+					key: 'posted_to',
+					label: 'to',
+					type: INPUT_BUILDER_TYPES.DATE,
+					answer: [],
+					schemaConfig: {},
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'recruiter_name',
+			label: 'recruiter_name',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true, isFilterField: true },
+					key: 'recruiter_name',
+					label: 'recruiter_name',
+					dataSource: 'recruiterName',
+					searchable: true,
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					answer: [],
+					schemaConfig: {
+						scrollToEndEnabled: true,
+						isSearchable: true,
+					},
+				},
+			] as DynamicInput[],
+		},
+
+		{
+			key: 'country',
+			label: 'country',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true },
+					key: 'country',
+					label: 'country',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+					answer: [],
+					schemaConfig: {},
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'city',
+			label: 'city',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true },
+					key: 'city',
+					label: 'city',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.CITIES,
+					answer: [],
+					schemaConfig: {
+						countryKey: 'country',
+					},
+					options: [],
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'sector',
+			label: 'sector',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true },
+					key: 'sector',
+					label: 'sector',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.SECTORS,
+					answer: [],
+					schemaConfig: {},
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'functional_area',
+			label: 'functional_area',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true },
+					key: 'functional_area',
+					label: 'functional_area',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+					answer: [],
+					schemaConfig: {},
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'by_user',
+			label: 'by_user',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true, isFilterField: true, isDisabled: isByUserDisabled },
+					key: 'by_user',
+					label: 'by_user',
+					dataSource: 'byUser',
+					searchable: true,
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					answer: [],
+					schemaConfig: {
+						scrollToEndEnabled: true,
+						isSearchable: true,
+					},
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'job_status',
+			label: 'job_status',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true, isFilterField: true },
+					key: 'job_status',
+					label: 'job_status',
+					dataSource: 'jobStatus',
+					searchable: true,
+					options: [],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					answer: [],
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'job_type',
+			label: 'job_type',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true },
+					key: 'job_type',
+					label: 'job_type',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+					dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
+					answer: [],
+				},
+			] as DynamicInput[],
+		},
+		{
+			key: 'org_structure',
+			label: 'org_structure',
+			filter_inputs: [
+				{
+					config: { hideTopLabel: true, isDisabled: isOrgStructureDisabled },
+					key: 'org_structure',
+					label: 'org_structure',
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					answer: [],
+					dataSource: 'orgStructure',
+					schemaConfig: {
+						scrollToEndEnabled: true,
+						isSearchable: true,
+						affectedFiltersToReset: ['org_structure_units'],
+						deleteParamsWithPrefix: 'org_structure_units',
+					},
+				},
+			] as DynamicInput[],
+		},
+	];
+};

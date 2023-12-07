@@ -11,5 +11,4 @@ export class DropletInfoListComponent {
 	@Input() items!: {
 		[key: string]: number | null;
 	}[];
-	constructor() {}
 }
