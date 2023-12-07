@@ -290,7 +290,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 							option: orgStructure.name,
 						};
 					});
-					this.loadDataScroll(filterInput, param.page, loadMoreContent, data.nextPage, filterOptions);
+					this.loadDataOnScroll({
+						filterInput,
+						page: param.page,
+						loadMoreContent,
+						nextPage: data.nextPage,
+						filterOptions,
+					});
 					filterInput.keyReference = Math.random();
 				});
 			},
@@ -355,7 +361,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 									: role.name,
 						};
 					});
-					this.loadDataScroll(filterInput, param.page, loadMoreContent, data.nextPage, filterOptions);
+					this.loadDataOnScroll({
+						filterInput,
+						page: param.page,
+						loadMoreContent,
+						nextPage: data.nextPage,
+						filterOptions,
+					});
 					filterInput.keyReference = Math.random();
 				});
 			},
@@ -395,13 +407,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 								label: user.full_name,
 							};
 						});
-						this.loadDataScroll(
+						this.loadDataOnScroll({
 							filterInput,
-							param.page,
+							page: param.page,
 							loadMoreContent,
-							usersList.nextPage,
+							nextPage: usersList.nextPage,
 							filterOptions,
-						);
+						});
 						filterInput.keyReference = Math.random();
 					});
 			},
@@ -448,13 +460,13 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 									label: user.full_name,
 								};
 							});
-							this.loadDataScroll(
+							this.loadDataOnScroll({
 								filterInput,
-								param.page,
+								page: param.page,
 								loadMoreContent,
-								usersList.nextPage,
+								nextPage: usersList.nextPage,
 								filterOptions,
-							);
+							});
 							filterInput.keyReference = Math.random();
 						});
 				}
@@ -475,13 +487,19 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		return page;
 	}
 
-	loadDataScroll(
-		filterInput: DynamicInput,
-		page: number,
-		loadMoreContent = false,
-		nextPage: number,
-		filterOptions?: Option[],
-	): number {
+	loadDataOnScroll({
+		filterInput,
+		page,
+		loadMoreContent,
+		nextPage,
+		filterOptions,
+	}: {
+		filterInput: DynamicInput;
+		page: number;
+		loadMoreContent: boolean;
+		nextPage: number;
+		filterOptions?: Option[];
+	}): number {
 		if (filterInput?.schemaConfig?.scrollToEndEnabled) {
 			filterInput.schemaConfig.currentPage = page;
 			filterInput.schemaConfig.isLastPage = !!nextPage;
