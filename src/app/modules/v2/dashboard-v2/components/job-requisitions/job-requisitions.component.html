@@ -25,7 +25,8 @@
 								<hyr-analytics-info-card
 									[info]="{
 										count: allData?.total_number_of_budgeted_vacancies_in_year,
-										description: 'dashboard.no_of_budgeted_vacancies'
+										description: 'dashboard.no_of_budgeted_vacancies',
+										rounded: true
 									}"
 								></hyr-analytics-info-card>
 							</div>
@@ -44,7 +45,8 @@
 							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.avg_days_to_approve,
-									description: 'dashboard.time_to_approve_requisition'
+									description: 'dashboard.time_to_approve_requisition',
+									rounded: true
 								}"
 							></hyr-analytics-info-card>
 						</ng-template>
@@ -93,7 +95,8 @@
 										class="px-3"
 										[info]="{
 											count: 531,
-											description: 'dashboard.time_to_publish_job_initial_requisition'
+											description: 'dashboard.time_to_publish_job_initial_requisition',
+											rounded: true
 										}"
 									></hyr-analytics-info-card>
 								</div>

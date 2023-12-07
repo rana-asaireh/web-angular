@@ -235,7 +235,8 @@
 					<hyr-analytics-info-card
 						[info]="{
 							count: allData?.search?.total_searches,
-							description: 'dashboard.no_of_candidate_searches_run'
+							description: 'dashboard.no_of_candidate_searches_run',
+							rounded: true
 						}"
 					></hyr-analytics-info-card>
 				</div>
@@ -320,28 +321,32 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.total_number_of_views,
 							description: 'dashboard.total_no_of_job_views',
-							countTextColor: 'text-heading'
+							countTextColor: 'text-heading',
+							rounded: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
 						class="col-12 col-lg-6 px-xl-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.job_applications,
-							description: 'dashboard.total_no_of_applications'
+							description: 'dashboard.total_no_of_applications',
+							rounded: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
 						class="col-12 col-lg-6 px-xl-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.avg_views_per_job_post,
-							description: 'dashboard.avg_no_of_views_job'
+							description: 'dashboard.avg_no_of_views_job',
+							rounded: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
 						class="col-12 col-lg-6 px-xl-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.avg,
-							description: 'dashboard.avg_no_of_applications_job'
+							description: 'dashboard.avg_no_of_applications_job',
+							rounded: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -350,7 +355,8 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.application_ratio,
 							description: 'dashboard.application_ratio',
-							postfix: '%'
+							postfix: '%',
+							rounded: true
 						}"
 					></hyr-analytics-info-card>
 				</div>
@@ -370,7 +376,8 @@
 							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.jobs_by_country_total_count,
-									description: 'dashboard.no_of_jobs_by_countries'
+									description: 'dashboard.no_of_jobs_by_countries',
+									rounded: true
 								}"
 							></hyr-analytics-info-card>
 						</div>
@@ -692,7 +699,7 @@
 						<div class="d-flex flex-column row-gap-2 col-12 col-xl-3 px-0 px-lg-4">
 							<div
 								*ngIf="allData?.recruitment_conversions?.max?.full_name"
-								class="d-flex flex-column justify-content-center bg-success-100 approver-recruitment-container px-4"
+								class="d-flex flex-column justify-content-center bg-success-100 approver-recruitment-container px-4 rounded-lg"
 							>
 								<p class="mb-1 fs-24 font-weight-bold">
 									{{ allData?.recruitment_conversions?.max?.full_name }}
@@ -701,7 +708,7 @@
 							</div>
 							<div
 								*ngIf="allData?.recruitment_conversions?.min?.full_name"
-								class="d-flex flex-column justify-content-center bg-danger-100 approver-recruitment-container px-4"
+								class="d-flex flex-column justify-content-center bg-danger-100 approver-recruitment-container px-4 rounded-lg"
 							>
 								<p class="mb-1 fs-24 font-weight-bold">
 									{{ allData?.recruitment_conversions?.min?.full_name }}
