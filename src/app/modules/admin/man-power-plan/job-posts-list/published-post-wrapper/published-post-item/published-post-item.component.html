@@ -10,10 +10,12 @@
 					(clickedAction)="clickedAction($event)"
 				></hyr-job-actions>
 			</div>
-			<div class="d-flex flex-wrap justify-content-between row-gap-1 align-items-center mt-1 text-left">
+			<div
+				class="d-flex flex-wrap no-gutters justify-content-between row-gap-1 align-items-center mt-1 text-left"
+			>
 				<div
 					[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost.basic_details.title"
-					class="fs-17 text-capitalize cursor-pointer tooltip-sm-none text-truncate-sm-one-line word-break-all w-lg-100 align-self-baseline"
+					class="fs-17 text-capitalize cursor-pointer tooltip-lg-none text-truncate-lg-one-line word-break-all w-lg-100 align-self-baseline col-lg mr-lg-4"
 					(click)="showDetails()"
 				>
 					{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
