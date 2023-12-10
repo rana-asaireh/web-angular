@@ -41,7 +41,7 @@
 					></hyr-button>
 				</div>
 			</div>
-			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
+			<div class="border-top mt-2 pt-2">
 				<div class="col-sm-6">
 					<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
 				</div>
@@ -50,6 +50,7 @@
 					[editableMode]="editableMode"
 					[application]="application"
 					(refreshApplicant)="refreshApplicant.emit()"
+					*ngIf="canRecruiterAcceptInterview()"
 				></hyr-interview-action-behalf-of-candidate>
 			</div>
 		</div>
