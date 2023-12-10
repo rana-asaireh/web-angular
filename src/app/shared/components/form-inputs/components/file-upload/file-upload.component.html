@@ -111,6 +111,7 @@
 						[type]="input?.config?.fileUploadBtnType ??'btn-secondary'"
 						[icon]="input?.config?.fileUploadBtnIcon"
 						size="btn-lg"
+						[ngbTooltip]="tooltipHint"
 						[label]="
 							input?.config?.fileUploadBtnWithoutInputLabel
 								? ('others.upload' | translate)
@@ -412,6 +413,16 @@
 			</span>
 		</div>
 	</div>
+</ng-template>
+
+<ng-template #tooltipHint>
+	<span class="fs-11">
+		<ng-container *ngIf="input?.config?.tooltip"> {{ input?.config?.tooltip | translate }} <br /> </ng-container>
+
+		{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}<br />
+
+		{{ 'job_seeker.allowed_formats' | translate }} {{ (input.config?.extensions || ALL_EXTENSIONS).join(', ') }}
+	</span>
 </ng-template>
 
 <!-- //TODO:: implement button with icon -->
