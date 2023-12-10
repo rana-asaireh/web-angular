@@ -16,6 +16,7 @@ import { apiPaths } from '@shared/api-paths';
 import { ActivatedRoute, Router } from '@angular/router';
 import { viewFile } from '@shared/utilities/download-file';
 import { USER_TYPES } from '@shared/constants/users';
+import { getClickableLink } from '@shared/utilities/interview-utils';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -23,6 +24,8 @@ import { USER_TYPES } from '@shared/constants/users';
 	styleUrls: ['./general-information.component.scss'],
 })
 export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
+	getClickableLink = getClickableLink;
+
 	constructor(
 		private sanitizer: DomSanitizer,
 		modalService: NgbModal,
@@ -145,12 +148,5 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 					...value[1],
 				};
 			});
-	}
-
-	sanitizeUrl(url: string): string {
-		if (!url.startsWith('http://')) {
-			url = 'https://' + url;
-		}
-		return url;
 	}
 }
