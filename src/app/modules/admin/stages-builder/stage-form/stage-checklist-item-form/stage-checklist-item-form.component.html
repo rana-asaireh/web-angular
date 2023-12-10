@@ -209,8 +209,9 @@
 			*ngIf="
 				isCustomEmailEnabled &&
 				form &&
-				(getInCharge(this.form?.getRawValue())?.length ||
-					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital))
+				((getInCharge(this.form?.getRawValue())?.length && !form.value.document) ||
+					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital) ||
+					(form.value.document && form.value.two_way_upload))
 			"
 			class="border-bottom px-4 pt-3"
 		>
@@ -289,7 +290,7 @@
 						<label *ngIf="form.value.is_multi_levels_approvers" class="row font-weight-bolder mb-3">
 							{{ index + 1 }}- {{ 'settings.stages_builder.approver' | translate }}
 						</label>
-						<div class="pb-3 mx-row" *ngIf="isCustomEmailEnabled">
+						<div class="pb-3 mx-n3" *ngIf="isCustomEmailEnabled">
 							<div class="row">
 								<hyr-dynamic-input-painter
 									[inputData]="approversCustomEmailCheckbox"

@@ -17,5 +17,4 @@ export class PrimaryCardWrapperComponent {
 	@Input() fullHeightWithMinVh100 = false;
 	@Input() withShadow = true;
 	@Input() withOuterBorder = false;
-	@Input() withRounding = true;
 }

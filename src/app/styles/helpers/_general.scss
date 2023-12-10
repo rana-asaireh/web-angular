@@ -39,10 +39,6 @@
 	display: none;
 }
 
-.visibility-hidden {
-	visibility: hidden;
-}
-
 @media print {
 	.hide-on-print {
 		display: none !important;
@@ -200,9 +196,4 @@
 			@extend .text-color;
 		}
 	}
-}
-
-.mx-row {
-	margin-left: -15px;
-	margin-right: -15px;
 }
