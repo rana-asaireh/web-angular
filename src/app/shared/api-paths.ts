@@ -706,6 +706,7 @@ export const apiPaths = {
 		withdrawJobApplication: environment.apiPath + '/job-applications/{id}',
 		registrationForm: {
 			getStepData: environment.apiPath + '/job-seeker/step',
+			getStepsList: environment.apiPath + '/job-seeker/steps',
 		},
 		profileSchema: environment.apiPath + '/job-seeker-registration-form/{id}',
 		updateCustomField: environment.apiPath + '/job-seeker/custom-fields',

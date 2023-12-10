@@ -72,3 +72,6 @@ export function objectWithoutNullableDataV2(object: any): any {
 		});
 	return objectWithoutEmptyData;
 }
+export function allObjectPropertiesAreNull(object: any): boolean {
+	return object && Object.values(object).every(value => value === null);
+}

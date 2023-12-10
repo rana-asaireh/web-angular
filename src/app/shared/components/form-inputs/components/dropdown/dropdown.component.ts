@@ -32,6 +32,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	@ViewChild('select') select!: any;
 	@ViewChild('searchBarElement') searchBarElement: any;
 	searchChanged: Subject<string> = new Subject<string>();
+	term = '';
 	maxTimeToHideLoader = 4000;
 	isLoaderHidden = false;
 	constructor(private skillService: SkillsService) {
@@ -65,6 +66,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 				this.dropdownSearch.emit({ data: { term: filterQuery, items: event.items }, input: this.input });
 			});
 		}
+		this.term = event.term;
 		this.searchChanged.next(event.term);
 	}
 
@@ -152,7 +154,7 @@ export class DropdownComponent implements OnInit, OnChanges {
 	}
 
 	scrolledToEnd(): void {
-		this.dropdownScrolledToEnd.emit({ input: this.input });
+		this.dropdownScrolledToEnd.emit({ input: this.input, term: this.term });
 	}
 
 	scrolled(event: any): void {

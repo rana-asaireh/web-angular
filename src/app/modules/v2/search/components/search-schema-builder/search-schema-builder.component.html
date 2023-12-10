@@ -28,6 +28,7 @@
 								ngbPanelToggle
 							>
 								{{ 'fields_list.' + section.label | translate }}
+
 								<div *ngIf="section?.options?.length || section.type !== INPUTS_TYPES.MULTIPLE_CHOICES">
 									<span class="ri-add-line" *ngIf="!opened"> </span>
 									<span class="ri-subtract-line" *ngIf="opened"></span>
@@ -38,9 +39,10 @@
 							<hyr-filters-v2
 								[searchData]="section"
 								[formGroup]="formGroup"
+								(filterDropDownSearched)="dropDownSearched({ data: $event.data, filterInput: section })"
 								(dropdownScrolledToEnd)="
 									section.schemaConfig?.scrollToEndEnabled && section.schemaConfig?.isLastPage
-										? dropdownScrolledToEnd(section)
+										? dropdownScrolledToEnd(section, $event)
 										: ''
 								"
 							></hyr-filters-v2>
@@ -79,6 +81,10 @@
 				</ngb-accordion>
 			</ng-container>
 		</div>
+		<ng-container
+			*ngIf="advancedSchemaFilterTemplate"
+			[ngTemplateOutlet]="advancedSchemaFilterTemplate"
+		></ng-container>
 	</form>
 	<hyr-button
 		label="others.reset"

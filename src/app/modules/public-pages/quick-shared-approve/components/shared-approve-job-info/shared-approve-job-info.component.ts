@@ -37,12 +37,11 @@ export class SharedApproveJobInfoComponent implements OnInit {
 	}
 
 	navigateUser(): void {
-		this.router.navigate([
+		this.router.navigateByUrl(
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER &&
-			this.approver?.type === USER_TYPES.JOB_SEEKER
+				this.approver?.type === USER_TYPES.JOB_SEEKER
 				? '/job-seeker/jobs/details/'
-				: 'admin/man-power-plan/job-details/',
-			this.jobPost._id + 'approval=true',
-		]);
+				: 'admin/man-power-plan/job-details/' + this.jobPost._id + ';approval=true',
+		);
 	}
 }

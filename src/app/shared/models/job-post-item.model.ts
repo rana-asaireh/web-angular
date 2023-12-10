@@ -159,4 +159,5 @@ export interface JobPostList {
 	page: number;
 	totalDocs: number;
 	limit: number;
+	totalPages: number;
 }
