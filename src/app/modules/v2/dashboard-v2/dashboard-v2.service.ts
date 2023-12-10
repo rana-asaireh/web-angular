@@ -235,8 +235,6 @@ export class DashboardV2Service {
 				'recruitment_conversions',
 			);
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
-			this.templateApi(apiPaths.jobSeeker.publicJobPost, {}, 'public_job_post');
-			this.templateApi(apiPaths.admin.users.list, { role_key: 'recruiter' }, 'recruiters_list');
 			this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
 		},
 		callJobRequisitionsApis: () => {

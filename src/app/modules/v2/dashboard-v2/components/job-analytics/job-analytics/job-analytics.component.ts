@@ -9,7 +9,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { getPaginationInitials } from '@shared/constants/general';
+import { JOB_POST_GENERAL, getPaginationInitials } from '@shared/constants/general';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -23,6 +23,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { SelectedFilterTag } from '@shared/models/tag.model';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -45,6 +48,9 @@ export class JobAnalyticsComponent implements OnInit {
 		private stagesBuilderService: StagesBuilderService,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private usersService: UsersService,
+		private jobSeekerJobsService: JobSeekerJobsService,
+		public paginationService: PaginationService,
 	) {}
 	jobDetails!: { description: string; total: number; icon: string; status: string }[];
 	applicationsStats!: { name: string; path: string }[];
@@ -68,6 +74,8 @@ export class JobAnalyticsComponent implements OnInit {
 		this.route.queryParamMap.subscribe(() => {
 			this.dashboardV2Service.prepareApi.call(this.route.snapshot.queryParams);
 		});
+		this.getRecruitersList();
+		this.getPublicJobsList();
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
 			this.dropdownYears.forEach(dropdownYear => {
@@ -89,21 +97,6 @@ export class JobAnalyticsComponent implements OnInit {
 				};
 			});
 			this.jobsByCountriesAndCitiesStatus = { ...this.jobsByCountriesAndCitiesStatus };
-
-			this.recruitmentJobs.options = this.allData?.public_job_post?.hits?.hits?.map((hit: any) => {
-				return {
-					_id: hit._id,
-					option: hit._source.basic_details?.title,
-				};
-			});
-			this.recruitmentJobs = { ...this.recruitmentJobs };
-			this.recruitmentRecruiter.options = this.allData?.recruiters_list?.docs?.map((recruiter: any) => {
-				return {
-					_id: recruiter._id,
-					option: recruiter.full_name,
-				};
-			});
-			this.recruitmentRecruiter = { ...this.recruitmentRecruiter };
 
 			this.dropdownStageTemplates.forEach(stageTemplateInput => {
 				this[stageTemplateInput].options = this.allData?.template_list?.docs?.map((stages: any) => {
@@ -180,6 +173,12 @@ export class JobAnalyticsComponent implements OnInit {
 			this.allData.common_keywords = this.allData?.search?.common_keywords?.docs?.map((item: any) => {
 				return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
 			});
+
+			this.paginationService.setPagination(
+				this.paginationService.pagination.page,
+				this.allData.latest_activities?.totalDocs,
+				this.allData.latest_activities?.limit,
+			);
 		});
 		this.websiteSettingsService.getWebsiteSettings().subscribe((websiteSetting: WebsiteSettings) => {
 			this.websiteSettings = websiteSetting;
@@ -354,6 +353,8 @@ export class JobAnalyticsComponent implements OnInit {
 			classes: 'h-md',
 		},
 	};
+	lastActivitiesPage = 1;
+
 	redirectTo(path: string): void {
 		this.router.navigateByUrl('/admin/dashboard/' + path);
 	}
@@ -554,5 +555,60 @@ export class JobAnalyticsComponent implements OnInit {
 			{ job_posts: Object.keys(this.selectedJobs), recruiters: Object.keys(this.selectedRecruiters), limit: '3' },
 			'recruitment_conversions',
 		);
+	}
+
+	getRecruitersList(event?: any): void {
+		console.log(event);
+		this.usersService
+			.getUsersList({ name: event?.data?.term || '', role_key: 'recruiter' })
+			.subscribe((data: any) => {
+				this.recruitmentRecruiter = {
+					...this.recruitmentRecruiter,
+					options: data.docs?.map((recruiter: any) => {
+						return {
+							_id: recruiter._id,
+							option: recruiter.full_name,
+						};
+					}),
+				};
+			});
+	}
+
+	getPublicJobsList(event?: any): void {
+		this.jobSeekerJobsService
+			.getPublicJobsList({
+				name: event?.data?.term || '',
+				sort: JOB_POST_GENERAL.CREATED_AT,
+			})
+			.subscribe((data: any) => {
+				this.recruitmentJobs = {
+					...this.recruitmentJobs,
+					options: data.hits?.hits?.map((hit: any) => {
+						return {
+							_id: hit._id,
+							option: hit._source.basic_details?.title,
+						};
+					}),
+				};
+			});
+	}
+
+	selectedLastActivitiesChange(): void {
+		this.paginationService.setPagination(1);
+		this.lastActivitiesPage = 1;
+		this.lastActivitiesApiCall({});
+	}
+
+	lastActivitiesApiCall({ params }: { params?: any }) {
+		this.dashboardV2Service.templateApi(
+			apiPaths.dashboard.lastActivities,
+			{ ...params, activity_days_limit: this.formGroup.getRawValue().activity_days_limit || '1' },
+			'latest_activities',
+		);
+	}
+
+	changePage(page: number): void {
+		this.lastActivitiesPage = page;
+		this.lastActivitiesApiCall({ params: { ...(page && { page }) } });
 	}
 }

@@ -419,7 +419,7 @@
 						[inputData]="activitiesFilter"
 						[formGroup]="formGroup"
 						class="w-lg-100"
-						(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[activitiesFilter],$event,apiPath:apiPaths.dashboard.lastActivities,wantedKey:'latest_activities'})"
+						(checkboxUpdated)="selectedLastActivitiesChange()"
 					></hyr-dynamic-input-painter>
 				</ng-template>
 				<ng-template #itemTemplate>
@@ -434,6 +434,16 @@
 							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>
+					<hyr-pagination
+						*ngIf="allData?.latest_activities?.docs.length"
+						class="d-flex align-items-end justify-content-end text-capitalize px-3 pb-2"
+						(valueChange)="changePage($event)"
+						[page]="lastActivitiesPage"
+						[collectionSize]="paginationService.pagination.collectionSize"
+						[pageSize]="paginationService.pagination.pageSize"
+						[maxSize]="5"
+						[isWithScrollTo]="false"
+					></hyr-pagination>
 					<hyr-no-results-found
 						*ngIf="!allData?.latest_activities?.docs.length"
 						[noResultsFound]="!allData?.latest_activities?.docs.length"
@@ -651,6 +661,7 @@
 								[inputData]="recruitmentRecruiter"
 								[formGroup]="formGroup"
 								(dropDownChanged)="addValuesToArray({selectedArrayTagsKey:'selectedRecruitersTags',selectedArrayKey:'selectedRecruiters',$event})"
+								(dropDownSearch)="getRecruitersList($event)"
 							>
 							</hyr-dynamic-input-painter>
 							<hyr-search-tags-container
@@ -662,6 +673,7 @@
 								[inputData]="recruitmentJobs"
 								[formGroup]="formGroup"
 								(dropDownChanged)="addValuesToArray({selectedArrayTagsKey:'selectedJobsTags',selectedArrayKey:'selectedJobs',$event})"
+								(dropDownSearch)="getRecruitersList($event)"
 							>
 							</hyr-dynamic-input-painter>
 							<hyr-search-tags-container
