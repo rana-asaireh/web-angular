@@ -649,6 +649,7 @@
         "today": "اليوم",
         "schedule": "جدول المواعيد",
          "sure_to_move_this_candidate_to_blacklist": "هل أنت متأكد أنك تريد من نقل هذا المرشح إلى قائمة الحجب",
+         "sure_to_move_this_candidate_to_blacklist_new": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى قائمة الحجب",
          "sure_to_remove_this_candidate_from_blacklist": "هل أنت متأكد أنك تريد إزالة هذا المرشح من قائمة الحجب",
          "move_to_blacklist":"نقل إلى قائمة الحجب",
          "remove_from_blacklist":"إزالة من قائمة الحجب",
