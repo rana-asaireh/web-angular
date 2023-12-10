@@ -1163,6 +1163,7 @@
          "approvers": "Approvers"
     },
     "email_templates": {
+        "no_templates_found" : "No Templates Found",
         "checklist_item": "Checklist Item",
         "email_reset_success": "Email template  reset successfully",
         "emails_reset_success": "Email templates reset successfully",
@@ -1180,6 +1181,7 @@
         "email_template_name": "Email Template Name",
         "email_template_action" :"Action",
         "email_templates": "Email Templates",
+        "template_details" : "Template Details",
         "email_template_created_successfully" : "Custom email template created succesfully",
         "create_template" :"Add New Template",
         "custom_templates" : "Custom Templates",
@@ -1360,7 +1362,7 @@
             "template_restore_successfully": "Template Restored Successfully",
             "ar_name": "Template name in Arabic",
             "en_name": "Template name in English",
-            "edit_template_details" :"Edit Template Details"
+            "edit_template_details_v1" :"Edit Template Details"
         },
         "static_approvers":"Static Approvers",
          "number_of_approvers_v1":"Number of Approvers",

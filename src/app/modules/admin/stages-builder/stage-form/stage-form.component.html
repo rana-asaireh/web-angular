@@ -288,7 +288,7 @@
 			</div>
 			<div
 				class="pb-4 pl-3 d-flex w-100 justify-content-start"
-				[ngClass]="[category.check_list.length ? 'pt-2' : 'pt-4']"
+				[ngClass]="[category?.check_list?.length ? 'pt-2' : 'pt-4']"
 			>
 				<hyr-button
 					*ngIf="canAddNewCheckListItem"
@@ -299,25 +299,25 @@
 				</hyr-button>
 			</div>
 		</div>
-		<div class="pt-3">
+		<div class="d-flex pt-3">
+			<hyr-button
+				*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
+				type="btn-secondary"
+				(clicked)="openAddNewCategoryPopup()"
+				label="settings.stages_builder.add_new_category"
+			>
+			</hyr-button>
 			<hyr-button
 				*ngIf="
 					isManageNotificationsButtonEnabled &&
 					selectedAction &&
 					selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD
 				"
-				class="mx-1"
 				type="btn-secondary"
 				(clicked)="openNotificationsModal()"
 				label="settings.stages_builder.manage_notifications"
+				class="ml-2"
 				[loading]="creatingNewStage"
-			>
-			</hyr-button>
-			<hyr-button
-				*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
-				type="btn-secondary"
-				(clicked)="openAddNewCategoryPopup()"
-				label="settings.stages_builder.add_new_category"
 			>
 			</hyr-button>
 		</div>

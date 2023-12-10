@@ -794,7 +794,7 @@ export class StageFormComponent implements OnInit {
 
 	openNotificationsModal(): void {
 		const modalReference = this.modalService.open(NotificationsStageModalComponent, {
-			size: 'lg',
+			size: 'md',
 			backdrop: 'static',
 			keyboard: false,
 		});

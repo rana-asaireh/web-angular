@@ -1,48 +1,47 @@
-<div class="py-4 px-5">
-	<span class="fs-24 text-dark font-weight-bolder">{{
-		'settings.stages_builder.manage_notifications' | translate
-	}}</span>
-	<div class="pt-4 pb-3 border-bottom">
-		<div class="row my-1" *ngFor="let level of formArray.controls; let index = index">
-			<hyr-dynamic-input-painter
-				class="col-12 col-md-6"
-				[inputData]="actionDropdowns[index]"
-				[formGroup]="levelGroup(index)"
-				(dropDownChanged)="modifyActionOption($event, index, false)"
-				(dropDownCleared)="modifyActionOption($event, index, true)"
-				[keyReference]="keyReference"
-			></hyr-dynamic-input-painter>
-			<hyr-dynamic-input-painter
-				class="col-12 col-md-5"
-				[inputData]="emailDropdowns[index]"
-				[formGroup]="levelGroup(index)"
-				(dropDownChanged)="changeValidation(index)"
-				(dropDownCleared)="changeValidation(index)"
-				[keyReference]="keyReference"
-			></hyr-dynamic-input-painter>
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submit()">
+	<ng-template #itemTemplate>
+		<div class="border-bottom" *ngFor="let level of formArray.controls; let index = index">
+			<div class="py-3 pl-1 ml-1 col-12">
+				<div class="d-flex flex-wrap">
+					<hyr-dynamic-input-painter
+						[ngClass]="[(formArray.controls?.length || 1) > 1 ? 'col-10' : 'col-12']"
+						[inputData]="actionDropdowns[index]"
+						[formGroup]="levelGroup(index)"
+						(dropDownChanged)="modifyActionOption($event, index, false)"
+						(dropDownCleared)="modifyActionOption($event, index, true)"
+						[keyReference]="keyReference"
+					></hyr-dynamic-input-painter>
+					<hyr-button
+						*ngIf="(formArray.controls?.length || 1) > 1"
+						icon="ri-delete-bin-fill"
+						type="btn-outline-danger"
+						class="align-self-end"
+						size="btn-lg"
+						(clicked)="deleteEmail(index)"
+					>
+					</hyr-button>
+				</div>
+				<div class="d-flex mt-3">
+					<hyr-dynamic-input-painter
+						[ngClass]="[(formArray.controls?.length || 1) > 1 ? 'col-10' : 'col-12']"
+						[inputData]="emailDropdowns[index]"
+						[formGroup]="levelGroup(index)"
+						(dropDownChanged)="changeValidation(index)"
+						(dropDownCleared)="changeValidation(index)"
+						[keyReference]="keyReference"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
+
+		<div class="d-flex justify-content-start pl-4 pt-3 pb-4">
 			<hyr-button
-				classes="btn-sm p-0 bg-white primary-border mr-1"
-				icon="delete"
-				font="p-2 fs-16 text-danger"
-				class="col-1 align-self-end btn-lg"
-				(clicked)="deleteEmail(index)"
+				label="job_seeker.add_new"
+				type="btn-secondary"
+				(clicked)="addEmail()"
+				[disabled]="(formArray?.controls?.length || 0) >= (actionDropdown.options?.length || 0)"
 			>
 			</hyr-button>
 		</div>
-	</div>
-
-	<div class="d-flex justify-content-end mt-3">
-		<hyr-button
-			label="job_seeker.add_new"
-			classes="btn-sm btn-primary p-2"
-			(clicked)="addEmail()"
-			[disabled]="(formArray?.controls?.length || 0) >= (actionDropdown.options?.length || 0)"
-		>
-		</hyr-button>
-	</div>
-	<div class="d-flex justify-content-end mt-5 gap-1">
-		<hyr-button label="others.cancel" classes="btn-outline-primary p-2" (clicked)="modal.dismiss()"> </hyr-button>
-		<hyr-button label="others.update" classes="btn-primary p-2 btn-lg" class="ml-2" (clicked)="submit()">
-		</hyr-button>
-	</div>
-</div>
+	</ng-template>
+</hyr-modal-wrapper>
