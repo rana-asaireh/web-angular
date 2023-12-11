@@ -167,7 +167,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		},
 	};
 	canDoActionOnJobApplication = false;
-	isHiringViewOnly = false;
+	isHiringManagerHasViewOnly = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -199,7 +199,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	initRoles() {
 		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
-		this.isHiringViewOnly =
+		this.isHiringManagerHasViewOnly =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) &&
 			!(
 				this.currentUserService.isSuperAdmin() ||
@@ -383,7 +383,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				multiple: true,
 				isSearchable: true,
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 			validation: {
 				required: true,
@@ -402,7 +402,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.interview_channel.',
 			config: {
 				hideTopLabel: true,
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
@@ -419,14 +419,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				max: 2000,
 			},
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
 			config: {
-				isReadOnly: this.isHiringViewOnly,
+				isReadOnly: this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.evaluationFormsDropdown = new Dropdown({
@@ -436,7 +436,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 				isSearchable: true,
 			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
@@ -454,7 +454,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.toDate = new Datepicker({
@@ -464,7 +464,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.time = new TimePicker({
@@ -474,7 +474,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 
@@ -485,7 +485,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 
@@ -503,7 +503,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				};
 			}),
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.customDuration = new TextBox({
@@ -516,14 +516,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				min: 1,
 			},
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.meetingLinkType = new Radio({
 			key: 'meetingLinkType',
 			label: '',
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 				hideTopLabel: true,
 				classes: 'align-items-baseline',
 				values: [
@@ -570,7 +570,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isReadOnly: !this.editableMode || this.isHiringViewOnly,
+				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 				isSearchable: true,
 			},
 			options: populateDropDownItems(this.locationList.docs),

@@ -144,7 +144,7 @@
 						[formGroup]="evaluationFromGroup"
 						class="px-0 col-md-6"
 						(checkboxUpdated)="interviewListenerChanged($event, i)"
-						[disabled]="!editableMode || isHiringViewOnly"
+						[disabled]="!editableMode || isHiringManagerHasViewOnly"
 					></hyr-dynamic-input-painter>
 				</div>
 				<hyr-dynamic-input-painter
@@ -153,7 +153,7 @@
 					class="col-12 col-md-6 px-0"
 					(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 					(dropDownSearch)="searchEvaluationForms($event)"
-					[disabled]="!editableMode || isHiringViewOnly"
+					[disabled]="!editableMode || isHiringManagerHasViewOnly"
 				></hyr-dynamic-input-painter>
 			</div>
 			<hyr-dynamic-input-painter
@@ -163,7 +163,7 @@
 				[formGroup]="interviewForm"
 				(dropDownSearch)="approversDropdownSearch($event)"
 				(dropDownCleared)="approversDropdownCleared($event)"
-				[disabled]="!editableMode || isHiringViewOnly"
+				[disabled]="!editableMode || isHiringManagerHasViewOnly"
 			></hyr-dynamic-input-painter>
 			<hr class="w-100" />
 		</div>
@@ -181,7 +181,7 @@
 					*ngFor="let duration of interviewDurations"
 				>
 					<input
-						[disabled]="isHiringViewOnly"
+						[disabled]="!editableMode || isHiringManagerHasViewOnly"
 						ngbButton
 						type="radio"
 						[value]="duration"
@@ -227,7 +227,7 @@
 					*ngFor="let type of interviewTimeType"
 				>
 					<input
-						[disabled]="!editableMode || isHiringViewOnly"
+						[disabled]="!editableMode || isHiringManagerHasViewOnly"
 						ngbButton
 						type="radio"
 						[value]="type"
@@ -397,7 +397,7 @@
 					[inputData]="meetingLinkSource"
 					[formGroup]="interviewForm"
 					(checkboxUpdated)="meetingTypeUpdated()"
-					[disabled]="!editableMode || isHiringViewOnly"
+					[disabled]="!editableMode || isHiringManagerHasViewOnly"
 				></hyr-dynamic-input-painter>
 				<span
 					*ngIf="
