@@ -16,6 +16,7 @@
 		[ngClass]="{
 			'mr-4': !last && input.config?.radioStyle !== 'individualBackground',
 			'bg-primary-100 p-3 individual-background rounded': input.config?.radioStyle === 'individualBackground',
+			'm-0': input.config?.radioStyle === 'containerBackground',
 			'border-primary': currentActive === radio.value,
 			'd-flex algin-items-center justify-content-center': !!input.config?.radioStyle,
 			'flex-grow-1': radio.spaceBetweenRadioValues
