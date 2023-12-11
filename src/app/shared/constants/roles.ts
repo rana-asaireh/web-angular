@@ -382,6 +382,8 @@ export const APPLICANT_ACTIONS_KEYS = {
 	SHOW_EVALUATION_FORMS: 'show_evaluation_form',
 	MOVE_CANDIDATE_TO_BLACKLIST: 'move_candidate_to_blacklist',
 	REMOVE_CANDIDATE_FROM_BLACKLIST: 'remove_candidate_from_blacklist',
+	MOVE_TO_NEXT_APPLICATION: 'move_to_next_application',
+	MOVE_TO_PREVIOUS_APPLICATION: 'move_to_previous_application',
 };
 
 export const ROLES_NAVIGATIONS = {

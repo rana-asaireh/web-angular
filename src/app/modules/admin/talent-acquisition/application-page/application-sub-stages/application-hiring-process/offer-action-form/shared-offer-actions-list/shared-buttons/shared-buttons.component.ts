@@ -74,7 +74,7 @@ export class SharedButtonsComponent implements OnInit {
 	viewEvaluationForms(jobApplication: string): void {
 		combineLatest([
 			this.talentAcquisitionService.getInterviews({ view_all: true }, jobApplication),
-			this.talentAcquisitionService.getApplicationById(jobApplication),
+			this.talentAcquisitionService.getApplicationById(jobApplication, { with_navigators: false }),
 		]).subscribe(([interviewsData, application]) => {
 			const interviews = this.processFilterService.parseResponse({ data: interviewsData, page: 1 }).responseData
 				.docs as InterviewGETModel[];
