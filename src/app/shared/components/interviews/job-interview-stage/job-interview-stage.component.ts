@@ -341,6 +341,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.body = this.translate.instant(
 			'talent_acquisition.interview_selection_confirmation',
 		);
+		modalReference.componentInstance.header = this.translate.instant('talent_acquisition.interview_time');
 		modalReference.result
 			.then(() => {
 				const body = {
