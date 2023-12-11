@@ -12,3 +12,7 @@ export function getCurrentUrl(router: Router): string {
 	});
 	return currentUrl;
 }
+
+export function getAlpha(): string {
+	return window.location.pathname.includes('/alpha') ? '/alpha' : '';
+}

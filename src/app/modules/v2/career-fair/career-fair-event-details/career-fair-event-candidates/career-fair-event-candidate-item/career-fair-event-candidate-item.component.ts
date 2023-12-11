@@ -80,7 +80,7 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 	}
 
 	viewCandidateProfile(): void {
-		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.jobseeker._id}`);
+		window.open(`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${this.jobseeker._id}`);
 	}
 
 	getProfileImage(): void {
@@ -91,4 +91,7 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 			});
 		}
 	}
+}
+function getAlpha() {
+	throw new Error('Function not implemented.');
 }

@@ -12,6 +12,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DashboardService } from '../../service/dashboard.service';
 import { apiPaths } from '@shared/api-paths';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -172,7 +173,7 @@ export class JobDetailsComponent implements OnInit {
 								isButton: true,
 								icon: 'visibility',
 								clicked: () => {
-									window.open(`/jobs/details/${data._id}`);
+									window.open(`${getAlpha()}/jobs/details/${data._id}`);
 								},
 							},
 						};
