@@ -16,11 +16,9 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: '',
 		isSubmitButtonShown: false,
-		isCloseButtonShown: false,
+		isCloseButtonShown: true,
 		isHeaderWithBorder: true,
 	};
-	rejectedInterview = false;
-	acceptedInterview = false;
 	constructor(public modal: NgbActiveModal) {}
 	ngOnInit(): void {
 		this.modalSchema.title = this.modalHeader;
@@ -28,11 +26,5 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 
 	closeModal(refreshApplication: boolean): void {
 		this.modal.close(refreshApplication);
-	}
-	rejectInterview(): void {
-		this.rejectedInterview = true;
-	}
-	acceptInterview(): void {
-		this.acceptedInterview = true;
 	}
 }
