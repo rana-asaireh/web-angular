@@ -623,7 +623,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	checkAndFillInterviewStageActions(): void {
 		const interviewBulkFeedbackObject = {
 			key: BULK_ACTIONS.INTERVIEW,
-			label: 'talent_acquisition.bulk_interview',
+			label: 'talent_acquisition.bulk_interview_scheduling',
 			roles: [FIXED_ROLES.recruiter.key],
 		};
 		if (
