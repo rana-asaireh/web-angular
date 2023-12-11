@@ -8,6 +8,8 @@ import { SettingsModule } from './settings/settings.module';
 import { RolesModule } from './roles/roles.module';
 import { ManPowerPlanModule } from './man-power-plan/man-power-plan.module';
 import { DynamicDocumentsModule } from './dynamic-document/dynamic-documents.module';
+import { PermissionWarningComponent } from './permission-warning/permission-warning.component';
+import { SharedModule } from '@shared/shared.module';
 
 @NgModule({
 	imports: [
@@ -19,6 +21,8 @@ import { DynamicDocumentsModule } from './dynamic-document/dynamic-documents.mod
 		RolesModule,
 		ManPowerPlanModule,
 		DynamicDocumentsModule,
+		SharedModule,
 	],
+	declarations: [PermissionWarningComponent],
 })
 export class AdminModule {}

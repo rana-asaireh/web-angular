@@ -310,6 +310,8 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
+        "dropdownValues" : "القيم المنسدلة",
+        "dropdownValues_list" : "عرض القيم المنسدلة",
         "jobPost_inviews_jobs" : "وظائف إنفيوز",
         "inviewsTargetedProfile" : "السمات الخمس الكبرى لإنفيوز",
         "inviewsTargetedProfile_create" : "إنشاء السمات الخمس الكبرى لإنفيوز",

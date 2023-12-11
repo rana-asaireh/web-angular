@@ -19,6 +19,7 @@ import { FilesViewerComponent } from '@shared/components/files-viewer/files-view
 import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
 import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
 import { InviewsGuard } from '@v2/inviews/guards/inviews.guard';
+import { PermissionWarningComponent } from './modules/admin/permission-warning/permission-warning.component';
 
 const routes: Routes = [
 	{
@@ -193,6 +194,10 @@ const routes: Routes = [
 			{
 				path: 'career-fair-events',
 				loadChildren: () => import('./modules/v2/career-fair/career-fair.module').then(m => m.CareerFairModule),
+			},
+			{
+				path: 'no-permission',
+				component: PermissionWarningComponent,
 			},
 		],
 	},
