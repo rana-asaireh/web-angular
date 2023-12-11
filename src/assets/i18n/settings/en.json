@@ -940,7 +940,7 @@
         "job_title": "Job Title",
         "failed_to_load_form": "Failed to load form",
         "survey_builder_list":"Survey Builder List",
-        "update_survey": "Update Survey",
+        "update_survey_v2": "Update Survey",
 		"create_survey": "Create Survey"
     },
     "org_structure": {
