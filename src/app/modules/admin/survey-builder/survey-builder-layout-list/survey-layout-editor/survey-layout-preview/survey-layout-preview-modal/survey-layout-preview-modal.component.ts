@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { print } from '@shared/utilities/print';
 @Component({
@@ -6,7 +6,7 @@ import { print } from '@shared/utilities/print';
 	templateUrl: './survey-layout-preview-modal.component.html',
 	styleUrls: ['./survey-layout-preview-modal.component.scss'],
 })
-export class SurveyLayoutPreviewModalComponent implements OnInit {
+export class SurveyLayoutPreviewModalComponent {
 	@Input() categories: Category[] = [];
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() isPreview = true;
@@ -25,8 +25,6 @@ export class SurveyLayoutPreviewModalComponent implements OnInit {
 	modalSchema: ModalWrapper = { submitLabel: 'others.print', title: 'settings.survey.survey_form' };
 
 	constructor() {}
-
-	ngOnInit(): void {}
 
 	print(): void {
 		print({ areaIdName: 'survey' });

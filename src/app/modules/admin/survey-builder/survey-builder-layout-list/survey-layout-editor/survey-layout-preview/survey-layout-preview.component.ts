@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
+import { EvaluationContentToBeViewed } from '@shared/models/evaluation-forms.model';
 import { Category, SurveyMarkingCriterion, RecommendationOption } from '@shared/models/survey.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
@@ -24,7 +25,7 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 	@Input() themeContent = '';
 	@Input() surveyId = '';
 	@Input() layoutVariables: { [key: string]: string } = {};
-	@Input() contentToBeViewed: any = null;
+	@Input() contentToBeViewed?: EvaluationContentToBeViewed;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,

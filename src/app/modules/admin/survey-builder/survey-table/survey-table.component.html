@@ -1,8 +1,13 @@
-<table class="w-100 rounded-lg" *ngIf="rows.length">
+<table class="w-100 rounded-lg table-container" *ngIf="rows.length">
 	<thead class="w-100 bg-primary-5">
 		<tr>
-			<th *ngFor="let column of columnLabels; index as i" class="column-header p-3 text-headings">
-				{{ column.label }}
+			<th
+				*ngFor="let column of columnLabels; index as i"
+				class="column-header p-3 table-header-item text-headings"
+			>
+				<div class="width-max-content">
+					{{ column.label }}
+				</div>
 			</th>
 		</tr>
 	</thead>
