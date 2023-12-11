@@ -162,15 +162,13 @@
 
 				<hr class="mx-n3" />
 
-				<div
-					class="d-flex flex-wrap flex-xxxl-nowrap justify-content-between w-100 row-gap-2 align-items-baseline"
-				>
-					<h6 class="m-0 px-0 px-xxxl-2 col-xxxl-4">{{ 'dashboard.vacancy_analysis' | translate }}</h6>
+				<div class="d-flex flex-wrap justify-content-between w-100 row-gap-2 align-items-baseline no-gutters">
+					<h6 class="m-0 pr-2 col-auto">{{ 'dashboard.vacancy_analysis' | translate }}</h6>
 					<div
-						class="d-flex flex-wrap row-gap-2 w-100 justify-content-end"
+						class="d-flex justify-content-xxxl-end flex-wrap row-gap-2 mx-n1"
 						*ngIf="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city.length"
 					>
-						<div class="col-12 col-xxl-4 col-xxxl-5 px-1">
+						<div class="px-1">
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="vacancyAnalysisCountryCity"
@@ -178,7 +176,7 @@
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
-						<div class="col-12 col-xxl-4 col-xxxl-4 px-1">
+						<div class="vacancy-analysis-year flex-grow-1 px-1">
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="vacancyAnalysisYear"
@@ -186,7 +184,7 @@
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
-						<div class="col-12 col-xxl-4 col-xxxl-3 px-1">
+						<div class="flex-grow-1 px-1">
 							<hyr-button
 								label="man_power_plan.details"
 								size="btn-md"
@@ -818,13 +816,16 @@
 											<div
 												class="d-flex no-gutters justify-content-between flex-wrap flex-xxl-nowrap row-gap-2"
 											>
-												<div class="d-flex flex-column row-gap-2 col-8">
-													<span class="font-weight-bold text-wrap">
+												<div class="d-flex flex-column row-gap-2 col-12 col-sm-8">
+													<span
+														class="font-weight-bold text-truncate"
+														[ngbTooltip]="item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title"
+													>
 														{{ item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title }}
 													</span>
-													<span class="text-color"
-														><span
-															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+													<span class="text-color">
+														<span>
+															{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
 														>
 														<span class="mr-1">{{ 'others.comma' | translate }}</span>
 														<span
@@ -840,7 +841,7 @@
 													</span>
 												</div>
 												<div
-													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-primary-20"
+													class="d-flex flex-column justify-content-center date-container p-2 align-self-baseline rounded-lg bg-primary-20"
 												>
 													<span class="fs-12 text-color">
 														{{ 'dashboard.expires_on' | translate }}</span
@@ -850,7 +851,7 @@
 													}}</span>
 													<span class="fs-14">{{
 														item?._source?.extra_details?.expiry_date
-															| localizedDate: ' MMMM, y'
+															| localizedDate: 'MMM, y'
 													}}</span>
 												</div>
 											</div>
@@ -887,8 +888,11 @@
 											<div
 												class="d-flex no-gutters justify-content-between flex-wrap flex-xxl-nowrap row-gap-2"
 											>
-												<div class="d-flex flex-column row-gap-2 col-8">
-													<span class="font-weight-bold text-wrap">
+												<div class="d-flex flex-column row-gap-2 col-12 col-sm-8">
+													<span
+														class="font-weight-bold text-truncate"
+														[ngbTooltip]="item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title"
+													>
 														{{ item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title }}
 													</span>
 													<span class="text-color"
@@ -909,7 +913,7 @@
 													</span>
 												</div>
 												<div
-													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-warning-30"
+													class="d-flex flex-column justify-content-center date-container p-2 align-self-baseline rounded-lg bg-warning-30"
 												>
 													<span class="fs-12 text-color">
 														{{ 'dashboard.expires_on' | translate }}</span
@@ -919,7 +923,7 @@
 													}}</span>
 													<span class="fs-14">{{
 														item?._source?.extra_details?.expiry_date
-															| localizedDate: ' MMMM, y'
+															| localizedDate: 'MMM, y'
 													}}</span>
 												</div>
 											</div>
@@ -956,8 +960,11 @@
 											<div
 												class="d-flex no-gutters justify-content-between flex-wrap flex-xxl-nowrap row-gap-2"
 											>
-												<div class="d-flex flex-column row-gap-2 col-8">
-													<span class="font-weight-bold text-wrap">
+												<div class="d-flex flex-column row-gap-2 col-12 col-sm-8">
+													<span
+														class="font-weight-bold text-truncate"
+														[ngbTooltip]="item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title"
+													>
 														{{ item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title }}
 													</span>
 													<span class="text-color"
@@ -978,7 +985,7 @@
 													</span>
 												</div>
 												<div
-													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-danger-30"
+													class="d-flex flex-column justify-content-center date-container p-2 align-self-baseline rounded-lg bg-danger-30"
 												>
 													<span class="fs-12 text-color">
 														{{ 'dashboard.expires_on' | translate }}</span
@@ -988,7 +995,7 @@
 													}}</span>
 													<span class="fs-14">{{
 														item?._source?.extra_details?.expiry_date
-															| localizedDate: ' MMMM, y'
+															| localizedDate: 'MMM, y'
 													}}</span>
 												</div>
 											</div>
