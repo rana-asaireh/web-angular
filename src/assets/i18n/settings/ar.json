@@ -799,6 +799,7 @@
             "active": "نشط",
             "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف {{form}}؟",
             "delete_form_modal_text_confirm": "هل أنت متأكد أنك تريد حذف {{form}}؟",
+            "restore_form_modal_text_confirm": "هل أنت متأكد أنك تريد استعادة {{form}}؟",
             "delete_form_success": "تم حذف {{form}} بنجاح",
             "survey_layout_restored_successfully": "تم استرجاع تخطيط الاستبيان بنجاح",
             "survey_layout_deleted_successfully": "تم حذف تخطيط الاستبيان بنجاح",
