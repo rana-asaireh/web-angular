@@ -5,11 +5,12 @@
 			[title]="'talent_acquisition.candidate_suggested_date'"
 			headerClass="fs-16"
 		></hyr-interview-suggested-dates>
-		<div class="d-flex gap-2 mt-2">
-			<span class="text-black font-weight-bold">{{ 'talent_acquisition.requested_from' | translate }} : </span
+		<div class="d-flex flex-column mt-2">
+			<span class="text-black font-weight-bold mb-1"
+				>{{ 'talent_acquisition.requested_from' | translate }} : </span
 			><span>{{ application?.jobseeker?.full_name }}</span>
 		</div>
-		<div class="d-flex flex-column gap-2 mt-2">
+		<div class="d-flex flex-column mt-2">
 			<span class="text-black font-weight-bold">{{ 'talent_acquisition.reason' | translate }} : </span
 			><span>{{ suggestedDates?.reason }}</span>
 		</div>
