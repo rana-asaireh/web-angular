@@ -23,7 +23,7 @@
 		</hyr-shared-approve-interview>
 	</div>
 	<div
-		class="px-0"
+		class="d-flex flex-wrap flex-lg-nowrap no-gutters gap-2 px-0"
 		*ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION"
 	>
 		<hyr-shared-approve-offer-info
@@ -33,12 +33,18 @@
 			[jobApplication]="jobItem"
 			[jobSeeker]="jobSeeker"
 			[currentLang]="language"
+			[ngClass]="actionType === pageActions.APPROVER_OFFER_ACTION ? 'col-lg-8' : 'col-12'"
 		></hyr-shared-approve-offer-info>
+		<div class="col-lg-4 mb-2" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
+			<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>
+		</div>
 	</div>
 </div>
 <div class="px-0 pb-2" *ngIf="actionType === pageActions.PROFILE_ACTION">
 	<hyr-shared-approve-profile-info
 		[jobApplication]="jobItem"
 		[currentLang]="language"
+		[documents]="documents"
+		[interviews]="interviews"
 	></hyr-shared-approve-profile-info>
 </div>

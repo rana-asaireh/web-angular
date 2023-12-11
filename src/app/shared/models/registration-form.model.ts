@@ -12,6 +12,7 @@ export interface RegistrationFormStep {
 	_id?: string;
 	order: number;
 	steps_count: number;
+	title?: string;
 	sections: RegistrationFormSection[];
 }
 

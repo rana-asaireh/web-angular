@@ -1,9 +1,12 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
-import { Applicant } from '@shared/models/applicant';
+import { Applicant, ApplicantDocument } from '@shared/models/applicant';
+import { InterviewGETModel } from '@shared/models/interview.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-shared-approve-profile-info',
@@ -13,7 +16,14 @@ import { downloadFile } from '@shared/utilities/download-file';
 export class SharedApproveProfileInfoComponent implements OnChanges {
 	@Input() jobApplication!: Applicant;
 	@Input() currentLang!: string;
-	constructor(private toastService: ToastService, private translateService: TranslateService) {}
+	@Input() interviews?: InterviewGETModel[];
+	@Input() documents?: ApplicantDocument[];
+	constructor(
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private talentAcquistionService: TalentAcquisitionService,
+		private interviewService: InterviewService,
+	) {}
 	numberOfSkillsToShow = 3;
 	ngOnChanges(change: SimpleChanges) {
 		if (change.currentLang.currentValue) {
@@ -28,5 +38,12 @@ export class SharedApproveProfileInfoComponent implements OnChanges {
 				classname: 'bg-danger text-light',
 			});
 		}
+	}
+	viewEvaluationForms(): void {
+		this.interviewService.openEvaluationFormsModal(this.jobApplication, this.interviews);
+	}
+
+	viewUploadedDocuments(): void {
+		this.talentAcquistionService.openApplicantDocumentsService(this.documents || []);
 	}
 }

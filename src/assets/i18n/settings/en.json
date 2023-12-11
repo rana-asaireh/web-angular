@@ -1163,6 +1163,7 @@
          "approvers": "Approvers"
     },
     "email_templates": {
+        "no_templates_found" : "No Templates Found",
         "checklist_item": "Checklist Item",
         "email_reset_success": "Email template  reset successfully",
         "emails_reset_success": "Email templates reset successfully",
@@ -1180,6 +1181,7 @@
         "email_template_name": "Email Template Name",
         "email_template_action" :"Action",
         "email_templates": "Email Templates",
+        "template_details" : "Template Details",
         "email_template_created_successfully" : "Custom email template created succesfully",
         "create_template" :"Add New Template",
         "custom_templates" : "Custom Templates",
@@ -1360,7 +1362,7 @@
             "template_restore_successfully": "Template Restored Successfully",
             "ar_name": "Template name in Arabic",
             "en_name": "Template name in English",
-            "edit_template_details" :"Edit Template Details"
+            "edit_template_details_v1" :"Edit Template Details"
         },
         "static_approvers":"Static Approvers",
          "number_of_approvers_v1":"Number of Approvers",
@@ -1519,7 +1521,7 @@
         "please_make_sure_all_dependencies_are_valid": "Please Make Sure All Dependencies Are Valid",
         "please_fill_registration_form_name": "Please Fill Registration Form Name",
         "please_make_sure_all_sections_have_titles_and_fields": "Please Make Sure All Sections Have Titles And Fields",
-        "please_make_sure_all_steps_contains_sections": "Please Make Sure All Steps Contains Sections",
+        "please_make_sure_all_steps_contains_sections_and_titles": "Please Make Sure All Steps Contains Sections and title",
         "please_make_sure_you_filled_all_required_fields": "Please make sure you filled all required fields",
         "image": "Image",
         "icon": "Icon",
@@ -1537,7 +1539,8 @@
         "are_you_sure_you_want_to_copy_this_registration_form": "Are you sure you want to copy this registration form?",
         "registration_form_copied_successfully": "Registration form copied successfully!",
         "select":"Select",
-        "timePicker" : "Time Picker"
+        "timePicker" : "Time Picker",
+        "step_title": "Step title"
     },
     "dictionary": {
         "Jobpost" : "JobPost Toast Errors",

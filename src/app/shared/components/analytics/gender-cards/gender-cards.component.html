@@ -5,9 +5,9 @@
 		*ngFor="let gender of formattedGenderData; let isLast = last"
 	>
 		<div [ngClass]="[gender?.class]" class="d-flex p-3 align-items-center gap-1 rounded-lg">
-			<i class="fs-45" [ngClass]="[gender?.color, gender?.icon]"></i>
+			<i class="fs-38" [ngClass]="[gender?.color, gender?.icon]"></i>
 			<div>
-				<p class="font-weight-bold fs-34 mb-1">{{ gender?.percentage }}%</p>
+				<p class="font-weight-bold fs-28 mb-1">{{ gender?.percentage }}%</p>
 				<p class="m-0">{{ gender?.key }}</p>
 			</div>
 		</div>

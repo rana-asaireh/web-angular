@@ -1148,6 +1148,7 @@
             "approvers": "الموافقون"
         },
         "email_templates": {
+            "no_templates_found" : "لم يتم العثور على قوالب",
             "checklist_item": "عنصر القائمة",
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
@@ -1184,7 +1185,8 @@
             "sla_reminders": "التنبيهات",
             "inviews": "انفيوز",
             "job_post_offer_emails": "رسائل البريد الالكتروني لعرض الوظيفة",
-            "reset_all_emails_confirmation_body": "هل أنت متأكد أنك تريد إعادة تعيين كل قوالب البريد الالكتروني؟"
+            "reset_all_emails_confirmation_body": "هل أنت متأكد أنك تريد إعادة تعيين كل قوالب البريد الالكتروني؟",
+            "template_details" : "تفاصيل القالب"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1336,7 +1338,7 @@
                 "template_restore_successfully": "تم إستعادة القالب بنجاح",
                 "ar_name": "اسم القالب بالعربية",
                 "en_name": "اسم القالب بالانجليزية",
-                "edit_template_details" :"Edit Template Details"
+                "edit_template_details_v1" :"تعديل تفاصيل القالب"
 
             },
          "static_approvers":"الموافقون الثابتون",
@@ -1495,7 +1497,7 @@
             "please_make_sure_all_dependencies_are_valid": "الرجاء التأكد من صحة جميع الاعتماديات",
             "please_fill_registration_form_name": "الرجاء تعبئة اسم نموذج التسجيل",
             "please_make_sure_all_sections_have_titles_and_fields": "الرجاء التأكد ان جميع الاقسام تحتوي على عناوين و حقول",
-            "please_make_sure_all_steps_contains_sections": "الرجاء التأكد ان جميع الخطوات تحتوي أقسام",
+            "please_make_sure_all_steps_contains_sections_and_titles": "الرجاء التأكد ان جميع الخطوات تحتوي أقسام وعنوان",
             "please_make_sure_you_filled_all_required_fields": "الرجاء التأكد من تعبئة جميع الحقول الاجبارية",
             "image": "الصورة",
             "icon": "الايقونة",
@@ -1516,7 +1518,8 @@
             "registration_form_copied_successfully": "تم نسخ نموذج التسجيل بنجاح",
             "select": "اختر",
             "timePicker" : "منتقي الوقت",
-            "add_new_submit":"أنشئ الآن"
+            "add_new_submit":"أنشئ الآن",
+            "step_title": "عنوان الخطوة"
         },
         "dictionary": {
             "Jobpost" : "رسائل أخطاء طلب الوظيفة",

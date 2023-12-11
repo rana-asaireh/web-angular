@@ -3,6 +3,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CreatePopupComponent } from './popup.component';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,13 +19,15 @@ export class DropdownValuesPopupService {
 			fields?: any;
 		}[],
 		extraFields?: DynamicInput[],
-		isUpdate?: boolean,
+		submitLabel?: string,
 	): NgbModalRef {
 		const modalReference = this.modalService.open(CreatePopupComponent, { centered: true });
 		modalReference.componentInstance.inputs = inputs;
-		modalReference.componentInstance.header = header;
 		modalReference.componentInstance.extraFields = extraFields;
-		modalReference.componentInstance.isUpdate = isUpdate;
+		(modalReference.componentInstance.modalSchema as ModalWrapper) = {
+			title: header,
+			submitLabel,
+		};
 		return modalReference;
 	}
 

@@ -52,19 +52,19 @@
 					<div class="d-flex justify-content-end w-100">
 						<hyr-button
 							type="btn-outline-primary"
-							icon="edit"
+							icon="ri-pencil-fill"
 							*ngIf="canEdit && !item?.deleted"
 							[routerLink]="'update/' + item._id"
 						></hyr-button>
 						<hyr-button
-							icon="content_copy"
+							icon="ri-file-copy-line"
 							font="fs-15"
 							classes="btn-sm primary-border p-1 mx-1"
 							(clicked)="copyRegistrationForm(item._id)"
 							*ngIf="canCreate && !item?.deleted && !item?.career_fair"
 						></hyr-button>
 						<hyr-button
-							[icon]="item?.deleted ? 'replay' : 'delete'"
+							[icon]="item?.deleted ? 'ri-history-line' : 'ri-delete-bin-line'"
 							(clicked)="deleteOrRestoreRegistrationForm(item)"
 							*ngIf="(canDelete && !item.selected) || (canDelete && item?.deleted)"
 						></hyr-button>

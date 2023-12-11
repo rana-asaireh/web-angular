@@ -197,4 +197,7 @@ export interface SchemaConfig {
 	isLastPage?: boolean;
 	fullWidth?: boolean;
 	hideSubTitle?: boolean;
+	isSearchable?: boolean;
+	deleteParamsWithPrefix?: string;
+	countryKey?: string;
 }

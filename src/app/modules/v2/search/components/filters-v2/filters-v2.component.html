@@ -3,6 +3,7 @@
 		*ngIf="searchData.type !== extendedInputBuilderTypes.SLIDER"
 		[formGroup]="formGroup"
 		[inputData]="searchData"
+		(dropDownSearch)="dropDownSearched($event)"
 		(dateChanged)="dateUpdated($event)"
 		(textBoxChanged)="textBoxUpdated($event)"
 		(dropDownChanged)="dropDownUpdated($event)"
@@ -12,7 +13,13 @@
 		(phoneChanged)="phoneUpdated($event)"
 		(sliderRangeChanged)="sliderRangeUpdated($event, searchData)"
 		[keyReference]="searchData.keyReference"
+		[renderCountryWithCity]="false"
 		size="lg"
+		[selectedCountry]="
+			searchData.dropdown_values_key === DROPDOWN_VALUES.CITIES
+				? getCountryId({ countryKey: searchData.schemaConfig?.countryKey || '' }) || ''
+				: ''
+		"
 	></hyr-dynamic-input-painter>
 
 	<div *ngIf="searchData.type === extendedInputBuilderTypes.SLIDER">

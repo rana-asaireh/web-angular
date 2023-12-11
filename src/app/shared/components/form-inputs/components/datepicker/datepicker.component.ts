@@ -205,8 +205,6 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.toDate = null;
 			this.fromDate = date;
 		}
-		console.log('from date', this.fromDate);
-		console.log('to date', this.toDate);
 		if (this.fromDate && !this.toDate) {
 			this.dateSelected.emit({ date: this.fromDate, input: this.input });
 		} else {

@@ -5,7 +5,7 @@
 			[ngClass]="[background, size, curveType, textColor]"
 			*ngFor="let name of names"
 		>
-			{{ name?.full_name || name }}
+			{{ name?.full_name || name?.admins?.[0]?.full_name || name }}
 		</span>
 	</span>
 </div>

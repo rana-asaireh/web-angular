@@ -1,9 +1,9 @@
 <hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 	<ng-template #itemTemplate>
 		<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-			<div class="pb-4 pt-0 text-left">
+			<div class="mx-n3 pb-4 pt-0 text-left">
 				<div class="mb-3">
-					<div class="d-flex p-15 justify-content-between px-4 py-4 pb-3">
+					<div class="d-flex p-15 justify-content-between px-3 py-4 pb-3">
 						<h5 class="my-0">{{ 'settings.email_templates.template_editor' | translate }}</h5>
 						<hyr-form-input [input]="smsEnabled" [form]="formGroup"></hyr-form-input>
 					</div>

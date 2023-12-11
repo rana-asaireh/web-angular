@@ -26,12 +26,14 @@ import { ProfileService } from '@v2/profile-v2/services/profile.service';
 export class GeneralInfoModalComponent implements OnInit {
 	profile!: Profile;
 	isLoading = false;
+	isSubmitButtonDisabled = false;
+
 	constructor(
 		private profileService: ProfileService,
 		private currentUserService: CurrentUserService,
 		private localStorageService: LocalStorageService,
 		private toastService: ToastService,
-		private modal: NgbActiveModal,
+		public modal: NgbActiveModal,
 	) {}
 
 	formGroup = new FormGroup({});
@@ -45,6 +47,7 @@ export class GeneralInfoModalComponent implements OnInit {
 		closeLabel: 'others.cancel',
 		title: 'job_seeker.general_information',
 	};
+
 	email: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		key: 'email',
@@ -227,12 +230,10 @@ export class GeneralInfoModalComponent implements OnInit {
 	}
 
 	disableSubmitButton(): void {
-		this.modalSchema.isSubmitButtonDisabled = true;
-		this.modalSchema = { ...this.modalSchema };
+		this.isSubmitButtonDisabled = true;
 	}
 
 	enableSubmitButton(): void {
-		this.modalSchema.isSubmitButtonDisabled = false;
-		this.modalSchema = { ...this.modalSchema };
+		this.isSubmitButtonDisabled = false;
 	}
 }

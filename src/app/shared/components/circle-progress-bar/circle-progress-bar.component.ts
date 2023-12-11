@@ -58,7 +58,7 @@ export class CircleProgressBarComponent implements AfterViewInit {
 		// draw colored canvas value
 		context.beginPath();
 		context.strokeStyle = gradient;
-		context.arc(posX, posY, radius, (Math.PI / 180) * 270, (Math.PI / 180) * (270 + 3.6 * this.value));
+		context.arc(posX, posY, radius, (Math.PI / 180) * 270, (Math.PI / 180) * (270 + 3.6 * Math.round(this.value)));
 		context.stroke();
 	}
 }

@@ -8,6 +8,7 @@ import { AlertTemplatesService } from '../../alert-templates/service/alert-templ
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { isNotNullable } from '@shared/utilities/object';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-notifications-stage-modal',
@@ -16,6 +17,15 @@ import { isNotNullable } from '@shared/utilities/object';
 })
 export class NotificationsStageModalComponent implements OnInit, AfterViewInit {
 	@Input() customEmails: { email: string; action: string; name: string }[] = [];
+	modalSchema: ModalWrapper = {
+		title: 'settings.stages_builder.manage_notifications',
+		withPadding: false,
+		isHeaderWithBorder: true,
+		isSubmitButtonShown: true,
+		submitLabel: 'others.update',
+		closeLabel: 'others.cancel',
+		size: 'sm',
+	};
 	formArray = new FormArray([new FormGroup({})]);
 	keyReference = 0;
 	selectedActions = new Map<number, string>();
