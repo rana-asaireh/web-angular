@@ -289,6 +289,8 @@
         "candidate_moved_to_next_stage_successfully_v1": "تم نقل المرشح إلى المرحلة {{next_stage}} بنجاح",
         "reschedule_interview": "طلب إعادة تعيين موعد المقابلة",
         "one_date_should_be_selected_at_least": "يجب تحديد موعد واحد على الأقل",
+        "fixed": "ثابت",
+        "calender": "التقويم",
         "interview_date_and_time": "تاريخ ووقت المقابلة",
         "invite_candidate": "دعوة المرشح",
         "profile_shared_with_hiring_managers": "مشاركة الملف الشخصي للمرشح مع مدراء التوظيف",
