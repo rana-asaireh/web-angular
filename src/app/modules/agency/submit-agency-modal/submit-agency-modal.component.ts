@@ -15,6 +15,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-submit-agency-modal',
@@ -106,6 +107,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private listService: ListService,
 		private translateService: TranslateService,
+		private modal: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
@@ -250,6 +252,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 					this.agencyService.modalApiSuccessMessage({
 						message: 'agency.agency_added_successfully',
 						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+						modalInstance: this.modal,
 					});
 				},
 				() => (this.isSubmitButtonDisabled = false),
@@ -260,6 +263,7 @@ export class SubmitAgencyModalComponent implements OnInit {
 					this.agencyService.modalApiSuccessMessage({
 						message: 'agency.agency_updated_successfully',
 						isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+						modalInstance: this.modal,
 					});
 				},
 				() => (this.isSubmitButtonDisabled = false),
