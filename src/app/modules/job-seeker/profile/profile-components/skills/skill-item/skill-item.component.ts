@@ -17,7 +17,7 @@ export class SkillItemComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR) {
+		if (this.currentUserService.getCurrentLanguage() === LANGUAGE.AR && this.field?.skill?.translations?.AR) {
 			this.translateSkills();
 		}
 		switch (this.field?.level) {
