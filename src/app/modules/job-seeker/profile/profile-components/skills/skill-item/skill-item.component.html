@@ -1,6 +1,6 @@
 <div *ngIf="field && field.skill">
-	<div class="d-flex justify-content-between mb-1">
-		<span class="skill-name fs-14">{{ field.skill.job_seeker }}</span>
+	<div class="d-flex flex-wrap flex-row justify-content-between mb-1">
+		<span class="skill-name pl-0 col-8 fs-14">{{ field.skill.job_seeker }}</span>
 		<span class="skill-level text-body-color fs-14" *ngIf="field.level">{{
 			'job_seeker.' + field.level | translate
 		}}</span>
