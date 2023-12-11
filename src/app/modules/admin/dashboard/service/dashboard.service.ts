@@ -159,7 +159,10 @@ export class DashboardService {
 	}
 
 	openJobApplicationsModal(title: string): NgbModalRef {
-		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
+		const modal = this.modalRefrance.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
 		modal.componentInstance.title = title;
 
 		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
@@ -319,7 +322,10 @@ export class DashboardService {
 			);
 	}
 	openRejectedOffersModal(): NgbModalRef {
-		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
+		const modal = this.modalRefrance.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
 		modal.componentInstance.title = 'dashboard.rejected_offers';
 		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.searchKey = 'job_title';
