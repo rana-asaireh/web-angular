@@ -753,6 +753,6 @@
         "preview_offer_stage": "Preview {{stageName}}",
         "preview_routing_doc": "Preview Routing Doc",
         "passcode":"passcode",
-        "interview_time": "Interview Time"
+        "interview_time_confirmation": "Interview Time Confirmation"
     }
 }
