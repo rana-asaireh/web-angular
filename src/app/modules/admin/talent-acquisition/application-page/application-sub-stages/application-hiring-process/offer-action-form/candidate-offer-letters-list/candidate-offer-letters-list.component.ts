@@ -47,6 +47,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		OFFER_LETTER: 'offer_file',
 		ROUTING_DOC: 'routing_doc_file',
 	};
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -59,12 +60,16 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initRoles();
 		this.getWebsiteSettings();
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.showStageToView();
+	}
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	showStageToView(): void {
