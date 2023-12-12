@@ -1,5 +1,9 @@
 {
     "talent_acquisition": {
+        "move_to_previous_application" : "الذهاب إلى طلب الوظيفة السابقة",
+        "move_to_next_application" :"الذهاب إلى طلب الوظيفة التالية",
+        "next_application_error":"طلب الوظيفة الحالي هو آخر طلب وظيفة",
+        "previous_application_error":"طلب الوظيفة الحالي هو أول طلب وظيفة",
         "get_matched_benefits" : "التحقق من الفوائد المطابقة",
         "is_listener" : "مستمع",
         "suggested_date" : "التواريخ المقترحة ({{time}})",

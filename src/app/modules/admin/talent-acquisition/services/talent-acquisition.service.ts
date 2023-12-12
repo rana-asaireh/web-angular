@@ -403,8 +403,8 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getApplicationById(id: string): Observable<Applicant> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
+	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -893,5 +893,17 @@ export class TalentAcquisitionService {
 
 	exportExcelInterview(params: HttpParams): Observable<{ file_key: string }> {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportInterviews, { params });
+	}
+
+	getNextApplication(applicationId: string, params: { [key: string]: string }): Observable<string> {
+		return this.http
+			.get<{ _id: string }>(apiPaths.admin.talentAcquisition.getNextApplication.replace('{id}', applicationId), {
+				params,
+			})
+			.pipe(
+				map(data => {
+					return data._id;
+				}),
+			);
 	}
 }
