@@ -16,7 +16,6 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: '',
 		isSubmitButtonShown: false,
-		isCloseButtonShown: true,
 		isHeaderWithBorder: true,
 	};
 	constructor(public modal: NgbActiveModal) {}
