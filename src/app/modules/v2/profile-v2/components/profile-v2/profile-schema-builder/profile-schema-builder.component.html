@@ -40,6 +40,7 @@
 											[ngClass]="
 												field.type === 'upload' ? 'text-info cursor-pointer' : 'text-color'
 											"
+											*ngIf="field.type !== 'date'"
 											class="text-wrap"
 											(click)="
 												field.type === 'upload' &&
@@ -48,6 +49,12 @@
 										>
 											{{
 												schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) | translate
+											}}
+										</p>
+										<p class="text-color" *ngIf="field.type === 'date'">
+											{{
+												schemaUtils.pipe[field?.formatterKey || 'text'](field.key, fieldValue)
+													| translate
 											}}
 										</p>
 									</div>
