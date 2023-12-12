@@ -41,7 +41,11 @@
 					>
 					</hyr-profile-general-info-card>
 				</div>
-				<a class="col-12 col-lg-2" *ngIf="applicantData.jobseeker.skills.length" (click)="openApplication()">
+				<a
+					class="col-12 col-lg-4 col-xxl-2"
+					*ngIf="applicantData.jobseeker.skills.length"
+					(click)="openApplication()"
+				>
 					<h6 class="pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
 					<hyr-chips-tags-list-modal
 						[itemsLength]="applicantData.jobseeker.skills.length"
