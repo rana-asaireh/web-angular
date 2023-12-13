@@ -89,7 +89,6 @@ export class CandidatesListV2Component implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
-		this.candidateSearchFilterBuilder.reset();
 		this.resetSearch.emit(true);
 	}
 
