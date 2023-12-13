@@ -631,7 +631,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					});
 					this.activeModal.close();
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan'], {
+						this.router.navigate(['admin/man-power-plan'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
