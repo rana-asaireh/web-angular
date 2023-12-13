@@ -62,15 +62,13 @@ export class InterviewListHistoryModalComponent {
 		);
 	}
 	getStageName(interview: InterviewGETModel): string | undefined {
-		if (this.currentStage) {
-			const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-			return this.currentStage.translations && this.currentStage.translations[lang]
-				? this.currentStage.translations[lang].name
-				: this.currentStage.name;
-		} else {
-			return this.application?.stages?.find(stage => {
+		const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		return (
+			this.currentStage?.translations?.[lang]?.name ||
+			this.currentStage?.name ||
+			this.application?.stages?.find(stage => {
 				return stage.stage._id === interview.stage;
-			})?.stage?.name;
-		}
+			})?.stage?.name
+		);
 	}
 }
