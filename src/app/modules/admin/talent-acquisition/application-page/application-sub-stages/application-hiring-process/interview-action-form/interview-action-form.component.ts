@@ -1040,6 +1040,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = this.interviewersForActiveInterview;
 		modal.componentInstance.application = this.application;
+		modal.componentInstance.currentStage = this.stageToView;
 	}
 
 	openRescheduleRequestModal(): void {
