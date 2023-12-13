@@ -64,14 +64,37 @@
 				<span> {{ 'job_seeker.you_have_rejected_this_assessment' | translate }}</span>
 			</div>
 		</div>
-		<hyr-button
-			class="w-lg-100"
-			[block]="true"
-			label="job_seeker.start_assessment"
-			(clicked)="startAssessment()"
-			*ngIf="canStartAssessment()"
+		<div
+			class="header-btn"
+			[ngbPopover]="canStartAssessment() ? '' : popoverContent"
+			placement="bottom auto"
+			triggers="mouseenter:mouseleave"
+			container="body"
+			popoverClass="popover-sm"
 		>
-		</hyr-button>
+			<hyr-button
+				class="w-lg-100"
+				[block]="true"
+				label="job_seeker.start_assessment"
+				(clicked)="startAssessment()"
+				[icon]="canStartAssessment() ? '' : 'ri-lock-2-fill'"
+				[disabled]="!canStartAssessment()"
+			>
+			</hyr-button>
+		</div>
+		<ng-template #popoverContent>
+			<div class="text-left">
+				<div class="d-flex">
+					<i class="text-primary ri-lock-2-fill" [class.font-weight-bolder]="true"></i>
+					<span class="text-black font-weight-bold fs-16 ml-1">{{
+						'job_seeker.assessment_form' | translate
+					}}</span>
+				</div>
+				<div class="mt-1 text-color fs-14">
+					{{ 'job_seeker.fill_assessment_form_tool_tip' | translate }}
+				</div>
+			</div>
+		</ng-template>
 	</div>
 </div>
 <div *ngIf="!submission" class="text-headings fs-16 p-3">

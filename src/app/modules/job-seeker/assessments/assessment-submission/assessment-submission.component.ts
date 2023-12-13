@@ -18,7 +18,7 @@ export class AssessmentSubmissionComponent implements OnInit {
 	question?: AssessmentSubmissionAnswer;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	questionFormGroup: FormGroup = new FormGroup({});
-
+	isLoading = false;
 	constructor(
 		private assessmentsService: AssessmentsService,
 		private route: ActivatedRoute,
@@ -70,17 +70,26 @@ export class AssessmentSubmissionComponent implements OnInit {
 				return;
 			}
 		}
-
+		this.isLoading = true;
 		this.assessmentsService
 			.performAction(this.submission?._id || '', ASSESSMENT_ACTIONS.NEXT_QUESTION, {
 				answer: this.questionFormGroup.value.answer,
 			})
-			.subscribe(() => {
-				this.toastService.show(this.translateService.instant('job_seeker.question_submitted_successfully'), {
-					classname: 'bg-success text-light',
-				});
-				this.loadData(this.submission?._id || '');
-			});
+			.subscribe(
+				() => {
+					this.toastService.show(
+						this.translateService.instant('job_seeker.question_submitted_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+					this.loadData(this.submission?._id || '');
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	completeAssessment(): void {

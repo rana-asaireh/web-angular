@@ -42,6 +42,14 @@
             "update_assesment":"تحديث التقييم",
             "start_time":"وقت البدء",
             "end_time":"وقت الانتهاء"
-        }
+        },
+        "assessment_name":"اسم الاختبار",
+        "remaining_time":"الوقت المتبقي",
+        "total_time":"الوقت الكلي",
+        "total_score":"النتيجة الكلية",
+        "completed":"مكتمل",
+        "value_minute":"{{value}} دقيقة",
+        "submit_and_next":"التأكيد و التالي"
+
     }
 }
