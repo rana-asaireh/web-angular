@@ -54,6 +54,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			{ id: 1, key: 'received', value: 'received' },
 		],
 	});
+	isLoading = false;
 	canCreate = false;
 	canUpdate = false;
 	canDelete = false;
@@ -244,30 +245,36 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				received: true,
 			};
 		}
-
+		this.isLoading = true;
 		this.jobSeekerJobsService
 			.getPublicJobsList({
 				...this.params,
 				page: this.paginationService.pagination.page,
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
-			.subscribe((data: any) => {
-				this.searchData = data;
-				this.filtersV2Service.allAggregations = data?.all_aggregations;
-				this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
-				if (this.selectAllJobs) {
-					this.setAllSelected();
-				}
-				this.paginationService.setPagination(
-					this.paginationService.pagination?.page,
-					data?.hits?.total?.value,
-					this.paginationService.pagination.pageSize,
-				);
-				if (this.queryParams?.scrollTop) {
-					scrollTo();
-					this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
-				}
-			});
+			.subscribe(
+				(data: any) => {
+					this.searchData = data;
+					this.filtersV2Service.allAggregations = data?.all_aggregations;
+					this.jobPostList = this.filtersV2Service.formatElasticHits(data.hits);
+					if (this.selectAllJobs) {
+						this.setAllSelected();
+					}
+					this.paginationService.setPagination(
+						this.paginationService.pagination?.page,
+						data?.hits?.total?.value,
+						this.paginationService.pagination.pageSize,
+					);
+					if (this.queryParams?.scrollTop) {
+						scrollTo();
+						this.filtersV2Service.deleteQueryParamWithRemoveFromBrowserHistory('scrollTop');
+					}
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	setAllSelected(): void {
