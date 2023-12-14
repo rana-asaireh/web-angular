@@ -223,7 +223,7 @@ export class DictionaryListComponent implements OnInit {
 
 	getAllLanguages(): void {
 		this.dictionaryService.getAllLanguages().subscribe(data => {
-			data.forEach((item: any) => {
+			data.forEach((item: DictionaryLanguage) => {
 				if (item.translations) {
 					item.name =
 						item.translations[upperCase(this.currentUserService.getCurrentLanguage())].name || item.name;
