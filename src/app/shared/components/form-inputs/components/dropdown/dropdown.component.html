@@ -201,7 +201,7 @@
 </div>
 
 <ng-template #ngSelectOptionLabel let-option>
-	<span class="text-wrap" *ngIf="!option.html">
+	<span class="line-break-auto" *ngIf="!option.html">
 		{{
 			input.config?.translationsPrefix
 				? (input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value })
