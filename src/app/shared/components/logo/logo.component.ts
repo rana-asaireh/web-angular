@@ -14,7 +14,6 @@ export class LogoComponent implements OnChanges {
 	@Input() loadDefaultLogo = false;
 	failedToLoadImage = false;
 	logoName = '';
-	ngOnChangedCalled = false;
 	logoFullPath: any = undefined;
 	constructor(private themeService: ThemeService, private currentUserService: CurrentUserService) {}
 	ngOnChanges(): void {
