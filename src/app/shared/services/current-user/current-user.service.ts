@@ -281,12 +281,13 @@ export class CurrentUserService {
 					return '/admin/man-power-plan/shared-profiles';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW) ||
-					this.hasFixedRole(FIXED_ROLES.officer.key) ||
-					this.isSuperAdmin()
+					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 				) {
-					return '/admin/man-power-plan';
+					return '/admin/man-power-plan/budget-vacancies';
+				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
+					return '/admin/man-power-plan/shared-applicants';
+				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
+					return '/admin/man-power-plan/interviews/upcoming';
 				} else {
 					return '/admin/dropdown-values/job-seeker/sectors';
 				}
