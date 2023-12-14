@@ -91,15 +91,20 @@
 					></hyr-button>
 				</div>
 			</ng-container>
+			<div *ngIf="isDefaultAuthVisible" class="line-with-text w-100 text-center border-bottom mt-5">
+				<span class="px-3 bg-white">
+					{{ 'login.or_continue_with' | translate }}
+				</span>
+			</div>
 
-			<ng-container *ngIf="!isDefaultAuthVisible && uaePassLoginProvider && !isUaePass">
+			<div class="mt-5" *ngIf="uaePassLoginProvider">
 				<hyr-uae-pass-button
 					[currentLanguage]="currentLanguage"
 					[disabled]="isLoading"
 					class="w-100"
 					(click)="loginWithUaePass()"
 				></hyr-uae-pass-button>
-			</ng-container>
+			</div>
 			<div
 				*ngIf="!uaePassAccessToken && loginProviders.length"
 				class="line-with-text w-100 text-center border-bottom mt-5"
@@ -127,13 +132,6 @@
 						style="width: 40px; height: 40px"
 					/>
 				</button>
-				<hyr-uae-pass-button
-					*ngIf="uaePassLoginProvider && isDefaultAuthVisible"
-					[currentLanguage]="currentLanguage"
-					[disabled]="isLoading"
-					class="w-100"
-					(click)="loginWithUaePass()"
-				></hyr-uae-pass-button>
 			</div>
 			<div *ngIf="isUaePass" class="text-center mb-4 mt-4 fs-12">
 				{{ 'login.uae_pass_hint_3' | translate }}
