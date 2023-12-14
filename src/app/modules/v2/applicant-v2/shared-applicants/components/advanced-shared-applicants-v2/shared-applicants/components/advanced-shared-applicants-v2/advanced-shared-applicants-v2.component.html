@@ -37,31 +37,43 @@
 	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
-				<div class="text-left">
-					<p class="mb-2 font-weight-bold">
-						{{ applicantData?.job_post?.basic_details?.title }}
-						<span
-							class="cursor-pointer mb-2 text-primary text-decoration-underline"
-							(click)="viewJobDetails(applicantData)"
-						>
-							{{ 'man_power_plan.view_details' | translate }}
-						</span>
-					</p>
-					<p class="mb-2 text-color">
-						{{ 'talent_acquisition.posted_on' | translate }} :
-						<hyr-date [date]="applicantData?.job_post?.publishing_date" formatType="date"></hyr-date>
-					</p>
-					<p class="mb-2 mb-sm-0 text-color">
-						{{ 'talent_acquisition.rank' | translate }} :
-						<span>{{ applicantData?.rank ? applicantData.rank : ('others.not_found' | translate) }}</span>
-					</p>
+				<div class="d-flex justify-content-between flex-wrap w-100 no-gutters">
+					<div class="text-left col-12 col-md-6 pl-0">
+						<p class="d-flex mb-2 font-weight-bold no-gutters">
+							<span
+								class="text-truncate-one-line mr-1"
+								[ngbTooltip]="applicantData?.job_post?.translations?.[currentLanguage]?.title || applicantData?.job_post?.basic_details?.title"
+								placement="top"
+							>
+								{{applicantData?.job_post?.translations?.[currentLanguage]?.title || applicantData?.job_post?.basic_details?.title }}
+							</span>
+							<span
+								class="cursor-pointer text-primary text-decoration-underline col-auto"
+								(click)="viewJobDetails(applicantData)"
+							>
+								{{ 'man_power_plan.view_details' | translate }}
+							</span>
+						</p>
+						<p class="mb-2 text-color">
+							{{ 'talent_acquisition.posted_on' | translate }} :
+							<hyr-date [date]="applicantData?.job_post?.publishing_date" formatType="date"></hyr-date>
+						</p>
+						<p class="mb-2 mb-sm-0 text-color">
+							{{ 'talent_acquisition.rank' | translate }} :
+							<span>{{
+								applicantData?.rank ? applicantData.rank : ('others.not_found' | translate)
+							}}</span>
+						</p>
+					</div>
+					<div class="col-12 col-md-6 pr-0">
+						<ng-container
+							*ngTemplateOutlet="
+								header;
+								context: { $implicit: applicantData, currentStage: getCurrentStage(applicantData) }
+							"
+						></ng-container>
+					</div>
 				</div>
-				<ng-container
-					*ngTemplateOutlet="
-						header;
-						context: { $implicit: applicantData, currentStage: getCurrentStage(applicantData) }
-					"
-				></ng-container>
 			</ng-template>
 			<ng-template #itemTemplate>
 				<div class="text-left">
@@ -252,7 +264,7 @@
 	</ng-template>
 
 	<ng-template #header let-applicantData let-currentStage="currentStage">
-		<div class="d-flex flex-column flex-wrap align-items-end">
+		<div class="d-flex flex-column flex-wrap align-items-md-end">
 			<div class="d-flex gap-1">
 				<hyr-button
 					label="talent_acquisition.onboarding_form"
@@ -268,7 +280,7 @@
 					size="btn-md"
 				></hyr-applicant-actions-list>
 			</div>
-			<div class="mb-2 mb-sm-0 mt-3 d-flex justify-content-end align-items-end flex-wrap">
+			<div class="mb-2 mb-sm-0 mt-3 d-flex justify-content-md-end align-items-end flex-wrap">
 				{{ 'talent_acquisition.current_stage' | translate }} :
 				<span class="text-primary">{{
 					currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span>
