@@ -149,6 +149,9 @@ export class EditEmployeeFormComponent implements OnInit {
 							: null,
 					},
 					project_name: item.project_name,
+					function: item.function,
+					duty: item.duty,
+					position: item.position,
 					project_location: item.project_location,
 					project_code: item.project_code,
 					pjt_assigning_date: item.project_assigned_date

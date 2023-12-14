@@ -64,6 +64,21 @@
 					{{ item.project_location }}
 					<span *ngIf="!item.project_location">-</span>
 				</div>
+				<div>
+					<span class="mr-1">{{ 'internal_database.position' | translate }}:</span>
+					{{ item.position }}
+					<span *ngIf="!item.position">-</span>
+				</div>
+				<div>
+					<span class="mr-1">{{ 'internal_database.duty' | translate }}:</span>
+					{{ item.duty }}
+					<span *ngIf="!item.duty">-</span>
+				</div>
+				<div>
+					<span class="mr-1">{{ 'internal_database.function' | translate }}:</span>
+					{{ item.function }}
+					<span *ngIf="!item.function">-</span>
+				</div>
 			</td>
 			<td>
 				<span *ngIf="item.project_assigned_date">
