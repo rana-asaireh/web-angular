@@ -71,6 +71,7 @@
 			triggers="mouseenter:mouseleave"
 			container="body"
 			popoverClass="popover-sm"
+			*ngIf="!isAssessmentExpired()"
 		>
 			<hyr-button
 				class="w-lg-100"
