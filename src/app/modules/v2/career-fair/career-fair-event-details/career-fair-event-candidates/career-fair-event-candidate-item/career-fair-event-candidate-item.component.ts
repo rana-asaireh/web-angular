@@ -6,6 +6,7 @@ import { JobSeeker } from '@shared/models/applicant';
 import { Education } from '@shared/models/education.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FilesService } from '@shared/services/files.service';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-career-fair-event-candidate-item',
@@ -91,7 +92,4 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 			});
 		}
 	}
-}
-function getAlpha() {
-	throw new Error('Function not implemented.');
 }
