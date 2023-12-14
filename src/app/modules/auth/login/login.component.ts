@@ -227,9 +227,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.queryParamsSubscription.unsubscribe();
 		}
 		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
-			if (queryParams.SAMLResponse) {
+			if (queryParams.saml_response_id) {
 				this.isLoading = true;
-				this.authService.samlLogin({ saml_response: queryParams.SAMLResponse }).subscribe(
+				this.authService.samlLogin({ saml_response_id: queryParams.saml_response_id }).subscribe(
 					() => {
 						this.authService.onLoginPassed(this.returnUrl);
 					},
