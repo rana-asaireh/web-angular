@@ -41,6 +41,7 @@
 												field.type === 'upload' ? 'text-info cursor-pointer' : 'text-color'
 											"
 											class="text-wrap"
+											*ngIf="field?.formatterKey !== 'composite'"
 											(click)="
 												field.type === 'upload' &&
 													actionButtonClicked('downloadFile', fieldValue)
@@ -50,6 +51,14 @@
 												schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) | translate
 											}}
 										</p>
+										<div *ngIf="field?.formatterKey === 'composite'">
+											<p
+												class="text-wrap mb-2"
+												*ngFor="let compositeFieldValue of schemaUtils.pipe[field!.formatterKey!]?.({value:fieldValue}) "
+											>
+												{{ compositeFieldValue }}
+											</p>
+										</div>
 									</div>
 									<ng-template #multiple>
 										<p *ngIf="!fieldValue?.length" class="m-0 px-3 py-4">

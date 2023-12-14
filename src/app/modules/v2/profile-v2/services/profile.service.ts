@@ -10,7 +10,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { Translation } from '@shared/models/translations.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Tag } from '@shared/models/tag.model';
 import { AgePipe } from '@shared/pipes/age.pipe';
@@ -18,6 +17,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { isObject } from '@shared/scripts/ng-select/value-utils';
+import { isNotNullable } from '@shared/utilities/object';
+import { Translation } from '@shared/models/translations.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -82,14 +84,18 @@ export class ProfileService {
 					});
 					return text || 'others.not_found';
 				},
-				text: (data: { translations: Translation; name: string }) => {
-					return (
-						data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
-						data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
-						data?.name ||
-						data ||
-						'others.not_found'
-					);
+				text: (data: { translations: Translation; name: string } | string[]) => {
+					if (Array.isArray(data) && data?.length) {
+						return data.join(',');
+					} else if (data && !Array.isArray(data)) {
+						return (
+							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
+							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
+							data?.name ||
+							data
+						);
+					}
+					return 'others.not_found';
 				},
 				booleanType: (data: boolean) => {
 					return data
@@ -104,6 +110,35 @@ export class ProfileService {
 						return rolesAndResponsibilities;
 					}
 					return 'others.not_found';
+				},
+				composite: (data: {
+					value:
+						| string[]
+						| {
+								job_seeker: string;
+								translations: {
+									AR: { job_seeker: string };
+									EN: { job_seeker: string };
+								};
+						  }[];
+				}) => {
+					const array: string[] = [];
+					data.value.forEach((val: any) => {
+						if (isNotNullable(val) && isObject(val)) {
+							console.log(Object.entries(val));
+							Object.entries(val)?.forEach(([key, value]: [string, any]) => {
+								array.push(
+									`${key} : ${
+										value?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+											?.job_seeker ||
+										value?.job_seeker ||
+										value
+									}`,
+								);
+							});
+						}
+					});
+					return array;
 				},
 			},
 			dataSource: {
