@@ -666,7 +666,6 @@
         "view_schedule": "View Schedule",
         "today": "Today",
         "schedule": "Schedule",
-         "sure_to_move_this_candidate_to_blacklist": "Are you sure you want to move this candidate to blacklist?",
          "sure_to_move_this_candidate_to_blacklist_new": "Are you sure you want to move this candidate to blacklist?",
          "sure_to_remove_this_candidate_from_blacklist": "Are you sure you want to remove this candidate from blacklist?",
          "move_to_blacklist":"move to blacklist",
