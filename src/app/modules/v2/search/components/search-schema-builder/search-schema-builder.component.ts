@@ -300,6 +300,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 				});
 			},
+
 			interviewJobTitle: () => {
 				return this.jobListService
 					.getInterviewJobTitles({
@@ -330,18 +331,25 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				});
 			},
 			jobTitle: () => {
-				return this.jobListService
-					.getOfferJobTitles({ term: '' })
-					.subscribe((data: { docs: { title: string }[] }) => {
-						filterInput.options = data.docs.map((option: { title: string }) => {
-							return {
-								_id: option.title,
-								label: option.title,
-								option: option.title,
-							};
-						});
-						filterInput.keyReference = Math.random();
+				const param = { term: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				return this.jobListService.getOfferJobTitles(param).subscribe((data: any) => {
+					const filterOptions = filterInput.options;
+					filterInput.options = data.docs.map((option: { title: string }) => {
+						return {
+							_id: option.title,
+							label: option.title,
+							option: option.title,
+						};
 					});
+					this.loadDataOnScroll({
+						filterInput,
+						page: param.page,
+						loadMoreContent,
+						nextPage: data.nextPage,
+						filterOptions,
+					});
+					filterInput.keyReference = Math.random();
+				});
 			},
 			userRole: () => {
 				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
@@ -486,30 +494,23 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		return page;
 	}
-
-	loadDataOnScroll({
-		filterInput,
-		page,
-		loadMoreContent,
-		nextPage,
-		filterOptions,
-	}: {
+	loadDataOnScroll(data: {
 		filterInput: DynamicInput;
 		page: number;
 		loadMoreContent: boolean;
 		nextPage: number;
 		filterOptions?: Option[];
 	}): number {
-		if (filterInput?.schemaConfig?.scrollToEndEnabled) {
-			filterInput.schemaConfig.currentPage = page;
-			filterInput.schemaConfig.isLastPage = !!nextPage;
+		if (data.filterInput?.schemaConfig?.scrollToEndEnabled) {
+			data.filterInput.schemaConfig.currentPage = data.page;
+			data.filterInput.schemaConfig.isLastPage = !!data.nextPage;
 		}
-		if (filterInput?.schemaConfig?.scrollToEndEnabled && loadMoreContent) {
-			if (filterOptions?.length && filterInput.options) {
-				filterInput.options.push(...filterOptions);
+		if (data?.filterInput?.schemaConfig?.scrollToEndEnabled && data.loadMoreContent) {
+			if (data?.filterOptions?.length && data.filterInput.options) {
+				data.filterInput.options.push(...data.filterOptions);
 			}
 		}
-		return page;
+		return data.page;
 	}
 
 	formatDropDownFilterOptions(filterInput: DynamicInput, data: any): void {
