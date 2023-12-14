@@ -6,7 +6,9 @@
 	[autohide]="toast.autohide"
 >
 	<div class="toast-content d-flex align-items-center text-left">
-		<div class="d-flex p-0 align-items-center col-10 fs-15 toast-message">{{ toast.toastMessage | translate }}</div>
+		<div class="d-flex p-0 align-items-center col-10 fs-15 text-capitalize">
+			{{ toast.toastMessage | translate }}
+		</div>
 		<div class="col-2">
 			<hyr-button
 				[curve]="true"
