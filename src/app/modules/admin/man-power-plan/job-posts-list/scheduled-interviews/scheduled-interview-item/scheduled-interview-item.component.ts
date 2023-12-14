@@ -407,7 +407,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		return undefined;
 	}
 
-	translateTimeZone(timeZone: any) {
+	translateTimeZone(timeZone: string | undefined) {
 		return this.translate.instant(`interview.timezone.${timeZone}`);
 	}
 }
