@@ -13,9 +13,14 @@
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
 			<div class="d-flex justify-content-between">
-				<div class="d-flex flex-column">
+				<div class="d-flex flex-column w-100">
 					<span class="text-color"> <span>#</span>{{ jobPost?.job_post_number }}</span>
-					<h5 class="mb-1">{{ jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title }}</h5>
+					<h5
+						[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title"
+						class="mb-1 text-truncate-md-one-line word-break-all tooltip-md-none"
+					>
+						{{ jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title }}
+					</h5>
 					<div class="mt-1">
 						<h6 class="mb-1">{{ 'man_power_plan.org_structure' | translate }}</h6>
 						<p class="text-color mb-0">{{ jobPost?.basic_details?.org_structure?.name }}</p>
@@ -44,6 +49,7 @@
 					[actions]="actions"
 					(tagsAdded)="addTags($event)"
 					(loadCandidateData)="loadApplication()"
+					class="w-100"
 				></hyr-applicant-actions-list>
 			</div>
 		</ng-template>

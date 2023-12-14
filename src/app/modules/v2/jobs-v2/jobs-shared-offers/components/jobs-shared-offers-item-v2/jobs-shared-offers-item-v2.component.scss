@@ -11,3 +11,10 @@
 		border-width: 0 1px;
 	}
 }
+::ng-deep {
+	hyr-jobs-shared-offers-item-v2 hyr-jobs-shared-offers-actions-modal-v2 hyr-job-render-action {
+		div.gap-1 {
+			gap: 0.3rem !important;
+		}
+	}
+}
