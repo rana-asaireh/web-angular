@@ -7,7 +7,10 @@
 			<input
 				type="checkbox"
 				[disabled]="input.config?.isDisabled || form.disabled"
-				[ngClass]="input.config?.isSwitch ? 'switch' : ''"
+				[ngClass]="[
+					input.config?.isSwitch ? 'switch' : '',
+					input.config?.cehckBoxesSize ? 'checkbox-' + input.config?.cehckBoxesSize : 'checkbox-md'
+				]"
 				class="custom-control-input"
 				[id]="uniqueKey"
 				[value]="input['value']"
@@ -16,8 +19,11 @@
 				[formControlName]="input['key']"
 			/>
 			<label
-				class="custom-control-label fs-16"
-				[ngClass]="input.config?.isSwitch ? 'switch' : ''"
+				class="custom-control-label"
+				[ngClass]="[
+					input.config?.isSwitch ? 'switch' : '',
+					input.config?.cehckBoxesSize ? ' checkbox-' + input.config?.cehckBoxesSize : 'fs-16 checkbox-md'
+				]"
 				[for]="uniqueKey"
 			>
 				{{ (input.config?.placeHolder | translate) || input['label'] | translate }}
