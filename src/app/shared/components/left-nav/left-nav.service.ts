@@ -141,7 +141,8 @@ export class LeftNavService {
 					((!this.currentUserService.isEmployerUser() &&
 						this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST)) ||
 						(this.currentUserService.isEmployerUser() &&
-							this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_FEATURE_ENABLED))) &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_FEATURE_ENABLED) &&
+							this.currentUserService.hasPermission(ADMIN_ROLES.CAREER_FAIR_EVENTS_LIST))) &&
 					websiteSettings?.career_fair_enabled,
 				children: [],
 			},
