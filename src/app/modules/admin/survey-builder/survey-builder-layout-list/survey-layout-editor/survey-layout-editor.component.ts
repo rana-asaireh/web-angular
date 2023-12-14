@@ -4,7 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { SurveyLayoutPreviewComponent } from './survey-layout-preview/survey-layout-preview.component';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
@@ -13,6 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { SurveyLayoutPreviewModalComponent } from './survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
 
 @Component({
 	selector: 'hyr-survey-layout-editor',
@@ -85,7 +85,7 @@ export class SurveyLayoutEditorComponent implements OnInit {
 	}
 
 	preview(): void {
-		const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl', centered: true });
+		const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.content = this.editorContent;
 		modal.result
 			.then(
