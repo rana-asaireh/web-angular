@@ -3,13 +3,11 @@
 		*ngFor="let item of availableInputsList; let index = index"
 		[dndDraggable]="item"
 		dndEffectAllowed="move"
-		class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100 item-container"
+		class="d-flex flex-column flex-md-row justify-content-between primary-border primary-radius mt-3 px-2 pt-1 w-100 item-container border"
 	>
 		<!--Composite field type-->
 		<div class="d-flex list-container text-black-50 cursor-move col-md-9 col-lg-10 px-0 py-3">
-			<i class="material-icons">
-				{{ icons[item.type] }}
-			</i>
+			<i [class]="icons[item.type]"> </i>
 			<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">
 				{{ 'fields_list.' + item.label | translate }}
 			</h6>

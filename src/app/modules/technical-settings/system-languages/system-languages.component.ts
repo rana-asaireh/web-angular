@@ -41,11 +41,11 @@ export class SystemLanguagesComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			// read selected filter or search query from url if exist
+			// read selected filter or search term from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams.filter || FilterStatusOptions.ACTIVE,
-				...(isNotNullable(queryParams?.query) && { name: queryParams?.query }),
+				...(isNotNullable(queryParams?.term) && { name: queryParams?.term }),
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getDictionaryLanguagesList();
