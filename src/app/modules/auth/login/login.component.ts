@@ -88,8 +88,8 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.isDefaultAuthVisible =
 				result.login_and_signup_section_visibility ||
 				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+			this.loadLoginProviders();
 		});
-		this.loadLoginProviders();
 	}
 
 	ngOnDestroy(): void {
