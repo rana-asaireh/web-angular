@@ -4,8 +4,10 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
-import { Employer } from '@shared/models/employer.model';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { User } from '@shared/models/user.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FilesService } from '@shared/services/files.service';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 
@@ -15,7 +17,7 @@ import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.
 	styleUrls: ['./multi-employer-company-item.component.scss'],
 })
 export class MultiEmployerCompanyItemComponent implements OnChanges {
-	@Input() employerData!: Employer;
+	@Input() employerData!: User;
 	@Input() currentUserLanguage = '';
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() updateEmployersList = new EventEmitter<any>();
@@ -24,6 +26,10 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 	country = '';
 	isLoading = false;
 	profileImage: SafeUrl | undefined;
+	careerFairFeatureEnabled = false;
+	abilityToCreateTags = false;
+	abilityToSearchJobSeekers = false;
+	publishJobWithoutApproval = false;
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -31,6 +37,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 		private sanitizer: DomSanitizer,
 		private translateService: TranslateService,
 		private modalService: NgbModal,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnChanges(): void {
@@ -39,6 +46,22 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 	}
 
 	initEmployerActionsAndData(): void {
+		this.careerFairFeatureEnabled = this.currentUserService.hasPermission(
+			ADMIN_ROLES.CAREER_FAIR_FEATURE_ENABLED,
+			this.employerData,
+		);
+		this.abilityToCreateTags = this.currentUserService.hasPermission(
+			ADMIN_ROLES.ABILITY_TO_CREATE_TAGS,
+			this.employerData,
+		);
+		this.abilityToSearchJobSeekers = this.currentUserService.hasPermission(
+			ADMIN_ROLES.ABILITY_TO_SEARCH_JOB_SEEKERS,
+			this.employerData,
+		);
+		this.publishJobWithoutApproval = this.currentUserService.hasPermission(
+			ADMIN_ROLES.PUBLISH_JOBS_WITHOUT_APPROVAL,
+			this.employerData,
+		);
 		const employerDataInfo = this.employerData?.employer_info;
 		const employerCompanyInfo = employerDataInfo?.employer_company;
 
@@ -50,7 +73,8 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 						disabled: false,
 				  }
 				: { key: EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER, buttonType: 'btn-primary', disabled: false },
-			employerDataInfo?.publish_job_without_approval
+
+			this.publishJobWithoutApproval
 				? {
 						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_PUBLISH,
 						buttonType: 'btn-outline-primary',
@@ -62,7 +86,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 						disabled: !employerDataInfo?.activated,
 				  },
 
-			employerDataInfo?.ability_to_create_tags
+			this.abilityToCreateTags
 				? {
 						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_CREATE_TAGS,
 						buttonType: 'btn-outline-primary',
@@ -74,7 +98,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 						disabled: !employerDataInfo?.activated,
 				  },
 
-			employerDataInfo?.ability_to_search_job_seekers
+			this.abilityToSearchJobSeekers
 				? {
 						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_SEARCH_JOB_SEEKERS,
 						buttonType: 'btn-outline-primary',
@@ -88,7 +112,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 
 			...(this.websiteSettings?.career_fair_enabled
 				? [
-						employerDataInfo?.career_fair_feature_enabled
+						this.careerFairFeatureEnabled
 							? {
 									key: EMPLOYER_ACTIONS.DISABLE_CAREER_FAIR_FEATURE,
 									buttonType: 'btn-outline-primary',

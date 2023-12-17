@@ -38,41 +38,20 @@
 			</div>
 
 			<div class="font-weight-bold text-dark">{{ 'multi_employer.publish_status' | translate }}</div>
-			<div
-				[ngClass]="[employerData?.employer_info?.publish_job_without_approval ? 'text-success' : 'text-danger']"
-			>
-				{{
-					(employerData?.employer_info?.publish_job_without_approval
-						? 'multi_employer.active'
-						: 'multi_employer.inactive'
-					) | translate
-				}}
+			<div [ngClass]="[publishJobWithoutApproval ? 'text-success' : 'text-danger']">
+				{{ (publishJobWithoutApproval ? 'multi_employer.active' : 'multi_employer.inactive') | translate }}
 			</div>
 
 			<div class="my-2">
 				<div class="font-weight-bold text-dark">{{ 'multi_employer.search_status' | translate }}</div>
-				<div
-					[ngClass]="[
-						employerData?.employer_info?.ability_to_search_job_seekers ? 'text-success' : 'text-danger'
-					]"
-				>
-					{{
-						(employerData?.employer_info?.ability_to_search_job_seekers
-							? 'multi_employer.active'
-							: 'multi_employer.inactive'
-						) | translate
-					}}
+				<div [ngClass]="[abilityToSearchJobSeekers ? 'text-success' : 'text-danger']">
+					{{ (abilityToSearchJobSeekers ? 'multi_employer.active' : 'multi_employer.inactive') | translate }}
 				</div>
 			</div>
 
 			<div class="font-weight-bold text-dark">{{ 'multi_employer.tag_status' | translate }}</div>
-			<div [ngClass]="[employerData?.employer_info?.ability_to_create_tags ? 'text-success' : 'text-danger']">
-				{{
-					(employerData?.employer_info?.ability_to_create_tags
-						? 'multi_employer.active'
-						: 'multi_employer.inactive'
-					) | translate
-				}}
+			<div [ngClass]="[abilityToCreateTags ? 'text-success' : 'text-danger']">
+				{{ (abilityToCreateTags ? 'multi_employer.active' : 'multi_employer.inactive') | translate }}
 			</div>
 
 			<div *ngIf="this.websiteSettings?.career_fair_enabled" class="font-weight-bold text-dark">
@@ -80,14 +59,9 @@
 			</div>
 			<div
 				*ngIf="this.websiteSettings?.career_fair_enabled"
-				[ngClass]="[employerData?.employer_info?.career_fair_feature_enabled ? 'text-success' : 'text-danger']"
+				[ngClass]="[careerFairFeatureEnabled ? 'text-success' : 'text-danger']"
 			>
-				{{
-					(employerData?.employer_info?.career_fair_feature_enabled
-						? 'multi_employer.active'
-						: 'multi_employer.inactive'
-					) | translate
-				}}
+				{{ (careerFairFeatureEnabled ? 'multi_employer.active' : 'multi_employer.inactive') | translate }}
 			</div>
 		</div>
 	</div>
