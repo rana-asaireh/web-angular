@@ -295,6 +295,9 @@ export class EditEmployeeFormComponent implements OnInit {
 				remark: item.recommendation_remark,
 				specialty: { _id: item.specialty?._id, name: this.getItemName(item.specialty) },
 				vacation: item.vacation,
+				position: item.postion,
+				duty: item.duty,
+				function: item.function,
 			};
 		});
 	}
