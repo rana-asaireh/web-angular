@@ -36,7 +36,7 @@ export class NotificationsService {
 			this.socket.on('notification', () => {
 				this.loadNotifications();
 			});
-			// change to depend ot session instead
+			// change to depend on session instead
 			// this.socket.on('internals', data => {
 			// 	this.handleInternalMessages({ actionName: data.message_content.action });
 			// });
