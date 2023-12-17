@@ -2,7 +2,10 @@
 	<div class="col-12 mb-3">
 		<div class="d-flex flex-wrap justify-content-between row-gap-1 pt-2 pb-4">
 			<div class="d-flex flex-column col-lg-8">
-				<h5 class="mb-0 text-headings font-weight-bold text-wrap">
+				<h5
+					class="mb-0 text-headings font-weight-bold text-truncate-lg-one-line tooltip-lg-none"
+					[ngbTooltip]="jobDetails?.translations?.[lang]?.title || jobDetails?.basic_details?.title"
+				>
 					{{ jobDetails?.translations?.[lang]?.title || jobDetails?.basic_details?.title }}
 				</h5>
 				<h6 *ngIf="jobDetails?.basic_details?.org_structure?.name" class="font-weight-bold mb-0 text-wrap">
