@@ -40,6 +40,24 @@ export class FiltersV2Service {
 		private paginationService: PaginationService,
 		private translateService: TranslateService,
 	) {}
+
+	addTagFromDataSourceInput({ input }: { input: DynamicInput }): void {
+		const id = this.route.snapshot.queryParams[input.key];
+		const item = this.generatedSelectedFilterTags.find(tag => tag.key === input.key);
+		if (!id || item?.label || !input.options?.length) {
+			return;
+		}
+
+		this.generatedSelectedFilterTags.push({
+			id,
+			label:
+				input.options?.find((option: any) => {
+					return option._id === id;
+				})?.option || '',
+			key: input.key,
+		});
+	}
+
 	generateSchemaFilterTag({
 		schemaCandidateSearch,
 	}: {
@@ -104,21 +122,26 @@ export class FiltersV2Service {
 					});
 				}
 			} else {
-				if (Array.isArray(params[key])) {
-					const tags = params[key].map((value: string) => {
-						return {
-							key,
-							label: value,
-							id: value,
-						};
-					});
-					formattedTags = [...tags, ...formattedTags];
+				// handle it on addTagFromDataSourceInput because it's depend on API
+				if (['performance_result', 'latest_key_talent'].includes(key)) {
+					return;
 				} else {
-					formattedTags.push({
-						key,
-						label: params[key],
-						id: params[key],
-					});
+					if (Array.isArray(params[key])) {
+						const tags = params[key].map((value: string) => {
+							return {
+								key,
+								label: value,
+								id: value,
+							};
+						});
+						formattedTags = [...tags, ...formattedTags];
+					} else {
+						formattedTags.push({
+							key,
+							label: params[key],
+							id: params[key],
+						});
+					}
 				}
 			}
 		});

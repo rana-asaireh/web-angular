@@ -521,6 +521,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				option: dataList._source.name,
 			};
 		});
+		this.filtersV2Service.addTagFromDataSourceInput({ input: { ...filterInput } });
 		filterInput.keyReference = Math.random();
 	}
 
