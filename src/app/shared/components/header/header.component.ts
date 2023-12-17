@@ -26,7 +26,8 @@ export class HeaderComponent implements OnInit {
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
 	userSwitch!: DynamicInput;
-	currentUrl!: string;
+	isAuthUrl = false;
+
 	constructor(
 		private currentUserService: CurrentUserService,
 		private notificationsService: NotificationsService,
@@ -43,7 +44,8 @@ export class HeaderComponent implements OnInit {
 		});
 		this.loadNotificationsPermissions();
 		this.getWebsiteSettings();
-		this.currentUrl = getCurrentUrl(this.router);
+		const currentUrl = getCurrentUrl(this.router);
+		this.isAuthUrl = ['/auth', '/auth/job-seeker', '/auth/registration-forms-list'].some(url => url === currentUrl);
 		this.initializeSwitch();
 	}
 
