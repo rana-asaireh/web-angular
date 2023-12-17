@@ -134,7 +134,9 @@
 							></hyr-button>
 						</div>
 					</div>
-					<div class="d-flex justify-content-between row-gap-1 align-items-center mt-1">
+					<div
+						class="d-flex justify-content-between row-gap-1 align-items-center mt-1 flex-column-reverse flex-sm-row"
+					>
 						<span
 							[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
 							class="fs-17 text-truncate-sm-one-line tooltip-sm-none word-break-all w-100 text-capitalize text-left"

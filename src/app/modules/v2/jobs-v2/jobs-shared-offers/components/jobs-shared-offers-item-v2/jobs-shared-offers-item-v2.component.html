@@ -1,9 +1,7 @@
 <hyr-primary-card-wrapper>
 	<ng-template #headerTemplate>
-		<div class="d-flex flex-row justify-content-between w-100 no-gutters">
-			<div class="col">
-				<hyr-profile-mini-card [applicantData]="sharedOffersItem.jobseeker"></hyr-profile-mini-card>
-			</div>
+		<div class="d-flex flex-row justify-content-between w-100 no-gutters flex-column-reverse flex-xl-row">
+			<hyr-profile-mini-card [applicantData]="sharedOffersItem.jobseeker"></hyr-profile-mini-card>
 
 			<div class="d-flex flex-column align-items-end col-auto">
 				<div class="d-flex justify-content-lg-end mb-md-2">
