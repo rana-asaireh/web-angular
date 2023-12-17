@@ -31,6 +31,7 @@ import { ProcessFiltersService } from '@shared/services/filters/process-filters.
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
 import { buttonSize } from '@shared/models/button.model';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -223,7 +224,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				type: 'custom',
 				action: () => {
 					window.open(
-						`/admin/talent-acquisition/candidate-search/profile/${this.applicantData.jobseeker._id}`,
+						`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
+							this.applicantData.jobseeker._id
+						}`,
 					);
 				},
 				label: 'candidate_search.show_profile_key',
@@ -361,7 +364,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				icon: 'ri-article-line',
 				type: 'custom',
 				action: () => {
-					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
+					window.open(`${getAlpha()}/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
 				label: 'candidate_search.show_job_details',
 				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),

@@ -13,7 +13,12 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
+import {
+	Category,
+	EvaluationContentToBeViewed,
+	EvaluationMarkingCriterion,
+	RecommendationOption,
+} from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
@@ -43,8 +48,8 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() scoreFullMark = 5;
 	@Input() evaluationFormScore!: number;
 	@Input() hideQuestionWeight = false;
-	@Input() evaluationFormGeneralCommentsRequired!: boolean;
-	@Input() contentToBeViewed: any = null;
+	@Input() evaluationFormGeneralCommentsRequired?: boolean;
+	@Input() contentToBeViewed?: EvaluationContentToBeViewed;
 	@Input() content: any = null;
 	@Input() logo: any;
 	@Output() submitEvaluationFormEvent = new EventEmitter();

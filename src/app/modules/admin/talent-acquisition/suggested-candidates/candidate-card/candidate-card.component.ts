@@ -13,6 +13,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-candidate-card',
@@ -133,7 +134,9 @@ export class CandidateCardComponent implements OnInit {
 	}
 
 	viewProfile(): void {
-		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`);
+		window.open(
+			`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`,
+		);
 	}
 
 	getWebsiteSettings(): void {

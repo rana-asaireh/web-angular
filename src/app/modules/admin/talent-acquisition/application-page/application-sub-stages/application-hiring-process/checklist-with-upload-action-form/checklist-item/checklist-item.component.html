@@ -169,7 +169,7 @@
 	<ng-container *ngIf="!isBayanatiGrade">
 		<div class="d-flex flex-column row-gap-1 w-100 ml-lg-3 text-right">
 			<label
-				class="font-weight-bold mb-0 d-flex flex-column row-gap-1 align-items-end"
+				class="mb-0 d-flex flex-column row-gap-1 align-items-end"
 				*ngIf="
 					((item.document && !isFileUploaded()) ||
 						(item.input_definition?.type === DYNAMIC_DOCUMENT && !lastAction?.file) ||
@@ -178,7 +178,7 @@
 					(!isVisaDropdown || (needsVisa && !isCandidate))
 				"
 			>
-				<span class="text-warning">{{ 'talent_acquisition.pending' | translate }}</span>
+				<span class="text-warning font-weight-bold">{{ 'talent_acquisition.pending' | translate }}</span>
 				<span class="fs-12 font-italic">
 					{{ 'talent_acquisition.waiting_to_be_handled' | translate: { incharge: waitingMessage } }}
 				</span>

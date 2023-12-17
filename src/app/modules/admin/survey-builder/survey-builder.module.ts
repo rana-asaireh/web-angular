@@ -19,6 +19,7 @@ import { SurveyLayoutPreviewComponent } from './survey-builder-layout-list/surve
 import { SurveyThemeSubmitComponent } from './survey-theme/survey-theme-submit/survey-theme-submit.component';
 import { ContentViewerComponent } from './dynamic-content-viewer';
 import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
+import { SurveyLayoutPreviewModalComponent } from './survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
 @NgModule({
 	declarations: [
 		SurveyBuilderListComponent,
@@ -35,6 +36,7 @@ import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 		SurveyLayoutPreviewComponent,
 		SurveyThemeSubmitComponent,
 		ContentViewerComponent,
+		SurveyLayoutPreviewModalComponent,
 	],
 	imports: [
 		CommonModule,

@@ -38,7 +38,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.org_structure.name_of_organization_structure',
-		placeholder: 'settings.org_structure.enter_org_name',
+		placeholder: 'others.enter',
 		validation: {
 			required: true,
 		},
@@ -59,7 +59,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		key: 'name',
 		label: '',
 		value: '',
-		placeholder: 'settings.org_structure.level_name',
+		placeholder: 'others.enter',
 		validation: {
 			required: true,
 		},

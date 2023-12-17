@@ -125,7 +125,7 @@
 						<hyr-dynamic-input-painter
 							[inputData]="evaluationFormInput"
 							[formGroup]="evaluationFromGroup"
-							class="w-50"
+							class="w-100"
 							(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 							(dropDownSearch)="searchEvaluationForms($event)"
 							[disabled]="!editableMode"
@@ -182,7 +182,7 @@
 				<div class="col-12 p-3 border-bottom">
 					<div
 						*ngIf="!bulkInterview"
-						class="btn-group btn-group-toggle w-100 w-sm-auto"
+						class="btn-group btn-group-toggle w-100"
 						ngbRadioGroup
 						name="interviewTimeType"
 						formControlName="interviewTimeType"

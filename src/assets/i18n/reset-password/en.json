@@ -9,7 +9,9 @@
         "password_updated_successfully": "Your password has been updated successfully",
         "go_to_login": "Go To Log In",
         "cancel": "Cancel",
-        "reset_multi_factor_code": "Reset Multi-Factor code"
+        "reset_multi_factor_code": "Reset Multi-Factor code",
+        "password_placeholder": "Enter Password",
+        "confirm_password_placeholder": "Enter Password Confirmation"
 
     }
 }

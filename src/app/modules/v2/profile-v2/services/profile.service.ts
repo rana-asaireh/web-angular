@@ -57,8 +57,8 @@ export class ProfileService {
 				age: (data: string) => this.agePipe.transform(data),
 				date: (key: string, field: any) => {
 					if (key !== 'end_date') {
-						return field?.[key]
-							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
+						return field?.[key] || field
+							? this.localizedDate.transform([field?.[key] || field], 'd MMMM, y')
 							: 'others.not_found';
 					} else {
 						if ((field?.currently_working || field.currently_studying) && field.start_date) {
