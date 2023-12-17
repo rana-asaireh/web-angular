@@ -50,7 +50,7 @@ export class InternalDatabaseSectionComponent implements OnInit {
 				}
 			}
 			this.latestPosition =
-				latestJobDetailsItem.postion ||
+				latestJobDetailsItem.position ||
 				this.candidateData.work_experiences.sort(
 					(item1, item2) => new Date(item2.start_date).getTime() - new Date(item1.start_date).getTime(),
 				)[0]?.job ||

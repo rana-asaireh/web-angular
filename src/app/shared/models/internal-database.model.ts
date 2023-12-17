@@ -66,7 +66,7 @@ export interface JobDetail {
 	recommendation?: boolean;
 	recommendation_remark?: string;
 	vacation?: number;
-	postion?: string;
+	position?: string;
 	duty?: string;
 	function?: string;
 }
