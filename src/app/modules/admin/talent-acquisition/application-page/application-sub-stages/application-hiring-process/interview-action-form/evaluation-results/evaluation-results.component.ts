@@ -25,6 +25,7 @@ export class EvaluationResultsComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
+	@Input() showInterviewsHistory = true;
 	@Output() averageScoreCalculated = new EventEmitter();
 	@Input() interview?: InterviewGETModel;
 	canViewEvaluation = false;

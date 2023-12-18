@@ -47,6 +47,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RescheduleInterviewRequestModalComponent } from '../reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -182,6 +183,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			customDateNames: true,
 		},
 	});
+	calculatedAverageScore = 0;
+	scoreFullMark = 5;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -214,7 +219,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			(this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter())
 		);
 	}
-
+	averageScoreCalculated($event: { score: number; scoreFullMark: number }): void {
+		[this.calculatedAverageScore, this.scoreFullMark] = [$event.score, $event.scoreFullMark];
+	}
 	initializeSuggestedDate(): void {
 		this.suggestedDates = {
 			dates: [],
