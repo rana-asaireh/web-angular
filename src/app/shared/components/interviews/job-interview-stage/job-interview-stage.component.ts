@@ -80,7 +80,6 @@ export class JobInterviewStageComponent implements OnInit {
 		private toastService: ToastService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private modalService: NgbModal,
-		private datePipe: DatePipe,
 		private processFilterService: ProcessFiltersService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private interviewService: InterviewService,
@@ -174,7 +173,7 @@ export class JobInterviewStageComponent implements OnInit {
 					values: this.slots.map((slot: Slot) => {
 						return {
 							value: slot._id,
-							label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
+							label: this.formatSlotTime(slot.time, slot.duration, this.translateTimeZone(slot.timezone)),
 						};
 					}),
 				},
@@ -206,11 +205,11 @@ export class JobInterviewStageComponent implements OnInit {
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
-		const startTime = this.datePipe.transform(time, 'h:mm a');
+		const startTime = this.localizedDatePipe.transform(time, 'h:mm a');
 		const endTimeDateObj = new Date(time);
 		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + duration);
-		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
-		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
+		const endTime = this.localizedDatePipe.transform(endTimeDateObj, 'h:mm a');
+		const date = this.localizedDatePipe.transform(endTimeDateObj, 'd MMM, y');
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let str = '';
 		if (startTime && endTime && date) {
@@ -347,5 +346,9 @@ export class JobInterviewStageComponent implements OnInit {
 				});
 			})
 			.catch(() => {});
+	}
+
+	translateTimeZone(timeZone: string) {
+		return this.translate.instant(`interview.timezone.${timeZone}`);
 	}
 }
