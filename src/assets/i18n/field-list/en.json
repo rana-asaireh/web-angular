@@ -266,6 +266,7 @@
         "rejection_date_from":"Rejection date from",
         "blacklisted":"Blacklisted",
         "org_structure_units":"Org Structure Units",
-        "monthly_joining_date" :"Monthly Joining Date"
+        "joining_date_from" : "Joining Date From",
+        "joining_date_to" : "Joining Date To"
     }
 }

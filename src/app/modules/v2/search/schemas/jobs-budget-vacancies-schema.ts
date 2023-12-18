@@ -73,66 +73,19 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: {
-					hideTopLabel: true,
-					isFilterField: true,
-					vertical: true,
-				},
-				key: 'joining_month',
-				label: 'monthly_joining_date',
-				placeholder: 'fields_list.monthly_joining_date',
-				options: [
-					{
-						_id: '1',
-						option: 'man_power_plan.months.january',
-					},
-					{
-						_id: '2',
-						option: 'man_power_plan.months.february',
-					},
-					{
-						_id: '3',
-						option: 'man_power_plan.months.march',
-					},
-					{
-						_id: '4',
-						option: 'man_power_plan.months.april',
-					},
-					{
-						_id: '5',
-						option: 'man_power_plan.months.may',
-					},
-					{
-						_id: '6',
-						option: 'man_power_plan.months.june',
-					},
-					{
-						_id: '7',
-						option: 'man_power_plan.months.july',
-					},
-					{
-						_id: '8',
-						option: 'man_power_plan.months.august',
-					},
-					{
-						_id: '9',
-						option: 'man_power_plan.months.september',
-					},
-					{
-						_id: '10',
-						option: 'man_power_plan.months.october',
-					},
-					{
-						_id: '11',
-						option: 'man_power_plan.months.november',
-					},
-					{
-						_id: '12',
-						option: 'man_power_plan.months.december',
-					},
-				],
-				searchable: true,
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				config: { hideTopLabel: true },
+				key: 'joining_date_from',
+				label: 'joining_date_from',
+				placeholder: 'fields_list.joining_date_from',
+				type: INPUT_BUILDER_TYPES.DATE,
+				answer: [],
+			},
+			{
+				config: { hideTopLabel: true },
+				key: 'joining_date_to',
+				label: 'joining_date_to',
+				placeholder: 'fields_list.joining_date_to',
+				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
 		] as DynamicInput[],

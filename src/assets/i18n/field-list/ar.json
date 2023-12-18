@@ -266,7 +266,8 @@
         "rejection_date_to":"تاريخ الرفض إلى",
         "rejection_date_from":"تاريخ الرفض من",
         "org_structure_units":"وحدات الهيكل التنظيمي",
-        "monthly_joining_date" :"تاريخ الانضمام بالشهر"
+        "joining_date_from" : "Joining Date From",
+        "joining_date_to" : "Joining Date To"
 
     }
 }
