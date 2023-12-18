@@ -85,6 +85,9 @@ export class CareerFairEventsFormComponent implements OnInit {
 		validations: {
 			exists: true,
 		},
+		config: {
+			withDeleted: true,
+		},
 		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	startDateInput: DynamicInput = {
