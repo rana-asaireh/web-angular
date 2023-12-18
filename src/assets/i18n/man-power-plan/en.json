@@ -206,7 +206,7 @@
         "first_name": "First Name",
         "last_name": "Last Name",
         "email": "Email",
-        "phone_number": "Phone Number",
+        "phone_number_v1": "Phone Number",
         "upload_cv": "Upload CV",
         "view_cv": "View CV",
         "apply": "Apply",

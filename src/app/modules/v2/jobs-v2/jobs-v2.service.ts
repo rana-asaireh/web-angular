@@ -38,7 +38,7 @@ export class JobsV2Service {
 					new PhoneInput({
 						key: 'phone_number',
 						type: 'phone-input',
-						label: 'man_power_plan.phone_number',
+						label: 'man_power_plan.phone_number_v1',
 						value: '',
 						validation: { required: true },
 					}),
