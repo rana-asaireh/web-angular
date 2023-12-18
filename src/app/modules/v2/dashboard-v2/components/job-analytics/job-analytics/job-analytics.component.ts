@@ -27,6 +27,10 @@ import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
+import { UsersService } from 'src/app/modules/admin/users/services/users.service';
+import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
+import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { UsersList } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -246,6 +250,7 @@ export class JobAnalyticsComponent implements OnInit {
 	showMyJobsPermission = false;
 	OrgStructuresList: OrgStructure[] = [];
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
+	lastActivitiesPage = 1;
 
 	constructor(
 		private router: Router,
@@ -258,6 +263,9 @@ export class JobAnalyticsComponent implements OnInit {
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private orgStructureService: OrgStructureService,
+		private usersService: UsersService,
+		private jobSeekerJobsService: JobSeekerJobsService,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
@@ -268,6 +276,8 @@ export class JobAnalyticsComponent implements OnInit {
 		this.dashboardShowMyJobs = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		this.getDashboardSchema();
+		this.getRecruitersList();
+		this.getPublicJobsList();
 		this.route.queryParamMap.subscribe(() => {
 			const params = this.route.snapshot.queryParams;
 			const orgStructureId = params?.org_structure;
@@ -279,6 +289,7 @@ export class JobAnalyticsComponent implements OnInit {
 				}
 			}
 			this.dashboardV2Service.prepareApi.call({ ...params, org_structure_units });
+			this.lastActivitiesApiCall({});
 		});
 
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
@@ -679,5 +690,65 @@ export class JobAnalyticsComponent implements OnInit {
 
 	resetSearch(): void {
 		this.orgStructureLevelSchemas = [];
+	}
+
+	getRecruitersList(event?: { data: { term: string } }): void {
+		this.usersService
+			.getUsersList({ name: event?.data?.term || '', role_key: 'recruiter' })
+			.subscribe((data: UsersList) => {
+				this.recruitmentRecruiter = {
+					...this.recruitmentRecruiter,
+					options: data.docs?.map(recruiter => {
+						return {
+							_id: recruiter._id,
+							option: recruiter.full_name || '',
+						};
+					}),
+				};
+			});
+	}
+
+	getPublicJobsList(event?: { data: { term: string } }): void {
+		this.jobSeekerJobsService
+			.getPublicJobsList({
+				term: event?.data?.term || '',
+				sort: JOB_POST_GENERAL.CREATED_AT,
+			})
+			.subscribe(data => {
+				this.recruitmentJobs = {
+					...this.recruitmentJobs,
+					options: data.hits?.hits?.map((hit: Hit) => {
+						return {
+							_id: hit._id,
+							option:
+								hit?._source?.translations?.[this.currentLang]?.title ||
+								hit._source.basic_details?.title,
+						};
+					}),
+				};
+			});
+	}
+
+	selectedLastActivitiesChange(): void {
+		this.paginationService.setPagination(1);
+		this.lastActivitiesPage = 1;
+		this.lastActivitiesApiCall({});
+	}
+
+	lastActivitiesApiCall({ params }: { params?: { [key in string]: string | number } }) {
+		this.dashboardV2Service.templateApi(
+			apiPaths.dashboard.lastActivities,
+			{
+				...params,
+				activity_days_limit: this.formGroup.getRawValue().activity_days_limit || '1',
+				...this.route.snapshot.queryParams,
+			},
+			'latest_activities',
+		);
+	}
+
+	changePage(page: number): void {
+		this.lastActivitiesPage = page;
+		this.lastActivitiesApiCall({ params: { ...(page && { page }) } });
 	}
 }
