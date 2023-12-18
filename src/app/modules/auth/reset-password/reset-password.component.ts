@@ -23,12 +23,14 @@ export class ResetPasswordComponent implements OnInit {
 		key: 'password',
 		type: 'password',
 		label: 'reset_password.password',
+		placeholder: 'reset_password.password_placeholder',
 		validation: { required: true, min: 8 },
 	});
 	confirmPassword: InputBase<string> = new TextBox({
 		key: 'confirmPassword',
 		type: 'password',
 		label: 'reset_password.confirm_password',
+		placeholder: 'reset_password.confirm_password_placeholder',
 		validation: { required: true, shouldMatch: 'password', min: 8 },
 	});
 	formData = {};

@@ -114,6 +114,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 		},
 		config: {
 			vertical: true,
+			hideTopLabel: true,
 		},
 		options: [
 			{
@@ -196,9 +197,14 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
-				asButton: true,
+				fileUploadType: 'as-button',
 				showPreviewContainer: false,
 				showValidationMsg: false,
+				fileUploadBtnSize: 'btn-md',
+				withoutUploadPrefix: true,
+				block: true,
+				blockOn: 'lg',
+				fileUploadBtnIcon: 'ri-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					return this.validateBulkUploadFile(file);
 				},

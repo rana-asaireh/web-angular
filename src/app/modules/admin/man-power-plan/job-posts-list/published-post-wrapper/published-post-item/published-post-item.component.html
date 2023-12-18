@@ -10,24 +10,29 @@
 					(clickedAction)="clickedAction($event)"
 				></hyr-job-actions>
 			</div>
-			<div class="d-flex justify-content-between row-gap-1 align-items-center mt-1 text-left">
+			<div
+				class="d-flex flex-wrap no-gutters justify-content-between row-gap-1 align-items-center mt-1 text-left"
+			>
 				<div
 					[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost.basic_details.title"
-					class="fs-17 text-capitalize cursor-pointer tooltip-sm-none text-truncate-sm-one-line word-break-all w-100 align-self-baseline"
+					class="fs-17 text-capitalize cursor-pointer tooltip-lg-none text-truncate-lg-one-line word-break-all w-lg-100 align-self-baseline col-lg mr-lg-4"
 					(click)="showDetails()"
 				>
 					{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
 				</div>
 
-				<div class="d-flex flex-wrap align-items-center gap-1 justify-content-end w-100 align-self-baseline">
+				<div
+					class="d-flex flex-wrap flex-column flex-lg-row align-items-lg-center gap-1 justify-content-lg-end w-lg-100 align-self-baseline"
+				>
 					<hyr-job-post-pretty-status
 						[status]="jobPost.latest_status.status"
 						[showInRow]="true"
 					></hyr-job-post-pretty-status>
-					<div class="font-weight-bold fs-16" *ngIf="jobPost.last_stage">
-						<span class="text-headings mr-1">{{ 'agency.last_stage' | translate }}:</span>
+					<div class="d-flex flex-wrap no-gutters font-weight-bold fs-16" *ngIf="jobPost.last_stage">
+						<span class="text-headings col-auto mr-1">{{ 'agency.last_stage' | translate }}:</span>
 						<span
-							class="text-color"
+							class="text-color text-truncate-lg-one-line tooltip-lg-none text-wrap last-stage-container w-lg-100"
+							[ngbTooltip]="jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name"
 							>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
 						>
 					</div>
@@ -102,7 +107,7 @@
 			<div class="col-12 col-md-12 col-lg-4 no-gutters px-3 py-3 job-card-border text-left">
 				<div class="mb-3 font-weight-bold">{{ 'man_power_plan.vacancies_stats' | translate }}</div>
 				<div class="row gap-2">
-					<hyr-fade-card-wrapper class="col-12">
+					<hyr-fade-card-wrapper class="col-12" [withH100]="true">
 						<ng-template #bodyTemplate>
 							<div>
 								<div class="mb-2 text-heading font-weight-bolder">
@@ -115,7 +120,7 @@
 						</ng-template>
 					</hyr-fade-card-wrapper>
 
-					<hyr-fade-card-wrapper class="col-12">
+					<hyr-fade-card-wrapper class="col-12" [withH100]="true">
 						<ng-template #bodyTemplate>
 							<div>
 								<div class="mb-2 text-heading font-weight-bolder">
@@ -134,13 +139,13 @@
 				<div class="mb-3 px-2 font-weight-bold">{{ 'man_power_plan.jobs_Stats' | translate }}</div>
 				<div class="d-flex flex-row flex-wrap no-gutters row-gap-2">
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-fade-card-wrapper>
+						<hyr-fade-card-wrapper [withH100]="true">
 							<ng-template #bodyTemplate>
 								<div>
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ jobPost?.views || 0 }}
 									</div>
-									<div class="text-color text-truncate">
+									<div class="text-color">
 										{{ 'man_power_plan.no_of_views' | translate }}
 									</div>
 								</div>
@@ -159,20 +164,20 @@
 							<div class="mb-2 text-white font-weight-bolder">
 								{{ jobPost?.applicants_count || 0 }}
 							</div>
-							<div class="text-white text-truncate">
+							<div class="text-white">
 								{{ 'man_power_plan.no_of_applications' | translate }}
 							</div>
 						</div>
 					</div>
 
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-fade-card-wrapper>
+						<hyr-fade-card-wrapper [withH100]="true">
 							<ng-template #bodyTemplate>
 								<div>
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ jobPost?.closed_vacancies || 0 }}
 									</div>
-									<div class="text-color text-truncate">
+									<div class="text-color">
 										{{ 'man_power_plan.application_ratio' | translate }}
 									</div>
 								</div>
@@ -181,13 +186,13 @@
 					</div>
 
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-fade-card-wrapper>
+						<hyr-fade-card-wrapper [withH100]="true">
 							<ng-template #bodyTemplate>
 								<div>
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ numberOfDaysOpen || 0 }}
 									</div>
-									<div class="text-color text-truncate">
+									<div class="text-color">
 										{{ 'man_power_plan.no_of_days_open' | translate }}
 									</div>
 								</div>

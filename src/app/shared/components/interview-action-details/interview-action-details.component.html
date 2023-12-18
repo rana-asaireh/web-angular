@@ -1,8 +1,8 @@
 <div *ngIf="interview.details.response" class="d-flex flex-column">
-	<hyr-date class="fs-12 text-color mb-1" [date]="interview.details.response?.by?.at" [gmt]="'GMT+'"></hyr-date>
+	<hyr-date class="text-color mb-1" [date]="interview.details.response?.by?.at" [gmt]="'GMT+'"></hyr-date>
 
 	<span *ngIf="isAdmin" class="font-weight-bold mb-1 fs-17">{{ interview.details.response?.by?.name }} </span>
-	<div>
+	<div class="mt-1">
 		<span *ngIf="interview.details.response?.accepted">
 			<span class="text-capitalize primary-text d-flex align-items-center fs-17">
 				<i class="ri-checkbox-circle-fill fs-17 mr-1 text-success"></i>

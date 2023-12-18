@@ -40,6 +40,7 @@
 											[ngClass]="
 												field.type === 'upload' ? 'text-info cursor-pointer' : 'text-color'
 											"
+											*ngIf="field.type !== 'date'"
 											class="text-wrap"
 											(click)="
 												field.type === 'upload' &&
@@ -48,6 +49,12 @@
 										>
 											{{
 												schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) | translate
+											}}
+										</p>
+										<p class="text-color" *ngIf="field.type === 'date'">
+											{{
+												schemaUtils.pipe[field?.formatterKey || 'text'](field.key, fieldValue)
+													| translate
 											}}
 										</p>
 									</div>
@@ -62,7 +69,7 @@
 										>
 											<ng-container *ngFor="let subfield of fieldValue">
 												<p
-													class="text-center border py-2 px-3 text-lg-truncate rounded-lg tags-container w-sm-100 m-0"
+													class="text-center text-color border py-2 px-3 text-lg-truncate rounded-lg tags-container w-sm-100 m-0"
 													[ngbTooltip]="
 														schemaUtils.pipe[field?.formatterKey || 'text'](subfield)
 															| translate
@@ -122,7 +129,7 @@
 											<div *ngIf="fields.isList && !checkIfHiddenField(field)">
 												<h5 class="fs-16 text-wrap">{{ 'job_seeker.' + field | translate }}</h5>
 												<ul
-													class="m-0 px-3 list-style mb-3 text-wrap"
+													class="m-0 px-3 list-style mb-3 text-wrap text-color"
 													*ngIf="Array.isArray(schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])) else empty"
 												>
 													<ng-container

@@ -293,8 +293,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 			hideTopLabel: true,
 			accept: '.pdf,.doc,.docx',
 			extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
-			icon: 'upload_file',
-			classes: 'text-primary fs-40',
 			showPreviewContainer: true,
 		},
 	};

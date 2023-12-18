@@ -11,6 +11,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyService } from '../../services/agency.service';
 
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-agency-document-modal',
@@ -54,6 +55,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 		private agencyService: AgencyService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modal: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
@@ -102,6 +104,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 						this.agencyService.modalApiSuccessMessage({
 							message: 'agency.documents.document_updated_successfully',
 							isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+							modalInstance: this.modal,
 						});
 					},
 					() => {
@@ -115,6 +118,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 						this.agencyService.modalApiSuccessMessage({
 							message: 'agency.documents.document_uploaded_successfully',
 							isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+							modalInstance: this.modal,
 						});
 					},
 					() => {

@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap justify-content-between w-100">
-	<div class="d-flex col-12" [ngClass]="[canReorder ? 'col-sm-6' : '']">
+	<div class="d-flex col-12" [ngClass]="[canReorder ? 'col-sm-6 col-md-12 col-xxl-6' : '']">
 		<div class="d-flex align-items-center mx-2 mx-md-0">
 			<hyr-form-input [input]="selectCard" (checkboxUpdated)="onSelect($event)" [form]="form"></hyr-form-input>
 			<span *ngIf="index > 0" class="text-center mr-3">{{ index }}</span>
@@ -13,7 +13,7 @@
 				<ng-template #predefineField>
 					<span
 						[ngClass]="{
-							'text-truncate-lg word-break-all': canReorder
+							'text-truncate-lg-one-line word-break-all': canReorder
 						}"
 					>
 						{{ field?.translations?.[lang].name || field.name }}</span

@@ -1,14 +1,17 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column flex-xl-row justify-content-between w-100 no-gutters row-gap-2">
-			<div class="d-flex flex-column col-12 col-xl-3 row-gap-1 text-left">
-				<div>
-					<span *ngIf="interview?.job_application?.jobseeker" class="fs-17 font-weight-bolder">{{
-						interview.job_application.jobseeker | fullName
-					}}</span>
+			<div class="d-flex flex-column col row-gap-1 text-left">
+				<div class="d-flex no-gutters">
+					<span
+						*ngIf="interview?.job_application?.jobseeker"
+						[ngbTooltip]="interview.job_application.jobseeker | fullName"
+						class="fs-17 font-weight-bolder text-truncate-lg-one-line tooltip-lg-none"
+						>{{ interview.job_application.jobseeker | fullName }}</span
+					>
 					<span
 						(click)="redirectToProfile()"
-						class="ml-1 text-primary text-underlined cursor-pointer"
+						class="ml-1 text-primary text-underlined cursor-pointer col-auto"
 						*ngIf="hasShowProfilePermission"
 						>{{ 'talent_acquisition.view_profile' | translate }}</span
 					>
@@ -16,7 +19,7 @@
 				<div>
 					<span class="text-color text-truncate-sm-one-line"
 						>{{ 'talent_acquisition.for_the_position_of' | translate }}:
-						<span class="text-info text-capitalize tooltip-sm-none" [ngbTooltip]="interviewTitle">
+						<span class="text-capitalize tooltip-sm-none" [ngbTooltip]="interviewTitle">
 							{{ interviewTitle }}</span
 						></span
 					>
@@ -30,9 +33,9 @@
 			</div>
 
 			<div
-				class="d-flex flex-column flex-xl-row col-12 col-xl-9 flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
+				class="d-flex flex-column flex-xl-row col flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
 			>
-				<div class="d-flex justify-content-lg-end flex-wrap col-12 no-gutters p-0 row-gap-1 gap-1">
+				<div class="d-flex justify-content-lg-end flex-wrap no-gutters p-0 row-gap-1 gap-1">
 					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
@@ -310,7 +313,7 @@
 					[ngClass]="{ 'opacity-50': evaluationFilled }"
 				>
 					<span class="text-capitalize font-weight-bold">{{
-						'talent_acquisition.interview_pass_code' | translate
+						'talent_acquisition.passcode' | translate
 					}}</span>
 
 					<p class="pt-1" [ngClass]="{ 'text-color': !evaluationFilled }">

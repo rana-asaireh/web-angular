@@ -34,6 +34,9 @@ export const jobsSharedOffersSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
+				schemaConfig: {
+					scrollToEndEnabled: true,
+				},
 				key: 'job_title',
 				label: 'job_title',
 				dataSource: 'jobTitle',

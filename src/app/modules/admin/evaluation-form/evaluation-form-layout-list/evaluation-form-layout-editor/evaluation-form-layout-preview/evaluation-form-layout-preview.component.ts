@@ -10,6 +10,7 @@ import {
 } from '@shared/constants/general';
 import {
 	Category,
+	EvaluationContentToBeViewed,
 	EvaluationMarkingCriterion,
 	EvaluationSubmitModel,
 	RecommendationOption,
@@ -56,7 +57,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
 	@Input() jobseeker?: JobSeeker;
-	contentToBeViewed: any = null;
+	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;

@@ -118,14 +118,21 @@ export class TemplatesContainerComponent implements OnInit {
 			this.selectedAlertTemplateForPreview = undefined;
 		}
 		this.formGroup.get(['name', 'action'])?.updateValueAndValidity();
-		this.alertTemplatesService.getAll(payload || { pre_defined: true }).subscribe((data: AlertTemplateGroup) => {
-			this.alertTemplatesList = data;
-			if (this.selectedAlertTemplate) {
-				this.selectedAlertTemplate = this.alertTemplatesList[
-					this.selectedAlertTemplate.category as string
-				].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted);
-			}
-		});
+		this.isLoading = true;
+		this.alertTemplatesService.getAll(payload || { pre_defined: true }).subscribe(
+			(data: AlertTemplateGroup) => {
+				this.alertTemplatesList = data;
+				if (this.selectedAlertTemplate) {
+					this.selectedAlertTemplate = this.alertTemplatesList[
+						this.selectedAlertTemplate.category as string
+					].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted);
+				}
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	getWebsiteSettings(): void {

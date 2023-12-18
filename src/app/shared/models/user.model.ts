@@ -2,6 +2,7 @@ import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
 import { OrgStructure } from './org-structure';
 import { Admin } from './admin.model';
+import { PaginatedResponse } from './paginated.model';
 
 export interface User {
 	roles: Role[];
@@ -43,11 +44,8 @@ export interface User {
 	uae_pass_profile_id?: string;
 	is_user_switched?: boolean;
 }
-export interface UsersList {
+export interface UsersList extends PaginatedResponse {
 	docs?: User[];
-	totalDocs: number;
-	limit: number;
-	page: number;
 }
 
 export interface Roles {

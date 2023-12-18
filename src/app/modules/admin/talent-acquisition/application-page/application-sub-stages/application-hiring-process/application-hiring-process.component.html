@@ -18,15 +18,22 @@
 		[withH100]="true"
 		[showHeader]="false"
 		class="flex-grow-1"
-		*ngIf="canShowAddSurveysButton() && editableMode"
+		*ngIf="canShowAddSurveysButton()"
 	>
 		<ng-template #itemTemplate>
 			<hyr-button
 				[label]="'talent_acquisition.add_surveys' | translate"
 				(clicked)="openAddSurveyModal()"
 				type="btn-secondary"
+				*ngIf="editableMode"
 			>
 			</hyr-button>
+			<div class="mb-3 pt-4 overflow-auto">
+				<hyr-survey-table
+					[applicationId]="application._id"
+					[addSurveyClicked]="addSurveyClicked"
+				></hyr-survey-table>
+			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
@@ -126,17 +133,11 @@
 		[websiteSettings]="websiteSettings"
 	>
 	</hyr-shared-action>
+
 	<hyr-primary-card-wrapper [showHeader]="false" class="pt-4">
 		<ng-template #itemTemplate>
 			<div class="row no-gutters">
 				<div class="col-12">
-					<div *ngIf="canShowAddSurveysButton()" class="mb-3">
-						<hyr-survey-table
-							[applicationId]="application._id"
-							[addSurveyClicked]="addSurveyClicked"
-						></hyr-survey-table>
-					</div>
-
 					<div class="d-flex flex-wrap justify-content-md-end gap-1">
 						<hyr-button
 							*ngIf="

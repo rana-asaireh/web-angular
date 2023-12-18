@@ -1,16 +1,12 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema">
-	<ng-template #itemTemplate>
-		<div [ngClass]="{ 'd-none': errorOcurred }">
-			<iframe
-				[width]="width"
-				[height]="height"
-				style="border: 0"
-				loading="lazy"
-				allowfullscreen
-				[src]="srcUrl"
-				(error)="onError()"
-			>
-			</iframe>
-		</div>
-	</ng-template>
-</hyr-modal-wrapper>
+<div [ngClass]="{ 'd-none': errorOcurred }">
+	<iframe
+		[width]="width"
+		[height]="height"
+		style="border: 0"
+		loading="lazy"
+		allowfullscreen
+		[src]="srcUrl"
+		(error)="onError()"
+	>
+	</iframe>
+</div>

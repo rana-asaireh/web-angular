@@ -1,11 +1,15 @@
 <div class="border-top text-left">
-	<div class="mb-2">
+	<div class="d-flex justify-content-center py-4" *ngIf="isCustomTemplates">
 		<hyr-button
-			*ngIf="isCustomTemplates"
-			classes="btn-sm btn-primary"
+			class="col-12 w-lg-100"
+			[block]="true"
+			(click)="createTemplate()"
 			label="settings.email_templates.create_template"
-			(clicked)="createTemplate()"
-		></hyr-button>
+			type="btn-primary"
+			icon="ri-window-line"
+			iconPosition="left"
+		>
+		</hyr-button>
 	</div>
 	<div *ngFor="let alertTemplateGroup of alertTemplateList | keyvalue">
 		<h5 class="border-bottom p-3 fs-16 font-weight-bold" *ngIf="alertTemplateGroup.key !== CUSTOM_EMAIL_KEY">
@@ -15,7 +19,7 @@
 			<li
 				*ngFor="let alertTemplate of alertTemplateGroup.value; let last = last"
 				[ngClass]="{ 'pt-3': !last, 'py-3': last }"
-				class="cursor-pointer"
+				class="d-flex justify-content-between cursor-pointer"
 			>
 				<span
 					class="text-truncate-lg-one-line"
@@ -24,7 +28,8 @@
 					[ngbTooltip]="alertTemplate.name | titlecase"
 					[ngClass]="{
 						'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name,
-						'cursor-not-allowed': !!alertTemplate.deleted
+						'cursor-not-allowed': !!alertTemplate.deleted,
+						'align-self-center': !alertTemplate.pre_defined
 					}"
 					>{{ alertTemplate.name }}</span
 				>
@@ -37,25 +42,24 @@
 					"
 					(click)="showEmailTemplate(alertTemplate)"
 					[ngbTooltip]="alertTemplate.name | titlecase"
-					[ngClass]="{ 'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name }"
+					[ngClass]="{
+						'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name,
+						'align-self-center': !alertTemplate.pre_defined
+					}"
 					>{{ alertTemplate.name }}</span
 				>
 				<div class="d-flex" *ngIf="isCustomTemplates && !alertTemplate.pre_defined">
 					<hyr-button
 						*ngIf="!alertTemplate.deleted"
-						classes="btn-sm p-0 primary-border mr-1"
-						icon="delete"
-						font="p-2 fs-16 text-danger"
-						class="align-self-center"
+						icon="ri-delete-bin-fill"
+						type="btn-outline-danger"
 						(clicked)="deleteEmailClicked.emit(alertTemplate)"
 					>
 					</hyr-button>
 					<hyr-button
 						*ngIf="alertTemplate.deleted"
-						classes="btn-sm p-0 primary-border mr-1"
-						icon="restore"
-						font="p-2 fs-16"
-						class="align-self-center"
+						icon="ri-history-fill"
+						type="btn-outline-dark"
 						(clicked)="deleteEmailClicked.emit(alertTemplate)"
 					>
 					</hyr-button>

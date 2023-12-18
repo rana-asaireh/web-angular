@@ -16,6 +16,7 @@ import { formatDate } from '@angular/common';
 import { map } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
+import { getAlpha } from '@shared/utilities/url';
 
 @Injectable({
 	providedIn: 'root',
@@ -115,7 +116,9 @@ export class DashboardV2Service {
 					icon: 'ri-eye-fill',
 					clicked: () => {
 						window.open(
-							`/admin/talent-acquisition/candidate-search/profile/${applicant?._source?.jobseeker._id}`,
+							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
+								applicant?._source?.jobseeker._id
+							}`,
 						);
 					},
 				},
@@ -146,7 +149,7 @@ export class DashboardV2Service {
 					isButton: true,
 					icon: 'ri-eye-fill',
 					clicked: () => {
-						window.open(`/jobs/details/${data._id}`);
+						window.open(`${getAlpha()}/jobs/details/${data._id}`);
 					},
 				},
 			};

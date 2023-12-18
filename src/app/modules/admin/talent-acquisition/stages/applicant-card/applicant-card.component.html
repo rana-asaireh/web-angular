@@ -1,7 +1,7 @@
 <div class="mb-2">
 	<hyr-primary-card-wrapper headerBackground="bg-primary-5" [withPadding]="false">
 		<ng-template #headerTemplate>
-			<div class="d-flex justify-content-end align-items-baseline gap-2 w-100">
+			<div class="d-flex flex-wrap justify-content-end align-items-baseline gap-2 w-100">
 				<hyr-applicant-actions-list
 					[actions]="actions"
 					[applicantData]="applicantData"
@@ -12,7 +12,10 @@
 					(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
 					(searchSubmitted)="reloadApplication.emit()"
 				></hyr-applicant-actions-list>
-				<span class="text-primary font-weight-bold">
+				<span
+					class="text-primary font-weight-bold current-stage-container w-lg-100 text-truncate-lg-one-line text-wrap tooltip-lg-none"
+					[ngbTooltip]="currentStageName?.translations?.[currentLanguage]?.name || currentStageName?.name"
+				>
 					{{ currentStageName?.translations?.[currentLanguage]?.name || currentStageName?.name }}</span
 				>
 			</div>
@@ -38,7 +41,11 @@
 					>
 					</hyr-profile-general-info-card>
 				</div>
-				<a class="col-12 col-lg-2" *ngIf="applicantData.jobseeker.skills.length" (click)="openApplication()">
+				<a
+					class="col-12 col-lg-4 col-xxl-2"
+					*ngIf="applicantData.jobseeker.skills.length"
+					(click)="openApplication()"
+				>
 					<h6 class="pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
 					<hyr-chips-tags-list-modal
 						[itemsLength]="applicantData.jobseeker.skills.length"
@@ -100,7 +107,8 @@
 							*ngIf="
 								applicantData?.jobseeker?.score ||
 								applicantData?.matching_score ||
-								applicantData?.jobseeker?.score === 0 || applicantData?.matching_score === 0
+								applicantData?.jobseeker?.score === 0 ||
+								applicantData?.matching_score === 0
 							"
 							[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
 							color="#0577E4"

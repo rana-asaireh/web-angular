@@ -13,6 +13,7 @@
 		<ng-template #buttonsTemplate>
 			<div class="d-flex gap-1">
 				<hyr-button
+					type="btn-secondary"
 					[label]="canMoveCandidate() ? 'others.no' : 'others.cancel'"
 					(clicked)="closeModalFunction()"
 				></hyr-button>

@@ -147,6 +147,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 	selectAllCheckboxUpdated(event: any): void {
 		this.checkboxUpdated({ control: { value: false, selectAll: true } });
 		this.allSelected = event.control.value;
+		this.selectAllPagesInput.value = this.allSelected;
 		this.selectAllPages.emit({ checked: this.allSelected });
 	}
 }

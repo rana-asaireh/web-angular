@@ -22,7 +22,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	loaded = false;
 	currentLanguage = '';
 	modalSchema!: ModalWrapper;
-
+	showEmptyMessage = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private checklistActionService: ChecklistActionService,
@@ -38,6 +38,10 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			title: this.currentStage?.translations?.[this.currentLanguage]?.name || this.currentStage?.name,
 			isSubmitButtonShown: false,
 		};
+		this.showEmptyMessage =
+			this.currentStage.categories?.every(category => {
+				return !category.check_list?.length;
+			}) || false;
 	}
 
 	loadChecklistValues(): void {

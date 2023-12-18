@@ -162,8 +162,13 @@
 								</div>
 								<div class="px-md-3 fs-12 text-center" *ngIf="websiteSettings?.matching_score_enabled">
 									<hyr-circle-progress-bar
-										*ngIf="applicantData?.jobseeker?.score || applicantData?.jobseeker?.score === 0"
-										[value]="applicantData?.jobseeker?.score || 0"
+										*ngIf="
+											applicantData?.jobseeker?.score ||
+											applicantData?.matching_score ||
+											applicantData?.jobseeker?.score === 0 ||
+											applicantData?.matching_score === 0
+										"
+										[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
 										size="md"
 									></hyr-circle-progress-bar>
 									<span class="text-headings font-weight-bold fs-12 w-50">{{
@@ -205,14 +210,16 @@
 									</div>
 								</ng-template>
 								<ng-template #modalTemplate>
-									<div
-										class="col-12"
-										*ngFor="let field of applicantData?.jobseeker?.skills; let last = last"
-										[ngClass]="{ 'mb-4': !last }"
-									>
-										<hyr-skills-languages-form-item
-											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
-										></hyr-skills-languages-form-item>
+									<div class="overflow-auto px-2" style="height: 13em">
+										<div
+											class="col-12"
+											*ngFor="let field of applicantData?.jobseeker?.skills; let last = last"
+											[ngClass]="{ 'mb-3': !last }"
+										>
+											<hyr-skills-languages-form-item
+												[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+											></hyr-skills-languages-form-item>
+										</div>
 									</div>
 								</ng-template>
 							</hyr-chips-tags-list-modal>

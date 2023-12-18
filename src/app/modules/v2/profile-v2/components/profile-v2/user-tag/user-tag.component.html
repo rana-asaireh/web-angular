@@ -15,7 +15,7 @@
 		>
 	</div>
 
-	<span class="align-items-center bg-danger-10 d-flex fs-14 p-2 rounded text-body">
+	<span class="align-items-center bg-danger-10 d-flex fs-14 p-2 rounded text-body" *ngIf="!profile?.completed">
 		<span class="text-danger">
 			{{ 'talent_acquisition.incomplete_profile' | translate }}
 		</span>
