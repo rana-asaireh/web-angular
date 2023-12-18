@@ -26,8 +26,8 @@
 
 					<div class="d-contents">
 						<div class="d-contents">
-							<div *ngIf="item?.comments.comment" class="color-text font-weight-lighter d-contents">
-								<span *ngFor="let comment of item?.comments.comment">
+							<div *ngIf="item?.comments?.comment" class="color-text font-weight-lighter d-contents">
+								<span *ngFor="let comment of item?.comments?.comment">
 									{{ comment | translate: { stageName: getCurrentStageName(item) } }}
 								</span>
 							</div>
@@ -51,8 +51,8 @@
 			<div class="p-4 bg-primary-100 border-top" *ngIf="showProcessLog">
 				<hyr-application-process-logs
 					*ngIf="item?.job_application && item?.job_application?.job_post"
-					[application]="item?.job_application"
-					[jobPost]="item?.job_application?.job_post"
+					[application]="item?.job_application!"
+					[jobPost]="item?.job_application?.job_post!"
 				>
 				</hyr-application-process-logs>
 			</div>

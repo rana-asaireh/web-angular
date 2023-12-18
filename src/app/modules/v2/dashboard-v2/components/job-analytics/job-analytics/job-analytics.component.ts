@@ -11,7 +11,7 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { JOB_POST_GENERAL, getPaginationInitials } from '@shared/constants/general';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
-import { ElasticResponse } from '@shared/models/elastic.model';
+import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { STAGE_ORDER } from '@shared/constants/stages';
@@ -26,6 +26,7 @@ import { SelectedFilterTag } from '@shared/models/tag.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { UsersList } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -73,6 +74,7 @@ export class JobAnalyticsComponent implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe(() => {
 			this.dashboardV2Service.prepareApi.call(this.route.snapshot.queryParams);
+			this.lastActivitiesApiCall({});
 		});
 		this.getRecruitersList();
 		this.getPublicJobsList();
@@ -557,36 +559,37 @@ export class JobAnalyticsComponent implements OnInit {
 		);
 	}
 
-	getRecruitersList(event?: any): void {
-		console.log(event);
+	getRecruitersList(event?: { data: { term: string } }): void {
 		this.usersService
 			.getUsersList({ name: event?.data?.term || '', role_key: 'recruiter' })
-			.subscribe((data: any) => {
+			.subscribe((data: UsersList) => {
 				this.recruitmentRecruiter = {
 					...this.recruitmentRecruiter,
-					options: data.docs?.map((recruiter: any) => {
+					options: data.docs?.map(recruiter => {
 						return {
 							_id: recruiter._id,
-							option: recruiter.full_name,
+							option: recruiter.full_name || '',
 						};
 					}),
 				};
 			});
 	}
 
-	getPublicJobsList(event?: any): void {
+	getPublicJobsList(event?: { data: { term: string } }): void {
 		this.jobSeekerJobsService
 			.getPublicJobsList({
-				name: event?.data?.term || '',
+				term: event?.data?.term || '',
 				sort: JOB_POST_GENERAL.CREATED_AT,
 			})
-			.subscribe((data: any) => {
+			.subscribe(data => {
 				this.recruitmentJobs = {
 					...this.recruitmentJobs,
-					options: data.hits?.hits?.map((hit: any) => {
+					options: data.hits?.hits?.map((hit: Hit) => {
 						return {
 							_id: hit._id,
-							option: hit._source.basic_details?.title,
+							option:
+								hit?._source?.translations?.[this.currentLang]?.title ||
+								hit._source.basic_details?.title,
 						};
 					}),
 				};
@@ -599,10 +602,14 @@ export class JobAnalyticsComponent implements OnInit {
 		this.lastActivitiesApiCall({});
 	}
 
-	lastActivitiesApiCall({ params }: { params?: any }) {
+	lastActivitiesApiCall({ params }: { params?: { [key in string]: string | number } }) {
 		this.dashboardV2Service.templateApi(
 			apiPaths.dashboard.lastActivities,
-			{ ...params, activity_days_limit: this.formGroup.getRawValue().activity_days_limit || '1' },
+			{
+				...params,
+				activity_days_limit: this.formGroup.getRawValue().activity_days_limit || '1',
+				...this.route.snapshot.queryParams,
+			},
 			'latest_activities',
 		);
 	}

@@ -415,7 +415,6 @@
 				<ng-template #headerTemplate>
 					<p class="mb-3 font-weight-bolder">{{ 'dashboard.activities' | translate }}</p>
 					<hyr-dynamic-input-painter
-						*ngIf="allData?.latest_activities?.docs.length"
 						[inputData]="activitiesFilter"
 						[formGroup]="formGroup"
 						class="w-lg-100"
@@ -673,7 +672,7 @@
 								[inputData]="recruitmentJobs"
 								[formGroup]="formGroup"
 								(dropDownChanged)="addValuesToArray({selectedArrayTagsKey:'selectedJobsTags',selectedArrayKey:'selectedJobs',$event})"
-								(dropDownSearch)="getRecruitersList($event)"
+								(dropDownSearch)="getPublicJobsList($event)"
 							>
 							</hyr-dynamic-input-painter>
 							<hyr-search-tags-container

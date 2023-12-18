@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { LatestActivitiesItem } from '@shared/models/dashboard-data.model';
 import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisition/application-page/application-detail.service';
 
 @Component({
@@ -7,13 +8,13 @@ import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisiti
 	styleUrls: ['./latest-activities.component.scss'],
 })
 export class LatestActivitiesComponent {
-	@Input() item!: any;
-	@Input() currentLang!: any;
+	@Input() item!: LatestActivitiesItem;
+	@Input() currentLang!: string;
 	showProcessLog = false;
 
 	constructor(private applicationDetailService: ApplicationDetailService) {}
 
-	getCurrentStageName(item: any): string {
+	getCurrentStageName(item: LatestActivitiesItem): string {
 		return this.applicationDetailService.getCurrentStageName(
 			this.item?.job_application.job_post.stages_clone,
 			item.stage._id,
