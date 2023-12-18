@@ -56,6 +56,7 @@ export interface Roles {
 export interface Role {
 	_id: string;
 	name: string;
+	icon?: string;
 	permissions: any;
 	deleted: boolean;
 	fixed: boolean;
