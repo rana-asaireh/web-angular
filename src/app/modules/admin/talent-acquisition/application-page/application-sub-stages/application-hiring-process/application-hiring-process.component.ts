@@ -111,7 +111,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
-			textAreaLabel: 'talent_acquisition.reason',
+			textAreaLabel: 'talent_acquisition.reason_v2',
 			confirmButtonLabel: 'talent_acquisition.move',
 			cancelButtonLabel: 'talent_acquisition.cancel',
 		},

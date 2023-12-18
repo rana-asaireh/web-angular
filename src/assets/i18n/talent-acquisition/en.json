@@ -361,6 +361,7 @@
         "submit_for_approvers": "Submit for Approvers",
         "generate_new_offer_letter": "Generate New Offer",
         "reason": "Reason",
+        "reason_v2": "Reason",
         "status_of_approvals": "Status of Approvals",
         "offer_information": "Offer Information",
         "select_offer_letter": "Select Offer Letter",

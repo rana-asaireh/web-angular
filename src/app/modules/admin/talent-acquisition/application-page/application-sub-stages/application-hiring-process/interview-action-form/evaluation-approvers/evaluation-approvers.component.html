@@ -26,7 +26,7 @@
 					class="fs-12 text-primary px-3"
 					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
 					[ngbTooltip]="approver.reason"
-					>{{ 'talent_acquisition.reason' | translate }}</span
+					>{{ 'talent_acquisition.reason_v2' | translate }}</span
 				>
 			</label>
 			<label
@@ -44,7 +44,7 @@
 					class="fs-12 text-primary px-3"
 					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
 					[ngbTooltip]="approver.reason"
-					>{{ 'talent_acquisition.reason' | translate }}</span
+					>{{ 'talent_acquisition.reason_v2' | translate }}</span
 				>
 			</label>
 			<p *ngIf="approver?.at"><hyr-date [date]="approver?.at" formatType="date"></hyr-date></p>

@@ -17,7 +17,7 @@ export class SubmittedOfferStatusCardComponent {
 
 	openReasonModal({ reason }: { reason: string }): void {
 		const modalReference = this.modalService.open(ModalComponent);
-		modalReference.componentInstance.header = 'talent_acquisition.reason';
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = reason;
 	}
