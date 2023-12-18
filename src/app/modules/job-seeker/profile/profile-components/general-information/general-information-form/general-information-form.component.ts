@@ -18,6 +18,7 @@ import {
 	PDF_EXTENSIONS,
 	VIDEO_EXTENSIONS,
 } from '@shared/constants/inputs';
+import { NAME_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-general-information-form',
@@ -57,7 +58,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		},
 		validation: {
 			required: true,
-			pattern: /^[A-Za-zأ-ي\-]+\s?[A-Za-zأ-ي\-]+$/,
+			pattern: NAME_REGEX,
 			min: 2,
 			max: 50,
 		},
@@ -80,7 +81,7 @@ export class GeneralInformationFormComponent implements OnInit {
 		},
 		validation: {
 			required: true,
-			pattern: /^[A-Za-zأ-ي\-]+\s?[A-Za-zأ-ي\-]+$/,
+			pattern: NAME_REGEX,
 			min: 2,
 			max: 50,
 		},

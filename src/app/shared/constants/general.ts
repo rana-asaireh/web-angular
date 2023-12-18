@@ -108,7 +108,7 @@ export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
 export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
 
 // Regex will allow letters numbers and dashes only and up to one space only
-export const NAME_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u0669\-]+\s?[a-zA-Z\u0621-\u064A\u0660-\u0669\-]+$/;
+export const NAME_REGEX = /^\s*[a-zA-Z\u0621-\u064A\u0660-\u0669]+([- ]?[a-zA-Z\u0621-\u064A\u0660-\u0669]+)?\s*$/;
 export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',

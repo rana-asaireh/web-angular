@@ -189,6 +189,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 	}
 
 	onBlur(): void {
+		this.form.controls[this.input.key]?.setValue(this.form.value?.[this.input.key]?.trim());
 		this.inputBlur.emit({ input: this.input, control: this.form.controls[this.input.key] });
 	}
 
