@@ -33,7 +33,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			cehckBoxesSize: 'lg',
+			size: 'lg',
 		},
 	});
 
@@ -43,7 +43,7 @@ export class SelectionBarComponent implements OnInit, OnChanges {
 		value: false,
 		config: {
 			hideTopLabel: true,
-			cehckBoxesSize: 'lg',
+			size: 'lg',
 		},
 	});
 	constructor(

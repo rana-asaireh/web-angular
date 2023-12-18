@@ -57,7 +57,7 @@ export interface DynamicInputConfigs {
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
-	cehckBoxesSize?: formInputSize;
+	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;
 	isReadOnly?: boolean;

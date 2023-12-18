@@ -9,7 +9,7 @@
 				[disabled]="input.config?.isDisabled || form.disabled"
 				[ngClass]="[
 					input.config?.isSwitch ? 'switch' : '',
-					input.config?.cehckBoxesSize ? 'checkbox-' + input.config?.cehckBoxesSize : 'checkbox-md'
+					input.config?.size ? 'checkbox-' + input.config?.size : 'checkbox-md'
 				]"
 				class="custom-control-input"
 				[id]="uniqueKey"
@@ -22,7 +22,7 @@
 				class="custom-control-label"
 				[ngClass]="[
 					input.config?.isSwitch ? 'switch' : '',
-					input.config?.cehckBoxesSize ? ' checkbox-' + input.config?.cehckBoxesSize : 'fs-16 checkbox-md'
+					input.config?.size ? ' checkbox-' + input.config?.size : 'fs-16 checkbox-md'
 				]"
 				[for]="uniqueKey"
 			>
