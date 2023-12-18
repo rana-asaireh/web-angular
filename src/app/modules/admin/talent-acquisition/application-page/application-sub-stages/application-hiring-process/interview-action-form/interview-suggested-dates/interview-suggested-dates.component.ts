@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { SuggestedDate } from '@shared/models/interview.model';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
 @Component({
 	selector: 'hyr-interview-suggested-dates',
@@ -10,5 +11,9 @@ export class InterviewSuggestedDatesComponent {
 	@Input() title = '';
 	@Input() suggestedDates?: SuggestedDate;
 	@Input() headerClass = '';
-	constructor() {}
+	constructor(public timeZone: TimezonesService) {}
+
+	translateTimeZone(timeZone: string | undefined): string {
+		return this.timeZone.translateTimeZone(timeZone);
+	}
 }

@@ -27,6 +27,7 @@ import { getClickableLink } from '@shared/utilities/interview-utils';
 
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -84,6 +85,7 @@ export class JobInterviewStageComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private interviewService: InterviewService,
 		public locationsService: LocationsService,
+		public timeZone: TimezonesService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -348,7 +350,7 @@ export class JobInterviewStageComponent implements OnInit {
 			.catch(() => {});
 	}
 
-	translateTimeZone(timeZone: string) {
-		return this.translate.instant(`interview.timezone.${timeZone}`);
+	translateTimeZone(timeZone: string): string {
+		return this.timeZone.translateTimeZone(timeZone);
 	}
 }
