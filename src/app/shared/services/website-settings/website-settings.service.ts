@@ -28,7 +28,7 @@ export class WebsiteSettingsService {
 		private currentUserService: CurrentUserService,
 	) {}
 
-	callWebsiteSettingsApi(): Observable<WebsiteSettings> {
+	callGetWebsiteSettingsAPI(): Observable<WebsiteSettings> {
 		return this.http.get<WebsiteSettings>(apiPaths.settings.getWebsiteSettings);
 	}
 
