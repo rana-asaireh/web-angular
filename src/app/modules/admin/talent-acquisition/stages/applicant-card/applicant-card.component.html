@@ -2,6 +2,13 @@
 	<hyr-primary-card-wrapper headerBackground="bg-primary-5" [withPadding]="false">
 		<ng-template #headerTemplate>
 			<div class="d-flex flex-wrap justify-content-end align-items-baseline gap-2 w-100">
+				<hyr-form-input
+					*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION"
+					[input]="selectApplicant"
+					[form]="formGroup"
+					(checkboxUpdated)="checkboxUpdated($event)"
+					class="mr-auto"
+				></hyr-form-input>
 				<hyr-applicant-actions-list
 					[actions]="actions"
 					[applicantData]="applicantData"
@@ -26,12 +33,6 @@
 				[ngClass]="[canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : '']"
 			>
 				<div class="d-flex col-12 col-lg-6">
-					<hyr-form-input
-						*ngIf="activeStage.name !== APPLICATION_STAGES.APPLICATION"
-						[input]="selectApplicant"
-						[form]="formGroup"
-						(checkboxUpdated)="checkboxUpdated($event)"
-					></hyr-form-input>
 					<hyr-profile-general-info-card
 						[applicantData]="applicantData.jobseeker"
 						[currentLanguage]="currentLanguage"
