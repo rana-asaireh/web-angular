@@ -115,7 +115,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			}
 			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadOrganizationStructures();
+			//  #TODO: as discussed with business , we'll remove the comment in case of client report
+			// this.loadOrganizationStructures();
 			this.loadPosts();
 		});
 	}
