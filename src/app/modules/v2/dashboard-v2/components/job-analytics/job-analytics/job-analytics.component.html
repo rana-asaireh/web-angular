@@ -31,7 +31,7 @@
 
 <div class="d-flex flex-column row-gap-2 text-left">
 	<div class="d-flex justify-content-between align-items-center">
-		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_vacancies_stats' | translate }}</h5>
+		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_vacancy_stats' | translate }}</h5>
 		<div class="d-flex gap-1">
 			<hyr-button
 				label="fields_list.filter"
@@ -199,12 +199,12 @@
 				<hyr-versus-bar
 					class="w-100"
 					[chartProperties]="{
-						firstChartKey: 'open_vacancies',
-						secondChartKey: 'closed_vacancies',
-						firstChartDescription: 'dashboard.filled_vacancies',
+						firstChartKey: 'closed_vacancies',
+						secondChartKey: 'open_vacancies',
+						firstChartDescription: 'dashboard.filled_vacancies_v1',
 						secondChartDescription: 'dashboard.unfilled_vacancies',
-						firstChartMax: allData?.total_vacancies_by_country_city?.max_open_vacancies,
-						secondChartMax: allData?.total_vacancies_by_country_city?.max_closed_vacancies
+						firstChartMax: allData?.total_vacancies_by_country_city?.max_closed_vacancies,
+						secondChartMax: allData?.total_vacancies_by_country_city?.max_open_vacancies
 					}"
 					[dataList]="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city"
 				></hyr-versus-bar>
@@ -281,7 +281,7 @@
 		</hyr-primary-card-wrapper>
 	</div>
 
-	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applications_stats' | translate }}</h5>
+	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.application_stats' | translate }}</h5>
 	<hyr-primary-card-wrapper>
 		<ng-template #headerTemplate>
 			<div class="d-flex flex-wrap flex-lg-nowrap no-gutters w-100 align-items-baseline row-gap-2">
@@ -395,7 +395,7 @@
 						[isCentered]="true"
 						[info]="{
 							count: allData?.jobs_vs_applications?.application_ratio,
-							description: 'dashboard.application_ratio',
+							description: 'dashboard.applications_ratio',
 							postfix: '%',
 							rounded: true
 						}"
@@ -527,7 +527,7 @@
 		</div>
 	</div>
 
-	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applications_stats' | translate }}</h5>
+	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applicants_analysis' | translate }}</h5>
 	<div class="d-flex no-gutters row-gap-2 flex-wrap mx-n2">
 		<div class="col-12 col-lg-4 px-2" *ngFor="let categories of applicationsStats">
 			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
