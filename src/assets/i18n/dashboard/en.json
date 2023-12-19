@@ -129,7 +129,7 @@
     "rejected_offers":"Rejected Offers",
     "shared_offer_v2":"Shared Offer",
     "published-active_jobs":"Jobs Vacancies",
-    "job_vacancies_stats":"JOB & VACANCIES STATS",
+    "job_vacancy_stats":"JOB & VACANCY STATS",
     "published_jobs_breakdown":"Published Jobs Breakdown",
     "no_of_published_jobs":"No. Of Published Jobs",
     "no_of_active_jobs":"No. of Active Jobs",
@@ -145,12 +145,12 @@
     "candidate_searches":"Candidate Searches",
     "no_of_candidate_searches_run":"No. of Candidate Searches Run",
     "top_keywords_searched":"Top Keywords Searched",
-    "applications_stats":"Applications Stats",
+    "application_stats":"Application Stats",
     "total_no_of_job_views":"Total No. Of Job Views",
     "total_no_of_applications":"Total No. Of Applications",
     "avg_no_of_views_job":"Avg. No. of Views / Job",
     "avg_no_of_applications_job":"Avg. No. of Applications / Job",
-    "application_ratio":"Application Ratio",
+    "applications_ratio":"Applications Ratio",
     "jobs_by_countries_and_cities":"JOBS BY COUNTRIES AND CITIES",
     "activities":"Activities",
     "no_of_budgeted_vacancies":"No. Of Budgeted Vacancies",
@@ -200,7 +200,7 @@
     "recruitment_metrics":"Recruitment Metrics",
     "recruitment_conversions":"Recruitment Conversions",
     "country_name":"Country Name",
-    "filled_vacancies":"Filled Vacancies",
+    "filled_vacancies_v1":"Filled Vacancies",
     "unfilled_vacancies":"Unfilled Vacancies",
     "male":"Male",
     "female":"Female",
@@ -254,7 +254,7 @@
     "days_v2":"days",
     "average_time_to_hire":"Average Time To Hire",
     "side_filter":"Side Filter",
-    "avg_assessment":"Assessment"
-
+    "avg_assessment":"Assessment",
+    "applicants_analysis":"Applicants Analysis"
 }
 }

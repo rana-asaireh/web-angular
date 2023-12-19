@@ -515,15 +515,22 @@ export class JobAnalyticsComponent implements OnInit {
 		this.modal.componentInstance.loading = true;
 		this.dashboardV2Service
 			.getApplicationsDetails({ ...objectWithoutNullableDataV2(params), ...this.route.snapshot.queryParams })
-			.subscribe((data: ElasticResponse) => {
-				if (this.modal) {
-					this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(data);
+			.subscribe(
+				(data: ElasticResponse) => {
+					if (this.modal) {
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(
+							data,
+						);
+						this.modal.componentInstance.loading = false;
+						this.pagination.page = params.page || 1;
+						this.pagination.collectionSize = data.hits.total.value;
+						this.pagination.pageSize = 10;
+					}
+				},
+				() => {
 					this.modal.componentInstance.loading = false;
-					this.pagination.page = params.page || 1;
-					this.pagination.collectionSize = data.hits.total.value;
-					this.pagination.pageSize = 10;
-				}
-			});
+				},
+			);
 	}
 
 	initJobDetails(status: string): void {
@@ -545,18 +552,23 @@ export class JobAnalyticsComponent implements OnInit {
 		this.modal.componentInstance.loading = true;
 		this.dashboardV2Service
 			.getJobsDetails(status, { ...objectWithoutNullableDataV2(params), ...this.route.snapshot.queryParams })
-			.subscribe((elastic: ElasticResponse) => {
-				if (this.modal) {
-					this.modal.componentInstance.rows = this.dashboardV2Service.mapJobsDetailsToDashboardColumns(
-						elastic,
-					);
+			.subscribe(
+				(elastic: ElasticResponse) => {
+					if (this.modal) {
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapJobsDetailsToDashboardColumns(
+							elastic,
+						);
 
-					this.pagination.page = params?.page || 1;
-					this.pagination.collectionSize = elastic?.hits?.total?.value;
-					this.pagination.pageSize = 10;
-				}
-			});
-		this.modal.componentInstance.loading = false;
+						this.pagination.page = params?.page || 1;
+						this.pagination.collectionSize = elastic?.hits?.total?.value;
+						this.pagination.pageSize = 10;
+						this.modal.componentInstance.loading = false;
+					}
+				},
+				() => {
+					this.modal.componentInstance.loading = false;
+				},
+			);
 	}
 
 	openRjectedOffersModal(): void {
@@ -594,9 +606,8 @@ export class JobAnalyticsComponent implements OnInit {
 
 	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
 		this.modal.componentInstance.loading = true;
-		this.dashboardV2Service
-			.getRejectedOffersData({ params, ...this.route.snapshot.queryParams })
-			.subscribe(data => {
+		this.dashboardV2Service.getRejectedOffersData({ params, ...this.route.snapshot.queryParams }).subscribe(
+			data => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = this.dashboardV2Service.mapRejectedOffersToDashboardColumns(
 						data,
@@ -606,8 +617,11 @@ export class JobAnalyticsComponent implements OnInit {
 					this.pagination.collectionSize = data.totalDocs;
 					this.pagination.pageSize = 10;
 				}
-			});
-		this.modal.componentInstance.loading = false;
+			},
+			() => {
+				this.modal.componentInstance.loading = false;
+			},
+		);
 	}
 
 	exportToExcel(): void {
