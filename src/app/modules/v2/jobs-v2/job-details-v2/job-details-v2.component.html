@@ -192,7 +192,7 @@
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
 								<span
-									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.['job_seeker' || 'job_post'] }}</span
+									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}</span
 								>
 							</div>
 						</div>
