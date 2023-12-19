@@ -905,7 +905,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										this.sectionField(
 											targetFieldIndex[0]?.sectionIndex,
 											targetFieldIndex[0].fieldIndex,
-										).controls?.[registrationFormField.key].patchValue(null);
+										).controls?.[registrationFormField.key]?.patchValue(null);
 										registrationFormField.answer = undefined;
 									}
 								}
@@ -938,7 +938,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										this.sectionField(
 											targetFieldIndex[0]?.sectionIndex,
 											targetFieldIndex[0].fieldIndex,
-										).controls?.[registrationFormField.key].patchValue(null);
+										).controls?.[registrationFormField.key]?.patchValue(null);
 										registrationFormField.answer = undefined;
 									} else {
 										registrationFormField.isHidden = false;

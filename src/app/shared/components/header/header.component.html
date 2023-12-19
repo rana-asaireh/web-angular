@@ -9,11 +9,7 @@
 				type="btn-outline-dark"
 				icon="ri-menu-line"
 				(clicked)="triggerMainSideBar()"
-				*ngIf="
-					isAuthenticated &&
-					currentUrl !== '/auth/job-seeker' &&
-					currentUrl !== '/auth/registration-forms-list'
-				"
+				*ngIf="isAuthenticated && !isAuthUrl"
 			></hyr-button>
 			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>
 		</div>
