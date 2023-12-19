@@ -58,14 +58,11 @@
 						class="header-btn"
 						placement="top"
 						[ngbTooltip]="'talent_acquisition.time_to_interview' | translate"
-						*ngIf="showTimer && interview?.details?.time"
+						*ngIf="interview?.details?.time"
 					>
-						<hyr-countdown-timer
-							*ngIf="showTimer && interview?.details?.time"
-							[time]="interview?.details?.time"
-							(countdownTimerVisibilityChanged)="countdownTimerVisibilityChanged($event)"
-						></hyr-countdown-timer>
+						<hyr-countdown-timer [time]="interview?.details?.time"></hyr-countdown-timer>
 					</div>
+
 					<div class="header-btn">
 						<hyr-button
 							[label]="
@@ -95,12 +92,12 @@
 						triggers="mouseenter:mouseleave"
 						container="body"
 						popoverClass="popover-sm"
-						*ngIf="canFillEvaluation && hasPermission"
 					>
 						<hyr-button
 							label="talent_acquisition.fill_evaluation"
 							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-line' }}"
 							(clicked)="openEvaluationFormModal()"
+							[disabled]="!(canFillEvaluation && hasPermission)"
 							[block]="true"
 						></hyr-button>
 					</div>
