@@ -50,7 +50,7 @@
 	</div>
 
 	<div class="d-flex flex-wrap mx-n2 row-gap-2">
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 px-2" [withH100]="true">
+		<hyr-primary-card-wrapper class="col-12 col-xl-4 px-2" [withH100]="true">
 			<ng-template #headerTemplate>
 				<span class="font-weight-bolder">
 					{{ 'dashboard.published_jobs_breakdown' | translate }}
@@ -67,40 +67,40 @@
 				</hyr-analytics-info-card>
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 					<hyr-info-with-icon
-						class="col-12 col-md-6 col-lg-12 col-xxxl-6"
+						class="col-12 col-md-6"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_active_jobs',
+							description: 'dashboard.active_jobs',
 							count: allData?.job_analysis?.total?.active_count,
 							backgroundClass: 'bg-success-100',
 							textColor: 'text-success'
 						}"
 					></hyr-info-with-icon>
 					<hyr-info-with-icon
-						class="col-12 col-md-6 col-lg-12 col-xxxl-6"
+						class="col-12 col-md-6"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_expired_jobs',
+							description: 'dashboard.expired_jobs_v1',
 							count: allData?.job_analysis?.total?.expired_count,
 							backgroundClass: 'bg-danger-100',
 							textColor: 'text-danger'
 						}"
 					></hyr-info-with-icon>
 					<hyr-info-with-icon
-						class="col-12 col-md-6 col-lg-12 col-xxxl-6"
+						class="col-12 col-md-6"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_jobs_on_hold',
+							description: 'dashboard.jobs_on_hold_v1',
 							count: allData?.job_analysis?.total?.on_hold_count,
 							backgroundClass: 'bg-primary-100',
 							textColor: 'text-primary'
 						}"
 					></hyr-info-with-icon>
 					<hyr-info-with-icon
-						class="col-12 col-md-6 col-lg-12 col-xxxl-6"
+						class="col-12 col-md-6"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_jobs_on_cancelled',
+							description: 'dashboard.jobs_on_cancelled',
 							count: allData?.job_analysis?.total?.cancelled_count,
 							backgroundClass: 'bg-primary-100',
 							textColor: 'text-primary'
@@ -123,7 +123,7 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 px-2" [withH100]="true">
+		<hyr-primary-card-wrapper class="col-12 col-xl-4 px-2" [withH100]="true">
 			<ng-template #headerTemplate>
 				<span class="font-weight-bolder">
 					{{ 'dashboard.active_vacancies_breakdown_v2' | translate }}
@@ -142,7 +142,7 @@
 						class="col-12"
 						[info]="{
 							icon: 'ri-user-2-fill',
-							description: 'dashboard.no_of_filled_vacancies',
+							description: 'dashboard.filled_vacancies',
 							count: allData?.job_analysis?.active_vacancies_breakdown?.closed_vacancies,
 							backgroundClass: 'bg-info-5',
 							textColor: 'text-info'
@@ -152,7 +152,7 @@
 						class="col-12"
 						[info]="{
 							icon: 'ri-user-2-line',
-							description: 'dashboard.no_of_unfilled_vacancies',
+							description: 'dashboard.unfilled_vacancies',
 							count: allData?.job_analysis?.active_vacancies_breakdown?.open_vacancies,
 							backgroundClass: 'bg-info-5',
 							textColor: 'text-info'
@@ -211,9 +211,9 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 px-2" [withH100]="true">
-			<ng-template #headerTemplate
-				><span class="font-weight-bolder">{{ 'dashboard.expired_jobs_status' | translate }}</span></ng-template
+		<hyr-primary-card-wrapper class="col-12 col-xl-4 px-2" [withH100]="true">
+			<ng-template #headerTemplate>
+				<span class="font-weight-bolder">{{ 'dashboard.expired_jobs_status' | translate }} </span></ng-template
 			>
 			<ng-template #itemTemplate>
 				<hyr-analytics-info-card
@@ -798,7 +798,7 @@
 	</div>
 
 	<div class="d-flex flex-wrap no-gutters mx-n2 row-gap-2">
-		<div class="col-12 col-xl-4 px-2">
+		<div class="col-12 col-xxl-4 px-2">
 			<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder"> {{ 'dashboard.recently_added_jobs' | translate }} </span>
@@ -870,7 +870,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-xl-4 px-2">
+		<div class="col-12 col-xxl-4 px-2">
 			<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder">{{ 'dashboard.soon_to_expire_jobs' | translate }}</span>
@@ -942,10 +942,10 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-xl-4 px-2">
+		<div class="col-12 col-xxl-4 px-2">
 			<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
 				<ng-template #headerTemplate>
-					<span class="font-weight-bolder">{{ 'dashboard.expired_jobs' | translate }}</span>
+					<span class="font-weight-bolder">{{ 'dashboard.expired_jobs_v1' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>

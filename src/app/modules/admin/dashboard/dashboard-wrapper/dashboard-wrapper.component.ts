@@ -170,11 +170,11 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 						},
 						{
 							value: data.expired_count,
-							label: 'dashboard.expired_jobs',
+							label: 'dashboard.expired_jobs_v1',
 						},
 						{
 							value: data.on_hold_count,
-							label: 'dashboard.jobs_on_hold',
+							label: 'dashboard.jobs_on_hold_v1',
 						},
 					],
 				},
@@ -198,11 +198,11 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 						},
 						{
 							value: data.hired.expired_count,
-							label: 'dashboard.expired_jobs',
+							label: 'dashboard.expired_jobs_v1',
 						},
 						{
 							value: data.hired.on_hold_count,
-							label: 'dashboard.jobs_on_hold',
+							label: 'dashboard.jobs_on_hold_v1',
 						},
 						{
 							value: data.hired.cancelled_count,
@@ -219,11 +219,11 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 						},
 						{
 							value: data.non_hired.expired_count,
-							label: 'dashboard.expired_jobs',
+							label: 'dashboard.expired_jobs_v1',
 						},
 						{
 							value: data.non_hired.on_hold_count,
-							label: 'dashboard.jobs_on_hold',
+							label: 'dashboard.jobs_on_hold_v1',
 						},
 						{
 							value: data.non_hired.cancelled_count,
