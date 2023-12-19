@@ -79,7 +79,7 @@
 			{{ 'talent_acquisition.confirmed' | translate }}
 		</p>
 		<p *ngIf="lastAction?.response?.reason" class="text-underlined cursor-pointer" (click)="openReasonModal()">
-			{{ 'talent_acquisition.reason' | translate }}
+			{{ 'talent_acquisition.reason_v2' | translate }}
 		</p>
 		<span
 			*ngIf="lastAction?.response?.status !== CHECKLIST_STATUS_CODE.PENDING && lastAction?.response?.by"

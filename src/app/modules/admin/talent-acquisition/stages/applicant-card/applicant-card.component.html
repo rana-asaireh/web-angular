@@ -41,7 +41,11 @@
 					>
 					</hyr-profile-general-info-card>
 				</div>
-				<a class="col-12 col-lg-2" *ngIf="applicantData.jobseeker.skills.length" (click)="openApplication()">
+				<a
+					class="col-12 col-lg-4 col-xxl-2"
+					*ngIf="applicantData.jobseeker.skills.length"
+					(click)="openApplication()"
+				>
 					<h6 class="pb-1">{{ 'talent_acquisition.skills' | translate }}</h6>
 					<hyr-chips-tags-list-modal
 						[itemsLength]="applicantData.jobseeker.skills.length"
@@ -213,22 +217,22 @@
 					openApplicationDetails
 				"
 			>
-				<div class="d-flex justify-content-between align-items-center border-top border-bottom p-3">
-					<div class="font-weight-bold fs-14">
+				<div
+					class="d-flex justify-content-between align-items-center border-top border-bottom p-3 cursor-pointer"
+					(click)="collapse.toggle()"
+				>
+					<div class="font-weight-bold text-color">
 						{{ 'candidate_search.internal_database_fields' | translate }}
 					</div>
-					<hyr-button
-						classes="fs-18 btn-sm btn-outline-primary"
-						aria-controls="collapseExample"
-						[attr.aria-expanded]="!internalDatabaseSectionCollapsed"
-						[icon]="internalDatabaseSectionCollapsed ? 'add' : 'remove'"
-						(clicked)="collapse.toggle()"
-					></hyr-button>
+					<i
+						class="fs-24"
+						[ngClass]="[internalDatabaseSectionCollapsed ? 'ri-arrow-down-s-line' : 'ri-arrow-up-s-line ']"
+					>
+					</i>
 				</div>
-				<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100">
-					<hyr-internal-database-section
-						[candidateData]="applicantData.jobseeker"
-					></hyr-internal-database-section>
+				<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100 p-3">
+					<hyr-internal-database-section [candidateData]="applicantData.jobseeker" [isProfile]="false">
+					</hyr-internal-database-section>
 				</div>
 			</div>
 		</ng-template>

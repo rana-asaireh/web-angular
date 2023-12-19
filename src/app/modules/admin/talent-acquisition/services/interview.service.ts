@@ -48,7 +48,7 @@ export class InterviewService {
 				{
 					key: 'reason',
 					type: INPUT_BUILDER_TYPES.FREE_TEXT,
-					label: 'talent_acquisition.reason',
+					label: 'talent_acquisition.reason_v2',
 					validations: {
 						exists: status === EVALUATION_APPROVAL_STATUS.REJECTED,
 						min: 10,

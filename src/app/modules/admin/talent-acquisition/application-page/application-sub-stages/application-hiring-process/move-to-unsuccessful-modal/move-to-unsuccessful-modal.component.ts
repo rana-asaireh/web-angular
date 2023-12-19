@@ -35,7 +35,7 @@ export class MoveToUnsuccessfulModalComponent implements OnInit {
 	reason: DynamicInput = {
 		key: 'reason',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
-		label: 'talent_acquisition.reason',
+		label: 'talent_acquisition.reason_v2',
 		validations: {
 			exists: true,
 		},

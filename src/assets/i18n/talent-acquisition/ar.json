@@ -366,6 +366,7 @@
         "submit_for_approvers": "إرسال للمعتمدين",
         "generate_new_offer_letter": "إنشاء خطاب عرض جديد",
         "reason": "سبب",
+        "reason_v2": "السبب",
         "reason?": "السبب؟",
         "status_of_approvals": "حالة الموافقات",
         "offer_information": "معلومات العرض",
@@ -738,6 +739,7 @@
          "job_approval":"الموافقة على الوظيفة",
          "preview_offer_stage": "مراجعة {{stageName}}",
          "preview_routing_doc": "مراجعة مستند التوجيه",
-         "passcode":"رمز المرور"
+         "passcode":"رمز المرور",
+         "interview_time_confirmation": "تاكيد وقت المقابلة"
         }
 }

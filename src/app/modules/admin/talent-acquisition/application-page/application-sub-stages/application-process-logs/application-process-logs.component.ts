@@ -203,7 +203,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					sharedReason.push(this.translateService.instant('talent_acquisition.accepted'));
 					if (shared?.reason) {
 						sharedReason.push(
-							this.translateService.instant('talent_acquisition.reason'),
+							this.translateService.instant('talent_acquisition.reason_v2'),
 							':',
 							shared.reason,
 						);
@@ -212,7 +212,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					sharedReason.push(
 						this.translateService.instant('talent_acquisition.rejected'),
 						',',
-						this.translateService.instant('talent_acquisition.reason'),
+						this.translateService.instant('talent_acquisition.reason_v2'),
 						':',
 						shared.reason,
 					);
