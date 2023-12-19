@@ -25,6 +25,7 @@ import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { EvaluationFormService } from '../../evaluation-form.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -168,6 +169,11 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 
 	ngAfterViewInit(): void {
 		if (this.formValue) {
+			if (this.formValue?.interviewer_information?.date) {
+				this.formValue.interviewer_information.date = generateDateObject(
+					this.formValue.interviewer_information.date,
+				);
+			}
 			this.form.patchValue(this.formValue, { emitEvent: true });
 			this.setRecommendationOptionsValue(this.formValue);
 			this.ref.detectChanges();
