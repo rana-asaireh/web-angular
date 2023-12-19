@@ -199,6 +199,13 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
 			{
+				key: APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
+				icon: 'group',
+				title: 'talent_acquisition.team_feeds',
+				actionName: 'showTeamFeedsModal',
+				isAllowed: true,
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'no_accounts',
 				title: 'talent_acquisition.move_to_blacklist',
@@ -448,6 +455,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		}
 		this.activeModalAction = action.action;
 		const modalSize = action.size || 'md';
+		if (action.actionName === 'showTeamFeedsModal') {
+			this.talentAcquisitionService.openTeamFeedsModal(this.applicantData._id);
+
+			return;
+		}
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(

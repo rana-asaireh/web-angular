@@ -26,11 +26,12 @@ export class SharedButtonsComponent implements OnInit {
 	@Input() jobApplication!: Applicant;
 	@Input() isSharedProfile = false;
 	@Input() canViewEvaluationForms = false;
+
 	canViewApplicationDocuments = false;
 
 	constructor(
 		private router: Router,
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
 		private currentUserService: CurrentUserService,

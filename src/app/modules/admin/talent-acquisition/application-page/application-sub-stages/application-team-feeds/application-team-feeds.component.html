@@ -1,6 +1,7 @@
-<div class="text-headings bg-white fs-14">
-	<div class="page-head fs-16 text-headings">
+<div class="text-headings bg-white fs-14" [ngClass]="isModal ? 'overflow-auto' : ''">
+	<div class="page-head fs-16 text-headings d-flex justify-content-between">
 		{{ 'talent_acquisition.feeds' | translate }}
+		<hyr-button *ngIf="isModal" type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
 	</div>
 
 	<div class="p-3 scroll custom-scroll-bar">

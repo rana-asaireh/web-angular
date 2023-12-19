@@ -37,6 +37,13 @@
 			<div class="d-flex justify-content-end flex-wrap">
 				<hyr-button
 					*ngIf="hasShowProfilePermission"
+					label="talent_acquisition.team_feeds"
+					classes="btn-sm btn-outline-primary"
+					class="mt-3 mx-2"
+					(clicked)="talentAcquisitionService.openTeamFeedsModal(interview.job_application._id)"
+				></hyr-button>
+				<hyr-button
+					*ngIf="hasShowProfilePermission"
 					label="job_seeker.show_profile"
 					classes="btn-sm btn-outline-primary"
 					class="mt-3"
