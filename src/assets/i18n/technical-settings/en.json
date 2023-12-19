@@ -120,7 +120,8 @@
             "facebook" :"Facebook",
             "sso": "Single sign-on",
             "saml sso": "SAML Single Sign-on",
-            "app_id_url": "App Id URL"
+            "app_id_url": "App Id URL",
+            "private_key": "Private key"
         },
         "default_currency": "Default Currency",
         "currency_exchange_settings": "Currency Exchange Settings",

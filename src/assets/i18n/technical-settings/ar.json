@@ -114,7 +114,8 @@
             "facebook" :"فيسبوك",
             "sso": "تسجيل الدخول الأحادي",
             "saml sso": "SAML - تسجيل الدخول اﻷحادي",
-            "app_id_url": "رابط التطبيق"
+            "app_id_url": "رابط التطبيق",
+            "private_key": "المقتاح الخاص"
         },
         "default_currency": "العملة الافتراضية",
         "currency_exchange_settings": "إعدادات تبادل العملات",
