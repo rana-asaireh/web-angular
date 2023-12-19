@@ -574,6 +574,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.locationDropdown = new Dropdown({
 			key: 'locationDropdown',
 			label: 'talent_acquisition.location',
+			placeholder: 'others.enter',
 			validation: {
 				required: true,
 			},
