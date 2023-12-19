@@ -6,6 +6,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { MainNavMenuService } from './main-nav-menu.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { BREAK_POINTS } from '@shared/constants/general';
+import { skip, take } from 'rxjs';
 @Component({
 	selector: 'hyr-main-nav-menu',
 	templateUrl: './main-nav-menu.component.html',
@@ -36,10 +37,8 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		this.ref.detectChanges();
 	}
 	ngOnInit(): void {
-		// get MainNavSections first so that the user is not blocked from navigation
-		this.getMainNavSections();
 		this.userType = this.currentUserService.getUserType();
-
+		this.getMainNavSections();
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
@@ -49,9 +48,6 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 				}
 			}
 		});
-		this.getMainNavSections();
-
-		// get user type
 		this.mainNavService.displayMainNav$.subscribe((showLeftSideBar: boolean) => {
 			this.showMainSideBar = showLeftSideBar;
 		});
@@ -71,7 +67,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	}
 
 	getMainNavSections(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
+		this.websiteSettingsService.websiteSettingsObservable$.pipe(skip(1), take(1)).subscribe(settings => {
 			this.mainNavSections = this.mainNavService.getMainNavSections(settings);
 			const activeSection = this.getSelectedSection(this.mainNavSections, location.pathname);
 			if (activeSection) {
