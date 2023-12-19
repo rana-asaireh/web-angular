@@ -11,9 +11,9 @@ export class InterviewSuggestedDatesComponent {
 	@Input() title = '';
 	@Input() suggestedDates?: SuggestedDate;
 	@Input() headerClass = '';
-	constructor(public timeZone: TimezonesService) {}
+	constructor(public timeZoneService: TimezonesService) {}
 
 	translateTimeZone(timeZone: string | undefined): string {
-		return this.timeZone.translateTimeZone(timeZone);
+		return this.timeZoneService.translateTimeZone(timeZone);
 	}
 }

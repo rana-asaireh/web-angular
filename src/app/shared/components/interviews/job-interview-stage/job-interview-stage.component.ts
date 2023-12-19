@@ -85,7 +85,7 @@ export class JobInterviewStageComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private interviewService: InterviewService,
 		public locationsService: LocationsService,
-		public timeZone: TimezonesService,
+		public timeZoneService: TimezonesService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -351,6 +351,6 @@ export class JobInterviewStageComponent implements OnInit {
 	}
 
 	translateTimeZone(timeZone: string): string {
-		return this.timeZone.translateTimeZone(timeZone);
+		return this.timeZoneService.translateTimeZone(timeZone);
 	}
 }
