@@ -675,6 +675,12 @@
          "wrong_bulk_feedback_template": "هذا القالب غير مقبول، الرجاء تحميل قالب التعليقات الجماعية ثم استخدمها",
          "approver_name": "اسم المعتمد",
          "stage_name_has_been_rejected_reason":":تم رفض {{stageName}}، السبب {{reason}}", 
-         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}"
+         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}",
+         "accept_evaluation_result": "قبول نتيجة التقييم",
+         "accept_evaluation_result_msg": "هل انت متأكد من قبول هذا التقييم؟",
+         "reject_evaluation_result": "رفض نتيجة التقييم",
+         "reject_evaluation_result_msg": "هل انت متأكد من رفض نتيجة التقييم؟",
+         "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
+         "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!"
         }
 }
