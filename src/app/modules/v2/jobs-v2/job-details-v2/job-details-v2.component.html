@@ -184,12 +184,17 @@
 		<div class="col-12 col-md-4 py-2 pl-md-2 p-0">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
-					<div class="h-100 word-break">
-						<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
-						<div class="text-color">
-							<span
-								>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.['job_seeker' || 'job_post'] }}</span
-							>
+					<div class="d-flex h-100">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<i [ngClass]="['ri-bubble-chart-fill']" class="text-primary"></i>
+						</div>
+						<div class="ml-3 word-break">
+							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
+							<div class="text-color">
+								<span
+									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.['job_seeker' || 'job_post'] }}</span
+								>
+							</div>
 						</div>
 					</div>
 				</ng-template>
