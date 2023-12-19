@@ -222,12 +222,6 @@ export class DashboardV2Service {
 				'jobs_vs_applications',
 			);
 			this.templateApi(apiPaths.dashboard.TotalKeywordSearch, params);
-			// this.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:"2023",jobs_by_country_to:"2023"},'hello')
-			this.templateApi(
-				apiPaths.dashboard.lastActivities,
-				{ ...params, activity_days_limit: '1' },
-				'latest_activities',
-			);
 			this.templateApi(apiPaths.dashboard.currentHiringStatus, params, 'current_hiring_status');
 			this.templateApi(apiPaths.dashboard.funnelAnalytics, params, 'funnel_analytics');
 			this.templateApi(apiPaths.dashboard.recruitmentPath, params, 'recruitment_process');
@@ -238,8 +232,6 @@ export class DashboardV2Service {
 				'recruitment_conversions',
 			);
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
-			this.templateApi(apiPaths.jobSeeker.publicJobPost, {}, 'public_job_post');
-			this.templateApi(apiPaths.admin.users.list, { role_key: 'recruiter' }, 'recruiters_list');
 			this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
 		},
 		callJobRequisitionsApis: () => {
