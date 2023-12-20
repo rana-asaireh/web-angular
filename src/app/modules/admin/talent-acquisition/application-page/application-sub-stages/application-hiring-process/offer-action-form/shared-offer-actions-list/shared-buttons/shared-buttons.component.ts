@@ -28,6 +28,7 @@ export class SharedButtonsComponent implements OnInit {
 	@Input() canViewEvaluationForms = false;
 
 	canViewApplicationDocuments = false;
+	hasTeamFeedsPermission = false;
 
 	constructor(
 		private router: Router,
@@ -51,6 +52,7 @@ export class SharedButtonsComponent implements OnInit {
 		this.canViewApplicationDocuments = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
 		);
+		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}
 
 	viewProfile(userId: string): void {

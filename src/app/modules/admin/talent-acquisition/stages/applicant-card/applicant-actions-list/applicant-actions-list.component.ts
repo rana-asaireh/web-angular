@@ -39,6 +39,7 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../services/interview.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -62,6 +63,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		private proccessFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
 		private route: ActivatedRoute,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() actions: any[] = [];
@@ -203,7 +205,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				icon: 'group',
 				title: 'talent_acquisition.team_feeds',
 				actionName: 'showTeamFeedsModal',
-				isAllowed: true,
+				isAllowed: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,

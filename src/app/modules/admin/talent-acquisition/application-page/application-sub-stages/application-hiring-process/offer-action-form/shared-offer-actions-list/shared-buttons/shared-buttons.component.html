@@ -26,7 +26,7 @@
 	(clicked)="viewUploadedDocuments(jobApplication._id)"
 ></hyr-button>
 <hyr-button
-	*ngIf="true"
+	*ngIf="hasTeamFeedsPermission"
 	label="talent_acquisition.team_feeds"
 	classes="btn-sm btn-outline-primary"
 	class="mr-2 my-1"
