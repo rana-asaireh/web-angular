@@ -95,3 +95,12 @@ export function UTCToTimezone(
 export function convertTo12HFormat(hour: number): number {
 	return hour > 12 ? hour - 12 : hour;
 }
+
+export function transformDate(data: string, format: string, localizedDatePipe: LocalizedDatePipe) {
+	try {
+		new Date(data);
+		return localizedDatePipe.transform(yearMonthDay(data), format);
+	} catch (error) {
+		return data;
+	}
+}
