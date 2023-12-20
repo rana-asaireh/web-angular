@@ -233,7 +233,7 @@ export class DashboardV2Service {
 			);
 			this.templateApi(
 				apiPaths.dashboard.funnelAnalytics,
-				{ ...filterParams, ...sectionsParams.funnel_analytics },
+				{ ...filterParams, ...sectionsParams.funnelAnalytics },
 				'funnel_analytics',
 			);
 			this.templateApi(apiPaths.dashboard.recruitmentPath, filterParams, 'recruitment_process');
