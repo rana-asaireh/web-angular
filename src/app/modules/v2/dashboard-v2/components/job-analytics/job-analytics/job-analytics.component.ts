@@ -133,7 +133,7 @@ export class JobAnalyticsComponent implements OnInit {
 	};
 
 	jobsByCountryTo: DynamicInput = {
-		key: 'jobs_by_country_from',
+		key: 'jobs_by_country_to',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
 		placeholder: 'others.to',
@@ -221,7 +221,7 @@ export class JobAnalyticsComponent implements OnInit {
 		},
 	};
 	recruitmentFunnelStageTemplate: DynamicInput = {
-		key: 'stage_template',
+		key: 'funnel_analytics_stage_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
 		config: {
@@ -230,7 +230,7 @@ export class JobAnalyticsComponent implements OnInit {
 		},
 	};
 	hiringStatusStageTemplate: DynamicInput = {
-		key: 'stage_template',
+		key: 'hiring_status_stage_template',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: '',
 		config: {
@@ -251,6 +251,14 @@ export class JobAnalyticsComponent implements OnInit {
 	OrgStructuresList: OrgStructure[] = [];
 	selectedOrgStructure: OrgStructure | undefined | null = undefined;
 	lastActivitiesPage = 1;
+	sectionsParams = {
+		jobsVsApplicationsParams: {},
+		jobsByCountriesAndCities: {},
+		activitiesParams: {},
+		vacancyAnalysisParams: {},
+		currentHiringStatusParams: {},
+		funnel_analytics: {},
+	};
 
 	constructor(
 		private router: Router,
@@ -288,7 +296,12 @@ export class JobAnalyticsComponent implements OnInit {
 					org_structure_units.push(params[param]);
 				}
 			}
-			this.dashboardV2Service.prepareApi.call({ ...params, org_structure_units });
+			this.getSectionsParams();
+			this.dashboardV2Service.prepareApi.call({
+				filterParams: { ...params, org_structure_units },
+
+				sectionsParams: this.sectionsParams,
+			});
 			this.lastActivitiesApiCall({});
 		});
 
@@ -398,6 +411,51 @@ export class JobAnalyticsComponent implements OnInit {
 		});
 	}
 
+	getSectionsParams(): void {
+		const {
+			vacancy_analysis_type,
+			vacancy_analysis_year,
+			activity_days_limit,
+			jobsByCountriesAndCitiesFilter,
+			jobs_by_country_from,
+			jobs_by_country_to,
+			jobs_by_country_status,
+			// sort,
+			time_frame,
+			year,
+			custom_from,
+			custom_to,
+			hiring_status_stage_template,
+			funnel_analytics_stage_template,
+		} = this.formGroup.getRawValue();
+		this.sectionsParams.jobsVsApplicationsParams = {
+			time_frame: time_frame || 'all_time',
+			...(['yearly', 'quarterly'].some(type => type === time_frame) && { year }),
+			...(time_frame === 'custom' && {
+				custom_from: yearMonthDay(custom_from),
+				custom_to: yearMonthDay(custom_to),
+			}),
+		};
+		this.sectionsParams.activitiesParams = {
+			activity_days_limit,
+		};
+		this.sectionsParams.jobsByCountriesAndCities = {
+			...(jobs_by_country_from && { jobs_by_country_from }),
+			...(jobsByCountriesAndCitiesFilter === 'custom' && jobs_by_country_to && { jobs_by_country_to }),
+			...(jobs_by_country_status && { jobs_by_country_status }),
+		};
+		this.sectionsParams.vacancyAnalysisParams = {
+			vacancy_analysis_type: vacancy_analysis_type || 'city',
+			...(vacancy_analysis_year === 'custom' && { vacancy_analysis_year }),
+		};
+		this.sectionsParams.currentHiringStatusParams = {
+			...(hiring_status_stage_template && { hiring_status_stage_template }),
+		};
+		this.sectionsParams.funnel_analytics = {
+			...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
+		};
+	}
+
 	getDashboardSchema(): void {
 		this.dashboardSchema = getDashboardSchema({
 			isByUserDisabled:
@@ -476,7 +534,11 @@ export class JobAnalyticsComponent implements OnInit {
 					data.$event.event.value || data.$event.event.id || yearMonthDay(data.$event.event.date),
 			};
 		}
-		this.dashboardV2Service.templateApi(data.apiPath, paramObject, data.wantedKey);
+		this.dashboardV2Service.templateApi(
+			data.apiPath,
+			{ ...this.route.snapshot.queryParams, ...paramObject },
+			data.wantedKey,
+		);
 	}
 
 	showComponentTemplate(data: { dependentInput: DynamicInput; equalValueToHide: string[] }): boolean {

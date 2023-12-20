@@ -164,10 +164,7 @@
 
 				<div class="d-flex flex-wrap justify-content-between w-100 row-gap-2 align-items-baseline no-gutters">
 					<h6 class="m-0 pr-2 col-auto">{{ 'dashboard.vacancy_analysis' | translate }}</h6>
-					<div
-						class="d-flex justify-content-xxxl-end flex-wrap row-gap-2 mx-n1"
-						*ngIf="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city.length"
-					>
+					<div class="d-flex justify-content-xxxl-end flex-wrap row-gap-2 mx-n1">
 						<div class="px-1">
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
@@ -298,12 +295,14 @@
 					</div>
 					<div
 						class="col-12 col-lg-4 col-xl-2 px-2"
-						*ngIf="
+						[ngClass]="[
 							showComponentTemplate({
 								dependentInput: applicationStatsFilter,
 								equalValueToHide: ['quarterly', 'yearly']
 							})
-						"
+								? 'd-block'
+								: 'd-none'
+						]"
 					>
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsYearFilter"
@@ -314,13 +313,15 @@
 					</div>
 
 					<div
-						*ngIf="
+						class="col-12 col-lg-6 col-xl-5 col-xxl-4"
+						[ngClass]="[
 							showComponentTemplate({
 								dependentInput: applicationStatsFilter,
 								equalValueToHide: ['custom']
 							})
-						"
-						class="d-flex col-12 col-lg-6 col-xl-5 col-xxl-4"
+								? 'd-flex '
+								: 'd-none'
+						]"
 					>
 						<hyr-dynamic-input-painter
 							class="w-50 pr-1"
@@ -434,7 +435,11 @@
 
 								<div
 									class="year-input px-1"
-									*ngIf="formGroup.value.jobsByCountriesAndCitiesFilter === 'yearly'"
+									[ngClass]="[
+										formGroup.value.jobsByCountriesAndCitiesFilter === 'yearly'
+											? 'd-block'
+											: 'd-none'
+									]"
 								>
 									<hyr-dynamic-input-painter
 										[inputData]="jobsByCountriesAndCitiesYearFilter"
@@ -445,8 +450,12 @@
 								</div>
 								<div class="px-1 flex-grow-1">
 									<div
-										*ngIf="formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'"
-										class="d-flex justify-content-between"
+										[ngClass]="[
+											formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'
+												? 'd-flex'
+												: 'd-none'
+										]"
+										class="justify-content-between"
 									>
 										<hyr-dynamic-input-painter
 											class="w-50 pr-1"
@@ -819,7 +828,7 @@
 									class="px-4 py-2"
 									*ngFor="let item of allData?.job_post_search?.recently_added?.hits?.hits"
 								>
-									<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-100">
+									<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-5">
 										<ng-template #itemTemplate>
 											<div
 												class="d-flex no-gutters justify-content-between flex-wrap flex-xxl-nowrap row-gap-2"
@@ -846,7 +855,7 @@
 													</span>
 												</div>
 												<div
-													class="d-flex flex-column justify-content-center date-container p-2 align-self-baseline rounded-lg bg-primary-20"
+													class="d-flex flex-column justify-content-center date-container p-2 align-self-baseline rounded-lg bg-primary-10"
 												>
 													<span class="fs-12 text-color">
 														{{ 'dashboard.expires_on' | translate }}</span
