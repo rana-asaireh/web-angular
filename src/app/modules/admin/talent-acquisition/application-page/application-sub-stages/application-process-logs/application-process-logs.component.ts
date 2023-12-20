@@ -217,4 +217,14 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
 		});
 	}
+
+	transformDate(item: string) {
+		try {
+			new Date(item);
+			const formattedDate = new LocalizedDatePipe(this.translateService);
+			return formattedDate.transform(yearMonthDay(item), 'd MMM, y');
+		} catch (error) {
+			return item;
+		}
+	}
 }
