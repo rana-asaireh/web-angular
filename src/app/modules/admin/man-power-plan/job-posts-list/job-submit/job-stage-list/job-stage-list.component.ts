@@ -34,6 +34,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	@Input() stageTemplate?: string;
 	@Input() canEditOnPublish!: boolean;
 	@Output() inviewsStagesChanged = new EventEmitter();
+	@Output() stageTemplateDeleted = new EventEmitter();
 	stagesDropdown: DynamicInput = {
 		key: 'stages',
 		label: 'man_power_plan.select_the_stages_you_want_to_use',
@@ -115,7 +116,10 @@ export class JobStageListComponent implements OnInit, OnChanges {
 				this.stagesBuilderService
 					.getTemplateById(this.stageTemplate || '')
 					.subscribe((stageTemplateDoc: StageTemplate) => {
-						if (this.stagesTemplate) {
+						if (
+							this.stagesTemplate &&
+							(!stageTemplateDoc.deleted || (this.numberOfApplications && !this.isCopy))
+						) {
 							this.stagesTemplate = {
 								...this.stagesTemplate,
 								options: [
@@ -126,6 +130,11 @@ export class JobStageListComponent implements OnInit, OnChanges {
 									...(this.stagesTemplate?.options || []),
 								],
 							};
+						} else if (stageTemplateDoc.deleted && (!this.numberOfApplications || this.isCopy)) {
+							this.stageTemplateDeleted.emit();
+							this.stageList = [];
+							this.stageClone = [];
+							this.initializeStageListAndStagesDropdown(this.isCopy);
 						}
 					});
 			}
