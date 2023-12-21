@@ -1,0 +1,16 @@
+<ng-template #multiple>
+	<p *ngIf="!fieldValue?.length" class="m-0 px-3 py-4">
+		{{ 'others.not_found' | translate }}
+	</p>
+
+	<div class="d-flex gap-1 p-3 text-left flex-wrap text-wrap" *ngIf="fieldValue?.length">
+		<ng-container *ngFor="let subfield of fieldValue">
+			<p
+				class="text-center border py-2 px-3 text-lg-truncate rounded-lg tags-container w-sm-100 m-0"
+				[ngbTooltip]="schemaUtils.pipe[field?.formatterKey || 'text'](subfield) | translate"
+			>
+				{{ schemaUtils.pipe[field?.formatterKey || 'text'](subfield) | translate }}
+			</p>
+		</ng-container>
+	</div>
+</ng-template>

@@ -20,6 +20,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { isNotNullable } from '@shared/utilities/object';
 import { Translation } from '@shared/models/translations.model';
+import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -38,7 +39,7 @@ export class ProfileService {
 
 	agePipe = new AgePipe();
 	localizedDate = new LocalizedDatePipe(this.translateService);
-
+	currentLang = this.currentUser.getCurrentLanguage().toUpperCase();
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
 			map((result: any) => {
@@ -84,7 +85,7 @@ export class ProfileService {
 					});
 					return text || 'others.not_found';
 				},
-				text: (data: { translations: Translation; name: string } | string[]) => {
+				text: (data: { translations: Translation; name: string; job_seeker: string } | string[]) => {
 					if (Array.isArray(data) && data?.length) {
 						return data.join(',');
 					} else if (data && !Array.isArray(data)) {
@@ -92,6 +93,7 @@ export class ProfileService {
 							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
 							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
 							data?.name ||
+							data?.job_seeker ||
 							data
 						);
 					}
@@ -111,26 +113,14 @@ export class ProfileService {
 					}
 					return 'others.not_found';
 				},
-				composite: (data: {
-					value:
-						| string[]
-						| {
-								job_seeker: string;
-								translations: {
-									AR: { job_seeker: string };
-									EN: { job_seeker: string };
-								};
-						  }[];
-				}) => {
+				composite: (data: { value: string[] | CompositeSchemaUtilType[] }) => {
 					const array: string[] = [];
-					data.value.forEach((val: any) => {
+					data.value.forEach(val => {
 						if (isNotNullable(val) && isObject(val)) {
-							console.log(Object.entries(val));
 							Object.entries(val)?.forEach(([key, value]: [string, any]) => {
 								array.push(
-									`${key} : ${
-										value?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
-											?.job_seeker ||
+									`${this.translateService.instant(`fields_list.${key}`)} : ${
+										value?.translaذtions?.[this.currentLang]?.job_seeker ||
 										value?.job_seeker ||
 										value
 									}`,

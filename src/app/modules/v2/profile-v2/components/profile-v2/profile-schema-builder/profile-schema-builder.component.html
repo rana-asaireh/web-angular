@@ -25,65 +25,44 @@
 									"
 								></ng-container>
 								<ng-template #singular let-fieldValue>
-									<div
-										class="d-flex flex-column px-3 pt-3 text-left text-wrap"
+									<ng-container
 										*ngIf="!Array?.isArray(fieldValue) || !schema.fullWidth; else multiple"
 									>
-										<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 text-wrap">
-											{{
-												(field?.config?.translationsPrefix
-													? field?.config?.translationsPrefix + '.'
-													: '') + field.label | translate
-											}}
-										</h5>
-										<p
-											[ngClass]="
-												field.type === 'upload' ? 'text-info cursor-pointer' : 'text-color'
-											"
-											class="text-wrap"
-											*ngIf="field?.formatterKey !== 'composite'"
-											(click)="
-												field.type === 'upload' &&
-													actionButtonClicked('downloadFile', fieldValue)
-											"
-										>
-											{{
-												schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) | translate
-											}}
-										</p>
-										<div *ngIf="field?.formatterKey === 'composite'">
-											<p
+										<div *ngIf="field?.formatterKey === COMPOSITE">
+											<div
 												class="text-wrap mb-2"
-												*ngFor="let compositeFieldValue of schemaUtils.pipe[field!.formatterKey!]?.({value:fieldValue}) "
+												*ngFor="let compositeFieldChild of field?.children"
 											>
-												{{ compositeFieldValue }}
-											</p>
-										</div>
-									</div>
-									<ng-template #multiple>
-										<p *ngIf="!fieldValue?.length" class="m-0 px-3 py-4">
-											{{ 'others.not_found' | translate }}
-										</p>
-
-										<div
-											class="d-flex gap-1 p-3 text-left flex-wrap text-wrap"
-											*ngIf="fieldValue?.length"
-										>
-											<ng-container *ngFor="let subfield of fieldValue">
-												<p
-													class="text-center border py-2 px-3 text-lg-truncate rounded-lg tags-container w-sm-100 m-0"
-													[ngbTooltip]="
-														schemaUtils.pipe[field?.formatterKey || 'text'](subfield)
-															| translate
-													"
+												<hyr-profile-schema-builder-singular
+													[schema]="schema"
+													[schemaUtils]="schemaUtils"
+													[isComposite]="true"
+													[field]="compositeFieldChild"
+													[fields]="fields"
+													[fieldValue]=" fieldValue?.compositeFieldChild?.key || fieldValue?.[0]?.[compositeFieldChild.key] || fieldValue"
+													(actionButtonClicked)="actionButtonClicked($event)"
 												>
-													{{
-														schemaUtils.pipe[field?.formatterKey || 'text'](subfield)
-															| translate
-													}}
-												</p>
-											</ng-container>
+												</hyr-profile-schema-builder-singular>
+											</div>
 										</div>
+										<hyr-profile-schema-builder-singular
+											*ngIf="field?.formatterKey !== COMPOSITE"
+											[schema]="schema"
+											[schemaUtils]="schemaUtils"
+											[field]="field"
+											[fields]="fields"
+											[fieldValue]="fieldValue"
+											(actionButtonClicked)="actionButtonClicked($event)"
+										></hyr-profile-schema-builder-singular>
+									</ng-container>
+									<ng-template #multiple>
+										<hyr-profile-schema-builder-multiple
+											[schema]="schema"
+											[schemaUtils]="schemaUtils"
+											[field]="field"
+											[fields]="fields"
+											[fieldValue]="fieldValue"
+										></hyr-profile-schema-builder-multiple>
 									</ng-template>
 								</ng-template>
 							</ng-template>
@@ -107,7 +86,8 @@
 									class="d-flex w-100 justify-content-between flex-wrap row-gap-2 mb-lg-3 mb-0 align-items-center"
 								>
 									<h5 class="fs-16 text-wrap m-0">
-										{{schemaUtils.pipe[schema.customView.mainTitle.formatterKey || 'text'](section?.[schema.customView.mainTitle.title]) | translate}}
+										{{schemaUtils.pipe[schema.customView.mainTitle.formatterKey ||
+										'text'](section?.[schema.customView.mainTitle.title]) | translate}}
 									</h5>
 									<hyr-button
 										*ngIf="schema?.customView?.actionButton"
@@ -115,10 +95,11 @@
 										[label]="schema.customView.actionButton!.label"
 										[icon]="schema.customView.actionButton?.icon || ''"
 										(clicked)="
-											actionButtonClicked(
-												schema.customView.actionButton?.actionKey,
-												section?.document
-											)
+											schema.customView.actionButton?.actionKey &&
+												actionButtonClicked({
+													action: schema.customView.actionButton!.actionKey,
+													fieldValue: section?.document
+												})
 										"
 									></hyr-button>
 								</div>
@@ -152,7 +133,8 @@
 													!checkIfHiddenField(field)
 												"
 											>
-												{{ schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field]) | translate	 }}</span
+												{{ schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field]) |
+												translate }}</span
 											>
 											<span
 												class="text-color d-inline-block text-wrap"

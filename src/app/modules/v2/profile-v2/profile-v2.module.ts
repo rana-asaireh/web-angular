@@ -22,6 +22,8 @@ import { SocialMediaFormComponent } from './social-media-form/social-media-form.
 import { SkillsFormComponent } from './components/profile-v2/skills-languages-form/skills-form/skills-form.component';
 import { ProfileMiniCardComponent } from './components/profile-v2/profile-mini-card/profile-mini-card.component';
 import { ProfileGeneralInfoCardComponent } from './components/profile-v2/profile-general-info-card/profile-general-info-card.component';
+import { ProfileSchemaBuilderSingularComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-singular/profile-schema-builder-singular.component';
+import { ProfileSchemaBuilderMultipleComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-multiple/profile-schema-builder-multiple.component';
 const declarations = [
 	ProfileV2Component,
 	ProfileSubmitModalComponent,
@@ -41,7 +43,7 @@ const declarations = [
 ];
 
 @NgModule({
-	declarations: [...declarations],
+	declarations: [...declarations, ProfileSchemaBuilderSingularComponent, ProfileSchemaBuilderMultipleComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

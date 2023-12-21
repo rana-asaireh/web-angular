@@ -1,0 +1,19 @@
+<div class="d-flex flex-column px-3 pt-3 text-left text-wrap">
+	<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 text-wrap">
+		{{
+			(field?.config?.translationsPrefix ? field?.config?.translationsPrefix + '.' : '') + field.label | translate
+		}}
+	</h5>
+	<p
+		[ngClass]="[
+			field.type === 'upload' && !!fieldValue ? 'text-info cursor-pointer' : 'text-color',
+			isComposite ? 'mb-0' : ''
+		]"
+		class="text-wrap"
+		(click)="
+		field.type === 'upload' &&
+        actionButtonClicked.emit({action:'downloadFile', fieldValue})"
+	>
+		{{ schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) | translate }}
+	</p>
+</div>
