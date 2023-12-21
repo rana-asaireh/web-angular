@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import { CUSTOM_EMAIL_KEY } from '@shared/constants/general';
 import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-email-templates-side-menu',
@@ -16,15 +17,22 @@ export class SideMenuComponent implements OnInit, OnChanges {
 	@Output() showEmailClicked = new EventEmitter<any>();
 	@Output() deleteEmailClicked = new EventEmitter<AlertTemplate>();
 	CUSTOM_EMAIL_KEY = CUSTOM_EMAIL_KEY;
+	lang = '';
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.getCurrentLang();
+	}
 
 	ngOnChanges(): void {}
 
 	showEmailTemplate(emailTemplateData: AlertTemplate): void {
 		this.showEmailClicked.emit(emailTemplateData);
+	}
+
+	getCurrentLang() {
+		this.lang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	createTemplate(): void {

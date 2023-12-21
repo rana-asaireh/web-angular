@@ -36,6 +36,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		subject: '',
 		email_variables: [],
 		email_enabled: true,
+		name_translations: {},
 	};
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() alertType = ALERT_TYPE.EMAIL;
