@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { SUBMISSION_STATUS } from '@shared/constants/stages';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 
@@ -7,11 +7,10 @@ import { AssessmentSubmission } from '@shared/models/assessment.model';
 	templateUrl: './assessment-info.component.html',
 	styleUrls: ['./assessment-info.component.scss'],
 })
-export class AssessmentInfoComponent implements OnInit {
+export class AssessmentInfoComponent {
 	@Input() submission!: AssessmentSubmission;
 	@Input() status!: typeof SUBMISSION_STATUS;
 	@Input() alignItems: 'align-items-end' | 'align-items-center' = 'align-items-end';
 	@Output() assessmentCompleted = new EventEmitter();
 	constructor() {}
-	ngOnInit(): void {}
 }

@@ -7,8 +7,6 @@
 	<hyr-primary-card-wrapper
 		[showHeader]="
 			submission?.status === SUBMISSION_STATUS.COMPLETED || submission?.status === SUBMISSION_STATUS.STARTED
-				? true
-				: false
 		"
 	>
 		<ng-template #headerTemplate>
