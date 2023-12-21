@@ -1,15 +1,15 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<hyr-scrollable-container-wrapper [withPadding]="false" [roundMarginMoreToLeft]="true">
+		<hyr-scrollable-container-wrapper [withPadding]="false">
 			<ng-template #itemTemplate>
-				<div class="scroll mx-2">
+				<div class="scroll">
 					<div
 						class="d-flex justify-content-between w-100 border-bottom"
 						[ngClass]="{ 'border-bottom mb-3 pb-2': !last }"
 						*ngFor="let interview of interviewsHistory; let last = last"
 					>
 						<div class="d-flex justify-content-between w-100 align-items-start">
-							<div class="w-100 mb-2">
+							<div class="w-100 mb-2 mr-2">
 								<div class="d-flex justify-content-between mb-3">
 									<div class="d-flex flex-column">
 										<label class="font-weight-bolder">{{
@@ -30,7 +30,7 @@
 									[interview]="interview"
 									[stage]="getStageName(interview)"
 								></hyr-interview-details>
-								<div class="d-flex gap-1 mx-n1 mt-3">
+								<div class="d-flex gap-1 mt-3">
 									<div class="d-inline-block">
 										<hyr-button
 											label="talent_acquisition.view_evaluation_forms"
