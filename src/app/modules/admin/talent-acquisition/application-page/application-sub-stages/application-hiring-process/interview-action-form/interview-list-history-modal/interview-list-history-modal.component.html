@@ -1,52 +1,56 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="scroll">
-			<div
-				class="d-flex justify-content-between w-100 border-bottom"
-				[ngClass]="{ 'border-bottom mb-3 pb-2': !last }"
-				*ngFor="let interview of interviewsHistory; let last = last"
-			>
-				<div class="d-flex justify-content-between w-100 align-items-start">
-					<div class="w-100 mb-2">
-						<div class="d-flex justify-content-between mb-3">
-							<div class="d-flex flex-column">
-								<label class="font-weight-bolder">{{
-									'talent_acquisition.creation_date' | translate
-								}}</label>
-								<div class="mb-0 text-color">
-									<hyr-date [date]="interview.created_at"></hyr-date>
+		<hyr-scrollable-container-wrapper [withPadding]="false" [roundMarginMoreToLeft]="true">
+			<ng-template #itemTemplate>
+				<div class="scroll mx-2">
+					<div
+						class="d-flex justify-content-between w-100 border-bottom"
+						[ngClass]="{ 'border-bottom mb-3 pb-2': !last }"
+						*ngFor="let interview of interviewsHistory; let last = last"
+					>
+						<div class="d-flex justify-content-between w-100 align-items-start">
+							<div class="w-100 mb-2">
+								<div class="d-flex justify-content-between mb-3">
+									<div class="d-flex flex-column">
+										<label class="font-weight-bolder">{{
+											'talent_acquisition.creation_date' | translate
+										}}</label>
+										<div class="mb-0 text-color">
+											<hyr-date [date]="interview.created_at"></hyr-date>
+										</div>
+									</div>
+									<label *ngIf="interview.active" class="fs-14 font-weight-bold text-success">
+										{{ 'talent_acquisition.active' | translate }}
+									</label>
+									<label *ngIf="!interview.active" class="fs-14 font-weight-bold text-warning">
+										{{ 'talent_acquisition.inactive' | translate }}
+									</label>
 								</div>
-							</div>
-							<label *ngIf="interview.active" class="fs-14 font-weight-bold text-success">
-								{{ 'talent_acquisition.active' | translate }}
-							</label>
-							<label *ngIf="!interview.active" class="fs-14 font-weight-bold text-warning">
-								{{ 'talent_acquisition.inactive' | translate }}
-							</label>
-						</div>
-						<hyr-interview-details
-							[interview]="interview"
-							[stage]="getStageName(interview)"
-						></hyr-interview-details>
-						<div class="d-flex gap-1 mx-n1 mt-3">
-							<div class="d-inline-block">
-								<hyr-button
-									label="talent_acquisition.view_evaluation_forms"
-									type="btn-secondary"
-									(clicked)="viewEvaluationForms(interview)"
-								></hyr-button>
-							</div>
-							<div *ngIf="interview?.approvers?.length" class="d-inline-block">
-								<hyr-button
-									label="talent_acquisition.view_approvers"
-									type="btn-secondary"
-									(clicked)="viewApprovers(interview)"
-								></hyr-button>
+								<hyr-interview-details
+									[interview]="interview"
+									[stage]="getStageName(interview)"
+								></hyr-interview-details>
+								<div class="d-flex gap-1 mx-n1 mt-3">
+									<div class="d-inline-block">
+										<hyr-button
+											label="talent_acquisition.view_evaluation_forms"
+											type="btn-secondary"
+											(clicked)="viewEvaluationForms(interview)"
+										></hyr-button>
+									</div>
+									<div *ngIf="interview?.approvers?.length" class="d-inline-block">
+										<hyr-button
+											label="talent_acquisition.view_approvers"
+											type="btn-secondary"
+											(clicked)="viewApprovers(interview)"
+										></hyr-button>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
 	</ng-template>
 </hyr-modal-wrapper>

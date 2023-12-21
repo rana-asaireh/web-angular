@@ -10,6 +10,7 @@ export class ScrollableContainerWrapperComponent {
 	@Input() hasNextPage? = false;
 	@Input() withPadding = true;
 	@Input() rounded = false;
+	@Input() roundMarginMoreToLeft = false;
 	@Output() scrolledToEnd = new EventEmitter();
 
 	constructor() {}
