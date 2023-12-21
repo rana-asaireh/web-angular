@@ -1,0 +1,10 @@
+@import 'variables.scss';
+.vh-70 {
+	height: 70vh;
+}
+@media (min-width: ($lg)) {
+	.info-container {
+		min-width: 250px;
+		min-height: 80px;
+	}
+}

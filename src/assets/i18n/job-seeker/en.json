@@ -306,6 +306,9 @@
         "hr_ago":"{{hrs}} Hour Ago",
         "min_ago":"{{mins}} Min Ago",
         "matching_score": "Matching Score",
-        "month":"Month"
+        "month":"Month",
+        "assessment_form":"Assessment Form",
+        "fill_assessment_form_tool_tip":"You can fill the assessment form on start time."
+
     }
 }
