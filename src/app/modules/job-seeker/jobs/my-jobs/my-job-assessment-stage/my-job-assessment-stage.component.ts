@@ -123,4 +123,10 @@ export class MyJobAssessmentStageComponent implements OnInit {
 
 		return currentDate.getTime() >= startDate.getTime() && currentDate.getTime() <= endDate.getTime();
 	}
+
+	isAssessmentExpired(): boolean {
+		const currentDate = new Date();
+		const endDate = new Date(this.submission.end_time);
+		return currentDate.getTime() >= endDate.getTime();
+	}
 }

@@ -4,7 +4,7 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'https://design.staging.hyrdd.io/api',
+	apiPath: 'https://design-api.hyrddbh.com/api',
 	recaptchaSiteKey: '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
 	ipInfoKey: 'd41a35c57445e2',
 	googleMapsApiKey: 'AIzaSyARNR0nd7PxryzgmXmivhpfWCFvnNBQWT0',

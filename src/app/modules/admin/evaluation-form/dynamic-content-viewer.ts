@@ -82,6 +82,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 					} else {
 						// logo
 						embeddedComponent.instance.clickable = false;
+						embeddedComponent.instance.loadDefaultLogo = true;
 					}
 					this.embeddedComponents.push(embeddedComponent);
 				});

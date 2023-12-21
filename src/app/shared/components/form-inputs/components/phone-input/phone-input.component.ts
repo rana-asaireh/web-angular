@@ -9,7 +9,7 @@ import {
 	Output,
 	ViewChild,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { AbstractControl, FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
 
@@ -124,5 +124,9 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges {
 			}
 			$event.preventDefault();
 		}
+	}
+
+	get field(): AbstractControl | null {
+		return this.form.get(this.input.key);
 	}
 }

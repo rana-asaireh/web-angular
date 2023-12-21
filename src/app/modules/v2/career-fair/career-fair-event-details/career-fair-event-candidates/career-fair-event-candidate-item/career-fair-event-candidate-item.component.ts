@@ -6,6 +6,7 @@ import { JobSeeker } from '@shared/models/applicant';
 import { Education } from '@shared/models/education.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FilesService } from '@shared/services/files.service';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-career-fair-event-candidate-item',
@@ -80,7 +81,7 @@ export class CareerFairEventCandidateItemComponent implements OnInit {
 	}
 
 	viewCandidateProfile(): void {
-		window.open(`/admin/talent-acquisition/candidate-search/profile/${this.jobseeker._id}`);
+		window.open(`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${this.jobseeker._id}`);
 	}
 
 	getProfileImage(): void {

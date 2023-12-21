@@ -1,14 +1,17 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
 		<div class="d-flex flex-column flex-xl-row justify-content-between w-100 no-gutters row-gap-2">
-			<div class="d-flex flex-column col-12 col-xl-3 row-gap-1 text-left">
-				<div>
-					<span *ngIf="interview?.job_application?.jobseeker" class="fs-17 font-weight-bolder">{{
-						interview.job_application.jobseeker | fullName
-					}}</span>
+			<div class="d-flex flex-column col row-gap-1 text-left">
+				<div class="d-flex no-gutters">
+					<span
+						*ngIf="interview?.job_application?.jobseeker"
+						[ngbTooltip]="interview.job_application.jobseeker | fullName"
+						class="fs-17 font-weight-bolder text-truncate-lg-one-line tooltip-lg-none"
+						>{{ interview.job_application.jobseeker | fullName }}</span
+					>
 					<span
 						(click)="redirectToProfile()"
-						class="ml-1 text-primary text-underlined cursor-pointer"
+						class="ml-1 text-primary text-underlined cursor-pointer col-auto"
 						*ngIf="hasShowProfilePermission"
 						>{{ 'talent_acquisition.view_profile' | translate }}</span
 					>
@@ -30,9 +33,9 @@
 			</div>
 
 			<div
-				class="d-flex flex-column flex-xl-row col-12 col-xl-9 flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
+				class="d-flex flex-column flex-xl-row col flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
 			>
-				<div class="d-flex justify-content-lg-end flex-wrap col-12 no-gutters p-0 row-gap-1 gap-1">
+				<div class="d-flex justify-content-lg-end flex-wrap no-gutters p-0 row-gap-1 gap-1">
 					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
 						<hyr-button
 							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
@@ -55,14 +58,11 @@
 						class="header-btn"
 						placement="top"
 						[ngbTooltip]="'talent_acquisition.time_to_interview' | translate"
-						*ngIf="showTimer && interview?.details?.time"
+						*ngIf="interview?.details?.time"
 					>
-						<hyr-countdown-timer
-							*ngIf="showTimer && interview?.details?.time"
-							[time]="interview?.details?.time"
-							(countdownTimerVisibilityChanged)="countdownTimerVisibilityChanged($event)"
-						></hyr-countdown-timer>
+						<hyr-countdown-timer [time]="interview?.details?.time"></hyr-countdown-timer>
 					</div>
+
 					<div class="header-btn">
 						<hyr-button
 							[label]="
@@ -92,12 +92,12 @@
 						triggers="mouseenter:mouseleave"
 						container="body"
 						popoverClass="popover-sm"
-						*ngIf="canFillEvaluation && hasPermission"
 					>
 						<hyr-button
 							label="talent_acquisition.fill_evaluation"
 							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-line' }}"
 							(clicked)="openEvaluationFormModal()"
+							[disabled]="!(canFillEvaluation && hasPermission)"
 							[block]="true"
 						></hyr-button>
 					</div>
@@ -126,7 +126,7 @@
 					</div>
 				</ng-template>
 
-				<div class="d-flex flex-column row-gap-1 justify-content-md-end align-items-lg-end w-100">
+				<div class="d-flex flex-column row-gap-1 justify-content-xl-end align-items-xl-end w-100">
 					<span class="font-weight-bold text-success" *ngIf="evaluationFilled">{{
 						'talent_acquisition.completed' | translate
 					}}</span>

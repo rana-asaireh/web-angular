@@ -153,18 +153,6 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 		generalModal.result.then(() => this.profileUpdated.emit());
 	}
 
-	// ::TODO: implement it with social media for profile
-	// initSocialLinks(): void {
-	// 	this.socials = Object.entries(this.schema)
-	// 		.filter(value => value[1].type === 'social' && value[1].existed)
-	// 		.map(value => {
-	// 			return {
-	// 				key: value[0],
-	// 				...value[1],
-	// 			};
-	// 		});
-	// }
-
 	getFilledSocialMedia(): void {
 		this.socialMedia = [];
 		Object.values(PROFILE_SOCIAL_MEDIA).forEach(social => {

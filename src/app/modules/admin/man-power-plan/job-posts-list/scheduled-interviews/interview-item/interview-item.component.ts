@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -36,6 +36,7 @@ import { Reminder } from '@shared/models/reminders.model';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -43,7 +44,7 @@ import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-ac
 	styleUrls: ['./interview-item.component.scss'],
 	providers: [DatePipe],
 })
-export class InterviewItemComponent implements OnInit {
+export class InterviewItemComponent implements OnInit, OnDestroy {
 	@Input() interview!: InterviewGETModel;
 	@Input() evaluationFormLayoutContent = '';
 	@Input() interviewType!: interviewType;
@@ -97,11 +98,11 @@ export class InterviewItemComponent implements OnInit {
 	GOOGLE_MAP_SVG = SVG_PATH.GOOGLE_MAPS;
 	hiringManagers: string[] = [];
 	recruiters: string[] = [];
-	showTimer = false;
 	INTERVIEW_TYPES = INTERVIEW_TYPES;
 	currentUserLanguage = '';
 	isApproverView = false;
 	interviewTitle = '';
+	websiteSettingsSubscription!: Subscription;
 	hasShowProfilePermission = false;
 
 	constructor(
@@ -135,14 +136,16 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			if (websiteSettings.interview_evaluation_approval_enabled) {
-				this.checkApproval();
-			}
-			this.websiteSettings = websiteSettings;
-			this.scoreFullMark = this.websiteSettings.evaluation_form_score;
-			this.getInterviewTime();
-		});
+		this.websiteSettingsSubscription = this.websiteSettingsService.websiteSettingsObservable$.subscribe(
+			(websiteSettings: WebsiteSettings) => {
+				if (websiteSettings.interview_evaluation_approval_enabled) {
+					this.checkApproval();
+				}
+				this.websiteSettings = websiteSettings;
+				this.scoreFullMark = this.websiteSettings.evaluation_form_score;
+				this.getInterviewTime();
+			},
+		);
 	}
 
 	formatInterviewerStr(): void {
@@ -449,7 +452,7 @@ export class InterviewItemComponent implements OnInit {
 		});
 	}
 
-	countdownTimerVisibilityChanged($event: { show: boolean }): void {
-		this.showTimer = $event.show;
+	ngOnDestroy() {
+		this.websiteSettingsSubscription.unsubscribe();
 	}
 }

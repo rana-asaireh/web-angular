@@ -4,11 +4,16 @@
 			(field?.config?.translationsPrefix ? field?.config?.translationsPrefix + '.' : '') + field.label | translate
 		}}
 	</h5>
+
+	<p class="text-color" *ngIf="field.type === 'date'">
+		{{ schemaUtils.pipe[field?.formatterKey || 'text'](field.key, fieldValue) | translate }}
+	</p>
 	<p
 		[ngClass]="[
 			field.type === 'upload' && !!fieldValue ? 'text-info cursor-pointer' : 'text-color',
 			isComposite ? 'mb-0' : ''
 		]"
+		*ngIf="field.type !== 'date'"
 		class="text-wrap"
 		(click)="
 		field.type === 'upload' &&

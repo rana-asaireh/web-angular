@@ -361,6 +361,7 @@
         "submit_for_approvers": "Submit for Approvers",
         "generate_new_offer_letter": "Generate New Offer",
         "reason": "Reason",
+        "reason_v2": "Reason",
         "status_of_approvals": "Status of Approvals",
         "offer_information": "Offer Information",
         "select_offer_letter": "Select Offer Letter",
@@ -752,6 +753,7 @@
         "job_approval":"Job Approval",
         "preview_offer_stage": "Preview {{stageName}}",
         "preview_routing_doc": "Preview Routing Doc",
-        "passcode":"passcode"
+        "passcode":"passcode",
+        "interview_time_confirmation": "Interview Time Confirmation"
     }
 }

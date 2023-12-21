@@ -9,7 +9,9 @@
         "password_updated_successfully": "لقد تم تحديث كلمة المرور الخاصة بك بنجاح!",
         "go_to_login": "انتقل إلى تسجيل الدخول",
         "cancel": "إلغاء",
-        "reset_multi_factor_code": "اعادة ضبط كود المصادقة المتعددة"
+        "reset_multi_factor_code": "اعادة ضبط كود المصادقة المتعددة",
+        "password_placeholder": "أدخل كلمة المرور",
+        "confirm_password_placeholder": "أدخل تأكيد كلمة المرور"
 
     }
 }

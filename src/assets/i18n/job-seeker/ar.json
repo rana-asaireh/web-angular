@@ -297,6 +297,11 @@
         "hr_ago":"قبل {{hrs}} ساعة/ساعات",
         "min_ago":"قبل {{mins}} دقيقة/دقائق",
         "matching_score": "نتيجة المطابقة",
-        "month":"شهر"
+        "month":"شهر",
+        "assessment_form":"نموذج الاختبار",
+        "fill_assessment_form_tool_tip":"يمكنك تعبئة نموذج الاختبار وقت البدء.",
+        "assessment_started_successfully":"تم بدء الاختبار !",
+        "question_submitted_successfully":"تم ارسال جواب السؤال !",
+        "assessment_completed_successfully":"تم الانتهاء من الاختبار !"
     }
 }

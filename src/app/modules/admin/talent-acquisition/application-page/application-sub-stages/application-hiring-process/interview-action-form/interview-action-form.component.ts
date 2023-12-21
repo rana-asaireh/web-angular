@@ -387,6 +387,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewersDropdown = new Dropdown({
 			key: 'interviewers',
 			label: 'talent_acquisition.interviewers',
+			placeholder: 'others.select',
 			config: {
 				multiple: true,
 				isSearchable: true,
@@ -421,6 +422,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
+			placeholder: 'others.enter',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
@@ -432,6 +434,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
+			placeholder: 'others.enter',
 			label: 'talent_acquisition.interview_pass_code',
 		});
 		this.evaluationFormsDropdown = new Dropdown({
@@ -497,6 +500,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.timeZoneDropdown = new Dropdown({
 			key: 'timeZone',
 			label: 'talent_acquisition.time_zone',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},
@@ -571,6 +575,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.locationDropdown = new Dropdown({
 			key: 'locationDropdown',
 			label: 'talent_acquisition.location',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},

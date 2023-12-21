@@ -3,14 +3,14 @@
 		.checklist-container {
 			> div:not(:nth-child(1)):not(:last-child) {
 				hyr-primary-card-wrapper {
-					div {
+					> div {
 						border-radius: 0 !important;
 					}
 				}
 			}
 			> div:nth-child(1) {
 				hyr-primary-card-wrapper {
-					div {
+					> div {
 						border-bottom-left-radius: 0 !important;
 						border-bottom-right-radius: 0 !important;
 					}
@@ -19,7 +19,7 @@
 
 			> div:last-child {
 				hyr-primary-card-wrapper {
-					div {
+					> div {
 						border-top-left-radius: 0 !important;
 						border-top-right-radius: 0 !important;
 					}

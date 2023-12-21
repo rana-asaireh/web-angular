@@ -60,16 +60,14 @@ export class ProfileService {
 				age: (data: string) => this.agePipe.transform(data),
 				date: (key: string, field: any) => {
 					if (key !== 'end_date') {
-						return field?.[key]
-							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
-							: 'others.not_found';
+						return field?.[key] || field
+							? this.localizedDate.transform([field?.[key] || field], 'd MMMM, y')
+							: '-';
 					} else {
 						if ((field?.currently_working || field.currently_studying) && field.start_date) {
 							return 'others.present';
 						}
-						return field?.[key]
-							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
-							: 'others.not_found';
+						return field?.[key] ? this.localizedDate.transform([field?.[key]], 'd MMMM, y') : '-';
 					}
 				},
 				language: (langs: [string | { language: unknown; level: string }]) => {
@@ -83,7 +81,7 @@ export class ProfileService {
 							this.translateService.instant('job_seeker.' + lang.level) +
 							')';
 					});
-					return text || 'others.not_found';
+					return text || '-';
 				},
 				text: (data: { translations: Translation; name: string; job_seeker: string } | string[]) => {
 					if (Array.isArray(data) && data?.length) {
@@ -97,7 +95,7 @@ export class ProfileService {
 							data
 						);
 					}
-					return 'others.not_found';
+					return '-';
 				},
 				booleanType: (data: boolean) => {
 					return data
@@ -111,7 +109,7 @@ export class ProfileService {
 					} else if (rolesAndResponsibilities.length) {
 						return rolesAndResponsibilities;
 					}
-					return 'others.not_found';
+					return '-';
 				},
 				composite: (data: { value: string[] | CompositeSchemaUtilType[] }) => {
 					const array: string[] = [];

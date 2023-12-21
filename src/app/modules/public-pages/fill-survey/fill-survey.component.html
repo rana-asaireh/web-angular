@@ -1,25 +1,26 @@
-<div class="mt-5">
-	<div *ngIf="candidateName" class="fs-20 d-flex justify-content-center">
-		<span>{{ 'settings.survey.candidate_name' | translate }}</span>
-		<span>{{ ': ' + candidateName }}</span>
+<div class="container">
+	<div class="my-5 text-left">
+		<div *ngIf="candidateName" class="fs-20 d-flex justify-content-md-center mb-2">
+			<span>{{ 'settings.survey.candidate_name' | translate }}</span>
+			<span class="text-wrap">{{ ': ' + candidateName }}</span>
+		</div>
+		<div *ngIf="jobTitle" class="fs-20 d-flex justify-content-md-center">
+			<span>{{ 'settings.survey.job_title' | translate }}</span>
+			<span class="text-wrap">{{ ': ' + jobTitle }}</span>
+		</div>
 	</div>
-	<div *ngIf="jobTitle" class="fs-20 d-flex justify-content-center">
-		<span>{{ 'settings.survey.job_title' | translate }}</span>
-		<span>{{ ': ' + jobTitle }}</span>
+	<div *ngIf="ready">
+		<hyr-survey-layout-preview
+			[surveyId]="sentSurveyId"
+			[categories]="surveyCategories"
+			[markingCriteria]="surveyMarkingCriteria"
+			[recommendationOptions]="surveyRecommendationOptions"
+			[isPreview]="false"
+			[surveyName]="surveyName"
+			[content]="surveyLayoutContent"
+			[themeContent]="surveyThemeContent"
+			[form]="form"
+		></hyr-survey-layout-preview>
 	</div>
 </div>
-<div *ngIf="ready">
-	<hyr-survey-layout-preview
-		[surveyId]="sentSurveyId"
-		[categories]="surveyCategories"
-		[markingCriteria]="surveyMarkingCriteria"
-		[recommendationOptions]="surveyRecommendationOptions"
-		[isPreview]="false"
-		[surveyName]="surveyName"
-		[content]="surveyLayoutContent"
-		[themeContent]="surveyThemeContent"
-		[form]="form"
-	></hyr-survey-layout-preview>
-</div>
-
 <!-- Survey submitted successfully -->

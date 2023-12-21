@@ -1,12 +1,11 @@
 <div
 	class="modal-header align-items-center"
 	[ngClass]="{
-		'border-0': !modalSchema.isHeaderWithBorder,
-		'justify-content-end ': modalSchema.type === MODAL_TYPE.INFO
+		'border-0': !modalSchema.isHeaderWithBorder
 	}"
 >
 	<div>
-		<h5 class="modal-title font-weight-bolder text-left">
+		<h5 class="modal-title font-weight-bolder text-left break-word">
 			{{
 				modalSchema.title
 					? (modalSchema.title | translate)
@@ -31,10 +30,11 @@
 		(clicked)="closeButtonClicked.emit(); activeModal.dismiss(false)"
 		type="btn-light"
 		icon="ri-close-line"
+		class="align-self-baseline"
 	></hyr-button>
 </div>
 <div
-	class="text-left"
+	class="modal-body text-left break-word"
 	[ngClass]="{ 'modal-body-info': modalSchema.type === MODAL_TYPE.INFO, 'modal-body': modalSchema.withPadding }"
 >
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>

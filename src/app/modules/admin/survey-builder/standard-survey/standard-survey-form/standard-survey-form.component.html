@@ -38,8 +38,11 @@
 		</h5>
 		<hyr-form-input [input]="recommendationOptionsInput" [form]="form"></hyr-form-input>
 	</div>
-	<div class="d-flex justify-content-center align-items-center my-3 hide-on-print" *ngIf="!isPreview && !disableForm">
-		<hyr-button label="settings.survey.cancel" (clicked)="modal.dismiss()"> </hyr-button>
+	<div
+		class="d-flex justify-content-center align-items-center my-3 hide-on-print gap-1"
+		*ngIf="!isPreview && !disableForm"
+	>
+		<hyr-button label="settings.survey.cancel" type="btn-secondary" (clicked)="modal.dismiss()"> </hyr-button>
 		<hyr-button label="settings.survey.submit" (clicked)="submitSurveyForm()"> </hyr-button>
 	</div>
 </div>

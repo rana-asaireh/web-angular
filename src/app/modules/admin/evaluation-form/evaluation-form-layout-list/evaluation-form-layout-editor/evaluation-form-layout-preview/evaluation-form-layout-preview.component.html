@@ -36,13 +36,14 @@
 			</div>
 		</ng-template>
 		<ng-template #buttonsTemplate>
-			<div class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg">
+			<div class="bg-white d-flex align-items-center px-3 h-md rounded-lg">
 				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
 				<h6 class="mb-0 text-primary">
 					{{ totalScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
 				</h6>
 			</div>
 			<hyr-button
+				class="mr-auto"
 				icon="ri-printer-fill"
 				(clicked)="print()"
 				label="others.print"

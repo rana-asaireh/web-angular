@@ -10,14 +10,14 @@
 		</span>
 		<span *ngIf="shared.accepted" class="font-italic bg-border fit-width-content fs-14 p-2 rounded text-color">
 			{{ 'talent_acquisition.accepted' | translate }}
-			<span *ngIf="shared.reason">{{ 'talent_acquisition.reason' | translate }}: {{ shared.reason }}</span>
+			<span *ngIf="shared.reason">{{ 'talent_acquisition.reason_v2' | translate }}: {{ shared.reason }}</span>
 		</span>
 		<span
 			*ngIf="shared.accepted === false"
 			class="font-italic bg-border fit-width-content fs-14 p-2 rounded text-color"
 		>
 			{{ 'talent_acquisition.rejected' | translate }}{{ 'others.comma' | translate }}
-			{{ 'talent_acquisition.reason' | translate }}: {{ shared.reason }}
+			{{ 'talent_acquisition.reason_v2' | translate }}: {{ shared.reason }}
 		</span>
 	</div>
 </div>

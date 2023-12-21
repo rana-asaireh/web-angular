@@ -23,6 +23,7 @@
         "elevator_pitch": "الخطوة التالية",
         "other_search": "أخرى",
         "universities":"جامعات",
+        "university":"الجامعة",
         "shared_jobs": "الوظائف المشاركة",
         "shared_applications": "الطلبات المشاركة",
         "employees": "الموظفين",
@@ -59,6 +60,7 @@
         "demob_date_from": "تاريخ التسريح من",
         "demob_date_to": "تاريخ التسريح الى",
         "agencies": "الوكالات",
+        "agency": "الوكالة",
         "job_type": "نوع الوظيفة",
         "by_users": "عن طريق المستخدم",
         "org_structure": "الهيكل التنظيمي",
@@ -265,7 +267,6 @@
         "cancelled_interviews":"المقابلات الملغية",
         "offer_requisitions":"طلبات العرض",
         "offers_shared_with_candidates":"عروض تم مشاركتها مع المرشحين",
-        "job_title":"المسمى الوظيفي",
         "term":"بحث",
         "years_of_experience_from": "سنوات الخبرة من",
         "years_of_experience_to": "سنوات الخبرة إلى",
@@ -302,6 +303,8 @@
         "job_status":"حالة الوظيفة",
         "CV": "السيرة الذاتية",
         "reference_id": "الرقم المرجعي",
-        "category": "الفئة"
+        "category": "الفئة",
+        "Hiring Sources":"مصادر التوظيف",
+        "Expected monthly salary (USD)":"الراتب الشهري المتوقع (دولار أمريكي)"
 }
 }

@@ -88,6 +88,9 @@
 .bg-info-5 {
 	background-color: rgba($blue, 0.05);
 }
+.bg-green-light {
+	background-color: $green-light;
+}
 
 @for $i from 1 through 9 {
 	.bg-primary-#{$i*10} {

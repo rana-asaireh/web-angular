@@ -54,8 +54,8 @@
 				</div>
 			</div>
 		</div>
-		<div class="mx-n4 py-3">
-			<table class="w-100 table">
+		<div class="mx-n4 pt-3">
+			<table class="w-100 table m-0">
 				<thead>
 					<tr class="border-bottom border-top">
 						<th
@@ -83,11 +83,6 @@
 							</div>
 						</td>
 					</tr>
-					<tr *ngIf="!loading && !rows.length">
-						<td class="text-center border-0" [attr.colspan]="columns.length">
-							{{ 'dashboard.no_records_found' | translate }}
-						</td>
-					</tr>
 					<tr *ngIf="loading">
 						<td [attr.colspan]="columns.length" class="text-center border-0">
 							<hyr-btn-spinner></hyr-btn-spinner>
@@ -95,6 +90,12 @@
 					</tr>
 				</tbody>
 			</table>
+			<hyr-no-results-found
+				[noResultsFound]="!loading && !rows.length"
+				*ngIf="!loading && !rows.length"
+				[withMinVH100]="false"
+			>
+			</hyr-no-results-found>
 			<hyr-pagination
 				*ngIf="rows.length"
 				(valueChange)="changePage($event)"

@@ -1,7 +1,10 @@
 <div class="input-group ltr" [formGroup]="form" *ngIf="form" #containerDiv>
 	<input
 		class="form-control shadow-none"
-		[ngClass]="[input.config?.textInputSize || '']"
+		[ngClass]="[
+			input.config?.textInputSize || '',
+			field?.invalid && (field?.dirty || field?.touched) ? 'is-invalid' : ''
+		]"
 		[name]="input.key"
 		[formControlName]="input.key"
 		[required]="input.validation?.required"

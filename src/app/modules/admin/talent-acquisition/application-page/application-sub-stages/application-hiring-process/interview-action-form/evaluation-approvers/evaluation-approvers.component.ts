@@ -4,6 +4,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import { EVALUATION_APPROVAL_STATUS } from '@shared/constants/general';
 import { Evaluation } from '@shared/models/evaluation.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-evaluation-approvers',
@@ -18,7 +20,11 @@ export class EvaluationApproversComponent implements OnChanges {
 	document = document;
 	canApprove = false;
 
-	constructor(public currentUserService: CurrentUserService, private interviewService: InterviewService) {}
+	constructor(
+		public currentUserService: CurrentUserService,
+		private interviewService: InterviewService,
+		private modalService: NgbModal,
+	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.activeInterview?.currentValue) {
@@ -47,5 +53,11 @@ export class EvaluationApproversComponent implements OnChanges {
 	isInterviewerSubmittedEvalution(interviewers: Interviewer[] | undefined, evaluation: Evaluation): boolean {
 		const evaluerId = evaluation.by._id;
 		return !!interviewers?.find(interviewer => interviewer.interviewer._id === evaluerId);
+	}
+	openReasonModal({ reason }: { reason: string }): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.header = 'talent_acquisition.reason';
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = reason;
 	}
 }

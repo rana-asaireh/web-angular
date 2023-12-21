@@ -30,6 +30,7 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { getAlpha } from '@shared/utilities/url';
 
 @Injectable({
 	providedIn: 'root',
@@ -221,7 +222,9 @@ export class DashboardService {
 					icon: 'visibility',
 					clicked: () => {
 						window.open(
-							`/admin/talent-acquisition/candidate-search/profile/${applicant?._source?.jobseeker._id}`,
+							`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${
+								applicant?._source?.jobseeker._id
+							}`,
 						);
 					},
 				},

@@ -122,7 +122,6 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.jobDetails?.extra_details) {
 			// generate main job info details
 			[
-				'sector',
 				'functional_area',
 				'experience_level',
 				'years_of_experience',

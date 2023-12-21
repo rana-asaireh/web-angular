@@ -112,7 +112,7 @@
 											<div *ngIf="fields.isList && !checkIfHiddenField(field)">
 												<h5 class="fs-16 text-wrap">{{ 'job_seeker.' + field | translate }}</h5>
 												<ul
-													class="m-0 px-3 list-style mb-3 text-wrap"
+													class="m-0 px-3 list-style mb-3 text-wrap text-color"
 													*ngIf="Array.isArray(schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])) else empty"
 												>
 													<ng-container
@@ -164,7 +164,7 @@
 						</ng-container>
 					</ng-template>
 					<ng-template #empty>
-						<p class="my-2">{{ 'others.not_found' | translate }}</p>
+						<p class="my-2">-</p>
 					</ng-template>
 				</ng-template>
 			</hyr-primary-card-wrapper>

@@ -96,11 +96,11 @@
 					{{ 'talent_acquisition.number_of_selected_interviewees_key' | translate }}
 				</p>
 			</div>
-			<div class="d-flex w-100">
+			<div class="d-flex flex-wrap flex-lg-nowrap gap-1 mb-3 w-100">
 				<hyr-form-input
 					[input]="interviewersDropdown"
 					[form]="interviewForm"
-					class="mb-3 w-100"
+					class="w-100"
 					[ngClass]="{
 						'': interviewsHistory.length < 1,
 						'col-lg-3 col-12': interviewsHistory.length >= 1
@@ -111,7 +111,7 @@
 				></hyr-form-input>
 				<div
 					*ngIf="interviewsHistory.length >= 1 || (microsoftSettingsEnabled && evaluationFormInputs?.length)"
-					class="d-flex justify-content-end align-items-center col-12 col-lg-5 ml-3 p-0 mt-2"
+					class="d-flex justify-content-end align-items-center col-12 col-lg-5 gap-1 mt-lg-4 p-0"
 				>
 					<hyr-button
 						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
@@ -123,7 +123,6 @@
 					<hyr-button
 						label="talent_acquisition.interviews_history"
 						(clicked)="openInterviewHistoryModal()"
-						class="mx-2"
 						size="btn-sm"
 					></hyr-button>
 				</div>
@@ -138,15 +137,15 @@
 					<span>{{ 'interview.no_interviewers_selected' | translate }}</span>
 				</p>
 				<div
-					class="d-flex align-items-end w-100 mb-3 px-0 gap-3"
+					class="d-flex align-items-end w-100 mb-3 px-0 gap-2 flex-wrap flex-lg-nowrap"
 					*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 				>
-					<div class="d-flex col-12 col-md-6 px-0">
-						<label class="w-50 mb-0 bg-gray-600 p-2 rounded">{{ interviewersLabels[i] }}</label>
+					<div class="d-flex flex-column w-50 bg-gray-600 p-2 rounded-lg col-12 col-lg-6 px-0">
+						<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
 						<hyr-dynamic-input-painter
 							[inputData]="interviewListenersFormInputs[i]"
 							[formGroup]="evaluationFromGroup"
-							class="px-0 col-md-6"
+							class="px-0 col-lg-6"
 							(checkboxUpdated)="interviewListenerChanged($event, i)"
 							[disabled]="!editableMode"
 						></hyr-dynamic-input-painter>
@@ -154,7 +153,7 @@
 					<hyr-dynamic-input-painter
 						[inputData]="evaluationFormInput"
 						[formGroup]="evaluationFromGroup"
-						class="w-50"
+						class="w-100"
 						(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 						(dropDownSearch)="searchEvaluationForms($event)"
 						[disabled]="!editableMode"

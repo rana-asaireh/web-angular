@@ -105,7 +105,7 @@
 				<div class="d-flex flex-column w-100">
 					<div class="d-flex justify-content-between row-gap-1 text-left align-items-center">
 						<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-						<div class="d-flex gap-1">
+						<div class="d-flex gap-1" *ngIf="!isLoading">
 							<hyr-main-job-post-action
 								[jobPost]="jobPost"
 								[websiteSettings]="websiteSettings"

@@ -11,6 +11,7 @@ import { Profile } from '@shared/models/profile.model';
 })
 export class InternalDatabaseSectionComponent implements OnInit {
 	@Input() candidateData!: JobSeeker | Profile;
+	@Input() isProfile = true;
 	latestProject = '';
 	latestKeyTalent = '';
 	latestPerformanceResult = '';
