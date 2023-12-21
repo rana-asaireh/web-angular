@@ -59,9 +59,7 @@
 										</p>
 									</div>
 									<ng-template #multiple>
-										<p *ngIf="!fieldValue?.length" class="m-0 px-3 py-4">
-											{{ 'others.not_found' | translate }}
-										</p>
+										<p *ngIf="!fieldValue?.length" class="m-0 px-3 py-4">-</p>
 
 										<div
 											class="d-flex gap-1 p-3 text-left flex-wrap text-wrap"
@@ -180,7 +178,7 @@
 						</ng-container>
 					</ng-template>
 					<ng-template #empty>
-						<p class="my-2">{{ 'others.not_found' | translate }}</p>
+						<p class="my-2">-</p>
 					</ng-template>
 				</ng-template>
 			</hyr-primary-card-wrapper>

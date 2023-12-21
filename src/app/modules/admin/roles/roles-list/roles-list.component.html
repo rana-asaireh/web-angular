@@ -36,7 +36,10 @@
 							[ngClass]="{ 'bg-primary-100': role.fixed }"
 						>
 							<div class="icon-container bg-primary-100 rounded">
-								<i class="ri-key-fill fs-31 position-absolute text-primary"></i>
+								<i
+									class="fs-31 position-absolute text-primary"
+									[ngClass]="[role?.icon ? role.icon : 'ri-key-fill']"
+								></i>
 							</div>
 						</div>
 						<p

@@ -1,0 +1,44 @@
+<div class="d-flex flex-wrap gap-1">
+	<div
+		class="d-flex flex-column info-container w-lg-100 rounded-lg py-3 px-4 justify-content-center bg-primary-10"
+		[ngClass]="alignItems"
+		*ngIf="submission.status !== status?.STARTED && submission.status !== status?.COMPLETED"
+	>
+		<p class="mb-1 fs-14 text-color">{{ 'assessment_builder.total_score' | translate }}</p>
+		<p class="fs-24 text-color">{{ submission.assessment?.score }}</p>
+	</div>
+	<div
+		class="d-flex flex-column info-container w-lg-100 rounded-lg py-3 px-4 justify-content-center bg-success-10"
+		[ngClass]="alignItems"
+	>
+		<p class="mb-1 fs-14 text-color">{{ 'assessment_builder.assessment.questions' | translate }}</p>
+		<p class="fs-24 text-color">
+			<span class="text-heading font-weight-bold">{{
+				submission.status === status?.STARTED ? submission.current_question + 1 : submission.number_of_questions
+			}}</span>
+			<span>/{{ submission.number_of_questions }}</span>
+		</p>
+	</div>
+	<div
+		class="d-flex flex-column info-container w-lg-100 rounded-lg py-3 px-4 justify-content-center bg-warning-40"
+		[ngClass]="alignItems"
+	>
+		<p class="mb-1 fs-14 text-color">{{ 'assessment_builder.total_time' | translate }}</p>
+		<p class="fs-24">
+			{{ 'assessment_builder.value_minute' | translate: { value: submission?.assessment?.time } }}
+		</p>
+	</div>
+	<div
+		class="d-flex flex-column info-container w-lg-100 rounded-lg border py-3 px-4 justify-content-center"
+		[ngClass]="alignItems"
+		*ngIf="submission.status === status?.STARTED"
+	>
+		<p class="mb-1 fs-14 text-color">{{ 'assessment_builder.remaining_time' | translate }}</p>
+		<hyr-text-timer
+			class="fs-24 font-weight-bold"
+			[startTime]="submission?.start_at"
+			[interval]="submission?.assessment?.time"
+			(timerEnd)="assessmentCompleted.emit()"
+		></hyr-text-timer>
+	</div>
+</div>

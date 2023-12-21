@@ -1,64 +1,92 @@
-<div
-	*ngIf="!submission || submission?.status !== SUBMISSION_STATUS.STARTED"
-	class="w-100 bg-white d-flex justify-content-between align-items-center p-3"
->
+<div *ngIf="!submission" class="w-100 bg-white p-3 text-left">
 	<h4 class="text-warning text-center w-100" *ngIf="!submission">
 		{{ 'assessment_builder.no_assessments_found' | translate }}
 	</h4>
-	<div *ngIf="submission && submission.status !== SUBMISSION_STATUS.STARTED">
-		<h3>
-			{{ submission.assessment?.name }}
-		</h3>
-		<div>
-			<label class="font-weight-bold"> {{ 'assessment_builder.assessment.time' | translate }}: </label>
-			{{ submission.assessment?.time }}
-		</div>
-		<div>
-			<label class="font-weight-bold"> {{ 'assessment_builder.assessment.score' | translate }}: </label>
-			{{ submission.assessment?.score }}
-		</div>
-		<div>
-			<label class="font-weight-bold">
-				{{ 'assessment_builder.assessment.number_of_questions' | translate }}:
-			</label>
-			{{ submission.number_of_questions }}
-		</div>
-	</div>
-	<hyr-button
-		*ngIf="submission?.status === SUBMISSION_STATUS.ACCEPTED"
-		label="job_seeker.start_assessment"
-		(clicked)="startAssessment()"
-	></hyr-button>
-	<h4 *ngIf="submission?.status === SUBMISSION_STATUS.COMPLETED" class="text-success">
-		{{ 'talent_acquisition.assessments.assessment_status.completed' | translate }}
-	</h4>
 </div>
-<div *ngIf="submission && submission.status === SUBMISSION_STATUS.STARTED">
-	<div class="bg-white d-flex justify-content-between align-items-center p-3 mb-2">
-		<h5>
-			{{ submission?.assessment?.name }}
-		</h5>
-		<hyr-text-timer
-			class="bg-light-blue py-2 px-3"
-			[startTime]="submission?.start_at"
-			[interval]="submission?.assessment?.time"
-			(timerEnd)="completeAssessment()"
-		></hyr-text-timer>
-	</div>
-	<div class="w-100 p-3 d-flex flex-column justify-content-between">
-		<hyr-assessment-submission-question
-			[formGroup]="questionFormGroup"
-			[submission]="submission"
-			[question]="question"
-			(timerEnd)="nextQuestion(false)"
-		></hyr-assessment-submission-question>
-		<div class="d-flex justify-content-start w-100">
-			<hyr-button
-				[label]="
-					submission.current_question + 1 !== submission.number_of_questions ? 'others.next' : 'others.submit'
-				"
-				(clicked)="nextQuestion()"
-			></hyr-button>
-		</div>
+<div class="text-left" *ngIf="submission">
+	<hyr-primary-card-wrapper
+		[showHeader]="
+			submission?.status === SUBMISSION_STATUS.COMPLETED || submission?.status === SUBMISSION_STATUS.STARTED
+		"
+	>
+		<ng-template #headerTemplate>
+			<div class="w-lg-100">
+				<h6 class="fs-12">{{ 'assessment_builder.assessment_name' | translate }}</h6>
+				<h3>
+					{{ submission.assessment?.name }}
+				</h3>
+			</div>
+			<hyr-assessment-info
+				class="w-lg-100"
+				[submission]="submission"
+				[status]="SUBMISSION_STATUS"
+			></hyr-assessment-info>
+		</ng-template>
+		<ng-template #itemTemplate>
+			<div
+				class="vh-70 d-flex flex-column row-gap-3 align-items-center justify-content-center"
+				*ngIf="submission?.status === SUBMISSION_STATUS.ACCEPTED"
+			>
+				<div class="w-lg-100 text-center">
+					<h6 class="fs-12">{{ 'assessment_builder.assessment_name' | translate }}</h6>
+					<h3>
+						{{ submission.assessment?.name }}
+					</h3>
+				</div>
+				<hyr-assessment-info
+					class="w-lg-100"
+					[submission]="submission"
+					alignItems="align-items-center"
+					[status]="SUBMISSION_STATUS"
+					(assessmentCompleted)="completeAssessment()"
+				></hyr-assessment-info>
+
+				<hyr-button
+					size="btn-lg"
+					label="job_seeker.start_assessment"
+					(clicked)="startAssessment()"
+					[block]="true"
+					class="w-lg-100"
+				></hyr-button>
+			</div>
+			<div
+				class="w-100 d-flex flex-column justify-content-between vh-100"
+				*ngIf="submission?.status === SUBMISSION_STATUS.STARTED"
+			>
+				<hyr-assessment-submission-question
+					[formGroup]="questionFormGroup"
+					[submission]="submission"
+					[question]="question"
+					(timerEnd)="nextQuestion(false)"
+				></hyr-assessment-submission-question>
+			</div>
+			<div
+				class="vh-70 d-flex flex-column justify-content-center align-items-center"
+				*ngIf="submission?.status === SUBMISSION_STATUS.COMPLETED"
+			>
+				<i class="ri-checkbox-circle-line text-success fs-59"></i>
+				<p class="text-success fs-39">{{ 'assessment_builder.completed' | translate }}</p>
+				<div
+					class="d-flex flex-column info-container w-lg-100 rounded-lg py-3 px-4 justify-content-center align-items-center bg-primary-10"
+				>
+					<p class="mb-1 fs-14 text-color">{{ 'assessment_builder.total_score' | translate }}</p>
+					<p class="fs-24 text-color m-0">{{ submission.assessment?.score }}</p>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+	<div class="d-flex justify-content-end mt-3 w-100">
+		<hyr-button
+			[label]="
+				submission.current_question + 1 !== submission.number_of_questions
+					? 'assessment_builder.submit_and_next'
+					: 'others.submit'
+			"
+			size="btn-lg"
+			*ngIf="submission?.status === SUBMISSION_STATUS.STARTED"
+			[loading]="isLoading"
+			[disabled]="isLoading"
+			(clicked)="nextQuestion()"
+		></hyr-button>
 	</div>
 </div>
