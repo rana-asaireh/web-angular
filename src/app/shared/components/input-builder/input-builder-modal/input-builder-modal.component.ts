@@ -28,6 +28,7 @@ export class InputBuilderModalComponent implements OnInit {
 		INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 	];
+	@Input() availableDropdownValues: string[] = [];
 	@Input() action = 'create';
 	@Input() disableOnEdit = false;
 	@Output() formSubmitted = new EventEmitter<any>();

@@ -137,29 +137,6 @@ export enum DROPDOWN_VALUES {
 	INVIEWS_JOBS = 'inviews_jobs',
 }
 
-export enum DROPDOWN_VALUES_INPUTS {
-	SECTORS = 'sectors',
-	FUNCTIONAL_AREAS = 'functionalAreas',
-	COUNTRIES = 'countries',
-	CITIES = 'cities',
-	UNIVERSITIES = 'universities',
-	EDUCATION_LEVELS = 'educationLevels',
-	STUDY_MAJORS = 'studyMajors',
-	EXPERIENCE_LEVELS = 'experienceLevels',
-	GENDERS = 'genders',
-	MARITAL_STATUSES = 'maritalStatuses',
-	VISA_STATUSES = 'visaStatuses',
-	SKILLS = 'skills',
-	HIRING_TYPES = 'hiringTypes',
-	LOCATIONS = 'locations',
-	HIRING_SOURCES = 'hiringSources',
-	LANGUAGES = 'languages',
-	DEPARTMENTS = 'departments',
-	NOTICE_PERIODS = 'noticePeriods',
-	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
-	CURRENCIES = 'currencies',
-}
-
 export const REMINDERS_LIST = [
 	{ _id: 'hour', option: 'settings.reminders.hour/s' },
 	{ _id: 'day', option: 'settings.reminders.day/s' },
