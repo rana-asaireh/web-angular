@@ -1,4 +1,5 @@
 import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
+import { DATE_REGEX } from '@shared/constants/general';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
 
@@ -97,10 +98,7 @@ export function convertTo12HFormat(hour: number): number {
 }
 
 export function transformDate(data: string, format: string, localizedDatePipe: LocalizedDatePipe) {
-	try {
-		new Date(data);
-		return localizedDatePipe.transform(yearMonthDay(data), format);
-	} catch (error) {
-		return data;
-	}
+	const dateRegex: RegExp = DATE_REGEX;
+	const isValidDate = dateRegex.test(data);
+	return isValidDate ? localizedDatePipe.transform(yearMonthDay(data), format) : data;
 }
