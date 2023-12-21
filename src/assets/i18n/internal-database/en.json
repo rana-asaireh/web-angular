@@ -74,6 +74,9 @@
         "remove_specialty_item_confirmation": "Are you sure you want to remove this specialty?",
         "org_structure": "Org Structure",
         "performance_measurement": "Performance Measurement",
+        "position": "Position",
+        "function": "Function",
+        "duty": "Duty",
         "no_result_note": "There is no items in this dropdown values list",
         "no_records": "No Records Found",
         "create_new": "Create New"

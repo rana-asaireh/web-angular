@@ -44,6 +44,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	isOfferEditModeActive = false;
 	stageToView!: Stage;
 	currentStageName = '';
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -56,6 +57,11 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.getStageToView();
+		this.initRoles();
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

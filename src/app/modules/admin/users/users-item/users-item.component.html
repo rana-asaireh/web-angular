@@ -25,8 +25,8 @@
 
 				<hyr-update-delete-restore
 					[canUpdate]="canEdit && !user.deleted"
-					[canDelete]="canDelete && !user.deleted"
-					[canRestore]="canDelete && user.deleted"
+					[canDelete]="canDelete && !user.deleted && !user.fixed_user"
+					[canRestore]="canDelete && user.deleted && !user.fixed_user"
 					(updateButtonClicked)="openUserModal.emit()"
 					(deleteButtonClicked)="deleteModal.emit()"
 					(restoreButtonClicked)="deleteModal.emit()"

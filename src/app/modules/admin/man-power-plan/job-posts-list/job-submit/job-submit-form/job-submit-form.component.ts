@@ -1239,7 +1239,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
 			this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
 			this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
-			websiteSettings.enable_contract_type
+			websiteSettings.enable_contract_type &&
+			!this.extraDetailsFields.some((item: any) => {
+				return item.key === 'contract_type';
+			})
 				? this.extraDetailsFields.push({
 						classes: 'col-md-6 mb-3',
 						key: 'contract_type',

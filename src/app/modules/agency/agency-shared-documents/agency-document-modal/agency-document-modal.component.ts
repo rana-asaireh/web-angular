@@ -90,7 +90,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 			});
 			return;
 		}
-		if (this.formGroup.valid) {
+		if (this.formGroup.valid && !this.isSubmitButtonDisabled) {
 			const data = {
 				file_key: (this.document?.file_key as string) || this.formGroup.value.file_key,
 				file_name: this.formGroup.value.file_name,

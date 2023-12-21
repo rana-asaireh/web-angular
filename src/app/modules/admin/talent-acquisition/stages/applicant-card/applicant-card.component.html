@@ -87,8 +87,9 @@
 					<div class="fs-12 text-center bg-primary-5 analytic-container p-2 rounded-lg col-12 col-lg-6">
 						<hyr-circle-progress-bar
 							*ngIf="
-								applicantData?.scoring_criteria_percentage ||
-								applicantData?.scoring_criteria_percentage === 0
+								(applicantData?.scoring_criteria_percentage ||
+									applicantData?.scoring_criteria_percentage === 0) &&
+								jobDetails?.scoring_criteria_size
 							"
 							[value]="
 								applicantData.scoring_criteria_percentage

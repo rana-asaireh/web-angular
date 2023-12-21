@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
@@ -16,13 +16,14 @@ import { Option } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InterviewService } from '../../../../talent-acquisition/services/interview.service';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 import {
 	DAYS_OF_WEEK,
 	EVALUATION_APPROVAL_STATUS,
 	INTERVIEW_TYPES,
 	NUMBER_ROUND_2_DIGITS,
 	SVG_PATH,
+	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL, MEETING_LINK_TYPES } from '@shared/constants/stages';
@@ -37,6 +38,9 @@ import { Evaluation } from '@shared/models/evaluation.model';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
 import { Subscription } from 'rxjs';
+import { apiPaths } from '@shared/api-paths';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { viewFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -112,11 +116,13 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private interviewService: InterviewService,
 		public locationsService: LocationsService,
 		private orgStructure: OrgStructureService,
+		private toastService: ToastService,
 	) {}
 
 	ngOnInit(): void {
@@ -423,6 +429,28 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
 			this.evaluationFormSubmitted.emit();
 		});
+	}
+
+	getCv(): void {
+		let fileKey = '';
+		let file = '';
+		const cvs = this.interview?.jobseeker?.cvs;
+		const defaultCv = cvs.find(item => item.default);
+		if (defaultCv) {
+			fileKey = defaultCv?.file;
+		} else if (cvs?.[0]) {
+			fileKey = cvs[0]?.file;
+		}
+		file = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
+
+		if (!fileKey) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		} else {
+			viewFile(file, fileKey, this.route, this.router);
+		}
 	}
 
 	calculateScore(): number | undefined {

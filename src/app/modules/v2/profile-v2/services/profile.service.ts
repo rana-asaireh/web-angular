@@ -1,4 +1,4 @@
-import { RegistrationForm } from '@shared/models/registration-form.model';
+import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
@@ -213,7 +213,7 @@ export class ProfileService {
 		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
 	}
 
-	careerFairEventSignup(id: string, data: { id: string; sections: [] }): Observable<{ message: string }> {
+	careerFairEventSignup(id: string, data: RegistrationFormStep): Observable<{ message: string }> {
 		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
 	}
 

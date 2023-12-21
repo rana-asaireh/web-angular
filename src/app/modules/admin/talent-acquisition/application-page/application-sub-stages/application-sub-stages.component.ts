@@ -17,8 +17,8 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() stages: Stage[] = [];
 	@Input() jobPost!: any;
-	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	@Input() stageToView: Stage | undefined;
+	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	HIRING_PROCESS = 'hiring_process';
 	PROFILE = 'profile';
 	PROCESS_LOGS = 'process_logs';
@@ -68,6 +68,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 			(this.currentUserService.getUserType() === USER_TYPES.AGENCY && tab === this.HIRING_PROCESS)
 		);
 	}
+
 	updateTeamFeedsCounter($event: { count: number; type: string }): void {
 		if ($event.type === 'updateCounterFromDataBase') {
 			this.application.team_feed_count = $event.count;
@@ -75,6 +76,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 			this.application.team_feed_count += $event.count;
 		}
 	}
+
 	updateDocumentCounter($event: { count: number; type: string }): void {
 		if ($event.type === 'updateCounterFromDataBase') {
 			this.application.documents_count = $event.count;

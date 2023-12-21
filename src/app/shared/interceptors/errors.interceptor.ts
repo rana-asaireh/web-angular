@@ -77,7 +77,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					this.router
 						.navigate(['auth'], {
 							relativeTo: this.activatedRoute,
-							...(['session_interrupted', 'Invalid token'].includes(error?.error?.message) && {
+							...(['session_interrupted'].includes(error?.error?.message) && {
 								queryParams: { ['isSessionInterrupted']: true },
 							}),
 						})

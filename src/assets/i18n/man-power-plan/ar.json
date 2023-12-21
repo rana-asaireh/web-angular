@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "you_have_no_permissions":"ليس لديك حق الوصول إلى هذه الصفحة",
         "approval_cycle": "دائرة المعتمدين",
         "move_back_header" : "الرجوع إلى المرحلة السابفة",
         "move_back_body"  : "هل أنت متأكد أنك تريد إرجاع المتقدمين الى {{stage}}",

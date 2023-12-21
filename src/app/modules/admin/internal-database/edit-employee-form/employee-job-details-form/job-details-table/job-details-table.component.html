@@ -80,7 +80,17 @@
 			</td>
 			<td class="text-color table-truncate-cell-lg" [title]="getProjectDetails({item })">
 				{{ getProjectDetails({ item }) }}
-				<span *ngIf="!item.project_name && !item.project_code && !item.project_location">-</span>
+				<span
+					*ngIf="
+						!item.project_name &&
+						!item.project_code &&
+						!item.project_location &&
+						!item.position &&
+						!item.duty &&
+						!item.function
+					"
+					>-</span
+				>
 			</td>
 			<td
 				class="text-color table-truncate-cell-lg"

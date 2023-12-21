@@ -51,6 +51,7 @@
 						[editableMode]="editableMode"
 						[application]="application"
 						(refreshApplicant)="refreshApplicant.emit()"
+						*ngIf="canRecruiterAcceptInterview()"
 					></hyr-interview-action-behalf-of-candidate>
 				</div>
 			</div>
@@ -114,7 +115,7 @@
 					class="d-flex justify-content-end align-items-center col-12 col-lg-5 gap-1 mt-lg-4 p-0"
 				>
 					<hyr-button
-						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
+						*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length && canDoActionOnJobApplication"
 						label="talent_acquisition.view_schedule"
 						size="btn-sm"
 						(clicked)="viewCalendar()"
@@ -147,7 +148,7 @@
 							[formGroup]="evaluationFromGroup"
 							class="px-0 col-lg-6"
 							(checkboxUpdated)="interviewListenerChanged($event, i)"
-							[disabled]="!editableMode"
+							[disabled]="!editableMode || isHiringManagerHasViewOnly"
 						></hyr-dynamic-input-painter>
 					</div>
 					<hyr-dynamic-input-painter
@@ -156,7 +157,7 @@
 						class="w-100"
 						(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 						(dropDownSearch)="searchEvaluationForms($event)"
-						[disabled]="!editableMode"
+						[disabled]="!editableMode || isHiringManagerHasViewOnly"
 						size="md"
 					></hyr-dynamic-input-painter>
 				</div>
@@ -167,7 +168,7 @@
 					[formGroup]="interviewForm"
 					(dropDownSearch)="approversDropdownSearch($event)"
 					(dropDownCleared)="approversDropdownCleared($event)"
-					[disabled]="!editableMode"
+					[disabled]="!editableMode || isHiringManagerHasViewOnly"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
@@ -184,7 +185,7 @@
 						*ngFor="let duration of interviewDurations"
 					>
 						<input
-							[disabled]="!editableMode"
+							[disabled]="!editableMode || isHiringManagerHasViewOnly"
 							ngbButton
 							type="radio"
 							[value]="duration"
@@ -230,13 +231,13 @@
 						*ngFor="let type of interviewTimeType"
 					>
 						<input
-							[disabled]="!editableMode"
+							[disabled]="!editableMode || isHiringManagerHasViewOnly"
 							ngbButton
 							type="radio"
 							[value]="type"
 							(click)="interviewTimeTypeClicked($event)"
 						/>
-						{{ type | translate }}
+						{{ 'talent_acquisition.' + type | translate }}
 					</label>
 				</div>
 				<div class="w-100">
@@ -422,7 +423,7 @@
 						[inputData]="meetingLinkSource"
 						[formGroup]="interviewForm"
 						(checkboxUpdated)="meetingTypeUpdated()"
-						[disabled]="!editableMode"
+						[disabled]="!editableMode || isHiringManagerHasViewOnly"
 					></hyr-dynamic-input-painter>
 					<span
 						*ngIf="

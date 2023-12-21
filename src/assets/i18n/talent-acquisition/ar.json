@@ -1,5 +1,9 @@
 {
     "talent_acquisition": {
+        "move_to_previous_application" : "الذهاب إلى طلب الوظيفة السابقة",
+        "move_to_next_application" :"الذهاب إلى طلب الوظيفة التالية",
+        "next_application_error":"طلب الوظيفة الحالي هو آخر طلب وظيفة",
+        "previous_application_error":"طلب الوظيفة الحالي هو أول طلب وظيفة",
         "get_matched_benefits" : "التحقق من الفوائد المطابقة",
         "is_listener" : "مستمع",
         "suggested_date" : "التواريخ المقترحة ({{time}})",
@@ -295,6 +299,8 @@
         "candidate_moved_to_next_stage_successfully_v1": "تم نقل المرشح إلى المرحلة {{next_stage}} بنجاح",
         "reschedule_interview": "طلب إعادة تعيين موعد المقابلة",
         "one_date_should_be_selected_at_least": "يجب تحديد موعد واحد على الأقل",
+        "fixed": "ثابت",
+        "calender": "التقويم",
         "interview_date_and_time": "تاريخ ووقت المقابلة",
         "invite_candidate": "دعوة المرشح",
         "profile_shared_with_hiring_managers": "مشاركة الملف الشخصي للمرشح مع مدراء التوظيف",

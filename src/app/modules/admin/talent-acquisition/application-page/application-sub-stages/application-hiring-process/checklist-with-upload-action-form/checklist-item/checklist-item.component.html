@@ -121,7 +121,8 @@
 							editableMode &&
 							enabledChecklistItem &&
 							item.input_definition?.type === DYNAMIC_DOCUMENT &&
-							(!item.input_definition?.is_hospital || itemValue?.hospital)
+							(!item.input_definition?.is_hospital || itemValue?.hospital) &&
+							canDoActionOnJobApplication
 						"
 						(clicked)="openDynamicDocumentModal()"
 						size="btn-lg"
