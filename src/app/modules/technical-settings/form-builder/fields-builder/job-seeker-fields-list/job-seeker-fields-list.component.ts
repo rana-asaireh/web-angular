@@ -113,27 +113,6 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 		inputConfigModalReference.componentInstance.disableOnEdit = true;
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showWithBar = true;
-		inputConfigModalReference.componentInstance.availableDropdownValues = [
-			DROPDOWN_VALUES.SECTORS,
-			DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-			DROPDOWN_VALUES.COUNTRIES,
-			DROPDOWN_VALUES.CITIES,
-			DROPDOWN_VALUES.UNIVERSITIES,
-			DROPDOWN_VALUES.EDUCATION_LEVELS,
-			DROPDOWN_VALUES.STUDY_MAJORS,
-			DROPDOWN_VALUES.EXPERIENCE_LEVELS,
-			DROPDOWN_VALUES.GENDERS,
-			DROPDOWN_VALUES.MARITAL_STATUSES,
-			DROPDOWN_VALUES.VISA_STATUSES,
-			DROPDOWN_VALUES.SKILLS,
-			DROPDOWN_VALUES.HIRING_TYPES,
-			DROPDOWN_VALUES.LOCATIONS,
-			DROPDOWN_VALUES.HIRING_SOURCES,
-			DROPDOWN_VALUES.LANGUAGES,
-			DROPDOWN_VALUES.NOTICE_PERIODS,
-			DROPDOWN_VALUES.EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES,
-			DROPDOWN_VALUES.CURRENCIES,
-		];
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
 			.map((inputType: string) => {

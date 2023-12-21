@@ -12,6 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
 import {
 	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
@@ -62,7 +63,26 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			isSearchable: true,
 		},
 	});
-	dropdownValues!: InputBase<string>;
+	dropdownValues: InputBase<string> = new Dropdown({
+		key: 'dropdownValues',
+		label: 'settings.form_builder.dropdown_values',
+		options: (this.availableDropdownValues?.length
+			? this.availableDropdownValues
+			: Object.values(DROPDOWN_VALUES_INPUTS)
+		).map((value: string, index: number) => {
+			return {
+				id: index,
+				key: value,
+				value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(value)}`),
+			};
+		}),
+		validation: {
+			required: true,
+		},
+		config: {
+			isSearchable: true,
+		},
+	});
 	acceptedUploadTypes: InputBase<string> = new Dropdown({
 		key: 'accepted_upload_types',
 		label: 'settings.form_builder.accepted_types',
@@ -278,26 +298,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		this.dropdownValues = new Dropdown({
-			key: 'dropdownValues',
-			label: 'settings.form_builder.dropdown_values',
-			options: (this.availableDropdownValues?.length
-				? this.availableDropdownValues
-				: Object.values(DROPDOWN_VALUES)
-			).map((value: string, index: number) => {
-				return {
-					id: index,
-					key: value,
-					value: this.translateService.instant(`settings.dropdown_values.${convertCamelToSnake(value)}`),
-				};
-			}),
-			validation: {
-				required: true,
-			},
-			config: {
-				isSearchable: true,
-			},
-		});
 		this.initializeForm();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
