@@ -43,7 +43,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showWithCheckbox = false;
 	@Input() defaultCheckboxLabel!: string;
 	@Input() disableOnEdit = false;
-	@Input() availableDropdownValues: string[] = [];
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -66,10 +65,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
-		options: (this.availableDropdownValues?.length
-			? this.availableDropdownValues
-			: Object.values(DROPDOWN_VALUES_INPUTS)
-		).map((value: string, index: number) => {
+		options: Object.values(DROPDOWN_VALUES_INPUTS).map((value: string, index: number) => {
 			return {
 				id: index,
 				key: value,
