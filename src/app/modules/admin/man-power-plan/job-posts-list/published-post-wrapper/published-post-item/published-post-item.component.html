@@ -11,24 +11,27 @@
 				></hyr-job-actions>
 			</div>
 			<div
-				class="d-flex flex-wrap no-gutters justify-content-between row-gap-1 align-items-center mt-1 text-left"
+				class="d-flex flex-wrap flex-lg-nowrap no-gutters justify-content-between row-gap-1 align-items-center mt-1 text-left"
 			>
 				<div
 					[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost.basic_details.title"
-					class="fs-17 text-capitalize cursor-pointer tooltip-lg-none text-truncate-lg-one-line word-break-all w-lg-100 align-self-baseline col-lg mr-lg-4"
+					class="fs-17 text-capitalize cursor-pointer tooltip-lg-none text-truncate-lg-one-line word-break-all w-100 align-self-baseline"
 					(click)="showDetails()"
 				>
 					{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
 				</div>
 
 				<div
-					class="d-flex flex-wrap flex-column flex-lg-row align-items-lg-center gap-1 justify-content-lg-end w-lg-100 align-self-baseline"
+					class="d-flex flex-wrap flex-column flex-lg-row align-items-lg-center gap-1 justify-content-lg-end w-100 align-self-baseline"
 				>
 					<hyr-job-post-pretty-status
 						[status]="jobPost.latest_status.status"
 						[showInRow]="true"
 					></hyr-job-post-pretty-status>
-					<div class="d-flex flex-wrap no-gutters font-weight-bold fs-16" *ngIf="jobPost.last_stage">
+					<div
+						class="d-flex flex-wrap flex-lg-nowrap no-gutters font-weight-bold fs-16"
+						*ngIf="jobPost.last_stage"
+					>
 						<span class="text-headings col-auto mr-1">{{ 'agency.last_stage' | translate }}:</span>
 						<span
 							class="text-color text-truncate-lg-one-line tooltip-lg-none text-wrap last-stage-container w-lg-100"
