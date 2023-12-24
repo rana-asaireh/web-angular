@@ -31,10 +31,9 @@ export class DashboardV2Service {
 	allData?: any;
 	allDataObservable$ = new Subject();
 
-	openJobApplicationsModal(title: string): NgbModalRef {
+	openJobApplicationsModal(title: string, subTitle = '_jobs'): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
-		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
-
+		modal.componentInstance.title = 'dashboard.' + title + subTitle;
 		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
 		modal.componentInstance.columns = [
 			{
