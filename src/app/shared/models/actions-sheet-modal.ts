@@ -7,5 +7,6 @@ export interface SheetModalActionItem {
 	color?: string;
 	isAllowed?: boolean;
 	buttonType?: buttonType;
+	rotateIcon?: boolean;
 }
 export type SheetModalActionsList = SheetModalActionItem[];

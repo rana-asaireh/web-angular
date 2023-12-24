@@ -6,8 +6,15 @@
 			*ngFor="let action of actionsList"
 			(click)="actionClickedFunction(action)"
 		>
-			<i [ngClass]="[action.icon, action.color ? action.color : 'text-color']" class="mr-3 fs-17"></i
-			><span class="fs-15">{{ action.label | translate }}</span>
+			<i
+				[ngClass]="[
+					action.icon,
+					action.color ? action.color : 'text-color',
+					action.rotateIcon ? 'transform-180' : ''
+				]"
+				class="mr-3 fs-17"
+			></i>
+			<span class="fs-15">{{ action.label | translate }}</span>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>
