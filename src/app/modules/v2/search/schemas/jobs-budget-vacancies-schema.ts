@@ -6,21 +6,8 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 	{
 		key: 'status',
-		label: 'Status',
+		label: '',
 		filter_inputs: [
-			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				key: 'availability_status',
-				label: 'status',
-				multiple: true,
-				options: [],
-				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-				answer: [],
-			},
 			{
 				config: {
 					checkboxListClasses: 'flex-column filter-style-wrapper',
