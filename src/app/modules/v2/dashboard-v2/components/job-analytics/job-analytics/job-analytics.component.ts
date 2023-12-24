@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { getDashboardSchema } from '@v2/search/schemas/dashboard-schema';
@@ -260,7 +260,6 @@ export class JobAnalyticsComponent implements OnInit {
 	};
 
 	constructor(
-		private router: Router,
 		private dashboardV2Service: DashboardV2Service,
 		private currentUserService: CurrentUserService,
 		public route: ActivatedRoute,
@@ -492,14 +491,15 @@ export class JobAnalyticsComponent implements OnInit {
 			{ ...this.route.snapshot.queryParams, ...paramObject },
 			data.wantedKey,
 		);
+		this.getSectionsParams();
 	}
 
 	showComponentTemplate(data: { dependentInput: DynamicInput; equalValueToHide: string[] }): boolean {
 		return data.equalValueToHide.includes(this.formGroup?.value?.[data.dependentInput.key]);
 	}
 
-	redirectTo(path: string): void {
-		this.router.navigateByUrl('/admin/dashboard/' + path);
+	getSectionParams({ sectionKey }: { sectionKey?: string }): Object {
+		return { ...this.route.snapshot.queryParams, ...((sectionKey && this.sectionsParams[sectionKey]) || {}) };
 	}
 
 	openDashboardModal(status: string): void {
@@ -813,7 +813,7 @@ export class JobAnalyticsComponent implements OnInit {
 			},
 			vacancyAnalysisParams: {
 				vacancy_analysis_type: vacancy_analysis_type || 'city',
-				...(vacancy_analysis_year === 'custom' && { vacancy_analysis_year }),
+				...(vacancy_analysis_year && { vacancy_analysis_year }),
 			},
 			currentHiringStatusParams: {
 				...(hiring_status_stage_template && { hiring_status_stage_template }),

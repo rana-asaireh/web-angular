@@ -182,14 +182,19 @@
 							></hyr-dynamic-input-painter>
 						</div>
 						<div class="flex-grow-1 px-1">
-							<hyr-button
-								label="man_power_plan.details"
-								size="btn-md"
-								type="btn-secondary"
-								(clicked)="redirectTo('vacancy-details')"
-								[block]="true"
+							<a
+								routerLink="/admin/dashboard/job-analytics/vacancy-details"
+								[queryParams]="getSectionParams({ sectionKey: 'vacancyAnalysisParams' })"
+								class="d-block w-100 text-decoration-none"
 							>
-							</hyr-button>
+								<hyr-button
+									label="man_power_plan.details"
+									size="btn-md"
+									type="btn-secondary"
+									[block]="true"
+								>
+								</hyr-button>
+							</a>
 						</div>
 					</div>
 				</div>
@@ -257,13 +262,14 @@
 					></hyr-analytics-info-card>
 				</div>
 				<div class="d-flex justify-content-between align-items-baseline mt-3">
-					<h6 class="mb-3">{{ 'dashboard.top_keywords_searched' | translate }}</h6>
-					<hyr-button
-						label="others.more"
-						type="btn-secondary"
+					<h6 class="mt-4 mb-5">{{ 'dashboard.top_keywords_searched' | translate }}</h6>
+					<a
 						routerLink="/admin/dashboard/job-analytics/top-key-words-searched"
-						size="btn-md"
-					></hyr-button>
+						[queryParams]="getSectionParams({})"
+						class="text-decoration-none"
+					>
+						<hyr-button label="others.more" type="btn-secondary" size="btn-md"></hyr-button>
+					</a>
 				</div>
 				<hyr-analysis-bars
 					[analysisItem]="allData"
@@ -286,7 +292,7 @@
 					{{ 'dashboard.jobs_vs_applications_v2' | translate }}
 				</p>
 				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2">
-					<div class="col-12 col-lg-6 col-xl-5 col-xxl-4 px-2">
+					<div class="col-12 col-lg-auto px-2">
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsFilter"
 							[formGroup]="formGroup"
@@ -294,7 +300,7 @@
 						></hyr-dynamic-input-painter>
 					</div>
 					<div
-						class="col-12 col-lg-4 col-xl-2 px-2"
+						class="col-12 col-lg-auto px-2 year-input"
 						[ngClass]="[
 							showComponentTemplate({
 								dependentInput: applicationStatsFilter,
@@ -313,7 +319,7 @@
 					</div>
 
 					<div
-						class="col-12 col-lg-6 col-xl-5 col-xxl-4"
+						class="col-12 col-lg-auto"
 						[ngClass]="[
 							showComponentTemplate({
 								dependentInput: applicationStatsFilter,
@@ -364,7 +370,8 @@
 							count: allData?.jobs_vs_applications?.total_number_of_views,
 							description: 'dashboard.total_no_of_job_views',
 							countTextColor: 'text-heading',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -372,7 +379,8 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.job_applications,
 							description: 'dashboard.total_no_of_applications',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -380,7 +388,8 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.avg_views_per_job_post,
 							description: 'dashboard.avg_no_of_views_job',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -388,7 +397,8 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.avg,
 							description: 'dashboard.avg_no_of_applications_job',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -398,7 +408,8 @@
 							count: allData?.jobs_vs_applications?.application_ratio,
 							description: 'dashboard.applications_ratio',
 							postfix: '%',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 				</div>
@@ -739,7 +750,13 @@
 			<hyr-primary-card-wrapper>
 				<ng-template #headerTemplate>
 					<p class="m-0 font-weight-bolder">{{ 'dashboard.recruitment_conversions' | translate }}</p>
-					<hyr-button label="others.more" (clicked)="redirectTo('recruiter-conversions')"></hyr-button>
+					<a
+						routerLink="/admin/dashboard/job-analytics/recruiter-conversions"
+						[queryParams]="getSectionParams({ sectionKey: '' })"
+						class="text-decoration-none"
+					>
+						<hyr-button label="others.more"></hyr-button>
+					</a>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<div class="d-flex row-gap-3 flex-wrap flex-xl-nowrap no-gutters">

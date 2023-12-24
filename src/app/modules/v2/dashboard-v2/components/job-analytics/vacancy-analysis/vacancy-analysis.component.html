@@ -8,13 +8,13 @@
 		></hyr-bread-crumbs>
 
 		<div class="col-6">
-			<hyr-search-input [canShowSearch]="true" (resetSearch)="reset($event)"></hyr-search-input>
+			<hyr-search-input [canShowSearch]="true" (resetSearch)="reset($event)" [value]="term"></hyr-search-input>
 		</div>
 
 		<table class="table text-left" *ngIf="VacancyAnalysisList?.docs?.length">
 			<tr>
 				<th scope="col" class="text-headings table-header-item col-5">
-					{{ 'dashboard.country_name' | translate }}
+					{{ isCountry ? 'dashboard.country_name' : ('dashboard.city_name' | translate) }}
 				</th>
 				<th scope="col" class="text-headings table-header-item with-icon">
 					{{ 'dashboard.filled_vacancies_v1' | translate }}
