@@ -121,6 +121,7 @@ export const EXPORTABLE_FIELD_TYPE = {
 	JOB_POST: 'job-post',
 	JOB_APPLICATION: 'job-application',
 };
+export const JOB_SEEKER = 'job_seeker';
 export const JOB_POST_GENERAL = {
 	ORG_STRUCT_DROPDOWN: 'orgStructDropdown',
 	CREATED_AT: 'created_at:-1',

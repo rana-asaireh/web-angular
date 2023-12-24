@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { ALPHA_NUM_REGEX, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ALPHA_NUM_REGEX, JOB_SEEKER, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
@@ -122,8 +122,8 @@ export class ListComponent implements OnInit, OnChanges {
 			max: 100,
 		};
 		this.nameConfig = {
-			custom_hint: 'validation.alpha_num_hint'
-		}
+			custom_hint: 'validation.alpha_num_hint',
+		};
 	}
 
 	loadItems(): void {
@@ -329,6 +329,9 @@ export class ListComponent implements OnInit, OnChanges {
 								};
 							} else {
 								objectToSave.translations[key][this.type] = result.translations?.[key];
+								this.type === JOB_SEEKER
+									? (objectToSave.job_seeker = result.translations?.EN || item.name)
+									: '';
 							}
 						});
 						if (!objectToSave.translations) {
