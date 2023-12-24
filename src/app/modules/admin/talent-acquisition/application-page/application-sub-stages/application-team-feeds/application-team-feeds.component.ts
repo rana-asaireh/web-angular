@@ -9,6 +9,7 @@ import { TalentAcquisitionService } from '../../../services/talent-acquisition.s
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-application-team-feeds',
@@ -50,7 +51,9 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 	}
 
 	initRoles() {
-		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
+		this.canDoActionOnJobApplication =
+			this.currentUserService.canDoActionOnJobApplication() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}
 
 	onSubmit(): void {
