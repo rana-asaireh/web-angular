@@ -158,9 +158,6 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			(emailAction: CustomEmail) =>
 				emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && emailAction.send_to === USER_ACTION.CANDIDATE,
 		)?.email_list?.[0]?.email as AlertTemplate;
-		console.log(medicalCheckupCandidateCustomEmail);
-		console.log(medicalCheckupHospitalCustomEmail);
-		console.log(itemObject);
 		this.form?.patchValue({
 			incharge_custom_email_enabled: !!inchargeCustomEmail,
 			incharge_level2_custom_email_enabled: !!inchargeLevel2CustomEmail,
