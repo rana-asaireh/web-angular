@@ -4,6 +4,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { SOCIAL_MEDIA_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-social-media-form',
@@ -49,6 +50,7 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.facebook_url_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.FACEBOOK,
 		},
 		config: {
 			hideTopLabel: true,
@@ -63,6 +65,7 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.linkedin_url_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.LINKEDIN,
 		},
 		config: {
 			hideTopLabel: true,
@@ -77,6 +80,7 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.twitter_url_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.TWITTER,
 		},
 		config: {
 			hideTopLabel: true,
@@ -90,6 +94,7 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.skype_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
 		},
 		config: {
 			hideTopLabel: true,
