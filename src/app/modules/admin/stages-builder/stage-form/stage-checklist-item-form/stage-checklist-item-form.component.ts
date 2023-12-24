@@ -716,7 +716,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 				new FormControl(
 					(this.itemObject.custom_emails?.find(
 						(emailAction: CustomEmail) =>
-							emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.HOSPITAL,
+							emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP &&
+							emailAction.send_to === USER_ACTION.HOSPITAL,
 					)?.email_list?.[0]?.email as AlertTemplate)?._id,
 				),
 			);
@@ -725,7 +726,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 				new FormControl(
 					(this.itemObject.custom_emails?.find(
 						(emailAction: CustomEmail) =>
-							emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.CANDIDATE,
+							emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP &&
+							emailAction.send_to === USER_ACTION.CANDIDATE,
 					)?.email_list?.[0]?.email as AlertTemplate)?._id,
 				),
 			);

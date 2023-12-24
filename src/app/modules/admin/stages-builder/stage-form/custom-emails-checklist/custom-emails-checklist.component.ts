@@ -151,12 +151,16 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.SHARE_WITH_AGENCY,
 		)?.email_list?.[0]?.email as AlertTemplate;
 		const medicalCheckupHospitalCustomEmail = itemObject.custom_emails?.find(
-			(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.HOSPITAL,
+			(emailAction: CustomEmail) =>
+				emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && emailAction.send_to === USER_ACTION.HOSPITAL,
 		)?.email_list?.[0]?.email as AlertTemplate;
 		const medicalCheckupCandidateCustomEmail = itemObject.custom_emails?.find(
-			(emailAction: CustomEmail) => emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && USER_ACTION.CANDIDATE,
+			(emailAction: CustomEmail) =>
+				emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && emailAction.send_to === USER_ACTION.CANDIDATE,
 		)?.email_list?.[0]?.email as AlertTemplate;
-
+		console.log(medicalCheckupCandidateCustomEmail);
+		console.log(medicalCheckupHospitalCustomEmail);
+		console.log(itemObject);
 		this.form?.patchValue({
 			incharge_custom_email_enabled: !!inchargeCustomEmail,
 			incharge_level2_custom_email_enabled: !!inchargeLevel2CustomEmail,
