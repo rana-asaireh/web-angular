@@ -222,7 +222,9 @@
 						<div *ngIf="isStatusPending && pendingApprover" class="font-italic text-gray-light2 mb-1">
 							<span>
 								{{ 'talent_acquisition.pending' | translate }}
-								{{ pendingApprover?.approver?.full_name }}
+								{{
+									pendingApprover.approver | joinArray: 'full_name':('others.comma' | translate) + ' '
+								}}
 							</span>
 						</div>
 
@@ -232,7 +234,7 @@
 						>
 							<span class="mb-1">
 								{{ 'talent_acquisition.last_approved_by' | translate }}
-								{{ approvedApprover?.approver?.full_name }}
+								{{ approvedApprover?.action_by?.full_name }}
 							</span>
 							<span class="mb-1">
 								{{ 'talent_acquisition.on' | translate }}
@@ -246,7 +248,7 @@
 						>
 							<span class="mb-1">
 								{{ 'talent_acquisition.rejected_by' | translate }}
-								{{ rejectedApprover?.approver?.full_name }}
+								{{ rejectedApprover?.action_by?.full_name }}
 							</span>
 							<span>
 								{{ 'talent_acquisition.on' | translate }}
