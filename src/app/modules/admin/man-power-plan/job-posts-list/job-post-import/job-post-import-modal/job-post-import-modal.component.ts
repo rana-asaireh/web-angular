@@ -88,7 +88,7 @@ export class JobPostImportModalComponent implements OnInit {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
 				hideTopLabel: true,
-				icon: 'upload_file',
+				icon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					return this.validateJobPostsFile(file);
 				},
