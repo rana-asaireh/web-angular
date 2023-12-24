@@ -142,7 +142,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						? this.inputData.placeholder
 						: this.inputData.config?.translationsPrefix
 						? 'enter'
-						: 'others.enter',
+						: 'others.enter_v2',
 					config: {
 						isDisabled: this.disabled,
 						...this.inputData?.config,

@@ -18,7 +18,7 @@ export class FolderModalComponent implements OnInit {
 	folderName: DynamicInput = {
 		key: 'folderName',
 		value: '',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		label: 'talent_acquisition.folder_name',
 		validations: {
