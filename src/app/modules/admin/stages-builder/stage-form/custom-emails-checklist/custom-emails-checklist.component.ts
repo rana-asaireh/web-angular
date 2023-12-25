@@ -50,6 +50,14 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			hideTopLabel: true,
 		},
 	};
+	inchargeCandidateLevel2CustomEmailCheckbox: DynamicInput = {
+		key: 'incharge_candidate_level2_custom_email_enabled',
+		label: 'settings.stages_builder.incharge_candidate_second_level_custom_email_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	agencyCustomEmailCheckbox: DynamicInput = {
 		key: 'agency_custom_email_enabled',
 		label: 'settings.stages_builder.agency_custom_email_enabled',
@@ -77,6 +85,13 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		key: 'move_next_stage_candidate_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		label: 'settings.stages_builder.move_next_stage_candidate_custom_email',
+		options: [],
+		config: {},
+	};
+	inchargeCandidateLevel2CandidateCustomEmail: DynamicInput = {
+		key: 'incharge_level2_candidate_custom_email',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		label: 'settings.stages_builder.incharge_second_level_candidate_custom_email',
 		options: [],
 		config: {},
 	};
@@ -113,6 +128,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			this.moveNextStageInchargeSecondLevelCustomEmail.options = this.customEmailsOptions;
 			this.medicalCheckupCandidateCustomEmail.options = this.customEmailsOptions;
 			this.medicalCheckupHospitalCustomEmail.options = this.customEmailsOptions;
+			this.inchargeCandidateLevel2CandidateCustomEmail.options = this.customEmailsOptions;
 			if (this.itemObject) {
 				this.patchValue(this.itemObject);
 			}
@@ -158,6 +174,11 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			(emailAction: CustomEmail) =>
 				emailAction.action === EMAIL_ACTION.MEDICAL_CHECKUP && emailAction.send_to === USER_ACTION.CANDIDATE,
 		)?.email_list?.[0]?.email as AlertTemplate;
+		const incharegeLevel2CandidateCustomEmail = itemObject.custom_emails?.find(
+			(emailAction: CustomEmail) =>
+				emailAction.action === EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2 &&
+				emailAction.send_to === USER_ACTION.CANDIDATE,
+		)?.email_list?.[0]?.email as AlertTemplate;
 		this.form?.patchValue({
 			incharge_custom_email_enabled: !!inchargeCustomEmail,
 			incharge_level2_custom_email_enabled: !!inchargeLevel2CustomEmail,
@@ -171,6 +192,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			),
 			medical_checkup_hospital_custom_email: medicalCheckupHospitalCustomEmail?._id,
 			medical_checkup_candidate_custom_email: medicalCheckupCandidateCustomEmail?._id,
+			incharge_level2_candidate_custom_email: incharegeLevel2CandidateCustomEmail?._id,
 		});
 		this.addCurrentOption(this.sharedWithAgencyCustomEmail, sharedWithAgencyCustomEmail);
 		this.addCurrentOption(this.moveNextStageInchargeCustomEmail, inchargeCustomEmail);
@@ -178,6 +200,7 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 		this.addCurrentOption(this.moveNextStageCandidateCustomEmail, moveToNextStageCandidateCustomEmail);
 		this.addCurrentOption(this.medicalCheckupHospitalCustomEmail, medicalCheckupHospitalCustomEmail);
 		this.addCurrentOption(this.medicalCheckupCandidateCustomEmail, medicalCheckupCandidateCustomEmail);
+		this.addCurrentOption(this.inchargeCandidateLevel2CandidateCustomEmail, incharegeLevel2CandidateCustomEmail);
 		this.keyReference = Math.random();
 	}
 

@@ -30,8 +30,7 @@
 			(form.value.uploadFromCandidate && (!form.value.two_way_upload || !form.value.document)) ||
 			(form.value.two_way_upload &&
 				form.value.document &&
-				form.value.level1_incharge?.includes(IN_CHARGE.CANDIDATE)) ||
-			form.value.level2_incharge?.includes(IN_CHARGE.CANDIDATE)
+				form.value.level1_incharge?.includes(IN_CHARGE.CANDIDATE))
 		"
 	>
 		<hyr-dynamic-input-painter
@@ -43,6 +42,28 @@
 		<hyr-dynamic-input-painter
 			*ngIf="form?.value?.incharge_candidate_custom_email_enabled"
 			[inputData]="moveNextStageCandidateCustomEmail"
+			[formGroup]="form"
+			[keyReference]="keyReference"
+		>
+		</hyr-dynamic-input-painter>
+	</div>
+	<div
+		class="col-12 col-md-6"
+		*ngIf="
+			form.value.two_way_upload &&
+			form.value.document &&
+			form.value.level2_incharge?.includes(IN_CHARGE.CANDIDATE)
+		"
+	>
+		<hyr-dynamic-input-painter
+			[inputData]="inchargeCandidateLevel2CustomEmailCheckbox"
+			[formGroup]="form"
+			[keyReference]="keyReference"
+		>
+		</hyr-dynamic-input-painter>
+		<hyr-dynamic-input-painter
+			*ngIf="form?.value?.incharge_candidate_level2_custom_email_enabled"
+			[inputData]="inchargeCandidateLevel2CandidateCustomEmail"
 			[formGroup]="form"
 			[keyReference]="keyReference"
 		>

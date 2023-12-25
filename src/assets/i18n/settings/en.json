@@ -1226,6 +1226,8 @@
         "incharge_custom_email_enabled" : "Moved to Next Stage for Incharge Custom Emails",
         "incharge_level2_custom_email_enabled" : "Moved to Next Stage Level 2 for Incharge Custom Emails",
         "incharge_candidate_custom_email_enabled" : "Moved to Next Stage for Candidate Custom Emails",
+        "incharge_candidate_second_level_custom_email_enabled" : "Incharge Candidate Level 2 Custom Email",   
+        "incharge_second_level_candidate_custom_email" : "Candidate",   
         "email" : "Email Template",
         "action" : "Action",
         "document_file_upload" : "Document file upload",

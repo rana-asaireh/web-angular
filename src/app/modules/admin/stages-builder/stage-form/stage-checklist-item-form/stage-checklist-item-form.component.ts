@@ -779,6 +779,27 @@ export class StageChecklistItemFormComponent implements OnInit {
 					),
 				),
 			);
+
+			this.form.addControl(
+				'incharge_candidate_level2_custom_email_enabled',
+				new FormControl(
+					!!this.itemObject.custom_emails?.find(
+						(emailAction: CustomEmail) =>
+							emailAction.action === EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2 &&
+							emailAction.send_to === USER_ACTION.CANDIDATE,
+					),
+				),
+			);
+			this.form.addControl(
+				'incharge_level2_candidate_custom_email',
+				new FormControl(
+					(this.itemObject.custom_emails?.find(
+						(emailAction: CustomEmail) =>
+							emailAction.action === EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2 &&
+							emailAction.send_to === USER_ACTION.CANDIDATE,
+					)?.email_list?.[0]?.email as AlertTemplate)?._id,
+				),
+			);
 		}
 	}
 
@@ -1178,25 +1199,16 @@ export class StageChecklistItemFormComponent implements OnInit {
 			(this.form?.value?.incharge_candidate_custom_email_enabled && this.form.value?.uploadFromCandidate) ||
 			(this.form?.value?.document &&
 				this.form?.value?.two_way_upload &&
-				(this.form?.value.level2_incharge.includes(IN_CHARGE.CANDIDATE) ||
-					this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE)) &&
+				this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE) &&
 				this.form.value?.move_next_stage_candidate_custom_email)
 		) {
-			let level = 1;
-			if (
-				this.form.value?.document &&
-				this.form.value?.two_way_upload &&
-				this.form.value.level2_incharge.includes(IN_CHARGE.CANDIDATE)
-			) {
-				level = 2;
-			}
 			customEmail.push({
 				action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
 				send_to: USER_ACTION.CANDIDATE,
 				email_list: [
 					{
 						email: this.form.value.move_next_stage_candidate_custom_email,
-						level,
+						level: 1,
 					},
 				],
 			});
@@ -1255,6 +1267,23 @@ export class StageChecklistItemFormComponent implements OnInit {
 					],
 				});
 			}
+		}
+		if (
+			this.form?.value.two_way_upload &&
+			this.form?.value.document &&
+			this.form?.value.level2_incharge?.includes(IN_CHARGE.CANDIDATE) &&
+			this.form?.value.incharge_candidate_level2_custom_email_enabled
+		) {
+			customEmail.push({
+				action: EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2,
+				send_to: USER_ACTION.CANDIDATE,
+				email_list: [
+					{
+						email: this.form.value.incharge_level2_candidate_custom_email,
+						level: 2,
+					},
+				],
+			});
 		}
 
 		const approverEmailsList: { email: string; level: number }[] = [];
