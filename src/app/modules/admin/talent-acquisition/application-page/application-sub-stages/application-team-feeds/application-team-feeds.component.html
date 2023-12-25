@@ -21,7 +21,7 @@
 		</div>
 	</div>
 
-	<div class="px-3 pb-3">
+	<div class="px-3 pb-3" *ngIf="canDoActionOnJobApplication">
 		<form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
 			<div class="font-weight-bold">
 				{{ 'talent_acquisition.add_new_notes' | translate }}

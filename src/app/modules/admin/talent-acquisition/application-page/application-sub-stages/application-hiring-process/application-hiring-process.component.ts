@@ -78,6 +78,7 @@ import {
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -148,6 +149,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
 	isInviewsInActive = true;
+	canDoActionOnJobApplication = false;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
 
@@ -169,6 +171,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private checklistItemService: ChecklistItemService,
 		private ref: ChangeDetectorRef,
 		private inviewsService: InviewsService,
+		private router: Router,
 	) {}
 
 	loadChecklistValues(): void {
@@ -204,9 +207,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (this.application._id && this.currentStage._id) {
 			this.loadChecklistValues();
 		}
+		this.initRoles();
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	getInterviewSlotDetails(): void {
@@ -559,6 +567,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					},
 				);
 				this.closeModal();
+				this.router.navigate([], { queryParams: {} });
 				this.refreshApplicant.emit({});
 			},
 			_ => {
@@ -588,6 +597,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 									delay: TOAST_DEFAULT_DELAY,
 								},
 							);
+							this.router.navigate([], { queryParams: {} });
 							this.refreshApplicant.emit({});
 						},
 						() => {
@@ -685,6 +695,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	submitMoveToStage(): void {
+		this.router.navigate([], { queryParams: {} });
 		this.refreshApplicant.emit({});
 		this.isLoading = false;
 	}

@@ -15,6 +15,7 @@ export class ApplicantDetailsGuard implements CanActivate {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		) {
 			return true;

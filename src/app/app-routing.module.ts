@@ -22,6 +22,7 @@ import { CareerFairGuard } from './app-guards/career-fair-guard/career-fair-guar
 import { PrivacyComponent } from '@v2/static-pages/privacy/privacy.component';
 import { TermsOfServiceComponent } from '@v2/static-pages/terms-of-service/terms-of-service.component';
 import { InviewsGuard } from '@v2/inviews/guards/inviews.guard';
+import { PermissionWarningComponent } from './modules/admin/permission-warning/permission-warning.component';
 import { IsNotSiteManagerSystemGuard } from './app-guards/not-siteManager-system-guard/not-siteManager-system.guard';
 import { IsDefaultSystemGuard } from './app-guards/Is-default-system-guard/Is-default-system-guard.guard';
 
@@ -213,6 +214,10 @@ const routes: Routes = [
 				loadChildren: () =>
 					import('./modules/v2/multi-Employer/multi-employer.module').then(m => m.MultiEmployerModule),
 				canActivate: [IsSiteManagerGuard],
+			},
+			{
+				path: 'no-permission',
+				component: PermissionWarningComponent,
 			},
 		],
 	},

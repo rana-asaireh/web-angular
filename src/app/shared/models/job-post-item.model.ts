@@ -109,6 +109,7 @@ export interface JobPost {
 	questionnaire: any;
 	current_approvers: string[];
 	scoring_criteria_clone: SortingCriteriaModel[];
+	scoring_criteria_size: number;
 	comment: {
 		_id: string;
 		by: {

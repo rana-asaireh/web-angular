@@ -116,6 +116,7 @@ export const LOGIN_PROVIDERS = {
 	LINKEDIN: 'linkedin',
 	SSO: 'sso',
 	UAE_PASS: 'uaepass',
+	SAML_SSO: 'saml sso',
 };
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const EXPORTABLE_FIELD_TYPE = {
@@ -196,3 +197,8 @@ export const CALENDAR_EVENTS_COLORS = [
 	'#C18ADB',
 	'#DB8ABD',
 ];
+
+export const JOB_APPLICATION_NAVIGATION = {
+	NEXT: 'next',
+	PREVIOUS: 'previous',
+};

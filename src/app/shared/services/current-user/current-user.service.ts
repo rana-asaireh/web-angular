@@ -9,7 +9,13 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { WebsiteSettingsService } from '../website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import {
+	ADMIN_ROLES,
+	FIXED_ROLES,
+	FIXED_ROLES_KEYS,
+	ROLES_NAVIGATIONS,
+	ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS,
+} from '@shared/constants/roles';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
@@ -30,6 +36,7 @@ export class CurrentUserService {
 	isDynamicRegistrationForm = false;
 	websiteSettingsService: WebsiteSettingsService | null = null;
 	defaultLanguage = '';
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private localStorageService: LocalStorageService,
@@ -41,6 +48,7 @@ export class CurrentUserService {
 		setTimeout(() => {
 			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
 			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+				this.websiteSettings = settings;
 				this.defaultLanguage = settings.default_language;
 			});
 		});
@@ -324,7 +332,19 @@ export class CurrentUserService {
 				) {
 					return '/admin/man-power-plan';
 				} else {
-					return '/admin/dropdown-values/job-seeker/sectors';
+					const path: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(role =>
+						this.hasPermission(role[0]),
+					)?.[1];
+					if (path) {
+						return path;
+					} else {
+						const link: string | undefined = Object.entries(ROLES_NAVIGATIONS_FROM_WEBSITE_SETTINGS).find(
+							role =>
+								(this.websiteSettings[role[1].key] || this.websiteSettings[role[1].key]?.enabled) &&
+								this.hasPermission(role[0]),
+						)?.[1].link;
+						return link || '/admin/no-permission';
+					}
 				}
 			case USER_TYPES.JOB_SEEKER:
 				if (this.isProfileCompleted()) {
@@ -393,6 +413,14 @@ export class CurrentUserService {
 		currentUserData.user.multi_factor_authentication_enabled = isMfaEnabled;
 		const rememberMe = !!currentUserData;
 		this.setUserData(currentUserData, rememberMe);
+	}
+
+	canDoActionOnJobApplication(): boolean {
+		return (
+			this.isSuperAdmin() ||
+			this.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+		);
 	}
 
 	/**

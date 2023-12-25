@@ -40,6 +40,10 @@ export const apiPaths = {
 		me: environment.apiPath + '/me',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
+		saml: {
+			getLoginUrl: environment.apiPath + '/auth/saml',
+			login: environment.apiPath + '/auth/saml-login',
+		},
 	},
 	admin: {
 		users: {
@@ -487,6 +491,7 @@ export const apiPaths = {
 			bookInterview: `${environment.apiPath}/interview-slots/book-interview`,
 			rejectInterview: `${environment.apiPath}/interview-slots/reject-interview`,
 			getApplication: `${environment.apiPath}/job-applications/{id}`,
+			getNextApplication: `${environment.apiPath}/job-applications/{id}/navigate`,
 			candidateHistory: `${environment.apiPath}/job-seeker/{id}/application-history`,
 			moveToStage: `${environment.apiPath}/job-applications/{id}/move-to-stage`,
 			backToStage: `${environment.apiPath}/job-applications/{id}/back-to-stage`,

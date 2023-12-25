@@ -180,7 +180,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	loadData(): void {
 		this.isLoading = true;
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
+			this.orgStructureService.getCurrentUserOrgStructures({ deleted: false }),
 			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),

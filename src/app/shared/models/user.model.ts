@@ -44,6 +44,7 @@ export interface User {
 	is_site_manager: boolean;
 	uae_pass_profile_id?: string;
 	is_user_switched?: boolean;
+	fixed_user?: boolean;
 	employer?: {
 		employer_info: Omit<Employer, 'employer_company'>;
 	};

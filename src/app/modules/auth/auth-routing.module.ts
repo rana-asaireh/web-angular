@@ -12,6 +12,7 @@ const routes: Routes = [
 	{ path: '', component: LoginComponent },
 	{ path: 'sso', component: LoginComponent },
 	{ path: 'uae-pass', component: LoginComponent },
+	{ path: 'saml', component: LoginComponent },
 	{ path: 'confirm/:confirmation-token', component: LoginComponent },
 	{ path: 'signup', component: SignupTypeComponent, canActivate: [IsMultiEmployerSystemGuard] },
 	{ path: 'employer/signup', component: EmployerSignupComponent, canActivate: [IsMultiEmployerSystemGuard] },

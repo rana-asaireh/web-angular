@@ -14,6 +14,7 @@
 			"
 		>
 			<hyr-offer-details-form
+				*ngIf="canDoActionOnJobApplication"
 				[editableMode]="editableMode"
 				[applicationId]="applicationId"
 				[jobPost]="jobPost"
