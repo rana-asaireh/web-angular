@@ -92,7 +92,7 @@ export const INPUT_ACTION = {
 export const SOCIAL_MEDIA_REGEX = {
 	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
 	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
-	SKYPE: /^(https?:\/\/)?(www\.)?skype\.com\/[a-zA-Z0-9._-]+(\?[a-zA-Z0-9&=%_\-]+)?$/,
+	SKYPE: /^(join\.skype\.com\/invite\/)?[a-zA-Z][a-zA-Z0-9\.,\-_]{5,31}$/,
 	TWITTER: /^(https?:\/\/)?(www\.)?twitter\.com\/[a-zA-Z0-9_]+\/?$/,
 };
 export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
