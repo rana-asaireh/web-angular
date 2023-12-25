@@ -56,7 +56,7 @@
 			<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
 			<a
 				*ngIf="interviewLocation && interviewLocation.show_on_map"
-				class="text-primary text-decoration-underline-hover cursor-pointer"
+				class="text-primary text-decoration-underline-hover cursor-pointer text-wrap"
 				(click)="locationsService.openLocationOnMap(interviewLocation)"
 			>
 				{{ interviewLocation.address }}
