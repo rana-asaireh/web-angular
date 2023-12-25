@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "no_feeds_available" :"No Feeds Available",
         "move_to_previous_application" : "Move to the previous application",
         "move_to_next_application" :"Move to the next application",
         "next_application_error":"Your current application is the last application",

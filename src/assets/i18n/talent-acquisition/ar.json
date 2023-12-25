@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "no_feeds_available" :"لا تتوفر تعليقات حالياً",
         "move_to_previous_application" : "الذهاب إلى طلب الوظيفة السابقة",
         "move_to_next_application" :"الذهاب إلى طلب الوظيفة التالية",
         "next_application_error":"طلب الوظيفة الحالي هو آخر طلب وظيفة",
