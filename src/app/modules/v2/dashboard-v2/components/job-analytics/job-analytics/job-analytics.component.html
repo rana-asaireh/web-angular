@@ -142,7 +142,7 @@
 						class="col-12"
 						[info]="{
 							icon: 'ri-user-2-fill',
-							description: 'dashboard.filled_vacancies',
+							description: 'dashboard.filled_vacancies_v1',
 							count: allData?.job_analysis?.active_vacancies_breakdown?.closed_vacancies,
 							backgroundClass: 'bg-info-5',
 							textColor: 'text-info'
@@ -176,7 +176,7 @@
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
-						<div class="vacancy-analysis-year flex-grow-1 px-1">
+						<div class="year-input flex-grow-1 px-1">
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="vacancyAnalysisYear"
@@ -412,8 +412,8 @@
 		<div class="col-12 col-lg-6 px-2">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-wrap flex-lg-nowrap no-gutters row-gap-2">
-						<div class="mr-5">
+					<div class="d-flex justify-content-between no-gutters">
+						<div class="mr-2 mr-xxxl-5">
 							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.jobs_by_country_total_count,
@@ -422,62 +422,59 @@
 								}"
 							></hyr-analytics-info-card>
 						</div>
-						<div
-							class="d-flex flex-wrap flex-xxl-nowrap ml-auto justify-content-end row-gap-2 flex-grow-1 no-gutters"
-							*ngIf="allData?.jobs_by_country_max_docs"
-						>
-							<hyr-dynamic-input-painter
-								class="w-xxl-100"
-								[inputData]="jobsByCountriesAndCitiesFilter"
-								[formGroup]="formGroup"
-								(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
-							></hyr-dynamic-input-painter>
-							<hyr-dynamic-input-painter
-								*ngIf="formGroup.value.jobsByCountriesAndCitiesFilter === 'yearly'"
-								class="w-xxl-100 col-xxl-3 px-0 px-xxl-2"
-								[inputData]="jobsByCountriesAndCitiesYearFilter"
-								[formGroup]="formGroup"
-								size="md"
-								(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
-							></hyr-dynamic-input-painter>
-							<div
-								[ngClass]="
-									formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'
-										? 'col-xxl-8 pl-xxl-2'
-										: 'd-flex col-12 col-xxl-5  no-gutters'
-								"
-							>
+						<div class="flex-grow-1">
+							<div class="d-flex flex-wrap justify-content-end row-gap-2 no-gutters mx-n1">
+								<div class="px-1">
+									<hyr-dynamic-input-painter
+										[inputData]="jobsByCountriesAndCitiesFilter"
+										[formGroup]="formGroup"
+										(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+									></hyr-dynamic-input-painter>
+								</div>
+
 								<div
-									*ngIf="formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'"
-									class="d-flex justify-content-between"
+									class="year-input px-1"
+									*ngIf="formGroup.value.jobsByCountriesAndCitiesFilter === 'yearly'"
 								>
 									<hyr-dynamic-input-painter
-										class="w-50 pr-1"
 										[inputData]="jobsByCountriesAndCitiesYearFilter"
 										[formGroup]="formGroup"
 										size="md"
 										(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
 									></hyr-dynamic-input-painter>
-									<hyr-dynamic-input-painter
-										class="w-50 pl-1"
-										[inputData]="jobsByCountryTo"
-										[formGroup]="formGroup"
-										size="md"
-										(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountryTo,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
-									></hyr-dynamic-input-painter>
 								</div>
-								<div
-									class="w-100"
-									[ngClass]="
-										formGroup.value.jobsByCountriesAndCitiesFilter === 'custom' ? 'mt-3' : ''
-									"
-								>
-									<hyr-dynamic-input-painter
-										[inputData]="jobsByCountriesAndCitiesStatus"
-										[formGroup]="formGroup"
-										(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
-										size="sm"
-									></hyr-dynamic-input-painter>
+								<div class="px-1 flex-grow-1">
+									<div
+										*ngIf="formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'"
+										class="d-flex justify-content-between"
+									>
+										<hyr-dynamic-input-painter
+											class="w-50 pr-1"
+											[inputData]="jobsByCountriesAndCitiesYearFilter"
+											[formGroup]="formGroup"
+											size="md"
+											(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+										></hyr-dynamic-input-painter>
+										<hyr-dynamic-input-painter
+											class="w-50 pl-1"
+											[inputData]="jobsByCountryTo"
+											[formGroup]="formGroup"
+											size="md"
+											(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountryTo,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+										></hyr-dynamic-input-painter>
+									</div>
+									<div
+										[ngClass]="
+											formGroup.value.jobsByCountriesAndCitiesFilter === 'custom' ? 'mt-3' : ''
+										"
+									>
+										<hyr-dynamic-input-painter
+											[inputData]="jobsByCountriesAndCitiesStatus"
+											[formGroup]="formGroup"
+											(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+											size="sm"
+										></hyr-dynamic-input-painter>
+									</div>
 								</div>
 							</div>
 						</div>
