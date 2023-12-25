@@ -20,7 +20,6 @@ export interface AlertTemplate {
 	pre_defined?: boolean;
 	action?: string;
 	deleted?: boolean;
-	name_translations?: Translation;
 }
 
 export interface AlertTemplatesResponse {
