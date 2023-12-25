@@ -58,6 +58,7 @@ export class JobAnalyticsComponent implements OnInit {
 		'applicationStatsYearFilter',
 		'jobsByCountriesAndCitiesYearFilter',
 		'jobsByCountryTo',
+		'jobsByCountryFrom',
 	];
 	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate'];
 	selectedRecruiters: { [key: string]: SelectedFilterTag } = {};
@@ -90,7 +91,6 @@ export class JobAnalyticsComponent implements OnInit {
 			canClearAll: false,
 			isSearchable: false,
 		},
-		answer: ['2023'],
 	};
 	applicationStatsFilter: DynamicInput = {
 		key: 'time_frame',
@@ -117,7 +117,6 @@ export class JobAnalyticsComponent implements OnInit {
 			canClearAll: false,
 			isSearchable: false,
 		},
-		answer: ['2023'],
 	};
 
 	jobsByCountriesAndCitiesYearFilter: DynamicInput = {
@@ -130,7 +129,6 @@ export class JobAnalyticsComponent implements OnInit {
 			canClearAll: false,
 			isSearchable: false,
 		},
-		answer: ['2023'],
 	};
 
 	jobsByCountryFrom: DynamicInput = {
@@ -143,7 +141,6 @@ export class JobAnalyticsComponent implements OnInit {
 			canClearAll: false,
 			isSearchable: false,
 		},
-		answer: ['2023'],
 	};
 
 	jobsByCountryTo: DynamicInput = {
@@ -320,13 +317,16 @@ export class JobAnalyticsComponent implements OnInit {
 			this.allData = data;
 			this.dropdownYears.forEach(dropdownYear => {
 				if (this.allData?.years_dropdown && !this[dropdownYear]?.options?.length) {
-					this[dropdownYear].options = this.allData?.years_dropdown?.map((item: any) => {
-						return {
-							_id: item,
-							option: item,
-						};
-					});
-					this[dropdownYear] = { ...this[dropdownYear] };
+					this[dropdownYear] = {
+						...this[dropdownYear],
+						options: this.allData?.years_dropdown?.map((item: any) => {
+							return {
+								_id: item,
+								option: item,
+							};
+						}),
+						answer: [this.allData?.years_dropdown.at(-1)],
+					};
 				}
 			});
 
@@ -795,13 +795,16 @@ export class JobAnalyticsComponent implements OnInit {
 			hiring_status_stage_template,
 			funnel_analytics_stage_template,
 		} = this.formGroup.getRawValue();
+		const customFrom = yearMonthDay(custom_from);
+		const customTo = yearMonthDay(custom_to);
+
 		this.sectionsParams = {
 			jobsVsApplicationsParams: {
 				time_frame: time_frame || 'all_time',
 				...(['yearly', 'quarterly'].some(type => type === time_frame) && { year }),
 				...(time_frame === 'custom' && {
-					custom_from: yearMonthDay(custom_from),
-					custom_to: yearMonthDay(custom_to),
+					...(customFrom && { custom_from: customFrom }),
+					...(customTo && { custom_to: customTo }),
 				}),
 			},
 			jobsByCountriesAndCities: {
@@ -811,7 +814,7 @@ export class JobAnalyticsComponent implements OnInit {
 				...(jobs_by_country_status && { jobs_by_country_status }),
 			},
 			vacancyAnalysisParams: {
-				vacancy_analysis_type: vacancy_analysis_type || 'city',
+				vacancy_analysis_type: vacancy_analysis_type || 'country',
 				...(vacancy_analysis_year && { vacancy_analysis_year }),
 			},
 			currentHiringStatusParams: {
