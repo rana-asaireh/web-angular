@@ -169,7 +169,13 @@
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="vacancyAnalysisCountryCity"
-								(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[vacancyAnalysisCountryCity,vacancyAnalysisYear],$event,apiPath:apiPaths.dashboard.vacanciesCountryCity,wantedKey:'total_vacancies_by_country_city'})"
+								(checkboxUpdated)="
+									sectionsFilterApiTemplate({
+										sectionKey: 'vacancyAnalysisParams',
+										apiPath: apiPaths.dashboard.vacanciesCountryCity,
+										wantedKey: 'total_vacancies_by_country_city'
+									})
+								"
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
@@ -177,7 +183,13 @@
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="vacancyAnalysisYear"
-								(dropDownChanged)="sectionsFilterApiTemplate({inputs:[vacancyAnalysisCountryCity,vacancyAnalysisYear],$event,apiPath:apiPaths.dashboard.vacanciesCountryCity,wantedKey:'total_vacancies_by_country_city'})"
+								(dropDownChanged)="
+									sectionsFilterApiTemplate({
+										sectionKey: 'vacancyAnalysisParams',
+										apiPath: apiPaths.dashboard.vacanciesCountryCity,
+										wantedKey: 'total_vacancies_by_country_city'
+									})
+								"
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
@@ -296,7 +308,13 @@
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsFilter"
 							[formGroup]="formGroup"
-							(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsYearFilter],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
+							(checkboxUpdated)="
+								sectionsFilterApiTemplate({
+									sectionKey: 'jobsVsApplicationsParams',
+									apiPath: apiPaths.dashboard.jobVsApplications,
+									wantedKey: 'jobs_vs_applications'
+								})
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div
@@ -314,7 +332,13 @@
 							[inputData]="applicationStatsYearFilter"
 							[formGroup]="formGroup"
 							size="md"
-							(dropDownChanged)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsYearFilter],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
+							(dropDownChanged)="
+								sectionsFilterApiTemplate({
+									sectionKey: 'jobsVsApplicationsParams',
+									apiPath: apiPaths.dashboard.jobVsApplications,
+									wantedKey: 'jobs_vs_applications'
+								})
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 
@@ -334,14 +358,26 @@
 							[inputData]="applicationStatsDateFrom"
 							[formGroup]="formGroup"
 							size="md"
-							(dateChanged)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsDateFrom,applicationStatsDateTo],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
+							(dateChanged)="
+								sectionsFilterApiTemplate({
+									sectionKey: 'jobsVsApplicationsParams',
+									apiPath: apiPaths.dashboard.jobVsApplications,
+									wantedKey: 'jobs_vs_applications'
+								})
+							"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
 							class="w-50 pl-1"
 							[inputData]="applicationStatsDateTo"
 							[formGroup]="formGroup"
 							size="md"
-							(dateChanged)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsDateFrom,applicationStatsDateTo],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
+							(dateChanged)="
+								sectionsFilterApiTemplate({
+									sectionKey: 'jobsVsApplicationsParams',
+									apiPath: apiPaths.dashboard.jobVsApplications,
+									wantedKey: 'jobs_vs_applications'
+								})
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
@@ -440,7 +476,12 @@
 									<hyr-dynamic-input-painter
 										[inputData]="jobsByCountriesAndCitiesFilter"
 										[formGroup]="formGroup"
-										(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+										(checkboxUpdated)="
+											sectionsFilterApiTemplate({
+												sectionKey: 'jobsByCountriesAndCities',
+												apiPath: apiPaths.dashboard.jobsByCountry
+											})
+										"
 									></hyr-dynamic-input-painter>
 								</div>
 
@@ -456,7 +497,12 @@
 										[inputData]="jobsByCountriesAndCitiesYearFilter"
 										[formGroup]="formGroup"
 										size="md"
-										(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+										(dropDownChanged)="
+											sectionsFilterApiTemplate({
+												sectionKey: 'jobsByCountriesAndCities',
+												apiPath: apiPaths.dashboard.jobsByCountry
+											})
+										"
 									></hyr-dynamic-input-painter>
 								</div>
 								<div class="px-1 flex-grow-1">
@@ -470,17 +516,27 @@
 									>
 										<hyr-dynamic-input-painter
 											class="w-50 pr-1"
-											[inputData]="jobsByCountriesAndCitiesYearFilter"
+											[inputData]="jobsByCountryFrom"
 											[formGroup]="formGroup"
 											size="md"
-											(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+											(dropDownChanged)="
+												sectionsFilterApiTemplate({
+													sectionKey: 'jobsByCountriesAndCities',
+													apiPath: apiPaths.dashboard.jobsByCountry
+												})
+											"
 										></hyr-dynamic-input-painter>
 										<hyr-dynamic-input-painter
 											class="w-50 pl-1"
 											[inputData]="jobsByCountryTo"
 											[formGroup]="formGroup"
 											size="md"
-											(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountryTo,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+											(dropDownChanged)="
+												sectionsFilterApiTemplate({
+													sectionKey: 'jobsByCountriesAndCities',
+													apiPath: apiPaths.dashboard.jobsByCountry
+												})
+											"
 										></hyr-dynamic-input-painter>
 									</div>
 									<div
@@ -491,7 +547,12 @@
 										<hyr-dynamic-input-painter
 											[inputData]="jobsByCountriesAndCitiesStatus"
 											[formGroup]="formGroup"
-											(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+											(dropDownChanged)="
+												sectionsFilterApiTemplate({
+													sectionKey: 'jobsByCountriesAndCities',
+													apiPath: apiPaths.dashboard.jobsByCountry
+												})
+											"
 											size="sm"
 										></hyr-dynamic-input-painter>
 									</div>
@@ -654,7 +715,13 @@
 			<hyr-dynamic-input-painter
 				[inputData]="hiringStatusStageTemplate"
 				[formGroup]="formGroup"
-				(dropDownChanged)="sectionsFilterApiTemplate({inputs:[hiringStatusStageTemplate],$event,apiPath:apiPaths.dashboard.currentHiringStatus,wantedKey:'current_hiring_status'})"
+				(dropDownChanged)="
+					sectionsFilterApiTemplate({
+						sectionKey: 'currentHiringStatusParams',
+						apiPath: apiPaths.dashboard.currentHiringStatus,
+						wantedKey: 'current_hiring_status'
+					})
+				"
 			></hyr-dynamic-input-painter>
 		</div>
 	</div>
@@ -705,7 +772,13 @@
 			<hyr-dynamic-input-painter
 				[inputData]="recruitmentFunnelStageTemplate"
 				[formGroup]="formGroup"
-				(dropDownChanged)="sectionsFilterApiTemplate({inputs:[recruitmentFunnelStageTemplate],$event,apiPath:apiPaths.dashboard.funnelAnalytics,wantedKey:'funnel_analytics'})"
+				(dropDownChanged)="
+					sectionsFilterApiTemplate({
+						sectionKey: 'funnelAnalytics',
+						apiPath: apiPaths.dashboard.funnelAnalytics,
+						wantedKey: 'funnel_analytics'
+					})
+				"
 			></hyr-dynamic-input-painter>
 		</div>
 	</div>
