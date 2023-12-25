@@ -67,13 +67,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Output() tagsAdded = new EventEmitter<any>();
-	@Output() applicationRated = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
-	@Output() applicationRanked = new EventEmitter<any>();
+	@Output() applicationUpdated = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
-	@Output() candidateMovedToNextStage = new EventEmitter();
-	@Output() searchSubmitted = new EventEmitter();
-	@Output() loadCandidateData = new EventEmitter();
 	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
@@ -580,6 +576,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
+			this.applicationUpdated.emit();
 		});
 	}
 
@@ -593,7 +590,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				this.applicationRated.emit();
+				this.applicationUpdated.emit();
 				this.closeModal();
 			});
 	}
@@ -773,7 +770,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
-			this.applicationRanked.emit();
+			this.applicationUpdated.emit();
 			this.closeModal();
 		});
 	}
@@ -819,8 +816,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.searchSubmitted.emit();
-				this.loadCandidateData.emit();
+				this.applicationUpdated.emit();
 			});
 	}
 
@@ -869,7 +865,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.candidateMovedToNextStage.emit();
+				this.applicationUpdated.emit();
 			});
 	}
 }
