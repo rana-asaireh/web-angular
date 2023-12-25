@@ -12,7 +12,7 @@
 			*ngIf="isHiringProcessTabVisible"
 		>
 			<a ngbNavLink>
-				<i class="ri-contract-right-line mr-1 transform-180"></i>
+				<i class="ri-contract-right-line mr-1" [ngClass]="[document.dir === 'rtl' ? 'transform-180' : '']"></i>
 				<span>
 					{{ 'talent_acquisition.hiring_process' | translate }}
 				</span>
