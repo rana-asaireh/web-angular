@@ -98,6 +98,7 @@ export function convertTo12HFormat(hour: number): number {
 }
 
 export function transformDate(data: string, format: string, localizedDatePipe: LocalizedDatePipe) {
+	// format expected => 'd MMM, y'
 	const dateRegex: RegExp = DATE_REGEX;
 	const isValidDate = dateRegex.test(data);
 	return isValidDate ? localizedDatePipe.transform(yearMonthDay(data), format) : data;
