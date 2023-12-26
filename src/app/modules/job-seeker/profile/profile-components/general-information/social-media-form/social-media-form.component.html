@@ -6,16 +6,12 @@
 		(dropdownChanged)="changed($event)"
 	></hyr-form-input>
 	<div class="col-12 mt-3">
-		<div class="d-flex flex-wrap">
+		<div class="d-flex flex-wrap text-transform-none">
 			<div class="d-flex col-12 col-md-6 col-lg-5 p-0 mr-3 mb-3" *ngIf="checkIfExists('facebook_url')">
 				<div class="input-group-prepend">
 					<span class="icomoon-facebook fs-45 text-primary"></span>
 				</div>
-				<hyr-form-input
-					class="w-100 text-transform-none"
-					[form]="formGroup"
-					[input]="facebookUrl"
-				></hyr-form-input>
+				<hyr-form-input class="w-100" [form]="formGroup" [input]="facebookUrl"></hyr-form-input>
 				<div>
 					<span class="input-group-text p-2 material-icons fs-18" (click)="remove('facebook_url')"
 						>delete</span
@@ -27,11 +23,7 @@
 				<div class="input-group-prepend">
 					<span class="icomoon-linkedin fs-45 text-primary"></span>
 				</div>
-				<hyr-form-input
-					class="w-100 text-transform-none"
-					[form]="formGroup"
-					[input]="linkedin"
-				></hyr-form-input>
+				<hyr-form-input class="w-100" [form]="formGroup" [input]="linkedin"></hyr-form-input>
 				<div>
 					<span class="input-group-text p-2 material-icons fs-18" (click)="remove('linkedin_url')"
 						>delete</span
@@ -43,7 +35,7 @@
 				<div class="input-group-prepend">
 					<span class="icomoon-twitter fs-45 text-primary"></span>
 				</div>
-				<hyr-form-input class="w-100 text-transform-none" [form]="formGroup" [input]="twitter"></hyr-form-input>
+				<hyr-form-input class="w-100" [form]="formGroup" [input]="twitter"></hyr-form-input>
 				<div>
 					<span class="input-group-text p-2 material-icons fs-18" (click)="remove('twitter_url')"
 						>delete</span
@@ -55,7 +47,7 @@
 				<div class="input-group-prepend">
 					<span class="icomoon-skype fs-45 text-primary"></span>
 				</div>
-				<hyr-form-input class="w-100 text-transform-none" [form]="formGroup" [input]="skype"></hyr-form-input>
+				<hyr-form-input class="w-100" [form]="formGroup" [input]="skype"></hyr-form-input>
 				<div>
 					<span class="input-group-text p-2 material-icons fs-18" (click)="remove('skype_id')">delete</span>
 				</div>
