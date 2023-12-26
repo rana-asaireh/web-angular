@@ -54,6 +54,7 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_facebook_url',
 		},
 	});
 
@@ -69,6 +70,7 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_linked_in_url',
 		},
 	});
 
@@ -84,6 +86,7 @@ export class SocialMediaFormComponent implements OnInit {
 		},
 		config: {
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_twitter_url',
 		},
 	});
 	skype: InputBase<string> = new TextBox({
@@ -91,13 +94,14 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.skype',
-		placeholder: 'job_seeker.skype_placeholder',
+		placeholder: 'job_seeker.skype_url_placeholder',
 		validation: {
 			required: false,
 			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
 		},
 		config: {
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_skype_url',
 		},
 	});
 	selectedSocials: any[] = [];

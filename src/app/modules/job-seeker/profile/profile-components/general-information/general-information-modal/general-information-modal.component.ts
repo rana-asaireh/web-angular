@@ -30,13 +30,6 @@ export class GeneralInformationModalComponent implements OnInit {
 		this.ref.detectChanges();
 	}
 
-	generateSkypeLink(skypeId: string): string {
-		if (skypeId.startsWith('join.skype.com/invite/')) {
-			return skypeId;
-		}
-		return `join.skype.com/invite/${skypeId}`;
-	}
-
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();
@@ -46,9 +39,6 @@ export class GeneralInformationModalComponent implements OnInit {
 					...this.formGroup.value.general_information,
 					...this.formGroup.value.general_information.visual_information,
 					mobile_number: this.formGroup.value.general_information.mobile_number,
-					skype_id: this.formGroup.value.general_information.skype_id
-						? this.generateSkypeLink(this.formGroup.value.general_information.skype_id)
-						: '',
 					cv: {
 						file: this.formGroup.value.general_information.cv,
 						default: true,
