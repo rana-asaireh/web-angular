@@ -213,22 +213,34 @@ export class DashboardV2Service {
 	}
 
 	prepareApi = {
-		call: (params?: any) => {
-			this.templateApi(apiPaths.dashboard.getJobPostData, params);
-			this.templateApi(apiPaths.dashboard.getJobApplicationData, params);
+		call: ({ filterParams, sectionsParams }: { filterParams: any; sectionsParams: any }) => {
+			this.templateApi(apiPaths.dashboard.getJobPostData, {
+				...filterParams,
+				...sectionsParams.vacancyAnalysisParams,
+				...sectionsParams.jobsByCountriesAndCities,
+			});
+			this.templateApi(apiPaths.dashboard.getJobApplicationData, filterParams);
 			this.templateApi(
 				apiPaths.dashboard.jobVsApplications,
-				{ ...params, year: '2023', time_frame: 'all_time' },
+				{ ...filterParams, ...sectionsParams.jobsVsApplicationsParams },
 				'jobs_vs_applications',
 			);
-			this.templateApi(apiPaths.dashboard.TotalKeywordSearch, params);
-			this.templateApi(apiPaths.dashboard.currentHiringStatus, params, 'current_hiring_status');
-			this.templateApi(apiPaths.dashboard.funnelAnalytics, params, 'funnel_analytics');
-			this.templateApi(apiPaths.dashboard.recruitmentPath, params, 'recruitment_process');
-			this.templateApi(apiPaths.dashboard.jobPostSearch, params, 'job_post_search');
+			this.templateApi(apiPaths.dashboard.TotalKeywordSearch, filterParams);
+			this.templateApi(
+				apiPaths.dashboard.currentHiringStatus,
+				{ ...filterParams, ...sectionsParams.currentHiringStatusParams },
+				'current_hiring_status',
+			);
+			this.templateApi(
+				apiPaths.dashboard.funnelAnalytics,
+				{ ...filterParams, ...sectionsParams.funnelAnalytics },
+				'funnel_analytics',
+			);
+			this.templateApi(apiPaths.dashboard.recruitmentPath, filterParams, 'recruitment_process');
+			this.templateApi(apiPaths.dashboard.jobPostSearch, filterParams, 'job_post_search');
 			this.templateApi(
 				apiPaths.dashboard.recruitmentConversions,
-				{ ...params, limit: '3' },
+				{ ...filterParams, limit: '3' },
 				'recruitment_conversions',
 			);
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');

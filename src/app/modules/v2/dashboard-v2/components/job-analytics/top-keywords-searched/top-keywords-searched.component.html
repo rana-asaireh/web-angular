@@ -30,11 +30,9 @@
 		<div *ngFor="let value of values" class="w-100 p-2 d-block">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-column row-gap-1 py-2">
-						<div class="d-flex justify-content-between fs-14 mb-2 no-gutters">
-							<span class="font-weight-bold text-truncate" [ngbTooltip]="value?.name">
-								{{ value?.name }}</span
-							>
+					<div class="d-flex flex-column justify-content-between h-100 row-gap-2 py-2">
+						<div class="d-flex justify-content-between fs-14 no-gutters">
+							<span class="font-weight-bold line-break-auto"> {{ value?.name }}</span>
 							<span class="text-primary pl-3 col-auto">
 								{{ value.percentage }}
 								%
