@@ -128,6 +128,7 @@
 			class="d-flex align-items-center pl-1 justify-content-end cursor-pointer fs-13 text-underlined text-color font-weight-bold"
 			[placement]="document.dir === 'rtl' ? 'bottom-left' : 'bottom-right'"
 			[ngbTooltip]="sharedApplication?.shared_status?.reason"
+			(click)="openReasonMessageModal()"
 			*ngIf="sharedApplication?.shared_status?.reason"
 		>
 			{{ 'talent_acquisition.reason?' | translate }}
