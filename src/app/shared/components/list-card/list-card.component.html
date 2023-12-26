@@ -13,8 +13,16 @@
 			class="d-flex align-items-center justify-content-center image-container rounded border mr-2"
 			*ngIf="isIconCard && iconPath"
 		>
-			<img *ngIf="!iconError && icon" (error)="iconError = true" [src]="icon" [alt]="iconPath" class="rounded" />
-			<div *ngIf="iconError || !icon">
+			<img
+				*ngIf="!iconError && icon"
+				(error)="iconError = true"
+				(load)="imageLoaded = true"
+				[hidden]="!imageLoaded"
+				[src]="icon"
+				[alt]="iconPath"
+				class="rounded"
+			/>
+			<div *ngIf="iconError || !icon || !imageLoaded">
 				<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-20 text-primary"></i>
 			</div>
 		</div>

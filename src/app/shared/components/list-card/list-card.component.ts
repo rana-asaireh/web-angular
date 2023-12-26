@@ -28,6 +28,7 @@ export class ListCardComponent implements OnInit {
 	encodeURIComponent = encodeURIComponent;
 	iconError = false;
 	icon = '';
+	imageLoaded = false;
 	constructor() {}
 
 	ngOnInit(): void {
