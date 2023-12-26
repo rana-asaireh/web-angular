@@ -289,7 +289,7 @@
 						*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
 					>
 						<span class="text-capitalize font-weight-bolder mb-2 px-2">
-							{{ 'man_power_plan.recruiters' | translate }}
+							{{ 'man_power_plan.recruiters_v2' | translate }}
 						</span>
 						<div class="d-flex flex-wrap px-3 mt-2" *ngIf="!jobPostSubmitService.canEditRecruiters">
 							<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngFor="let recruiter of jobRecruiters">
@@ -307,7 +307,7 @@
 						>
 							<div class="w-100 p-2 col-lg-6 col-xxl-5 d-block">
 								<label class="mb-2">
-									{{ 'man_power_plan.recruiters' | translate }}
+									{{ 'man_power_plan.recruiters_v2' | translate }}
 								</label>
 								<hyr-form-input
 									[input]="recruiters"
