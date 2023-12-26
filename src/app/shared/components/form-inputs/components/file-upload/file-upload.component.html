@@ -421,35 +421,7 @@
 
 		{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}<br />
 
-		{{ 'job_seeker.allowed_formats' | translate }} {{ (input.config?.extensions || ALL_EXTENSIONS).join(', ') }}
+		{{ 'job_seeker.allowed_formats' | translate }}
+		{{ (input.config?.extensions || ALL_EXTENSIONS).join(('others.comma' | translate) + ' ') }}
 	</span>
 </ng-template>
-
-<!-- //TODO:: implement button with icon -->
-<!-- <div class="d-flex btn-container mb-1 mb-md-0 mt-md-0">
-	<button
-		hyrFocusRemover
-		class="d-flex align-items-center justify-content-center btn text-capitalize"
-		[ngClass]="input.config?.buttonClasses || 'btn-primary'"
-		[disabled]="isButtonDisabled || input.config?.isReadOnly"
-		*ngIf="input.config?.asButton"
-	>
-		<span class="d-flex mx-1 label text-capitalize fs-14" *ngIf="input.label">
-			<span class="mx-1"> {{ input.label | translate }} </span
-			><span
-				class="material-icons fs-18 align-self-center cursor-pointer"
-				placement="bottom bottom-left bottom-right"
-				[ngbTooltip]="tooltipHint"
-			>
-				info
-			</span>
-		</span>
-	</button>
-</div> -->
-<!-- <ng-template #tooltipHint>
-	<span class="fs-11"
-		>{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}<br />
-
-		{{ 'job_seeker.allowed_formats' | translate }} {{ (input.config?.extensions || ALL_EXTENSIONS).join(', ') }}
-	</span>
-</ng-template> -->
