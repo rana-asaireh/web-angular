@@ -36,6 +36,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	isDocumentsTabVisible = false;
 	formGroup: FormGroup = new FormGroup({});
 	questionsList: DynamicInput[] = [];
+	document = document;
 
 	constructor(private currentUserService: CurrentUserService) {}
 
