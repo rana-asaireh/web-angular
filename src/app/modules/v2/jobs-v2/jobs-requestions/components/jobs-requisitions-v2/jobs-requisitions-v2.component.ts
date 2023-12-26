@@ -72,6 +72,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	canvasSchema = { title: 'man_power_plan.details' };
 	selectedJobPost!: JobPost;
 	currentUserLanguage = '';
+	JOB_STATUS = JOB_STATUS;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,

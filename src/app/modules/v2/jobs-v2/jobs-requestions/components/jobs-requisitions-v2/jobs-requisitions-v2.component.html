@@ -123,7 +123,16 @@
 								type="btn-outline-danger"
 								icon="ri-delete-bin-line"
 								(clicked)="deleteJobPostItem(jobPost._id)"
-								*ngIf="canDelete && !received"
+								*ngIf="
+									canDelete &&
+									!received &&
+									![
+										JOB_STATUS.PUBLISHED_ACTIVE,
+										JOB_STATUS.PUBLISHED_CANCELLED,
+										JOB_STATUS.PUBLISHED_EXPIRED,
+										JOB_STATUS.PUBLISHED_ON_HOLD
+									].includes(jobPost?.latest_status?.status?.name || '')
+								"
 							></hyr-button>
 							<hyr-button
 								icon="ri-pencil-fill"
