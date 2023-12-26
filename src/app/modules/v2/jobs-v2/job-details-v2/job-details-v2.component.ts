@@ -27,6 +27,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -308,8 +309,7 @@ export class JobDetailsV2Component implements OnInit {
 			) {
 				this.openQuestionModal();
 			} else {
-				this.isLoading = true;
-				this.sendApplyRequest();
+				this.openConfirmationModal();
 			}
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
@@ -320,6 +320,20 @@ export class JobDetailsV2Component implements OnInit {
 			});
 			this.router.navigateByUrl(urlTree.toString());
 		}
+	}
+
+	openConfirmationModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
+		modalReference.componentInstance.header = this.translateService.instant('job_seeker.apply_to_job_header', {
+			name: this.jobDetails?.translations?.title || this.jobDetails?.basic_details?.title,
+		});
+		modalReference.componentInstance.body = this.translateService.instant('job_seeker.apply_to_job_body', {
+			name: this.jobDetails?.translations?.title || this.jobDetails?.basic_details?.title,
+		});
+		modalReference.result.then(() => {
+			this.isLoading = true;
+			this.sendApplyRequest();
+		});
 	}
 
 	openQuestionModal(): void {
