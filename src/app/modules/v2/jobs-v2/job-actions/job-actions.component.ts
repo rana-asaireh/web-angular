@@ -281,7 +281,8 @@ export class JobActionsComponent implements OnInit {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
-		modalReference.componentInstance.header = this.translate.instant('man_power_plan.action');
+		const title = action?.label ? action.label : this.translate.instant('man_power_plan.action');
+		modalReference.componentInstance.header = title;
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
 		modalReference.result
 			.then(() => {
