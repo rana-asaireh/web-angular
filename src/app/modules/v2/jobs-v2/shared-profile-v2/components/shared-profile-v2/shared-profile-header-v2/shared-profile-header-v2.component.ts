@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -47,6 +49,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		private router: Router,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -161,5 +164,12 @@ export class SharedProfileHeaderV2Component implements OnInit {
 				this.applicationUpdated.emit();
 			});
 		}
+	}
+
+	openReasonMessageModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = this.sharedApplication?.shared_status?.reason;
 	}
 }
