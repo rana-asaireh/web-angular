@@ -14,12 +14,10 @@
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.at_stage' | translate }}: </label>
 		<p class="text-color">{{ stage }}</p>
 	</div>
-	<div>
-		<label class="font-weight-bolder" *ngIf="interview.interviewers">
-			{{ 'talent_acquisition.interviewers' | translate }}:
-		</label>
-		<div class="mx-n1" *ngIf="interview.interviewers">
-			<hyr-name-container [names]="Interviewers" background="bg-success-100"></hyr-name-container>
+	<div *ngIf="interviewers?.length">
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.interviewers' | translate }}: </label>
+		<div class="mx-n1">
+			<hyr-name-container [names]="interviewers" background="bg-success-100"></hyr-name-container>
 		</div>
 	</div>
 	<div>

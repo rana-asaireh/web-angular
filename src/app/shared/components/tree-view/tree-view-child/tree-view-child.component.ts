@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Admin } from '@shared/models/admin.model';
 
 @Component({
 	selector: 'hyr-tree-view-child',
@@ -57,5 +58,10 @@ export class TreeViewChildComponent {
 		} else {
 			this.toggleBtnClicked.emit({ item, expand: true });
 		}
+	}
+	getHiringApproversNames(list: Admin[]): string[] {
+		return list.map(item => {
+			return item.full_name;
+		});
 	}
 }

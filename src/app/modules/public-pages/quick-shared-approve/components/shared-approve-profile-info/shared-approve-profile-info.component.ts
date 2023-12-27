@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant, ApplicantDocument } from '@shared/models/applicant';
 import { InterviewGETModel } from '@shared/models/interview.model';
+// import { Recruiter } from '@shared/models/job-post-item.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
@@ -45,5 +46,11 @@ export class SharedApproveProfileInfoComponent implements OnChanges {
 
 	viewUploadedDocuments(): void {
 		this.talentAcquistionService.openApplicantDocumentsService(this.documents || []);
+	}
+	getRecruiters(recruiters: { [key: string]: any }): string[] {
+		console.log('recruiters', recruiters);
+		return recruiters.map((recruiter: { full_name: string }) => {
+			return recruiter.full_name;
+		});
 	}
 }

@@ -57,11 +57,11 @@
 						<hyr-date [date]="jobPost?.publishing_date"></hyr-date>
 					</div>
 
-					<div class="d-flex align-items-center text-capitalize">
+					<div class="d-flex align-items-center text-capitalize" *ngIf="jobPost?.created_by?.full_name">
 						<span class="mr-1 text-color"> {{ 'others.by' | translate }} </span>
 						<hyr-name-container
 							background="bg-gold-100"
-							[names]="[jobPost?.created_by?.full_name]"
+							[names]="[jobPost.created_by.full_name]"
 						></hyr-name-container>
 					</div>
 
