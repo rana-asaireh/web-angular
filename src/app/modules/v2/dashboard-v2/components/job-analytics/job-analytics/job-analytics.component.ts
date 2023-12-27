@@ -268,6 +268,7 @@ export class JobAnalyticsComponent implements OnInit {
 		currentHiringStatusParams: {},
 		funnelAnalytics: {},
 	};
+	isFilterLoaded = false;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -418,6 +419,13 @@ export class JobAnalyticsComponent implements OnInit {
 				this.allData.latest_activities?.limit,
 			);
 		});
+	}
+
+	handelFilterButton() {
+		this.isFilterOpen = true;
+		if (!this.isFilterLoaded) {
+			this.isFilterLoaded = true;
+		}
 	}
 
 	getDashboardSchema(): void {

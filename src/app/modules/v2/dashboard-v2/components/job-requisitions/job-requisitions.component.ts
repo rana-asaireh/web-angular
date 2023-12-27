@@ -6,7 +6,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { Hit } from '@shared/models/elastic.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 
 @Component({
@@ -65,11 +65,13 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		vacancieStats: apiPaths.dashboard.jobRequisitions.vacancieStats,
 		requisitionCalculation: apiPaths.dashboard.jobRequisitions.requisitionCalculation,
 	};
+	currentLang = '';
 
 	constructor(
 		public mainNavService: MainNavMenuService,
 		private dashboardV2Service: DashboardV2Service,
 		public paginationService: PaginationService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -88,21 +90,14 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 				...this.year,
 				options: [...yearsOptions],
 			};
-			this.selectedSingleJobs = {
-				...this.selectedSingleJobs,
-				options: data?.jobPostSearch?.hits?.hits?.map((hit: Hit) => {
-					return {
-						_id: hit._id,
-						option: hit._source.basic_details?.title,
-					};
-				}),
-			};
 
 			this.paginationService.setPagination(
 				this.paginationService.pagination.page,
 				data.requisitionCalculation?.data.totalDocs,
 				data.requisitionCalculation?.data.limit,
 			);
+			this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+			this.getJobstitlesList();
 		});
 	}
 
@@ -120,6 +115,26 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 
 	requisitionCalculationِApiCall({ params }: { params: any }) {
 		this.dashboardV2Service.templateApi(this.apisUrl.requisitionCalculation, params, 'requisitionCalculation');
+	}
+
+	getJobstitlesList(event?: { data: { term: string } }): void {
+		this.dashboardV2Service
+			.getJobstitles({
+				term: event?.data?.term || '',
+				has_closed_vacancies: true,
+				has_recruiters: true,
+			})
+			.subscribe(data => {
+				this.selectedSingleJobs = {
+					...this.selectedSingleJobs,
+					options: data.docs?.map(item => {
+						return {
+							_id: item._id,
+							option: item?.translations?.[this.currentLang]?.title || item.title,
+						};
+					}),
+				};
+			});
 	}
 
 	changePage(page: number): void {

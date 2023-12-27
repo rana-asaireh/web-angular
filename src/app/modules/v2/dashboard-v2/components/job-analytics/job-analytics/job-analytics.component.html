@@ -4,7 +4,11 @@
 	(offcanvasClicked)="isFilterOpen = false"
 >
 	<ng-template #itemTemplate>
-		<hyr-search-schema-builder [searchSchema]="dashboardSchema" (resetSearch)="resetSearch()">
+		<hyr-search-schema-builder
+			*ngIf="isFilterLoaded"
+			[searchSchema]="dashboardSchema"
+			(resetSearch)="resetSearch()"
+		>
 			<ng-template #advancedSchemaFilterTemplate>
 				<ngb-accordion *ngFor="let level of orgStructureLevelSchemas" [activeIds]="level.key">
 					<ngb-panel [id]="level.key">
@@ -38,7 +42,7 @@
 				icon="ri-filter-line"
 				type="btn-outline-primary"
 				iconPosition="right"
-				(clicked)="isFilterOpen = true"
+				(clicked)="handelFilterButton()"
 			></hyr-button>
 			<hyr-button
 				(clicked)="exportToExcel()"
