@@ -576,7 +576,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
-			this.applicationUpdated.emit();
+			this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT });
 		});
 	}
 
@@ -869,7 +869,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.applicationUpdated.emit();
+				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
 			});
 	}
 }
