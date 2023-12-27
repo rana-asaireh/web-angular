@@ -131,6 +131,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	withDynamicFilter = true;
 	isSearchInputVisible = true;
 	lang!: string;
+	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -650,6 +651,17 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		) {
 			this.selectionActions.push(interviewBulkFeedbackObject);
 		}
+	}
+
+	loadData(event: { actionName: string } | undefined): void {
+		[
+			APPLICANT_ACTIONS_KEYS.RATE_APPLICANT,
+			APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
+			APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
+			APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+		].includes(event?.actionName || '')
+			? this.getApplicantsList(this.jobId, this.activeStage, this.paginationService.pagination.page)
+			: this.getJobDetails(this.jobId);
 	}
 
 	ngOnDestroy(): void {

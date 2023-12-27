@@ -68,7 +68,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
-	@Output() applicationUpdated = new EventEmitter<any>();
+	@Output() applicationUpdated = new EventEmitter<{ actionName: string } | undefined>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
 	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
@@ -590,7 +590,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				this.applicationUpdated.emit();
+				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT });
 				this.closeModal();
 			});
 	}
@@ -770,7 +770,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
-			this.applicationUpdated.emit();
+			this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION });
 			this.closeModal();
 		});
 	}
@@ -816,7 +816,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.applicationUpdated.emit();
+				this.applicationUpdated.emit({
+					actionName: isBlacklist
+						? APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST
+						: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+				});
 			});
 	}
 

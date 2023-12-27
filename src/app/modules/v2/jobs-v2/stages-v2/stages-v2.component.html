@@ -20,6 +20,11 @@
 
 
 
+
+
+
+
+
 						}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 					</span>
 				</div>
@@ -90,7 +95,7 @@
 			[applicantData]="applicantData"
 			[isSelected]="applicantData?.selected"
 			[jobDetails]="jobDetails"
-			(reloadApplication)="getJobDetails(jobId)"
+			(reloadApplication)="loadData($event)"
 			[jobApplicationInterview]="jobApplicationInterview"
 			[query]="route.snapshot.queryParams"
 			[websiteSettings]="websiteSettings"

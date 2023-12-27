@@ -24,7 +24,7 @@
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
 				(tagsAdded)="generateTags($event)"
-				(applicationUpdated)="reloadApplication.emit()"
+				(applicationUpdated)="reloadApplication.emit($event)"
 			></hyr-applicant-actions-list>
 			<span
 				class="text-primary fs-13 pl-3"
