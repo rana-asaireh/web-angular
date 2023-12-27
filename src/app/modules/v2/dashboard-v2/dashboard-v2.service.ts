@@ -8,7 +8,7 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
-import { DashboardRejectedOffersList, DashboardTableRow } from '@shared/models/dashboard-data.model';
+import { DashboardRejectedOffersList, DashboardTableRow, JobsTitlesList } from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -446,5 +446,15 @@ export class DashboardV2Service {
 				return data;
 			}),
 		);
+	}
+
+	getJobstitles(params: { [key in string]: string | boolean }): Observable<JobsTitlesList> {
+		return this.http
+			.get<JobsTitlesList>(apiPaths.dashboard.jobstitles, { params })
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 }

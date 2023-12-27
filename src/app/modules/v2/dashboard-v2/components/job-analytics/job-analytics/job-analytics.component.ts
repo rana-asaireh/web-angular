@@ -9,9 +9,9 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 import { apiPaths } from '@shared/api-paths';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { JOB_POST_GENERAL, getPaginationInitials } from '@shared/constants/general';
+import { getPaginationInitials } from '@shared/constants/general';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
-import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { STAGE_ORDER } from '@shared/constants/stages';
@@ -28,7 +28,6 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { OrgStructure, Unit } from '@shared/models/org-structure';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
-import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { UsersList } from '@shared/models/user.model';
 
@@ -281,7 +280,6 @@ export class JobAnalyticsComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private orgStructureService: OrgStructureService,
 		private usersService: UsersService,
-		private jobSeekerJobsService: JobSeekerJobsService,
 		public paginationService: PaginationService,
 	) {}
 
@@ -294,7 +292,7 @@ export class JobAnalyticsComponent implements OnInit {
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		this.getDashboardSchema();
 		this.getRecruitersList();
-		this.getPublicJobsList();
+		this.getJobstitlesList();
 		this.route.queryParamMap.subscribe(() => {
 			const params = this.route.snapshot.queryParams;
 			const orgStructureId = params?.org_structure;
@@ -735,21 +733,20 @@ export class JobAnalyticsComponent implements OnInit {
 			});
 	}
 
-	getPublicJobsList(event?: { data: { term: string } }): void {
-		this.jobSeekerJobsService
-			.getPublicJobsList({
+	getJobstitlesList(event?: { data: { term: string } }): void {
+		this.dashboardV2Service
+			.getJobstitles({
 				term: event?.data?.term || '',
-				sort: JOB_POST_GENERAL.CREATED_AT,
+				has_closed_vacancies: true,
+				has_recruiters: true,
 			})
 			.subscribe(data => {
 				this.recruitmentJobs = {
 					...this.recruitmentJobs,
-					options: data.hits?.hits?.map((hit: Hit) => {
+					options: data.docs?.map(item => {
 						return {
-							_id: hit._id,
-							option:
-								hit?._source?.translations?.[this.currentLang]?.title ||
-								hit._source.basic_details?.title,
+							_id: item._id,
+							option: item?.translations?.[this.currentLang]?.title || item.title,
 						};
 					}),
 				};
