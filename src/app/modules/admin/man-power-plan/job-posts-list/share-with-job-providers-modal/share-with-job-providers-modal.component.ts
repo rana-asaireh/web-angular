@@ -14,7 +14,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { Location } from '@angular/common';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -57,7 +57,6 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		public currentUserService: CurrentUserService,
 		private toastService: ToastService,
-		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -119,7 +118,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	get url(): string {
-		return window.location.origin + this.location.prepareExternalUrl('') + 'jobs/details/' + this.jobPostId;
+		return window.location.origin + getAlpha() + '/jobs/details/' + this.jobPostId;
 	}
 
 	getLatestShare(service: JobPostingServiceGetModel): ExternalShare | undefined {
