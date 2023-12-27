@@ -281,9 +281,9 @@
         "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
         "view_documents":"View Documents",
         "expected_monthly_salary_percentage_range":"Expected monthly salary percentage range",
-        "example_facebook_url":"example : https://www.facebook.com/{{set your id here}}",
-        "example_twitter_url":"example : https://twitter.com/{{set your id here}}",
-        "example_skype_url":"example : https://join.skype.com/invite/{{set your id here}}",
-        "example_linked_in_url":"example : https://linkedin.com/in/{{set your id here}}"
+        "example_facebook_url":"example : https://facebook.com/{{set id}}",
+        "example_twitter_url":"example : https://twitter.com/{{set id}}",
+        "example_skype_url":"example : https://join.skype.com/invite/{{set id}}",
+        "example_linked_in_url":"example : https://linkedin.com/in/{{set id}}"
     }
 }

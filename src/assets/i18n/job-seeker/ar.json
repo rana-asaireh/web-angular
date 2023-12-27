@@ -258,9 +258,9 @@
         "agencies": "الوكالات",
         "preferred_currency": "العملة المفضلة",
         "expected_monthly_salary_percentage_range":"نطاق نسبة الراتب الشهري المتوقع",
-        "example_facebook_url":"مثال : https://facebook.com/{{set your id here}}",
-        "example_twitter_url":"مثال : https://twitter.com/{{set your id here}}",
-        "example_skype_url":"مثال : https://join.skype.com/invite/{{set your id here}}",
-        "example_linked_in_url":"مثال : https://linkedin.com/in/{{set your id here}}"
+        "example_facebook_url":"مثال : https://facebook.com/{{set id}}",
+        "example_twitter_url":"مثال : https://twitter.com/{{set id}}",
+        "example_skype_url":"مثال : https://join.skype.com/invite/{{set id}}",
+        "example_linked_in_url":"مثال : https://linkedin.com/in/{{set id}}"
     }
 }
