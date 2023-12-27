@@ -238,7 +238,7 @@
 					<ng-template #itemTemplate>
 						<div class="d-flex flex-column py-4 px-3">
 							<span class="fs-14 font-weight-bold">{{ 'dashboard.days_to_approve' | translate }}</span>
-							<div class="d-flex font-weight-bold fs-20 mt-1">
+							<div class="d-flex font-weight-bold fs-18 mt-1">
 								<span class="mr-1">
 									{{
 										allData?.requisitionCalculation?.average_days_to_approve
@@ -257,7 +257,7 @@
 								<span class="fs-14 font-weight-bold">
 									{{ 'dashboard.fastest_approver' | translate }}
 								</span>
-								<div class="d-flex font-weight-bold fs-20 mt-1">
+								<div class="d-flex font-weight-bold fs-18 mt-1">
 									{{ allData?.requisitionCalculation?.fastest_approver?.approver?.full_name }}
 								</div>
 							</div>
@@ -283,7 +283,7 @@
 								<span class="fs-14 font-weight-bold">
 									{{ 'dashboard.slowest_approver' | translate }}
 								</span>
-								<div class="d-flex font-weight-bold fs-20 mt-1">
+								<div class="d-flex font-weight-bold fs-18 mt-1">
 									{{ allData?.requisitionCalculation?.slowest_approver?.approver?.full_name }}
 								</div>
 							</div>
