@@ -291,7 +291,6 @@ export class JobAnalyticsComponent implements OnInit {
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.dashboardShowMyJobs = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
-		this.getDashboardSchema();
 		this.getRecruitersList();
 		this.getJobstitlesList();
 		this.route.queryParamMap.subscribe(() => {
@@ -424,6 +423,7 @@ export class JobAnalyticsComponent implements OnInit {
 	handelFilterButton() {
 		this.isFilterOpen = true;
 		if (!this.isFilterLoaded) {
+			this.getDashboardSchema();
 			this.isFilterLoaded = true;
 		}
 	}
