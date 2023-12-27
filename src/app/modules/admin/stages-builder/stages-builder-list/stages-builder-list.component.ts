@@ -23,7 +23,6 @@ import { Subscription } from 'rxjs';
 	styleUrls: ['./stages-builder-list.component.scss'],
 })
 export class StagesBuilderListComponent implements OnInit, OnDestroy {
-	@Input() hideDragPlaceholder = false;
 	@Input() isStageTemplate = false;
 	list: StagesList | null = null;
 	canCreate = false;
@@ -160,7 +159,7 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 
 	onDelete(item: Stage): void {
 		this.openDeleteConfirmation(
-			item.deleted ? this.translate.instant('Restore') : this.translate.instant('Delete'),
+			item.deleted ? this.translate.instant('others.restore') : this.translate.instant('others.delete'),
 			item.deleted
 				? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore')
 				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
