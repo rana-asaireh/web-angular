@@ -4,7 +4,12 @@
 	(offcanvasClicked)="isFilterOpen = false"
 >
 	<ng-template #itemTemplate>
-		<hyr-search-schema-builder [searchSchema]="dashboardSchema" (resetSearch)="resetSearch()">
+		<hyr-search-schema-builder
+			[searchSchema]="dashboardSchema"
+			(resetSearch)="resetSearch()"
+			(searchSubmit)="searchSubmit()"
+			[searchButton]="true"
+		>
 			<ng-template #advancedSchemaFilterTemplate>
 				<ngb-accordion *ngFor="let level of orgStructureLevelSchemas" [activeIds]="level.key">
 					<ngb-panel [id]="level.key">
