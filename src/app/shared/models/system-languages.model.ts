@@ -14,7 +14,7 @@ export interface SystemLanguage {
 	name: string;
 	native_name: string;
 	abbreviation: string;
-	created_at: string;
+	created_at: Date;
 	updated_at: Date;
 	__v: number;
 }

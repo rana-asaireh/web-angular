@@ -1,5 +1,5 @@
 <div class="d-flex flex-column">
-	<hyr-page-header-wrapper [canShowSearch]="true">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
 			<hyr-shared-filters class="mr-lg-1 w-lg-100" [filter]="searchQuery.status"></hyr-shared-filters>
 			<hyr-button
@@ -18,7 +18,11 @@
 			<hyr-primary-card-wrapper [showHeader]="false" class="col-12 col-lg-6 px-2" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<hyr-list-card
-						[label]="item.name"
+						[label]="
+							item.is_default
+								? item?.name + ' - ' + item?.native_name + ' (default)'
+								: item?.name + ' - ' + item?.native_name
+						"
 						[showActiveLabel]="false"
 						[id]="item._id"
 						[deleted]="item.deleted"

@@ -9,6 +9,7 @@
 				class="w-lg-100"
 				icon="ri-add-circle-fill"
 				routerLink="./create"
+				*ngIf="canCreate"
 			>
 			</hyr-button>
 		</ng-template>
@@ -35,7 +36,7 @@
 						<div dndPlaceholderRef class="dnd-placeholder"></div>
 						<div
 							*ngFor="let item of form; let index = index"
-							[dndDisableDragIf]="item?.deleted || item?.career_fair ? true : false"
+							[dndDisableDragIf]="item?.deleted || !!item?.career_fair"
 							[dndDraggable]="item"
 							dndEffectAllowed="move"
 							(dndMoved)="

@@ -9,6 +9,7 @@
 				icon="ri-add-circle-fill"
 				label="settings.form_builder.create_custom_single_field"
 				(clicked)="showInputConfigModal()"
+				*ngIf="canCreate"
 			>
 			</hyr-button>
 			<hyr-button
@@ -18,6 +19,7 @@
 				icon="ri-add-circle-fill"
 				label="settings.form_builder.create_composite_fields"
 				routerLink="./create"
+				*ngIf="canCreate"
 			>
 			</hyr-button>
 		</ng-template>
