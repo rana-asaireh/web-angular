@@ -222,17 +222,27 @@
 									</div>
 								</ng-template>
 								<ng-template #modalTemplate>
-									<div class="overflow-auto px-2" style="height: 13em">
-										<div
-											class="col-12"
-											*ngFor="let field of applicantData?.jobseeker?.skills; let last = last"
-											[ngClass]="{ 'mb-3': !last }"
-										>
-											<hyr-skills-languages-form-item
-												[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
-											></hyr-skills-languages-form-item>
-										</div>
-									</div>
+									<hyr-scrollable-container-wrapper [withPadding]="false">
+										<ng-template #itemTemplate>
+											<div class="mr-2 scroll-skills">
+												<div
+													class="col-12 p-0"
+													*ngFor="
+														let field of applicantData?.jobseeker?.skills;
+														let last = last
+													"
+													[ngClass]="{ 'mb-3': !last }"
+												>
+													<hyr-skills-languages-form-item
+														[field]="{
+															primaryLabel: field.skill,
+															secondaryLabel: field.level
+														}"
+													></hyr-skills-languages-form-item>
+												</div>
+											</div>
+										</ng-template>
+									</hyr-scrollable-container-wrapper>
 								</ng-template>
 							</hyr-chips-tags-list-modal>
 						</div>
