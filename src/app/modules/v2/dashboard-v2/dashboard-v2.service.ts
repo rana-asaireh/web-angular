@@ -240,7 +240,7 @@ export class DashboardV2Service {
 			this.templateApi(apiPaths.dashboard.jobPostSearch, filterParams, 'job_post_search');
 			this.templateApi(
 				apiPaths.dashboard.recruitmentConversions,
-				{ ...filterParams, limit: '3' },
+				{ ...filterParams, ...sectionsParams.recruitmentConversions, limit: '3' },
 				'recruitment_conversions',
 			);
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');

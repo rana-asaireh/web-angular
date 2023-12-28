@@ -522,11 +522,12 @@
 				<ng-template #itemTemplate>
 					<div>
 						<hyr-analysis-bars
-							[analysisItem]="allData"
+							[analysisItem]="allData?.org_structure"
 							[total]="allData?.job_analysis?.total?.all_jobs"
 							itemsRowGap="row-gap-3"
 							itemRowGap="row-gap-1"
 							[textBold]="true"
+							[withCheckValuesToPopulate]="false"
 						></hyr-analysis-bars>
 					</div>
 				</ng-template>
@@ -538,11 +539,12 @@
 				<ng-template #itemTemplate>
 					<div>
 						<hyr-analysis-bars
-							[analysisItem]="allData"
+							[analysisItem]="allData?.country"
 							[total]="allData?.job_analysis?.total?.all_jobs"
 							itemsRowGap="row-gap-3"
 							itemRowGap="row-gap-1"
 							[textBold]="true"
+							[withCheckValuesToPopulate]="false"
 						></hyr-analysis-bars>
 					</div>
 				</ng-template>
@@ -554,11 +556,12 @@
 				<ng-template #itemTemplate>
 					<div>
 						<hyr-analysis-bars
-							[analysisItem]="allData"
+							[analysisItem]="allData?.budgeted_salary"
 							[total]="allData?.job_analysis?.total?.all_jobs"
 							itemsRowGap="row-gap-3"
 							itemRowGap="row-gap-1"
 							[textBold]="true"
+							[withCheckValuesToPopulate]="false"
 						></hyr-analysis-bars>
 					</div>
 				</ng-template>
