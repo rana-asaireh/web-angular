@@ -1,28 +1,29 @@
-<div class="h-100 d-flex flex-column bg-white">
-	<div class="page-head">
-		<h2 class="fs-20 text-capitalize">{{ 'technical_settings.sms_settings' | translate }}</h2>
-	</div>
-	<form [formGroup]="formGroup" class="p-4">
-		<div class="my-3">
-			<h6 class="fs-16">{{ 'technical_settings.sms_settings' | translate }}:</h6>
-			<hyr-form-input
-				[input]="smsEnabled"
-				[form]="formGroup"
-				(checkboxUpdated)="onSmsEnabledChanged($event.control.value)"
-			></hyr-form-input>
-			<div class="row">
-				<div class="col-md-4">
+<div class="d-flex flex-column">
+	<h2 class="fs-20 text-capitalize">{{ 'technical_settings.sms_settings' | translate }}</h2>
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<form [formGroup]="formGroup" class="p-4">
+				<div class="my-3 d-flex flex-column gap-2">
 					<hyr-form-input
-						[input]="smsApiService"
+						[input]="smsEnabled"
 						[form]="formGroup"
-						(dropdownChanged)="setupSmsApiInformation($event.id)"
+						(checkboxUpdated)="onSmsEnabledChanged($event.control.value)"
 					></hyr-form-input>
+					<div class="row">
+						<div class="col-md-4">
+							<hyr-form-input
+								[input]="smsApiService"
+								[form]="formGroup"
+								(dropdownChanged)="setupSmsApiInformation($event.id)"
+							></hyr-form-input>
+						</div>
+						<div class="col-md-4" *ngFor="let input of smsInputs">
+							<hyr-form-input [input]="input" [form]="smsFormGroup"></hyr-form-input>
+						</div>
+					</div>
 				</div>
-				<div class="col-md-4" *ngFor="let input of smsInputs">
-					<hyr-form-input [input]="input" [form]="smsFormGroup"></hyr-form-input>
-				</div>
-			</div>
-		</div>
-		<hyr-button label="others.submit" (clicked)="formSubmitted()"></hyr-button>
-	</form>
+				<hyr-button label="others.submit" (clicked)="formSubmitted()"></hyr-button>
+			</form>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

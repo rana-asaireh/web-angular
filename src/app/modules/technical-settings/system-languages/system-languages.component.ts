@@ -12,6 +12,8 @@ import { ApiPaths, FilterStatusOptions } from '@shared/models/dropdown-values.mo
 import { DropdownValuesPopupService } from '../../admin/dropdown-values/popups/popup.service';
 import { AddUpdateSettingsLanguageModalComponent } from '../add-update-settings-language-modal/add-update-settings-language-modal.component';
 import { DictionaryLanguagesService } from './dictionary-languages.service';
+import { FormGroup } from '@angular/forms';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-system-languages',
@@ -37,15 +39,16 @@ export class SystemLanguagesComponent implements OnInit {
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
 		private dropdownValuesPopupService: DropdownValuesPopupService,
+		private filterV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			// read selected filter or search query from url if exist
+			// read selected filter or search term from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
 			this.searchQuery = {
 				status: queryParams.filter || FilterStatusOptions.ACTIVE,
-				...(isNotNullable(queryParams?.query) && { name: queryParams?.query }),
+				...(isNotNullable(queryParams?.term) && { name: queryParams?.term }),
 			};
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getDictionaryLanguagesList();
@@ -154,5 +157,10 @@ export class SystemLanguagesComponent implements OnInit {
 			item?.abbreviation?.toLowerCase() === LANGUAGE.AR ||
 			item?.is_default
 		);
+	}
+
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filterV2Service.resetFilters($event);
 	}
 }

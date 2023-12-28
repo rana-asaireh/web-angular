@@ -19,7 +19,7 @@ export class ListCardComponent implements OnInit {
 	@Input() isActive = false;
 	@Input() showActiveLabel = false;
 	@Input() whiteBackGround = true;
-	@Input() createdOn?: string;
+	@Input() createdOn?: string | Date;
 	@Input() iconClass?: string;
 	@Output() delete = new EventEmitter();
 	@Output() edit = new EventEmitter();
