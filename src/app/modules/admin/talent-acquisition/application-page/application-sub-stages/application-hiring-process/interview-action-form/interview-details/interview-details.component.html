@@ -46,18 +46,18 @@
 			</a>
 		</div>
 	</div>
-	<div *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
-		<label> {{ 'talent_acquisition.interview_venue' | translate }}: </label>
+	<div *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.FACE_TO_FACE" class="d-flex">
+		<label class="mr-1"> {{ 'talent_acquisition.interview_venue' | translate }}: </label>
 
 		<div *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
 			<span *ngIf="!interviewLocation">{{ interview.details.address }}</span>
 			<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
 			<a
 				*ngIf="interviewLocation && interviewLocation.show_on_map"
-				class="text-primary text-decoration-underline-hover cursor-pointer"
+				class="text-primary text-decoration-underline-hover cursor-pointer text-underlined"
 				(click)="locationsService.openLocationOnMap(interviewLocation)"
 			>
-				{{ interviewLocation.address }}
+				{{ 'talent_acquisition.click_here' | translate }}
 			</a>
 		</div>
 	</div>
