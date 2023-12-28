@@ -48,7 +48,6 @@ export class SharedApproveProfileInfoComponent implements OnChanges {
 		this.talentAcquistionService.openApplicantDocumentsService(this.documents || []);
 	}
 	getRecruiters(recruiters: { [key: string]: any }): string[] {
-		console.log('recruiters', recruiters);
 		return recruiters.map((recruiter: { full_name: string }) => {
 			return recruiter.full_name;
 		});
