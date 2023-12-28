@@ -13,7 +13,9 @@
 				<ng-template #predefineField>
 					<span
 						[ngClass]="[
-							canReorder ? 'text-truncate-lg-one-line tooltip-lg-none word-break-all' : 'tooltip-none'
+							canReorder
+								? 'text-truncate-lg-one-line tooltip-lg-none word-break-all'
+								: 'pointer-events-none'
 						]"
 						[ngbTooltip]="field?.translations?.[lang].name || field.name"
 					>
