@@ -533,6 +533,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isDisabled: !this.editableMode,
 				hideTopLabel: true,
 				horizontalOn: 'sm',
+				withSameSize: true,
 				values: [
 					{
 						value: MEETING_LINK_TYPES.ZOOM,
