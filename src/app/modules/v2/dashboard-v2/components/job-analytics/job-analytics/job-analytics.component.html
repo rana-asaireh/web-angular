@@ -5,6 +5,7 @@
 >
 	<ng-template #itemTemplate>
 		<hyr-search-schema-builder
+			*ngIf="isFilterLoaded"
 			[searchSchema]="dashboardSchema"
 			(resetSearch)="resetSearch()"
 			(searchSubmit)="searchSubmit()"
@@ -43,7 +44,7 @@
 				icon="ri-filter-line"
 				type="btn-outline-primary"
 				iconPosition="right"
-				(clicked)="isFilterOpen = true"
+				(clicked)="handelFilterButton()"
 			></hyr-button>
 			<hyr-button
 				(clicked)="exportToExcel()"
@@ -855,7 +856,7 @@
 								[inputData]="recruitmentJobs"
 								[formGroup]="formGroup"
 								(dropDownChanged)="addValuesToArray({selectedArrayTagsKey:'selectedJobsTags',selectedArrayKey:'selectedJobs',$event})"
-								(dropDownSearch)="getPublicJobsList($event)"
+								(dropDownSearch)="getJobstitlesList($event)"
 							>
 							</hyr-dynamic-input-painter>
 							<hyr-search-tags-container
