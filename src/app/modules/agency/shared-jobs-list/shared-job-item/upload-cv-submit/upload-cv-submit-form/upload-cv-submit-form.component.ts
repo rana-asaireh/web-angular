@@ -151,7 +151,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'first_name',
 				value: '',
 				label: 'agency.first_name',
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 				validation: {
 					required: true,
 				},
@@ -160,7 +160,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'last_name',
 				value: '',
 				label: 'agency.last_name',
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 				validation: {
 					required: true,
 				},
@@ -169,14 +169,14 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'email',
 				type: 'email',
 				label: 'agency.email_id',
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 				validation: { required: this.isEmailRequired },
 			}),
 			new TextBox({
 				key: 'job_title',
 				value: '',
 				label: 'agency.title',
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 				validation: {
 					required: false,
 				},
@@ -274,7 +274,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					min: 0,
 					max: 60,
 				},
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 			}),
 			new TextBox({
 				key: 'current_salary',
@@ -282,7 +282,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.current_salary',
 				validation: { required: false, min: 0, max: 10000000 },
 				config: { hideField: true },
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 			}),
 			upload_cv_expected_salary_percentage_range_enabled
 				? new Dropdown({
@@ -303,7 +303,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 						label: 'agency.expected_salary',
 						validation: { required: false, min: 0, max: 10000000 },
 						config: { hideField: true },
-						placeholder: 'others.enter',
+						placeholder: 'others.enter_v2',
 				  }),
 
 			new Datepicker({
@@ -319,7 +319,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.phone',
 				value: '',
 				validation: { required: false },
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 			}),
 			new Dropdown({
 				key: 'visa_status',
@@ -337,7 +337,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'visa_expiry_date',
 				label: 'agency.visa_expiry_date_if_any',
 				config: { defaultEmpty: true, hideField: true },
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 			}),
 		];
 	}

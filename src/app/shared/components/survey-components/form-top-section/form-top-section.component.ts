@@ -19,7 +19,7 @@ export class FormTopSectionComponent implements OnInit, OnChanges {
 	evaluationName: InputBase<string> = new TextBox({
 		key: 'evaluationName',
 		label: '',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},

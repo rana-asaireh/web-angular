@@ -63,7 +63,7 @@ export class ReasonInputModalComponent implements OnInit {
 
 		this.comment = new TextArea({
 			key: 'comment',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			label: this.config.labels.textAreaLabel,
 			config: {
 				rows: 5,

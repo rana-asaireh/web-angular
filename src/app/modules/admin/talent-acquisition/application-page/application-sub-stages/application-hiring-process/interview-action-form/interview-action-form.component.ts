@@ -436,7 +436,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
@@ -448,7 +448,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			label: 'talent_acquisition.interview_pass_code',
 			config: {
 				isReadOnly: this.isHiringManagerHasViewOnly,

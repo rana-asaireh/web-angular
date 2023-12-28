@@ -142,7 +142,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
@@ -152,7 +152,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobCode: InputBase<string> = new TextBox({
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -193,7 +193,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'numberOfVacancies',
 		type: 'number',
 		label: 'man_power_plan.number_of_vacancies',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 			min: 1,
