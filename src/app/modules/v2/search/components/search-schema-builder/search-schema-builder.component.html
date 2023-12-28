@@ -86,11 +86,24 @@
 			[ngTemplateOutlet]="advancedSchemaFilterTemplate"
 		></ng-container>
 	</form>
-	<hyr-button
-		label="others.reset"
-		(clicked)="reset(formGroup)"
-		[block]="true"
-		size="btn-lg"
-		icon="ri-restart-line"
-	></hyr-button>
+	<div class="d-flex bg-white gap-1 justify-content-center sticky">
+		<hyr-button
+			*ngIf="searchButton"
+			label="others.search"
+			(clicked)="searchClicked()"
+			type="btn-primary"
+			size="btn-lg"
+			[block]="true"
+			icon="ri-search-line"
+			class="w-100 py-3"
+		></hyr-button>
+		<hyr-button
+			label="others.reset"
+			(clicked)="reset(formGroup)"
+			[block]="true"
+			size="btn-lg"
+			icon="ri-restart-line"
+			class="w-100 py-3"
+		></hyr-button>
+	</div>
 </div>

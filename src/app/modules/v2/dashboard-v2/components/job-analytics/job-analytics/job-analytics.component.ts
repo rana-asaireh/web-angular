@@ -276,6 +276,14 @@ export class JobAnalyticsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initData();
+		this.route.queryParamMap.subscribe(() => {
+			const orgStructureId = this.route.snapshot.queryParams?.org_structure;
+			this.getOrgStructure({ orgStructureId });
+		});
+		this.getDataAnalytics();
+	}
+	initData(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((websiteSetting: WebsiteSettings) => {
 			this.websiteSettings = websiteSetting;
 		});
@@ -285,23 +293,6 @@ export class JobAnalyticsComponent implements OnInit {
 		this.getDashboardSchema();
 		this.getRecruitersList();
 		this.getPublicJobsList();
-		this.route.queryParamMap.subscribe(() => {
-			const params = this.route.snapshot.queryParams;
-			const orgStructureId = params?.org_structure;
-			this.getOrgStructure({ orgStructureId });
-			const org_structure_units: string[] = [];
-			for (const param in params) {
-				if (param.includes('org_structure_units')) {
-					org_structure_units.push(params[param]);
-				}
-			}
-			this.generateSectionsParams();
-			this.dashboardV2Service.prepareApi.call({
-				filterParams: { ...params, org_structure_units },
-				sectionsParams: this.sectionsParams,
-			});
-			this.lastActivitiesApiCall({});
-		});
 
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
@@ -712,6 +703,25 @@ export class JobAnalyticsComponent implements OnInit {
 
 	resetSearch(): void {
 		this.orgStructureLevelSchemas = [];
+		this.getDataAnalytics(true);
+	}
+	searchSubmit(): void {
+		this.getDataAnalytics();
+	}
+	getDataAnalytics(reset = false): void {
+		const params = !reset ? this.route.snapshot.queryParams : {};
+		const org_structure_units: string[] = [];
+		for (const param in params) {
+			if (param.includes('org_structure_units')) {
+				org_structure_units.push(params[param]);
+			}
+		}
+		this.generateSectionsParams();
+		this.dashboardV2Service.prepareApi.call({
+			filterParams: { ...params, org_structure_units },
+			sectionsParams: this.sectionsParams,
+		});
+		this.lastActivitiesApiCall({});
 	}
 
 	getRecruitersList(event?: { data: { term: string } }): void {
