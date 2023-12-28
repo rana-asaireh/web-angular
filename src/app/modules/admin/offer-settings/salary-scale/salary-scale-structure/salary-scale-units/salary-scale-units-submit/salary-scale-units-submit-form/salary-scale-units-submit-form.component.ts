@@ -132,7 +132,7 @@ export class SalaryScaleUnitsSubmitFormComponent implements OnChanges, OnInit {
 		return new TextBox({
 			key: 'name',
 			label: `settings.org_structure.unit_name_in_${this.availableLanguages[nameIndex].abbreviation}`,
-			placeholder: `others.enter`,
+			placeholder: `others.enter_v2`,
 		});
 	}
 

@@ -40,14 +40,14 @@ export class AgencyDocumentModalComponent implements OnInit {
 	documentName: InputBase<string> = new TextBox({
 		key: 'file_name',
 		label: 'agency.documents.name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 		config: {},
 	});
 	documentDescription: InputBase<string> = new TextArea({
 		key: 'description',
 		label: 'agency.documents.description',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 	});
 
 	constructor(

@@ -36,7 +36,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	});
 	siteTitle: InputBase<string> = new TextBox({
 		key: 'main_site_title',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		value: '',
 		label: 'settings.website_social_media.main_site_title',
 		validation: { required: true },
@@ -57,7 +57,7 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	});
 	siteDescription: InputBase<string> = new TextArea({
 		key: 'site_description',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		value: '',
 		label: 'settings.website_social_media.site_description',
 		config: {

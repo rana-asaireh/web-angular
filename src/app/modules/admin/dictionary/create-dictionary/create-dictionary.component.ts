@@ -24,7 +24,7 @@ export class CreateDictionaryComponent implements OnInit {
 	key = new TextBox({
 		key: 'key',
 		label: 'settings.dictionary.key',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		config: { isDisabled: false },
 		validation: { required: true },
 	});
@@ -66,7 +66,7 @@ export class CreateDictionaryComponent implements OnInit {
 			const textBox = new TextArea({
 				key: language._id,
 				label: language.name,
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 				validation: { required: true },
 			});
 			this.languageSchemas.push(textBox);

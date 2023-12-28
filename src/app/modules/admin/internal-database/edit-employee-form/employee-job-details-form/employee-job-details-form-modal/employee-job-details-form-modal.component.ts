@@ -36,7 +36,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	projectName = new TextBox({
 		key: 'project_name',
 		label: 'internal_database.project_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 	});
 	position = new TextBox({
 		key: 'position',
@@ -53,7 +53,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	projectLocation = new TextBox({
 		key: 'project_location',
 		label: 'internal_database.project_location',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 	});
 	projectAssignedDate = new Datepicker({
 		key: 'project_assigned_date',
@@ -126,7 +126,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	};
 	remark: DynamicInput = {
 		key: 'remark',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		label: 'internal_database.remark_recommendation',
 		type: INPUT_BUILDER_TYPES.FREE_TEXT,
 		validations: {
@@ -155,12 +155,12 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	projectCode = new TextBox({
 		key: 'project_code',
 		label: 'internal_database.project_code',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 	});
 	vacation = new TextBox({
 		key: 'vacation',
 		label: 'internal_database.vacation_rotation',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 
 		type: 'number',
 		validation: { min: 0 },
