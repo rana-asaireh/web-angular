@@ -46,6 +46,10 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 				hideTopLabel: true,
 				asButton: true,
 				showPreviewContainer: false,
+				fileUploadType: 'as-button',
+				blockOn: 'sm',
+				block: true,
+				fileUploadBtnIcon: 'ri-file-upload-fill',
 				customValidator: (file: File): Observable<boolean> => {
 					return this.landingService.validateTranslationFile(file);
 				},

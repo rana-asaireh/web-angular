@@ -97,7 +97,6 @@ export class JobListItemComponent implements OnInit {
 	openSocialSharePopup(event: MouseEvent): void {
 		event.stopPropagation();
 		const modal = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
-		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobPost._id}`;
 		modal.componentInstance.jobPostId = this.jobPost._id;
 		modal.result.then(() => {}).catch(() => {});
 	}

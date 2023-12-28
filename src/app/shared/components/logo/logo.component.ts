@@ -2,6 +2,7 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { apiPaths } from '../../api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-logo',
@@ -13,11 +14,24 @@ export class LogoComponent implements OnChanges {
 	@Input() logoUrl? = '';
 	@Input() loadDefaultLogo = false;
 	failedToLoadImage = false;
-	logoName = '';
 	logoFullPath: any = undefined;
-	constructor(private themeService: ThemeService, private currentUserService: CurrentUserService) {}
+
+	constructor(
+		private themeService: ThemeService,
+		private currentUserService: CurrentUserService,
+		private router: Router,
+	) {}
+
 	ngOnChanges(): void {
 		this.loadImage();
+	}
+
+	navigate(event: any, isClickable: boolean | string): void {
+		if (isClickable && isClickable !== 'false') {
+			this.router.navigate([`/`]);
+		} else {
+			event.preventDefault();
+		}
 	}
 
 	loadImage() {

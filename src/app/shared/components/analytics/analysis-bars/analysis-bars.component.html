@@ -26,6 +26,7 @@
 						</div>
 						<ngb-progressbar
 							height="8px"
+							[type]="type"
 							[value]="value?.percentage || ((value?.doc_count || value?.count) / total) * 100"
 						></ngb-progressbar>
 					</div>

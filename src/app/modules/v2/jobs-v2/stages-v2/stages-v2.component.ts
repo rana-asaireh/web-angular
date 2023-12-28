@@ -212,10 +212,19 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		stages?.forEach((stage: any) => {
 			totalCount += stage.applications_count;
 		});
+		const applicationsTranslate = this.translateService.instant('man_power_plan.all_applications');
 		stages?.unshift({
-			name: 'man_power_plan.all_applications',
+			name: APPLICATION_STAGES.APPLICATION,
 			applications_count: totalCount,
 			fixed_name: APPLICATION_STAGES.APPLICATION,
+			translations: {
+				AR: {
+					name: applicationsTranslate,
+				},
+				EN: {
+					name: applicationsTranslate,
+				},
+			},
 		});
 
 		this.stagesList = stages;

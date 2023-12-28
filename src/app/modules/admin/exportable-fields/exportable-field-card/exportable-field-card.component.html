@@ -12,9 +12,12 @@
 			<div>
 				<ng-template #predefineField>
 					<span
-						[ngClass]="{
-							'text-truncate-lg-one-line word-break-all': canReorder
-						}"
+						[ngClass]="[
+							canReorder
+								? 'text-truncate-lg-one-line tooltip-lg-none word-break-all'
+								: 'pointer-events-none'
+						]"
+						[ngbTooltip]="field?.translations?.[lang].name || field.name"
 					>
 						{{ field?.translations?.[lang].name || field.name }}</span
 					>

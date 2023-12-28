@@ -142,7 +142,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						? this.inputData.placeholder
 						: this.inputData.config?.translationsPrefix
 						? 'enter'
-						: 'others.enter',
+						: 'others.enter_v2',
 					config: {
 						isDisabled: this.disabled,
 						...this.inputData?.config,
@@ -157,7 +157,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						: 'text',
 					validation: {
 						...this.inputData?.validations,
-						required: this.disabled ? false : this.inputData?.validations?.exists,
+						required: this.inputData?.validations?.exists,
 						max: this.inputData?.validations?.max,
 						min: this.inputData?.validations?.min,
 					},

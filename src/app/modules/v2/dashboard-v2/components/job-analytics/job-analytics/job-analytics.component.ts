@@ -52,13 +52,7 @@ export class JobAnalyticsComponent implements OnInit {
 		iconClass: { icon: string; color: string };
 		class: string;
 	}[];
-	dropdownYears = [
-		'vacancyAnalysisYear',
-		'applicationStatsYearFilter',
-		'jobsByCountriesAndCitiesYearFilter',
-		'jobsByCountryTo',
-		'jobsByCountryFrom',
-	];
+	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
 	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate'];
 	selectedRecruiters: { [key: string]: SelectedFilterTag } = {};
 	selectedJobs: { [key: string]: SelectedFilterTag } = {};
@@ -132,25 +126,20 @@ export class JobAnalyticsComponent implements OnInit {
 
 	jobsByCountryFrom: DynamicInput = {
 		key: 'jobs_by_country_from',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DATE,
 		label: '',
 		placeholder: 'others.from',
 		config: {
 			hideTopLabel: true,
-			canClearAll: false,
-			isSearchable: false,
 		},
 	};
-
 	jobsByCountryTo: DynamicInput = {
 		key: 'jobs_by_country_to',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DATE,
 		label: '',
 		placeholder: 'others.to',
 		config: {
 			hideTopLabel: true,
-			canClearAll: false,
-			isSearchable: false,
 		},
 	};
 
@@ -267,6 +256,7 @@ export class JobAnalyticsComponent implements OnInit {
 		vacancyAnalysisParams: {},
 		currentHiringStatusParams: {},
 		funnelAnalytics: {},
+		recruitmentConversions: {},
 	};
 	isFilterLoaded = false;
 
@@ -285,6 +275,14 @@ export class JobAnalyticsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initData();
+		this.route.queryParamMap.subscribe(() => {
+			const orgStructureId = this.route.snapshot.queryParams?.org_structure;
+			this.getOrgStructure({ orgStructureId });
+		});
+		this.getDataAnalytics();
+	}
+	initData(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe((websiteSetting: WebsiteSettings) => {
 			this.websiteSettings = websiteSetting;
 		});
@@ -293,23 +291,6 @@ export class JobAnalyticsComponent implements OnInit {
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);
 		this.getRecruitersList();
 		this.getJobstitlesList();
-		this.route.queryParamMap.subscribe(() => {
-			const params = this.route.snapshot.queryParams;
-			const orgStructureId = params?.org_structure;
-			this.getOrgStructure({ orgStructureId });
-			const org_structure_units: string[] = [];
-			for (const param in params) {
-				if (param.includes('org_structure_units')) {
-					org_structure_units.push(params[param]);
-				}
-			}
-			this.generateSectionsParams();
-			this.dashboardV2Service.prepareApi.call({
-				filterParams: { ...params, org_structure_units },
-				sectionsParams: this.sectionsParams,
-			});
-			this.lastActivitiesApiCall({});
-		});
 
 		this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
@@ -716,13 +697,37 @@ export class JobAnalyticsComponent implements OnInit {
 	compareButtonClicked(): void {
 		this.dashboardV2Service.templateApi(
 			apiPaths.dashboard.recruitmentConversions,
-			{ job_posts: Object.keys(this.selectedJobs), recruiters: Object.keys(this.selectedRecruiters), limit: '3' },
+			{
+				job_posts: Object.keys(this.selectedJobs),
+				recruiters: Object.keys(this.selectedRecruiters),
+				...this.route.snapshot.queryParams,
+				limit: '3',
+			},
 			'recruitment_conversions',
 		);
 	}
 
 	resetSearch(): void {
 		this.orgStructureLevelSchemas = [];
+		this.getDataAnalytics(true);
+	}
+	searchSubmit(): void {
+		this.getDataAnalytics();
+	}
+	getDataAnalytics(reset = false): void {
+		const params = !reset ? this.route.snapshot.queryParams : {};
+		const org_structure_units: string[] = [];
+		for (const param in params) {
+			if (param.includes('org_structure_units')) {
+				org_structure_units.push(params[param]);
+			}
+		}
+		this.generateSectionsParams();
+		this.dashboardV2Service.prepareApi.call({
+			filterParams: { ...params, org_structure_units },
+			sectionsParams: this.sectionsParams,
+		});
+		this.lastActivitiesApiCall({});
 	}
 
 	getRecruitersList(event?: { data: { term: string } }): void {
@@ -802,6 +807,8 @@ export class JobAnalyticsComponent implements OnInit {
 		} = this.formGroup.getRawValue();
 		const customFrom = yearMonthDay(custom_from);
 		const customTo = yearMonthDay(custom_to);
+		const jobsByCountryFrom = yearMonthDay(jobs_by_country_from);
+		const jobsByCountryTo = yearMonthDay(jobs_by_country_to);
 
 		this.sectionsParams = {
 			jobsVsApplicationsParams: {
@@ -814,8 +821,10 @@ export class JobAnalyticsComponent implements OnInit {
 			},
 			jobsByCountriesAndCities: {
 				...(jobsByCountriesAndCitiesFilter === 'yearly' && jobs_by_country_year && { jobs_by_country_year }),
-				...(jobsByCountriesAndCitiesFilter === 'custom' && jobs_by_country_from && { jobs_by_country_from }),
-				...(jobsByCountriesAndCitiesFilter === 'custom' && jobs_by_country_to && { jobs_by_country_to }),
+				...(jobsByCountriesAndCitiesFilter === 'custom' &&
+					jobsByCountryFrom && { jobs_by_country_from: jobsByCountryFrom }),
+				...(jobsByCountriesAndCitiesFilter === 'custom' &&
+					jobsByCountryTo && { jobs_by_country_to: jobsByCountryTo }),
 				...(jobs_by_country_status && { jobs_by_country_status }),
 			},
 			vacancyAnalysisParams: {
@@ -827,6 +836,10 @@ export class JobAnalyticsComponent implements OnInit {
 			},
 			funnelAnalytics: {
 				...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
+			},
+			recruitmentConversions: {
+				job_posts: Object.keys(this.selectedJobs),
+				recruiters: Object.keys(this.selectedRecruiters),
 			},
 		};
 	}

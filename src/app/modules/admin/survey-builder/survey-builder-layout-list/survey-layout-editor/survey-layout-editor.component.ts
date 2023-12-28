@@ -26,7 +26,7 @@ export class SurveyLayoutEditorComponent implements OnInit {
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.theme.name_of_layout',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},

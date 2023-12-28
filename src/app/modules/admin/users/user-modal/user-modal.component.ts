@@ -40,14 +40,14 @@ export class UserModalComponent implements OnInit {
 		key: 'first_name',
 		type: 'text',
 		label: 'others.input.label.first_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'others.input.label.last_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 
 		validation: { required: true },
 	});
@@ -55,7 +55,7 @@ export class UserModalComponent implements OnInit {
 		key: 'email',
 		type: 'email',
 		label: 'others.input.label.email',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 
 		validation: { required: true },
 		config: {

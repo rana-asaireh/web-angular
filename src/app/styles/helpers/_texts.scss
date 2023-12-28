@@ -27,15 +27,11 @@
 	color: $text-color !important;
 }
 
-.text-decoration-underline {
-	text-decoration: underline;
-}
-
 .text-wrap {
 	line-break: anywhere;
 }
 .text-underlined {
-	text-decoration: underline;
+	text-decoration: underline !important;
 }
 .text-black {
 	color: $black !important;

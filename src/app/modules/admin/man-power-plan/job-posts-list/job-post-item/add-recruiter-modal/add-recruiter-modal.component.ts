@@ -44,7 +44,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		key: 'recruiters',
 		label: '',
 		value: '',
-		placeholder: 'man_power_plan.recruiters',
+		placeholder: 'man_power_plan.recruiters_v2',
 		options: [],
 		config: {
 			hideTopLabel: true,

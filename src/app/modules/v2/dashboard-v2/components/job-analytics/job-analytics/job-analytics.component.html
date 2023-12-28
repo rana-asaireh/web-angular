@@ -8,6 +8,8 @@
 			*ngIf="isFilterLoaded"
 			[searchSchema]="dashboardSchema"
 			(resetSearch)="resetSearch()"
+			(searchSubmit)="searchSubmit()"
+			[searchButton]="true"
 		>
 			<ng-template #advancedSchemaFilterTemplate>
 				<ngb-accordion *ngFor="let level of orgStructureLevelSchemas" [activeIds]="level.key">
@@ -409,7 +411,6 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.total_number_of_views,
 							description: 'dashboard.total_no_of_job_views',
-							countTextColor: 'text-heading',
 							rounded: true,
 							withH100: true
 						}"
@@ -465,12 +466,13 @@
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex justify-content-between no-gutters">
-						<div class="mr-2 mr-xxxl-5">
+						<div class="col-auto mr-2 mr-xxxl-5">
 							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.jobs_by_country_total_count,
 									description: 'dashboard.no_of_jobs_by_countries',
-									rounded: true
+									rounded: true,
+									withH100: true
 								}"
 							></hyr-analytics-info-card>
 						</div>
@@ -545,7 +547,7 @@
 									</div>
 									<div
 										[ngClass]="
-											formGroup.value.jobsByCountriesAndCitiesFilter === 'custom' ? 'mt-3' : ''
+											formGroup.value.jobsByCountriesAndCitiesFilter === 'custom' ? 'mt-1' : ''
 										"
 									>
 										<hyr-dynamic-input-painter
@@ -890,7 +892,7 @@
 								<p class="mb-1 fs-24 font-weight-bold">
 									{{ allData?.recruitment_conversions?.max?.full_name }}
 								</p>
-								<p class="m-0 fs-14 text-color">{{ 'dashboard.fast_recruiter' | translate }}</p>
+								<p class="m-0 fs-14 text-color">{{ 'dashboard.Fastest_recruiter' | translate }}</p>
 							</div>
 							<div
 								*ngIf="allData?.recruitment_conversions?.min?.full_name"
@@ -899,7 +901,7 @@
 								<p class="mb-1 fs-24 font-weight-bold">
 									{{ allData?.recruitment_conversions?.min?.full_name }}
 								</p>
-								<p class="m-0 fs-14 text-color">{{ 'dashboard.slow_recruiter' | translate }}</p>
+								<p class="m-0 fs-14 text-color">{{ 'dashboard.Slowest_recruiter' | translate }}</p>
 							</div>
 						</div>
 					</div>

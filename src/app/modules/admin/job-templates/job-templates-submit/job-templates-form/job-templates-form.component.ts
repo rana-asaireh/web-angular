@@ -178,7 +178,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	});
 	recruiters: DynamicInput = {
 		key: 'recruiters',
-		label: 'man_power_plan.recruiters',
+		label: 'man_power_plan.recruiters_v2',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: {

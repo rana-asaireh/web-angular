@@ -65,8 +65,8 @@ export class JobDetailsV2Component implements OnInit {
 	canShare = false;
 	isAllShareOptionsOff = false;
 	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
-	recruiters: any;
-	hiringManagers: any;
+	recruiters: string[] = [];
+	hiringManagers: string[] = [];
 	userOrgStructures: OrgStructure[] = [];
 	activeStatus: any = {};
 	canShowDetails = false;

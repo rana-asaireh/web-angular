@@ -10,6 +10,8 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { upperCase } from '@shared/utilities/string';
 
 import { USER_TYPES } from '@shared/constants/users';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-registration-form-builder-list',
@@ -24,6 +26,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	selectedForms: RegistrationForm[] = [];
 	targetList: RegistrationForm[] = [];
 	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
+	searchQuery: { status: string } = { status: FilterStatusOptions.ACTIVE };
 
 	constructor(
 		private modalService: NgbModal,
@@ -31,10 +34,21 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private registrationFormBuilderService: RegistrationFormBuilderService,
+		private activatedRoute: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			// read selected filter or search term from url if exist
+			const queryParams = this.activatedRoute.snapshot.queryParams;
+			this.searchQuery = {
+				status: params.get('filter') || FilterStatusOptions.ACTIVE,
+				...(isNotNullable(queryParams?.term) && { name: queryParams?.term }),
+			};
+			this.getRegistrationFormList();
+		});
+
 		this.getRegistrationFormList();
 	}
 
