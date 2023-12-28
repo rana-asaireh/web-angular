@@ -65,10 +65,16 @@
 						>
 							{{ 'talent_acquisition.recruiters' | translate }}
 						</p>
-						<p class="mt-1 mb-0" *ngIf="jobApplication?.job_post?.basic_details?.recruiters?.length">
+						<p
+							class="mt-1 mb-0"
+							*ngIf="
+								jobApplication?.job_post?.basic_details?.recruiters &&
+								jobApplication?.job_post?.basic_details?.recruiters?.length
+							"
+						>
 							<hyr-name-container
 								background="bg-purple-100"
-								[names]="jobApplication?.job_post?.basic_details?.recruiters"
+								[names]="getRecruiters(jobApplication.job_post.basic_details.recruiters)"
 							>
 							</hyr-name-container>
 						</p>

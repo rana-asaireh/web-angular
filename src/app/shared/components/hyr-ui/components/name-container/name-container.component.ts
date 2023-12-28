@@ -6,7 +6,7 @@ import { Component, Input } from '@angular/core';
 	styleUrls: ['./name-container.component.scss'],
 })
 export class NameContainerComponent {
-	@Input() names?: any[];
+	@Input() names?: string[];
 	@Input() textColor = '';
 	@Input() background = '';
 	@Input() curveType: 'rounded' | 'rounded-md' = 'rounded-md';

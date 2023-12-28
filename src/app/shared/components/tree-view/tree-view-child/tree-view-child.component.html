@@ -56,7 +56,7 @@
 					}}</span>
 					<ng-container *ngIf="listItem.hiring_managers.length">
 						<hyr-name-container
-							[names]="listItem.hiring_managers"
+							[names]="getHiringApproversNames(listItem.hiring_managers)"
 							curveType="rounded"
 							textColor="text-color"
 							background="bg-gray-700-light"
@@ -73,7 +73,7 @@
 					</span>
 					<ng-container *ngIf="listItem.approvers.length">
 						<hyr-name-container
-							[names]="listItem.approvers"
+							[names]="getHiringApproversNames(listItem.approvers)"
 							curveType="rounded"
 							background="bg-gray-700-light"
 							textColor="text-color"
