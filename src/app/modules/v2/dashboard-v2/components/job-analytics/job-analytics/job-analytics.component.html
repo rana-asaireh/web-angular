@@ -405,7 +405,6 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.total_number_of_views,
 							description: 'dashboard.total_no_of_job_views',
-							countTextColor: 'text-heading',
 							rounded: true,
 							withH100: true
 						}"
@@ -887,7 +886,7 @@
 								<p class="mb-1 fs-24 font-weight-bold">
 									{{ allData?.recruitment_conversions?.max?.full_name }}
 								</p>
-								<p class="m-0 fs-14 text-color">{{ 'dashboard.fast_recruiter' | translate }}</p>
+								<p class="m-0 fs-14 text-color">{{ 'dashboard.Fastest_recruiter' | translate }}</p>
 							</div>
 							<div
 								*ngIf="allData?.recruitment_conversions?.min?.full_name"
@@ -896,7 +895,7 @@
 								<p class="mb-1 fs-24 font-weight-bold">
 									{{ allData?.recruitment_conversions?.min?.full_name }}
 								</p>
-								<p class="m-0 fs-14 text-color">{{ 'dashboard.slow_recruiter' | translate }}</p>
+								<p class="m-0 fs-14 text-color">{{ 'dashboard.Slowest_recruiter' | translate }}</p>
 							</div>
 						</div>
 					</div>
