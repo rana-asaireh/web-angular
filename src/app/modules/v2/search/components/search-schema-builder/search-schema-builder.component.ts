@@ -405,7 +405,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			recruiterName: () => {
 				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
 				return this.usersService
-					.getUsersList({ role_key: 'recruiter', ...param })
+					.getUsersList({ role_key: 'recruiter', status: 'all', ...param })
 					.subscribe((usersList: UsersList) => {
 						const filterOptions = filterInput.options;
 						filterInput.options = usersList?.docs?.map((user: User) => {
@@ -458,7 +458,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
 
 					return this.usersService
-						.getUsersList({ role_key: 'recruiter', ...param })
+						.getUsersList({ status: 'all', ...param })
 						.subscribe((usersList: UsersList) => {
 							const filterOptions = filterInput.options;
 							filterInput.options = usersList?.docs?.map((user: User) => {

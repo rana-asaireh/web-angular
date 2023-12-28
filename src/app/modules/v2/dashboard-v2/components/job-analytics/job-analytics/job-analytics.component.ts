@@ -727,7 +727,7 @@ export class JobAnalyticsComponent implements OnInit {
 
 	getRecruitersList(event?: { data: { term: string } }): void {
 		this.usersService
-			.getUsersList({ name: event?.data?.term || '', role_key: 'recruiter' })
+			.getUsersList({ name: event?.data?.term || '', role_key: 'recruiter', status: 'all' })
 			.subscribe((data: UsersList) => {
 				this.recruitmentRecruiter = {
 					...this.recruitmentRecruiter,
