@@ -268,6 +268,7 @@ export class JobAnalyticsComponent implements OnInit {
 		vacancyAnalysisParams: {},
 		currentHiringStatusParams: {},
 		funnelAnalytics: {},
+		recruitmentConversions: {},
 	};
 
 	constructor(
@@ -710,7 +711,12 @@ export class JobAnalyticsComponent implements OnInit {
 	compareButtonClicked(): void {
 		this.dashboardV2Service.templateApi(
 			apiPaths.dashboard.recruitmentConversions,
-			{ job_posts: Object.keys(this.selectedJobs), recruiters: Object.keys(this.selectedRecruiters), limit: '3' },
+			{
+				job_posts: Object.keys(this.selectedJobs),
+				recruiters: Object.keys(this.selectedRecruiters),
+				...this.route.snapshot.queryParams,
+				limit: '3',
+			},
 			'recruitment_conversions',
 		);
 	}
@@ -822,6 +828,10 @@ export class JobAnalyticsComponent implements OnInit {
 			},
 			funnelAnalytics: {
 				...(funnel_analytics_stage_template && { funnel_analytics_stage_template }),
+			},
+			recruitmentConversions: {
+				job_posts: Object.keys(this.selectedJobs),
+				recruiters: Object.keys(this.selectedRecruiters),
 			},
 		};
 	}
