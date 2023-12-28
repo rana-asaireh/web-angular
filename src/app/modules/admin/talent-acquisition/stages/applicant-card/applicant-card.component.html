@@ -71,7 +71,7 @@
 						<ng-template #modalTemplate>
 							<hyr-scrollable-container-wrapper [withPadding]="false">
 								<ng-template #itemTemplate>
-									<div class="d-flex flex-column row-gap-2 mr-2 scroll-skills">
+									<div class="d-flex flex-column row-gap-2 mr-2 skills-scroll-container">
 										<div class="w-100" *ngFor="let field of applicantData.jobseeker.skills">
 											<hyr-skills-languages-form-item
 												[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
