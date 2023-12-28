@@ -43,7 +43,7 @@ export class MainJobPostActionComponent implements OnChanges {
 	ngOnChanges(change: SimpleChanges): void {
 		if (change?.jobPost?.currentValue) {
 			this.getStatus();
-			this.mainActions = this.jobListService.getJobMainActionButton(this.status?.name ?? '');
+			this.mainActions = this.jobListService.getJobMainActionButton(this.status?.name ?? '', this.jobPost);
 		}
 	}
 

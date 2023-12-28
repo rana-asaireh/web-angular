@@ -12,6 +12,7 @@ import { StageAction } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { getAlpha } from '@shared/utilities/url';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
@@ -42,6 +43,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 			max: 255,
 		},
 	};
+	getAlpha = getAlpha();
 	sharedProfileAction = '';
 	isApproveReasonRequired = false;
 	constructor(

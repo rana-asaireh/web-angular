@@ -46,7 +46,7 @@ export class UserItemComponent implements OnInit {
 	formatRoles(): void {
 		this.formattedRoles = this.user?.roles?.map((role: Role) => {
 			return {
-				label: role.translations?.[this.currentLang]?.name || role.name,
+				label: role.fixed ? role.translations?.[this.currentLang]?.name || role.name : role.name,
 				_id: role._id,
 				icon: 'ri-question-fill',
 				isClickable: !role.fixed,
