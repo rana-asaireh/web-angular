@@ -53,13 +53,7 @@ export class JobAnalyticsComponent implements OnInit {
 		iconClass: { icon: string; color: string };
 		class: string;
 	}[];
-	dropdownYears = [
-		'vacancyAnalysisYear',
-		'applicationStatsYearFilter',
-		'jobsByCountriesAndCitiesYearFilter',
-		'jobsByCountryTo',
-		'jobsByCountryFrom',
-	];
+	dropdownYears = ['vacancyAnalysisYear', 'applicationStatsYearFilter', 'jobsByCountriesAndCitiesYearFilter'];
 	dropdownStageTemplates = ['recruitmentFunnelStageTemplate', 'hiringStatusStageTemplate'];
 	selectedRecruiters: { [key: string]: SelectedFilterTag } = {};
 	selectedJobs: { [key: string]: SelectedFilterTag } = {};
@@ -133,25 +127,20 @@ export class JobAnalyticsComponent implements OnInit {
 
 	jobsByCountryFrom: DynamicInput = {
 		key: 'jobs_by_country_from',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DATE,
 		label: '',
 		placeholder: 'others.from',
 		config: {
 			hideTopLabel: true,
-			canClearAll: false,
-			isSearchable: false,
 		},
 	};
-
 	jobsByCountryTo: DynamicInput = {
 		key: 'jobs_by_country_to',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		type: INPUT_BUILDER_TYPES.DATE,
 		label: '',
 		placeholder: 'others.to',
 		config: {
 			hideTopLabel: true,
-			canClearAll: false,
-			isSearchable: false,
 		},
 	};
 
@@ -797,6 +786,8 @@ export class JobAnalyticsComponent implements OnInit {
 		} = this.formGroup.getRawValue();
 		const customFrom = yearMonthDay(custom_from);
 		const customTo = yearMonthDay(custom_to);
+		const jobsByCountryFrom = yearMonthDay(jobs_by_country_from);
+		const jobsByCountryTo = yearMonthDay(jobs_by_country_to);
 
 		this.sectionsParams = {
 			jobsVsApplicationsParams: {
@@ -809,8 +800,10 @@ export class JobAnalyticsComponent implements OnInit {
 			},
 			jobsByCountriesAndCities: {
 				...(jobsByCountriesAndCitiesFilter === 'yearly' && jobs_by_country_year && { jobs_by_country_year }),
-				...(jobsByCountriesAndCitiesFilter === 'custom' && jobs_by_country_from && { jobs_by_country_from }),
-				...(jobsByCountriesAndCitiesFilter === 'custom' && jobs_by_country_to && { jobs_by_country_to }),
+				...(jobsByCountriesAndCitiesFilter === 'custom' &&
+					jobsByCountryFrom && { jobs_by_country_from: jobsByCountryFrom }),
+				...(jobsByCountriesAndCitiesFilter === 'custom' &&
+					jobsByCountryTo && { jobs_by_country_to: jobsByCountryTo }),
 				...(jobs_by_country_status && { jobs_by_country_status }),
 			},
 			vacancyAnalysisParams: {

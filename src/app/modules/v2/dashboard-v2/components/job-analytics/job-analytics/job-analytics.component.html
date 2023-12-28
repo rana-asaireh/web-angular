@@ -461,12 +461,13 @@
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex justify-content-between no-gutters">
-						<div class="mr-2 mr-xxxl-5">
+						<div class="col-auto mr-2 mr-xxxl-5">
 							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.jobs_by_country_total_count,
 									description: 'dashboard.no_of_jobs_by_countries',
-									rounded: true
+									rounded: true,
+									withH100: true
 								}"
 							></hyr-analytics-info-card>
 						</div>
@@ -541,7 +542,7 @@
 									</div>
 									<div
 										[ngClass]="
-											formGroup.value.jobsByCountriesAndCitiesFilter === 'custom' ? 'mt-3' : ''
+											formGroup.value.jobsByCountriesAndCitiesFilter === 'custom' ? 'mt-1' : ''
 										"
 									>
 										<hyr-dynamic-input-painter
