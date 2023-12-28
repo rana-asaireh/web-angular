@@ -15,7 +15,7 @@
 <div class="w-100 h-100" [ngClass]="{ 'py-3': !isStageTemplate }">
 	<hyr-spinner *ngIf="!list"></hyr-spinner>
 	<div *ngIf="list && list.docs && list.docs.length">
-		<div [ngClass]="{ 'col-md-6': !hideDragPlaceholder, 'col-md-12': hideDragPlaceholder }">
+		<div class="col-12">
 			<div
 				class="flex-column align-items-start row dnd-list"
 				[dndDropzone]
