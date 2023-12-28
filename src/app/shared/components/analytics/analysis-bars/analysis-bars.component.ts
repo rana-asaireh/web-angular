@@ -16,7 +16,7 @@ export class AnalysisBarsComponent implements OnChanges {
 	@Input() limit?: number;
 	@Input() withPadding = true;
 	@Input() withTitle = false;
-	@Input() type = '';
+	@Input() type: 'primary' = 'primary';
 	valuesToPopulate: any;
 	defaultListLimit = ANALYTICS_BARS_DEFAULT_LIMIT;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
