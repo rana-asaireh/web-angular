@@ -329,9 +329,6 @@ export class ListComponent implements OnInit, OnChanges {
 								};
 							} else {
 								objectToSave.translations[key][this.type] = result.translations?.[key];
-								this.type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
-									? (objectToSave.job_seeker = result.translations?.EN || item.name)
-									: '';
 							}
 						});
 						if (!objectToSave.translations) {
