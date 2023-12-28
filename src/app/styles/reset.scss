@@ -151,3 +151,7 @@ hyr-user-settings-layout {
 html {
 	scroll-behavior: smooth;
 }
+
+.modal-lg .modal-scrollable-container {
+	max-height: 70vh;
+}
