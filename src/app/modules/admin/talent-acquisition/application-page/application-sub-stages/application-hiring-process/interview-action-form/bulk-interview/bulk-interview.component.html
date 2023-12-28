@@ -388,12 +388,14 @@
 					<label class="text-black text-capitalize font-weight-bold w-100 px-3 mt-3">
 						{{ 'talent_acquisition.interview_platform' | translate }}<sup class="text-danger px-1">*</sup>
 					</label>
-					<div class="col-4 mt-2 border-bottom px-3 pb-3">
-						<hyr-form-input
-							[input]="meetingLinkType"
-							[form]="interviewForm"
-							(radioUpdated)="meetingTypeUpdated()"
-						></hyr-form-input>
+					<div class="col-12 px-0 border-bottom">
+						<div class="col-4 mt-2 px-3 pb-3">
+							<hyr-form-input
+								[input]="meetingLinkType"
+								[form]="interviewForm"
+								(radioUpdated)="meetingTypeUpdated()"
+							></hyr-form-input>
+						</div>
 					</div>
 					<div class="mt-3 px-3 pb-3">
 						<label
