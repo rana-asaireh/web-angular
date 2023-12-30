@@ -36,6 +36,7 @@ export class RegistrationFormComponent implements OnInit {
 		back: 'back',
 	};
 	websiteSettings: any;
+	countryCode: string | undefined;
 
 	constructor(
 		private registrationFormService: RegistrationFormService,
@@ -148,6 +149,12 @@ export class RegistrationFormComponent implements OnInit {
 						});
 					}
 				}
+				if (field.type === INPUT_BUILDER_TYPES.PHONE) {
+					field[field.key] = {
+						mobile_number: field[field.key],
+						country: this.countryCode || localStorage.getItem('countryCode'),
+					};
+				}
 			});
 		});
 
@@ -205,5 +212,9 @@ export class RegistrationFormComponent implements OnInit {
 		this.isSubmitDisabled = true;
 		this.registrationStepFormGroup.setControl('sections', new FormArray([]));
 		this.getRegistrationFormData(this.formActionTypes.back);
+	}
+
+	phoneUpdated($event: any) {
+		this.countryCode = $event.event.event.contryCode;
 	}
 }
