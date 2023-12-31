@@ -117,7 +117,9 @@ export class SurveyBuilderListComponent implements OnInit {
 				form: name,
 			},
 		);
-		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+		modal.componentInstance.header = this.translateService.instant(
+			form.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
+		);
 
 		modal.result
 			.then(result => {

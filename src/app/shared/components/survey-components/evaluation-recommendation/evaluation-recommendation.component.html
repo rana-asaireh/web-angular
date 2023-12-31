@@ -8,11 +8,11 @@
 		[ngClass]="{ 'mb-3': !last }"
 		*ngFor="let recommendationOption of recommendationOptions.controls; index as i; let last = last"
 	>
-		<div class="no-gutters d-flex align-items-end">
+		<div class="no-gutters d-flex">
 			<div class="col-9 col-sm-5 col-md-4 col-lg-5 col-xl-4">
 				<hyr-form-input [input]="optionName" [form]="$any(recommendationOption)"></hyr-form-input>
 			</div>
-			<div class="ml-3">
+			<div class="ml-3 my-4 delete-button">
 				<hyr-button
 					type="btn-outline-danger"
 					icon="ri-delete-bin-fill"

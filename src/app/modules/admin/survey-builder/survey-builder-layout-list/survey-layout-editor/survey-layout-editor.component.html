@@ -52,8 +52,14 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<div class="d-flex mt-4 just justify-content-end">
-		<hyr-button label="settings.offer_settings.preview" type="btn-secondary" (clicked)="preview()" class="mr-2">
+		<hyr-button
+			label="settings.offer_settings.preview"
+			type="btn-secondary"
+			[disabled]="isLoading"
+			(clicked)="preview()"
+			class="mr-2"
+		>
 		</hyr-button>
-		<hyr-button label="settings.offer_settings.save" (clicked)="onSave()"></hyr-button>
+		<hyr-button label="settings.offer_settings.save" [disabled]="isLoading" (clicked)="onSave()"></hyr-button>
 	</div>
 </div>

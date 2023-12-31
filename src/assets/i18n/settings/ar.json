@@ -312,7 +312,8 @@
         "content_styles": "أنماط المحتوى",
         "logo":"الشعار",
         "upload_high_quality_photo":"قم بتحميل صورة عالية الجودة",
-        "upload_square_photo":"قم بتحميل صورة مربعة"
+        "upload_square_photo":"قم بتحميل صورة مربعة",
+        "Green Theme":"القالب الأحضر"
     },
     "website_social_media": {
         "sharing_image": "صورة مشاركة الروابط الافتراضية",
@@ -789,6 +790,7 @@
             "standard_survey_preview": "معيانة الاستبيان القياسي",
             "back": "عودة",
             "exit_preview": "خروج من المعاينة",
+            "survey_form": "نموذج الاستبيان",
             "interview_form": "استمارة المقابلة",
             "rating_scale": "مقياس التصنيف",
             "question": "السؤال",
