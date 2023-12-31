@@ -318,7 +318,8 @@
         "content_styles": "Content Styles",
         "logo":"Logo",
         "upload_high_quality_photo":"Upload a high quality photo",
-        "upload_square_photo":"Upload a square photo"
+        "upload_square_photo":"Upload a square photo",
+         "Green Theme":"Green Theme"
     },
     "website_social_media": {
         "sharing_image": "Social Media Default Sharing Image",

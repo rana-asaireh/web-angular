@@ -72,6 +72,7 @@
 		(clicked)="onSubmit()"
 		*ngIf="canCreate || canUpdate"
 		class="mr-2"
+		[disabled]="isLoading"
 	>
 	</hyr-button>
 
@@ -79,6 +80,7 @@
 		label="settings.survey.survey_preview"
 		(clicked)="previewSurvey()"
 		*ngIf="criteriaFormsList.categories.length"
+		[disabled]="isLoading"
 	>
 	</hyr-button>
 </div>

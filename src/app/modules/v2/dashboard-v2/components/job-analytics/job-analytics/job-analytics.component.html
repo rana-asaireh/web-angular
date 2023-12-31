@@ -525,7 +525,7 @@
 											[inputData]="jobsByCountryFrom"
 											[formGroup]="formGroup"
 											size="md"
-											(dropDownChanged)="
+											(dateChanged)="
 												sectionsFilterApiTemplate({
 													sectionKey: 'jobsByCountriesAndCities',
 													apiPath: apiPaths.dashboard.jobsByCountry
@@ -537,7 +537,7 @@
 											[inputData]="jobsByCountryTo"
 											[formGroup]="formGroup"
 											size="md"
-											(dropDownChanged)="
+											(dateChanged)="
 												sectionsFilterApiTemplate({
 													sectionKey: 'jobsByCountriesAndCities',
 													apiPath: apiPaths.dashboard.jobsByCountry

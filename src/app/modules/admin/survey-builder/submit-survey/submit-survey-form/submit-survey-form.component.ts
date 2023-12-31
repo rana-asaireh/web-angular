@@ -27,6 +27,7 @@ import { SurveyLayoutPreviewModalComponent } from '../../survey-builder-layout-l
 export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 	@Input() action = INPUT_ACTION.CREATE;
 	@Input() surveyDetails: SurveyGetModel | undefined;
+	@Input() isLoading = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
 	criteriaFormsList = { name: '', categories: [] as any };

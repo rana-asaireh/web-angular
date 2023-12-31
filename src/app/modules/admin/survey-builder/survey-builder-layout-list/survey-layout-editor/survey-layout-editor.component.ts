@@ -41,6 +41,7 @@ export class SurveyLayoutEditorComponent implements OnInit {
 		},
 	});
 	layoutId = '';
+	isLoading = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -118,38 +119,50 @@ export class SurveyLayoutEditorComponent implements OnInit {
 	}
 
 	createSurveyLayout(): void {
+		this.isLoading = true;
 		const surveyLayout: SurveyLayout = {
 			name: this.formGroup.value.name,
 			content: this.editorContent,
 			active: this.formGroup.value.active || false,
 			variables: this.layoutVariables,
 		};
-		this.surveyLayoutService.createLayout(surveyLayout).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('settings.survey.survey_layout_created_successfully'),
-				{ classname: 'bg-success text-light' },
-			);
-			setTimeout(() => {
-				this.router.navigate(['/admin/survey-builder/layout']);
-			}, REDIRECT_AFTER_TIME);
-		});
+		this.surveyLayoutService.createLayout(surveyLayout).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.survey.survey_layout_created_successfully'),
+					{ classname: 'bg-success text-light' },
+				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/survey-builder/layout']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	updateSurveyLayout(id: string): void {
+		this.isLoading = true;
 		const layoutData: SurveyLayout = {
 			name: this.formGroup.value.name,
 			content: this.editorContent,
 			active: this.formGroup.value.active || false,
 			variables: this.layoutVariables,
 		};
-		this.surveyLayoutService.updateLayout(id, layoutData).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('settings.survey.survey_layout_updated_successfully'),
-				{ classname: 'bg-success text-light' },
-			);
-			setTimeout(() => {
-				this.router.navigate(['/admin/survey-builder/layout']);
-			}, REDIRECT_AFTER_TIME);
-		});
+		this.surveyLayoutService.updateLayout(id, layoutData).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.survey.survey_layout_updated_successfully'),
+					{ classname: 'bg-success text-light' },
+				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/survey-builder/layout']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 }
