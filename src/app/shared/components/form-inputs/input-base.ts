@@ -29,6 +29,7 @@ export class InputBase<T = {}> {
 	type: FormInputConfig<T>['type'];
 	options: FormInputConfig<T>['options'];
 	config: FormInputConfig<T>['config'];
+	keyReference?: number;
 
 	constructor(options: FormInputConfig<T> = { key: '', label: '' }) {
 		this.value = options.value;
