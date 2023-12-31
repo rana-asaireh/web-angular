@@ -69,14 +69,18 @@
 							</div>
 						</ng-template>
 						<ng-template #modalTemplate>
-							<div class="d-flex flex-column row-gap-2">
-								<div class="w-100" *ngFor="let field of applicantData.jobseeker.skills">
-									<hyr-skills-languages-form-item
-										[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
-									>
-									</hyr-skills-languages-form-item>
-								</div>
-							</div>
+							<hyr-scrollable-container-wrapper [withPadding]="false">
+								<ng-template #itemTemplate>
+									<div class="d-flex flex-column row-gap-2 mr-2 skills-scroll-container">
+										<div class="w-100" *ngFor="let field of applicantData.jobseeker.skills">
+											<hyr-skills-languages-form-item
+												[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+											>
+											</hyr-skills-languages-form-item>
+										</div>
+									</div>
+								</ng-template>
+							</hyr-scrollable-container-wrapper>
 						</ng-template>
 					</hyr-chips-tags-list-modal>
 				</a>
@@ -87,8 +91,9 @@
 					<div class="fs-12 text-center bg-primary-5 analytic-container p-2 rounded-lg col-12 col-lg-6">
 						<hyr-circle-progress-bar
 							*ngIf="
-								applicantData?.scoring_criteria_percentage ||
-								applicantData?.scoring_criteria_percentage === 0
+								(applicantData?.scoring_criteria_percentage ||
+									applicantData?.scoring_criteria_percentage === 0) &&
+								jobDetails?.scoring_criteria_size
 							"
 							[value]="
 								applicantData.scoring_criteria_percentage

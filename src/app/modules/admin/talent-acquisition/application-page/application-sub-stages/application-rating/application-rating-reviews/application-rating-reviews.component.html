@@ -1,6 +1,6 @@
 <div class="d-flex flex-column row-gap-2 mb-3 px-3 pb-3 border-bottom text-capitalize">
 	<hyr-rating-review *ngFor="let review of profileFields.ratings" [profileFields]="review"> </hyr-rating-review>
 </div>
-<div class="px-3 pb-3">
+<div class="px-3 pb-3" *ngIf="canDoActionOnJobApplication">
 	<hyr-rating-review-form (ratingSubmitted)="ratingSubmit($event)"> </hyr-rating-review-form>
 </div>

@@ -421,7 +421,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
@@ -433,7 +433,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -533,6 +533,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isDisabled: !this.editableMode,
 				hideTopLabel: true,
 				horizontalOn: 'sm',
+				withSameSize: true,
 				values: [
 					{
 						value: MEETING_LINK_TYPES.ZOOM,

@@ -109,6 +109,7 @@
 		}
 	}
 }
+
 .h-sm {
 	height: $input-sm;
 }
@@ -196,4 +197,11 @@
 			@extend .text-color;
 		}
 	}
+}
+
+.rotate-180 {
+	transform: rotate(180deg);
+}
+.skills-scroll-container {
+	max-height: 13rem;
 }

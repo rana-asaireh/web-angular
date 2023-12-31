@@ -16,6 +16,7 @@
 						[currentCategory]="category"
 						[application]="application"
 						[itemValue]="getChecklistItemValueById(item._id)"
+						[canDoActionOnJobApplication]="canDoActionOnJobApplication"
 						(checklistItemUpdated)="checklistItemUpdated.emit()"
 						(documentUpdated)="documentUpdated.emit($event)"
 					></hyr-checklist-item>

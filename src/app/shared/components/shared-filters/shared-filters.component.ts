@@ -91,7 +91,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 				this.rangeTo.value = param?.rangeTo || '';
 				this.filterInput = { ...this.filterInput };
 				if (this.shouldReflectOnUrl) {
-					this.form.controls?.filter?.setValue(this.filterInput.value);
+					this.form.controls.filter?.setValue(this.filterInput.value);
 				}
 				if (this.showRangeFrom) {
 					this.form.controls.rangeFrom.setValue(this.rangeFrom.value);

@@ -59,6 +59,7 @@ import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
 })
 export class ChecklistItemComponent implements OnInit, OnChanges {
 	@Input() editableMode = true;
+	@Input() canDoActionOnJobApplication = true;
 	@Input() item!: CheckListItem;
 	@Input() currentStage!: Stage;
 	@Input() currentCategory!: ActionCategory;

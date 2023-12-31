@@ -15,7 +15,7 @@
 			*ngIf="!editMode && activeAssessment"
 		></hyr-assessment-details>
 		<div
-			*ngIf="editMode"
+			*ngIf="editMode && canDoActionOnJobApplication"
 			[formGroup]="assessmentForm"
 			class="d-flex flex-wrap align-items-start bg-white py-3 row-gap-3 assessment-form-container"
 		>

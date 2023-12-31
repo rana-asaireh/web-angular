@@ -237,3 +237,13 @@ export interface LatestActivitiesItem {
 	stage: Stage;
 	comments: Comment;
 }
+
+export interface JobsTitlesList extends PaginatedResponse {
+	docs: JobsTitleItem[];
+}
+
+export interface JobsTitleItem {
+	_id: string;
+	title: string;
+	translations?: Translation;
+}

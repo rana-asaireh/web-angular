@@ -41,7 +41,7 @@ export class TagsModalComponent implements OnInit {
 				key: 'tags',
 				label: 'job_seeker.tags_label',
 				value: '',
-				placeholder: 'others.enter',
+				placeholder: 'others.enter_v2',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				config: {
 					multiple: true,

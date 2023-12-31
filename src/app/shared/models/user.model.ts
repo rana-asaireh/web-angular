@@ -43,6 +43,7 @@ export interface User {
 	microsoft_authentication?: MicrosoftUserAuthentication;
 	uae_pass_profile_id?: string;
 	is_user_switched?: boolean;
+	fixed_user?: boolean;
 }
 export interface UsersList extends PaginatedResponse {
 	docs?: User[];

@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "you_have_no_permissions":"ليس لديك حق الوصول إلى هذه الصفحة",
         "approval_cycle": "دائرة المعتمدين",
         "move_back_header" : "الرجوع إلى المرحلة السابفة",
         "move_back_body"  : "هل أنت متأكد أنك تريد إرجاع المتقدمين الى {{stage}}",
@@ -48,7 +49,7 @@
         "hiring_managers": "مدراء التوظيف",
         "approvers": "المعتمدون",
         "extra_approvers": "المعتمدون الإضافيون",
-        "recruiters": "مسؤولو التوظيف",
+        "recruiters_v2": "مسؤولو التوظيف",
         "no_budgeted_vacancies_found": "لم يتم العثور على وظائف شاغرة في الميزانية",
         "salary_scale_levels": "مستويات سلم الرواتب",
         "created_successfully": "تم إنشاؤه بنجاح",

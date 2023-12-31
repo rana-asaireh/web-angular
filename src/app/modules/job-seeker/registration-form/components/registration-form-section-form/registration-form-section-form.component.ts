@@ -1010,7 +1010,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						case INPUT_DEPENDENCY_ACTIONS.MAX_IS_AFFECTING:
 							if (canApplyAction) {
 								const affectingFieldCurrentValue = fieldData.options?.find((option: any) => {
-									return option._id === affectingFieldTargetValue;
+									return (
+										option._id === affectingFieldTargetValue ||
+										option.option === affectingFieldTargetValue
+									);
 								})?.option;
 
 								// if the target affected field is number type and affecting field value is number than apply max order

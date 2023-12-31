@@ -44,16 +44,13 @@
 		}
 	}
 }
-.with-icon::before {
-	top: 1px;
-	border-radius: 50%;
-	content: '';
-	display: inline-block;
-	position: relative;
-	width: 15px;
-	height: 15px;
-	background-color: $purple;
-}
-.with-icon:nth-child(3):before {
-	background-color: rgba($purple, calc(2 / 10)) !important;
+.with-icon {
+	span {
+		top: 1px;
+		border-radius: 50%;
+		display: inline-block;
+		position: relative;
+		width: 15px;
+		height: 15px;
+	}
 }

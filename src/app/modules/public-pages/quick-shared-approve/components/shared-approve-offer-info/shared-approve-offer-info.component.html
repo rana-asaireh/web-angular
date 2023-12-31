@@ -64,37 +64,18 @@
 								</span>
 							</div>
 						</div>
-						<div
-							class="d-flex flex-column"
-							*ngIf="
-								jobApplication?.job_post?.basic_details?.recruiters &&
-								jobApplication?.job_post?.basic_details?.recruiters?.length
-							"
-						>
+						<div class="d-flex flex-column" *ngIf="recruiters?.length">
 							<div class="font-weight-bolder text-headings mb-2">
 								{{ 'talent_acquisition.recruiter' | translate }}
 							</div>
-							<hyr-name-container
-								background="bg-primary-100"
-								[names]="jobApplication?.job_post?.basic_details?.recruiters"
-							>
-							</hyr-name-container>
+							<hyr-name-container background="bg-primary-100" [names]="recruiters"> </hyr-name-container>
 						</div>
 
-						<div
-							class="d-flex flex-column"
-							*ngIf="
-								jobApplication?.job_post?.basic_details?.hiring_managers &&
-								jobApplication?.job_post?.basic_details?.hiring_managers?.length
-							"
-						>
+						<div class="d-flex flex-column" *ngIf="hiringManagers?.length">
 							<div class="font-weight-bolder text-headings mb-2">
 								{{ 'talent_acquisition.hiring_managers' | translate }}
 							</div>
-							<hyr-name-container
-								background="bg-success-100"
-								[names]="jobApplication?.job_post?.basic_details?.hiring_managers"
-							>
+							<hyr-name-container background="bg-success-100" [names]="hiringManagers">
 							</hyr-name-container>
 						</div>
 					</div>

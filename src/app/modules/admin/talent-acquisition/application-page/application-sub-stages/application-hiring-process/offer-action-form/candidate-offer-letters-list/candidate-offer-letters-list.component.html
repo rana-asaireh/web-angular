@@ -16,14 +16,14 @@
 		>
 		</hyr-button>
 		<hyr-button
-			*ngIf="canShareOfferToApprovers() && editableMode"
+			*ngIf="canShareOfferToApprovers() && editableMode && canDoActionOnJobApplication"
 			label="talent_acquisition.share_with_approvers"
 			(clicked)="showShareOfferModal(activeOffer._id, true)"
 			type="btn-secondary"
 			size="btn-lg"
 		></hyr-button>
 		<hyr-button
-			*ngIf="canShareOfferToCandidate() && editableMode"
+			*ngIf="canShareOfferToCandidate() && editableMode && canDoActionOnJobApplication"
 			label="talent_acquisition.share_with_candidate"
 			(clicked)="showShareOfferModal(activeOffer._id, false)"
 			type="btn-secondary"
@@ -38,7 +38,7 @@
 		></hyr-button>
 		<hyr-button
 			[label]="'talent_acquisition.re_generate_new_stage_name' | translate: {stageName}"
-			*ngIf="canGenerateNewOffer() && editableMode"
+			*ngIf="canGenerateNewOffer() && editableMode && canDoActionOnJobApplication"
 			(clicked)="regenerateNewOffer()"
 			type="btn-secondary"
 			size="btn-lg"

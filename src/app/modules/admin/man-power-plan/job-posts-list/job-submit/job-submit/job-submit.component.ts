@@ -183,7 +183,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	loadData(): void {
 		this.isLoading = true;
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
+			this.orgStructureService.getCurrentUserOrgStructures({ deleted: false }),
 			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
@@ -719,7 +719,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+							this.router.navigate(['admin/man-power-plan/budget-vacancies'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: '1',
@@ -739,7 +739,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					);
 
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+						this.router.navigate(['admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
@@ -763,7 +763,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 							},
 						});
 					} else {
-						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+						this.router.navigate(['admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',

@@ -5,6 +5,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { Stage } from '@shared/models/stages.model';
 import { Applicant } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-form',
@@ -20,10 +21,12 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	@Output() documentUpdated = new EventEmitter();
 	checklistValues!: ChecklistResponse[];
 	loaded = false;
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private checklistActionService: ChecklistActionService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -31,6 +34,11 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
 		}
+		this.initRoles();
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	getStageToView(): void {

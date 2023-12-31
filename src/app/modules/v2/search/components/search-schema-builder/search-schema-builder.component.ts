@@ -37,8 +37,10 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchData!: ElasticResponse;
 	@Input() withDynamicFilter = false;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() searchButton = false;
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
+	@Output() searchSubmit = new EventEmitter();
 
 	inputSchema: InputBase = {
 		value: '',
@@ -261,10 +263,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		});
 	}
 
-	searchSubmit(event: FormGroup): void {
-		this.filtersV2Service.submitSearch({ key: JOB_POST_GENERAL.TERM, value: event?.value?.term });
+	searchClicked(): void {
+		this.searchSubmit.emit();
 	}
-
 	reset(event?: FormGroup): void {
 		if (event) {
 			this.filtersV2Service.resetFilters(event);
@@ -405,7 +406,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 			recruiterName: () => {
 				const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
 				return this.usersService
-					.getUsersList({ role_key: 'recruiter', ...param })
+					.getUsersList({ role_key: 'recruiter', status: 'all', ...param })
 					.subscribe((usersList: UsersList) => {
 						const filterOptions = filterInput.options;
 						filterInput.options = usersList?.docs?.map((user: User) => {
@@ -458,7 +459,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					const param = { name, page: this.getPageForScroll(filterInput, loadMoreContent) };
 
 					return this.usersService
-						.getUsersList({ role_key: 'recruiter', ...param })
+						.getUsersList({ status: 'all', ...param })
 						.subscribe((usersList: UsersList) => {
 							const filterOptions = filterInput.options;
 							filterInput.options = usersList?.docs?.map((user: User) => {

@@ -1,41 +1,43 @@
-<div class="w-100 h-100">
-	<div class="page-head mb-2">
-		<h2 class="fs-20 text-capitalize mb-2 mb-md-0">
-			{{ 'technical_settings.languages' | translate }}
-		</h2>
-		<div
-			class="d-flex form-control-md flex-column flex-md-row align-content-start align-items-md-center w-100 w-sm-auto"
-		>
-			<hyr-shared-filters class="mr-1" [filter]="searchQuery.status"> </hyr-shared-filters>
+<div class="d-flex flex-column">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+		<ng-template #item>
+			<hyr-shared-filters class="mr-lg-1 w-lg-100" [filter]="searchQuery.status"></hyr-shared-filters>
 			<hyr-button
-				classes="btn-primary"
-				label="settings.dropdown_values.create_new"
+				size="btn-lg"
+				label="others.add_new"
+				[block]="true"
+				class="w-lg-100"
+				icon="ri-add-circle-fill"
 				(click)="createUpdateLanguage()"
 			>
 			</hyr-button>
-		</div>
+		</ng-template>
+	</hyr-page-header-wrapper>
+	<div class="d-flex flex-wrap row-gap-2 mx-n2 py-3" *ngIf="list && list?.docs?.length">
+		<ng-container *ngFor="let item of list.docs">
+			<hyr-primary-card-wrapper [showHeader]="false" class="col-12 col-lg-6 px-2" [withPadding]="false">
+				<ng-template #itemTemplate>
+					<hyr-list-card
+						[label]="
+							item.is_default
+								? item?.name + ' - ' + item?.native_name + ' (default)'
+								: item?.name + ' - ' + item?.native_name
+						"
+						[showActiveLabel]="false"
+						[id]="item._id"
+						[deleted]="item.deleted"
+						[canDelete]="true"
+						[canRestore]="true"
+						[canEdit]="!item.deleted"
+						(edit)="createUpdateLanguage(item)"
+						(delete)="onDelete(item)"
+						iconClass="ri-file-text-line"
+					></hyr-list-card>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</ng-container>
 	</div>
-	<hyr-no-results-found [noResultsFound]="!list?.docs?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
-	<div *ngIf="list && list?.docs?.length">
-		<div class="d-md-flex flex-md-wrap align-items-md-start row-cols-md-3 mx-n1">
-			<div class="p-1" *ngFor="let item of list?.docs; index as i">
-				<hyr-list-card
-					[label]="
-						item.is_default
-							? item?.name + ' - ' + item?.native_name + ' (default)'
-							: item?.name + ' - ' + item?.native_name
-					"
-					[id]="item._id"
-					(delete)="onDelete(item)"
-					(edit)="createUpdateLanguage(item)"
-					[canDelete]="canChangeOnLanguage(item)"
-					[canRestore]="true"
-					[canEdit]="!item.deleted"
-					[deleted]="item.deleted"
-				></hyr-list-card>
-			</div>
-		</div>
-	</div>
+	<hyr-no-results-found [noResultsFound]="!list || !list.docs.length"></hyr-no-results-found>
 	<hyr-pagination
 		*ngIf="list"
 		(valueChange)="changePage($event)"
@@ -43,6 +45,6 @@
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-		[maxSize]="5"
+		[maxSize]="2"
 	></hyr-pagination>
 </div>

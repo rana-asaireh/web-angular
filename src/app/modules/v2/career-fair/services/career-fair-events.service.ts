@@ -6,6 +6,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { CareerFairEvent, CareerFairEventList } from '@shared/models/career-fair-event.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { getAlpha } from '@shared/utilities/url';
 import { map, Observable } from 'rxjs';
 
 @Injectable({
@@ -23,7 +24,8 @@ export class CareerFairEventsService {
 				map((data: CareerFairEventList) => {
 					data.docs.forEach((event: CareerFairEvent) => {
 						this.translateDropdownValues(event, currentLanguage);
-						event.link = window.location.origin + '/jobs/career-fair-event-registration/' + event._id;
+						event.link =
+							window.location.origin + getAlpha() + '/jobs/career-fair-event-registration/' + event._id;
 					});
 					return data;
 				}),
