@@ -315,6 +315,11 @@ export class JobAnalyticsComponent implements OnInit {
 					option: item?.translations?.[this.currentLang].name,
 				};
 			});
+			// for initial load
+			const jobStatus = this.route.snapshot.queryParams?.job_status;
+			if (jobStatus && !this.formGroup.getRawValue()?.jobs_by_country_status) {
+				this.handleJobStatus({ jobStatus });
+			}
 			this.jobsByCountriesAndCitiesStatus = { ...this.jobsByCountriesAndCitiesStatus };
 
 			this.dropdownStageTemplates.forEach(stageTemplateInput => {
@@ -399,6 +404,17 @@ export class JobAnalyticsComponent implements OnInit {
 				this.allData.latest_activities?.limit,
 			);
 		});
+	}
+
+	handleJobStatus({ jobStatus }: { jobStatus: string }) {
+		this.jobsByCountriesAndCitiesStatus = {
+			...this.jobsByCountriesAndCitiesStatus,
+			config: {
+				...this.jobsByCountriesAndCitiesStatus.config,
+				isDisabled: !!jobStatus,
+			},
+		};
+		this.formGroup.patchValue({ jobs_by_country_status: jobStatus });
 	}
 
 	handelFilterButton() {
@@ -717,6 +733,7 @@ export class JobAnalyticsComponent implements OnInit {
 	getDataAnalytics(reset = false): void {
 		const params = !reset ? this.route.snapshot.queryParams : {};
 		const org_structure_units: string[] = [];
+		this.handleJobStatus({ jobStatus: params?.job_status });
 		for (const param in params) {
 			if (param.includes('org_structure_units')) {
 				org_structure_units.push(params[param]);
