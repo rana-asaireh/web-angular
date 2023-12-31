@@ -626,8 +626,8 @@ export class JobPostListService {
 	getProfileJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
 		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
-	getJobMainActionButton(status: string): any {
-		return this.filterActionsBasedOnJobPostStatus(status).filter(action => action.isMainActionButton);
+	getJobMainActionButton(status: string, jobPost: JobPostItem): any {
+		return this.filterActionsBasedOnJobPostStatus(status, jobPost).filter(action => action.isMainActionButton);
 	}
 
 	getInterviewJobTitles(params: any): Observable<{ title: string; _id: string }[]> {

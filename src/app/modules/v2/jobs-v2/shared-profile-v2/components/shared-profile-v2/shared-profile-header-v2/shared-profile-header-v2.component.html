@@ -6,7 +6,7 @@
 				}}
 			</h6>
 			<a
-				[href]="'/admin/man-power-plan/details;jobPostId=' + sharedApplication?.job_post?._id"
+				[href]="getAlpha + '/admin/man-power-plan/details;jobPostId=' + sharedApplication?.job_post?._id"
 				class="text-underlined col-auto mb-2"
 			>
 				{{ 'talent_acquisition.view_details' | translate }}</a
@@ -65,7 +65,11 @@
 			{{ sharedApplication?.org_structure }}
 		</p>
 		<a
-			[href]="'/admin/man-power-plan/details;scrollTo=orgStructure;jobPostId=' + sharedApplication?.job_post?._id"
+			[href]="
+				getAlpha +
+				'/admin/man-power-plan/details;scrollTo=orgStructure;jobPostId=' +
+				sharedApplication?.job_post?._id
+			"
 			class="text-underlined fs-14"
 		>
 			<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
