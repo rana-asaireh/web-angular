@@ -6,6 +6,7 @@ import { RoutingDoc } from '@shared/models/routing-doc';
 import { Applicant } from './applicant';
 import { User } from '@shared/models/user.model';
 import { Stage } from './stages.model';
+import { Admin } from './admin.model';
 
 export interface ApprovedByJobseeker {
 	approved: number;
@@ -23,7 +24,7 @@ export interface OfferLetter {
 }
 export interface Approver extends ApprovedByJobseeker {
 	_id: string;
-	approver: User & {
+	approver: (User & {
 		multi_factor_authentication_secret_token: any;
 		login_attempts_counter: number;
 		type: string;
@@ -31,10 +32,10 @@ export interface Approver extends ApprovedByJobseeker {
 		encryption: string;
 		last_activity_date: Date;
 		password: string;
-	};
+	})[];
 
 	order: number;
-	action_by: string;
+	action_by: Admin;
 }
 
 export interface SharedOffersModel {
