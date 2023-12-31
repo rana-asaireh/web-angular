@@ -17,7 +17,7 @@ export class SideMenuComponent implements OnInit, OnChanges {
 	@Output() showEmailClicked = new EventEmitter<any>();
 	@Output() deleteEmailClicked = new EventEmitter<AlertTemplate>();
 	CUSTOM_EMAIL_KEY = CUSTOM_EMAIL_KEY;
-	lang = '';
+	currentLanguage = '';
 
 	constructor(private currentUserService: CurrentUserService) {}
 
@@ -32,7 +32,7 @@ export class SideMenuComponent implements OnInit, OnChanges {
 	}
 
 	getCurrentLang() {
-		this.lang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+		this.currentLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	createTemplate(): void {

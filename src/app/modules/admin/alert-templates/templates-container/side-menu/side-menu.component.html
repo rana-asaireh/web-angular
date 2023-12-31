@@ -22,7 +22,7 @@
 									? 'text-primary font-weight-bold px-0 py-1'
 									: 'px-0 py-1 text-left'
 							"
-							[label]="alertTemplate.translations?.[lang]?.name || alertTemplate.name"
+							[label]="alertTemplate.translations?.[currentLanguage]?.name || alertTemplate.name"
 							(clicked)="showEmailTemplate(alertTemplate)"
 							[disabled]="!!alertTemplate.deleted"
 						></hyr-button>
@@ -37,7 +37,7 @@
 									? 'text-primary font-weight-bold px-0 py-1'
 									: 'px-0 py-1 text-left'
 							"
-							[label]="alertTemplate.translations?.[lang]?.name || alertTemplate.name"
+							[label]="alertTemplate.translations?.[currentLanguage]?.name || alertTemplate.name"
 							(clicked)="showEmailTemplate(alertTemplate)"
 						></hyr-button>
 					</div>
