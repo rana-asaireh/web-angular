@@ -134,7 +134,7 @@ export enum DROPDOWN_VALUES {
 	CURRENCIES = 'currencies',
 	NOTICE_PERIODS = 'noticePeriods',
 	HOSPITAL = 'hospital',
-	CONTRACT_TYPES = 'contractType',
+	CONTRACT_TYPES = 'contract_type',
 	COMPANY_SIZE = 'companySize',
 	COMPANY_ClASSIFICATION = 'companyClassification',
 	COMPANY_TYPE = 'companyType',
