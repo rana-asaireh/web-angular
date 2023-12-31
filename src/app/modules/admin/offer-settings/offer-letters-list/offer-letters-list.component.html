@@ -42,7 +42,11 @@
 		>
 		</hyr-offer-letters-item>
 	</div>
-
+	<hyr-primary-spinner
+		class="d-flex justify-content-center align-items-center min-vh-100 w-100"
+		*ngIf="isLoading"
+		[size]="'spinner-lg'"
+	></hyr-primary-spinner>
 	<hyr-no-results-found
 		[noResultsFound]="!isLoading && !offerLettersList?.totalDocs"
 		wraperClasses="min-vh-100"
