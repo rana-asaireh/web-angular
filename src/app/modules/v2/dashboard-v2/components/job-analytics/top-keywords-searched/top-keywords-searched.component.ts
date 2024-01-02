@@ -17,6 +17,7 @@ export class TopKeywordsSearchedComponent implements OnInit {
 	isLoading = true;
 	values: { name: string; percentage: number }[] = [];
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+	total?: number;
 
 	constructor(
 		public paginationService: PaginationService,
@@ -40,9 +41,9 @@ export class TopKeywordsSearchedComponent implements OnInit {
 			.subscribe(
 				response => {
 					this.TopKeywordsSearchedList = response?.search?.common_keywords;
-					this.values = response?.search?.common_keywords?.docs?.map((item: any) => {
-						return { name: item._id, percentage: (item.count / response.search.total_searches).toFixed(2) };
-					});
+					this.values = response?.search?.common_keywords?.docs;
+
+					this.total = response?.search?.total_searches;
 					this.paginationService.setPagination(
 						this.paginationService.pagination.page,
 						this.TopKeywordsSearchedList?.totalDocs,

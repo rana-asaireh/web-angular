@@ -290,13 +290,14 @@
 					</a>
 				</div>
 				<hyr-analysis-bars
-					[analysisItem]="allData"
+					[analysisItem]="allData?.search?.common_keywords?.docs"
 					[total]="allData?.search?.total_searches"
 					[limit]="2"
 					itemsRowGap="row-gap-3"
 					itemRowGap="row-gap-1"
 					[textBold]="true"
 					[withPadding]="false"
+					[withCheckValuesToPopulate]="false"
 				></hyr-analysis-bars>
 			</ng-template>
 		</hyr-primary-card-wrapper>
