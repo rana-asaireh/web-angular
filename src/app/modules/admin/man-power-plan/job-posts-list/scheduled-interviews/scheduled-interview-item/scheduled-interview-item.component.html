@@ -23,7 +23,10 @@
 				}})</span
 			>
 			<hyr-button
-				*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
+				*ngIf="
+					(evaluationFilled && hasPermission) ||
+					(currentApprover && allSubmitted && interview.shared_with_approvers)
+				"
 				label="talent_acquisition.view_evaluation_form"
 				classes="btn-sm btn-outline-primary"
 				(clicked)="viewEvaluation()"

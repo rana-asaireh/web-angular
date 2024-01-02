@@ -128,12 +128,6 @@ export class SocialMediaFormComponent implements OnInit {
 	remove(id: any): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
-	}
-
-	checkIfExists(id: string): boolean {
-		if (this.formGroup.get(id)?.value || this.selectedSocials.includes(id)) {
-			return true;
-		}
-		return false;
+		this.formGroup.get(id)?.markAsPristine();
 	}
 }

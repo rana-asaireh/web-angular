@@ -11,6 +11,11 @@ import { careerFairEventApplicationsSchema } from '@v2/search/schemas/career-fai
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { CareerFairEventsService } from '../services/career-fair-events.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-career-fair-event-details',
@@ -34,6 +39,10 @@ export class CareerFairEventDetailsComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		public paginationService: PaginationService,
 		private filtersV2Service: FiltersV2Service,
+		private modalService: NgbModal,
+		private translateService: TranslateService,
+		private toastService: ToastService,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -99,5 +108,29 @@ export class CareerFairEventDetailsComponent implements OnInit {
 			.subscribe(data => {
 				downloadFileUsingBlob(this.careerFairEvent.job_title + 'Report.xlsx', data);
 			});
+	}
+
+	deleteEvent(event: CareerFairEvent): void {
+		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.body = this.translateService.instant(
+			event.deleted
+				? 'career_fair_events.restore_confirmation_msg'
+				: 'career_fair_events.delete_confirmation_msg',
+		);
+		modal.result.then(() => {
+			this.careerFairEventsService.deleteEvent(event._id, !!event.deleted).subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant(
+						event.deleted
+							? 'career_fair_events.event_restored_successfully'
+							: 'career_fair_events.event_deleted_successfully',
+					),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.location.back();
+			});
+		});
 	}
 }

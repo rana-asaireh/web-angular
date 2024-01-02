@@ -1114,12 +1114,15 @@
             "generate_in_job_currency": "إنشاء بعملة الوظيفة",
             "approvers": "الموافقون"
         },
+        
         "email_templates": {
             "checklist_item": "عنصر القائمة",
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
             "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
+            "reset_all_emails_confirmation_header": "إعادة تعيين جميع قوالب البريد الالكتروني",
+            "reset_all_emails_confirmation_body": "هل انت متأكد انك تريدإعادة تعيين جميع قوالب البريد الالكتروني ؟",
             "email_template_name": "اسم قالب البريد الإلكتروني",
             "email_template_action" :"عمل المرحلة",
             "email_templates": "قوالب البريد الإلكتروني",
@@ -1288,6 +1291,7 @@
             "templates": {
                 "header": "قوالب المراحل",
                 "create": "انشاء قال جديد",
+                "create_new_templeate": "انشاء قالب جديد",
                 "update": "تعديل القالب",
                 "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
                 "template_updated_msg": "تم تعديل القالب بنجاح",
@@ -1583,9 +1587,10 @@
             "create_new": "انشاء جديد",
             "export_excel_file": "تصدير ملف اكسل",
             "key": "مفتاح",
+            "key_new": "المفتاح",
             "english": "إنجليزي",
             "arabic": "عربى",
-            "actions": "أجراءات",
+            "actions_new": "الإجراءات",
             "add_new_dictionary": "أضف قاموسًا جديدًا",
             "edit_dictionary": "تحرير القاموس",
             "submit": "حفظ",

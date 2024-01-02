@@ -83,13 +83,13 @@ export class LoginComponent implements OnInit, OnDestroy {
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
+		this.websiteSettingsService.callGetWebsiteSettingsAPI().subscribe((result: WebsiteSettings) => {
 			this.websiteSettings = result;
 			this.isDefaultAuthVisible =
 				result.login_and_signup_section_visibility ||
 				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+			this.loadLoginProviders();
 		});
-		this.loadLoginProviders();
 	}
 
 	ngOnDestroy(): void {
@@ -227,9 +227,9 @@ export class LoginComponent implements OnInit, OnDestroy {
 			this.queryParamsSubscription.unsubscribe();
 		}
 		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
-			if (queryParams.SAMLResponse) {
+			if (queryParams.saml_response_id) {
 				this.isLoading = true;
-				this.authService.samlLogin({ saml_response: queryParams.SAMLResponse }).subscribe(
+				this.authService.samlLogin({ saml_response_id: queryParams.saml_response_id }).subscribe(
 					() => {
 						this.authService.onLoginPassed(this.returnUrl);
 					},

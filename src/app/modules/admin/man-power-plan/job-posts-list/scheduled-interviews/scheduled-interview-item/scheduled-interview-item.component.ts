@@ -135,7 +135,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewTimeStr = this.formatSlotTime(
 			this.interview.details.time,
 			this.interview.details.duration,
-			this.interview.details.timezone,
+			this.translateTimeZone(this.interview.details.timezone),
 		);
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
@@ -409,5 +409,9 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			return (this.currentEvaluation.score / 100.0) * this.scoreFullMark;
 		}
 		return undefined;
+	}
+
+	translateTimeZone(timeZone: string | undefined) {
+		return this.translate.instant(`interview.timezone.${timeZone}`);
 	}
 }

@@ -3,6 +3,7 @@ import { Agency } from '@shared/models/agency.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-agency-item',
@@ -16,7 +17,7 @@ export class AgencyItemComponent implements OnInit {
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
 
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService, private router: Router) {}
 
 	ngOnInit(): void {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
@@ -27,5 +28,12 @@ export class AgencyItemComponent implements OnInit {
 	translateCardFields(): void {
 		translateDropDownField(this.agency.country);
 		translateDropDownField(this.agency.city);
+	}
+
+	redirectAgencyDetails() {
+		if (this.agency.deleted) {
+			return;
+		}
+		this.router.navigate([`/admin/agency/details/${this.agency._id}`]);
 	}
 }

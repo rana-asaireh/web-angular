@@ -27,6 +27,7 @@ import { getClickableLink } from '@shared/utilities/interview-utils';
 
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
 @Component({
 	selector: 'hyr-job-interview-stage',
@@ -80,11 +81,11 @@ export class JobInterviewStageComponent implements OnInit {
 		private toastService: ToastService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private modalService: NgbModal,
-		private datePipe: DatePipe,
 		private processFilterService: ProcessFiltersService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private interviewService: InterviewService,
 		public locationsService: LocationsService,
+		public timeZoneService: TimezonesService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
@@ -174,7 +175,7 @@ export class JobInterviewStageComponent implements OnInit {
 					values: this.slots.map((slot: Slot) => {
 						return {
 							value: slot._id,
-							label: this.formatSlotTime(slot.time, slot.duration, slot.timezone),
+							label: this.formatSlotTime(slot.time, slot.duration, this.translateTimeZone(slot.timezone)),
 						};
 					}),
 				},
@@ -195,22 +196,27 @@ export class JobInterviewStageComponent implements OnInit {
 		modalReference.componentInstance.isApproveReasonRequired = true;
 		modalReference.result.then((data: RescheduleInterviewBody) => {
 			this.isLoading = true;
-			this.interviewService.rescheduleInterview(this.interview._id, data).subscribe(() => {
-				this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
-			});
+			this.interviewService.rescheduleInterview(this.interview._id, data).subscribe(
+				() => {
+					this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		});
 	}
 
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
-		const startTime = this.datePipe.transform(time, 'h:mm a');
+		const startTime = this.localizedDatePipe.transform(time, 'h:mm a');
 		const endTimeDateObj = new Date(time);
 		endTimeDateObj.setMinutes(endTimeDateObj.getMinutes() + duration);
-		const endTime = this.datePipe.transform(endTimeDateObj, 'h:mm a');
-		const date = this.datePipe.transform(endTimeDateObj, 'd MMM, y');
+		const endTime = this.localizedDatePipe.transform(endTimeDateObj, 'h:mm a');
+		const date = this.localizedDatePipe.transform(endTimeDateObj, 'd MMM, y');
 		const dayOfWeek = this.translate.instant(DAYS_OF_WEEK[endTimeDateObj.getDay()]);
 		let str = '';
 		if (startTime && endTime && date) {
@@ -347,5 +353,9 @@ export class JobInterviewStageComponent implements OnInit {
 				});
 			})
 			.catch(() => {});
+	}
+
+	translateTimeZone(timeZone: string): string {
+		return this.timeZoneService.translateTimeZone(timeZone);
 	}
 }

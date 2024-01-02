@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "no_feeds_available" :"No Feeds Available",
         "move_to_previous_application" : "Move to the previous application",
         "move_to_next_application" :"Move to the next application",
         "next_application_error":"Your current application is the last application",
@@ -639,7 +640,7 @@
         "candidate_accepted": "The candidate has been accepted",
         "candidate_rejected": "The candidate has been rejected",
         "uploaded_document": "Uploaded document",
-        "applied_to": "Applied for the position of",
+        "candidate_applied_to_job": "{{candidate_name}} Applied for the position of {{job_title}}",
         "country_mismatch": "the current country of this candidate does not match the job country, ",
         "city_mismatch": "the current city of this candidate does not match the job city, ",
         "years_of_experience_mismatch": "the years of experience of this candidate does not match the required years of experience for this job, ",
@@ -672,7 +673,7 @@
         "view_schedule": "View Schedule",
         "today": "Today",
         "schedule": "Schedule",
-         "sure_to_move_this_candidate_to_blacklist": "Are you sure you want to move this candidate to blacklist?",
+         "sure_to_move_this_candidate_to_blacklist_new": "Are you sure you want to move this candidate to blacklist?",
          "sure_to_remove_this_candidate_from_blacklist": "Are you sure you want to remove this candidate from blacklist?",
          "move_to_blacklist":"move to blacklist",
          "remove_from_blacklist":"remove from blacklist",
