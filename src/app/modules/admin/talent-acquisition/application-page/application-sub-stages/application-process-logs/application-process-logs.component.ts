@@ -33,6 +33,8 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	lang = '';
 	enLanguage = LANGUAGE.EN.toUpperCase();
 	websiteSettings!: WebsiteSettings;
+	fullNameCandidate = '';
+	titleJobPost = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -45,6 +47,10 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	ngOnInit(): void {
 		this.getProcessLogs(this.application._id);
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.fullNameCandidate = this.application?.jobseeker?.first_name + ' ' + this.application?.jobseeker?.last_name;
+		this.titleJobPost =
+			this.application?.job_post?.translations?.[this.lang]?.title ||
+			this.application?.job_post?.basic_details?.title;
 	}
 
 	getInviewsReport(inviewsProcessLog?: InviewsProcessLog): void {
