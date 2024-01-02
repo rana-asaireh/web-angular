@@ -257,6 +257,7 @@
         "agency": "الوكالة",
         "agencies": "الوكالات",
         "preferred_currency": "العملة المفضلة",
-        "expected_monthly_salary_percentage_range":"نطاق نسبة الراتب الشهري المتوقع"
+        "expected_monthly_salary_percentage_range":"نطاق نسبة الراتب الشهري المتوقع",
+        "accept_reject_interview_title": "قبول/ رفض المقابلة"
     }
 }
