@@ -7,7 +7,14 @@
 	></hyr-form-input>
 	<div class="col-12 mt-3">
 		<div class="d-flex flex-wrap">
-			<div class="d-flex col-12 col-md-6 col-lg-4 p-0 mr-2 mb-3" *ngIf="checkIfExists('facebook_url')">
+			<div
+				class="d-flex col-12 col-md-6 col-lg-4 p-0 mr-2 mb-3"
+				*ngIf="
+					formGroup.get('facebook_url')?.value ||
+					formGroup.get('facebook_url')?.dirty ||
+					selectedSocials.includes('facebook_url')
+				"
+			>
 				<div class="input-group-prepend">
 					<span class="icomoon-facebook fs-45 text-primary"></span>
 				</div>
@@ -19,7 +26,14 @@
 				</div>
 			</div>
 
-			<div class="d-flex col-12 col-md-6 col-lg-4 p-0 mr-2 mb-3" *ngIf="checkIfExists('linkedin_url')">
+			<div
+				class="d-flex col-12 col-md-6 col-lg-4 p-0 mr-2 mb-3"
+				*ngIf="
+					formGroup.get('linkedin_url')?.value ||
+					formGroup.get('linkedin_url')?.dirty ||
+					selectedSocials.includes('linkedin_url')
+				"
+			>
 				<div class="input-group-prepend">
 					<span class="icomoon-linkedin fs-45 text-primary"></span>
 				</div>
@@ -31,7 +45,14 @@
 				</div>
 			</div>
 
-			<div class="d-flex col-12 col-md-6 col-lg-4 p-0 mr-2 mb-3" *ngIf="checkIfExists('twitter_url')">
+			<div
+				class="d-flex col-12 col-md-6 col-lg-4 p-0 mr-2 mb-3"
+				*ngIf="
+					formGroup.get('twitter_url')?.value ||
+					formGroup.get('twitter_url')?.dirty ||
+					selectedSocials.includes('twitter_url')
+				"
+			>
 				<div class="input-group-prepend">
 					<span class="icomoon-twitter fs-45 text-primary"></span>
 				</div>
@@ -43,7 +64,14 @@
 				</div>
 			</div>
 
-			<div class="d-flex col-12 col-md-6 col-lg-4 p-0 mr-2 mb-3" *ngIf="checkIfExists('skype_id')">
+			<div
+				class="d-flex col-12 col-md-6 col-lg-4 p-0 mr-2 mb-3"
+				*ngIf="
+					formGroup.get('skype_id')?.value ||
+					formGroup.get('skype_id')?.dirty ||
+					selectedSocials.includes('skype_id')
+				"
+			>
 				<div class="input-group-prepend">
 					<span class="icomoon-skype fs-45 text-primary"></span>
 				</div>
