@@ -51,6 +51,7 @@ export class SideMenuComponent implements OnInit, OnChanges {
 				'application_link',
 				'check_list_link',
 				'item_list',
+				'organization_name',
 			],
 			email_enabled: true,
 			notification_enabled: false,
