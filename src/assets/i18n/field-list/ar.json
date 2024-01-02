@@ -265,6 +265,9 @@
         "active_offers":"العروض الفعالة",
         "rejection_date_to":"تاريخ الرفض إلى",
         "rejection_date_from":"تاريخ الرفض من",
-        "org_structure_units":"وحدات الهيكل التنظيمي"
+        "org_structure_units":"وحدات الهيكل التنظيمي",
+        "joining_date_from" : "تاريخ الانضمام من",
+        "joining_date_to" : "تاريخ الانضمام إلى"
+
     }
 }
