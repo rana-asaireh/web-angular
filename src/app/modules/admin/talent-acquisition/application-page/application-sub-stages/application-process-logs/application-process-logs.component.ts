@@ -9,7 +9,7 @@ import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general
 import { isNotNullable } from '@shared/utilities/object';
 import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { yearMonthDay } from '@shared/utilities/dates';
+import { transformDate, yearMonthDay } from '@shared/utilities/dates';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { Stage } from '@shared/models/stages.model';
@@ -216,5 +216,10 @@ export class ApplicationProcessLogsComponent implements OnInit {
 			const fileName = data.file_key.split('_').splice(-1).join('_');
 			downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(data.file_key)), fileName);
 		});
+	}
+
+	transformDate(data: string, format: string) {
+		const localizedDatePipe = new LocalizedDatePipe(this.translateService);
+		return transformDate(data, format, localizedDatePipe);
 	}
 }
