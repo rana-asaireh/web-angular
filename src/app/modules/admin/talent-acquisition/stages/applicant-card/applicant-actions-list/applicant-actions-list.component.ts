@@ -203,7 +203,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				icon: 'no_accounts',
 				title: 'talent_acquisition.move_to_blacklist',
 				type: 'confirmation',
-				message: 'sure_to_move_this_candidate_to_blacklist',
+				message: 'sure_to_move_this_candidate_to_blacklist_new',
 				actionName: 'moveToBlacklist',
 				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
 					applicationData: this.applicantData,
