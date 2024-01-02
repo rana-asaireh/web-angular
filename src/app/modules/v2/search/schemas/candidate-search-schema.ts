@@ -517,6 +517,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					dropDownApiSearchDisabled: true,
 				},
 			},
 			{
@@ -531,6 +532,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
+					dropDownApiSearchDisabled: true,
 				},
 			},
 			{

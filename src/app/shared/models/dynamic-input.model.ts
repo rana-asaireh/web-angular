@@ -202,4 +202,5 @@ export interface SchemaConfig {
 	isSearchable?: boolean;
 	deleteParamsWithPrefix?: string;
 	countryKey?: string;
+	dropDownApiSearchDisabled?: boolean;
 }

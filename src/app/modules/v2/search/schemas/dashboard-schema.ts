@@ -149,6 +149,9 @@ export const getDashboardSchema = ({
 					options: [],
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					answer: [],
+					schemaConfig: {
+						dropDownApiSearchDisabled: true,
+					},
 				},
 			] as DynamicInput[],
 		},

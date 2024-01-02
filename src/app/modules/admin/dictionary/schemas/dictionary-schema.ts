@@ -16,6 +16,7 @@ export const dictionarySchema: FiltersSchema[] = [
 				},
 				schemaConfig: {
 					scrollToEndEnabled: true,
+					dropDownApiSearchDisabled: true,
 				},
 				key: 'category',
 				label: 'category',
