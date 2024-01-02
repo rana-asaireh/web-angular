@@ -64,6 +64,9 @@ export class ScheduledInterviewsV2Component implements OnInit {
 				page: this.paginationService.pagination.page,
 				approved: true,
 				active_interview: 'active',
+				data_query_filled: !!(
+					Object.keys(this.route.snapshot.queryParams)?.length || this.paginationService.pagination.page !== 1
+				),
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
