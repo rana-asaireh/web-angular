@@ -11,6 +11,7 @@ export class CareerFairEventItemComponent implements OnInit {
 	@Input() event!: CareerFairEvent;
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
+	@Input() showDeleteButton = true;
 	@Input() canViewDetails = false;
 	@Input() showQRCode = true;
 	@Output() deleteClicked: EventEmitter<CareerFairEvent> = new EventEmitter();
