@@ -15,7 +15,7 @@ export class TopKeywordsSearchedComponent implements OnInit {
 	TopKeywordsSearchedList!: any;
 	term = '';
 	isLoading = true;
-	values: { name: string; percentage: number }[] = [];
+	values: { _id: string; count: number }[] = [];
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	total?: number;
 

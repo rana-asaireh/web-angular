@@ -280,7 +280,7 @@
 					></hyr-analytics-info-card>
 				</div>
 				<div class="d-flex justify-content-between align-items-baseline mt-3">
-					<h6 class="mt-4 mb-5">{{ 'dashboard.top_keywords_searched' | translate }}</h6>
+					<h6>{{ 'dashboard.top_keywords_searched' | translate }}</h6>
 					<a
 						routerLink="/admin/dashboard/job-analytics/top-key-words-searched"
 						[queryParams]="getSectionParams({})"
@@ -289,16 +289,17 @@
 						<hyr-button label="others.more" type="btn-secondary" size="btn-md"></hyr-button>
 					</a>
 				</div>
-				<hyr-analysis-bars
-					[analysisItem]="allData?.search?.common_keywords?.docs"
-					[total]="allData?.search?.total_searches"
-					[limit]="2"
-					itemsRowGap="row-gap-3"
-					itemRowGap="row-gap-1"
-					[textBold]="true"
-					[withPadding]="false"
-					[withCheckValuesToPopulate]="false"
-				></hyr-analysis-bars>
+				<hyr-info-with-icon
+					*ngFor="let data of allData?.search?.common_keywords?.docs.slice(0, 2)"
+					class="col-12"
+					[info]="{
+						icon: 'ri-search-line',
+						description: data?._id,
+						count: data?.count,
+						backgroundClass: 'bg-primary-100',
+						textColor: 'text-primary'
+					}"
+				></hyr-info-with-icon>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>

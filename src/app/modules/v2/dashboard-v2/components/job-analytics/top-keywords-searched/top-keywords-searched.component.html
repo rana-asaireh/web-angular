@@ -28,18 +28,18 @@
 		*ngIf="TopKeywordsSearchedList?.docs?.length && total"
 	>
 		<div *ngFor="let value of values" class="w-100 p-2 d-block">
-			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" *ngIf="value">
 				<ng-template #itemTemplate>
-					<hyr-analysis-bars
-						[analysisItem]="[value]"
-						[total]="total"
-						[limit]="2"
-						itemsRowGap="row-gap-3"
-						itemRowGap="row-gap-1"
-						[textBold]="true"
-						[withPadding]="false"
-						[withCheckValuesToPopulate]="false"
-					></hyr-analysis-bars>
+					<hyr-info-with-icon
+						class="col-12"
+						[info]="{
+							icon: 'ri-search-line',
+							description: value._id,
+							count: value.count,
+							backgroundClass: 'bg-primary-100',
+							textColor: 'text-primary'
+						}"
+					></hyr-info-with-icon>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
