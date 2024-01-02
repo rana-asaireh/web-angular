@@ -107,7 +107,7 @@
 							<a
 								target="_blank"
 								*ngIf="this.fields && this.fields[social.key]"
-								href="{{ this.fields[social.key] }}"
+								href="{{ getClickableLink(this.fields[social.key]) }}"
 								class="text-primary  mr-1 p-0 fs-30 icomoon-{{ social.icon }} rounded"
 							></a>
 						</div>
