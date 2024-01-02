@@ -103,7 +103,6 @@ export class ListService {
 
 	translateDropDown(list: any): any {
 		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
-
 		if (lang) {
 			return list.map((item: DropdownListItem) => {
 				return {
