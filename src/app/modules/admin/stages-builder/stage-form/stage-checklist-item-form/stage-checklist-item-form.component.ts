@@ -1170,30 +1170,41 @@ export class StageChecklistItemFormComponent implements OnInit {
 	prepareCustomEmails(): CustomEmail[] {
 		const customEmail: CustomEmail[] = [];
 		if (
-			this.form?.value?.incharge_custom_email_enabled &&
-			(((this.form?.value?.uploadFromRecruiter ||
+			((this.form?.value?.uploadFromRecruiter ||
 				this.form?.value?.uploadFromHiringManager ||
 				this.form?.value?.uploadFromOfficer) &&
 				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
-				(this.form?.value?.document && this.form?.value?.two_way_upload))
+			(this.form?.value?.document && this.form?.value?.two_way_upload)
 		) {
 			const emails = [];
-			if (this.form?.value?.move_next_stage_incharge_custom_email) {
+			if (
+				this.form?.value?.move_next_stage_incharge_custom_email &&
+				this.form?.value?.incharge_custom_email_enabled &&
+				(this.form?.value?.uploadFromRecruiter ||
+					this.form?.value?.uploadFromHiringManager ||
+					this.form?.value?.uploadFromOfficer)
+			) {
 				emails.push({ email: this.form?.value?.move_next_stage_incharge_custom_email, level: 1 });
 			}
 			if (
+				this.form?.value?.incharge_level2_custom_email_enabled &&
 				this.form?.value?.move_next_stage_incharge_second_Level_custom_email &&
 				this.form?.value.two_way_upload &&
-				this.form?.value.document
+				this.form?.value.document &&
+				(this.form.value?.level2_incharge?.includes(IN_CHARGE.RECRUITER) ||
+					this.form.value?.level2_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
+					this.form.value?.level2_incharge?.includes(IN_CHARGE.OFFICER) ||
+					this.form.value?.level2_incharge?.includes(IN_CHARGE.AGENCY))
 			) {
 				emails.push({ email: this.form?.value?.move_next_stage_incharge_second_Level_custom_email, level: 2 });
 			}
-
-			customEmail.push({
-				action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
-				send_to: USER_ACTION.INCHARGE,
-				email_list: emails,
-			});
+			if (emails.length) {
+				customEmail.push({
+					action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
+					send_to: USER_ACTION.INCHARGE,
+					email_list: emails,
+				});
+			}
 		}
 		if (
 			this.form?.value?.incharge_candidate_custom_email_enabled &&
@@ -1216,12 +1227,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		}
 		if (
-			(this.form?.value?.agency_custom_email_enabled && this.form?.value?.uploadFromAgency) ||
-			(this.form?.value?.document &&
-				this.form?.value?.two_way_upload &&
-				(this.form?.value.level2_incharge.includes(IN_CHARGE.AGENCY) ||
-					this.form?.value.level1_incharge.includes(IN_CHARGE.AGENCY)) &&
-				this.form.value.shared_with_agency_custom_email)
+			this.form?.value?.agency_custom_email_enabled &&
+			(this.form?.value?.uploadFromAgency ||
+				(this.form?.value?.document &&
+					this.form?.value?.two_way_upload &&
+					(this.form?.value.level2_incharge.includes(IN_CHARGE.AGENCY) ||
+						this.form?.value.level1_incharge.includes(IN_CHARGE.AGENCY)))) &&
+			this.form.value.shared_with_agency_custom_email
 		) {
 			let level = 1;
 			if (
