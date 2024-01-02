@@ -142,7 +142,7 @@
         "linkedin_url_placeholder": "https://linkedin.com/in/",
         "facebook_url_placeholder": "https://facebook.com/",
         "twitter_url_placeholder": "https://twitter.com/",
-        "skype_placeholder": "هوية السكايب",
+        "skype_url_placeholder": "https://join.skype.com/invite/user_id",
         "default": "الوضع الإفتراضي",
         "certificates": "الشهادات",
         "education": "تعليم",
@@ -257,6 +257,10 @@
         "agency": "الوكالة",
         "agencies": "الوكالات",
         "preferred_currency": "العملة المفضلة",
-        "expected_monthly_salary_percentage_range":"نطاق نسبة الراتب الشهري المتوقع"
+        "expected_monthly_salary_percentage_range":"نطاق نسبة الراتب الشهري المتوقع",
+        "example_facebook_url":"مثال : https://facebook.com/<<Your Id>>",
+        "example_twitter_url":"مثال : https://twitter.com/<<Your Id>>",
+        "example_skype_url":"مثال : https://join.skype.com/invite/<<Your Id>>",
+        "example_linked_in_url":"مثال : https://linkedin.com/in/<<Your Id>>"
     }
 }
