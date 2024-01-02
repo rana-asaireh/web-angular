@@ -159,22 +159,15 @@ export class StagesBuilderListComponent implements OnInit, OnDestroy {
 
 	onDelete(item: Stage): void {
 		this.openDeleteConfirmation(
-			item.deleted ? this.translate.instant('others.restore') : this.translate.instant('others.delete'),
-			item.deleted
-				? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore')
-				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
+			this.translate.instant('others.delete'),
+			this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
 		).result.then(
 			() => {
 				this.stagesBuilderService.deleteStage(item._id, item.deleted).subscribe(
 					() => {
-						this.toastService.show(
-							item.deleted
-								? this.translate.instant('settings.stages_builder.restored_successfully')
-								: this.translate.instant('settings.stages_builder.deleted_successfully'),
-							{
-								classname: 'bg-success text-light',
-							},
-						);
+						this.toastService.show(this.translate.instant('settings.stages_builder.deleted_successfully'), {
+							classname: 'bg-success text-light',
+						});
 						this.loadStages();
 					},
 					_ => {},
