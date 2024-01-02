@@ -196,13 +196,18 @@ export class JobInterviewStageComponent implements OnInit {
 		modalReference.componentInstance.isApproveReasonRequired = true;
 		modalReference.result.then((data: RescheduleInterviewBody) => {
 			this.isLoading = true;
-			this.interviewService.rescheduleInterview(this.interview._id, data).subscribe(() => {
-				this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
-			});
+			this.interviewService.rescheduleInterview(this.interview._id, data).subscribe(
+				() => {
+					this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+					this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		});
 	}
 
