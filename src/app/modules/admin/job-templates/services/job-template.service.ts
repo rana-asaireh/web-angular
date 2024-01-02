@@ -205,7 +205,7 @@ export class JobTemplateService {
 				errorsMap[
 					rowNumber
 				] = `<div class="d-flex flex-column align-items-start mb-3">${this.translateService.instant(
-					'row',
+					'others.row',
 				)} ${rowNumber}: <span class="fs-14 font-weight-normal px-4 text-danger">${message}</span>`;
 			}
 		});
