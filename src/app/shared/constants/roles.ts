@@ -78,6 +78,7 @@ export const ADMIN_ROLES = {
 	JOB_APPLICATION_SHOW_APPLICANT_CV: 'show_applicant_cv',
 	JOB_APPLICATION_SHARE_WITH_AGENCY: 'jobApplication_share_with_agency',
 	JOB_APPLICATION_APPLY_APPLICANT: 'apply_applicant',
+	JOB_APPLICATION_TEAM_FEEDS: 'jobApplication_team_feeds',
 	SECTORS_DELETE: 'sectors_delete',
 	SECTORS_UPDATE: 'sectors_update',
 	SECTORS_CREATE: 'sectors_create',
@@ -385,6 +386,7 @@ export const APPLICANT_ACTIONS_KEYS = {
 	REMOVE_CANDIDATE_FROM_BLACKLIST: 'remove_candidate_from_blacklist',
 	MOVE_TO_NEXT_APPLICATION: 'move_to_next_application',
 	MOVE_TO_PREVIOUS_APPLICATION: 'move_to_previous_application',
+	TEAM_FEEDS: 'team_feeds',
 };
 
 export const ROLES_NAVIGATIONS = {
