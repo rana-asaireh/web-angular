@@ -155,12 +155,14 @@
 						</div>
 						<div class="col-12 col-xxl-4">
 							<div class="d-flex h-100 justify-content-center align-items-center">
-								<div class="px-md-3 fs-12 text-center">
+								<div
+									class="px-md-3 fs-12 text-center"
+									*ngIf="
+										applicantData?.job_post?.scoring_criteria_size ||
+										applicantData?.job_post?.scoring_criteria_clone?.length
+									"
+								>
 									<hyr-circle-progress-bar
-										*ngIf="
-											applicantData?.scoring_criteria_percentage ||
-											applicantData?.scoring_criteria_percentage === 0
-										"
 										[value]="
 											applicantData.scoring_criteria_percentage
 												? +applicantData.scoring_criteria_percentage.toFixed(2)
