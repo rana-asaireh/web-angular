@@ -23,6 +23,8 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	@ViewChild('containerDiv') private containerDiv!: ElementRef;
 	private privateIntlTelInput!: intlTelInput.Plugin;
 	MAX_FIELD_LENGTH = 16;
+	countryCode: string | undefined;
+	invalidNumber = false;
 
 	constructor() {
 		this.input = {
@@ -42,7 +44,22 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		this.privateIntlTelInput = intlTelInput(this.inputElement.nativeElement, this.options);
+		this.inputElement.nativeElement.addEventListener('countrychange', () => {
+			this.countryCode = this.privateIntlTelInput.getSelectedCountryData()?.iso2;
+			if (this.countryCode) {
+				this.intlTelInput.setCountry(this.countryCode);
+			}
+		});
 		if (this.form.controls) {
+			setTimeout(() => {
+				this.countryCode = this.privateIntlTelInput.getSelectedCountryData()?.iso2;
+				this.inputChange.emit({
+					input: this.input,
+					control: this.form.controls[this.input.key],
+					contryCode: this.countryCode,
+				});
+			});
+
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {
 				this.syncValueWithNationalNumberValue(value);
 			});
@@ -87,10 +104,17 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	}
 
 	onChange(): void {
-		this.inputChange.emit({ input: this.input, control: this.form.controls[this.input.key] });
+		this.isInvalidNumber();
+		this.inputChange.emit({
+			input: this.input,
+			control: this.form.controls[this.input.key],
+			contryCode: this.countryCode,
+		});
 	}
 	// This function insures that input field for phone number accepts one plus sign for international numbers followed by numbers only ex: +972 5992323233
 	numberInputValidator($event: any): void {
+		this.invalidNumber = false;
+		this.isInvalidNumber();
 		// regex that only accepts numbers
 		const regex = new RegExp('[0-9]');
 		// get number field length
@@ -108,6 +132,15 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 				return;
 			}
 			$event.preventDefault();
+		}
+	}
+
+	isInvalidNumber() {
+		if (!this.privateIntlTelInput.isValidNumber()) {
+			this.invalidNumber = true;
+			this.form.controls[this.input.key].setErrors({ invalidPhoneNumber: true });
+		} else {
+			this.invalidNumber = false;
 		}
 	}
 }

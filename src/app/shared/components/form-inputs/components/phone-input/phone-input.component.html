@@ -8,7 +8,9 @@
 		#intlTelInput
 		(change)="onChange()"
 		(keypress)="numberInputValidator($event)"
+		(keyup)="isInvalidNumber()"
 		[attr.readOnly]="input?.config?.isReadOnly ? false : null"
 		[attr.disabled]="input?.config?.disabled ? false : null"
 	/>
 </div>
+<label *ngIf="invalidNumber" class="text-danger fs-11 my-1">{{ 'validation.invalid_number' | translate }}</label>

@@ -41,6 +41,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() websiteSettings: any;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
+	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -1003,5 +1004,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				}
 			}
 		});
+	}
+
+	phoneUpdated($event: any) {
+		this.phoneChanged.emit({ event: $event });
 	}
 }

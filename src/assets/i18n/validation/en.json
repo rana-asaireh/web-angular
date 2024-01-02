@@ -41,6 +41,7 @@
         "password":  "password",
         "expired_system":"Your system license is expired please contact the administrator",
         "should_be_in_valid_format": "The value should be a valid format",
-        "alpha_num_hint": "Value can only contain letters and numbers"
+        "alpha_num_hint": "Value can only contain letters and numbers",
+        "invalid_number": "Invalid Number"
     }
 }
