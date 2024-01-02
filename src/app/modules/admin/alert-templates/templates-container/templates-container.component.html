@@ -1,9 +1,9 @@
 <div class="h-100">
 	<div
-		class="d-flex flex-wrap flex-xl-nowrap no-gutters justify-content-between h-100 gap-2 pr-3"
-		*ngIf="mode === 'edit'"
+		class="flex-wrap flex-xl-nowrap no-gutters justify-content-between h-100 gap-2 pr-3"
+		[ngClass]="[mode === 'preview' ? 'd-none' : 'd-flex']"
 	>
-		<div class="col-12 col-xl-5">
+		<div class="col-12 col-xl-3">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<header
@@ -55,7 +55,12 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<hyr-primary-card-wrapper [withPadding]="true" [showHeader]="true" *ngIf="selectedAlertTemplate">
+		<hyr-primary-card-wrapper
+			[withPadding]="true"
+			[showHeader]="true"
+			*ngIf="selectedAlertTemplate"
+			class="col-12 col-xl-9"
+		>
 			<ng-template #headerTemplate>
 				<h5>{{ 'settings.email_templates.template_details' | translate }}</h5>
 			</ng-template>
