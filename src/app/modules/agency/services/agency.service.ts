@@ -480,6 +480,6 @@ export class AgencyService {
 		this.toastService.show(this.translateService.instant(data.message), {
 			classname: 'bg-success text-light',
 		});
-		data.modalInstance.close();
+		data.modalInstance.close(true);
 	}
 }
