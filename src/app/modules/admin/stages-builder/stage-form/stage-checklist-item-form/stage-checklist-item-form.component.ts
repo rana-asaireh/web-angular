@@ -1170,12 +1170,12 @@ export class StageChecklistItemFormComponent implements OnInit {
 	prepareCustomEmails(): CustomEmail[] {
 		const customEmail: CustomEmail[] = [];
 		if (
-			(this.form?.value?.incharge_custom_email_enabled &&
-				(this.form?.value?.uploadFromRecruiter ||
-					this.form?.value?.uploadFromHiringManager ||
-					this.form?.value?.uploadFromOfficer) &&
+			this.form?.value?.incharge_custom_email_enabled &&
+			(((this.form?.value?.uploadFromRecruiter ||
+				this.form?.value?.uploadFromHiringManager ||
+				this.form?.value?.uploadFromOfficer) &&
 				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
-			(this.form?.value?.document && this.form?.value?.two_way_upload)
+				(this.form?.value?.document && this.form?.value?.two_way_upload))
 		) {
 			const emails = [];
 			if (this.form?.value?.move_next_stage_incharge_custom_email) {
@@ -1196,11 +1196,13 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		}
 		if (
-			(this.form?.value?.incharge_candidate_custom_email_enabled && this.form.value?.uploadFromCandidate) ||
-			(this.form?.value?.document &&
-				this.form?.value?.two_way_upload &&
-				this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE) &&
-				this.form.value?.move_next_stage_candidate_custom_email)
+			this.form?.value?.incharge_candidate_custom_email_enabled &&
+			((this.form.value?.uploadFromCandidate &&
+				(!this.form?.value?.document || !this.form?.value?.two_way_upload)) ||
+				(this.form?.value?.document &&
+					this.form?.value?.two_way_upload &&
+					this.form?.value.level1_incharge.includes(IN_CHARGE.CANDIDATE) &&
+					this.form.value?.move_next_stage_candidate_custom_email))
 		) {
 			customEmail.push({
 				action: EMAIL_ACTION.MOVE_TO_NEXT_STAGE,
