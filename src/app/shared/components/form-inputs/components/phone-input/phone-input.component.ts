@@ -46,7 +46,9 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 		this.privateIntlTelInput = intlTelInput(this.inputElement.nativeElement, this.options);
 		this.inputElement.nativeElement.addEventListener('countrychange', () => {
 			this.countryCode = this.privateIntlTelInput.getSelectedCountryData()?.iso2;
-			this.intlTelInput.setCountry(this.countryCode);
+			if (this.countryCode) {
+				this.intlTelInput.setCountry(this.countryCode);
+			}
 		});
 		if (this.form.controls) {
 			this.form.controls[this.input.key].valueChanges.subscribe(value => {
