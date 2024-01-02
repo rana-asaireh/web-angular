@@ -1321,6 +1321,7 @@
         "templates": {
             "header": "Stage Templates",
             "create": "Create new template",
+            "create_new_templeate": "Create new template",
             "update": "Update Template",
             "template_created_msg": "New template was created succesfully!",
             "template_updated_msg": "Template was updated succesfully!",
