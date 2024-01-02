@@ -113,6 +113,7 @@
 				></hyr-button>
 
 				<hyr-button
+					*ngIf="interviewsHistory.length >= 1"
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
 					classes="btn-sm text-capitalize btn-primary mx-2"
