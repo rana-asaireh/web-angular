@@ -124,7 +124,7 @@
 							enabledChecklistItem &&
 							item.input_definition?.type === DYNAMIC_DOCUMENT &&
 							(!item.input_definition?.is_hospital || itemValue?.hospital) &&
-							canDoActionOnJobApplication
+							(canDoActionOnJobApplication || this.isCandidate)
 						"
 						(clicked)="openDynamicDocumentModal()"
 						size="btn-lg"
