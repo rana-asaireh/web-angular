@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { ALPHA_NUM_REGEX, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ALPHA_NUM_SPACE_REGEX, getPaginationInitials, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { DROPDOWN_VALUES_SECTION_TYPES, DROPDOWN_VALUES_SECTIONS_ROUTES } from '@shared/constants/inputs';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
@@ -376,8 +376,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 					{
 						inputName: 'translations',
 						inputValue: '',
-						...(this.isUniversity && { validations: { pattern: ALPHA_NUM_REGEX, min: 4, max: 100 } }),
-						...(this.isUniversity && { config: { custom_hint: 'validation.alpha_num_hint' } }),
+						...(this.isUniversity && { validations: { pattern: ALPHA_NUM_SPACE_REGEX, min: 4, max: 100 } }),
+						...(this.isUniversity && { config: { custom_hint: 'validation.alpha_num_space_hint' } }),
 						fields: translationFields,
 					},
 				])
@@ -447,8 +447,8 @@ export class CountriesAndCitiesComponent implements OnInit {
 				{
 					inputName: 'translations',
 					inputValue: '',
-					...(this.isUniversity && { validations: { pattern: ALPHA_NUM_REGEX, min: 4, max: 100 } }),
-					...(this.isUniversity && { config: { custom_hint: 'validation.alpha_num_hint' } }),
+					...(this.isUniversity && { validations: { pattern: ALPHA_NUM_SPACE_REGEX, min: 4, max: 100 } }),
+					...(this.isUniversity && { config: { custom_hint: 'validation.alpha_num_space_hint' } }),
 					fields: translationFields,
 				},
 			])
