@@ -77,6 +77,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.mainNavService.hideSlider = true;
+		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.dashboardV2Service.prepareApi.callJobRequisitionsApis();
 		this.dashboardV2Service.allDataObservable$.subscribe((data: any) => {
 			this.allData = data;
@@ -99,7 +100,6 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 				data.requisitionCalculation?.data.totalDocs,
 				data.requisitionCalculation?.data.limit,
 			);
-			this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 			this.getJobstitlesList();
 		});
 	}
@@ -133,7 +133,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 					options: data.docs?.map(item => {
 						return {
 							_id: item._id,
-							option: item?.translations?.[this.currentLang]?.title || item.title,
+							option: item?.translations?.[this.currentLang]?.title || item?.basic_details?.title,
 						};
 					}),
 				};
