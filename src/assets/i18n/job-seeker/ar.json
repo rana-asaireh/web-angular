@@ -304,6 +304,9 @@
         "fill_assessment_form_tool_tip":"يمكنك تعبئة نموذج الاختبار وقت البدء.",
         "assessment_started_successfully":"تم بدء الاختبار !",
         "question_submitted_successfully":"تم ارسال جواب السؤال !",
-        "assessment_completed_successfully":"تم الانتهاء من الاختبار !"
+        "assessment_completed_successfully":"تم الانتهاء من الاختبار !",
+        "withdraw_button_title": "سحب طلب الوظيفة",
+        "withdraw_confirmation_message": "هل أنت متأكد أنك تريد سحب طلب الوظيفة",
+        "withdraw_success_message": "تم سحب الطلب !"
     }
 }
