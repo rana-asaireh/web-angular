@@ -10,7 +10,7 @@
 			</h5>
 			<p class="mb-0 text-color">
 				<span>{{ 'talent_acquisition.posted_on' | translate }}:</span
-				><hyr-date [date]="jobApplication?.job_post?.publishing_date"></hyr-date>
+				><hyr-date [date]="jobApplication?.job_post?.publishing_date" [formatType]="'date'"></hyr-date>
 			</p>
 		</div>
 		<hyr-button

@@ -746,6 +746,8 @@
          "preview_offer_stage": "مراجعة {{stageName}}",
          "preview_routing_doc": "مراجعة مستند التوجيه",
          "passcode":"رمز المرور",
-         "interview_time_confirmation": "تاكيد وقت المقابلة"
+         "interview_time_confirmation": "تاكيد وقت المقابلة",
+         "recruiter(s)":"مسؤول(و) التوظيف",
+         "last_seen_key": "آخر ظهور"
         }
 }
