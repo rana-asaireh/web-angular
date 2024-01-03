@@ -33,6 +33,7 @@ import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-ac
 import { apiPaths } from '@shared/api-paths';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -68,6 +69,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	getClickableLink = getClickableLink;
 	isApproverView = false;
 	hasShowProfilePermission = false;
+	hasTeamFeedsPermission = false;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -82,6 +84,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		private interviewService: InterviewService,
 		public locationsService: LocationsService,
 		private toastService: ToastService,
+		public talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -345,6 +348,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				)) ||
 			this.currentUserService.isSuperAdmin();
 		this.hasShowProfilePermission = this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SHOW_PROFILE);
+		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}
 
 	checkApproval(): void {

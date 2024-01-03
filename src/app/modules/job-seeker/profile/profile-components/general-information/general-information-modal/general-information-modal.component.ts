@@ -29,6 +29,7 @@ export class GeneralInformationModalComponent implements OnInit {
 	ngOnInit(): void {
 		this.ref.detectChanges();
 	}
+
 	submit(): void {
 		if (this.formGroup) {
 			this.formGroup.markAllAsTouched();

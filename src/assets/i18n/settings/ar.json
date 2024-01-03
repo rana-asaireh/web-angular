@@ -715,6 +715,7 @@
         "exportableFields_create": "انشاء الحقول قابلة للتصدير",
         "exportableFields_update": "تحديث الحقول قابلة للتصدير",
         "jobApplication_share_with_agency":"طلبات التوظيف - شارك مع الوكالة",
+        "jobApplication_team_feeds" : "طلبات التوظيف - ملاحظات الفريق",
         "contractType": "نوع العقود",
         "contractType_create": "انشاء نوع العقود",
         "contractType_update": "تحديث نوع العقود",

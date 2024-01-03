@@ -39,6 +39,7 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../services/interview.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -62,6 +63,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		private proccessFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
 		private route: ActivatedRoute,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() actions: any[] = [];
@@ -194,6 +196,13 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	generateActionsList(): void {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
+			{
+				key: APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
+				icon: 'group',
+				title: 'talent_acquisition.team_feeds',
+				actionName: 'showTeamFeedsModal',
+				isAllowed: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS),
+			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'no_accounts',
@@ -444,6 +453,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		}
 		this.activeModalAction = action.action;
 		const modalSize = action.size || 'md';
+		if (action.actionName === 'showTeamFeedsModal') {
+			this.talentAcquisitionService.openTeamFeedsModal(this.applicantData._id);
+
+			return;
+		}
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
