@@ -62,12 +62,12 @@ export class ProfileService {
 					if (key !== 'end_date') {
 						return field?.[key] || field
 							? this.localizedDate.transform([field?.[key] || field], 'd MMMM, y')
-							: '-';
+							: 'N/A';
 					} else {
 						if ((field?.currently_working || field.currently_studying) && field.start_date) {
 							return 'others.present';
 						}
-						return field?.[key] ? this.localizedDate.transform([field?.[key]], 'd MMMM, y') : '-';
+						return field?.[key] ? this.localizedDate.transform([field?.[key]], 'd MMMM, y') : 'N/A';
 					}
 				},
 				language: (langs: [string | { language: unknown; level: string }]) => {
@@ -85,14 +85,26 @@ export class ProfileService {
 				},
 				text: (data: { translations: Translation; name: string; job_seeker: string } | string[]) => {
 					if (Array.isArray(data) && data?.length) {
-						return data.join(',');
-					} else if (data && !Array.isArray(data)) {
+						return data
+							.map((fieldData: any) => {
+								return (
+									fieldData?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+										?.job_seeker ||
+									fieldData?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+										?.name ||
+									fieldData?.name ||
+									fieldData?.job_seeker ||
+									(typeof fieldData !== 'object' ? fieldData : '-')
+								);
+							})
+							.join(',');
+					} else if (isNotNullable(data) && !Array.isArray(data)) {
 						return (
 							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
 							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
 							data?.name ||
 							data?.job_seeker ||
-							data
+							(typeof data !== 'object' ? data : '-')
 						);
 					}
 					return '-';

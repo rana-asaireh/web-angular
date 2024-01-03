@@ -1,6 +1,6 @@
 <p *ngIf="!fieldValue?.length" class="m-0 px-3 py-4">-</p>
 
-<div class="d-flex gap-1 p-3 text-left flex-wrap text-wrap" *ngIf="fieldValue?.length">
+<div class="d-flex gap-1 p-3 text-left flex-wrap line-break-auto" *ngIf="fieldValue?.length">
 	<ng-container *ngFor="let subfield of fieldValue">
 		<div class="d-flex flex-wrap justify-content-between">
 			<p
@@ -13,7 +13,7 @@
 				*ngIf="canEdit && schema.EditModalButtonType === 'perCard'"
 				icon="ri-pencil-fill"
 				type="btn-outline-dark"
-				(clicked)="openModalClicked.emit({schema})"
+				(clicked)="openModalButtonClicked.emit({schema})"
 			></hyr-button>
 		</div>
 	</ng-container>

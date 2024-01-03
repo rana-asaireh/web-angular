@@ -109,71 +109,89 @@
 										"
 									></hyr-button>
 								</div>
-								<ng-container *ngFor="let fields of schema.customView.fields">
-									<div class="mb-3">
-										<span *ngIf="fields?.title" class="mr-1 text-color text-wrap"
-											>{{ fields.title + '' | translate }}:</span
-										>
-										<ng-container *ngFor="let field of fields?.fields; let last = last">
-											<div *ngIf="fields.isList && !checkIfHiddenField(field)">
-												<h5 class="fs-16 text-wrap">{{ 'job_seeker.' + field | translate }}</h5>
-												<ul
-													class="m-0 px-3 list-style mb-3 text-wrap text-color"
-													*ngIf="Array.isArray(schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])) else empty"
+								<div class="d-flex flex-column row-gap-1">
+									<ng-container *ngFor="let fields of schema.customView.fields">
+										<div class="d-flex">
+											<span *ngIf="fields?.title" class="mr-1 text-color text-wrap"
+												>{{ fields.title + '' | translate }}:</span
+											>
+											<ng-container *ngFor="let field of fields?.fields; let last = last">
+												<div *ngIf="fields.isList && !checkIfHiddenField(field)">
+													<h5 class="fs-16 text-wrap">
+														{{ 'job_seeker.' + field | translate }}
+													</h5>
+													<ul
+														class="m-0 px-3 list-style mb-3 text-wrap text-color"
+														*ngIf="Array.isArray(schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])) else empty"
+													>
+														<ng-container
+															*ngFor="let item of schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])"
+														>
+															<li>
+																{{ item }}
+															</li>
+														</ng-container>
+													</ul>
+												</div>
+												<span
+													class="text-color d-inline-block text-wrap"
+													*ngIf="
+														fields?.formatterKey &&
+														fields?.formatterKey !== 'date' &&
+														!fields.isList &&
+														!checkIfHiddenField(field)
+													"
 												>
 													<ng-container
-														*ngFor="let item of schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])"
-													>
-														<li>
-															{{ item }}
-														</li>
-													</ng-container>
-												</ul>
-											</div>
-											<span
-												class="text-color d-inline-block text-wrap"
-												*ngIf="
-													fields?.formatterKey &&
-													fields?.formatterKey !== 'date' &&
-													!fields.isList &&
-													!checkIfHiddenField(field)
-												"
-											>
-												{{ schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field]) |
-												translate }}</span
-											>
-											<span
-												class="text-color d-inline-block text-wrap"
-												*ngIf="
-													fields?.formatterKey &&
-													fields?.formatterKey === 'date' &&
-													!fields.isList &&
-													!checkIfHiddenField(field)
-												"
-											>
-												{{
-													schemaUtils.pipe[fields?.formatterKey || 'text'](field, section)
-														| translate
-												}}</span
-											>
-
-											<span
-												*ngIf="!last && fields.separator"
-												class="text-color"
-												[ngClass]="[fields?.withSpacing??'']"
-												>{{ fields.separator | translate }}</span
-											>
-										</ng-container>
-									</div>
-								</ng-container>
+														[ngTemplateOutlet]="customViewEmptyState"
+														[ngTemplateOutletContext]="{fieldValue:schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[field])
+											| translate,fieldProperties:fields,last:last}"
+													></ng-container>
+												</span>
+												<span
+													class="text-color d-inline-block text-wrap"
+													*ngIf="
+														fields?.formatterKey &&
+														fields?.formatterKey === 'date' &&
+														!fields.isList &&
+														!checkIfHiddenField(field)
+													"
+												>
+													<ng-container
+														[ngTemplateOutlet]="customViewEmptyState"
+														[ngTemplateOutletContext]="{
+															fieldValue:
+																schemaUtils.pipe[fields?.formatterKey || 'text'](
+																	field,
+																	section
+																) | translate,
+															fieldProperties: fields,
+															last: last
+														}"
+													></ng-container>
+												</span>
+											</ng-container>
+										</div>
+									</ng-container>
+								</div>
 							</div>
 						</ng-container>
 					</ng-template>
 					<ng-template #empty>
-						<p class="my-2">-</p>
+						<p class="my-2"></p>
 					</ng-template>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
 	</ng-container>
 </ng-container>
+<ng-template #customViewEmptyState let-fieldValue="fieldValue" let-fieldProperties="fieldProperties" let-last="last">
+	<span *ngIf="fieldValue !== '-'">{{ fieldValue }}</span>
+	<span *ngIf="fieldValue === '-'"> </span>
+	<span
+		*ngIf="!last && fieldProperties?.separator && fieldValue !== '-'"
+		class="text-color"
+		[ngClass]="[fieldProperties?.withSpacing??'']"
+		>{{ fieldProperties.separator | translate }}</span
+	>
+</ng-template>

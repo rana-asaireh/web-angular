@@ -43,9 +43,14 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 
 	findFieldValue(key: string, section?: string): unknown {
 		let value = this.fields?.[key];
+
+		if (section && this.fields?.[section]) {
+			value = this.fields?.[section]?.[key] || value;
+		}
 		if (!value && section) {
 			value = this.checkIfSectionExists(section);
 		}
+
 		return value;
 	}
 
@@ -81,6 +86,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 				fields: [],
 				apiCallKey: 'customSection',
 				EditModalButtonType: 'perCard',
+				section: 'custom_fields',
 			};
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {

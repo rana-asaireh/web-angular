@@ -1,6 +1,6 @@
-<div class="d-flex flex-column px-3 pt-3 text-left text-wrap">
-	<div class="d-flex flex-wrap justify-content-between">
-		<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 text-wrap">
+<div class="d-flex flex-column px-3 pt-3 text-left line-break-auto">
+	<div class="d-flex flex-wrap justify-content-between align-items-center">
+		<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 line-break-auto">
 			{{
 				(field?.config?.translationsPrefix ? field?.config?.translationsPrefix + '.' : '') + field.label
 					| translate
@@ -8,9 +8,10 @@
 		</h5>
 		<hyr-button
 			*ngIf="
-				(canEdit && schema.EditModalButtonType === 'perCard' && !isComposite) ||
-				(isComposite && compositeIndex === 0)
+				canEdit &&
+				((schema.EditModalButtonType === 'perCard' && !isComposite) || (isComposite && compositeIndex === 0))
 			"
+			class="mb-2"
 			icon="ri-pencil-fill"
 			type="btn-outline-dark"
 			(clicked)="openModalClicked()"
@@ -25,7 +26,7 @@
 			isComposite ? 'mb-0' : ''
 		]"
 		*ngIf="field.type !== 'date'"
-		class="text-wrap"
+		class="line-break-auto"
 		(click)="
 			field.type === 'upload' &&
 			actionButtonClicked.emit({action:'downloadFile', fieldValue})"
