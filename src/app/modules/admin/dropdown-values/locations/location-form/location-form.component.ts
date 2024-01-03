@@ -54,7 +54,7 @@ export class LocationFormComponent implements OnInit {
 			title: this.editMode
 				? 'settings.dropdown_values.update'
 				: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
-						dropdown_value: this.translateService.instant('settings.dropdown_values.locations.locations'),
+						dropdown_value: this.translateService.instant('settings.dropdown_values.locations'),
 				  }),
 		};
 	}
