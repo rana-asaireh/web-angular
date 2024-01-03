@@ -49,6 +49,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	duty = new TextBox({
 		key: 'duty',
 		label: 'internal_database.duty',
+		placeholder: 'others.enter_v2',
 	});
 	projectLocation = new TextBox({
 		key: 'project_location',
