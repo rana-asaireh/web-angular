@@ -80,6 +80,7 @@
 		<div
 			ngbButtonLabel
 			class="btn-custom-outline-dark d-flex align-items-center justify-content-center"
+			[ngClass]="{ 'btn-custom-primary': input.config?.primaryBackgroundRadio }"
 			*ngFor="let radio of input?.config?.values; index as i"
 		>
 			<input

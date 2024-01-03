@@ -83,3 +83,10 @@
 		color: var(--dark) !important;
 	}
 }
+
+.btn-custom-primary {
+	&.active {
+		color: $white !important;
+		background-color: var(--primary) !important;
+	}
+}
