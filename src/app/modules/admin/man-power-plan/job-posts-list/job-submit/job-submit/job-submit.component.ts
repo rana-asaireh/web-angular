@@ -54,6 +54,7 @@ import {
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { removeAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -756,7 +757,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
 						this.localStorageService.removeLocalStorageItem('path');
 						this.localStorageService.removeLocalStorageItem('queryParams');
-						this.router.navigate([routeToRedirect], {
+						this.router.navigate([removeAlpha(routeToRedirect)], {
 							queryParams: {
 								...queryParams,
 								scrollTop: true,
