@@ -18,7 +18,7 @@ export class ProfileSchemaBuilderSingularComponent {
 	@Input() isComposite = false;
 	@Input() compositeField?: DynamicInput;
 	@Input() canEdit?: boolean;
-	@Input() isLast? = false;
+	@Input() compositeIndex = -1;
 	@Output() actionButtonClicked = new EventEmitter<ActionButtonClickedType>();
 	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
 	constructor() {}

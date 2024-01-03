@@ -31,7 +31,7 @@
 										<div *ngIf="field?.formatterKey === COMPOSITE">
 											<div
 												class="text-wrap mb-2"
-												*ngFor="let compositeFieldChild of field?.children"
+												*ngFor="let compositeFieldChild of field?.children; let index = index"
 											>
 												<hyr-profile-schema-builder-singular
 													[schema]="schema"
@@ -43,6 +43,7 @@
 													(actionButtonClicked)="actionButtonClicked($event)"
 													[canEdit]="canEdit"
 													[compositeField]="field"
+													[compositeIndex]="index"
 													(openModalButtonClicked)="openModal($event.schema, index)"
 												>
 												</hyr-profile-schema-builder-singular>

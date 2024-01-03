@@ -7,7 +7,10 @@
 			}}
 		</h5>
 		<hyr-button
-			*ngIf="canEdit && schema.EditModalButtonType === 'perCard'"
+			*ngIf="
+				(canEdit && schema.EditModalButtonType === 'perCard' && !isComposite) ||
+				(isComposite && compositeIndex === 0)
+			"
 			icon="ri-pencil-fill"
 			type="btn-outline-dark"
 			(clicked)="openModalClicked()"
