@@ -17,7 +17,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 export class JobRequisitionsComponent implements OnInit, OnDestroy {
 	year: DynamicInput = {
 		key: 'year',
-		placeholder: '',
+		placeholder: 'dashboard.year',
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
@@ -26,6 +26,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		},
 		config: {
 			hideTopLabel: true,
+			isSearchable: false,
 		},
 	};
 	selectedJobsType: DynamicInput = {
@@ -79,17 +80,19 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		this.dashboardV2Service.prepareApi.callJobRequisitionsApis();
 		this.dashboardV2Service.allDataObservable$.subscribe((data: any) => {
 			this.allData = data;
-			const yearsOptions =
-				data?.years_dropdown?.map((year: string) => {
-					return {
-						_id: year,
-						option: year,
-					};
-				}) || [];
-			this.year = {
-				...this.year,
-				options: [...yearsOptions],
-			};
+			if (this.allData?.years_dropdown && !this.year?.options?.length) {
+				const yearsOptions =
+					data?.years_dropdown?.map((year: string) => {
+						return {
+							_id: year,
+							option: year,
+						};
+					}) || [];
+				this.year = {
+					...this.year,
+					options: [...yearsOptions],
+				};
+			}
 
 			this.paginationService.setPagination(
 				this.paginationService.pagination.page,

@@ -256,6 +256,7 @@
     "average_time_to_hire":"Average Time To Hire",
     "side_filter":"Side Filter",
     "avg_assessment":"Assessment",
-    "applicants_analysis":"Applicants Analysis"
+    "applicants_analysis":"Applicants Analysis",
+    "year":"Year"
 }
 }
