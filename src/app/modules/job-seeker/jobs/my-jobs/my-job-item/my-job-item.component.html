@@ -87,7 +87,10 @@
 					#interviewStage
 				>
 				</hyr-job-interview-stage>
-				<div class="d-flex flex-wrap gap-1 ml-sm-auto" *ngIf="!interviewStage?.interview?.details?.response">
+				<div
+					class="d-flex flex-wrap gap-1 ml-sm-auto"
+					*ngIf="interviewStage?.interview && !interviewStage?.interview?.details?.response"
+				>
 					<hyr-button
 						label="job_seeker.reject"
 						(clicked)="rejectInterview()"
