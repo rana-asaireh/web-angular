@@ -25,21 +25,21 @@
 
 	<div
 		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-2 row-cols-xl-3 mt-3 mx-n2"
-		*ngIf="TopKeywordsSearchedList?.docs?.length"
+		*ngIf="TopKeywordsSearchedList?.docs?.length && total"
 	>
 		<div *ngFor="let value of values" class="w-100 p-2 d-block">
-			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" *ngIf="value">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-column justify-content-between h-100 row-gap-2 py-2">
-						<div class="d-flex justify-content-between fs-14 no-gutters">
-							<span class="font-weight-bold line-break-auto"> {{ value?.name }}</span>
-							<span class="text-primary pl-3 col-auto">
-								{{ value.percentage }}
-								%
-							</span>
-						</div>
-						<ngb-progressbar height="8px" [value]="value.percentage"></ngb-progressbar>
-					</div>
+					<hyr-info-with-icon
+						class="col-12"
+						[info]="{
+							icon: 'ri-search-line',
+							description: value._id,
+							count: value.count,
+							backgroundClass: 'bg-primary-100',
+							textColor: 'text-primary'
+						}"
+					></hyr-info-with-icon>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>

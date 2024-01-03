@@ -31,12 +31,13 @@ export class AnalysisBarsComponent implements OnChanges {
 		this.valuesToPopulate = this.withCheckValuesToPopulate
 			? this.analysisItem?.buckets || this.analysisItem?.values || this.analysisItem?.common_keywords
 			: this.analysisItem;
-
 		if (this.limit) {
-			this.valuesToPopulate =
-				this.analysisItem?.buckets?.slice(0, this.limit) ||
-				this.analysisItem?.values?.slice(0, this.limit) ||
-				this.analysisItem?.common_keywords?.slice(0, this.limit);
+			this.valuesToPopulate = this.withCheckValuesToPopulate
+				? (this.valuesToPopulate =
+						this.analysisItem?.buckets?.slice(0, this.limit) ||
+						this.analysisItem?.values?.slice(0, this.limit) ||
+						this.analysisItem?.common_keywords?.slice(0, this.limit))
+				: this.analysisItem?.slice(0, this.limit);
 		}
 	}
 
