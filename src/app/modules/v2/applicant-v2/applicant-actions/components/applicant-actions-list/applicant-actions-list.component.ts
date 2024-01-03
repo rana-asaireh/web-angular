@@ -142,7 +142,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				},
 				{
 					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
-					icon: this.document.dir === 'rtl' ? 'navigate_next' : 'navigate_before',
+					icon: this.document.dir === 'rtl' ? 'ri-arrow-right-s-line' : 'ri-arrow-left-s-line',
 					type: 'custom',
 					action: () => {
 						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
@@ -152,7 +152,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				},
 				{
 					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
-					icon: this.document.dir === 'rtl' ? 'navigate_before' : 'navigate_next',
+					icon: this.document.dir === 'rtl' ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line',
 					type: 'custom',
 					action: () => {
 						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
@@ -432,10 +432,12 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		Promise.resolve().then(() => {
 			// if no actions were passed all action list will be assigned
 			if (!this.actions.length) {
-				this.actions = this.actionsList;
+				this.generatedActions = this.actionsList;
 			} else {
 				// if actions were passed, only assign the ones passed.
-				this.actions = this.actionsList.filter((action: ApplicantAction) => this.actions.includes(action.key));
+				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
+					this.actions.includes(action.key),
+				);
 			}
 		});
 	}
