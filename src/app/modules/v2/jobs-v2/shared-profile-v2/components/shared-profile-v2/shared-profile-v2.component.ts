@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -12,7 +12,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-schema';
-import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { apiPaths } from '@shared/api-paths';
@@ -23,7 +22,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 	styleUrls: ['./shared-profile-v2.component.scss'],
 })
 export class SharedProfileV2Component implements OnInit {
-	@ViewChild('jobsSharedProfileFilterBuilder') jobsSharedProfileFilterBuilder: any;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	sharedProfileSchema = jobsSharedOffersSchema;
@@ -33,8 +31,8 @@ export class SharedProfileV2Component implements OnInit {
 	params: SharedFilter = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 	currentLang = LANGUAGE.EN;
 	numberOfSkillsToShow = 3;
+
 	constructor(
-		private filtersV2Service: FiltersV2Service,
 		private websiteSettingService: WebsiteSettingsService,
 		public paginationService: PaginationService,
 		private activatedRoute: ActivatedRoute,
@@ -89,10 +87,13 @@ export class SharedProfileV2Component implements OnInit {
 			this.websiteSettings = data;
 		});
 	}
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.jobsSharedProfileFilterBuilder.reset();
+
+	reset($event: FormGroup): void {
+		this.params.status = SHARED_ITEM_STATUS.PENDING;
+		$event.reset({ status: `${SHARED_ITEM_STATUS.PENDING}` });
+		this.router.navigate([], { queryParams: {} });
 	}
+
 	exportExcel(): void {
 		this.talentAcquisitionService
 			.exportExcelSharedProfile(
