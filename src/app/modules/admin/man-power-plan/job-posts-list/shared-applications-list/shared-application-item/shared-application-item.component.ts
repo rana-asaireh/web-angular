@@ -196,7 +196,7 @@ export class SharedApplicationItemComponent implements OnInit {
 	}
 
 	getActiveInterview(applicationId = ''): Observable<ElasticResponse> {
-		return this.talentAcquisitionService.getInterviews({ active_interview: 'active' }, applicationId);
+		return this.talentAcquisitionService.getInterviewsDataBase({}, applicationId);
 	}
 
 	loadEvaluationResults(interviewId: string): void {
