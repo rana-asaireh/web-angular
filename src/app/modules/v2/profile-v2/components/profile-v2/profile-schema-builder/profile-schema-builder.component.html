@@ -2,7 +2,7 @@
 	<div class="d-flex justify-content-between mt-2 mb-3 align-items-baseline">
 		<h5 class="fs-18" *ngIf="schema?.title">{{ schema!.title | translate }}</h5>
 		<hyr-button
-			*ngIf="canEdit"
+			*ngIf="canEdit && schema.EditModalButtonType === 'section'"
 			icon="ri-pencil-fill"
 			type="btn-outline-dark"
 			(clicked)="openModal(schema, index)"
@@ -41,6 +41,9 @@
 													[fields]="fields"
 													[fieldValue]=" fieldValue?.compositeFieldChild?.key || fieldValue?.[0]?.[compositeFieldChild.key] || fieldValue"
 													(actionButtonClicked)="actionButtonClicked($event)"
+													[canEdit]="canEdit"
+													[compositeField]="field"
+													(openModalButtonClicked)="openModal($event.schema, index)"
 												>
 												</hyr-profile-schema-builder-singular>
 											</div>
@@ -52,7 +55,9 @@
 											[field]="field"
 											[fields]="fields"
 											[fieldValue]="fieldValue"
+											[canEdit]="canEdit"
 											(actionButtonClicked)="actionButtonClicked($event)"
+											(openModalButtonClicked)="openModal($event.schema, index)"
 										></hyr-profile-schema-builder-singular>
 									</ng-container>
 									<ng-template #multiple>

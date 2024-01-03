@@ -19,6 +19,7 @@ export class ProfileSchemaService {
 	schema: Schema[] = [
 		{
 			title: 'job_seeker.professional_experience',
+			EditModalButtonType: 'section',
 			fields: [
 				{
 					key: 'sector_experience',
@@ -160,6 +161,7 @@ export class ProfileSchemaService {
 		},
 		{
 			title: 'job_seeker.personal_information',
+			EditModalButtonType: 'section',
 			fields: [
 				{
 					key: 'nationality',
@@ -404,6 +406,7 @@ export class ProfileSchemaService {
 		{
 			title: 'job_seeker.work_experiences',
 			section: 'work_experiences',
+			EditModalButtonType: 'section',
 			fields: [
 				{
 					key: 'work_experiences',
@@ -624,6 +627,7 @@ export class ProfileSchemaService {
 		},
 		{
 			title: 'job_seeker.summary',
+			EditModalButtonType: 'section',
 			fields: [
 				{
 					key: 'summary',
@@ -650,6 +654,7 @@ export class ProfileSchemaService {
 		{
 			title: 'job_seeker.education',
 			section: 'education_information',
+			EditModalButtonType: 'section',
 			fields: [
 				{
 					key: 'education_information',
@@ -812,6 +817,8 @@ export class ProfileSchemaService {
 		{
 			title: 'job_seeker.certificates',
 			section: 'certificates',
+			EditModalButtonType: 'section',
+
 			fields: [
 				{
 					key: 'certificates',
@@ -891,6 +898,8 @@ export class ProfileSchemaService {
 		},
 		{
 			title: 'job_seeker.tags',
+			EditModalButtonType: 'section',
+
 			section: 'tags',
 			fields: [
 				{

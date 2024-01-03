@@ -80,6 +80,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 				title: 'job_seeker.other_information',
 				fields: [],
 				apiCallKey: 'customSection',
+				EditModalButtonType: 'perCard',
 			};
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {

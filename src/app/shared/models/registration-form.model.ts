@@ -54,4 +54,5 @@ export interface Schema extends RegistrationFormSection {
 	};
 	section?: string;
 	apiCallKey: string;
+	EditModalButtonType: 'section' | 'perCard';
 }

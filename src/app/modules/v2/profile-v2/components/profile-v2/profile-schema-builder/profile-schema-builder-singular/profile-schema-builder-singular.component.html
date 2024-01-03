@@ -1,10 +1,18 @@
 <div class="d-flex flex-column px-3 pt-3 text-left text-wrap">
-	<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 text-wrap">
-		{{
-			(field?.config?.translationsPrefix ? field?.config?.translationsPrefix + '.' : '') + field.label | translate
-		}}
-	</h5>
-
+	<div class="d-flex flex-wrap justify-content-between">
+		<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 text-wrap">
+			{{
+				(field?.config?.translationsPrefix ? field?.config?.translationsPrefix + '.' : '') + field.label
+					| translate
+			}}
+		</h5>
+		<hyr-button
+			*ngIf="canEdit && schema.EditModalButtonType === 'perCard'"
+			icon="ri-pencil-fill"
+			type="btn-outline-dark"
+			(clicked)="openModalClicked()"
+		></hyr-button>
+	</div>
 	<p class="text-color" *ngIf="field.type === 'date'">
 		{{ schemaUtils.pipe[field?.formatterKey || 'text'](field.key, fieldValue) | translate }}
 	</p>
@@ -16,8 +24,8 @@
 		*ngIf="field.type !== 'date'"
 		class="text-wrap"
 		(click)="
-		field.type === 'upload' &&
-        actionButtonClicked.emit({action:'downloadFile', fieldValue})"
+			field.type === 'upload' &&
+			actionButtonClicked.emit({action:'downloadFile', fieldValue})"
 	>
 		{{ schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) | translate }}
 	</p>
