@@ -25,9 +25,7 @@
 					? input?.config?.translationsPrefix
 						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
 						: (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-					: (input['label'] | translate)
+					: 'others.select'
 			"
 			[notFoundText]="input.config?.notFoundText || 'others.shared.select.no_items_found' | translate"
 			[addTag]="input?.config?.addTag"
@@ -105,9 +103,7 @@
 					? input?.config?.translationsPrefix
 						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
 						: (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-					: (input['label'] | translate)
+					: 'others.select'
 			"
 			(change)="dropdownChanged.emit($event)"
 			(add)="addTag.emit($event)"
@@ -146,9 +142,7 @@
 					? input?.config?.translationsPrefix
 						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
 						: (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-					: (input['label'] | translate)
+					: 'others.select'
 			"
 			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
 			[selectableGroup]="true"
