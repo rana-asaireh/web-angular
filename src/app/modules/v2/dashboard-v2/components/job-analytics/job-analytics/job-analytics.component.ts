@@ -489,7 +489,7 @@ export class JobAnalyticsComponent implements OnInit {
 
 	openDashboardModal(status: string): void {
 		if (status === DASHBOARD_JOB_STATUS.TRANSFER) {
-			this.modal = this.dashboardV2Service.openJobApplicationsModal(status);
+			this.modal = this.dashboardV2Service.openJobApplicationsModal(status, '_applications');
 			this.initApplications();
 			return;
 		}
