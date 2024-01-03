@@ -141,6 +141,7 @@ export const CUSTOM_EMAIL_ACTION = {
 		action: EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2,
 		send_to: USER_ACTION.CANDIDATE,
 		translations: { EN: 'Candidate Incharge Level 2', AR: 'المرشح في المستوى الثاني' },
+		level: 2,
 	},
 };
 
