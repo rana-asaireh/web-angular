@@ -3,14 +3,14 @@
 	[ngStyle]="{ width: width + 'px', height: height + 'px' }"
 >
 	<img
-		*ngIf="profileImage && !profileImageError"
+		*ngIf="profileLink && profileImage && !profileImageError"
 		[src]="profileImage"
 		(error)="profileImageError = true"
 		alt="applicant-photo"
 	/>
 	<div
 		class="d-flex align-items-center justify-content-center w-100 h-100 bg-primary-100"
-		*ngIf="!profileImage || profileImageError"
+		*ngIf="!profileLink || !profileImage || profileImageError"
 	>
 		<i
 			[class.font-weight-bolder]="true"
