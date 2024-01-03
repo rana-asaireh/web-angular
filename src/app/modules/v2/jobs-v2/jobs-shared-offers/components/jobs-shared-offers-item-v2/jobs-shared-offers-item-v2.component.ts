@@ -282,7 +282,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
-		const modalReference = this.modalService.open(ModalComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(ModalComponent, { size: 'xl' });
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.offer_preview_v1', {
 			stage_offer_name: sharedOffersItem.routing_doc_file
 				? sharedOffersItem.routing_doc.name
