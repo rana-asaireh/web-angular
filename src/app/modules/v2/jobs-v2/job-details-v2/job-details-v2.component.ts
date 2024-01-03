@@ -330,6 +330,7 @@ export class JobDetailsV2Component implements OnInit {
 		modalReference.componentInstance.body = this.translateService.instant('job_seeker.apply_to_job_body', {
 			name: this.jobDetails?.translations?.title || this.jobDetails?.basic_details?.title,
 		});
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result.then(() => {
 			this.isLoading = true;
 			this.sendApplyRequest();
