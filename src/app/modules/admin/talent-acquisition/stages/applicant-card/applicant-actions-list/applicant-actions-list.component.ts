@@ -841,7 +841,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	}
 
 	openEvaluationFormsModal(): void {
-		this.talentAcquistionService.getInterviews({}, this.applicantData._id).subscribe(data => {
+		this.talentAcquistionService.getInterviewsDataBase({}, this.applicantData._id).subscribe(data => {
 			const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
 				.docs as InterviewGETModel[];
 			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);

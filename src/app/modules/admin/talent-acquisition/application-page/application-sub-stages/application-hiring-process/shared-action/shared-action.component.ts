@@ -200,7 +200,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	}
 
 	getActiveInterview(applicationId = ''): Observable<ElasticResponse> {
-		return this.talentAcquisitionService.getInterviews({ active_interview: 'active' }, applicationId);
+		return this.talentAcquisitionService.getInterviewsDataBase({ active_interview: 'active' }, applicationId);
 	}
 
 	loadEvaluationResults(interviewId: string): void {
