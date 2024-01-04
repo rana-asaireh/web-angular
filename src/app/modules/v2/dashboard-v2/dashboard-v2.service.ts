@@ -15,8 +15,12 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { formatDate } from '@angular/common';
 import { map } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
-import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { getAlpha } from '@shared/utilities/url';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,9 +31,17 @@ export class DashboardV2Service {
 		private currentUserService: CurrentUserService,
 		private http: HttpClient,
 		private agePipe: AgePipe,
-	) {}
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.showApplicationsByHiringManager = data.show_applications_by_hiring_manager;
+		});
+	}
 	allData?: any;
 	allDataObservable$ = new Subject();
+	showApplicationsByHiringManager = false;
 
 	openJobApplicationsModal(title: string, subTitle = '_jobs'): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
@@ -80,6 +92,10 @@ export class DashboardV2Service {
 				header: 'dashboard.candidate_profile',
 				key: 'candidate_profile',
 			},
+			{
+				header: 'dashboard.application_details',
+				key: 'application_details',
+			},
 		];
 		modal.componentInstance.loading = false;
 		return modal;
@@ -121,8 +137,42 @@ export class DashboardV2Service {
 						);
 					},
 				},
+				application_details: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						this.hiringManagerPermission(applicant?._source?.job_post?._id, applicant?._id);
+					},
+				},
 			};
 		});
+	}
+	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
+		if (
+			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isRecruiter()
+		) {
+			this.toastService.show(
+				this.translateService.instant('dashboard.you_are_not_authorized_to_see_the_application_details'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isRecruiter()
+		) {
+			window.open(`/admin/talent-acquisition/application-details/${applicant_id}`);
+		} else if (this.showApplicationsByHiringManager && this.currentUserService.isHiringManager()) {
+			window.open(`/admin/talent-acquisition/application/${job_id}`);
+		} else {
+			window.open(`admin/man-power-plan/published-jobs`);
+		}
 	}
 	mapJobsDetailsToDashboardColumns(jobsDetails: ElasticResponse): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
