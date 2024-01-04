@@ -377,7 +377,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
 		this.talentAcquisitionService
-			.getInterviews({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
+			.getInterviewsDataBase({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
 			.subscribe(activeInterview => {
 				const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
 					.responseData;
