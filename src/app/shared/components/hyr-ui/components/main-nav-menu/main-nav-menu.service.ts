@@ -138,29 +138,17 @@ export class MainNavMenuService {
 					{
 						title: 'fields_list.shared_offers',
 						link: '/admin/man-power-plan/shared-offers',
-						hasPermission:
-							(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
-								this.currentUserService.getUserData().user.can_receive_applicant) ||
-							this.currentUserService.isSuperAdmin() ||
-							this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+						hasPermission: true,
 						children: [
 							{
 								title: 'fields_list.offer_requisitions',
 								link: '/admin/man-power-plan/shared-offers/offer-requisitions',
-								hasPermission:
-									(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
-										this.currentUserService.getUserData().user.can_receive_applicant) ||
-									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+								hasPermission: true,
 							},
 							{
 								title: 'fields_list.offers_shared_with_candidates',
 								link: '/admin/man-power-plan/shared-offers/with-candidates',
-								hasPermission:
-									(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
-										this.currentUserService.getUserData().user.can_receive_applicant) ||
-									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW),
+								hasPermission: true,
 							},
 						],
 					},
