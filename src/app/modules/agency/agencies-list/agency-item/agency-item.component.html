@@ -16,7 +16,11 @@
 	></hyr-button>
 </div>
 <div class="row no-gutters justify-content-between bg-white w-100 primary-radius light-shadow mb-2 p-3">
-	<div class="d-flex h-100 cursor-pointer mb-2 mb-lg-0" [routerLink]="'/admin/agency/details/' + agency._id">
+	<div
+		class="d-flex h-100 mb-2 mb-lg-0"
+		[ngClass]="{ 'cursor-pointer': !agency.deleted }"
+		(click)="redirectAgencyDetails()"
+	>
 		<div class="d-flex align-items-center justify-content-center bg-body primary-radius primary-border py-2 px-4">
 			<span class="material-icons fs-35"> business </span>
 		</div>
@@ -30,7 +34,7 @@
 				{{ agency.country?.job_post }}</span
 			>
 			<span class="fs-14">{{ agency.email }}</span>
-			<span class="fs-14">{{ agency.phone_number }}</span>
+			<span class="fs-14 ltr">{{ agency.phone_number }}</span>
 		</div>
 	</div>
 	<div class="d-md-flex align-items-md-center w-100 w-sm-auto">

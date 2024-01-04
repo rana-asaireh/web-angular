@@ -419,6 +419,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				max: 2000,
 			},
 			config: {
+				custom_error_msg: [''],
 				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
@@ -1040,6 +1041,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = this.interviewersForActiveInterview;
 		modal.componentInstance.application = this.application;
+		modal.componentInstance.currentStage = this.stageToView;
 	}
 
 	openRescheduleRequestModal(): void {

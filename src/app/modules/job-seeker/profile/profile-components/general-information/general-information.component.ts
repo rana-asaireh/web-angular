@@ -1,7 +1,6 @@
 import { GeneralInformationModalComponent } from './general-information-modal/general-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component, OnInit, OnChanges, Input } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
@@ -16,6 +15,8 @@ import { apiPaths } from '@shared/api-paths';
 import { ActivatedRoute, Router } from '@angular/router';
 import { viewFile } from '@shared/utilities/download-file';
 import { USER_TYPES } from '@shared/constants/users';
+import { getClickableLink } from '@shared/utilities/interview-utils';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -23,6 +24,8 @@ import { USER_TYPES } from '@shared/constants/users';
 	styleUrls: ['./general-information.component.scss'],
 })
 export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
+	getClickableLink = getClickableLink;
+
 	constructor(
 		private sanitizer: DomSanitizer,
 		modalService: NgbModal,

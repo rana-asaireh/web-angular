@@ -1,6 +1,10 @@
 <section class="bg-white p-4 border-top h-100">
 	<div class="position-relative mb-3">
-		<hyr-arrow-stepper subTitle="settings.offer_settings.level" [steps]="levels.value"></hyr-arrow-stepper>
+		<hyr-arrow-stepper
+			subTitle="settings.offer_settings.level"
+			[showSubTitle]="false"
+			[steps]="levels.value"
+		></hyr-arrow-stepper>
 	</div>
 
 	<form (ngSubmit)="onSubmit()" [formGroup]="formGroup" class="row flex-column no-gutters">
