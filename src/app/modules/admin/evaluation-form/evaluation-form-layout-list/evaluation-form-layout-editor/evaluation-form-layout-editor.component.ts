@@ -98,7 +98,6 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
-			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.content = this.editorContent;
 		modal.result

@@ -314,7 +314,6 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
-			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.categories = categories;
 		modal.componentInstance.content = this.evaluationFormLayoutContent;

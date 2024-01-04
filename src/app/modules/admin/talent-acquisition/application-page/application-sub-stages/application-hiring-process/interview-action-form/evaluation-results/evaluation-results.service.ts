@@ -39,7 +39,6 @@ export class EvaluationResultsService {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
-			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.categories = evaluationResult.evaluation_form.categories;
 		modal.componentInstance.markingCriteria = evaluationResult.evaluation_form.evaluation_marking_criteria;
