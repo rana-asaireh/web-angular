@@ -129,20 +129,4 @@
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-
-	<ng-container *ngIf="offer?.offer_letter_content">
-		<h5 class="pt-5 text-left font-weight-bold">
-			{{
-				'talent_acquisition.' + (offer.routing_doc ? 'preview_routing_doc' : 'preview_offer_stage')
-					| translate: { stageName: currentStageName }
-			}}
-		</h5>
-		<iframe
-			class="w-100 p-3 rounded overflow-auto bg-white"
-			[srcdoc]="
-				offer.routing_doc ? (offer.routing_doc_content | safeHtml) : (offer.offer_letter_content | safeHtml)
-			"
-			style="border: none; height: 500px"
-		></iframe>
-	</ng-container>
 </div>
