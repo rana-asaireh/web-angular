@@ -95,7 +95,7 @@ export class JobInterviewStageComponent implements OnInit {
 
 	fillData(): void {
 		if (!this.easyApproval) {
-			this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+			this.loadInterview(this.jobItem._id);
 			if (this.jobItem?.interview_slot) {
 				const interviewSlotId: string = (this.jobItem.interview_slot as Slot)?._id
 					? (this.jobItem.interview_slot as Slot)?._id
@@ -137,11 +137,11 @@ export class JobInterviewStageComponent implements OnInit {
 		);
 	}
 
-	loadInterview(jobPostId: string, jobApplicationId: string): void {
+	loadInterview(jobApplicationId: string): void {
 		this.jobsService
-			.getActiveInterview({
-				job_post: jobPostId,
-				job_application: jobApplicationId,
+			.getActiveInterview(jobApplicationId, {
+				sort: 'created_at',
+				limit: 100,
 				active_interview: 'active',
 				stage: this.jobItem.current_stage.stage._id,
 			})
@@ -200,7 +200,7 @@ export class JobInterviewStageComponent implements OnInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+				this.loadInterview(this.jobItem._id);
 			});
 		});
 	}
@@ -242,7 +242,7 @@ export class JobInterviewStageComponent implements OnInit {
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				if (!this.easyApproval) {
-					this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+					this.loadInterview(this.jobItem._id);
 				}
 			}
 			this.actionClicked.emit();

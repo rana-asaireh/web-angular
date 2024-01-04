@@ -40,8 +40,8 @@ export const apiPaths = {
 		toggleUser: environment.apiPath + '/users/switch',
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
-			login: environment.apiPath + '/auth/saml-login'
-		}
+			login: environment.apiPath + '/auth/saml-login',
+		},
 	},
 	admin: {
 		users: {
@@ -701,7 +701,7 @@ export const apiPaths = {
 		applyForJob: environment.apiPath + '/job-applications',
 		filterJobs: environment.apiPath + '/job-post/published/?',
 		getJobs: `${environment.apiPath}/job-seeker/{jobSeekerId}/history`,
-		interview: `${environment.apiPath}/interviews`,
+		interview: `${environment.apiPath}/interviews/{id}`,
 		rescheduleInterview: `${environment.apiPath}/interviews/{id}/reschedule`,
 		interviewAction: `${environment.apiPath}/interviews/{id}`,
 		uploadDocument: `${environment.apiPath}/job-applications/{applicationId}/document`,
