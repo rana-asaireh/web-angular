@@ -888,20 +888,20 @@
 						</div>
 						<div class="d-flex flex-column row-gap-2 col-12 col-xl-3 px-0 px-lg-4">
 							<div
-								*ngIf="allData?.recruitment_conversions?.max?.full_name"
+								*ngIf="allData?.recruitment_conversions?.min?.full_name"
 								class="d-flex flex-column justify-content-center bg-success-100 approver-recruitment-container px-4 rounded-lg"
 							>
 								<p class="mb-1 fs-24 font-weight-bold">
-									{{ allData?.recruitment_conversions?.max?.full_name }}
+									{{ allData?.recruitment_conversions?.min?.full_name }}
 								</p>
 								<p class="m-0 fs-14 text-color">{{ 'dashboard.Fastest_recruiter' | translate }}</p>
 							</div>
 							<div
-								*ngIf="allData?.recruitment_conversions?.min?.full_name"
+								*ngIf="allData?.recruitment_conversions?.max?.full_name"
 								class="d-flex flex-column justify-content-center bg-danger-100 approver-recruitment-container px-4 rounded-lg"
 							>
 								<p class="mb-1 fs-24 font-weight-bold">
-									{{ allData?.recruitment_conversions?.min?.full_name }}
+									{{ allData?.recruitment_conversions?.max?.full_name }}
 								</p>
 								<p class="m-0 fs-14 text-color">{{ 'dashboard.Slowest_recruiter' | translate }}</p>
 							</div>
