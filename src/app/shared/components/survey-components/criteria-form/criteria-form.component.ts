@@ -188,12 +188,6 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 
 	// max total should be 100 and min = 0
 	totalCriteriaWeightUpdated(): void {
-		if (
-			this.totalCriteriaWeightControl.value < 0 ||
-			this.totalCriteriaWeightControl.value > this.evaluationFormScore
-		) {
-			this.totalCriteriaWeightControl.patchValue(0);
-		}
 		if (this.showCategoryWeightShouldBeZero && Number(this.totalCriteriaWeightControl.value) === 0) {
 			this.showCategoryWeightShouldBeZero = false;
 		} else {

@@ -57,22 +57,22 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 
 	validateMin(): void {
 		if (
-			this.input?.validation?.min &&
-			this.form.controls[this.input.key]?.value &&
-			Number(this.form.controls[this.input.key]?.value) < Number(this.input?.validation?.min)
+			!isNaN(this.input?.validation?.min) &&
+			this.formGroup.controls[this.input.key]?.value &&
+			Number(this.formGroup.controls[this.input.key]?.value) < Number(this.input?.validation?.min)
 		) {
-			this.form.controls[this.input.key].setErrors({ minError: true });
+			this.formGroup.controls[this.input.key].setErrors({ minError: true });
 			this.minErrorMsg = true;
 		}
 	}
 
 	validateMax(): void {
 		if (
-			this.input?.validation?.max &&
-			this.form.controls[this.input.key]?.value &&
-			Number(this.form.controls[this.input.key]?.value) > Number(this.input?.validation?.max)
+			!isNaN(this.input?.validation?.max) &&
+			this.formGroup.controls[this.input.key]?.value &&
+			Number(this.formGroup.controls[this.input.key]?.value) > Number(this.input?.validation?.max)
 		) {
-			this.form.controls[this.input.key].setErrors({ maxError: true });
+			this.formGroup.controls[this.input.key].setErrors({ maxError: true });
 			this.maxErrorMsg = true;
 		}
 	}
@@ -220,5 +220,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 
 	get field(): AbstractControl | null {
 		return this.form.get(this.input.key);
+	}
+
+	get formGroup(): FormGroup {
+		return (this.fGroupName ? this.form.controls?.[this.fGroupName] : this.form) as FormGroup;
 	}
 }
