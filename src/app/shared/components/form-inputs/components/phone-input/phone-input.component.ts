@@ -88,7 +88,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	}
 
 	onChange(): void {
-		this.isInvalidNumber();
 		this.inputChange.emit({
 			input: this.input,
 			control: this.form.controls[this.input.key],
@@ -119,11 +118,10 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	}
 
 	isInvalidNumber() {
+		this.invalidNumber = false;
 		if (!this.privateIntlTelInput.isValidNumber()) {
 			this.invalidNumber = true;
 			this.form.controls[this.input.key].setErrors({ invalidPhoneNumber: true });
-		} else {
-			this.invalidNumber = false;
 		}
 	}
 }
