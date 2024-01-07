@@ -141,8 +141,6 @@ export class JobInterviewStageComponent implements OnInit {
 	loadInterview(jobApplicationId: string): void {
 		this.jobsService
 			.getActiveInterview(jobApplicationId, {
-				sort: 'created_at',
-				limit: 100,
 				active_interview: 'active',
 				stage: this.jobItem.current_stage.stage._id,
 			})
