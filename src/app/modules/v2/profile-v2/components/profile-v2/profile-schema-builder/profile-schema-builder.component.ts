@@ -183,4 +183,21 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			});
 		});
 	}
+
+	checkIfEmpty(
+		inputs: string[],
+		fields: {
+			title?: string;
+			fields: string[];
+			separator?: string;
+			withSpacing?: string;
+			formatterKey?: string;
+			isList?: boolean;
+		},
+		section: string,
+	): boolean {
+		return !inputs.every(input => {
+			return ['-', 'N/A'].includes(this.schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[input]));
+		});
+	}
 }

@@ -19,3 +19,21 @@ export interface CompositeSchemaUtilType {
 		EN: { job_seeker: string };
 	};
 }
+
+export interface ProfileSchemaBuilderCustomViewFields {
+	title?: string;
+	fields: string[];
+	separator?: string;
+	withSpacing?: string;
+	formatterKey?: string;
+	isList?: boolean;
+}
+export interface ProfileSchemaBuilderCustomView {
+	mainTitle: { title: string; formatterKey: string };
+	fields: ProfileSchemaBuilderCustomViewFields[];
+	actionButton?: {
+		icon?: string;
+		label: string;
+		actionKey: string;
+	};
+}

@@ -1,6 +1,6 @@
-<div class="d-flex flex-column px-3 pt-3 text-left line-break-auto">
+<div class="d-flex flex-column px-3 pt-3 text-left text-wrap">
 	<div class="d-flex flex-wrap justify-content-between align-items-center">
-		<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 line-break-auto">
+		<h5 *ngIf="!field.schemaConfig?.hideSubTitle" class="fs-16 text-wrap">
 			{{
 				(field?.config?.translationsPrefix ? field?.config?.translationsPrefix + '.' : '') + field.label
 					| translate
@@ -18,7 +18,10 @@
 		></hyr-button>
 	</div>
 	<p class="text-color" *ngIf="field.type === 'date'">
-		{{ schemaUtils.pipe[field?.formatterKey || 'text'](field.key, fieldValue) | translate }}
+		<ng-container
+			[ngTemplateOutlet]="value"
+			[ngTemplateOutletContext]="{ $implicit: schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) }"
+		></ng-container>
 	</p>
 	<p
 		[ngClass]="[
@@ -26,11 +29,22 @@
 			isComposite ? 'mb-0' : ''
 		]"
 		*ngIf="field.type !== 'date'"
-		class="line-break-auto"
+		class="text-wrap"
 		(click)="
 			field.type === 'upload' &&
 			actionButtonClicked.emit({action:'downloadFile', fieldValue})"
 	>
-		{{ schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) | translate }}
+		<ng-container
+			[ngTemplateOutlet]="value"
+			[ngTemplateOutletContext]="{ $implicit: schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) }"
+		></ng-container>
 	</p>
 </div>
+
+<ng-template #value let-fieldValue>
+	<span *ngIf="fieldValue === '-' && schema.fullWidth && checkIfVideo(fieldValue)"></span>
+	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">{{
+		fieldValue | translate
+	}}</span>
+	<video controls class="w-100 h-100" *ngIf="checkIfVideo(fieldValue)" [src]="getProfileVideo(fieldValue)"></video>
+</ng-template>

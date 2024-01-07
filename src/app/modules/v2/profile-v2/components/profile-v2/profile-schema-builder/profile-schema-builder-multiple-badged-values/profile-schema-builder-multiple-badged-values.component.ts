@@ -6,11 +6,11 @@ import { Schema } from '@shared/models/registration-form.model';
 import { EventEmitter } from '@angular/core';
 
 @Component({
-	selector: 'hyr-profile-schema-builder-multiple',
-	templateUrl: './profile-schema-builder-multiple.component.html',
-	styleUrls: ['./profile-schema-builder-multiple.component.scss'],
+	selector: 'hyr-profile-schema-builder-multiple-badged-values',
+	templateUrl: './profile-schema-builder-multiple-badged-values.component.html',
+	styleUrls: ['./profile-schema-builder-multiple-badged-values.component.scss'],
 })
-export class ProfileSchemaBuilderMultipleComponent {
+export class ProfileSchemaBuilderMultipleBadgedValuesComponent {
 	@Input() schema!: Schema;
 	@Input() fields!: Profile;
 	@Input() field!: DynamicInput;

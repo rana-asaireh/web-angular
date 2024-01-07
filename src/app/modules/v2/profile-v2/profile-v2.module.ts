@@ -23,7 +23,8 @@ import { SkillsFormComponent } from './components/profile-v2/skills-languages-fo
 import { ProfileMiniCardComponent } from './components/profile-v2/profile-mini-card/profile-mini-card.component';
 import { ProfileGeneralInfoCardComponent } from './components/profile-v2/profile-general-info-card/profile-general-info-card.component';
 import { ProfileSchemaBuilderSingularComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-singular/profile-schema-builder-singular.component';
-import { ProfileSchemaBuilderMultipleComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-multiple/profile-schema-builder-multiple.component';
+import { ProfileSchemaBuilderMultipleBadgedValuesComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-multiple-badged-values/profile-schema-builder-multiple-badged-values.component';
+import { ProfileSchemaBuilderCustomViewHeaderComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-custom-view-header/profile-schema-builder-custom-view-header.component';
 const declarations = [
 	ProfileV2Component,
 	ProfileSubmitModalComponent,
@@ -43,7 +44,12 @@ const declarations = [
 ];
 
 @NgModule({
-	declarations: [...declarations, ProfileSchemaBuilderSingularComponent, ProfileSchemaBuilderMultipleComponent],
+	declarations: [
+		...declarations,
+		ProfileSchemaBuilderSingularComponent,
+		ProfileSchemaBuilderMultipleBadgedValuesComponent,
+		ProfileSchemaBuilderCustomViewHeaderComponent,
+	],
 	imports: [
 		CommonModule,
 		FormsModule,

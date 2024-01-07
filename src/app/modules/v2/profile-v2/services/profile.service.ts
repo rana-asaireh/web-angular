@@ -58,16 +58,24 @@ export class ProfileService {
 		return {
 			pipe: {
 				age: (data: string) => this.agePipe.transform(data),
-				date: (key: string, field: any) => {
+				date: (
+					key: string,
+					field:
+						| { key: string; currently_working?: boolean; currently_studying?: boolean; start_date: string }
+						| string,
+				) => {
 					if (key !== 'end_date') {
-						return field?.[key] || field
-							? this.localizedDate.transform([field?.[key] || field], 'd MMMM, y')
-							: 'N/A';
+						const value = typeof field === 'string' ? field : field?.[key];
+						return value ? this.localizedDate.transform(value, 'd MMMM, y') : 'N/A';
 					} else {
-						if ((field?.currently_working || field.currently_studying) && field.start_date) {
+						if (
+							typeof field !== 'string' &&
+							(field?.currently_working || field?.currently_studying) &&
+							field.start_date
+						) {
 							return 'others.present';
 						}
-						return field?.[key] ? this.localizedDate.transform([field?.[key]], 'd MMMM, y') : 'N/A';
+						return field?.[key] ? this.localizedDate.transform(field?.[key], 'd MMMM, y') : 'N/A';
 					}
 				},
 				language: (langs: [string | { language: unknown; level: string }]) => {
