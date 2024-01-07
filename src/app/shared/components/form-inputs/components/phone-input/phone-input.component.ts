@@ -88,6 +88,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	}
 
 	onChange(): void {
+		this.isInvalidNumber();
 		this.inputChange.emit({
 			input: this.input,
 			control: this.form.controls[this.input.key],
@@ -95,8 +96,6 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	}
 	// This function insures that input field for phone number accepts one plus sign for international numbers followed by numbers only ex: +972 5992323233
 	numberInputValidator($event: any): void {
-		this.invalidNumber = false;
-		this.isInvalidNumber();
 		// regex that only accepts numbers
 		const regex = new RegExp('[0-9]');
 		// get number field length

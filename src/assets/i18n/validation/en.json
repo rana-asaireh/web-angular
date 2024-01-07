@@ -43,6 +43,6 @@
         "should_be_in_valid_format": "The value should be a valid format",
         "alpha_num_hint": "Value can only contain letters and numbers",
         "alpha_num_space_hint": "Value can only contain letters, numbers, and one space between each two words.",
-        "invalid_number": "Invalid Number"
+        "invalid_number": "Invalid phone number"
     }
 }
