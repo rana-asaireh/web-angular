@@ -527,7 +527,23 @@ export class JobAnalyticsComponent implements OnInit {
 		});
 	}
 
-	loadApplications(params: { stage?: string; page?: number; email?: string; internal: boolean }): void {
+	loadApplications(
+		params: {
+			stage?: string;
+			page?: number;
+			email?: string;
+			internal?: boolean;
+			hiring_status_stage_template?: string;
+		},
+		currentHiringStatusParams?: { [key in string]: string },
+	): void {
+		if (currentHiringStatusParams && currentHiringStatusParams?.hiring_status_stage_template) {
+			params = {
+				...params,
+				hiring_status_stage_template: currentHiringStatusParams?.hiring_status_stage_template,
+			};
+		}
+
 		this.modal.componentInstance.loading = true;
 		this.dashboardV2Service
 			.getApplicationsDetails({ ...objectWithoutNullableDataV2(params), ...this.route.snapshot.queryParams })
@@ -859,5 +875,19 @@ export class JobAnalyticsComponent implements OnInit {
 				recruiters: Object.keys(this.selectedRecruiters),
 			},
 		};
+	}
+	openApplicationsModal(stage: any): void {
+		this.modal = this.dashboardV2Service.openJobApplicationsModal(stage?.value?.buckets[0]?.key as string);
+		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
+		this.modal.componentInstance.pagination = this.pagination;
+		this.loadApplications({ stage: stage.key as string }, { ...this.sectionsParams.currentHiringStatusParams });
+		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
+			this.loadApplications({ stage: stage.key as string, page: event?.[0] || 1, email: event?.[1] || '' });
+		});
+		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
+			this.loadApplications({ stage: stage.key as string, page: 1, email: search });
+		});
 	}
 }
