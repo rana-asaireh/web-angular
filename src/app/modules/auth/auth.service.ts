@@ -543,7 +543,11 @@ export class AuthService {
 		}
 		if (routeToRedirect) {
 			this.localStorageService.removeSessionStorageItem('routeToRedirect');
-			this.router.navigateByUrl(routeToRedirect);
+			this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
+				if (!isRedirectSuccessful) {
+					this.navigateToDefaultPage();
+				}
+			});
 		}
 	}
 
