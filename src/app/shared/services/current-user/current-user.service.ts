@@ -385,7 +385,9 @@ export class CurrentUserService {
 		return (
 			this.isSuperAdmin() ||
 			this.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
-			this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+			this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
+			this.hasFixedRole(FIXED_ROLES_KEYS.OFFICER) ||
+			this.getUserType() === USER_TYPES.AGENCY
 		);
 	}
 }
