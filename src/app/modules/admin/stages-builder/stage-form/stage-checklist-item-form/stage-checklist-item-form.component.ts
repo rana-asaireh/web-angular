@@ -357,7 +357,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	approveCustomEmail: DynamicInput = {
 		key: 'approve_custom_email',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		label: 'settings.stages_builder.approve_custom_email',
+		label: 'settings.stages_builder.approve_custom_email_v1',
 		config: { currentOption: [] },
 		options: this.customEmailsOptions,
 	};
@@ -1335,7 +1335,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (rejectEmailsList.length) {
 			customEmail.push({
 				action: EMAIL_ACTION.REJECTED_CHECK_LIST_ITEM,
-				send_to: USER_ACTION.INCHARGE,
+				send_to: USER_ACTION.CREATOR,
 				email_list: rejectEmailsList,
 			});
 		}

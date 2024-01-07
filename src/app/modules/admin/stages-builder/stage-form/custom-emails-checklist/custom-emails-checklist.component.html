@@ -11,7 +11,8 @@
 				form.value?.two_way_upload &&
 				(form.value?.level1_incharge?.includes(IN_CHARGE.RECRUITER) ||
 					form.value?.level1_incharge?.includes(IN_CHARGE.HIRING_MANAGER) ||
-					form.value?.level1_incharge?.includes(IN_CHARGE.OFFICER)))
+					form.value?.level1_incharge?.includes(IN_CHARGE.OFFICER) ||
+					form.value?.level1_incharge?.includes(IN_CHARGE.AGENCY)))
 		"
 	>
 		<hyr-dynamic-input-painter [inputData]="inchargeCustomEmailCheckbox" [formGroup]="form">
