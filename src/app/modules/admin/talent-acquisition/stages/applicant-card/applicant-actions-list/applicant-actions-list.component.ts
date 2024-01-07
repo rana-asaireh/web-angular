@@ -69,13 +69,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Output() tagsAdded = new EventEmitter<any>();
-	@Output() applicationRated = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
-	@Output() applicationRanked = new EventEmitter<any>();
+	@Output() applicationUpdated = new EventEmitter<{ actionName: string } | undefined>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
-	@Output() candidateMovedToNextStage = new EventEmitter();
-	@Output() searchSubmitted = new EventEmitter();
-	@Output() loadCandidateData = new EventEmitter();
 	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
@@ -203,11 +199,18 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
 			{
+				key: APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
+				icon: 'group',
+				title: 'talent_acquisition.team_feeds',
+				actionName: 'showTeamFeedsModal',
+				isAllowed: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS),
+			},
+			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'no_accounts',
 				title: 'talent_acquisition.move_to_blacklist',
 				type: 'confirmation',
-				message: 'sure_to_move_this_candidate_to_blacklist',
+				message: 'sure_to_move_this_candidate_to_blacklist_new',
 				actionName: 'moveToBlacklist',
 				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
 					applicationData: this.applicantData,
@@ -452,6 +455,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		}
 		this.activeModalAction = action.action;
 		const modalSize = action.size || 'md';
+		if (action.actionName === 'showTeamFeedsModal') {
+			this.talentAcquisitionService.openTeamFeedsModal(this.applicantData._id);
+
+			return;
+		}
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -584,6 +592,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				classname: 'bg-success text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
+			this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT });
 		});
 	}
 
@@ -597,7 +606,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
-				this.applicationRated.emit();
+				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT });
 				this.closeModal();
 			});
 	}
@@ -777,7 +786,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
-			this.applicationRanked.emit();
+			this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION });
 			this.closeModal();
 		});
 	}
@@ -823,8 +832,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.searchSubmitted.emit();
-				this.loadCandidateData.emit();
+				this.applicationUpdated.emit({
+					actionName: isBlacklist
+						? APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST
+						: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+				});
 			});
 	}
 
@@ -873,7 +885,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						delay: TOAST_DEFAULT_DELAY,
 					},
 				);
-				this.candidateMovedToNextStage.emit();
+				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
 			});
 	}
 }

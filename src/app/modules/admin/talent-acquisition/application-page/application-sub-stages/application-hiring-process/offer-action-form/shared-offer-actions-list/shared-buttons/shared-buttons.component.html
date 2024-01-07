@@ -25,3 +25,10 @@
 	classes="btn-outline-primary btn-sm mr-2 my-1"
 	(clicked)="viewUploadedDocuments(jobApplication._id)"
 ></hyr-button>
+<hyr-button
+	*ngIf="hasTeamFeedsPermission"
+	label="talent_acquisition.team_feeds"
+	classes="btn-sm btn-outline-primary"
+	class="mr-2 my-1"
+	(clicked)="talentAcquisitionService.openTeamFeedsModal(jobApplication._id)"
+></hyr-button>

@@ -551,6 +551,7 @@ export class JobPostSubmitService {
 		const toField = schemas.find(schema => schema.key === toKey);
 		if (toField && toField.validation) {
 			toField.validation.min = toMinValue;
+			toField.keyReference = Math.random();
 		}
 	}
 

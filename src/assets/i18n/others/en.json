@@ -98,6 +98,7 @@
         "deleted": "deleted",
         "press_enter_to_add": "Press Enter To Add Value",
         "validation_errors": "Validation Errors",
+        "row": "Row",
         "candidate_search": "Candidate search",
         "share_on_social_media": "Share on social media",
         "more_than_max": "More than {{max}}",

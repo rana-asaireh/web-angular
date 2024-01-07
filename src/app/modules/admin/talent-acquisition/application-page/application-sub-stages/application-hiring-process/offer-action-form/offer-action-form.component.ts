@@ -218,13 +218,15 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 					if (this.activeOffer?.approvers_first && $event.approvers?.length) {
 						this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
 					}
-				} else {
+				} else if (!$event.isSiteSignature || $event.isApproversFirst) {
 					this.offerShared({
 						selectedOfferId: $event.selectedOfferId,
 						isApproversFirst: $event.isApproversFirst,
 						approversUpdated: $event.approversUpdated,
 						canUpdateApprovers,
 					});
+				} else {
+					this.getApplicationOffers(true);
 				}
 			});
 		} else {

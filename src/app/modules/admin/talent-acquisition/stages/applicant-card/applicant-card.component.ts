@@ -36,7 +36,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
-	@Output() candidateMovedToNextStage = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';

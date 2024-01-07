@@ -15,6 +15,7 @@ export class ArrowStepperComponent implements OnInit {
 	@Input() highlightedStep = -1;
 	@Input() clickable = false;
 	@Output() stepSelected = new EventEmitter();
+	@Input() showSubTitle = true;
 	LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 
 	constructor(private currentUserService: CurrentUserService) {}

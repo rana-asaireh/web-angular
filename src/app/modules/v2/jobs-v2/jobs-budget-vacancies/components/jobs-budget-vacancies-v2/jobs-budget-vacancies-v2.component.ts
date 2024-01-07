@@ -18,7 +18,6 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { ToastService } from '@shared/services/toast/toast.service';
 import { jobsBudgetVacanciesSchema } from 'src/app/modules/v2/search/schemas/jobs-budget-vacancies-schema';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
@@ -87,7 +86,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		private route: ActivatedRoute,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
@@ -115,51 +113,52 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			}
 			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadOrganizationStructures();
+			//  #TODO: as discussed with business , we'll remove the comment in case of client report
+			// this.loadOrganizationStructures();
 			this.loadPosts();
 		});
 	}
-
-	loadOrganizationStructures(page = 1, keepOldValues = false): void {
-		if (!this.isOrgStructureLastPage) {
-			this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
-				if (keepOldValues) {
-					data.docs.forEach(field => {
-						this.userOrgStructures?.push(field);
-					});
-				} else {
-					this.userOrgStructures = data.docs;
-				}
-				if (data?.hasNextPage) {
-					this.CURRENT_PAGE = data?.nextPage;
-				} else {
-					this.isOrgStructureLastPage = true;
-				}
-				if (
-					this.selectedOrgStructId &&
-					!this.userOrgStructures.some(orgStructure => {
-						return orgStructure._id === this.selectedOrgStructId;
-					})
-				) {
-					this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
-						orgStructure => {
-							this.currentOrgStructureOption = {
-								id: -1,
-								key: orgStructure._id,
-								value: orgStructure.name,
-							};
-							this.initUserOrgStructuresDropdown();
-						},
-						() => {
-							this.initUserOrgStructuresDropdown();
-						},
-					);
-				} else {
-					this.initUserOrgStructuresDropdown();
-				}
-			});
-		}
-	}
+	//  #TODO: as discussed with business , we'll remove the comment in case of client report
+	// loadOrganizationStructures(page = 1, keepOldValues = false): void {
+	// 	if (!this.isOrgStructureLastPage) {
+	// 		this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
+	// 			if (keepOldValues) {
+	// 				data.docs.forEach(field => {
+	// 					this.userOrgStructures?.push(field);
+	// 				});
+	// 			} else {
+	// 				this.userOrgStructures = data.docs;
+	// 			}
+	// 			if (data?.hasNextPage) {
+	// 				this.CURRENT_PAGE = data?.nextPage;
+	// 			} else {
+	// 				this.isOrgStructureLastPage = true;
+	// 			}
+	// 			if (
+	// 				this.selectedOrgStructId &&
+	// 				!this.userOrgStructures.some(orgStructure => {
+	// 					return orgStructure._id === this.selectedOrgStructId;
+	// 				})
+	// 			) {
+	// 				this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
+	// 					orgStructure => {
+	// 						this.currentOrgStructureOption = {
+	// 							id: -1,
+	// 							key: orgStructure._id,
+	// 							value: orgStructure.name,
+	// 						};
+	// 						this.initUserOrgStructuresDropdown();
+	// 					},
+	// 					() => {
+	// 						this.initUserOrgStructuresDropdown();
+	// 					},
+	// 				);
+	// 			} else {
+	// 				this.initUserOrgStructuresDropdown();
+	// 			}
+	// 		});
+	// 	}
+	// }
 
 	jobTypeChanged(event: any): void {
 		const queryParams = { ...this.route.snapshot.queryParams };
@@ -286,15 +285,16 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		scrollTo();
 	}
 
-	orgStructureChange(event: any): void {
-		this.params = [];
-		if (event.id === undefined) {
-			this.selectedOrgStructId = '';
-		} else {
-			this.selectedOrgStructId = event.id;
-		}
-		this.filtersV2Service.submitSearch({ key: 'org', value: this.selectedOrgStructId });
-	}
+	//  #TODO: as discussed with business , we'll remove the comment in case of client report
+	// orgStructureChange(event: any): void {
+	// 	this.params = [];
+	// 	if (event.id === undefined) {
+	// 		this.selectedOrgStructId = '';
+	// 	} else {
+	// 		this.selectedOrgStructId = event.id;
+	// 	}
+	// 	this.filtersV2Service.submitSearch({ key: 'org', value: this.selectedOrgStructId });
+	// }
 
 	resetFormData(): void {
 		this.params = [];

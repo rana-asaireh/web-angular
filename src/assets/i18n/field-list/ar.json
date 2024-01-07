@@ -28,7 +28,7 @@
         "employees": "الموظفين",
         "shared_documents": "الوثائق المشاركة",
         "completed": "مكتمل",
-        "schedualed": "مجدول",
+        "scheduled": "مجدول",
         "show_more": "المزيد",
         "show_less": "أقل",
         "search": "ابحث",
@@ -291,6 +291,9 @@
         "rejection_date_to":"تاريخ الرفض إلى",
         "rejection_date_from":"تاريخ الرفض من",
         "org_structure_units":"وحدات الهيكل التنظيمي",
-        "job_status":"حالة الوظيفة"
+        "job_status":"حالة الوظيفة",
+        "joining_date_from" : "تاريخ الانضمام من",
+        "joining_date_to" : "تاريخ الانضمام إلى"
+
     }
 }

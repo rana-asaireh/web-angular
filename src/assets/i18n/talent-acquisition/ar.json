@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "no_feeds_available" :"لا تتوفر تعليقات حالياً",
         "move_to_previous_application" : "الذهاب إلى طلب الوظيفة السابقة",
         "move_to_next_application" :"الذهاب إلى طلب الوظيفة التالية",
         "next_application_error":"طلب الوظيفة الحالي هو آخر طلب وظيفة",
@@ -376,6 +377,8 @@
         "on_boarding": "التهيئة",
         "rerequest": "إعادة الطلب",
         "offer": "عرض",
+        "are_you_sure_want_to_share_this_stage_name_with_approvers": "هل انت متأكد انك تريد مشاركة هذا  {{stageName}} مع المعتمدين",
+        "are_you_sure_want_to_share_this_stage_name_with_candidate": "هل انت متأكد انك تريد مشاركة هذا  {{stageName}} مع المرشحين",
         "action_done_successfully": "تم العمل بنجاح",
         "move_to_under offer": "الإنتقال إلى تحت العرض /موافقة جزئية",
         "share_with_approvers": "شارك مع المعتمدين",
@@ -505,6 +508,7 @@
         "applied": "متقدم",
         "rank": "رتبة",
         "rank_application": "رتبة الطلب",
+        "application_ranked_successfully": "تم تصنيف الطلب بنجاح",
         "view_documents": "عرض الوثائق",
         "move_candidate_to_next_stage": "نقل المرشح إلى المرحلة التالية",
         "save_item": "احفظ العنصر",
@@ -623,7 +627,7 @@
         "candidate_accepted":"تمّ قبول المرشح",
         "candidate_rejected":"تمّ رفض المرشح",
         "uploaded_document":"الملف المرفوع",
-        "applied_to":"قام بالتّقديم للوظيفة",
+        "candidate_applied_to_job": "{{candidate_name}} قام بالتّقديم للوظيفة {{job_title}}",
         "country_mismatch":"دولة المتقدّم لطلب الوظيفة لا تتطابق مع الدّولة في طلب الوظيفة، ",
         "city_mismatch":"مدينة المتقدّم لطلب الوظيفة لا تتطابق مع المدينة في طلب الوظيفة، ",
         "years_of_experience_mismatch":"عدد سنوات الخبرة للمتقدّم لطلب الوظيفة لا تتطابق مع عدد سنوات الخبرة المطلوبة في طلب الوظيفة، ",
@@ -656,7 +660,7 @@
         "today": "اليوم",
         "schedule": "جدول المواعيد",
         "reason?": "السبب؟",
-         "sure_to_move_this_candidate_to_blacklist": "هل أنت متأكد أنك تريد من نقل هذا المرشح إلى قائمة الحجب",
+         "sure_to_move_this_candidate_to_blacklist_new": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى قائمة الحجب",
          "sure_to_remove_this_candidate_from_blacklist": "هل أنت متأكد أنك تريد إزالة هذا المرشح من قائمة الحجب",
          "move_to_blacklist":"نقل إلى قائمة الحجب",
          "remove_from_blacklist":"إزالة من قائمة الحجب",
@@ -676,7 +680,13 @@
         "file_upload_bulk_feedback":"التعليقات الجماعية باستخدام رفع الملف",
          "wrong_bulk_feedback_template": "هذا القالب غير مقبول، الرجاء تحميل قالب التعليقات الجماعية ثم استخدمها",
          "approver_name": "اسم المعتمد",
-         "stage_name_has_been_rejected_reason":":تم رفض {{stageName}}، السبب {{reason}}",
-         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}"
+         "stage_name_has_been_rejected_reason":":تم رفض {{stageName}}، السبب {{reason}}", 
+         "stage_name_has_been_accepted_reason":"تم قبول {{stageName}}، السبب {{reason}}",
+         "accept_evaluation_result": "قبول نتيجة التقييم",
+         "accept_evaluation_result_msg": "هل انت متأكد من قبول هذا التقييم؟",
+         "reject_evaluation_result": "رفض نتيجة التقييم",
+         "reject_evaluation_result_msg": "هل انت متأكد من رفض نتيجة التقييم؟",
+         "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
+         "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!"
         }
 }
