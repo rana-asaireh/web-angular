@@ -162,5 +162,26 @@
 				></hyr-job-applicant-looking-status>
 			</div>
 		</div>
+		<div class="w-100" *ngIf="profile?.from_internal_database && profile?.internal_database_fields">
+			<div
+				class="d-flex justify-content-between align-items-center border-top border-bottom p-3 cursor-pointer"
+				(click)="collapse.toggle()"
+			>
+				<div class="font-weight-bold text-color">
+					{{ 'candidate_search.internal_database_fields' | translate }}
+				</div>
+				<i
+					class="fs-24"
+					[ngClass]="[internalDatabaseSectionCollapsed ? 'ri-arrow-down-s-line' : 'ri-arrow-up-s-line ']"
+				>
+				</i>
+			</div>
+			<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100">
+				<div class="p-3">
+					<hyr-internal-database-section [candidateData]="profile" [isProfile]="false">
+					</hyr-internal-database-section>
+				</div>
+			</div>
+		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>
