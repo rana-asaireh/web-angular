@@ -17,7 +17,6 @@ export class GeneralInformationModalComponent implements OnInit {
 	public formGroup: FormGroup = new FormGroup({});
 	visualInformationFields = [];
 	socials: any[] = [];
-	countryCode: string | undefined;
 	constructor(
 		public modal: NgbActiveModal,
 		private ref: ChangeDetectorRef,
@@ -38,10 +37,7 @@ export class GeneralInformationModalComponent implements OnInit {
 				const data = {
 					...this.formGroup.value.general_information,
 					...this.formGroup.value.general_information.visual_information,
-					mobile_number: {
-						mobile_number: this.formGroup.value.general_information.mobile_number,
-						country: this.countryCode,
-					},
+					mobile_number: this.formGroup.value.general_information.mobile_number,
 					cv: {
 						file: this.formGroup.value.general_information.cv,
 						default: true,
@@ -74,9 +70,5 @@ export class GeneralInformationModalComponent implements OnInit {
 				);
 			}
 		}
-	}
-
-	phoneUpdated($event: any) {
-		this.countryCode = $event.event.contryCode;
 	}
 }

@@ -1,5 +1,5 @@
 import { CountriesAndCitiesService } from '../../../../../admin/dropdown-values/countries-and-cities/countries-and-cities.service';
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
@@ -29,7 +29,6 @@ export class GeneralInformationFormComponent implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() fields: any;
 	@Input() sectionFormData: any;
-	@Output() phoneChanged: EventEmitter<any> = new EventEmitter();
 	cv: InputBase<string> = new FileUpload({
 		key: 'cv',
 		label: '',
@@ -314,9 +313,5 @@ export class GeneralInformationFormComponent implements OnInit {
 	videoUpdated(data: any): void {
 		this.profileVideo.value = data.uploadResponse.file_key;
 		this.profileVideoControl.patchValue(this.profileVideo.value);
-	}
-
-	phoneUpdated($event: any) {
-		this.phoneChanged.emit({ event: $event });
 	}
 }
