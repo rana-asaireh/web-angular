@@ -72,11 +72,3 @@ export function objectWithoutNullableDataV2(object: any): any {
 		});
 	return objectWithoutEmptyData;
 }
-
-export function isArrayofObjects(arr: any) {
-	return (
-		Array.isArray(arr) &&
-		arr.length > 0 &&
-		arr.every(item => typeof item === 'object' && !Array.isArray(item) && item !== null)
-	);
-}

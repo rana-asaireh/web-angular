@@ -20,7 +20,7 @@ import {
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
 import { COMPOSITE } from '@shared/constants/general';
-import { isArrayofObjects, isNotNullable } from '@shared/utilities/object';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-registration-form-section-form',
@@ -551,13 +551,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						}
 					});
 				});
-				fieldValue = [...formattedArray];
-			} else if (
-				isArrayofObjects(value) &&
-				field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
-				field.config?.multiple
-			) {
-				const formattedArray = value.map(item => item.name);
 				fieldValue = [...formattedArray];
 			} else {
 				fieldValue = value;
