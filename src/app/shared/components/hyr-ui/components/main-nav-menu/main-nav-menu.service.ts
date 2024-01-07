@@ -165,7 +165,7 @@ export class MainNavMenuService {
 						],
 					},
 					{
-						title: 'fields_list.shared_applicants',
+						title: 'fields_list.shared_applicants_v2',
 						link: '/admin/man-power-plan/shared-applicants',
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
