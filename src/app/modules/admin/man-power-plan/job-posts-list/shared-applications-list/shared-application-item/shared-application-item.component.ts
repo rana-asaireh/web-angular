@@ -4,14 +4,10 @@ import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { StageAction } from '@shared/models/stages.model';
-import { HiringManagerEvaluationResultsComponent } from './hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
-import { Observable } from 'rxjs';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { ElasticResponse } from '@shared/models/elastic.model';
-import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -62,7 +58,6 @@ export class SharedApplicationItemComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
-		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 	) {}
