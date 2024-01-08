@@ -100,6 +100,27 @@ export interface EncryptedUserData {
 	token: string;
 }
 
+export interface EncryptedUserData {
+	user: string;
+	token: string;
+}
+
+export interface CryptoSettings {
+	_id: string;
+	public_key: string;
+	oaepHash: string;
+	padding: number;
+	algorithm: string;
+	deleted: boolean;
+	created_at: string;
+	updated_at: string;
+	__v: number;
+}
+
+export interface PublicKey {
+	type: string;
+	data: Buffer;
+}
 export interface MicrosoftUserAuthentication {
 	access_token: string;
 	refresh_token: string;
