@@ -27,8 +27,7 @@ export class MyJobsStatisticsComponent implements OnInit {
 	getStatistics(): void {
 		this.route.queryParams.subscribe(params => {
 			this.jobsService.getMyJobsStatistics({ params }).subscribe(data => {
-				this.statistics = data;
-				this.statistics = this.statistics.map((statistic: TranslatedStatisticsItem, index) => {
+				this.statistics = data?.map((statistic: TranslatedStatisticsItem, index) => {
 					return this.getStatisticsCardStyle({ statistic, index });
 				});
 			});
