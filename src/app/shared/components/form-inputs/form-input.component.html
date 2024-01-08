@@ -162,14 +162,25 @@
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength"
 			class="my-1"
 		>
-			{{ input.label | translate }} {{ 'validation.should_less_than' | translate }}
+			{{
+				input?.config?.translationsPrefix
+					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+					: (input['label'] | translate)
+			}}
+			{{ 'validation.should_less_than' | translate }}
 			{{ input.validation?.max || 265 }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
 			class="my-1"
 		>
-			{{ input.label | translate }} {{ 'validation.should_be_at_least' | translate }} {{ input.validation?.min }}
+			{{
+				input?.config?.translationsPrefix
+					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
+					: (input['label'] | translate)
+			}}
+			{{ 'validation.should_be_at_least' | translate }}
+			{{ input.validation?.min }}
 		</div>
 		<div
 			*ngIf="
