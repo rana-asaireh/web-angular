@@ -50,6 +50,7 @@ export class EvaluationResultsComponent implements OnInit {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) ||
 			!!this.interview?.approvers.some(
 				(approver: InterviewApprover) =>
 					this.currentUserService.getUserData().user._id === approver?.approver?._id,

@@ -41,7 +41,7 @@
 					></hyr-button>
 				</div>
 			</div>
-			<div class="border-top mt-2 pt-2" *ngIf="canRecruiterAcceptInterview()">
+			<div class="border-top mt-2 pt-2">
 				<div class="col-sm-6">
 					<hyr-interview-action-details [interview]="activeInterview"></hyr-interview-action-details>
 				</div>
@@ -50,6 +50,7 @@
 					[editableMode]="editableMode"
 					[application]="application"
 					(refreshApplicant)="refreshApplicant.emit()"
+					*ngIf="canRecruiterAcceptInterview()"
 				></hyr-interview-action-behalf-of-candidate>
 			</div>
 		</div>
@@ -105,13 +106,14 @@
 				class="d-flex justify-content-end align-items-center col-12 col-lg-5 ml-3 p-0 mt-2"
 			>
 				<hyr-button
-					*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length"
+					*ngIf="microsoftSettingsEnabled && evaluationFormInputs?.length && canDoActionOnJobApplication"
 					label="talent_acquisition.view_schedule"
 					classes="btn-sm btn-primary"
 					(clicked)="viewCalendar()"
 				></hyr-button>
 
 				<hyr-button
+					*ngIf="interviewsHistory.length >= 1"
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
 					classes="btn-sm text-capitalize btn-primary mx-2"
@@ -143,7 +145,7 @@
 						[formGroup]="evaluationFromGroup"
 						class="px-0 col-md-6"
 						(checkboxUpdated)="interviewListenerChanged($event, i)"
-						[disabled]="!editableMode"
+						[disabled]="!editableMode || isHiringManagerHasViewOnly"
 					></hyr-dynamic-input-painter>
 				</div>
 				<hyr-dynamic-input-painter
@@ -152,7 +154,7 @@
 					class="col-12 col-md-6 px-0"
 					(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 					(dropDownSearch)="searchEvaluationForms($event)"
-					[disabled]="!editableMode"
+					[disabled]="!editableMode || isHiringManagerHasViewOnly"
 				></hyr-dynamic-input-painter>
 			</div>
 			<hyr-dynamic-input-painter
@@ -162,7 +164,7 @@
 				[formGroup]="interviewForm"
 				(dropDownSearch)="approversDropdownSearch($event)"
 				(dropDownCleared)="approversDropdownCleared($event)"
-				[disabled]="!editableMode"
+				[disabled]="!editableMode || isHiringManagerHasViewOnly"
 			></hyr-dynamic-input-painter>
 			<hr class="w-100" />
 		</div>
@@ -180,7 +182,7 @@
 					*ngFor="let duration of interviewDurations"
 				>
 					<input
-						[disabled]="!editableMode"
+						[disabled]="!editableMode || isHiringManagerHasViewOnly"
 						ngbButton
 						type="radio"
 						[value]="duration"
@@ -226,13 +228,13 @@
 					*ngFor="let type of interviewTimeType"
 				>
 					<input
-						[disabled]="!editableMode"
+						[disabled]="!editableMode || isHiringManagerHasViewOnly"
 						ngbButton
 						type="radio"
 						[value]="type"
 						(click)="interviewTimeTypeClicked($event)"
 					/>
-					{{ type | translate }}
+					{{ 'talent_acquisition.' + type | translate }}
 				</label>
 			</div>
 			<div class="w-100">
@@ -396,7 +398,7 @@
 					[inputData]="meetingLinkSource"
 					[formGroup]="interviewForm"
 					(checkboxUpdated)="meetingTypeUpdated()"
-					[disabled]="!editableMode"
+					[disabled]="!editableMode || isHiringManagerHasViewOnly"
 				></hyr-dynamic-input-painter>
 				<span
 					*ngIf="

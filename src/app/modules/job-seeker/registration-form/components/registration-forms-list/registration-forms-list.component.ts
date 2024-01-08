@@ -5,6 +5,8 @@ import { RegistrationForm } from '@shared/models/registration-form.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
 import { upperCase } from '@shared/utilities/string';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -20,6 +22,7 @@ export class RegistrationFormsListComponent implements OnInit {
 	@Input() btnlabel = 'registration.register';
 	registrationFormList!: RegistrationForm[];
 	isUserLoggedIn = false;
+	isRegistrationShown = false;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 
@@ -27,11 +30,19 @@ export class RegistrationFormsListComponent implements OnInit {
 		private registrationFormService: RegistrationFormService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
+		this.loadWebsiteSettings();
 		this.getRegistrationFormsList();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.isRegistrationShown = websiteSettings?.login_and_signup_section_visibility;
+		});
 	}
 
 	getRegistrationFormsList(): void {

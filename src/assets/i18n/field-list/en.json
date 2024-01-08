@@ -41,7 +41,7 @@
         "search": "Search",
         "company_name": "Company Name",
         "completed": "Completed",
-        "schedualed": "Scheduled",
+        "scheduled": "Scheduled",
         "education_grade_from": "Education Grade From",
         "education_grade_to": "Education Grade To",
         "name": "Name",
@@ -265,6 +265,8 @@
         "rejection_date_to":"Rejection date to",
         "rejection_date_from":"Rejection date from",
         "blacklisted":"Blacklisted",
-        "org_structure_units":"Org Structure Units"
+        "org_structure_units":"Org Structure Units",
+        "joining_date_from" : "Joining Date From",
+        "joining_date_to" : "Joining Date To"
     }
 }

@@ -36,6 +36,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	@Output() offerUpdated: EventEmitter<any> = new EventEmitter();
 	@Output() offerApproved = new EventEmitter<boolean>();
 	isOffersListShown = false;
+	loaded = false;
 	isGenerateNewOfferDisabled = true;
 	isGeneratingNewOfferLabel = false;
 	isOfferApprovedByApprovers = false;
@@ -43,6 +44,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 	isOfferEditModeActive = false;
 	stageToView!: Stage;
 	currentStageName = '';
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
@@ -55,6 +57,11 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.getStageToView();
+		this.initRoles();
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -165,6 +172,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 								}
 							}
 						}
+						this.loaded = true;
 					});
 			}
 		}
@@ -210,13 +218,15 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 					if (this.activeOffer?.approvers_first && $event.approvers?.length) {
 						this.toastMessage('talent_acquisition.stage_name_shared_with_approver');
 					}
-				} else {
+				} else if (!$event.isSiteSignature || $event.isApproversFirst) {
 					this.offerShared({
 						selectedOfferId: $event.selectedOfferId,
 						isApproversFirst: $event.isApproversFirst,
 						approversUpdated: $event.approversUpdated,
 						canUpdateApprovers,
 					});
+				} else {
+					this.getApplicationOffers(true);
 				}
 			});
 		} else {

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -17,7 +18,10 @@ export class InterviewActionDetailsComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService, private translate: TranslateService) {}
 
 	ngOnInit(): void {
-		this.isAdmin = this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter();
+		this.isAdmin =
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isRecruiter() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION);
 		this.setupMessages();
 	}
 

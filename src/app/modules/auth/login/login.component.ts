@@ -83,13 +83,13 @@ export class LoginComponent implements OnInit, OnDestroy {
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
+		this.websiteSettingsService.callGetWebsiteSettingsAPI().subscribe((result: WebsiteSettings) => {
 			this.websiteSettings = result;
 			this.isDefaultAuthVisible =
 				result.login_and_signup_section_visibility ||
 				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+			this.loadLoginProviders();
 		});
-		this.loadLoginProviders();
 	}
 
 	ngOnDestroy(): void {
@@ -115,6 +115,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 				if (uaePassProvider) {
 					this.initUaePass();
 				}
+			}
+
+			if (this.activatedRoute.routeConfig?.path === 'saml') {
+				this.initSamlLogin();
 			}
 			this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
 			this.loginProviders = this.isDefaultAuthVisible
@@ -214,6 +218,25 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.toastService.show(queryParams.error_description, {
 					classname: 'bg-danger text-light',
 				});
+			}
+		});
+	}
+
+	initSamlLogin(): void {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
+		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
+			if (queryParams.saml_response_id) {
+				this.isLoading = true;
+				this.authService.samlLogin({ saml_response_id: queryParams.saml_response_id }).subscribe(
+					() => {
+						this.authService.onLoginPassed(this.returnUrl);
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			}
 		});
 	}

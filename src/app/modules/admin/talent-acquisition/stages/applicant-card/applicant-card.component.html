@@ -24,10 +24,7 @@
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
 				(tagsAdded)="generateTags($event)"
-				(applicationRated)="reloadApplication.emit()"
-				(applicationRanked)="reloadApplication.emit()"
-				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
-				(searchSubmitted)="reloadApplication.emit()"
+				(applicationUpdated)="reloadApplication.emit($event)"
 			></hyr-applicant-actions-list>
 			<span
 				class="text-primary fs-13 pl-3"
@@ -61,7 +58,7 @@
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="px-md-3 fs-12 text-center">
+			<div class="px-md-3 fs-12 text-center" *ngIf="jobDetails?.scoring_criteria_size">
 				<hyr-circle-progress-bar
 					[value]="
 						applicantData.scoring_criteria_percentage

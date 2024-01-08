@@ -32,6 +32,18 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 		key: 'project_name',
 		label: 'internal_database.project_name',
 	});
+	position = new TextBox({
+		key: 'position',
+		label: 'internal_database.position',
+	});
+	function = new TextBox({
+		key: 'function',
+		label: 'internal_database.function',
+	});
+	duty = new TextBox({
+		key: 'duty',
+		label: 'internal_database.duty',
+	});
 	projectLocation = new TextBox({
 		key: 'project_location',
 		label: 'internal_database.project_location',
@@ -125,7 +137,7 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 	});
 	jobDetailsTimeFrameTo = new Datepicker({
 		key: 'job_details_time_frame_to',
-		label: '',
+		label: 'internal_database.time_frame',
 		placeholder: 'internal_database.to',
 		value: '',
 		config: {
@@ -165,6 +177,9 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 				remark: this.selectedItemForEdit.remark,
 				specialty: this.selectedItemForEdit?.specialty?._id,
 				vacation: this.selectedItemForEdit.vacation,
+				position: this.selectedItemForEdit.position,
+				function: this.selectedItemForEdit.function,
+				duty: this.selectedItemForEdit.duty,
 			});
 			this.selectedCategoryName = this.selectedItemForEdit?.category?.name;
 			this.selectedProductName = this.selectedItemForEdit?.product?.name;
@@ -206,6 +221,15 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 			this.vacation.key,
 			this.inputGeneratorService.generateFormControl(this.vacation),
 		);
+		this.jobDetailsForm.addControl(
+			this.function.key,
+			this.inputGeneratorService.generateFormControl(this.function),
+		);
+		this.jobDetailsForm.addControl(
+			this.position.key,
+			this.inputGeneratorService.generateFormControl(this.position),
+		);
+		this.jobDetailsForm.addControl(this.duty.key, this.inputGeneratorService.generateFormControl(this.duty));
 
 		this.form.addControl('jobDetailsForm', this.jobDetailsForm);
 	}
@@ -301,6 +325,9 @@ export class EmployeeJobDetailsFormModalComponent implements OnInit, AfterViewIn
 			remark: formValue.remark,
 			specialty: { _id: formValue.specialty, name: this.selectedSpecialtyName },
 			vacation: formValue.vacation,
+			function: formValue.function,
+			position: formValue.position,
+			duty: formValue.duty,
 		};
 	}
 }

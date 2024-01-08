@@ -1,7 +1,8 @@
 <div
 	class="registration-section"
 	*ngIf="
-		((isUserLoggedIn && router.url === '/job-seeker/registration-forms-list') || !isUserLoggedIn) &&
+		((isUserLoggedIn && router.url === '/job-seeker/registration-forms-list') ||
+			(!isUserLoggedIn && isRegistrationShown)) &&
 		registrationFormList?.length
 	"
 >

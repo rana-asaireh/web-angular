@@ -310,6 +310,8 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
+        "dropdownValues" : "القيم المنسدلة",
+        "dropdownValues_list" : "عرض القيم المنسدلة",
         "jobPost_inviews_jobs" : "وظائف إنفيوز",
         "inviewsTargetedProfile" : "السمات الخمس الكبرى لإنفيوز",
         "inviewsTargetedProfile_create" : "إنشاء السمات الخمس الكبرى لإنفيوز",
@@ -370,6 +372,7 @@
         "formField_delete": "حذف حقل النموذج",
         "jobApplication_skip_stage": "طلب وظيفة - تخطي المرحلة",
         "jobApplication_export": "تصدير طلب التوظيف",
+        "jobApplication_view_job_application":"مدير التوظيف - عرض طلب الوظيفة فقط",
         "interview_slots_create": "انشاء خانات المقابلات",
         "interview_slots_list": "قائمة خانات المقابلات",
         "candidateInterviewSlot": "خانة مقابلة المرشح",
@@ -712,6 +715,7 @@
         "exportableFields_create": "انشاء الحقول قابلة للتصدير",
         "exportableFields_update": "تحديث الحقول قابلة للتصدير",
         "jobApplication_share_with_agency":"طلبات التوظيف - شارك مع الوكالة",
+        "jobApplication_team_feeds" : "طلبات التوظيف - ملاحظات الفريق",
         "contractType": "نوع العقود",
         "contractType_create": "انشاء نوع العقود",
         "contractType_update": "تحديث نوع العقود",
@@ -799,6 +803,7 @@
             "active": "نشط",
             "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف {{form}}؟",
             "delete_form_modal_text_confirm": "هل أنت متأكد أنك تريد حذف {{form}}؟",
+            "restore_form_modal_text_confirm": "هل أنت متأكد أنك تريد استعادة {{form}}؟",
             "delete_form_success": "تم حذف {{form}} بنجاح",
             "survey_layout_restored_successfully": "تم استرجاع تخطيط الاستبيان بنجاح",
             "survey_layout_deleted_successfully": "تم حذف تخطيط الاستبيان بنجاح",
@@ -1109,12 +1114,15 @@
             "generate_in_job_currency": "إنشاء بعملة الوظيفة",
             "approvers": "الموافقون"
         },
+        
         "email_templates": {
             "checklist_item": "عنصر القائمة",
             "job_applications": "تطبيقات الوظيفة",
             "job_post_emails": "بريد الوظيفة",
             "agency_emails": "بريد العميل",
             "reset_all_emails": "إعادة تعيين جميع قوالب البريد الالكتروني",
+            "reset_all_emails_confirmation_header": "إعادة تعيين جميع قوالب البريد الالكتروني",
+            "reset_all_emails_confirmation_body": "هل انت متأكد انك تريدإعادة تعيين جميع قوالب البريد الالكتروني ؟",
             "email_template_name": "اسم قالب البريد الإلكتروني",
             "email_template_action" :"عمل المرحلة",
             "email_templates": "قوالب البريد الإلكتروني",
@@ -1143,7 +1151,10 @@
             "approver_approval_email": "البريد الإلكتروني للموافقة على الموافق",
             "notification_on_publish": "إشعار عند النشر",
             "share_profile": "نشر البيانات",
-            "sla_reminders": "التنبيهات"
+            "sla_reminders": "التنبيهات",
+            "inviews":"انفيوز",
+            "job_post_offer_emails":"البريد الإلكتروني لطلب الوظيفة",
+            "multi_employers_emails":"البريد الإلكتروني لمتعدد اصحاب العمل"
         },
         "notification_templates": {
             "notification_templates": "قوالب الإشعارات",
@@ -1286,6 +1297,7 @@
             "templates": {
                 "header": "قوالب المراحل",
                 "create": "انشاء قال جديد",
+                "create_new_templeate": "انشاء قالب جديد",
                 "update": "تعديل القالب",
                 "template_created_msg": "تم إضافة القالب الجديد بنجاح!",
                 "template_updated_msg": "تم تعديل القالب بنجاح",
@@ -1581,9 +1593,10 @@
             "create_new": "انشاء جديد",
             "export_excel_file": "تصدير ملف اكسل",
             "key": "مفتاح",
+            "key_new": "المفتاح",
             "english": "إنجليزي",
             "arabic": "عربى",
-            "actions": "أجراءات",
+            "actions_new": "الإجراءات",
             "add_new_dictionary": "أضف قاموسًا جديدًا",
             "edit_dictionary": "تحرير القاموس",
             "submit": "حفظ",

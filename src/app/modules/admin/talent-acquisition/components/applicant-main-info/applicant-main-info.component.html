@@ -21,14 +21,6 @@
 			<h6 class="fs-16 text-headings mb-0 cursor-pointer">
 				{{ jobSeekerData | fullName }}
 			</h6>
-			<a
-				*ngIf="enableShowProfileButton"
-				target="_blank"
-				class="h6 fs-16 ml-2 mb-0 cursor-pointer text-primary text-decoration-underline"
-				[href]="'/admin/talent-acquisition/candidate-search/profile/' + this.jobSeekerData?._id"
-			>
-				{{ 'job_seeker.show_profile' | translate }}
-			</a>
 		</div>
 		<span class="fs-14 text-body" *ngIf="currentCompany">{{ currentCompany.job }}</span>
 		<span class="fs-14 text-body" *ngIf="currentCompany">{{ currentCompany.company }}</span>

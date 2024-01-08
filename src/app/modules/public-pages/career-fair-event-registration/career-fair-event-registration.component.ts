@@ -9,6 +9,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CareerFairEventsService } from '@v2/career-fair/services/career-fair-events.service';
 import { ProfileService } from '../../job-seeker/profile/services/profile.service';
+import { RegistrationFormService } from '../../job-seeker/registration-form/services/registration-form.service';
 
 @Component({
 	selector: 'hyr-career-fair-event-registration',
@@ -36,6 +37,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 		private route: ActivatedRoute,
 		private websiteSettingsService: WebsiteSettingsService,
 		private profileService: ProfileService,
+		private registrationFormService: RegistrationFormService,
 	) {}
 
 	ngOnInit(): void {
@@ -76,7 +78,10 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 		this.registrationStepFormGroup.markAllAsTouched();
 		if (this.registrationStepFormGroup.valid) {
 			this.profileService
-				.careerFairEventSignup(this.careerFairEvent?._id || '', this.registrationStepFormGroup.value)
+				.careerFairEventSignup(
+					this.careerFairEvent?._id || '',
+					this.registrationFormService.formatRegistraionFormData(this.registrationStepFormGroup.value),
+				)
 				.subscribe((msg: { message: string }) => {
 					this.regitrationResultMessage = msg.message;
 				});

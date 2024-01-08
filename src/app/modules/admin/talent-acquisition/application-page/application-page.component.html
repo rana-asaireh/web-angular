@@ -44,11 +44,11 @@
 			<hyr-applicant-actions-list
 				[applicantData]="application"
 				[jobDetails]="jobPost"
-				(applicationRated)="loadApplication()"
+				(applicationUpdated)="loadApplication()"
 				*ngIf="isAdmin && jobPost"
 				[actions]="actions"
 				(tagsAdded)="addTags($event)"
-				(loadCandidateData)="loadApplication()"
+				(navigateToAnotherApplication)="loadAnotherApplication($event)"
 			></hyr-applicant-actions-list>
 		</div>
 	</div>

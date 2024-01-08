@@ -3,18 +3,18 @@
 		<h6 class="mb-1">{{ 'talent_acquisition.offer_details_stage' | translate: { stageName: stageName } }}</h6>
 		<div class="row justify-content-between">
 			<div class="d-flew px-0 col-md-7 flex-column">
-				<div class="d-flex col-lg-8 col-xl-4 justify-content-between fs-14">
+				<div class="d-flex col-lg-8 col-xl-6 justify-content-between fs-14">
 					<span class="fs-16">{{ activeOffer?.offer_letter?.name }}</span>
 				</div>
-				<div class="d-flex col-lg-8 col-xl-4 justify-content-between fs-14">
+				<div class="d-flex col-lg-8 col-xl-6 justify-content-start fs-14">
 					<span>{{ 'talent_acquisition.date_shared' | translate }}:</span>
-					<span class="fs-13">
+					<span class="fs-13 px-1">
 						{{ activeOffer?.created_at | localizedDate: 'd MMM, y h:mm a' }}
 					</span>
 				</div>
-				<div class="d-flex col-lg-8 col-xl-4 justify-content-between">
+				<div class="d-flex col-lg-8 col-xl-6 justify-content-start">
 					<span class="fs-14"> {{ 'talent_acquisition.candidate' | translate }}: </span>
-					<span class="fs-13">
+					<span class="fs-13 px-1">
 						{{ activeOffer?.job_seeker?.first_name + ' ' + activeOffer?.job_seeker?.last_name }}
 					</span>
 				</div>

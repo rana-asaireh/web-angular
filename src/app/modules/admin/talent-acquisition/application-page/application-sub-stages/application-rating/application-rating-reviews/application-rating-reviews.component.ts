@@ -2,6 +2,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ApplicationRatingService } from '../services/application-rating.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-application-rating-reviews',
@@ -11,10 +12,17 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 export class ApplicationRatingReviewsComponent implements OnInit {
 	@Input() profileFields!: any;
 	@Output() ratingSubmitted = new EventEmitter();
+	canDoActionOnJobApplication = false;
 
-	constructor(private ratingService: ApplicationRatingService, private toastService: ToastService) {}
+	constructor(
+		private ratingService: ApplicationRatingService,
+		private toastService: ToastService,
+		public currentUserService: CurrentUserService,
+	) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.initRoles();
+	}
 
 	ratingSubmit(event: any): void {
 		this.ratingService.submitRating(this.profileFields._id, event).subscribe((result: any) => {
@@ -24,5 +32,9 @@ export class ApplicationRatingReviewsComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		});
+	}
+
+	initRoles(): void {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 }

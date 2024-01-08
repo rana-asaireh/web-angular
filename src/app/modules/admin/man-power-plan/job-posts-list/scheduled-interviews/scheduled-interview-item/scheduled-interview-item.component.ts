@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
@@ -17,7 +17,12 @@ import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { DAYS_OF_WEEK, EVALUATION_APPROVAL_STATUS, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import {
+	DAYS_OF_WEEK,
+	EVALUATION_APPROVAL_STATUS,
+	NUMBER_ROUND_2_DIGITS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
@@ -25,6 +30,10 @@ import spacetime from 'spacetime';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { getClickableLink } from '@shared/utilities/interview-utils';
 import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
+import { apiPaths } from '@shared/api-paths';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { viewFile } from '@shared/utilities/download-file';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-scheduled-interview-item',
@@ -60,6 +69,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	getClickableLink = getClickableLink;
 	isApproverView = false;
 	hasShowProfilePermission = false;
+	hasTeamFeedsPermission = false;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -68,10 +78,13 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private route: ActivatedRoute,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private interviewService: InterviewService,
 		public locationsService: LocationsService,
+		private toastService: ToastService,
+		public talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -122,7 +135,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		this.interviewTimeStr = this.formatSlotTime(
 			this.interview.details.time,
 			this.interview.details.duration,
-			this.interview.details.timezone,
+			this.translateTimeZone(this.interview.details.timezone),
 		);
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
@@ -335,6 +348,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				)) ||
 			this.currentUserService.isSuperAdmin();
 		this.hasShowProfilePermission = this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SHOW_PROFILE);
+		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}
 
 	checkApproval(): void {
@@ -368,10 +382,36 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		});
 	}
 
+	getCv(): void {
+		let fileKey = '';
+		let file = '';
+		const cvs = this.interview?.jobseeker?.cvs;
+		const defaultCv = cvs.find(item => item.default);
+		if (defaultCv) {
+			fileKey = defaultCv?.file;
+		} else if (cvs?.[0]) {
+			fileKey = cvs[0]?.file;
+		}
+		file = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
+
+		if (!fileKey) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+		} else {
+			viewFile(file, fileKey, this.route, this.router);
+		}
+	}
+
 	calculateScore(): number | undefined {
 		if (this.currentEvaluation && this.currentEvaluation.score) {
 			return (this.currentEvaluation.score / 100.0) * this.scoreFullMark;
 		}
 		return undefined;
+	}
+
+	translateTimeZone(timeZone: string | undefined) {
+		return this.translate.instant(`interview.timezone.${timeZone}`);
 	}
 }

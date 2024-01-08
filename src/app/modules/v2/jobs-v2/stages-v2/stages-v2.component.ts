@@ -17,7 +17,7 @@ import { getInterviewPayloadSlots } from '@shared/utilities/interview-utils';
 import { dateToTimeZoneUTC } from '@shared/utilities/dates';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES } from '@shared/constants/roles';
+import { APPLICANT_ACTIONS_KEYS, FIXED_ROLES } from '@shared/constants/roles';
 import { BULK_FEEDBACK_SELECTION_CRITERIA, JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import {
@@ -43,7 +43,29 @@ import { isNotNullable } from '@shared/utilities/object';
 })
 export class StagesV2Component implements OnInit, OnDestroy {
 	stagesList: Stage[] = [];
-	actions: string[] = [];
+	actions: string[] = [
+		APPLICANT_ACTIONS_KEYS.ADD_TAG,
+		APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
+		APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS,
+		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
+		APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
+		APPLICANT_ACTIONS_KEYS.PICTURE_AS_PDF,
+		APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO,
+		APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
+		APPLICANT_ACTIONS_KEYS.RATE_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT,
+		APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+		APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER,
+		APPLICANT_ACTIONS_KEYS.SHARE_WITH_AGENCY,
+		APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
+		APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
+		APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
+		APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
+		APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
+		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+		APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
+	];
 	applicantsList!: Applicants;
 	jobId = '';
 	jobDetails!: JobPost;
@@ -109,6 +131,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	withDynamicFilter = true;
 	isSearchInputVisible = true;
 	lang!: string;
+	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -628,6 +651,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		) {
 			this.selectionActions.push(interviewBulkFeedbackObject);
 		}
+	}
+
+	loadData(event: { actionName: string } | undefined): void {
+		[APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT, APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE].includes(
+			event?.actionName || '',
+		)
+			? this.getJobDetails(this.jobId)
+			: this.getApplicantsList(this.jobId, this.activeStage, this.paginationService.pagination.page);
 	}
 
 	ngOnDestroy(): void {

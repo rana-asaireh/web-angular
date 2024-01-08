@@ -27,7 +27,7 @@
 			label="others.search"
 			type="submit"
 			classes="btn-primary btn-sm"
-			(clicked)="searchForAddress(formGroup.value.address)"
+			(clicked)="searchForAddress(formGroup.value.address.trim())"
 		></hyr-button>
 	</div>
 	<div *ngIf="formGroup.value.showOnMap" class="px-2">

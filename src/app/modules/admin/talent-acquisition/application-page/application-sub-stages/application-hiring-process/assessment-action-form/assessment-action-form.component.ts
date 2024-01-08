@@ -14,6 +14,7 @@ import { combineLatest } from 'rxjs';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-assessment-action-form',
@@ -51,18 +52,25 @@ export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 	timeZone: DynamicInput | undefined;
 	timezones: Timezone[] = [];
 	language = '';
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private assessmentService: AssessmentsService,
 		private timezonesService: TimezonesService,
 		private inputsGeneratorService: InputsGeneratorService,
 		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.editMode?.currentValue) {
 			this.initialInputs();
 		}
+		this.initRoles();
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	initialAssessmentDropDown(): void {

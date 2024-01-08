@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "you_have_no_permissions":"ليس لديك حق الوصول إلى هذه الصفحة",
         "planned": "منشأ",
         "suggested": "مقترح",
         "suggest_job": "اقترح وظيفة",
@@ -282,5 +283,6 @@
         "the_application_list_report_failed":"فشل إنشاء تقرير قائمة الطلبات",
         "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع",
         "no_hiring_managers_selected": "* في حال عدم اختيار مدير توظيف، فقط الادمن يمكنه طلب الوظيفة"
+        
     }
 }
