@@ -4,7 +4,6 @@ import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { StageAction } from '@shared/models/stages.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -41,8 +40,6 @@ export class SharedApplicationItemComponent implements OnInit {
 			max: 255,
 		},
 	};
-	activeInterview: InterviewGETModel | undefined;
-	applicant: Applicant | undefined;
 	evaluationResults: Evaluation[] = [];
 	shared: any[] = [];
 	actionSubmitted = false;
