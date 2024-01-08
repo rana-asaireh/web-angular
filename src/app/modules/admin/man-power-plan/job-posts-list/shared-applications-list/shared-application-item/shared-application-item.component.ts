@@ -76,16 +76,6 @@ export class SharedApplicationItemComponent implements OnInit {
 				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;
 			},
 		);
-		this.getActiveInterview(this.application?._id).subscribe(data => {
-			const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
-			if (responseData.docs.length) {
-				this.activeInterview = responseData.docs[0];
-				this.applicant = this.activeInterview?.job_application;
-				if (this.activeInterview) {
-					this.loadEvaluationResults(this.activeInterview._id);
-				}
-			}
-		});
 		this.getSharedWithHiringManagerArray();
 	}
 
@@ -193,24 +183,6 @@ export class SharedApplicationItemComponent implements OnInit {
 				this.applicationUpdated.emit();
 			});
 		}
-	}
-
-	getActiveInterview(applicationId = ''): Observable<ElasticResponse> {
-		return this.talentAcquisitionService.getInterviewsDataBase({}, applicationId);
-	}
-
-	loadEvaluationResults(interviewId: string): void {
-		this.talentAcquisitionService.getEvaluationResults(interviewId).subscribe(data => {
-			this.evaluationResults = data;
-		});
-	}
-
-	viewEvaluationResults(): void {
-		const modalReference = this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
-		modalReference.componentInstance.activeInterview = this.activeInterview;
-		modalReference.componentInstance.evaluationResults = this.evaluationResults;
-		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
-		modalReference.componentInstance.applicant = this.applicant;
 	}
 
 	openCandidateProfileForAccept(jobseeker: JobSeeker): void {
