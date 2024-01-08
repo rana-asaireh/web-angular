@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -22,6 +22,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 	styleUrls: ['./shared-profile-v2.component.scss'],
 })
 export class SharedProfileV2Component implements OnInit {
+	@ViewChild('jobsSharedProfileFilterBuilder') jobsSharedProfileFilterBuilder: any;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	sharedProfileSchema = jobsSharedOffersSchema;
@@ -31,6 +32,8 @@ export class SharedProfileV2Component implements OnInit {
 	params: SharedFilter = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 	currentLang = LANGUAGE.EN;
 	numberOfSkillsToShow = 3;
+	defaultValues = { status: `${SHARED_ITEM_STATUS.PENDING}` };
+	searchInputValue = '';
 
 	constructor(
 		private websiteSettingService: WebsiteSettingsService,
@@ -39,6 +42,7 @@ export class SharedProfileV2Component implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -62,10 +66,15 @@ export class SharedProfileV2Component implements OnInit {
 		});
 	}
 	setUpLoadSharedApplications(): void {
+		const queryParams = this.route.snapshot.queryParams;
+		this.router.navigate([], {
+			queryParams: { ...queryParams, status: queryParams.status || `${SHARED_ITEM_STATUS.PENDING}` },
+		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.params = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.params.page = this.paginationService.pagination.page;
+			this.searchInputValue = params.get('term') || '';
 			const status = params.get('status') || SHARED_ITEM_STATUS.PENDING + '';
 			if (status) {
 				this.params.status = parseInt(status, 10);
@@ -78,8 +87,7 @@ export class SharedProfileV2Component implements OnInit {
 					...(isNotNullable(params.get('date_to')) && { date_to: params.get('date_to') || undefined }),
 				},
 			};
-			this.router.navigate([], { queryParams: this.params });
-			this.loadSharedApplications(this.params);
+			this.loadSharedApplications({ ...this.route.snapshot.queryParams });
 		});
 	}
 	getWebsiteSetting(): void {
@@ -88,12 +96,9 @@ export class SharedProfileV2Component implements OnInit {
 		});
 	}
 
-	reset($event: FormGroup): void {
-		this.params.status = SHARED_ITEM_STATUS.PENDING;
-		$event.reset({ status: `${SHARED_ITEM_STATUS.PENDING}` });
-		this.router.navigate([], { queryParams: {} });
+	reset(event: FormGroup): void {
+		this.jobsSharedProfileFilterBuilder.reset(event);
 	}
-
 	exportExcel(): void {
 		this.talentAcquisitionService
 			.exportExcelSharedProfile(
