@@ -13,6 +13,7 @@
 					<span>{{ 'man_power_plan.units' | translate }}:</span>
 					<span class="mr-2" *ngFor="let unit of jobDetails?.basic_details?.org_structure_units; let last">
 						{{ unit?.translations?.[lang]?.name ||  unit.name
+
 						}}<span *ngIf="!last">{{ 'others.comma' | translate }}</span>
 					</span>
 				</div>
@@ -84,7 +85,6 @@
 			[isSelected]="applicantData?.selected"
 			[jobDetails]="jobDetails"
 			(reloadApplication)="loadData($event)"
-			[jobApplicationInterview]="jobApplicationInterview"
 			[query]="route.snapshot.queryParams"
 			[websiteSettings]="websiteSettings"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"

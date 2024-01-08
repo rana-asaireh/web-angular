@@ -122,7 +122,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	interviewStage = false;
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
-	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
 	applicationsLimits = LIMIT_10;
@@ -300,9 +299,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 					this.applicationsLimits,
 				);
 			});
-		if (this.interviewStage) {
-			this.loadApplicationActiveInterview();
-		}
 	}
 
 	numberOfApplicationsToShow($event: any): void {
@@ -485,16 +481,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.selectedAll = event.checked;
 		this.selectedApplicantsIds = [];
 		this.setAllSelected(event?.checked || false);
-	}
-
-	loadApplicationActiveInterview(): void {
-		this.applicantsList?.docs.forEach((application: Applicant) => {
-			const activeInterview = this.loadActiveInterviewAndEvaluationResults(
-				application._id,
-				application.current_stage.stage._id,
-			);
-			this.jobApplicationInterview.push({ application, activeInterview });
-		});
 	}
 
 	setAllSelected(selected: boolean): void {
