@@ -586,11 +586,11 @@ export class AuthService {
 		return crypto
 			.publicEncrypt(
 				{
-					key: cryptoSettings.public_key,
+					key: Buffer.from(cryptoSettings.public_key).toString(),
 					padding: cryptoSettings.padding,
 					oaepHash: cryptoSettings.oaepHash,
 				},
-				Buffer.from(value, 'base64'),
+				Buffer.from(value, 'utf-8'),
 			)
 			.toString('base64');
 	}
