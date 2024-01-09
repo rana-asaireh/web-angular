@@ -510,7 +510,7 @@
         "average_score": "Average Score",
         "reason?": "Reason?",
         "matching_score": "Matching Score",
-        "special_matching_percentage": "Special Matching Percentage",
+        "special_matching_percentage_v1": "Special Matching Percentage",
         "rank_application": "Rank Application",
         "view_documents": "View Documents",
         "move_candidate_to_next_stage": "Move Candidate to Next Stage",
