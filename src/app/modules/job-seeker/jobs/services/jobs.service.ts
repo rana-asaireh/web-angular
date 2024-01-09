@@ -60,8 +60,8 @@ export class JobsService {
 			);
 	}
 
-	getMyJobsStatistics(): Observable<StatisticsItem[]> {
-		return this.http.get(apiPaths.jobSeeker.myJobsStatistics).pipe(
+	getMyJobsStatistics({ params }: { params: { [key: string]: string } }): Observable<StatisticsItem[]> {
+		return this.http.get(apiPaths.jobSeeker.myJobsStatistics, { params }).pipe(
 			map((data: any) => {
 				return data as StatisticsItem[];
 			}),

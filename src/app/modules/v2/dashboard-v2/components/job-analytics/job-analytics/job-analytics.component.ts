@@ -381,6 +381,12 @@ export class JobAnalyticsComponent implements OnInit {
 					icon: 'ri-list-check-3',
 					status: DASHBOARD_JOB_STATUS.SOURCING,
 				},
+				{
+					description: 'dashboard.total_number_of_open_vacancies',
+					total: this.allData?.total_number_of_vacancies,
+					icon: 'ri-briefcase-fill',
+					status: DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE,
+				},
 			];
 
 			this.applicationsStats = [
