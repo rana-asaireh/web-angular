@@ -375,13 +375,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		);
 	}
 
-	loadInterviews(application: Applicant, page = 1): Observable<ElasticResponse> {
-		return this.talentAcquisitionService.getInterviews({ page }, application._id);
-	}
-
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
 		this.talentAcquisitionService
-			.getInterviewsDataBase({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
+			.getInterviews({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
 			.subscribe(activeInterview => {
 				const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
 					.responseData;

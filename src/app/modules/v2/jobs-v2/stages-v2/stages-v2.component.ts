@@ -506,7 +506,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): boolean {
 		let hasActiveInterview = false;
 		this.talentAcquisitionService
-			.getInterviewsDataBase({}, applicationId, '', stageId)
+			.getInterviews({}, applicationId, '', stageId)
 			.subscribe((activeInterview: any) => {
 				hasActiveInterview = this.filtersV2Service.formatElasticHits(activeInterview).docs.length;
 			});
