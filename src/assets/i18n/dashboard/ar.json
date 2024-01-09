@@ -119,7 +119,7 @@
         "phone_number": "رقم الهاتف",
         "highest_education": "أعلى تعليم",
         "transfer_applications": "الطلبات المحولة",
-        "search_by_email": "البحث بالبريد الإلكتروني",
+        "search_by_email_v1": "البحث  بواسطة البريد الإلكتروني",
         "search_by_job_title_v2":"البحث بواسطة عنوان الوظيفة",
         "no_records_found": "لا يوجد بيانات",
         "rejected_by_v2":"رفض من قِبل",
