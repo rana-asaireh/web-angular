@@ -21,6 +21,7 @@ import { RegistrationFormsListComponent } from '../job-seeker/registration-form/
 import { QuickSearchBoxComponent } from '@shared/components/quick-search-box/quick-search-box.component';
 import { JobPostDropDownValuesCardComponent } from './job-post-dropdown-values-card/job-post-dropdown-values-card.component';
 import { ButtonComponent } from '@shared/components/hyr-ui/components/button';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-dynamic-content-viewer',
@@ -88,6 +89,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 
 		setTimeout(() => {
 			this.translatePage();
+			this.handleAlpha();
 		});
 		this.compileCustomJavascript();
 	}
@@ -106,6 +108,16 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 			item.classList.remove('translate');
 			if (item.innerText.trim()) {
 				item.innerHTML = this.translate.instant(item.innerText.trim().toLowerCase());
+			}
+		});
+	}
+
+	handleAlpha(): void {
+		document.querySelectorAll('a[href]').forEach((item: any) => {
+			const href = item.href as string;
+			if (href.includes(window.location.origin) && !href.includes('/alpha')) {
+				const extractedPath = href.replace(window.location.origin, '');
+				item.href = `${window.location.origin}${getAlpha()}${extractedPath}`;
 			}
 		});
 	}
