@@ -85,11 +85,29 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 			isNotNullable(this.to) &&
 			isNotNullable(changedSliderValue)
 		) {
-			if (eventUpdated.key === 'from' && changedSliderValue > this.toValue) {
-				this[eventUpdated.key] = Number(this.fromValue);
+			if (eventUpdated.key === 'from') {
+				if (changedSliderValue < this.toValue) {
+					this[eventUpdated.key] = Number(changedSliderValue);
+				} else {
+					this[eventUpdated.key] = this.toValue;
+					this.updateProgressBarAndToolTipPosition({
+						key: 'to',
+						event: Number(changedSliderValue),
+						tooltipType: 'Right',
+					});
+				}
 			}
-			if (eventUpdated.key === 'to' && changedSliderValue < this.fromValue) {
-				this[eventUpdated.key] = Number(this.toValue);
+			if (eventUpdated.key === 'to') {
+				if (changedSliderValue > this.fromValue) {
+					this[eventUpdated.key] = Number(changedSliderValue);
+				} else {
+					this[eventUpdated.key] = this.fromValue;
+					this.updateProgressBarAndToolTipPosition({
+						key: 'from',
+						event: Number(changedSliderValue),
+						tooltipType: 'Left',
+					});
+				}
 			}
 			this.updateProgressBarAndToolTipPosition({
 				key: eventUpdated.key,
