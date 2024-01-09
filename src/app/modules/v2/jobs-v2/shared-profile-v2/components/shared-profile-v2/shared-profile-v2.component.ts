@@ -32,6 +32,7 @@ export class SharedProfileV2Component implements OnInit {
 	numberOfSkillsToShow = 3;
 	defaultValues = { status: `${SHARED_ITEM_STATUS.PENDING}` };
 	searchInputValue = '';
+	isLoading = true;
 
 	constructor(
 		private websiteSettingService: WebsiteSettingsService,
@@ -57,13 +58,17 @@ export class SharedProfileV2Component implements OnInit {
 	}
 
 	loadSharedApplications(): void {
-		this.talentAcquisitionService
-			.getSharedApplications({ ...this.route.snapshot.queryParams })
-			.subscribe(response => {
+		this.talentAcquisitionService.getSharedApplications({ ...this.route.snapshot.queryParams }).subscribe(
+			response => {
 				this.sharedApplicationsList = response;
 				this.paginationService.setPagination(response.page, response.totalDocs, response.limit);
 				scrollTo();
-			});
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 	setUpLoadSharedApplications(): void {
 		const queryParams = this.route.snapshot.queryParams;

@@ -35,9 +35,9 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 	<div class="d-flex flex-column row-gap-2 mt-3">
-		<ng-container *ngIf="sharedApplicationsList">
+		<ng-container *ngIf="sharedApplicationsList?.docs?.length">
 			<hyr-primary-card-wrapper
-				*ngFor="let sharedApplication of sharedApplicationsList.docs"
+				*ngFor="let sharedApplication of sharedApplicationsList?.docs"
 				[withPadding]="false"
 			>
 				<ng-template #headerTemplate>
@@ -244,6 +244,10 @@
 <ng-template #empty>
 	<p class="text-color">{{ 'others.not_found' | translate }}</p>
 </ng-template>
+<hyr-no-results-found
+	*ngIf="!isLoading && !sharedApplicationsList?.docs?.length"
+	[noResultsFound]="!isLoading && !sharedApplicationsList?.docs?.length"
+></hyr-no-results-found>
 <div class="w-100">
 	<hyr-pagination
 		(valueChange)="changePage($event)"
