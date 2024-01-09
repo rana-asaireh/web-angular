@@ -28,6 +28,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	@Output() editModalClicked = new EventEmitter();
 	@Output() actionClicked = new EventEmitter();
 	Array = Array;
+	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
 	COMPOSITE = COMPOSITE;
 	constructor(public modalService: NgbModal, private websiteSettingsService: WebsiteSettingsService) {}
 
@@ -85,7 +86,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 				title: 'job_seeker.other_information',
 				fields: [],
 				apiCallKey: 'customSection',
-				EditModalButtonType: 'perCard',
+				editModalButtonType: 'perCard',
 				section: 'custom_fields',
 			};
 			this.customSection.forEach(section => {

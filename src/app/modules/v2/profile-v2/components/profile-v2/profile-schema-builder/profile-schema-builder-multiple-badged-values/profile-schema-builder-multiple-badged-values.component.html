@@ -10,7 +10,7 @@
 				{{ schemaUtils.pipe[field?.formatterKey || 'text'](subfield) | translate }}
 			</p>
 			<hyr-button
-				*ngIf="canEdit && schema.EditModalButtonType === 'perCard'"
+				*ngIf="canEdit && schema.editModalButtonType === 'perCard'"
 				icon="ri-pencil-fill"
 				type="btn-outline-dark"
 				(clicked)="openModalButtonClicked.emit({schema})"

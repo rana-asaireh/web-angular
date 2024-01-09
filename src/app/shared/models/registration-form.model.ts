@@ -40,5 +40,5 @@ export interface Schema extends RegistrationFormSection {
 	customView?: ProfileSchemaBuilderCustomView;
 	section?: string;
 	apiCallKey: string;
-	EditModalButtonType: 'section' | 'perCard';
+	editModalButtonType: 'section' | 'perCard';
 }

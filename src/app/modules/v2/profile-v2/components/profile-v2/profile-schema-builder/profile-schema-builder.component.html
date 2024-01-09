@@ -2,7 +2,7 @@
 	<div class="d-flex justify-content-between mt-2 mb-3 align-items-baseline">
 		<h5 class="fs-18" *ngIf="schema?.title">{{ schema!.title | translate }}</h5>
 		<hyr-button
-			*ngIf="canEdit && schema.EditModalButtonType === 'section'"
+			*ngIf="canEdit && schema.editModalButtonType === 'section'"
 			icon="ri-pencil-fill"
 			type="btn-outline-dark"
 			(clicked)="openModal(schema, index)"
@@ -47,6 +47,7 @@
 														[canEdit]="canEdit"
 														[compositeField]="field"
 														[compositeIndex]="index === 0 && childIndex === 0 ? index : -1"
+														[INPUT_BUILDER_TYPES]="INPUT_BUILDER_TYPES"
 														(openModalButtonClicked)="openModal($event.schema, index)"
 													>
 													</hyr-profile-schema-builder-singular>
@@ -72,6 +73,7 @@
 											[field]="field"
 											[fields]="fields"
 											[fieldValue]="fieldValue"
+											(openModalButtonClicked)="openModal($event.schema, index)"
 										></hyr-profile-schema-builder-multiple-badged-values>
 									</ng-template>
 								</ng-template>
@@ -132,7 +134,7 @@
 													class="text-color d-inline-block text-wrap"
 													*ngIf="
 														customViewFields?.formatterKey &&
-														customViewFields?.formatterKey !== 'date' &&
+														customViewFields?.formatterKey !== INPUT_BUILDER_TYPES.DATE &&
 														!customViewFields.isList &&
 														!checkIfHiddenField(field)
 													"
@@ -147,7 +149,7 @@
 													class="text-color d-inline-block text-wrap"
 													*ngIf="
 														customViewFields?.formatterKey &&
-														customViewFields?.formatterKey === 'date' &&
+														customViewFields?.formatterKey === INPUT_BUILDER_TYPES.DATE &&
 														!customViewFields.isList &&
 														!checkIfHiddenField(field)
 													"

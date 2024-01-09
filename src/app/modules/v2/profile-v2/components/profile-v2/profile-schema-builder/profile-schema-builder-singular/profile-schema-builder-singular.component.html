@@ -9,7 +9,7 @@
 		<hyr-button
 			*ngIf="
 				canEdit &&
-				((schema.EditModalButtonType === 'perCard' && !isComposite) || (isComposite && compositeIndex === 0))
+				((schema.editModalButtonType === 'perCard' && !isComposite) || (isComposite && compositeIndex === 0))
 			"
 			class="mb-2"
 			icon="ri-pencil-fill"
@@ -17,7 +17,7 @@
 			(clicked)="openModalClicked()"
 		></hyr-button>
 	</div>
-	<p class="text-color" *ngIf="field.type === 'date'">
+	<p class="text-color" *ngIf="field.type === INPUT_BUILDER_TYPES?.DATE">
 		<ng-container
 			[ngTemplateOutlet]="value"
 			[ngTemplateOutletContext]="{ $implicit: schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) }"
@@ -25,13 +25,13 @@
 	</p>
 	<p
 		[ngClass]="[
-			field.type === 'upload' && !!fieldValue ? 'text-info cursor-pointer' : 'text-color',
+			field.type === INPUT_BUILDER_TYPES?.UPLOAD && !!fieldValue ? 'text-info cursor-pointer' : 'text-color',
 			isComposite ? 'mb-0' : ''
 		]"
-		*ngIf="field.type !== 'date'"
+		*ngIf="field.type !== INPUT_BUILDER_TYPES?.DATE"
 		class="text-wrap"
 		(click)="
-			field.type === 'upload' &&
+			field.type === INPUT_BUILDER_TYPES?.UPLOAD &&
 			actionButtonClicked.emit({action:'downloadFile', fieldValue})"
 	>
 		<ng-container

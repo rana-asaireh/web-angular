@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ActionButtonClickedType, SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { Profile } from '@shared/models/profile.model';
@@ -21,18 +22,19 @@ export class ProfileSchemaBuilderSingularComponent {
 	@Input() compositeField?: DynamicInput;
 	@Input() canEdit?: boolean;
 	@Input() compositeIndex = -1;
+	@Input() INPUT_BUILDER_TYPES?: typeof INPUT_BUILDER_TYPES;
 	@Output() actionButtonClicked = new EventEmitter<ActionButtonClickedType>();
 	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
 	constructor() {}
 
 	openModalClicked(): void {
-		let cloned_schema = JSON.parse(JSON.stringify(this.schema));
+		let clonedSchema = JSON.parse(JSON.stringify(this.schema));
 		if (this.isComposite) {
-			cloned_schema = { ...cloned_schema, fields: [this.compositeField] };
+			clonedSchema = { ...clonedSchema, fields: [this.compositeField] };
 		} else {
-			cloned_schema = { ...cloned_schema, fields: [this.field] };
+			clonedSchema = { ...clonedSchema, fields: [this.field] };
 		}
-		this.openModalButtonClicked.emit({ schema: cloned_schema });
+		this.openModalButtonClicked.emit({ schema: clonedSchema });
 	}
 	checkIfVideo(fieldValue: string): boolean {
 		if (fieldValue && typeof fieldValue === 'string') {

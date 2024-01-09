@@ -53,7 +53,7 @@ export class ProfileSchemaService {
 		return [
 			{
 				title: 'job_seeker.professional_experience',
-				EditModalButtonType: 'section',
+				editModalButtonType: 'section',
 				fields: [
 					{
 						key: 'sector_experience',
@@ -195,7 +195,7 @@ export class ProfileSchemaService {
 			},
 			{
 				title: 'job_seeker.personal_information',
-				EditModalButtonType: 'section',
+				editModalButtonType: 'section',
 				fields: [
 					{
 						key: 'nationality',
@@ -440,7 +440,7 @@ export class ProfileSchemaService {
 			{
 				title: 'job_seeker.work_experiences',
 				section: 'work_experiences',
-				EditModalButtonType: 'section',
+				editModalButtonType: 'section',
 				fields: [
 					{
 						key: 'work_experiences',
@@ -661,7 +661,7 @@ export class ProfileSchemaService {
 			},
 			{
 				title: 'job_seeker.summary',
-				EditModalButtonType: 'section',
+				editModalButtonType: 'section',
 
 				fullWidth: true,
 				apiCallKey: 'summary',
@@ -670,7 +670,7 @@ export class ProfileSchemaService {
 			{
 				title: 'job_seeker.education',
 				section: 'education_information',
-				EditModalButtonType: 'section',
+				editModalButtonType: 'section',
 				fields: [
 					{
 						key: 'education_information',
@@ -833,7 +833,7 @@ export class ProfileSchemaService {
 			{
 				title: 'job_seeker.certificates',
 				section: 'certificates',
-				EditModalButtonType: 'section',
+				editModalButtonType: 'section',
 
 				fields: [
 					{
@@ -914,7 +914,7 @@ export class ProfileSchemaService {
 			},
 			{
 				title: 'job_seeker.tags',
-				EditModalButtonType: 'section',
+				editModalButtonType: 'section',
 
 				section: 'tags',
 				fields: [
