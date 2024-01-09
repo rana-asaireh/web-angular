@@ -184,7 +184,7 @@
     "selected_jobs":"Selected Jobs",
     "offer_details":"Offer Details",
     "current_hiring_status":"Current Hiring Status",
-    "recently_added_jobs":"Recently Added Jobs",
+    "recently_added_jobs_v1":"Recently Added Jobs",
     "soon_to_expire_jobs":"Soon To Expire Jobs",
     "expires_on":"Expires On",
     "created_on":"Created On",
