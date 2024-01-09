@@ -8,6 +8,8 @@ import {
 	ComponentRef,
 	OnDestroy,
 	DoCheck,
+	Output,
+	EventEmitter,
 } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LogoComponent } from '@shared/components/logo/logo.component';
@@ -18,6 +20,7 @@ import { StandardEvaluationFormComponent } from './standard-evaluation/standard-
 	template: '',
 })
 export class ContentViewerComponent implements OnDestroy, DoCheck {
+	@Output() totalScoreChanged = new EventEmitter();
 	private hostElement: HTMLElement;
 	private embeddedComponentFactories: Map<string, ComponentFactory<any>> = new Map();
 	private embeddedComponents: ComponentRef<any>[] = [];
@@ -77,6 +80,9 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 						embeddedComponent.instance.evaluationFormScore = content.inputs.evaluationFormScore;
 						embeddedComponent.instance.showComment = content.inputs.showComment;
 						embeddedComponent.instance.hideQuestionWeight = content.inputs.hideQuestionWeight;
+						embeddedComponent.instance.totalScoreEvent.subscribe((value: number) => {
+							this.totalScoreChanged.emit(value);
+						});
 						embeddedComponent.instance.evaluationFormGeneralCommentsRequired =
 							content.inputs.evaluationFormGeneralCommentsRequired;
 					} else {
