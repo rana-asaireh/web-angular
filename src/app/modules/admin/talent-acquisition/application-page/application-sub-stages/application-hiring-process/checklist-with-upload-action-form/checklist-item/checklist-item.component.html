@@ -12,14 +12,12 @@
 						label="talent_acquisition.view"
 						type="btn-secondary"
 						(clicked)="viewFile()"
-						size="btn-md"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.confirm"
 						(clicked)="checklistItemApproval(true)"
 						*ngIf="editableMode && canConfirm()"
 						type="btn-secondary"
-						size="btn-md"
 					></hyr-button>
 
 					<!-- rejected action allows lower role to re upload doc -->
@@ -28,11 +26,9 @@
 						(clicked)="checklistItemApproval(true)"
 						type="btn-green-light"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-						size="btn-md"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.reject"
-						size="btn-md"
 						(clicked)="showChecklistItemRejectionModal()"
 						type="btn-pink-light"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
@@ -53,7 +49,6 @@
 				type="btn-secondary"
 				(clicked)="viewDefaultDocument()"
 				class="mr-1"
-				size="btn-md"
 				icon="ri-download-line"
 				label="talent_acquisition.download_template"
 			>
@@ -96,19 +91,16 @@
 						*ngIf="editableMode && enabledChecklistItem && item.input_definition?.type !== DYNAMIC_DOCUMENT"
 						(clicked)="onSaveClicked()"
 						label="talent_acquisition.save"
-						size="btn-md"
 						[disabled]="(isVisaDropdown && isCandidate) || isLoading || !editableMode"
 						type="btn-secondary"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.approve"
-						size="btn-md"
 						type="btn-green-light"
 						(clicked)="checklistItemApproval(true)"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
 					></hyr-button>
 					<hyr-button
-						size="btn-md"
 						label="talent_acquisition.reject"
 						type="btn-pink-light"
 						(clicked)="showChecklistItemRejectionModal()"
@@ -125,13 +117,11 @@
 							(canDoActionOnJobApplication || this.isCandidate)
 						"
 						(clicked)="openDynamicDocumentModal()"
-						size="btn-md"
 						type="btn-secondary"
 						label="talent_acquisition.fill"
 					></hyr-button>
 					<hyr-button
 						*ngIf="canViewDynamicDocument()"
-						size="btn-md"
 						(clicked)="viewFile()"
 						label="talent_acquisition.view"
 						type="btn-secondary"
@@ -241,7 +231,6 @@
 </div>
 <ng-template #showApproversButton>
 	<hyr-button
-		size="btn-md"
 		*ngIf="this.itemValue && this.currentUserObject?.type !== USER_TYPES.JOB_SEEKER && haveApprovers"
 		label="talent_acquisition.show_approvers"
 		type="btn-secondary"
