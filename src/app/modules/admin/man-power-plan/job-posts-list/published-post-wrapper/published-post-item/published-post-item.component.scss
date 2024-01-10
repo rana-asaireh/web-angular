@@ -14,3 +14,10 @@
 		max-width: 100px;
 	}
 }
+
+:host-context([dir='rtl']) {
+	.job-card-border {
+		border-left: 0;
+		border-right: 1px solid $border-color;
+	}
+}
