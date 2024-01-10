@@ -98,7 +98,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 			);
 			this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		});
-		this.getJobstitlesList();
+		this.getJobsTitlesList();
 	}
 
 	yearChanged(event: any, apiUrl: string): void {
@@ -117,7 +117,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		this.dashboardV2Service.templateApi(this.apisUrl.requisitionCalculation, params, 'requisitionCalculation');
 	}
 
-	getJobstitlesList(event?: { data: { term: string } }): void {
+	getJobsTitlesList(event?: { data: { term: string } }): void {
 		this.dashboardV2Service
 			.getJobstitles({
 				term: event?.data?.term || '',
