@@ -62,6 +62,7 @@
 			type="btn-secondary"
 			(clicked)="openActionModal(actionType, false)"
 			size="btn-lg"
+			[disabled]="isActionButtonDisabled"
 		>
 		</hyr-button>
 		<hyr-button
