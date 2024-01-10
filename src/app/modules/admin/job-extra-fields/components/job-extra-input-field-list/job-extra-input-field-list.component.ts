@@ -53,7 +53,6 @@ export class JobExtraInputFieldListComponent implements OnInit {
 			this.searchQuery = { term: queryParams?.term || '', status: this.selectedFilter };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-
 			this.getJobExtraFieldsList();
 		});
 	}
@@ -76,11 +75,7 @@ export class JobExtraInputFieldListComponent implements OnInit {
 			.subscribe(
 				data => {
 					this.jobExtraFieldsList = data;
-					this.paginationService.setPagination(
-						this.paginationService.pagination.page,
-						data.totalDocs,
-						data.limit,
-					);
+					this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 					this.isLoading = false;
 				},
 				() => {

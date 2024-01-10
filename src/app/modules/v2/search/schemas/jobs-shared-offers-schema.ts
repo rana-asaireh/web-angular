@@ -49,6 +49,7 @@ export const jobsSharedOffersSchema: FiltersSchema[] = [
 					translationsPrefix: 'talent_acquisition',
 					hideTopLabel: true,
 					isFilterField: true,
+					canClearAll: false,
 				},
 				key: 'status',
 				label: 'status',

@@ -799,7 +799,7 @@ export class JobAnalyticsComponent implements OnInit {
 					options: data.docs?.map(item => {
 						return {
 							_id: item._id,
-							option: item?.translations?.[this.currentLang]?.title || item.title,
+							option: item?.translations?.[this.currentLang]?.title || item?.basic_details?.title,
 						};
 					}),
 				};
