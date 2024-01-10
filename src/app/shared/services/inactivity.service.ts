@@ -32,7 +32,6 @@ export class InactivityService {
 		if (this.documentClickSubscription) {
 			this.documentClickSubscription.unsubscribe();
 		}
-		localStorage.removeItem('lastActivityTime');
 		this.currentUserService.logoutAndRedirect();
 	}
 }

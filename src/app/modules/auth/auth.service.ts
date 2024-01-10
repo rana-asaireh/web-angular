@@ -23,7 +23,6 @@ export class AuthService {
 	httpOptions = {
 		headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 	};
-	websiteSettings!: WebsiteSettings;
 	msalAuthChannel: BroadcastChannel | null = null;
 	msalLoginWindow: any;
 	zoomChannel: BroadcastChannel | null = null;
