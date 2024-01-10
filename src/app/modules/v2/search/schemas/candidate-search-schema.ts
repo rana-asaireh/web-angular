@@ -506,7 +506,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
 				dataSource: 'keyTalent',
@@ -517,11 +517,10 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
-					dropDownApiSearchDisabled: true,
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'performance_result',
 				label: 'latest_evaluation_rating',
 				dataSource: 'evaluationRating',
@@ -532,7 +531,6 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
-					dropDownApiSearchDisabled: true,
 				},
 			},
 			{

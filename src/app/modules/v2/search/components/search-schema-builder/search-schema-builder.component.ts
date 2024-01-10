@@ -274,9 +274,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.resetSearch.emit(event);
 	}
 	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {
-		if (!event?.filterInput?.schemaConfig?.dropDownApiSearchDisabled) {
-			this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
-		}
+		this.loadingUnElasticData(event?.data?.term || '', event.filterInput, event.filterInput?.dataSource, false);
 	}
 
 	loadingUnElasticData(name = '', filterInput: DynamicInput, filterName: string = '', loadMoreContent = false): any {

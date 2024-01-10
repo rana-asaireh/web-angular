@@ -121,6 +121,7 @@ export interface DynamicInputConfigs {
 	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
 	horizontalOn?: breakPoints;
 	dateType?: 'range' | 'single';
+	isSearchableByApiDisabled?: boolean;
 }
 
 export interface Validations {
@@ -202,5 +203,4 @@ export interface SchemaConfig {
 	isSearchable?: boolean;
 	deleteParamsWithPrefix?: string;
 	countryKey?: string;
-	dropDownApiSearchDisabled?: boolean;
 }
