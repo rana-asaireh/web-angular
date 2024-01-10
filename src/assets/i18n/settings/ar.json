@@ -843,6 +843,7 @@
 
         },
         "evaluation_form": {
+            "maximum_weight_value_massage" : "يجب أن يكون أكبر قيمة للوزن {{value}} أو أقل",
             "skip": "تخطي",
             "this_question_was_not_included": "هذا السؤال لم يدخل في حساب النتيجة",
             "select_category": "اختر الفئة",
