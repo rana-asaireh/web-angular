@@ -1,4 +1,7 @@
-<div class="d-flex flex-column flex-wrap fs-16" [ngClass]="[isProfile ? ' row-gap-1' : 'items-container row-gap-3']">
+<div
+	class="d-flex flex-column flex-wrap text-left fs-16"
+	[ngClass]="[isProfile ? ' row-gap-1' : 'items-container row-gap-3']"
+>
 	<div class="d-flex flex-column row-gap-1">
 		<div [ngClass]="[isProfile ? 'text-headings' : 'text-color']" class="font-weight-bold">
 			{{ 'candidate_search.current_last_project_v1' | translate }}
