@@ -87,8 +87,10 @@
 					</tbody>
 				</table>
 			</div>
-			<div *ngIf="loading" class="w-100 d-flex justify-content-center mt-2">
-				<hyr-btn-spinner></hyr-btn-spinner>
+			<div class="w-100 d-flex justify-content-center mt-2">
+				<div class="position-absolute" *ngIf="loading">
+					<hyr-btn-spinner></hyr-btn-spinner>
+				</div>
 			</div>
 			<hyr-no-results-found
 				[noResultsFound]="!loading && !rows.length"
