@@ -44,7 +44,10 @@ export class DashboardV2Service {
 	showApplicationsByHiringManager = false;
 
 	openJobApplicationsModal(title: string): NgbModalRef {
-		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
+		const modal = this.modalReference.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
 		modal.componentInstance.title = title;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_v1';
 		modal.componentInstance.columns = [
@@ -206,7 +209,10 @@ export class DashboardV2Service {
 	}
 
 	openJobDetailsModal(title: string): NgbModalRef {
-		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
+		const modal = this.modalReference.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
 		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.columns = [
@@ -315,7 +321,10 @@ export class DashboardV2Service {
 		});
 	}
 	openRejectedOffersModal(): NgbModalRef {
-		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
+		const modal = this.modalReference.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
 		modal.componentInstance.title = 'dashboard.rejected_offers';
 		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.searchKey = 'job_title';

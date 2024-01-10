@@ -55,55 +55,58 @@
 			</div>
 		</div>
 		<div class="mx-n4 pt-3">
-			<table class="w-100 table m-0">
-				<thead>
-					<tr class="border-bottom border-top">
-						<th
-							class="col-auto px-4 align-baseline text-headings fs-12 border-0"
-							*ngFor="let column of columns"
-						>
-							{{ column.header | translate }}
-						</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr *ngFor="let row of rows" class="border-top border-bottom">
-						<td
-							*ngFor="let column of columns"
-							class="col-auto px-4 fs-12 align-middle word-break-all border-0"
-						>
-							<span *ngIf="!row[column.key]?.isButton">{{ row[column.key] }}</span>
-							<div class="d-flex" *ngIf="row[column.key]?.isButton">
-								<hyr-button
-									size="btn-sm"
-									type="btn-outline-dark"
-									[icon]="row[column.key].icon"
-									(clicked)="row[column.key].clicked()"
-								></hyr-button>
-							</div>
-						</td>
-					</tr>
-					<tr *ngIf="loading">
-						<td [attr.colspan]="columns.length" class="text-center border-0">
-							<hyr-btn-spinner></hyr-btn-spinner>
-						</td>
-					</tr>
-				</tbody>
-			</table>
+			<div class="overflow-auto border-top border-bottom">
+				<table class="w-100 table-container m-0">
+					<thead>
+						<tr>
+							<th
+								*ngFor="let column of columns"
+								scope="col"
+								class="heading-color table-header-item text-capitalize"
+							>
+								<div class="fs-12 width-max-content">
+									{{ column.header | translate }}
+								</div>
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr *ngFor="let row of rows" class="table-row">
+							<td *ngFor="let column of columns" class="text-color fs-12 line-break-auto">
+								<span *ngIf="!row[column.key]?.isButton">{{ row[column.key] }}</span>
+								<div class="d-flex" *ngIf="row[column.key]?.isButton">
+									<hyr-button
+										size="btn-sm"
+										type="btn-outline-dark"
+										[icon]="row[column.key].icon"
+										(clicked)="row[column.key].clicked()"
+									></hyr-button>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="w-100 d-flex justify-content-center mt-2">
+				<div class="position-absolute" *ngIf="loading">
+					<hyr-btn-spinner></hyr-btn-spinner>
+				</div>
+			</div>
 			<hyr-no-results-found
 				[noResultsFound]="!loading && !rows.length"
 				*ngIf="!loading && !rows.length"
 				[withMinVH100]="false"
 			>
 			</hyr-no-results-found>
+
 			<hyr-pagination
-				*ngIf="rows.length"
 				(valueChange)="changePage($event)"
 				[page]="pagination.page"
 				[collectionSize]="pagination.collectionSize"
 				[pageSize]="pagination.pageSize"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 				[maxSize]="5"
+				[isWithScrollTo]="false"
 			></hyr-pagination>
 		</div>
 	</ng-template>

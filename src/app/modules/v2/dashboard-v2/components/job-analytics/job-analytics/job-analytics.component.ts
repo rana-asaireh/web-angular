@@ -520,7 +520,6 @@ export class JobAnalyticsComponent implements OnInit {
 	}
 
 	initApplications(): void {
-		this.modal.componentInstance.pagination = this.pagination;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { internal: true, searchInput: 'email' };
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
@@ -560,10 +559,11 @@ export class JobAnalyticsComponent implements OnInit {
 						this.modal.componentInstance.rows = this.dashboardV2Service.mapApplicationsToDashboardColumns(
 							data,
 						);
-						this.modal.componentInstance.loading = false;
 						this.pagination.page = params.page || 1;
 						this.pagination.collectionSize = data.hits.total.value;
 						this.pagination.pageSize = 10;
+						this.modal.componentInstance.pagination = this.pagination;
+						this.modal.componentInstance.loading = false;
 					}
 				},
 				() => {
@@ -573,7 +573,6 @@ export class JobAnalyticsComponent implements OnInit {
 	}
 
 	initJobDetails(status: string): void {
-		this.modal.componentInstance.pagination = this.pagination;
 		this.modal.componentInstance.path = apiPaths.dashboard.exportJobPostDetailsToExcel.replace('{status}', status);
 		this.modal.componentInstance.paramInput = { searchInput: 'name' };
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
@@ -597,10 +596,10 @@ export class JobAnalyticsComponent implements OnInit {
 						this.modal.componentInstance.rows = this.dashboardV2Service.mapJobsDetailsToDashboardColumns(
 							elastic,
 						);
-
 						this.pagination.page = params?.page || 1;
 						this.pagination.collectionSize = elastic?.hits?.total?.value;
 						this.pagination.pageSize = 10;
+						this.modal.componentInstance.pagination = this.pagination;
 						this.modal.componentInstance.loading = false;
 					}
 				},
@@ -651,10 +650,11 @@ export class JobAnalyticsComponent implements OnInit {
 					this.modal.componentInstance.rows = this.dashboardV2Service.mapRejectedOffersToDashboardColumns(
 						data,
 					);
-					this.modal.componentInstance.loading = false;
 					this.pagination.page = params.page || 1;
 					this.pagination.collectionSize = data.totalDocs;
 					this.pagination.pageSize = 10;
+					this.modal.componentInstance.pagination = this.pagination;
+					this.modal.componentInstance.loading = false;
 				}
 			},
 			() => {
