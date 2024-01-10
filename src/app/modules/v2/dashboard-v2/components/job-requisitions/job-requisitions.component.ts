@@ -97,8 +97,8 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 				data.requisitionCalculation?.data.limit,
 			);
 			this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
-			this.getJobstitlesList();
 		});
+		this.getJobstitlesList();
 	}
 
 	yearChanged(event: any, apiUrl: string): void {
