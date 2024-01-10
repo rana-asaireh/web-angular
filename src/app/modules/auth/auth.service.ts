@@ -582,15 +582,14 @@ export class AuthService {
 		return this.http.get<CryptoSettings>(apiPaths.auth.getCryptoSettings);
 	}
 
-	encryptValue(value: string, cryptoSettings: CryptoSettings): string {
+	encryptValue(data: { value: string; cryptoSettings: CryptoSettings }): string {
+		console.log(data.value);
 		return crypto
 			.publicEncrypt(
 				{
-					key: Buffer.from(cryptoSettings.public_key).toString(),
-					padding: cryptoSettings.padding,
-					oaepHash: 'sha1',
+					key: Buffer.from(data.cryptoSettings.public_key).toString(),
 				},
-				Buffer.from(value, 'utf-8'),
+				Buffer.from(data.value, 'utf-8'),
 			)
 			.toString('base64');
 	}

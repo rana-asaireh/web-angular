@@ -98,11 +98,14 @@ export class JobseekerSignupComponent implements OnInit {
 
 	encryptPasswords(signupData: SignupData): void {
 		this.authService.getCryptoSettings().subscribe(encryptionSettings => {
-			signupData.password = this.authService.encryptValue(signupData.password, encryptionSettings);
-			signupData.password_confirmation = this.authService.encryptValue(
-				signupData.password_confirmation,
-				encryptionSettings,
-			);
+			signupData.password = this.authService.encryptValue({
+				value: signupData.password,
+				cryptoSettings: encryptionSettings,
+			});
+			signupData.password_confirmation = this.authService.encryptValue({
+				value: signupData.password_confirmation,
+				cryptoSettings: encryptionSettings,
+			});
 
 			this.signupJobseeker(signupData);
 		});
