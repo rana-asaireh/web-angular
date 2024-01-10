@@ -109,24 +109,31 @@ export class MyJobAssessmentStageComponent implements OnInit {
 		this.router.navigate([`/job-seeker/assessments/${this.submission._id}`]);
 	}
 
-	canStartAssessment(): boolean {
+	canStartAssessmentSubmissionStatus(): boolean {
 		if (
 			this.submission.status !== SUBMISSION_STATUS.ACCEPTED &&
 			this.submission.status !== SUBMISSION_STATUS.STARTED
 		) {
 			return false;
 		}
+		return true;
+	}
 
+	canStartAssessment(): boolean {
 		const currentDate = new Date();
 		const startDate = new Date(this.submission.start_time);
 		const endDate = new Date(this.submission.end_time);
 
-		return currentDate.getTime() >= startDate.getTime() && currentDate.getTime() <= endDate.getTime();
+		return (
+			this.canStartAssessmentSubmissionStatus() &&
+			currentDate.getTime() >= startDate.getTime() &&
+			currentDate.getTime() <= endDate.getTime()
+		);
 	}
 
-	isAssessmentExpired(): boolean {
+	canShowStartAssessmentButton(): boolean {
 		const currentDate = new Date();
 		const endDate = new Date(this.submission.end_time);
-		return currentDate.getTime() >= endDate.getTime();
+		return this.canStartAssessmentSubmissionStatus() && currentDate.getTime() < endDate.getTime();
 	}
 }
