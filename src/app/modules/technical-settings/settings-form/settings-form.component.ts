@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnChanges, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -46,7 +46,7 @@ import spacetime from 'spacetime';
 	templateUrl: './settings-form.component.html',
 	styleUrls: ['./settings-form.component.scss'],
 })
-export class SettingsFormComponent implements OnInit {
+export class SettingsFormComponent implements OnInit, OnChanges {
 	formGroup!: FormGroup;
 	meetingSetting: OnlineMeetingOption | object = {};
 	showEnableLineScoreEvaluationForm!: boolean;
@@ -622,6 +622,17 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	disableRefresherToken: DynamicInput = {
+		key: 'disable_refresher_token',
+		label: 'technical_settings.session_timeout_controls',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold',
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
 	targetedOrgStructureEnabled: DynamicInput = {
 		key: 'targeted_org_structure_enabled',
 		label: 'technical_settings.targeted_org_structure_enabled',
@@ -1065,6 +1076,20 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	defaultNumberOfTimeTokenExpired: DynamicInput = {
+		key: 'token_expired_time',
+		label: 'technical_settings.token_expired_time_in_minutes',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		answer: ['60'],
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+		},
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 1,
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1081,6 +1106,12 @@ export class SettingsFormComponent implements OnInit {
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
 	) {}
+	ngOnChanges(): void {
+		console.log(this.formGroup.value?.disable_refresher_token);
+		if (this.formGroup.value?.disable_refresher_token) {
+			this.formGroup.controls[this.defaultNumberOfTimeTokenExpired.key].patchValue(60);
+		}
+	}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -1283,6 +1314,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
 			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
 			formValue.login_and_signup_section_visibility = websiteSettings?.login_and_signup_section_visibility;
+			formValue.disable_refresher_token = websiteSettings?.disable_refresher_token;
+			this.defaultNumberOfTimeTokenExpired.answer = [websiteSettings?.token_expired_time?.toString() || '60'];
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
@@ -1315,6 +1348,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
 			formValue.allow_skip_evaluation_question = websiteSettings.allow_skip_evaluation_question;
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
+			formValue.token_expired_time = websiteSettings.token_expired_time;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
 			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
 
@@ -1623,6 +1657,7 @@ export class SettingsFormComponent implements OnInit {
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
 				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
 				login_and_signup_section_visibility: this.formGroup.value.login_and_signup_section_visibility,
+				disable_refresher_token: !!this.formGroup.value.disable_refresher_token,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
@@ -1700,6 +1735,9 @@ export class SettingsFormComponent implements OnInit {
 					.upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required: this.formGroup.value
 					.evaluation_form_general_comments_required,
+				token_expired_time: !!this.formGroup.value.disable_refresher_token
+					? this.formGroup.value.token_expired_time
+					: 60,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

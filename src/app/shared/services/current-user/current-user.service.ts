@@ -19,6 +19,7 @@ import {
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { InactivityService } from '../inactivity.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -45,6 +46,7 @@ export class CurrentUserService {
 		private injector: Injector,
 		private http: HttpClient,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private inactivityService: InactivityService,
 	) {
 		setTimeout(() => {
 			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
@@ -198,6 +200,7 @@ export class CurrentUserService {
 	clearUserDataAndSessionFromLocalStorage(): void {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
+		this.inactivityService.cleanUpService();
 	}
 
 	/**
@@ -263,6 +266,7 @@ export class CurrentUserService {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('routeToRedirect');
+		this.inactivityService.cleanUpService();
 	}
 
 	logoutAndRedirect(): void {

@@ -198,6 +198,8 @@
         "upload_cv_educational_qualification_required":" تحميل السيرة الذاتية - المؤهل التعليمي مطلوب",
         "upload_cv_years_of_experience_required":"تحميل السيرة الذاتية - سنوات الخبرة مطلوبة",
         "upload_cv_expected_salary_percentage_range_enabled":"تحميل السيرة الذاتية - تفعيل نطاق نسبة الراتب الشهري المتوقع",
-        "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة"
+        "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة",
+         "session_timeout_controls":"تسجيل الخروج التلقائي بعد انتهاء الجلسة",
+         "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق"
     }
 }
