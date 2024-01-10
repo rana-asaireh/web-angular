@@ -183,7 +183,7 @@
         "selected_jobs":"الوظائف المختارة",
         "offer_details":"تفاصيل العرض",
         "current_hiring_status":"حالة التوظيف الحالية",
-        "recently_added_jobs":"الوظائف المضافة حديثاً",
+        "recently_added_jobs_v1":"الوظائف المضافة حديثًا",
         "soon_to_expire_jobs":"وظائف على وشك الانتهاء",
         "expires_on":"تنتهي صلاحيته في",
         "created_on":"أُنشئ في",
