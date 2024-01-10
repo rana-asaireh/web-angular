@@ -145,6 +145,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 			const position = Math.round(((updatedEvent.event - min) / (max - min)) * 100);
 			const positionOffset = Math.round((16 * position) / 100) - 16 / 2;
 			const precisePosition = `${position}%  -  ${positionOffset}px `;
+			const lengthOfTooltipNumber = tooltip?.nativeElement?.innerText?.length;
 			if (updatedEvent.tooltipType === 'Left') {
 				if (isLtr) {
 					tooltip.nativeElement.style.left = 'calc((' + precisePosition + ') - 1rem)';
@@ -158,10 +159,12 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 				this.leftBar = 'calc(' + precisePosition + ')';
 			} else {
 				if (isLtr) {
-					tooltip.nativeElement.style.left = 'calc((' + precisePosition + ') - 1.1rem)';
+					tooltip.nativeElement.style.left =
+						'calc((' + precisePosition + ') - 1.' + lengthOfTooltipNumber + 'rem)';
 					tooltip.nativeElement.style.right = 'unset';
 				} else {
-					tooltip.nativeElement.style.right = 'calc((' + precisePosition + ') - 1.1rem)';
+					tooltip.nativeElement.style.right =
+						'calc((' + precisePosition + ') - (0.9rem + 0.' + lengthOfTooltipNumber + 'rem)';
 				}
 				this.rightBar = 'calc(' + precisePosition + ')';
 			}
