@@ -582,10 +582,9 @@ export class StageFormComponent implements OnInit {
 	}
 	deleteCategory(index: number): void {
 		this.openDeleteConfirmation(
-			this.categories[index].deleted ? this.translate.instant('Restore') : this.translate.instant('Delete'),
-			this.categories[index].deleted
-				? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore')
-				: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
+			this.translate.instant('others.delete'),
+
+			this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
 		).result.then(
 			() => {
 				if (this.stageDetails?._id) {
@@ -703,12 +702,9 @@ export class StageFormComponent implements OnInit {
 	deleteCheckListItem(category: ActionCategory, index: number): void {
 		if (category.check_list) {
 			this.openDeleteConfirmation(
-				category.check_list[index].deleted
-					? this.translate.instant('Restore')
-					: this.translate.instant('Delete'),
-				category.check_list[index].deleted
-					? this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_restore')
-					: this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
+				this.translate.instant('others.delete'),
+
+				this.translate.instant('settings.stages_builder.are_you_sure_you_want_to_delete'),
 			).result.then(
 				() => {
 					if (this.stageDetails?._id && category.check_list) {
