@@ -211,7 +211,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isDisabled: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
-							const isShown = option?.filterConfig?.isCheckBoxShown;
+							const isShown = option?.schemaConfig?.isCheckBoxShown;
 							return {
 								key: option._id,
 								value: option.option,
