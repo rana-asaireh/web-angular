@@ -44,7 +44,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		key: 'recruiters',
 		label: '',
 		value: '',
-		placeholder: 'man_power_plan.recruiters',
+		placeholder: 'man_power_plan.recruiters_v2',
 		options: [],
 		config: {
 			hideTopLabel: true,
@@ -60,6 +60,8 @@ export class AddRecruiterModalComponent implements OnInit {
 	};
 	currentUserLanguage = '';
 	isLoading = false;
+	isSubmitting = false;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
@@ -102,6 +104,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	loadAllJobs(reason?: string): void {
+		this.isLoading = true;
 		this.jobPostListService
 			.getAllPendingJobs({
 				ids: [],
@@ -109,10 +112,16 @@ export class AddRecruiterModalComponent implements OnInit {
 				fetch_only: true,
 				...(reason && { reason }),
 			})
-			.subscribe(responses => {
-				this.jobPostList = responses;
-				this.checkIfJobsExcluded();
-			});
+			.subscribe(
+				responses => {
+					this.jobPostList = responses;
+					this.checkIfJobsExcluded();
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	get orgStructureRecruiters(): FormArray {
@@ -175,7 +184,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		});
 	}
 	onSubmit(): void {
-		this.isLoading = true;
+		this.isSubmitting = true;
 		if (this.bulkApprove) {
 			this.prepareApiDataForBulkApprove();
 			this.jobPostListService
@@ -186,9 +195,8 @@ export class AddRecruiterModalComponent implements OnInit {
 					() => {
 						this.activeModal.close(1);
 					},
-					() => {},
 					() => {
-						this.isLoading = false;
+						this.isSubmitting = false;
 					},
 				);
 		} else {
@@ -196,9 +204,8 @@ export class AddRecruiterModalComponent implements OnInit {
 				() => {
 					this.activeModal.close(1);
 				},
-				() => {},
 				() => {
-					this.isLoading = false;
+					this.isSubmitting = false;
 				},
 			);
 		}

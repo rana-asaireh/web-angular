@@ -5,6 +5,9 @@ export const USER_TYPES = {
 	SYSTEM: 'SystemUser',
 	OFFICER: 'Officer',
 };
+export const LOGIN_USER_TYPES = {
+	ADMIN: 'admin-login',
+};
 export const DEFAULT_USER_LOGO_CLASS = 'person_outline';
 export const IN_CHARGE = {
 	RECRUITER: 'Recruiter',

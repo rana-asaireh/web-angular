@@ -23,12 +23,11 @@ export class InputsGeneratorService extends InputBase<string> {
 		}
 		if (input?.validation?.max && input?.type !== 'number') {
 			validators.push(Validators.maxLength(input.validation?.max));
+		} else if (input.controlType === 'textbox') {
+			validators.push(Validators.maxLength(256));
 		}
 		if (input?.type === 'email') {
 			validators.push(Validators.email);
-		}
-		if (input.controlType === 'textbox') {
-			validators.push(Validators.maxLength(256));
 		}
 		// push string limit validator and no spaces only validator
 		validators.push(this.noSpacesOnly);

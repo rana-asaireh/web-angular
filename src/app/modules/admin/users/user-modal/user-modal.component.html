@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()" [isLoading]="loading">
 	<ng-template #itemTemplate>
-		<div *ngIf="!roles?.options?.length" class="vh-100 text-primary">
+		<div *ngIf="!roles?.options?.length" class="text-primary">
 			<hyr-primary-spinner
 				class="d-flex align-items-center justify-content-center h-100"
 				size="spinner-lg"

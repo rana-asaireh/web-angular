@@ -67,7 +67,19 @@ export class FiltersV2Service {
 		const paramsKeys = Object.keys(params);
 		const aggregation = searchData?.aggregations;
 		let formattedTags: SelectedFilterTag[] = [];
-
+		// the value that get from aggregation is the min / max value in list
+		// but we need to show the exact value that we filter on it
+		// so we should read from URl
+		const skippedKeysFromAggregation = [
+			'years_of_experience_from',
+			'years_of_experience_to',
+			'expected_monthly_salary_from',
+			'expected_monthly_salary_to',
+			'last_month_salary_from',
+			'last_month_salary_to',
+			'date_of_birth_from',
+			'date_of_birth_to',
+		];
 		const handleBucketsHelper = ({ key, buckets }: { key: string; buckets: any }) => {
 			const tags = buckets.reduce((formattedFilterTags: SelectedFilterTag[], bucket: any) => {
 				if (params[key].includes(bucket.key)) {
@@ -91,7 +103,7 @@ export class FiltersV2Service {
 			if (['candidatesNumber', 'page'].includes(key) || params[key].length < 1) {
 				return;
 			}
-			if (aggregation[key]) {
+			if (aggregation[key] && !skippedKeysFromAggregation.includes(key)) {
 				if (aggregation[key].buckets) {
 					handleBucketsHelper({ key, buckets: aggregation[key]?.buckets });
 				} else if (!aggregation[key].buckets && aggregation[key].value instanceof Object) {
@@ -131,6 +143,9 @@ export class FiltersV2Service {
 				field !== 'fields_list.' + formattedTag.label
 			) {
 				formattedTag.label = this.translateService.instant('fields_list.' + formattedTag.label);
+			}
+			if (['expected_monthly_salary_from', 'expected_monthly_salary_to'].includes(formattedTag.key)) {
+				formattedTag.key = `${formattedTag.key}_v1`;
 			}
 		});
 		this.generatedSelectedFilterTags = [...formattedTags];
@@ -292,28 +307,43 @@ export class FiltersV2Service {
 		}
 	}
 
-	submitSearch(searchQuery: { key: string; value?: any; type?: string }): void {
+	submitSearch(
+		searchQuery: { key: string; value?: any; type?: string } | { key: string; value?: any; type?: string }[],
+	): void {
 		this.paginationService.pagination.page = 1;
 		this.router.navigate([], {
 			relativeTo: this.route,
 			queryParams:
-				searchQuery.type === this.queryKeyTypes.RANGE
+				!Array.isArray(searchQuery) && searchQuery.type === this.queryKeyTypes.RANGE
 					? {
 							...searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
 								page: this.paginationService.pagination.page,
 							}),
 					  }
-					: {
+					: !Array.isArray(searchQuery)
+					? {
 							[searchQuery.key]: searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
 								page: this.paginationService.pagination.page,
 							}),
-					  },
+					  }
+					: this.convertArrayToObject(searchQuery),
 			queryParamsHandling: 'merge',
 			skipLocationChange: false,
 			replaceUrl: false,
 		});
+	}
+
+	convertArrayToObject(searchQueries: { key: string; value?: any; type?: string }[]): { [key: string]: string } {
+		const convertedObject: { [key: string]: string } = {};
+		searchQueries.forEach(searchQuery => {
+			convertedObject[searchQuery?.key] = searchQuery.value;
+		});
+		if (this.route?.snapshot?.queryParamMap?.get('page')) {
+			convertedObject.page = this.paginationService?.pagination?.page + '';
+		}
+		return convertedObject;
 	}
 
 	resetFilters(event: FormGroup): void {
@@ -349,10 +379,24 @@ export class FiltersV2Service {
 		};
 	}
 
-	deleteQueryParameterFromCurrentRoute(filterName: string): void {
+	deleteQueryParameterFromCurrentRoute({ filterName, input }: { filterName: string; input?: any }): void {
+		let updated = false;
 		const params = { ...this.route.snapshot.queryParams };
+		const deleteParamsWithPrefix = input?.schemaConfig?.deleteParamsWithPrefix;
+
 		if (params?.[filterName]) {
 			delete params?.[filterName];
+			updated = true;
+		}
+		if (deleteParamsWithPrefix) {
+			for (const param in params) {
+				if (param.includes(deleteParamsWithPrefix)) {
+					delete params?.[param];
+					updated = true;
+				}
+			}
+		}
+		if (updated) {
 			this.router.navigate([], { queryParams: params });
 		}
 	}

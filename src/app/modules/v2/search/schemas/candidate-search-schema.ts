@@ -139,7 +139,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'last_month_salary',
-				label: 'currently_monthly_salary',
+				label: 'last_month_salary',
 				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],

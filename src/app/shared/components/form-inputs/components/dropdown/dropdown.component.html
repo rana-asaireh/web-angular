@@ -25,9 +25,7 @@
 					? input?.config?.translationsPrefix
 						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
 						: (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-					: (input['label'] | translate)
+					: 'others.select'
 			"
 			[notFoundText]="input.config?.notFoundText || 'others.shared.select.no_items_found' | translate"
 			[addTag]="input?.config?.addTag"
@@ -43,7 +41,7 @@
 				<div class="input-group" [formGroup]="form">
 					<input
 						[placeholder]="
-							(input?.config?.multiple ? 'others.type_something' : 'others.search') | translate
+							(input?.config?.multiple ? 'others.type_something_v1' : 'others.search') | translate
 						"
 						class="search-box form-control shadow-none position-relative"
 						type="text"
@@ -105,9 +103,7 @@
 					? input?.config?.translationsPrefix
 						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
 						: (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-					: (input['label'] | translate)
+					: 'others.select'
 			"
 			(change)="dropdownChanged.emit($event)"
 			(add)="addTag.emit($event)"
@@ -146,9 +142,7 @@
 					? input?.config?.translationsPrefix
 						? (input?.config?.translationsPrefix + '.' + input['placeholder'] | translate)
 						: (input['placeholder'] | translate)
-					: input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-					: (input['label'] | translate)
+					: 'others.select'
 			"
 			[closeOnSelect]="input.config?.hasOwnProperty('closeOnSelect') ? input.config?.closeOnSelect : true"
 			[selectableGroup]="true"
@@ -201,7 +195,7 @@
 </div>
 
 <ng-template #ngSelectOptionLabel let-option>
-	<span class="text-wrap" *ngIf="!option.html">
+	<span class="line-break-auto" *ngIf="!option.html">
 		{{
 			input.config?.translationsPrefix
 				? (input.config?.translationsPrefix + '.' + option.value | translate: { Default: option.value })

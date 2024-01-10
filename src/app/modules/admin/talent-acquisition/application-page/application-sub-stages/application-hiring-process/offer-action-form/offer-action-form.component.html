@@ -1,89 +1,92 @@
 <section class="h-100">
-	<div
-		*ngIf="
-			(!activeOffer ||
-				activeOffer.approved_by_jobseeker.approved === 0 ||
-				activeOffer.approved_by_approvers === 0 ||
-				(this.activeOffer.shared_with_approvers &&
-					!this.activeOffer.shared_with_candidate &&
-					this.activeOffer.approved_by_approvers === 1 &&
-					!this.activeOffer?.approvers?.length) ||
-				(!activeOffer.shared_with_approvers && !activeOffer.shared_with_candidate)) &&
-			!isOffersListShown
-		"
-	>
-		<hyr-offer-details-form
-			[editableMode]="editableMode"
-			[applicationId]="applicationId"
-			[jobPost]="jobPost"
-			[application]="application"
-			[isGenerateNewOfferDisabled]="isGenerateNewOfferDisabled"
-			[isGeneratingNewOfferLabel]="isGeneratingNewOfferLabel"
-			[isOfferEditModeActive]="isOfferEditModeActive"
-			[stageName]="currentStageName"
-			[stageToView]="stageToView"
-			[activeOffer]="activeOffer"
-			(formSubmitted)="offerSubmitted($event)"
-			(isGenerateChanged)="isGenerateChanged($event)"
-			(offerShared)="offerShared($event)"
-			(offerApproversUpdated)="offerApproversUpdated($event)"
-			(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
-			(offerUpdated)="getApplicationOffers()"
-		></hyr-offer-details-form>
-	</div>
+	<ng-container *ngIf="loaded">
+		<div
+			*ngIf="
+				(!activeOffer ||
+					activeOffer.approved_by_jobseeker.approved === 0 ||
+					activeOffer.approved_by_approvers === 0 ||
+					(this.activeOffer.shared_with_approvers &&
+						!this.activeOffer.shared_with_candidate &&
+						this.activeOffer.approved_by_approvers === 1 &&
+						!this.activeOffer?.approvers?.length) ||
+					(!activeOffer.shared_with_approvers && !activeOffer.shared_with_candidate)) &&
+				!isOffersListShown
+			"
+		>
+			<hyr-offer-details-form
+				*ngIf="canDoActionOnJobApplication"
+				[editableMode]="editableMode"
+				[applicationId]="applicationId"
+				[jobPost]="jobPost"
+				[application]="application"
+				[isGenerateNewOfferDisabled]="isGenerateNewOfferDisabled"
+				[isGeneratingNewOfferLabel]="isGeneratingNewOfferLabel"
+				[isOfferEditModeActive]="isOfferEditModeActive"
+				[stageName]="currentStageName"
+				[stageToView]="stageToView"
+				[activeOffer]="activeOffer"
+				(formSubmitted)="offerSubmitted($event)"
+				(isGenerateChanged)="isGenerateChanged($event)"
+				(offerShared)="offerShared($event)"
+				(offerApproversUpdated)="offerApproversUpdated($event)"
+				(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
+				(offerUpdated)="getApplicationOffers()"
+			></hyr-offer-details-form>
+		</div>
 
-	<hyr-primary-card-wrapper
-		[withH100]="true"
-		[showHeader]="false"
-		[withPadding]="false"
-		*ngIf="
-			activeOffer &&
-			(isOffersListShown ||
-				activeOffer.shared_with_candidate ||
-				(activeOffer.shared_with_approvers && activeOffer?.approvers?.length))
-		"
-	>
-		<ng-template #itemTemplate>
-			<div class="py-3">
-				<div class="d-flex flex-column flex-wrap px-3 pb-3 mb-3 border-bottom">
-					<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
-					<span class="fs-14 mb-1 text-color">
-						{{ 'talent_acquisition.requested_at' | translate }}
-						<hyr-date [date]="activeOffer.created_at" class="text-color"></hyr-date>
-					</span>
-					<span class="d-flex flex-md-nowrap fs-14 text-color">
-						{{ 'talent_acquisition.created_by' | translate }}: {{ activeOffer.created_by | fullName }}
-					</span>
-				</div>
+		<hyr-primary-card-wrapper
+			[withH100]="true"
+			[showHeader]="false"
+			[withPadding]="false"
+			*ngIf="
+				activeOffer &&
+				(isOffersListShown ||
+					activeOffer.shared_with_candidate ||
+					(activeOffer.shared_with_approvers && activeOffer?.approvers?.length))
+			"
+		>
+			<ng-template #itemTemplate>
+				<div class="py-3">
+					<div class="d-flex flex-column flex-wrap px-3 pb-3 mb-3 border-bottom">
+						<h6 class="mb-1">{{ activeOffer.offer_letter?.name }}</h6>
+						<span class="fs-14 mb-1 text-color">
+							{{ 'talent_acquisition.requested_at' | translate }}
+							<hyr-date [date]="activeOffer.created_at" class="text-color"></hyr-date>
+						</span>
+						<span class="d-flex flex-md-nowrap fs-14 text-color">
+							{{ 'talent_acquisition.created_by' | translate }}: {{ activeOffer.created_by | fullName }}
+						</span>
+					</div>
 
-				<div
-					*ngIf="activeOffer.shared_with_approvers && activeOffer?.approvers?.length"
-					class="border-bottom pb-3 mt-3"
-				>
-					<hyr-status-approvals-list [activeOffer]="activeOffer" [stageName]="currentStageName">
-					</hyr-status-approvals-list>
+					<div
+						*ngIf="activeOffer.shared_with_approvers && activeOffer?.approvers?.length"
+						class="border-bottom pb-3 mt-3"
+					>
+						<hyr-status-approvals-list [activeOffer]="activeOffer" [stageName]="currentStageName">
+						</hyr-status-approvals-list>
+					</div>
+					<div *ngIf="activeOffer.shared_with_candidate" class="border-bottom px-3 pb-3 mt-3">
+						<hyr-submitted-offer-status-card [activeOffer]="activeOffer" [stageName]="currentStageName">
+						</hyr-submitted-offer-status-card>
+					</div>
+					<div class="px-3 mt-3" *ngIf="isOffersListShown">
+						<hyr-candidate-offer-letters-list
+							[stageToView]="stageToView"
+							[editableMode]="editableMode"
+							(offerShared)="offerShared($event)"
+							(offerApproversUpdated)="offerApproversUpdated($event)"
+							(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
+							(offerUpdated)="getApplicationOffers()"
+							[activeOffer]="activeOffer"
+							[applicationId]="applicationId"
+							[application]="application"
+							[jobPost]="jobPost"
+							[currentStageId]="application.current_stage.stage._id"
+							[stageName]="currentStageName"
+						></hyr-candidate-offer-letters-list>
+					</div>
 				</div>
-				<div *ngIf="activeOffer.shared_with_candidate" class="border-bottom px-3 pb-3 mt-3">
-					<hyr-submitted-offer-status-card [activeOffer]="activeOffer" [stageName]="currentStageName">
-					</hyr-submitted-offer-status-card>
-				</div>
-				<div class="px-3 mt-3" *ngIf="isOffersListShown">
-					<hyr-candidate-offer-letters-list
-						[stageToView]="stageToView"
-						[editableMode]="editableMode"
-						(offerShared)="offerShared($event)"
-						(offerApproversUpdated)="offerApproversUpdated($event)"
-						(regenerateNewOfferClicked)="regenerateNewOfferClicked()"
-						(offerUpdated)="getApplicationOffers()"
-						[activeOffer]="activeOffer"
-						[applicationId]="applicationId"
-						[application]="application"
-						[jobPost]="jobPost"
-						[currentStageId]="application.current_stage.stage._id"
-						[stageName]="currentStageName"
-					></hyr-candidate-offer-letters-list>
-				</div>
-			</div>
-		</ng-template>
-	</hyr-primary-card-wrapper>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</ng-container>
 </section>

@@ -3,7 +3,7 @@
 		<ng-template #item>
 			<hyr-shared-filters [filter]="searchQuery.status" class="w-lg-100"></hyr-shared-filters>
 			<hyr-button
-				label="others.add_new"
+				label="others.create_new_v2"
 				icon="ri-add-circle-fill"
 				size="btn-lg"
 				*ngIf="canCreate"
@@ -21,7 +21,7 @@
 		><ng-template #customTemplate>
 			<div>
 				<img
-					src="/assets/svg/no-found-result/internal-database-no-record-found.svg"
+					src="/assets/svg/no-result-found/internal-database-no-record-found.svg"
 					alt="{{ 'internal_database.no_records' | translate }}"
 				/>
 			</div>

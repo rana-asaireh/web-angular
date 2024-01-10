@@ -47,6 +47,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { RescheduleInterviewRequestModalComponent } from '../reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -182,6 +183,10 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			customDateNames: true,
 		},
 	});
+	calculatedAverageScore = 0;
+	scoreFullMark = 5;
+	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -214,7 +219,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			(this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter())
 		);
 	}
-
+	averageScoreCalculated($event: { score: number; scoreFullMark: number }): void {
+		[this.calculatedAverageScore, this.scoreFullMark] = [$event.score, $event.scoreFullMark];
+	}
 	initializeSuggestedDate(): void {
 		this.suggestedDates = {
 			dates: [],
@@ -414,7 +421,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
@@ -426,7 +433,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
 			label: 'talent_acquisition.interview_pass_code',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -499,7 +506,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				return {
 					id: index,
 					key: timezone.name,
-					value: timezone.name,
+					value: this.translateService.instant(`interview.timezone.${timezone.name}`),
 				};
 			}),
 			config: {
@@ -526,6 +533,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isDisabled: !this.editableMode,
 				hideTopLabel: true,
 				horizontalOn: 'sm',
+				withSameSize: true,
 				values: [
 					{
 						value: MEETING_LINK_TYPES.ZOOM,
@@ -567,6 +575,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.locationDropdown = new Dropdown({
 			key: 'locationDropdown',
 			label: 'talent_acquisition.location',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},
@@ -1034,7 +1043,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 	openReasonModal(reason: string): void {
 		const modalReference = this.modalService.open(ModalComponent);
-		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = reason;
 	}

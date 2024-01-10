@@ -5,7 +5,7 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { SurveyTheme, SurveyThemeList } from '@shared/models/survey-theme.model';
 import { SurveyLayoutService } from '../../service/survey-layout.service';
 import { SurveyThemeService } from '../../service/survey-theme.service';
-import { SurveyLayoutPreviewComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
+import { SurveyLayoutPreviewModalComponent } from '../../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
 
@@ -86,7 +86,7 @@ export class SurveyBuilderThemeListComponent implements OnInit {
 	previewTheme(theme: SurveyTheme): void {
 		if (theme) {
 			this.surveyLayoutService.getActiveLayout().subscribe(layout => {
-				const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl', centered: true });
+				const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, { size: 'xl', centered: true });
 				modal.componentInstance.content = layout?.content;
 				modal.componentInstance.categories = this.surveyThemeService.generatePreviewLayoutCategories();
 				modal.componentInstance.markingCriteria = this.surveyThemeService.generatePreviewLayoutMarkingCriteria();

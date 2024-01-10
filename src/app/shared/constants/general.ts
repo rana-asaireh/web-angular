@@ -123,6 +123,7 @@ export const LOGIN_PROVIDERS = {
 	LINKEDIN: 'linkedin',
 	SSO: 'sso',
 	UAE_PASS: 'uaepass',
+	SAML_SSO: 'saml sso',
 };
 export const ALL_OPTIONS_ID = '000000000000000000000000';
 export const EXPORTABLE_FIELD_TYPE = {
@@ -159,6 +160,8 @@ export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:
 		'your job application has been moved to unsuccessful stage',
 };
+
+export const CUSTOM_EMAIL_KEY = 'custom_email';
 
 export enum EVALUATION_APPROVAL_STATUS {
 	PENDING = 2,
@@ -228,6 +231,11 @@ export const CALENDAR_EVENTS_COLORS = [
 	'#DB8ABD',
 ];
 
+export const JOB_APPLICATION_NAVIGATION = {
+	NEXT: 'next',
+	PREVIOUS: 'previous',
+};
+
 export const BREAK_POINTS = {
 	sm: 576,
 	md: 768,
@@ -244,3 +252,7 @@ export const PROFILE_SOCIAL_MEDIA = {
 export const LAZY_LOADING_SECTION = 'lazy-loading-section';
 export type breakPoints = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 export const NOT_AVAILABLE = 'N/A';
+export const DEFAULT_DATE_FORMAT = 'd MMMM, y';
+export const DEFAULT_TIME_FORMAT = 'hh:mm a';
+export const DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_FORMAT + ' ' + DEFAULT_TIME_FORMAT;
+export type ORG_STRUCTURE_SHOW_AS_OPTIONS = 'list' | 'withCommas';

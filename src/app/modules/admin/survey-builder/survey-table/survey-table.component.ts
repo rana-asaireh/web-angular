@@ -7,8 +7,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { SurveyLayoutService } from '../service/survey-layout.service';
 import { SurveyThemeService } from '../service/survey-theme.service';
 import { SurveyService } from '../service/survey.service';
-import { SurveyLayoutPreviewComponent } from '../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview.component';
 import { REQUEST_STATUS } from '@shared/constants/general';
+import { SurveyLayoutPreviewModalComponent } from '../survey-builder-layout-list/survey-layout-editor/survey-layout-preview/survey-layout-preview-modal/survey-layout-preview-modal.component';
 @Component({
 	selector: 'hyr-survey-table',
 	templateUrl: './survey-table.component.html',
@@ -121,7 +121,7 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 		});
 		if (this.sentSurvey) {
 			this.surveyLayoutService.getActiveLayout().subscribe(layout => {
-				const modal = this.modalService.open(SurveyLayoutPreviewComponent, { size: 'xl', centered: true });
+				const modal = this.modalService.open(SurveyLayoutPreviewModalComponent, { size: 'xl', centered: true });
 				modal.componentInstance.content = layout?.content;
 				modal.componentInstance.categories = this.sentSurvey?.categories;
 				modal.componentInstance.markingCriteria = this.sentSurvey?.survey_marking_criteria;

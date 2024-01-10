@@ -11,3 +11,8 @@
 	border-radius: 0.375rem !important;
 	text-align: left;
 }
+.sticky {
+	position: sticky;
+	bottom: -28px;
+	z-index: 1078;
+}

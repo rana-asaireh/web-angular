@@ -156,7 +156,7 @@ export class ChecklistItemProcessLogComponent implements OnInit {
 	openReasonModal(): void {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.reason'),
+			title: this.translateService.instant('talent_acquisition.reason_v2'),
 			isSubmitButtonShown: false,
 		};
 

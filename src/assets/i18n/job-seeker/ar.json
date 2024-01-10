@@ -1,9 +1,12 @@
 {
     "job_seeker": {
+        "apply_to_job_header" :"التقديم لوظيفة",
+        "apply_to_job_body" :"هل أنت متأكد أنك ترغب في التقديم لوظيفة {{name}}؟",
         "requisition_status":"حالة الطلب",
         "reschedule_interview_successfully" : "تم إرسال طلب إعادة تقديم مقابلة بنجاح",
         "reschedule_interview" : "طلب إعادة تعيين موعد المقابلة",
         "rejection_reason" : "سبب الرفض",
+        "show_profile" : "عرض الملف الشخصي",
         "expired" : "منتهي",
         "offer_signed_on_site" : "تم الموافقة على العرض الوظيفي في مقر الشركة",
         "reason_is_required": "السبب مطلوب",
@@ -126,7 +129,6 @@
         "add_certificate": "أضف شهادة",
         "months": "شهور",
         "years": "سنوات",
-        "year": "سنة",
         "current_job_type": "نوع الوظيفة الحالية",
         "notice_period": "فترة إشعار",
         "professional_information_update_success": "!تم تحديث المعلومات المهنية بنجاح",
@@ -297,6 +299,14 @@
         "hr_ago":"قبل {{hrs}} ساعة/ساعات",
         "min_ago":"قبل {{mins}} دقيقة/دقائق",
         "matching_score": "نتيجة المطابقة",
-        "month":"شهر"
+        "month":"شهر",
+        "assessment_form":"نموذج الاختبار",
+        "fill_assessment_form_tool_tip":"يمكنك تعبئة نموذج الاختبار وقت البدء.",
+        "assessment_started_successfully":"تم بدء الاختبار !",
+        "question_submitted_successfully":"تم ارسال جواب السؤال !",
+        "assessment_completed_successfully":"تم الانتهاء من الاختبار !",
+        "withdraw_button_title": "سحب طلب الوظيفة",
+        "withdraw_confirmation_message_v1": "هل أنت متأكد أنك تريد سحب طلب الوظيفة؟",
+        "withdraw_success_message": "تم سحب الطلب !"
     }
 }

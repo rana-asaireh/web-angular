@@ -205,6 +205,22 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
+		<div
+			*ngIf="
+				isCustomEmailEnabled &&
+				form &&
+				((getInCharge(this.form?.getRawValue())?.length && !form.value.document) ||
+					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital) ||
+					(form.value.document && form.value.two_way_upload))
+			"
+			class="border-bottom px-4 pt-3"
+		>
+			<hyr-custom-emails-checklist
+				[form]="form"
+				[customEmailsOptions]="customEmailsOptions"
+				[itemObject]="itemObject"
+			></hyr-custom-emails-checklist>
+		</div>
 		<div class="col-12 p-4 border-bottom" *ngIf="form && !form.value.document">
 			<label class="font-weight-bolder">{{ 'settings.stages_builder.form_details' | translate }} </label>
 			<hyr-input-builder-form
@@ -265,15 +281,38 @@
 			</div>
 
 			<div>
-				<div class="col-md-6 col-lg-12">
+				<div class="col-12">
 					<div
 						*ngFor="let level of levels?.controls; let index = index; let last = last"
 						class="px-2 pt-4"
 						[ngClass]="{ 'pb-4': last }"
 					>
-						<label *ngIf="form.value.is_multi_levels_approvers" class="row font-weight-bolder">
+						<label *ngIf="form.value.is_multi_levels_approvers" class="row font-weight-bolder mb-3">
 							{{ index + 1 }}- {{ 'settings.stages_builder.approver' | translate }}
 						</label>
+						<div class="pb-3 mx-n3" *ngIf="isCustomEmailEnabled">
+							<div class="row">
+								<hyr-dynamic-input-painter
+									[inputData]="approversCustomEmailCheckbox"
+									[formGroup]="levelGroup(index)"
+									class="col-12 col-md-6"
+								></hyr-dynamic-input-painter>
+							</div>
+							<div class="row mt-3" *ngIf="levelGroup(index)?.value.approvers_custom_email_enabled">
+								<hyr-dynamic-input-painter
+									[inputData]="approveCustomEmail"
+									[formGroup]="levelGroup(index)"
+									class="col-12 col-lg-6"
+									[keyReference]="keyReference"
+								></hyr-dynamic-input-painter>
+								<hyr-dynamic-input-painter
+									[inputData]="rejectCustomEmail"
+									[formGroup]="levelGroup(index)"
+									class="col-12 col-lg-6"
+									[keyReference]="keyReference"
+								></hyr-dynamic-input-painter>
+							</div>
+						</div>
 						<div class="d-flex flex-column row gap-2 justify-content-between text-capitalize">
 							<hyr-dynamic-input-painter
 								[inputData]="recruiterCanConfirm"

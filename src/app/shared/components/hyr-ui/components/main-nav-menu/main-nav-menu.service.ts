@@ -1,4 +1,4 @@
-import { EventEmitter, Injectable, Output } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { MainNavItem } from '@shared/models/main-nav.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable, Subject } from 'rxjs';
@@ -18,17 +18,9 @@ export class MainNavMenuService {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	@Output() reloadDictionaryCategoriesEvent: EventEmitter<any> = new EventEmitter<any>();
-
 	dictionaryCategories: string[] = [];
-	getMainNavSections(
-		dictionaryCategories: {
-			link: string;
-			title: string;
-		}[],
-		websiteSettings: WebsiteSettings,
-	): MainNavItem[] {
-		return [
+	getMainNavSections(websiteSettings: WebsiteSettings): MainNavItem[] {
+		const mainNavItems = [
 			{
 				section: 'dashboard',
 				title: 'dashboard.dashboard',
@@ -95,7 +87,8 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST) ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
 							{
 								title: 'fields_list.scheduled_interviews',
@@ -104,7 +97,8 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST) ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
 							{
 								title: 'fields_list.completed_interviews',
@@ -113,7 +107,8 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 									this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST),
+									this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST) ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
 							// {
 							// 	title: 'fields_list.cancelled_interviews',
@@ -170,11 +165,12 @@ export class MainNavMenuService {
 						],
 					},
 					{
-						title: 'fields_list.shared_applicants',
+						title: 'fields_list.shared_applicants_v2',
 						link: '/admin/man-power-plan/shared-applicants',
 						hasPermission:
 							this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 							this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
+							this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 							this.currentUserService.isSuperAdmin(),
 					},
 				],
@@ -285,7 +281,6 @@ export class MainNavMenuService {
 				link: '/admin/users',
 				userType: USER_TYPES.ADMIN,
 				// TODO:: this need to be discussed
-				hasPermission: true,
 				children: [
 					{
 						title: 'settings.admin.users.user_roles',
@@ -306,12 +301,14 @@ export class MainNavMenuService {
 						title: 'settings.dropdown_values.dropdown_values',
 						link: '/admin/dropdown-values',
 						// drop downs always will have list permission
-						hasPermission: true,
+						hasPermission:
+							this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST) ||
+							this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST),
 						children: [
 							{
 								title: 'settings.dropdown_values.job_seeker',
 								link: '/admin/dropdown-values/job-seeker',
-								hasPermission: true,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST),
 								children: [
 									{
 										title: 'settings.dropdown_values.sectors',
@@ -408,7 +405,7 @@ export class MainNavMenuService {
 							{
 								title: 'settings.dropdown_values.job_post',
 								link: '/admin/dropdown-values/job-post',
-								hasPermission: true,
+								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_VALUES_LIST),
 								children: [
 									{
 										title: 'settings.dropdown_values.sectors',
@@ -796,14 +793,6 @@ export class MainNavMenuService {
 						title: 'settings.dictionary.dictionary',
 						link: '/admin/dictionary',
 						hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
-						children: dictionaryCategories.map(category => {
-							return {
-								title: `settings.dictionary.${category.title}`,
-								link: `/admin/dictionary/${category.link}`,
-								hasPermission: this.currentUserService.hasPermission(ADMIN_ROLES.DICTIONARY_LIST),
-								isDictionaryCategory: true,
-							};
-						}),
 					},
 					{
 						title: 'assessment_builder.assessment_builder',
@@ -892,17 +881,21 @@ export class MainNavMenuService {
 				section: 'languages',
 				title: 'technical_settings.languages',
 				id: '16',
-				icon: '<span class="material-icons-outlined">language</span>',
+				icon: 'ri-global-line',
 				children: [],
 				link: '/system-admin/languages',
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 		];
-	}
 
-	reloadDictionaryCategories(): void {
-		this.reloadDictionaryCategoriesEvent.emit();
+		const settingsNavItem = mainNavItems.find(
+			mainNavItem => mainNavItem.section === 'settings' && mainNavItem.userType === USER_TYPES.ADMIN,
+		);
+		if (settingsNavItem) {
+			settingsNavItem.hasPermission = !!settingsNavItem.children?.some(navItem => navItem.hasPermission);
+		}
+		return mainNavItems;
 	}
 
 	triggerMainNavDisplay(showMainNav: boolean): void {

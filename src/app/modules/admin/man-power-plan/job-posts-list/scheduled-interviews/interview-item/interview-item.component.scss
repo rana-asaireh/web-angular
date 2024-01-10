@@ -1,10 +1,10 @@
 @import 'variables.scss';
 
 .header-btn {
-	@media (min-width: $md) {
+	@media (min-width: $xl) {
 		max-width: fit-content;
 	}
-	@media (max-width: $md) {
+	@media (max-width: $xl) {
 		width: 100%;
 	}
 }

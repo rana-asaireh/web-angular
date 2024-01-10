@@ -21,8 +21,8 @@
 		</div>
 
 		<div class="d-flex flex-column mr-2 w-100 row-gap-2">
-			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
-				<label class="mb-0 w-lg-100 w-25 font-weight-bolder" *ngIf="!jobSeekerView">
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center" *ngIf="!jobSeekerView">
+				<label class="mb-0 w-lg-100 w-25 font-weight-bolder">
 					{{ 'talent_acquisition.interview_date_and_time' | translate }}:
 				</label>
 				<hyr-button
@@ -32,27 +32,25 @@
 					label="talent_acquisition.open_interview_date_time"
 				></hyr-button>
 			</div>
-			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
-				<label class="w-lg-100 w-25 font-weight-bolder" *ngIf="interviewerList">
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center" *ngIf="interviewerList">
+				<label class="w-lg-100 w-25 font-weight-bolder">
 					{{ 'talent_acquisition.interviewers' | translate }}:
 				</label>
-				<div *ngIf="interviewerList" [innerHTML]="interviewerList"></div>
+				<div [innerHTML]="interviewerList"></div>
 			</div>
-			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
-				<label class="w-lg-100 w-25 font-weight-bolder" *ngIf="!jobSeekerView">
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center" *ngIf="!jobSeekerView">
+				<label class="w-lg-100 w-25 font-weight-bolder">
 					{{ 'talent_acquisition.start_time' | translate }}:
 				</label>
-				<div *ngIf="!jobSeekerView">
+				<div>
 					{{ activeInterview.start_from }}
 				</div>
 			</div>
-			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
-				<label class="w-lg-100 w-25 font-weight-bolder" *ngIf="!jobSeekerView">
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center" *ngIf="!jobSeekerView">
+				<label class="w-lg-100 w-25 font-weight-bolder">
 					{{ 'talent_acquisition.end_time' | translate }}:
 				</label>
-				<div class="" *ngIf="!jobSeekerView">
-					{{ activeInterview.ends_at }}
-				</div>
+				{{ activeInterview.ends_at }}
 			</div>
 			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
 				<label class="w-lg-100 w-25 font-weight-bolder">
@@ -118,15 +116,13 @@
 						class="text-primary text-decoration-underline-hover cursor-pointer"
 						(click)="locationsService.openLocationOnMap(interviewLocation)"
 					>
-						{{ interviewLocation.address }}
+						{{ 'talent_acquisition.click_here' | translate }}
 					</a>
 				</div>
 			</div>
-			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center">
-				<label class="w-lg-100 w-25 font-weight-bolder" *ngIf="!jobSeekerView">
-					{{ 'talent_acquisition.status' | translate }}:
-				</label>
-				<div class="text-warning" *ngIf="!jobSeekerView">
+			<div class="d-flex p-3 bg-primary-100 rounded-pill flex-wrap align-items-center" *ngIf="!jobSeekerView">
+				<label class="w-lg-100 w-25 font-weight-bolder"> {{ 'talent_acquisition.status' | translate }}: </label>
+				<div class="text-warning">
 					{{
 						(activeInterview?.applications?.length
 							? 'talent_acquisition.pending_acceptance'

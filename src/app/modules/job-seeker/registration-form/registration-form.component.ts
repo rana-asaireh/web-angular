@@ -8,9 +8,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Profile } from '@shared/models/profile.model';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { yearMonthDay } from '@shared/utilities/dates';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { COMPOSITE } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -22,6 +20,7 @@ import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 })
 export class RegistrationFormComponent implements OnInit {
 	profileData!: Profile;
+	steps: RegistrationFormStep[] = [];
 	registrationFormStep: RegistrationFormStep | undefined;
 	registrationStepFormGroup = new FormGroup({
 		id: new FormControl(''),
@@ -49,6 +48,7 @@ export class RegistrationFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.getWebsiteSettings();
 		this.getRegistrationFormData();
+		this.getRegistrationFormSteps();
 		const userData = this.currentUserService.getUserData();
 		if (!userData.user.registration_form?.dynamic_registration_form) {
 			this.router.navigate(['/job-seeker/complete-registration']);
@@ -64,6 +64,7 @@ export class RegistrationFormComponent implements OnInit {
 			this.websiteSettings = settings;
 		});
 	}
+
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
 			if (!data.completed) {
@@ -77,6 +78,12 @@ export class RegistrationFormComponent implements OnInit {
 			} else {
 				this.navigateToProfile();
 			}
+		});
+	}
+
+	getRegistrationFormSteps(): void {
+		this.registrationFormService.getRegistrationFormSteps().subscribe((steps: RegistrationFormStep[]) => {
+			this.steps = steps;
 		});
 	}
 
@@ -108,50 +115,9 @@ export class RegistrationFormComponent implements OnInit {
 	submit(): void {
 		this.sectionsFormArray.markAllAsTouched();
 		this.isSubmitDisabled = true;
-		const formValues = this.registrationStepFormGroup.getRawValue();
-
-		// format all dates to strings and dropdown list in multiple case
-		formValues.sections.forEach((section: RegistrationFormSection) => {
-			section.fields.forEach((field: any) => {
-				if (
-					field.type === INPUT_BUILDER_TYPES.DATE ||
-					field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
-					field.type === COMPOSITE
-				) {
-					if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && Array.isArray(field[field.key])) {
-						field[field.key].forEach((option: any, index: number) => {
-							field[field.key][index] = option.label ? option.label : option;
-						});
-					} else if (Array.isArray(field[field.key])) {
-						field[field.key].forEach((subField: any) => {
-							if (subField) {
-								Object.keys(subField).forEach((subFieldKey: string) => {
-									if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
-										subField[subFieldKey][subFieldKey] = yearMonthDay(
-											subField[subFieldKey][subFieldKey],
-										);
-									} else if (
-										subField[subFieldKey].type === INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
-										Array.isArray(subField[subFieldKey][subFieldKey])
-									) {
-										subField[subFieldKey][subFieldKey]?.forEach((option: any, index: number) => {
-											subField[subFieldKey][subFieldKey][index] = option.label
-												? option.label
-												: option;
-										});
-									}
-								});
-							}
-						});
-					} else {
-						Object.keys(field).forEach((fieldKey: string) => {
-							field[fieldKey] = yearMonthDay(field[fieldKey]);
-						});
-					}
-				}
-			});
-		});
-
+		const formValues = this.registrationFormService.formatRegistraionFormData(
+			this.registrationStepFormGroup.getRawValue(),
+		);
 		this.registrationFormService.submitRegistrationFormStep(formValues).subscribe(
 			(data: Profile) => {
 				if (!data.completed) {

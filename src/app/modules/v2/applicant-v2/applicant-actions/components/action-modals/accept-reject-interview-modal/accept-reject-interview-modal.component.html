@@ -11,7 +11,7 @@
 			</hyr-job-interview-stage>
 		</div>
 
-		<ng-template #buttonsTemplate>
+		<ng-template #buttonsTemplate *ngIf="!interviewSlot">
 			<hyr-button label="talent_acquisition.accept" (clicked)="acceptInterview()"></hyr-button>
 			<hyr-button
 				label="talent_acquisition.reject"

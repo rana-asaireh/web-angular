@@ -47,51 +47,53 @@ export class SignupFormComponent implements OnInit {
 		key: 'first_name',
 		type: 'text',
 		label: 'signup.first_name',
-		placeholder: 'signup.first_name_placeholder',
+		placeholder: 'others.enter',
 		validation: { required: true, pattern: ALPHA_REGEX },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'signup.last_name',
-		placeholder: 'signup.last_name_placeholder',
+		placeholder: 'others.enter',
 		validation: { required: true, pattern: ALPHA_REGEX },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
 		label: 'signup.email',
-		placeholder: 'signup.email_placeholder',
+		placeholder: 'others.enter',
 		validation: { required: true },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',
 		label: 'signup.password',
 		type: 'password',
-		placeholder: 'signup.password_placeholder',
+		placeholder: 'others.enter',
 		validation: { required: true, min: 8 },
 	});
 	confirmPassword: InputBase<string> = new TextBox({
 		key: 'password_confirmation',
 		label: 'signup.confirm_password',
-		placeholder: 'signup.confirm_password_placeholder',
+		placeholder: 'others.enter',
 		type: 'password',
 		validation: { required: true, min: 8, shouldMatch: 'password' },
 	});
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		label: 'others.input.label.mobile',
+		placeholder: 'others.enter',
 		type: 'phone-input',
 	});
 	gender: InputBase<string> = new Dropdown({
 		key: 'gender',
 		value: '',
 		label: 'job_seeker.gender',
-		placeholder: 'job_seeker.select',
+		placeholder: 'others.select',
 	});
 	dateOfBirth: InputBase<string> = new Datepicker({
 		key: 'date_of_birth',
 		label: 'job_seeker.date_of_birth',
+		placeholder: 'others.select',
 		value: '',
 		type: 'date',
 		config: { dateType: 'single' },

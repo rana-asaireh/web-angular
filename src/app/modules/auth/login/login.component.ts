@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit, NgZone, OnDestroy } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -11,7 +11,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { UaePassUser, UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
-import { LOGIN_PROVIDERS } from '@shared/constants/general';
+import { LOGIN_PROVIDERS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	MultiFactorAuthenticationModalComponent,
@@ -27,12 +27,14 @@ import { MultiFactorAuthenticationEmailModalComponent } from '@shared/components
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UaePassModalComponent } from './uae-pass-modal/uae-pass-modal.component';
+import { LOGIN_USER_TYPES } from '@shared/constants/users';
+import { Subscription } from 'rxjs';
 @Component({
 	selector: 'hyr-login',
 	templateUrl: './login.component.html',
 	styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, OnDestroy {
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
@@ -72,6 +74,10 @@ export class LoginComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	currentLanguage = LANGUAGE.EN;
 	uaePassAccessToken?: string;
+	isDefaultAuthVisible = false;
+	queryParamsSubscription?: Subscription;
+	uaePassLoginProvider?: ServiceProvider;
+	isUaePass = false;
 
 	constructor(
 		private authService: AuthService,
@@ -90,6 +96,7 @@ export class LoginComponent implements OnInit {
 	ngOnInit(): void {
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
+		this.isUaePass = !!this.activatedRoute.snapshot.queryParams?.token;
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.websiteSettings = data;
 		});
@@ -117,11 +124,20 @@ export class LoginComponent implements OnInit {
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.loadLoginProviders();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
+		this.websiteSettingsService.callGetWebsiteSettingsAPI().subscribe((result: WebsiteSettings) => {
 			this.websiteSettings = result;
+			this.isDefaultAuthVisible =
+				result.login_and_signup_section_visibility ||
+				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+			this.loadLoginProviders();
 		});
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
+	}
+
+	ngOnDestroy(): void {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
 	}
 
 	loadLoginProviders(): void {
@@ -142,7 +158,14 @@ export class LoginComponent implements OnInit {
 					this.initUaePass();
 				}
 			}
-			this.loginProviders = data;
+
+			if (this.activatedRoute.routeConfig?.path === 'saml') {
+				this.initSamlLogin();
+			}
+			this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
+			this.loginProviders = this.isDefaultAuthVisible
+				? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
+				: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
 		});
 	}
 
@@ -187,7 +210,10 @@ export class LoginComponent implements OnInit {
 
 	initUaePass(): void {
 		this.uaePassAccessToken = undefined;
-		this.activatedRoute.queryParams.subscribe(queryParams => {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
+		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
 			if (queryParams.code) {
 				this.isLoading = true;
 				this.authService.uaePassLogin(queryParams.code).subscribe(
@@ -209,10 +235,6 @@ export class LoginComponent implements OnInit {
 						this.authService.uaePassLogout(this.websiteSettings);
 					},
 				);
-			} else if (queryParams.error_description) {
-				this.toastService.show(queryParams.error_description, {
-					classname: 'bg-danger text-light',
-				});
 			} else if (queryParams.token) {
 				this.uaePassAccessToken = queryParams.token;
 			} else if (queryParams.error) {
@@ -222,16 +244,41 @@ export class LoginComponent implements OnInit {
 					this.toastService.show(this.translateService.instant(`login.user_cancelled_login`), {
 						classname: 'bg-danger text-light',
 					});
-					this.router.navigate([], {
-						queryParams: {
-							error: null,
-							state: null,
-							sp: null,
-							tenantDomain: null,
-						},
-						queryParamsHandling: 'merge',
-					});
+					setTimeout(() => {
+						this.router.navigate([], {
+							queryParams: {
+								error: null,
+								state: null,
+								sp: null,
+								tenantDomain: null,
+							},
+							queryParamsHandling: 'merge',
+						});
+					}, TOAST_DEFAULT_DELAY);
 				});
+			} else if (queryParams.error_description) {
+				this.toastService.show(queryParams.error_description, {
+					classname: 'bg-danger text-light',
+				});
+			}
+		});
+	}
+
+	initSamlLogin(): void {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
+		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
+			if (queryParams.saml_response_id) {
+				this.isLoading = true;
+				this.authService.samlLogin({ saml_response_id: queryParams.saml_response_id }).subscribe(
+					() => {
+						this.authService.onLoginPassed(this.returnUrl);
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			}
 		});
 	}
@@ -244,11 +291,6 @@ export class LoginComponent implements OnInit {
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {
-					if (loginData.uae_pass_token) {
-						this.toastService.show(this.translateService.instant('login.account_linked_with_uae_pass'), {
-							classname: 'bg-success text-light',
-						});
-					}
 					this.setUserData(data.userData, data.rememberMe);
 				}
 			},
@@ -427,8 +469,8 @@ export class LoginComponent implements OnInit {
 			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
 		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
 			this.authService.loginToSSO();
-		} else if (loginProvider.name === LOGIN_PROVIDERS.UAE_PASS) {
-			this.loginWithUaePass(loginProvider);
+		} else if (loginProvider.name === LOGIN_PROVIDERS.SAML_SSO) {
+			this.loginWithSaml();
 		}
 	}
 	setUserData(data: any, rememberMe: boolean): void {
@@ -456,11 +498,21 @@ export class LoginComponent implements OnInit {
 		});
 	}
 
-	loginWithUaePass(loginProvider: ServiceProvider): void {
-		window.location.href = `${loginProvider.required_fields?.url}/idshub/authorize?response_type=code&client_id=${
-			loginProvider.required_fields?.client_id
-		}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
-			window.location.origin
-		}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
+	loginWithUaePass(): void {
+		if (this.uaePassLoginProvider) {
+			window.location.href = `${
+				this.uaePassLoginProvider.required_fields?.url
+			}/idshub/authorize?response_type=code&client_id=${
+				this.uaePassLoginProvider.required_fields?.client_id
+			}&scope=urn:uae:digitalid:profile:general&state=HnlHOJTkTb66Y5H&redirect_uri=${
+				window.location.origin
+			}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
+		}
+	}
+
+	loginWithSaml(): void {
+		this.authService.getSamlLoginUrl().subscribe((url: { login_url: string }) => {
+			window.location.href = url.login_url;
+		});
 	}
 }

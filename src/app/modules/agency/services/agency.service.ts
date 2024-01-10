@@ -16,7 +16,7 @@ import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ErrorResponse } from '@shared/models/errors.model';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -471,11 +471,15 @@ export class AgencyService {
 		}
 		return modalReference.result;
 	}
-	modalApiSuccessMessage(data: { message: string; isSubmitButtonDisabled: boolean }): void {
+	modalApiSuccessMessage(data: {
+		message: string;
+		isSubmitButtonDisabled: boolean;
+		modalInstance: NgbActiveModal;
+	}): void {
 		data.isSubmitButtonDisabled = false;
 		this.toastService.show(this.translateService.instant(data.message), {
 			classname: 'bg-success text-light',
 		});
-		this.modalService.dismissAll();
+		data.modalInstance.close(true);
 	}
 }

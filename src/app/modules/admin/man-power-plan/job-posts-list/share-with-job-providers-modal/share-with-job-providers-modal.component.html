@@ -45,7 +45,7 @@
 			<div class="mt-3 text-left" *ngIf="socialMediaSettings.show_email_icon && isLoggedIn">
 				<span class="fs-16">{{ 'others.input.label.email' | translate }}</span>
 
-				<div class="input-group flex-lg-nowrap mt-1 row-gap-1">
+				<div class="input-group flex-wrap flex-lg-nowrap mt-lg-1">
 					<hyr-dynamic-input-painter
 						[formGroup]="form"
 						[inputData]="email"

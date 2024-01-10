@@ -15,12 +15,26 @@
 }
 
 ::ng-deep {
+	.dropdown-menu {
+		z-index: 1080;
+	}
 	.multiple-days {
 		.ngb-dp-day {
 			margin: 0.5px;
 		}
 		.custom-day {
 			padding-top: 6px;
+		}
+	}
+	[dir='rtl'] {
+		.ngb-dp-weekday {
+			margin: 0 4px;
+		}
+		.ngb-dp-arrow.right .ngb-dp-navigation-chevron {
+			transform: rotate(-135deg);
+		}
+		.ngb-dp-arrow:not(.right) .ngb-dp-navigation-chevron {
+			transform: rotate(45deg);
 		}
 	}
 	.date {
@@ -209,6 +223,11 @@
 			.ngb-dp-weekday {
 				color: var(--black) !important;
 				opacity: 1;
+			}
+			[dir='rtl'] {
+				.ngb-dp-weekday {
+					margin: 0 4px;
+				}
 			}
 			ngb-datepicker-month {
 				border: 1px solid $border-color;

@@ -15,12 +15,12 @@
 			<div class="d-flex flex-column gap-1 py-4">
 				<div *ngIf="inviewsInvitationStatus?.status" class="d-flex flex-column gap-1">
 					<div
-						class="fs-16 font-weight-bold"
-						[ngClass]="{ 'text-gray-light2': inviewsInvitationStatus.status === STATUS.WITHDRAWED }"
+						class="fs-16"
+						[ngClass]="{ 'text-gray': inviewsInvitationStatus.status === STATUS.WITHDRAWED }"
 					>
 						{{ 'inviews.' + inviewsInvitationStatus.status | translate }}
 					</div>
-					<div class="fs-16 text-gray-light2" *ngIf="showInvitationDate">
+					<div class="fs-16 text-gray" *ngIf="showInvitationDate">
 						{{ 'inviews.invited_on' | translate }}
 						{{ inviewsInvitationStatus.invited_on | localizedDate: 'd MMM, y' }}
 					</div>

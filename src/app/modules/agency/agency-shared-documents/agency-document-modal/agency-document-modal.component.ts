@@ -11,6 +11,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyService } from '../../services/agency.service';
 
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
 	selector: 'hyr-agency-document-modal',
@@ -39,14 +40,14 @@ export class AgencyDocumentModalComponent implements OnInit {
 	documentName: InputBase<string> = new TextBox({
 		key: 'file_name',
 		label: 'agency.documents.name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 		config: {},
 	});
 	documentDescription: InputBase<string> = new TextArea({
 		key: 'description',
 		label: 'agency.documents.description',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 	});
 
 	constructor(
@@ -54,6 +55,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 		private agencyService: AgencyService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modal: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
@@ -88,7 +90,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 			});
 			return;
 		}
-		if (this.formGroup.valid) {
+		if (this.formGroup.valid && !this.isSubmitButtonDisabled) {
 			const data = {
 				file_key: (this.document?.file_key as string) || this.formGroup.value.file_key,
 				file_name: this.formGroup.value.file_name,
@@ -102,6 +104,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 						this.agencyService.modalApiSuccessMessage({
 							message: 'agency.documents.document_updated_successfully',
 							isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+							modalInstance: this.modal,
 						});
 					},
 					() => {
@@ -115,6 +118,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 						this.agencyService.modalApiSuccessMessage({
 							message: 'agency.documents.document_uploaded_successfully',
 							isSubmitButtonDisabled: this.isSubmitButtonDisabled,
+							modalInstance: this.modal,
 						});
 					},
 					() => {

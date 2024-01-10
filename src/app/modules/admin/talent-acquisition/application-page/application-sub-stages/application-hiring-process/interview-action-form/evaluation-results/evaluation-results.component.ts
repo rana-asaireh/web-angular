@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewApprover, Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout.service';
@@ -25,6 +25,7 @@ export class EvaluationResultsComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
+	@Input() showInterviewsHistory = true;
 	@Output() averageScoreCalculated = new EventEmitter();
 	@Input() interview?: InterviewGETModel;
 	canViewEvaluation = false;
@@ -50,7 +51,11 @@ export class EvaluationResultsComponent implements OnInit {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM);
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION);
+		!!this.interview?.approvers.some(
+			(approver: InterviewApprover) => this.currentUserService.getUserData().user._id === approver?.approver?._id,
+		);
 		this.loadWebsiteSetting();
 		this.prepareAllEvaluationResultsArray();
 		this.getActiveLayout();

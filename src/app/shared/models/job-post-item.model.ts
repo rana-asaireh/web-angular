@@ -114,6 +114,7 @@ export interface JobPost {
 		last_name: string;
 	}[];
 	scoring_criteria_clone: SortingCriteriaModel[];
+	scoring_criteria_size: number;
 	comment: {
 		_id: string;
 		by: {
@@ -159,4 +160,5 @@ export interface JobPostList {
 	page: number;
 	totalDocs: number;
 	limit: number;
+	totalPages: number;
 }

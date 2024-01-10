@@ -1,4 +1,4 @@
-<hyr-stepper [externalPadding]="externalPadding">
+<hyr-stepper *ngIf="steps?.length">
 	<ng-template #itemTemplate>
 		<ul class="d-flex flex-row stepper mb-0 pt-2 px-0">
 			<li
@@ -24,12 +24,9 @@
 					[ngClass]="[first ? 'pl-2 pr-4' : 'px-4']"
 				>
 					<span
-						class="text-capitalize primary-text d-flex align-items-center"
+						class="text-capitalize d-flex align-items-center"
 						[ngClass]="[
-							activatePrevious && i <= activeStepIndex && highlightedStep === i
-								? 'text-darker-green font-weight-bolder'
-								: '',
-							(clickable || step.clickable) && highlightedStep === i ? 'text-white' : '',
+							(clickable || step.clickable) && highlightedStep === i ? 'text-darker-green' : '',
 
 							size === 'lg' ? 'fs-14' : 'fs-13'
 						]"
@@ -43,10 +40,14 @@
 								!(activatePrevious && i <= activeStepIndex) && highlightedStep !== i
 									? 'opacity-10'
 									: '',
-								(clickable || step.clickable) && highlightedStep === i ? 'text-white' : ''
 							]"
 						></i>
-						<span class="text-truncate step-name">
+						<span
+							class="text-truncate step-name"
+							[ngClass]="[activatePrevious && i <= activeStepIndex && highlightedStep === i
+						? ' font-weight-bolder'
+						: '',]"
+						>
 							{{ step.translations?.[LANGUAGE]?.name || step.name }}
 						</span>
 					</span>

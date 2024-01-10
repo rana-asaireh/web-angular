@@ -1,5 +1,24 @@
 <div class="w-100 h-100">
-	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				[withDynamicFilter]="false"
+				[searchSchema]="dictionarySchema"
+				(resetSearch)="reset($event)"
+				[websiteSettings]="websiteSettings"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
+	<hyr-page-header-wrapper
+		[canShowSearch]="true"
+		(resetSearch)="reset($event)"
+		[canShowFilter]="true"
+		(filterClicked)="isFilterShown = true"
+	>
 		<ng-template #item>
 			<hyr-button
 				*ngIf="canSync"
@@ -26,12 +45,15 @@
 	</hyr-page-header-wrapper>
 	<div class="mt-3">
 		<hyr-spinner *ngIf="!dictionaryItemsList"></hyr-spinner>
-		<table class="table-container w-100 text-left" *ngIf="dictionaryItemsList">
+		<table class="table text-left" *ngIf="dictionaryItemsList">
 			<tr>
-				<th scope="col" class="text-headings table-header-item">
+				<th scope="col" class="text-headings table-header-item w-25">
+					{{ 'settings.dictionary.category' | translate }}
+				</th>
+				<th scope="col" class="text-headings table-header-item w-25">
 					{{ 'settings.dictionary.key' | translate }}
 				</th>
-				<th scope="col" *ngFor="let lang of languages" class="text-headings table-header-item">
+				<th scope="col" *ngFor="let lang of languages" class="text-headings table-header-item w-25">
 					{{ lang.name }}
 				</th>
 				<th scope="col" class="text-headings text-right table-header-item">
@@ -40,7 +62,10 @@
 			</tr>
 			<tbody>
 				<tr *ngFor="let dictionaryItem of dictionaryItemsList.docs; index as i" class="table-row">
-					<td class="text-headings break-word-all fs-16 table-truncate-cell" [title]="dictionaryItem.key">
+					<td class="text-body break-word-all fs-16 table-truncate-cell" [title]="dictionaryItem.category">
+						{{ 'settings.dictionary.' + dictionaryItem.category | translate }}
+					</td>
+					<td class="text-body break-word-all fs-16 table-truncate-cell" [title]="dictionaryItem.key">
 						{{ dictionaryItem.key }}
 					</td>
 					<td

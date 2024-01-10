@@ -5,7 +5,11 @@ import { Applicant } from '@shared/models/applicant';
 import { DownloadProcessLogs, InviewsProcessLog, ProcessLog } from '@shared/models/process-logs.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
-import { APPLICATION_PROCESS_LOGS_COMMENT_TYPE } from '@shared/constants/general';
+import {
+	APPLICATION_PROCESS_LOGS_COMMENT_TYPE,
+	DEFAULT_DATE_FORMAT,
+	DEFAULT_TIME_FORMAT,
+} from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
 import { downloadFile, downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
@@ -106,8 +110,8 @@ export class ApplicationProcessLogsComponent implements OnInit {
 	}
 	getActionTimeWithNameOfAction(nameAction: any, time: any, userName?: string): any {
 		const processDate = new LocalizedDatePipe(this.translateService);
-		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'd MMM, y'));
-		const sharedActionTime = JSON.stringify(processDate.transform(yearMonthDay(time.at), 'h:mm a'));
+		const sharedActionDate = JSON.stringify(processDate.transform(yearMonthDay(time.at), DEFAULT_DATE_FORMAT));
+		const sharedActionTime = JSON.stringify(processDate.transform(yearMonthDay(time.at), DEFAULT_TIME_FORMAT));
 		if (this.lang === LANGUAGE.AR.toUpperCase()) {
 			return {
 				// apply rtl direction for the string if the page is in arabic language
@@ -199,7 +203,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					sharedReason.push(this.translateService.instant('talent_acquisition.accepted'));
 					if (shared?.reason) {
 						sharedReason.push(
-							this.translateService.instant('talent_acquisition.reason'),
+							this.translateService.instant('talent_acquisition.reason_v2'),
 							':',
 							shared.reason,
 						);
@@ -208,7 +212,7 @@ export class ApplicationProcessLogsComponent implements OnInit {
 					sharedReason.push(
 						this.translateService.instant('talent_acquisition.rejected'),
 						',',
-						this.translateService.instant('talent_acquisition.reason'),
+						this.translateService.instant('talent_acquisition.reason_v2'),
 						':',
 						shared.reason,
 					);

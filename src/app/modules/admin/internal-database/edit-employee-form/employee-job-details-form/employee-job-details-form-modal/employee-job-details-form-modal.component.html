@@ -1,92 +1,112 @@
-<div class="bg-white py-3 px-4 overflow-auto w-100">
-	<div class="d-flex justify-content-between p-3 align-items-center">
-		<h1 class="fs-20 font-weight-bold">{{ 'internal_database.job_details' | translate }}</h1>
-		<hyr-button type="btn-outline-primary" icon="close" (clicked)="modal.dismiss(false)"></hyr-button>
-	</div>
-	<hr />
-	<div>
-		<div class="row mb-3">
-			<div class="col-md-3">
-				<hyr-form-input [form]="jobDetailsForm" [input]="jobDetailsTimeFrameFrom"></hyr-form-input>
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div>
+			<div class="d-flex flex-wrap row-gap-2 no-gutters mx-n2">
+				<div class="col-12 px-2 d-flex flex-wrap align-items-end no-gutters">
+					<div class="col-6 pr-2">
+						<hyr-form-input [form]="jobDetailsForm" [input]="jobDetailsTimeFrameFrom"></hyr-form-input>
+					</div>
+					<div class="col-6 pl-2">
+						<hyr-form-input
+							class="flex-fill"
+							[form]="jobDetailsForm"
+							[input]="jobDetailsTimeFrameTo"
+						></hyr-form-input>
+					</div>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-form-input [form]="jobDetailsForm" [input]="function"></hyr-form-input>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-form-input [form]="jobDetailsForm" [input]="position"></hyr-form-input>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-form-input [form]="jobDetailsForm" [input]="duty"></hyr-form-input>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-form-input [form]="jobDetailsForm" [input]="projectName"></hyr-form-input>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-form-input [form]="jobDetailsForm" [input]="projectLocation"></hyr-form-input>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-form-input [form]="jobDetailsForm" [input]="projectAssignedDate"></hyr-form-input>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-dynamic-input-painter
+						[formGroup]="jobDetailsForm"
+						[inputData]="category"
+						(dropDownChanged)="categoryChanged($event)"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-dynamic-input-painter
+						[formGroup]="jobDetailsForm"
+						[inputData]="product"
+						(dropDownChanged)="productChanged($event)"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-dynamic-input-painter
+						[formGroup]="jobDetailsForm"
+						[inputData]="specialty"
+						(dropDownChanged)="specialtyChanged($event)"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-form-input [form]="jobDetailsForm" [input]="projectCode"></hyr-form-input>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-dynamic-input-painter
+						[formGroup]="jobDetailsForm"
+						[inputData]="recommendation"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-12 px-2">
+					<hyr-dynamic-input-painter
+						[formGroup]="jobDetailsForm"
+						[inputData]="remark"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="col-12 col-xl-6 px-2">
+					<hyr-form-input [form]="jobDetailsForm" [input]="vacation"></hyr-form-input>
+				</div>
 			</div>
-			<div class="col-md-3 d-flex align-items-end">
-				<hyr-form-input
-					class="flex-fill"
-					[form]="jobDetailsForm"
-					[input]="jobDetailsTimeFrameTo"
-				></hyr-form-input>
-			</div>
+			<ngb-alert
+				type="danger"
+				[dismissible]="false"
+				*ngIf="showFormEmptyMsg || showStartDateShouldBeLessThanEndDateMsg || showFillBothDatesMsg"
+				class="w-100 mt-3 mb-0"
+			>
+				<div class="d-flex align-items-center">
+					<i class="ri-error-warning-line text-danger fs-18"></i>
+					<span class="text-danger font-weight-bold ml-1 fs-14" *ngIf="showFormEmptyMsg">
+						{{ 'internal_database.at_least_one_field_should_be_filled' | translate }}
+					</span>
+					<span
+						class="text-danger font-weight-bold ml-1 fs-14"
+						*ngIf="showStartDateShouldBeLessThanEndDateMsg"
+					>
+						{{ 'internal_database.start_date_should_be_less_than_end_date' | translate }}
+					</span>
+					<span class="text-danger font-weight-bold ml-1 fs-14" *ngIf="showFillBothDatesMsg">
+						{{ 'internal_database.please_fill_both_dates' | translate }}
+					</span>
+				</div>
+			</ngb-alert>
 		</div>
-		<div class="row mb-3">
-			<div class="col-md-3">
-				<hyr-form-input [form]="jobDetailsForm" [input]="projectName"></hyr-form-input>
-			</div>
-			<div class="col-md-3">
-				<hyr-form-input [form]="jobDetailsForm" [input]="projectLocation"></hyr-form-input>
-			</div>
-			<div class="col-md-3">
-				<hyr-form-input [form]="jobDetailsForm" [input]="projectAssignedDate"></hyr-form-input>
-			</div>
-			<div class="col-md-3">
-				<hyr-dynamic-input-painter
-					[formGroup]="jobDetailsForm"
-					[inputData]="category"
-					(dropDownChanged)="categoryChanged($event)"
-				></hyr-dynamic-input-painter>
-			</div>
-		</div>
-		<div class="row mb-3">
-			<div class="col-md-3">
-				<hyr-dynamic-input-painter
-					[formGroup]="jobDetailsForm"
-					[inputData]="product"
-					(dropDownChanged)="productChanged($event)"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div class="col-md-3">
-				<hyr-dynamic-input-painter
-					[formGroup]="jobDetailsForm"
-					[inputData]="specialty"
-					(dropDownChanged)="specialtyChanged($event)"
-				></hyr-dynamic-input-painter>
-			</div>
-			<div class="col-md-3">
-				<hyr-form-input [form]="jobDetailsForm" [input]="projectCode"></hyr-form-input>
-			</div>
-			<div class="col-md-3">
-				<hyr-dynamic-input-painter
-					[formGroup]="jobDetailsForm"
-					[inputData]="recommendation"
-				></hyr-dynamic-input-painter>
-			</div>
-		</div>
-		<div class="row mb-3">
-			<div class="col-md-9">
-				<hyr-dynamic-input-painter
-					[formGroup]="jobDetailsForm"
-					[inputData]="remark"
-				></hyr-dynamic-input-painter>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-3">
-				<hyr-form-input [form]="jobDetailsForm" [input]="vacation"></hyr-form-input>
-			</div>
-		</div>
-		<div class="fs-12 text-danger mt-2" *ngIf="showFormEmptyMsg">
-			{{ 'internal_database.at_least_one_field_should_be_filled' | translate }}
-		</div>
-		<div class="fs-12 text-danger mt-2" *ngIf="showStartDateShouldBeLessThanEndDateMsg">
-			{{ 'internal_database.start_date_should_be_less_than_end_date' | translate }}
-		</div>
-		<div class="fs-12 text-danger mt-2" *ngIf="showFillBothDatesMsg">
-			{{ 'internal_database.please_fill_both_dates' | translate }}
-		</div>
+	</ng-template>
+	<ng-template #buttonsTemplate>
 		<div class="d-flex justify-content-end">
-			<hyr-button label="others.reset" (clicked)="resetJobDetailsForm()"></hyr-button>
-			<hyr-button label="others.close" (clicked)="modal.dismiss(false)"></hyr-button>
+			<hyr-button type="btn-secondary" label="others.reset" (clicked)="resetJobDetailsForm()"></hyr-button>
+			<hyr-button
+				class="mx-2"
+				type="btn-secondary"
+				label="others.close"
+				(clicked)="modal.dismiss(false)"
+			></hyr-button>
 			<hyr-button *ngIf="!selectedItemForEdit" label="others.add" (clicked)="onAddItem()"></hyr-button>
 			<hyr-button *ngIf="selectedItemForEdit" label="others.edit" (clicked)="onUpdateSelectedItem()"></hyr-button>
 		</div>
-	</div>
-</div>
+	</ng-template>
+</hyr-modal-wrapper>

@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap row-gap-2 no-gutters text-left text-wrap">
+<div class="d-flex flex-wrap row-gap-2 no-gutters text-left">
 	<hyr-primary-card-wrapper [withPadding]="false" *ngIf="finishAddingBasicDetailsControls" class="w-100">
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder"> {{ 'man_power_plan.job_information' | translate }} </span>
@@ -8,6 +8,7 @@
 				<hyr-languages-tabs
 					(changeLanguage)="changeLanguage.emit($event)"
 					[selectedLanguage]="selectedLanguage"
+					[isLoading]="isLoading"
 				></hyr-languages-tabs>
 			</div>
 			<div class="pb-2">
@@ -187,20 +188,20 @@
 					class="d-flex flex-column w-100 pb-2 px-1"
 					*ngIf="selectedOrgStructure && finishAddingBasicDetailsControls"
 				>
-					<div class="mt-3 border-bottom pb-2">
+					<div class="mt-3 border-bottom pb-2 px-1">
 						<span class="text-capitalize font-weight-bolder mb-2 px-2">
 							{{ 'man_power_plan.hiring_managers' | translate }}
 						</span>
 
 						<div
-							class="w-100 d-md-flex flex-md-wrap align-items-stretch"
+							class="w-100 d-md-flex flex-md-wrap align-items-stretch p-2"
 							*ngIf="!jobPostSubmitService.canEditHiringManagers"
 						>
 							<div
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
-								class="w-100 p-2 col-lg-4 col-xxl-3 d-block badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
+								class="w-100 p-2 col-lg-4 col-xxl-3 d-flex badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-primary-100"
 							>
-								{{ level.name }}
+								<span>{{ level.name }}</span>
 								<span *ngIf="orgStructureLevelsObj[level._id].hiringManager" class="text-black">
 									<span class="mx-1">:</span>
 									{{ orgStructureLevelsObj[level._id].hiringManager }}
@@ -244,13 +245,13 @@
 							*ngIf="!jobPostSubmitService.canEditApprovers"
 						>
 							<div
-								class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
+								class="w-100 px-1 mt-2 col-lg-4 col-xxl-3 d-block"
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
 								<label
-									class="w-100 p-2 col-lg-4 col-xxl-3 d-block badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
+									class="w-100 p-2 d-flex badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-primary-100"
 								>
-									{{ level.name }}
+									<span> {{ level.name }}</span>
 
 									<span *ngIf="orgStructureLevelsObj[level._id].approver" class="text-black">
 										<span class="mx-1">:</span>
@@ -265,7 +266,7 @@
 							*ngIf="jobPostSubmitService.canEditApprovers"
 						>
 							<div
-								class="w-100 p-2 col-lg-4 col-xxl-3 d-block"
+								class="w-100 px-1 mt-1 col-lg-4 col-xxl-3 d-block"
 								*ngFor="let level of selectedOrgStructure.levels; index as i"
 							>
 								<label class="mb-2">
@@ -288,12 +289,15 @@
 						*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
 					>
 						<span class="text-capitalize font-weight-bolder mb-2 px-2">
-							{{ 'man_power_plan.recruiters' | translate }}
+							{{ 'man_power_plan.recruiters_v2' | translate }}
 						</span>
-						<div class="d-flex flex-wrap px-3 mt-2" *ngIf="!jobPostSubmitService.canEditRecruiters">
-							<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngFor="let recruiter of jobRecruiters">
+						<div class="d-flex flex-wrap" *ngIf="!jobPostSubmitService.canEditRecruiters">
+							<div
+								class="w-100 col-lg-4 mt-2 col-xxl-3 px-2 d-block"
+								*ngFor="let recruiter of jobRecruiters"
+							>
 								<label
-									class="w-100 p-2 col-lg-4 col-xxl-3 d-block badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-body"
+									class="w-100 p-2 d-block badge-pill badge-primary text-primary fs-13 mr-2 primary-border text-capitalize bg-primary-100"
 								>
 									{{ recruiter.full_name }}
 								</label>
@@ -306,7 +310,7 @@
 						>
 							<div class="w-100 p-2 col-lg-6 col-xxl-5 d-block">
 								<label class="mb-2">
-									{{ 'man_power_plan.recruiters' | translate }}
+									{{ 'man_power_plan.recruiters_v2' | translate }}
 								</label>
 								<hyr-form-input
 									[input]="recruiters"

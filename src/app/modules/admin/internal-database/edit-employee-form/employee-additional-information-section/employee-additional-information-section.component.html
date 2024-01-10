@@ -1,51 +1,49 @@
-<div class="p-4 fs-15">
-	<h6 class="fs-17 mb-4">{{ 'internal_database.additional_information' | translate }}</h6>
-	<div class="row border-bottom pb-4 mb-4">
-		<div class="col-md-3">
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="currentStatus"></hyr-dynamic-input-painter>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input [form]="form" [input]="eclJoiningDate"></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input [form]="form" [input]="demobDatePlanned"></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input [form]="form" [input]="demobDateConfirmed"></hyr-form-input>
-		</div>
-	</div>
-	<div class="row mb-3">
-		<div class="col-md-3 mb-2">
-			<hyr-form-input [form]="form" [input]="newProjectName"></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input [form]="form" [input]="plannedJoiningDate"></hyr-form-input>
-		</div>
-		<div class="col-md-3">
-			<hyr-form-input [form]="form" [input]="lastGrade"></hyr-form-input>
-		</div>
-		<div class="col-md-3" *ngIf="websiteSettings?.performance_measurement_enabled">
-			<hyr-dynamic-input-painter
-				[inputData]="performanceMeasurement"
-				[formGroup]="form"
-			></hyr-dynamic-input-painter>
-		</div>
-		<div class="col-md-3" *ngIf="websiteSettings?.targeted_org_structure_enabled">
-			<hyr-dynamic-input-painter
-				[formGroup]="form"
-				[inputData]="orgStructure"
-				(dropDownSearch)="orgStructureSearch($event)"
-			></hyr-dynamic-input-painter>
-		</div>
-	</div>
-	<div class="row border-bottom pb-4 mb-4">
-		<div class="col-md-9">
-			<hyr-dynamic-input-painter [formGroup]="form" [inputData]="remark"></hyr-dynamic-input-painter>
-		</div>
-	</div>
-	<hyr-employee-talent-form
-		[form]="form"
-		[isEditMode]="isEditMode"
-		[selectedTalents]="selectedTalents"
-	></hyr-employee-talent-form>
+<div class="d-flex flex-column row-gap-3">
+	<div class="font-weight-bold">{{ 'internal_database.additional_information' | translate }}</div>
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex flex-wrap row-gap-2 no-gutters mx-n2">
+				<div class="col-12 col-md-6 col-xl-3 px-2">
+					<hyr-dynamic-input-painter [formGroup]="form" [inputData]="currentStatus">
+					</hyr-dynamic-input-painter>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 px-2">
+					<hyr-form-input [form]="form" [input]="eclJoiningDate"></hyr-form-input>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 px-2">
+					<hyr-form-input [form]="form" [input]="demobDatePlanned"></hyr-form-input>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 px-2">
+					<hyr-form-input [form]="form" [input]="demobDateConfirmed"></hyr-form-input>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 px-2">
+					<hyr-form-input [form]="form" [input]="newProjectName"></hyr-form-input>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 px-2">
+					<hyr-form-input [form]="form" [input]="plannedJoiningDate"></hyr-form-input>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 px-2">
+					<hyr-form-input [form]="form" [input]="lastGrade"></hyr-form-input>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 px-2" *ngIf="websiteSettings?.performance_measurement_enabled">
+					<hyr-dynamic-input-painter [inputData]="performanceMeasurement" [formGroup]="form">
+					</hyr-dynamic-input-painter>
+				</div>
+				<div class="col-12 col-md-6 col-xl-3 px-2" *ngIf="websiteSettings?.targeted_org_structure_enabled">
+					<hyr-dynamic-input-painter
+						[formGroup]="form"
+						[inputData]="orgStructure"
+						(dropDownSearch)="orgStructureSearch($event)"
+					></hyr-dynamic-input-painter>
+				</div>
+
+				<div class="col-12 px-2">
+					<hyr-dynamic-input-painter [formGroup]="form" [inputData]="remark"></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
+
+	<hyr-employee-talent-form [form]="form" [isEditMode]="isEditMode" [selectedTalents]="selectedTalents">
+	</hyr-employee-talent-form>
 </div>

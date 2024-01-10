@@ -135,7 +135,11 @@
 					class="d-flex flex-column align-items-center"
 					*ngIf="WebsiteSettings?.matching_score_enabled && score"
 				>
-					<hyr-circle-progress-bar [value]="score" size="md"></hyr-circle-progress-bar>
+					<hyr-circle-progress-bar
+						*ngIf="score || score === 0"
+						[value]="score"
+						size="md"
+					></hyr-circle-progress-bar>
 					<span class="text-color fs-14">{{ 'job_seeker.matching_score' | translate }}</span>
 				</div>
 			</div>
@@ -153,7 +157,7 @@
 					[label]="isApplied ? 'job_seeker.applied_v2' : 'job_seeker.view_and_apply_v2'"
 					[icon]="isApplied ? 'ri-checkbox-circle-fill' : ''"
 					[type]="isApplied ? 'btn-secondary' : 'btn-primary'"
-					[routerLink]="'/job-seeker/jobs/details/' + jobPost._id"
+					[routerLink]="'/jobs/details/' + jobPost._id"
 					class="mx-2"
 				>
 				</hyr-button>

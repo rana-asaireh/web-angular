@@ -1,8 +1,11 @@
 {
     "job_seeker": {
+        "apply_to_job_header" :"Apply for Job",
+        "apply_to_job_body" :"Are you sure you want to apply for the {{name}} position?",
         "reschedule_interview_successfully" : "Reschedule interview request sent successfully ",
         "reschedule_interview" : "Request Reschedule Interview",
         "rejection_reason" : "Rejection reason",
+        "show_profile" : "Show Profile",
         "expired": "Expired",
         "offer_signed_on_site" : "The job offer has been approved at the company office",
         "reason_is_required": "Reason is required",
@@ -125,7 +128,6 @@
         "add_certificate": "Add certificate",
         "months": "Months",
         "years": "Years",
-        "year": "Year",
         "current_job_type": "Current Job Type",
         "notice_period": "Notice Period",
         "professional_information_update_success": "Professional Information updated successfully",
@@ -254,7 +256,7 @@
         "cv_is_required": "CV is required",
         "view_job_details_button": "Job Details",
         "withdraw_button_title": "Withdraw Job Application",
-        "withdraw_confirmation_message": "Are you sure you want to withdraw your job application?",
+        "withdraw_confirmation_message_v1": "Are you sure you want to withdraw your job application?",
         "withdraw_success_message": "Job application was withdrawn successfully",
         "job": "Job",
         "job_title": "Job Title",
@@ -306,6 +308,9 @@
         "hr_ago":"{{hrs}} Hour Ago",
         "min_ago":"{{mins}} Min Ago",
         "matching_score": "Matching Score",
-        "month":"Month"
+        "month":"Month",
+        "assessment_form":"Assessment Form",
+        "fill_assessment_form_tool_tip":"You can fill the assessment form on start time."
+
     }
 }

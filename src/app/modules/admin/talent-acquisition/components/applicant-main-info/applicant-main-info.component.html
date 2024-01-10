@@ -17,9 +17,11 @@
 		<hyr-rating class="w-100" *ngIf="jobSeekerData" [rate]="jobSeekerData.total_rating"></hyr-rating>
 	</div>
 	<div class="d-flex flex-column mx-2 text-capitalize">
-		<h6 class="fs-16 text-headings mb-0 cursor-pointer">
-			{{ jobSeekerData | fullName }}
-		</h6>
+		<div class="d-flex">
+			<h6 class="fs-16 text-headings mb-0 cursor-pointer">
+				{{ jobSeekerData | fullName }}
+			</h6>
+		</div>
 		<span class="fs-14 text-body" *ngIf="currentCompany">{{ currentCompany.job }}</span>
 		<span class="fs-14 text-body" *ngIf="currentCompany">{{ currentCompany.company }}</span>
 		<span class="fs-14 text-body">

@@ -137,6 +137,7 @@ export class ApplicationDetailService {
 		currentStageId: string,
 		active: boolean = true,
 		withDeleted: boolean = false,
+		sort?: string,
 	): Observable<any> {
 		return this.http.get<HiringOfferModel[]>(
 			apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
@@ -144,6 +145,7 @@ export class ApplicationDetailService {
 				params: {
 					stage: currentStageId,
 					active,
+					...(sort && { sort }),
 					with_deleted: withDeleted,
 				},
 			},

@@ -77,6 +77,7 @@ import {
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { SelectedDates } from '@shared/models/dynamic-input.model';
 @Component({
 	selector: 'hyr-application-hiring-process',
@@ -111,7 +112,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	unsuccessfulModalConfigInput = {
 		labels: {
 			modalTitle: '',
-			textAreaLabel: 'talent_acquisition.reason',
+			textAreaLabel: 'talent_acquisition.reason_v2',
 			confirmButtonLabel: 'talent_acquisition.move',
 			cancelButtonLabel: 'talent_acquisition.cancel',
 		},
@@ -149,6 +150,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	inviewsSubscription: InviewsSubscription | undefined;
 	currentInviewsInvitation: InviewsInvitation | undefined;
 	isInviewsInActive = true;
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -168,6 +170,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private checklistItemService: ChecklistItemService,
 		private ref: ChangeDetectorRef,
 		private inviewsService: InviewsService,
+		private router: Router,
 	) {}
 
 	loadChecklistValues(): void {
@@ -201,9 +204,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (this.application._id && this.currentStage._id) {
 			this.loadChecklistValues();
 		}
+		this.initRoles();
 		if ((this.application.interview_slot as Slot)?.stage === this.application.current_stage.stage._id) {
 			this.hasActiveInterview = true;
 		}
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	getInterviewSlotDetails(): void {
@@ -295,8 +303,15 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				stageToViewId = this.application.current_stage.stage._id;
 			}
 			this.isStagesActionsMessageVisible = this.stageToView
-				? !this.stageToView?.actions?.length
-				: !this.application?.current_stage?.actions?.length;
+				? !this.stageToView?.actions?.length &&
+				  this.stageToView?.order !== STAGE_ORDER.SUCCESSFUL &&
+				  this.stageToView?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				  this.stageToView?.order !== STAGE_ORDER.JUNK
+				: !this.application?.current_stage?.actions?.length &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.SUCCESSFUL &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				  this.application?.current_stage?.stage?.order !== STAGE_ORDER.JUNK;
+
 			if (
 				this.checkActionVisible(STAGE_ACTIONS.INTERVIEW, this.application.current_stage) ||
 				this.stageToView?.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.INTERVIEW)
@@ -551,14 +566,17 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.talentAcquisitionService.rejectCandidate(this.application._id, reason).subscribe(
 			_ => {
 				this.toastService.show(
-					this.translateService
-						.instant('talent_acquisition.candidate_moved_to_next_stage_successfully')
-						.replace('{next_stage}', this.unsuccessfulStage?.name),
+					this.translateService.instant('talent_acquisition.candidate_moved_to_next_stage_successfully_v1', {
+						next_stage:
+							this.unsuccessfulStage?.translations?.[this.cuurentLanguage]?.name ||
+							this.unsuccessfulStage?.name,
+					}),
 					{
 						classname: 'bg-success text-light',
 					},
 				);
 				this.closeModal();
+				this.router.navigate([], { queryParams: {} });
 				this.refreshApplicant.emit({});
 			},
 			_ => {
@@ -588,6 +606,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 									classname: 'bg-success text-light',
 								},
 							);
+							this.router.navigate([], { queryParams: {} });
 							this.refreshApplicant.emit({});
 						},
 						() => {
@@ -685,6 +704,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	}
 
 	submitMoveToStage(): void {
+		this.router.navigate([], { queryParams: {} });
 		this.refreshApplicant.emit({});
 		this.isLoading = false;
 	}

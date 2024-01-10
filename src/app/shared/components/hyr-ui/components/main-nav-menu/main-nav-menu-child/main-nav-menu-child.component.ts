@@ -15,8 +15,11 @@ export class MainNavMenuChildComponent implements OnInit {
 
 	constructor(private router: Router) {}
 
-	ngOnInit(): void {}
-
+	ngOnInit(): void {
+		if (this.section?.children?.length) {
+			this.hasActiveChild();
+		}
+	}
 	isWithChildren(child: MainNavChild): boolean {
 		return !!(child.children && child.children.length);
 	}
@@ -31,5 +34,14 @@ export class MainNavMenuChildComponent implements OnInit {
 
 	isActiveChild(child: MainNavChild): boolean {
 		return this.router.url.includes(child.link);
+	}
+
+	hasActiveChild(): void {
+		const activeChild = (this.section?.children || []).find(child => {
+			return location.pathname.includes(child.link);
+		});
+		if (activeChild) {
+			activeChild.expanded = true;
+		}
 	}
 }

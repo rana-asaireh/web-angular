@@ -12,7 +12,10 @@
 				</ul>
 			</ng-template>
 			<ng-template #itemTemplate>
-				<div *ngIf="activeOfferInformationTab === 'offer_information'" class="pb-3">
+				<div
+					[ngClass]="[activeOfferInformationTab === 'offer_information' ? 'd-block' : 'd-none']"
+					class="pb-3"
+				>
 					<div class="d-flex flex-column row-gap-2 border-bottom px-3 pb-3 my-3">
 						<div *ngFor="let level of salaryScaleLevels.controls; let index = index">
 							<ng-container *ngIf="salaryScaleLevelInputs && salaryScaleLevelInputs[index]">
@@ -162,7 +165,7 @@
 							>
 							</hyr-dynamic-input-painter>
 						</div>
-						<div *ngIf="!isOfferEditModeActive && formGroup?.value?.salaryToBeOffer" class="mt-2">
+						<div *ngIf="formGroup?.value?.salaryToBeOffer" class="mt-2">
 							<hyr-form-input
 								[input]="showYearlyBenefits"
 								[form]="formGroup"
@@ -224,16 +227,12 @@
 						}}
 					</p>
 				</div>
-
-				<hyr-calculate-benchmark-form
-					*ngIf="
-						websiteSettings?.internal_database &&
-						editableMode &&
-						activeOfferInformationTab === 'calculate_benchmark'
-					"
-					[candidate]="application.jobseeker"
+				<div
+					[ngClass]="[activeOfferInformationTab === 'calculate_benchmark' ? 'd-block' : 'd-none']"
+					*ngIf="websiteSettings?.internal_database && editableMode"
 				>
-				</hyr-calculate-benchmark-form>
+					<hyr-calculate-benchmark-form [candidate]="application.jobseeker"> </hyr-calculate-benchmark-form>
+				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 

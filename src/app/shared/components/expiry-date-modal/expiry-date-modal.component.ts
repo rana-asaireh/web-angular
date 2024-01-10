@@ -17,12 +17,16 @@ export class ExpiryDateModalComponent {
 	formGroup = new FormGroup({});
 	expiryDate: DynamicInput = {
 		key: 'expiryDate',
-		label: 'test',
+		label: '',
 		type: INPUT_BUILDER_TYPES.DATE,
-		value: generateDateObject(new Date()),
+		value: generateDateObject(new Date().setDate(new Date().getDate() + 1)),
+		answer: generateDateObject(new Date().setDate(new Date().getDate() + 1)),
 		validations: {
 			exists: true,
-			min: generateDateObject(new Date()),
+			min: generateDateObject(new Date().setDate(new Date().getDate() + 1)),
+		},
+		config: {
+			defaultEmpty: false,
 		},
 	};
 	modalTypes = MODAL_TYPES;
@@ -30,10 +34,10 @@ export class ExpiryDateModalComponent {
 		title: 'man_power_plan.select_expiry_date',
 		submitLabel: 'others.submit',
 		isCloseButtonShown: false,
-		type: 'danger',
 	};
 
 	submitForm(): void {
+		this.formGroup.markAllAsTouched();
 		// ::TODO: uncomment if statment
 		if (this.formGroup.valid) {
 			this.modal.close({ data: this.formGroup.value });

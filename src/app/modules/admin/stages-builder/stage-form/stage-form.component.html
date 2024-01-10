@@ -7,8 +7,8 @@
 <div *ngIf="form" class="bg-white rounded p-3 mt-3">
 	<div class="row">
 		<div class="col-md-12">
-			<div class="row d-flex flex-wrap">
-				<div class="d-flex flex-column col-12 col-xl-5 mt-4">
+			<div class="row d-flex flex-wrap align-items-start">
+				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4">
 					<div class="d-flex justify-content-between pb-2">
 						<span class="align-self-center"
 							>{{ 'settings.stages_builder.en_stage_name' | translate
@@ -20,7 +20,7 @@
 					</div>
 					<hyr-form-input [input]="name" [form]="form"></hyr-form-input>
 				</div>
-				<div class="col-12 col-xl-5 d-flex flex-column justify-content-end mt-4">
+				<div class="col-12 col-xl-6 col-xxl-5 d-flex flex-column justify-content-end mt-4">
 					<div class="d-flex justify-content-between pb-2">
 						<span class="align-self-center"
 							>{{ 'settings.stages_builder.ar_stage_name' | translate
@@ -34,7 +34,7 @@
 			</div>
 
 			<div class="row d-flex flex-wrap" *ngIf="!stageDetails?.fixed">
-				<div class="d-flex flex-column col-12 col-xl-5 mt-4">
+				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4">
 					<div class="d-flex justify-content-between pb-2">
 						<span class="align-self-center"
 							>{{ 'settings.stages_builder.associated_action' | translate
@@ -55,7 +55,7 @@
 						*ngIf="!stageDetails?.fixed"
 					></hyr-form-input>
 				</div>
-				<div class="d-flex flex-column col-12 col-xl-5 mt-4 justify-content-end">
+				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4 justify-content-end">
 					<hyr-dynamic-input-painter
 						*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 						[inputData]="offerLetters"
@@ -288,7 +288,7 @@
 			</div>
 			<div
 				class="pb-4 pl-3 d-flex w-100 justify-content-start"
-				[ngClass]="[category.check_list.length ? 'pt-2' : 'pt-4']"
+				[ngClass]="[category?.check_list?.length ? 'pt-2' : 'pt-4']"
 			>
 				<hyr-button
 					*ngIf="canAddNewCheckListItem"
@@ -299,12 +299,25 @@
 				</hyr-button>
 			</div>
 		</div>
-		<div class="pt-3">
+		<div class="d-flex pt-3">
 			<hyr-button
 				*ngIf="selectedAction && selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD"
 				type="btn-secondary"
 				(clicked)="openAddNewCategoryPopup()"
 				label="settings.stages_builder.add_new_category"
+			>
+			</hyr-button>
+			<hyr-button
+				*ngIf="
+					isManageNotificationsButtonEnabled &&
+					selectedAction &&
+					selectedAction.name === ACTIONS.CHECKLIST_WITH_UPLOAD
+				"
+				type="btn-secondary"
+				(clicked)="openNotificationsModal()"
+				label="settings.stages_builder.manage_notifications"
+				class="ml-2"
+				[loading]="creatingNewStage"
 			>
 			</hyr-button>
 		</div>

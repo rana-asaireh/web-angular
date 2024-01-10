@@ -2,8 +2,15 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
-import { RegistrationForm } from '@shared/models/registration-form.model';
+import {
+	RegistrationForm,
+	RegistrationFormSection,
+	RegistrationFormStep,
+} from '@shared/models/registration-form.model';
 import { map } from 'rxjs/operators';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { COMPOSITE } from '@shared/constants/general';
+import { yearMonthDay } from '@shared/utilities/dates';
 
 @Injectable({
 	providedIn: 'root',
@@ -37,6 +44,10 @@ export class RegistrationFormService {
 		);
 	}
 
+	getRegistrationFormSteps(): Observable<RegistrationFormStep[]> {
+		return this.http.get<RegistrationFormStep[]>(`${apiPaths.jobSeeker.registrationForm.getStepsList}`);
+	}
+
 	/**
 	 * get job seeker profile data
 	 * @return Observable
@@ -62,5 +73,50 @@ export class RegistrationFormService {
 				return data;
 			}),
 		);
+	}
+
+	formatRegistraionFormData(formValues: RegistrationFormStep): RegistrationFormStep {
+		// format all dates to strings and dropdown list in multiple case
+		formValues.sections.forEach((section: RegistrationFormSection) => {
+			section.fields.forEach((field: any) => {
+				if (
+					field.type === INPUT_BUILDER_TYPES.DATE ||
+					field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+					field.type === COMPOSITE
+				) {
+					if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && Array.isArray(field[field.key])) {
+						field[field.key].forEach((option: any, index: number) => {
+							field[field.key][index] = option.label ? option.label : option;
+						});
+					} else if (Array.isArray(field[field.key])) {
+						field[field.key].forEach((subField: any) => {
+							if (subField) {
+								Object.keys(subField).forEach((subFieldKey: string) => {
+									if (subField[subFieldKey].type === INPUT_BUILDER_TYPES.DATE) {
+										subField[subFieldKey][subFieldKey] = yearMonthDay(
+											subField[subFieldKey][subFieldKey],
+										);
+									} else if (
+										subField[subFieldKey].type === INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
+										Array.isArray(subField[subFieldKey][subFieldKey])
+									) {
+										subField[subFieldKey][subFieldKey]?.forEach((option: any, index: number) => {
+											subField[subFieldKey][subFieldKey][index] = option.label
+												? option.label
+												: option;
+										});
+									}
+								});
+							}
+						});
+					} else {
+						Object.keys(field).forEach((fieldKey: string) => {
+							field[fieldKey] = yearMonthDay(field[fieldKey]);
+						});
+					}
+				}
+			});
+		});
+		return formValues;
 	}
 }

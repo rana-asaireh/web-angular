@@ -1,4 +1,4 @@
-<div class="h-100 text-left text-wrap">
+<div class="h-100 text-left">
 	<hyr-bread-crumbs
 		[navs]="[
 			{ label: 'dashboard.dashboard', navigation: '/admin/dashboard' },
@@ -24,22 +24,22 @@
 	></hyr-no-results-found>
 
 	<div
-		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-1 row-cols-xxl-3 mt-3 mx-n2"
-		*ngIf="TopKeywordsSearchedList?.docs?.length"
+		class="d-md-flex flex-md-wrap align-items-stretch row-cols-lg-2 row-cols-xl-3 mt-3 mx-n2"
+		*ngIf="TopKeywordsSearchedList?.docs?.length && total"
 	>
-		<div *ngFor="let value of values" class="d-flex flex-column">
-			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" class="w-100 p-2 d-block">
+		<div *ngFor="let value of values" class="w-100 p-2 d-block">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" *ngIf="value">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-column row-gap-1 py-2">
-						<div class="d-flex justify-content-between fs-14 mb-2 no-gutters">
-							<span class="font-weight-bold text-wrap"> {{ value?.name }}</span>
-							<span class="text-primary pl-3 col-auto">
-								{{ value.percentage }}
-								%
-							</span>
-						</div>
-						<ngb-progressbar height="8px" [value]="value.percentage"></ngb-progressbar>
-					</div>
+					<hyr-info-with-icon
+						class="col-12"
+						[info]="{
+							icon: 'ri-search-line',
+							description: value._id,
+							count: value.count,
+							backgroundClass: 'bg-primary-100',
+							textColor: 'text-primary'
+						}"
+					></hyr-info-with-icon>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>

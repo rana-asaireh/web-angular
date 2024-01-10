@@ -62,33 +62,33 @@
 		</div>
 	</div>
 	<div class="d-flex flex-wrap row-gap-2 mx-n2 pt-2">
-		<div class="col-12 col-lg-3 px-2 rounded-lg">
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
 			<div
-				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3 rounded-lg"
 			>
 				<p class="font-weight-bolder mb-0 fs-14 text-headings">{{ assessment.assessment?.time }}</p>
 				<p class="mb-0 fs-12">{{ 'talent_acquisition.assessments.time' | translate }}</p>
 			</div>
 		</div>
-		<div class="col-12 col-lg-3 px-2 rounded-lg">
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
 			<div
-				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3 rounded-lg"
 			>
 				<p class="font-weight-bolder mb-0 fs-14 text-headings">{{ assessment.assessment?.score }}</p>
 				<p class="mb-0 fs-12">{{ 'talent_acquisition.assessments.score' | translate }}</p>
 			</div>
 		</div>
-		<div class="col-12 col-lg-3 px-2 rounded-lg">
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
 			<div
-				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3 rounded-lg"
 			>
 				<p class="font-weight-bolder mb-0 fs-14 text-headings">{{ assessment.assessment?.pass_score }}</p>
 				<p class="mb-0 fs-12">{{ 'assessment_builder.assessment.pass_score' | translate }}</p>
 			</div>
 		</div>
-		<div class="col-12 col-lg-3 px-2 rounded-lg">
+		<div class="col-12 col-lg-6 col-xxl-4 px-2">
 			<div
-				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3 rounded-lg"
 			>
 				<p class="font-weight-bolder mb-0 fs-14 text-headings">
 					<hyr-date
@@ -99,9 +99,9 @@
 				<p class="mb-0 fs-12">{{ 'talent_acquisition.start_date' | translate }}</p>
 			</div>
 		</div>
-		<div class="col-12 col-lg-3 px-2 rounded-lg" *ngIf="assessment.start_at">
+		<div class="col-12 col-lg-6 col-xxl-4 px-2" *ngIf="assessment.start_at">
 			<div
-				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3 rounded-lg"
 			>
 				<p class="font-weight-bolder mb-0 fs-14 text-headings">
 					<hyr-date [date]="assessment.start_at" [gmt]="'GMT+' + TIME_ZONES[assessment.timezone]"></hyr-date>
@@ -109,9 +109,9 @@
 				<p class="mb-0 fs-12">{{ 'talent_acquisition.start_time' | translate }}</p>
 			</div>
 		</div>
-		<div class="col-12 col-lg-3 px-2 rounded-lg" *ngIf="assessment.end_at">
+		<div class="col-12 col-lg-6 col-xxl-4 px-2" *ngIf="assessment.end_at">
 			<div
-				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3"
+				class="border assessment-details-container gap-1 d-flex flex-column flex-wrap justify-content-center px-3 rounded-lg"
 			>
 				<p class="font-weight-bolder mb-0 fs-14 text-headings">
 					<hyr-date [date]="assessment.end_at" [gmt]="'GMT+' + TIME_ZONES[assessment.timezone]"></hyr-date>

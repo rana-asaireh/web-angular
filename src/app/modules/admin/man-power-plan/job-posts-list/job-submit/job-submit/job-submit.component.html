@@ -48,6 +48,7 @@
 	(extraFieldUploadStarted)="inProgressFileUploads = inProgressFileUploads + 1"
 	(extraFieldUploadEnded)="inProgressFileUploads = inProgressFileUploads - 1"
 	[selectedInviewsData]="selectedInviewsData"
+	[isLoading]="isLoading"
 ></hyr-job-submit-form>
 
 <hyr-job-post-translation-fields
@@ -59,6 +60,7 @@
 	[isPublish]="isPublish"
 	[selectedLanguage]="selectedLanguage"
 	(changeLanguage)="changeLanguage($event)"
+	[isLoading]="isLoading"
 ></hyr-job-post-translation-fields>
 
 <div class="d-flex justify-content-end w-100 mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">

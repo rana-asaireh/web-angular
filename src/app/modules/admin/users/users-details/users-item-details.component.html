@@ -3,7 +3,7 @@
 		{{ user | fullName }}
 	</div>
 	<div class="fs-14 d-md-flex">
-		<span class="text-heading text-nowrap"> {{ 'settings.job_title' | translate }}: </span>
+		<span class="text-heading text-nowrap mr-1"> {{ 'settings.job_title' | translate }}: </span>
 		<span
 			class="text-color text-truncate-md-one-line tooltip-md-none"
 			[ngbTooltip]="user.job_title ? user.job_title : ('others.not_found' | translate)"

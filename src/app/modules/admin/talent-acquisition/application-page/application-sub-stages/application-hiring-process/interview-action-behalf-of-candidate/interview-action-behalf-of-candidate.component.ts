@@ -15,6 +15,7 @@ import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-
 })
 export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 	@Input() editableMode = false;
+	@Input() interviewSlot = false;
 	@Input() interview!: InterviewGETModel | InterviewSlotGET;
 	@Input() application!: Applicant;
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
@@ -49,6 +50,7 @@ export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 		modalReference.componentInstance.modalHeader = this.translateService.instant(
 			'job_seeker.accept_reject_interview_title',
 		);
+		modalReference.componentInstance.interviewSlot = this.interviewSlot;
 		modalReference.componentInstance.jobApplication = this.application;
 		modalReference.result.then(
 			(data: boolean) => {

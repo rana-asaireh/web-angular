@@ -1,65 +1,64 @@
-<div class="container-fluid">
-	<div class="d-flex align-items-center border-bottom pb-3">
-		<h2 class="fs-18 heading-color text-capitalize" *ngIf="actionModalInit">
-			{{ actionModalInit[actionType]?.title }}
-		</h2>
-	</div>
-	<div class="bg-white row mt-4">
-		<div class="col-lg-8 border-bottom pb-3 mb-3 pr-1" *ngIf="showCandidateDetails">
-			<hyr-shared-approve-user-info
-				[jobSeeker]="jobSeeker"
-				[application]="jobItem"
-				[interviews]="interviews"
-				[documents]="documents"
-			></hyr-shared-approve-user-info>
-		</div>
-		<div class="col-lg-4" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
-			<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>
-		</div>
-	</div>
-	<div class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8">
+<div>
+	<div class="px-0 mb-3 mt-8" *ngIf="actionType === pageActions.JOB_REQUISITION_ACTION">
 		<hyr-shared-approve-job-info
 			[approver]="approver"
 			[jobPost]="jobPost"
-			[recruiters]="recruiters"
-			[showlastOrgUnit]="showlastOrgUnit"
+			[showLastOrgUnit]="showLastOrgUnit"
 		></hyr-shared-approve-job-info>
 	</div>
-	<div
-		class="bg-white bottom border-bottom col-lg-8 pb-3 px-0 mb-3 mt-8"
-		*ngIf="actionType === pageActions.INTERVIEW_ACTION"
-	>
-		<hyr-job-interview-stage
+	<div class="pb-3 px-0 mb-3 mt-8" *ngIf="actionType === pageActions.INTERVIEW_ACTION">
+		<hyr-shared-approve-interview
 			[jobItem]="jobItem"
-			[easyApproval]="true"
 			[interview]="interview"
 			[interviewSlot]="interviewSlot"
 			[approver]="approver"
 			[rejectedInterview]="rejectedInterview"
 			[acceptedInterview]="acceptedInterview"
-			(rejectAcceptInterviewDefault)="rejectedInterview = false; acceptedInterview = false"
 			(actionClicked)="actionClickedEvent()"
+			(interviewAccepted)="acceptInterview()"
+			(interviewRejected)="rejectInterview()"
+			[showLastOrgUnit]="showLastOrgUnit"
+			[currentLang]="language"
 		>
-			<ng-template #rejectAcceptInterviewButton>
-				<div class="w-100 d-flex border-top mt-4 pt-4 gap-1 justify-content-end">
-					<hyr-button label="job_seeker.accept_interview" (clicked)="acceptInterview()"></hyr-button>
-					<hyr-button
-						label="job_seeker.reject_interview"
-						(clicked)="rejectInterview()"
-						type="btn-secondary"
-					></hyr-button>
-				</div>
-			</ng-template>
-		</hyr-job-interview-stage>
+		</hyr-shared-approve-interview>
 	</div>
-	<div
-		class="col-lg-8 px-0"
-		*ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION"
-	>
-		<hyr-shared-approve-offer-info
-			[offer]="offer"
-			[currentStageName]="currentStageName"
-			[offerStage]="offerStage"
-		></hyr-shared-approve-offer-info>
+	<div *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION">
+		<div class="d-flex flex-wrap flex-lg-nowrap no-gutters gap-2 px-0">
+			<hyr-shared-approve-offer-info
+				[offer]="offer"
+				[currentStageName]="currentStageName"
+				[offerStage]="offerStage"
+				[jobApplication]="jobItem"
+				[jobSeeker]="jobSeeker"
+				[currentLang]="language"
+				[ngClass]="actionType === pageActions.APPROVER_OFFER_ACTION ? 'col-lg-8' : 'col-12'"
+			></hyr-shared-approve-offer-info>
+			<div class="col-lg-4 mb-2" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
+				<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>
+			</div>
+		</div>
+		<ng-container *ngIf="offer?.offer_letter_content">
+			<h5 class="pt-5 text-left font-weight-bold">
+				{{
+					'talent_acquisition.' + (offer.routing_doc ? 'preview_routing_doc' : 'preview_offer_stage')
+						| translate: { stageName: currentStageName }
+				}}
+			</h5>
+			<iframe
+				class="w-100 py-3 rounded overflow-auto bg-white"
+				[srcdoc]="
+					offer.routing_doc ? (offer.routing_doc_content | safeHtml) : (offer.offer_letter_content | safeHtml)
+				"
+				style="border: none; height: 500px"
+			></iframe>
+		</ng-container>
 	</div>
+</div>
+<div class="px-0 pb-2" *ngIf="actionType === pageActions.PROFILE_ACTION">
+	<hyr-shared-approve-profile-info
+		[jobApplication]="jobItem"
+		[currentLang]="language"
+		[documents]="documents"
+		[interviews]="interviews"
+	></hyr-shared-approve-profile-info>
 </div>

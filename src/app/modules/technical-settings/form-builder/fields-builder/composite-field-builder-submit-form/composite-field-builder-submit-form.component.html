@@ -1,5 +1,5 @@
 <div class="h-100 d-flex flex-column">
-	<div class="page-head">
+	<div class="d-flex justify-content-between">
 		<h2 class="fs-20 text-capitalize mb-2 mb-md-0 text-headings">
 			{{ 'settings.form_builder.manage_composite_fields' | translate }}
 		</h2>
@@ -51,7 +51,7 @@
 							(dndStart)="updateMoveFieldType(moveTypes.INTERNAL)"
 							class="d-flex flex-column my-3"
 						>
-							<div class="d-flex flex-row w-100">
+							<div class="d-flex flex-row w-100 gap-1">
 								<hyr-dynamic-input-painter
 									[formGroup]="compositeFormGroup"
 									[inputData]="item"
@@ -61,13 +61,18 @@
 									translationsPrefix="fields_list"
 								></hyr-dynamic-input-painter>
 								<hyr-button
-									type="btn-outline-primary"
-									icon="edit"
+									icon="ri-pencil-fill"
+									type="btn-outline-dark"
 									*ngIf="!item.pre_defined"
 									(clicked)="showInputConfigModal(item, index)"
 								>
 								</hyr-button>
-								<hyr-button icon="delete" (clicked)="removeFieldFromComposite(index)"> </hyr-button>
+								<hyr-button
+									icon="ri-delete-bin-fill"
+									type="btn-outline-danger"
+									(clicked)="removeFieldFromComposite(index)"
+								>
+								</hyr-button>
 							</div>
 						</div>
 					</div>

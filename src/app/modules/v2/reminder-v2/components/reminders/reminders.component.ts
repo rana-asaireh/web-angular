@@ -56,7 +56,7 @@ export class RemindersComponent implements OnInit {
 	getRemindersList(page: number = 1, term: string = ''): void {
 		this.remindersService.getAllReminders(page, term).subscribe((data: Reminders) => {
 			this.remindersList = data;
-			this.paginationService.setPagination(this.paginationService.pagination.page, data.totalDocs, data.limit);
+			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 		});
 	}
 

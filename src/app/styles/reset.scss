@@ -7,6 +7,7 @@ body {
 
 .page-body-content {
 	margin-top: $nav-height;
+	min-height: calc(100vh - $nav-height);
 }
 
 //make long dialogs scroll work
@@ -85,6 +86,7 @@ hyr-admin-layout,
 hyr-public-pages-layout,
 hyr-job-seeker-layout,
 hyr-agency-layout,
+hyr-technical-settings-layout,
 hyr-user-settings-layout {
 	.page-body-content {
 		background-color: $body;
@@ -149,4 +151,10 @@ hyr-user-settings-layout {
 }
 html {
 	scroll-behavior: smooth;
+}
+.modal-lg,
+.modal-xl {
+	.modal-scrollable-container {
+		max-height: 70vh;
+	}
 }

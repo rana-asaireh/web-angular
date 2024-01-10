@@ -11,7 +11,7 @@
 			<div class="font-weight-bolder">
 				{{ 'man_power_plan.approver' | translate }} {{ (i + 1).toString().padStart(2, '0') }}
 			</div>
-			<div class="my-1">{{ approver?.approver?.full_name }}</div>
+			<div class="my-1">{{ approver?.approver | joinArray: 'full_name':('others.comma' | translate) + ' ' }}</div>
 			<div class="text-color">
 				<span *ngIf="approver?.approved === SHARED_ITEM_STATUS.PENDING" class="text-warning">
 					{{ 'talent_acquisition.pending' | translate }}
@@ -22,13 +22,13 @@
 				<span *ngIf="approver?.approved === SHARED_ITEM_STATUS.REJECTED">
 					{{ 'talent_acquisition.rejected' | translate }} {{ 'talent_acquisition.on' | translate }}
 				</span>
-				<hyr-date [date]="approver?.action_at"></hyr-date>
+				<hyr-date *ngIf="approver?.action_at" [date]="approver?.action_at"></hyr-date>
 				<span
 					*ngIf="approver?.approved === SHARED_ITEM_STATUS.REJECTED"
 					(click)="reasonClicked.emit()"
 					class="cursor-pointer"
 				>
-					({{ 'talent_acquisition.reason' | translate }} {{ 'others.question_mark' | translate }})
+					({{ 'talent_acquisition.reason_v2' | translate }} {{ 'others.question_mark' | translate }})
 				</span>
 				<span
 					*ngIf="

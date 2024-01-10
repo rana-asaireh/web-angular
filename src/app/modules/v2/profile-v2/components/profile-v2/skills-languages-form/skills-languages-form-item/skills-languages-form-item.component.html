@@ -1,7 +1,7 @@
 <div *ngIf="field && field.primaryLabel">
 	<div class="d-flex justify-content-between mb-1">
 		<span class="primary-label fs-14 font-weight-bold">{{ field.primaryLabel.job_seeker }}</span>
-		<span class="secondary-label text-color fs-14" *ngIf="field.secondaryLabel">{{
+		<span class="secondary-label text-color fs-14 col-auto pl-1 pr-0" *ngIf="field.secondaryLabel">{{
 			'job_seeker.' + field.secondaryLabel | translate
 		}}</span>
 	</div>

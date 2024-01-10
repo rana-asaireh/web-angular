@@ -43,6 +43,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() defaultLanguage = '';
+	@Input() isLoading = false;
 	@Input() selectedLanguage = '';
 	@Output() formSubmitted = new EventEmitter();
 	@Output() changeLanguage = new EventEmitter();
@@ -177,7 +178,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	});
 	recruiters: DynamicInput = {
 		key: 'recruiters',
-		label: 'man_power_plan.recruiters',
+		label: 'man_power_plan.recruiters_v2',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: {
@@ -358,7 +359,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			const salaryScaleUnits = {};
 			changes.formValue.currentValue.salary_scale_units?.forEach((unit: Unit) => {
 				if (this.salaryScaleLevels) {
-					salaryScaleUnits[unit.level || ''] = unit._id;
+					salaryScaleUnits[unit.level?._id || ''] = unit._id;
 				}
 			});
 			this.ref.detectChanges();

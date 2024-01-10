@@ -1,54 +1,89 @@
-<div class="bg-white py-3 px-4 overflow-auto w-100">
-	<div class="d-flex justify-content-between p-3 align-items-center">
-		<h1 class="fs-20 font-weight-bold">{{ 'internal_database.compensation_and_benefit' | translate }}</h1>
-		<hyr-button type="btn-outline-primary" icon="close" (clicked)="modal.dismiss(false)"></hyr-button>
-	</div>
-	<hr />
-	<div>
-		<div class="row mb-3">
-			<div class="col-md-3">
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="d-flex flex-wrap row-gap-2 mx-n2 no-gutters">
+			<div class="col-12 col-xl-6 px-2">
 				<hyr-form-input [form]="compensationAndBenefitForm" [input]="benefitCurrency"></hyr-form-input>
 			</div>
-		</div>
-		<div class="row mb-3">
-			<div class="col-md-3">
-				<hyr-form-input [form]="compensationAndBenefitForm" [input]="benefitTimeFrameFrom"></hyr-form-input>
+			<div class="col-12 px-2 d-flex flex-wrap align-items-end no-gutters">
+				<div class="col-6 pr-2">
+					<hyr-form-input [form]="compensationAndBenefitForm" [input]="benefitTimeFrameFrom"></hyr-form-input>
+				</div>
+				<div class="col-6 pl-2">
+					<hyr-form-input
+						class="flex-fill"
+						[form]="compensationAndBenefitForm"
+						[input]="benefitTimeFrameTo"
+					></hyr-form-input>
+				</div>
 			</div>
-			<div class="col-md-3 d-flex align-items-end">
-				<hyr-form-input
-					class="flex-fill"
-					[form]="compensationAndBenefitForm"
-					[input]="benefitTimeFrameTo"
-				></hyr-form-input>
-			</div>
+
+			<hyr-base-pay-form
+				[form]="compensationAndBenefitForm"
+				(valuesChanged)="calculateTotals()"
+				class="border-top pt-3"
+			>
+			</hyr-base-pay-form>
+
+			<hyr-fixed-monthly-cash-form
+				[form]="compensationAndBenefitForm"
+				(valuesChanged)="calculateTotals()"
+				class="border-top pt-3"
+			>
+			</hyr-fixed-monthly-cash-form>
+
+			<hyr-total-earnings-form
+				[form]="compensationAndBenefitForm"
+				(valuesChanged)="calculateTotals()"
+				class="w-100 border-top pt-3"
+			>
+			</hyr-total-earnings-form>
+
+			<hyr-total-remuneration-form
+				[form]="compensationAndBenefitForm"
+				(valuesChanged)="calculateTotals()"
+				class="w-100 border-top pt-3"
+			>
+			</hyr-total-remuneration-form>
+
+			<ngb-alert
+				type="danger"
+				[dismissible]="false"
+				*ngIf="showFormEmptyMsg || showStartDateShouldBeLessThanEndDateMsg || showFillBothDatesMsg"
+				class="w-100 mb-0"
+			>
+				<div class="d-flex align-items-center">
+					<i class="ri-error-warning-line text-danger fs-18"></i>
+					<span class="text-danger font-weight-bold ml-1 fs-14" *ngIf="showFormEmptyMsg">
+						{{ 'internal_database.at_least_one_field_should_be_filled' | translate }}
+					</span>
+					<span
+						class="text-danger font-weight-bold ml-1 fs-14"
+						*ngIf="showStartDateShouldBeLessThanEndDateMsg"
+					>
+						{{ 'internal_database.start_date_should_be_less_than_end_date' | translate }}
+					</span>
+					<span class="text-danger font-weight-bold ml-1 fs-14" *ngIf="showFillBothDatesMsg">
+						{{ 'internal_database.please_fill_both_dates' | translate }}
+					</span>
+				</div>
+			</ngb-alert>
 		</div>
-		<hyr-base-pay-form [form]="compensationAndBenefitForm" (valuesChanged)="calculateTotals()"></hyr-base-pay-form>
-		<hyr-fixed-monthly-cash-form
-			[form]="compensationAndBenefitForm"
-			(valuesChanged)="calculateTotals()"
-		></hyr-fixed-monthly-cash-form>
-		<hyr-total-earnings-form
-			[form]="compensationAndBenefitForm"
-			(valuesChanged)="calculateTotals()"
-		></hyr-total-earnings-form>
-		<hyr-total-remuneration-form
-			[form]="compensationAndBenefitForm"
-			(valuesChanged)="calculateTotals()"
-		></hyr-total-remuneration-form>
-		<div class="fs-12 text-danger mb-2" *ngIf="showFormEmptyMsg">
-			{{ 'internal_database.at_least_one_field_should_be_filled' | translate }}
-		</div>
-		<div class="fs-12 text-danger mb-2" *ngIf="showStartDateShouldBeLessThanEndDateMsg">
-			{{ 'internal_database.start_date_should_be_less_than_end_date' | translate }}
-		</div>
-		<div class="fs-12 text-danger mb-2" *ngIf="showFillBothDatesMsg">
-			{{ 'internal_database.please_fill_both_dates' | translate }}
-		</div>
+	</ng-template>
+	<ng-template #buttonsTemplate>
 		<div class="d-flex justify-content-end">
-			<hyr-button label="others.reset" (clicked)="resetCompensationAndBenefitForm()"></hyr-button>
-			<hyr-button label="others.close" (clicked)="modal.dismiss(false)"></hyr-button>
+			<hyr-button
+				type="btn-secondary"
+				label="others.reset"
+				(clicked)="resetCompensationAndBenefitForm()"
+			></hyr-button>
+			<hyr-button
+				class="mx-2"
+				type="btn-secondary"
+				label="others.close"
+				(clicked)="modal.dismiss(false)"
+			></hyr-button>
 			<hyr-button *ngIf="!selectedItemForEdit" label="others.add" (clicked)="onAddItem()"></hyr-button>
 			<hyr-button *ngIf="selectedItemForEdit" label="others.edit" (clicked)="onUpdateSelectedItem()"></hyr-button>
 		</div>
-	</div>
-</div>
+	</ng-template>
+</hyr-modal-wrapper>

@@ -17,7 +17,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
 import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
-import { fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
+import { dateToTimeZoneUTC, fromNgbDateToDate, getDateString } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
@@ -30,7 +30,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
@@ -169,6 +169,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	};
+	canDoActionOnJobApplication = false;
+	isHiringManagerHasViewOnly = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -195,6 +197,18 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
+		this.initRoles();
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
+		this.isHiringManagerHasViewOnly =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) &&
+			!(
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isRecruiter() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
+			);
 	}
 
 	canRecruiterAcceptInterview(): boolean {
@@ -387,10 +401,11 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewersDropdown = new Dropdown({
 			key: 'interviewers',
 			label: 'talent_acquisition.interviewers',
+			placeholder: 'others.select',
 			config: {
 				multiple: true,
 				isSearchable: true,
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 			validation: {
 				required: true,
@@ -409,7 +424,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.interview_channel.',
 			config: {
 				hideTopLabel: true,
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
@@ -421,17 +436,23 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
+				max: 2000,
 			},
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
+			placeholder: 'others.enter_v2',
 			label: 'talent_acquisition.interview_pass_code',
+			config: {
+				isReadOnly: this.isHiringManagerHasViewOnly,
+			},
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -440,7 +461,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				isSearchable: true,
 			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
@@ -458,7 +479,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.toDate = new Datepicker({
@@ -468,7 +489,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.time = new TimePicker({
@@ -478,7 +499,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 
@@ -489,13 +510,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 
 		this.timeZoneDropdown = new Dropdown({
 			key: 'timeZone',
 			label: 'talent_acquisition.time_zone',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},
@@ -507,7 +529,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				};
 			}),
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.customDuration = new TextBox({
@@ -520,14 +542,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				min: 1,
 			},
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.meetingLinkType = new Radio({
 			key: 'meetingLinkType',
 			label: '',
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				hideTopLabel: true,
 				values: [
 					{
@@ -570,11 +592,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.locationDropdown = new Dropdown({
 			key: 'locationDropdown',
 			label: 'talent_acquisition.location',
+			placeholder: 'others.select',
 			validation: {
 				required: true,
 			},
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				isSearchable: true,
 			},
 			options: populateDropDownItems(this.locationList.docs),
@@ -946,10 +969,31 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			);
 			return;
 		}
-		const startTime = this.interviewForm.value?.time?.hour * 60 + this.interviewForm.value?.time?.minute;
-		const endTime = this.interviewForm.value?.toTime?.hour * 60 + this.interviewForm.value?.toTime?.minute;
+		const startTime = dateToTimeZoneUTC(
+			Date.UTC(
+				this.interviewForm.value.date.year,
+				this.interviewForm.value.date.month - 1,
+				this.interviewForm.value.date.day,
+				this.interviewForm.value.time.hour,
+				this.interviewForm.value.time.minute,
+				0,
+			),
+			this.interviewForm.value.timeZone,
+		);
+		const endTime = dateToTimeZoneUTC(
+			Date.UTC(
+				this.interviewForm.value.toDate.year,
+				this.interviewForm.value.toDate.month - 1,
+				this.interviewForm.value.toDate.day,
+				this.interviewForm.value.toTime.hour,
+				this.interviewForm.value.toTime.minute,
+				0,
+			),
+			this.interviewForm.value.timeZone,
+		);
+
 		if (endTime <= startTime) {
-			this.toastService.show(this.translateService.instant('talent_acquisition.ends_must_greator_start'), {
+			this.toastService.show(this.translateService.instant('talent_acquisition.end_must_greater_start'), {
 				classname: 'bg-danger text-light',
 			});
 			return;

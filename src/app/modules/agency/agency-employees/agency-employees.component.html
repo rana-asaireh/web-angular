@@ -13,7 +13,7 @@
 						class="w-lg-100"
 						icon="ri-add-circle-fill"
 						size="btn-lg"
-						label="settings.admin.users.create_new"
+						label="others.create_new_v2"
 						(clicked)="showEmployeeModal()"
 						[block]="true"
 					>
@@ -30,6 +30,7 @@
 			*ngFor="let employee of employees.docs"
 			[showHeader]="false"
 			[withPadding]="false"
+			[withH100]="true"
 			class="w-100 px-2 py-1 d-block"
 		>
 			<ng-template #itemTemplate>

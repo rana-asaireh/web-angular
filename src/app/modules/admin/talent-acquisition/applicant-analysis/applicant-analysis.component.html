@@ -21,6 +21,7 @@
 							itemsRowGap="row-gap-3"
 							itemRowGap="row-gap-1"
 							[textBold]="true"
+							type="primary"
 							[total]="analysisData?.percentages?.total"
 						></hyr-analysis-bars>
 						<hyr-gender-cards
@@ -77,6 +78,7 @@
 						class="d-flex flex-column justify-content-center align-items-center text-center primary-border p-5 w-100 h-100"
 					>
 						<hyr-circle-progress-bar
+							*ngIf="analysisData?.success_ratio || analysisData?.success_ratio === 0"
 							[value]="analysisData?.success_ratio"
 							size="lg"
 						></hyr-circle-progress-bar>

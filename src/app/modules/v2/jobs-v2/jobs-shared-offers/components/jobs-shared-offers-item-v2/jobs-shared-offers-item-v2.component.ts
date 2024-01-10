@@ -12,8 +12,6 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { OfferLetterService } from 'src/app/modules/admin/offer-settings/offer-letter/service/offer-letter.service';
-import { OfferLetter } from '@shared/models/offer-letter';
 import { SHARED_ITEM_STATUS } from '@shared/constants/general';
 import { ApproversModalV2Component } from '../approvers-modal-v2/approvers-modal-v2.component';
 import { capitalizeSentences } from '@shared/utilities/string';
@@ -68,7 +66,6 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
-		private offerLetterService: OfferLetterService,
 	) {}
 
 	ngOnInit(): void {
@@ -93,9 +90,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED;
 
 			this.isStatusPending =
-				(this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
-					this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING) &&
-				!this.isCanAcceptRejectOffer;
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
+				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING;
 		} else {
 			this.isCandidateStatusRejected =
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED;
@@ -286,27 +282,21 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
-		this.offerLetterService.getItem(sharedOffersItem.offer_letter._id).subscribe(
-			(offerLetterItemDetails: OfferLetter) => {
-				const modalReference = this.modalService.open(ModalComponent, { size: 'lg' });
-				modalReference.componentInstance.header = this.translateService.instant(
-					'talent_acquisition.offer_preview_v1',
-					{
-						stage_offer_name: sharedOffersItem.routing_doc_file
-							? sharedOffersItem.routing_doc.name
-							: sharedOffersItem.offer_letter.name,
-					},
-				);
-				modalReference.componentInstance.body = offerLetterItemDetails.content;
-				modalReference.componentInstance.isSubmitButtonShown = false;
-			},
-			() => {},
-		);
+		const modalReference = this.modalService.open(ModalComponent, { size: 'xl' });
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.offer_preview_v1', {
+			stage_offer_name: sharedOffersItem.routing_doc_file
+				? sharedOffersItem.routing_doc.name
+				: sharedOffersItem.offer_letter.name,
+		});
+		modalReference.componentInstance.body = sharedOffersItem.routing_doc_content
+			? sharedOffersItem.routing_doc_content
+			: sharedOffersItem.offer_letter_content;
+		modalReference.componentInstance.isSubmitButtonShown = false;
 	}
 
 	openReasonMessageModal(): void {
 		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
-		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.reasonMessage;
 	}

@@ -5,6 +5,7 @@
 	<div class="d-flex flex-wrap justify-content-between auth-page-wrapper">
 		<div class="col-md-3 px-md-0 pt-3 justify-content-start align-items-start">
 			<hyr-registration-form-steps-generator
+				[steps]="steps"
 				[numberOfSteps]="stepsCount"
 				[activeStepNumber]="activeStepNumber"
 			></hyr-registration-form-steps-generator>

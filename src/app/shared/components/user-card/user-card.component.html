@@ -9,7 +9,7 @@
 			<div class="d-flex justify-content-between px-2">
 				<ng-container
 					[ngTemplateOutlet]="
-						userLogo && !userLogoLoadingError && imageLoaded ? userCardContainer : defaultImage
+						!userLogo || (userLogoLoadingError && imageLoaded) ? defaultImage : userCardContainer
 					"
 					[ngTemplateOutletContext]="{ userImageClass: 'offCanvas-user-img d-flex' }"
 				></ng-container>
@@ -64,7 +64,7 @@
 	></ng-container>
 
 	<ng-container
-		[ngTemplateOutlet]="userLogo && !userLogoLoadingError && imageLoaded ? userCardContainer : defaultImage"
+		[ngTemplateOutlet]="!userLogo || (userLogoLoadingError && imageLoaded) ? defaultImage : userCardContainer"
 		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
 	></ng-container>
 
@@ -74,8 +74,8 @@
 		#dropdown="ngbDropdown"
 		[placement]="document.dir === 'ltr' ? 'bottom-end' : 'bottom-start'"
 	>
-		<button class="btn btn-link mr-2 drop" id="dropdownManual" ngbDropdownToggle></button>
-		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="dropdownManual">
+		<button class="btn btn-link mr-2 drop" id="userDropdown" ngbDropdownToggle></button>
+		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="userDropdown">
 			<ng-container [ngTemplateOutlet]="userActions"></ng-container>
 		</div>
 	</div>
@@ -101,7 +101,7 @@
 </ng-template>
 <ng-template #userInfo let-containerClass="containerClass" let-nameClass="nameClass" let-roleClass="roleClass">
 	<div [ngClass]="containerClass">
-		<div class="font-weight-bold" [ngClass]="nameClass">
+		<div class="user-role font-weight-bold text-truncate" [ngClass]="nameClass">
 			{{ user?.type !== userTypes.AGENCY ? user?.full_name : user?.name }}
 		</div>
 		<div class="user-role text-truncate" [ngClass]="roleClass">{{ userRole }}</div>
@@ -109,6 +109,23 @@
 </ng-template>
 
 <ng-template #userActions let-actionsClass="actionsClass" let-iconClass="iconClass">
+	<button
+		ngbDropdownItem
+		class="d-flex flex-row align-items-center px-0 py-2"
+		[ngClass]="actionsClass"
+		(click)="switchUser()"
+		*ngIf="isJobseekerViewShown"
+	>
+		<i class="ri-eye-fill fs-16 px-2" [ngClass]="iconClass"></i>
+		<span class="fs-16 px-2">
+			<ng-container *ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER">
+				{{ 'others.switch_to_jobseeker' | translate }}
+			</ng-container>
+			<ng-container *ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER">
+				{{ 'others.switch_to_admin' | translate }}
+			</ng-container>
+		</span>
+	</button>
 	<button
 		ngbDropdownItem
 		class="d-flex flex-row align-items-center px-0 py-2"

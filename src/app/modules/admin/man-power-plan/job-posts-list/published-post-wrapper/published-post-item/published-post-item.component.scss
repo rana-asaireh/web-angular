@@ -1,4 +1,4 @@
-@import 'src/app/styles/variables';
+@import 'variables';
 .job-card-border {
 	border-top: 0;
 	border-left: 1px solid $border-color;
@@ -6,5 +6,11 @@
 	@media (max-width: $lg) {
 		border-top: 1px solid $border-color;
 		border-left: 0;
+	}
+}
+
+@media (min-width: $lg) {
+	.last-stage-container {
+		max-width: 100px;
 	}
 }

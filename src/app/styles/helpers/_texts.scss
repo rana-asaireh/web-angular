@@ -23,16 +23,15 @@
 .text-gray-light2 {
 	color: $gray-light2 !important;
 }
-
-.text-decoration-underline {
-	text-decoration: underline;
+.text-gray {
+	color: $text-color !important;
 }
 
 .text-wrap {
 	line-break: anywhere;
 }
 .text-underlined {
-	text-decoration: underline;
+	text-decoration: underline !important;
 }
 .text-black {
 	color: $black !important;

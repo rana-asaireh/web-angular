@@ -7,10 +7,11 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { SharedModule } from '@shared/shared.module';
 import { TopKeywordsSearchedComponent } from './components/job-analytics/top-keywords-searched/top-keywords-searched.component';
 import { AgePipe } from '@shared/pipes/age.pipe';
+import { AnalyticsModule } from '@shared/components/analytics/analytics.module';
 
 @NgModule({
 	declarations: [DashboardV2WrapperComponent, TopKeywordsSearchedComponent],
-	imports: [CommonModule, DashboardRoutingModule, SharedModule, JobAnalyticsModule, NgbModule],
+	imports: [CommonModule, DashboardRoutingModule, SharedModule, JobAnalyticsModule, NgbModule, AnalyticsModule],
 	providers: [AgePipe],
 })
 export class DashboardV2Module {}

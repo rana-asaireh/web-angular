@@ -6,6 +6,7 @@ import { fileUpload } from './file-upload.model';
 import { DropdownPosition } from '@ng-select/ng-select';
 import { breakPoints } from '@shared/constants/general';
 import { FormArray } from '@angular/forms';
+import { formInputSize } from './form-input.model';
 
 export interface DynamicInput {
 	_id?: string;
@@ -56,6 +57,7 @@ export interface DynamicInputConfigs {
 	labelClasses?: string;
 	isSwitch?: boolean;
 	switchSize?: string;
+	size?: formInputSize;
 	focus?: boolean;
 	multiple?: boolean;
 	isReadOnly?: boolean;
@@ -197,4 +199,7 @@ export interface SchemaConfig {
 	isLastPage?: boolean;
 	fullWidth?: boolean;
 	hideSubTitle?: boolean;
+	isSearchable?: boolean;
+	deleteParamsWithPrefix?: string;
+	countryKey?: string;
 }

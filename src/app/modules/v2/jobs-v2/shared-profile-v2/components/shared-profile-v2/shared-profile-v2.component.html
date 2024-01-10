@@ -153,6 +153,10 @@
 								<div class="d-flex flex-wrap h-100 justify-content-center align-items-center">
 									<div class="px-md-3 fs-12 text-center">
 										<hyr-circle-progress-bar
+											*ngIf="
+												sharedApplication?.scoring_criteria_percentage ||
+												sharedApplication?.scoring_criteria_percentage === 0
+											"
 											[value]="
 												sharedApplication.scoring_criteria_percentage
 													? +sharedApplication.scoring_criteria_percentage.toFixed(2)
@@ -161,7 +165,7 @@
 											size="md"
 										></hyr-circle-progress-bar>
 										<span class="text-headings font-weight-bold fs-12">{{
-											'talent_acquisition.special_matching_percentage' | translate
+											'talent_acquisition.special_matching_percentage_v1' | translate
 										}}</span>
 									</div>
 									<div
@@ -169,6 +173,10 @@
 										*ngIf="websiteSettings?.matching_score_enabled"
 									>
 										<hyr-circle-progress-bar
+											*ngIf="
+												sharedApplication?.jobseeker?.score ||
+												sharedApplication?.jobseeker?.score === 0
+											"
 											[value]="sharedApplication?.jobseeker?.score || 0"
 											size="md"
 										></hyr-circle-progress-bar>

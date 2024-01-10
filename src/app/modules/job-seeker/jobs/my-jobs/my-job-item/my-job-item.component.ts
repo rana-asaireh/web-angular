@@ -39,6 +39,7 @@ export class MyJobItemComponent implements OnInit {
 	@ViewChild('viewDocumentsModal') viewDocumentsModal!: Element;
 	@ViewChild('interviewStage') interviewStage!: Element;
 	lastOffer!: JobOffer | undefined;
+	activeOffer: JobOffer | undefined;
 	userActions?: SheetModalActionsList;
 	jobDetailsCard!: {
 		canShow: boolean;
@@ -74,6 +75,11 @@ export class MyJobItemComponent implements OnInit {
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
 		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
 		this.getWebsiteSettings();
+		if (this.jobItem?.job_offers) {
+			this.activeOffer = this.jobItem.job_offers.find((offer: JobOffer) => {
+				return offer.active_offer && offer.stage === this.currentStage?._id;
+			});
+		}
 	}
 
 	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {
@@ -125,7 +131,7 @@ export class MyJobItemComponent implements OnInit {
 	async withdrawJobApplication(): Promise<void> {
 		const confirmationModal = this.modalService.open(ModalComponent, { centered: true });
 		confirmationModal.componentInstance.body = this.translateService.instant(
-			'job_seeker.withdraw_confirmation_message',
+			'job_seeker.withdraw_confirmation_message_v1',
 		);
 		if (await confirmationModal.result.catch(() => {})) {
 			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(() => {

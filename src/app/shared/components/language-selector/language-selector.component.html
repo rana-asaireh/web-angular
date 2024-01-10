@@ -13,11 +13,11 @@
 				type="btn-outline-dark"
 				icon="ri-arrow-drop-down-fill fs-24"
 				[label]="'others.' + currentUserService.getCurrentLanguage()"
-				id="dropdownBasic1"
+				id="languageDropdown"
 				[iconPosition]="'right'"
 			>
 			</hyr-button>
-			<div ngbDropdownMenu class="w-100" aria-labelledby="dropdownBasic1">
+			<div ngbDropdownMenu class="w-100" aria-labelledby="languageDropdown">
 				<button
 					ngbDropdownItem
 					(click)="currentUserService.switchLanguage(getNotSelectedLanguage())"

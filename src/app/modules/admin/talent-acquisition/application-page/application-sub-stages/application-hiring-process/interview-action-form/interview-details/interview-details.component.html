@@ -14,12 +14,10 @@
 		<label class="font-weight-bolder"> {{ 'talent_acquisition.at_stage' | translate }}: </label>
 		<p class="text-color">{{ stage }}</p>
 	</div>
-	<div>
-		<label class="font-weight-bolder" *ngIf="interview.interviewers">
-			{{ 'talent_acquisition.interviewers' | translate }}:
-		</label>
-		<div class="mx-n1" *ngIf="interview.interviewers">
-			<hyr-name-container [names]="Interviewers" background="bg-success-100"></hyr-name-container>
+	<div *ngIf="interviewers?.length">
+		<label class="font-weight-bolder"> {{ 'talent_acquisition.interviewers' | translate }}: </label>
+		<div class="mx-n1">
+			<hyr-name-container [names]="interviewers" background="bg-success-100"></hyr-name-container>
 		</div>
 	</div>
 	<div>
@@ -48,18 +46,18 @@
 			</a>
 		</div>
 	</div>
-	<div *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
-		<label> {{ 'talent_acquisition.interview_venue' | translate }}: </label>
+	<div *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.FACE_TO_FACE" class="d-flex">
+		<label class="mr-1"> {{ 'talent_acquisition.interview_venue' | translate }}: </label>
 
 		<div *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
 			<span *ngIf="!interviewLocation">{{ interview.details.address }}</span>
 			<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
 			<a
 				*ngIf="interviewLocation && interviewLocation.show_on_map"
-				class="text-primary text-decoration-underline-hover cursor-pointer"
+				class="text-primary text-decoration-underline-hover cursor-pointer text-underlined"
 				(click)="locationsService.openLocationOnMap(interviewLocation)"
 			>
-				{{ interviewLocation.address }}
+				{{ 'talent_acquisition.click_here' | translate }}
 			</a>
 		</div>
 	</div>

@@ -1,14 +1,10 @@
-<div class="d-flex w-100 justify-content-between mb-5" *ngIf="submission">
-	<div class="d-flex w-100">
-		<div class="font-weight-bold bg-white p-3">Q{{ submission.current_question + 1 }}</div>
-		<h5 class="col bg-light p-3 m-0">
+<div class="d-flex w-100 justify-content-between" *ngIf="submission">
+	<div class="d-flex no-gutters w-100">
+		<h5 class="col m-0">
 			{{ question?.question?.title }}
 		</h5>
-		<div class="d-flex bg-white p-3">
-			<div class="mr-5">
-				<span class="text-headings">{{ submission.current_question + 1 }}</span> /
-				{{ submission.number_of_questions }}
-			</div>
+		<div class="d-flex bg-white fs-20 font-weight-bold">
+			<i class="ri-timer-line"></i>
 			<hyr-text-timer
 				[startTime]="question?.start_at"
 				[interval]="question?.question?.time"
@@ -17,11 +13,10 @@
 		</div>
 	</div>
 </div>
-<div class="mt-3">
+<div>
 	<hyr-dynamic-input-painter
 		*ngIf="optionsInput"
 		[inputData]="optionsInput"
 		[formGroup]="formGroup"
 	></hyr-dynamic-input-painter>
 </div>
-<hr />

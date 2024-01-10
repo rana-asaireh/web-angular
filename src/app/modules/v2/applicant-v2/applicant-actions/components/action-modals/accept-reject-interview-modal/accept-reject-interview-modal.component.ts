@@ -3,7 +3,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Applicant } from '@shared/models/applicant';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-
 @Component({
 	selector: 'hyr-accept-reject-interview-modal',
 	templateUrl: './accept-reject-interview-modal.component.html',
@@ -13,10 +12,11 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class AcceptRejectInterviewModalComponent implements OnInit {
 	@Input() modalHeader = '';
 	@Input() jobApplication!: Applicant;
+	@Input() interviewSlot = false;
+
 	modalSchema: ModalWrapper = {
 		title: '',
 		isSubmitButtonShown: false,
-		isCloseButtonShown: false,
 		isHeaderWithBorder: true,
 	};
 	rejectedInterview = false;
@@ -24,6 +24,9 @@ export class AcceptRejectInterviewModalComponent implements OnInit {
 	constructor(public modal: NgbActiveModal) {}
 	ngOnInit(): void {
 		this.modalSchema.title = this.modalHeader;
+		if (!this.interviewSlot) {
+			this.modalSchema.isCloseButtonShown = false;
+		}
 	}
 
 	closeModal(refreshApplication: boolean): void {

@@ -31,7 +31,10 @@
 		[formGroup]="formGroup"
 		class="w-100"
 	></hyr-dynamic-input-painter>
-	<div class="input-group-append w-lg-100 w-25 mt-2 mt-lg-0">
+	<div
+		class="input-group-append w-lg-100 mt-2 mt-lg-0"
+		[ngClass]="[socialMediaSettings.show_gulf_icon ? 'w-50' : 'w-25']"
+	>
 		<hyr-copy
 			icon="ri-link"
 			label="job_seeker.copy_link_new"

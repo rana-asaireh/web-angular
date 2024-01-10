@@ -170,11 +170,11 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 						},
 						{
 							value: data.expired_count,
-							label: 'dashboard.expired_jobs',
+							label: 'dashboard.expired_jobs_v1',
 						},
 						{
 							value: data.on_hold_count,
-							label: 'dashboard.jobs_on_hold',
+							label: 'dashboard.jobs_on_hold_v1',
 						},
 					],
 				},
@@ -198,11 +198,11 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 						},
 						{
 							value: data.hired.expired_count,
-							label: 'dashboard.expired_jobs',
+							label: 'dashboard.expired_jobs_v1',
 						},
 						{
 							value: data.hired.on_hold_count,
-							label: 'dashboard.jobs_on_hold',
+							label: 'dashboard.jobs_on_hold_v1',
 						},
 						{
 							value: data.hired.cancelled_count,
@@ -219,11 +219,11 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 						},
 						{
 							value: data.non_hired.expired_count,
-							label: 'dashboard.expired_jobs',
+							label: 'dashboard.expired_jobs_v1',
 						},
 						{
 							value: data.non_hired.on_hold_count,
-							label: 'dashboard.jobs_on_hold',
+							label: 'dashboard.jobs_on_hold_v1',
 						},
 						{
 							value: data.non_hired.cancelled_count,
@@ -321,9 +321,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	openRjectedOffersModal(): void {
 		this.modal = this.dashboardService.openRejectedOffersModal();
 		this.modal.componentInstance.pagination = this.pagination;
-		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardService
-			.generateQueryString(this.formGroup)
-			.toString();
+		this.modal.componentInstance.dashboardFilterQueryString = this.searchQuery;
 		this.modal.componentInstance.isShowSearchInput = false;
 		this.loadRejectedOffers({ page: 1 });
 		this.modal.componentInstance.searchButtonClicked.subscribe(
@@ -355,17 +353,18 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
-		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.formGroup).toString();
 		this.modal.componentInstance.loading = true;
-		this.dashboardService.getRejectedOffersData({ params, dashboardFilterQueryString }).subscribe(data => {
-			if (this.modal) {
-				this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
-				this.modal.componentInstance.loading = false;
-				this.pagination.page = params.page || 1;
-				this.pagination.collectionSize = data.totalDocs;
-				this.pagination.pageSize = 10;
-			}
-		});
+		this.dashboardService
+			.getRejectedOffersData({ params, dashboardFilterQueryString: this.searchQuery })
+			.subscribe(data => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
+					this.modal.componentInstance.loading = false;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.totalDocs;
+					this.pagination.pageSize = 10;
+				}
+			});
 	}
 
 	ngOnDestroy(): void {

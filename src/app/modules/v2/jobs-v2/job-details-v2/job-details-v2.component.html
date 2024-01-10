@@ -40,7 +40,7 @@
 								jobDetails?.extra_details?.job_country?.job_post
 						}}</span>
 					</div>
-					<div *ngIf="canShowDetails" class="d-flex my-2">
+					<div *ngIf="canShowDetails" class="d-flex mt-2">
 						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
 						<span class="text-headings mx-1 font-weight-bold">
 							{{ 'man_power_plan.posted_by' | translate }}
@@ -55,15 +55,17 @@
 										currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))) ||
 							canShowDetails
 						"
-						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill"
+						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-2"
 						[ngClass]="jobDetails?.latest_status?.status?.name?.split(' - ')?.[1] === 'Active' ? 'bg-success-100' : 'bg-danger-100'"
 					>
+						<span>{{ 'others.status' | translate }}:</span>
 						<hyr-job-post-pretty-status
 							[status]="jobDetails?.latest_status?.status"
 							[showInRow]="true"
+							[showLeftLabel]="false"
 						></hyr-job-post-pretty-status>
 					</div>
-					<div class="d-flex align-items-center mt-3 gap-1">
+					<div class="d-flex align-items-center mt-3 gap-1" *ngIf="!isEasyApproval">
 						<hyr-button
 							label="job_seeker.apply_now"
 							[loading]="isLoading"
@@ -133,50 +135,21 @@
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
-							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
+							<i [ngClass]="['ri-calendar-check-fill']" class="text-primary"></i>
 						</div>
-						<div class="ml-3 text-wrap">
-							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_created' | translate }}</div>
-							<div class="text-color">
-								<span class="text-color">
-									<hyr-date [date]="jobDetails?.created_at" formatType="date"></hyr-date>
-								</span>
-								<span *ngIf="isCurrentUserLoggedIn && !isJobSeeker">
-									<span class="text-color"> {{ 'others.by' | translate }} </span>
-									<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
-								</span>
+						<div class="ml-3 word-break">
+							<div class="font-weight-bolder mb-1">
+								{{ 'man_power_plan.date_published' | translate }}
 							</div>
+							<span class="text-color">
+								<hyr-date [date]="jobDetails?.publishing_date" formatType="date"></hyr-date>
+							</span>
 						</div>
 					</div>
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
 		<div class="col-12 col-md-4 px-md-2 py-2 p-0">
-			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
-				<ng-template #itemTemplate>
-					<div class="d-flex h-100">
-						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
-							<i [ngClass]="['ri-calendar-check-fill']" class="text-primary"></i>
-						</div>
-						<div class="ml-3 text-wrap">
-							<div class="font-weight-bolder mb-1">
-								{{ 'man_power_plan.date_published' | translate }}
-							</div>
-							<div>
-								<span class="text-color">
-									<hyr-date [date]="jobDetails?.publishing_date" formatType="date"></hyr-date>
-								</span>
-								<span *ngIf="isCurrentUserLoggedIn && !isJobSeeker">
-									<span class="text-color"> {{ 'others.by' | translate }} </span>
-									<span class="text-primary">{{ jobDetails?.created_by?.full_name }}</span>
-								</span>
-							</div>
-						</div>
-					</div>
-				</ng-template>
-			</hyr-primary-card-wrapper>
-		</div>
-		<div class="col-12 col-md-4 py-2 pl-md-2 p-0">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -198,12 +171,31 @@
 								/>
 							</svg>
 						</div>
-						<div class="ml-3 text-wrap">
+						<div class="ml-3 word-break">
 							<div class="font-weight-bolder mb-1">
-								{{ 'man_power_plan.date_closed_new' | translate }}
+								{{ 'man_power_plan.closes_on' | translate }}
 							</div>
 							<div class="text-color">
 								<hyr-date [date]="jobDetails?.extra_details?.expiry_date" formatType="date"></hyr-date>
+							</div>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="col-12 col-md-4 py-2 pl-md-2 p-0">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+				<ng-template #itemTemplate>
+					<div class="d-flex h-100">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<i [ngClass]="['ri-bubble-chart-fill']" class="text-primary"></i>
+						</div>
+						<div class="ml-3 word-break">
+							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
+							<div class="text-color">
+								<span
+									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}</span
+								>
 							</div>
 						</div>
 					</div>
@@ -225,7 +217,7 @@
 		<div class="col-12 col-md-6 mb-3 mb-md-0 pr-md-2 p-0">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
-					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.recruiters' | translate }}</div>
+					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.recruiters_v2' | translate }}</div>
 					<div *ngIf="recruiters?.length">
 						<hyr-name-container background="bg-primary-100" [names]="recruiters"> </hyr-name-container>
 					</div>
@@ -320,10 +312,10 @@
 							</div>
 
 							<div
-								class="row no-gutters row-gap-3 d-flex flex-column align-items-center flex-sm-row justify-content-between flex-wrap"
+								class="row no-gutters gap-1 d-flex flex-column align-items-center flex-sm-row justify-content-between flex-wrap"
 							>
 								<div
-									class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-center benefit-item border p-4"
+									class="col d-flex flex-column align-items-center justify-content-center benefit-item border p-4 rounded"
 									*ngFor="let benefit of jobDetails?.extra_details?.benefits; let last = last"
 								>
 									<div class="mb-3 benefit-icon" *ngIf="benefit.icon">

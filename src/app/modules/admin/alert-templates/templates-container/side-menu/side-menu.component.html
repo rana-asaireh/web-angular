@@ -1,20 +1,36 @@
 <div class="border-top text-left">
+	<div class="d-flex justify-content-center py-4" *ngIf="isCustomTemplates">
+		<hyr-button
+			class="col-12 w-lg-100"
+			[block]="true"
+			(click)="createTemplate()"
+			label="settings.email_templates.create_template"
+			type="btn-primary"
+			icon="ri-window-line"
+			iconPosition="left"
+		>
+		</hyr-button>
+	</div>
 	<div *ngFor="let alertTemplateGroup of alertTemplateList | keyvalue">
-		<h5 class="border-bottom p-3 fs-16 font-weight-bold">
+		<h5 class="border-bottom p-3 fs-16 font-weight-bold" *ngIf="alertTemplateGroup.key !== CUSTOM_EMAIL_KEY">
 			{{ 'settings.email_templates.' + alertTemplateGroup.key | translate }}
 		</h5>
 		<ul class="list-unstyled fs-15 text-heading px-3 my-0 border-bottom text-capitalize">
 			<li
 				*ngFor="let alertTemplate of alertTemplateGroup.value; let last = last"
 				[ngClass]="{ 'pt-3': !last, 'py-3': last }"
-				class="cursor-pointer"
+				class="d-flex justify-content-between cursor-pointer"
 			>
 				<span
 					class="text-truncate-lg-one-line"
 					*ngIf="alertTemplate.name !== 'your job application has been moved to next stage'"
-					(click)="showEmailTemplate(alertTemplate)"
+					(click)="!alertTemplate.deleted && showEmailTemplate(alertTemplate)"
 					[ngbTooltip]="alertTemplate.name | titlecase"
-					[ngClass]="{ 'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name }"
+					[ngClass]="{
+						'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name,
+						'cursor-not-allowed': !!alertTemplate.deleted,
+						'align-self-center': !alertTemplate.pre_defined
+					}"
 					>{{ alertTemplate.name }}</span
 				>
 				<span
@@ -26,9 +42,28 @@
 					"
 					(click)="showEmailTemplate(alertTemplate)"
 					[ngbTooltip]="alertTemplate.name | titlecase"
-					[ngClass]="{ 'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name }"
+					[ngClass]="{
+						'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name,
+						'align-self-center': !alertTemplate.pre_defined
+					}"
 					>{{ alertTemplate.name }}</span
 				>
+				<div class="d-flex" *ngIf="isCustomTemplates && !alertTemplate.pre_defined">
+					<hyr-button
+						*ngIf="!alertTemplate.deleted"
+						icon="ri-delete-bin-fill"
+						type="btn-outline-danger"
+						(clicked)="deleteEmailClicked.emit(alertTemplate)"
+					>
+					</hyr-button>
+					<hyr-button
+						*ngIf="alertTemplate.deleted"
+						icon="ri-history-fill"
+						type="btn-outline-dark"
+						(clicked)="deleteEmailClicked.emit(alertTemplate)"
+					>
+					</hyr-button>
+				</div>
 			</li>
 		</ul>
 	</div>

@@ -3,12 +3,14 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import {
+	DEFAULT_DATE_TIME_FORMAT,
 	DEFAULT_EVALUATION_FORM_SCORE,
 	EVALUATION_APPROVAL_STATUS,
 	NUMBER_ROUND_2_DIGITS,
 } from '@shared/constants/general';
 import {
 	Category,
+	EvaluationContentToBeViewed,
 	EvaluationMarkingCriterion,
 	EvaluationSubmitModel,
 	RecommendationOption,
@@ -20,6 +22,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { print } from '@shared/utilities/print';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { DatePipe } from '@angular/common';
+import { JobSeeker } from '@shared/models/applicant';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -53,7 +56,9 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() interviewers: Interviewer[] = [];
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
-	contentToBeViewed: any = null;
+	@Input() jobseeker?: JobSeeker;
+	score = 0;
+	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
@@ -100,6 +105,12 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
 				.replace(/\$\{candidate_reference_no\}/g, `<div class="d-none">${this.candidate_reference_no}</div>`)
 				.replace(
+					/\$\{Saudi_ID\}/g,
+					this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
+						this.jobseeker?.custom_fields?.additional_details_?.[0]?.national_id_or_passport_text_input ||
+						'',
+				)
+				.replace(
 					/\$\{logo\}/g,
 					'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
 				)
@@ -139,6 +150,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				},
 			};
 		});
+		this.score = this.totalScore;
 	}
 
 	generateApproversTable(): string {
@@ -159,7 +171,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					table +
 					`<tr><td>${approver.approver?.full_name}</td><td>${this.datePipe.transform(
 						approver.at,
-						'dd MMM y hh:mm a',
+						DEFAULT_DATE_TIME_FORMAT,
 						undefined,
 						this.currentUserService.getCurrentLanguage()?.toLowerCase(),
 					)}</td></tr>`
@@ -238,5 +250,9 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			);
 			this.modal.close();
 		});
+	}
+
+	totalScoreEvent(totalScore: number): void {
+		this.score = totalScore;
 	}
 }

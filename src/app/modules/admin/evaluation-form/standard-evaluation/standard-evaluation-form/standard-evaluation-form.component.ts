@@ -13,13 +13,19 @@ import { FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { Category, EvaluationMarkingCriterion, RecommendationOption } from '@shared/models/evaluation-forms.model';
+import {
+	Category,
+	EvaluationContentToBeViewed,
+	EvaluationMarkingCriterion,
+	RecommendationOption,
+} from '@shared/models/evaluation-forms.model';
 import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 import { EvaluationFormThemeService } from '../../evaluation-form-theme/evaluation-form-theme.service';
 import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { EvaluationFormService } from '../../evaluation-form.service';
+import { generateDateObject } from '@shared/utilities/dates';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form',
@@ -43,11 +49,12 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() scoreFullMark = 5;
 	@Input() evaluationFormScore!: number;
 	@Input() hideQuestionWeight = false;
-	@Input() evaluationFormGeneralCommentsRequired!: boolean;
-	@Input() contentToBeViewed: any = null;
+	@Input() evaluationFormGeneralCommentsRequired?: boolean;
+	@Input() contentToBeViewed?: EvaluationContentToBeViewed;
 	@Input() content: any = null;
 	@Input() logo: any;
 	@Output() submitEvaluationFormEvent = new EventEmitter();
+	@Output() totalScoreEvent = new EventEmitter();
 	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
@@ -163,6 +170,11 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 
 	ngAfterViewInit(): void {
 		if (this.formValue) {
+			if (this.formValue?.interviewer_information?.date) {
+				this.formValue.interviewer_information.date = generateDateObject(
+					this.formValue.interviewer_information.date,
+				);
+			}
 			this.form.patchValue(this.formValue, { emitEvent: true });
 			this.setRecommendationOptionsValue(this.formValue);
 			this.ref.detectChanges();
@@ -245,6 +257,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 				this.scoreFullMark,
 				this.evaluationInformation,
 			);
+			this.totalScoreEvent.emit(this.totalScore);
 		}
 	}
 

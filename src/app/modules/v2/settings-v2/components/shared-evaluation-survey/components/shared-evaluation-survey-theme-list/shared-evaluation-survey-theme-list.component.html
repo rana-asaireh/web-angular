@@ -17,7 +17,9 @@
 						<i *ngIf="theme.active" class="ri-radio-button-fill text-primary"></i>
 						<i *ngIf="!theme.active" class="ri-checkbox-blank-circle-line text-primary"></i>
 						<div class="d-flex flex-column ml-2">
-							<span>{{ theme.name }}</span>
+							<span>
+								{{ 'settings.theme.' + theme.name | translate }}
+							</span>
 							<span class="text-success fs-14" *ngIf="theme.active">
 								{{ 'settings.theme.active' | translate }}
 							</span>

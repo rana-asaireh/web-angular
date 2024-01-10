@@ -1,7 +1,7 @@
 <div
 	class="d-flex"
 	*ngIf="info"
-	[ngClass]="[info.background ?? 'bg-primary-100',info.rounded ? 'rounded-lg':'',info?.alignItems ?? '']"
+	[ngClass]="[info.background ?? 'bg-primary-100',info.rounded ? 'rounded-lg':'',info?.alignItems ?? '',info?.withH100 ? 'h-100' : '',]"
 >
 	<div
 		class="d-flex flex-column rounded-lg w-100 no-gutters p-3"
@@ -18,7 +18,7 @@
 			<span *ngIf="!checkIfNumber(info.count)">{{ info.count }}</span>
 		</p>
 		<hyr-skeleton-loader class="w-100" *ngIf="!info?.count && info?.count !== 0"></hyr-skeleton-loader>
-		<p class="fs-14 font-weight-bold mb-0 heading-color" *ngIf="info?.description">
+		<p class="fs-14 font-weight-bold mb-0 heading-color text-capitalize" *ngIf="info?.description">
 			{{ info.description | translate }}
 		</p>
 	</div>

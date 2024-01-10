@@ -109,10 +109,17 @@ export class SurveyBuilderListComponent implements OnInit {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.body = this.translateService.instant('settings.survey.delete_form_modal_text_confirm', {
-			form: name,
-		});
-		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+		modal.componentInstance.body = this.translateService.instant(
+			form.deleted
+				? 'settings.survey.restore_form_modal_text_confirm'
+				: 'settings.survey.delete_form_modal_text_confirm',
+			{
+				form: name,
+			},
+		);
+		modal.componentInstance.header = this.translateService.instant(
+			form.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
+		);
 
 		modal.result
 			.then(result => {

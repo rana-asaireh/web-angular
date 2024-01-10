@@ -5,8 +5,8 @@ import { apiPaths } from '@shared/api-paths';
 import { LocationModel, LocationList, LocationGetModel } from '@shared/models/locations.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { map } from 'rxjs/operators';
-import { MapComponent } from '@shared/components/map/map.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { MapModalComponent } from '@shared/components/map/map-modal/map-modal.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -52,11 +52,10 @@ export class LocationsService {
 		);
 	}
 	openLocationOnMap(location: LocationGetModel): void {
-		const modalReference = this.modalService.open(MapComponent, {
+		const modalReference = this.modalService.open(MapModalComponent, {
 			size: 'lg',
 			backdropClass: 'w-100 h-100',
 		});
-		modalReference.componentInstance.isModalMode = true;
 		modalReference.componentInstance.placeToSearchFor = location.address;
 		modalReference.componentInstance.width = '100%';
 		modalReference.componentInstance.height = '500';

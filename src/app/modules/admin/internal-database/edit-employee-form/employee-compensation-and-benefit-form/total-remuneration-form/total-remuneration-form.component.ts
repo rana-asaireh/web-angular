@@ -15,18 +15,21 @@ export class TotalRemunerationFormComponent implements OnInit {
 	hardshipAllowance = new TextBox({
 		key: 'hardship_allowance',
 		label: 'internal_database.hardship_allowance',
+		placeholder: 'others.enter_v2',
 		type: 'number',
 		validation: { min: 0 },
 	});
 	accommodationLiveOutAllowance = new TextBox({
 		key: 'accommodation_live_out_allowance',
 		label: 'internal_database.accommodation_live_out_allowance',
+		placeholder: 'others.enter_v2',
 		type: 'number',
 		validation: { min: 0 },
 	});
 	signingBonus = new TextBox({
 		key: 'signing_bonus',
 		label: 'internal_database.signing_bonus',
+		placeholder: 'others.enter_v2',
 		type: 'number',
 		validation: { min: 0 },
 	});
@@ -42,7 +45,7 @@ export class TotalRemunerationFormComponent implements OnInit {
 		type: 'number',
 		config: {
 			isDisabled: true,
-			description: 'internal_database.total_remuneration_description',
+			hideTopLabel: true,
 		},
 		validation: { min: 0 },
 	});

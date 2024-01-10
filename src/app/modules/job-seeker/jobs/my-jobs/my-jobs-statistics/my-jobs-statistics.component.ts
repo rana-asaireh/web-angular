@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CardStylesObject, TranslatedStatisticsItem } from '@shared/models/my-jobs-statistics.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobsService } from '../../services/jobs.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
 	selector: 'hyr-my-jobs-statistics',
@@ -12,7 +13,11 @@ export class MyJobsStatisticsComponent implements OnInit {
 	statistics: TranslatedStatisticsItem[] = [];
 	currentUserLanguage = '';
 
-	constructor(private jobsService: JobsService, private currentUserService: CurrentUserService) {}
+	constructor(
+		private jobsService: JobsService,
+		private currentUserService: CurrentUserService,
+		private route: ActivatedRoute,
+	) {}
 
 	ngOnInit(): void {
 		this.getStatistics();
@@ -20,10 +25,11 @@ export class MyJobsStatisticsComponent implements OnInit {
 	}
 
 	getStatistics(): void {
-		this.jobsService.getMyJobsStatistics().subscribe(data => {
-			this.statistics = data;
-			this.statistics = this.statistics.map((statistic: TranslatedStatisticsItem, index) => {
-				return this.getStatisticsCardStyle({ statistic, index });
+		this.route.queryParams.subscribe(params => {
+			this.jobsService.getMyJobsStatistics({ params }).subscribe(data => {
+				this.statistics = data?.map((statistic: TranslatedStatisticsItem, index) => {
+					return this.getStatisticsCardStyle({ statistic, index });
+				});
 			});
 		});
 	}

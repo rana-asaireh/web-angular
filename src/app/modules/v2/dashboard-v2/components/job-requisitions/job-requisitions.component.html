@@ -25,7 +25,8 @@
 								<hyr-analytics-info-card
 									[info]="{
 										count: allData?.total_number_of_budgeted_vacancies_in_year,
-										description: 'dashboard.no_of_budgeted_vacancies'
+										description: 'dashboard.no_of_budgeted_vacancies',
+										rounded: true
 									}"
 								></hyr-analytics-info-card>
 							</div>
@@ -44,7 +45,8 @@
 							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.avg_days_to_approve,
-									description: 'dashboard.time_to_approve_requisition'
+									description: 'dashboard.time_to_approve_requisition',
+									rounded: true
 								}"
 							></hyr-analytics-info-card>
 						</ng-template>
@@ -76,7 +78,9 @@
 											<p class="fs-34 font-weight-bold">
 												{{ allData?.total_number_of_requisitions }}
 											</p>
-											<span>{{ 'dashboard.no_of_requested_jobs' | translate }}</span>
+											<span class="text-capitalize">{{
+												'dashboard.no_of_requested_jobs' | translate
+											}}</span>
 										</div>
 
 										<div class="d-none d-xl-block arrow-icon">
@@ -93,7 +97,8 @@
 										class="px-3"
 										[info]="{
 											count: 531,
-											description: 'dashboard.time_to_publish_job_initial_requisition'
+											description: 'dashboard.time_to_publish_job_initial_requisition',
+											rounded: true
 										}"
 									></hyr-analytics-info-card>
 								</div>
@@ -129,7 +134,7 @@
 													{{ allData?.stats?.pending }}
 												</span>
 												<span class="font-weight-bold">{{
-													'dashboard.pending' | translate
+													'dashboard.pending_v2' | translate
 												}}</span>
 											</div>
 										</ng-template>
@@ -162,8 +167,8 @@
 												<span class="fs-20 font-weight-bold text-primary">
 													{{ allData?.stats?.on_hold }}
 												</span>
-												<span class="font-weight-bold">{{
-													'dashboard.on_hold' | translate
+												<span class="font-weight-bold text-capitalize">{{
+													'dashboard.on_hold_v2' | translate
 												}}</span>
 											</div>
 										</ng-template>
@@ -180,7 +185,7 @@
 													{{ allData?.stats?.cancelled }}
 												</span>
 												<span class="font-weight-bold">{{
-													'dashboard.cancelled' | translate
+													'dashboard.cancelled_v2' | translate
 												}}</span>
 											</div>
 										</ng-template>
@@ -221,6 +226,7 @@
 									[inputData]="selectedSingleJobs"
 									size="sm"
 									(dropDownChanged)="selectedSingleJobsChange($event)"
+									(dropDownSearch)="getJobstitlesList($event)"
 								></hyr-dynamic-input-painter>
 							</div>
 						</div>
@@ -235,14 +241,14 @@
 					<ng-template #itemTemplate>
 						<div class="d-flex flex-column py-4 px-3">
 							<span class="fs-14 font-weight-bold">{{ 'dashboard.days_to_approve' | translate }}</span>
-							<div class="d-flex font-weight-bold fs-20 mt-1">
+							<div class="d-flex font-weight-bold fs-18 mt-1">
 								<span class="mr-1">
 									{{
 										allData?.requisitionCalculation?.average_days_to_approve
 											| number: NUMBER_ROUND_2_DIGITS
 									}}
 								</span>
-								<span>{{ 'dashboard.days' | translate }}</span>
+								<span class="text-capitalize">{{ 'dashboard.days' | translate }}</span>
 							</div>
 						</div>
 					</ng-template>
@@ -254,7 +260,7 @@
 								<span class="fs-14 font-weight-bold">
 									{{ 'dashboard.fastest_approver' | translate }}
 								</span>
-								<div class="d-flex font-weight-bold fs-20 mt-1">
+								<div class="d-flex font-weight-bold fs-18 mt-1">
 									{{ allData?.requisitionCalculation?.fastest_approver?.approver?.full_name }}
 								</div>
 							</div>
@@ -266,7 +272,7 @@
 												| number: NUMBER_ROUND_2_DIGITS
 										}}
 									</span>
-									<span>{{ 'dashboard.days' | translate }}</span>
+									<span class="text-capitalize">{{ 'dashboard.days' | translate }}</span>
 								</div>
 								<span class="fs-14">{{ 'dashboard.avg_time_approve_job' | translate }}</span>
 							</div>
@@ -280,7 +286,7 @@
 								<span class="fs-14 font-weight-bold">
 									{{ 'dashboard.slowest_approver' | translate }}
 								</span>
-								<div class="d-flex font-weight-bold fs-20 mt-1">
+								<div class="d-flex font-weight-bold fs-18 mt-1">
 									{{ allData?.requisitionCalculation?.slowest_approver?.approver?.full_name }}
 								</div>
 							</div>
@@ -292,7 +298,7 @@
 												| number: NUMBER_ROUND_2_DIGITS
 										}}
 									</span>
-									<span>{{ 'dashboard.days' | translate }}</span>
+									<span class="text-capitalize">{{ 'dashboard.days' | translate }}</span>
 								</div>
 								<span class="fs-14">{{ 'dashboard.avg_time_approve_job' | translate }}</span>
 							</div>
@@ -327,7 +333,9 @@
 													<span class="mr-1">
 														{{ item.total_time_to_approve | number: NUMBER_ROUND_2_DIGITS }}
 													</span>
-													<span>{{ 'dashboard.days' | translate }}</span>
+													<span class="text-capitalize">{{
+														'dashboard.days' | translate
+													}}</span>
 												</div>
 											</div>
 											<div class="col-3 d-flex flex-column">
@@ -390,7 +398,9 @@
 																<span class="mr-1">{{
 																	approver.took | number: NUMBER_ROUND_2_DIGITS
 																}}</span>
-																<span>{{ 'dashboard.days' | translate }}</span>
+																<span class="text-capitalize">{{
+																	'dashboard.days' | translate
+																}}</span>
 															</div>
 														</div>
 													</div>
@@ -426,7 +436,9 @@
 																			| number: NUMBER_ROUND_2_DIGITS
 																	}}
 																</span>
-																<span>{{ 'dashboard.days' | translate }}</span>
+																<span class="text-capitalize">{{
+																	'dashboard.days' | translate
+																}}</span>
 															</div>
 															<span class="fs-14 heading-color">
 																{{ 'dashboard.avg_time_approve_job' | translate }}
@@ -461,7 +473,9 @@
 																			| number: NUMBER_ROUND_2_DIGITS
 																	}}
 																</span>
-																<span>{{ 'dashboard.days' | translate }}</span>
+																<span class="text-capitalize">{{
+																	'dashboard.days' | translate
+																}}</span>
 															</div>
 															<span class="fs-14 heading-color">
 																{{ 'dashboard.avg_time_approve_job' | translate }}
@@ -509,11 +523,12 @@
 				<ng-template #itemTemplate>
 					<div>
 						<hyr-analysis-bars
-							[analysisItem]="allData"
+							[analysisItem]="allData?.org_structure"
 							[total]="allData?.job_analysis?.total?.all_jobs"
 							itemsRowGap="row-gap-3"
 							itemRowGap="row-gap-1"
 							[textBold]="true"
+							[withCheckValuesToPopulate]="false"
 						></hyr-analysis-bars>
 					</div>
 				</ng-template>
@@ -525,11 +540,12 @@
 				<ng-template #itemTemplate>
 					<div>
 						<hyr-analysis-bars
-							[analysisItem]="allData"
+							[analysisItem]="allData?.country"
 							[total]="allData?.job_analysis?.total?.all_jobs"
 							itemsRowGap="row-gap-3"
 							itemRowGap="row-gap-1"
 							[textBold]="true"
+							[withCheckValuesToPopulate]="false"
 						></hyr-analysis-bars>
 					</div>
 				</ng-template>
@@ -541,11 +557,12 @@
 				<ng-template #itemTemplate>
 					<div>
 						<hyr-analysis-bars
-							[analysisItem]="allData"
+							[analysisItem]="allData?.budgeted_salary"
 							[total]="allData?.job_analysis?.total?.all_jobs"
 							itemsRowGap="row-gap-3"
 							itemRowGap="row-gap-1"
 							[textBold]="true"
+							[withCheckValuesToPopulate]="false"
 						></hyr-analysis-bars>
 					</div>
 				</ng-template>

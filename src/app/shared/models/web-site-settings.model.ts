@@ -9,9 +9,11 @@ import { TranslationDropdownValue } from './translations.model';
 export interface WebsiteSettings {
 	_id: string;
 	show_last_org_unit_only_interview_easy_approval: boolean;
+	hide_org_easy_offer_approval: boolean;
 	company_name: string;
 	company_website: string;
 	company_domain: string[];
+	user_domain_restriction: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -104,6 +106,7 @@ export interface WebsiteSettings {
 	password_life_time_enabled: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
+	show_full_job_details?: boolean;
 	hiring_manager_suggesting_job: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
@@ -116,6 +119,10 @@ export interface WebsiteSettings {
 	upload_cv_expected_salary_percentage_range_enabled: boolean;
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
+	login_and_signup_section_visibility: boolean;
+	jobseeker_view_enabled: boolean;
+	enable_jobseeker_view_as_internal: boolean;
+	custom_email_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

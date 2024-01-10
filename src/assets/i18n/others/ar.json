@@ -158,6 +158,7 @@
         "change_upload_key":"تعديل {{label}}",
          "add_new": "أضف جديد",
         "enter":"أدخل",
+        "enter_v2":"ادخل",
         "download":"تنزيل",
         "comma":"،",
         "copy":"نسخ",
@@ -177,6 +178,8 @@
         "system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {{days}} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك.",
         "renew":"تجديد",
         "warning": "تنويه",
+        "switch_to_jobseeker" :"تبديل الى باحث عن العمل",
+        "switch_to_admin" :"تبديل الى المسؤول",
         "restore": "استرجاع",
         "view_details":"مشاهدة التفاصيل",
         "copy_url": "نسخ الرابط",
@@ -184,10 +187,13 @@
         "more":"مزيد",
         "all_documents": "كل الملفات",
         "create_new": "انشاء جديد",
+        "create_new_v2": "إنشاء جديد",
         "update_changes": "تحديث التغييرات",
         "finish":"إنهاء",
         "type_something":"اطبع شيئا",
         "job_seeker":"باحث عن عمل",
-        "logo":"الشعار"
+        "logo":"الشعار",
+        "type_something_v1":"اكتب شيئا",
+        "am_v1":"صباحًا"
     }
 }

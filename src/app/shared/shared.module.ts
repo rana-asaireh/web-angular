@@ -146,11 +146,14 @@ import { DashboardExportComponent } from '../modules/v2/dashboard-v2/components/
 import { SocialMediaButtonsComponent } from './components/hyr-ui/components/social-media-buttons/social-media-buttons.component';
 import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 import { StepperComponent } from './components/hyr-ui/components/stepper/stepper.component';
+import { MapModalComponent } from './components/map/map-modal/map-modal.component';
 import { BreadCrumbsComponent } from './components/hyr-ui/components/bread-crumbs/bread-crumbs.component';
 import { ScrollLazyLoadingComponent } from './components/hyr-ui/components/scroll-lazy-loading-wrapper/scroll-lazy-loading-wrapper.component';
 import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/lazy-loading-template/lazy-loading-template.component';
 import { ObserveVisibilityDirective } from './directives/observe-visibility.directive';
 import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
+import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
+
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -289,10 +292,13 @@ const components = [
 	BreadCrumbsComponent,
 	ObserveVisibilityDirective,
 	JobRenderActionComponent,
+	InterviewDateTimePopUpComponent,
+	PluralTranslatePipe,
+	MapModalComponent,
 ];
 
 @NgModule({
-	declarations: [components, InterviewDateTimePopUpComponent],
+	declarations: [components],
 	imports: [
 		CommonModule,
 		FormsModule,

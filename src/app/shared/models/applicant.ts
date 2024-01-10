@@ -240,6 +240,8 @@ export interface Applicant {
 	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: Stage[]; reason?: string; by: string };
 	uploaded_by_agency?: UploadedByAgency;
 	matching_score?: number;
+	next_application?: string;
+	previous_application?: string;
 }
 
 export interface UploadedBy {

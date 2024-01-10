@@ -2,6 +2,7 @@ import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
 import { OrgStructure } from './org-structure';
 import { Admin } from './admin.model';
+import { PaginatedResponse } from './paginated.model';
 
 export interface User {
 	roles: Role[];
@@ -41,12 +42,11 @@ export interface User {
 	job_title?: string;
 	microsoft_authentication?: MicrosoftUserAuthentication;
 	uae_pass_profile_id?: string;
+	is_user_switched?: boolean;
+	fixed_user?: boolean;
 }
-export interface UsersList {
+export interface UsersList extends PaginatedResponse {
 	docs?: User[];
-	totalDocs: number;
-	limit: number;
-	page: number;
 }
 
 export interface Roles {
@@ -57,6 +57,7 @@ export interface Roles {
 export interface Role {
 	_id: string;
 	name: string;
+	icon?: string;
 	permissions: any;
 	deleted: boolean;
 	fixed: boolean;

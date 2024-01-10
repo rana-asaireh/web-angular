@@ -1,13 +1,12 @@
 import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { removeNonWord, sentenceCase } from '@shared/utilities/string';
-import { DictionaryService } from 'src/app/modules/admin/dictionary/services/dictionary.service';
 import { MainNavItem } from '@shared/models/main-nav.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { MainNavMenuService } from './main-nav-menu.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { BREAK_POINTS } from '@shared/constants/general';
+import { skip, take } from 'rxjs';
 @Component({
 	selector: 'hyr-main-nav-menu',
 	templateUrl: './main-nav-menu.component.html',
@@ -29,7 +28,6 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		public mainNavService: MainNavMenuService,
 		public router: Router,
 		private currentUserService: CurrentUserService,
-		private dictionaryService: DictionaryService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
 	) {}
@@ -39,11 +37,8 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		this.ref.detectChanges();
 	}
 	ngOnInit(): void {
-		// get MainNavSections first so that the user is not blocked from navigation
-		this.getMainNavSections([]);
-		// check if loading dictionary categories is needed
-		this.canShowCategories();
-
+		this.userType = this.currentUserService.getUserType();
+		this.getMainNavSections();
 		this.router.events.subscribe((event: Event) => {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
@@ -53,16 +48,6 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 				}
 			}
 		});
-		this.mainNavService.reloadDictionaryCategoriesEvent.subscribe(() => {
-			this.dictionaryService.getCategories().subscribe((categories: string[]) => {
-				const parsedCategories = categories.map(category => {
-					return { title: sentenceCase(removeNonWord(category, ' ')), link: category };
-				});
-				this.getMainNavSections(parsedCategories);
-			});
-		});
-
-		// get user type
 		this.mainNavService.displayMainNav$.subscribe((showLeftSideBar: boolean) => {
 			this.showMainSideBar = showLeftSideBar;
 		});
@@ -81,14 +66,9 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		}
 	}
 
-	getMainNavSections(
-		dictionaryCategories: {
-			link: string;
-			title: string;
-		}[],
-	): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.mainNavSections = this.mainNavService.getMainNavSections(dictionaryCategories, settings);
+	getMainNavSections(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.pipe(skip(1), take(1)).subscribe(settings => {
+			this.mainNavSections = this.mainNavService.getMainNavSections(settings);
 			const activeSection = this.getSelectedSection(this.mainNavSections, location.pathname);
 			if (activeSection) {
 				this.activeSection = activeSection;
@@ -156,15 +136,14 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		slider?.classList.toggle('open');
 	}
 
-	canShowCategories(): void {
-		this.userType = this.currentUserService.getUserType();
-		if (this.userType === this.userTypes.ADMIN) {
-			this.dictionaryService.getCategories().subscribe((categories: string[]) => {
-				const parsedCategories = categories.map(category => {
-					return { title: sentenceCase(removeNonWord(category, ' ')), link: category };
-				});
-				this.getMainNavSections(parsedCategories);
-			});
-		}
+	canShowSecondaryMenuBar(): boolean {
+		const checkIfCanShowSecondaryMenuBar = !!(
+			!this.isMenuCollapsed &&
+			this.activeSection &&
+			this.activeSection.children &&
+			this.activeSection.children.length &&
+			!this.mainNavService.hideSlider
+		);
+		return checkIfCanShowSecondaryMenuBar;
 	}
 }

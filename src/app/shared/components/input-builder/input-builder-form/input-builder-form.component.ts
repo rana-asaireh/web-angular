@@ -99,7 +99,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputLabel: InputBase<string> = new TextArea({
 		key: 'inputLabel',
 		label: 'settings.form_builder.label',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -170,7 +170,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
 		label: 'settings.form_builder.placeholder',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 	});
 	isRequired: InputBase<boolean> = new Checkbox({
 		value: false,
@@ -212,7 +212,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	max: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,
 		label: 'others.max',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		key: 'max',
 		type: 'number',
 	});
@@ -336,7 +336,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.choice = new TextArea({
 			key: 'choice',
 			label: 'settings.form_builder.answer_choice',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 			},

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, Validators } from '@angular/forms';
 import { AlertTemplatesService } from '../service/alert-templates.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
@@ -10,11 +10,17 @@ import { SmsTemplatesService } from '../../sms-templates/sms-templates.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
+import { CUSTOM_EMAIL_KEY, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ALERT_TYPE } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { apiPaths } from '@shared/api-paths';
 import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { StageAction } from '@shared/models/stages.model';
+import { StagesBuilderService } from '../../stages-builder/stages-builder.service';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-templates-container',
@@ -24,9 +30,11 @@ import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.mod
 export class TemplatesContainerComponent implements OnInit {
 	mode = 'edit';
 	smsFormGroup: FormGroup = new FormGroup({});
+	formGroup: FormGroup = new FormGroup({});
 	alertTemplatesList: AlertTemplateGroup = {};
 	isLoading = false;
 	selectedAlertTemplate?: AlertTemplate;
+	selectedAlertTemplateForPreview?: AlertTemplate;
 	smsEnabled = false;
 	canResetAllEmailsTemplate = false;
 	ALERT_TYPE = ALERT_TYPE;
@@ -34,6 +42,22 @@ export class TemplatesContainerComponent implements OnInit {
 	dictionaryLanguages: DictionaryLanguage[] = [];
 	selectedLanguage = '';
 	logo!: LogoTheme;
+	isCustomTemplates = false;
+	currentSystemLanguage = '';
+	isCustomEmailsShown = false;
+	name: DynamicInput = {
+		key: 'name',
+		label: 'settings.email_templates.email_template_name',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: { exists: true },
+	};
+	associatedAction: DynamicInput = {
+		key: 'action',
+		label: 'settings.email_templates.email_template_action',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		validations: { exists: true },
+		options: [],
+	};
 	constructor(
 		private alertTemplatesService: AlertTemplatesService,
 		private smsTemplatesService: SmsTemplatesService,
@@ -43,13 +67,28 @@ export class TemplatesContainerComponent implements OnInit {
 		private modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private stageBuilderService: StagesBuilderService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentSystemLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getAlertTemplatesList();
 		this.getWebsiteSettings();
 		this.initRoles();
 		this.getDictionaryLanguages();
+	}
+
+	getStageActions(): void {
+		this.stageBuilderService.loadActions().subscribe((actions: StageAction[]) => {
+			this.associatedAction.options = actions
+				.filter((action: StageAction) => action.name === STAGE_ACTIONS.CHECKLIST_WITH_UPLOAD)
+				.map((action: StageAction) => {
+					return {
+						_id: action._id,
+						option: action.translations?.[this.currentSystemLanguage]?.name,
+					};
+				});
+		});
 	}
 
 	initRoles(): void {
@@ -65,10 +104,35 @@ export class TemplatesContainerComponent implements OnInit {
 			});
 	}
 
-	getAlertTemplatesList(): void {
-		this.alertTemplatesService.getAll().subscribe((data: AlertTemplateGroup) => {
-			this.alertTemplatesList = data;
-		});
+	getAlertTemplatesList(payload: { pre_defined: boolean } = { pre_defined: true }, isSwitch = false): void {
+		this.isCustomTemplates = !payload?.pre_defined;
+		if (payload.pre_defined) {
+			this.formGroup.get('action')?.clearValidators();
+			this.formGroup.get('action')?.clearValidators();
+		} else {
+			this.formGroup.get('name')?.setValidators(Validators.required);
+			this.formGroup.get('action')?.setValidators(Validators.required);
+		}
+		if (isSwitch) {
+			this.selectedAlertTemplate = undefined;
+			this.selectedAlertTemplateForPreview = undefined;
+		}
+		this.formGroup.get(['name', 'action'])?.updateValueAndValidity();
+		this.isLoading = true;
+		this.alertTemplatesService.getAll(payload || { pre_defined: true }).subscribe(
+			(data: AlertTemplateGroup) => {
+				this.alertTemplatesList = data;
+				if (this.selectedAlertTemplate) {
+					this.selectedAlertTemplate = this.alertTemplatesList[
+						this.selectedAlertTemplate.category as string
+					].find((email: AlertTemplate) => email.name === this.selectedAlertTemplate?.name && !email.deleted);
+				}
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	getWebsiteSettings(): void {
@@ -76,6 +140,10 @@ export class TemplatesContainerComponent implements OnInit {
 			this.smsEnabled = settings.sms_settings?.enabled;
 			this.websiteSettings = settings;
 			this.logo = settings.logo;
+			this.isCustomEmailsShown = settings?.custom_email_enabled;
+			if (this.isCustomEmailsShown) {
+				this.getStageActions();
+			}
 		});
 	}
 
@@ -85,7 +153,8 @@ export class TemplatesContainerComponent implements OnInit {
 		});
 	}
 
-	preview(): void {
+	preview(emailTemplateToPreview: AlertTemplate): void {
+		this.selectedAlertTemplateForPreview = emailTemplateToPreview;
 		this.mode = 'preview';
 	}
 
@@ -101,8 +170,10 @@ export class TemplatesContainerComponent implements OnInit {
 		if (!this.selectedAlertTemplate) {
 			return;
 		}
+		const formValue = this.formGroup.value;
 		this.isLoading = true;
 		let request: AlertTemplate | null = null;
+		let type = '';
 		if (alertType === ALERT_TYPE.EMAIL) {
 			request = { ...alertTemplateData };
 		} else {
@@ -113,21 +184,35 @@ export class TemplatesContainerComponent implements OnInit {
 				notification_content: alertTemplateData.notification_content,
 			};
 		}
-		this.alertTemplatesService.update(request).subscribe(
-			() => {
+		if (!request._id) {
+			type = 'createEmailTemplate';
+			request.name = formValue.name;
+			request.action = formValue.action;
+			request.category = CUSTOM_EMAIL_KEY;
+		} else {
+			type = 'updateEmailTemplate';
+			if (!alertTemplateData.pre_defined) {
+				request.name = formValue.name;
+				request.action = formValue.action;
+			}
+		}
+		this.alertTemplatesService[type](request).subscribe(
+			(alertTemplate: AlertTemplate) => {
 				this.toastService.show(
 					this.translateService.instant(
-						alertType === ALERT_TYPE.EMAIL
+						!request?._id
+							? 'settings.email_templates.email_template_created_successfully'
+							: alertType === ALERT_TYPE.EMAIL
 							? 'settings.email_templates.email_template_updated_successfully'
 							: 'settings.notification_templates.notification_template_updated_successfully',
 					),
 					{ classname: 'bg-success text-light' },
 				);
 				this.isLoading = false;
-				this.getAlertTemplatesList();
-				this.getAlertTemplateDetails(alertTemplateData._id);
+				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
+				this.getAlertTemplateDetails(alertTemplate._id);
 			},
-			error => {
+			(error: any) => {
 				this.isLoading = false;
 				this.toastService.show(this.translateService.instant(error?.error?.message), {
 					classname: 'bg-danger text-light',
@@ -149,12 +234,13 @@ export class TemplatesContainerComponent implements OnInit {
 		);
 		modalReference.result
 			.then(() => {
-				this.alertTemplatesService.resetAllEmailTemplates().subscribe((res: AlertTemplate[]) => {
+				this.alertTemplatesService.resetAllEmailTemplates().subscribe(() => {
 					this.toastService.show('settings.email_templates.emails_reset_success', {
 						classname: 'bg-success text-light',
 					});
-					this.getAlertTemplatesList();
-					this.showAlertTemplate(res[0]);
+					if (!this.isCustomTemplates) {
+						this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
+					}
 				});
 			})
 			.catch(() => {});
@@ -169,7 +255,7 @@ export class TemplatesContainerComponent implements OnInit {
 					{ classname: 'bg-success text-light' },
 				);
 				this.isLoading = false;
-				this.getAlertTemplatesList();
+				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
 				this.getAlertTemplateDetails(smsTemplateData._id);
 			},
 			error => {
@@ -179,5 +265,39 @@ export class TemplatesContainerComponent implements OnInit {
 				});
 			},
 		);
+	}
+
+	deleteAlertTemplate(emailTemplate: AlertTemplate): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		if (!!emailTemplate.deleted) {
+			modalReference.componentInstance.header = this.translateService.instant(
+				'settings.email_templates.restore_email_header',
+			);
+			modalReference.componentInstance.body = this.translateService.instant(
+				'settings.email_templates.restore_email_body',
+			);
+		} else {
+			modalReference.componentInstance.header = this.translateService.instant(
+				'settings.email_templates.delete_email_header',
+			);
+			modalReference.componentInstance.body = this.translateService.instant(
+				'settings.email_templates.delete_email_body',
+			);
+		}
+		modalReference.result.then(() => {
+			this.alertTemplatesService
+				.deleteCustomEmail({ id: emailTemplate._id, _restore: !!emailTemplate.deleted })
+				.subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant(
+							!!emailTemplate.deleted
+								? 'settings.email_templates.email_restore_sucess'
+								: 'settings.email_templates.email_deleted_sucess',
+						),
+						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					);
+					this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
+				});
+		});
 	}
 }

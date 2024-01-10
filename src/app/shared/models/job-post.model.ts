@@ -22,6 +22,7 @@ import { Currency } from './currency.model';
 import { CreatedBy } from './created-by.model';
 import { LogoTheme } from './web-site-settings.model';
 import { InviewsJobIds } from './inviews.model';
+import { SortingCriteriaModel } from './sorting-criteria.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -373,6 +374,9 @@ export interface JobPostGETModel {
 	};
 	show_nominee_section: boolean;
 	inviews_job: InviewsJobIds[];
+	scoring_criteria_clone: SortingCriteriaModel[];
+	scoring_criteria_size: number;
+	closed_vacancies: number;
 }
 
 export interface JobPosts {
