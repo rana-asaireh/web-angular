@@ -246,28 +246,34 @@ export class QuickSharedApproveComponent implements OnInit {
 	openOfferActionModal(offerActionData: { offerId: string; action: boolean }): void {
 		const query = `signature=true&approverId=${this.approver._id}`;
 		if (offerActionData.action) {
+			this.isActionButtonDisabled = true;
 			this.applicationDetailService
 				.requiredApproveOfferFields({ offerId: offerActionData.offerId, query })
-				.subscribe(data => {
-					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-					modal.componentInstance.isSignatureRequired = data.signature;
-					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
-					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-					modal.componentInstance.publicActionId = this.actionToken;
-					modal.componentInstance.stageName = this.currentStageName;
+				.subscribe(
+					data => {
+						const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+						modal.componentInstance.isSignatureRequired = data.signature;
+						modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
+						modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+						modal.componentInstance.publicActionId = this.actionToken;
+						modal.componentInstance.stageName = this.currentStageName;
 
-					modal.result.then(
-						result => {
-							this.isActionButtonDisabled = true;
-							if (result) {
-								this.acceptOffer(offerActionData.offerId, result);
-							}
-						},
-						() => {
-							this.isActionButtonDisabled = false;
-						},
-					);
-				});
+						modal.result.then(
+							result => {
+								this.isActionButtonDisabled = true;
+								if (result) {
+									this.acceptOffer(offerActionData.offerId, result);
+								}
+							},
+							() => {
+								this.isActionButtonDisabled = false;
+							},
+						);
+					},
+					() => {
+						this.isActionButtonDisabled = false;
+					},
+				);
 		} else {
 			const modalReference = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			modalReference.componentInstance.config = this.modalConfigInput;
@@ -440,37 +446,42 @@ export class QuickSharedApproveComponent implements OnInit {
 			: this.translateService.instant('job_seeker.offer');
 	}
 	openAcceptOfferModal(offerId: string): void {
+		this.isActionButtonDisabled = true;
 		this.applicationDetailService
 			.requiredApproveOfferFields({
 				offerId,
 				query: `signature=true&joining_date=true&approverId=${this.approver._id}`,
 			})
-			.subscribe(data => {
-				const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
-				modal.componentInstance.isSignatureRequired = data.signature;
-				modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
-				modal.componentInstance.isJoiningDateRequired = data.joining_date;
-				modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
-				modal.componentInstance.publicActionId = this.actionToken;
-				modal.componentInstance.stageName = this.currentStageName;
-				if (data.joining_date) {
-					modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
-				}
+			.subscribe(
+				data => {
+					const modal = this.modalService.open(AcceptOfferModalComponent, { centered: true });
+					modal.componentInstance.isSignatureRequired = data.signature;
+					modal.componentInstance.isInitialSignatureRequired = data.initial_signature;
+					modal.componentInstance.isJoiningDateRequired = data.joining_date;
+					modal.componentInstance.isApproveReasonRequired = this.isApproveReasonRequired;
+					modal.componentInstance.publicActionId = this.actionToken;
+					modal.componentInstance.stageName = this.currentStageName;
+					if (data.joining_date) {
+						modal.componentInstance.allowedJoiningDates = this.application?.current_stage?.stage?.allowed_joining_days;
+					}
 
-				modal.result.then(
-					result => {
-						this.isActionButtonDisabled = true;
-						if (result) {
-							this.acceptOfferForJobSeeker(result);
-						}
-					},
-					() => {
-						this.isActionButtonDisabled = false;
-					},
-				);
-			});
+					modal.result.then(
+						result => {
+							this.isActionButtonDisabled = true;
+							if (result) {
+								this.acceptOfferForJobSeeker(result);
+							}
+						},
+						() => {
+							this.isActionButtonDisabled = false;
+						},
+					);
+				},
+				() => {
+					this.isActionButtonDisabled = false;
+				},
+			);
 	}
-
 	openActionModal(actionType: string, action: boolean): void {
 		this.initActionModal(actionType, action);
 		switch (actionType) {
