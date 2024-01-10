@@ -58,11 +58,7 @@ export class JobseekerSignupComponent implements OnInit {
 			signupData.registration_form = this.registrationFormId;
 		}
 		signupData.uae_pass_token = this.route.snapshot.queryParams?.token;
-		if (signupData.uae_pass_token) {
-			this.signupJobseeker(signupData);
-		} else {
-			this.encryptPasswords(signupData);
-		}
+		this.encryptPasswords(signupData);
 	};
 
 	signupJobseeker(signupData: SignupData): void {
