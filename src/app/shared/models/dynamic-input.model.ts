@@ -121,6 +121,7 @@ export interface DynamicInputConfigs {
 	radioStyle?: 'individualBackgroundWithColor' | 'containerBackground';
 	horizontalOn?: breakPoints;
 	dateType?: 'range' | 'single';
+	isSearchableByApiDisabled?: boolean;
 }
 
 export interface Validations {

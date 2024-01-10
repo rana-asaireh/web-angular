@@ -141,7 +141,7 @@ export const getDashboardSchema = ({
 			label: 'job_status',
 			filter_inputs: [
 				{
-					config: { hideTopLabel: true, isFilterField: true },
+					config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 					key: 'job_status',
 					label: 'job_status',
 					dataSource: 'jobStatus',

@@ -506,7 +506,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
 				dataSource: 'keyTalent',
@@ -520,7 +520,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'performance_result',
 				label: 'latest_evaluation_rating',
 				dataSource: 'evaluationRating',
