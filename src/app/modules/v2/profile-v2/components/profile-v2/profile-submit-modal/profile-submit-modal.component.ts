@@ -43,10 +43,15 @@ export class ProfileSubmitModalComponent implements OnInit {
 
 	submitSection(): void {
 		this.isLoading = true;
-		const formattedResponse = {};
+		let formattedResponse = {};
 		this.sectionFormArray.markAllAsTouched();
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: DynamicInput) => {
-			if (field.type === 'composite') {
+			if (this.schema.apiCallKey === 'customSection') {
+				formattedResponse = { ...field };
+				if (field.type === 'date') {
+					formattedResponse[field.key] = yearMonthDay(field?.[field.key]);
+				}
+			} else if (field.type === 'composite') {
 				if (field?.[field?.key]?.length) {
 					field?.[field?.key]?.forEach((subChild: any, index: number) => {
 						Object.entries(subChild)?.forEach(([key, value]: [string, any]) => {

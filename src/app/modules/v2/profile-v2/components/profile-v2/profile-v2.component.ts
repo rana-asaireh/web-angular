@@ -30,6 +30,7 @@ import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { USER_TYPES } from '@shared/constants/users';
 import { Location } from '@angular/common';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
+import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -49,22 +50,12 @@ export class ProfileV2Component implements OnInit {
 	allFieldsArray: any[] = [];
 	clonedApiResponse!: Profile;
 	isCandidate?: boolean;
-	schemaUtils!: {
-		apiCalls?: {
-			[key: string]: any;
-		};
-		dataSource: { [key: string]: any };
-		pipe: { [key: string]: any };
-		actions: { [key: string]: any };
-		changeApiValue: { [key: string]: any };
-	};
-
+	schemaUtils!: SchemaUtilsType;
 	applicationId?: string;
 	action?: string;
 	approver?: Admin;
 	websiteSettings!: WebsiteSettings;
 	showBack = true;
-
 	constructor(
 		private route: ActivatedRoute,
 		private candidateSearchService: CandidateSearchService,
@@ -82,10 +73,6 @@ export class ProfileV2Component implements OnInit {
 	ngOnInit(): void {
 		this.showBack = window.history.length !== 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
-		const id = this.route.snapshot.params.id;
-		this.applicationId = this.route.snapshot.queryParams.application;
-		this.action = this.route.snapshot.queryParams.action;
-
 		this.schemaUtils = {
 			apiCalls: {
 				professionalInformation: (data: { [key: string]: string }, index: number) =>
@@ -125,7 +112,9 @@ export class ProfileV2Component implements OnInit {
 			},
 			...this.profileService.getProfileSchemaUtils(this.isCandidate),
 		};
-
+		const id = this.route.snapshot.params.id;
+		this.applicationId = this.route.snapshot.queryParams.application;
+		this.action = this.route.snapshot.queryParams.action;
 		if (id) {
 			this.loadCandidateData(id);
 		} else {
