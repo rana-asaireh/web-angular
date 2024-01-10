@@ -100,7 +100,7 @@
 		[class.h-100]="input.config?.dateType === 'range'"
 		class="input-group-append top-0 d-flex justify-content-center align-items-center position-absolute"
 	>
-		<span class="ri-calendar-line" (click)="date.toggle()"> </span>
+		<span class="ri-calendar-line" (click)="!disabled && date.toggle()"> </span>
 	</div>
 </ng-template>
 

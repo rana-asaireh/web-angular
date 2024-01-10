@@ -46,7 +46,7 @@ export class DashboardV2Service {
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = title;
-		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
+		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_email_v1';
 		modal.componentInstance.columns = [
 			{
 				header: 'dashboard.ref_number',
@@ -208,7 +208,7 @@ export class DashboardV2Service {
 	openJobDetailsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
 		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
-		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
+		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.columns = [
 			{
 				header: 'dashboard.job_number',

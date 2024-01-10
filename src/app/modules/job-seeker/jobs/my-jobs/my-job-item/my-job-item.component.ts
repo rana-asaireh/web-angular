@@ -131,7 +131,7 @@ export class MyJobItemComponent implements OnInit {
 	async withdrawJobApplication(): Promise<void> {
 		const confirmationModal = this.modalService.open(ModalComponent, { centered: true });
 		confirmationModal.componentInstance.body = this.translateService.instant(
-			'job_seeker.withdraw_confirmation_message',
+			'job_seeker.withdraw_confirmation_message_v1',
 		);
 		if (await confirmationModal.result.catch(() => {})) {
 			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(() => {

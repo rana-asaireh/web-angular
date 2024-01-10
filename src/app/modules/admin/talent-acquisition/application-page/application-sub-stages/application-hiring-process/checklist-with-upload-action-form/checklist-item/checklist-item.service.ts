@@ -26,7 +26,7 @@ export class ChecklistItemService {
 					hideTopLabel: true,
 					fileUploadType: 'as-button',
 					showPreviewContainer: false,
-					fileUploadBtnType: 'btn-primary',
+					fileUploadBtnSize: 'btn-md',
 					fileUploadBtnWithoutInputLabel: true,
 				},
 			});

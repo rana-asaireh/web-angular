@@ -244,6 +244,8 @@ export interface JobsTitlesList extends PaginatedResponse {
 
 export interface JobsTitleItem {
 	_id: string;
-	title: string;
+	basic_details: {
+		title: string;
+	};
 	translations?: Translation;
 }
