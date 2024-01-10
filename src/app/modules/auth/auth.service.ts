@@ -15,8 +15,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { Router } from '@angular/router';
-import { InactivityService } from '@shared/services/inactivity.service';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -39,8 +37,6 @@ export class AuthService {
 		private localStorageService: LocalStorageService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
-		private inactivityService: InactivityService,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	/**
@@ -531,15 +527,6 @@ export class AuthService {
 
 	onLoginPassed(returnUrl?: string): void {
 		this.notificationService.initializeSocket();
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			if (settings.disable_refresher_token && this.currentUserService.isCurrentUserLoggedIn()) {
-				localStorage.setItem('sessionTimeOut', JSON.stringify(settings.token_expired_time));
-				localStorage.setItem('enableSessionTimeOut', JSON.stringify(true));
-				localStorage.setItem('userLogedIn', JSON.stringify(true));
-				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-				this.inactivityService.tiggerInactiveSessionTimeOut();
-			}
-		});
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		if (returnUrl) {
 			this.router.navigate([returnUrl]).then(

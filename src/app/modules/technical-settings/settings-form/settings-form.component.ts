@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnChanges, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
@@ -46,7 +46,7 @@ import spacetime from 'spacetime';
 	templateUrl: './settings-form.component.html',
 	styleUrls: ['./settings-form.component.scss'],
 })
-export class SettingsFormComponent implements OnInit, OnChanges {
+export class SettingsFormComponent implements OnInit {
 	formGroup!: FormGroup;
 	meetingSetting: OnlineMeetingOption | object = {};
 	showEnableLineScoreEvaluationForm!: boolean;
@@ -1106,12 +1106,6 @@ export class SettingsFormComponent implements OnInit, OnChanges {
 		private translateFieldService: TranslateFieldService,
 		private modalService: NgbModal,
 	) {}
-	ngOnChanges(): void {
-		console.log(this.formGroup.value?.disable_refresher_token);
-		if (this.formGroup.value?.disable_refresher_token) {
-			this.formGroup.controls[this.defaultNumberOfTimeTokenExpired.key].patchValue(60);
-		}
-	}
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();

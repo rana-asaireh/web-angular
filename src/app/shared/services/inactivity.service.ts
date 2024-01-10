@@ -1,87 +1,38 @@
 // inactivity.service.ts
 
 import { Injectable } from '@angular/core';
-import { Observable, Subject, timer, fromEvent, Subscription } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
-import { LocalStorageService } from './local-storage/local-storage.service';
-import { Router } from '@angular/router';
+import { Subscription, fromEvent } from 'rxjs';
+import { CurrentUserService } from './current-user/current-user.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class InactivityService {
-	private activityTimer$: Observable<number> = timer(0, 1000 * 60);
-	private destroy$ = new Subject<void>();
-	private mouseMoveSubscription: Subscription | undefined;
+	private documentClickSubscription: Subscription | undefined;
 
-	constructor(private localStorageService: LocalStorageService, private router: Router) {}
+	constructor(private currentUserService: CurrentUserService) {}
 
-	tiggerInactiveSessionTimeOut() {
-		this.resetTimer();
-		this.startTimer();
-		this.resetTimerOnMouseActivity();
+	startListening(tokenExpirdTime: number) {
+		const documentClickObservable = fromEvent(document, 'click');
+
+		this.documentClickSubscription = documentClickObservable.subscribe(() => {
+			const currentTime = new Date().getTime();
+			if (
+				JSON.parse(localStorage.getItem('lastActivityTime') as any) &&
+				currentTime - JSON.parse(localStorage.getItem('lastActivityTime') as any) > 1000 * tokenExpirdTime * 60
+			) {
+				this.stopListening();
+			} else {
+				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+			}
+		});
 	}
 
-	private resetTimer(): void {
-		if (
-			JSON.parse(localStorage.getItem('enableSessionTimeOut') as any) &&
-			JSON.parse(localStorage.getItem('userLogedIn') as any)
-		) {
-			this.activityTimer$ = timer(0, 1000);
+	stopListening() {
+		if (this.documentClickSubscription) {
+			this.documentClickSubscription.unsubscribe();
 		}
-	}
-
-	private startTimer(): void {
-		if (
-			JSON.parse(localStorage.getItem('enableSessionTimeOut') as any) &&
-			JSON.parse(localStorage.getItem('userLogedIn') as any)
-		) {
-			this.activityTimer$.pipe(takeUntil(this.destroy$)).subscribe(() => {
-				const currentTime = new Date().getTime();
-				// Check if there's no mouse movement for more than one expired time
-				if (
-					JSON.parse(localStorage.getItem('sessionTimeOut') as any) &&
-					JSON.parse(localStorage.getItem('lastActivityTime') as any) &&
-					currentTime - JSON.parse(localStorage.getItem('lastActivityTime') as any) >
-						1000 * JSON.parse(localStorage.getItem('sessionTimeOut') as any) * 60
-				) {
-					this.logOut();
-				}
-			});
-		}
-	}
-
-	public resetTimerOnMouseActivity(): void {
-		if (
-			JSON.parse(localStorage.getItem('enableSessionTimeOut') as any) &&
-			JSON.parse(localStorage.getItem('userLogedIn') as any)
-		) {
-			this.mouseMoveSubscription = fromEvent(document, 'mousemove')
-				.pipe(takeUntil(this.destroy$))
-				.subscribe(() => {
-					this.resetTimer();
-					localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime())); // Update last activity time on mouse movement
-				});
-		}
-	}
-
-	private logOut(): void {
-		this.localStorageService.removeLocalStorageItem('user');
-		this.localStorageService.removeSessionStorageItem('user');
-		this.localStorageService.removeSessionStorageItem('routeToRedirect');
-		this.router.navigateByUrl('/auth');
-		window.location = window.location;
-		this.cleanUpService();
-	}
-
-	public cleanUpService() {
-		if (this.mouseMoveSubscription) {
-			this.mouseMoveSubscription.unsubscribe();
-			this.destroy$.next();
-			this.destroy$.complete();
-			localStorage.removeItem('sessionTimeOut');
-			localStorage.removeItem('enableSessionTimeOut');
-			localStorage.removeItem('userLogedIn');
-		}
+		localStorage.removeItem('lastActivityTime');
+		this.currentUserService.logoutAndRedirect();
 	}
 }

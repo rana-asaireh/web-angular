@@ -6,7 +6,6 @@ import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { InactivityService } from '@shared/services/inactivity.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -21,7 +20,6 @@ export class AppComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
 		private phoneInputService: PhoneInputService,
-		private inactivityService: InactivityService,
 	) {}
 
 	ngOnInit(): void {
@@ -54,13 +52,6 @@ export class AppComponent implements OnInit {
 			const cachedCountryCode = localStorage.getItem('countryCode');
 			if (!cachedCountryCode) {
 				this.checkCountryCodeFromCookies();
-			}
-			if (settings.disable_refresher_token && this.currentUserService.isCurrentUserLoggedIn()) {
-				localStorage.setItem('sessionTimeOut', JSON.stringify(settings.token_expired_time));
-				localStorage.setItem('enableSessionTimeOut', JSON.stringify(true));
-				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-				localStorage.setItem('userLogedIn', JSON.stringify(true));
-				this.inactivityService.tiggerInactiveSessionTimeOut();
 			}
 		});
 	}
