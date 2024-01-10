@@ -9,7 +9,7 @@
 			<div class="d-flex justify-content-between px-2">
 				<ng-container
 					[ngTemplateOutlet]="
-						userLogo && !userLogoLoadingError && imageLoaded ? userCardContainer : defaultImage
+						!userLogo || (userLogoLoadingError && imageLoaded) ? defaultImage : userCardContainer
 					"
 					[ngTemplateOutletContext]="{ userImageClass: 'offCanvas-user-img d-flex' }"
 				></ng-container>
@@ -64,7 +64,7 @@
 	></ng-container>
 
 	<ng-container
-		[ngTemplateOutlet]="userLogo && !userLogoLoadingError && imageLoaded ? userCardContainer : defaultImage"
+		[ngTemplateOutlet]="!userLogo || (userLogoLoadingError && imageLoaded) ? defaultImage : userCardContainer"
 		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
 	></ng-container>
 

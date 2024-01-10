@@ -54,6 +54,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	@Input() content: any = null;
 	@Input() logo: any;
 	@Output() submitEvaluationFormEvent = new EventEmitter();
+	@Output() totalScoreEvent = new EventEmitter();
 	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
 	categoryFormGroups: FormGroup[] = [];
 	generalComments: InputBase<string> = new TextArea({
@@ -256,6 +257,7 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 				this.scoreFullMark,
 				this.evaluationInformation,
 			);
+			this.totalScoreEvent.emit(this.totalScore);
 		}
 	}
 

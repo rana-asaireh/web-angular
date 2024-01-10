@@ -1,8 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FIELDS_VISIBILTY_DEPENDS_ON } from '@shared/constants/filter';
+import { COMPOSITE } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ActionButtonClickedType, SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 import { Profile } from '@shared/models/profile.model';
 import { Schema } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -20,22 +22,14 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	@Input() isLoading = false;
 	@Input() canEdit = false;
 	@Input() customSection: Schema[] = [];
-	@Input() schemaUtils!:
-		| {
-				apiCalls?: {
-					[key: string]: any;
-				};
-				dataSource: { [key: string]: any };
-				pipe: { [key: string]: any };
-				actions: { [key: string]: any };
-				changeApiValue: { [key: string]: any };
-		  }
-		| any;
+	@Input() schemaUtils!: SchemaUtilsType;
 	@Input() allFieldsArray: DynamicInput[] = [];
 	@Input() activeSectionIndex?: number = undefined;
 	@Output() editModalClicked = new EventEmitter();
 	@Output() actionClicked = new EventEmitter();
 	Array = Array;
+	INPUT_BUILDER_TYPES = INPUT_BUILDER_TYPES;
+	COMPOSITE = COMPOSITE;
 	constructor(public modalService: NgbModal, private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnChanges(): void {
@@ -50,9 +44,14 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 
 	findFieldValue(key: string, section?: string): unknown {
 		let value = this.fields?.[key];
+
+		if (section && this.fields?.[section]) {
+			value = this.fields?.[section]?.[key] || value;
+		}
 		if (!value && section) {
 			value = this.checkIfSectionExists(section);
 		}
+
 		return value;
 	}
 
@@ -76,8 +75,8 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 		this.editModalClicked.emit({ schema, index });
 	}
 
-	actionButtonClicked(actionKey?: string, fileKey?: string): void {
-		this.actionClicked.emit({ actionKey, fileKey });
+	actionButtonClicked(event: ActionButtonClickedType): void {
+		this.actionClicked.emit({ actionKey: event.action, fileKey: event.fieldValue });
 	}
 
 	addCustomSection(): void {
@@ -87,6 +86,8 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 				title: 'job_seeker.other_information',
 				fields: [],
 				apiCallKey: 'customSection',
+				editModalButtonType: 'perCard',
+				section: 'custom_fields',
 			};
 			this.customSection.forEach(section => {
 				section.fields.forEach(field => {
@@ -181,6 +182,23 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 					}
 				}
 			});
+		});
+	}
+
+	checkIfEmpty(
+		inputs: string[],
+		fields: {
+			title?: string;
+			fields: string[];
+			separator?: string;
+			withSpacing?: string;
+			formatterKey?: string;
+			isList?: boolean;
+		},
+		section: string,
+	): boolean {
+		return !inputs.every(input => {
+			return ['-', 'N/A'].includes(this.schemaUtils.pipe[fields?.formatterKey || 'text'](section?.[input]));
 		});
 	}
 }

@@ -740,7 +740,7 @@
 		>
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
-					<div class="d-flex align-items-center gap-1">
+					<div class="d-flex align-items-center gap-1 cursor-pointer" (click)="openApplicationsModal(item)">
 						<div
 							class="d-flex align-items-center justify-content-center hiring-status-count-container rounded-lg"
 							[ngClass]="[

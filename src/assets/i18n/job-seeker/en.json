@@ -256,7 +256,7 @@
         "cv_is_required": "CV is required",
         "view_job_details_button": "Job Details",
         "withdraw_button_title": "Withdraw Job Application",
-        "withdraw_confirmation_message": "Are you sure you want to withdraw your job application?",
+        "withdraw_confirmation_message_v1": "Are you sure you want to withdraw your job application?",
         "withdraw_success_message": "Job application was withdrawn successfully",
         "job": "Job",
         "job_title": "Job Title",
