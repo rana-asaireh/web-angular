@@ -165,3 +165,12 @@ export interface UaePassUser {
 	email: string;
 	uuid: string;
 }
+
+export interface SignupData {
+	first_name: string;
+	last_name: string;
+	email: string;
+	password: string;
+	password_confirmation: string;
+	national_id?: number;
+}

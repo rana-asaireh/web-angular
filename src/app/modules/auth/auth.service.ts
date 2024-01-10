@@ -588,7 +588,7 @@ export class AuthService {
 				{
 					key: Buffer.from(cryptoSettings.public_key).toString(),
 					padding: cryptoSettings.padding,
-					oaepHash: cryptoSettings.oaepHash,
+					oaepHash: 'sha1',
 				},
 				Buffer.from(value, 'utf-8'),
 			)
