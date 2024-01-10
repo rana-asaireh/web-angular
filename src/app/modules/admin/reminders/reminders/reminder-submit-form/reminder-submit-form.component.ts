@@ -12,7 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { combineLatest } from 'rxjs';
-import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { REDIRECT_AFTER_TIME, REMINDER_CATEGORY, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REMINDERS_LIST } from '@shared/constants/inputs';
 
 @Component({
@@ -209,6 +209,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 					value: this.formGroup.value.start_from_value,
 					unit: this.formGroup.value.start_from_unit,
 				},
+				category: REMINDER_CATEGORY.GENERAL,
 			})
 			.subscribe(() => {
 				this.toastService.show(
@@ -240,6 +241,7 @@ export class ReminderSubmitFormComponent implements OnInit {
 					value: this.formGroup.value.start_from_value,
 					unit: this.formGroup.value.start_from_unit,
 				},
+				category: REMINDER_CATEGORY.GENERAL,
 			})
 			.subscribe(() => {
 				this.toastService.show(

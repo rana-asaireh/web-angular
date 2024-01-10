@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { AgencyDocument } from '@shared/models/agency.model';
+import { AgencyDocument, AgencyDocuments } from '@shared/models/agency.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { downloadFile } from '@shared/utilities/download-file';
@@ -11,7 +11,8 @@ import { AgencyService } from '../services/agency.service';
 import { AgencyDocumentModalComponent } from './agency-document-modal/agency-document-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { PaginationService } from '@shared/components/pagination/pagination.service';
 
 @Component({
 	selector: 'hyr-agency-shared-documents',
@@ -32,11 +33,15 @@ export class AgencySharedDocumentsComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
+		public paginationService: PaginationService,
 	) {}
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
-		this.loadDocuments();
+		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.loadDocuments();
+		});
 		this.initRoles();
 	}
 
@@ -47,9 +52,12 @@ export class AgencySharedDocumentsComponent implements OnInit {
 	}
 
 	loadDocuments(): void {
-		this.agencyService.getDocuments(this.agencyId).subscribe(data => {
-			this.documents = data;
-		});
+		this.agencyService
+			.getDocuments(this.agencyId, { page: this.paginationService.pagination.page, limit: 16 })
+			.subscribe((data: AgencyDocuments) => {
+				this.documents = data.docs;
+				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
+			});
 	}
 
 	showDocumentModal(document: AgencyDocument | any = null): void {
@@ -95,5 +103,9 @@ export class AgencySharedDocumentsComponent implements OnInit {
 				encodeURIComponent(document.file_key) + `&file_name=${document.file_name}`,
 			),
 		);
+	}
+
+	changePage(page: number): void {
+		this.paginationService.changePage(page);
 	}
 }

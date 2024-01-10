@@ -209,3 +209,7 @@ export const JOB_APPLICATION_NAVIGATION = {
 	NEXT: 'next',
 	PREVIOUS: 'previous',
 };
+
+export const REMINDER_CATEGORY = {
+	GENERAL: 'General',
+};

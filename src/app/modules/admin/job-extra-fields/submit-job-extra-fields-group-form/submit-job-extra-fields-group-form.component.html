@@ -1,79 +1,68 @@
-<div class="light-shadow">
-	<header class="page-head">
-		<span class="font-weight-bold text-headings fs-20" *ngIf="action === INPUT_ACTION.CREATE">{{
-			'settings.extra_fields.create_new_job_extra_fields' | translate
-		}}</span>
-		<span class="font-weight-bold text-headings fs-20" *ngIf="action === INPUT_ACTION.UPDATE">{{
-			'settings.extra_fields.update_job_extra_fields' | translate
-		}}</span>
-		<hyr-button
-			*ngIf="extraFieldsGroupId"
-			(clicked)="deleteJobExtraFieldsGroup()"
-			classes="p-1 mr-1 bg-white primary-radius primary-border"
-			type="button"
-			icon="delete"
+<div class="h-100 d-flex flex-column">
+	<div class="page-head mb-2 align-items-center">
+		<h2 class="fs-20 text-capitalize text-nowrap mb-0">
+			{{ 'settings.extra_fields.extra_fields_menu_item' | translate }}
+		</h2>
+		<div
+			class="d-flex flex-wrap form-control-md flex-column flex-md-row align-content-start justify-content-end align-items-md-center"
 		>
-		</hyr-button>
-	</header>
-	<form (ngSubmit)="submitExtraFieldsGroup()" [formGroup]="formGroup" class="p-3 border-top h-100">
-		<div class="row no-gutters mt-4" *ngIf="extraFieldsList?.length">
-			<div class="col-md-6 col-lg-3 mb-2" *ngFor="let extraField of extraFieldsList; index as i">
-				<div
-					class="h-100 my-1 mx-1 p-3 bg-white primary-border primary-radius main-info-card d-flex flex-column"
-				>
-					<div class="mb-2">
-						<hyr-dynamic-input-painter
-							[formGroup]="formGroup"
-							[disabled]="true"
-							[inputData]="extraField"
-						></hyr-dynamic-input-painter>
-					</div>
-					<div class="fs-12 text-info mb-2" *ngIf="extraField?.is_exportable">
-						* {{ 'settings.extra_fields.exportable' | translate }}
-					</div>
-					<div class="fs-12 text-info mb-2" *ngIf="extraField?.is_importable">
-						* {{ 'settings.extra_fields.importable' | translate }}
-					</div>
-					<div class="fs-12 text-info mb-2" *ngIf="extraField?.visible_to_jobseeker">
-						* {{ 'settings.extra_fields.visible_to_jobseeker' | translate }}
-					</div>
-					<div class="d-flex mt-2 flex-grow-1 flex-shrink-1 flex-basis-auto align-items-end">
-						<hyr-button
-							(clicked)="showExtraFieldsBuilderModal(extraField, i)"
-							classes="p-1 mr-1 bg-white primary-radius primary-border"
-							type="button"
-							icon="create"
-						>
-						</hyr-button>
-						<hyr-button
-							(clicked)="deleteField(i)"
-							classes="p-1 bg-white primary-radius primary-border"
-							type="button"
-							icon="delete"
-						>
-						</hyr-button>
-					</div>
+			<hyr-search-bar class="mr-0 mr-sm-1" [form]="searchFormGroup"></hyr-search-bar>
+			<hyr-button
+				classes="btn-primary text-capitalize rounded px-4 my-1"
+				label="settings.admin.users.create_new"
+				(clicked)="showExtraFieldsBuilderModal()"
+				*ngIf="canCreate"
+			>
+			</hyr-button>
+		</div>
+	</div>
+	<div class="d-flex flex-wrap">
+		<div class="mb-2 col-md-4 pl-0" *ngFor="let extraField of extraFieldsList">
+			<div class="h-100 p-3 d-flex flex-column bg-white primary-border primary-radius">
+				<div class="mb-2">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[disabled]="true"
+						[inputData]="extraField"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="fs-12 text-info mb-2" *ngIf="extraField?.is_exportable">
+					* {{ 'settings.extra_fields.exportable' | translate }}
+				</div>
+				<div class="fs-12 text-info mb-2" *ngIf="extraField?.is_importable">
+					* {{ 'settings.extra_fields.importable' | translate }}
+				</div>
+				<div class="fs-12 text-info mb-2" *ngIf="extraField?.visible_to_jobseeker">
+					* {{ 'settings.extra_fields.visible_to_jobseeker' | translate }}
+				</div>
+				<div class="d-flex mt-2 flex-grow-1 flex-shrink-1 flex-basis-auto align-items-end">
+					<hyr-button
+						*ngIf="!extraField.deleted"
+						(clicked)="showExtraFieldsBuilderModal(extraField)"
+						classes="btn-sm btn-outline-primary mr-1"
+						type="button"
+						icon="create"
+					>
+					</hyr-button>
+					<hyr-button
+						*ngIf="canDelete"
+						(clicked)="deleteField(extraField)"
+						classes="btn-sm btn-outline-danger"
+						type="button"
+						[icon]="extraField.deleted ? 'history' : 'delete'"
+					>
+					</hyr-button>
 				</div>
 			</div>
 		</div>
-		<hyr-button
-			type="button"
-			classes="btn-outline-primary btn-sm mt-4 w-auto"
-			label="settings.extra_fields.insert_new_field"
-			(clicked)="showExtraFieldsBuilderModal()"
-		></hyr-button>
-		<h6 class="text-warning mt-3" *ngIf="showWarningMsg">
-			{{ 'settings.extra_fields.you_have_made_some_changes' | translate }}
-		</h6>
-		<div class="d-flex mt-4 border-top pt-3 float-right">
-			<hyr-button
-				classes="btn-primary"
-				[label]="
-					action === INPUT_ACTION.CREATE
-						? 'settings.extra_fields.add_new_job_extra_field'
-						: 'settings.extra_fields.update_job_extra_fields'
-				"
-			></hyr-button>
-		</div>
-	</form>
+	</div>
+	<hyr-no-results-found [noResultsFound]="!extraFieldsList?.length" wraperClasses="min-vh-100"></hyr-no-results-found>
+	<hyr-pagination
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		[maxSize]="5"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+	></hyr-pagination>
 </div>
