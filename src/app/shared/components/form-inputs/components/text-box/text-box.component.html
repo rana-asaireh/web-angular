@@ -25,6 +25,7 @@
 			(focus)="onFocus()"
 			[min]="input?.validation?.min"
 			[max]="input?.validation?.max"
+			[required]="input.validation?.required"
 			aria-describedby="ats-text-input"
 			#inputElement
 			[ngbTypeahead]="input.config?.typeAheadOperatorFunction || typeAheadOperatorFunction"
