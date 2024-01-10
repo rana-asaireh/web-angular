@@ -17,7 +17,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 export class JobRequisitionsComponent implements OnInit, OnDestroy {
 	year: DynamicInput = {
 		key: 'year',
-		placeholder: '',
+		placeholder: 'dashboard.year',
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
@@ -26,6 +26,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		},
 		config: {
 			hideTopLabel: true,
+			isSearchable: false,
 		},
 	};
 	selectedJobsType: DynamicInput = {
@@ -76,27 +77,29 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.mainNavService.hideSlider = true;
+		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.dashboardV2Service.prepareApi.callJobRequisitionsApis();
 		this.dashboardV2Service.allDataObservable$.subscribe((data: any) => {
 			this.allData = data;
-			const yearsOptions =
-				data?.years_dropdown?.map((year: string) => {
-					return {
-						_id: year,
-						option: year,
-					};
-				}) || [];
-			this.year = {
-				...this.year,
-				options: [...yearsOptions],
-			};
+			if (this.allData?.years_dropdown && !this.year?.options?.length) {
+				const yearsOptions =
+					data?.years_dropdown?.map((year: string) => {
+						return {
+							_id: year,
+							option: year,
+						};
+					}) || [];
+				this.year = {
+					...this.year,
+					options: [...yearsOptions],
+				};
+			}
 
 			this.paginationService.setPagination(
 				this.paginationService.pagination.page,
 				data.requisitionCalculation?.data.totalDocs,
 				data.requisitionCalculation?.data.limit,
 			);
-			this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 			this.getJobstitlesList();
 		});
 	}
@@ -130,7 +133,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 					options: data.docs?.map(item => {
 						return {
 							_id: item._id,
-							option: item?.translations?.[this.currentLang]?.title || item.title,
+							option: item?.translations?.[this.currentLang]?.title || item?.basic_details?.title,
 						};
 					}),
 				};

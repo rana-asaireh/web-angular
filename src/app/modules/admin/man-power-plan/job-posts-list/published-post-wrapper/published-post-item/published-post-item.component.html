@@ -107,29 +107,29 @@
 				</div>
 			</div>
 
-			<div class="col-12 col-md-12 col-lg-4 no-gutters px-3 py-3 job-card-border text-left">
+			<div class="col-12 col-lg-4 col-xxl-3 no-gutters p-3 job-card-border text-left">
 				<div class="mb-3 font-weight-bold">{{ 'man_power_plan.vacancies_stats' | translate }}</div>
 				<div class="row gap-2">
-					<hyr-fade-card-wrapper class="col-12" [withH100]="true">
+					<hyr-fade-card-wrapper class="col-12" [withH100]="true" [withPadding]="false">
 						<ng-template #bodyTemplate>
-							<div>
+							<div class="py-4 px-3">
 								<div class="mb-2 text-heading font-weight-bolder">
 									{{ jobPost?.basic_details?.number_of_vacancies || 0 }}
 								</div>
-								<div class="text-color text-truncate">
+								<div class="text-color text-truncate fs-14">
 									{{ 'man_power_plan.no_of_vacancies' | translate }}
 								</div>
 							</div>
 						</ng-template>
 					</hyr-fade-card-wrapper>
 
-					<hyr-fade-card-wrapper class="col-12" [withH100]="true">
+					<hyr-fade-card-wrapper class="col-12" [withH100]="true" [withPadding]="false">
 						<ng-template #bodyTemplate>
-							<div>
+							<div class="py-4 px-3">
 								<div class="mb-2 text-heading font-weight-bolder">
 									{{ this.jobPost?.closed_vacancies || 0 }}
 								</div>
-								<div class="text-color text-truncate">
+								<div class="text-color text-truncate fs-14">
 									{{ 'man_power_plan.closed_vacancies' | translate }}
 								</div>
 							</div>
@@ -138,17 +138,17 @@
 				</div>
 			</div>
 
-			<div class="col-12 col-md-12 col-lg-4 no-gutters d-flex flex-column px-2 py-3 job-card-border text-left">
+			<div class="col-12 col-lg-4 col-xxl-5 no-gutters d-flex flex-column px-2 py-3 job-card-border text-left">
 				<div class="mb-3 px-2 font-weight-bold">{{ 'man_power_plan.jobs_Stats' | translate }}</div>
 				<div class="d-flex flex-row flex-wrap no-gutters row-gap-2">
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-fade-card-wrapper [withH100]="true">
+						<hyr-fade-card-wrapper [withH100]="true" [withPadding]="false">
 							<ng-template #bodyTemplate>
-								<div>
+								<div class="py-4 px-3">
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ jobPost?.views || 0 }}
 									</div>
-									<div class="text-color">
+									<div class="text-color fs-14">
 										{{ 'man_power_plan.no_of_views' | translate }}
 									</div>
 								</div>
@@ -163,24 +163,24 @@
 							canSeeApplications ? ['/admin/talent-acquisition/application/' + jobPost._id] : []
 						"
 					>
-						<div class="p-4 bg-links rounded-lg">
+						<div class="py-4 px-3 bg-links rounded-lg">
 							<div class="mb-2 text-white font-weight-bolder">
 								{{ jobPost?.applicants_count || 0 }}
 							</div>
-							<div class="text-white">
+							<div class="text-white fs-14">
 								{{ 'man_power_plan.no_of_applications' | translate }}
 							</div>
 						</div>
 					</div>
 
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-fade-card-wrapper [withH100]="true">
+						<hyr-fade-card-wrapper [withH100]="true" [withPadding]="false">
 							<ng-template #bodyTemplate>
-								<div>
+								<div class="py-4 px-3">
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ jobPost?.closed_vacancies || 0 }}
 									</div>
-									<div class="text-color">
+									<div class="text-color fs-14">
 										{{ 'man_power_plan.application_ratio' | translate }}
 									</div>
 								</div>
@@ -189,13 +189,13 @@
 					</div>
 
 					<div class="col-6 col-lg-12 col-xxl-6 px-2">
-						<hyr-fade-card-wrapper [withH100]="true">
+						<hyr-fade-card-wrapper [withH100]="true" [withPadding]="false">
 							<ng-template #bodyTemplate>
-								<div>
+								<div class="py-4 px-3">
 									<div class="mb-2 text-heading font-weight-bolder">
 										{{ numberOfDaysOpen || 0 }}
 									</div>
-									<div class="text-color">
+									<div class="text-color fs-14">
 										{{ 'man_power_plan.no_of_days_open' | translate }}
 									</div>
 								</div>

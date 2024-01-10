@@ -572,7 +572,7 @@
 						[dataList]="allData?.jobs_by_country"
 						[chartProperties]="{
 							firstChartKey: 'doc_count',
-							firstChartMax: allData?.jobs_by_country_max_docs
+							firstChartMax: allData?.jobs_by_country_total_count
 						}"
 					></hyr-versus-bar>
 				</ng-template>
@@ -740,7 +740,7 @@
 		>
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
-					<div class="d-flex align-items-center gap-1">
+					<div class="d-flex align-items-center gap-1 cursor-pointer" (click)="openApplicationsModal(item)">
 						<div
 							class="d-flex align-items-center justify-content-center hiring-status-count-container rounded-lg"
 							[ngClass]="[

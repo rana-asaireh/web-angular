@@ -120,7 +120,7 @@
     "highest_education": "Highest Education",
     "candidate_profile": "Candidate Profile",
     "transfer_applications": "Transfer Applications",
-    "search_by_email": "Search by email",
+    "search_by_email_v1": "Search by email",
     "search_by_job_title_v2":"Search by job title",
     "no_records_found": "No Records Found",
     "rejected_by_v2":"Rejected By",
@@ -256,6 +256,7 @@
     "average_time_to_hire":"Average Time To Hire",
     "side_filter":"Side Filter",
     "avg_assessment":"Assessment",
-    "applicants_analysis":"Applicants Analysis"
+    "applicants_analysis":"Applicants Analysis",
+    "year":"Year"
 }
 }

@@ -6,6 +6,7 @@
 					<div id="evaluation-form" class="modal-scrollable-container">
 						<hyr-content-viewer
 							[content]="contentToBeViewed"
+							(totalScoreChanged)="totalScoreEvent($event)"
 							*ngIf="contentToBeViewed && content"
 						></hyr-content-viewer>
 						<!-- show the evaluation form if there is no active layout -->
@@ -33,6 +34,7 @@
 							[content]="content"
 							[contentToBeViewed]="contentToBeViewed"
 							(submitEvaluationFormEvent)="submitEvaluationForm($event)"
+							(totalScoreEvent)="totalScoreEvent($event)"
 						>
 						</hyr-standard-evaluation-form>
 					</div>
@@ -42,9 +44,7 @@
 		<ng-template #buttonsTemplate>
 			<div class="bg-white d-flex align-items-center px-3 h-md rounded-lg">
 				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
-				<h6 class="mb-0 text-primary">
-					{{ totalScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
-				</h6>
+				<h6 class="mb-0 text-primary">{{ score | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}</h6>
 			</div>
 			<hyr-button
 				class="mr-auto"

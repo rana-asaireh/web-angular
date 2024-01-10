@@ -38,6 +38,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() withDynamicFilter = false;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() searchButton = false;
+	@Input() defaultValues: { [key in string]: string } = {};
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
 	@Output() searchSubmit = new EventEmitter();
@@ -268,9 +269,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 	reset(event?: FormGroup): void {
 		if (event) {
-			this.filtersV2Service.resetFilters(event);
+			this.filtersV2Service.resetFilters(event, this.defaultValues);
 		}
-		this.formGroup.reset();
+		this.formGroup.reset(this.defaultValues);
 		this.resetSearch.emit(event);
 	}
 	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {

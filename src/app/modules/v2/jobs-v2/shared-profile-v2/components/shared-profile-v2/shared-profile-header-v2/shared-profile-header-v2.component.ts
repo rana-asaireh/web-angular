@@ -105,7 +105,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 			) {
 				this.approverName = this.getHiringManagerName(this.sharedApplication?.shared_status?.by);
 			}
-			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));
+			this.actionSubmitted = this.shared.some(sharedItem => sharedItem?.hasOwnProperty('accepted'));
 		}
 	}
 

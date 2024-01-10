@@ -115,7 +115,11 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isButtonDisabled =
-			this.form?.controls[this.input?.key]?.disabled || this.input?.config?.disabled || this.isLoading;
+			this.form?.controls[this.input?.key]?.disabled ||
+			this.input?.config?.disabled ||
+			this.isLoading ||
+			this.input.config?.isDisabled;
+
 		this.isCursorNotAllowed =
 			this.input?.config?.asButton && (this.isButtonDisabled || this.input?.config?.isReadOnly);
 

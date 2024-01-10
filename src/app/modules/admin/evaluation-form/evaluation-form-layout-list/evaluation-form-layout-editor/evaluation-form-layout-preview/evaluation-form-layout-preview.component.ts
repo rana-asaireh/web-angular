@@ -57,6 +57,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	@Input() isApproverView = false;
 	@Input() interview?: InterviewGETModel;
 	@Input() jobseeker?: JobSeeker;
+	score = 0;
 	contentToBeViewed?: EvaluationContentToBeViewed = undefined;
 	scoreFullMark = 5;
 	evaluationFormScore!: number;
@@ -149,6 +150,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				},
 			};
 		});
+		this.score = this.totalScore;
 	}
 
 	generateApproversTable(): string {
@@ -248,5 +250,9 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			);
 			this.modal.close();
 		});
+	}
+
+	totalScoreEvent(totalScore: number): void {
+		this.score = totalScore;
 	}
 }

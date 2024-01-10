@@ -346,11 +346,11 @@ export class FiltersV2Service {
 		return convertedObject;
 	}
 
-	resetFilters(event: FormGroup): void {
+	resetFilters(event: FormGroup, defaultValues?: { [key in string]: string }): void {
 		event.reset();
 		this.latestActiveFilter = '';
 		this.paginationService.pagination.page = 1;
-		this.router.navigate([], { queryParams: {} });
+		this.router.navigate([], { queryParams: { ...(defaultValues || {}) } });
 		this.generatedSelectedFilterTags = [];
 	}
 

@@ -22,22 +22,36 @@
 		>
 		</hyr-shared-approve-interview>
 	</div>
-	<div
-		class="d-flex flex-wrap flex-lg-nowrap no-gutters gap-2 px-0"
-		*ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION"
-	>
-		<hyr-shared-approve-offer-info
-			[offer]="offer"
-			[currentStageName]="currentStageName"
-			[offerStage]="offerStage"
-			[jobApplication]="jobItem"
-			[jobSeeker]="jobSeeker"
-			[currentLang]="language"
-			[ngClass]="actionType === pageActions.APPROVER_OFFER_ACTION ? 'col-lg-8' : 'col-12'"
-		></hyr-shared-approve-offer-info>
-		<div class="col-lg-4 mb-2" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
-			<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>
+	<div *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION">
+		<div class="d-flex flex-wrap flex-lg-nowrap no-gutters gap-2 px-0">
+			<hyr-shared-approve-offer-info
+				[offer]="offer"
+				[currentStageName]="currentStageName"
+				[offerStage]="offerStage"
+				[jobApplication]="jobItem"
+				[jobSeeker]="jobSeeker"
+				[currentLang]="language"
+				[ngClass]="actionType === pageActions.APPROVER_OFFER_ACTION ? 'col-lg-8' : 'col-12'"
+			></hyr-shared-approve-offer-info>
+			<div class="col-lg-4 mb-2" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
+				<hyr-shared-approve-approver-info [offer]="offer"></hyr-shared-approve-approver-info>
+			</div>
 		</div>
+		<ng-container *ngIf="offer?.offer_letter_content">
+			<h5 class="pt-5 text-left font-weight-bold">
+				{{
+					'talent_acquisition.' + (offer.routing_doc ? 'preview_routing_doc' : 'preview_offer_stage')
+						| translate: { stageName: currentStageName }
+				}}
+			</h5>
+			<iframe
+				class="w-100 py-3 rounded overflow-auto bg-white"
+				[srcdoc]="
+					offer.routing_doc ? (offer.routing_doc_content | safeHtml) : (offer.offer_letter_content | safeHtml)
+				"
+				style="border: none; height: 500px"
+			></iframe>
+		</ng-container>
 	</div>
 </div>
 <div class="px-0 pb-2" *ngIf="actionType === pageActions.PROFILE_ACTION">

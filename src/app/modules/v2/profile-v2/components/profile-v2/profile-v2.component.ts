@@ -30,6 +30,7 @@ import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { USER_TYPES } from '@shared/constants/users';
 import { Location } from '@angular/common';
 import { ProfileSchemaService } from '@v2/profile-v2/schemas/profile-schema.service';
+import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 @Component({
 	selector: 'hyr-profile-v2',
 	templateUrl: './profile-v2.component.html',
@@ -49,47 +50,12 @@ export class ProfileV2Component implements OnInit {
 	allFieldsArray: any[] = [];
 	clonedApiResponse!: Profile;
 	isCandidate?: boolean;
-	schemaUtils = {
-		apiCalls: {
-			professionalInformation: (data: { [key: string]: string }, index: number) =>
-				this.apiCallFunctionTemplate('submitProfessionalInformation', 'professional_information', data, index),
-			personalInformation: (data: { [key: string]: string }, index: number) =>
-				this.apiCallFunctionTemplate('submitPersonalInformation', 'personal_information', data, index),
-			workExperiences: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
-				this.apiCallFunctionTemplate('submitWorkExperiences', 'work_experiences', data, index),
-			education: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
-				this.apiCallFunctionTemplate('submitEducation', 'education', data, index),
-			certificates: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
-				this.apiCallFunctionTemplate('submitCertificates', 'certificates', data, index),
-			tags: (data: { tags: any }, index: number) => {
-				const formattedTags: { tags: { name: string }[] } = { tags: [] };
-				data.tags = [...data.tags, ...(this.profile.tags.filter(item => item.created_by_employer) || [])];
-				formattedTags.tags = data.tags?.map((tag: Tag | { label: string }) => {
-					if (isObject(tag) && 'label' in tag) {
-						tag = tag as { label: string };
-						return { name: tag.label };
-					}
-					if (isObject(tag) && 'name' in tag) {
-						return { name: tag.name };
-					}
-					return { name: tag };
-				});
-				this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);
-			},
-			summary: (data: { [key: string]: string }, index: number) =>
-				this.apiCallFunctionTemplate('submitSummary', 'other_information', data, index),
-			customSection: (data: { [key: string]: string }, index: number) =>
-				this.apiCallFunctionTemplate('updateCustomField', 'other_information', data, index),
-		},
-		...this.profileService.getProfileSchemaUtils(this.isCandidate),
-	};
-
+	schemaUtils!: SchemaUtilsType;
 	applicationId?: string;
 	action?: string;
 	approver?: Admin;
 	websiteSettings!: WebsiteSettings;
 	showBack = true;
-
 	constructor(
 		private route: ActivatedRoute,
 		private candidateSearchService: CandidateSearchService,
@@ -107,6 +73,45 @@ export class ProfileV2Component implements OnInit {
 	ngOnInit(): void {
 		this.showBack = window.history.length !== 1;
 		this.isCandidate = this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.schemaUtils = {
+			apiCalls: {
+				professionalInformation: (data: { [key: string]: string }, index: number) =>
+					this.apiCallFunctionTemplate(
+						'submitProfessionalInformation',
+						'professional_information',
+						data,
+						index,
+					),
+				personalInformation: (data: { [key: string]: string }, index: number) =>
+					this.apiCallFunctionTemplate('submitPersonalInformation', 'personal_information', data, index),
+				workExperiences: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
+					this.apiCallFunctionTemplate('submitWorkExperiences', 'work_experiences', data, index),
+				education: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
+					this.apiCallFunctionTemplate('submitEducation', 'education', data, index),
+				certificates: (data: { [key: string]: { [key: string]: string }[] }, index: number) =>
+					this.apiCallFunctionTemplate('submitCertificates', 'certificates', data, index),
+				tags: (data: { tags: any }, index: number) => {
+					const formattedTags: { tags: { name: string }[] } = { tags: [] };
+					data.tags = [...data.tags, ...(this.profile.tags.filter(item => item.created_by_employer) || [])];
+					formattedTags.tags = data.tags?.map((tag: Tag | { label: string }) => {
+						if (isObject(tag) && 'label' in tag) {
+							tag = tag as { label: string };
+							return { name: tag.label };
+						}
+						if (isObject(tag) && 'name' in tag) {
+							return { name: tag.name };
+						}
+						return { name: tag };
+					});
+					this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);
+				},
+				summary: (data: { [key: string]: string }, index: number) =>
+					this.apiCallFunctionTemplate('submitSummary', 'other_information', data, index),
+				customSection: (data: { [key: string]: string }, index: number) =>
+					this.apiCallFunctionTemplate('updateCustomField', 'other_information', data, index),
+			},
+			...this.profileService.getProfileSchemaUtils(this.isCandidate),
+		};
 		const id = this.route.snapshot.params.id;
 		this.applicationId = this.route.snapshot.queryParams.application;
 		this.action = this.route.snapshot.queryParams.action;

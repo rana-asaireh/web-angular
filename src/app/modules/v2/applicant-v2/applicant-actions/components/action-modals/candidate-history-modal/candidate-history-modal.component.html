@@ -1,16 +1,22 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
-		<div
-			class="row no-gutters"
-			*ngFor="let historyItem of candidateHistoryList; let last = last"
-			[ngClass]="{ 'border-bottom mb-3': !last && candidateHistoryList.length > 1 }"
-		>
-			<hyr-candidate-history-item
-				class="w-100"
-				[historyItem]="historyItem"
-				[applicant]="applicant"
-			></hyr-candidate-history-item>
-		</div>
+		<hyr-scrollable-container-wrapper [withPadding]="false">
+			<ng-template #itemTemplate>
+				<div class="candidate-history-container">
+					<div
+						class="row no-gutters mr-2"
+						*ngFor="let historyItem of candidateHistoryList; let last = last"
+						[ngClass]="{ 'border-bottom mb-3': !last && candidateHistoryList.length > 1 }"
+					>
+						<hyr-candidate-history-item
+							class="w-100"
+							[historyItem]="historyItem"
+							[applicant]="applicant"
+						></hyr-candidate-history-item>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
 		<hyr-no-results-found
 			[icon]="{ name: 'history', size: 'fs-40' }"
 			[noResultsFound]="!this.candidateHistoryList?.length && !isLoading"

@@ -42,7 +42,7 @@
 				[ngClass]="{ 'border-bottom  my-2': !last }"
 				*ngFor="let stage of historyItem?.process_logs; let last = last"
 			>
-				<div><hyr-date class="fs-15 mt-2 mb-1" [date]="stage?.at"></hyr-date></div>
+				<div *ngIf="stage?.at"><hyr-date class="fs-15 mt-2 mb-1" [date]="stage?.at"></hyr-date></div>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
 						{{ 'talent_acquisition.candidate_has_been_applied_for_this_job' | translate }}
