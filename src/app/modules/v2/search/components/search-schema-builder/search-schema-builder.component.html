@@ -54,19 +54,22 @@
 									"
 									[id]="section.key"
 									(click)="showMoreHandler(section, filter, true)"
-									class="text-primary cursor-pointer pl-1 text-left"
+									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
 								>
 									{{
-										(section?.isShowMore
-											? 'fields_list.' + 'show_less_new'
-											: 'fields_list.' + 'show_all_new'
-										) | translate
+										(section?.isShowMore ? 'fields_list.show_less_v1' : 'fields_list.show_all_v1')
+											| translate
 									}}
+									<i
+										[ngClass]="[
+											section?.isShowMore ? 'ri-indeterminate-circle-line' : 'ri-add-circle-line'
+										]"
+									></i>
 								</p>
 								<p
 									*ngIf="section?.schemaConfig?.abilityToShowDeletedItems"
 									(click)="showDeletedFilterOptions(section, filter)"
-									class="text-primary cursor-pointer pl-1 text-left"
+									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
 								>
 									{{
 										(section?.isShowDeleted
@@ -74,6 +77,7 @@
 											: 'fields_list.show_deleted'
 										) | translate
 									}}
+									<i class="ri-delete-bin-line"></i>
 								</p>
 							</div>
 						</ng-template>
