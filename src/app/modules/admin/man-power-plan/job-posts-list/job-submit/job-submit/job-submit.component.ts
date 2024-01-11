@@ -102,6 +102,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	isInviewsExpired = false;
 	isInviewsSuspended = false;
 	isInviewsInActive = false;
+	extraFieldsLimit = 100;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -188,7 +189,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.jobExtraFieldsService.getAll(),
+			this.jobExtraFieldsService.getAll({ limit: this.extraFieldsLimit }),
 		]).subscribe(
 			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsList]) => {
 				this.orgStructureList = currentUserOrgStructures.docs;
@@ -700,9 +701,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
 		if (!this.jobExtraFields.length) {
-			this.jobExtraFieldsService.getAll().subscribe((data: JobExtraFieldsList) => {
-				this.jobExtraFields = data?.docs || [];
-			});
+			this.jobExtraFieldsService
+				.getAll({ limit: this.extraFieldsLimit })
+				.subscribe((data: JobExtraFieldsList) => {
+					this.jobExtraFields = data?.docs || [];
+				});
 		}
 	}
 
