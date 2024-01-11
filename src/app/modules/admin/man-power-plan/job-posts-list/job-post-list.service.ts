@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { FinalApprovers, JobPost, JobPostGETModel, JobPostsTitlesList } from '@shared/models/job-post.model';
 import { JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -619,12 +619,12 @@ export class JobPostListService {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.jobPosting.exportApplications, { params });
 	}
 
-	getOfferJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
-		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getOfferJobTitles, { params });
+	getOfferJobTitles(params: { [key in string]: string | number | boolean }): Observable<JobPostsTitlesList> {
+		return this.http.get<JobPostsTitlesList>(apiPaths.admin.jobPosting.getOfferJobTitles, { params });
 	}
 
-	getProfileJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
-		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
+	getProfileJobTitles(params: { [key in string]: string | number | boolean }): Observable<JobPostsTitlesList> {
+		return this.http.get<JobPostsTitlesList>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
 	getJobMainActionButton(status: string, jobPost: JobPostItem): any {
 		return this.filterActionsBasedOnJobPostStatus(status, jobPost).filter(action => action.isMainActionButton);
