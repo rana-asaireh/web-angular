@@ -23,7 +23,7 @@ export class SubmitDynamicDocumentComponent implements OnInit {
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.dynamic_document.name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},

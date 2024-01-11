@@ -124,14 +124,14 @@ export class LoginComponent implements OnInit, OnDestroy {
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
+		this.websiteSettingsService.callGetWebsiteSettingsAPI().subscribe((result: WebsiteSettings) => {
 			this.websiteSettings = result;
 			this.isDefaultAuthVisible =
 				result.login_and_signup_section_visibility ||
 				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+			this.loadLoginProviders();
 		});
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
-		this.loadLoginProviders();
 	}
 
 	ngOnDestroy(): void {
@@ -157,6 +157,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 				if (uaePassProvider) {
 					this.initUaePass();
 				}
+			}
+
+			if (this.activatedRoute.routeConfig?.path === 'saml') {
+				this.initSamlLogin();
 			}
 			this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
 			this.loginProviders = this.isDefaultAuthVisible
@@ -256,6 +260,25 @@ export class LoginComponent implements OnInit, OnDestroy {
 				this.toastService.show(queryParams.error_description, {
 					classname: 'bg-danger text-light',
 				});
+			}
+		});
+	}
+
+	initSamlLogin(): void {
+		if (this.queryParamsSubscription) {
+			this.queryParamsSubscription.unsubscribe();
+		}
+		this.queryParamsSubscription = this.activatedRoute.queryParams.subscribe(queryParams => {
+			if (queryParams.saml_response_id) {
+				this.isLoading = true;
+				this.authService.samlLogin({ saml_response_id: queryParams.saml_response_id }).subscribe(
+					() => {
+						this.authService.onLoginPassed(this.returnUrl);
+					},
+					() => {
+						this.isLoading = false;
+					},
+				);
 			}
 		});
 	}
@@ -446,6 +469,8 @@ export class LoginComponent implements OnInit, OnDestroy {
 			window.location.href = `https://www.linkedin.com/uas/oauth2/authorization?response_type=code&client_id=${loginProvider.required_fields.client_id}&redirect_uri=${window.location.href}?type=linkedin&scope=r_liteprofile r_emailaddress`;
 		} else if (loginProvider.name === LOGIN_PROVIDERS.SSO) {
 			this.authService.loginToSSO();
+		} else if (loginProvider.name === LOGIN_PROVIDERS.SAML_SSO) {
+			this.loginWithSaml();
 		}
 	}
 	setUserData(data: any, rememberMe: boolean): void {
@@ -483,5 +508,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 				window.location.origin
 			}/auth/uae-pass&acr_values=urn:safelayer:tws:policies:authentication:level:low&ui_locales=${this.currentUserService.getCurrentLanguage()}`;
 		}
+	}
+
+	loginWithSaml(): void {
+		this.authService.getSamlLoginUrl().subscribe((url: { login_url: string }) => {
+			window.location.href = url.login_url;
+		});
 	}
 }

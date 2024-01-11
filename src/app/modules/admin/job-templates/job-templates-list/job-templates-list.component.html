@@ -26,12 +26,7 @@
 					</hyr-button>
 				</div>
 
-				<div
-					*ngIf="canUpload"
-					class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2"
-					[ngbTooltip]="'man_power_plan.import_jobs_template' | translate"
-					placement="top"
-				>
+				<div *ngIf="canUpload" class="col-12 col-sm-6 col-lg-auto p-1 p-lg-0 pl-lg-2">
 					<hyr-form-input
 						[form]="formGroup"
 						[input]="bulkCvs"

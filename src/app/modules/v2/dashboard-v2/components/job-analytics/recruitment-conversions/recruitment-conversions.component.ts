@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
+import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
 	selector: 'hyr-recruitment-conversions',
@@ -11,10 +12,10 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 })
 export class RecruitmentConversionsComponent implements OnInit {
 	constructor(
-		private router: Router,
 		public paginationService: PaginationService,
 		private route: ActivatedRoute,
 		private dashboardV2Service: DashboardV2Service,
+		private filtersV2Service: FiltersV2Service,
 	) {}
 	recruitmentConversionsList!: any;
 	isLoading = true;
@@ -31,7 +32,7 @@ export class RecruitmentConversionsComponent implements OnInit {
 
 	getRecruitmentConversionsList(page = 1): void {
 		this.dashboardV2Service
-			.getRecruitmentConversionsList({ page, term: this.term, ignore_min_max: true })
+			.getRecruitmentConversionsList({ page, ignore_min_max: true, ...this.route.snapshot.queryParams })
 			.subscribe(
 				response => {
 					this.recruitmentConversionsList = response.records;
@@ -50,7 +51,7 @@ export class RecruitmentConversionsComponent implements OnInit {
 
 	reset($event: FormGroup): void {
 		$event.reset();
-		this.router.navigate([], { queryParams: {} });
+		this.filtersV2Service.deleteQueryParameterFromCurrentRoute({ filterName: 'term' });
 	}
 
 	changePage(event: any): void {

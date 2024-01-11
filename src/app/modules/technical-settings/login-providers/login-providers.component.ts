@@ -8,6 +8,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ServiceProvider } from '@shared/models/service-provider.model';
 import { ServiceProviderService } from '@shared/services/service-provider/service-provider.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-login-providers',
@@ -53,15 +54,23 @@ export class LoginProvidersComponent implements OnInit {
 			providerGroup.get('enabled')?.patchValue(!!loginProvider.enabled);
 			const requiredFieldsGroup = new FormGroup({});
 			Object.keys(loginProvider.required_fields).forEach(field => {
-				const input = new TextBox({
-					key: field,
-					label: `technical_settings.login_providers.${field}`,
-					value: loginProvider.required_fields[field],
-					type: field === 'password' ? 'password' : 'text',
-					validation: {
-						required: true,
-					},
-				});
+				let input;
+				if (field === 'private_key') {
+					input = new TextArea({
+						key: field,
+						label: `technical_settings.login_providers.${field}`,
+					});
+				} else {
+					input = new TextBox({
+						key: field,
+						label: `technical_settings.login_providers.${field}`,
+						value: loginProvider.required_fields[field],
+						type: field === 'password' ? 'password' : 'text',
+						validation: {
+							required: true,
+						},
+					});
+				}
 				requiredFieldsGroup.addControl(input.key, this.inputGeneratorService.generateFormControl(input));
 				inputs[field] = input;
 			});

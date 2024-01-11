@@ -1,10 +1,11 @@
-import { ApprovedByJobSeeker } from './applicant';
+import { ApprovedByJobSeeker, Applicant } from './applicant';
 import { AggregationBucket, Aggregations } from './elastic.model';
 import { PaginatedResponse } from './paginated.model';
 import { Translation } from './translations.model';
 import { ApproversData } from '@shared/models/hiring-offer.model';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
-
+import { Comment } from './team-feeds.model';
+import { Stage } from './stages.model';
 export interface ApplicantsByLocation {
 	country: string;
 	count: number;
@@ -229,4 +230,20 @@ export interface DashboardRejectedOffer {
 
 export interface DashboardRejectedOffersList extends PaginatedResponse {
 	docs: DashboardRejectedOffer[];
+}
+
+export interface LatestActivitiesItem {
+	job_application: Applicant;
+	stage: Stage;
+	comments: Comment;
+}
+
+export interface JobsTitlesList extends PaginatedResponse {
+	docs: JobsTitleItem[];
+}
+
+export interface JobsTitleItem {
+	_id: string;
+	title: string;
+	translations?: Translation;
 }

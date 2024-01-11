@@ -4,7 +4,13 @@
 	(offcanvasClicked)="isFilterOpen = false"
 >
 	<ng-template #itemTemplate>
-		<hyr-search-schema-builder [searchSchema]="dashboardSchema" (resetSearch)="resetSearch()">
+		<hyr-search-schema-builder
+			*ngIf="isFilterLoaded"
+			[searchSchema]="dashboardSchema"
+			(resetSearch)="resetSearch()"
+			(searchSubmit)="searchSubmit()"
+			[searchButton]="true"
+		>
 			<ng-template #advancedSchemaFilterTemplate>
 				<ngb-accordion *ngFor="let level of orgStructureLevelSchemas" [activeIds]="level.key">
 					<ngb-panel [id]="level.key">
@@ -31,14 +37,14 @@
 
 <div class="d-flex flex-column row-gap-2 text-left">
 	<div class="d-flex justify-content-between align-items-center">
-		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_vacancies_stats' | translate }}</h5>
+		<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.job_vacancy_stats' | translate }}</h5>
 		<div class="d-flex gap-1">
 			<hyr-button
 				label="fields_list.filter"
 				icon="ri-filter-line"
 				type="btn-outline-primary"
 				iconPosition="right"
-				(clicked)="isFilterOpen = true"
+				(clicked)="handelFilterButton()"
 			></hyr-button>
 			<hyr-button
 				(clicked)="exportToExcel()"
@@ -50,7 +56,7 @@
 	</div>
 
 	<div class="d-flex flex-wrap mx-n2 row-gap-2">
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 px-2" [withH100]="true">
+		<hyr-primary-card-wrapper class="col-12 col-xl-4 px-2" [withH100]="true">
 			<ng-template #headerTemplate>
 				<span class="font-weight-bolder">
 					{{ 'dashboard.published_jobs_breakdown' | translate }}
@@ -67,40 +73,40 @@
 				</hyr-analytics-info-card>
 				<div class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
 					<hyr-info-with-icon
-						class="col-xl-6 col-12"
+						class="col-12 col-md-6"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_active_jobs',
+							description: 'dashboard.active_jobs',
 							count: allData?.job_analysis?.total?.active_count,
 							backgroundClass: 'bg-success-100',
 							textColor: 'text-success'
 						}"
 					></hyr-info-with-icon>
 					<hyr-info-with-icon
-						class="col-xl-6 col-12"
+						class="col-12 col-md-6"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_expired_jobs',
+							description: 'dashboard.expired_jobs_v1',
 							count: allData?.job_analysis?.total?.expired_count,
 							backgroundClass: 'bg-danger-100',
 							textColor: 'text-danger'
 						}"
 					></hyr-info-with-icon>
 					<hyr-info-with-icon
-						class="col-xl-6 col-12"
+						class="col-12 col-md-6"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_jobs_on_hold',
+							description: 'dashboard.jobs_on_hold_v1',
 							count: allData?.job_analysis?.total?.on_hold_count,
 							backgroundClass: 'bg-primary-100',
 							textColor: 'text-primary'
 						}"
 					></hyr-info-with-icon>
 					<hyr-info-with-icon
-						class="col-xl-6 col-12"
+						class="col-12 col-md-6"
 						[info]="{
 							icon: 'ri-briefcase-4-line',
-							description: 'dashboard.no_of_jobs_on_cancelled',
+							description: 'dashboard.jobs_on_cancelled',
 							count: allData?.job_analysis?.total?.cancelled_count,
 							backgroundClass: 'bg-primary-100',
 							textColor: 'text-primary'
@@ -123,7 +129,7 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 px-2" [withH100]="true">
+		<hyr-primary-card-wrapper class="col-12 col-xl-4 px-2" [withH100]="true">
 			<ng-template #headerTemplate>
 				<span class="font-weight-bolder">
 					{{ 'dashboard.active_vacancies_breakdown_v2' | translate }}
@@ -142,7 +148,7 @@
 						class="col-12"
 						[info]="{
 							icon: 'ri-user-2-fill',
-							description: 'dashboard.no_of_filled_vacancies',
+							description: 'dashboard.filled_vacancies_v1',
 							count: allData?.job_analysis?.active_vacancies_breakdown?.closed_vacancies,
 							backgroundClass: 'bg-info-5',
 							textColor: 'text-info'
@@ -152,7 +158,7 @@
 						class="col-12"
 						[info]="{
 							icon: 'ri-user-2-line',
-							description: 'dashboard.no_of_unfilled_vacancies',
+							description: 'dashboard.unfilled_vacancies',
 							count: allData?.job_analysis?.active_vacancies_breakdown?.open_vacancies,
 							backgroundClass: 'bg-info-5',
 							textColor: 'text-info'
@@ -162,60 +168,72 @@
 
 				<hr class="mx-n3" />
 
-				<div
-					class="d-flex flex-wrap flex-xxxl-nowrap justify-content-between w-100 row-gap-2 align-items-baseline"
-				>
-					<h6 class="m-0 px-0 px-xxxl-2 col-xxxl-4">{{ 'dashboard.vacancy_analysis' | translate }}</h6>
-					<div
-						class="d-flex flex-wrap row-gap-2 w-100 justify-content-end"
-						*ngIf="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city.length"
-					>
-						<div class="col-12 col-xxl-4 col-xxxl-5 px-1">
+				<div class="d-flex flex-wrap justify-content-between w-100 row-gap-2 align-items-baseline no-gutters">
+					<h6 class="m-0 pr-2 col-auto">{{ 'dashboard.vacancy_analysis' | translate }}</h6>
+					<div class="d-flex justify-content-xxxl-end flex-wrap row-gap-2 mx-n1">
+						<div class="px-1">
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="vacancyAnalysisCountryCity"
-								(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[vacancyAnalysisCountryCity,vacancyAnalysisYear],$event,apiPath:apiPaths.dashboard.vacanciesCountryCity,wantedKey:'total_vacancies_by_country_city'})"
+								(checkboxUpdated)="
+									sectionsFilterApiTemplate({
+										sectionKey: 'vacancyAnalysisParams',
+										apiPath: apiPaths.dashboard.vacanciesCountryCity,
+										wantedKey: 'total_vacancies_by_country_city'
+									})
+								"
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
-						<div class="col-12 col-xxl-4 col-xxxl-4 px-1">
+						<div class="year-input flex-grow-1 px-1">
 							<hyr-dynamic-input-painter
 								[formGroup]="formGroup"
 								[inputData]="vacancyAnalysisYear"
-								(dropDownChanged)="sectionsFilterApiTemplate({inputs:[vacancyAnalysisCountryCity,vacancyAnalysisYear],$event,apiPath:apiPaths.dashboard.vacanciesCountryCity,wantedKey:'total_vacancies_by_country_city'})"
+								(dropDownChanged)="
+									sectionsFilterApiTemplate({
+										sectionKey: 'vacancyAnalysisParams',
+										apiPath: apiPaths.dashboard.vacanciesCountryCity,
+										wantedKey: 'total_vacancies_by_country_city'
+									})
+								"
 								size="sm"
 							></hyr-dynamic-input-painter>
 						</div>
-						<div class="col-12 col-xxl-4 col-xxxl-3 px-1">
-							<hyr-button
-								label="man_power_plan.details"
-								size="btn-md"
-								type="btn-secondary"
-								(clicked)="redirectTo('vacancy-details')"
-								[block]="true"
+						<div class="flex-grow-1 px-1">
+							<a
+								routerLink="/admin/dashboard/job-analytics/vacancy-details"
+								[queryParams]="getSectionParams({ sectionKey: 'vacancyAnalysisParams' })"
+								class="d-block w-100 text-decoration-none"
 							>
-							</hyr-button>
+								<hyr-button
+									label="man_power_plan.details"
+									size="btn-md"
+									type="btn-secondary"
+									[block]="true"
+								>
+								</hyr-button>
+							</a>
 						</div>
 					</div>
 				</div>
 				<hyr-versus-bar
 					class="w-100"
 					[chartProperties]="{
-						firstChartKey: 'open_vacancies',
-						secondChartKey: 'closed_vacancies',
-						firstChartDescription: 'dashboard.filled_vacancies',
+						firstChartKey: 'closed_vacancies',
+						secondChartKey: 'open_vacancies',
+						firstChartDescription: 'dashboard.filled_vacancies_v1',
 						secondChartDescription: 'dashboard.unfilled_vacancies',
-						firstChartMax: allData?.total_vacancies_by_country_city?.max_open_vacancies,
-						secondChartMax: allData?.total_vacancies_by_country_city?.max_closed_vacancies
+						firstChartMax: allData?.total_vacancies_by_country_city?.max_closed_vacancies,
+						secondChartMax: allData?.total_vacancies_by_country_city?.max_open_vacancies
 					}"
 					[dataList]="allData?.total_vacancies_by_country_city?.total_vacancies_by_country_city"
 				></hyr-versus-bar>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 
-		<hyr-primary-card-wrapper class="col-lg-4 col-12 px-2" [withH100]="true">
-			<ng-template #headerTemplate
-				><span class="font-weight-bolder">{{ 'dashboard.expired_jobs_status' | translate }}</span></ng-template
+		<hyr-primary-card-wrapper class="col-12 col-xl-4 px-2" [withH100]="true">
+			<ng-template #headerTemplate>
+				<span class="font-weight-bolder">{{ 'dashboard.expired_jobs_status' | translate }} </span></ng-template
 			>
 			<ng-template #itemTemplate>
 				<hyr-analytics-info-card
@@ -262,28 +280,31 @@
 					></hyr-analytics-info-card>
 				</div>
 				<div class="d-flex justify-content-between align-items-baseline mt-3">
-					<h6 class="mb-3">{{ 'dashboard.top_keywords_searched' | translate }}</h6>
-					<hyr-button
-						label="others.more"
-						type="btn-secondary"
+					<h6>{{ 'dashboard.top_keywords_searched' | translate }}</h6>
+					<a
 						routerLink="/admin/dashboard/job-analytics/top-key-words-searched"
-						size="btn-md"
-					></hyr-button>
+						[queryParams]="getSectionParams({})"
+						class="text-decoration-none"
+					>
+						<hyr-button label="others.more" type="btn-secondary" size="btn-md"></hyr-button>
+					</a>
 				</div>
-				<hyr-analysis-bars
-					[analysisItem]="allData"
-					[total]="allData?.search?.total_searches"
-					[limit]="2"
-					itemsRowGap="row-gap-3"
-					itemRowGap="row-gap-1"
-					[textBold]="true"
-					[withPadding]="false"
-				></hyr-analysis-bars>
+				<hyr-info-with-icon
+					*ngFor="let data of allData?.search?.common_keywords?.docs.slice(0, 2)"
+					class="col-12"
+					[info]="{
+						icon: 'ri-search-line',
+						description: data?._id,
+						count: data?.count,
+						backgroundClass: 'bg-primary-100',
+						textColor: 'text-primary'
+					}"
+				></hyr-info-with-icon>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</div>
 
-	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applications_stats' | translate }}</h5>
+	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.application_stats' | translate }}</h5>
 	<hyr-primary-card-wrapper>
 		<ng-template #headerTemplate>
 			<div class="d-flex flex-wrap flex-lg-nowrap no-gutters w-100 align-items-baseline row-gap-2">
@@ -291,52 +312,80 @@
 					{{ 'dashboard.jobs_vs_applications_v2' | translate }}
 				</p>
 				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2">
-					<div class="col-12 col-lg-6 col-xl-5 col-xxl-4 px-2">
+					<div class="col-12 col-lg-auto px-2">
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsFilter"
 							[formGroup]="formGroup"
-							(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsYearFilter],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
+							(checkboxUpdated)="
+								sectionsFilterApiTemplate({
+									sectionKey: 'jobsVsApplicationsParams',
+									apiPath: apiPaths.dashboard.jobVsApplications,
+									wantedKey: 'jobs_vs_applications'
+								})
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div
-						class="col-12 col-lg-4 col-xl-2 px-2"
-						*ngIf="
+						class="col-12 col-lg-auto px-2 year-input"
+						[ngClass]="[
 							showComponentTemplate({
 								dependentInput: applicationStatsFilter,
 								equalValueToHide: ['quarterly', 'yearly']
 							})
-						"
+								? 'd-block'
+								: 'd-none'
+						]"
 					>
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsYearFilter"
 							[formGroup]="formGroup"
 							size="md"
-							(dropDownChanged)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsYearFilter],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
+							(dropDownChanged)="
+								sectionsFilterApiTemplate({
+									sectionKey: 'jobsVsApplicationsParams',
+									apiPath: apiPaths.dashboard.jobVsApplications,
+									wantedKey: 'jobs_vs_applications'
+								})
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 
 					<div
-						*ngIf="
+						class="col-12 col-lg-auto"
+						[ngClass]="[
 							showComponentTemplate({
 								dependentInput: applicationStatsFilter,
 								equalValueToHide: ['custom']
 							})
-						"
-						class="d-flex col-12 col-lg-6 col-xl-5 col-xxl-4"
+								? 'd-flex '
+								: 'd-none'
+						]"
 					>
 						<hyr-dynamic-input-painter
 							class="w-50 pr-1"
 							[inputData]="applicationStatsDateFrom"
 							[formGroup]="formGroup"
 							size="md"
-							(dateChanged)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsDateFrom,applicationStatsDateTo],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
+							(dateChanged)="
+								sectionsFilterApiTemplate({
+									sectionKey: 'jobsVsApplicationsParams',
+									apiPath: apiPaths.dashboard.jobVsApplications,
+									wantedKey: 'jobs_vs_applications'
+								})
+							"
 						></hyr-dynamic-input-painter>
 						<hyr-dynamic-input-painter
 							class="w-50 pl-1"
 							[inputData]="applicationStatsDateTo"
 							[formGroup]="formGroup"
 							size="md"
-							(dateChanged)="sectionsFilterApiTemplate({inputs:[applicationStatsFilter,applicationStatsDateFrom,applicationStatsDateTo],$event,apiPath:apiPaths.dashboard.jobVsApplications,wantedKey:'jobs_vs_applications'})"
+							(dateChanged)="
+								sectionsFilterApiTemplate({
+									sectionKey: 'jobsVsApplicationsParams',
+									apiPath: apiPaths.dashboard.jobVsApplications,
+									wantedKey: 'jobs_vs_applications'
+								})
+							"
 						></hyr-dynamic-input-painter>
 					</div>
 				</div>
@@ -364,8 +413,8 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.total_number_of_views,
 							description: 'dashboard.total_no_of_job_views',
-							countTextColor: 'text-heading',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -373,7 +422,8 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.job_applications,
 							description: 'dashboard.total_no_of_applications',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -381,7 +431,8 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.avg_views_per_job_post,
 							description: 'dashboard.avg_no_of_views_job',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -389,7 +440,8 @@
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.avg,
 							description: 'dashboard.avg_no_of_applications_job',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
@@ -397,9 +449,10 @@
 						[isCentered]="true"
 						[info]="{
 							count: allData?.jobs_vs_applications?.application_ratio,
-							description: 'dashboard.application_ratio',
+							description: 'dashboard.applications_ratio',
 							postfix: '%',
-							rounded: true
+							rounded: true,
+							withH100: true
 						}"
 					></hyr-analytics-info-card>
 				</div>
@@ -414,72 +467,103 @@
 		<div class="col-12 col-lg-6 px-2">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
-					<div class="d-flex flex-wrap flex-lg-nowrap no-gutters row-gap-2">
-						<div class="mr-5">
+					<div class="d-flex justify-content-between mb-3 no-gutters">
+						<div class="col-auto mr-2 mr-xxxl-5">
 							<hyr-analytics-info-card
 								[info]="{
 									count: allData?.jobs_by_country_total_count,
 									description: 'dashboard.no_of_jobs_by_countries',
-									rounded: true
+									rounded: true,
+									withH100: true
 								}"
 							></hyr-analytics-info-card>
 						</div>
-						<div
-							class="d-flex flex-wrap flex-xxl-nowrap ml-auto justify-content-end row-gap-2 flex-grow-1 no-gutters"
-							*ngIf="allData?.jobs_by_country_max_docs"
-						>
-							<hyr-dynamic-input-painter
-								class="w-xxl-100"
-								[inputData]="jobsByCountriesAndCitiesFilter"
-								[formGroup]="formGroup"
-								(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
-							></hyr-dynamic-input-painter>
-							<hyr-dynamic-input-painter
-								*ngIf="formGroup.value.jobsByCountriesAndCitiesFilter === 'yearly'"
-								class="w-xxl-100 col-xxl-3 px-0 px-xxl-2"
-								[inputData]="jobsByCountriesAndCitiesYearFilter"
-								[formGroup]="formGroup"
-								size="md"
-								(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
-							></hyr-dynamic-input-painter>
-							<div
-								[ngClass]="
-									formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'
-										? 'col-xxl-8 pl-xxl-2'
-										: 'd-flex col-12 col-xxl-5  no-gutters'
-								"
-							>
+						<div class="flex-grow-1">
+							<div class="d-flex flex-wrap justify-content-end row-gap-2 no-gutters mx-n1">
+								<div class="px-1">
+									<hyr-dynamic-input-painter
+										[inputData]="jobsByCountriesAndCitiesFilter"
+										[formGroup]="formGroup"
+										(checkboxUpdated)="
+											sectionsFilterApiTemplate({
+												sectionKey: 'jobsByCountriesAndCities',
+												apiPath: apiPaths.dashboard.jobsByCountry
+											})
+										"
+									></hyr-dynamic-input-painter>
+								</div>
+
 								<div
-									*ngIf="formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'"
-									class="d-flex justify-content-between"
+									class="year-input px-1"
+									[ngClass]="[
+										formGroup.value.jobsByCountriesAndCitiesFilter === 'yearly'
+											? 'd-block'
+											: 'd-none'
+									]"
 								>
 									<hyr-dynamic-input-painter
-										class="w-50 pr-1"
 										[inputData]="jobsByCountriesAndCitiesYearFilter"
 										[formGroup]="formGroup"
 										size="md"
-										(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
-									></hyr-dynamic-input-painter>
-									<hyr-dynamic-input-painter
-										class="w-50 pl-1"
-										[inputData]="jobsByCountryTo"
-										[formGroup]="formGroup"
-										size="md"
-										(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountryTo,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
+										(dropDownChanged)="
+											sectionsFilterApiTemplate({
+												sectionKey: 'jobsByCountriesAndCities',
+												apiPath: apiPaths.dashboard.jobsByCountry
+											})
+										"
 									></hyr-dynamic-input-painter>
 								</div>
-								<div
-									class="w-100"
-									[ngClass]="
-										formGroup.value.jobsByCountriesAndCitiesFilter === 'custom' ? 'mt-3' : ''
-									"
-								>
-									<hyr-dynamic-input-painter
-										[inputData]="jobsByCountriesAndCitiesStatus"
-										[formGroup]="formGroup"
-										(dropDownChanged)="sectionsFilterApiTemplate({inputs:[jobsByCountriesAndCitiesYearFilter,jobsByCountriesAndCitiesFilter,jobsByCountriesAndCitiesStatus],$event,apiPath:apiPaths.dashboard.jobsByCountry})"
-										size="sm"
-									></hyr-dynamic-input-painter>
+								<div class="px-1 flex-grow-1">
+									<div
+										[ngClass]="[
+											formGroup.value.jobsByCountriesAndCitiesFilter === 'custom'
+												? 'd-flex'
+												: 'd-none'
+										]"
+										class="justify-content-between"
+									>
+										<hyr-dynamic-input-painter
+											class="w-50 pr-1"
+											[inputData]="jobsByCountryFrom"
+											[formGroup]="formGroup"
+											size="md"
+											(dateChanged)="
+												sectionsFilterApiTemplate({
+													sectionKey: 'jobsByCountriesAndCities',
+													apiPath: apiPaths.dashboard.jobsByCountry
+												})
+											"
+										></hyr-dynamic-input-painter>
+										<hyr-dynamic-input-painter
+											class="w-50 pl-1"
+											[inputData]="jobsByCountryTo"
+											[formGroup]="formGroup"
+											size="md"
+											(dateChanged)="
+												sectionsFilterApiTemplate({
+													sectionKey: 'jobsByCountriesAndCities',
+													apiPath: apiPaths.dashboard.jobsByCountry
+												})
+											"
+										></hyr-dynamic-input-painter>
+									</div>
+									<div
+										[ngClass]="
+											formGroup.value.jobsByCountriesAndCitiesFilter === 'custom' ? 'mt-1' : ''
+										"
+									>
+										<hyr-dynamic-input-painter
+											[inputData]="jobsByCountriesAndCitiesStatus"
+											[formGroup]="formGroup"
+											(dropDownChanged)="
+												sectionsFilterApiTemplate({
+													sectionKey: 'jobsByCountriesAndCities',
+													apiPath: apiPaths.dashboard.jobsByCountry
+												})
+											"
+											size="sm"
+										></hyr-dynamic-input-painter>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -499,11 +583,10 @@
 				<ng-template #headerTemplate>
 					<p class="mb-3 font-weight-bolder">{{ 'dashboard.activities' | translate }}</p>
 					<hyr-dynamic-input-painter
-						*ngIf="allData?.latest_activities?.docs.length"
 						[inputData]="activitiesFilter"
 						[formGroup]="formGroup"
 						class="w-lg-100"
-						(checkboxUpdated)="sectionsFilterApiTemplate({inputs:[activitiesFilter],$event,apiPath:apiPaths.dashboard.lastActivities,wantedKey:'latest_activities'})"
+						(checkboxUpdated)="selectedLastActivitiesChange()"
 					></hyr-dynamic-input-painter>
 				</ng-template>
 				<ng-template #itemTemplate>
@@ -518,6 +601,16 @@
 							</div>
 						</ng-template>
 					</hyr-scrollable-container-wrapper>
+					<hyr-pagination
+						*ngIf="allData?.latest_activities?.docs.length"
+						class="d-flex align-items-end justify-content-end text-capitalize px-3 pb-2"
+						(valueChange)="changePage($event)"
+						[page]="lastActivitiesPage"
+						[collectionSize]="paginationService.pagination.collectionSize"
+						[pageSize]="paginationService.pagination.pageSize"
+						[maxSize]="5"
+						[isWithScrollTo]="false"
+					></hyr-pagination>
 					<hyr-no-results-found
 						*ngIf="!allData?.latest_activities?.docs.length"
 						[noResultsFound]="!allData?.latest_activities?.docs.length"
@@ -529,7 +622,7 @@
 		</div>
 	</div>
 
-	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applications_stats' | translate }}</h5>
+	<h5 class="text-primary my-0 text-uppercase">{{ 'dashboard.applicants_analysis' | translate }}</h5>
 	<div class="d-flex no-gutters row-gap-2 flex-wrap mx-n2">
 		<div class="col-12 col-lg-4 px-2" *ngFor="let categories of applicationsStats">
 			<hyr-primary-card-wrapper [withH100]="true" [withPadding]="false">
@@ -630,7 +723,13 @@
 			<hyr-dynamic-input-painter
 				[inputData]="hiringStatusStageTemplate"
 				[formGroup]="formGroup"
-				(dropDownChanged)="sectionsFilterApiTemplate({inputs:[hiringStatusStageTemplate],$event,apiPath:apiPaths.dashboard.currentHiringStatus,wantedKey:'current_hiring_status'})"
+				(dropDownChanged)="
+					sectionsFilterApiTemplate({
+						sectionKey: 'currentHiringStatusParams',
+						apiPath: apiPaths.dashboard.currentHiringStatus,
+						wantedKey: 'current_hiring_status'
+					})
+				"
 			></hyr-dynamic-input-painter>
 		</div>
 	</div>
@@ -641,7 +740,7 @@
 		>
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
-					<div class="d-flex align-items-center gap-1">
+					<div class="d-flex align-items-center gap-1 cursor-pointer" (click)="openApplicationsModal(item)">
 						<div
 							class="d-flex align-items-center justify-content-center hiring-status-count-container rounded-lg"
 							[ngClass]="[
@@ -681,7 +780,13 @@
 			<hyr-dynamic-input-painter
 				[inputData]="recruitmentFunnelStageTemplate"
 				[formGroup]="formGroup"
-				(dropDownChanged)="sectionsFilterApiTemplate({inputs:[recruitmentFunnelStageTemplate],$event,apiPath:apiPaths.dashboard.funnelAnalytics,wantedKey:'funnel_analytics'})"
+				(dropDownChanged)="
+					sectionsFilterApiTemplate({
+						sectionKey: 'funnelAnalytics',
+						apiPath: apiPaths.dashboard.funnelAnalytics,
+						wantedKey: 'funnel_analytics'
+					})
+				"
 			></hyr-dynamic-input-painter>
 		</div>
 	</div>
@@ -726,7 +831,13 @@
 			<hyr-primary-card-wrapper>
 				<ng-template #headerTemplate>
 					<p class="m-0 font-weight-bolder">{{ 'dashboard.recruitment_conversions' | translate }}</p>
-					<hyr-button label="others.more" (clicked)="redirectTo('recruiter-conversions')"></hyr-button>
+					<a
+						routerLink="/admin/dashboard/job-analytics/recruiter-conversions"
+						[queryParams]="getSectionParams({ sectionKey: '' })"
+						class="text-decoration-none"
+					>
+						<hyr-button label="others.more"></hyr-button>
+					</a>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<div class="d-flex row-gap-3 flex-wrap flex-xl-nowrap no-gutters">
@@ -735,6 +846,7 @@
 								[inputData]="recruitmentRecruiter"
 								[formGroup]="formGroup"
 								(dropDownChanged)="addValuesToArray({selectedArrayTagsKey:'selectedRecruitersTags',selectedArrayKey:'selectedRecruiters',$event})"
+								(dropDownSearch)="getRecruitersList($event)"
 							>
 							</hyr-dynamic-input-painter>
 							<hyr-search-tags-container
@@ -746,6 +858,7 @@
 								[inputData]="recruitmentJobs"
 								[formGroup]="formGroup"
 								(dropDownChanged)="addValuesToArray({selectedArrayTagsKey:'selectedJobsTags',selectedArrayKey:'selectedJobs',$event})"
+								(dropDownSearch)="getJobstitlesList($event)"
 							>
 							</hyr-dynamic-input-painter>
 							<hyr-search-tags-container
@@ -781,7 +894,7 @@
 								<p class="mb-1 fs-24 font-weight-bold">
 									{{ allData?.recruitment_conversions?.max?.full_name }}
 								</p>
-								<p class="m-0 fs-14 text-color">{{ 'dashboard.fast_recruiter' | translate }}</p>
+								<p class="m-0 fs-14 text-color">{{ 'dashboard.Fastest_recruiter' | translate }}</p>
 							</div>
 							<div
 								*ngIf="allData?.recruitment_conversions?.min?.full_name"
@@ -790,7 +903,7 @@
 								<p class="mb-1 fs-24 font-weight-bold">
 									{{ allData?.recruitment_conversions?.min?.full_name }}
 								</p>
-								<p class="m-0 fs-14 text-color">{{ 'dashboard.slow_recruiter' | translate }}</p>
+								<p class="m-0 fs-14 text-color">{{ 'dashboard.Slowest_recruiter' | translate }}</p>
 							</div>
 						</div>
 					</div>
@@ -800,7 +913,7 @@
 	</div>
 
 	<div class="d-flex flex-wrap no-gutters mx-n2 row-gap-2">
-		<div class="col-12 col-xl-4 px-2">
+		<div class="col-12 col-xxl-4 px-2">
 			<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder"> {{ 'dashboard.recently_added_jobs' | translate }} </span>
@@ -813,18 +926,18 @@
 									class="px-4 py-2"
 									*ngFor="let item of allData?.job_post_search?.recently_added?.hits?.hits"
 								>
-									<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-100">
+									<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-5">
 										<ng-template #itemTemplate>
 											<div
 												class="d-flex no-gutters justify-content-between flex-wrap flex-xxl-nowrap row-gap-2"
 											>
-												<div class="d-flex flex-column row-gap-2 col-8">
-													<span class="font-weight-bold text-wrap">
+												<div class="d-flex flex-column row-gap-2 col-12 col-sm-8">
+													<span class="font-weight-bold line-break-auto">
 														{{ item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title }}
 													</span>
-													<span class="text-color"
-														><span
-															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
+													<span class="text-color">
+														<span>
+															{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
 														>
 														<span class="mr-1">{{ 'others.comma' | translate }}</span>
 														<span
@@ -840,7 +953,7 @@
 													</span>
 												</div>
 												<div
-													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-primary-20"
+													class="d-flex flex-column justify-content-center date-container p-2 align-self-baseline rounded-lg bg-primary-10"
 												>
 													<span class="fs-12 text-color">
 														{{ 'dashboard.expires_on' | translate }}</span
@@ -850,7 +963,7 @@
 													}}</span>
 													<span class="fs-14">{{
 														item?._source?.extra_details?.expiry_date
-															| localizedDate: ' MMMM, y'
+															| localizedDate: 'MMM, y'
 													}}</span>
 												</div>
 											</div>
@@ -869,7 +982,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-xl-4 px-2">
+		<div class="col-12 col-xxl-4 px-2">
 			<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
 				<ng-template #headerTemplate>
 					<span class="font-weight-bolder">{{ 'dashboard.soon_to_expire_jobs' | translate }}</span>
@@ -887,8 +1000,8 @@
 											<div
 												class="d-flex no-gutters justify-content-between flex-wrap flex-xxl-nowrap row-gap-2"
 											>
-												<div class="d-flex flex-column row-gap-2 col-8">
-													<span class="font-weight-bold text-wrap">
+												<div class="d-flex flex-column row-gap-2 col-12 col-sm-8">
+													<span class="font-weight-bold line-break-auto">
 														{{ item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title }}
 													</span>
 													<span class="text-color"
@@ -909,7 +1022,7 @@
 													</span>
 												</div>
 												<div
-													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-warning-30"
+													class="d-flex flex-column justify-content-center date-container p-2 align-self-baseline rounded-lg bg-warning-30"
 												>
 													<span class="fs-12 text-color">
 														{{ 'dashboard.expires_on' | translate }}</span
@@ -919,7 +1032,7 @@
 													}}</span>
 													<span class="fs-14">{{
 														item?._source?.extra_details?.expiry_date
-															| localizedDate: ' MMMM, y'
+															| localizedDate: 'MMM, y'
 													}}</span>
 												</div>
 											</div>
@@ -938,10 +1051,10 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-xl-4 px-2">
+		<div class="col-12 col-xxl-4 px-2">
 			<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
 				<ng-template #headerTemplate>
-					<span class="font-weight-bolder">{{ 'dashboard.expired_jobs' | translate }}</span>
+					<span class="font-weight-bolder">{{ 'dashboard.expired_jobs_v1' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
 					<hyr-scrollable-container-wrapper>
@@ -956,8 +1069,8 @@
 											<div
 												class="d-flex no-gutters justify-content-between flex-wrap flex-xxl-nowrap row-gap-2"
 											>
-												<div class="d-flex flex-column row-gap-2 col-8">
-													<span class="font-weight-bold text-wrap">
+												<div class="d-flex flex-column row-gap-2 col-12 col-sm-8">
+													<span class="font-weight-bold line-break-auto">
 														{{ item?._source?.translations?.[currentLang]?.title || item?._source?.basic_details?.title }}
 													</span>
 													<span class="text-color"
@@ -978,7 +1091,7 @@
 													</span>
 												</div>
 												<div
-													class="d-flex flex-column date-container p-3 align-self-baseline rounded-lg bg-danger-30"
+													class="d-flex flex-column justify-content-center date-container p-2 align-self-baseline rounded-lg bg-danger-30"
 												>
 													<span class="fs-12 text-color">
 														{{ 'dashboard.expires_on' | translate }}</span
@@ -988,7 +1101,7 @@
 													}}</span>
 													<span class="fs-14">{{
 														item?._source?.extra_details?.expiry_date
-															| localizedDate: ' MMMM, y'
+															| localizedDate: 'MMM, y'
 													}}</span>
 												</div>
 											</div>

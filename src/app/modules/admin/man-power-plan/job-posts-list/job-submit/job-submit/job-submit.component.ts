@@ -54,6 +54,7 @@ import {
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { removeAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -183,7 +184,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	loadData(): void {
 		this.isLoading = true;
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
+			this.orgStructureService.getCurrentUserOrgStructures({ deleted: false }),
 			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
@@ -719,7 +720,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+							this.router.navigate(['admin/man-power-plan/budget-vacancies'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: '1',
@@ -739,7 +740,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					);
 
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+						this.router.navigate(['admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
@@ -756,14 +757,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
 						this.localStorageService.removeLocalStorageItem('path');
 						this.localStorageService.removeLocalStorageItem('queryParams');
-						this.router.navigate([routeToRedirect], {
+						this.router.navigate([removeAlpha(routeToRedirect)], {
 							queryParams: {
 								...queryParams,
 								scrollTop: true,
 							},
 						});
 					} else {
-						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+						this.router.navigate(['admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',

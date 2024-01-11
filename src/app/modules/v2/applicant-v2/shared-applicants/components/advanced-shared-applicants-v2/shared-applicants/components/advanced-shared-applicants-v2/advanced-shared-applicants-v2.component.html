@@ -44,14 +44,13 @@
 						<p class="d-flex flex-wrap flex-sm-nowrap no-gutters gap-1 mb-2 font-weight-bold">
 							<span
 								class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
-								[ngbTooltip]="applicantData?.job_post?.basic_details?.title"
-								>{{ applicantData?.job_post?.basic_details?.title }}</span
+								[ngbTooltip]="applicantData?.job_post?.translations?.[currentLanguage]?.title || applicantData?.job_post?.basic_details?.title"
+								placement="top"
+								>{{applicantData?.job_post?.translations?.[currentLanguage]?.title || applicantData?.job_post?.basic_details?.title }}</span
 							>
 							<span
 								class="cursor-pointer text-primary text-decoration-underline col-auto"
 								(click)="viewJobDetails(applicantData)"
-								text-primary
-								cursor-pointer
 							>
 								{{ 'man_power_plan.view_details' | translate }}
 							</span>
@@ -155,12 +154,14 @@
 						</div>
 						<div class="col-12 col-xxl-4">
 							<div class="d-flex h-100 justify-content-center align-items-center">
-								<div class="px-md-3 fs-12 text-center">
+								<div
+									class="px-md-3 fs-12 text-center"
+									*ngIf="
+										applicantData?.job_post?.scoring_criteria_size ||
+										applicantData?.job_post?.scoring_criteria_clone?.length
+									"
+								>
 									<hyr-circle-progress-bar
-										*ngIf="
-											applicantData?.scoring_criteria_percentage ||
-											applicantData?.scoring_criteria_percentage === 0
-										"
 										[value]="
 											applicantData.scoring_criteria_percentage
 												? +applicantData.scoring_criteria_percentage.toFixed(2)
@@ -169,7 +170,7 @@
 										size="md"
 									></hyr-circle-progress-bar>
 									<span class="text-headings font-weight-bold fs-12">{{
-										'talent_acquisition.special_matching_percentage' | translate
+										'talent_acquisition.special_matching_percentage_v1' | translate
 									}}</span>
 								</div>
 								<div class="px-md-3 fs-12 text-center" *ngIf="websiteSettings?.matching_score_enabled">
@@ -222,17 +223,27 @@
 									</div>
 								</ng-template>
 								<ng-template #modalTemplate>
-									<div class="overflow-auto px-2" style="height: 13em">
-										<div
-											class="col-12"
-											*ngFor="let field of applicantData?.jobseeker?.skills; let last = last"
-											[ngClass]="{ 'mb-3': !last }"
-										>
-											<hyr-skills-languages-form-item
-												[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
-											></hyr-skills-languages-form-item>
-										</div>
-									</div>
+									<hyr-scrollable-container-wrapper [withPadding]="false">
+										<ng-template #itemTemplate>
+											<div class="mr-2 skills-scroll-container">
+												<div
+													class="col-12 p-0"
+													*ngFor="
+														let field of applicantData?.jobseeker?.skills;
+														let last = last
+													"
+													[ngClass]="{ 'mb-3': !last }"
+												>
+													<hyr-skills-languages-form-item
+														[field]="{
+															primaryLabel: field.skill,
+															secondaryLabel: field.level
+														}"
+													></hyr-skills-languages-form-item>
+												</div>
+											</div>
+										</ng-template>
+									</hyr-scrollable-container-wrapper>
 								</ng-template>
 							</hyr-chips-tags-list-modal>
 						</div>

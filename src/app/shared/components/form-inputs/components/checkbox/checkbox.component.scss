@@ -4,6 +4,23 @@
 	border-color: var(--primary);
 	background-color: var(--primary);
 }
+.custom-checkbox {
+	//checkbox-md is the default
+	//checkbox-lg
+	.custom-control-input.checkbox-lg {
+		width: 1.2rem;
+		height: 1.2rem;
+	}
+	.custom-control-label.checkbox-lg {
+		font-size: 17px !important;
+		&::before,
+		&::after {
+			width: 1.2rem;
+			height: 1.2rem;
+		}
+	}
+}
+
 .custom-switch {
 	padding-left: 2.75rem !important;
 	.custom-control-input:checked ~ .custom-control-label::after {

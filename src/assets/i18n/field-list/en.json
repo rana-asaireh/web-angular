@@ -23,6 +23,7 @@
         "elevator_pitch": "Elevator Pitch",
         "other_search": "Others",
         "universities":"Universities",
+        "university":"University",
         "shared_jobs": "Shared Jobs",
         "shared_applications": "Shared Applications",
         "employees": "Employees",
@@ -37,6 +38,7 @@
         "shared_profiles": "Shared Profiles",
         "shared_offers": "Shared Offers",
         "shared_applicants": "Shared Applicants",
+        "shared_applicants_v2": "Shared Applicants",
         "matching_score": "Matching Score",
         "search": "Search",
         "company_name": "Company Name",
@@ -69,6 +71,7 @@
         "demob_date_from": "Demob Date From",
         "demob_date_to": "Demob Date To",
         "agencies": "Agencies",
+        "agency": "Agency",
         "reference_id_number": "Reference Id Number",
         "last_active": "Last Active",
         "enter_last_active_in_days": "Enter last active in days",
@@ -137,8 +140,8 @@
         "please_enter_your_total_years_of_experience": "Please Enter Your Years Of Experience",
         "last_month_salary": "Last Month Salary",
         "expected_monthly_salary": "Expected Monthly Salary",
-        "expected_monthly_salary_from": "Expected Monthly Salary From",
-        "expected_monthly_salary_to": "Expected Monthly Salary To",
+        "expected_monthly_salary_from_v1": "Expected Monthly Salary From",
+        "expected_monthly_salary_to_v1": "Expected Monthly Salary To",
         "job_by_title": "Job By Title",
         "enter_job_title": "Enter Job Title",
         "driving_license": "Driving Licence",
@@ -265,7 +268,6 @@
         "cancelled_interviews":"Cancelled Interviews",
         "offer_requisitions":"Offer Requisitions",
         "offers_shared_with_candidates":"Offers shared with candidates",
-        "job_title":"Job Title",
         "term":"term",
         "years_of_experience_from": "Years Of Experience From",
         "years_of_experience_to": "Years Of Experience To",
@@ -302,6 +304,8 @@
         "job_status":"Job Status",
         "CV": "CV",
         "reference_id": "Reference ID",
-        "category": "Category"
+        "category": "Category",
+        "Hiring Sources":"Hiring Sources",
+        "Expected monthly salary (USD)":"Expected monthly salary (USD)"
     }
 }

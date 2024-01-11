@@ -4,10 +4,7 @@
 	</div>
 	<div class="px-3">
 		<div *ngFor="let markingCriterionForm of markingCriteria.controls; index as i; let last = last">
-			<div
-				class="d-flex flex-column flex-sm-row align-items-sm-end no-gutters row-gap-2"
-				[ngClass]="{ 'mb-4 mb-sm-3': !last }"
-			>
+			<div class="d-flex flex-column flex-sm-row no-gutters row-gap-2" [ngClass]="{ 'mb-4 mb-sm-3': !last }">
 				<div class="col-12 col-sm-5 col-md-4 col-lg-5 col-xl-4 pr-sm-2">
 					<hyr-form-input [input]="markingCriterionName" [form]="$any(markingCriterionForm)"></hyr-form-input>
 				</div>
@@ -17,7 +14,7 @@
 						[form]="$any(markingCriterionForm)"
 					></hyr-form-input>
 				</div>
-				<div *ngIf="markingCriteria.controls.length > 1" class="ml-sm-3">
+				<div *ngIf="markingCriteria.controls.length > 1" class="py-1 my-4 ml-sm-3">
 					<hyr-button
 						type="btn-outline-danger"
 						icon="ri-delete-bin-fill"

@@ -9,7 +9,6 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
 import { INTERVIEW_CHANNEL } from '@shared/constants/stages';
 import { TIME_ZONES } from '@shared/constants/general';
-import { Admin } from '@shared/models/admin.model';
 import { getClickableLink } from '@shared/utilities/url';
 import { InterviewDateTimePopUpComponent } from '@shared/components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 @Component({
@@ -30,7 +29,7 @@ export class InterviewDetailsComponent implements OnChanges {
 	localizedDatePipe: LocalizedDatePipe;
 	timeZoneOffset?: string;
 	interviewLink?: string;
-	Interviewers?: Admin[];
+	interviewers?: string[];
 	constructor(
 		public modalService: NgbModal,
 		public locationsService: LocationsService,
@@ -51,9 +50,11 @@ export class InterviewDetailsComponent implements OnChanges {
 			if (this.interview.details.online_meetings?.length) {
 				this.interviewLink = getClickableLink(this.interview.details.online_meetings[0].link);
 			}
-			this.Interviewers = this.interview.interviewers.map(interview => {
-				return { ...interview.interviewer, full_name: this.fullNamePipe.transform(interview.interviewer) };
-			});
+			this.interviewers = this.interview.interviewers
+				.map(interview => {
+					return this.fullNamePipe.transform(interview.interviewer);
+				})
+				.filter(name => name.trim() !== '');
 		}
 	}
 

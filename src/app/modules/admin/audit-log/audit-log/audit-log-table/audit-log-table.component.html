@@ -45,26 +45,29 @@
 		<tr *ngFor="let auditLog of data" class="table-row">
 			<td
 				class="text-color fs-16 table-truncate-cell-lg"
-				[title]="auditLog.created_at | localizedDate: 'd MMMM, y  h:mm a'"
+				[title]="auditLog.created_at ? (auditLog.created_at | localizedDate: 'd MMMM, y  h:mm a') : ''"
 			>
 				<hyr-date [date]="auditLog.created_at"></hyr-date>
 			</td>
-			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.user?.type">
+			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.user?.type??''">
 				{{ auditLog.user?.type }}
 			</td>
-			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.user?.full_name">
+			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.user?.full_name??''">
 				{{ auditLog.user?.full_name }}
 			</td>
-			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.user?.email">
+			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.user?.email??''">
 				{{ auditLog.user?.email }}
 			</td>
-			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.ip">
+			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.ip??''">
 				{{ auditLog.ip }}
 			</td>
-			<td class="text-color fs-16 table-truncate-cell-lg" [title]="'audit_log.' + auditLog.operation | translate">
+			<td
+				class="text-color fs-16 table-truncate-cell-lg"
+				[title]="auditLog.operation ? ('audit_log.' + auditLog.operation | translate) : ''"
+			>
 				{{ 'audit_log.' + auditLog.operation | translate }}
 			</td>
-			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.object_name">
+			<td class="text-color fs-16 table-truncate-cell-lg" [title]="auditLog.object_name??''">
 				{{ auditLog.object_name }}
 			</td>
 			<td width="50">

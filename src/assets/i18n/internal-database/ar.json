@@ -74,6 +74,9 @@
         "remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟",
         "no_result_note": "لا يوجد نتائج في هذه القائمة",
         "no_records": "لا يوجد نتائج",
-        "create_new": "أضف جديد"
+        "create_new": "أضف جديد",
+        "position": "المنصب",
+        "function": "الوظيفة",
+        "duty": "المهمة"
     }
 }

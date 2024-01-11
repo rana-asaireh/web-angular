@@ -158,6 +158,7 @@
         "change_upload_key":"تعديل {{label}}",
          "add_new": "أضف جديد",
         "enter":"أدخل",
+        "enter_v2":"ادخل",
         "download":"تنزيل",
         "comma":"،",
         "copy":"نسخ",
@@ -192,6 +193,7 @@
         "type_something":"اطبع شيئا",
         "job_seeker":"باحث عن عمل",
         "logo":"الشعار",
-        "type_something_v1":"اكتب شيئا"
+        "type_something_v1":"اكتب شيئا",
+        "am_v1":"صباحًا"
     }
 }

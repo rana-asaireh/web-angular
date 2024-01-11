@@ -20,7 +20,7 @@
 					</div>
 					<p class="text-color mb-0">
 						{{ 'talent_acquisition.posted_on' | translate }}
-						<hyr-date [date]="jobApplication.job_post.publishing_date"></hyr-date>
+						<hyr-date [date]="jobApplication.job_post.publishing_date" [formatType]="'date'"></hyr-date>
 					</p>
 					<div>
 						<p
@@ -42,7 +42,7 @@
 							<span class="font-weight-bold mb-2">{{ 'man_power_plan.units' | translate }}</span>
 							<div class="d-flex flex-wrap">
 								<span
-									class="mr-1 text-color"
+									class="text-color"
 									*ngFor="
 										let unit of jobApplication?.job_post?.basic_details?.org_structure_units;
 										let isLast = last
@@ -63,12 +63,18 @@
 							class="mt-1 mb-0 font-weight-bold"
 							*ngIf="jobApplication?.job_post?.basic_details?.recruiters?.length"
 						>
-							{{ 'talent_acquisition.recruiters' | translate }}
+							{{ 'talent_acquisition.recruiter(s)' | translate }}
 						</p>
-						<p class="mt-1 mb-0" *ngIf="jobApplication?.job_post?.basic_details?.recruiters?.length">
+						<p
+							class="mt-1 mb-0"
+							*ngIf="
+								jobApplication?.job_post?.basic_details?.recruiters &&
+								jobApplication?.job_post?.basic_details?.recruiters?.length
+							"
+						>
 							<hyr-name-container
 								background="bg-purple-100"
-								[names]="jobApplication?.job_post?.basic_details?.recruiters"
+								[names]="getRecruiters(jobApplication.job_post.basic_details.recruiters)"
 							>
 							</hyr-name-container>
 						</p>
@@ -137,7 +143,7 @@
 						</div>
 						<div class="mb-3">
 							<p class="mb-2 font-weight-bold">
-								{{ 'talent_acquisition.last_seen' | translate }}
+								{{ 'talent_acquisition.last_seen_key' | translate }}
 							</p>
 							<p *ngIf="jobApplication?.jobseeker?.last_login_date; else empty" class="text-color">
 								<hyr-date

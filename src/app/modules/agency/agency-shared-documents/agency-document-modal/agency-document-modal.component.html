@@ -2,7 +2,7 @@
 	[modalSchema]="modalSchema"
 	(submitClicked)="createOrUpdateDocument()"
 	[submitButtonIsDisabled]="uploadInProgress"
-	[isLoading]="this.isSubmitButtonDisabled"
+	[isLoading]="this.isSubmitButtonDisabled || uploadInProgress"
 >
 	">
 	<ng-template #itemTemplate>

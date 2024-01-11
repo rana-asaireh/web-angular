@@ -30,7 +30,7 @@ import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '@shared/models/dynamic-input.model';
-import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
@@ -169,6 +169,8 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			multiple: true,
 		},
 	};
+	canDoActionOnJobApplication = false;
+	isHiringManagerHasViewOnly = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -195,6 +197,18 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.minDate = { year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() };
 		this.showInterviewSetup();
 		this.loadWebsiteSettings();
+		this.initRoles();
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
+		this.isHiringManagerHasViewOnly =
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) &&
+			!(
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isRecruiter() ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
+			);
 	}
 
 	canRecruiterAcceptInterview(): boolean {
@@ -391,7 +405,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				multiple: true,
 				isSearchable: true,
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 			validation: {
 				required: true,
@@ -410,7 +424,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			label: 'talent_acquisition.interview_channel.',
 			config: {
 				hideTopLabel: true,
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
@@ -422,20 +436,23 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		this.interviewId = new TextBox({
 			key: 'interviewId',
 			label: 'talent_acquisition.interview_link',
-			placeholder: 'others.select',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 				pattern: URL_REGEX,
 				max: 2000,
 			},
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.interviewPassCode = new TextBox({
 			key: 'interviewPassCode',
-			placeholder: 'others.select',
+			placeholder: 'others.enter_v2',
 			label: 'talent_acquisition.interview_pass_code',
+			config: {
+				isReadOnly: this.isHiringManagerHasViewOnly,
+			},
 		});
 		this.evaluationFormsDropdown = new Dropdown({
 			key: 'evaluationForms',
@@ -444,7 +461,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				isSearchable: true,
 			},
 			options: this.evaluationFormsList.docs.map((evaluationFrom, index) => {
@@ -462,7 +479,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.toDate = new Datepicker({
@@ -472,7 +489,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			placeholder: '',
 			validation: { required: true, min: this.minDate },
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.time = new TimePicker({
@@ -482,7 +499,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 
@@ -493,7 +510,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			config: {
 				meridian: true,
 				spinners: false,
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 
@@ -512,7 +529,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				};
 			}),
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.customDuration = new TextBox({
@@ -525,14 +542,14 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				min: 1,
 			},
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});
 		this.meetingLinkType = new Radio({
 			key: 'meetingLinkType',
 			label: '',
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				hideTopLabel: true,
 				values: [
 					{
@@ -580,7 +597,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				required: true,
 			},
 			config: {
-				isDisabled: !this.editableMode,
+				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,
 				isSearchable: true,
 			},
 			options: populateDropDownItems(this.locationList.docs),

@@ -73,16 +73,16 @@ export const INPUT_DEPENDENCY_CONDITIONS = {
 	TWO_INPUTS_SAME_VALUE: 'two_inputs_same_value',
 };
 export const INPUT_BUILDER_INPUTS_ICONS = {
-	text_input: 'description',
-	date: 'event_available',
-	upload: 'upload_file',
-	composite: 'widgets',
-	phone: 'phone_in_talk',
-	single_choices: 'radio_button_checked',
-	dropdown_values: 'list_alt',
-	dropdown_list: 'list_alt',
-	free_text: 'text_snippet',
-	multiple_choices: 'library_add_check',
+	text_input: 'ri-file-text-line',
+	date: 'ri-calendar-event-line',
+	upload: 'ri-file-upload-line',
+	composite: 'ri-microsoft-line',
+	phone: 'ri-phone-line',
+	single_choices: 'ri-list-radio',
+	dropdown_values: 'ri-list-check',
+	dropdown_list: 'ri-list-check',
+	free_text: 'ri-file-text-fill',
+	multiple_choices: 'ri-checkbox-multiple-fill',
 };
 
 export enum DROPDOWN_VALUES {

@@ -318,7 +318,8 @@
         "content_styles": "Content Styles",
         "logo":"Logo",
         "upload_high_quality_photo":"Upload a high quality photo",
-        "upload_square_photo":"Upload a square photo"
+        "upload_square_photo":"Upload a square photo",
+         "Green Theme":"Green Theme"
     },
     "website_social_media": {
         "sharing_image": "Social Media Default Sharing Image",
@@ -336,6 +337,8 @@
     "change_logo": "Change Logo",
     "templates": "Templates",
     "roles": {
+        "dropdownValues" : "Dropdown Values",
+        "dropdownValues_list" : "Dropdown Values - List",
         "inviewsTargetedProfile" : "Inviews Targeted Profiles",
         "inviewsTargetedProfile_create" : "Inviews Targeted Profiles - Create",
         "inviewsTargetedProfile_list" : "Inviews Targeted Profiles - List",
@@ -526,6 +529,7 @@
         "jobApplication_rate_applicant" : "Job Application - Rate Applicant",
         "jobApplication_show_applicant_history" : "Job Application - Show Application History",
         "jobApplication_reject_applicant": "Job Application - Reject Application",
+        "jobApplication_view_job_application": "Hiring Manager - View Job Application Only",
         "jobOffer_generate": "Job Offer - Generate",
         "jobOffer_approver_action": "Job Offer - Approver Action",
         "jobOffer_initial_signature": "Job Offer - Can Add Initial Signature",
@@ -927,6 +931,7 @@
         "active": "Active",
         "delete_form_modal_text":"Are you sure you want to delete {{form}}?",
         "delete_form_modal_text_confirm":"Are you sure you want to delete {{form}}?",
+        "restore_form_modal_text_confirm":"Are you sure you want to restore {{form}}?",
         "delete_form_success":"{{form}} was deleted successfully",
         "survey_layout_restored_successfully": "Survey layout restored successfully",
         "survey_layout_deleted_successfully": "Survey layout deleted successfully",

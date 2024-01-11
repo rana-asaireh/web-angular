@@ -2,7 +2,7 @@
 .item-container {
 	.item {
 		height: 26px;
-
+		min-width: fit-content;
 		&:first-child {
 			border-top-left-radius: $border-radius-md;
 			border-bottom-left-radius: $border-radius-md;
@@ -32,4 +32,5 @@
 .gradient-box {
 	width: 16px;
 	height: 16px;
+	border-radius: 2px;
 }

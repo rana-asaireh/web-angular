@@ -43,7 +43,7 @@ export class MainJobPostActionComponent implements OnChanges {
 	ngOnChanges(change: SimpleChanges): void {
 		if (change?.jobPost?.currentValue) {
 			this.getStatus();
-			this.mainActions = this.jobListService.getJobMainActionButton(this.status?.name ?? '');
+			this.mainActions = this.jobListService.getJobMainActionButton(this.status?.name ?? '', this.jobPost);
 		}
 	}
 
@@ -79,10 +79,9 @@ export class MainJobPostActionComponent implements OnChanges {
 			});
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
 			if (
-				this.websiteSettings.edit_job_on_publish &&
-				(this.currentUserService.isSuperAdmin() ||
-					this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE))
+				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE)
 			) {
 				this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`], {
 					queryParams: { publish: true },

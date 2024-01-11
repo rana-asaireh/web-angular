@@ -14,6 +14,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { getAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-share-with-job-providers-modal',
@@ -117,7 +118,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 	}
 
 	get url(): string {
-		return window.location.origin + '/jobs/details/' + this.jobPostId;
+		return window.location.origin + getAlpha() + '/jobs/details/' + this.jobPostId;
 	}
 
 	getLatestShare(service: JobPostingServiceGetModel): ExternalShare | undefined {

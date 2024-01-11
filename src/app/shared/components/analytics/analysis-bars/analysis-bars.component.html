@@ -13,7 +13,13 @@
 					>
 						<div class="d-flex justify-content-between fs-13 no-gutters">
 							<span [ngClass]="[textBold ? 'font-weight-bold' : '']" class="col-10 text-break">
-								{{ value?.name || value?.value?.buckets[0]?.key || value?.key || value._id }}</span
+								{{
+									value?.name ||
+										value?.value?.buckets[0]?.key ||
+										value?.key ||
+										value._id ||
+										value?.percentage
+								}}</span
 							>
 							<span class="col-auto">
 								{{
@@ -26,6 +32,7 @@
 						</div>
 						<ngb-progressbar
 							height="8px"
+							[type]="type"
 							[value]="value?.percentage || ((value?.doc_count || value?.count) / total) * 100"
 						></ngb-progressbar>
 					</div>

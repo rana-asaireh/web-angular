@@ -562,4 +562,18 @@ export class AuthService {
 			}),
 		);
 	}
+
+	getSamlLoginUrl(): Observable<{ login_url: string }> {
+		return this.http.get<{ login_url: string }>(apiPaths.auth.saml.getLoginUrl);
+	}
+
+	samlLogin(data: { saml_response_id: string }): Observable<UserData> {
+		return this.http.post<EncryptedUserData>(apiPaths.auth.saml.login, data).pipe(
+			map((encryptedUserData?: EncryptedUserData) => {
+				const userData = this.prepareUserData(encryptedUserData);
+				this.currentUser.setUserData(userData, true);
+				return userData;
+			}),
+		);
+	}
 }

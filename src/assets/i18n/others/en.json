@@ -166,6 +166,7 @@
         "change_upload_key":"Change {{label}}",
         "add_new": "Add New",
         "enter":"Enter",
+        "enter_v2":"Enter",
         "copy":"Copy",
         "copied":"Copied",
         "unable_to_copy_text":"Unable to copy text",
@@ -200,6 +201,7 @@
         "type_something":"Type something",
         "job_seeker":"Job Seeker",
         "logo":"Logo",
-        "type_something_v1":"Type something"
+        "type_something_v1":"Type something",
+        "am_v1":"AM"
     }
 }

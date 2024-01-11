@@ -48,9 +48,14 @@
 						<span class="text-color">({{ 'talent_acquisition.recruiter' | translate }})</span>
 					</div>
 					<div class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content mt-2">
-						{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }} ({{
-							hiringManagersList
-						}})
+						<span *ngIf="hiringManagersList?.length">
+							{{ 'talent_acquisition.profile_shared_with_hiring_managers' | translate }} ({{
+								hiringManagersList
+							}})
+						</span>
+						<span *ngIf="!hiringManagersList?.length" class="text-capitalize">
+							{{ 'talent_acquisition.profile_shared' | translate }}
+						</span>
 					</div>
 				</div>
 			</ng-template>
@@ -94,7 +99,7 @@
 				</div>
 				<div class="fs-16 text-primary align-self-end">
 					<span class="cursor-pointer" (click)="openReasonModal(sharedWithHiringManager[1].reason)"
-						><u>{{ 'talent_acquisition.reason' | translate }}</u></span
+						><u>{{ 'talent_acquisition.reason_v2' | translate }}</u></span
 					>
 				</div>
 			</div>

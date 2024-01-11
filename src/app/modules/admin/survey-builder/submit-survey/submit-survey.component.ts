@@ -59,7 +59,6 @@ export class SubmitSurveyComponent implements OnInit {
 				this.isLoading = true;
 				this.surveyService.create(surveyData).subscribe(
 					() => {
-						this.isLoading = false;
 						this.toastService.show(
 							this.translate.instant('settings.survey.new_survey_added_successfully'),
 							{
@@ -68,7 +67,7 @@ export class SubmitSurveyComponent implements OnInit {
 						);
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/survey-builder'], {
+							this.router.navigate(['/admin/survey-builder/survey-builder-list'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: this.paginationService.getSelectedPage(),

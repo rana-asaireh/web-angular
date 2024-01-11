@@ -61,6 +61,8 @@
     "user_cancelled_login": "User cancelled the login",
     "uae_pass_login_header": "UAE PASS - {{companyName}} Profile Linking",
     "uae_pass_login_hint": "(Login with your {{companyName}} credentials)",
-    "link_with_uae_pass": "Link above account with UAE PASS"
+    "link_with_uae_pass": "Link above account with UAE PASS",
+    "continue_with_saml sso": "Continue with SSO",
+    "register": "Sign Up"
 }
 }

@@ -42,6 +42,14 @@
             "update_assesment":"Update Assessment",
             "start_time":"Start Time",
             "end_time":"End Time"
-        }
+        },
+        "assessment_name":"Assessment Name",
+        "remaining_time":"Remaining Time",
+        "total_time":"Total Time",
+        "total_score":"Total Score",
+        "completed":"Completed",
+        "value_minute":"{{value}}min",
+        "submit_and_next":"Submit & Next"
+
     }
 }

@@ -25,24 +25,37 @@ import { DashboardModalComponent } from '@v2/dashboard-v2/components/shared-anal
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { DecimalPipe, formatDate } from '@angular/common';
-import { DEFAULT_DATE_FORMAT, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, NUMBER_ROUND_2_DIGITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getAlpha } from '@shared/utilities/url';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DashboardService {
+	showApplicationsByHiringManager = false;
+
 	constructor(
 		private http: HttpClient,
 		private translateFieldService: TranslateFieldService,
 		private currentUserService: CurrentUserService,
 		private modalRefrance: NgbModal,
 		private agePipe: AgePipe,
-	) {}
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.showApplicationsByHiringManager = data.show_applications_by_hiring_manager;
+		});
+	}
 
 	getAnalyticsDetails(data: any): Observable<any> {
 		return this.http.get(
@@ -147,7 +160,10 @@ export class DashboardService {
 	}
 
 	openJobApplicationsModal(title: string): NgbModalRef {
-		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
+		const modal = this.modalRefrance.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
 		modal.componentInstance.title = title;
 
 		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
@@ -196,6 +212,10 @@ export class DashboardService {
 				header: 'dashboard.candidate_profile',
 				key: 'candidate_profile',
 			},
+			{
+				header: 'dashboard.application_details',
+				key: 'application_details',
+			},
 		];
 		return modal;
 	}
@@ -217,6 +237,13 @@ export class DashboardService {
 				highest_education:
 					applicant?._source?.jobseeker?.highest_education?.translations?.[currentLang]?.job_post,
 				job_title: applicant?._source?.job_post?.basic_details?.title,
+				application_details: {
+					isButton: true,
+					icon: 'visibility',
+					clicked: () => {
+						this.hiringManagerPermission(applicant?._source?.job_post?._id, applicant?._id);
+					},
+				},
 				candidate_profile: {
 					isButton: true,
 					icon: 'visibility',
@@ -298,7 +325,10 @@ export class DashboardService {
 			);
 	}
 	openRejectedOffersModal(): NgbModalRef {
-		const modal = this.modalRefrance.open(DashboardModalComponent, { size: 'xl', centered: true });
+		const modal = this.modalRefrance.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
 		modal.componentInstance.title = 'dashboard.rejected_offers';
 		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.searchKey = 'job_title';
@@ -436,5 +466,33 @@ export class DashboardService {
 				},
 			};
 		});
+	}
+
+	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
+		if (
+			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isRecruiter()
+		) {
+			this.toastService.show(
+				this.translateService.instant('dashboard.you_are_not_authorized_to_see_the_application_details'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isRecruiter()
+		) {
+			window.open(`/admin/talent-acquisition/application-details/${applicant_id}`);
+		} else if (this.showApplicationsByHiringManager && this.currentUserService.isHiringManager()) {
+			window.open(`/admin/talent-acquisition/application/${job_id}`);
+		} else {
+			window.open(`admin/man-power-plan/published-jobs`);
+		}
 	}
 }

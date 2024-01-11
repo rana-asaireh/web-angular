@@ -1,4 +1,4 @@
-import { RegistrationForm } from '@shared/models/registration-form.model';
+import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
@@ -59,14 +59,12 @@ export class ProfileService {
 					if (key !== 'end_date') {
 						return field?.[key] || field
 							? this.localizedDate.transform([field?.[key] || field], 'd MMMM, y')
-							: 'others.not_found';
+							: '-';
 					} else {
 						if ((field?.currently_working || field.currently_studying) && field.start_date) {
 							return 'others.present';
 						}
-						return field?.[key]
-							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
-							: 'others.not_found';
+						return field?.[key] ? this.localizedDate.transform([field?.[key]], 'd MMMM, y') : '-';
 					}
 				},
 				language: (langs: [string | { language: unknown; level: string }]) => {
@@ -80,7 +78,7 @@ export class ProfileService {
 							this.translateService.instant('job_seeker.' + lang.level) +
 							')';
 					});
-					return text || 'others.not_found';
+					return text || '-';
 				},
 				text: (data: { translations: Translation; name: string }) => {
 					return (
@@ -88,7 +86,7 @@ export class ProfileService {
 						data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
 						data?.name ||
 						data ||
-						'others.not_found'
+						'-'
 					);
 				},
 				booleanType: (data: boolean) => {
@@ -103,7 +101,7 @@ export class ProfileService {
 					} else if (rolesAndResponsibilities.length) {
 						return rolesAndResponsibilities;
 					}
-					return 'others.not_found';
+					return '-';
 				},
 			},
 			dataSource: {
@@ -213,7 +211,7 @@ export class ProfileService {
 		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
 	}
 
-	careerFairEventSignup(id: string, data: { id: string; sections: [] }): Observable<{ message: string }> {
+	careerFairEventSignup(id: string, data: RegistrationFormStep): Observable<{ message: string }> {
 		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
 	}
 

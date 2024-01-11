@@ -13,6 +13,7 @@ const routes: Routes = [
 	{ path: '', component: LoginComponent },
 	{ path: 'sso', component: LoginComponent },
 	{ path: 'uae-pass', component: LoginComponent },
+	{ path: 'saml', component: LoginComponent },
 	{ path: 'confirm/:confirmation-token', component: LoginComponent },
 	{ path: 'forget-password/:type', component: ForgetPasswordComponent },
 	{ path: 'signup', component: SignupFormComponent },

@@ -8,15 +8,19 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
-import { DashboardRejectedOffersList, DashboardTableRow } from '@shared/models/dashboard-data.model';
+import { DashboardRejectedOffersList, DashboardTableRow, JobsTitlesList } from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { formatDate } from '@angular/common';
 import { map } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
-import { DEFAULT_DATE_FORMAT } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { getAlpha } from '@shared/utilities/url';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,14 +31,21 @@ export class DashboardV2Service {
 		private currentUserService: CurrentUserService,
 		private http: HttpClient,
 		private agePipe: AgePipe,
-	) {}
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.showApplicationsByHiringManager = data.show_applications_by_hiring_manager;
+		});
+	}
 	allData?: any;
 	allDataObservable$ = new Subject();
+	showApplicationsByHiringManager = false;
 
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, { size: 'xl', centered: true });
-		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
-
+		modal.componentInstance.title = title;
 		modal.componentInstance.searchLabel = 'dashboard.search_by_email';
 		modal.componentInstance.columns = [
 			{
@@ -81,6 +92,10 @@ export class DashboardV2Service {
 				header: 'dashboard.candidate_profile',
 				key: 'candidate_profile',
 			},
+			{
+				header: 'dashboard.application_details',
+				key: 'application_details',
+			},
 		];
 		modal.componentInstance.loading = false;
 		return modal;
@@ -122,8 +137,42 @@ export class DashboardV2Service {
 						);
 					},
 				},
+				application_details: {
+					isButton: true,
+					icon: 'ri-eye-fill',
+					clicked: () => {
+						this.hiringManagerPermission(applicant?._source?.job_post?._id, applicant?._id);
+					},
+				},
 			};
 		});
+	}
+	hiringManagerPermission(job_id: number = 0, applicant_id: string = '') {
+		if (
+			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isRecruiter()
+		) {
+			this.toastService.show(
+				this.translateService.instant('dashboard.you_are_not_authorized_to_see_the_application_details'),
+				{
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+			return;
+		}
+		if (
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE) ||
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isRecruiter()
+		) {
+			window.open(`/admin/talent-acquisition/application-details/${applicant_id}`);
+		} else if (this.showApplicationsByHiringManager && this.currentUserService.isHiringManager()) {
+			window.open(`/admin/talent-acquisition/application/${job_id}`);
+		} else {
+			window.open(`admin/man-power-plan/published-jobs`);
+		}
 	}
 	mapJobsDetailsToDashboardColumns(jobsDetails: ElasticResponse): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
@@ -213,33 +262,37 @@ export class DashboardV2Service {
 	}
 
 	prepareApi = {
-		call: (params?: any) => {
-			this.templateApi(apiPaths.dashboard.getJobPostData, params);
-			this.templateApi(apiPaths.dashboard.getJobApplicationData, params);
+		call: ({ filterParams, sectionsParams }: { filterParams: any; sectionsParams: any }) => {
+			this.templateApi(apiPaths.dashboard.getJobPostData, {
+				...filterParams,
+				...sectionsParams.vacancyAnalysisParams,
+				...sectionsParams.jobsByCountriesAndCities,
+			});
+			this.templateApi(apiPaths.dashboard.getJobApplicationData, filterParams);
 			this.templateApi(
 				apiPaths.dashboard.jobVsApplications,
-				{ ...params, year: '2023', time_frame: 'all_time' },
+				{ ...filterParams, ...sectionsParams.jobsVsApplicationsParams },
 				'jobs_vs_applications',
 			);
-			this.templateApi(apiPaths.dashboard.TotalKeywordSearch, params);
-			// this.templateApi(apiPaths.dashboard.jobsByCountry,{jobs_by_country_from:"2023",jobs_by_country_to:"2023"},'hello')
+			this.templateApi(apiPaths.dashboard.TotalKeywordSearch, filterParams);
 			this.templateApi(
-				apiPaths.dashboard.lastActivities,
-				{ ...params, activity_days_limit: '1' },
-				'latest_activities',
+				apiPaths.dashboard.currentHiringStatus,
+				{ ...filterParams, ...sectionsParams.currentHiringStatusParams },
+				'current_hiring_status',
 			);
-			this.templateApi(apiPaths.dashboard.currentHiringStatus, params, 'current_hiring_status');
-			this.templateApi(apiPaths.dashboard.funnelAnalytics, params, 'funnel_analytics');
-			this.templateApi(apiPaths.dashboard.recruitmentPath, params, 'recruitment_process');
-			this.templateApi(apiPaths.dashboard.jobPostSearch, params, 'job_post_search');
+			this.templateApi(
+				apiPaths.dashboard.funnelAnalytics,
+				{ ...filterParams, ...sectionsParams.funnelAnalytics },
+				'funnel_analytics',
+			);
+			this.templateApi(apiPaths.dashboard.recruitmentPath, filterParams, 'recruitment_process');
+			this.templateApi(apiPaths.dashboard.jobPostSearch, filterParams, 'job_post_search');
 			this.templateApi(
 				apiPaths.dashboard.recruitmentConversions,
-				{ ...params, limit: '3' },
+				{ ...filterParams, ...sectionsParams.recruitmentConversions, limit: '3' },
 				'recruitment_conversions',
 			);
 			this.templateApi(apiPaths.admin.jobPosting.getStatuses, undefined, 'job_status');
-			this.templateApi(apiPaths.jobSeeker.publicJobPost, {}, 'public_job_post');
-			this.templateApi(apiPaths.admin.users.list, { role_key: 'recruiter' }, 'recruiters_list');
 			this.templateApi(apiPaths.admin.stagesBuilder.templates.list, undefined, 'template_list');
 		},
 		callJobRequisitionsApis: () => {
@@ -442,5 +495,15 @@ export class DashboardV2Service {
 				return data;
 			}),
 		);
+	}
+
+	getJobstitles(params: { [key in string]: string | boolean }): Observable<JobsTitlesList> {
+		return this.http
+			.get<JobsTitlesList>(apiPaths.dashboard.jobstitles, { params })
+			.pipe(
+				map(data => {
+					return data;
+				}),
+			);
 	}
 }

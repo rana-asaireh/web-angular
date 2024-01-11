@@ -15,7 +15,7 @@ export class TotalEarningsFormComponent implements OnInit {
 	incentive = new TextBox({
 		key: 'incentive',
 		label: 'internal_database.incentive',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		type: 'number',
 		validation: { min: 0 },
 	});

@@ -1,4 +1,13 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	Output,
+	ViewChild,
+	SimpleChanges,
+} from '@angular/core';
 import { PermissionsService } from 'src/app/modules/admin/talent-acquisition/services/permissions.service';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -25,7 +34,7 @@ import { DownloadProfileService } from '../../../../../admin/talent-acquisition/
 import { MoveToUnsuccessfulModalComponent } from '../../../../../admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/move-to-unsuccessful-modal/move-to-unsuccessful-modal.component';
 import { ADMIN_ROLES, APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
 import { ApplicantAction } from '@shared/models/applicant-action';
-
+import { JOB_APPLICATION_NAVIGATION } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -68,6 +77,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	@Output() candidateMovedToNextStage = new EventEmitter();
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() loadCandidateData = new EventEmitter();
+	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
 	@ViewChild('addTagModal') addTagModal: any;
@@ -101,9 +111,14 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	isFirstLoad = true;
 
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
-	ngOnChanges(): void {
+	ngOnChanges(changes: SimpleChanges): void {
 		if (!this.isFirstLoad) {
 			this.updateBlacklistActions();
+			if (changes?.actions?.currentValue) {
+				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
+					this.actions.includes(action.key),
+				);
+			}
 		}
 	}
 
@@ -111,20 +126,43 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.generateActionsList();
 		// check from settings if we able to apply candidate or invite him to the job
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.actionsList.push({
-				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
-				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-				icon: 'ri-user-shared-2-fill',
-				label: settings.can_apply_candidate_to_job
-					? 'candidate_search.shortlist_against_job'
-					: 'candidate_search.invite_candidate_to_apply',
-				message: settings.can_apply_candidate_to_job
-					? 'supre_to_move_this_candidate_to_applied'
-					: 'invite_candidate_to_apply',
-				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
-			});
+			this.actionsList.push(
+				{
+					actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
+					key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+					icon: 'ri-user-shared-2-fill',
+					label: settings.can_apply_candidate_to_job
+						? 'candidate_search.shortlist_against_job'
+						: 'candidate_search.invite_candidate_to_apply',
+					message: settings.can_apply_candidate_to_job
+						? 'supre_to_move_this_candidate_to_applied'
+						: 'invite_candidate_to_apply',
+					modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
+					isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+				},
+				{
+					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
+					icon: this.document.dir === 'rtl' ? 'ri-arrow-right-s-line' : 'ri-arrow-left-s-line',
+					type: 'custom',
+					action: () => {
+						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
+					},
+					label: 'talent_acquisition.move_to_previous_application',
+					isAllowed: true,
+				},
+				{
+					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
+					icon: this.document.dir === 'rtl' ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line',
+					type: 'custom',
+					action: () => {
+						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
+					},
+					label: 'talent_acquisition.move_to_next_application',
+					isAllowed: true,
+				},
+			);
 		});
+
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
 			// if no actions were passed all action list will be assigned
@@ -142,7 +180,14 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	updateBlacklistActions(): void {
 		// generate the black list actions after action done and data refreshed from the parent
-		[0, 1].forEach(index => {
+		[
+			this.generatedActions.findIndex(
+				action => action.key === APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
+			),
+			this.generatedActions.findIndex(
+				action => action.key === APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+			),
+		].forEach(index => {
 			this.generatedActions[index] = {
 				...this.generatedActions?.[index],
 				isAllowed: this.permissionsService.isAllowedAction(this.generatedActions[index]?.key, {
@@ -387,10 +432,12 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		Promise.resolve().then(() => {
 			// if no actions were passed all action list will be assigned
 			if (!this.actions.length) {
-				this.actions = this.actionsList;
+				this.generatedActions = this.actionsList;
 			} else {
 				// if actions were passed, only assign the ones passed.
-				this.actions = this.actionsList.filter((action: ApplicantAction) => this.actions.includes(action.key));
+				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
+					this.actions.includes(action.key),
+				);
 			}
 		});
 	}
