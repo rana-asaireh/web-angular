@@ -14,6 +14,7 @@ export class AdminLayoutComponent implements OnInit {
 			if (settings.disable_refresher_token) {
 				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
 				this.inactivityService.startListening(settings.token_expired_time);
+				this.inactivityService.revalidation(settings.token_expired_time);
 			}
 		});
 	}
