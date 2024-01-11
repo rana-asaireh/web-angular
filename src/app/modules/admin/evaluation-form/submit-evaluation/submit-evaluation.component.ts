@@ -110,7 +110,6 @@ export class SubmitEvaluationComponent implements OnInit {
 				this.isLoading = true;
 				this.evaluationForm.create(evaluationFormData).subscribe(
 					() => {
-						this.isLoading = false;
 						this.toastService.show(
 							this.translate.instant('settings.evaluation_form.new_evaluation_form_added_successfully'),
 							{
@@ -119,7 +118,7 @@ export class SubmitEvaluationComponent implements OnInit {
 						);
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/evaluation-form']);
+							this.router.navigate(['/admin/evaluation-form/list']);
 						}, REDIRECT_AFTER_TIME);
 					},
 					_ => {
@@ -129,7 +128,6 @@ export class SubmitEvaluationComponent implements OnInit {
 			} else {
 				this.evaluationForm.update(evaluationFormData, this.evaluationFormId).subscribe(
 					() => {
-						this.isLoading = false;
 						this.toastService.show(
 							this.translate.instant('settings.evaluation_form.evaluation_form_updated_successfully'),
 							{
@@ -137,6 +135,7 @@ export class SubmitEvaluationComponent implements OnInit {
 							},
 						);
 						this.getEvaluationFormDetails();
+						this.isLoading = false;
 					},
 					_ => {
 						this.isLoading = false;

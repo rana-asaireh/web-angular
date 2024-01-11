@@ -50,6 +50,7 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 		},
 	});
 	layoutId = '';
+	isLoading = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -138,15 +139,21 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			active: this.formGroup.value.active || false,
 			variables: this.layoutVariables,
 		};
-		this.evaluationFormLayoutService.createLayout(evaluationFormLayout).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('settings.theme.evaluation_form_layout_created_successfully'),
-				{ classname: 'bg-success text-light' },
-			);
-			setTimeout(() => {
-				this.router.navigate(['/admin/evaluation-form/layout']);
-			}, REDIRECT_AFTER_TIME);
-		});
+		this.isLoading = true;
+		this.evaluationFormLayoutService.createLayout(evaluationFormLayout).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.theme.evaluation_form_layout_created_successfully'),
+					{ classname: 'bg-success text-light' },
+				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/evaluation-form/layout']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	updateEvaluationFormLayout(id: string): void {
@@ -156,14 +163,20 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 			active: this.formGroup.value.active || false,
 			variables: this.layoutVariables,
 		};
-		this.evaluationFormLayoutService.updateLayout(id, layoutData).subscribe(() => {
-			this.toastService.show(
-				this.translateService.instant('settings.theme.evaluation_form_layout_updated_successfully'),
-				{ classname: 'bg-success text-light' },
-			);
-			setTimeout(() => {
-				this.router.navigate(['/admin/evaluation-form/layout']);
-			}, REDIRECT_AFTER_TIME);
-		});
+		this.isLoading = true;
+		this.evaluationFormLayoutService.updateLayout(id, layoutData).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant('settings.theme.evaluation_form_layout_updated_successfully'),
+					{ classname: 'bg-success text-light' },
+				);
+				setTimeout(() => {
+					this.router.navigate(['/admin/evaluation-form/layout']);
+				}, REDIRECT_AFTER_TIME);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 }

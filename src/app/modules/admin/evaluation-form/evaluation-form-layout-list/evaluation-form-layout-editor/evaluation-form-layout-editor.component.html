@@ -56,6 +56,7 @@
 			(clicked)="preview()"
 			class="w-lg-100"
 			[block]="true"
+			[disabled]="isLoading"
 		>
 		</hyr-button>
 		<hyr-button
@@ -63,6 +64,7 @@
 			(clicked)="onSave()"
 			class="w-lg-100"
 			[block]="true"
+			[disabled]="isLoading"
 		></hyr-button>
 	</div>
 </div>
