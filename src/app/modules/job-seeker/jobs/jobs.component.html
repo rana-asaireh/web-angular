@@ -5,7 +5,7 @@
 	<li ngbNavItem domId="/job-seeker/jobs/my-jobs">
 		<a ngbNavLink routerLink="my-jobs">{{ 'job_seeker.my_jobs' | translate }}</a>
 	</li>
-	<li ngbNavItem domId="/job-seeker/jobs/suggested-jobs">
+	<li *ngIf="showJobSuggestions" ngbNavItem domId="/job-seeker/jobs/suggested-jobs">
 		<a ngbNavLink routerLink="suggested-jobs">{{ 'job_seeker.suggested_jobs' | translate }}</a>
 	</li>
 </ul>
