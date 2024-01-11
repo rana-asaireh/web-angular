@@ -744,6 +744,7 @@ export class JobAnalyticsComponent implements OnInit {
 			},
 			'recruitment_conversions',
 		);
+		this.generateSectionsParams();
 	}
 
 	resetSearch(): void {
