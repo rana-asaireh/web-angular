@@ -36,12 +36,9 @@
 			<div class="row d-flex flex-wrap" *ngIf="!stageDetails?.fixed">
 				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4">
 					<div class="d-flex justify-content-between pb-2">
-						<span class="align-self-center"
-							>{{ 'settings.stages_builder.associated_action' | translate
-							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
-								*</span
-							></span
-						>
+						<span class="align-self-center">{{
+							'settings.stages_builder.associated_action' | translate
+						}}</span>
 						<hyr-form-input
 							[input]="canBeSkipped"
 							[form]="form"
