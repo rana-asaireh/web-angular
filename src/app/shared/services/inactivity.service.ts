@@ -1,5 +1,3 @@
-// inactivity.service.ts
-
 import { Injectable } from '@angular/core';
 import { Subscription, fromEvent } from 'rxjs';
 import { CurrentUserService } from './current-user/current-user.service';
@@ -13,24 +11,24 @@ export class InactivityService {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	clickListening(tokenExpirdTime: number) {
+	clickListening(ExpirdTokenTime: number) {
 		const documentClickObservable = fromEvent(document, 'click');
 		this.documentClickSubscription = documentClickObservable.subscribe(() => {
-			this.checkLastActivity(tokenExpirdTime);
+			this.validateUserLastActivity(ExpirdTokenTime);
 		});
 	}
 
-	revalidation(tokenExpirdTime: number) {
+	tabChangeRevalidation(ExpirdTokenTime: number) {
 		const documentClickObservable = fromEvent(document, 'visibilitychange');
 		this.documentVisibilityChangeSubscription = documentClickObservable.subscribe(() => {
-			this.checkLastActivity(tokenExpirdTime);
+			this.validateUserLastActivity(ExpirdTokenTime);
 		});
 	}
 
-	checkLastActivity(tokenExpirdTime: number) {
+	validateUserLastActivity(ExpirdTokenTime: number) {
 		const currentTime = new Date().getTime();
 		const lastActivityTime = JSON.parse(localStorage.getItem('lastActivityTime') as any);
-		if ((lastActivityTime && currentTime - lastActivityTime > 1000 * tokenExpirdTime * 60) || !lastActivityTime) {
+		if ((lastActivityTime && currentTime - lastActivityTime > 1000 * ExpirdTokenTime * 60) || !lastActivityTime) {
 			this.stopListening();
 		} else {
 			localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));

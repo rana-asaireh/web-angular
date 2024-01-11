@@ -24,7 +24,7 @@ export class JobSeekerLayoutComponent implements OnInit {
 			if (settings.token_refresh_enabled) {
 				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
 				this.inactivityService.clickListening(settings.token_expiry_time);
-				this.inactivityService.revalidation(settings.token_expiry_time);
+				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
 			}
 		});
 	}
