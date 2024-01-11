@@ -583,7 +583,6 @@ export class AuthService {
 	}
 
 	encryptValue(data: { value: string; cryptoSettings: CryptoSettings }): string {
-		console.log(data.value);
 		return crypto
 			.publicEncrypt(
 				{

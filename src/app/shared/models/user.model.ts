@@ -117,10 +117,6 @@ export interface CryptoSettings {
 	__v: number;
 }
 
-export interface PublicKey {
-	type: string;
-	data: Buffer;
-}
 export interface MicrosoftUserAuthentication {
 	access_token: string;
 	refresh_token: string;
