@@ -623,7 +623,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	disableRefresherToken: DynamicInput = {
-		key: 'disable_refresher_token',
+		key: 'token_refresh_enabled',
 		label: 'technical_settings.session_timeout_controls',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1077,7 +1077,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 	defaultNumberOfTimeTokenExpired: DynamicInput = {
-		key: 'token_expired_time',
+		key: 'token_expiry_time',
 		label: 'technical_settings.token_expired_time_in_minutes',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		answer: ['60'],
@@ -1308,8 +1308,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
 			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
 			formValue.login_and_signup_section_visibility = websiteSettings?.login_and_signup_section_visibility;
-			formValue.disable_refresher_token = websiteSettings?.disable_refresher_token;
-			this.defaultNumberOfTimeTokenExpired.answer = [websiteSettings?.token_expired_time?.toString() || '60'];
+			formValue.token_refresh_enabled = websiteSettings?.token_refresh_enabled;
+			this.defaultNumberOfTimeTokenExpired.answer = [websiteSettings?.token_expiry_time?.toString() || '60'];
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
@@ -1342,7 +1342,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
 			formValue.allow_skip_evaluation_question = websiteSettings.allow_skip_evaluation_question;
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
-			formValue.token_expired_time = websiteSettings.token_expired_time;
+			formValue.token_expiry_time = websiteSettings.token_expiry_time;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
 			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
 
@@ -1651,7 +1651,7 @@ export class SettingsFormComponent implements OnInit {
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
 				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
 				login_and_signup_section_visibility: this.formGroup.value.login_and_signup_section_visibility,
-				disable_refresher_token: !!this.formGroup.value.disable_refresher_token,
+				token_refresh_enabled: !!this.formGroup.value.token_refresh_enabled,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
@@ -1729,8 +1729,8 @@ export class SettingsFormComponent implements OnInit {
 					.upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required: this.formGroup.value
 					.evaluation_form_general_comments_required,
-				token_expired_time: !!this.formGroup.value.disable_refresher_token
-					? this.formGroup.value.token_expired_time
+				token_expiry_time: !!this.formGroup.value.token_refresh_enabled
+					? this.formGroup.value.token_expiry_time
 					: 60,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {

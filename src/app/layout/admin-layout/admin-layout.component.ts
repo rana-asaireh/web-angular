@@ -11,10 +11,10 @@ export class AdminLayoutComponent implements OnInit {
 	constructor(private websiteSettingsService: WebsiteSettingsService, private inactivityService: InactivityService) {}
 	ngOnInit(): void {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			if (settings.disable_refresher_token) {
+			if (settings.token_refresh_enabled) {
 				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-				this.inactivityService.startListening(settings.token_expired_time);
-				this.inactivityService.revalidation(settings.token_expired_time);
+				this.inactivityService.clickListening(settings.token_expiry_time);
+				this.inactivityService.revalidation(settings.token_expiry_time);
 			}
 		});
 	}

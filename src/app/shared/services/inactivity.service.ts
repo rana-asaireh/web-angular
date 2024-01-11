@@ -13,31 +13,28 @@ export class InactivityService {
 
 	constructor(private currentUserService: CurrentUserService) {}
 
-	startListening(tokenExpirdTime: number) {
+	clickListening(tokenExpirdTime: number) {
 		const documentClickObservable = fromEvent(document, 'click');
 		this.documentClickSubscription = documentClickObservable.subscribe(() => {
-			const currentTime = new Date().getTime();
-			const lastActivityTime = JSON.parse(localStorage.getItem('lastActivityTime') as any);
-			if (lastActivityTime && currentTime - lastActivityTime > 1000 * tokenExpirdTime * 60) {
-				this.stopListening();
-			} else {
-				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-			}
+			this.checkLastActivity(tokenExpirdTime);
 		});
 	}
 
 	revalidation(tokenExpirdTime: number) {
 		const documentClickObservable = fromEvent(document, 'visibilitychange');
 		this.documentVisibilityChangeSubscription = documentClickObservable.subscribe(() => {
-			const currentTime = new Date().getTime();
-			const lastActivityTime = JSON.parse(localStorage.getItem('lastActivityTime') as any);
-			if (
-				(lastActivityTime && currentTime - lastActivityTime > 1000 * tokenExpirdTime * 60) ||
-				!lastActivityTime
-			) {
-				this.stopListening();
-			}
+			this.checkLastActivity(tokenExpirdTime);
 		});
+	}
+
+	checkLastActivity(tokenExpirdTime: number) {
+		const currentTime = new Date().getTime();
+		const lastActivityTime = JSON.parse(localStorage.getItem('lastActivityTime') as any);
+		if ((lastActivityTime && currentTime - lastActivityTime > 1000 * tokenExpirdTime * 60) || !lastActivityTime) {
+			this.stopListening();
+		} else {
+			localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+		}
 	}
 
 	stopListening() {

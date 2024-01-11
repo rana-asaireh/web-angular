@@ -206,7 +206,7 @@
 				</div>
 				<div class="mb-2 d-flex">
 					<hyr-dynamic-input-painter
-						*ngIf="formGroup.value?.disable_refresher_token"
+						*ngIf="formGroup.value?.token_refresh_enabled"
 						[formGroup]="formGroup"
 						[inputData]="defaultNumberOfTimeTokenExpired"
 					></hyr-dynamic-input-painter>
