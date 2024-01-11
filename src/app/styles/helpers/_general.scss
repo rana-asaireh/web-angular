@@ -190,7 +190,7 @@
 		}
 		.nav-link.active {
 			background-color: unset !important;
-			color: $primary !important;
+			color: var(--primary) !important;
 			font-weight: 500 !important;
 		}
 		.nav-link {
