@@ -15,11 +15,14 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { Router } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { InactivityService } from '@shared/services/inactivity.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AuthService {
+	websiteSettings!: WebsiteSettings;
 	httpOptions = {
 		headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 	};
@@ -36,6 +39,8 @@ export class AuthService {
 		private localStorageService: LocalStorageService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private inactivityService: InactivityService,
 	) {}
 
 	/**
@@ -527,6 +532,13 @@ export class AuthService {
 	onLoginPassed(returnUrl?: string): void {
 		this.notificationService.initializeSocket();
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+			if (settings.token_refresh_enabled) {
+				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+				this.inactivityService.clickListening(settings.token_expiry_time);
+				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
+			}
+		});
 		if (returnUrl) {
 			this.router.navigate([returnUrl]).then(
 				success => {
