@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 import { IN_CHARGE } from '@shared/constants/users';
@@ -130,10 +130,27 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 			this.medicalCheckupHospitalCustomEmail.options = this.customEmailsOptions;
 			this.inchargeCandidateLevel2CandidateCustomEmail.options = this.customEmailsOptions;
 			if (this.itemObject) {
+				this.initializeFormData();
 				this.patchValue(this.itemObject);
 			}
 			this.keyReference = Math.random();
 		}
+	}
+
+	initializeFormData(): void {
+		this.form.addControl('shared_with_agency_custom_email', new FormControl(''));
+		this.form.addControl('move_next_stage_incharge_custom_email', new FormControl(''));
+		this.form.addControl('move_next_stage_incharge_second_Level_custom_email', new FormControl(''));
+		this.form.addControl('move_next_stage_candidate_custom_email', new FormControl(''));
+		this.form.addControl('medical_checkup_hospital_custom_email', new FormControl(''));
+		this.form.addControl('medical_checkup_candidate_custom_email', new FormControl(''));
+		this.form.addControl('agency_custom_email_enabled', new FormControl(''));
+		this.form.addControl('incharge_custom_email_enabled', new FormControl(''));
+		this.form.addControl('incharge_level2_custom_email_enabled', new FormControl(''));
+		this.form.addControl('incharge_candidate_custom_email_enabled', new FormControl(''));
+		this.form.addControl('medical_checkup_cutom_email_enabled', new FormControl(''));
+		this.form.addControl('incharge_candidate_level2_custom_email_enabled', new FormControl(''));
+		this.form.addControl('incharge_level2_candidate_custom_email', new FormControl(''));
 	}
 
 	patchValue(itemObject: CheckListItem): void {
@@ -180,19 +197,26 @@ export class CustomEmailsChecklistComponent implements OnChanges {
 				emailAction.send_to === USER_ACTION.CANDIDATE,
 		)?.email_list?.[0]?.email as AlertTemplate;
 		this.form?.patchValue({
+			incharge_candidate_custom_email_enabled: !!moveToNextStageCandidateCustomEmail,
+			incharge_candidate_level2_custom_email_enabled: !!incharegeLevel2CandidateCustomEmail,
 			incharge_custom_email_enabled: !!inchargeCustomEmail,
 			incharge_level2_custom_email_enabled: !!inchargeLevel2CustomEmail,
-			move_next_stage_incharge_custom_email: inchargeCustomEmail?._id,
-			move_next_stage_incharge_second_Level_custom_email: secondInchargeCustomEmail?._id,
-			move_next_stage_candidate_custom_email: moveToNextStageCandidateCustomEmail?._id,
-			agency_custom_email_enabled: !!sharedWithAgencyCustomEmail,
-			shared_with_agency_custom_email: sharedWithAgencyCustomEmail?._id,
 			medical_checkup_cutom_email_enabled: !!(
 				medicalCheckupHospitalCustomEmail || medicalCheckupCandidateCustomEmail
 			),
-			medical_checkup_hospital_custom_email: medicalCheckupHospitalCustomEmail?._id,
-			medical_checkup_candidate_custom_email: medicalCheckupCandidateCustomEmail?._id,
-			incharge_level2_candidate_custom_email: incharegeLevel2CandidateCustomEmail?._id,
+			agency_custom_email_enabled: !!sharedWithAgencyCustomEmail,
+			move_next_stage_incharge_custom_email: inchargeCustomEmail?._id || inchargeCustomEmail,
+			move_next_stage_incharge_second_Level_custom_email:
+				secondInchargeCustomEmail?._id || secondInchargeCustomEmail,
+			move_next_stage_candidate_custom_email:
+				moveToNextStageCandidateCustomEmail?._id || moveToNextStageCandidateCustomEmail,
+			shared_with_agency_custom_email: sharedWithAgencyCustomEmail?._id || sharedWithAgencyCustomEmail,
+			medical_checkup_hospital_custom_email:
+				medicalCheckupHospitalCustomEmail?._id || medicalCheckupHospitalCustomEmail,
+			medical_checkup_candidate_custom_email:
+				medicalCheckupCandidateCustomEmail?._id || medicalCheckupCandidateCustomEmail,
+			incharge_level2_candidate_custom_email:
+				incharegeLevel2CandidateCustomEmail?._id || incharegeLevel2CandidateCustomEmail,
 		});
 		this.addCurrentOption(this.sharedWithAgencyCustomEmail, sharedWithAgencyCustomEmail);
 		this.addCurrentOption(this.moveNextStageInchargeCustomEmail, inchargeCustomEmail);
