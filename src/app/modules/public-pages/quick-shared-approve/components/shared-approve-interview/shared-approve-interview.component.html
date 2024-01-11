@@ -13,7 +13,7 @@
 					<div>
 						<span class="text-color text-truncate-sm-one-line"
 							>{{ 'talent_acquisition.for_the_position_of' | translate }}:
-							<span class="text-info text-capitalize tooltip-sm-none" [ngbTooltip]="interviewTitle">
+							<span class="text-capitalize tooltip-sm-none" [ngbTooltip]="interviewTitle">
 								{{ interviewTitle }}</span
 							></span
 						>
@@ -91,7 +91,7 @@
 						</p>
 					</div>
 					<div class="mt-3 mb-3 mb-md-0" *ngIf="interviewers?.length">
-						<p class="font-weight-bold mb-2">{{ 'talent_acquisition.interviewer' | translate }}</p>
+						<p class="font-weight-bold mb-2">{{ 'talent_acquisition.interviewer_v2' | translate }}</p>
 						<hyr-name-container [names]="interviewers" background="bg-gold-100"></hyr-name-container>
 					</div>
 				</div>

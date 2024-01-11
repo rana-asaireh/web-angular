@@ -353,7 +353,7 @@
         "no_hiring_manager_for_job": "There are no hiring managers for this job",
         "no_ recruiter_for_job": "There are no recruiters for this job",
         "recruiter(s)":"Recruiter(s)",
-        "hiring_manager(s)":"Hiring Manager(s)",
+        "hiring_manager_v2(s)":"Hiring Manager(s)",
         "relates_to":"Relates to",
         "expires_on" :"Expires on",
         "posted_on":"Posted on",

@@ -31,7 +31,6 @@ import { UTCToTimezone } from '@shared/utilities/dates';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { DAYS_OF_WEEK } from '@shared/constants/general';
 import { INTERVIEW_CHANNEL, INTERVIEW_TIME_TYPE, RESCHEDULE_INTERVIEW_STATUS } from '@shared/constants/stages';
-import { LocationsService } from 'src/app/modules/admin/dropdown-values/locations/locations.service';
 import spacetime from 'spacetime';
 import { Admin } from '@shared/models/job-post.model';
 import { getClickableLink } from '@shared/utilities/url';
@@ -104,7 +103,6 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		private processFilterService: ProcessFiltersService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private interviewService: InterviewService,
-		public locationsService: LocationsService,
 	) {
 		this.localizedDatePipe = new LocalizedDatePipe(translate);
 	}
