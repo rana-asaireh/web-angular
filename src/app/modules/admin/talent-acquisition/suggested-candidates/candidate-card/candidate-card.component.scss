@@ -2,6 +2,18 @@
 
 .profile-image {
 	width: 108px;
+	max-height: 108px;
+	@media (min-width: $md) {
+		width: 216px;
+		max-height: 216px;
+	}
+	> img {
+		object-fit: cover;
+	}
+}
+
+.profile-image-default {
+	width: 108px;
 	min-height: 108px;
 	@media (min-width: $md) {
 		width: 216px;
@@ -11,7 +23,6 @@
 		object-fit: cover;
 	}
 }
-
 .candidate-card-item {
 	border-width: 0;
 	@media (min-width: $lg) and (max-width: $xl) {
