@@ -12,6 +12,7 @@
 			<span
 				class="text-primary cursor-pointer text-underlined ml-md-1 col-auto px-0"
 				(click)="viewProfile(applicantData._id)"
+				*ngIf="canViewProfile"
 			>
 				{{ 'talent_acquisition.view_profile' | translate }}</span
 			>
