@@ -183,32 +183,49 @@ export class TemplatesContainerComponent implements OnInit {
 			request.action = formValue.action;
 			request.category = CUSTOM_EMAIL_KEY;
 		} else {
-			type = 'updateEmailTemplate';
+			type = alertType === ALERT_TYPE.EMAIL ? 'updateEmailTemplate' : 'updateNotificationTemplate';
 			if (!alertTemplateData.pre_defined) {
 				request.name = formValue.name;
 				request.action = formValue.action;
 			}
 		}
-		this.alertTemplatesService[type](request).subscribe(
-			(alertTemplate: AlertTemplate) => {
-				this.toastService.show(
-					this.translateService.instant(
-						!request?._id
-							? 'settings.email_templates.email_template_created_successfully'
-							: alertType === ALERT_TYPE.EMAIL
-							? 'settings.email_templates.email_template_updated_successfully'
-							: 'settings.notification_templates.notification_template_updated_successfully',
-					),
-					{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
-				);
-				this.isLoading = false;
-				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
-				this.getAlertTemplateDetails(alertTemplate._id);
-			},
-			() => {
-				this.isLoading = false;
-			},
-		);
+		if (alertType === ALERT_TYPE.EMAIL) {
+			this.alertTemplatesService[type](request).subscribe(
+				(alertTemplate: AlertTemplate) => {
+					this.toastService.show(
+						this.translateService.instant(
+							!request?._id
+								? 'settings.email_templates.email_template_created_successfully'
+								: 'settings.email_templates.email_template_updated_successfully',
+						),
+						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					);
+					this.isLoading = false;
+					this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
+					this.getAlertTemplateDetails(alertTemplate._id);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+		} else {
+			this.alertTemplatesService[type](request).subscribe(
+				(alertTemplate: AlertTemplate) => {
+					this.toastService.show(
+						this.translateService.instant(
+							'settings.notification_templates.notification_template_updated_successfully',
+						),
+						{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
+					);
+					this.isLoading = false;
+					this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
+					this.getAlertTemplateDetails(alertTemplate._id);
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
+		}
 	}
 
 	resetAllTemplates(): void {

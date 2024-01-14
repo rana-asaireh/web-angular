@@ -21,6 +21,8 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	canUpdate = false;
 	smsTemplateVariables: string[] = [];
+	@Input() selectedLanguage!: string;
+	@Output() selectedLanguageChange = new EventEmitter<string>();
 	smsEnabled: InputBase<boolean> = new Checkbox({
 		key: 'sms_enabled',
 		label: '',
@@ -61,14 +63,6 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 			if (!this.formGroup.controls.sms_enabled) {
 				this.formGroup.addControl('sms_enabled', this.inputsGenerator.generateFormControl(this.smsEnabled));
 			}
-
-			this.formGroup.controls.sms_enabled.valueChanges.subscribe(value => {
-				if (!value) {
-					this.formGroup.controls.sms_content.disable();
-				} else {
-					this.formGroup.controls.sms_content.enable();
-				}
-			});
 		}
 	}
 
@@ -77,7 +71,9 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	}
 
 	fillFormData(): void {
-		this.formGroup.controls.sms_content?.patchValue(this.smsData?.sms_content);
+		this.formGroup.controls.sms_content?.patchValue(
+			this.smsData?.sms_translations?.[this.selectedLanguage]?.sms_content || '',
+		);
 		this.formGroup.controls.sms_enabled?.patchValue(this.smsData?.sms_enabled || false);
 		this.smsTemplateVariables =
 			this.smsData?.email_variables.map((variable: string) => {
@@ -86,10 +82,25 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 	}
 
 	onSubmit(): void {
-		this.formSubmitted.emit({
+		const updateData = {
+			...this.smsData,
 			_id: this.smsData?._id,
 			sms_content: this.formGroup.controls.sms_content.value,
 			sms_enabled: this.formGroup.controls.sms_enabled.value,
-		});
+		};
+		if (!updateData.sms_translations) {
+			updateData.sms_translations = {};
+		}
+		updateData.sms_translations[this.selectedLanguage] = {
+			...updateData.sms_translations[this.selectedLanguage],
+			sms_content: this.formGroup.controls.sms_content.value,
+		};
+		this.formSubmitted.emit(updateData);
+	}
+
+	changeLanguage(language: string): void {
+		this.selectedLanguage = language?.toUpperCase();
+		this.selectedLanguageChange.emit(this.selectedLanguage);
+		this.fillFormData();
 	}
 }

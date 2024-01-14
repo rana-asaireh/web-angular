@@ -179,11 +179,13 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		this.formGroup.controls.name?.patchValue(this.templateData?.name);
 		this.formGroup.controls.action?.patchValue(this.templateData?.action);
 		this.formGroup.controls.email_enabled?.patchValue(!!this.templateData.email_enabled);
-		this.formGroup.controls.notification_title?.patchValue(this.templateData.notification_title);
+		this.formGroup.controls.notification_title?.patchValue(
+			this.templateData?.notification_translations?.[this.selectedLanguage]?.notification_title || '',
+		);
 		this.formGroup.controls.notification_enabled?.patchValue(!!this.templateData.notification_enabled);
 		this.editorContent =
 			(this.alertType === ALERT_TYPE.NOTIFICATION
-				? this.templateData.notification_content
+				? this.templateData.notification_translations?.[this.selectedLanguage]?.notification_content || ''
 				: (this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '')) || '';
 		this.emailTemplateVariables = this.templateData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
@@ -253,9 +255,16 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			...this.templateData,
 		};
 		if (this.alertType === ALERT_TYPE.NOTIFICATION) {
-			updateData.notification_content = this.editorContent;
 			updateData.notification_enabled = this.formGroup.controls.notification_enabled?.value;
 			updateData.notification_title = this.formGroup.controls.notification_title?.value;
+			if (!updateData.notification_translations) {
+				updateData.notification_translations = {};
+			}
+			updateData.notification_translations[this.selectedLanguage] = {
+				...updateData.notification_translations[this.selectedLanguage],
+				notification_content: this.editorContent,
+				notification_title: this.formGroup.controls.notification_title?.value,
+			};
 		} else {
 			updateData.email_enabled = this.formGroup.controls.email_enabled?.value;
 			if (!updateData.translations) {

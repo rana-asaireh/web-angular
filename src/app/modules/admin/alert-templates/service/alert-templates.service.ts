@@ -42,6 +42,13 @@ export class AlertTemplatesService {
 		);
 	}
 
+	updateNotificationTemplate(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
+		return this.http.put<AlertTemplate>(
+			apiPaths.admin.alertTemplates.updateNotification.replace('{id}', emailTemplateData._id as string),
+			emailTemplateData,
+		);
+	}
+
 	createEmailTemplate(emailTemplateData: AlertTemplate): Observable<AlertTemplate> {
 		return this.http.post<AlertTemplate>(apiPaths.admin.alertTemplates.create, emailTemplateData);
 	}
