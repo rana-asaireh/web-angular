@@ -373,6 +373,7 @@
         "candidate_name": "Candidate Name",
         "immediately": "immediately",
         "org_structure_name_details":"{{orgStructureName}}'s Details",
-        "org_structure_level_number":"L{{num}}"
+        "org_structure_level_number":"L{{num}}",
+        "agencies":"Agencies"
     }
 }

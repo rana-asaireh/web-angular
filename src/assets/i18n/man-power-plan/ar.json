@@ -319,7 +319,8 @@
         "candidate_name": "اسم المرشح",
         "immediately": "على الفور",
         "org_structure_name_details":"تفاصيل {{orgStructureName}}",
-        "org_structure_level_number":"م{{num}}"
+        "org_structure_level_number":"م{{num}}",
+        "agencies":"وكالات"
 
     }
 }
