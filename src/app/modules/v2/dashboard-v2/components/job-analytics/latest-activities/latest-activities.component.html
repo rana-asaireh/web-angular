@@ -28,7 +28,15 @@
 						<div class="d-contents">
 							<div *ngIf="item?.comments?.comment" class="color-text font-weight-lighter d-contents">
 								<span *ngFor="let comment of item?.comments?.comment">
-									{{ comment | translate: { stageName: getCurrentStageName(item) } }}
+									{{
+										comment
+											| translate
+												: {
+														stageName: getCurrentStageName(item),
+														job_title: titleJobPost,
+														candidate_name: fullNameCandidate
+												  }
+									}}
 								</span>
 							</div>
 						</div>

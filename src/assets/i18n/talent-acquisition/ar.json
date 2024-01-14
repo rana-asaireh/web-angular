@@ -628,7 +628,7 @@
         "show_evaluation_form": "عرض استمارة التقييم",
         "no_evaluation_forms_for_this_candidate": " لا يوجد استمارات تقييم لهذا المرشح ",
         "view_uploaded_documents": "عرض الوثائق",
-        "view_more": "عرض المزيد",
+        "candidate_applied_to_job": "{{candidate_name}} قام بالتّقديم للوظيفة {{job_title}}",        "view_more": "عرض المزيد",
         "profile_shared": "مشاركة الملف الشخصي",
         "interview_created_successfully": "تمّ إنشاء المقابلة بنجاح",
         "updated_approvers": "تمّ تحديث المعتمدين",
