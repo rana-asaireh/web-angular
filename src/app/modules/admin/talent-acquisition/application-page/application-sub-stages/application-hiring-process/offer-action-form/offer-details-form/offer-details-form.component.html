@@ -251,8 +251,10 @@
 					[(activeId)]="activeOfferTypeTab"
 					*ngIf="withRoutingDoc"
 				>
-					<li ngbNavItem="offer_letter">
-						<a ngbNavLink>{{ stageName }}</a>
+					<li ngbNavItem="offer_letter text-capitalize">
+						<a ngbNavLink>
+							{{ 'talent_acquisition.offer_letter_stage' | translate: { stageName: stageName } }}
+						</a>
 					</li>
 					<li ngbNavItem="routing_doc">
 						<a ngbNavLink>{{ 'talent_acquisition.routing_doc' | translate }}</a>
