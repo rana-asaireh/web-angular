@@ -170,11 +170,11 @@ export class DashboardV2Service {
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isRecruiter()
 		) {
-			window.open(`/admin/talent-acquisition/application-details/${applicant_id}`);
+			window.open(`${getAlpha()}/admin/talent-acquisition/application-details/${applicant_id}`);
 		} else if (this.showApplicationsByHiringManager && this.currentUserService.isHiringManager()) {
-			window.open(`/admin/talent-acquisition/application/${job_id}`);
+			window.open(`${getAlpha()}/admin/talent-acquisition/application/${job_id}`);
 		} else {
-			window.open(`admin/man-power-plan/published-jobs`);
+			window.open(`${getAlpha()}/admin/man-power-plan/published-jobs`);
 		}
 	}
 	mapJobsDetailsToDashboardColumns(jobsDetails: ElasticResponse): DashboardTableRow[] {
