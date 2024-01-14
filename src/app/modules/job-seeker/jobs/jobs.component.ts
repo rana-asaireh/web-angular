@@ -8,7 +8,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class JobsComponent {
 	activeId = '/job-seeker/jobs';
-	showJobSuggestions = true;
+	showJobSuggestions = false;
 	constructor(public router: Router, private websiteSettingsService: WebsiteSettingsService) {
 		this.activeId = router.url.split('?')[0];
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
