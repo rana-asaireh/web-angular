@@ -3,7 +3,7 @@
 		class="flex-wrap flex-xl-nowrap no-gutters justify-content-between h-100 gap-2 pr-3"
 		[ngClass]="[mode === 'preview' ? 'd-none' : 'd-flex']"
 	>
-		<div class="col-12 col-xl-3">
+		<div class="col-12 col-xl-4 col-xxxl-3">
 			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 				<ng-template #itemTemplate>
 					<header
@@ -59,7 +59,7 @@
 			[withPadding]="true"
 			[showHeader]="true"
 			*ngIf="selectedAlertTemplate"
-			class="col-12 col-xl-9"
+			class="col-12 col-xl-8 col-xxxl-9"
 		>
 			<ng-template #headerTemplate>
 				<h5>{{ 'settings.email_templates.template_details' | translate }}</h5>
