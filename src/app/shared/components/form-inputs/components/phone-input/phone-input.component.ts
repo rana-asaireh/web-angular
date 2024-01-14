@@ -12,6 +12,7 @@ import {
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
+import { PhoneInputService } from './phone-input.service';
 
 @Component({
 	selector: 'hyr-phone-input',
@@ -34,7 +35,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges {
 	private privateIntlTelInput!: intlTelInput.Plugin;
 	MAX_FIELD_LENGTH = 16;
 
-	constructor() {
+	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -70,6 +71,11 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges {
 			});
 		});
 		this.lookupCountry();
+		this.phoneInputService.countyCodeObservable$.subscribe((initialized: boolean) => {
+			if (initialized) {
+				this.lookupCountry();
+			}
+		});
 	}
 
 	get intlTelInput(): intlTelInput.Plugin {
