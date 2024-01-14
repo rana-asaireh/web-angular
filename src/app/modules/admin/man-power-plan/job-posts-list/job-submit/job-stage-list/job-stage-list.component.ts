@@ -110,7 +110,6 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
 		if (changes.stageTemplate?.currentValue) {
-			this.loadStages(this.stageTemplate || '');
 			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
 			if (!stageTemplateExists) {
 				this.stagesBuilderService
@@ -130,6 +129,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 									...(this.stagesTemplate?.options || []),
 								],
 							};
+							this.loadStages(this.stageTemplate || '');
 						} else if (stageTemplateDoc.deleted && (!this.numberOfApplications || this.isCopy)) {
 							this.stageTemplateDeleted.emit();
 							this.stageList = [];
