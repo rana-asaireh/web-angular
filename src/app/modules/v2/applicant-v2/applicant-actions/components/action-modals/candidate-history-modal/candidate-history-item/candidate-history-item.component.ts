@@ -66,9 +66,11 @@ export class CandidateHistoryItemComponent implements OnInit {
 		if (isString(comment?.comment)) {
 			return this.translateService.instant(comment.comment);
 		} else {
-			const arrayOfComments = comment.comment.map((item: string) =>
-				this.translateService.instant(item, { stageName: this.translateField(stageName) }),
-			);
+			const arrayOfComments = comment?.comment.map((item: string) => {
+				if (item) {
+					return this.translateService.instant(item, { stageName: this.translateField(stageName) });
+				}
+			});
 			return arrayOfComments.join(' ');
 		}
 	}
