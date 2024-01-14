@@ -748,6 +748,9 @@
          "passcode":"رمز المرور",
          "interview_time_confirmation": "تاكيد وقت المقابلة",
          "recruiter(s)":"مسؤول(و) التوظيف",
-         "last_seen_key": "آخر ظهور"
+         "last_seen_key": "آخر ظهور",
+         "set_reminder_v2":"اضافة تذكير",
+         "update_reminder_v2": "تحديث التذكير"
+
         }
 }
