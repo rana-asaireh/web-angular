@@ -68,10 +68,12 @@ export class AppComponent implements OnInit {
 		this.phoneInputService.lookupCurrentCountry().subscribe(
 			(result: { country: string }) => {
 				localStorage.setItem('countryCode', result.country);
+				this.phoneInputService.countyCodeObservable$.next(true);
 			},
 			() => {
 				if (this.websiteSettings?.phone_default_country) {
 					localStorage.setItem('countryCode', this.websiteSettings?.phone_default_country?.iso_code || '');
+					this.phoneInputService.countyCodeObservable$.next(true);
 				}
 			},
 		);
