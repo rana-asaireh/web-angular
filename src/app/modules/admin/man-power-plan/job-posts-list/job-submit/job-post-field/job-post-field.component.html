@@ -41,6 +41,7 @@
 			[ngClass]="(field && field.children && field.children[index].classes) || ''"
 			[datepickerDisabled]="(field && field.disabled) || false"
 			(dateUpdated)="dateUpdated.emit($event)"
+			[keyReference]="schema?.keyReference"
 		>
 		</hyr-form-input>
 	</div>

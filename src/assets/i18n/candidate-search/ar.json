@@ -34,6 +34,7 @@
 		"status": "الحالة",
 		"function": "الوظيفة",
 		"sub_function": "الوظيفة الفرعية",
+		"duty": "المهمة",
 		"position": "اخر منصب وظيفي",
 		"grade": "الدرجة",
 		"current_project": "المشروع الحالي",

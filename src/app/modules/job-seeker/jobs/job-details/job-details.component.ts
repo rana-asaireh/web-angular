@@ -16,7 +16,7 @@ import { Language } from '@shared/models/languages.model';
 import { MetaService } from '@shared/services/meta.service';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { JOB_DETAILS_FIELDS, JOB_STATUS } from '@shared/constants/jobs';
@@ -292,10 +292,7 @@ export class JobDetailsComponent implements OnInit {
 			return false;
 		}
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]) {
-			return false;
-		}
-		return true;
+		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label]);
 	}
 
 	checkFieldIfExists(item: any): boolean {
@@ -305,11 +302,7 @@ export class JobDetailsComponent implements OnInit {
 		}
 
 		// check for hidden field
-		if (this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false) {
-			return false;
-		}
-
-		return true;
+		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false);
 	}
 
 	// formatDropDownList(): void {

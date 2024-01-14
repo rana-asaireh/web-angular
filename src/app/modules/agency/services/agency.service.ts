@@ -3,7 +3,14 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
+import {
+	Agency,
+	AgencyDocument,
+	AgencyDocuments,
+	AgencyStatistics,
+	BulkCVObject,
+	CandidateData,
+} from '@shared/models/agency.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -310,8 +317,7 @@ export class AgencyService {
 		const newRow = {};
 		const fields = !agencyCandidateProtectedWorkFlow ? this.fieldsMap : this.agencyCandidateFieldsMap;
 		Object.keys(fields).map(key => {
-			const text = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
-			newRow[key] = text;
+			newRow[key] = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
 			if (key === 'job_post') {
 				newRow[key] = jobPostId;
 			} else if (key === 'cvs' || key === 'certificates') {
@@ -370,8 +376,8 @@ export class AgencyService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	getDocuments(id: string): Observable<AgencyDocument[]> {
-		return this.http.get(apiPaths.agency.documents.getAll.replace('{id}', id)) as Observable<AgencyDocument[]>;
+	getDocuments(id: string, params: { [param: string]: string | number }): Observable<AgencyDocuments> {
+		return this.http.get<AgencyDocuments>(apiPaths.agency.documents.getAll.replace('{id}', id), { params });
 	}
 
 	createDocument(document: AgencyDocument): Observable<AgencyDocument> {

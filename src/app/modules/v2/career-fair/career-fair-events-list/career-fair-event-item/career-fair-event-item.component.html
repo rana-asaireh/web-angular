@@ -14,7 +14,7 @@
 		>
 		</hyr-button>
 		<hyr-button
-			*ngIf="canDelete"
+			*ngIf="canDelete && showDeleteButton"
 			[icon]="event.deleted ? 'history' : 'delete'"
 			classes="primary-border px-1 fs-16 btn-sm text-danger"
 			(clicked)="deleteEvent()"

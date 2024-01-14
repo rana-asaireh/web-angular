@@ -26,11 +26,13 @@ export class SharedButtonsComponent implements OnInit {
 	@Input() jobApplication!: Applicant;
 	@Input() isSharedProfile = false;
 	@Input() canViewEvaluationForms = false;
+
 	canViewApplicationDocuments = false;
+	hasTeamFeedsPermission = false;
 
 	constructor(
 		private router: Router,
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
 		private currentUserService: CurrentUserService,
@@ -50,6 +52,7 @@ export class SharedButtonsComponent implements OnInit {
 		this.canViewApplicationDocuments = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
 		);
+		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}
 
 	viewProfile(userId: string): void {

@@ -40,8 +40,8 @@ export const apiPaths = {
 		toggleUser: environment.apiPath + '/users/switch',
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
-			login: environment.apiPath + '/auth/saml-login'
-		}
+			login: environment.apiPath + '/auth/saml-login',
+		},
 	},
 	admin: {
 		users: {
@@ -349,7 +349,6 @@ export const apiPaths = {
 		},
 		jobExtraFields: {
 			getAll: `${environment.apiPath}/job-extra-fields/`,
-			findOne: `${environment.apiPath}/job-extra-fields/find-one`,
 			getItem: `${environment.apiPath}/job-extra-fields/{id}`,
 			create: `${environment.apiPath}/job-extra-fields/`,
 			update: `${environment.apiPath}/job-extra-fields/{id}`,
