@@ -52,7 +52,8 @@
 					[ngClass]="{
 						'border-bottom':
 							jobPost?.basic_details?.recruiters?.length ||
-							jobPost?.basic_details?.hiring_managers?.length
+							jobPost?.basic_details?.hiring_managers?.length ||
+							jobPost?.shared_with?.length
 					}"
 				>
 					<div class="mb-1 text-color">
@@ -100,6 +101,20 @@
 								<hyr-name-container
 									background="bg-primary-100"
 									[names]="[recruiter.first_name + ' ' + recruiter.last_name]"
+								></hyr-name-container>
+							</div>
+						</div>
+					</div>
+
+					<div class="text-left mt-3" *ngIf="jobPost?.shared_with?.length">
+						<div class="text-capitalize font-weight-bold fs-16 mt-3 mb-2">
+							{{ 'man_power_plan.agencies' | translate }}
+						</div>
+						<div class="d-flex flex-wrap row-gap-1">
+							<div *ngFor="let sharedWithObject of jobPost?.shared_with">
+								<hyr-name-container
+									background="bg-info-5"
+									[names]="[sharedWithObject.agency.name]"
 								></hyr-name-container>
 							</div>
 						</div>
