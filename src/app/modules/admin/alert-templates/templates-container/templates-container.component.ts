@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormGroup, Validators } from '@angular/forms';
 import { AlertTemplatesService } from '../service/alert-templates.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -21,13 +21,14 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { StageAction } from '@shared/models/stages.model';
 import { StagesBuilderService } from '../../stages-builder/stages-builder.service';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 
 @Component({
 	selector: 'hyr-templates-container',
 	templateUrl: './templates-container.component.html',
 	styleUrls: ['./templates-container.component.scss'],
 })
-export class TemplatesContainerComponent implements OnInit {
+export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	mode = 'edit';
 	smsFormGroup: FormGroup = new FormGroup({});
 	formGroup: FormGroup = new FormGroup({});
@@ -68,10 +69,12 @@ export class TemplatesContainerComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private stageBuilderService: StagesBuilderService,
+		private mainNavService: MainNavMenuService,
 	) {}
 
 	ngOnInit(): void {
 		this.currentSystemLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.mainNavService.hideSlider = true;
 		this.getAlertTemplatesList();
 		this.getWebsiteSettings();
 		this.initRoles();
@@ -299,5 +302,9 @@ export class TemplatesContainerComponent implements OnInit {
 					this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
 				});
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.mainNavService.hideSlider = false;
 	}
 }
