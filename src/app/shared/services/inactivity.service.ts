@@ -12,14 +12,14 @@ export class InactivityService {
 	constructor(private currentUserService: CurrentUserService) {}
 
 	clickListening(ExpirdTokenTime: number) {
-		const documentClickObservable = fromEvent(document, 'click');
+		const documentClickObservable = fromEvent(window, 'click');
 		this.documentClickSubscription = documentClickObservable.subscribe(() => {
 			this.validateUserLastActivity(ExpirdTokenTime);
 		});
 	}
 
 	tabChangeRevalidation(ExpirdTokenTime: number) {
-		const documentClickObservable = fromEvent(document, 'visibilitychange');
+		const documentClickObservable = fromEvent(window, 'visibilitychange');
 		this.documentVisibilityChangeSubscription = documentClickObservable.subscribe(() => {
 			this.validateUserLastActivity(ExpirdTokenTime);
 		});

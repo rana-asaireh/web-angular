@@ -30,6 +30,7 @@ import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 import {
 	DEFAULT_EVALUATION_FORM_SCORE,
 	SERVICE_PROVIDER_GROUPS,
+	SESSION_TIMEOUT_PERIOD,
 	TOAST_DEFAULT_DELAY,
 	URL_REGEX,
 } from '@shared/constants/general';
@@ -1080,7 +1081,7 @@ export class SettingsFormComponent implements OnInit {
 		key: 'token_expiry_time',
 		label: 'technical_settings.token_expired_time_in_minutes',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		answer: ['60'],
+		answer: [SESSION_TIMEOUT_PERIOD.toString + ''],
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
 		},
@@ -1309,7 +1310,9 @@ export class SettingsFormComponent implements OnInit {
 			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
 			formValue.login_and_signup_section_visibility = websiteSettings?.login_and_signup_section_visibility;
 			formValue.token_refresh_enabled = websiteSettings?.token_refresh_enabled;
-			this.defaultNumberOfTimeTokenExpired.answer = [websiteSettings?.token_expiry_time?.toString() || '60'];
+			this.defaultNumberOfTimeTokenExpired.answer = [
+				websiteSettings?.token_expiry_time?.toString() || SESSION_TIMEOUT_PERIOD + '',
+			];
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
@@ -1731,7 +1734,7 @@ export class SettingsFormComponent implements OnInit {
 					.evaluation_form_general_comments_required,
 				token_expiry_time: !!this.formGroup.value.token_refresh_enabled
 					? this.formGroup.value.token_expiry_time
-					: 60,
+					: SESSION_TIMEOUT_PERIOD,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
