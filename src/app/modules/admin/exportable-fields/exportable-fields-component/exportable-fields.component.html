@@ -4,7 +4,9 @@
 			{{ 'settings.exportable_fields.' + type + '_exportable_fields' | translate }}
 		</h2>
 	</div>
-	<hyr-spinner *ngIf="!includedList.length && !excludeList.length"></hyr-spinner>
+	<div class="pt-4" *ngIf="!includedList.length && !excludeList.length">
+		<hyr-spinner></hyr-spinner>
+	</div>
 	<div *ngIf="includedList.length || excludeList.length" class="row d-flex justify-content-between py-4">
 		<div class="col-12 col-md-6 px-3 px-md-2 text-left">
 			<div class="justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2">
