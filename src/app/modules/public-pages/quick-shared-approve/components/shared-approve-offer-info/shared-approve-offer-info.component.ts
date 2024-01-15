@@ -19,6 +19,7 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	@Input() currentStageName!: string;
 	@Input() offerStage?: Stage;
 	@Input() currentLang!: string;
+	@Input() showLastOrgUnit = false;
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
 	constructor(private router: Router) {}
