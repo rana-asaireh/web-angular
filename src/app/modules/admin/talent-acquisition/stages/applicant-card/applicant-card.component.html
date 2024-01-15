@@ -14,10 +14,7 @@
 					[applicantData]="applicantData"
 					[jobDetails]="jobDetails"
 					(tagsAdded)="generateTags($event)"
-					(applicationRated)="reloadApplication.emit()"
-					(applicationRanked)="reloadApplication.emit()"
-					(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
-					(searchSubmitted)="reloadApplication.emit()"
+					(applicationUpdated)="reloadApplication.emit($event)"
 				></hyr-applicant-actions-list>
 				<span
 					class="text-primary font-weight-bold current-stage-container w-lg-100 text-truncate-lg-one-line text-wrap tooltip-lg-none"

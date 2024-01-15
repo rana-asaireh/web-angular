@@ -150,6 +150,10 @@
         "url_placeholder_facebook": "/https://facebook.com",
         "url_placeholder_twitter": "/https://twitter.com",
         "skype_id_placeholder": "هوية السكايب",
+        "linkedin_url_placeholder": "https://linkedin.com/in/",
+        "facebook_url_placeholder": "https://facebook.com/",
+        "twitter_url_placeholder": "https://twitter.com/",
+        "skype_url_placeholder": "https://join.skype.com/invite/user_id",
         "default": "الوضع الإفتراضي",
         "certificates": "الشهادات",
         "education": "تعليم",
@@ -307,6 +311,10 @@
         "assessment_completed_successfully":"تم الانتهاء من الاختبار !",
         "withdraw_button_title": "سحب طلب الوظيفة",
         "withdraw_confirmation_message_v1": "هل أنت متأكد أنك تريد سحب طلب الوظيفة؟",
-        "withdraw_success_message": "تم سحب الطلب !"
+        "withdraw_success_message": "تم سحب الطلب !",
+        "example_facebook_url":"مثال : https://facebook.com/<<Your Id>>",
+        "example_twitter_url":"مثال : https://twitter.com/<<Your Id>>",
+        "example_skype_url":"مثال : https://join.skype.com/invite/<<Your Id>>",
+        "example_linked_in_url":"مثال : https://linkedin.com/in/<<Your Id>>"
     }
 }

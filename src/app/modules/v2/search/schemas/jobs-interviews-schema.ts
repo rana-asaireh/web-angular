@@ -43,7 +43,7 @@ export const jobsInterviewsSchema: FiltersSchema[] = [
 					},
 					{
 						_id: '2',
-						label: 'fields_list.schedualed',
+						label: 'fields_list.scheduled',
 						option: 'scheduled',
 					},
 				],

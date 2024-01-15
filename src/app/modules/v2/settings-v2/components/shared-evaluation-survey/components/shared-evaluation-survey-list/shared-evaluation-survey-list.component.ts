@@ -15,7 +15,6 @@ export class SharedEvaluationSurveyListComponent implements OnChanges {
 	@Input() canDelete = false;
 	@Input() canCreate = false;
 	@Input() canUpdate = false;
-	@Input() loaded = false;
 	@Input() noResultsFound = false;
 	@Input() searchQuery!: any;
 	@Output() createButtonClicked = new EventEmitter<any>();

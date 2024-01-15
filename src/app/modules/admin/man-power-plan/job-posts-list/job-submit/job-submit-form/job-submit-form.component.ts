@@ -48,7 +48,7 @@ import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisiti
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { combineLatest, Observable } from 'rxjs';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
@@ -3375,7 +3375,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadExtraFields(): void {
-		this.jobExtraFieldsService.getAll().subscribe(data => {
+		this.jobExtraFieldsService.getAll({ limit: 100 }).subscribe(data => {
 			this.jobExtraFields = data?.docs;
 		});
 	}

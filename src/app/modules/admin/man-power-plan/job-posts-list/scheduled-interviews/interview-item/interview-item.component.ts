@@ -41,6 +41,7 @@ import { Subscription } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
+import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -108,6 +109,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	interviewTitle = '';
 	websiteSettingsSubscription!: Subscription;
 	hasShowProfilePermission = false;
+	hasTeamFeedsPermission = false;
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -123,6 +125,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		public locationsService: LocationsService,
 		private orgStructure: OrgStructureService,
 		private toastService: ToastService,
+		public talentAcquisitionService: TalentAcquisitionService,
 	) {}
 
 	ngOnInit(): void {
@@ -184,7 +187,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		this.interviewTimeStr = this.formatSlotTime(
 			this.interview.details.time,
 			this.interview.details.duration,
-			this.interview.details.timezone,
+			this.translateTimeZone(this.interview.details.timezone),
 		);
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
@@ -398,6 +401,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 				)) ||
 			this.currentUserService.isSuperAdmin();
 		this.hasShowProfilePermission = this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SHOW_PROFILE);
+		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}
 
 	checkApproval(): void {
@@ -478,6 +482,10 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		this.currentMeetingLinkType = this.MEETING_LINK_TYPES.findIndex(meet => {
 			return meet.value === meeting;
 		});
+	}
+
+	translateTimeZone(timeZone: string | undefined) {
+		return this.translate.instant(`interview.timezone.${timeZone}`);
 	}
 
 	ngOnDestroy() {

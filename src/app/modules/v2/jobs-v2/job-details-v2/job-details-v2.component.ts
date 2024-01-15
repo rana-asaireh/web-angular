@@ -11,7 +11,7 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { Language } from '@shared/models/languages.model';
 import { OrgStructure } from '@shared/models/org-structure';

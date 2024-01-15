@@ -12,6 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
 import {
 	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
@@ -66,7 +67,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
 		placeholder: 'others.select',
-		options: Object.values(DROPDOWN_VALUES).map((value: string, index: number) => {
+		options: Object.values(DROPDOWN_VALUES_INPUTS).map((value: string, index: number) => {
 			return {
 				id: index,
 				key: value,

@@ -326,8 +326,7 @@ export class AgencyService {
 		const newRow = {};
 		const fields = !agencyCandidateProtectedWorkFlow ? this.fieldsMap : this.agencyCandidateFieldsMap;
 		Object.keys(fields).map(key => {
-			const text = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
-			newRow[key] = text;
+			newRow[key] = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
 			if (key === 'job_post') {
 				newRow[key] = jobPostId;
 			} else if (key === 'cvs' || key === 'certificates') {

@@ -37,6 +37,7 @@ import { ApplicationDocumentsModalComponent } from '../application-page/applicat
 import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
+import { ApplicationTeamFeedsComponent } from '../application-page/application-sub-stages/application-team-feeds/application-team-feeds.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -866,5 +867,16 @@ export class TalentAcquisitionService {
 					return data._id;
 				}),
 			);
+	}
+
+	openTeamFeedsModal(applicationId: string): void | undefined {
+		const modalReference = this.modalService.open(ApplicationTeamFeedsComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modalReference.componentInstance.applicationId = applicationId;
+		modalReference.componentInstance.isModal = true;
 	}
 }

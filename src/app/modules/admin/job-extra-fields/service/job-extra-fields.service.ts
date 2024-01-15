@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { JobExtraFieldItem, JobExtraFieldsList } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldItem, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -24,18 +24,6 @@ export class JobExtraFieldsService {
 	}
 
 	/**
-	 * get job extra fields group list
-	 * @return Observable
-	 */
-	findOne(): Observable<JobExtraFieldItem> {
-		return this.http.get(`${apiPaths.admin.jobExtraFields.findOne}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
-	}
-
-	/**
 	 * get job extra fields group item
 	 * @return Observable
 	 */
@@ -48,7 +36,7 @@ export class JobExtraFieldsService {
 	}
 
 	/**
-	 * create new job extra fields group
+	 * create new job extra field input
 	 * @return Observable
 	 */
 	create(jobExtraFieldItem: JobExtraFieldItem): Observable<JobExtraFieldItem> {
@@ -60,7 +48,7 @@ export class JobExtraFieldsService {
 	}
 
 	/**
-	 * update job extra fields group
+	 * update job extra field input
 	 * @return Observable
 	 */
 	update(jobExtraFieldItem: JobExtraFieldItem, id: string): Observable<JobExtraFieldItem> {

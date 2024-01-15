@@ -136,6 +136,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	lang!: string;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
+	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
+
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -663,6 +665,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		) {
 			this.selectionActions.push(interviewBulkFeedbackObject);
 		}
+	}
+
+	loadData(event: { actionName: string } | undefined): void {
+		[APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT, APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE].includes(
+			event?.actionName || '',
+		)
+			? this.getJobDetails(this.jobId)
+			: this.getApplicantsList(this.jobId, this.activeStage, this.paginationService.pagination.page);
 	}
 
 	ngOnDestroy(): void {

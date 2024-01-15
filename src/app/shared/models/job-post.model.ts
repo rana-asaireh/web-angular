@@ -15,7 +15,7 @@ import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
-import { JobExtraFieldInput } from './job-extra_fields.model';
+import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
@@ -216,6 +216,7 @@ export interface Admin {
 	first_name: string;
 	middle_name: string;
 	last_name: string;
+	full_name: string;
 	email: string;
 	created_at: string;
 	updated_at: string;
@@ -338,13 +339,7 @@ export interface ExternalShare {
 export interface JobPostGETModel {
 	deleted: boolean;
 	_id: string;
-	current_approvers: {
-		_id: string;
-		first_name: string;
-		full_name: string;
-		last_name: string;
-		type: string;
-	}[];
+	current_approvers: Admin[];
 	basic_details: BasicDetailsPopulated;
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;

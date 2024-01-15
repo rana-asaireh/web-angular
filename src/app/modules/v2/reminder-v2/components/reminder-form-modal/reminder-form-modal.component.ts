@@ -10,11 +10,13 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { combineLatest } from 'rxjs';
+import { REDIRECT_AFTER_TIME, REMINDER_CATEGORY, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES, REMINDERS_LIST } from '@shared/constants/inputs';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { isNotNullable } from '@shared/utilities/object';
 import { REMINDERS_CATEGORY } from '@shared/constants/reminders';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'hyr-reminder-form-modal',
 	templateUrl: './reminder-form-modal.component.html',
@@ -135,6 +137,7 @@ export class ReminderFormModalComponent implements OnInit {
 		private modalService: NgbModal,
 		private activeModal: NgbActiveModal,
 		private currentUserService: CurrentUserService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -179,6 +182,69 @@ export class ReminderFormModalComponent implements OnInit {
 			limit: this.reminder.limit,
 			enabled: this.reminder.enabled,
 		});
+	}
+
+	addNewReminder(): void {
+		this.remindersService
+			.addNewReminder({
+				action: this.formGroup.value.action,
+				limit: this.formGroup.value.limit,
+				enabled: this.formGroup.value.enabled,
+				frequency: {
+					value: this.formGroup.value.frequency_value,
+					unit: this.formGroup.value.frequency_unit,
+				},
+				start_from: {
+					value: this.formGroup.value.start_from_value,
+					unit: this.formGroup.value.start_from_unit,
+				},
+				category: REMINDER_CATEGORY.GENERAL,
+			})
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('settings.reminders.new_reminder_added_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+
+				setTimeout(() => {
+					this.router.navigate(['/admin/reminders']);
+				}, REDIRECT_AFTER_TIME);
+			});
+	}
+
+	updateReminder(): void {
+		this.remindersService
+			.updateReminder({
+				id: this.reminderId,
+				action: this.formGroup.value.action,
+				limit: this.formGroup.value.limit,
+				enabled: this.formGroup.value.enabled,
+				frequency: {
+					value: this.formGroup.value.frequency_value,
+					unit: this.formGroup.value.frequency_unit,
+				},
+				start_from: {
+					value: this.formGroup.value.start_from_value,
+					unit: this.formGroup.value.start_from_unit,
+				},
+				category: REMINDER_CATEGORY.GENERAL,
+			})
+			.subscribe(() => {
+				this.toastService.show(
+					this.translateService.instant('settings.reminders.reminder_updated_successfully'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+
+				setTimeout(() => {
+					this.router.navigate(['/admin/reminders']);
+				}, REDIRECT_AFTER_TIME);
+			});
 	}
 
 	// TODO:: to be implemented later

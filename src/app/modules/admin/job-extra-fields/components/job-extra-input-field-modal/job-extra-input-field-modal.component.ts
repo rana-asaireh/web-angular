@@ -6,10 +6,10 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostField } from '@shared/models/job-post.model';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
-import { JobExtraFieldInput, JobExtraFieldItem } from '@shared/models/job-extra_fields.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { INPUT_ACTION } from '@shared/constants/general';
 import { TranslateService } from '@ngx-translate/core';
+import { JobExtraFieldInput, JobExtraFieldItem } from '@shared/models/job-extra-fields.model';
 
 @Component({
 	selector: 'hyr-job-extra-input-field-modal',

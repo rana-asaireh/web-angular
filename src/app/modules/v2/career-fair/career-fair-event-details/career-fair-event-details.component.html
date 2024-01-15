@@ -38,6 +38,7 @@
 			[event]="careerFairEvent"
 			[canUpdate]="canUpdate"
 			[canDelete]="canDelete"
+			[showDeleteButton]="candidates.totalDocs === 0"
 			(deleteClicked)="deleteEvent($event)"
 		></hyr-career-fair-event-item>
 

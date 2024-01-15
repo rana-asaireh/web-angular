@@ -350,7 +350,6 @@ export const apiPaths = {
 		},
 		jobExtraFields: {
 			getAll: `${environment.apiPath}/job-extra-fields/`,
-			findOne: `${environment.apiPath}/job-extra-fields/find-one`,
 			getItem: `${environment.apiPath}/job-extra-fields/{id}`,
 			create: `${environment.apiPath}/job-extra-fields/`,
 			update: `${environment.apiPath}/job-extra-fields/{id}`,

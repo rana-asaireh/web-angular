@@ -26,7 +26,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
-import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
 	INACTIVE_INVIEWS_ACCOUNT,

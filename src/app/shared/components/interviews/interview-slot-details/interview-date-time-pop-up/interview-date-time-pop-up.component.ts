@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { TimezonesService } from '@shared/services/timezones/timezones.service';
 
 @Component({
 	selector: 'hyr-interview-date-time-pop-up',
@@ -15,5 +16,9 @@ export class InterviewDateTimePopUpComponent {
 		closeLabel: 'others.close',
 	};
 
-	constructor(public modal: NgbActiveModal) {}
+	constructor(public modal: NgbActiveModal, private timeZoneService: TimezonesService) {}
+
+	translateTimeZone(timeZone: string): string {
+		return this.timeZoneService.translateTimeZone(timeZone);
+	}
 }

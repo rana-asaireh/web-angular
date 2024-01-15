@@ -102,7 +102,7 @@
 <ng-template #userInfo let-containerClass="containerClass" let-nameClass="nameClass" let-roleClass="roleClass">
 	<div [ngClass]="containerClass">
 		<div class="user-role font-weight-bold text-truncate" [ngClass]="nameClass">
-			{{ user?.type !== userTypes.AGENCY ? user?.full_name : user?.name }}
+			{{ user?.type !== userTypes.AGENCY ? user?.full_name : user?.name || user?.full_name }}
 		</div>
 		<div class="user-role text-truncate" [ngClass]="roleClass">{{ userRole }}</div>
 	</div>

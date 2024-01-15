@@ -115,7 +115,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
 	}
 
-	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
+	showShareOfferModal(offerId: string, isApproversFirst: boolean, isSiteSignature = false): void {
 		this.selectedOfferId = offerId;
 		const modal = this.modalService.open(ShareOfferModalComponent, { centered: true });
 		modal.componentInstance.approversList = this.activeOffer.approvers.filter((approver: Approver) => {
@@ -134,7 +134,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
 					updatedApproversThroughShareWithCandidateModal:
-						!isApproversFirst && data.length && data[0].approver ? true : false,
+						!isApproversFirst && data.length && data[0].approver,
+					isSiteSignature,
 				});
 			})
 			.catch(() => {})
@@ -194,8 +195,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	showSignatureModal(offerId: string): void {
 		if (!this.activeOffer.approvers_updated && this.canUpdateApprovers) {
 			!this.activeOffer.approvers.length
-				? this.showShareOfferModal(offerId, false)
-				: this.showShareOfferModal(offerId, this.activeOffer?.approvers_first);
+				? this.showShareOfferModal(offerId, false, true)
+				: this.showShareOfferModal(offerId, this.activeOffer?.approvers_first, true);
 		} else {
 			const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
 			modal.componentInstance.jobOffer = this.activeOffer;

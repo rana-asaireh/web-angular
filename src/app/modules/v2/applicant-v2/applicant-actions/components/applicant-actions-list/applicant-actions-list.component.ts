@@ -41,6 +41,7 @@ import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
 import { buttonSize } from '@shared/models/button.model';
 import { getAlpha } from '@shared/utilities/url';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-applicant-actions-list',
@@ -64,19 +65,16 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		private proccessFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
 		private route: ActivatedRoute,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	@Input() actions: any[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() size: buttonSize = 'btn-sm';
 	@Output() tagsAdded = new EventEmitter<any>();
-	@Output() applicationRated = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
-	@Output() applicationRanked = new EventEmitter<any>();
+	@Output() applicationUpdated = new EventEmitter<{ actionName: string } | undefined>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
-	@Output() candidateMovedToNextStage = new EventEmitter();
-	@Output() searchSubmitted = new EventEmitter();
-	@Output() loadCandidateData = new EventEmitter();
 	@Output() navigateToAnotherApplication = new EventEmitter();
 	@ViewChild('videoModal') videoModal: any;
 	@ViewChild('ratingModal') ratingModal: any;
@@ -201,6 +199,13 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	generateActionsList(): void {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
+			{
+				key: APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
+				icon: 'group',
+				title: 'talent_acquisition.team_feeds',
+				actionName: 'showTeamFeedsModal',
+				isAllowed: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS),
+			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'ri-user-forbid-fill',
@@ -481,6 +486,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		}
 		this.activeModalAction = action.action;
 		const modalSize = action.size || 'md';
+		if (action.actionName === 'showTeamFeedsModal') {
+			this.talentAcquisitionService.openTeamFeedsModal(this.applicantData._id);
+
+			return;
+		}
 		if (action.actionName === 'addToFolder') {
 			this.getAllFolders().subscribe(() => {
 				this.modalService.open(action.modal, { centered: true, size: modalSize }).result.then(
@@ -620,6 +630,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			this.toastService.show('talent_acquisition.candidate_rejected_successfully', {
 				classname: 'bg-success text-light',
 			});
+			this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT });
 		});
 	}
 
@@ -632,7 +643,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				this.toastService.show('talent_acquisition.candidate_rated_successfully', {
 					classname: 'bg-success text-light',
 				});
-				this.applicationRated.emit();
+				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT });
 				this.closeModal();
 			});
 	}
@@ -802,7 +813,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					classname: 'bg-success text-light',
 				},
 			);
-			this.applicationRanked.emit();
+			this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION });
 			this.closeModal();
 		});
 	}
@@ -846,8 +857,11 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						classname: 'bg-success text-light',
 					},
 				);
-				this.searchSubmitted.emit();
-				this.loadCandidateData.emit();
+				this.applicationUpdated.emit({
+					actionName: isBlacklist
+						? APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST
+						: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
+				});
 			});
 	}
 
@@ -895,7 +909,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						classname: 'bg-success text-light',
 					},
 				);
-				this.candidateMovedToNextStage.emit();
+				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
 			});
 	}
 }

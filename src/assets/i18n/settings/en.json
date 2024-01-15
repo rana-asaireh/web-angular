@@ -746,6 +746,7 @@
         "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
         "jobApplication_share_with_agency":"Job Applications - Share with Agency",
+        "jobApplication_team_feeds" : "Job Applications - Team Feeds",
         "contractType":"Contract Types",
         "contractType_create":"Contract Types Create",
         "contractType_update":"Contract Types Update",
@@ -1211,7 +1212,8 @@
         "job_applications": "Job applications",
         "sla_reminders": "Sla reminders",
         "inviews": "Inviews",
-        "job_post_offer_emails": "Job Post Offer Emails"
+        "job_post_offer_emails": "Job Post Offer Emails",
+        "multi_employers_emails":"Multi Employers Emails"        
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1355,7 +1357,7 @@
         "salary_to_be_offered": "Salary to be Offered",
         "templates": {
             "header": "Stage Templates",
-            "create_v1": "Create New Template",
+            "create": "Create new template",
             "update": "Update Template",
             "template_created_msg": "New template was created succesfully!",
             "template_updated_msg": "Template was updated succesfully!",
@@ -1655,9 +1657,10 @@
         "create_New": "Create New",
         "export_excel_file": "Export Excel File",
         "key": "Key",
+        "key_new": "Key",
         "english": "English",
         "arabic": "Arabic",
-        "actions": "Actions",
+        "actions_new": "Actions",
         "add_new_dictionary": "Add New Dictionary",
         "edit_dictionary": "Edit Dictionary",
         "update_dictionary": "Update Dictionary",

@@ -35,14 +35,15 @@ export class AgencySharedDocumentsComponent implements OnInit {
 		private translateService: TranslateService,
 		private toastService: ToastService,
 		private activatedRoute: ActivatedRoute,
-		private filterV2Service: FiltersV2Service,
 		public paginationService: PaginationService,
+		private filterV2Service: FiltersV2Service,
 	) {}
 
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParams.subscribe(params => {
 			this.params = params;
+			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadDocuments();
 		});
 		this.initRoles();

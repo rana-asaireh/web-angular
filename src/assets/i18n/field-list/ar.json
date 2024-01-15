@@ -29,7 +29,7 @@
         "employees": "الموظفين",
         "shared_documents": "الوثائق المشاركة",
         "completed": "مكتمل",
-        "schedualed": "مجدول",
+        "scheduled": "مجدول",
         "show_more": "المزيد",
         "show_less_v1": "عرض اقل",
         "search": "ابحث",
@@ -306,6 +306,8 @@
         "reference_id": "الرقم المرجعي",
         "category": "الفئة",
         "Hiring Sources":"مصادر التوظيف",
-        "Expected monthly salary (USD)":"الراتب الشهري المتوقع (دولار أمريكي)"
-}
+        "Expected monthly salary (USD)":"الراتب الشهري المتوقع (دولار أمريكي)",
+        "joining_date_from" : "تاريخ الانضمام من",
+        "joining_date_to" : "تاريخ الانضمام إلى"
+    }
 }

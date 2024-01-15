@@ -16,7 +16,7 @@ import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { removeSpaces } from '@shared/utilities/string';
 import { Observable } from 'rxjs';
 import { Stage } from '@shared/models/stages.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { Params } from '@angular/router';
@@ -549,6 +549,7 @@ export class JobPostSubmitService {
 		const toField = schemas.find(schema => schema.key === toKey);
 		if (toField && toField.validation) {
 			toField.validation.min = toMinValue;
+			toField.keyReference = Math.random();
 		}
 	}
 

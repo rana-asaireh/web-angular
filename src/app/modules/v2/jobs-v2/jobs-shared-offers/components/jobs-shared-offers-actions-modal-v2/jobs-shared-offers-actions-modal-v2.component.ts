@@ -41,11 +41,15 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		[SHARED_OFFERS_ACTIONS.VIEW_UPLOADED_DOCUMENTS]: () => this.viewUploadedDocuments(this.jobApplication._id),
 		[SHARED_OFFERS_ACTIONS.ACCEPT]: () => this.openAcceptOfferModal.emit(),
 		[SHARED_OFFERS_ACTIONS.REJECT]: () => this.openAcceptOfferModal.emit(),
+		[SHARED_OFFERS_ACTIONS.TEAM_FEEDS]: () =>
+			this.talentAcquisitionService.openTeamFeedsModal(this.jobApplication._id),
 	};
+
+	hasTeamFeedsPermission = false;
 
 	constructor(
 		private router: Router,
-		private talentAcquisitionService: TalentAcquisitionService,
+		public talentAcquisitionService: TalentAcquisitionService,
 		private processFilterService: ProcessFiltersService,
 		private interviewService: InterviewService,
 		private currentUserService: CurrentUserService,
@@ -110,6 +114,16 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 						},
 				  ]
 				: []),
+			...(this.hasTeamFeedsPermission
+				? [
+						{
+							key: SHARED_OFFERS_ACTIONS.TEAM_FEEDS,
+							label: 'talent_acquisition.team_feeds',
+							// TODO:add icon
+							icon: '',
+						},
+				  ]
+				: []),
 		];
 	}
 
@@ -121,6 +135,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
 		);
 		this.setUpActionsList();
+		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}
 
 	viewProfile(userId: string): void {

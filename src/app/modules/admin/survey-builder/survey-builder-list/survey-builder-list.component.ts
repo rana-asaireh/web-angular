@@ -27,7 +27,6 @@ export class SurveyBuilderListComponent implements OnInit {
 		status: '',
 	};
 	alertType = ALERT_TYPES.SUCCESS;
-	loaded = false;
 	noResultsFound = false;
 	canCreate = false;
 	canUpdate = false;
@@ -80,12 +79,10 @@ export class SurveyBuilderListComponent implements OnInit {
 						forms.limit,
 					);
 					this.isLoading = false;
-					this.loaded = true;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
 				},
 				() => {
-					this.loaded = true;
 					this.isLoading = false;
 					this.alertType = ALERT_TYPES.ERROR;
 					this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {

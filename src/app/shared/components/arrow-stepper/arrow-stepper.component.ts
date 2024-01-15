@@ -16,6 +16,7 @@ export class ArrowStepperComponent {
 	@Input() background = 'bg-white';
 
 	@Output() stepSelected = new EventEmitter();
+	@Input() showSubTitle = true;
 	LANGUAGE = this.currentUserService.getCurrentLanguage().toUpperCase();
 
 	constructor(private currentUserService: CurrentUserService) {}

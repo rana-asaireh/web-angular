@@ -43,7 +43,7 @@
         "search": "Search",
         "company_name": "Company Name",
         "completed": "Completed",
-        "schedualed": "Scheduled",
+        "scheduled": "Scheduled",
         "education_grade_from": "Education Grade From",
         "education_grade_to": "Education Grade To",
         "name": "Name",
@@ -306,6 +306,8 @@
         "reference_id": "Reference ID",
         "category": "Category",
         "Hiring Sources":"Hiring Sources",
-        "Expected monthly salary (USD)":"Expected monthly salary (USD)"
+        "Expected monthly salary (USD)":"Expected monthly salary (USD)",
+        "joining_date_from" : "Joining Date From",
+        "joining_date_to" : "Joining Date To"
     }
 }

@@ -108,6 +108,7 @@
         "deleted": "تم الحذف",
         "status":"الحالة",
         "validation_errors": "أخطاء التحقق من الصحة",
+        "row": "الصف",
         "candidate_search": "بحث المرشح",
         "share_on_social_media": "البحث عبر وسائل التواصل الإجتماعي",
         "more_than_max": "أكثر من {{max}}",

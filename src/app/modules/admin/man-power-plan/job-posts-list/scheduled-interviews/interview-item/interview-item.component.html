@@ -103,13 +103,24 @@
 					</div>
 					<div
 						class="header-btn"
-						*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
+						*ngIf="
+							(evaluationFilled && hasPermission) ||
+							(currentApprover && allSubmitted && interview.shared_with_approvers)
+						"
 					>
 						<hyr-button
 							label="talent_acquisition.view_evaluation_form"
 							(clicked)="viewEvaluation()"
 							[block]="true"
 						></hyr-button>
+					</div>
+					<div class="header-btn">
+						<hyr-button
+							*ngIf="hasTeamFeedsPermission"
+							label="talent_acquisition.team_feeds"
+							(clicked)="talentAcquisitionService.openTeamFeedsModal(interview.job_application._id)"
+						>
+						</hyr-button>
 					</div>
 					<div class="header-btn">
 						<hyr-button label="job_seeker.view_cv" (clicked)="getCv()"> </hyr-button>
