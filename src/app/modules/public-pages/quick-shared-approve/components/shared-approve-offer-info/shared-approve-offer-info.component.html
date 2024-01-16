@@ -37,7 +37,10 @@
 							</span>
 						</div>
 
-						<div class="d-flex flex-column">
+						<div
+							class="d-flex flex-column"
+							*ngIf="!showJustLastOrgUnit && jobApplication?.job_post?.basic_details?.org_structure?.name"
+						>
 							<span class="font-weight-bolder text-heading mb-2">
 								{{ 'talent_acquisition.org_structure' | translate }}</span
 							>
@@ -48,7 +51,10 @@
 
 						<div
 							class="d-flex flex-column heading-color fs-16 text-left"
-							*ngIf="jobApplication?.job_post?.basic_details?.org_structure_units?.length"
+							*ngIf="
+								!showJustLastOrgUnit &&
+								jobApplication?.job_post?.basic_details?.org_structure_units?.length
+							"
 						>
 							<span class="font-weight-bold mb-2">{{ 'man_power_plan.units' | translate }}</span>
 							<div class="d-flex flex-wrap">
@@ -63,6 +69,20 @@
 									<span *ngIf="!isLast">{{ 'others.comma' | translate }}</span>
 								</span>
 							</div>
+						</div>
+						<div
+							class="d-flex flex-column heading-color fs-16 text-left"
+							*ngIf="
+								showJustLastOrgUnit &&
+								jobApplication?.job_post?.basic_details?.org_structure_units?.length
+							"
+						>
+							<span class="text-capitalize font-weight-bold">{{
+								'man_power_plan.org_structure_last_unit' | translate
+							}}</span>
+							<p class="pt-1 text-color">
+								{{ jobApplication.job_post.basic_details.org_structure_units.slice(-1)[0].translations?.[currentLang]?.name ||  jobApplication.job_post.basic_details.org_structure_units.slice(-1)[0].name }}
+							</p>
 						</div>
 						<div class="d-flex flex-column" *ngIf="recruiters?.length">
 							<div class="font-weight-bolder text-headings mb-2">
