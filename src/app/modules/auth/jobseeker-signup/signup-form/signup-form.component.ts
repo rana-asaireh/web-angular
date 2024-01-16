@@ -6,6 +6,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
 	ALPHA_REGEX,
+	EMAIL_REGEX,
 	NATIONAL_ID_REGEX,
 	NATIONAL_ID_WITHOUT_MIN_REGEX,
 	PASSWORD_STRENGTH_REGEX,
@@ -52,7 +53,7 @@ export class SignupFormComponent implements OnInit {
 		type: 'email',
 		label: 'signup.email',
 		placeholder: 'signup.email_placeholder',
-		validation: { required: true },
+		validation: { required: true, pattern: EMAIL_REGEX },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',
