@@ -110,20 +110,16 @@ export class MyJobAssessmentStageComponent implements OnInit {
 	}
 
 	canStartAssessmentSubmissionStatus(): boolean {
-		if (
+		return !(
 			this.submission.status !== SUBMISSION_STATUS.ACCEPTED &&
 			this.submission.status !== SUBMISSION_STATUS.STARTED
-		) {
-			return false;
-		}
-		return true;
+		);
 	}
 
 	canStartAssessment(): boolean {
 		const currentDate = new Date();
 		const startDate = new Date(this.submission.start_time);
 		const endDate = new Date(this.submission.end_time);
-
 		return (
 			this.canStartAssessmentSubmissionStatus() &&
 			currentDate.getTime() >= startDate.getTime() &&
