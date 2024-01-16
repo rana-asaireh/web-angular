@@ -16,7 +16,9 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 </div>
-<hyr-spinner *ngIf="!folderList"></hyr-spinner>
+<div class="pt-3" *ngIf="!folderList">
+	<hyr-spinner></hyr-spinner>
+</div>
 <div *ngIf="folderList" class="row no-gutters mt-3 mx-n2">
 	<div class="p-2 col-md-6 col-lg-4 col-xl-3" *ngFor="let folder of folderList?.docs">
 		<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
