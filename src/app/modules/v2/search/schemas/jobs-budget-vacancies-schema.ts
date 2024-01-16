@@ -158,22 +158,6 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				answer: [],
 			},
 			{
-				config: {
-					checkboxListClasses: 'flex-column filter-style-wrapper',
-					cachedOptions: [],
-					hideTopLabel: true,
-				},
-				key: 'org_structure',
-				label: 'org_structure',
-				dataSource: 'orgStructure',
-				options: [],
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				answer: [],
-				schemaConfig: {
-					scrollToEndEnabled: true,
-				},
-			},
-			{
 				key: 'jobType',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				label: 'vacancy_type',
