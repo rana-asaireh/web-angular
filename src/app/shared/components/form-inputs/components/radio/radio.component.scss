@@ -9,6 +9,9 @@
 		padding-bottom: 1rem;
 	}
 }
+.border-transparent {
+	border: 1px solid transparent;
+}
 .custom-control-label-filter::before {
 	left: 20rem !important;
 }

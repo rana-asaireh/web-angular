@@ -18,6 +18,7 @@
 			'bg-primary-100 p-3 individual-background rounded': input.config?.radioStyle === 'individualBackground',
 			'm-0': input.config?.radioStyle === 'containerBackground',
 			'border-primary': currentActive === radio.value,
+			'border-transparent': currentActive !== radio.value && input.config?.radioStyle === 'individualBackground',
 			'd-flex algin-items-center justify-content-center': !!input.config?.radioStyle,
 			'flex-grow-1': radio.spaceBetweenRadioValues,
 			col: input.config?.withSameSize
