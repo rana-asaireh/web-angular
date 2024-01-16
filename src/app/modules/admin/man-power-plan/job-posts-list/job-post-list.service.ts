@@ -159,7 +159,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.reject_selected_jobs',
 			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
-			icon: 'ri-eject-fill',
+			icon: 'ri-close-circle-fill',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
