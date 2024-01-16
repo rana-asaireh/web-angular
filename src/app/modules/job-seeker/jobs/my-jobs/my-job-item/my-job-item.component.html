@@ -78,7 +78,7 @@
 			</div>
 			<div class="d-flex flex-wrap py-3 px-3" *ngIf="isStage(stageActions.INTERVIEW)">
 				<hyr-job-interview-stage
-					[ngClass]="{ 'w-100': interviewStage?.interview?.details?.response }"
+					[ngClass]="[interviewStage?.interview?.details?.response ? 'w-100' : 'col-12 col-xl-7 p-0']"
 					[jobItem]="jobItem"
 					[rejectedInterview]="rejectedInterview"
 					[acceptedInterview]="acceptedInterview"

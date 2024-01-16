@@ -101,11 +101,16 @@
 	[activeInterview]="interviewSlot"
 	[jobSeekerView]="true"
 ></hyr-interview-slot-details>
-<div class="d-flex mb-3" *ngIf="interviewSlot">
-	<hyr-form-input [input]="interviewAvailableTime" [form]="slotForm" class="w-100 mx-2"></hyr-form-input>
-	<hyr-button (clicked)="selectInterviewTime()" class="mt-auto mx-2 mb-1" label="others.submit"></hyr-button>
+<div class="d-flex flex-wrap mb-3 gap-1" *ngIf="interviewSlot">
+	<hyr-form-input
+		[input]="interviewAvailableTime"
+		[form]="slotForm"
+		class="col-6 col-lg-5 p-0"
+		size="md"
+	></hyr-form-input>
+	<hyr-button (clicked)="selectInterviewTime()" class="mt-auto" label="others.submit"></hyr-button>
 	<hyr-button
-		class="mt-auto mb-1"
+		class="mt-auto"
 		type="btn-secondary"
 		label="talent_acquisition.reject"
 		(clicked)="rejectBulkInterview()"
