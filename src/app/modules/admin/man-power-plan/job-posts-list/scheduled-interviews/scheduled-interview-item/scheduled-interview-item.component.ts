@@ -145,7 +145,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
 		const canInterviewerCheckEvaluation =
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.interview.interviewers.some(interviewer => {
 				return (
 					interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
