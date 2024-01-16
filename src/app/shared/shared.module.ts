@@ -153,6 +153,7 @@ import { LazyLoadingTemplateComponent } from './components/hyr-ui/components/laz
 import { ObserveVisibilityDirective } from './directives/observe-visibility.directive';
 import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
+import { InterviewTypesWithIconComponent } from './components/interviews/interview-types-with-icon/interview-types-with-icon.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -175,6 +176,7 @@ const components = [
 	FormInputComponent,
 	JobInterviewStageComponent,
 	InterviewSlotDetailsComponent,
+	InterviewTypesWithIconComponent,
 	HeaderComponent,
 	LogoComponent,
 	ModalComponent,

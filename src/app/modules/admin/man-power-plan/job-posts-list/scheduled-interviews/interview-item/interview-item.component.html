@@ -236,16 +236,16 @@
 				</div>
 
 				<div class="mt-3 mb-3 mb-md-0" *ngIf="recruiters.length">
-					<p class="font-weight-bold mb-2">{{ 'man_power_plan.recruiter(s)' | translate }}</p>
+					<p class="font-weight-bold mb-2">{{ 'talent_acquisition.recruiter(s)' | translate }}</p>
 					<hyr-name-container [names]="recruiters" background="bg-purple-100"></hyr-name-container>
 				</div>
 
 				<div class="mt-3 mb-3 mb-md-0" *ngIf="hiringManagers.length">
-					<p class="font-weight-bold mb-2">{{ 'man_power_plan.hiring_manager(s)' | translate }}</p>
+					<p class="font-weight-bold mb-2">{{ 'man_power_plan.hiring_manager_v2(s)' | translate }}</p>
 					<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
 				</div>
 				<div class="mt-3 mb-3 mb-md-0" *ngIf="interviewers.length">
-					<p class="font-weight-bold mb-2">{{ 'talent_acquisition.interviewer' | translate }}</p>
+					<p class="font-weight-bold mb-2">{{ 'talent_acquisition.interviewer_v2' | translate }}</p>
 					<hyr-name-container [names]="interviewers" background="bg-gold-100"></hyr-name-container>
 				</div>
 			</div>
@@ -277,46 +277,10 @@
 					</p>
 				</div>
 				<div class="mt-3" [ngClass]="{ 'opacity-50': evaluationFilled }">
-					<ng-container *ngIf="interview?.details?.type === interviewChannel.ONLINE">
-						<span class="text-capitalize font-weight-bold">{{
-							'talent_acquisition.interview_link' | translate
-						}}</span>
-						<ng-container *ngIf="currentMeetingLinkType !== -1">
-							<div class="d-flex align-items-center mt-1">
-								<img
-									[class]="MEETING_LINK_TYPES[currentMeetingLinkType].imageClasses"
-									[src]="MEETING_LINK_TYPES[currentMeetingLinkType].imageSrc"
-								/><span class="text-color">{{ MEETING_LINK_TYPES[currentMeetingLinkType].value }}</span>
-							</div>
-						</ng-container>
-						<a
-							*ngIf="!evaluationFilled && interview?.details?.online_meetings?.[0]?.link"
-							class="pt-1 d-block text-info"
-							[ngClass]="{ 'text-color': !evaluationFilled }"
-							target="_blank"
-							[href]="getClickableLink(interview?.details?.online_meetings?.[0]?.link ??'')"
-							>{{ 'talent_acquisition.click_here' | translate }}</a
-						>
-						<p *ngIf="evaluationFilled">{{ 'talent_acquisition.click_here' | translate }}</p>
-					</ng-container>
-					<ng-container
-						*ngIf="
-							interview?.details?.type === interviewChannel.FACE_TO_FACE &&
-							interview.details.address &&
-							interview.details.address?.show_on_map
-						"
-					>
-						<span class="text-capitalize font-weight-bold">{{
-							'talent_acquisition.interview_location' | translate
-						}}</span>
-						<div
-							class="d-flex align-items-center mt-1 cursor-pointer"
-							*ngIf="interview.details.address && interview.details.address?.show_on_map"
-							(click)="locationsService.openLocationOnMap(interview.details.address)"
-						>
-							<img class="mr-1" [src]="GOOGLE_MAP_SVG" /><span class="text-info">Google Map</span>
-						</div>
-					</ng-container>
+					<hyr-interview-types-with-icon
+						[interview]="interview"
+						[evaluationFilled]="evaluationFilled"
+					></hyr-interview-types-with-icon>
 				</div>
 				<div
 					class="mt-3"

@@ -299,7 +299,7 @@
         "no_hiring_manager_for_job": "لا يوجد مدراء توظيف لهذه الوظيفة",
         "no_ recruiter_for_job": "لا يوجد مسؤولين توظيف لهذه الوظيفة",
         "recruiter(s)":"مسؤول(ين) التوظيف",
-        "hiring_manager(s)":"مدير(ي) التوظيف",
+        "hiring_manager_v2(s)":"مدير(و) التوظيف",
         "relates_to":"متعلقة في",
         "expires_on" :"تنتهي في",
         "posted_on":"نشرت في",
