@@ -1,6 +1,6 @@
 @import 'variables.scss';
 @media (min-width: $xl) {
 	.user-info-container {
-		width: clamp(465px, 600px, 630px);
+		width: clamp(465px, 515px, 630px);
 	}
 }
