@@ -5,6 +5,7 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	ViewChild,
@@ -19,7 +20,7 @@ import { PhoneInputService } from './phone-input.service';
 	templateUrl: './phone-input.component.html',
 	styleUrls: ['./phone-input.component.scss'],
 })
-export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges {
+export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() public options: intlTelInput.Options = {
@@ -71,11 +72,13 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges {
 			});
 		});
 		this.lookupCountry();
-		this.phoneInputService.countyCodeObservable$.subscribe((initialized: boolean) => {
-			if (initialized) {
-				this.lookupCountry();
-			}
-		});
+		if (!this.phoneInputService.countyCodeObservable$.closed) {
+			this.phoneInputService.countyCodeObservable$.subscribe((initialized: boolean) => {
+				if (initialized) {
+					this.lookupCountry();
+				}
+			});
+		}
 	}
 
 	get intlTelInput(): intlTelInput.Plugin {
@@ -130,5 +133,9 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges {
 			}
 			$event.preventDefault();
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.phoneInputService.countyCodeObservable$.unsubscribe();
 	}
 }

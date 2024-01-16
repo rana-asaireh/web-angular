@@ -52,6 +52,8 @@ export class AppComponent implements OnInit {
 			const cachedCountryCode = localStorage.getItem('countryCode');
 			if (!cachedCountryCode) {
 				this.checkCountryCodeFromCookies();
+			} else {
+				this.phoneInputService.countyCodeObservable$.unsubscribe();
 			}
 		});
 	}
