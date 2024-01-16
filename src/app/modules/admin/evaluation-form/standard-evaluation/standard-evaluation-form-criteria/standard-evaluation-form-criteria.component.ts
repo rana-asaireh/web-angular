@@ -66,7 +66,6 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 			config: {
 				isDisabled: this.isPreview,
 				hideTopLabel: true,
-				primaryBackgroundRadio: true,
 				isNgbRadio: this.themeVariables.isRadio,
 				values: this.getValues(this.criterion.type),
 				isThemedRadioGroup: true,

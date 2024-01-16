@@ -80,7 +80,6 @@ export interface DynamicInputConfigs {
 	acceptMultiplePhoneControl?: boolean;
 	extensions?: string[];
 	isNgbRadio?: {};
-	primaryBackgroundRadio?: boolean;
 	values?: any;
 	withDeleted?: boolean;
 	markDisabled?: (date: NgbDate) => boolean;
