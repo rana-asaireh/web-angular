@@ -5,6 +5,8 @@ import { Applicant } from '@shared/models/applicant';
 import { StageObj } from '@shared/models/process-logs.model';
 import { Stage } from '@shared/models/stages.model';
 import { isString } from '@shared/utilities/string';
+import { Comment } from '@shared/models/team-feeds.model';
+import { ApplicantHistory } from '@shared/models/applicant-history';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -14,7 +16,7 @@ import { isString } from '@shared/utilities/string';
 export class CandidateHistoryItemComponent implements OnInit {
 	constructor(private currentUserService: CurrentUserService, public translateService: TranslateService) {}
 
-	@Input() historyItem: any;
+	@Input() historyItem!: ApplicantHistory;
 	@Input() applicant!: Applicant;
 	isString = isString;
 	public isCollapsed = true;
@@ -37,7 +39,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 	// to translate the stages name back with stage comments in proccess logs
 	// TODO: to be unify with [HYR-5032] ticket solution
 	translateCommentStageName(): void {
-		this.historyItem.stages = this.historyItem.stages.map((stage: StageObj) => {
+		this.historyItem.stages = this.historyItem.stages?.map((stage: StageObj) => {
 			return {
 				...stage,
 				comments: stage.comments?.map(stageComment => {
@@ -62,15 +64,17 @@ export class CandidateHistoryItemComponent implements OnInit {
 			stage => stage?.name?.toLowerCase() === stageName?.toLowerCase(),
 		);
 	}
-	customComments(comment: any, stageName: string): string {
+	customComments(comment: Comment, stageName: string): string {
 		if (isString(comment?.comment)) {
 			return this.translateService.instant(comment.comment);
 		} else {
-			const arrayOfComments = comment?.comment.map((item: string) => {
-				if (item) {
+			const arrayOfComments = comment?.comment
+				.filter(commentValue => {
+					return commentValue;
+				})
+				.map((item: string) => {
 					return this.translateService.instant(item, { stageName: this.translateField(stageName) });
-				}
-			});
+				});
 			return arrayOfComments.join(' ');
 		}
 	}
