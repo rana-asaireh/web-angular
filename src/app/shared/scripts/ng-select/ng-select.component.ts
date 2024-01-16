@@ -55,6 +55,7 @@ import { NgDropdownPanelService } from './ng-dropdown-panel.service';
 import { SanitizerService } from '@shared/services/sanitizer/sanitizer.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { containsArabicCharacters } from '@shared/utilities/string';
 
 export const SELECTION_MODEL_FACTORY = new InjectionToken<SelectionModelFactory>('ng-select-selection-model');
 export type AddTagFn = (term: string) => any | Promise<any>;
@@ -546,7 +547,9 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 	selectTag() {
 		let tag;
-		const sanitizedTerm = this.sanitizer.sanitize({ text: this.searchTerm, withEscape: false });
+		const sanitizedTerm = containsArabicCharacters(this.searchTerm)
+			? this.searchTerm
+			: this.sanitizer.sanitize({ text: this.searchTerm, withEscape: false });
 		if (
 			this.sanitizer.isHTML(this.searchTerm) ||
 			this.sanitizer.unEscapeHtml(this.searchTerm) !== this.searchTerm ||

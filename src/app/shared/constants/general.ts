@@ -17,6 +17,7 @@ export const REQUEST_STATUS = {
 };
 export const TOAST_DEFAULT_DELAY = 5000;
 export const REDIRECT_AFTER_TIME = 1000;
+export const ARABIC_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 export const DAYS_OF_WEEK = [
 	'others.sunday',
 	'others.monday',
