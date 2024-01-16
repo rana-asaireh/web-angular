@@ -183,3 +183,5 @@ $input-lg: 2.7rem;
 $input-xl: 3rem;
 
 $nav-height: 77px;
+$footer-height: 22px;
+$body-overall-height: calc(100vh - ($nav-height + $footer-height));
