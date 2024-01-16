@@ -147,6 +147,25 @@ export class FormInputComponent implements OnInit {
 		this.dropdownScrolledToEnd.emit(event);
 	}
 
+	checkForShouldMatchCase(): boolean {
+		const shouldMatchCaseError = !!(
+			(this.form.dirty || this.form.touched) &&
+			this.input.validation?.shouldMatch &&
+			this.form?.controls[this.controlName ? this.controlName : this.input.key].value &&
+			this.form?.controls[this.controlName ? this.controlName : this.input.key].value !==
+				this.form?.controls[this.input.validation?.shouldMatch]?.value
+		);
+		if (this.input.validation?.shouldMatch) {
+			if (shouldMatchCaseError) {
+				this.form.controls[this.input.key].setErrors({ shouldMatchError: shouldMatchCaseError });
+			} else {
+				this.form.controls[this.input.key].setErrors(null);
+				this.form.controls[this.input.key].updateValueAndValidity();
+			}
+		}
+		return shouldMatchCaseError;
+	}
+
 	ngOnInit(): void {}
 
 	get field(): any {

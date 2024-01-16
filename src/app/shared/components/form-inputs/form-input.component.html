@@ -189,16 +189,7 @@
 		>
 			{{ 'validation.no_spaces_only' | translate }}
 		</div>
-		<div
-			*ngIf="
-				(form.dirty || form.touched) &&
-				input.validation?.shouldMatch &&
-				form!.controls[controlName ? controlName : input.key].value &&
-				form!.controls[controlName ? controlName : input.key].value !==
-					form!.controls[input.validation?.shouldMatch]?.value
-			"
-			class="my-1"
-		>
+		<div *ngIf="checkForShouldMatchCase()" class="my-1">
 			{{ 'validation.should_match' | translate }} {{ 'validation.' + input.validation?.shouldMatch | translate }}
 		</div>
 
