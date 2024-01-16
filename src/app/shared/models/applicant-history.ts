@@ -9,20 +9,14 @@ export interface ApplicantHistory {
 	created_by: CreatedBy;
 	updated_by: CreatedBy;
 	matching_score: number;
-	job_offers: any[];
-	visa: any[];
 	scoring_criteria_percentage: number;
 	createdAt: string;
 	deleted: boolean;
 	jobseeker: string;
-	job_seeker_cv: any;
 	current_stage: CurrentStage;
 	stages: StageObj[];
 	uploaded_by: CreatedBy;
 	created_at: string;
-	shared: any[];
-	interview_suggested_dates: any[];
-	shared_status: any[];
 	updated_at: string;
 	__v: number;
 }
