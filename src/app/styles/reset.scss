@@ -2,12 +2,12 @@
 
 body {
 	color: var(--text-color);
-	min-height: calc(100vh - $nav-overall-height);
+	min-height: $body-overall-height;
 }
 
 .page-body-content {
 	padding-top: $nav-height;
-	min-height: calc(100vh - $nav-overall-height);
+	min-height: $body-overall-height;
 }
 
 //make long dialogs scroll work
