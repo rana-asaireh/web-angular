@@ -776,6 +776,7 @@
 
     },
     "evaluation_form": {
+        "maximum_weight_value_massage" : "Maximum weight should be {{value}} or less ",
         "skip" : "Skip",
         "this_question_was_not_included" : "This question was not included in the calculation of the total score",
         "select_category": "Select Category",
