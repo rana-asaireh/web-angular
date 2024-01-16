@@ -37,10 +37,10 @@ export class AppComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
 			this.currentUserService.defaultLanguage = settings.default_language;
+			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 			if (settings.head_scripts) {
 				const fragment = document.createRange().createContextualFragment(settings.head_scripts);
 				document.getElementsByTagName('head')[0].prepend(fragment);
@@ -68,13 +68,12 @@ export class AppComponent implements OnInit {
 		this.phoneInputService.lookupCurrentCountry().subscribe(
 			(result: { country: string }) => {
 				localStorage.setItem('countryCode', result.country);
+				this.phoneInputService.countyCodeObservable$.next(true);
 			},
-			error => {
-				if (
-					error?.error?.error?.title === 'Rate limit exceeded' &&
-					this.websiteSettings?.phone_default_country
-				) {
+			() => {
+				if (this.websiteSettings?.phone_default_country) {
 					localStorage.setItem('countryCode', this.websiteSettings?.phone_default_country?.iso_code || '');
+					this.phoneInputService.countyCodeObservable$.next(true);
 				}
 			},
 		);
