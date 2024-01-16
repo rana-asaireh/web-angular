@@ -247,6 +247,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	hideJobsFromCandidateSide: DynamicInput = {
+		key: 'hide_jobs_from_candidate_side',
+		label: 'technical_settings.hide_jobs_from_candidate_side',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	canApplyCandidate = new Checkbox({
 		key: 'can_apply_candidate_to_job',
 		label: 'technical_settings.can_apply_candidate_to_job',
@@ -1302,6 +1313,7 @@ export class SettingsFormComponent implements OnInit {
 				...this.performanceMeasurementEnabled,
 				value: !!websiteSettings.performance_measurement_enabled,
 			};
+			formValue.hide_jobs_from_candidate_side = !!websiteSettings.hide_jobs_from_candidate_side;
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
@@ -1645,6 +1657,7 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
+				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,

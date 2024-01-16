@@ -7,6 +7,7 @@ import { LeftNavItem } from '@shared/models/left-nav.model';
 import { CurrentUserService } from '../../services/current-user/current-user.service';
 import { LeftNavService } from './left-nav.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-left-nav',
 	templateUrl: './left-nav.component.html',
@@ -22,6 +23,7 @@ export class LeftNavComponent implements OnInit {
 	subNavMouseleaveTimer!: NodeJS.Timeout;
 	documentObj = document;
 	userTypes = USER_TYPES;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private leftNavService: LeftNavService,
@@ -78,7 +80,8 @@ export class LeftNavComponent implements OnInit {
 			title: string;
 		}[],
 	): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
+			this.websiteSettings = settings;
 			this.leftNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories, settings);
 			const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
 			if (activeSection) {
