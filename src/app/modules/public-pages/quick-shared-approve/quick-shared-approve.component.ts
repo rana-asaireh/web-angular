@@ -67,7 +67,7 @@ export class QuickSharedApproveComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	isActionButtonDisabled = false;
 	currentStageName!: string;
-	showLastOrgUnit = true;
+	showJustLastOrgUnit = true;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private route: ActivatedRoute,
@@ -96,7 +96,7 @@ export class QuickSharedApproveComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.websiteSettings = websiteSettings;
 			this.isApproveReasonRequired = websiteSettings?.acceptance_reason_required;
-			this.showLastOrgUnit =
+			this.showJustLastOrgUnit =
 				!!(
 					this.websiteSettings?.show_last_org_unit_only_interview_easy_approval &&
 					this.actionType === this.PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION

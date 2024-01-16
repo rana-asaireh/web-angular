@@ -39,7 +39,7 @@
 
 						<div
 							class="d-flex flex-column"
-							*ngIf="!showLastOrgUnit && jobApplication?.job_post?.basic_details?.org_structure?.name"
+							*ngIf="!showJustLastOrgUnit && jobApplication?.job_post?.basic_details?.org_structure?.name"
 						>
 							<span class="font-weight-bolder text-heading mb-2">
 								{{ 'talent_acquisition.org_structure' | translate }}</span
@@ -52,7 +52,8 @@
 						<div
 							class="d-flex flex-column heading-color fs-16 text-left"
 							*ngIf="
-								!showLastOrgUnit && jobApplication?.job_post?.basic_details?.org_structure_units?.length
+								!showJustLastOrgUnit &&
+								jobApplication?.job_post?.basic_details?.org_structure_units?.length
 							"
 						>
 							<span class="font-weight-bold mb-2">{{ 'man_power_plan.units' | translate }}</span>
@@ -72,7 +73,8 @@
 						<div
 							class="d-flex flex-column heading-color fs-16 text-left"
 							*ngIf="
-								showLastOrgUnit && jobApplication?.job_post?.basic_details?.org_structure_units?.length
+								showJustLastOrgUnit &&
+								jobApplication?.job_post?.basic_details?.org_structure_units?.length
 							"
 						>
 							<span class="text-capitalize font-weight-bold">{{

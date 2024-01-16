@@ -32,7 +32,7 @@ export class SharedActionDataComponent implements OnInit {
 		CANDIDATE_OFFER_ACTION: string;
 	};
 	@Input() currentStageName!: string;
-	@Input() showLastOrgUnit = true;
+	@Input() showJustLastOrgUnit = true;
 	@Output() actionClicked: EventEmitter<any> = new EventEmitter();
 	pageTitle = '';
 	actionModalInit!: any;

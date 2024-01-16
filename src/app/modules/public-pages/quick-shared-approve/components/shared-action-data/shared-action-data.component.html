@@ -3,7 +3,7 @@
 		<hyr-shared-approve-job-info
 			[approver]="approver"
 			[jobPost]="jobPost"
-			[showLastOrgUnit]="showLastOrgUnit"
+			[showJustLastOrgUnit]="showJustLastOrgUnit"
 		></hyr-shared-approve-job-info>
 	</div>
 	<div class="pb-3 px-0 mb-3 mt-8" *ngIf="actionType === pageActions.INTERVIEW_ACTION">
@@ -17,7 +17,7 @@
 			(actionClicked)="actionClickedEvent()"
 			(interviewAccepted)="acceptInterview()"
 			(interviewRejected)="rejectInterview()"
-			[showLastOrgUnit]="showLastOrgUnit"
+			[showJustLastOrgUnit]="showJustLastOrgUnit"
 			[currentLang]="language"
 		>
 		</hyr-shared-approve-interview>
@@ -31,7 +31,7 @@
 				[jobApplication]="jobItem"
 				[jobSeeker]="jobSeeker"
 				[currentLang]="language"
-				[showLastOrgUnit]="showLastOrgUnit"
+				[showJustLastOrgUnit]="showJustLastOrgUnit"
 				[ngClass]="actionType === pageActions.APPROVER_OFFER_ACTION ? 'col-lg-8' : 'col-12'"
 			></hyr-shared-approve-offer-info>
 			<div class="col-lg-4 mb-2" *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION">
