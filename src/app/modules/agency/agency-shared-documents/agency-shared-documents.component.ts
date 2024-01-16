@@ -42,7 +42,7 @@ export class AgencySharedDocumentsComponent implements OnInit {
 	ngOnInit(): void {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParamMap.subscribe(params => {
-			this.params = params;
+			this.params = this.activatedRoute.snapshot.queryParams;
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadDocuments();
 		});
