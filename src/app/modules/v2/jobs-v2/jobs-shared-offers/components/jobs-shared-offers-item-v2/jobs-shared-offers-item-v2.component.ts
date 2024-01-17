@@ -90,9 +90,8 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.ACCEPTED;
 
 			this.isStatusPending =
-				(this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
-					this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING) &&
-				!this.isCanAcceptRejectOffer;
+				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING ||
+				this.sharedOffersItem?.approved_by_approvers === SHARED_ITEM_STATUS.PENDING;
 		} else {
 			this.isCandidateStatusRejected =
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.REJECTED;
@@ -283,7 +282,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	openOfferLetterModal(sharedOffersItem: SharedOffersModel): void {
-		const modalReference = this.modalService.open(ModalComponent, { size: 'lg' });
+		const modalReference = this.modalService.open(ModalComponent, { size: 'xl' });
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.offer_preview_v1', {
 			stage_offer_name: sharedOffersItem.routing_doc_file
 				? sharedOffersItem.routing_doc.name
@@ -297,7 +296,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	openReasonMessageModal(): void {
 		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
-		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason');
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.reasonMessage;
 	}

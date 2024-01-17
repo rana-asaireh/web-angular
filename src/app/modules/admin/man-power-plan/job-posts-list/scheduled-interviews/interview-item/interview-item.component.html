@@ -58,14 +58,11 @@
 						class="header-btn"
 						placement="top"
 						[ngbTooltip]="'talent_acquisition.time_to_interview' | translate"
-						*ngIf="showTimer && interview?.details?.time"
+						*ngIf="interview?.details?.time"
 					>
-						<hyr-countdown-timer
-							*ngIf="showTimer && interview?.details?.time"
-							[time]="interview?.details?.time"
-							(countdownTimerVisibilityChanged)="countdownTimerVisibilityChanged($event)"
-						></hyr-countdown-timer>
+						<hyr-countdown-timer [time]="interview?.details?.time"></hyr-countdown-timer>
 					</div>
+
 					<div class="header-btn">
 						<hyr-button
 							[label]="
@@ -95,24 +92,38 @@
 						triggers="mouseenter:mouseleave"
 						container="body"
 						popoverClass="popover-sm"
-						*ngIf="canFillEvaluation && hasPermission"
 					>
 						<hyr-button
 							label="talent_acquisition.fill_evaluation"
 							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-line' }}"
 							(clicked)="openEvaluationFormModal()"
+							[disabled]="!(canFillEvaluation && hasPermission)"
 							[block]="true"
 						></hyr-button>
 					</div>
 					<div
 						class="header-btn"
-						*ngIf="(evaluationFilled && hasPermission) || (currentApprover && allSubmitted)"
+						*ngIf="
+							(evaluationFilled && hasPermission) ||
+							(currentApprover && allSubmitted && interview.shared_with_approvers)
+						"
 					>
 						<hyr-button
 							label="talent_acquisition.view_evaluation_form"
 							(clicked)="viewEvaluation()"
 							[block]="true"
 						></hyr-button>
+					</div>
+					<div class="header-btn">
+						<hyr-button
+							*ngIf="hasTeamFeedsPermission"
+							label="talent_acquisition.team_feeds"
+							(clicked)="talentAcquisitionService.openTeamFeedsModal(interview.job_application._id)"
+						>
+						</hyr-button>
+					</div>
+					<div class="header-btn">
+						<hyr-button label="job_seeker.view_cv" (clicked)="getCv()"> </hyr-button>
 					</div>
 				</div>
 				<ng-template #popoverContent>
@@ -129,7 +140,7 @@
 					</div>
 				</ng-template>
 
-				<div class="d-flex flex-column row-gap-1 justify-content-md-end align-items-lg-end w-100">
+				<div class="d-flex flex-column row-gap-1 justify-content-xl-end align-items-xl-end w-100">
 					<span class="font-weight-bold text-success" *ngIf="evaluationFilled">{{
 						'talent_acquisition.completed' | translate
 					}}</span>

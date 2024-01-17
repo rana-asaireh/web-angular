@@ -905,7 +905,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										this.sectionField(
 											targetFieldIndex[0]?.sectionIndex,
 											targetFieldIndex[0].fieldIndex,
-										).controls?.[registrationFormField.key].patchValue(null);
+										).controls?.[registrationFormField.key]?.patchValue(null);
 										registrationFormField.answer = undefined;
 									}
 								}
@@ -938,7 +938,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										this.sectionField(
 											targetFieldIndex[0]?.sectionIndex,
 											targetFieldIndex[0].fieldIndex,
-										).controls?.[registrationFormField.key].patchValue(null);
+										).controls?.[registrationFormField.key]?.patchValue(null);
 										registrationFormField.answer = undefined;
 									} else {
 										registrationFormField.isHidden = false;
@@ -1010,7 +1010,10 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						case INPUT_DEPENDENCY_ACTIONS.MAX_IS_AFFECTING:
 							if (canApplyAction) {
 								const affectingFieldCurrentValue = fieldData.options?.find((option: any) => {
-									return option._id === affectingFieldTargetValue;
+									return (
+										option._id === affectingFieldTargetValue ||
+										option.option === affectingFieldTargetValue
+									);
 								})?.option;
 
 								// if the target affected field is number type and affecting field value is number than apply max order

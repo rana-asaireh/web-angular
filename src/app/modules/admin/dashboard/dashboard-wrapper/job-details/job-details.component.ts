@@ -47,7 +47,10 @@ export class JobDetailsComponent implements OnInit {
 			this.openApplicationsModal();
 			return;
 		}
-		this.modal = this.modalReferance.open(DashboardModalComponent, { size: 'xl', centered: true });
+		this.modal = this.modalReferance.open(DashboardModalComponent, {
+			modalDialogClass: 'modal-w-full',
+			centered: true,
+		});
 		this.modal.componentInstance.title = 'dashboard.' + status + '_jobs';
 		this.modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		this.modal.componentInstance.columns = [

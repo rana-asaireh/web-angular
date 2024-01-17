@@ -73,16 +73,16 @@ export const INPUT_DEPENDENCY_CONDITIONS = {
 	TWO_INPUTS_SAME_VALUE: 'two_inputs_same_value',
 };
 export const INPUT_BUILDER_INPUTS_ICONS = {
-	text_input: 'description',
-	date: 'event_available',
-	upload: 'upload_file',
-	composite: 'widgets',
-	phone: 'phone_in_talk',
-	single_choices: 'radio_button_checked',
-	dropdown_values: 'list_alt',
-	dropdown_list: 'list_alt',
-	free_text: 'text_snippet',
-	multiple_choices: 'library_add_check',
+	text_input: 'ri-file-text-line',
+	date: 'ri-calendar-event-line',
+	upload: 'ri-file-upload-line',
+	composite: 'ri-microsoft-line',
+	phone: 'ri-phone-line',
+	single_choices: 'ri-list-radio',
+	dropdown_values: 'ri-list-check',
+	dropdown_list: 'ri-list-check',
+	free_text: 'ri-file-text-fill',
+	multiple_choices: 'ri-checkbox-multiple-fill',
 };
 
 export enum DROPDOWN_VALUES {
@@ -135,6 +135,29 @@ export enum DROPDOWN_VALUES {
 	CONTRACT_TYPES = 'contract_type',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
 	INVIEWS_JOBS = 'inviews_jobs',
+}
+
+export enum DROPDOWN_VALUES_INPUTS {
+	SECTORS = 'sectors',
+	FUNCTIONAL_AREAS = 'functionalAreas',
+	COUNTRIES = 'countries',
+	CITIES = 'cities',
+	UNIVERSITIES = 'universities',
+	EDUCATION_LEVELS = 'educationLevels',
+	STUDY_MAJORS = 'studyMajors',
+	EXPERIENCE_LEVELS = 'experienceLevels',
+	GENDERS = 'genders',
+	MARITAL_STATUSES = 'maritalStatuses',
+	VISA_STATUSES = 'visaStatuses',
+	SKILLS = 'skills',
+	HIRING_TYPES = 'hiringTypes',
+	LOCATIONS = 'locations',
+	HIRING_SOURCES = 'hiringSources',
+	LANGUAGES = 'languages',
+	DEPARTMENTS = 'departments',
+	NOTICE_PERIODS = 'noticePeriods',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
+	CURRENCIES = 'currencies',
 }
 
 export const REMINDERS_LIST = [

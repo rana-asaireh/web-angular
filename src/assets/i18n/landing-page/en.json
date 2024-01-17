@@ -386,7 +386,8 @@
             "contact_us": "Contact Us",
             "copyright": "Copyright © 2023 KABi. All rights reserved.",
             "copyright_variable_date": "Copyright © {{date}} KABi. All rights reserved.",
-            "copyright_variable_date_key": "© {{date}} KABi. All rights reserved.",
+            "copyright_variable_date_v2": "Copyright © {{date}} KABi. All rights reserved.",
+            "copyright_variable_date_v3": "Copyright © {{date}} KABi. All rights reserved.",
             "gdp_prgram":"GDP Program"
         }
 

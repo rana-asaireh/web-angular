@@ -40,7 +40,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() activeStage!: Stage;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
-	@Output() candidateMovedToNextStage = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
@@ -78,7 +77,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		this.canViewApplicantDetails =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION);
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
 			this.hasPendingInterview = true;
 		}

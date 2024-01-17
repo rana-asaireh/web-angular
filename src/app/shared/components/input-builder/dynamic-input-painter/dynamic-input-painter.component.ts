@@ -142,7 +142,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						? this.inputData.placeholder
 						: this.inputData.config?.translationsPrefix
 						? 'enter'
-						: 'others.enter',
+						: 'others.enter_v2',
 					config: {
 						isDisabled: this.disabled,
 						...this.inputData?.config,
@@ -157,7 +157,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						: 'text',
 					validation: {
 						...this.inputData?.validations,
-						required: this.disabled ? false : this.inputData?.validations?.exists,
+						required: this.inputData?.validations?.exists,
 						max: this.inputData?.validations?.max,
 						min: this.inputData?.validations?.min,
 					},
@@ -211,7 +211,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						isDisabled: this.disabled,
 						checkedValues: this.inputData?.answer,
 						values: this.inputData?.options?.map((option: any) => {
-							const isShown = option?.filterConfig?.isCheckBoxShown;
+							const isShown = option?.schemaConfig?.isCheckBoxShown;
 							return {
 								key: option._id,
 								value: option.option,
@@ -257,10 +257,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 						this.countrySchema = new Dropdown({
 							key: 'countryForCityOrUniversity',
 							label: 'talent_acquisition.country',
-							placeholder:
-								this.inputData.placeholder || this.inputData.config?.translationsPrefix
-									? 'select'
-									: 'others.select',
+							placeholder: this.inputData.placeholder,
 							value: this.selectedCountry,
 							config: {
 								isDisabled: this.disabled,
@@ -275,10 +272,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					placeholder:
-						this.inputData.placeholder || this.inputData.config?.translationsPrefix
-							? 'select'
-							: 'others.select',
+					placeholder: this.inputData.placeholder,
 					value: this.inputData?.config?.multiple || this.inputData.multiple ? this.inputData.answer : answer,
 					config: {
 						multiple: this.inputData.multiple,
@@ -308,11 +302,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 				this.inputSchema = new Dropdown({
 					key: this.inputData.key || this.inputData.label,
 					label: this.inputData.label,
-					placeholder: this.inputData.placeholder
-						? this.inputData.placeholder
-						: this.inputData.config?.translationsPrefix
-						? 'select'
-						: 'others.select',
+					placeholder: this.inputData.placeholder,
 					value:
 						this.inputData?.answer &&
 						Array.isArray(this.inputData?.answer) &&

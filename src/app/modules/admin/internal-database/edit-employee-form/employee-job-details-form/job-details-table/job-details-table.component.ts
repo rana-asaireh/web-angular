@@ -21,10 +21,21 @@ export class JobDetailsTableComponent {
 			data.push(`${this.translateService.instant('internal_database.code')} : ${item.project_code}`);
 		}
 		if (item.project_location) {
-			data.push(`${this.translateService.instant('internal_database.project_location')} : ${item.project_code}`);
+			data.push(
+				`${this.translateService.instant('internal_database.project_location')} : ${item.project_location}`,
+			);
 		}
 		if (item.project_name) {
-			data.push(`${this.translateService.instant('internal_database.project_name')} : ${item.project_code}`);
+			data.push(`${this.translateService.instant('internal_database.project_name')} : ${item.project_name}`);
+		}
+		if (item.position) {
+			data.push(`${this.translateService.instant('internal_database.position')} : ${item.position}`);
+		}
+		if (item.duty) {
+			data.push(`${this.translateService.instant('internal_database.duty')} : ${item.duty}`);
+		}
+		if (item.function) {
+			data.push(`${this.translateService.instant('internal_database.function')} : ${item.function}`);
 		}
 
 		return data.join(`${this.translateService.instant('others.comma')} `);

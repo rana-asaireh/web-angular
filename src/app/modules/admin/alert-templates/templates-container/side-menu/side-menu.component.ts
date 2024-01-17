@@ -1,14 +1,15 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CUSTOM_EMAIL_KEY } from '@shared/constants/general';
 import { AlertTemplate, AlertTemplateGroup } from '@shared/models/templates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-email-templates-side-menu',
 	templateUrl: './side-menu.component.html',
 	styleUrls: ['./side-menu.component.scss'],
 })
-export class SideMenuComponent {
+export class SideMenuComponent implements OnInit {
 	@Input() alertTemplateList: AlertTemplateGroup = {};
 	@Input() alertTemplateDetails?: AlertTemplate;
 	@Input() websiteSettings!: WebsiteSettings;
@@ -16,11 +17,20 @@ export class SideMenuComponent {
 	@Output() showEmailClicked = new EventEmitter<any>();
 	@Output() deleteEmailClicked = new EventEmitter<AlertTemplate>();
 	CUSTOM_EMAIL_KEY = CUSTOM_EMAIL_KEY;
+	currentLanguage = '';
 
-	constructor() {}
+	constructor(private currentUserService: CurrentUserService) {}
+
+	ngOnInit(): void {
+		this.getCurrentLang();
+	}
 
 	showEmailTemplate(emailTemplateData: AlertTemplate): void {
 		this.showEmailClicked.emit(emailTemplateData);
+	}
+
+	getCurrentLang() {
+		this.currentLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 
 	createTemplate(): void {
@@ -47,6 +57,7 @@ export class SideMenuComponent {
 				'application_link',
 				'check_list_link',
 				'item_list',
+				'organization_name',
 			],
 			email_enabled: true,
 			notification_enabled: false,

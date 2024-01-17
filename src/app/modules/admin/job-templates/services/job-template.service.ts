@@ -203,7 +203,7 @@ export class JobTemplateService {
 				errorsMap[rowNumber] += `<span class="fs-14 font-weight-normal text-danger">${message}</span>`;
 			} else {
 				errorsMap[rowNumber] = `<div class="d-flex flex-column align-items-center mt-2">
-				 <span class="mb-2 text-capitalize"> ${this.translateService.instant('row')} ${rowNumber}</span>
+				 <span class="mb-2 text-capitalize"> ${this.translateService.instant('others.row')} ${rowNumber}</span>
 				 <span class="fs-14 font-weight-normal  text-danger">${message}</span>`;
 			}
 		});

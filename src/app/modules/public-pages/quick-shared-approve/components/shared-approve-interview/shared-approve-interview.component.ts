@@ -57,7 +57,4 @@ export class SharedApproveInterviewComponent implements OnInit, OnChanges {
 	redirectToJobDetails(): void {
 		this.router.navigate(['/jobs/details/' + this.jobItem?.job_post?._id]);
 	}
-	redirectToProfile(): void {
-		this.router.navigate(['admin/talent-acquisition/candidate-search/profile/' + this.jobItem?.jobseeker?._id]);
-	}
 }

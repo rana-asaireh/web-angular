@@ -4,15 +4,15 @@
 	[applicantData]="applicantData"
 >
 	<ng-template #itemTemplate>
-		<ng-container *ngFor="let action of actions">
+		<ng-container *ngFor="let action of generatedActions; let last = last">
 			<hyr-button
 				*ngIf="action.isAllowed"
 				[icon]="action.icon"
 				[disabled]="!action.isAllowed || (action.actionName === 'shareToAgency' && !!applicantData.shared_with)"
-				(clicked)="action.type !== 'custom' ? showModal(action) : action.action()"
+				(clicked)="action.type !== 'custom' ? showModal(action) : action?.action()"
 				type="btn-outline-dark-primary"
-				[ngbTooltip]="action.label | translate"
-				placement="top"
+				[ngbTooltip]="action!.label ? (action.label | translate) : ('man_power_plan.actions' | translate)"
+				[placement]="[last ? 'left' : 'top']"
 			>
 			</hyr-button>
 		</ng-container>

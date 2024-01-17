@@ -6,6 +6,9 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { TeamFeed } from '@shared/models/team-feeds.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from '../../../services/talent-acquisition.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 
 @Component({
 	selector: 'hyr-application-team-feeds',
@@ -18,11 +21,15 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
 		public translate: TranslateService,
+		private currentUserService: CurrentUserService,
+		public modal: NgbActiveModal,
 	) {}
 
 	@Input() applicationId = '';
-	feeds: TeamFeed[] = [];
+	// TODO: zaid need to handle it, we should ask ihab
+	@Input() isModal = false;
 	@Output() TeamFeedUpdated = new EventEmitter<any>();
+	feeds: TeamFeed[] = [];
 	formGroup: FormGroup = new FormGroup({});
 	notesTextArea: TextArea = new TextArea({
 		key: 'notesTextArea',
@@ -36,10 +43,18 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	});
+	canDoActionOnJobApplication = false;
 
 	ngOnInit(): void {
 		this.formGroup.addControl('notesTextArea', this.inputsGenerator.generateFormControl(this.notesTextArea));
 		this.getTeamFeeds();
+		this.initRoles();
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication =
+			this.currentUserService.canDoActionOnJobApplication() ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}
 
 	onSubmit(): void {

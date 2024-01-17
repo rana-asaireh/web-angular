@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -10,6 +12,7 @@ import { StageAction } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { getAlpha } from '@shared/utilities/url';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 
 @Component({
@@ -40,6 +43,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 			max: 255,
 		},
 	};
+	getAlpha = getAlpha();
 	sharedProfileAction = '';
 	isApproveReasonRequired = false;
 	constructor(
@@ -47,6 +51,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		private router: Router,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -100,7 +105,7 @@ export class SharedProfileHeaderV2Component implements OnInit {
 			) {
 				this.approverName = this.getHiringManagerName(this.sharedApplication?.shared_status?.by);
 			}
-			this.actionSubmitted = this.shared.some(sharedItem => sharedItem.hasOwnProperty('accepted'));
+			this.actionSubmitted = this.shared.some(sharedItem => sharedItem?.hasOwnProperty('accepted'));
 		}
 	}
 
@@ -161,5 +166,12 @@ export class SharedProfileHeaderV2Component implements OnInit {
 				this.applicationUpdated.emit();
 			});
 		}
+	}
+
+	openReasonMessageModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { size: 'md' });
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.reason_v2');
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.body = this.sharedApplication?.shared_status?.reason;
 	}
 }

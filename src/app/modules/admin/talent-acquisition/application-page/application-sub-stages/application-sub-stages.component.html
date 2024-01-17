@@ -6,13 +6,13 @@
 		[(activeId)]="activeTab"
 	>
 		<li
-			class="col-lg-auto col-xxxl"
+			class="col-xxl-auto col-xxxl"
 			[ngbNavItem]="HIRING_PROCESS"
 			(click)="changeTab(HIRING_PROCESS)"
 			*ngIf="isHiringProcessTabVisible"
 		>
 			<a ngbNavLink>
-				<i class="ri-contract-right-line mr-1 transform-180"></i>
+				<i class="ri-contract-right-line mr-1" [ngClass]="[document.dir === 'rtl' ? 'rotate-180' : '']"></i>
 				<span>
 					{{ 'talent_acquisition.hiring_process' | translate }}
 				</span>
@@ -31,7 +31,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-md-auto col-xxxl"
+			class="col-xl-auto col-xxxl"
 			[ngbNavItem]="PROFILE"
 			(click)="changeTab(PROFILE)"
 			*ngIf="isProfileTabVisible"
@@ -47,7 +47,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-md-auto col-xxxl"
+			class="col-xl-auto col-xxxl"
 			[ngbNavItem]="PROCESS_LOGS"
 			(click)="changeTab(PROCESS_LOGS)"
 			*ngIf="isProcessLogsTabVisible"
@@ -66,7 +66,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-md-auto col-xxxl"
+			class="col-xl-auto col-xxxl"
 			[ngbNavItem]="TEAM_FEEDS"
 			(click)="changeTab(TEAM_FEEDS)"
 			*ngIf="isTeamFeedsTabVisible"
@@ -85,7 +85,7 @@
 				></hyr-application-team-feeds>
 			</ng-template>
 		</li>
-		<li class="col-md-auto col-xxxl" [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
+		<li class="col-xl-auto col-xxxl" [ngbNavItem]="RATING" (click)="changeTab(RATING)" *ngIf="isRatingTabVisible">
 			<a ngbNavLink>
 				<i class="ri-star-half-line mr-1"></i>
 				<span>
@@ -103,7 +103,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-md-auto col-xxxl"
+			class="col-xl-auto col-xxxl"
 			[ngbNavItem]="QUESTIONNAIRE"
 			(click)="changeTab(QUESTIONNAIRE)"
 			*ngIf="isQuestionnaireTabVisible && application?.questionnaire"
@@ -126,7 +126,7 @@
 			</ng-template>
 		</li>
 		<li
-			class="col-md-auto col-xxxl"
+			class="col-xl-auto col-xxxl"
 			[ngbNavItem]="DOCUMENTS"
 			(click)="changeTab(DOCUMENTS)"
 			*ngIf="isDocumentsTabVisible"

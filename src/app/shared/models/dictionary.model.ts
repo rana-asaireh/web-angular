@@ -1,3 +1,5 @@
+import { Translation } from './translations.model';
+
 export interface DictionaryItem {
 	_id?: string;
 	lang: DictionaryLanguage;
@@ -33,6 +35,7 @@ export interface DictionaryLanguage {
 	name: string;
 	abbreviation: string;
 	native_name: string;
+	translations?: Translation;
 }
 
 export interface Dictionary {

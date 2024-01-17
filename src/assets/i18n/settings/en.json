@@ -318,7 +318,8 @@
         "content_styles": "Content Styles",
         "logo":"Logo",
         "upload_high_quality_photo":"Upload a high quality photo",
-        "upload_square_photo":"Upload a square photo"
+        "upload_square_photo":"Upload a square photo",
+         "Green Theme":"Green Theme"
     },
     "website_social_media": {
         "sharing_image": "Social Media Default Sharing Image",
@@ -336,6 +337,8 @@
     "change_logo": "Change Logo",
     "templates": "Templates",
     "roles": {
+        "dropdownValues" : "Dropdown Values",
+        "dropdownValues_list" : "Dropdown Values - List",
         "inviewsTargetedProfile" : "Inviews Targeted Profiles",
         "inviewsTargetedProfile_create" : "Inviews Targeted Profiles - Create",
         "inviewsTargetedProfile_list" : "Inviews Targeted Profiles - List",
@@ -526,6 +529,7 @@
         "jobApplication_rate_applicant" : "Job Application - Rate Applicant",
         "jobApplication_show_applicant_history" : "Job Application - Show Application History",
         "jobApplication_reject_applicant": "Job Application - Reject Application",
+        "jobApplication_view_job_application": "Hiring Manager - View Job Application Only",
         "jobOffer_generate": "Job Offer - Generate",
         "jobOffer_approver_action": "Job Offer - Approver Action",
         "jobOffer_initial_signature": "Job Offer - Can Add Initial Signature",
@@ -742,6 +746,7 @@
         "exportableFields_create": "Exportable Fields Create",
         "exportableFields_update": "Exportable Fields Update",
         "jobApplication_share_with_agency":"Job Applications - Share with Agency",
+        "jobApplication_team_feeds" : "Job Applications - Team Feeds",
         "contractType":"Contract Types",
         "contractType_create":"Contract Types Create",
         "contractType_update":"Contract Types Update",
@@ -927,6 +932,7 @@
         "active": "Active",
         "delete_form_modal_text":"Are you sure you want to delete {{form}}?",
         "delete_form_modal_text_confirm":"Are you sure you want to delete {{form}}?",
+        "restore_form_modal_text_confirm":"Are you sure you want to restore {{form}}?",
         "delete_form_success":"{{form}} was deleted successfully",
         "survey_layout_restored_successfully": "Survey layout restored successfully",
         "survey_layout_deleted_successfully": "Survey layout deleted successfully",
@@ -1206,7 +1212,8 @@
         "job_applications": "Job applications",
         "sla_reminders": "Sla reminders",
         "inviews": "Inviews",
-        "job_post_offer_emails": "Job Post Offer Emails"
+        "job_post_offer_emails": "Job Post Offer Emails",
+        "multi_employers_emails":"Multi Employers Emails"        
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1350,7 +1357,7 @@
         "salary_to_be_offered": "Salary to be Offered",
         "templates": {
             "header": "Stage Templates",
-            "create_v1": "Create New Template",
+            "create": "Create new template",
             "update": "Update Template",
             "template_created_msg": "New template was created succesfully!",
             "template_updated_msg": "Template was updated succesfully!",
@@ -1650,9 +1657,10 @@
         "create_New": "Create New",
         "export_excel_file": "Export Excel File",
         "key": "Key",
+        "key_new": "Key",
         "english": "English",
         "arabic": "Arabic",
-        "actions": "Actions",
+        "actions_new": "Actions",
         "add_new_dictionary": "Add New Dictionary",
         "edit_dictionary": "Edit Dictionary",
         "update_dictionary": "Update Dictionary",

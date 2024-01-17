@@ -7,6 +7,8 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { EvaluationApproversModalComponent } from '../evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 import { EvaluationResultsModalComponent } from '../evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
+import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-interview-list-history-modal',
@@ -20,9 +22,15 @@ export class InterviewListHistoryModalComponent implements OnInit {
 	@Input() interviewersForActiveInterview!: Interviewer[];
 	@Input() application!: Applicant;
 	@Input() isEvaluation = false;
+	@Input() currentStage: Stage | undefined;
 	modalSchema!: ModalWrapper;
 
-	constructor(public modalService: NgbModal, public modal: NgbActiveModal) {}
+	constructor(
+		public modalService: NgbModal,
+		public modal: NgbActiveModal,
+		private currentUserService: CurrentUserService,
+	) {}
+
 	ngOnInit(): void {
 		this.modalSchema = {
 			title: this.isEvaluation ? 'talent_acquisition.evaluation' : 'talent_acquisition.interviews_history_list',
@@ -64,8 +72,13 @@ export class InterviewListHistoryModalComponent implements OnInit {
 		);
 	}
 	getStageName(interview: InterviewGETModel): string | undefined {
-		return this.application?.stages?.find(stage => {
-			return stage.stage._id === interview.stage;
-		})?.stage?.name;
+		const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		return (
+			this.currentStage?.translations?.[lang]?.name ||
+			this.currentStage?.name ||
+			this.application?.stages?.find(stage => {
+				return stage.stage._id === interview.stage;
+			})?.stage?.name
+		);
 	}
 }

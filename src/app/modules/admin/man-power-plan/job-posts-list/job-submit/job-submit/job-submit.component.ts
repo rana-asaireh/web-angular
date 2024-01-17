@@ -26,7 +26,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
-import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra-fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
 	INACTIVE_INVIEWS_ACCOUNT,
@@ -54,6 +54,7 @@ import {
 import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
+import { removeAlpha } from '@shared/utilities/url';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -101,6 +102,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	isInviewsExpired = false;
 	isInviewsSuspended = false;
 	isInviewsInActive = false;
+	extraFieldsLimit = 100;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -183,11 +185,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	loadData(): void {
 		this.isLoading = true;
 		combineLatest([
-			this.orgStructureService.getCurrentUserOrgStructures({ deleted: this.id ? 'true' : 'false' }),
+			this.orgStructureService.getCurrentUserOrgStructures({ deleted: false }),
 			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.jobExtraFieldsService.getAll(),
+			this.jobExtraFieldsService.getAll({ limit: this.extraFieldsLimit }),
 		]).subscribe(
 			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsList]) => {
 				this.orgStructureList = currentUserOrgStructures.docs;
@@ -699,9 +701,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
 		if (!this.jobExtraFields.length) {
-			this.jobExtraFieldsService.getAll().subscribe((data: JobExtraFieldsList) => {
-				this.jobExtraFields = data?.docs || [];
-			});
+			this.jobExtraFieldsService
+				.getAll({ limit: this.extraFieldsLimit })
+				.subscribe((data: JobExtraFieldsList) => {
+					this.jobExtraFields = data?.docs || [];
+				});
 		}
 	}
 
@@ -719,7 +723,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						});
 
 						setTimeout(() => {
-							this.router.navigate(['/admin/man-power-plan/budget-vacancies'], {
+							this.router.navigate(['admin/man-power-plan/budget-vacancies'], {
 								queryParams: {
 									...this.activatedRoute.snapshot.queryParams,
 									page: '1',
@@ -739,7 +743,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 					);
 
 					setTimeout(() => {
-						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+						this.router.navigate(['admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
@@ -756,14 +760,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
 						this.localStorageService.removeLocalStorageItem('path');
 						this.localStorageService.removeLocalStorageItem('queryParams');
-						this.router.navigate([routeToRedirect], {
+						this.router.navigate([removeAlpha(routeToRedirect)], {
 							queryParams: {
 								...queryParams,
 								scrollTop: true,
 							},
 						});
 					} else {
-						this.router.navigate(['/admin/man-power-plan/jobs-requisitions'], {
+						this.router.navigate(['admin/man-power-plan/jobs-requisitions'], {
 							queryParams: {
 								...this.activatedRoute.snapshot.queryParams,
 								page: '1',
@@ -802,7 +806,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		const formInputValue: any = this.form.getRawValue();
 		this.jobExtraFields.forEach(field => {
 			// get controlInputValues from form values
-			let controlInputValues = formInputValue?.[field.label];
+			let controlInputValues = formInputValue?.[field.key];
 			if (controlInputValues) {
 				if (field.type === INPUT_BUILDER_TYPES.DATE) {
 					// change date object to String

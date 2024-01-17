@@ -31,8 +31,9 @@
 						'cursor-not-allowed': !!alertTemplate.deleted,
 						'align-self-center': !alertTemplate.pre_defined
 					}"
-					>{{ alertTemplate.name }}</span
 				>
+					{{ alertTemplate?.translations?.[currentLanguage]?.name || alertTemplate.name}}
+				</span>
 				<span
 					class="text-truncate-lg-one-line"
 					*ngIf="
@@ -46,8 +47,9 @@
 						'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name,
 						'align-self-center': !alertTemplate.pre_defined
 					}"
-					>{{ alertTemplate.name }}</span
 				>
+					{{ alertTemplate?.translations?.[currentLanguage]?.name || alertTemplate.name }}
+				</span>
 				<div class="d-flex" *ngIf="isCustomTemplates && !alertTemplate.pre_defined">
 					<hyr-button
 						*ngIf="!alertTemplate.deleted"

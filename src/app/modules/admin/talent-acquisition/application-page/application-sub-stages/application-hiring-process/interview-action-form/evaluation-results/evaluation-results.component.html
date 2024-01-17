@@ -26,26 +26,21 @@
 			</div>
 		</div>
 		<div class="d-flex flex-column align-items-end">
-			<label
-				*ngIf="evaluationResult.score && evaluationResult.submitted"
-				class="fs-14 font-weight-bold text-success"
-			>
+			<label *ngIf="evaluationResult.score && evaluationResult.submitted" class="font-weight-bold text-success">
 				{{ 'talent_acquisition.completed' | translate }}
 			</label>
-			<label
-				*ngIf="!evaluationResult.score || !evaluationResult.submitted"
-				class="fs-14 font-weight-bold text-warning"
-			>
+			<label *ngIf="!evaluationResult.score || !evaluationResult.submitted" class="font-weight-bold text-warning">
 				{{ 'talent_acquisition.pending' | translate }}
 			</label>
 			<div class="d-flex">
 				<hyr-button
-					*ngIf="!index && interviewsHistory.length > 1"
+					*ngIf="!index && interviewsHistory.length > 1 && showInterviewsHistory"
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
 				></hyr-button>
 
 				<hyr-button
+					type="btn-secondary"
 					[disabled]="!(canViewEvaluation && evaluationResult.score && evaluationResult.submitted)"
 					label="talent_acquisition.view_evaluation_form"
 					(clicked)="

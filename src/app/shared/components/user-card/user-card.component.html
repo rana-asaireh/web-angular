@@ -9,7 +9,7 @@
 			<div class="d-flex justify-content-between px-2">
 				<ng-container
 					[ngTemplateOutlet]="
-						userLogo && !userLogoLoadingError && imageLoaded ? userCardContainer : defaultImage
+						!userLogo || (userLogoLoadingError && imageLoaded) ? defaultImage : userCardContainer
 					"
 					[ngTemplateOutletContext]="{ userImageClass: 'offCanvas-user-img d-flex' }"
 				></ng-container>
@@ -64,7 +64,7 @@
 	></ng-container>
 
 	<ng-container
-		[ngTemplateOutlet]="userLogo && !userLogoLoadingError && imageLoaded ? userCardContainer : defaultImage"
+		[ngTemplateOutlet]="!userLogo || (userLogoLoadingError && imageLoaded) ? defaultImage : userCardContainer"
 		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
 	></ng-container>
 
@@ -101,8 +101,8 @@
 </ng-template>
 <ng-template #userInfo let-containerClass="containerClass" let-nameClass="nameClass" let-roleClass="roleClass">
 	<div [ngClass]="containerClass">
-		<div class="font-weight-bold" [ngClass]="nameClass">
-			{{ user?.type !== userTypes.AGENCY ? user?.full_name : user?.name }}
+		<div class="user-role font-weight-bold text-truncate" [ngClass]="nameClass">
+			{{ user?.type !== userTypes.AGENCY ? user?.full_name : user?.name || user?.full_name }}
 		</div>
 		<div class="user-role text-truncate" [ngClass]="roleClass">{{ userRole }}</div>
 	</div>

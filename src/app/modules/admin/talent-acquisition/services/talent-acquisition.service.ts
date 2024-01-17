@@ -37,6 +37,7 @@ import { ApplicationDocumentsModalComponent } from '../application-page/applicat
 import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
+import { ApplicationTeamFeedsComponent } from '../application-page/application-sub-stages/application-team-feeds/application-team-feeds.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -404,8 +405,8 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getApplicationById(id: string): Observable<Applicant> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
+	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -854,5 +855,28 @@ export class TalentAcquisitionService {
 
 	exportExcelInterview(params: HttpParams): Observable<{ file_key: string }> {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportInterviews, { params });
+	}
+
+	getNextApplication(applicationId: string, params: { [key: string]: string }): Observable<string> {
+		return this.http
+			.get<{ _id: string }>(apiPaths.admin.talentAcquisition.getNextApplication.replace('{id}', applicationId), {
+				params,
+			})
+			.pipe(
+				map(data => {
+					return data._id;
+				}),
+			);
+	}
+
+	openTeamFeedsModal(applicationId: string): void | undefined {
+		const modalReference = this.modalService.open(ApplicationTeamFeedsComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modalReference.componentInstance.applicationId = applicationId;
+		modalReference.componentInstance.isModal = true;
 	}
 }

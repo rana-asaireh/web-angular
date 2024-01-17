@@ -23,7 +23,7 @@
 				*ngIf="formGroup.value.showOnMap"
 				label="others.search"
 				classes="btn-primary btn-sm"
-				(clicked)="searchForAddress(formGroup.value.address)"
+				(clicked)="searchForAddress(formGroup.value.address.trim())"
 			></hyr-button>
 		</div>
 		<div *ngIf="formGroup.value.showOnMap" class="pt-3">

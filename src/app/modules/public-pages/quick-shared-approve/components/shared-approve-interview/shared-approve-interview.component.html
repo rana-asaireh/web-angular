@@ -9,9 +9,6 @@
 						<span *ngIf="jobItem?.jobseeker" class="fs-17 font-weight-bolder">{{
 							jobItem.jobseeker | fullName
 						}}</span>
-						<span (click)="redirectToProfile()" class="ml-1 text-primary text-underlined cursor-pointer">{{
-							'talent_acquisition.view_profile' | translate
-						}}</span>
 					</div>
 					<div>
 						<span class="text-color text-truncate-sm-one-line"
@@ -55,7 +52,7 @@
                         jobItem?.job_post?.basic_details?.title }}
 						</p>
 					</div>
-					<div class="mt-3" *ngIf="jobItem?.job_post?.basic_details?.org_structure?.name">
+					<div class="mt-3" *ngIf="!showLastOrgUnit && jobItem?.job_post?.basic_details?.org_structure?.name">
 						<span class="text-capitalize font-weight-bold">{{
 							'man_power_plan.org_structure' | translate
 						}}</span>
@@ -92,15 +89,6 @@
 						<p class="pt-1 text-color">
 							{{ jobItem.job_post.basic_details.org_structure_units.slice(-1)[0].translations?.[currentLang]?.name ||  jobItem.job_post.basic_details.org_structure_units.slice(-1)[0].name }}
 						</p>
-					</div>
-					<div class="mt-3 mb-3 mb-md-0" *ngIf="recruiters?.length">
-						<p class="font-weight-bold mb-2">{{ 'man_power_plan.recruiter(s)' | translate }}</p>
-						<hyr-name-container [names]="recruiters" background="bg-purple-100"></hyr-name-container>
-					</div>
-
-					<div class="mt-3 mb-3 mb-md-0" *ngIf="hiringManagers?.length">
-						<p class="font-weight-bold mb-2">{{ 'man_power_plan.hiring_manager(s)' | translate }}</p>
-						<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
 					</div>
 					<div class="mt-3 mb-3 mb-md-0" *ngIf="interviewers?.length">
 						<p class="font-weight-bold mb-2">{{ 'talent_acquisition.interviewer' | translate }}</p>

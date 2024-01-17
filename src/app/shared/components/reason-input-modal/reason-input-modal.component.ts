@@ -56,14 +56,14 @@ export class ReasonInputModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema = {
-			title: this.config.labels.modalTitle || 'talent_acquisition.reason',
+			title: this.config.labels.modalTitle || 'talent_acquisition.reason_v2',
 			submitLabel: this.config.labels.confirmButtonLabel,
 			isCloseButtonShown: true,
 		};
 
 		this.comment = new TextArea({
 			key: 'comment',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			label: this.config.labels.textAreaLabel,
 			config: {
 				rows: 5,

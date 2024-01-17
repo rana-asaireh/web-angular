@@ -38,6 +38,10 @@ export const apiPaths = {
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
+		saml: {
+			getLoginUrl: environment.apiPath + '/auth/saml',
+			login: environment.apiPath + '/auth/saml-login',
+		},
 	},
 	admin: {
 		users: {
@@ -346,7 +350,6 @@ export const apiPaths = {
 		},
 		jobExtraFields: {
 			getAll: `${environment.apiPath}/job-extra-fields/`,
-			findOne: `${environment.apiPath}/job-extra-fields/find-one`,
 			getItem: `${environment.apiPath}/job-extra-fields/{id}`,
 			create: `${environment.apiPath}/job-extra-fields/`,
 			update: `${environment.apiPath}/job-extra-fields/{id}`,
@@ -462,6 +465,7 @@ export const apiPaths = {
 			bookInterview: `${environment.apiPath}/interview-slots/book-interview`,
 			rejectInterview: `${environment.apiPath}/interview-slots/reject-interview`,
 			getApplication: `${environment.apiPath}/job-applications/{id}`,
+			getNextApplication: `${environment.apiPath}/job-applications/{id}/navigate`,
 			candidateHistory: `${environment.apiPath}/job-seeker/{id}/application-history`,
 			moveToStage: `${environment.apiPath}/job-applications/{id}/move-to-stage`,
 			backToStage: `${environment.apiPath}/job-applications/{id}/back-to-stage`,
@@ -812,6 +816,7 @@ export const apiPaths = {
 			requisitionCalculation: `${environment.apiPath}/dashboard/requisition-calculation`,
 			vacancieStats: `${environment.apiPath}/dashboard/requested-vacancies-stats`,
 		},
+		jobstitles: `${environment.apiPath}/dashboard/jobs-titles`,
 	},
 	languages: {
 		getAvailableLanguages: `${environment.apiPath}/dictionary-languages`,

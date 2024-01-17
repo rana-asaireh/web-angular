@@ -11,6 +11,7 @@
 					formatType="dateAndTime"
 					[gmt]="'GMT' + timeSlot?.timezone"
 				></hyr-date>
+				<span>{{ translateTimeZone(timeSlot?.timezone) }}</span>
 				<span *ngIf="timeSlot?.link">{{ timeSlot?.link }}</span>
 			</p>
 		</div>

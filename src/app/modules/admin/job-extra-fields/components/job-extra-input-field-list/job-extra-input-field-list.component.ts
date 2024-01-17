@@ -6,7 +6,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { JobExtraFieldsList, JobExtraFieldItem } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldsList, JobExtraFieldItem } from '@shared/models/job-extra-fields.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobExtraInputFieldModalComponent } from '../job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -53,7 +53,6 @@ export class JobExtraInputFieldListComponent implements OnInit {
 			this.searchQuery = { term: queryParams?.term || '', status: this.selectedFilter };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
-
 			this.getJobExtraFieldsList();
 		});
 	}
@@ -76,11 +75,7 @@ export class JobExtraInputFieldListComponent implements OnInit {
 			.subscribe(
 				data => {
 					this.jobExtraFieldsList = data;
-					this.paginationService.setPagination(
-						this.paginationService.pagination.page,
-						data.totalDocs,
-						data.limit,
-					);
+					this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
 					this.isLoading = false;
 				},
 				() => {

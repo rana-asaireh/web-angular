@@ -13,6 +13,7 @@ export const dictionarySchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 					multiple: true,
+					isSearchableByApiDisabled: true,
 				},
 				schemaConfig: {
 					scrollToEndEnabled: true,

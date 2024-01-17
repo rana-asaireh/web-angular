@@ -27,7 +27,7 @@
 						<ng-template #elseBlock>
 							<div>
 								<span class="font-weight-bold mr-1 text-capitalize">
-									{{ application.jobseeker.first_name + ' ' + application.jobseeker.last_name }}
+									{{ fullNameCandidate }}
 								</span>
 								<span class="font-weight-bold text-primary mr-1">
 									{{ log.stage?.translations?.[lang]?.name || log?.stage?.name }}
@@ -141,7 +141,18 @@
 											</span>
 
 											<span *ngFor="let item of comment.comment; let isLast = last">
-												{{ item | translate: { stageName: getCurrentStageName(log) } }}
+												{{
+													transformDate(
+														item
+															| translate
+																: {
+																		stageName: getCurrentStageName(log),
+																		job_title: titleJobPost,
+																		candidate_name: fullNameCandidate
+																  },
+														'd MMM, y'
+													)
+												}}
 												<ng-container
 													*ngIf="index===log.comments.length-1 && isLast && log?.inviews?.length && log.inviews?.[log.inviews.length-1]?.report_done &&log.inviews?.[log.inviews.length-1]?.invitation_id"
 												>
@@ -160,7 +171,7 @@
 											{{ 'talent_acquisition.' + comment.caused_by | translate }}
 										</span>
 										<span class="font-italic" *ngIf="comment.reason">
-											{{ 'talent_acquisition.reason' | translate }}: "{{ comment.reason }}"
+											{{ 'talent_acquisition.reason_v2' | translate }}: "{{ comment.reason }}"
 										</span>
 										<div class="mt-2" *ngIf="comment?.suggested_dates?.length">
 											<span class="text-capitalize font-weight-bold"

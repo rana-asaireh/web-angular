@@ -6,7 +6,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { Hit } from '@shared/models/elastic.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 
 @Component({
@@ -17,7 +17,7 @@ import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
 export class JobRequisitionsComponent implements OnInit, OnDestroy {
 	year: DynamicInput = {
 		key: 'year',
-		placeholder: '',
+		placeholder: 'dashboard.year',
 		label: '',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
@@ -26,6 +26,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		},
 		config: {
 			hideTopLabel: true,
+			isSearchable: false,
 		},
 	};
 	selectedJobsType: DynamicInput = {
@@ -65,38 +66,34 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		vacancieStats: apiPaths.dashboard.jobRequisitions.vacancieStats,
 		requisitionCalculation: apiPaths.dashboard.jobRequisitions.requisitionCalculation,
 	};
+	currentLang = '';
 
 	constructor(
 		public mainNavService: MainNavMenuService,
 		private dashboardV2Service: DashboardV2Service,
 		public paginationService: PaginationService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.mainNavService.hideSlider = true;
+		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.dashboardV2Service.prepareApi.callJobRequisitionsApis();
 		this.dashboardV2Service.allDataObservable$.subscribe((data: any) => {
 			this.allData = data;
-			const yearsOptions =
-				data?.years_dropdown?.map((year: string) => {
-					return {
-						_id: year,
-						option: year,
-					};
-				}) || [];
-			this.year = {
-				...this.year,
-				options: [...yearsOptions],
-			};
-			this.selectedSingleJobs = {
-				...this.selectedSingleJobs,
-				options: data?.jobPostSearch?.hits?.hits?.map((hit: Hit) => {
-					return {
-						_id: hit._id,
-						option: hit._source.basic_details?.title,
-					};
-				}),
-			};
+			if (this.allData?.years_dropdown && !this.year?.options?.length) {
+				const yearsOptions =
+					data?.years_dropdown?.map((year: string) => {
+						return {
+							_id: year,
+							option: year,
+						};
+					}) || [];
+				this.year = {
+					...this.year,
+					options: [...yearsOptions],
+				};
+			}
 
 			this.paginationService.setPagination(
 				this.paginationService.pagination.page,
@@ -104,6 +101,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 				data.requisitionCalculation?.data.limit,
 			);
 		});
+		this.getJobsTitlesList();
 	}
 
 	yearChanged(event: any, apiUrl: string): void {
@@ -120,6 +118,26 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 
 	requisitionCalculationِApiCall({ params }: { params: any }) {
 		this.dashboardV2Service.templateApi(this.apisUrl.requisitionCalculation, params, 'requisitionCalculation');
+	}
+
+	getJobsTitlesList(event?: { data: { term: string } }): void {
+		this.dashboardV2Service
+			.getJobstitles({
+				term: event?.data?.term || '',
+				has_closed_vacancies: true,
+				has_recruiters: true,
+			})
+			.subscribe(data => {
+				this.selectedSingleJobs = {
+					...this.selectedSingleJobs,
+					options: data.docs?.map(item => {
+						return {
+							_id: item._id,
+							option: item?.translations?.[this.currentLang]?.title || item?.basic_details?.title,
+						};
+					}),
+				};
+			});
 	}
 
 	changePage(page: number): void {

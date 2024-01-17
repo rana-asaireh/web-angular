@@ -39,7 +39,10 @@
 							<hyr-filters-v2
 								[searchData]="section"
 								[formGroup]="formGroup"
-								(filterDropDownSearched)="dropDownSearched({ data: $event.data, filterInput: section })"
+								(filterDropDownSearched)="
+									!section?.config?.isSearchableByApiDisabled &&
+										dropDownSearched({ data: $event.data, filterInput: section })
+								"
 								(dropdownScrolledToEnd)="
 									section.schemaConfig?.scrollToEndEnabled && section.schemaConfig?.isLastPage
 										? dropdownScrolledToEnd(section, $event)
@@ -54,19 +57,22 @@
 									"
 									[id]="section.key"
 									(click)="showMoreHandler(section, filter, true)"
-									class="text-primary cursor-pointer pl-1 text-left"
+									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
 								>
 									{{
-										(section?.isShowMore
-											? 'fields_list.' + 'show_less_new'
-											: 'fields_list.' + 'show_all_new'
-										) | translate
+										(section?.isShowMore ? 'fields_list.show_less_v1' : 'fields_list.show_all_v1')
+											| translate
 									}}
+									<i
+										[ngClass]="[
+											section?.isShowMore ? 'ri-indeterminate-circle-line' : 'ri-add-circle-line'
+										]"
+									></i>
 								</p>
 								<p
 									*ngIf="section?.schemaConfig?.abilityToShowDeletedItems"
 									(click)="showDeletedFilterOptions(section, filter)"
-									class="text-primary cursor-pointer pl-1 text-left"
+									class="text-primary cursor-pointer pl-1 text-left text-capitalize"
 								>
 									{{
 										(section?.isShowDeleted
@@ -74,6 +80,7 @@
 											: 'fields_list.show_deleted'
 										) | translate
 									}}
+									<i class="ri-delete-bin-line"></i>
 								</p>
 							</div>
 						</ng-template>
@@ -86,11 +93,24 @@
 			[ngTemplateOutlet]="advancedSchemaFilterTemplate"
 		></ng-container>
 	</form>
-	<hyr-button
-		label="others.reset"
-		(clicked)="reset(formGroup)"
-		[block]="true"
-		size="btn-lg"
-		icon="ri-restart-line"
-	></hyr-button>
+	<div class="d-flex bg-white gap-1 justify-content-center sticky mx-n4 px-4">
+		<hyr-button
+			*ngIf="searchButton"
+			label="others.search"
+			(clicked)="searchClicked()"
+			type="btn-primary"
+			size="btn-lg"
+			[block]="true"
+			icon="ri-search-line"
+			class="w-100 py-3"
+		></hyr-button>
+		<hyr-button
+			label="others.reset"
+			(clicked)="reset(formGroup)"
+			[block]="true"
+			size="btn-lg"
+			icon="ri-restart-line"
+			class="w-100 py-3"
+		></hyr-button>
+	</div>
 </div>

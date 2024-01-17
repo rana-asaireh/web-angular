@@ -15,7 +15,7 @@
 			<div class="d-flex flex-column gap-1 py-4">
 				<div *ngIf="inviewsInvitationStatus?.status" class="d-flex flex-column gap-1">
 					<div
-						class="fs-16 font-weight-bold"
+						class="fs-16"
 						[ngClass]="{ 'text-gray': inviewsInvitationStatus.status === STATUS.WITHDRAWED }"
 					>
 						{{ 'inviews.' + inviewsInvitationStatus.status | translate }}

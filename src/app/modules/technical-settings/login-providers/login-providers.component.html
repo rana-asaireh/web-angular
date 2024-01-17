@@ -1,30 +1,32 @@
-<div class="h-100 d-flex flex-column bg-white">
-	<div class="page-head">
-		<h2 class="fs-20 text-capitalize">{{ 'technical_settings.login_providers.login_providers' | translate }}</h2>
-	</div>
-	<form class="p-4" [formGroup]="formGroup">
-		<div *ngFor="let provider of loginProviders" class="mb-3">
-			<div class="d-flex align-items-center">
-				<h6 class="my-2 mr-3 fs-16 text-capitalize">
-					{{ 'technical_settings.login_providers.' + provider.name | translate }}
-				</h6>
-				<hyr-form-input
-					[input]="loginProviderInputs[provider.name].enabled"
-					[form]="getFormGroup(provider, false)"
-					(checkboxUpdated)="onEnabledChange(provider, $event.control.value)"
-				>
-				</hyr-form-input>
-			</div>
-			<div class="row p-2">
-				<div class="col-md-4" *ngFor="let field of provider.required_fields | keyvalue">
-					<hyr-form-input
-						[input]="loginProviderInputs[provider.name][field.key + '']"
-						[form]="getFormGroup(provider, true)"
-					>
-					</hyr-form-input>
+<div class="d-flex flex-column">
+	<h2 class="fs-20 text-capitalize">{{ 'technical_settings.login_providers.login_providers' | translate }}</h2>
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+		<ng-template #itemTemplate>
+			<form class="p-4" [formGroup]="formGroup">
+				<div *ngFor="let provider of loginProviders" class="mb-3">
+					<div class="d-flex align-items-center">
+						<h6 class="my-2 mr-3 fs-16 text-capitalize">
+							{{ 'technical_settings.login_providers.' + provider.name | translate }}
+						</h6>
+						<hyr-form-input
+							[input]="loginProviderInputs[provider.name].enabled"
+							[form]="getFormGroup(provider, false)"
+							(checkboxUpdated)="onEnabledChange(provider, $event.control.value)"
+						>
+						</hyr-form-input>
+					</div>
+					<div class="row p-2">
+						<div class="col-md-4" *ngFor="let field of provider.required_fields | keyvalue">
+							<hyr-form-input
+								[input]="loginProviderInputs[provider.name][field.key + '']"
+								[form]="getFormGroup(provider, true)"
+							>
+							</hyr-form-input>
+						</div>
+					</div>
 				</div>
-			</div>
-		</div>
-		<hyr-button label="others.submit" (clicked)="submitForm()"></hyr-button>
-	</form>
+				<hyr-button label="others.submit" (clicked)="submitForm()"></hyr-button>
+			</form>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

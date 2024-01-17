@@ -27,7 +27,6 @@ export class SurveyBuilderListComponent implements OnInit {
 		status: '',
 	};
 	alertType = ALERT_TYPES.SUCCESS;
-	loaded = false;
 	noResultsFound = false;
 	canCreate = false;
 	canUpdate = false;
@@ -80,12 +79,10 @@ export class SurveyBuilderListComponent implements OnInit {
 						forms.limit,
 					);
 					this.isLoading = false;
-					this.loaded = true;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
 				},
 				() => {
-					this.loaded = true;
 					this.isLoading = false;
 					this.alertType = ALERT_TYPES.ERROR;
 					this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {
@@ -109,10 +106,17 @@ export class SurveyBuilderListComponent implements OnInit {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.body = this.translateService.instant('settings.survey.delete_form_modal_text_confirm', {
-			form: name,
-		});
-		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
+		modal.componentInstance.body = this.translateService.instant(
+			form.deleted
+				? 'settings.survey.restore_form_modal_text_confirm'
+				: 'settings.survey.delete_form_modal_text_confirm',
+			{
+				form: name,
+			},
+		);
+		modal.componentInstance.header = this.translateService.instant(
+			form.deleted ? 'settings.dropdown_values.restore' : 'settings.dropdown_values.delete',
+		);
 
 		modal.result
 			.then(result => {

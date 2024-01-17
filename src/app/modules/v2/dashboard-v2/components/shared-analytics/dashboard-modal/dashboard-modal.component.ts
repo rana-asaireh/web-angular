@@ -18,6 +18,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 export class DashboardModalComponent implements OnInit {
 	@Input() title = '';
 	@Input() searchLabel = '';
+	@Input() searchPlaceholder = '';
 	@Input() searchKey = '';
 	@Input() path!: string;
 	@Input() dashboardFilterQueryString: { [key: string]: string | number } = {};
@@ -49,6 +50,7 @@ export class DashboardModalComponent implements OnInit {
 			key: this.searchKey || 'search',
 			type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 			label: this.searchLabel,
+			placeholder: this.searchPlaceholder,
 			config: {
 				hideTopLabel: true,
 				classes: 'form-control-md fs-14',

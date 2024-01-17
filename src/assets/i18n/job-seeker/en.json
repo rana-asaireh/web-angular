@@ -1,5 +1,7 @@
 {
     "job_seeker": {
+        "apply_to_job_header" :"Apply for Job",
+        "apply_to_job_body" :"Are you sure you want to apply for the {{name}} position?",
         "reschedule_interview_successfully" : "Reschedule interview request sent successfully ",
         "reschedule_interview" : "Request Reschedule Interview",
         "rejection_reason" : "Rejection reason",
@@ -147,6 +149,10 @@
         "url_placeholder_facebook": "https://facebook.com/",
         "url_placeholder_twitter": "https://twitter.com/",
         "skype_id_placeholder": "Skype ID",
+        "linkedin_url_placeholder": "https://linkedin.com/in/",
+        "facebook_url_placeholder": "https://facebook.com/",
+        "twitter_url_placeholder": "https://twitter.com/",
+        "skype_url_placeholder": "https://join.skype.com/invite/user_id",
         "default_experience": "Show as Current Company in My Profile",
         "certificates": "Certificates",
         "education": "Education",
@@ -254,7 +260,7 @@
         "cv_is_required": "CV is required",
         "view_job_details_button": "Job Details",
         "withdraw_button_title": "Withdraw Job Application",
-        "withdraw_confirmation_message": "Are you sure you want to withdraw your job application?",
+        "withdraw_confirmation_message_v1": "Are you sure you want to withdraw your job application?",
         "withdraw_success_message": "Job application was withdrawn successfully",
         "job": "Job",
         "job_title": "Job Title",
@@ -306,6 +312,12 @@
         "hr_ago":"{{hrs}} Hour Ago",
         "min_ago":"{{mins}} Min Ago",
         "matching_score": "Matching Score",
-        "month":"Month"
+        "month":"Month",
+        "assessment_form":"Assessment Form",
+        "fill_assessment_form_tool_tip":"You can fill the assessment form on start time.",
+        "example_facebook_url":"example : https://facebook.com/<<Your Id>>",
+        "example_twitter_url":"example : https://twitter.com/<<Your Id>>",
+        "example_skype_url":"example : https://join.skype.com/invite/<<Your Id>>",
+        "example_linked_in_url":"example : https://linkedin.com/in/<<Your Id>>"
     }
 }

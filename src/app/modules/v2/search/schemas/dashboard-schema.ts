@@ -38,7 +38,7 @@ export const getDashboardSchema = ({
 			filter_inputs: [
 				{
 					config: { hideTopLabel: true, isFilterField: true },
-					key: 'recruiter_name',
+					key: 'job_recruiter',
 					label: 'recruiter_name',
 					dataSource: 'recruiterName',
 					searchable: true,
@@ -141,7 +141,7 @@ export const getDashboardSchema = ({
 			label: 'job_status',
 			filter_inputs: [
 				{
-					config: { hideTopLabel: true, isFilterField: true },
+					config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 					key: 'job_status',
 					label: 'job_status',
 					dataSource: 'jobStatus',

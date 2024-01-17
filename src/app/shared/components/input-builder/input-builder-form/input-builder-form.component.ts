@@ -12,6 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
 import {
 	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
@@ -65,7 +66,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
-		options: Object.values(DROPDOWN_VALUES).map((value: string, index: number) => {
+		placeholder: 'others.select',
+		options: Object.values(DROPDOWN_VALUES_INPUTS).map((value: string, index: number) => {
 			return {
 				id: index,
 				key: value,
@@ -98,7 +100,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputLabel: InputBase<string> = new TextArea({
 		key: 'inputLabel',
 		label: 'settings.form_builder.label',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},
@@ -169,7 +171,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputPlaceHolder: InputBase<string> = new TextBox({
 		key: 'inputPlaceHolder',
 		label: 'settings.form_builder.placeholder',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 	});
 	isRequired: InputBase<boolean> = new Checkbox({
 		value: false,
@@ -211,7 +213,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	max: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.max,
 		label: 'others.max',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		key: 'max',
 		type: 'number',
 	});
@@ -260,7 +262,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	minAge: DynamicInput = {
 		key: 'minAge',
 		label: 'settings.form_builder.minimum_age',
-		placeholder: 'other.select',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
@@ -335,7 +337,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.choice = new TextArea({
 			key: 'choice',
 			label: 'settings.form_builder.answer_choice',
-			placeholder: 'others.enter',
+			placeholder: 'others.enter_v2',
 			validation: {
 				required: true,
 			},
@@ -559,6 +561,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	inputTypesChanged($event: any): void {
 		this.selectedInputTypeValue = $event.id;
+		this.formGroup.reset({ inputTypes: this.selectedInputTypeValue });
 		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else {

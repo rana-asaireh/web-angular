@@ -20,6 +20,7 @@ export class CareerFairEventItemComponent implements OnInit {
 	@Input() event!: CareerFairEvent;
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
+	@Input() showDeleteButton = true;
 	@Input() canViewDetails = false;
 	@Input() isShowDetails = false;
 	@Output() deleteClicked: EventEmitter<CareerFairEvent> = new EventEmitter();
@@ -128,7 +129,7 @@ export class CareerFairEventItemComponent implements OnInit {
 				key: 'deleteEvent',
 				label: this.event.deleted ? 'others.restore' : 'others.delete',
 				icon: this.event.deleted ? 'ri-history-fill' : 'ri-delete-bin-fill',
-				isAllowed: this.canDelete,
+				isAllowed: this.canDelete && this.showDeleteButton,
 				buttonType: this.event.deleted ? 'btn-outline-dark' : 'btn-outline-danger',
 			},
 		];

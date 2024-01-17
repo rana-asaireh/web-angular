@@ -1,5 +1,7 @@
 {
     "job_seeker": {
+        "apply_to_job_header" :"التقديم لوظيفة",
+        "apply_to_job_body" :"هل أنت متأكد أنك ترغب في التقديم لوظيفة {{name}}؟",
         "requisition_status":"حالة الطلب",
         "reschedule_interview_successfully" : "تم إرسال طلب إعادة تقديم مقابلة بنجاح",
         "reschedule_interview" : "طلب إعادة تعيين موعد المقابلة",
@@ -148,6 +150,10 @@
         "url_placeholder_facebook": "/https://facebook.com",
         "url_placeholder_twitter": "/https://twitter.com",
         "skype_id_placeholder": "هوية السكايب",
+        "linkedin_url_placeholder": "https://linkedin.com/in/",
+        "facebook_url_placeholder": "https://facebook.com/",
+        "twitter_url_placeholder": "https://twitter.com/",
+        "skype_url_placeholder": "https://join.skype.com/invite/user_id",
         "default": "الوضع الإفتراضي",
         "certificates": "الشهادات",
         "education": "تعليم",
@@ -297,6 +303,18 @@
         "hr_ago":"قبل {{hrs}} ساعة/ساعات",
         "min_ago":"قبل {{mins}} دقيقة/دقائق",
         "matching_score": "نتيجة المطابقة",
-        "month":"شهر"
+        "month":"شهر",
+        "assessment_form":"نموذج الاختبار",
+        "fill_assessment_form_tool_tip":"يمكنك تعبئة نموذج الاختبار وقت البدء.",
+        "assessment_started_successfully":"تم بدء الاختبار !",
+        "question_submitted_successfully":"تم ارسال جواب السؤال !",
+        "assessment_completed_successfully":"تم الانتهاء من الاختبار !",
+        "withdraw_button_title": "سحب طلب الوظيفة",
+        "withdraw_confirmation_message_v1": "هل أنت متأكد أنك تريد سحب طلب الوظيفة؟",
+        "withdraw_success_message": "تم سحب الطلب !",
+        "example_facebook_url":"مثال : https://facebook.com/<<Your Id>>",
+        "example_twitter_url":"مثال : https://twitter.com/<<Your Id>>",
+        "example_skype_url":"مثال : https://join.skype.com/invite/<<Your Id>>",
+        "example_linked_in_url":"مثال : https://linkedin.com/in/<<Your Id>>"
     }
 }

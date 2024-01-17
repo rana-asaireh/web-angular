@@ -1,6 +1,6 @@
 import { Profile } from '@shared/models/profile.model';
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TalentAcquisitionService } from '../services/talent-acquisition.service';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Applicant } from '@shared/models/applicant';
@@ -12,9 +12,11 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { USER_TYPES } from '@shared/constants/users';
 import { APPLICANT_ACTIONS_KEYS } from '@shared/constants/roles';
-
+import { JOB_APPLICATION_NAVIGATION, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ORDER } from '@shared/constants/stages';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { TranslateService } from '@ngx-translate/core';
+import { isNotNullable } from '@shared/utilities/object';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
@@ -36,6 +38,7 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 	recruiters: string[] = [];
 	isAdmin = false;
 	isAgency = false;
+	JOB_APPLICATION_NAVIGATION = JOB_APPLICATION_NAVIGATION;
 	socialMedia: { key: string; icon: string; value: string }[] = [];
 	actions: string[] = [
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
@@ -72,6 +75,8 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 		private toastService: ToastService,
 		private tagsService: TagsService,
 		private paginationService: PaginationService,
+		private router: Router,
+		private translateService: TranslateService,
 		private mainNavService: MainNavMenuService,
 	) {}
 
@@ -112,15 +117,45 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 	}
 
 	loadApplication(): void {
-		this.talentAcquisitionService.getApplicationById(this.applicationId).subscribe(data => {
-			this.application = data;
-			// stageToview = current stage after move application to next/previous stage
-			this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
-				return stage._id === this.application?.current_stage.stage._id;
+		this.talentAcquisitionService
+			.getApplicationById(this.applicationId, {
+				...this.route.snapshot.queryParams,
+				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
+					stage: this.route.snapshot.queryParams?.['selected-stage'],
+				}),
+				with_navigators: true,
+			})
+			.subscribe(data => {
+				this.application = data;
+				// stageToview = current stage after move application to next/previous stage
+				this.stageToView = this.application?.job_post.stages_clone?.find((stage: Stage) => {
+					return stage._id === this.application?.current_stage.stage._id;
+				});
+				this.checkIfHasNextAndPreviousApplication();
+				this.loadProfile(data.jobseeker._id);
+				this.loadJobPost(data.job_post._id);
 			});
-			this.loadProfile(data.jobseeker._id);
-			this.loadJobPost(data.job_post._id);
-		});
+	}
+
+	checkIfHasNextAndPreviousApplication(): void {
+		const moveToNextApplicationIndex = this.actions.findIndex(
+			action => action === APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
+		);
+		const moveToPreviousApplicationIndex = this.actions.findIndex(
+			action => action === APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
+		);
+
+		if (this.application.next_application && moveToNextApplicationIndex === -1) {
+			this.actions.push(APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION);
+		} else if (!this.application.next_application && moveToNextApplicationIndex !== -1) {
+			this.actions.splice(moveToNextApplicationIndex, 1);
+		}
+		if (this.application.previous_application && moveToPreviousApplicationIndex === -1) {
+			this.actions.push(APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION);
+		} else if (!this.application.previous_application && moveToPreviousApplicationIndex !== -1) {
+			this.actions.splice(moveToPreviousApplicationIndex, 1);
+		}
+		this.actions = [...this.actions];
 	}
 
 	loadJobPost(id: string): void {
@@ -191,6 +226,34 @@ export class ApplicationPageComponent implements OnInit, OnDestroy {
 			});
 			this.loadApplication();
 		});
+	}
+
+	loadAnotherApplication(navigatorDirection: string): void {
+		this.talentAcquisitionService
+			.getNextApplication(this.applicationId, {
+				...this.route.snapshot.queryParams,
+				...(isNotNullable(this.route.snapshot.queryParams?.['selected-stage']) && {
+					stage: this.route.snapshot.queryParams?.['selected-stage'],
+				}),
+				job_post: this.application.job_post._id,
+				navigator: navigatorDirection,
+			})
+			.subscribe((applicationId: string) => {
+				if (applicationId) {
+					this.router.navigate([`/admin/talent-acquisition/application-details/${applicationId}`], {
+						queryParams: this.route.snapshot.queryParams,
+					});
+				} else {
+					this.toastService.show(
+						this.translateService.instant(`talent_acquisition.${navigatorDirection}_application_error`),
+						{
+							classname: 'bg-danger text-light',
+							delay: TOAST_DEFAULT_DELAY,
+						},
+					);
+					this.loadApplication();
+				}
+			});
 	}
 
 	getFilledSocialMedia(): void {

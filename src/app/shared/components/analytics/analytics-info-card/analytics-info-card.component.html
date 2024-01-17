@@ -18,7 +18,7 @@
 			<span *ngIf="!checkIfNumber(info.count)">{{ info.count }}</span>
 		</p>
 		<hyr-skeleton-loader class="w-100" *ngIf="!info?.count && info?.count !== 0"></hyr-skeleton-loader>
-		<p class="fs-14 font-weight-bold mb-0 heading-color" *ngIf="info?.description">
+		<p class="fs-14 font-weight-bold mb-0 heading-color text-capitalize" *ngIf="info?.description">
 			{{ info.description | translate }}
 		</p>
 	</div>

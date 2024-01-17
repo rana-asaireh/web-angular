@@ -326,8 +326,7 @@ export class AgencyService {
 		const newRow = {};
 		const fields = !agencyCandidateProtectedWorkFlow ? this.fieldsMap : this.agencyCandidateFieldsMap;
 		Object.keys(fields).map(key => {
-			const text = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
-			newRow[key] = text;
+			newRow[key] = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
 			if (key === 'job_post') {
 				newRow[key] = jobPostId;
 			} else if (key === 'cvs' || key === 'certificates') {
@@ -480,6 +479,6 @@ export class AgencyService {
 		this.toastService.show(this.translateService.instant(data.message), {
 			classname: 'bg-success text-light',
 		});
-		data.modalInstance.close();
+		data.modalInstance.close(true);
 	}
 }

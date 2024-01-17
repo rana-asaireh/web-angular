@@ -6,6 +6,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Profile } from '@shared/models/profile.model';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
+import { SOCIAL_MEDIA_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-social-media-form',
@@ -52,9 +53,12 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.url_placeholder_facebook',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.FACEBOOK,
 		},
 		config: {
+			custom_error_msg: [''],
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_facebook_url',
 		},
 	});
 
@@ -66,9 +70,12 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.url_placeholder_linkedin',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.LINKEDIN,
 		},
 		config: {
+			custom_error_msg: [''],
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_linked_in_url',
 		},
 	});
 
@@ -80,9 +87,12 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.url_placeholder_twitter',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.TWITTER,
 		},
 		config: {
+			custom_error_msg: [''],
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_twitter_url',
 		},
 	});
 	skype: InputBase<string> = new TextBox({
@@ -90,12 +100,15 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.skype',
-		placeholder: 'job_seeker.skype_id_placeholder',
+		placeholder: 'job_seeker.skype_url_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
 		},
 		config: {
+			custom_error_msg: [''],
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_skype_url',
 		},
 	});
 	selectedSocials: any[] = [];
@@ -142,13 +155,7 @@ export class SocialMediaFormComponent implements OnInit {
 	remove(id: any): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
-	}
-
-	checkIfExists(id: string): boolean {
-		if (this.formGroup.get(id)?.value || this.selectedSocials.includes(id)) {
-			return true;
-		}
-		return false;
+		this.formGroup.get(id)?.markAsPristine();
 	}
 
 	fillFormControlValues(): void {

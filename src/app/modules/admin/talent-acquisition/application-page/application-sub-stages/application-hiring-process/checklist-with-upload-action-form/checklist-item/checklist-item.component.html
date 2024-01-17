@@ -1,33 +1,37 @@
-<div class="d-flex justify-content-between flex-wrap flex-lg-nowrap no-gutters text-left">
+<div class="d-flex justify-content-between flex-wrap flex-lg-nowrap no-gutters row-gap-2 text-left">
 	<div class="align-items-md-center justify-content-md-between w-100">
 		<div *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
 			<label class="mr-4 mb-0 min-width-100">
 				{{ item.name }}
 			</label>
 		</div>
-		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 row-gap-2">
-			<div class="d-flex" *ngIf="isFileUploaded() && !item.input_definition?.type">
+		<form *ngIf="formGroup" [formGroup]="formGroup" class="d-flex flex-wrap no-gutters mt-3 gap-1 row-gap-2">
+			<div class="d-flex gap-1" *ngIf="isFileUploaded() && !item.input_definition?.type">
 				<ng-container>
-					<hyr-button label="talent_acquisition.view" size="btn-lg" (clicked)="viewFile()"></hyr-button>
+					<hyr-button
+						label="talent_acquisition.view"
+						type="btn-secondary"
+						(clicked)="viewFile()"
+					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.confirm"
 						(clicked)="checklistItemApproval(true)"
 						*ngIf="editableMode && canConfirm()"
-						size="btn-lg"
+						type="btn-secondary"
 					></hyr-button>
 
 					<!-- rejected action allows lower role to re upload doc -->
 					<hyr-button
 						label="talent_acquisition.approve"
 						(clicked)="checklistItemApproval(true)"
+						type="btn-green-light"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-						size="btn-lg"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.reject"
 						(clicked)="showChecklistItemRejectionModal()"
+						type="btn-pink-light"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-						size="btn-lg"
 					></hyr-button>
 				</ng-container>
 			</div>
@@ -36,6 +40,7 @@
 				[inputData]="hospitalsInput"
 				[formGroup]="formGroup"
 				(dropDownChanged)="saveItem()"
+				size="md"
 				class="col-12 mr-2"
 				[disabled]="!enabledChecklistItem || !editableMode"
 			></hyr-dynamic-input-painter>
@@ -43,7 +48,6 @@
 				*ngIf="itemValue?.fixed_document"
 				type="btn-secondary"
 				(clicked)="viewDefaultDocument()"
-				size="btn-lg"
 				class="mr-1"
 				icon="ri-download-line"
 				label="talent_acquisition.download_template"
@@ -54,7 +58,7 @@
 				*ngIf="(!item.document || enabledChecklistItem) && !item.input_definition?.type && editableMode"
 				[form]="formGroup"
 				[input]="inputField"
-				class="d-flex ml-1"
+				class="d-flex"
 				(checkboxUpdated)="checkboxUpdated($event)"
 				(fileUpdated)="checkboxUpdated($event)"
 			></hyr-form-input>
@@ -88,55 +92,41 @@
 						(clicked)="onSaveClicked()"
 						label="talent_acquisition.save"
 						[disabled]="(isVisaDropdown && isCandidate) || isLoading || !editableMode"
-						size="btn-lg"
+						type="btn-secondary"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.approve"
 						type="btn-green-light"
 						(clicked)="checklistItemApproval(true)"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-						size="btn-lg"
 					></hyr-button>
 					<hyr-button
 						label="talent_acquisition.reject"
 						type="btn-pink-light"
 						(clicked)="showChecklistItemRejectionModal()"
 						*ngIf="getFieldStatus() === CHECKLIST_STATUS.PENDING && canApproveReject()"
-						size="btn-lg"
 					></hyr-button>
 
 					<ng-container [ngTemplateOutlet]="showApproversButton"></ng-container>
-
-					<!-- <hyr-button
-			*ngIf="itemValue?.fixed_document"
-			type="btn-secondary"
-			(clicked)="viewDefaultDocument()"
-			size="btn-lg"
-			label="talent_acquisition.download_template"
-
-		>
-		</hyr-button> -->
 					<hyr-button
 						*ngIf="
 							editableMode &&
 							enabledChecklistItem &&
 							item.input_definition?.type === DYNAMIC_DOCUMENT &&
-							(!item.input_definition?.is_hospital || itemValue?.hospital)
+							(!item.input_definition?.is_hospital || itemValue?.hospital) &&
+							(canDoActionOnJobApplication || this.isCandidate)
 						"
 						(clicked)="openDynamicDocumentModal()"
-						size="btn-lg"
+						type="btn-secondary"
 						label="talent_acquisition.fill"
 					></hyr-button>
 					<hyr-button
 						*ngIf="canViewDynamicDocument()"
 						(clicked)="viewFile()"
 						label="talent_acquisition.view"
-						size="btn-lg"
+						type="btn-secondary"
 					></hyr-button>
 				</div>
-				<!-- <div class="d-flex justify-content-end my-2" *ngIf="item.input_definition?.type">
-
-			</div> -->
 				<div
 					class="my-1 text-warning fs-12"
 					*ngIf="isVisaDropdown && needsVisa && !isCandidate && !item.input_definition?.options?.length"
@@ -187,7 +177,7 @@
 				</span>
 			</label>
 			<label
-				class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
+				class="mb-0 fs-12 font-italic text-success align-self-end"
 				*ngIf="
 					(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
 					(!isVisaDropdown || needsVisa) &&
@@ -201,8 +191,7 @@
 				}}
 			</label>
 			<label
-				class="mb-0 px-2 fs-12 font-italic align-self-end"
-				[ngClass]="{ 'align-self-center': item.document }"
+				class="mb-0 fs-12 font-italic align-self-end"
 				*ngIf="
 					lastAction &&
 					getFieldStatus() === CHECKLIST_STATUS.PENDING &&
@@ -213,7 +202,7 @@
 				<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
 			</label>
 			<label
-				class="mb-0 px-2 fs-12 font-italic text-success align-self-end"
+				class="mb-0 fs-12 font-italic text-success align-self-end"
 				[ngClass]="{ 'align-self-center': item.document }"
 				*ngIf="isConfirmedStatusVisible()"
 			>
@@ -227,13 +216,11 @@
 				({{ lastAction?.response?.at | date: DEFAULT_DATE_TIME_FORMAT }})
 			</label>
 			<div *ngIf="isFieldStatusVisible()">
-				<label
-					class="font-weight-bold text-danger px-2 mb-0"
-					*ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
+				<label class="font-weight-bold text-danger mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
 					>{{ 'talent_acquisition.rejected' | translate }}
 					<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
 				>
-				<label class="text-success px-2 mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
+				<label class="text-success mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
 					>{{ 'talent_acquisition.approved_by' | translate }}
 					{{ lastAction?.response?.by?.name }}
 					(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
@@ -248,6 +235,5 @@
 		label="talent_acquisition.show_approvers"
 		type="btn-secondary"
 		(clicked)="showApprovers()"
-		size="btn-lg"
 	></hyr-button>
 </ng-template>

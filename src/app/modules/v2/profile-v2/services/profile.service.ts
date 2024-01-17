@@ -1,4 +1,4 @@
-import { RegistrationForm } from '@shared/models/registration-form.model';
+import { RegistrationForm, RegistrationFormStep } from '@shared/models/registration-form.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
@@ -10,7 +10,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { Translation } from '@shared/models/translations.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Tag } from '@shared/models/tag.model';
 import { AgePipe } from '@shared/pipes/age.pipe';
@@ -18,6 +17,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { isObject } from '@shared/scripts/ng-select/value-utils';
+import { isNotNullable } from '@shared/utilities/object';
+import { Translation } from '@shared/models/translations.model';
+import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -36,7 +39,7 @@ export class ProfileService {
 
 	agePipe = new AgePipe();
 	localizedDate = new LocalizedDatePipe(this.translateService);
-
+	currentLang = this.currentUser.getCurrentLanguage().toUpperCase();
 	profile(): Observable<any> {
 		return this.http.get(`${apiPaths.jobSeeker.profile}`).pipe(
 			map((result: any) => {
@@ -55,18 +58,24 @@ export class ProfileService {
 		return {
 			pipe: {
 				age: (data: string) => this.agePipe.transform(data),
-				date: (key: string, field: any) => {
+				date: (
+					key: string,
+					field:
+						| { key: string; currently_working?: boolean; currently_studying?: boolean; start_date: string }
+						| string,
+				) => {
 					if (key !== 'end_date') {
-						return field?.[key] || field
-							? this.localizedDate.transform([field?.[key] || field], 'd MMMM, y')
-							: 'others.not_found';
+						const value = typeof field === 'string' ? field : field?.[key];
+						return value ? this.localizedDate.transform(value, 'd MMMM, y') : 'N/A';
 					} else {
-						if ((field?.currently_working || field.currently_studying) && field.start_date) {
+						if (
+							typeof field !== 'string' &&
+							(field?.currently_working || field?.currently_studying) &&
+							field.start_date
+						) {
 							return 'others.present';
 						}
-						return field?.[key]
-							? this.localizedDate.transform([field?.[key]], 'd MMMM, y')
-							: 'others.not_found';
+						return field?.[key] ? this.localizedDate.transform(field?.[key], 'd MMMM, y') : 'N/A';
 					}
 				},
 				language: (langs: [string | { language: unknown; level: string }]) => {
@@ -80,16 +89,33 @@ export class ProfileService {
 							this.translateService.instant('job_seeker.' + lang.level) +
 							')';
 					});
-					return text || 'others.not_found';
+					return text || '-';
 				},
-				text: (data: { translations: Translation; name: string }) => {
-					return (
-						data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
-						data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
-						data?.name ||
-						data ||
-						'others.not_found'
-					);
+				text: (data: { translations: Translation; name: string; job_seeker: string } | string[]) => {
+					if (Array.isArray(data) && data?.length) {
+						return data
+							.map((fieldData: any) => {
+								return (
+									fieldData?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+										?.job_seeker ||
+									fieldData?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]
+										?.name ||
+									fieldData?.name ||
+									fieldData?.job_seeker ||
+									(typeof fieldData !== 'object' ? fieldData : '-')
+								);
+							})
+							.join(',');
+					} else if (isNotNullable(data) && !Array.isArray(data)) {
+						return (
+							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.job_seeker ||
+							data?.translations?.[this.currentUser.getCurrentLanguage().toUpperCase()]?.name ||
+							data?.name ||
+							data?.job_seeker ||
+							(typeof data !== 'object' ? data : '-')
+						);
+					}
+					return '-';
 				},
 				booleanType: (data: boolean) => {
 					return data
@@ -103,7 +129,24 @@ export class ProfileService {
 					} else if (rolesAndResponsibilities.length) {
 						return rolesAndResponsibilities;
 					}
-					return 'others.not_found';
+					return '-';
+				},
+				composite: (data: { value: string[] | CompositeSchemaUtilType[] }) => {
+					const array: string[] = [];
+					data.value.forEach(val => {
+						if (isNotNullable(val) && isObject(val)) {
+							Object.entries(val)?.forEach(([key, value]: [string, any]) => {
+								array.push(
+									`${this.translateService.instant(`fields_list.${key}`)} : ${
+										value?.translaذtions?.[this.currentLang]?.job_seeker ||
+										value?.job_seeker ||
+										value
+									}`,
+								);
+							});
+						}
+					});
+					return array;
 				},
 			},
 			dataSource: {
@@ -213,7 +256,7 @@ export class ProfileService {
 		return this.http.patch(apiPaths.jobSeeker.updateCustomField, data);
 	}
 
-	careerFairEventSignup(id: string, data: { id: string; sections: [] }): Observable<{ message: string }> {
+	careerFairEventSignup(id: string, data: RegistrationFormStep): Observable<{ message: string }> {
 		return this.http.post<{ message: string }>(apiPaths.jobSeeker.careerFairEventSignup.replace('{id}', id), data);
 	}
 

@@ -10,6 +10,7 @@ import {
 	ElementRef,
 	ViewChild,
 	AfterViewInit,
+	SimpleChanges,
 } from '@angular/core';
 import { AbstractControl, FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
@@ -27,6 +28,7 @@ import { formInputSize } from '@shared/models/form-input.model';
 export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() keyReference?: number;
 	@Input() size: formInputSize = 'md';
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
@@ -164,8 +166,8 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		}
 	}
 
-	ngOnChanges(): void {
-		if (this.input.validation && this.validationDiffer) {
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (this.input.validation && this.validationDiffer && simpleChanges.keyReference) {
 			// detect changes in this.input.validation
 			const changes = this.validationDiffer.diff(this.input.validation);
 			if (changes) {

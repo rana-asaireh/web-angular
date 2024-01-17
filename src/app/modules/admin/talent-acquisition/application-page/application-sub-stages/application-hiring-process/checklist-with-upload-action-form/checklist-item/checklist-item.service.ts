@@ -26,7 +26,7 @@ export class ChecklistItemService {
 					hideTopLabel: true,
 					fileUploadType: 'as-button',
 					showPreviewContainer: false,
-					fileUploadBtnType: 'btn-primary',
+					fileUploadBtnSize: 'btn-md',
 					fileUploadBtnWithoutInputLabel: true,
 				},
 			});
@@ -79,7 +79,8 @@ export class ChecklistItemService {
 			if (
 				this.currentUserService.isSuperAdmin() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION)
 			) {
 				return true;
 			}

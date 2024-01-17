@@ -29,7 +29,7 @@ export class RatingModalComponent implements OnInit, OnChanges {
 	comments: InputBase<string> = new TextArea({
 		key: 'comments',
 		label: 'talent_acquisition.comments',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		config: {
 			rows: 5,
 		},

@@ -1,6 +1,6 @@
 <div
 	class="input-group datepicker date border single"
-	[ngClass]="[size?'datepicker-' + size : '',this.form.controls?.[this.input.key]?.invalid && this.form.controls?.[this.input.key]?.touched? 'border-danger':'']"
+	[ngClass]="[size?'datepicker-' + size : '',this.form.controls?.[this.input.key]?.invalid && this.form.controls?.[this.input.key]?.touched && !input.config?.filterStyle? 'border-danger':'']"
 	*ngIf="(input.config?.dateType === 'single' || !input.config?.dateType) && !input.config?.multiple"
 	[formGroup]="form"
 >
@@ -100,7 +100,7 @@
 		[class.h-100]="input.config?.dateType === 'range'"
 		class="input-group-append top-0 d-flex justify-content-center align-items-center position-absolute"
 	>
-		<span class="ri-calendar-line" (click)="date.toggle()"> </span>
+		<span class="ri-calendar-line" (click)="!disabled && date.toggle()"> </span>
 	</div>
 </ng-template>
 

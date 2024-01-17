@@ -15,6 +15,9 @@
 }
 
 ::ng-deep {
+	.dropdown-menu {
+		z-index: 1080;
+	}
 	.multiple-days {
 		.ngb-dp-day {
 			margin: 0.5px;

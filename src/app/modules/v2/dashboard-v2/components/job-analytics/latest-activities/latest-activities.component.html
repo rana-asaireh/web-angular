@@ -1,4 +1,4 @@
-<div class="px-4 py-2">
+<div class="px-4 py-2" *ngIf="item">
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 		<ng-template #itemTemplate>
 			<div class="d-flex no-gutters flex-wrap bg-primary-100 p-3 border-bottom rounded-top">
@@ -17,20 +17,36 @@
 							formatType="date"
 						></hyr-date>
 					</p>
+
 					<p class="color-text font-weight-lighter">
-						<span
-							class="font-weight-bold"
-							>{{"dashboard.stage_name_stage" |translate :{stageName:item?.stage?.translations?.[currentLang]?.name} }}</span
-						>
+						<span class="font-weight-bold">
+							{{"dashboard.stage_name_stage" |translate :{stageName:item?.stage?.translations?.[currentLang]?.name} }}
+						</span>
 					</p>
-					<p class="color-text font-weight-lighter">
-						{{
-						'dashboard.recruiter_moved_candidate_name_to_stage_name_stage' | translate:{
-                        recruiter:item?.comments?.by?.full_name,
-                        candidateName:item?.job_application?.jobseeker?.full_name,
-                        stageName :item?.stage?.translations?.[currentLang].name
-                    } }}
-					</p>
+
+					<div class="d-contents">
+						<div class="d-contents">
+							<div *ngIf="item?.comments?.comment" class="color-text font-weight-lighter d-contents">
+								<span *ngFor="let comment of item?.comments?.comment">
+									{{
+										comment
+											| translate
+												: {
+														stageName: getCurrentStageName(item),
+														job_title: titleJobPost,
+														candidate_name: fullNameCandidate
+												  }
+									}}
+								</span>
+							</div>
+						</div>
+						<div *ngIf="item.comments.by" class="d-contents color-text font-weight-lighter">
+							<span>{{ 'others.by' | translate }}</span>
+							<span>
+								{{ item.comments.by.first_name + ' ' + item.comments.by.last_name }}
+							</span>
+						</div>
+					</div>
 				</div>
 				<hyr-button
 					type="btn-secondary"
@@ -43,8 +59,8 @@
 			<div class="p-4 bg-primary-100 border-top" *ngIf="showProcessLog">
 				<hyr-application-process-logs
 					*ngIf="item?.job_application && item?.job_application?.job_post"
-					[application]="item?.job_application"
-					[jobPost]="item?.job_application?.job_post"
+					[application]="item?.job_application!"
+					[jobPost]="item?.job_application?.job_post!"
 				>
 				</hyr-application-process-logs>
 			</div>

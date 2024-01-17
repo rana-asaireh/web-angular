@@ -48,7 +48,7 @@ import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisiti
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { combineLatest, Observable } from 'rxjs';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
@@ -142,7 +142,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 		config: {
 			inputClasses: 'mb-3',
@@ -152,7 +152,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobCode: InputBase<string> = new TextBox({
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -193,6 +193,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'numberOfVacancies',
 		type: 'number',
 		label: 'man_power_plan.number_of_vacancies',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 			min: 1,
@@ -1238,7 +1239,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
 			this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
 			this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
-			websiteSettings.enable_contract_type
+			websiteSettings.enable_contract_type &&
+			!this.extraDetailsFields.some((item: any) => {
+				return item.key === 'contract_type';
+			})
 				? this.extraDetailsFields.push({
 						classes: 'col-md-6 mb-3',
 						key: 'contract_type',
@@ -3371,7 +3375,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadExtraFields(): void {
-		this.jobExtraFieldsService.getAll().subscribe(data => {
+		this.jobExtraFieldsService.getAll({ limit: 100 }).subscribe(data => {
 			this.jobExtraFields = data?.docs;
 		});
 	}

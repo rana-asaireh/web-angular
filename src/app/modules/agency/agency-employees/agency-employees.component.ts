@@ -78,7 +78,9 @@ export class AgencyEmployeesComponent implements OnInit {
 
 	deleteAgencyEmployee(employee: AgencyEmployee): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-
+		modal.componentInstance.header = this.translateService.instant(
+			employee.deleted ? 'others.restore' : 'others.delete',
+		);
 		modal.componentInstance.body = this.translateService.instant(
 			employee.deleted
 				? 'agency.employees.are_you_sure_want_to_restore_this_employee'

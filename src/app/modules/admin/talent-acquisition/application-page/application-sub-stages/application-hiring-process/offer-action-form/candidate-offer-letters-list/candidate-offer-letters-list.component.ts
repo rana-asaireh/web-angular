@@ -47,6 +47,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		OFFER_LETTER: 'offer_file',
 		ROUTING_DOC: 'routing_doc_file',
 	};
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -59,6 +60,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initRoles();
 		this.getWebsiteSettings();
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
@@ -68,6 +70,9 @@ export class CandidateOfferLettersListComponent implements OnInit {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
 		this.showStageToView();
+	}
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	showStageToView(): void {
@@ -110,7 +115,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
 	}
 
-	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
+	showShareOfferModal(offerId: string, isApproversFirst: boolean, isSiteSignature = false): void {
 		this.selectedOfferId = offerId;
 		const modal = this.modalService.open(ShareOfferModalComponent, { centered: true });
 		modal.componentInstance.approversList = this.activeOffer.approvers.filter((approver: Approver) => {
@@ -129,7 +134,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
 					updatedApproversThroughShareWithCandidateModal:
-						!isApproversFirst && data.length && data[0].approver ? true : false,
+						!isApproversFirst && data.length && data[0].approver,
+					isSiteSignature,
 				});
 			})
 			.catch(() => {})
@@ -189,8 +195,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	showSignatureModal(offerId: string): void {
 		if (!this.activeOffer.approvers_updated && this.canUpdateApprovers) {
 			!this.activeOffer.approvers.length
-				? this.showShareOfferModal(offerId, false)
-				: this.showShareOfferModal(offerId, this.activeOffer?.approvers_first);
+				? this.showShareOfferModal(offerId, false, true)
+				: this.showShareOfferModal(offerId, this.activeOffer?.approvers_first, true);
 		} else {
 			const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
 			modal.componentInstance.jobOffer = this.activeOffer;

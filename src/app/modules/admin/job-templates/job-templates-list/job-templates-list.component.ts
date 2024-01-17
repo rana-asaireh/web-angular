@@ -74,6 +74,7 @@ export class JobTemplatesListComponent implements OnInit {
 			config: {
 				accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel',
 				extensions: EXCEL_EXTENSIONS,
+				tooltip: 'man_power_plan.import_jobs_template',
 				hideTopLabel: true,
 				fileUploadType: 'as-button',
 				showPreviewContainer: false,

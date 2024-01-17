@@ -17,6 +17,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { upperCase } from '@shared/utilities/string';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { dictionarySchema } from '../schemas/dictionary-schema';
@@ -229,6 +230,12 @@ export class DictionaryListComponent implements OnInit {
 
 	getAllLanguages(): void {
 		this.dictionaryService.getAllLanguages().subscribe(data => {
+			data.forEach((item: DictionaryLanguage) => {
+				if (item.translations) {
+					item.name =
+						item.translations[upperCase(this.currentUserService.getCurrentLanguage())].name || item.name;
+				}
+			});
 			this.languages = data;
 		});
 	}

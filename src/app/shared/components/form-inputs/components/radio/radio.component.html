@@ -19,7 +19,8 @@
 			'm-0': input.config?.radioStyle === 'containerBackground',
 			'border-primary': currentActive === radio.value,
 			'd-flex algin-items-center justify-content-center': !!input.config?.radioStyle,
-			'flex-grow-1': radio.spaceBetweenRadioValues
+			'flex-grow-1': radio.spaceBetweenRadioValues,
+			col: input.config?.withSameSize
 		}"
 		[class.custom-control-filter]="input.config?.filterStyle"
 		*ngFor="let radio of input?.config?.values; index as i; let last = last"

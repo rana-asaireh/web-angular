@@ -54,10 +54,17 @@ export class SharedActionDataComponent implements OnInit, OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.websiteSettings?.currentValue) {
-			this.showLastOrgUnit = !!(
-				this.websiteSettings?.show_last_org_unit_only_interview_easy_approval &&
-				this.actionType === this.pageActions.INTERVIEW_ACTION
-			);
+			this.showLastOrgUnit =
+				!!(
+					this.websiteSettings?.show_last_org_unit_only_interview_easy_approval &&
+					this.actionType === this.pageActions.INTERVIEW_ACTION
+				) ||
+				!!(
+					this.websiteSettings?.hide_org_easy_offer_approval &&
+					[this.pageActions.APPROVER_OFFER_ACTION, this.pageActions.CANDIDATE_OFFER_ACTION].includes(
+						this.actionType,
+					)
+				);
 		}
 	}
 

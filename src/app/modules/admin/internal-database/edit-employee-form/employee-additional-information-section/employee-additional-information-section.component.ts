@@ -64,7 +64,7 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	});
 	newProjectName = new TextBox({
 		key: 'new_project_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		label: 'internal_database.new_project_name',
 	});
 	plannedJoiningDate = new Datepicker({
@@ -79,14 +79,14 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	});
 	lastGrade = new TextBox({
 		key: 'last_grade',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 
 		label: 'internal_database.last_grade',
 	});
 	performanceMeasurement: DynamicInput = {
 		key: 'performance_measurement',
 		label: 'internal_database.performance_measurement',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,

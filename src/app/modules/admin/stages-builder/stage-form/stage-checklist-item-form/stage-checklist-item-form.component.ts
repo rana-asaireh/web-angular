@@ -313,6 +313,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: {
 			isReadOnly: true,
 			min: 1,
+			isDisabled: true,
 		},
 	});
 	IN_CHARGE = IN_CHARGE;

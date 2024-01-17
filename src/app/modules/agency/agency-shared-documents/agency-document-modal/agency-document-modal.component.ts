@@ -40,14 +40,14 @@ export class AgencyDocumentModalComponent implements OnInit {
 	documentName: InputBase<string> = new TextBox({
 		key: 'file_name',
 		label: 'agency.documents.name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 		config: {},
 	});
 	documentDescription: InputBase<string> = new TextArea({
 		key: 'description',
 		label: 'agency.documents.description',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 	});
 
 	constructor(
@@ -90,7 +90,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 			});
 			return;
 		}
-		if (this.formGroup.valid) {
+		if (this.formGroup.valid && !this.isSubmitButtonDisabled) {
 			const data = {
 				file_key: (this.document?.file_key as string) || this.formGroup.value.file_key,
 				file_name: this.formGroup.value.file_name,

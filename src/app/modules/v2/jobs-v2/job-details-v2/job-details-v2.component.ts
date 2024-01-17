@@ -11,7 +11,7 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { Benefit } from '@shared/models/benefits.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { Language } from '@shared/models/languages.model';
 import { OrgStructure } from '@shared/models/org-structure';
@@ -27,6 +27,7 @@ import { downloadFile } from '@shared/utilities/download-file';
 import { FIXED_ROLES } from '@shared/constants/roles';
 import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -64,8 +65,8 @@ export class JobDetailsV2Component implements OnInit {
 	canShare = false;
 	isAllShareOptionsOff = false;
 	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
-	recruiters: any;
-	hiringManagers: any;
+	recruiters: string[] = [];
+	hiringManagers: string[] = [];
 	userOrgStructures: OrgStructure[] = [];
 	activeStatus: any = {};
 	canShowDetails = false;
@@ -122,7 +123,6 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.jobDetails?.extra_details) {
 			// generate main job info details
 			[
-				'sector',
 				'functional_area',
 				'experience_level',
 				'years_of_experience',
@@ -309,8 +309,7 @@ export class JobDetailsV2Component implements OnInit {
 			) {
 				this.openQuestionModal();
 			} else {
-				this.isLoading = true;
-				this.sendApplyRequest();
+				this.openConfirmationModal();
 			}
 		} else {
 			const urlTree = this.router.createUrlTree(['/auth'], {
@@ -321,6 +320,21 @@ export class JobDetailsV2Component implements OnInit {
 			});
 			this.router.navigateByUrl(urlTree.toString());
 		}
+	}
+
+	openConfirmationModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { centered: true });
+		modalReference.componentInstance.header = this.translateService.instant('job_seeker.apply_to_job_header', {
+			name: this.jobDetails?.translations?.title || this.jobDetails?.basic_details?.title,
+		});
+		modalReference.componentInstance.body = this.translateService.instant('job_seeker.apply_to_job_body', {
+			name: this.jobDetails?.translations?.title || this.jobDetails?.basic_details?.title,
+		});
+		modalReference.componentInstance.confirmationType = 'submit';
+		modalReference.result.then(() => {
+			this.isLoading = true;
+			this.sendApplyRequest();
+		});
 	}
 
 	openQuestionModal(): void {

@@ -108,6 +108,7 @@
         "deleted": "تم الحذف",
         "status":"الحالة",
         "validation_errors": "أخطاء التحقق من الصحة",
+        "row": "الصف",
         "candidate_search": "بحث المرشح",
         "share_on_social_media": "البحث عبر وسائل التواصل الإجتماعي",
         "more_than_max": "أكثر من {{max}}",
@@ -158,6 +159,7 @@
         "change_upload_key":"تعديل {{label}}",
          "add_new": "أضف جديد",
         "enter":"أدخل",
+        "enter_v2":"ادخل",
         "download":"تنزيل",
         "comma":"،",
         "copy":"نسخ",
@@ -192,6 +194,7 @@
         "type_something":"اطبع شيئا",
         "job_seeker":"باحث عن عمل",
         "logo":"الشعار",
-        "type_something_v1":"اكتب شيئا"
+        "type_something_v1":"اكتب شيئا",
+        "am_v1":"صباحًا"
     }
 }

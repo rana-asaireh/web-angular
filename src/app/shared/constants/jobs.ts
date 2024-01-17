@@ -104,4 +104,5 @@ export const SHARED_OFFERS_ACTIONS = {
 	VIEW_UPLOADED_DOCUMENTS: 'view_uploaded_documents',
 	ACCEPT: 'accept',
 	REJECT: 'reject',
+	TEAM_FEEDS: 'team_feeds',
 };

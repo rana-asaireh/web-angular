@@ -6,11 +6,10 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { JobPostField } from '@shared/models/job-post.model';
 import { InputBuilderService } from '@shared/components/input-builder/input-builder.service';
-import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
-import { JobExtraFieldItem } from '@shared/models/job-extra_fields.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { INPUT_ACTION } from '@shared/constants/general';
 import { TranslateService } from '@ngx-translate/core';
+import { JobExtraFieldInput, JobExtraFieldItem } from '@shared/models/job-extra-fields.model';
 
 @Component({
 	selector: 'hyr-job-extra-input-field-modal',
@@ -101,16 +100,15 @@ export class JobExtraInputFieldModalComponent implements OnInit {
 	submitInput(): void {
 		this.formGroup.markAllAsTouched();
 		const formValues = this.formGroup.value;
-		const formData: JobExtraFieldItem = {
+		const formData: JobExtraFieldInput = {
 			...this.inputBuilderService.formatPayLoad(this.formGroup, this.inputData),
-			...(formValues?.is_exportable && { is_exportable: formValues.is_exportable }),
-			...(formValues?.is_importable && { is_importable: formValues.is_importable }),
-			...(formValues?.visible_to_jobseeker && { visible_to_jobseeker: formValues.visible_to_jobseeker }),
+			is_exportable: !!formValues.is_exportable,
+			is_importable: !!formValues.is_importable,
+			visible_to_jobseeker: !!formValues.visible_to_jobseeker,
 		};
 		if (this.inputData) {
 			formData._id = this.inputData._id;
 		}
-		scrollToFirstInvalidControl();
 		if (this.formGroup.valid) {
 			this.activeModal.close({
 				value: formData,

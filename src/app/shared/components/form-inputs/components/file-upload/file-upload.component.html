@@ -11,7 +11,10 @@
 >
 	<div
 		class="row flex-row mx-0 position-relative"
-		[ngClass]="{ 'read-only': isButtonDisabled, 'no-dropzone': input.config?.fileUploadType === 'with-button' }"
+		[ngClass]="{
+			'pointer-events-none': isButtonDisabled,
+			'no-dropzone': input.config?.fileUploadType === 'with-button'
+		}"
 	>
 		<div
 			class="z-index-10 position-absolute w-100 h-100"
@@ -110,6 +113,7 @@
 						"
 						[type]="input?.config?.fileUploadBtnType ??'btn-secondary'"
 						[icon]="input?.config?.fileUploadBtnIcon"
+						[ngbTooltip]="tooltipHint"
 						[size]="input?.config?.fileUploadBtnSize ?? 'btn-lg'"
 						[label]="
 							input?.config?.fileUploadBtnWithoutInputLabel
@@ -174,7 +178,7 @@
 							uploadedFile?.file?.type.includes('docx') ||
 							fileItem?.file?.type?.includes('doc') ||
 							fileItem?.file?.type?.includes('docx') ?'ri-file-text-line':
-							input?.config?.icon ??'ri-upload-2-line' 
+							input?.config?.icon ??'ri-upload-2-line'
 							]"
 							class="upload-icon text-primary position-absolute"
 						></i
@@ -411,31 +415,13 @@
 	</div>
 </ng-template>
 
-<!-- //TODO:: implement button with icon -->
-<!-- <div class="d-flex btn-container mb-1 mb-md-0 mt-md-0">
-	<button
-		hyrFocusRemover
-		class="d-flex align-items-center justify-content-center btn text-capitalize"
-		[ngClass]="input.config?.buttonClasses || 'btn-primary'"
-		[disabled]="isButtonDisabled || input.config?.isReadOnly"
-		*ngIf="input.config?.asButton"
-	>
-		<span class="d-flex mx-1 label text-capitalize fs-14" *ngIf="input.label">
-			<span class="mx-1"> {{ input.label | translate }} </span
-			><span
-				class="material-icons fs-18 align-self-center cursor-pointer"
-				placement="bottom bottom-left bottom-right"
-				[ngbTooltip]="tooltipHint"
-			>
-				info
-			</span>
-		</span>
-	</button>
-</div> -->
-<!-- <ng-template #tooltipHint>
-	<span class="fs-11"
-		>{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}<br />
+<ng-template #tooltipHint>
+	<span class="fs-11">
+		<ng-container *ngIf="input?.config?.tooltip"> {{ input?.config?.tooltip | translate }} <br /> </ng-container>
 
-		{{ 'job_seeker.allowed_formats' | translate }} {{ (input.config?.extensions || ALL_EXTENSIONS).join(', ') }}
+		{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}<br />
+
+		{{ 'job_seeker.allowed_formats' | translate }}
+		{{ (input.config?.extensions || ALL_EXTENSIONS).join(('others.comma' | translate) + ' ') }}
 	</span>
-</ng-template> -->
+</ng-template>

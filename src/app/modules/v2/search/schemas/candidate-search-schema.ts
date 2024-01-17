@@ -139,7 +139,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: { min: 0, max: 50000, hideTopLabel: true },
 				key: 'last_month_salary',
-				label: 'currently_monthly_salary',
+				label: 'last_month_salary',
 				options: [],
 				type: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
 				answer: [],
@@ -506,7 +506,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'latest_key_talent',
 				label: 'latest_key_talent',
 				dataSource: 'keyTalent',
@@ -520,7 +520,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 				},
 			},
 			{
-				config: { hideTopLabel: true, isFilterField: true },
+				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'performance_result',
 				label: 'performance_result',
 				dataSource: 'evaluationRating',

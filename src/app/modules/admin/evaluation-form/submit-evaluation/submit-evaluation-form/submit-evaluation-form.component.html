@@ -26,13 +26,16 @@
 		<ng-template #itemTemplate>
 			<div
 				[ngClass]="{ 'border-top': !first }"
-				*ngFor="let criteriaForm of criteriaFormsList.categories; let first = first"
+				*ngFor="
+					let criteriaForm of criteriaFormsList.categories;
+					let first = first;
+					let criteriaFormIndex = index
+				"
 			>
 				<hyr-criteria-form
 					[evaluationFormDetails]="evaluationFormDetails"
 					[formGroup]="formGroup"
 					[action]="action"
-					*ngFor="let criteriaForm of criteriaFormsList.categories; let criteriaFormIndex = index"
 					[criteriaFormItem]="criteriaForm"
 					[evaluationFormScore]="evaluationFormScore"
 					[type]="type"
@@ -78,6 +81,7 @@
 		type="btn-secondary"
 		[block]="true"
 		class="w-lg-100"
+		[disabled]="isLoading"
 	>
 	</hyr-button>
 	<hyr-button
@@ -86,6 +90,7 @@
 		*ngIf="canCreate || canUpdate"
 		[block]="true"
 		class="w-lg-100"
+		[disabled]="isLoading"
 	>
 	</hyr-button>
 </div>
