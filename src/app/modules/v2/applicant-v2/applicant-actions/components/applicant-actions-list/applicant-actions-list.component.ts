@@ -201,8 +201,8 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.actionsList = [
 			{
 				key: APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
-				icon: 'group',
-				title: 'talent_acquisition.team_feeds',
+				icon: 'ri-team-fill',
+				label: 'talent_acquisition.team_feeds',
 				actionName: 'showTeamFeedsModal',
 				isAllowed: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS),
 			},
