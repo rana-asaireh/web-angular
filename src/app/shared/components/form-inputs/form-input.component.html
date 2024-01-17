@@ -145,13 +145,13 @@
 		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
 	</div>
 	<!--Validation messages-->
-	<div class="text-danger fs-11 text-lowercase capitalize-first-letter mt-1" *ngIf="!input.config?.isReadOnly">
+	<div class="text-danger fs-11 text-lowercase mt-1" *ngIf="!input.config?.isReadOnly">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
 			class="my-1"
 		>
-			<div class="capitalize-first-letter" *ngFor="let custom_error_msg of input.config?.custom_error_msg">
+			<div *ngFor="let custom_error_msg of input.config?.custom_error_msg">
 				<span class="m-1">
 					{{ input?.key?.split('_')?.join(' ') || '' }}
 					{{
