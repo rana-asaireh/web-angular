@@ -142,7 +142,12 @@
 								{{ 'man_power_plan.date_published' | translate }}
 							</div>
 							<span class="text-color">
-								<hyr-date [date]="jobDetails?.publishing_date" formatType="date"></hyr-date>
+								<hyr-date
+									*ngIf="jobDetails?.publishing_date"
+									[date]="jobDetails?.publishing_date"
+									formatType="date"
+								></hyr-date>
+								<span *ngIf="!jobDetails?.publishing_date">{{ 'others.not_found' | translate }} </span>
 							</span>
 						</div>
 					</div>
@@ -194,8 +199,13 @@
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
 								<span
+									*ngIf="jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post"
 									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}</span
 								>
+								<span
+									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post)"
+									>{{ 'others.not_found' | translate }}
+								</span>
 							</div>
 						</div>
 					</div>
