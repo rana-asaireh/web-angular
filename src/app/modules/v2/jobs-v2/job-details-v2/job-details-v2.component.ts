@@ -75,17 +75,20 @@ export class JobDetailsV2Component implements OnInit {
 	isNewWindowTab = false;
 	isCurrentUserLoggedIn = false;
 	isJobSeeker = false;
+	canShowJobStatusForJobSeeker = false;
 
 	init(): void {
 		this.canShowDetails =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.isSuperAdmin();
+		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettingsData = settings;
+			this.canShowJobStatusForJobSeeker = this.isJobSeeker && settings.job_seeker_can_see_current_process_stage;
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
 		});
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 
 		this.formatExtraFields();
 		// translate main sections

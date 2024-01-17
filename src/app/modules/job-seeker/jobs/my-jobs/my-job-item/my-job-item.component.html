@@ -149,9 +149,8 @@
 					</ng-container>
 				</ng-template>
 			</hyr-job-render-action>
-
 			<hyr-job-post-pretty-status
-				*ngIf="jobItem.job_post?.latest_status?.status"
+				*ngIf="canSeeCurrentProcessStage && jobItem.job_post?.latest_status?.status"
 				[status]="jobItem.job_post.latest_status.status"
 				[showInRow]="true"
 			></hyr-job-post-pretty-status>
