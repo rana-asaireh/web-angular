@@ -20,7 +20,9 @@
 	<p class="text-color" *ngIf="field.type === INPUT_BUILDER_TYPES?.DATE">
 		<ng-container
 			[ngTemplateOutlet]="value"
-			[ngTemplateOutletContext]="{ $implicit: schemaUtils.pipe[field?.formatterKey || 'text'](fieldValue) }"
+			[ngTemplateOutletContext]="{
+				$implicit: schemaUtils.pipe[field?.formatterKey || 'text'](field.key, fieldValue)
+			}"
 		></ng-container>
 	</p>
 	<p
