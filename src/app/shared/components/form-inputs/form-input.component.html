@@ -190,7 +190,7 @@
 		>
 			{{ 'validation.no_spaces_only' | translate }}
 		</div>
-		<div *ngIf="checkForShouldMatchCase()" class="my-1">
+		<div *ngIf="checkForShouldMatchCase()" class="my-1 capitalize-first-letter">
 			{{ 'validation.should_match' | translate }} {{ 'validation.' + input.validation?.shouldMatch | translate }}
 		</div>
 
