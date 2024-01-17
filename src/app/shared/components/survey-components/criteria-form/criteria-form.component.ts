@@ -60,7 +60,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	criteriaName: InputBase<string> = new TextArea({
 		key: 'name',
 		label: 'settings.evaluation_form.criteria_name',
-		placeholder: 'settings.evaluation_form.criteria_name',
+		placeholder: 'others.enter',
 		validation: {
 			required: true,
 		},
@@ -69,7 +69,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		key: 'type',
 		value: EVALUATION_FORM_QUESTION_TYPES.WEIGHTED_QUESTION,
 		label: 'type',
-		placeholder: 'type',
+		placeholder: 'select',
 		config: {
 			translationsPrefix: 'settings.evaluation_form',
 		},
@@ -128,8 +128,8 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 	initializeCriteriaFormvalue(): void {
 		this.totalCriteriaWeight = new TextBox({
 			key: 'totalCriteriaWeight',
-			label: 'settings.evaluation_form.weight',
-			placeholder: 'settings.evaluation_form.weight',
+			label: 'settings.evaluation_form.total_weight',
+			placeholder: 'others.enter',
 			type: 'number',
 			validation: {
 				required: true,
@@ -141,7 +141,7 @@ export class CriteriaFormComponent implements OnInit, OnChanges {
 		this.criteriaWeight = new TextBox({
 			key: 'weight',
 			label: 'settings.evaluation_form.weight',
-			placeholder: 'settings.evaluation_form.weight',
+			placeholder: 'others.enter',
 			type: 'number',
 			validation: {
 				required: true,

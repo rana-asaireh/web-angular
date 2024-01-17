@@ -860,6 +860,7 @@
             "criteria_name": "اسم المعايير",
             "criteria": "المعايير",
             "weight": "وزن",
+            "total_weight": "الوزن الكلي",
             "create_new_evaluation_form": "إنشاء نموذج تقييم جديد",
             "create": "إنشاء نموذج تقييم جديد",
             "update": "تحديث استمارة التقييم",
@@ -940,7 +941,8 @@
                 "candidate_interview": "مقابلة المرشح",
                 "evaluation_form": "استمارة تقييم"
             },
-            "save_as_draft": "حفظ كمسودة"
+            "save_as_draft": "حفظ كمسودة",
+             "select": "اختر"
         },
         "org_structure": {
             "organization_settings": "إعدادات المؤسسة",
