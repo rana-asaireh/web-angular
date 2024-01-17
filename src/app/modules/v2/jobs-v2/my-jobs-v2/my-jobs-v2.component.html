@@ -3,7 +3,7 @@
 </div>
 <div class="mx-1">
 	<div class="d-flex flex-column flex-md-row">
-		<div *ngIf="websiteSettings.hide_jobs_filter_from_candidate_side" class="col-md-4 col-lg-3">
+		<div *ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side" class="col-md-4 col-lg-3">
 			<hyr-search-schema-builder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
@@ -15,7 +15,7 @@
 		</div>
 		<div
 			[ngClass]="[
-				websiteSettings.hide_jobs_filter_from_candidate_side ? 'col-md-8 col-lg-9' : 'col-md-11 col-lg-12'
+				!websiteSettings.hide_jobs_filter_from_candidate_side ? 'col-md-8 col-lg-9' : 'col-md-11 col-lg-12'
 			]"
 		>
 			<hyr-no-results-found
