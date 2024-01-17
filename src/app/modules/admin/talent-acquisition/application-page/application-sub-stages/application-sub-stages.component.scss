@@ -69,6 +69,11 @@
 							border-radius: $border-radius-lg 0 0 $border-radius-lg !important;
 						}
 					}
+					&:first-of-type:last-of-type {
+						.nav-link {
+							border-radius: $border-radius-lg !important;
+						}
+					}
 				}
 			}
 			& > *:not(:last-child) {
