@@ -18,11 +18,7 @@
 					section.icon &&
 					section.userType === userType &&
 					section.hasPermission &&
-					(websiteSettings.hide_jobs_from_candidate_side
-						? true
-						: section.link === '/job-seeker/jobs'
-						? false
-						: true)
+					(websiteSettings.hide_jobs_from_candidate_side ? section.link !== '/job-seeker/jobs' : true)
 				"
 				(click)="activateSection(section)"
 				class="mt-3"
