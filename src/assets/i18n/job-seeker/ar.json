@@ -154,6 +154,7 @@
         "facebook_url_placeholder": "https://facebook.com/",
         "twitter_url_placeholder": "https://twitter.com/",
         "skype_url_placeholder": "https://join.skype.com/invite/user_id",
+        "https": "https://",
         "default": "الوضع الإفتراضي",
         "certificates": "الشهادات",
         "education": "تعليم",

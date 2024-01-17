@@ -17,10 +17,15 @@
 					"
 				>
 					<div class="bg-primary-100 py-4 px-2 d-flex w-100 input-group rounded-lg justify-content-center">
-						<div class="input-group-prepend col-2 p-0 justify-content-end">
-							<span class="text-primary input-group-text fs-20" [ngClass]="social.icon"></span>
+						<div class="input-group-prepend col-2 p-0 justify-content-end align-self-baseline">
+							<span
+								class="text-primary input-group-text fs-20 social-icon"
+								[ngClass]="social.icon"
+							></span>
 						</div>
-						<hyr-form-input [form]="formGroup" [input]="social.input" class="col-8 p-0"></hyr-form-input>
+						<div class="social-input-container col-8 p-0">
+							<hyr-form-input [form]="formGroup" [input]="social.input"></hyr-form-input>
+						</div>
 						<div class="input-group-append col-2 p-0">
 							<hyr-button
 								size="btn-lg"
