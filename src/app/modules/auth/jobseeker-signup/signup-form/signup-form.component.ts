@@ -10,7 +10,7 @@ import {
 	NATIONAL_ID_REGEX,
 	NATIONAL_ID_WITHOUT_MIN_REGEX,
 	PASSWORD_STRENGTH_REGEX,
-} from '@shared/constants/general';
+} from '@shared/constants/regex';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
 
@@ -132,7 +132,7 @@ export class SignupFormComponent implements OnInit {
 			this.weakPassword = false;
 		} else {
 			// weak password
-			this.errorMsg = 'password_strength_validation';
+			this.errorMsg = 'password_strength_validation_new';
 			this.weakPassword = true;
 		}
 	}

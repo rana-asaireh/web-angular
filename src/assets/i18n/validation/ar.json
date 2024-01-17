@@ -25,7 +25,7 @@
         "maximum_value_should_be_v1": "يجب أن تكون القيمة القصوى ",
         "minimum_value_should_be_or_more": "يجب أن تكون القيمة الدنيا {{value}} أو أكثر",
         "maximum_value_should_be_or_less": "يجب أن تكون القيمة القصوى {{value}} أو أقل",
-        "password_strength_validation": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد وحرف كبير واحد ورقم واحد وحرف خاص واحد",
+        "password_strength_validation_new": "يجب أن تحتوي كلمة مرورك على الأقل على حرف صغير واحد و حرف كبير واحد و رقم واحد و حرف خاص واحد",
         "email already exists": "البريد الالكتروني موجود بالفعل",
         "file_max_size": "الملف الذي قمت باختياره تجاوز الحجم المسموح ({{size}} MB)",
         "file_max_count": "عدد الملفات تجاوز الجد الأقصى للملفات",
@@ -39,6 +39,7 @@
         "should_be_a_valid_national_id":"يجب أن تكون صيغة الرقم القومي صالحة",
         "should_be_greater_than_num_characters":"يجب ان يكون اكثر من {{value}} احرف",
         "password":  "كلمة السر",
-         "expired_system":"انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام"
+         "expired_system":"انتهت صلاحية ترخيص النظام الخاص بكم، يرجى التواصل مع مسوؤل النظام",
+        "characters":"أحرف"
     }
 }

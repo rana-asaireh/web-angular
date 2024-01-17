@@ -10,13 +10,29 @@ export function getPaginationInitials(): Pagination {
 	};
 }
 export const DEFAULT_EVALUATION_FORM_SCORE = 100;
+export const ALL_OPTIONS_ID = '000000000000000000000000';
+export const TOAST_DEFAULT_DELAY = 5000;
+export const REDIRECT_AFTER_TIME = 1000;
+export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
+export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
+export const INACTIVE_INVIEWS_ACCOUNT = 'LOGOUT_USER_BECAUSE_INACTIVE';
+export const COMPOSITE = 'composite';
+export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;
+export const DEBOUNCE_TIME = 400;
+export const NUMBER_ROUND_2_DIGITS = '1.2-2';
+export const PX_TO_CM = 0.026458;
+export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
+export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
+export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
+export const CUSTOM_EMAIL_KEY = 'custom_email';
+export const MIN_DATE = -8640000000000000;
+export const MAX_DATE = 8640000000000000;
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
 };
-export const TOAST_DEFAULT_DELAY = 5000;
-export const REDIRECT_AFTER_TIME = 1000;
+
 export const DAYS_OF_WEEK = [
 	'others.sunday',
 	'others.monday',
@@ -32,17 +48,14 @@ export const SALARY_BENEFITS_TYPES = {
 	AMOUNT: 'amount',
 	COMBINED: 'combined',
 };
+
 export const SALARY_BENEFITS_VALUES = {
 	PERCENTAGE: 1,
 	AMOUNT: 2,
 	FREE_TEXT: 3,
 	COMBINED: 4,
 };
-export const SALARY_TO_BE_OFFERED = 'salary_to_be_offered';
-export const SUPPRESS_ERRORS_FLAG = 'suppressErrors';
-export const INACTIVE_INVIEWS_ACCOUNT = 'LOGOUT_USER_BECAUSE_INACTIVE';
-export const COMPOSITE = 'composite';
-export const ANALYTICS_BARS_DEFAULT_LIMIT = 5;
+
 export const HIDDEN_FIELDS = {
 	NATIONALITY: 'nationality',
 	NATIONALITIES: 'nationalities',
@@ -58,19 +71,19 @@ export const EVALUATION_FORM_QUESTION_TYPES = {
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
+
 export const SURVEY_QUESTION_TYPES = {
 	WEIGHTED_QUESTION: 'weighted_question',
 	YES_NO_QUESTION: 'yes_or_no_question',
 	FREE_QUESTION: 'free_question',
 };
-export const DEBOUNCE_TIME = 400;
-export const NUMBER_ROUND_2_DIGITS = '1.2-2';
-export const PX_TO_CM = 0.026458;
+
 export const A4_SIZE = {
 	// in cm
 	WIDTH: 21,
 	HEIGHT: 29.7,
 };
+
 export const TIME_ZONES: TimeZones = {
 	'Asia/Jerusalem': 2,
 	'Asia/Dubai': 4,
@@ -79,28 +92,19 @@ export const TIME_ZONES: TimeZones = {
 	'Africa/Cairo': 2,
 	'America/New_York': -5,
 };
+
 export const SERVICE_PROVIDER_GROUPS = {
 	SMS_SERVICES: 'sms_services',
 	LOGIN_PROVIDERS: 'login_providers',
 	CURRENCY_EXCHANGE_SERVICES: 'currency_exchange_services',
 	BAYANATI: 'bayanati',
 };
+
 export const INPUT_ACTION = {
 	CREATE: 'create',
 	UPDATE: 'update',
 };
-export const SOCIAL_MEDIA_REGEX = {
-	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
-	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
-	SKYPE: /^https:\/\/join\.skype\.com\/invite\/[a-zA-Z0-9_.-]{5,31}$/,
-	TWITTER: /^(https?:\/\/)?(www\.)?twitter\.com\/[a-zA-Z0-9_]+\/?$/,
-};
-export const NATIONAL_ID_REGEX = (nationalIdLength: string) => new RegExp('^[a-zA-Z0-9\\-]{' + nationalIdLength + '}$');
-export const NATIONAL_ID_WITHOUT_MIN_REGEX = () => new RegExp('^[a-zA-Z0-9\\-]*$');
-export const PASSWORD_STRENGTH_REGEX = /(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[^A-Za-z0-9])/;
-export const URL_REGEX = /(?:(?:https?|ftp|file):\/\/|www\.|ftp\.)(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[-A-Z0-9+&@#\/%=~_|$?!:,.])*(?:\([-A-Z0-9+&@#\/%=~_|$?!:,.]*\)|[A-Z0-9+&@#\/%=~_|$])/i;
-export const WILD_REGEX = /.*/;
-export const DATE_REGEX = /^[a-zA-Z]{3}, [a-zA-Z]{3} \d{1,2}, \d{4}$/;
+
 export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	UPLOADED_DOCUMENT: 'Uploaded document',
 	ACCEPT_OFFER: 'accept-offer',
@@ -108,16 +112,13 @@ export const APPLICATION_PROCESS_LOGS_COMMENT_TYPE = {
 	SHARE_OFFER: 'share-offer',
 	TEAM_FEEDS: 'team-feeds',
 };
+
 export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	SELECTED_CANDIDATES: 'selected_candidates',
 	FILTER_BY: 'filter_by',
 	FILE_UPLOAD: 'file_upload',
 };
-export const BULK_UPLOAD_SHEET_NAME = 'Bulk Upload';
-export const BULK_CANDIDATE_UPLOAD_SHEET_NAME = 'Bulk Candidate Upload';
-export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
 
-export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
 	LINKEDIN: 'linkedin',
@@ -125,11 +126,12 @@ export const LOGIN_PROVIDERS = {
 	UAE_PASS: 'uaepass',
 	SAML_SSO: 'saml sso',
 };
-export const ALL_OPTIONS_ID = '000000000000000000000000';
+
 export const EXPORTABLE_FIELD_TYPE = {
 	JOB_POST: 'job-post',
 	JOB_APPLICATION: 'job-application',
 };
+
 export const JOB_POST_GENERAL = {
 	ORG_STRUCT_DROPDOWN: 'orgStructDropdown',
 	CREATED_AT: 'created_at:-1',
@@ -141,17 +143,20 @@ export const JOB_POST_GENERAL = {
 	SENT: 'sent',
 	RECEIVED: 'received',
 };
+
 export const SHARED_ITEM_STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
 	PENDING: 2,
 	WAITING: 3,
 };
+
 export const STATUS = {
 	REJECTED: 0,
 	ACCEPTED: 1,
 	PENDING: 2,
 };
+
 export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_OFFER_STAGE: 'your job application has been moved to offer stage',
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_NEXT_STAGE: 'your job application has been moved to next stage',
@@ -160,8 +165,6 @@ export const EMAIL = {
 	YOUR_JOB_APPLICATION_HAS_BEEN_MOVED_TO_UNSUCCESSFUL_STAGE:
 		'your job application has been moved to unsuccessful stage',
 };
-
-export const CUSTOM_EMAIL_KEY = 'custom_email';
 
 export enum EVALUATION_APPROVAL_STATUS {
 	PENDING = 2,
@@ -180,14 +183,11 @@ export enum JOB_OFFER_LINK_TYPES {
 	SHARE_WITH_CANDIDATE = 'Share With Candidate',
 }
 
-export const AUDIT_ARRAY_INDEX_REGEX = /\_[0-9]+/g;
-export const DATE_VALIDATION_REGEX = /[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}Z/;
-export const MIN_DATE = -8640000000000000;
-export const MAX_DATE = 8640000000000000;
 export const EVALUATION_TYPE = {
 	EVALUATION_FORM: 'evaluation_form',
 	SURVEY_FORM: 'survey_form',
 };
+
 export const OFFER_LETTER_VARIABLE_TYPE = {
 	OFFER: 1,
 	ROUTING_DOC: 2,
@@ -213,5 +213,3 @@ export const JOB_APPLICATION_NAVIGATION = {
 export const REMINDER_CATEGORY = {
 	GENERAL: 'General',
 };
-
-export const EMAIL_REGEX = /(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;

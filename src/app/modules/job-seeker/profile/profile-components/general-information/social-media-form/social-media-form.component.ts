@@ -4,7 +4,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { SOCIAL_MEDIA_REGEX } from '@shared/constants/general';
+import { SOCIAL_MEDIA_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-social-media-form',

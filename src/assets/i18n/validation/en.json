@@ -25,7 +25,7 @@
         "maximum_value_should_be_v1": "Maximum value should be ",
         "minimum_value_should_be_or_more": "Minimum value should be {{value}} or more",
         "maximum_value_should_be_or_less": "Maximum value should be {{value}} or less",
-        "password_strength_validation": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
+        "password_strength_validation_new": "Your password must at least have one lowercase letter, one uppercase letter, one digit and one special character",
         "email already exists": "Email already exists",
         "file_max_size": "The file you choose exceeded the maximum upload size of ({{size}} MB)",
         "file_max_count": "The number of files exceeded the maximum number of files",
@@ -39,6 +39,7 @@
         "should_be_a_valid_national_id":"Should be a valid national ID",
         "should_be_greater_than_num_characters":"should be greater than {{value}} characters",
         "password":  "password",
-        "expired_system":"Your system license is expired please contact the administrator"
+        "expired_system":"Your system license is expired please contact the administrator",
+        "characters":"characters"
     }
 }
