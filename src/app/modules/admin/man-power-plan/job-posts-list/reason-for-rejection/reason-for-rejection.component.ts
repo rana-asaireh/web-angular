@@ -27,6 +27,7 @@ export class ReasonForRejectionComponent implements OnInit {
 	reason: InputBase<string> = new TextArea({
 		key: 'reason',
 		label: '',
+		placeholder: 'others.enter',
 		validation: { required: true },
 		config: {
 			rows: 7,
