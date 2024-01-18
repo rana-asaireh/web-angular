@@ -26,12 +26,13 @@ export class FiltersV2Service {
 	OPTIONS_LIMIT = 5;
 	PAGE = 1;
 	PAGE_LIMIT = 10;
-	EXTENDE_INPUT_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
+	EXTENDED_INPUT_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	queryKeyTypes = {
 		SPECIFIC: 'specific',
 		RANGE: 'range',
 	};
 	generatedSelectedFilterTags: SelectedFilterTag[] = [];
+	searchableDynamicFieldsList: { [key: string]: DynamicInput } = {};
 
 	constructor(
 		private http: HttpClient,
@@ -171,6 +172,7 @@ export class FiltersV2Service {
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
+		this.searchableDynamicFieldsList = {};
 		return this.http.get<DynamicInput[]>(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
 			map((searchableFields: DynamicInput[]) => {
 				const fields: DynamicInput[] = [];
@@ -234,6 +236,7 @@ export class FiltersV2Service {
 					} else {
 						delete field.validations;
 					}
+					this.searchableDynamicFieldsList[field.key] = field;
 				});
 				return fields;
 			}),
@@ -271,7 +274,7 @@ export class FiltersV2Service {
 	fillFilterAnswers(filter: DynamicInput, route: ActivatedRoute): void {
 		filter.answer = [];
 		const routeParam = route.snapshot.queryParams;
-		if (filter.type === this.EXTENDE_INPUT_TYPES.SLIDER) {
+		if (filter.type === this.EXTENDED_INPUT_TYPES.SLIDER) {
 			filter.schemaConfig = {
 				...filter.schemaConfig,
 				min: routeParam[filter.key + '_from']
