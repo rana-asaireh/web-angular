@@ -1,10 +1,10 @@
 import { EXPORTABLE_FIELD_TYPE } from './general';
 
 export const ADMIN_ROLES = {
-	JOB_EXTRA_FIELDS_LIST: 'job_extra_fields_list',
-	JOB_EXTRA_FIELDS_CREATE: 'job_extra_fields_create',
-	JOB_EXTRA_FIELDS_UPDATE: 'job_extra_fields_update',
-	JOB_EXTRA_FIELDS_DELETE: 'job_extra_fields_delete',
+	JOB_EXTRA_FIELDS_LIST: 'job-extra-fields_list',
+	JOB_EXTRA_FIELDS_CREATE: 'job-extra-fields_create',
+	JOB_EXTRA_FIELDS_UPDATE: 'job-extra-fields_update',
+	JOB_EXTRA_FIELDS_DELETE: 'job-extra-fields_delete',
 	EXPORTABLE_FIELDS_LIST: 'exportableFields_list',
 	EXPORTABLE_FIELDS_CREATE: 'exportableFields_create',
 	EXPORTABLE_FIELDS_UPDATE: 'exportableFields_update',

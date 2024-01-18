@@ -3,10 +3,13 @@
 		<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
 	</div>
 	<div id="survey">
-		<hyr-content-viewer [content]="contentToBeViewed" *ngIf="contentToBeViewed && content"></hyr-content-viewer>
+		<hyr-content-viewer
+			[content]="contentToBeViewed"
+			*ngIf="contentToBeViewed && !categories?.length"
+		></hyr-content-viewer>
 		<!-- show the survey if there is no active layout -->
 		<hyr-standard-survey-form
-			*ngIf="!content"
+			*ngIf="categories?.length"
 			[categories]="categories"
 			[form]="form"
 			[isPreview]="isPreview"
