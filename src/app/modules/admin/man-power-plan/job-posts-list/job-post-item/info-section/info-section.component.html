@@ -132,6 +132,10 @@
 							>{{ 'others.on' | translate }}
 							<hyr-date [date]="jobPost?.latest_status?.at" formatType="date"></hyr-date>
 						</span>
+						<span class="ml-1"
+							>{{ 'others.at' | translate }}
+							<hyr-date [date]="jobPost?.latest_status?.at" formatType="time"></hyr-date>
+						</span>
 					</div>
 				</div>
 			</ng-template>
