@@ -68,7 +68,7 @@ export class SubmitOfferLetterFormComponent implements OnChanges {
 		this.name = new TextBox({
 			key: 'name',
 			label: `settings.offer_settings.${
-				this.offerType === OFFER_LETTER_TYPES.OFFER_LETTER ? 'name_offer_letter' : 'name_routing_doc'
+				this.offerType === OFFER_LETTER_TYPES.OFFER_LETTER ? 'name_offer_letter' : 'name_routing_doc_v1'
 			}`,
 			placeholder: 'others.enter_v2',
 			validation: {
