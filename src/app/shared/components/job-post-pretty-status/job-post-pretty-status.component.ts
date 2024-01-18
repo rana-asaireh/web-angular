@@ -64,7 +64,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
-		modalReference.componentInstance.header = 'talent_acquisition.reason';
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.body = this.reason;
 		modalReference.componentInstance.isSubmitButtonShown = false;
 	}
