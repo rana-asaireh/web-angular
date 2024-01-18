@@ -157,7 +157,10 @@ export class FormInputComponent implements OnInit {
 		);
 		if (this.input.validation?.shouldMatch) {
 			if (shouldMatchCaseError) {
-				this.form.controls[this.input.key].setErrors({ shouldMatchError: shouldMatchCaseError });
+				this.form.controls[this.input.key].setErrors({
+					...(this.form.controls[this.input.key].errors || {}),
+					shouldMatchError: shouldMatchCaseError,
+				});
 			} else {
 				this.form.controls[this.input.key].setErrors(null);
 				this.form.controls[this.input.key].updateValueAndValidity();
