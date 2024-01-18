@@ -17,6 +17,7 @@ import { viewFile } from '@shared/utilities/download-file';
 import { USER_TYPES } from '@shared/constants/users';
 import { getClickableLink } from '@shared/utilities/interview-utils';
 import { DomSanitizer } from '@angular/platform-browser';
+import { GeneralInformationCvPoweredAiComponent } from './general-information-cv-powerd-ai/general-information-cv-powered-ai/general-information-cv-powered-ai.component';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -71,6 +72,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
 	USER_TYPES = USER_TYPES;
+	aIPoweredCVGenerationStatus = false;
 
 	ngOnChanges(): void {
 		this.getCurrentWork();
@@ -80,6 +82,12 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	ngOnInit(): void {
 		super.ngOnInit();
 		this.initSocialLinks();
+		this.downloadFileAuth();
+	}
+	downloadFileAuth() {
+		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+			this.aIPoweredCVGenerationStatus = settings.ai_powered_cv_download;
+		});
 	}
 	openModal(): void {
 		super.openModal(GeneralInformationModalComponent, 'general_information');
@@ -148,5 +156,14 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 					...value[1],
 				};
 			});
+	}
+
+	downloadCVPopup(): void {
+		const ref = this.modalService.open(GeneralInformationCvPoweredAiComponent, {
+			size: 'md',
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		ref.result.then(() => {}).catch(() => {});
 	}
 }

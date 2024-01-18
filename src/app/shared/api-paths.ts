@@ -715,6 +715,7 @@ export const apiPaths = {
 		downloadProfilePdf: `${environment.apiPath}/job-seeker/profile/download`,
 		careerFairEventSignup: `${environment.apiPath}/job-seeker/event-signup/{id}`,
 		blacklist: `${environment.apiPath}/job-seeker/{id}/blacklist`,
+		downloadCVAi: `${environment.apiPath}/job-seeker/{jobSeekerId}/generate-cv-with-ai`,
 	},
 	files: {
 		upload: environment.apiPath + '/files/',

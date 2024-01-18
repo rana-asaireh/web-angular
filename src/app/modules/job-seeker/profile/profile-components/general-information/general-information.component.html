@@ -112,6 +112,15 @@
 							></a>
 						</div>
 					</div>
+					<div class="w-100 pt-2">
+						<hyr-button
+							*ngIf="aIPoweredCVGenerationStatus"
+							(clicked)="downloadCVPopup()"
+							classes="btn-bg w-100"
+							label="job_seeker.ai_powered_cv_download"
+							class="button-gradient"
+						></hyr-button>
+					</div>
 				</div>
 			</div>
 		</div>

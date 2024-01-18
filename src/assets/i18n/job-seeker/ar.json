@@ -149,6 +149,7 @@
         "profile_grade": "الدرجة: {{grade}} من {{grading_system}}",
         "general_information": "معلومات عامة",
         "contact_information": "معلومات الاتصال",
+        "ai_powered_cv_download": "تحميل السيرة الذاتية المدعمة بالذكاء الاصطناعي",
         "registration_date": "تاريخ التسجيل",
         "last_seen": "اخر ظهور",
         "reference": "الرقم المرجعي:",
@@ -262,6 +263,8 @@
         "example_twitter_url":"مثال : https://twitter.com/<<Your Id>>",
         "example_skype_url":"مثال : https://join.skype.com/invite/<<Your Id>>",
         "example_linked_in_url":"مثال : https://linkedin.com/in/<<Your Id>>",
-        "accept_reject_interview_title": "قبول/ رفض المقابلة"
+        "accept_reject_interview_title": "قبول/ رفض المقابلة",
+        "your_download_will_start_in_a_few_second": "سيبدأ التنزيل خلال ثوانٍ قليلة...",
+        "it_will_take_approximate_2_3_minute":"سوف يستغرق حوالي 2-3 دقائق"
     }
 }

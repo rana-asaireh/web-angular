@@ -70,6 +70,7 @@ import { InternalDatabaseWorkExperienceFormComponent } from './complete-registra
 import { ProfileCustomFieldsComponent } from './profile/profile-components/profile-custom-fields/profile-custom-fields.component';
 import { EditCustomProfileSectionModalComponent } from './profile/profile-components/profile-custom-fields/edit-custom-profile-section-modal/edit-custom-profile-section-modal.component';
 import { ExtendedFieldsItemsComponent } from './profile/profile-components/extended-fields-items/extended-fields-items.component';
+import { GeneralInformationCvPoweredAiComponent } from './profile/profile-components/general-information/general-information-cv-powerd-ai/general-information-cv-powered-ai/general-information-cv-powered-ai.component';
 
 const components = [
 	CompleteRegistrationFormComponent,
@@ -135,7 +136,7 @@ const components = [
 	CustomFieldValuePipe,
 ];
 @NgModule({
-	declarations: [components, ExtendedFieldsItemsComponent],
+	declarations: [components, ExtendedFieldsItemsComponent, GeneralInformationCvPoweredAiComponent],
 	imports: [
 		CommonModule,
 		JobSeekerRoutingModule,

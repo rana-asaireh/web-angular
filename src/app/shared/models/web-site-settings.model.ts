@@ -123,6 +123,7 @@ export interface WebsiteSettings {
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
 	custom_email_enabled: boolean;
+	ai_powered_cv_download: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

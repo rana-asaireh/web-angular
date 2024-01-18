@@ -6,3 +6,15 @@
 .word-break {
 	word-break: break-all;
 }
+::ng-deep {
+	.button-gradient {
+		button {
+			background-image: linear-gradient(to right, #336c99, #42a679, #6ac2c8) !important;
+			border: 1px solid azure;
+		}
+		span {
+			color: white;
+			font-weight: 1000;
+		}
+	}
+}
