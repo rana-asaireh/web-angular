@@ -2,16 +2,25 @@
 
 .profile-image {
 	width: 108px;
-	min-height: 108px;
+	&.user-image {
+		max-height: 108px;
+	}
+	&.default-image {
+		min-height: 108px;
+	}
 	@media (min-width: $md) {
 		width: 216px;
-		min-height: 216px;
+		&.user-image {
+			max-height: 216px;
+		}
+		&.default-image {
+			min-height: 216px;
+		}
 	}
 	> img {
 		object-fit: cover;
 	}
 }
-
 .candidate-card-item {
 	border-width: 0;
 	@media (min-width: $lg) and (max-width: $xl) {
