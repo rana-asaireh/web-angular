@@ -14,6 +14,9 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	@Input() reason?: string;
 	@Input() showInRow = false;
 	@Input() showLeftLabel = true;
+	@Input() canSetColor = true;
+	@Input() showRightLabel = true;
+	@Input() setStatusBold = false;
 	statusTextArr: string[] = [];
 	statusClass = '';
 
@@ -34,7 +37,10 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 			this.status?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name ||
 			this.status?.name;
 		this.statusTextArr = currentStatusText ? currentStatusText.split(' - ') : [];
-		this.setStatusClass();
+
+		if (this.canSetColor) {
+			this.setStatusClass();
+		}
 	}
 
 	setStatusClass(): void {
@@ -58,6 +64,8 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
+		modalReference.componentInstance.header = 'talent_acquisition.reason';
 		modalReference.componentInstance.body = this.reason;
+		modalReference.componentInstance.isSubmitButtonShown = false;
 	}
 }

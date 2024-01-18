@@ -1,9 +1,19 @@
-<!-- this is to make sure no errors arise if the status text is not in the format we need -->
-<div *ngIf="statusTextArr.length === 2" class="font-weight-bold text-center" [class.d-flex]="showInRow">
+<!-- !-- this is to make sure no errors arise if the status text is not in the format we need -->
+<div
+	*ngIf="statusTextArr.length === 2"
+	class="text-center"
+	[class.d-flex]="showInRow"
+	[ngClass]="[canSetColor || setStatusBold ? 'font-weight-bold' : '']"
+>
 	<span class="fs-16" *ngIf="showLeftLabel">{{ statusTextArr[0] }} </span
-	><span *ngIf="showInRow && showLeftLabel">:</span>
-	<div [class]="statusClass" [class.ml-1]="showInRow">{{ statusTextArr[1] }}</div>
-	<span class="ml-2 cursor-pointer text-primary font-weight-bold" (click)="openReasonModal()" *ngIf="reason">
+	><span *ngIf="showInRow && showLeftLabel && showRightLabel">:</span>
+	<div [class]="statusClass" [class.ml-1]="showInRow" *ngIf="showRightLabel">{{ statusTextArr[1] }}</div>
+	<span
+		*ngIf="reason"
+		class="ml-2 cursor-pointer"
+		(click)="openReasonModal()"
+		[ngClass]="[canSetColor ? 'text-primary' : '']"
+	>
 		({{ 'talent_acquisition.reason?' | translate }})
 	</span>
 </div>
