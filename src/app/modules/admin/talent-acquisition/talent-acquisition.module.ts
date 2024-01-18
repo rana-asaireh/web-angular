@@ -92,6 +92,7 @@ import { BulkInterviewComponent } from './application-page/application-sub-stage
 import { InviewsModule } from '@v2/inviews/inviews.module';
 import { ApplicationDocumentsListDetailsComponent } from './application-page/application-sub-stages/application-documents-list-details/application-documents-list-details.component';
 import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
+import { ApplicationTeamFeedsModalComponent } from './application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -179,6 +180,7 @@ const declarations = [
 		RescheduleInterviewRequestModalComponent,
 		BulkInterviewComponent,
 		ApplicationDocumentsListDetailsComponent,
+		ApplicationTeamFeedsModalComponent,
 	],
 	imports: [
 		CommonModule,
