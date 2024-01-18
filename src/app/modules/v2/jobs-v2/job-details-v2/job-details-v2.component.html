@@ -318,7 +318,7 @@
 									class="col d-flex flex-column align-items-center justify-content-center benefit-item border p-4 rounded"
 									*ngFor="let benefit of jobDetails?.extra_details?.benefits; let last = last"
 								>
-									<div class="mb-3 benefit-icon" *ngIf="benefit.icon">
+									<div class="mb-3 benefit-icon" *ngIf="benefit.icon && !benefit.imageLoadError">
 										<img
 											draggable="false"
 											[src]="
@@ -330,6 +330,16 @@
 											alt=""
 											(error)="benefit.imageLoadError = true"
 										/>
+									</div>
+									<div
+										*ngIf="benefit.icon && benefit.imageLoadError"
+										class="benefit-icon d-flex justify-content-center align-items-center mb-3"
+									>
+										<i
+											[ngClass]="['ri-user-2-fill']"
+											[class.font-weight-bolder]="true"
+											class="fs-30 text-primary"
+										></i>
 									</div>
 									<div class="text-color text-center">
 										{{ benefit.job_post }}
