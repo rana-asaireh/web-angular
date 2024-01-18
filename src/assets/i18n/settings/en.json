@@ -793,6 +793,7 @@
         "criteria_name": "Criteria Name",
         "criteria": "Criteria",
         "weight": "Weight",
+        "total_weight": "Total Weight",
         "create_new_evaluation_form": "Create New Evaluation Form",
         "create": "Create New Evaluation Form",
         "update": "Update Evaluation Form",
@@ -872,7 +873,8 @@
             "candidate_interview": "Candidate Interview",
             "evaluation_form": "Evaluation form"
         },
-        "save_as_draft": "Save as Draft"
+        "save_as_draft": "Save as Draft",
+        "select":"Select"
     },
     "survey": {
         "filled_survey_error_msg": "Your survey already filled",
