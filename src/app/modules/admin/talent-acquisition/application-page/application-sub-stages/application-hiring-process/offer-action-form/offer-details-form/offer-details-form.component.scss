@@ -53,9 +53,7 @@
 			.nav-item {
 				a {
 					padding: 0 !important;
-					color: black;
 					&.active {
-						color: $primary !important;
 						font-weight: bold;
 					}
 				}

@@ -2,11 +2,11 @@
 	<div class="row no-gutters justify-content-between h-100 row-gap-2">
 		<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true" class="col-12 col-xxl-4 pr-xxl-2">
 			<ng-template #headerTemplate>
-				<ul ngbNav #nav="ngbNav" class="gap-2" [(activeId)]="activeOfferInformationTab">
-					<li ngbNavItem="offer_information">
+				<ul ngbNav #nav="ngbNav" class="mx-n2" [(activeId)]="activeOfferInformationTab">
+					<li ngbNavItem="offer_information" class="mx-1">
 						<a ngbNavLink>{{ 'talent_acquisition.offer_information' | translate }} </a>
 					</li>
-					<li ngbNavItem="calculate_benchmark">
+					<li ngbNavItem="calculate_benchmark" class="mx-1">
 						<a ngbNavLink>{{ 'talent_acquisition.calculate_benchmark' | translate }}</a>
 					</li>
 				</ul>

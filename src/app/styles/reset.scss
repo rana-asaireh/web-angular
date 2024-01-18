@@ -1,8 +1,20 @@
 @import 'variables.scss';
 
+@mixin btn-outline-primary-border {
+	border-color: var(--primary);
+}
+@mixin btn-outline-primary-color {
+	@include btn-outline-primary-border;
+	background-color: var(--primary);
+}
+
 body {
 	color: var(--text-color);
 	min-height: $body-overall-height;
+}
+
+a {
+	color: var(--primary);
 }
 
 .page-body-content {
@@ -163,4 +175,35 @@ html {
 			max-height: calc(100vh - 350px);
 		}
 	}
+}
+.nav {
+	.nav-item {
+		a {
+			color: var(--body-color);
+			&.active {
+				color: var(--primary) !important;
+			}
+		}
+	}
+}
+
+.btn-outline-primary {
+	@include btn-outline-primary-border;
+	color: var(--primary);
+	&:not(:disabled):not(.disabled):active,
+	&.btn-outline-primary:not(:disabled):not(.disabled).active {
+		@include btn-outline-primary-color;
+	}
+}
+.show > .btn-outline-primary.dropdown-toggle {
+	@include btn-outline-primary-color;
+}
+
+.btn-outline-primary:hover {
+	color: #ffffff;
+	@include btn-outline-primary-color;
+}
+
+.btn:hover:not(.disabled) {
+	box-shadow: none !important;
 }
