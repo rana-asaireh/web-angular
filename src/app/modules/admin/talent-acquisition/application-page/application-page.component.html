@@ -17,7 +17,7 @@
 					<span class="text-color"> <span>#</span>{{ jobPost?.job_post_number }}</span>
 					<h5
 						[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title"
-						class="mb-1 text-truncate-md-one-line word-break-all tooltip-md-none"
+						class="mb-1 text-wrap"
 					>
 						{{ jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title }}
 					</h5>
@@ -49,7 +49,7 @@
 					[actions]="actions"
 					(tagsAdded)="addTags($event)"
 					(navigateToAnotherApplication)="loadAnotherApplication($event)"
-					class="w-100"
+					class="col-auto pr-0"
 				></hyr-applicant-actions-list>
 			</div>
 		</ng-template>

@@ -37,18 +37,19 @@
 	<div class="mb-3" *ngFor="let applicantData of applicantsList?.docs">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
-				<div class="d-flex justify-content-between flex-wrap w-100 no-gutters">
-					<div class="text-left col-12 col-md-6 pl-0">
-						<p class="d-flex mb-2 font-weight-bold no-gutters">
+				<div
+					class="align-items-lg-center d-flex flex-column-reverse flex-md-row flex-wrap justify-content-between row-gap-2 w-100"
+				>
+					<div class="col-12 col-md-6 text-left p-0">
+						<p class="d-flex flex-wrap flex-sm-nowrap no-gutters gap-1 mb-2 font-weight-bold">
 							<span
-								class="text-truncate-one-line mr-1"
+								class="text-truncate-lg-one-line tooltip-lg-none word-break-all"
 								[ngbTooltip]="applicantData?.job_post?.translations?.[currentLanguage]?.title || applicantData?.job_post?.basic_details?.title"
 								placement="top"
+								>{{applicantData?.job_post?.translations?.[currentLanguage]?.title || applicantData?.job_post?.basic_details?.title }}</span
 							>
-								{{applicantData?.job_post?.translations?.[currentLanguage]?.title || applicantData?.job_post?.basic_details?.title }}
-							</span>
 							<span
-								class="cursor-pointer text-primary text-underline col-auto"
+								class="cursor-pointer text-primary text-decoration-underline col-auto"
 								(click)="viewJobDetails(applicantData)"
 							>
 								{{ 'man_power_plan.view_details' | translate }}
@@ -65,14 +66,12 @@
 							}}</span>
 						</p>
 					</div>
-					<div class="col-12 col-md-6 pr-0">
-						<ng-container
-							*ngTemplateOutlet="
-								header;
-								context: { $implicit: applicantData, currentStage: getCurrentStage(applicantData) }
-							"
-						></ng-container>
-					</div>
+					<ng-container
+						*ngTemplateOutlet="
+							header;
+							context: { $implicit: applicantData, currentStage: getCurrentStage(applicantData) }
+						"
+					></ng-container>
 				</div>
 			</ng-template>
 			<ng-template #itemTemplate>
@@ -276,7 +275,7 @@
 	</ng-template>
 
 	<ng-template #header let-applicantData let-currentStage="currentStage">
-		<div class="d-flex flex-column flex-wrap align-items-md-end">
+		<div class="d-flex flex-column flex-wrap align-items-end w-md-100">
 			<div class="d-flex gap-1">
 				<hyr-button
 					label="talent_acquisition.onboarding_form"
@@ -291,7 +290,7 @@
 					size="btn-md"
 				></hyr-applicant-actions-list>
 			</div>
-			<div class="mb-2 mb-sm-0 mt-3 d-flex justify-content-md-end align-items-end flex-wrap">
+			<div class="mb-2 mb-sm-0 mt-3 d-flex justify-content-end align-items-end flex-wrap">
 				{{ 'talent_acquisition.current_stage' | translate }} :
 				<span class="text-primary">{{
 					currentStage?.translations?.[currentLanguage]?.name || currentStage?.name }}</span>

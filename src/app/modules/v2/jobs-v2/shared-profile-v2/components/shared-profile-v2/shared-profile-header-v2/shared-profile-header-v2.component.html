@@ -1,7 +1,10 @@
 <div class="d-flex flex-wrap justify-content-between w-100 flex-column-reverse flex-xl-row no-gutters row-gap-2">
 	<div class="col-12 col-xl-6">
-		<div class="d-flex flex-wrap flex-xxl-nowrap no-gutters gap-1">
-			<h6 class="font-weight-bolder mb-0 col-auto">
+		<div class="d-flex flex-wrap flex-sm-nowrap gap-1 no-gutters">
+			<h6
+				class="font-weight-bolder text-truncate-lg-one-line tooltip-lg-none word-break-all"
+				[ngbTooltip]=" sharedApplication?.job_post?.translations?.[currentLang]?.title || sharedApplication?.job_post?.basic_details?.title"
+			>
 				{{  sharedApplication?.job_post?.translations?.[currentLang]?.title || sharedApplication?.job_post?.basic_details?.title
 				}}
 			</h6>
@@ -23,7 +26,7 @@
 			[jobSeeker]="sharedApplication.jobseeker"
 			[isSharedProfile]="true"
 			[jobPost]="sharedApplication.job_post"
-			[canViewEvaluationForms]="!!(shared.length <= 1 && isActionButtonsShown && !actionSubmitted)"
+			[canViewEvaluationForms]="shared.length <= 1 && isActionButtonsShown && !actionSubmitted"
 		></hyr-jobs-shared-offers-actions-modal-v2>
 
 		<div
