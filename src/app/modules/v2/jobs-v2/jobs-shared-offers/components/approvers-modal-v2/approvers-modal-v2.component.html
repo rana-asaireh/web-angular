@@ -30,15 +30,6 @@
 				>
 					({{ 'talent_acquisition.reason_v2' | translate }} {{ 'others.question_mark' | translate }})
 				</span>
-				<span
-					*ngIf="
-						!(approver?.approved === SHARED_ITEM_STATUS.PENDING) &&
-						!(approver?.approved === SHARED_ITEM_STATUS.REJECTED) &&
-						!(approver?.approved === SHARED_ITEM_STATUS.ACCEPTED)
-					"
-				>
-					{{ 'others.not_found' | translate }}
-				</span>
 			</div>
 		</div>
 	</ng-template>
