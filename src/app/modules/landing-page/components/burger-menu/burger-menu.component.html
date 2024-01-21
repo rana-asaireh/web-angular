@@ -85,13 +85,15 @@
 				<li class="p-4 d-flex flex-row align-items-center" *ngIf="isUserLoggedIn" (click)="logout()">
 					<span class="fs-16 text-dark font-weight-600">{{ 'others.sign_out' | translate }}</span>
 				</li>
-				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!isUserLoggedIn">
-					<a routerLink="/auth" class="fs-16 text-dark font-weight-600">{{ 'login.login' | translate }}</a>
+				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!isUserLoggedIn" routerLink="/auth">
+					<span class="fs-16 text-dark font-weight-600">{{ 'login.login' | translate }}</span>
 				</li>
-				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!isUserLoggedIn">
-					<a routerLink="/auth/jobseeker/signup" class="fs-16 text-dark font-weight-600">{{
-						'login.sign_up' | translate
-					}}</a>
+				<li
+					class="p-4 d-flex flex-row align-items-cente"
+					*ngIf="!isUserLoggedIn"
+					routerLink="/auth/jobseeker/signup"
+				>
+					<span class="fs-16 text-dark font-weight-600">{{ 'login.sign_up' | translate }}</span>
 				</li>
 			</ul>
 		</div>
