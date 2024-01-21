@@ -124,6 +124,7 @@ export interface WebsiteSettings {
 	enable_jobseeker_view_as_internal: boolean;
 	custom_email_enabled: boolean;
 	hide_jobs_filter_from_candidate_side: boolean;
+	hide_jobs_from_candidate_side: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
