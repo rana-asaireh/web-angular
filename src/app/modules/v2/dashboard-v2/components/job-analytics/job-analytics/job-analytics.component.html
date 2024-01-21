@@ -919,12 +919,16 @@
 					<span class="font-weight-bolder"> {{ 'dashboard.recently_added_jobs_v1' | translate }} </span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-scrollable-container-wrapper>
+					<hyr-scrollable-container-wrapper [withPadding]="false">
 						<ng-template #itemTemplate>
-							<div class="d-flex flex-column py-3" style="max-height: 300px">
+							<div class="d-flex flex-column py-3" style="max-height: 580px">
 								<div
-									class="px-4 py-2"
-									*ngFor="let item of allData?.job_post_search?.recently_added?.hits?.hits"
+									class="px-3"
+									*ngFor="
+										let item of allData?.job_post_search?.recently_added?.hits?.hits;
+										let last = last
+									"
+									[ngClass]="[last ? 'pb-4 pt-2' : 'py-2']"
 								>
 									<hyr-primary-card-wrapper [showHeader]="false" background="bg-primary-5">
 										<ng-template #itemTemplate>
@@ -988,12 +992,16 @@
 					<span class="font-weight-bolder">{{ 'dashboard.soon_to_expire_jobs' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-scrollable-container-wrapper>
+					<hyr-scrollable-container-wrapper [withPadding]="false">
 						<ng-template #itemTemplate>
-							<div class="d-flex flex-column py-3" style="max-height: 300px">
+							<div class="d-flex flex-column py-3" style="max-height: 580px">
 								<div
-									class="px-4 py-2"
-									*ngFor="let item of allData?.job_post_search?.soon_to_expire?.hits?.hits"
+									class="px-3"
+									*ngFor="
+										let item of allData?.job_post_search?.soon_to_expire?.hits?.hits;
+										let last = last
+									"
+									[ngClass]="[last ? 'pb-4 pt-2' : 'py-2']"
 								>
 									<hyr-primary-card-wrapper [showHeader]="false" background="bg-warning-10">
 										<ng-template #itemTemplate>
@@ -1057,12 +1065,13 @@
 					<span class="font-weight-bolder">{{ 'dashboard.expired_jobs_v1' | translate }}</span>
 				</ng-template>
 				<ng-template #itemTemplate>
-					<hyr-scrollable-container-wrapper>
+					<hyr-scrollable-container-wrapper [withPadding]="false">
 						<ng-template #itemTemplate>
-							<div class="d-flex flex-column py-3" style="max-height: 300px">
+							<div class="d-flex flex-column pt-3" style="max-height: 580px">
 								<div
-									class="px-4 py-2"
-									*ngFor="let item of allData?.job_post_search?.expired?.hits?.hits"
+									class="px-3"
+									*ngFor="let item of allData?.job_post_search?.expired?.hits?.hits; let last = last"
+									[ngClass]="[last ? 'pb-4 pt-2' : 'py-2']"
 								>
 									<hyr-primary-card-wrapper [showHeader]="false" background="bg-danger-100">
 										<ng-template #itemTemplate>
