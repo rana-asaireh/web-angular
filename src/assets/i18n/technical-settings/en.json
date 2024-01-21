@@ -205,6 +205,8 @@
          "upload_cv_expected_salary_percentage_range_enabled":"Upload cv - expected salary percentage range enabled",
          "evaluation_form_general_comments_required":"Evaluation form general comments is required",
          "hide_jobs_from_candidate_side":"Hide Jobs From Candidate Side",
-         "show_job_suggestions":"Show Job Suggestions"
+         "show_job_suggestions":"Show Job Suggestions",
+         "hide_my_jobs_from_candidate_side":"Hide My Jobs From Candidate Side"
+
     }
 }

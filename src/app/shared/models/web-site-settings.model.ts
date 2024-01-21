@@ -126,6 +126,7 @@ export interface WebsiteSettings {
 	hide_jobs_filter_from_candidate_side: boolean;
 	hide_jobs_from_candidate_side: boolean;
 	show_job_suggestions: boolean;
+	hide_my_jobs_from_candidate_side: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

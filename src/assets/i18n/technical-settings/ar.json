@@ -201,6 +201,7 @@
         "upload_cv_expected_salary_percentage_range_enabled":"تحميل السيرة الذاتية - تفعيل نطاق نسبة الراتب الشهري المتوقع",
         "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة",
         "hide_jobs_from_candidate_side":"إخفاء الوظائف من جانب المرشح",
-        "show_job_suggestions":"اظهار الوظائف المقترحة"
+        "show_job_suggestions":"اظهار الوظائف المقترحة",
+        "hide_my_jobs_from_candidate_side":"اخفاء وظائفي من جهة الباحثين عن عمل"
     }
 }
