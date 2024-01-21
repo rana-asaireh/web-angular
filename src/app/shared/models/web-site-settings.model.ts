@@ -125,6 +125,7 @@ export interface WebsiteSettings {
 	custom_email_enabled: boolean;
 	hide_jobs_filter_from_candidate_side: boolean;
 	hide_jobs_from_candidate_side: boolean;
+	show_job_suggestions: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

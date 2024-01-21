@@ -247,6 +247,17 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	jobSuggestions: DynamicInput = {
+		key: 'show_job_suggestions',
+		label: 'technical_settings.show_job_suggestions',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	hideJobsFilterFromCandidateSide: DynamicInput = {
 		key: 'hide_jobs_filter_from_candidate_side',
@@ -1332,6 +1343,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
+			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
@@ -1663,6 +1675,7 @@ export class SettingsFormComponent implements OnInit {
 				internal_database: this.formGroup.value.internal_database,
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
 				hide_jobs_filter_from_candidate_side: !!this.formGroup.value.hide_jobs_filter_from_candidate_side,
+				show_job_suggestions: !!this.formGroup.value.show_job_suggestions,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
