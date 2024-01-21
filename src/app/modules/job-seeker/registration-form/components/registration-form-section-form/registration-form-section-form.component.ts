@@ -224,7 +224,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	}
 
 	checkboxUpdated($event: any, mainCompositeFieldIndex: number = -1): void {
-		if ($event.input.dependency.length) {
+		if ($event.input?.dependency?.length) {
 			const data = {
 				dependency: $event.input.dependency,
 				checkboxTargetValue: undefined,
@@ -495,7 +495,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		return sectionFieldsGroup;
 	}
 
-	generateCompositeFieldsControls(field: DynamicInput, fieldKey: string, compositeValue: any | null = null): any {
+	generateCompositeFieldsControls(
+		field: DynamicInput,
+		fieldKey: string,
+		compositeValue: any | null = null,
+		formGroup?: FormGroup,
+	): any {
 		const compositeFieldsGroup: FormGroup | {} = {};
 		field?.children?.forEach((subGroupItem: DynamicInput) => {
 			compositeFieldsGroup[subGroupItem.key?.trim() as string] = new FormGroup({
@@ -507,7 +512,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				isRequired: new FormControl(subGroupItem.validations?.exists),
 				min: new FormControl(null),
 				max: new FormControl(null),
-				isNew: new FormControl(subGroupItem.isNew ?? null),
+				isNew: new FormControl(
+					(formGroup?.controls?.[subGroupItem.key] as FormGroup)?.controls?.isNew?.value ?? null,
+				),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
@@ -568,15 +575,15 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	addMoreFields(sectionIndex: number, fieldIndex: number, fieldKey: string): void {
 		const fieldControl: FormArray = this.sectionField(sectionIndex, fieldIndex)?.controls[fieldKey] as FormArray;
 		const fieldSchema = this.registrationFormStep?.sections[sectionIndex]?.fields?.[fieldIndex];
-
+		const fieldGroup: FormGroup = fieldControl.controls?.[fieldControl.controls.length - 1] as FormGroup;
 		fieldSchema?.children?.forEach((compositeField: DynamicInput) => {
-			const fieldGroup: FormGroup = fieldControl.controls?.[fieldControl.controls.length - 1] as FormGroup;
 			fieldGroup?.controls?.[compositeField.key]?.patchValue({ isNew: true });
 			compositeField.answer = undefined;
-			compositeField.isNew = true;
 		});
 		if (fieldSchema) {
-			fieldControl?.push(new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey)));
+			fieldControl?.push(
+				new FormGroup(this.generateCompositeFieldsControls(fieldSchema, fieldKey, null, fieldGroup)),
+			);
 		}
 	}
 
