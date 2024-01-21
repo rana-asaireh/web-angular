@@ -206,7 +206,7 @@
     "male":"Male",
     "female":"Female",
     "by_gender":"By Gender",
-    "by_country":"By Country", 
+    "by_country":"By Country",
     "by_city":"By City",
     "by_nationality":"By Nationality",
     "by_age_groups":"By Age Groups",
@@ -257,6 +257,7 @@
     "side_filter":"Side Filter",
     "avg_assessment":"Assessment",
     "applicants_analysis":"Applicants Analysis",
-    "year":"Year"
+    "year":"Year",
+    "avg_Inviews": "Inviews"
 }
 }

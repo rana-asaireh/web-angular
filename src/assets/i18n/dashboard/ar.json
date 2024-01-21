@@ -205,7 +205,7 @@
         "male":"ذكر",
         "female":"انثى",
         "by_gender":"حسب الجنس",
-        "by_country":"حسب الدولة", 
+        "by_country":"حسب الدولة",
         "by_city":"حسب المدينة",
         "by_nationality":"حسب الجنسية",
         "by_age_groups":"حسب المجموعة العمرية",
@@ -257,6 +257,7 @@
         "side_filter":"تصنيفات",
         "avg_assessment":"اختبار",
         "applicants_analysis":"تحليل المتقدمين",
-         "year":"السنة"
+        "year":"السنة",
+        "avg_Inviews": "انفيوز"
         }
 }
