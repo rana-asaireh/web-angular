@@ -129,4 +129,8 @@ export class FilesService {
 	downloadFile(jobSeekerId: string, params: { [key: string]: string }): Observable<any> {
 		return this.http.get(apiPaths.jobSeeker.downloadCVAi.replace('{jobSeekerId}', jobSeekerId), { params });
 	}
+
+	checkDownloadAiCVStatus(jobSeekerId: string): Observable<any> {
+		return this.http.get(apiPaths.jobSeeker.checkDownloadAiCVStatus.replace('{jobSeekerId}', jobSeekerId));
+	}
 }

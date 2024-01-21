@@ -1,6 +1,6 @@
 import { GeneralInformationModalComponent } from './general-information-modal/general-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, OnDestroy } from '@angular/core';
 import { WorkExperience } from '@shared/models/profile.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FilesService } from '@shared/services/files.service';
@@ -18,14 +18,18 @@ import { USER_TYPES } from '@shared/constants/users';
 import { getClickableLink } from '@shared/utilities/interview-utils';
 import { DomSanitizer } from '@angular/platform-browser';
 import { GeneralInformationCvPoweredAiComponent } from './general-information-cv-powerd-ai/general-information-cv-powered-ai/general-information-cv-powered-ai.component';
+import { downloadFile } from '@shared/utilities/download-file';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { Subscription, interval } from 'rxjs';
 
 @Component({
 	selector: 'hyr-general-information',
 	templateUrl: './general-information.component.html',
 	styleUrls: ['./general-information.component.scss'],
 })
-export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges {
+export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges, OnDestroy {
 	getClickableLink = getClickableLink;
+	isCandidate = false;
 
 	constructor(
 		private sanitizer: DomSanitizer,
@@ -40,6 +44,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		private route: ActivatedRoute,
 	) {
 		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
+		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 	}
 
 	@Input() fullHeight = true;
@@ -72,7 +77,17 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
 	USER_TYPES = USER_TYPES;
-	aIPoweredCVGenerationStatus = false;
+	aIPoweredCVGenerationStatus = 'successful';
+	aIPoweredCVGenerationloading = false;
+	websiteSettings!: WebsiteSettings;
+	CHECK_DOWNLOAD_STATUS = {
+		NOT_REQUEST: 'not_requested',
+		IN_PROGRESS: 'in_progress',
+		SUCCESSFUL: 'successful',
+	};
+	intervalSubscription: Subscription | undefined;
+	intervalSubscription1: Subscription | undefined;
+	selectedLanguage = '';
 
 	ngOnChanges(): void {
 		this.getCurrentWork();
@@ -83,10 +98,13 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		super.ngOnInit();
 		this.initSocialLinks();
 		this.downloadFileAuth();
+		if (this.isCandidate) {
+			this.checkDownloadStatus();
+		}
 	}
 	downloadFileAuth() {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			this.aIPoweredCVGenerationStatus = settings.ai_powered_cv_download;
+			this.websiteSettings = settings;
 		});
 	}
 	openModal(): void {
@@ -164,6 +182,80 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
-		ref.result.then(() => {}).catch(() => {});
+		ref.result
+			.then((language: string) => {
+				this.aIPoweredCVGenerationloading = true;
+				this.downloadCV(language);
+				this.selectedLanguage = language;
+			})
+			.catch(() => {});
+	}
+
+	downloadCV(language: string): void {
+		this.filesService.downloadFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
+			(fileData: { file_key: string }) => {
+				if (fileData.file_key) {
+					this.aIPoweredCVGenerationloading = false;
+					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+				} else {
+					this.intervalSubscription = interval(30000).subscribe(() => {
+						this.checkDownloadStatus();
+					});
+					this.intervalSubscription1 = interval(10000).subscribe(() => {
+						this.checkToDownloadFile();
+					});
+				}
+			},
+			() => {},
+		);
+	}
+
+	checkDownloadStatus() {
+		this.filesService.checkDownloadAiCVStatus(this.currentUserService.getUserData().user._id).subscribe(
+			(obj: { status: string }) => {
+				if (this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL === obj?.status) {
+					this.aIPoweredCVGenerationloading = false;
+					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+					if (this.intervalSubscription) {
+						this.intervalSubscription.unsubscribe();
+					}
+				} else if (this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS === obj?.status) {
+					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS;
+					this.aIPoweredCVGenerationloading = true;
+				} else {
+					this.aIPoweredCVGenerationloading = false;
+					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
+					if (this.intervalSubscription) {
+						this.intervalSubscription.unsubscribe();
+					}
+				}
+			},
+			() => {
+				this.aIPoweredCVGenerationloading = false;
+				this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
+				if (this.intervalSubscription) {
+					this.intervalSubscription.unsubscribe();
+				}
+			},
+		);
+	}
+
+	checkToDownloadFile() {
+		if (this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL === this.aIPoweredCVGenerationStatus) {
+			this.downloadCV(this.selectedLanguage);
+			if (this.intervalSubscription1) {
+				this.intervalSubscription1.unsubscribe();
+			}
+		}
+	}
+
+	ngOnDestroy() {
+		if (this.intervalSubscription) {
+			this.intervalSubscription.unsubscribe();
+		}
+		if (this.intervalSubscription1) {
+			this.intervalSubscription1.unsubscribe();
+		}
 	}
 }

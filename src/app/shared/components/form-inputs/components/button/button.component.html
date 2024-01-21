@@ -11,7 +11,7 @@
 		<span class="icon material-icons" [ngClass]="font ? font : 'fs-19'" *ngIf="icon || font">
 			{{ icon }}
 		</span>
-		<span class="mx-1 label text-capitalize fs-14" *ngIf="label">
+		<span class="mx-1 label text-capitalize" [ngClass]="fontSize ? fontSize : 'fs-14'" *ngIf="label">
 			{{ label | translate }}
 		</span>
 		<hyr-btn-spinner *ngIf="loading"></hyr-btn-spinner>

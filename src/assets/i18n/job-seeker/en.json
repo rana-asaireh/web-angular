@@ -149,6 +149,7 @@
         "general_information": "General Information",
         "contact_information": "Contact information",
         "ai_powered_cv_download": "Download AI Powered CV",
+        "ai_powered_cv_generate": "Generate AI Powered CV",
         "registration_date": "Registration date",
         "last_seen": "Last seen",
         "reference": "Reference Id:",
@@ -286,7 +287,6 @@
         "example_twitter_url":"example : https://twitter.com/<<Your Id>>",
         "example_skype_url":"example : https://join.skype.com/invite/<<Your Id>>",
         "example_linked_in_url":"example : https://linkedin.com/in/<<Your Id>>",
-        "your_download_will_start_in_a_few_second":"Your download will start in few seconds",
-        "it_will_take_approximate_2_3_minute":"it will take approximate 2-3 minute"
+        "your_download_will_start_in_a_few_second":"Your download will start in few seconds"
     }
 }
