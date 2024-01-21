@@ -13,7 +13,7 @@
 			>
 				<span class="text-headings">{{ 'talent_acquisition.job_title' | translate }}</span>
 				<span class="ml-2 ml-md-0">
-					{{ application?.job_post?.translations?.[language]?.title || application?.job_post?.basic_details?.title }}
+					{{ application?.job_post?.basic_details?.title || application?.job_post?.translations?.[language]?.title }}
 				</span>
 			</div>
 			<div class="d-flex flex-md-column pt-2 pt-md-0" *ngIf="application.shared_status?.stage?.[0]?.name">

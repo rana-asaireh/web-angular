@@ -15,7 +15,7 @@
 			type="text"
 			class="form-control"
 			id="jobName"
-			[value]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
+			[value]="jobPost?.basic_details?.title || jobPost?.translations?.[currentUserLanguage]?.title"
 		/>
 	</div>
 	<div class="col-lg-4 col-md-12 mb-3" *ngIf="!showlastOrgUnit && jobPost.basic_details.org_structure.name">
