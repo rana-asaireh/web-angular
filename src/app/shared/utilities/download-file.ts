@@ -8,7 +8,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { VIDEO_EXTENSIONS } from '@shared/constants/inputs';
 
 export function downloadFileUsingBlob(fileName: string, object: any): void {
-	console.log(fileName);
 	const a = document.createElement('a');
 	const objectUrl = URL.createObjectURL(object);
 	a.href = objectUrl;

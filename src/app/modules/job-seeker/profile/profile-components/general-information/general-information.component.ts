@@ -21,6 +21,7 @@ import { GeneralInformationCvPoweredAiComponent } from './general-information-cv
 import { downloadFile } from '@shared/utilities/download-file';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Subscription, interval } from 'rxjs';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-general-information',
@@ -86,7 +87,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		SUCCESSFUL: 'successful',
 	};
 	intervalSubscription: Subscription | undefined;
-	intervalSubscription1: Subscription | undefined;
 	selectedLanguage = '';
 
 	ngOnChanges(): void {
@@ -177,18 +177,23 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 
 	downloadCVPopup(): void {
-		const ref = this.modalService.open(GeneralInformationCvPoweredAiComponent, {
-			size: 'md',
-			ariaLabelledBy: 'modal-basic-title',
-			centered: true,
-		});
-		ref.result
-			.then((language: string) => {
-				this.aIPoweredCVGenerationloading = true;
-				this.downloadCV(language);
-				this.selectedLanguage = language;
-			})
-			.catch(() => {});
+		if (this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL !== this.aIPoweredCVGenerationStatus) {
+			this.aIPoweredCVGenerationloading = true;
+			this.downloadCV(LANGUAGE.EN);
+		} else {
+			const ref = this.modalService.open(GeneralInformationCvPoweredAiComponent, {
+				size: 'md',
+				ariaLabelledBy: 'modal-basic-title',
+				centered: true,
+			});
+			ref.result
+				.then((language: string) => {
+					this.aIPoweredCVGenerationloading = true;
+					this.downloadCV(language);
+					this.selectedLanguage = language;
+				})
+				.catch(() => {});
+		}
 	}
 
 	downloadCV(language: string): void {
@@ -201,9 +206,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 				} else {
 					this.intervalSubscription = interval(30000).subscribe(() => {
 						this.checkDownloadStatus();
-					});
-					this.intervalSubscription1 = interval(10000).subscribe(() => {
-						this.checkToDownloadFile();
 					});
 				}
 			},
@@ -241,21 +243,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		);
 	}
 
-	checkToDownloadFile() {
-		if (this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL === this.aIPoweredCVGenerationStatus) {
-			this.downloadCV(this.selectedLanguage);
-			if (this.intervalSubscription1) {
-				this.intervalSubscription1.unsubscribe();
-			}
-		}
-	}
-
 	ngOnDestroy() {
 		if (this.intervalSubscription) {
 			this.intervalSubscription.unsubscribe();
-		}
-		if (this.intervalSubscription1) {
-			this.intervalSubscription1.unsubscribe();
 		}
 	}
 }

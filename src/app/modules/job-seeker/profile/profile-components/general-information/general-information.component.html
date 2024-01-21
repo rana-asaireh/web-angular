@@ -127,10 +127,7 @@
 							[disabled]="aIPoweredCVGenerationloading"
 							[fontSize]="'fs-16'"
 						></hyr-button>
-						<div
-							*ngIf="aIPoweredCVGenerationloading"
-							class="d-flex justify-content-center text-transform-none text-warning"
-						>
+						<div *ngIf="aIPoweredCVGenerationloading" class="text-transform-none text-warning">
 							{{ 'job_seeker.your_download_will_start_in_a_few_second' | translate }}
 						</div>
 					</div>
