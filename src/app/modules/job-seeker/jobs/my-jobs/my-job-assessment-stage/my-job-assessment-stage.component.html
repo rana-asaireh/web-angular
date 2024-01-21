@@ -1,25 +1,31 @@
 <div class="d-flex flex-wrap p-3 row-gap-3 no-gutters text-left" *ngIf="submission">
 	<div>
-		<h6 class="font-weight-bold">{{ 'assessment_builder.assessment_details' | translate }}</h6>
-		<div class="d-flex flex-column row-gap-1">
-			<div>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.name' | translate }}: </label>
+		<h6 class="font-weight-bold mb-3">{{ 'assessment_builder.assessment_details' | translate }}</h6>
+		<div class="d-flex flex-column">
+			<div class="d-flex">
+				<label class="font-weight-bold mr-1"> {{ 'assessment_builder.assessment.name' | translate }}: </label>
 				<p class="mb-0">{{ submission.assessment?.name }}</p>
 			</div>
-			<div>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.time_new' | translate }}: </label>
+			<div class="d-flex">
+				<label class="font-weight-bold mr-1">
+					{{ 'assessment_builder.assessment.time_new' | translate }}:
+				</label>
 				<p class="mb-0">{{ submission.assessment?.time }}</p>
 			</div>
-			<div>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.score' | translate }}: </label>
+			<div class="d-flex">
+				<label class="font-weight-bold mr-1"> {{ 'assessment_builder.assessment.score' | translate }}: </label>
 				<p class="mb-0">{{ submission.assessment?.score }}</p>
 			</div>
-			<div>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.pass_score' | translate }}: </label>
+			<div class="d-flex">
+				<label class="font-weight-bold mr-1">
+					{{ 'assessment_builder.assessment.pass_score' | translate }}:
+				</label>
 				<p class="mb-0">{{ submission.assessment?.pass_score }}</p>
 			</div>
-			<div>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.start_time' | translate }}: </label>
+			<div class="d-flex">
+				<label class="font-weight-bold mr-1">
+					{{ 'assessment_builder.assessment.start_time' | translate }}:
+				</label>
 				<p class="mb-0">
 					<hyr-date
 						[date]="submission.start_time"
@@ -27,8 +33,10 @@
 					></hyr-date>
 				</p>
 			</div>
-			<div>
-				<label class="font-weight-bold"> {{ 'assessment_builder.assessment.end_time' | translate }}: </label>
+			<div class="d-flex">
+				<label class="font-weight-bold mr-1">
+					{{ 'assessment_builder.assessment.end_time' | translate }}:
+				</label>
 				<p class="mb-0">
 					<hyr-date [date]="submission.end_time" [gmt]="'GMT+' + TIME_ZONES[submission.timezone]"></hyr-date>
 				</p>
