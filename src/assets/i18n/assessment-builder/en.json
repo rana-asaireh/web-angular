@@ -48,7 +48,7 @@
         "total_time":"Total Time",
         "total_score":"Total Score",
         "completed":"Completed",
-        "value_minute":"{{value}}min",
+        "value_minute_v2":"{{value}} min",
         "submit_and_next":"Submit & Next"
 
     }
