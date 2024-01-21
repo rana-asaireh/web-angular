@@ -123,7 +123,6 @@
 		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
 	></hyr-inviews-action-form>
 	<hyr-shared-action
-		class="flex-grow-1"
 		*ngIf="isProfileApprovalActionVisible"
 		[application]="application"
 		[stageToView]="stageToView"
@@ -134,7 +133,11 @@
 	>
 	</hyr-shared-action>
 
-	<hyr-primary-card-wrapper [showHeader]="false" class="pt-4">
+	<hyr-primary-card-wrapper
+		[showHeader]="false"
+		class="pt-4"
+		[ngClass]="{ 'mt-auto': isProfileApprovalActionVisible }"
+	>
 		<ng-template #itemTemplate>
 			<div class="row no-gutters">
 				<div class="col-12">
