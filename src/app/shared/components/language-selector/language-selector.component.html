@@ -9,14 +9,16 @@
 			(click)="myDrop.open()"
 			*ngIf="selectorType === 'dropdown'"
 		>
-			<hyr-button
-				type="btn-outline-dark"
-				icon="ri-arrow-drop-down-fill fs-24"
-				[label]="'others.' + currentUserService.getCurrentLanguage()"
+			<button
+				class="btn btn-outline-dark no-rtl"
 				id="languageDropdown"
-				[iconPosition]="'right'"
+				[ngClass]="document.dir === 'ltr' ? 'pr-2' : 'pl-2'"
 			>
-			</hyr-button>
+				<span
+					>{{ 'others.' + currentUserService.getCurrentLanguage() | translate
+					}}<i class="ri-arrow-drop-down-fill"></i
+				></span>
+			</button>
 			<div ngbDropdownMenu class="w-100" aria-labelledby="languageDropdown">
 				<button
 					ngbDropdownItem

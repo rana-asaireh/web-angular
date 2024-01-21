@@ -6,70 +6,111 @@
 }
 
 [dir='rtl'] {
-	.text-left {
-		text-align: right !important;
-	}
-
-	.text-right {
-		text-align: left !important;
-	}
-
-	@for $index from 0 to 6 {
-		.pr-#{$index} {
-			padding-left: map-get($spacers, $index) !important;
-			padding-right: 0 !important;
+	:not(.no-rtl) {
+		&.text-left {
+			text-align: right !important;
 		}
 
-		.pl-#{$index} {
-			padding-right: map-get($spacers, $index) !important;
-			padding-left: 0 !important;
+		&.text-right {
+			text-align: left !important;
 		}
 
-		.mr-#{$index} {
-			margin-left: map-get($spacers, $index) !important;
-			margin-right: 0 !important;
-		}
+		@for $index from 0 to 6 {
+			&.pr-#{$index} {
+				padding-left: map-get($spacers, $index) !important;
+				padding-right: 0 !important;
+			}
 
-		.ml-#{$index} {
-			margin-right: map-get($spacers, $index) !important;
-			margin-left: 0 !important;
-		}
+			&.pl-#{$index} {
+				padding-right: map-get($spacers, $index) !important;
+				padding-left: 0 !important;
+			}
 
-		.mr-n#{$index} {
-			margin-left: -(map-get($spacers, $index)) !important;
-			margin-right: 0 !important;
-		}
+			&.mr-#{$index} {
+				margin-left: map-get($spacers, $index) !important;
+				margin-right: 0 !important;
+			}
 
-		.ml-n#{$index} {
-			margin-right: -(map-get($spacers, $index)) !important;
-			margin-left: 0 !important;
-		}
+			&.ml-#{$index} {
+				margin-right: map-get($spacers, $index) !important;
+				margin-left: 0 !important;
+			}
 
-		@each $breakPoint, $value in $break-points {
-			[class^='col-'] {
+			&.mr-n#{$index} {
+				margin-left: -(map-get($spacers, $index)) !important;
+				margin-right: 0 !important;
+			}
+
+			&.ml-n#{$index} {
+				margin-right: -(map-get($spacers, $index)) !important;
+				margin-left: 0 !important;
+			}
+
+			@each $breakPoint, $value in $break-points {
+				[class^='col-'] {
+					&.pr-#{$breakPoint}-#{$index} {
+						@media (min-width: $value) {
+							padding-left: map-get($spacers, $index) !important;
+							padding-right: 0 !important;
+						}
+					}
+
+					&.pl-#{$breakPoint}-#{$index} {
+						@media (min-width: $value) {
+							padding-right: map-get($spacers, $index) !important;
+							padding-left: 0 !important;
+						}
+					}
+
+					&.mr-#{$breakPoint}-#{$index} {
+						@media (min-width: $value) {
+							margin-left: map-get($spacers, $index) !important;
+						}
+					}
+
+					&.ml-#{$breakPoint}-#{$index} {
+						@media (min-width: $value) {
+							margin-right: map-get($spacers, $index) !important;
+						}
+					}
+
+					&.mr-#{$breakPoint}-n#{$index} {
+						@media (min-width: $value) {
+							margin-left: -(map-get($spacers, $index)) !important;
+							margin-right: 0 !important;
+						}
+					}
+
+					&.ml-#{$breakPoint}-n#{$index} {
+						@media (min-width: $value) {
+							margin-right: -(map-get($spacers, $index)) !important;
+							margin-left: 0 !important;
+						}
+					}
+				}
 				&.pr-#{$breakPoint}-#{$index} {
 					@media (min-width: $value) {
 						padding-left: map-get($spacers, $index) !important;
-						padding-right: 0 !important;
 					}
 				}
 
 				&.pl-#{$breakPoint}-#{$index} {
 					@media (min-width: $value) {
 						padding-right: map-get($spacers, $index) !important;
-						padding-left: 0 !important;
 					}
 				}
 
 				&.mr-#{$breakPoint}-#{$index} {
 					@media (min-width: $value) {
 						margin-left: map-get($spacers, $index) !important;
+						margin-right: 0 !important;
 					}
 				}
 
 				&.ml-#{$breakPoint}-#{$index} {
 					@media (min-width: $value) {
 						margin-right: map-get($spacers, $index) !important;
+						margin-left: 0 !important;
 					}
 				}
 
@@ -86,172 +127,139 @@
 						margin-left: 0 !important;
 					}
 				}
-			}
-			.pr-#{$breakPoint}-#{$index} {
-				@media (min-width: $value) {
-					padding-left: map-get($spacers, $index) !important;
+
+				&.text-#{$breakPoint}-right {
+					text-align: left !important;
+				}
+				&.ml-#{$breakPoint}-auto {
+					margin-right: auto !important;
+					margin-left: initial !important;
 				}
 			}
+		}
 
-			.pl-#{$breakPoint}-#{$index} {
-				@media (min-width: $value) {
-					padding-right: map-get($spacers, $index) !important;
-				}
-			}
+		&.mr-auto {
+			margin-left: auto !important;
+			margin-right: initial !important;
+		}
 
-			.mr-#{$breakPoint}-#{$index} {
-				@media (min-width: $value) {
-					margin-left: map-get($spacers, $index) !important;
+		&.ml-auto {
+			margin-right: auto !important;
+			margin-left: initial !important;
+		}
+
+		&.border-right {
+			border-left: 1px solid $border-color !important;
+			border-right: inherit !important;
+		}
+
+		&.border-left {
+			border-right: 1px solid $border-color !important;
+			border-left: inherit !important;
+		}
+
+		&.left-0 {
+			left: initial;
+			right: 0;
+		}
+
+		&.right-0 {
+			right: initial;
+			left: 0;
+		}
+
+		&.bg-fade {
+			background: linear-gradient(-90deg, #f0effa 1.23%, rgba(240, 239, 250, 0) 100%);
+		}
+
+		&.float-right {
+			float: left !important;
+		}
+
+		&.flex-row {
+			flex-direction: row-reverse;
+		}
+
+		&.nav {
+			padding-right: 0;
+		}
+
+		&.input-group > .input-group-prepend > .btn,
+		&.input-group > .input-group-prepend > .input-group-text,
+		&.input-group > .input-group-append:not(:last-child) > .btn,
+		&.input-group > .input-group-append:not(:last-child) > .input-group-text,
+		&.input-group > .input-group-append:last-child > .btn:not(:last-child):not(.dropdown-toggle),
+		&.input-group > .input-group-append:last-child > .input-group-text:not(:last-child) {
+			border-top-right-radius: 4px !important;
+			border-bottom-right-radius: 4px !important;
+			border-top-left-radius: 0 !important;
+			border-bottom-left-radius: 0 !important;
+		}
+
+		&.input-group > .input-group-append > .btn,
+		&.input-group > .input-group-append > .input-group-text,
+		&.input-group > .input-group-prepend:not(:first-child) > .btn,
+		&.input-group > .input-group-prepend:not(:first-child) > .input-group-text,
+		&.input-group > .input-group-prepend:first-child > .btn:not(:first-child),
+		&.input-group > .input-group-prepend:first-child > .input-group-text:not(:first-child) {
+			border-top-right-radius: 0 !important;
+			border-bottom-right-radius: 0 !important;
+			border-top-left-radius: 4px !important;
+			border-bottom-left-radius: 4px !important;
+		}
+
+		&.btn-group > .btn:last-child,
+		&.btn-group > .btn-group:last-child > .btn {
+			border-top-left-radius: 4px;
+			border-bottom-left-radius: 4px;
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		&.btn-group > .btn:first-child:not(.dropdown-toggle),
+		&.btn-group > .btn-group:first-child > .btn {
+			border-top-right-radius: 4px;
+			border-bottom-right-radius: 4px;
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+			margin-left: -1px;
+		}
+
+		&.btn-group > .btn:not(:last-child):not(:first-child):not(.dropdown-toggle),
+		&.btn-group > .btn-group:not(:last-child):not(:first-child) > .btn {
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
+
+		&.tabs-container {
+			.nav-tabs {
+				.nav-link,
+				.nav-link.active {
+					margin-left: 20px !important;
 					margin-right: 0 !important;
 				}
 			}
+		}
 
-			.ml-#{$breakPoint}-#{$index} {
-				@media (min-width: $value) {
-					margin-right: map-get($spacers, $index) !important;
-					margin-left: 0 !important;
+		&.table-container {
+			.table-header-item {
+				&:first-child {
+					border-radius: 0 $border-radius-md 0 0;
+				}
+
+				&:last-child {
+					border-radius: $border-radius-md 0 0 0;
 				}
 			}
-
-			.mr-#{$breakPoint}-n#{$index} {
-				@media (min-width: $value) {
-					margin-left: -(map-get($spacers, $index)) !important;
-					margin-right: 0 !important;
-				}
-			}
-
-			.ml-#{$breakPoint}-n#{$index} {
-				@media (min-width: $value) {
-					margin-right: -(map-get($spacers, $index)) !important;
-					margin-left: 0 !important;
-				}
-			}
-
-			.text-#{$breakPoint}-right {
-				text-align: left !important;
-			}
-			.ml-#{$breakPoint}-auto {
-				margin-right: auto !important;
-				margin-left: initial !important;
-			}
 		}
-	}
-	.mr-auto {
-		margin-left: auto !important;
-		margin-right: initial !important;
-	}
-	.ml-auto {
-		margin-right: auto !important;
-		margin-left: initial !important;
-	}
-	.border-right {
-		border-left: 1px solid $border-color !important;
-		border-right: inherit !important;
-	}
 
-	.border-left {
-		border-right: 1px solid $border-color !important;
-		border-left: inherit !important;
-	}
-
-	.left-0 {
-		left: initial;
-		right: 0;
-	}
-
-	.right-0 {
-		right: initial;
-		left: 0;
-	}
-
-	.bg-fade {
-		background: linear-gradient(-90deg, #f0effa 1.23%, rgba(240, 239, 250, 0) 100%);
-	}
-
-	.float-right {
-		float: left !important;
-	}
-
-	.flex-row {
-		flex-direction: row-reverse;
-	}
-	.nav {
-		padding-right: 0;
-	}
-
-	.input-group > .input-group-prepend > .btn,
-	.input-group > .input-group-prepend > .input-group-text,
-	.input-group > .input-group-append:not(:last-child) > .btn,
-	.input-group > .input-group-append:not(:last-child) > .input-group-text,
-	.input-group > .input-group-append:last-child > .btn:not(:last-child):not(.dropdown-toggle),
-	.input-group > .input-group-append:last-child > .input-group-text:not(:last-child) {
-		border-top-right-radius: 4px !important;
-		border-bottom-right-radius: 4px !important;
-		border-top-left-radius: 0 !important;
-		border-bottom-left-radius: 0 !important;
-	}
-
-	.input-group > .input-group-append > .btn,
-	.input-group > .input-group-append > .input-group-text,
-	.input-group > .input-group-prepend:not(:first-child) > .btn,
-	.input-group > .input-group-prepend:not(:first-child) > .input-group-text,
-	.input-group > .input-group-prepend:first-child > .btn:not(:first-child),
-	.input-group > .input-group-prepend:first-child > .input-group-text:not(:first-child) {
-		border-top-right-radius: 0 !important;
-		border-bottom-right-radius: 0 !important;
-		border-top-left-radius: 4px !important;
-		border-bottom-left-radius: 4px !important;
-	}
-
-	.btn-group > .btn:last-child,
-	.btn-group > .btn-group:last-child > .btn {
-		border-top-left-radius: 4px;
-		border-bottom-left-radius: 4px;
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-	}
-	.btn-group > .btn:first-child:not(.dropdown-toggle),
-	.btn-group > .btn-group:first-child > .btn {
-		border-top-right-radius: 4px;
-		border-bottom-right-radius: 4px;
-		border-top-left-radius: 0;
-		border-bottom-left-radius: 0;
-		margin-left: -1px;
-	}
-
-	.btn-group > .btn:not(:last-child):not(:first-child):not(.dropdown-toggle),
-	.btn-group > .btn-group:not(:last-child):not(:first-child) > .btn {
-		border-top-right-radius: 0;
-		border-bottom-right-radius: 0;
-		border-top-left-radius: 0;
-		border-bottom-left-radius: 0;
-	}
-
-	.tabs-container {
-		.nav-tabs {
-			.nav-link,
-			.nav-link.active {
-				margin-left: 20px !important;
-				margin-right: 0 !important;
-			}
+		&.rounded-right {
+			border-top-left-radius: 0.25rem !important;
+			border-bottom-left-radius: 0.25rem !important;
+			border-top-right-radius: 0 !important;
+			border-bottom-right-radius: 0 !important;
 		}
-	}
-
-	.table-container {
-		.table-header-item {
-			&:first-child {
-				border-radius: 0 $border-radius-md 0 0;
-			}
-			&:last-child {
-				border-radius: $border-radius-md 0 0 0;
-			}
-		}
-	}
-
-	.rounded-right {
-		border-top-left-radius: 0.25rem !important;
-		border-bottom-left-radius: 0.25rem !important;
-		border-top-right-radius: 0 !important;
-		border-bottom-right-radius: 0 !important;
 	}
 }

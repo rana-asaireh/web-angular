@@ -1,6 +1,7 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
 	<section class="bg-white">
 		<hyr-languages-tabs
+			class="d-block mx-n2"
 			(changeLanguage)="changeLanguage($event)"
 			[selectedLanguage]="selectedLanguage"
 		></hyr-languages-tabs>
