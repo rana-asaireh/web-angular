@@ -293,7 +293,7 @@
         "org_structure_units":"وحدات الهيكل التنظيمي",
         "job_status":"حالة الوظيفة",
         "joining_date_from" : "تاريخ الانضمام من",
-        "joining_date_to" : "تاريخ الانضمام إلى"
-
+        "joining_date_to" : "تاريخ الانضمام إلى",
+        "employer":"صاحب عمل"
     }
 }

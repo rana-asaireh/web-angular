@@ -293,6 +293,7 @@
         "org_structure_units":"Org Structure Units",
         "joining_date_from" : "Joining Date From",
         "joining_date_to" : "Joining Date To",
-        "job_status":"Job Status"
+        "job_status":"Job Status",
+        "employer": "Employer"
     }
 }
