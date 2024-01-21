@@ -1,6 +1,7 @@
 import { URL_REGEX } from '@shared/constants/general';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
+import { generateDateObject } from '@shared/utilities/dates';
 
 export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[] = [
 	{
@@ -109,6 +110,7 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 							exists: true,
 							isFloat: false,
 							isEmail: false,
+							max: generateDateObject(new Date()),
 						},
 						dependency: [],
 						config: {
