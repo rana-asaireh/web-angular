@@ -6,14 +6,15 @@
 		<h4 class="mb-3">{{ 'login.do_you_have_an_account' | translate: { companyName } }}</h4>
 		<div class="d-flex justify-content-center border-0 mb-2">
 			<hyr-button
+				class="mr-2"
 				label="login.uae_pass_yes"
-				classes="btn-primary btn-lg mr-2"
+				type="btn-primary"
 				[disabled]="loading"
 				(clicked)="goToLogin()"
 			></hyr-button>
 			<hyr-button
 				label="login.uae_pass_no"
-				classes="btn-primary btn-lg ml-2"
+				type="btn-primary"
 				[disabled]="loading"
 				(clicked)="registerUser()"
 			></hyr-button>
