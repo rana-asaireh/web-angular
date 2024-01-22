@@ -1,7 +1,7 @@
 <div class="px-4 py-2" *ngIf="item">
-	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withShadow]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex no-gutters flex-wrap bg-primary-100 p-3 border-bottom rounded-top">
+			<div class="d-flex no-gutters flex-wrap bg-primary-100 p-3 rounded-lg">
 				<div class="col-9">
 					<p class="font-weight-bold text-wrap">
 						{{ item?.job_application?.job_post?.basic_details?.title }}
