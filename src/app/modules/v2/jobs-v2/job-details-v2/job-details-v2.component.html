@@ -53,7 +53,8 @@
 								(!currentUserService.isCurrentUserLoggedIn() ||
 									(!jobDetails?.applied &&
 										currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))) ||
-							canShowDetails
+							canShowDetails ||
+							canShowJobStatusForJobSeeker
 						"
 						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-2"
 						[ngClass]="jobDetails?.latest_status?.status?.name?.split(' - ')?.[1] === 'Active' ? 'bg-success-100' : 'bg-danger-100'"
