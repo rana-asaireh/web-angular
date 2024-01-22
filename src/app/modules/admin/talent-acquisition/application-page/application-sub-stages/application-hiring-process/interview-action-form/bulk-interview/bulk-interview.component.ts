@@ -180,7 +180,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		config: {
 			hideTopLabel: true,
 			multiple: true,
-			customDateNames: true,
+			customDatePicker: true,
 		},
 	});
 	calculatedAverageScore = 0;

@@ -181,6 +181,7 @@ export class StageFormComponent implements OnInit {
 			hideTopLabel: true,
 			multiple: true,
 			days: true,
+			customDatePicker: true,
 		},
 	};
 
