@@ -233,7 +233,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 						this.isLoading = false;
 					},
 					() => {
-						// this.authService.uaePassLogout(this.websiteSettings);
+						this.authService.uaePassLogout(this.websiteSettings);
 					},
 				);
 			} else if (queryParams.token) {
