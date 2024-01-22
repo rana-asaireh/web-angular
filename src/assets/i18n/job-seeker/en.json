@@ -153,6 +153,7 @@
         "facebook_url_placeholder": "https://facebook.com/",
         "twitter_url_placeholder": "https://twitter.com/",
         "skype_url_placeholder": "https://join.skype.com/invite/user_id",
+        "https": "https://",
         "default_experience": "Show as Current Company in My Profile",
         "certificates": "Certificates",
         "education": "Education",

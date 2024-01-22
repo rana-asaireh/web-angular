@@ -50,7 +50,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.facebook_url',
-		placeholder: 'job_seeker.url_placeholder_facebook',
+		placeholder: 'job_seeker.https',
 		validation: {
 			required: false,
 			pattern: SOCIAL_MEDIA_REGEX.FACEBOOK,
@@ -58,7 +58,6 @@ export class SocialMediaFormComponent implements OnInit {
 		config: {
 			custom_error_msg: [''],
 			hideTopLabel: true,
-			custom_hint: 'job_seeker.example_facebook_url',
 		},
 	});
 
@@ -67,7 +66,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.linkedin_url',
-		placeholder: 'job_seeker.url_placeholder_linkedin',
+		placeholder: 'job_seeker.https',
 		validation: {
 			required: false,
 			pattern: SOCIAL_MEDIA_REGEX.LINKEDIN,
@@ -75,7 +74,6 @@ export class SocialMediaFormComponent implements OnInit {
 		config: {
 			custom_error_msg: [''],
 			hideTopLabel: true,
-			custom_hint: 'job_seeker.example_linked_in_url',
 		},
 	});
 
@@ -84,7 +82,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.twitter_url',
-		placeholder: 'job_seeker.url_placeholder_twitter',
+		placeholder: 'job_seeker.https',
 		validation: {
 			required: false,
 			pattern: SOCIAL_MEDIA_REGEX.TWITTER,
@@ -92,7 +90,6 @@ export class SocialMediaFormComponent implements OnInit {
 		config: {
 			custom_error_msg: [''],
 			hideTopLabel: true,
-			custom_hint: 'job_seeker.example_twitter_url',
 		},
 	});
 	skype: InputBase<string> = new TextBox({
@@ -100,7 +97,7 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.skype',
-		placeholder: 'job_seeker.skype_url_placeholder',
+		placeholder: 'job_seeker.https',
 		validation: {
 			required: false,
 			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
@@ -108,7 +105,6 @@ export class SocialMediaFormComponent implements OnInit {
 		config: {
 			custom_error_msg: [''],
 			hideTopLabel: true,
-			custom_hint: 'job_seeker.example_skype_url',
 		},
 	});
 	selectedSocials: any[] = [];
