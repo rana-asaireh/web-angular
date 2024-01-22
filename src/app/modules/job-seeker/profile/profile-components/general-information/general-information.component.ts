@@ -85,7 +85,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		SUCCESSFUL: 'successful',
 	};
 	intervalSubscription: Subscription | undefined;
-	intervalSubscription1: Subscription | undefined;
 	selectedLanguage = '';
 	aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
 	AI_CV_CHECK_STATUS_PERIOD = 20000;
@@ -102,7 +101,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 			this.websiteSettings = settings;
 			if (this.isJobSeeker && settings?.ai_powered_cv_download) {
 				this.checkDownloadStatus();
-				this.intervalSubscription1 = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
+				this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 					this.checkDownloadStatus();
 				});
 			}
@@ -224,9 +223,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 						if (this.intervalSubscription) {
 							this.intervalSubscription.unsubscribe();
 						}
-						if (this.intervalSubscription1) {
-							this.intervalSubscription1.unsubscribe();
-						}
 						break;
 					case this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS:
 						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS;
@@ -238,9 +234,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 						if (this.intervalSubscription) {
 							this.intervalSubscription.unsubscribe();
 						}
-						if (this.intervalSubscription1) {
-							this.intervalSubscription1.unsubscribe();
-						}
 						break;
 				}
 			},
@@ -250,9 +243,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 				if (this.intervalSubscription) {
 					this.intervalSubscription.unsubscribe();
 				}
-				if (this.intervalSubscription1) {
-					this.intervalSubscription1.unsubscribe();
-				}
 			},
 		);
 	}
@@ -260,9 +250,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	ngOnDestroy() {
 		if (this.intervalSubscription) {
 			this.intervalSubscription.unsubscribe();
-		}
-		if (this.intervalSubscription1) {
-			this.intervalSubscription1.unsubscribe();
 		}
 	}
 }
