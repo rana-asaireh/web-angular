@@ -98,13 +98,13 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		super.ngOnInit();
 		this.initSocialLinks();
 		this.downloadFileAuth();
-		if (this.isCandidate) {
-			this.checkDownloadStatus();
-		}
 	}
 	downloadFileAuth() {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
+			if (this.isCandidate && settings?.ai_powered_cv_download) {
+				this.checkDownloadStatus();
+			}
 		});
 	}
 	openModal(): void {

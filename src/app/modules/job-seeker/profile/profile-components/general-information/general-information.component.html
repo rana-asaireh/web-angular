@@ -112,9 +112,8 @@
 							></a>
 						</div>
 					</div>
-					<div class="w-100 pt-2">
+					<div *ngIf="websiteSettings?.ai_powered_cv_download && isCandidate" class="w-100 pt-2">
 						<hyr-button
-							*ngIf="websiteSettings?.ai_powered_cv_download && isCandidate"
 							(clicked)="downloadCVPopup()"
 							classes="btn-bg w-100"
 							[label]="
