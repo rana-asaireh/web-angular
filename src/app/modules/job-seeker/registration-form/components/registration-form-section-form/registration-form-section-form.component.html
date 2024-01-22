@@ -269,6 +269,17 @@
 					{{ 'fields_list.' + field.label | translate }}
 				</h5>
 				<!-- composite fields groups -->
+
+				<label *ngIf="!field?.config?.hideTopLabel" [ngClass]="showMainTitles ? 'mt-3' : ''">
+					<span> {{ 'fields_list.' + field.label | translate }} </span>
+
+					<span
+						*ngIf="canShowRequiredAsterisk(field?.children)"
+						[ngbTooltip]="'validation.is_required' | translate"
+						class="text-danger fs-13"
+						>*</span
+					>
+				</label>
 				<div
 					[ngClass]="{ 'd-flex flex-wrap gabs': field.is_card }"
 					*ngFor="

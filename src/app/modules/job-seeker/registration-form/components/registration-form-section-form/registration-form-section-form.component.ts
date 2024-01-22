@@ -1067,4 +1067,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			}
 		});
 	}
+
+	canShowRequiredAsterisk(inputs?: DynamicInput[]): boolean {
+		return !!inputs?.some(input => input?.validations?.exists);
+	}
 }
