@@ -17,11 +17,12 @@ import { viewFile } from '@shared/utilities/download-file';
 import { USER_TYPES } from '@shared/constants/users';
 import { getClickableLink } from '@shared/utilities/interview-utils';
 import { DomSanitizer } from '@angular/platform-browser';
-import { GeneralInformationCvPoweredAiComponent } from './general-information-cv-powerd-ai/general-information-cv-powered-ai/general-information-cv-powered-ai.component';
 import { downloadFile } from '@shared/utilities/download-file';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Subscription, interval } from 'rxjs';
 import { LANGUAGE } from '@shared/constants/website-settings';
+import { AiCvDownloadOptionsModalComponent } from './ai-cv-download-options-modal/ai-cv-download-options-modal.component';
+const AI_CV_CHECK_STATUS_PERIOD = 20000;
 
 @Component({
 	selector: 'hyr-general-information',
@@ -30,8 +31,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 })
 export class GeneralInformationComponent extends ProfileBaseComponent implements OnInit, OnChanges, OnDestroy {
 	getClickableLink = getClickableLink;
-	isCandidate = false;
-
+	isJobSeeker = false;
 	constructor(
 		private sanitizer: DomSanitizer,
 		modalService: NgbModal,
@@ -45,7 +45,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		private route: ActivatedRoute,
 	) {
 		super(modalService, schemaGeneratorService, currentUserService, websiteSettingsService);
-		this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 	}
 
 	@Input() fullHeight = true;
@@ -79,7 +79,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
 	USER_TYPES = USER_TYPES;
 	aIPoweredCVGenerationStatus = 'successful';
-	aIPoweredCVGenerationloading = false;
+	aiPoweredCVGenerationloading = false;
 	websiteSettings!: WebsiteSettings;
 	CHECK_DOWNLOAD_STATUS = {
 		NOT_REQUEST: 'not_requested',
@@ -98,14 +98,11 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	ngOnInit(): void {
 		super.ngOnInit();
 		this.initSocialLinks();
-		this.downloadFileAuth();
-	}
-	downloadFileAuth() {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
-			if (this.isCandidate && settings?.ai_powered_cv_download) {
+			if (this.isJobSeeker && settings?.ai_powered_cv_download) {
 				this.checkDownloadStatus();
-				this.intervalSubscription1 = interval(30000).subscribe(() => {
+				this.intervalSubscription1 = interval(AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 					this.checkDownloadStatus();
 				});
 			}
@@ -182,17 +179,17 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 
 	downloadCVPopup(): void {
 		if (this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL !== this.aIPoweredCVGenerationStatus) {
-			this.aIPoweredCVGenerationloading = true;
+			this.aiPoweredCVGenerationloading = true;
 			this.downloadCV(LANGUAGE.EN);
 		} else {
-			const ref = this.modalService.open(GeneralInformationCvPoweredAiComponent, {
+			const ref = this.modalService.open(AiCvDownloadOptionsModalComponent, {
 				size: 'md',
 				ariaLabelledBy: 'modal-basic-title',
 				centered: true,
 			});
 			ref.result
 				.then((language: string) => {
-					this.aIPoweredCVGenerationloading = true;
+					this.aiPoweredCVGenerationloading = true;
 					this.downloadCV(language);
 					this.selectedLanguage = language;
 				})
@@ -201,55 +198,54 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 
 	downloadCV(language: string): void {
-		this.filesService
-			.downloadFile(this.fields?._id || this.currentUserService.getUserData().user._id, { lang: language })
-			.subscribe(
-				(fileData: { file_key: string }) => {
-					if (fileData.file_key) {
-						this.aIPoweredCVGenerationloading = false;
-						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
-						downloadFile(
-							apiPaths.files.getFile.replace('{file_key}', fileData.file_key),
-							fileData.file_key,
-						);
-					} else {
-						this.intervalSubscription = interval(30000).subscribe(() => {
-							this.checkDownloadStatus();
-						});
-					}
-				},
-				() => {},
-			);
+		this.filesService.downloadFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
+			(fileData: { file_key: string }) => {
+				if (fileData.file_key) {
+					this.aiPoweredCVGenerationloading = false;
+					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+				} else {
+					this.intervalSubscription = interval(AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
+						this.checkDownloadStatus();
+					});
+				}
+			},
+			() => {},
+		);
 	}
 
 	checkDownloadStatus() {
 		this.filesService.checkDownloadAiCVStatus(this.currentUserService.getUserData().user._id).subscribe(
 			(obj: { status: string }) => {
-				if (this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL === obj?.status) {
-					this.aIPoweredCVGenerationloading = false;
-					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
-					if (this.intervalSubscription) {
-						this.intervalSubscription.unsubscribe();
-					}
-					if (this.intervalSubscription1) {
-						this.intervalSubscription1.unsubscribe();
-					}
-				} else if (this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS === obj?.status) {
-					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS;
-					this.aIPoweredCVGenerationloading = true;
-				} else {
-					this.aIPoweredCVGenerationloading = false;
-					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
-					if (this.intervalSubscription) {
-						this.intervalSubscription.unsubscribe();
-					}
-					if (this.intervalSubscription1) {
-						this.intervalSubscription1.unsubscribe();
-					}
+				switch (obj.status) {
+					case this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL:
+						this.aiPoweredCVGenerationloading = false;
+						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+						if (this.intervalSubscription) {
+							this.intervalSubscription.unsubscribe();
+						}
+						if (this.intervalSubscription1) {
+							this.intervalSubscription1.unsubscribe();
+						}
+						break;
+					case this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS:
+						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS;
+						this.aiPoweredCVGenerationloading = true;
+						break;
+					case this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST:
+						this.aiPoweredCVGenerationloading = false;
+						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
+						if (this.intervalSubscription) {
+							this.intervalSubscription.unsubscribe();
+						}
+						if (this.intervalSubscription1) {
+							this.intervalSubscription1.unsubscribe();
+						}
+						break;
 				}
 			},
 			() => {
-				this.aIPoweredCVGenerationloading = false;
+				this.aiPoweredCVGenerationloading = false;
 				this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
 				if (this.intervalSubscription) {
 					this.intervalSubscription.unsubscribe();

@@ -6,9 +6,9 @@
 </div>
 <div class="modal-body d-flex justify-content-center">
 	<div class="d-flex justify-content-between w-60">
-		<div
+		<a
 			class="cursor-pointer d-flex justify-content-center align-items-center download-cv-ai mx-3"
-			(click)="downloadCVEnglish()"
+			(click)="downloadCV({ language: 'en' })"
 		>
 			<div class="d-flex flex-column justify-content-center align-items-center">
 				<img src="assets/svg/ai-cv.svg" alt="ai-cv" />
@@ -16,10 +16,10 @@
 					{{ 'others.english' | translate }}
 				</span>
 			</div>
-		</div>
-		<div
+		</a>
+		<a
 			class="cursor-pointer d-flex justify-content-center align-items-center download-cv-ai mx-3"
-			(click)="downloadCVArabic()"
+			(click)="downloadCV({ language: 'ar' })"
 		>
 			<div class="d-flex flex-column justify-content-center align-items-center">
 				<img src="assets/svg/ai-cv.svg" alt="ai-cv" />
@@ -27,6 +27,6 @@
 					{{ 'others.arabic' | translate }}
 				</span>
 			</div>
-		</div>
+		</a>
 	</div>
 </div>

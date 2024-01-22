@@ -112,7 +112,7 @@
 							></a>
 						</div>
 					</div>
-					<div *ngIf="websiteSettings?.ai_powered_cv_download && isCandidate" class="w-100 pt-2">
+					<div *ngIf="websiteSettings?.ai_powered_cv_download && isJobSeeker" class="w-100 pt-2">
 						<hyr-button
 							(clicked)="downloadCVPopup()"
 							classes="btn-bg w-100"
@@ -122,12 +122,12 @@
 									: 'job_seeker.ai_powered_cv_generate'
 							"
 							class="button-gradient"
-							[loading]="aIPoweredCVGenerationloading"
-							[disabled]="aIPoweredCVGenerationloading"
-							[fontSize]="'fs-16'"
+							[loading]="aiPoweredCVGenerationloading"
+							[disabled]="aiPoweredCVGenerationloading"
+							type="button-gradient"
 						></hyr-button>
-						<div *ngIf="aIPoweredCVGenerationloading" class="text-transform-none text-warning">
-							{{ 'job_seeker.your_download_will_start_in_a_few_second' | translate }}
+						<div *ngIf="aiPoweredCVGenerationloading" class="text-transform-none text-warning">
+							{{ 'job_seeker.your_download_will_start_in_a_few_seconds' | translate }}
 						</div>
 					</div>
 				</div>

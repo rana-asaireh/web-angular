@@ -23,7 +23,6 @@ export function downloadFileUsingBlob(fileName: string, object: any): void {
  */
 
 export function downloadFile(fileUlr: string, fileName?: string): void {
-	console.log(fileName, 'dwonload');
 	const a = document.createElement('a');
 	a.href = fileUlr;
 	if (fileName) {
