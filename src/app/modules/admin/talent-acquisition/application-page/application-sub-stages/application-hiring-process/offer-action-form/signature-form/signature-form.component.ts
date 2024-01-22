@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 @Component({
@@ -23,6 +23,7 @@ export class SignatureFormComponent implements OnInit {
 			config: {
 				hideTopLabel: true,
 				accept: 'image/*',
+				extensions: IMAGE_EXTENSIONS,
 				showPreviewContainer: true,
 				publicActionId: this.publicActionId,
 				icon: 'ri-image-line',

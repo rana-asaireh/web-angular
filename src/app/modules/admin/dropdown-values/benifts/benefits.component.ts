@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
-import { DROPDOWN_VALUES_SECTIONS_ROUTES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES_SECTIONS_ROUTES, IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 @Component({
 	selector: 'hyr-benefits',
@@ -27,6 +27,7 @@ export class BenefitsComponent implements OnInit {
 			key: 'icon',
 			type: INPUT_BUILDER_TYPES.UPLOAD,
 			label: 'settings.dropdown_values.icon',
+			config: { extensions: IMAGE_EXTENSIONS, accept: 'image/*' },
 		};
 	}
 }
