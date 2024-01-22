@@ -87,6 +87,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		SUCCESSFUL: 'successful',
 	};
 	intervalSubscription: Subscription | undefined;
+	intervalSubscription1: Subscription | undefined;
 	selectedLanguage = '';
 
 	ngOnChanges(): void {
@@ -104,6 +105,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 			this.websiteSettings = settings;
 			if (this.isCandidate && settings?.ai_powered_cv_download) {
 				this.checkDownloadStatus();
+				this.intervalSubscription1 = interval(30000).subscribe(() => {
+					this.checkDownloadStatus();
+				});
 			}
 		});
 	}
@@ -197,20 +201,25 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 
 	downloadCV(language: string): void {
-		this.filesService.downloadFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
-			(fileData: { file_key: string }) => {
-				if (fileData.file_key) {
-					this.aIPoweredCVGenerationloading = false;
-					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
-					downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
-				} else {
-					this.intervalSubscription = interval(30000).subscribe(() => {
-						this.checkDownloadStatus();
-					});
-				}
-			},
-			() => {},
-		);
+		this.filesService
+			.downloadFile(this.fields?._id || this.currentUserService.getUserData().user._id, { lang: language })
+			.subscribe(
+				(fileData: { file_key: string }) => {
+					if (fileData.file_key) {
+						this.aIPoweredCVGenerationloading = false;
+						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+						downloadFile(
+							apiPaths.files.getFile.replace('{file_key}', fileData.file_key),
+							fileData.file_key,
+						);
+					} else {
+						this.intervalSubscription = interval(30000).subscribe(() => {
+							this.checkDownloadStatus();
+						});
+					}
+				},
+				() => {},
+			);
 	}
 
 	checkDownloadStatus() {
@@ -222,6 +231,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 					if (this.intervalSubscription) {
 						this.intervalSubscription.unsubscribe();
 					}
+					if (this.intervalSubscription1) {
+						this.intervalSubscription1.unsubscribe();
+					}
 				} else if (this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS === obj?.status) {
 					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS;
 					this.aIPoweredCVGenerationloading = true;
@@ -231,6 +243,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 					if (this.intervalSubscription) {
 						this.intervalSubscription.unsubscribe();
 					}
+					if (this.intervalSubscription1) {
+						this.intervalSubscription1.unsubscribe();
+					}
 				}
 			},
 			() => {
@@ -239,6 +254,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 				if (this.intervalSubscription) {
 					this.intervalSubscription.unsubscribe();
 				}
+				if (this.intervalSubscription1) {
+					this.intervalSubscription1.unsubscribe();
+				}
 			},
 		);
 	}
@@ -246,6 +264,9 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	ngOnDestroy() {
 		if (this.intervalSubscription) {
 			this.intervalSubscription.unsubscribe();
+		}
+		if (this.intervalSubscription1) {
+			this.intervalSubscription1.unsubscribe();
 		}
 	}
 }
