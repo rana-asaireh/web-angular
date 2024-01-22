@@ -60,7 +60,8 @@
 		"notify_disable_career_fair_feature":"You have been Disabled from Career Fair",
 		"notify_activate_multi_employer":"The multi employers system have been activated",
 		"edit_employer_permission_confirmation":"Are you sure you want to {{actionName}}?",
-		"edit_employer_permissions":"Edit Employer Permissions"
+		"edit_employer_permissions":"Edit Employer Permissions",
+		"profile_updated_successfully": "Profile updated successfully!"
 
 	}
 }
