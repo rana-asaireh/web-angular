@@ -1,7 +1,7 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
 		<div *ngIf="canMoveCandidate()">
-			<div class="mb-2">{{ modalBody }}</div>
+			<div class="mb-2 break-word">{{ modalBody }}</div>
 			<span class="font-weight-bold text-warning">
 				{{ ('settings.extra_fields.warning' | translate) + ': ' + warningMessage }}
 			</span>

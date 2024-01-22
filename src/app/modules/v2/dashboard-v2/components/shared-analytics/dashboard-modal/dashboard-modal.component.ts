@@ -122,8 +122,4 @@ export class DashboardModalComponent implements OnInit {
 				};
 			});
 	}
-
-	isFitContent({ key }: { key: string }): boolean {
-		return ['mobile_number', 'candidate_email', 'date'].some(item => key.includes(item));
-	}
 }

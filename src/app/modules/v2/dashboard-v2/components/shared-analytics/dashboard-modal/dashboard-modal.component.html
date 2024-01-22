@@ -75,10 +75,7 @@
 							<td *ngFor="let column of columns" class="text-color fs-12 line-break-auto">
 								<span
 									*ngIf="!row[column.key]?.isButton"
-									[ngClass]="[
-										isFitContent({ key: column.key }) ? 'd-block width-max-content' : '',
-										column.key === 'mobile_number' ? 'text-ltr' : ''
-									]"
+									[ngClass]="[column.key === 'mobile_number' ? 'text-ltr' : '']"
 								>
 									{{ row[column.key] }}</span
 								>
