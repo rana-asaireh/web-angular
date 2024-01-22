@@ -32,8 +32,6 @@ export class UserCardComponent implements OnInit {
 	isJobseekerViewShown = false;
 	USER_TYPES = USER_TYPES;
 	userSwitch!: DynamicInput;
-	currentUserProfilPicture = '';
-
 	constructor(
 		public currentUserService: CurrentUserService,
 		private router: Router,
@@ -62,7 +60,6 @@ export class UserCardComponent implements OnInit {
 						'{file_key}',
 						encodeURIComponent(currentUser.profile_picture),
 					);
-					this.currentUserProfilPicture = currentUser.profile_picture;
 				} else {
 					this.userLogo = '';
 				}
