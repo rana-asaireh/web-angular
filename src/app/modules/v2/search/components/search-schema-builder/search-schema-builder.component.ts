@@ -332,9 +332,30 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					this.formatDropDownFilterOptions(filterInput, data);
 				});
 			},
-			jobTitle: () => {
+			sharedOffersJobTitles: () => {
 				const param = { term: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
-				return this.jobListService.getOfferJobTitles(param).subscribe((data: any) => {
+				return this.jobListService.getOfferJobTitles(param).subscribe(data => {
+					const filterOptions = filterInput.options;
+					filterInput.options = data.docs.map((option: { title: string }) => {
+						return {
+							_id: option.title,
+							label: option.title,
+							option: option.title,
+						};
+					});
+					this.loadDataOnScroll({
+						filterInput,
+						page: param.page,
+						loadMoreContent,
+						nextPage: data.nextPage,
+						filterOptions,
+					});
+					filterInput.keyReference = Math.random();
+				});
+			},
+			sharedProfilesJobTitles: () => {
+				const param = { term: name, page: this.getPageForScroll(filterInput, loadMoreContent) };
+				return this.jobListService.getProfileJobTitles(param).subscribe(data => {
 					const filterOptions = filterInput.options;
 					filterInput.options = data.docs.map((option: { title: string }) => {
 						return {

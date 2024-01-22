@@ -10,11 +10,11 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
-import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-schema';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
+import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
 @Component({
 	selector: 'hyr-shared-profile-v2',
 	templateUrl: './shared-profile-v2.component.html',
@@ -24,7 +24,7 @@ export class SharedProfileV2Component implements OnInit {
 	@ViewChild('jobsSharedProfileFilterBuilder') jobsSharedProfileFilterBuilder: any;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
-	sharedProfileSchema = jobsSharedOffersSchema;
+	sharedProfileSchema = getJobsSharedOffersOrProfilesSchema({ isSharedProfile: true });
 	websiteSettings!: WebsiteSettings;
 	sharedApplicationsList?: SharedApplicationsList;
 	pagination: Pagination = getPaginationInitials();

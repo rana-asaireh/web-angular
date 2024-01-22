@@ -12,12 +12,12 @@ import { ActivatedRoute, Router, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { jobsSharedOffersSchema } from '@v2/search/schemas/jobs-shared-offers-schema';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
+import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
 @Component({
 	selector: 'hyr-jobs-shared-offers-list-v2',
 	templateUrl: './jobs-shared-offers-list-v2.component.html',
@@ -34,7 +34,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	OfferStatus = SHARED_ITEM_STATUS;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
-	jobsSharedOffersSchema = jobsSharedOffersSchema;
+	jobsSharedOffersSchema = getJobsSharedOffersOrProfilesSchema({});
 	searchInputValue = '';
 
 	constructor(
