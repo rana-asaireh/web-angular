@@ -16,7 +16,6 @@ export class JobRequisitionFormComponent implements OnInit, OnChanges {
 	@Input() formGroup!: FormGroup;
 	@Input() initialValue: any;
 	@Input() disabled = false;
-	@Input() countercolumn = false;
 	requisitionType = new Radio({
 		key: 'requisition_type',
 		label: 'man_power_plan.',
