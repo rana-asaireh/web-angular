@@ -17,7 +17,7 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 	form: FormGroup | null = null;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.stages_builder.category_name',
+		label: 'settings.stages_builder.category_name_v1',
 		placeholder: 'settings.stages_builder.enter_category_name',
 		validation: {
 			required: true,
@@ -31,7 +31,7 @@ export class StageActionCategoryFormComponent implements OnInit, OnChanges {
 		this.modalSchema.title = this.editMode
 			? 'settings.stages_builder.edit_category_v1'
 			: 'settings.stages_builder.add_new_category';
-		this.modalSchema.submitLabel = this.modalSchema.title;
+		this.modalSchema.submitLabel = this.editMode ? 'others.update' : 'others.ok';
 		this.buildForm();
 		Promise.resolve().then(() => {
 			if (this.categoryObject && this.form) {

@@ -1283,6 +1283,7 @@
             "candidate_nationalities_v1": "جنسية المرشح",
             "cancel": "الغاء",
             "category_name": "اسم التصنيف",
+            "category_name_v1": "اسم التصنيف",
             "enter_category_name": "أدخل اسم الفئة",
             "create": "إنشاء",
             "created_successfully": "تم إنشاؤه بنجاح",
