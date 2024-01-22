@@ -758,9 +758,8 @@
          "reject_evaluation_result": "رفض نتيجة التقييم",
          "reject_evaluation_result_msg": "هل انت متأكد من رفض نتيجة التقييم؟",
          "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
-         "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!"
+         "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!",
          "set_reminder_v2":"اضافة تذكير",
          "update_reminder_v2": "تحديث التذكير"
-
         }
 }
