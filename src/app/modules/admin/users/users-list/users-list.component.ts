@@ -129,7 +129,6 @@ export class UsersListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.isLoading = true;
 					this.usersService.deleteUser(user._id, user.deleted).subscribe(
 						() => {
 							this.toastService.show(
@@ -139,9 +138,10 @@ export class UsersListComponent implements OnInit {
 								),
 								{ classname: 'bg-success text-light', delay: TOAST_DEFAULT_DELAY },
 							);
-							this.loadUsers();
 						},
+						() => {},
 						() => {
+							this.loadUsers();
 							this.isLoading = false;
 						},
 					);
