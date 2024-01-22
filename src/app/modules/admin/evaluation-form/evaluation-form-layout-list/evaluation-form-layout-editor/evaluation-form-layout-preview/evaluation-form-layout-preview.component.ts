@@ -64,7 +64,11 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	hideQuestionWeight = false;
 	fullNamePipe = new FullNamePipe();
-	modalSchema: ModalWrapper = { title: 'talent_acquisition.view_evaluation', isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = {
+		title: 'talent_acquisition.view_evaluation',
+		isSubmitButtonShown: false,
+		withPadding: false,
+	};
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
