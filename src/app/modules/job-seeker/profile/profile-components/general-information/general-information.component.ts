@@ -22,7 +22,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Subscription, interval } from 'rxjs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AiCvDownloadOptionsModalComponent } from './ai-cv-download-options-modal/ai-cv-download-options-modal.component';
-const AI_CV_CHECK_STATUS_PERIOD = 20000;
 
 @Component({
 	selector: 'hyr-general-information',
@@ -78,7 +77,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
 	USER_TYPES = USER_TYPES;
-	aIPoweredCVGenerationStatus = 'successful';
 	aiPoweredCVGenerationloading = false;
 	websiteSettings!: WebsiteSettings;
 	CHECK_DOWNLOAD_STATUS = {
@@ -89,6 +87,8 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	intervalSubscription: Subscription | undefined;
 	intervalSubscription1: Subscription | undefined;
 	selectedLanguage = '';
+	aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+	AI_CV_CHECK_STATUS_PERIOD = 20000;
 
 	ngOnChanges(): void {
 		this.getCurrentWork();
@@ -102,7 +102,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 			this.websiteSettings = settings;
 			if (this.isJobSeeker && settings?.ai_powered_cv_download) {
 				this.checkDownloadStatus();
-				this.intervalSubscription1 = interval(AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
+				this.intervalSubscription1 = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 					this.checkDownloadStatus();
 				});
 			}
@@ -205,7 +205,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
 					downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
 				} else {
-					this.intervalSubscription = interval(AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
+					this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 						this.checkDownloadStatus();
 					});
 				}
