@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="modal.close()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" [submitButtonIsDisabled]="!form.valid" (submitClicked)="modal.close()">
 	<ng-template #itemTemplate>
 		<form [formGroup]="form">
 			<hyr-form-input [input]="reason" [form]="form"></hyr-form-input>
