@@ -110,7 +110,9 @@
         "will_repeat_every": "ًWill Repeat Every",
         "repeat":"Repeat",
         "set_interview_reminder":"Set Interview Reminder",
-        "warning_msg":"When the jobseeker is invited to an interview, the job seeker should after a reminder before time to accept the interview."
+        "set_reminder":"Set Reminder",
+        "warning_msg":"When the jobseeker is invited to an interview, the job seeker should after a reminder before time to accept the interview.",
+        "update_reminder_v2": "Update Reminder"
 
     },
     "questions_builder": {

@@ -643,7 +643,6 @@
         "candidate_accepted":"تمّ قبول المرشح",
         "candidate_rejected":"تمّ رفض المرشح",
         "uploaded_document":"الملف المرفوع",
-        "candidate_applied_to_job": "{{candidate_name}} قام بالتّقديم للوظيفة {{job_title}}",
         "country_mismatch":"دولة المتقدّم لطلب الوظيفة لا تتطابق مع الدّولة في طلب الوظيفة، ",
         "city_mismatch":"مدينة المتقدّم لطلب الوظيفة لا تتطابق مع المدينة في طلب الوظيفة، ",
         "years_of_experience_mismatch":"عدد سنوات الخبرة للمتقدّم لطلب الوظيفة لا تتطابق مع عدد سنوات الخبرة المطلوبة في طلب الوظيفة، ",
@@ -760,5 +759,8 @@
          "reject_evaluation_result_msg": "هل انت متأكد من رفض نتيجة التقييم؟",
          "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
          "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!"
+         "set_reminder_v2":"اضافة تذكير",
+         "update_reminder_v2": "تحديث التذكير"
+
         }
 }

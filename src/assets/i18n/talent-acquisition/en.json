@@ -765,6 +765,9 @@
         "recruiter(s)":"Recruiter(s)",
         "last_seen_key": "Last Seen",
         "passcode":"passcode",
-        "interview_time_confirmation": "Interview Time Confirmation"
+        "interview_time_confirmation": "Interview Time Confirmation",
+        "set_reminder_v2":"Set Reminder",
+        "update_reminder_v2": "Update Reminder"
+
     }
 }
