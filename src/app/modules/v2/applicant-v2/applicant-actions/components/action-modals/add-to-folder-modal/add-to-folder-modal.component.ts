@@ -37,8 +37,8 @@ export class AddToFolderModalComponent implements OnChanges, OnInit {
 	form = new FormGroup({});
 	folderName: TextBox = new TextBox({
 		key: 'folderName',
-		label: 'talent_acquisition.folder_name',
-		placeholder: '',
+		label: 'talent_acquisition.folder_name_v1',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 	});
 	createNewFolderModalReference: NgbModalRef | null = null;

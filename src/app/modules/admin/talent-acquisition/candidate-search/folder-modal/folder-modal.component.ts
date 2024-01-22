@@ -20,7 +20,7 @@ export class FolderModalComponent implements OnInit {
 		value: '',
 		placeholder: 'others.enter_v2',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		label: 'talent_acquisition.folder_name',
+		label: 'talent_acquisition.folder_name_v1',
 		validations: {
 			exists: true,
 		},

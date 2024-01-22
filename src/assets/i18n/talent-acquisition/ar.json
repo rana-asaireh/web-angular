@@ -150,7 +150,7 @@
         "add_tags_key_new": "اضف اشارات",
         "show_history": "عرض التاريخ",
         "add_new_folder":"اضف مجلد جديد",
-        "folder_name": "إسم الملف",
+        "folder_name_v1": "اسم الملف",
         "save": "حفظ",
         "no_folder_was_selected": "لم يتم اختيار أي مجلد",
         "folder_added_successfully": "تمت إضافة المجلد بنجاح",

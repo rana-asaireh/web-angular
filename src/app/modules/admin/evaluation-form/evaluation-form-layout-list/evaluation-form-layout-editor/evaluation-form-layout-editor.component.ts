@@ -34,8 +34,8 @@ export class EvaluationFormLayoutEditorComponent implements OnInit {
 	editorContent = '';
 	layoutName: InputBase<string> = new TextBox({
 		key: 'name',
-		label: 'settings.theme.name_of_layout',
-		placeholder: 'settings.theme.name_of_layout',
+		label: 'settings.theme.name_of_layout_v1',
+		placeholder: 'others.enter_v2',
 		validation: {
 			required: true,
 		},

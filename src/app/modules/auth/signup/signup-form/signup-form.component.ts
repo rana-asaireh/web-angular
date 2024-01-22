@@ -47,41 +47,41 @@ export class SignupFormComponent implements OnInit {
 		key: 'first_name',
 		type: 'text',
 		label: 'signup.first_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true, pattern: ALPHA_REGEX },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'signup.last_name',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true, pattern: ALPHA_REGEX },
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
 		label: 'signup.email',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',
 		label: 'signup.password',
 		type: 'password',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		validation: { required: true, min: 8 },
 	});
 	confirmPassword: InputBase<string> = new TextBox({
 		key: 'password_confirmation',
 		label: 'signup.confirm_password',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		type: 'password',
 		validation: { required: true, min: 8, shouldMatch: 'password' },
 	});
 	mobileNumber: InputBase<string> = new PhoneInput({
 		key: 'phone_number',
 		label: 'others.input.label.mobile',
-		placeholder: 'others.enter',
+		placeholder: 'others.enter_v2',
 		type: 'phone-input',
 	});
 	gender: InputBase<string> = new Dropdown({
