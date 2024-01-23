@@ -1,7 +1,7 @@
 <h5 class="text-capitalize fs-16 mt-4 text-left" *ngIf="showMainTitles">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
-<div class="d-flex flex-wrap mx-n3">
+<div class="d-flex flex-wrap mx-n3 pb-4">
 	<div
 		[ngClass]="{
 			'col-lg-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,

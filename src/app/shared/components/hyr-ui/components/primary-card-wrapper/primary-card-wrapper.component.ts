@@ -11,7 +11,7 @@ export class PrimaryCardWrapperComponent {
 	@Input() withPadding = true;
 	@Input() showHeader = true;
 	@Input() background = 'bg-white';
-	@Input() headerBackground: 'bg-primary-5' | '' = '';
+	@Input() headerBackground: 'bg-primary-5' | 'bg-body' | '' = '';
 	@Input() withH100 = false;
 	@Input() withW100 = false;
 	@Input() fullHeightWithMinVh100 = false;

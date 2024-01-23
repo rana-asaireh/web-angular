@@ -10,16 +10,10 @@
 
 body {
 	color: var(--text-color);
-	min-height: $body-overall-height;
 }
 
 a {
 	color: var(--primary);
-}
-
-.page-body-content {
-	padding-top: $nav-height;
-	min-height: $body-overall-height;
 }
 
 //make long dialogs scroll work

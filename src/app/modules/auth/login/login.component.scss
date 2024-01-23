@@ -59,3 +59,23 @@
 		}
 	}
 }
+@media (max-width: $sm) {
+	.auth-header {
+		font-size: 24px !important;
+	}
+	::ng-deep {
+		hyr-login {
+			.auth-info-section {
+				background-image: none !important;
+				min-height: fit-content !important;
+				padding-bottom: 24px;
+				padding-top: 24px;
+			}
+		}
+	}
+}
+@media (min-width: $sm) and (max-width: $md) {
+	.auth-header {
+		font-size: 32px !important;
+	}
+}

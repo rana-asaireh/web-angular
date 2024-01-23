@@ -21,7 +21,10 @@
 		>
 			<div class="col-12 col-lg-8 col-xl-6 col-xxl-5 d-flex flex-column flex-md-row no-gutters">
 				<div class="mb-2 mb-md-0 mr-md-3 h-100">
-					<div *ngIf="!profileImageError && profileImage" class="profile-image user-image h-100">
+					<div
+						*ngIf="!profileImageError && profileImage"
+						class="profile-image user-image h-100 border p-2 rounded-lg"
+					>
 						<img
 							class="w-100 h-100 rounded profile-image user-image"
 							(error)="profileImageError = true"
@@ -31,9 +34,13 @@
 					</div>
 					<div
 						*ngIf="profileImageError || !profileImage"
-						class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded profile-image default-image h-100"
+						class="d-flex profile-image default-image h-100 border p-2 rounded-lg"
 					>
-						<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-40"></i>
+						<div
+							class="d-flex justify-content-center align-items-center text-primary rounded-lg min-h-100 w-100 bg-primary-100"
+						>
+							<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-40"></i>
+						</div>
 					</div>
 				</div>
 				<div>

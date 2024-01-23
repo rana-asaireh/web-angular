@@ -3,6 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ActionsSheetModalComponent } from '@shared/components/hyr-ui/components/actions-sheet-modal/actions-sheet-modal.component';
 import { SheetModalActionsList } from '@shared/models/actions-sheet-modal';
 import { Applicant } from '@shared/models/applicant';
+import { ApplicantAction } from '@shared/models/applicant-action';
 
 @Component({
 	selector: 'hyr-job-render-action',
@@ -10,7 +11,7 @@ import { Applicant } from '@shared/models/applicant';
 	styleUrls: ['./job-render-action.component.scss'],
 })
 export class JobRenderActionComponent {
-	@Input() actions?: SheetModalActionsList;
+	@Input() actions?: SheetModalActionsList | ApplicantAction[];
 	@Input() applicantData!: Applicant;
 	@Output() actionClicked = new EventEmitter();
 	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;

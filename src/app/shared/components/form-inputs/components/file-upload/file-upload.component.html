@@ -231,7 +231,7 @@
 				</div>
 			</div>
 
-			<div *ngIf="adapter?.uploadProgress !== 100" class="d-flex flex-column flex-grow-1 w-100">
+			<div *ngIf="adapter?.uploadProgress !== 100" class="d-flex flex-column flex-grow-1 mt-2 w-100">
 				<div class="d-flex flex-row justify-content-between file-name">
 					<span class="fs-14">{{ truncate(fileItem.fileName, 20) }}</span>
 					<span class="ri-close-fill cursor-pointer" (click)="removeFiles()"> </span>
@@ -356,7 +356,7 @@
 <!-- drag template -->
 <ng-template #dragDropTemplate>
 	<div class="drag-upload d-flex align-items-center cursor-pointer row-gap-1" *ngIf="!uploader.files?.length">
-		<span class="drag-drop-icon"
+		<span class="drag-drop-icon bg-primary-5"
 			><i
 				[ngClass]="[input?.config?.icon ??'ri-upload-2-line' ]"
 				class="upload-icon text-primary position-absolute"

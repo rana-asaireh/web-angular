@@ -68,7 +68,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		private currentUserService: CurrentUserService,
 	) {}
 
-	@Input() actions: any[] = [];
+	@Input() actions: string[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() size: buttonSize = 'btn-sm';
 	@Output() tagsAdded = new EventEmitter<any>();
@@ -466,8 +466,8 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		return true;
 	}
 
-	filterActions(): any[] {
-		return this.actions.filter((action: any) => action.isAllowed);
+	filterActions(): ApplicantAction[] {
+		return this.generatedActions.filter((action: any) => action.isAllowed);
 	}
 
 	performAction(item: { key: string }): void {

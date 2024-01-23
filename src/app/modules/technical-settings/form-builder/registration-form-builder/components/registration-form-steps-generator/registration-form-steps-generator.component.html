@@ -23,7 +23,7 @@
 		></div>
 		<h5
 			*ngIf="!canAdd && steps?.[index]?.title"
-			class="text-capitalize fs-16 ml-4 mb-0 text-left"
+			class="text-capitalize fs-16 ml-4 mb-0 text-left d-none d-md-block"
 			[ngClass]="{ 'text-secondary': activeStepNumber < index }"
 		>
 			{{ 'fields_list.' + steps?.[index]?.title | translate }}

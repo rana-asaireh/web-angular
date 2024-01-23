@@ -34,5 +34,10 @@
 				}
 			}
 		}
+		@media (max-width: $md) {
+			.level {
+				padding-top: 0 !important;
+			}
+		}
 	}
 }
