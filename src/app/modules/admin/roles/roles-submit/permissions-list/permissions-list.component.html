@@ -13,31 +13,29 @@
 			<li
 				*ngFor="let category of categories().controls; let catIndex = index"
 				[ngbNavItem]="catIndex"
-				class="h-100 w-100"
+				class="w-100"
 			>
-				<div>
-					<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
-						<ng-template #itemTemplate>
-							<a
-								ngbNavLink
-								class="text-capitalize p-0 card-container m-0 heading-color border rounded w-100"
-								[ngClass]="{
-									border: !category.value.checked,
-									'border-primary': category.value.checked
-								}"
+				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
+					<ng-template #itemTemplate>
+						<a
+							ngbNavLink
+							class="text-capitalize p-0 card-container m-0 heading-color border rounded w-100 h-100"
+							[ngClass]="{
+								border: !category.value.checked,
+								'border-primary': category.value.checked
+							}"
+						>
+							<div
+								class="d-flex flex-column justify-content-center align-items-center card-container py-4 text-center p-0"
 							>
-								<div
-									class="d-flex flex-column h-100 justify-content-center align-items-center card-container py-4 text-center p-0"
-								>
-									<div class="icon-container d-flex align-items-center rounded">
-										<i id="icon" class="ri-key-fill p-3 rounded bg-light"></i>
-									</div>
-									<span class="my-2">{{ categoriesList?.[catIndex]?.label  | translate }}</span>
+								<div class="icon-container d-flex align-items-center rounded">
+									<i id="icon" class="ri-key-fill p-3 rounded bg-light"></i>
 								</div>
-							</a>
-						</ng-template>
-					</hyr-primary-card-wrapper>
-				</div>
+								<span class="my-2">{{ categoriesList?.[catIndex]?.label  | translate }}</span>
+							</div>
+						</a>
+					</ng-template>
+				</hyr-primary-card-wrapper>
 				<ng-template ngbNavContent>
 					<div [formGroupName]="catIndex">
 						<span class="fs-16 text-headings font-weight-bold mt-3">
