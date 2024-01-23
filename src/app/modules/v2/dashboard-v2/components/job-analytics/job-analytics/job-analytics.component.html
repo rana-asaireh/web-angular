@@ -311,8 +311,8 @@
 				<p class="col-12 col-lg-2 m-0 font-weight-bolder">
 					{{ 'dashboard.jobs_vs_applications_v2' | translate }}
 				</p>
-				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2">
-					<div class="col-12 col-lg-auto px-2">
+				<div class="d-flex flex-wrap w-100 justify-content-end row-gap-2 no-gutters mx-n1">
+					<div class="col-12 col-lg-auto px-1 application-Stats-filter">
 						<hyr-dynamic-input-painter
 							[inputData]="applicationStatsFilter"
 							[formGroup]="formGroup"
@@ -326,7 +326,7 @@
 						></hyr-dynamic-input-painter>
 					</div>
 					<div
-						class="col-12 col-lg-auto px-2 year-input"
+						class="col-12 col-lg-auto px-1 year-input"
 						[ngClass]="[
 							showComponentTemplate({
 								dependentInput: applicationStatsFilter,
@@ -351,7 +351,7 @@
 					</div>
 
 					<div
-						class="col-12 col-lg-auto"
+						class="col-12 col-lg-auto px-1"
 						[ngClass]="[
 							showComponentTemplate({
 								dependentInput: applicationStatsFilter,
@@ -392,8 +392,8 @@
 			</div>
 		</ng-template>
 		<ng-template #itemTemplate>
-			<div class="d-flex flex-wrap flex-lg-nowrap row-gap-2">
-				<div class="col-12 col-lg-7">
+			<div class="d-flex flex-wrap flex-lg-nowrap row-gap-2 no-gutters">
+				<div class="col-12 col-lg-7 pr-3">
 					<hyr-versus-bar
 						[dataList]="allData?.jobs_vs_applications?.stats"
 						[chartProperties]="{
@@ -407,9 +407,9 @@
 					></hyr-versus-bar>
 				</div>
 				<div class="border-right my-n3"></div>
-				<div class="d-flex flex-wrap row-gap-1 w-100 pt-3 pt-xl-0 px-xl-2">
+				<div class="d-flex flex-wrap row-gap-2 w-100 pl-3 no-gutters mx-n2">
 					<hyr-analytics-info-card
-						class="col-12 col-lg-6 px-xl-2"
+						class="col-12 col-lg-6 px-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.total_number_of_views,
 							description: 'dashboard.total_no_of_job_views',
@@ -418,7 +418,7 @@
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
-						class="col-12 col-lg-6 px-xl-2"
+						class="col-12 col-lg-6 px-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.job_applications,
 							description: 'dashboard.total_no_of_applications',
@@ -427,7 +427,7 @@
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
-						class="col-12 col-lg-6 px-xl-2"
+						class="col-12 col-lg-6 px-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.avg_views_per_job_post,
 							description: 'dashboard.avg_no_of_views_job',
@@ -436,7 +436,7 @@
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
-						class="col-12 col-lg-6 px-xl-2"
+						class="col-12 col-lg-6 px-2"
 						[info]="{
 							count: allData?.jobs_vs_applications?.total?.avg,
 							description: 'dashboard.avg_no_of_applications_job',
@@ -445,7 +445,7 @@
 						}"
 					></hyr-analytics-info-card>
 					<hyr-analytics-info-card
-						class="col-12 px-xl-2"
+						class="col-12 px-2"
 						[isCentered]="true"
 						[info]="{
 							count: allData?.jobs_vs_applications?.application_ratio,
