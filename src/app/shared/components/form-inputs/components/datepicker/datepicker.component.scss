@@ -244,3 +244,63 @@
 		}
 	}
 }
+.custom-ngb-date-picker {
+	width: 280px !important;
+	::ng-deep {
+		.ngb-dp-header {
+			padding: 4px !important;
+		}
+		ngb-datepicker-navigation-select {
+			display: flex !important;
+			gap: 54px !important;
+			.form-select {
+				border: 0 !important;
+				font-size: 16px !important;
+				font-weight: 600 !important;
+			}
+		}
+		.ngb-dp-content .ngb-dp-months,
+		.ngb-dp-month {
+			width: 280px !important;
+		}
+		.ngb-dp-day .custom-day {
+			text-align: center !important;
+			font-size: 16px !important;
+			font-weight: 300 !important;
+		}
+		.ngb-dp-day {
+			&.disabled {
+				color: $gray-light !important;
+			}
+		}
+
+		ngb-datepicker-month {
+			border: 0px !important;
+			padding: 16px !important;
+			.ngb-dp-weekdays {
+				border-bottom: 0 !important;
+
+				.ngb-dp-weekday {
+					font-size: large !important;
+					font-style: normal !important;
+					font-weight: 400 !important;
+				}
+			}
+			.ngb-dp-week {
+				padding: 0 !important;
+			}
+		}
+		.ngb-dp-arrow {
+			display: flex !important;
+			justify-content: center !important;
+			margin-right: 2px !important;
+			margin-left: 2px !important;
+			background-color: $gray-light !important;
+			border-radius: $border-radius-sm !important;
+		}
+		.ngb-dp-navigation-chevron {
+			color: $black;
+			border-width: 0.15em 0.15em 0 0 !important;
+		}
+	}
+}
