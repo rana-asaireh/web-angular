@@ -125,20 +125,6 @@
 						>
 					</div>
 					<div class="d-flex gap-1 flex-row-reverse align-items-center mt-2 mt-sm-0 w-100">
-						<hyr-button
-							type="btn-outline-danger"
-							icon="ri-delete-bin-line"
-							(clicked)="deleteJobPostItem(jobPost._id)"
-							*ngIf="canDelete"
-						></hyr-button>
-						<hyr-button
-							icon="ri-pencil-fill"
-							(clicked)="openJobPostSubmit(jobPost._id, false)"
-							type="btn-outline-dark"
-							[isIconBold]="true"
-							*ngIf="canUpdate"
-						></hyr-button>
-
 						<hyr-job-actions
 							[jobPost]="jobPost"
 							[type]="type"
@@ -147,6 +133,7 @@
 							(clickedAction)="clickedAction($event)"
 						></hyr-job-actions>
 						<hyr-main-job-post-action
+							class="d-none d-lg-block"
 							[jobPost]="jobPost"
 							[websiteSettings]="websiteSettings"
 							(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
