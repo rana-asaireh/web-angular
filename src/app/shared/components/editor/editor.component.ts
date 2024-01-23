@@ -1,7 +1,5 @@
 import { TranslateService } from '@ngx-translate/core';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
-// @ts-ignore
-import * as ClassicEditor from '../../scripts/ckeditor';
 import { EditorService } from '@shared/components/editor/editor.service';
 import { CKEditor4 } from 'ckeditor4-angular/ckeditor';
 import { FilesService } from '@shared/services/files.service';
@@ -19,7 +17,6 @@ declare let CKEDITOR: CKEditor4.Editor;
 	styleUrls: ['./editor.component.scss'],
 })
 export class EditorComponent implements OnInit, OnChanges {
-	public Editor = ClassicEditor;
 	@Output() changed = new EventEmitter<any>();
 	@Input() editorData = '';
 	@Input() isDisabled = false;
@@ -32,7 +29,6 @@ export class EditorComponent implements OnInit, OnChanges {
 	};
 	inputChange: Subject<any> = new Subject<any>();
 	data = '';
-	editor: ClassicEditor;
 
 	constructor(
 		private translateService: TranslateService,
@@ -53,8 +49,7 @@ export class EditorComponent implements OnInit, OnChanges {
 
 	ngOnChanges(): void {}
 
-	onReady(editor: ClassicEditor): void {
-		this.editor = editor;
+	onReady(): void {
 		// TODO:: make the separator for all instances in the page
 		const elm = document.createElement(`div`);
 		elm.className = 'separator-container';
