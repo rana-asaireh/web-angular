@@ -294,6 +294,7 @@
         "joining_date_from" : "Joining Date From",
         "joining_date_to" : "Joining Date To",
         "job_status":"Job Status",
-        "site_manager_approval": "Site Manager approval status"
+        "site_manager_approval": "Site Manager approval status",
+        "employer": "Employer"
     }
 }

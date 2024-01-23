@@ -4,6 +4,24 @@ import { FiltersSchema } from '@shared/models/filters-schema.model';
 
 export const employerJobsSchema: FiltersSchema[] = [
 	{
+		key: 'employer_information',
+		label: 'Employer information',
+		filter_inputs: [
+			{
+				config: {
+					checkboxListClasses: 'flex-column filter-style-wrapper',
+					cachedOptions: [],
+					hideTopLabel: true,
+				},
+				key: 'employer',
+				label: 'employer',
+				options: [],
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				answer: [],
+			},
+		],
+	},
+	{
 		key: 'professional_information',
 		label: 'Professional Information',
 		filter_inputs: [
