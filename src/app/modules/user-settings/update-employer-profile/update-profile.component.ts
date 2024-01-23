@@ -10,6 +10,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Profile } from '@shared/models/profile.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { formatStepSectionsFormToApiData } from '@shared/utilities/employer';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-update-profile',
@@ -35,6 +37,8 @@ export class UpdateEmployerProfileComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private multiEmployerService: MultiEmployerService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private toastService: ToastService,
+		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -122,6 +126,12 @@ export class UpdateEmployerProfileComponent implements OnInit {
 							user: { ...this.currentUserService.getUserData().user, ...newData },
 						},
 						true,
+					);
+					this.toastService.show(
+						this.translateService.instant('multi_employer.profile_updated_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
 					);
 					this.isLoading = false;
 				},
