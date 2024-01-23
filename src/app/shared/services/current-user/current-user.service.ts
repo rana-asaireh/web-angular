@@ -198,7 +198,6 @@ export class CurrentUserService {
 	clearUserDataAndSessionFromLocalStorage(): void {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
-		localStorage.removeItem('lastActivityTime');
 	}
 
 	/**
