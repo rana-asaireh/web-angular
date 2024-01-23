@@ -42,7 +42,7 @@
 	position: relative;
 	min-width: 3rem;
 	min-height: 3rem;
-	background: rgba($primary, 0.1);
+	background: var(--primary-100);
 	border-radius: 0.75rem;
 }
 
