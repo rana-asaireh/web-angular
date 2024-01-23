@@ -30,9 +30,7 @@
 		<hyr-form-input [input]="confirmPassword" [form]="form" class="my-4" id="confirmPassword"></hyr-form-input>
 	</div>
 
-	<span class="text-danger fs-11 text-transform-none" *ngIf="errorMsg">{{
-		'validation.' + errorMsg | translate
-	}}</span>
+	<span class="text-danger fs-11 text-transform-none" *ngIf="errorMsg">{{ errorMsg | translate }}</span>
 	<div class="fs-12 text-transform-none my-3">
 		<span
 			>{{ 'signup.by_clicking_signup_you_agree_to_our' | translate }}

@@ -21,7 +21,6 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class SignupFormComponent implements OnInit {
 	@Input() isLoading = false;
-	@Input() errorMsg = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	form: FormGroup = new FormGroup({});
@@ -33,6 +32,7 @@ export class SignupFormComponent implements OnInit {
 	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
 	nationalIdLength = '6,';
+	errorMsg = '';
 
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
@@ -132,7 +132,7 @@ export class SignupFormComponent implements OnInit {
 			this.weakPassword = false;
 		} else {
 			// weak password
-			this.errorMsg = 'password_strength_validation_new';
+			this.errorMsg = 'validation.password_strength_validation_new';
 			this.weakPassword = true;
 		}
 	}
