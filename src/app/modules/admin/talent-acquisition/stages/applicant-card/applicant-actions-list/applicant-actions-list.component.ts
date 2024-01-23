@@ -855,11 +855,13 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	}
 
 	openEvaluationFormsModal(): void {
-		this.talentAcquistionService.getInterviews({}, this.applicantData._id).subscribe(data => {
-			const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
-				.docs as InterviewGETModel[];
-			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);
-		});
+		this.talentAcquistionService
+			.getInterviews({ sort: 'created_at', limit: 100 }, this.applicantData._id)
+			.subscribe(data => {
+				const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
+					.docs as InterviewGETModel[];
+				this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);
+			});
 	}
 
 	moveCandidateToNextStage(result: {

@@ -58,12 +58,18 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	}
 
 	loadInterviews(): void {
+		const params = { ...this.route.snapshot.queryParams };
+		delete params?.page;
+		if (params.term === '') {
+			delete params?.term;
+		}
 		this.talentAcquisitionService
 			.getInterviews({
-				...this.route.snapshot.queryParams,
+				...params,
 				page: this.paginationService.pagination.page,
 				approved: true,
 				active_interview: 'active',
+				data_query_filled: !!Object.keys(params)?.length,
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;

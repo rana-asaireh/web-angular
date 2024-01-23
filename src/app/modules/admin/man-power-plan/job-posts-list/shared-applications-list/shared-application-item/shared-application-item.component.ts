@@ -4,14 +4,9 @@ import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { StageAction } from '@shared/models/stages.model';
-import { HiringManagerEvaluationResultsComponent } from './hiring-manager-evaluation-results/hiring-manager-evaluation-results.component';
-import { Observable } from 'rxjs';
-import { InterviewGETModel } from '@shared/models/interview.model';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
-import { ElasticResponse } from '@shared/models/elastic.model';
-import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -45,8 +40,6 @@ export class SharedApplicationItemComponent implements OnInit {
 			max: 255,
 		},
 	};
-	activeInterview: InterviewGETModel | undefined;
-	applicant: Applicant | undefined;
 	evaluationResults: Evaluation[] = [];
 	shared: any[] = [];
 	actionSubmitted = false;
@@ -62,7 +55,6 @@ export class SharedApplicationItemComponent implements OnInit {
 		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
-		private processFilterService: ProcessFiltersService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 	) {}
@@ -76,16 +68,6 @@ export class SharedApplicationItemComponent implements OnInit {
 				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;
 			},
 		);
-		this.getActiveInterview(this.application?._id).subscribe(data => {
-			const responseData = this.processFilterService.parseResponse({ data, page: 1 }).responseData;
-			if (responseData.docs.length) {
-				this.activeInterview = responseData.docs[0];
-				this.applicant = this.activeInterview?.job_application;
-				if (this.activeInterview) {
-					this.loadEvaluationResults(this.activeInterview._id);
-				}
-			}
-		});
 		this.getSharedWithHiringManagerArray();
 	}
 
@@ -193,24 +175,6 @@ export class SharedApplicationItemComponent implements OnInit {
 				this.applicationUpdated.emit();
 			});
 		}
-	}
-
-	getActiveInterview(applicationId = ''): Observable<ElasticResponse> {
-		return this.talentAcquisitionService.getInterviews({ active_interview: 'active' }, applicationId);
-	}
-
-	loadEvaluationResults(interviewId: string): void {
-		this.talentAcquisitionService.getEvaluationResults(interviewId).subscribe(data => {
-			this.evaluationResults = data;
-		});
-	}
-
-	viewEvaluationResults(): void {
-		const modalReference = this.modalService.open(HiringManagerEvaluationResultsComponent, { centered: true });
-		modalReference.componentInstance.activeInterview = this.activeInterview;
-		modalReference.componentInstance.evaluationResults = this.evaluationResults;
-		modalReference.componentInstance.evaluationFormLayoutContent = this.evaluationFormLayoutContent;
-		modalReference.componentInstance.applicant = this.applicant;
 	}
 
 	openCandidateProfileForAccept(jobseeker: JobSeeker): void {
