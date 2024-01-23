@@ -71,7 +71,6 @@
     "reminders": {
         "reminders": "المنبهات",
         "create_new_reminder": "أضف منبه جديد",
-        "add_new":"أضف جديد",
         "update_reminder": "تحديث المنبه",
         "time": "الوقت",
         "action": "الحدث",
@@ -965,10 +964,9 @@
             "delete_form_success": "تم حذف {{form}} بنجاح",
             "new_org_structure_form_added_successfully": "تم إضافة نموذج المنظمة الجديد بنجاح",
             "org_structure_form_updated_successfully": "تم تحديث نموذج المنظمة بنجاح",
-            "unit.create_new": "أضف وحدة جديدة",
+            "unit.create_new_unit":  "إنشاء وحدة جديدة",
             "unit.add_extra_approvers": "أضف معتمدين آخرين",
             "unit.edit_extra_approvers": "تعديل المعتمدين الآخرين",
-            "unit.edit_unit": "تحرير الوحدة",
             "unit.name": "اسم الوحدة",
             "unit.ogr_structure": "وحدة الهيكل التنظيمي",
             "unit.levels": "المستويات",
@@ -1087,7 +1085,6 @@
             "to_should_be_grater_than_from": "القيمة الكبرى يجب ان تكون اكبر من القيمة الصغرى",
             "approvers_first": "المعتمدين أولاً",
             "candidate_first": "المرشح أولا",
-            "add_new_benefits_key": "أضف مزايا",
             "create_new_benefits_key": "إنشاء مزايا",
             "update_benefits_key": "تحديث المزايا",
             "country": "دولة",
@@ -1148,7 +1145,6 @@
             "select_benefit": "اختر المزايا/ الخصومات",
             "content_is_required": "المحتوى مطلوب",
             "generate_in_job_currency": "إنشاء بعملة الوظيفة",
-            "add_new":"أضف جديد",
             "number_of_levels":"عدد المستويات",
             "add_units":"إضافة وحدات",
             "list_of_levels":"قائمة المستويات",
@@ -1737,6 +1733,7 @@
             "create_new": "إنشاء مستند جديد",
             "create_new_key": "إنشاء مستند جديد",
             "update": "تحديث المستند",
+            "update_v2": "تحديث المستند",
             "edit": "تحرير المستند",
             "name": "إسم المستند",
             "content": "المحتوى",
@@ -1785,6 +1782,7 @@
         "notifications":"الإشعارات",
         "copied":"نُسخ",
         "unable_to_copy_link":"لا يمكن نسخ الربط",
-        "unable_to_copy":"غير قادر على النسخ"
+        "unable_to_copy":"غير قادر على النسخ",
+        "update": "تحديث"
 }
 }

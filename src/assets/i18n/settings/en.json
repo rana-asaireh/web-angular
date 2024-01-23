@@ -80,7 +80,6 @@
     "reminders": {
         "reminders": "Reminders",
         "create_new_reminder": "Create New Reminder",
-        "add_new":"Add New",
         "update_reminder": "Update Reminder",
         "time": "Time",
         "action": "Action",
@@ -973,10 +972,9 @@
         "delete_form_success": "{{form}} was deleted successfully",
         "new_org_structure_form_added_successfully": "New organization form has been added successfully.",
         "org_structure_form_updated_successfully": "Organization form has been updated successfully.",
-        "unit.create_new": "Add new unit",
+        "unit.create_new_unit": "Create New Unit",
         "unit.add_extra_approvers": "Add Extra Approvers",
         "unit.edit_extra_approvers": "Edit Extra Approvers",
-        "unit.edit_unit": "Edit Unit",
         "unit.name": "Name",
         "unit.ogr_structure": "Ogr Structure",
         "unit.levels": "Levels",
@@ -1094,7 +1092,6 @@
         "to_should_be_grater_than_from": "To should be grater than from",
         "approvers_first": "Approvers First",
         "candidate_first": "Candidate First",
-        "add_new_benefits_key": "Add New Benefits",
         "create_new_benefits_key": "Create New Benefits",
         "update_benefits_key": "Update Benefits",
         "country": "Country",
@@ -1164,7 +1161,7 @@
         "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
         "invalid_variables": "Formula contains invalid variable",
         "generate_in_job_currency":"Generate in job currency",
-         "add_new":"Add New",
+         
          "number_of_levels":"Number of Levels",
          "add_units":"Add Units",
          "list_of_levels":"List Of Levels",
@@ -1763,7 +1760,7 @@
         "header_text": "Dynamic Documents",
         "create_new": "Create new dynamic document",
         "create_new_key": "Create New Dynamic Document",
-        "update": "Update dynamic document",
+        "update_v2": "Update Dynamic Document",
         "edit": "Edit Dynamic Document",
         "name": "Name",
         "content": "Content",
@@ -1811,5 +1808,6 @@
     "notifications":"Notifications",
     "copied":"Copied",
     "unable_to_copy_link":"Unable to copy link",
-    "unable_to_copy":"Unable to copy"
+    "unable_to_copy":"Unable to copy",
+    "update": "Update"
 }}
