@@ -10,7 +10,7 @@
 		</div>
 
 		<!--  Validations  -->
-		<div *ngIf="showValidations || showFilterConfig">
+		<div *ngIf="showValidations">
 			<div class="w-100">
 				<div class="mb-4 text-heading">
 					{{ 'settings.form_builder.input_validation' | translate }}
@@ -105,40 +105,36 @@
 					</ng-container>
 				</div>
 			</div>
+		</div>
 
-			<div
-				class="w-100 d-flex flex-column align-items-start border-left"
-				[ngClass]="[
-					document.dir === 'rtl' ? 'border-left border-right-0' : 'border-left',
-					hideMainFields ? 'border-0' : 'px-3'
-				]"
+		<div
+			class="w-100 d-flex flex-column align-items-start gap-2"
+			*ngIf="
+				showFilterConfig &&
+				formGroup.getRawValue().inputTypes !== inputBuilderInputs.UPLOAD &&
+				formGroup.getRawValue().inputTypes !== inputBuilderInputs.FREE_TEXT
+			"
+		>
+			<div class="mt-2 text-heading">{{ 'settings.form_builder.configs' | translate }}</div>
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="isSearchable"
+				(checkboxUpdated)="isSearchableToggleUpdated()"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="w-100"
+				*ngIf="formGroup.value.searchable && showFilterAs"
+				[formGroup]="formGroup"
+				[inputData]="showFilterAs"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				[formGroup]="formGroup"
+				[inputData]="canAcceptCustomValues"
 				*ngIf="
-					showFilterConfig &&
-					formGroup.getRawValue().inputTypes !== inputBuilderInputs.UPLOAD &&
-					formGroup.getRawValue().inputTypes !== inputBuilderInputs.FREE_TEXT
+					formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_VALUES &&
+					formGroup.value.dropdownValues === 'skills'
 				"
-			>
-				<h4 class="mt-2 fs-15">{{ 'settings.form_builder.configs' | translate }}</h4>
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="isSearchable"
-					(checkboxUpdated)="isSearchableToggleUpdated()"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					class="mt-3"
-					*ngIf="formGroup.value.searchable && showFilterAs"
-					[formGroup]="formGroup"
-					[inputData]="showFilterAs"
-				></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter
-					[formGroup]="formGroup"
-					[inputData]="canAcceptCustomValues"
-					*ngIf="
-						formGroup.getRawValue().inputTypes === inputBuilderTypes.DROPDOWN_VALUES &&
-						formGroup.value.dropdownValues === 'skills'
-					"
-				></hyr-dynamic-input-painter>
-			</div>
+			></hyr-dynamic-input-painter>
 		</div>
 
 		<!--  Label -->
