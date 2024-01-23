@@ -12,7 +12,7 @@
 		<!--  Validations  -->
 		<div *ngIf="showValidations">
 			<div class="w-100">
-				<div class="mb-4 text-heading">
+				<div class="mb-4 fs-16">
 					{{ 'settings.form_builder.input_validation' | translate }}
 				</div>
 				<div class="d-flex flex-wrap gap-2">
@@ -115,7 +115,7 @@
 				formGroup.getRawValue().inputTypes !== inputBuilderInputs.FREE_TEXT
 			"
 		>
-			<div class="mt-2 text-heading">{{ 'settings.form_builder.configs' | translate }}</div>
+			<div class="mt-2 fs-16 font-weight-bold">{{ 'settings.form_builder.configs' | translate }}</div>
 			<hyr-dynamic-input-painter
 				[formGroup]="formGroup"
 				[inputData]="isSearchable"
