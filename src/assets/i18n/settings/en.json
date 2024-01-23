@@ -1218,7 +1218,7 @@
         "sla_reminders": "Sla reminders",
         "inviews": "Inviews",
         "job_post_offer_emails": "Job Post Offer Emails",
-        "multi_employers_emails":"Multi Employers Emails"        
+        "multi_employers_emails":"Multi Employers Emails"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1296,8 +1296,8 @@
         "en_stage_name": "English stage name",
         "ar_stage_name": "Arabic stage name",
         "enter_stage_name": "Enter stage name",
-        "can_be_skipped": "Can be skipped",
-        "inform_candidate_to_resign": "Inform candidate to resign",
+        "can_be_skipped_v1": "Can be Skipped",
+        "inform_candidate_to_resign_v1": "Inform Candidate to Resign",
         "associated_action": "Associated action",
         "normal_stage": "Normal stage",
         "final_stage": "Final stage",
@@ -1352,7 +1352,7 @@
         "can_approve": "Can Approve",
         "approved_by": "Approved by",
         "variable_name_v1": "Variable name",
-        "cc_stakeholders_on_reject": "CC Stakeholders on reject",
+        "cc_stakeholders_on_reject_v1": "CC Stakeholders on Reject",
         "on_site_candidate_signature": "on-site candidate signature",
         "allowed_joining_days": "Allowed Joining Dates",
         "is_hospital": "Is Hospital",

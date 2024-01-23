@@ -74,7 +74,7 @@
 			</div>
 			<div class="col-12 px-2 pt-3 pb-4">
 				<div class="d-flex flex-column">
-					<label class="mt-2 font-weight-bolder"
+					<label class="mt-2 font-weight-bolder text-capitalize"
 						>{{ 'settings.stages_builder.in_charge' | translate }}
 						<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
 					</label>
@@ -161,12 +161,14 @@
 			<div class="row border-bottom border-top py-4 px-2">
 				<div class="d-flex flex-column gap-2 col-12 col-lg-6">
 					<hyr-form-input
+						class="text-capitalize"
 						[input]="documentUpload"
 						[form]="form"
 						(checkboxUpdated)="documentUploadUpdated($event)"
 					></hyr-form-input>
-					<hyr-form-input [input]="requiredField" [form]="form"></hyr-form-input>
+					<hyr-form-input class="text-capitalize" [input]="requiredField" [form]="form"></hyr-form-input>
 					<hyr-form-input
+						class="text-capitalize"
 						[input]="twoWayUpload"
 						[form]="form"
 						*ngIf="form.value.document"
@@ -187,6 +189,7 @@
 						(checkboxUpdated)="availableForJobSeekerUpdated()"
 					></hyr-form-input>
 					<hyr-dynamic-input-painter
+						class="text-capitalize"
 						*ngIf="form.value.document && !form.value.two_way_upload"
 						[inputData]="documentFileCheckbox"
 						[formGroup]="form"

@@ -1157,7 +1157,7 @@
              "add_variable":"أضف {{variable}}",
             "approvers": "الموافقون"
         },
-        
+
         "email_templates": {
             "no_templates_found" : "لم يتم العثور على قوالب",
             "checklist_item": "عنصر القائمة",
@@ -1246,7 +1246,7 @@
             "medical_checkup_cutom_email_enabled" : "البريد الإلكتروني المخصصة للفحص الطبي",
             "agency_custom_email_enabled" :"البريد الالكتروني المخصص للمشاركة مع الوكالة",
             "incharge_custom_email_enabled" : "البريد الالكتروني المخصص للمسؤول عن في مرحلة نقل المرحلة",
-            "incharge_candidate_custom_email_enabled" : "البريد الالكتروني المخصص للمرشح في مرحلة نقل المرحلة",   
+            "incharge_candidate_custom_email_enabled" : "البريد الالكتروني المخصص للمرشح في مرحلة نقل المرحلة",
             "email" : "قالب البريد الالكتروني",
             "action" : "عمل المرحلة",
             "form_details" : "تفاصيل النموذج",
@@ -1270,8 +1270,8 @@
             "en_stage_name": "اسم المرحلة بالانجليزية",
             "ar_stage_name": "اسم المرحلة بالعربية",
             "enter_stage_name": "أدخل اسم المرحلة",
-            "can_be_skipped": "يمكن تخطيها",
-            "inform_candidate_to_resign": "إبلاغ المرشح بالاستقالة",
+            "can_be_skipped_v1": "يمكن تخطيها",
+            "inform_candidate_to_resign_v1": "إبلاغ المرشح بالاستقالة",
             "associated_action": "العمل المرتبط",
             "normal_stage": "المرحلة العادية",
             "final_stage": "المرحلة الأخيرة",
@@ -1325,7 +1325,7 @@
             "can_approve": "يستطيع الموافقة",
             "approved_by": "تمت الموافقة من",
             "variable_name_v1": "اسم المتغير",
-            "cc_stakeholders_on_reject": "إشعار المعنيين عند الرفض",
+            "cc_stakeholders_on_reject_v1": "إشعار المعنيين عند الرفض",
             "on_site_candidate_signature": "توقيع المرشح في الموقع",
             "allowed_joining_days": "تواريخ الانضمام المسموحة",
             "is_hospital": "هل هو مستشفى؟",

@@ -10,7 +10,7 @@
 			<div class="row d-flex flex-wrap align-items-start">
 				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4">
 					<div class="d-flex justify-content-between pb-2">
-						<span class="align-self-center"
+						<span class="align-self-center text-capitalize"
 							>{{ 'settings.stages_builder.en_stage_name' | translate
 							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
 								*</span
@@ -22,7 +22,7 @@
 				</div>
 				<div class="col-12 col-xl-6 col-xxl-5 d-flex flex-column justify-content-end mt-4">
 					<div class="d-flex justify-content-between pb-2">
-						<span class="align-self-center"
+						<span class="align-self-center text-capitalize"
 							>{{ 'settings.stages_builder.ar_stage_name' | translate
 							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
 								*</span
@@ -36,7 +36,7 @@
 			<div class="row d-flex flex-wrap" *ngIf="!stageDetails?.fixed">
 				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4">
 					<div class="d-flex justify-content-between pb-2">
-						<span class="align-self-center">{{
+						<span class="align-self-center text-capitalize">{{
 							'settings.stages_builder.associated_action' | translate
 						}}</span>
 						<hyr-form-input
@@ -66,7 +66,7 @@
 			</div>
 			<div class="row mt-4 align-items-end">
 				<div class="d-flex flex-wrap w-100 mt-2">
-					<div class="col-12 col-xl-5 col-xxl-3 d-flex flex-column gap-2">
+					<div class="col-12 col-xl-5 col-xxl-3 d-flex flex-column gap-2 text-capitalize">
 						<hyr-dynamic-input-painter
 							[inputData]="salaryScaleApprovers"
 							[formGroup]="form"
@@ -94,12 +94,14 @@
 						></hyr-dynamic-input-painter>
 
 						<hyr-dynamic-input-painter
+							class="text-transform-none"
 							[inputData]="salaryToBeOffered"
 							[formGroup]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 						></hyr-dynamic-input-painter>
 
 						<hyr-form-input
+							class="text-transform-none"
 							[input]="informCandidateToResign"
 							[form]="form"
 							*ngIf="!stageDetails?.fixed"
