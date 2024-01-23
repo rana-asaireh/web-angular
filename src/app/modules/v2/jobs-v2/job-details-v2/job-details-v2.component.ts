@@ -75,7 +75,7 @@ export class JobDetailsV2Component implements OnInit {
 	isNewWindowTab = false;
 	isCurrentUserLoggedIn = false;
 	isJobSeeker = false;
-	canShowJobStatusForJobSeeker = false;
+	canShowJobStatus = false;
 
 	init(): void {
 		this.canShowDetails =
@@ -85,8 +85,10 @@ export class JobDetailsV2Component implements OnInit {
 
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettingsData = settings;
-			this.canShowJobStatusForJobSeeker = this.isJobSeeker && settings.job_seeker_can_see_current_process_stage;
 			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
+			this.canShowJobStatus =
+				this.canShowDetails ||
+				(this.isJobSeeker && settings.job_seeker_can_see_current_process_stage && !!this.jobDetails?.applied);
 		});
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 
