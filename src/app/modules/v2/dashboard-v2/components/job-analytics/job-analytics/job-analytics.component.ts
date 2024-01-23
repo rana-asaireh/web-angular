@@ -209,6 +209,7 @@ export class JobAnalyticsComponent implements OnInit {
 		label: 'dashboard.recruiter',
 		config: {
 			classes: 'h-md',
+			isWithClearAfterSelect: true,
 		},
 	};
 	recruitmentJobs: DynamicInput = {
@@ -217,6 +218,7 @@ export class JobAnalyticsComponent implements OnInit {
 		label: 'dashboard.job',
 		config: {
 			classes: 'h-md',
+			isWithClearAfterSelect: true,
 		},
 	};
 	recruitmentFunnelStageTemplate: DynamicInput = {

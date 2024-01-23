@@ -113,13 +113,13 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	@Input() editableSearchTerm = false;
 	@Input() keyDownFn = (_: KeyboardEvent) => true;
 	@Input() isInvalid = false;
+	@Input() isWithClearAfterSelect = false;
 	@Input() @HostBinding('class.ng-select-typeahead') typeahead: any;
 	@Input() @HostBinding('class.ng-select-multiple') multiple = false;
 	@Input() @HostBinding('class.ng-select-taggable') addTag: boolean | AddTagFn = false;
 	@Input() @HostBinding('class.ng-select-searchable') searchable = true;
 	@Input() @HostBinding('class.ng-select-clearable') clearable = true;
 	@Input() @HostBinding('class.ng-select-opened') isOpen = false;
-
 	@Input()
 	get items(): any[] {
 		return this._items;
@@ -518,6 +518,10 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 
 		if (this.closeOnSelect || this.itemsList.noItemsToSelect) {
 			this.close();
+		}
+
+		if (this.isWithClearAfterSelect) {
+			this.handleClearClick();
 		}
 	}
 

@@ -123,6 +123,7 @@ export interface DynamicInputConfigs {
 	horizontalOn?: breakPoints;
 	dateType?: 'range' | 'single';
 	isSearchableByApiDisabled?: boolean;
+	isWithClearAfterSelect?: boolean;
 }
 
 export interface Validations {
