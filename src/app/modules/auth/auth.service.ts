@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { UserData, User, EncryptedUserData, UaePassUser } from '@shared/models/user.model';
+import { UserData, User, EncryptedUserData, UaePassUser, CryptoSettings } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
@@ -576,5 +576,20 @@ export class AuthService {
 				return userData;
 			}),
 		);
+	}
+
+	getCryptoSettings(): Observable<CryptoSettings> {
+		return this.http.get<CryptoSettings>(apiPaths.auth.getCryptoSettings);
+	}
+
+	encryptValue(data: { value: string; cryptoSettings: CryptoSettings }): string {
+		return crypto
+			.publicEncrypt(
+				{
+					key: Buffer.from(data.cryptoSettings.public_key).toString(),
+				},
+				Buffer.from(data.value, 'utf-8'),
+			)
+			.toString('base64');
 	}
 }

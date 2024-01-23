@@ -18,6 +18,7 @@ export const apiPaths = {
 	},
 	auth: {
 		login: environment.apiPath + '/auth/login/',
+		getCryptoSettings: environment.apiPath + '/auth/public-key',
 		forgetPassword: environment.apiPath + '/users/forget-password/',
 		restPassword: environment.apiPath + '/users/{id}/reset-password?token={token}',
 		refreshToken: environment.apiPath + '/auth/refresh-token',
@@ -40,8 +41,8 @@ export const apiPaths = {
 		toggleUser: environment.apiPath + '/users/switch',
 		saml: {
 			getLoginUrl: environment.apiPath + '/auth/saml',
-			login: environment.apiPath + '/auth/saml-login'
-		}
+			login: environment.apiPath + '/auth/saml-login',
+		},
 	},
 	admin: {
 		users: {
