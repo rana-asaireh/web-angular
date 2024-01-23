@@ -38,7 +38,12 @@ export class DynamicDocumentService {
 	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, { params }) as Observable<DynamicDocumentsList>;
+		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, {
+			params: {
+				...params,
+				limit: params?.limit?.toString() || '1000',
+			},
+		}) as Observable<DynamicDocumentsList>;
 	}
 
 	getById(id: string): Observable<DynamicDocument> {
