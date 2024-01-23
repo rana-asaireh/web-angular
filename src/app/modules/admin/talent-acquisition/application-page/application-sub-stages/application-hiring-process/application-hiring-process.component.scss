@@ -5,3 +5,9 @@
 		clip-path: polygon(90% 0, 100% 50%, 90% 100%, 0% 100%, 8% 51%, 0% 0%);
 	}
 }
+
+:host-context([dir='rtl']) {
+	.ri-arrow-right-line {
+		transform: scaleX(-1);
+	}
+}
