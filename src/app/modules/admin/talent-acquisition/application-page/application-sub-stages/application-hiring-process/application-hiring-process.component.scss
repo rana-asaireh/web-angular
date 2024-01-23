@@ -7,7 +7,7 @@
 }
 
 :host-context([dir='rtl']) {
-	.ri-arrow-right-line {
+	.stages-actions-message .icon-container {
 		transform: scaleX(-1);
 	}
 }
