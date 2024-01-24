@@ -27,12 +27,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
-import {
-	DEFAULT_EVALUATION_FORM_SCORE,
-	SERVICE_PROVIDER_GROUPS,
-	TOAST_DEFAULT_DELAY,
-	URL_REGEX,
-} from '@shared/constants/general';
+import { DEFAULT_EVALUATION_FORM_SCORE, SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { URL_REGEX } from '@shared/constants/regex';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';
@@ -239,6 +235,50 @@ export class SettingsFormComponent implements OnInit {
 	performanceMeasurementEnabled: DynamicInput = {
 		key: 'performance_measurement_enabled',
 		label: 'technical_settings.performance_measurement_enabled',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	jobSuggestions: DynamicInput = {
+		key: 'show_job_suggestions',
+		label: 'technical_settings.show_job_suggestions',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: true,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
+	hideJobsFilterFromCandidateSide: DynamicInput = {
+		key: 'hide_jobs_filter_from_candidate_side',
+		label: 'technical_settings.hide_jobs_filter_from_candidate_side',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideJobsFromCandidateSide: DynamicInput = {
+		key: 'hide_jobs_from_candidate_side',
+		label: 'technical_settings.hide_jobs_from_candidate_side',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	hideMyJobsFromCandidateSide: DynamicInput = {
+		key: 'hide_my_jobs_from_candidate_side',
+		label: 'technical_settings.hide_my_jobs_from_candidate_side',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -1251,7 +1291,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.enable_jobseeker_view_as_internal = websiteSettings.enable_jobseeker_view_as_internal;
 			this.enableJobseekerViewAsInternal = {
 				...this.enableJobseekerViewAsInternal,
-				value: !!websiteSettings.enable_jobseeker_view_as_internal,
+				value: websiteSettings.enable_jobseeker_view_as_internal,
 			};
 			formValue.can_recruiter_accept_interview = websiteSettings.can_recruiter_accept_interview;
 			formValue.head_scripts = websiteSettings.head_scripts;
@@ -1276,15 +1316,15 @@ export class SettingsFormComponent implements OnInit {
 			formValue.default_currency = websiteSettings.default_currency_obj?._id;
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
-			formValue.filter_by_org = !!websiteSettings.filter_by_org;
-			formValue.can_assign_recruiter = !!websiteSettings.can_assign_recruiter;
-			formValue.acceptance_reason_required = !!websiteSettings.acceptance_reason_required;
-			formValue.profile_action_automated = !!websiteSettings.profile_action_automated;
-			formValue.allow_move_to_previous_stage = !!websiteSettings.allow_move_to_previous_stage;
+			formValue.filter_by_org = websiteSettings.filter_by_org;
+			formValue.can_assign_recruiter = websiteSettings.can_assign_recruiter;
+			formValue.acceptance_reason_required = websiteSettings.acceptance_reason_required;
+			formValue.profile_action_automated = websiteSettings.profile_action_automated;
+			formValue.allow_move_to_previous_stage = websiteSettings.allow_move_to_previous_stage;
 			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
 			formValue.login_and_signup_section_visibility = websiteSettings?.login_and_signup_section_visibility;
 			formValue.default_language = websiteSettings.default_language;
-			formValue.targeted_org_structure_enabled = !!websiteSettings.targeted_org_structure_enabled;
+			formValue.targeted_org_structure_enabled = websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
 			formValue.show_nominee_section = websiteSettings.show_nominee_section;
 			formValue.show_full_job_details = websiteSettings.show_full_job_details;
@@ -1300,14 +1340,18 @@ export class SettingsFormComponent implements OnInit {
 			formValue.internal_database = !!websiteSettings.internal_database;
 			this.performanceMeasurementEnabled = {
 				...this.performanceMeasurementEnabled,
-				value: !!websiteSettings.performance_measurement_enabled,
+				value: websiteSettings.performance_measurement_enabled,
 			};
+			formValue.hide_jobs_filter_from_candidate_side = websiteSettings.hide_jobs_filter_from_candidate_side;
+			formValue.hide_jobs_from_candidate_side = websiteSettings.hide_jobs_from_candidate_side;
+			formValue.hide_my_jobs_from_candidate_side = websiteSettings.hide_my_jobs_from_candidate_side;
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
+			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
 			formValue.evaluation_form_score = websiteSettings.evaluation_form_score;
 			formValue.company_name = websiteSettings.company_name;
 			formValue.company_website = websiteSettings.company_website;
@@ -1638,6 +1682,9 @@ export class SettingsFormComponent implements OnInit {
 				show_candidate_document: this.formGroup.value.show_candidate_document,
 				internal_database: this.formGroup.value.internal_database,
 				performance_measurement_enabled: !!this.formGroup.value.performance_measurement_enabled,
+				hide_jobs_filter_from_candidate_side: !!this.formGroup.value.hide_jobs_filter_from_candidate_side,
+				show_job_suggestions: !!this.formGroup.value.show_job_suggestions,
+				hide_my_jobs_from_candidate_side: !!this.formGroup.value.hide_my_jobs_from_candidate_side,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
@@ -1645,6 +1692,7 @@ export class SettingsFormComponent implements OnInit {
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
 				company_name: this.formGroup.value.company_name,
+				hide_jobs_from_candidate_side: !!this.formGroup.value.hide_jobs_from_candidate_side,
 				company_website: this.formGroup.value.company_website,
 				enable_salary_range: this.formGroup.value.enable_salary_range,
 				hide_salary_scale: this.formGroup.value.hide_salary_scale,
@@ -1863,8 +1911,8 @@ export class SettingsFormComponent implements OnInit {
 		this.isMeetingFormValid = $event.valid;
 	}
 
-	evaluationformScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
-		this.showEnableLineScoreEvaluationForm = !!(event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '');
+	evaluationFormScoreUpdated(event: { event: { id: string; input: Dropdown }; input: DynamicInput }): void {
+		this.showEnableLineScoreEvaluationForm = event?.event.id !== DEFAULT_EVALUATION_FORM_SCORE + '';
 	}
 
 	multiFactorAuthenticationEmailUpdated(): void {

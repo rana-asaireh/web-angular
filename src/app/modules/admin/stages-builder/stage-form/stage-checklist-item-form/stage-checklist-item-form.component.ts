@@ -399,6 +399,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		[IN_CHARGE.CANDIDATE]: this.candidateCanConfirm,
 		[IN_CHARGE.OFFICER]: this.officerCanConfirm,
 	};
+	hasApprovers = false;
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -1084,7 +1085,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		this.inChargeRequiredError = !this.isInChargeValid();
 
 		const isApprover = this.getCanConfirm(this.form?.getRawValue());
-		this.canApproveError = this.isCanApproveRequired() && isApprover.length === 0;
+		this.canApproveError = this.isCanApproveRequired() && !this.hasApprovers;
 		if (this.form?.value?.inputTypes !== DYNAMIC_DOCUMENT) {
 			this.form?.removeControl(this.dynamicDocument.key);
 		}
@@ -1113,7 +1114,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 						? [...formValue.level1_incharge, ...formValue.level2_incharge]
 						: incharge,
 				incharge_officers: inchargeOfficers,
-				can_confirm: this.getCanConfirm(formValue),
+				can_confirm: isApprover,
 				...(!isDocument && { input_definition: this.getInputDefinition() }),
 				selectedProjectLocations: this.selectedProjectLocations,
 				exclude_project_locations: !!formValue.exclude_project_locations,
@@ -1303,6 +1304,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 
 	getCanConfirm(checkListItem: any): string[] {
 		const canConfirm: any[] = [];
+		this.hasApprovers = false;
 		checkListItem.levels.forEach((levelItem: any, index: number) => {
 			const level: { order: number; officer_approvers: string[]; approvers: string[] } = {
 				order: index + 1,
@@ -1322,9 +1324,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 			if (levelItem.candidateCanConfirm) {
 				approvers.push(IN_CHARGE.CANDIDATE);
 			}
+			if (approvers?.length) {
+				this.hasApprovers = true;
+			}
 			if (levelItem.officerCanConfirm) {
 				approvers.push(IN_CHARGE.OFFICER);
 				level.officer_approvers = levelItem.officer_approvers;
+				if (level?.officer_approvers?.length) {
+					this.hasApprovers = true;
+				}
 			}
 			level.approvers = approvers;
 			canConfirm.push(level);

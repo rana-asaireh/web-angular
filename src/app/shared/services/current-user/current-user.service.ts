@@ -116,7 +116,10 @@ export class CurrentUserService {
 
 	getCurrentLanguage(): string {
 		// TODO: read from user data then from local storage
-		return this.localStorageService.getLocalStorageItem('language') || this.defaultLanguage || LANGUAGE.EN;
+		return (
+			this.localStorageService.getLocalStorageItem('language') ||
+			([LANGUAGE.EN, LANGUAGE.AR].includes(this.defaultLanguage) ? this.defaultLanguage : LANGUAGE.EN)
+		);
 	}
 	getUserPermissions(user?: User): string[] {
 		if (!user) {
@@ -262,7 +265,6 @@ export class CurrentUserService {
 	removeUserData(): void {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
-		this.localStorageService.removeSessionStorageItem('routeToRedirect');
 	}
 
 	logoutAndRedirect(): void {

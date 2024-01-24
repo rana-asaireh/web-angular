@@ -1,4 +1,4 @@
-import { ARABIC_REGEX, URL_REGEX } from '@shared/constants/general';
+import { ARABIC_REGEX, URL_REGEX } from '@shared/constants/regex';
 
 export function lowerCase(str: string): string {
 	return str.toLowerCase();

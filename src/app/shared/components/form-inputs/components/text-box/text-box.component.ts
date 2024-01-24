@@ -18,7 +18,7 @@ import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
-import { WILD_REGEX } from '@shared/constants/general';
+import { WILD_REGEX } from '@shared/constants/regex';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',

@@ -114,6 +114,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() canEditOnPublishChanged: EventEmitter<any> = new EventEmitter();
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
+	stageTemplateId = '';
 	keyReference = 0;
 	registrationFormsData: RegistrationForm[] = [];
 	recruitersList: AdminsList | null = null;
@@ -1662,6 +1663,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes?.formInitialValue?.currentValue) {
 			this.initializeInviewsData();
+			this.stageTemplateId = this.formInitialValue.stage_template;
 		}
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
 			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
@@ -3498,5 +3500,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.extraDetailsFields[index] = field;
 			this.changeDetectorRef.detectChanges();
 		});
+	}
+
+	deleteStageTemplate(): void {
+		delete this.formInitialValue?.stage_template;
+		delete this.formInitialValue?.stages;
 	}
 }

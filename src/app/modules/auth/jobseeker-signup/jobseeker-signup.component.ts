@@ -15,7 +15,6 @@ import { User, UserData } from '@shared/models/user.model';
 	styleUrls: ['./jobseeker-signup.component.scss'],
 })
 export class JobseekerSignupComponent implements OnInit {
-	errorMsg = '';
 	isLoading = false;
 	registrationFormId: string | null = '';
 	registrationFormData: RegistrationForm | undefined;
@@ -81,9 +80,8 @@ export class JobseekerSignupComponent implements OnInit {
 					}, REDIRECT_AFTER_TIME);
 				}
 			},
-			error => {
+			() => {
 				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
 			},
 		);
 	};

@@ -50,7 +50,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	numberOfDaysOpen = 0;
 	agenciesString = '';
 	document = document;
-	lastStage = '';
+	lastStageName = '';
 	canSeeApplications = false;
 	lang!: string;
 	constructor(
@@ -72,17 +72,17 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.calculateNumberOfDayOpen();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.init();
-		this.lastStage =
-			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.jobPost.currentValue) {
-			this.lastStage =
-				simpleChanges.jobPost.currentValue.stages_clone?.find(
-					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,
-				)?.name || '';
+			this.lastStageName = this.getLastStageName(this.jobPost);
 		}
+	}
+
+	getLastStageName(jobPost: JobPost): string {
+		const lastStage = jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id);
+		return lastStage?.[this.lang]?.name || lastStage?.name || '';
 	}
 
 	init(): void {

@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { AUDIT_ARRAY_INDEX_REGEX, DATE_VALIDATION_REGEX } from '@shared/constants/general';
+import { AUDIT_ARRAY_INDEX_REGEX, DATE_VALIDATION_REGEX } from '@shared/constants/regex';
 import { AuditLog, LogChangeItem } from '@shared/models/audit-log.model';
 
 @Component({

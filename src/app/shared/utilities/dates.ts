@@ -1,5 +1,5 @@
 import { NgbDate, NgbTimeStruct } from '@ng-bootstrap/ng-bootstrap';
-import { DATE_REGEX } from '@shared/constants/general';
+import { DATE_REGEX } from '@shared/constants/regex';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import spacetime from 'spacetime';
 

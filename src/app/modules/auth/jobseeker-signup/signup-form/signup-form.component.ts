@@ -6,10 +6,11 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
 	ALPHA_REGEX,
+	EMAIL_REGEX,
 	NATIONAL_ID_REGEX,
 	NATIONAL_ID_WITHOUT_MIN_REGEX,
 	PASSWORD_STRENGTH_REGEX,
-} from '@shared/constants/general';
+} from '@shared/constants/regex';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
 
@@ -20,7 +21,6 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class SignupFormComponent implements OnInit {
 	@Input() isLoading = false;
-	@Input() errorMsg = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	form: FormGroup = new FormGroup({});
@@ -32,6 +32,7 @@ export class SignupFormComponent implements OnInit {
 	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
 	nationalIdLength = '6,';
+	errorMsg = '';
 
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
@@ -52,7 +53,7 @@ export class SignupFormComponent implements OnInit {
 		type: 'email',
 		label: 'signup.email',
 		placeholder: 'signup.email_placeholder',
-		validation: { required: true },
+		validation: { required: true, pattern: EMAIL_REGEX },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',
@@ -131,7 +132,7 @@ export class SignupFormComponent implements OnInit {
 			this.weakPassword = false;
 		} else {
 			// weak password
-			this.errorMsg = 'validation.password_strength_validation';
+			this.errorMsg = 'validation.password_strength_validation_new';
 			this.weakPassword = true;
 		}
 	}

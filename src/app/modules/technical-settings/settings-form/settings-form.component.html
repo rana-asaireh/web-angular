@@ -348,6 +348,26 @@
 				[inputData]="performanceMeasurementEnabled"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideJobsFilterFromCandidateSide"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideJobsFromCandidateSide"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="jobSuggestions"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideMyJobsFromCandidateSide"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
 			<div class="d-flex flex-column align-items-start">
 				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 				<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
@@ -512,7 +532,7 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="evaluationFormScore"
-					(dropDownChanged)="evaluationformScoreUpdated($event)"
+					(dropDownChanged)="evaluationFormScoreUpdated($event)"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="d-flex w-100 my-3">
