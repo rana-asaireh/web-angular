@@ -313,7 +313,9 @@
         "logo":"الشعار",
         "upload_high_quality_photo":"قم بتحميل صورة عالية الجودة",
         "upload_square_photo":"قم بتحميل صورة مربعة",
-        "Green Theme":"القالب الأخضر"
+        "Green Theme":"القالب الأخضر",
+        "Orange Theme":"القالب البرتقالي",
+        "Standard Theme":"القالب الإفتراضي"
     },
     "website_social_media": {
         "sharing_image": "صورة مشاركة الروابط الافتراضية",

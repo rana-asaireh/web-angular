@@ -321,7 +321,9 @@
         "logo":"Logo",
         "upload_high_quality_photo":"Upload a high quality photo",
         "upload_square_photo":"Upload a square photo",
-         "Green Theme":"Green Theme"
+        "Green Theme":"Green Theme",
+        "Orange Theme":"Orange Theme",
+        "Standard Theme":"Standard Theme"
     },
     "website_social_media": {
         "sharing_image": "Social Media Default Sharing Image",
