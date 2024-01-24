@@ -10,12 +10,12 @@
 
 		.flat-card-item {
 			.skill {
-				width: 70%;
-				padding: 16px 10px;
+				width: 60%;
+				padding: 16px 0px 16px 10px;
 			}
 			.level {
-				width: 41%;
-				padding: 16px 10px;
+				width: 40%;
+				padding: 16px 10px 16px 0px;
 			}
 			.composite-delete-btn {
 				button {
@@ -28,9 +28,11 @@
 			@media (max-width: $lg) {
 				.skill {
 					width: 100%;
+					padding: 16px 10px;
 				}
 				.level {
 					width: 100%;
+					padding: 16px 10px;
 				}
 			}
 		}
