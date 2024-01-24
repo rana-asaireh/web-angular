@@ -10,7 +10,19 @@
 			</div>
 		</div>
 		<ng-template #buttonsTemplate>
-			<hyr-button type="btn-secondary" label="others.no" (clicked)="closeModalFunction()"></hyr-button>
+			<hyr-button
+				[block]="true"
+				class="modal-footer-button"
+				label="others.no"
+				(clicked)="closeModalFunction()"
+				type="btn-secondary"
+			></hyr-button>
+			<hyr-button
+				[block]="true"
+				class="modal-footer-button"
+				label="others.yes"
+				(clicked)="onSubmit()"
+			></hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

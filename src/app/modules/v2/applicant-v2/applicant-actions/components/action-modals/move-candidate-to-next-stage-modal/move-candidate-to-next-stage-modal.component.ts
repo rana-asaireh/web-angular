@@ -58,8 +58,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 		this.getWebsiteSettings();
 		this.modalSchema = {
 			title: this.modalHeader,
-			submitLabel: 'others.yes',
 			isCloseButtonShown: false,
+			isSubmitButtonShown: false,
 		};
 	}
 

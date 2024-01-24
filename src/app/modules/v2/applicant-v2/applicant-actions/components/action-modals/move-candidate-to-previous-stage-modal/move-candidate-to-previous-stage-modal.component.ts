@@ -24,7 +24,6 @@ export class MoveCandidateToPreviousStageModalComponent implements OnInit {
 	modalBody = '';
 	warningMessage = '';
 	modalSchema: ModalWrapper = {
-		submitLabel: 'others.yes',
 		isCloseButtonShown: false,
 		isSubmitButtonShown: false,
 	};
