@@ -22,7 +22,7 @@
 			height: 1rem;
 			cursor: pointer;
 			animate: 0.2s;
-			background: linear-gradient(90deg, $primary var(--range-progress), $gray-soft var(--range-progress));
+			background: linear-gradient(90deg, var(--primary) var(--range-progress), $gray-soft var(--range-progress));
 			border-radius: 1rem;
 		}
 
@@ -31,14 +31,14 @@
 			height: 1rem;
 			cursor: pointer;
 			animate: 0.2s;
-			background: linear-gradient(90deg, $primary var(--range-progress), $gray-soft var(--range-progress));
+			background: linear-gradient(90deg, var(--primary) var(--range-progress), $gray-soft var(--range-progress));
 			border-radius: 1rem;
 		}
 
 		#range::-webkit-slider-thumb {
 			-webkit-appearance: none;
-			border: 0.25rem solid $primary;
-			box-shadow: 0 1px 3px $primary;
+			border: 0.25rem solid var(--primary);
+			box-shadow: 0 1px 3px var(--primary);
 			border-radius: 50%;
 			background: #fff;
 			cursor: pointer;
@@ -49,7 +49,7 @@
 		#range::-moz-range-thumb {
 			-webkit-appearance: none;
 			border: 0.25rem solid #7f97f7;
-			box-shadow: 0 1px 3px $primary;
+			box-shadow: 0 1px 3px var(--primary);
 			border-radius: 50%;
 			background: #fff;
 			cursor: pointer;
