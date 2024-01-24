@@ -1,4 +1,4 @@
-import { ARABIC_REGEX, URL_REGEX } from '@shared/constants/regex';
+import { URL_REGEX } from '@shared/constants/regex';
 
 export function lowerCase(str: string): string {
 	return str.toLowerCase();
@@ -160,11 +160,4 @@ export function capitalizeSentences(sentences: string): string {
 		.split(' ')
 		.map(word => word.charAt(0).toUpperCase() + word.slice(1))
 		.join(' ');
-}
-
-/**
- * this function to check if string contain arabic character
- */
-export function containsArabicCharacters(inputString: string): boolean {
-	return ARABIC_REGEX.test(inputString);
 }
