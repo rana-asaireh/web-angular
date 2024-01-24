@@ -1,9 +1,8 @@
-@import 'src/app/styles/variables';
+@import 'variables';
 
 ul {
 	li {
 		transition-timing-function: ease-in-out;
-		border-bottom: 1px solid var(--border) !important;
 		&:hover {
 			background-color: $light-bg;
 		}

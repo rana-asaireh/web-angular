@@ -1,9 +1,9 @@
-<div class="d-flex justify-content-between mt-3 mx-3 mb-2 align-items-center">
+<div class="d-flex justify-content-between mx-0 mx-md-3 mb-2 align-items-center">
 	<span class="text-color fs-18">{{ 'job_seeker.candidate_details' | translate }}</span>
 	<hyr-back *ngIf="showBack"></hyr-back>
 </div>
 <div class="d-flex flex-wrap">
-	<div class="col-12 col-md-5 col-xl-3">
+	<div class="col-12 col-md-5 col-xl-3 px-0 px-md-3">
 		<hyr-profile-general-info
 			[profile]="profile"
 			[applicantObject]="applicantObject"
@@ -12,7 +12,7 @@
 			[canShowInternalDatabaseSection]="canShowInternalDatabaseSection"
 		></hyr-profile-general-info>
 	</div>
-	<div class="col-12 col-md-7 col-xl-9">
+	<div class="col-12 col-md-7 col-xl-9 px-0 px-md-3 pt-3 pt-md-0">
 		<hyr-profile-schema-builder
 			[fields]="clonedApiResponse"
 			[schemas]="schema"

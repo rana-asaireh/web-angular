@@ -9,7 +9,7 @@
 	<ng-template #itemTemplate>
 		<ul class="p-0 list-unstyled">
 			<li
-				class="p-3 cursor-pointer"
+				class="cursor-pointer"
 				[ngClass]="{ 'notification-seen': notification.seen }"
 				*ngFor="let notification of notifications?.docs || []"
 				(click)="showNotification(notification)"
@@ -26,6 +26,7 @@
 						<hyr-date class="fs-12" [date]="notification.created_at"></hyr-date>
 					</div>
 				</div>
+				<hr />
 			</li>
 		</ul>
 	</ng-template>
