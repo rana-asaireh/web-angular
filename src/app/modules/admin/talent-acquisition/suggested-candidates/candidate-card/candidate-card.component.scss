@@ -21,21 +21,3 @@
 		object-fit: cover;
 	}
 }
-.candidate-card-item {
-	border-width: 0;
-	@media (min-width: $lg) and (max-width: $xl) {
-		:host-context([dir='rtl']) {
-			.candidate-card-item {
-				border-width: 0 1px 0 0;
-			}
-		}
-		:host-context([dir='ltr']) {
-			.candidate-card-item {
-				border-width: 0 0 0 1px;
-			}
-		}
-	}
-	@media (min-width: $xl) {
-		border-width: 0 1px;
-	}
-}
