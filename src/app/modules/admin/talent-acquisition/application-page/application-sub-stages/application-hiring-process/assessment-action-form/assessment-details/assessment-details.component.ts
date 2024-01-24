@@ -26,7 +26,7 @@ export class AssessmentDetailsComponent {
 			case SUBMISSION_STATUS.PENDING:
 				return 'text-warning';
 			case SUBMISSION_STATUS.REJECTED:
-				return 'text-error';
+				return 'text-danger';
 			default:
 				return 'text-success';
 		}
@@ -38,6 +38,14 @@ export class AssessmentDetailsComponent {
 		}
 
 		return 'text-danger';
+	}
+
+	getResultBackgroundClass(): string {
+		if ((this.assessment?.total_score || 0) >= (this.assessment?.assessment?.pass_score || 0)) {
+			return 'bg-success-30';
+		}
+
+		return 'bg-danger-30';
 	}
 
 	viewAssessmentHistory(): void {
