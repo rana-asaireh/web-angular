@@ -92,6 +92,7 @@ export class JobAnalyticsComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isNgbRadio: true,
+			withSameSize: true,
 			values: [
 				{ value: 'all_time', label: 'dashboard.all_time' },
 				{ value: 'yearly', label: 'dashboard.yearly_v1' },

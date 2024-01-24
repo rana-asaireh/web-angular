@@ -82,6 +82,7 @@
 			ngbButtonLabel
 			class="btn-custom-outline-dark d-flex align-items-center justify-content-center btn-custom-primary"
 			*ngFor="let radio of input?.config?.values; index as i"
+			[ngClass]="[input.config?.withSameSize ? 'col' : '']"
 		>
 			<input
 				class="custom-control-input"
