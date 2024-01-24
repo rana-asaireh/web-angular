@@ -1,5 +1,17 @@
 <div class="d-flex flex-wrap gap-1 no-gutters justify-content-xl-end" *ngIf="buttonsToShow === 'besideSearchAndFilter'">
 	<hyr-button
+		*ngIf="jobQuestionnaireId"
+		label="talent_acquisition.questionnaire_filtering"
+		icon="ri-list-check-2"
+		[ngbTooltip]="'talent_acquisition.questionnaire_filtering' | translate"
+		placement="top"
+		(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
+		class="col-12 col-lg-auto"
+		size="btn-lg"
+		type="btn-outline-dark-border-primary-icon"
+		[block]="true"
+	></hyr-button>
+	<hyr-button
 		type="btn-outline-dark-border-primary-icon"
 		size="btn-lg"
 		class="col-12 col-lg-auto"
@@ -47,15 +59,6 @@
 	></hyr-dynamic-input-painter>
 </div>
 
-<!-- <div *ngIf="filters.length" class="fs-14 px-2">
-	<div class="my-1">{{ 'settings.job_questions.job_questionnaire_name_v1' | translate }} : {{ questionnaireName }}</div>
-	<div class="d-flex my-1">
-		<div class="bg-light-blue-200 mx-1 rounded-pill" *ngFor="let filter of filters">
-			{{ filter }}
-		</div>
-	</div>
-</div> -->
-
 <div *ngIf="buttonsToShow === 'besideBackButton'" class="d-flex flex-wrap gap-1 w-lg-100">
 	<hyr-button
 		*ngIf="canUploadCv()"
@@ -77,13 +80,11 @@
 		[ngbTooltip]="'talent_acquisition.uploaded_by_agency' | translate"
 		placement="top"
 		[label]="'talent_acquisition.uploaded_by_agency'"
-		class="w-lg-100"
 		(clicked)="showModal(agencyCandidateModal, 'xl')"
 	></hyr-button>
 	<hyr-button
 		*ngIf="canViewAnalytics()"
 		[block]="true"
-		hideLabelOn="min-lg-d-none"
 		icon="ri-pie-chart-fill"
 		class="w-lg-100"
 		[ngbTooltip]="'talent_acquisition.applicant_analysis' | translate"
@@ -103,23 +104,13 @@
 		(clicked)="updateScoringCriteria()"
 		class="w-lg-100"
 	></hyr-button>
-	<hyr-button
-		*ngIf="jobQuestionnaireId"
-		label="talent_acquisition.questionnaire_filtering"
-		icon="ri-list-check-2"
-		[ngbTooltip]="'talent_acquisition.questionnaire_filtering' | translate"
-		placement="top"
-		(clicked)="showModal(jobQuestionnaireFilterModal, 'xl')"
-		class="w-lg-100"
-		[block]="true"
-		hideLabelOn=" min-lg-d-none"
-	></hyr-button>
 </div>
 
 <!--Questionnaire Filters-->
 <ng-template #jobQuestionnaireFilterModal>
 	<hyr-job-questionnaire-filter-modal
 		[jobId]="jobId"
+		[questionnaireFilters]="questionnaireFilters"
 		(formSubmitted)="questionnaireFilterSubmit($event)"
 		(closeModal)="closeModal()"
 	></hyr-job-questionnaire-filter-modal>

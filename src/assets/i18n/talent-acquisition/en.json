@@ -640,7 +640,6 @@
         "accept_reason": "Acceptance Reason",
         "view_profile_and_take_action": "View profile & take action",
         "view_uploaded_documents": "View Uploaded Documents",
-        "candidate_applied_to_job": "{{candidate_name}} Applied for the position of {{job_title}}",
         "put":"Put",
         "on_hold":"On hold",
         "cancelled":"Cancelled",
@@ -767,7 +766,8 @@
         "passcode":"passcode",
         "interview_time_confirmation": "Interview Time Confirmation",
         "set_reminder_v2":"Set Reminder",
-        "update_reminder_v2": "Update Reminder"
+        "update_reminder_v2": "Update Reminder",
+        "reset_all": "Reset All"
 
     }
 }
