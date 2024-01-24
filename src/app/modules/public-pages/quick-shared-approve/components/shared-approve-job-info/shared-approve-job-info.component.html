@@ -2,13 +2,15 @@
 	<h5 class="font-weight-bolder mb-4">{{ 'talent_acquisition.job_approval' | translate }}</h5>
 	<hyr-primary-card-wrapper>
 		<ng-template #headerTemplate>
-			<span class="text-color text-truncate-md-one-line word-break-all"
-				>#{{ jobPost.job_post_number }}:<span
-					class="ml-1 fs-17 font-weight-bolder tooltip-md-none text-heading"
+			<div class="d-flex flex-column col-8 px-0">
+				<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
+				<span
 					[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
-					>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
+					class="text-capitalize text-truncate-one-line fit-width-content"
 				>
-			</span>
+					{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
+				>
+			</div>
 			<hyr-button
 				icon="ri-eye-fill"
 				class="tooltip-md-none"
