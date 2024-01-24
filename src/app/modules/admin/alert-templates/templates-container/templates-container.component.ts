@@ -246,12 +246,8 @@ export class TemplatesContainerComponent implements OnInit {
 				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
 				this.getAlertTemplateDetails(smsTemplateData._id);
 			},
-			error => {
+			() => {
 				this.isLoading = false;
-				this.toastService.show(this.translateService.instant(error?.error?.message), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
 			},
 		);
 	}
