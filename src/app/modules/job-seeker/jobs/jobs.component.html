@@ -1,8 +1,8 @@
 <ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="activeId">
-	<li *ngIf="!websiteSettings.hide_jobs_from_candidate_side" ngbNavItem domId="/job-seeker/jobs">
+	<li *ngIf="!websiteSettings?.hide_jobs_from_candidate_side" ngbNavItem domId="/job-seeker/jobs">
 		<a ngbNavLink routerLink=".">{{ 'job_seeker.all_jobs' | translate }}</a>
 	</li>
-	<li *ngIf="!websiteSettings.hide_my_jobs_from_candidate_side" ngbNavItem domId="/job-seeker/jobs/my-jobs">
+	<li *ngIf="!websiteSettings?.hide_my_jobs_from_candidate_side" ngbNavItem domId="/job-seeker/jobs/my-jobs">
 		<a ngbNavLink routerLink="my-jobs">{{ 'job_seeker.my_jobs' | translate }}</a>
 	</li>
 	<li *ngIf="showJobSuggestions" ngbNavItem domId="/job-seeker/jobs/suggested-jobs">
