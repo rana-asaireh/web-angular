@@ -202,6 +202,8 @@
         "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة",
         "hide_jobs_from_candidate_side":"إخفاء الوظائف من جانب المرشح",
         "show_job_suggestions":"اظهار الوظائف المقترحة",
-        "hide_my_jobs_from_candidate_side":"اخفاء وظائفي من جهة الباحثين عن عمل"
+        "hide_my_jobs_from_candidate_side":"اخفاء وظائفي من جهة الباحثين عن عمل",
+         "session_timeout_controls":"تسجيل الخروج التلقائي بعد انتهاء الجلسة",
+         "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق"
     }
 }

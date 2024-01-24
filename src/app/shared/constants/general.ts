@@ -32,7 +32,7 @@ export const REQUEST_STATUS = {
 	PENDING: 'pending',
 	DONE: 'done',
 };
-
+export const SESSION_TIMEOUT_PERIOD = 60;
 export const DAYS_OF_WEEK = [
 	'others.sunday',
 	'others.monday',

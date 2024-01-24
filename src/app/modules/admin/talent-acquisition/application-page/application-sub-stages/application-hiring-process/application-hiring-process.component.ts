@@ -24,7 +24,6 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
-import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
@@ -373,10 +372,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				}
 			},
 		);
-	}
-
-	loadInterviews(application: Applicant, page = 1): Observable<ElasticResponse> {
-		return this.talentAcquisitionService.getInterviews({ page }, application._id);
 	}
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
@@ -1063,7 +1058,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.activeInterview?.shared_with_approvers &&
 				this.activeInterview?.approvers?.length
 			) {
-				return !!(
+				return (
 					this.activeInterview &&
 					this.evaluationResults &&
 					!this.activeInterview.approvers.find(

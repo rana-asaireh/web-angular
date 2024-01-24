@@ -206,7 +206,10 @@
          "evaluation_form_general_comments_required":"Evaluation form general comments is required",
          "hide_jobs_from_candidate_side":"Hide Jobs From Candidate Side",
          "show_job_suggestions":"Show Job Suggestions",
-         "hide_my_jobs_from_candidate_side":"Hide My Jobs From Candidate Side"
+         "hide_my_jobs_from_candidate_side":"Hide My Jobs From Candidate Side",
+         "session_timeout_controls":"Session Auto Logout",
+         "token_expired_time_in_minutes":"Token Expired Time in Minutes"
+
 
     }
 }

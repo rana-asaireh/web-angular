@@ -100,6 +100,23 @@ export interface EncryptedUserData {
 	token: string;
 }
 
+export interface EncryptedUserData {
+	user: string;
+	token: string;
+}
+
+export interface CryptoSettings {
+	_id: string;
+	public_key: string;
+	oaepHash: string;
+	padding: number;
+	algorithm: string;
+	deleted: boolean;
+	created_at: string;
+	updated_at: string;
+	__v: number;
+}
+
 export interface MicrosoftUserAuthentication {
 	access_token: string;
 	refresh_token: string;
@@ -143,4 +160,13 @@ export interface UaePassUser {
 	lastnameAR: string;
 	email: string;
 	uuid: string;
+}
+
+export interface SignupData {
+	first_name: string;
+	last_name: string;
+	email: string;
+	password: string;
+	password_confirmation: string;
+	national_id?: number;
 }

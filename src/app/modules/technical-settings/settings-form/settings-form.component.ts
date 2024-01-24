@@ -27,7 +27,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
-import { DEFAULT_EVALUATION_FORM_SCORE, SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import {
+	DEFAULT_EVALUATION_FORM_SCORE,
+	SESSION_TIMEOUT_PERIOD,
+	SERVICE_PROVIDER_GROUPS,
+	TOAST_DEFAULT_DELAY,
+} from '@shared/constants/general';
 import { URL_REGEX } from '@shared/constants/regex';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
@@ -662,6 +667,17 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	disableRefresherToken: DynamicInput = {
+		key: 'token_refresh_enabled',
+		label: 'technical_settings.session_timeout_controls',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			labelClasses: 'font-weight-bold',
+			isSwitch: true,
+			switchSize: 'sm',
+			hideTopLabel: true,
+		},
+	};
 	targetedOrgStructureEnabled: DynamicInput = {
 		key: 'targeted_org_structure_enabled',
 		label: 'technical_settings.targeted_org_structure_enabled',
@@ -1105,6 +1121,20 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+	defaultNumberOfTimeTokenExpired: DynamicInput = {
+		key: 'token_expiry_time',
+		label: 'technical_settings.token_expired_time_in_minutes',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		answer: [SESSION_TIMEOUT_PERIOD.toString + ''],
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+		},
+		validations: {
+			isFloat: true,
+			isInteger: true,
+			min: 1,
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1323,6 +1353,10 @@ export class SettingsFormComponent implements OnInit {
 			formValue.allow_move_to_previous_stage = websiteSettings.allow_move_to_previous_stage;
 			formValue.ability_to_show_is_ex_employee = websiteSettings?.ability_to_show_is_ex_employee;
 			formValue.login_and_signup_section_visibility = websiteSettings?.login_and_signup_section_visibility;
+			formValue.token_refresh_enabled = websiteSettings?.token_refresh_enabled;
+			this.defaultNumberOfTimeTokenExpired.answer = [
+				websiteSettings?.token_expiry_time?.toString() || SESSION_TIMEOUT_PERIOD + '',
+			];
 			formValue.default_language = websiteSettings.default_language;
 			formValue.targeted_org_structure_enabled = websiteSettings.targeted_org_structure_enabled;
 			formValue.add_job = websiteSettings.add_job;
@@ -1359,6 +1393,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_org_structure_unit = websiteSettings.show_org_structure_unit;
 			formValue.allow_skip_evaluation_question = websiteSettings.allow_skip_evaluation_question;
 			formValue.number_of_vacancies = websiteSettings.number_of_vacancies;
+			formValue.token_expiry_time = websiteSettings.token_expiry_time;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
 			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
 
@@ -1667,6 +1702,7 @@ export class SettingsFormComponent implements OnInit {
 				allow_move_to_previous_stage: this.formGroup.value.allow_move_to_previous_stage,
 				ability_to_show_is_ex_employee: this.formGroup.value.ability_to_show_is_ex_employee,
 				login_and_signup_section_visibility: this.formGroup.value.login_and_signup_section_visibility,
+				token_refresh_enabled: !!this.formGroup.value.token_refresh_enabled,
 				default_language: this.formGroup.value.default_language,
 				targeted_org_structure_enabled: this.formGroup.value.targeted_org_structure_enabled,
 				add_job: this.formGroup.value.add_job,
@@ -1748,6 +1784,9 @@ export class SettingsFormComponent implements OnInit {
 					.upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required: this.formGroup.value
 					.evaluation_form_general_comments_required,
+				token_expiry_time: !!this.formGroup.value.token_refresh_enabled
+					? this.formGroup.value.token_expiry_time
+					: SESSION_TIMEOUT_PERIOD,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

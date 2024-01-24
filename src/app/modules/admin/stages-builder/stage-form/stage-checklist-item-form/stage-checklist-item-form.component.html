@@ -199,7 +199,18 @@
 			></hyr-dynamic-input-painter>
 		</div>
 	</div>
-	<div *ngIf="isCustomEmailEnabled && form" class="border-bottom pb-4">
+	<div
+		*ngIf="
+			isCustomEmailEnabled &&
+			form &&
+			((getInCharge(this.form?.getRawValue())?.length && (!form.value.document || !form.value.two_way_upload)) ||
+				(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital) ||
+				(form.value.document &&
+					form.value.two_way_upload &&
+					(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)))
+		"
+		class="border-bottom pb-4"
+	>
 		<hyr-custom-emails-checklist
 			[form]="form"
 			[customEmailsOptions]="customEmailsOptions"
@@ -259,7 +270,6 @@
 					(decrement)="removeLastLevel()"
 					(increment)="addLevel()"
 					[form]="form"
-					classes="bg-white"
 				></hyr-form-input>
 			</div>
 
