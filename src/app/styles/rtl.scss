@@ -47,6 +47,17 @@
 			}
 
 			@each $breakPoint, $value in $break-points {
+				.text-#{$breakPoint}-left {
+					@media (min-width: $value) {
+						text-align: right !important;
+					}
+				}
+
+				.text-#{$breakPoint}-right {
+					@media (min-width: $value) {
+						text-align: left !important;
+					}
+				}
 				[class^='col-'] {
 					&.pr-#{$breakPoint}-#{$index} {
 						@media (min-width: $value) {
@@ -175,7 +186,7 @@
 		}
 
 		&.bg-fade {
-			background: linear-gradient(-90deg, #f0effa 1.23%, rgba(240, 239, 250, 0) 100%);
+			background: linear-gradient(-90deg, var(--primary-100) 1.23%, rgba(240, 239, 250, 0) 100%);
 		}
 
 		&.float-right {
