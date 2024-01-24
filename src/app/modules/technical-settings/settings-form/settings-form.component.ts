@@ -27,12 +27,8 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
-import {
-	DEFAULT_EVALUATION_FORM_SCORE,
-	SERVICE_PROVIDER_GROUPS,
-	TOAST_DEFAULT_DELAY,
-	URL_REGEX,
-} from '@shared/constants/general';
+import { DEFAULT_EVALUATION_FORM_SCORE, SERVICE_PROVIDER_GROUPS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { URL_REGEX } from '@shared/constants/regex';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { UsersEmailsData } from '@shared/models/system-users.model';

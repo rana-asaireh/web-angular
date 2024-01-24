@@ -34,7 +34,8 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/ro
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { TIME_ZONES, TOAST_DEFAULT_DELAY, URL_REGEX } from '@shared/constants/general';
+import { TIME_ZONES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { URL_REGEX } from '@shared/constants/regex';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
