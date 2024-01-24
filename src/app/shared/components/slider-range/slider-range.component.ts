@@ -32,6 +32,8 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() withTextInputsRange = false;
 	@ViewChild('tooltipLeft') tooltipLeft!: ElementRef;
 	@ViewChild('tooltipRight') tooltipRight!: ElementRef;
+	@ViewChild('fromTextInput') fromTextInput!: ElementRef;
+	@ViewChild('toTextInput') toTextInput!: ElementRef;
 	@ViewChild('progress') progress!: ElementRef;
 	leftBar = '';
 	rightBar = '';
@@ -56,7 +58,6 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.withTextInputsRange?.currentValue) {
 			this.range$.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(value => {
-				console.log('test');
 				if (
 					this.min !== undefined &&
 					this.max !== undefined &&
@@ -199,5 +200,12 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 					'calc((' + this.rightBar + ' - ' + this.leftBar + ' ) - 9px )';
 			}
 		}
+	}
+
+	onInputBlur({ $event, fieldValue }: { $event: HTMLInputElement; fieldValue?: number }): void {
+		$event.value = `${fieldValue}`;
+	}
+	numberInputValidator($event: KeyboardEvent): void {
+		['e', 'E', '+', '-'].includes($event.key) && $event.preventDefault();
 	}
 }
