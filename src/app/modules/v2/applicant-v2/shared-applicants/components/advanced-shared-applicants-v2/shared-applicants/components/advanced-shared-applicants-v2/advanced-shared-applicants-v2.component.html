@@ -225,14 +225,14 @@
 								<ng-template #modalTemplate>
 									<hyr-scrollable-container-wrapper [withPadding]="false">
 										<ng-template #itemTemplate>
-											<div class="mr-2 skills-scroll-container">
+											<div class="d-flex flex-column mr-2 skills-scroll-container">
 												<div
-													class="col-12 p-0"
+													class="w-100"
 													*ngFor="
 														let field of applicantData?.jobseeker?.skills;
 														let last = last
 													"
-													[ngClass]="{ 'mb-3': !last }"
+													[ngClass]="{ 'mb-4': !last }"
 												>
 													<hyr-skills-languages-form-item
 														[field]="{

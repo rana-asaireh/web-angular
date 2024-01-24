@@ -135,6 +135,12 @@
 					margin-right: auto !important;
 					margin-left: initial !important;
 				}
+
+				.gradient-border-left-#{$breakPoint} {
+					@media (min-width: $value) {
+						border-width: 0 1px 0 0 !important;
+					}
+				}
 			}
 		}
 
