@@ -1,5 +1,10 @@
 @import 'variables.scss';
-
+@mixin input-width {
+	width: 100%;
+}
+@mixin input-padding {
+	padding: 16px 10px;
+}
 ::ng-deep {
 	hyr-flat-card-wrapper {
 		.invalid-feedback {
@@ -11,11 +16,13 @@
 		.flat-card-item {
 			.skill {
 				width: 60%;
-				padding: 16px 0px 16px 10px;
+				@include input-padding;
+				padding-right: 0;
 			}
 			.level {
 				width: 40%;
-				padding: 16px 10px 16px 0px;
+				@include input-padding;
+				padding-left: 0;
 			}
 			.composite-delete-btn {
 				button {
@@ -27,12 +34,12 @@
 
 			@media (max-width: $lg) {
 				.skill {
-					width: 100%;
-					padding: 16px 10px;
+					@include input-width;
+					padding-right: 10px;
 				}
 				.level {
-					width: 100%;
-					padding: 16px 10px;
+					@include input-width;
+					padding-left: 10px;
 				}
 			}
 		}
