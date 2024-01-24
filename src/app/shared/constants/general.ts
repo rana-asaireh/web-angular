@@ -17,6 +17,7 @@ export const REQUEST_STATUS = {
 };
 export const TOAST_DEFAULT_DELAY = 5000;
 export const REDIRECT_AFTER_TIME = 1000;
+export const SESSION_TIMEOUT_PERIOD = 60;
 export const DAYS_OF_WEEK = [
 	'others.sunday',
 	'others.monday',

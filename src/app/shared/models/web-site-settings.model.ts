@@ -123,6 +123,8 @@ export interface WebsiteSettings {
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
 	custom_email_enabled: boolean;
+	token_expiry_time: number;
+	token_refresh_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

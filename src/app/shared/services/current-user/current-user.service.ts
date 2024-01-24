@@ -263,6 +263,7 @@ export class CurrentUserService {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('routeToRedirect');
+		localStorage.removeItem('lastActivityTime');
 	}
 
 	logoutAndRedirect(): void {
