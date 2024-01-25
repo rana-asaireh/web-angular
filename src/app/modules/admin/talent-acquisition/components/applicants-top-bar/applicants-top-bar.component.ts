@@ -102,6 +102,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		},
 		validations: { exists: true },
 	};
+	questionnaireFilters?: JobQuestionsFilterResult;
 
 	ngOnInit(): void {
 		this.initRoles();
@@ -210,8 +211,9 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			filter => `${this.translate.instant(filter?.label || '')} : ${filter.answer.join(', ')}`,
 		);
 		this.questionnaireName = questionnaireFilter?.name || '';
-
-		this.questionnaireFilterSubmitted.emit(this.formatData(questionnaireFilter));
+		const formattedData = this.formatData(questionnaireFilter);
+		this.questionnaireFilters = formattedData;
+		this.questionnaireFilterSubmitted.emit(formattedData);
 	}
 	// this used to customize the data which will be sent through request query.
 	// remove not needed params.

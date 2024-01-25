@@ -760,6 +760,7 @@
          "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
          "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!",
          "set_reminder_v2":"اضافة تذكير",
-         "update_reminder_v2": "تحديث التذكير"
+         "update_reminder_v2": "تحديث التذكير",
+        "reset_all": "اعادة ضبط جميع الخيارات"
         }
 }
