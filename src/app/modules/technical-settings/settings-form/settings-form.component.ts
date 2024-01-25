@@ -670,6 +670,7 @@ export class SettingsFormComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		config: {
 			classes: 'mb-2',
+			custom_error_msg: [''],
 		},
 		validations: {
 			pattern: URL_REGEX,

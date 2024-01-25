@@ -40,6 +40,7 @@ export class SignupFormComponent implements OnInit {
 		validation: { required: true, pattern: NAME_REGEX, min: 2, max: 50 },
 		config: {
 			custom_hint: 'job_seeker.name_hint',
+			custom_error_msg: [''],
 		},
 	});
 	lastName: InputBase<string> = new TextBox({
@@ -50,6 +51,7 @@ export class SignupFormComponent implements OnInit {
 		validation: { required: true, pattern: NAME_REGEX, min: 2, max: 50 },
 		config: {
 			custom_hint: 'job_seeker.name_hint',
+			custom_error_msg: [''],
 		},
 	});
 	email: InputBase<string> = new TextBox({

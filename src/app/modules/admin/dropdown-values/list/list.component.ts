@@ -123,6 +123,7 @@ export class ListComponent implements OnInit, OnChanges {
 		};
 		this.nameConfig = {
 			custom_hint: 'validation.alpha_num_hint',
+			custom_error_msg: [''],
 		};
 	}
 

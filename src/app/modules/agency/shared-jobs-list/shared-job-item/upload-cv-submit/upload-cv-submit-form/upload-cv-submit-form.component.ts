@@ -54,6 +54,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			},
 			config: {
 				custom_hint: 'job_seeker.name_hint',
+				custom_error_msg: [''],
 			},
 		}),
 		new TextBox({
@@ -68,6 +69,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			},
 			config: {
 				custom_hint: 'job_seeker.name_hint',
+				custom_error_msg: [''],
 			},
 		}),
 		new TextBox({

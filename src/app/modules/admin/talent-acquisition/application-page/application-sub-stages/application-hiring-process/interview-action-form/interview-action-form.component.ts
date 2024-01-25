@@ -398,6 +398,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			},
 			config: {
 				isReadOnly: !this.editableMode,
+				custom_error_msg: [''],
 			},
 		});
 		this.interviewPassCode = new TextBox({

@@ -143,8 +143,8 @@
 			class="my-1"
 		>
 			<div *ngFor="let custom_error_msg of input.config?.custom_error_msg">
-				<span class="m-1">
-					{{ input?.key?.split('_')?.join(' ') || '' }}
+				<span>
+					{{ input.label | translate }}
 					{{
 						custom_error_msg || 'validation.should_be_valid_syntax'
 							| translate: { value: input.config?.custom_error_variable }
@@ -215,12 +215,6 @@
 			class="my-1"
 		>
 			{{ 'validation.should_be_a_valid_email' | translate }}
-		</div>
-		<div
-			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
-			class="my-1"
-		>
-			{{ 'validation.should_be_in_valid_format' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form.controls[controlName ? controlName : input.key]?.errors?.custom"

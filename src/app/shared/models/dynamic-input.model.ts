@@ -91,6 +91,7 @@ export interface DynamicInputConfigs {
 	autoResize?: boolean;
 	maxRows?: number;
 	setCurrentTimeAsValueForTimePicker?: boolean;
+	custom_error_msg?: string[];
 }
 
 export interface Validations {
