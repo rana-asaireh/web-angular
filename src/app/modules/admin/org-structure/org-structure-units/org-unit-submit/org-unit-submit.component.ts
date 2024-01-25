@@ -33,10 +33,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 	currentUnit: any;
 	adminsList: AdminsList | null = null;
 	websiteSettings!: WebsiteSettings;
-	modalSchema: ModalWrapper = {
-		title: !this.unitId ? 'settings.org_structure.unit.create_new' : 'settings.org_structure.unit.edit_unit',
-		submitLabel: 'others.add_now',
-	};
+	modalSchema: ModalWrapper = {};
 	constructor(
 		public activeModal: NgbActiveModal,
 		private orgStructureUnitsService: OrgStructureUnitsService,
@@ -73,6 +70,10 @@ export class OrgUnitSubmitComponent implements OnInit {
 				this.currentUnit = result;
 			});
 		}
+		this.modalSchema = {
+			title: !this.unitId ? 'settings.org_structure.unit.create_new_unit' : 'settings.update',
+			submitLabel: !this.unitId ? 'others.submit' : 'settings.update',
+		};
 	}
 
 	formCreated(from: NgForm | null): void {

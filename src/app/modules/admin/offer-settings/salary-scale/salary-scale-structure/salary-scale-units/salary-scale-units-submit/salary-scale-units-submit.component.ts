@@ -26,7 +26,7 @@ export class SalaryScaleUnitsSubmitComponent implements OnInit {
 			: this.translateService.instant('settings.dropdown_values.create_new_dropdown_value', {
 					dropdown_value: this.translateService.instant('settings.offer_settings.unit'),
 			  });
-		this.modalSchema.submitLabel = this.selectedUnit ? 'others.update' : 'others.add_now';
+		this.modalSchema.submitLabel = this.selectedUnit ? 'others.update' : 'others.submit';
 	}
 
 	submit(): void {
