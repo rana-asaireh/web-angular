@@ -228,7 +228,7 @@
 			<div class="font-weight-bold fs-14 text-color">{{ 'man_power_plan.nominated_candidates' | translate }}</div>
 			<i
 				class="cursor-pointer"
-				[ngClass]="nominationSectionCollapsed ? 'ri-arrow-up-s-line' : 'ri-arrow-down-s-line'"
+				[ngClass]="nominationSectionCollapsed ? 'ri-arrow-down-s-line' : 'ri-arrow-up-s-line'"
 				(click)="collapse.toggle()"
 				[attr.aria-expanded]="!nominationSectionCollapsed"
 				aria-controls="collapseExample"

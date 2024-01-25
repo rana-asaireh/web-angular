@@ -69,7 +69,15 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	}
 	downloadCandidateCV(): void {
 		const fileKey = this.nominatedCandidate.cv;
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', fileKey));
+		if (!fileKey) {
+			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
+		downloadFile(
+			apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey) + `&file_name=${fileKey}`),
+		);
 	}
 
 	openApplyToJobModal(): void {
@@ -107,6 +115,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	inviteNominatedCandidate(): void {
 		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.body = this.translateService.instant('man_power_plan.invite_nominee_confirmation');
+		modal.componentInstance.confirmationType = 'submit';
 		modal.result
 			.then(
 				() => {
@@ -122,6 +131,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 									classname: 'bg-success text-light',
 								},
 							);
+							this.nominatedCandidateUpdated.emit();
 						});
 				},
 				() => {},
@@ -134,6 +144,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 		const modalReference = this.modalService.open(UpdateNominationFormModalComponent, {
 			ariaLabelledBy: 'update-nominee-modal-title',
 			centered: true,
+			size: 'xl',
 		});
 		modalReference.componentInstance.nominatedCandidate = this.nominatedCandidate;
 		modalReference.result

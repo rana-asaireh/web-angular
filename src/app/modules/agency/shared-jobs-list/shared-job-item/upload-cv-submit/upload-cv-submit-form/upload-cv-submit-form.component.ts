@@ -413,7 +413,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			this.schemas.forEach(input => {
 				if (input.key === 'email') {
 					input.config = {
-						isReadOnly: this.emailDisabled,
+						isDisabled: this.emailDisabled,
 					};
 				}
 			});
@@ -531,7 +531,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: fieldObject._id,
-						value: fieldObject.translations[currentLang]?.job_seeker,
+						value: fieldObject?.translations?.[currentLang]?.job_seeker || fieldObject.job_seeker,
 					};
 				}),
 			);

@@ -1,19 +1,14 @@
-<div class="modal-header border-0">
-	<h5 class="modal-title m-auto" id="update-nominee-modal-title">
-		{{ 'man_power_plan.update_nomination' | translate }}
-	</h5>
-</div>
-<div class="modal-body">
-	<hyr-nomination-form
-		(uploadStarted)="uploadStarted()"
-		(fileUpdated)="fileUpdated()"
-		[formGroup]="formGroup"
-		[nominatedCandidate]="nominatedCandidate"
-	></hyr-nomination-form>
-</div>
-
-<div class="modal-footer justify-content-center border-0 py-3">
-	<hyr-button label="others.cancel" (clicked)="activeModal.dismiss(false)"> </hyr-button>
-	<hyr-button label="others.update" ngbAutofocus (clicked)="onSubmit()" [disabled]="isUpdateButtonDisabled">
-	</hyr-button>
-</div>
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="onSubmit()"
+	[submitButtonIsDisabled]="isUpdateButtonDisabled"
+>
+	<ng-template #itemTemplate>
+		<hyr-nomination-form
+			(uploadStarted)="uploadStarted()"
+			(fileUpdated)="fileUpdated()"
+			[formGroup]="formGroup"
+			[nominatedCandidate]="nominatedCandidate"
+		></hyr-nomination-form>
+	</ng-template>
+</hyr-modal-wrapper>
