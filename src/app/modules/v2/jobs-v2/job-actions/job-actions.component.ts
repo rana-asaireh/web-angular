@@ -323,6 +323,17 @@ export class JobActionsComponent implements OnInit {
 			this.shareWithJobProvider();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.CLOSE_JOB) {
 			this.openCloseJobPostModal();
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB) {
+			this.clickedAction.emit({
+				jobPost: this.jobPost,
+				action: 'deleteJob',
+			});
+		} else if (action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB) {
+			this.clickedAction.emit({
+				jobPost: this.jobPost,
+				requestJob: false,
+				action: 'editJob',
+			});
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB) {
 			if (this.canAssignRecruiter) {
 				this.initApproverArr();
