@@ -32,6 +32,7 @@
 	(dropDownChanged)="countryChanged($event)"
 	(dropDownCleared)="countryCleared()"
 	[keyReference]="keyReference"
+	[isApiCallDisabled]="isApiCallDisabled"
 	[size]="size"
 ></hyr-dropdown-values-renderer>
 <hyr-dropdown-values-renderer
@@ -48,6 +49,7 @@
 	[optionsExist]="inputData?.dropdown_values_options_exist || false"
 	(dropDownChanged)="dropDownItemChanged($event, inputData)"
 	(dropdownScrolledToEnd)="dropdownScrolledToEnd.emit($event)"
+	[isApiCallDisabled]="isApiCallDisabled"
 	[size]="size"
 	(dropdownValueAssignedOnLoad)="dropdownValueAssignedOnLoadUpdated($event, inputData)"
 ></hyr-dropdown-values-renderer>
