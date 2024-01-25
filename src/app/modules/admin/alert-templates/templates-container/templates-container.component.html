@@ -65,7 +65,7 @@
 				<h5>{{ 'settings.email_templates.template_details' | translate }}</h5>
 			</ng-template>
 			<ng-template #itemTemplate>
-				<div *ngIf="isCustomTemplates" class="d-flex py-4">
+				<div *ngIf="isCustomTemplates" class="d-flex py-4 border-bottom mx-n3 px-3">
 					<hyr-dynamic-input-painter
 						[inputData]="name"
 						[formGroup]="formGroup"
@@ -78,7 +78,7 @@
 						class="col-12 col-md-6"
 					></hyr-dynamic-input-painter>
 				</div>
-				<ul ngbNav #nav="ngbNav" class="bg-white py-4 px-2 mx-n3 border-top border-bottom">
+				<ul ngbNav #nav="ngbNav" class="bg-white py-4 px-2 mx-n3 border-bottom">
 					<li ngbNavItem>
 						<a ngbNavLink class="text-heading pl-2">
 							{{ 'settings.email_templates.email_templates' | translate }}
