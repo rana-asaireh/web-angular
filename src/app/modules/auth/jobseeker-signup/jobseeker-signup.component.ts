@@ -7,7 +7,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { environment } from 'src/environments/environment';
 import { REDIRECT_AFTER_TIME, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { User, UserData } from '@shared/models/user.model';
+import { SignupData, User, UserData } from '@shared/models/user.model';
 
 @Component({
 	selector: 'hyr-jobseeker-signup',
@@ -15,7 +15,6 @@ import { User, UserData } from '@shared/models/user.model';
 	styleUrls: ['./jobseeker-signup.component.scss'],
 })
 export class JobseekerSignupComponent implements OnInit {
-	errorMsg = '';
 	isLoading = false;
 	registrationFormId: string | null = '';
 	registrationFormData: RegistrationForm | undefined;
@@ -58,6 +57,10 @@ export class JobseekerSignupComponent implements OnInit {
 			signupData.registration_form = this.registrationFormId;
 		}
 		signupData.uae_pass_token = this.route.snapshot.queryParams?.token;
+		this.encryptPasswords(signupData);
+	};
+
+	signupJobseeker(signupData: SignupData): void {
 		this.authService.signupJobseeker(signupData).subscribe(
 			(userData: UserData | User) => {
 				if ('token' in userData && userData?.token) {
@@ -81,12 +84,26 @@ export class JobseekerSignupComponent implements OnInit {
 					}, REDIRECT_AFTER_TIME);
 				}
 			},
-			error => {
+			() => {
 				this.isLoading = false;
-				this.errorMsg = error?.error?.message;
 			},
 		);
-	};
+	}
+
+	encryptPasswords(signupData: SignupData): void {
+		this.authService.getCryptoSettings().subscribe(encryptionSettings => {
+			signupData.password = this.authService.encryptValue({
+				value: signupData.password,
+				cryptoSettings: encryptionSettings,
+			});
+			signupData.password_confirmation = this.authService.encryptValue({
+				value: signupData.password_confirmation,
+				cryptoSettings: encryptionSettings,
+			});
+
+			this.signupJobseeker(signupData);
+		});
+	}
 
 	getRegistrationFormMainData(registrationFormId: string): void {
 		this.authService.getRegistrationFormMainData(registrationFormId).subscribe((data: RegistrationForm) => {

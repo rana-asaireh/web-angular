@@ -122,7 +122,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	interviewStage = false;
 	selectionActions: SelectionAction[] = [];
 	selectionBarInfo: { stage_id?: string; job_post?: string } = {};
-	jobApplicationInterview: { application: Applicant; activeInterview: boolean }[] = [];
 	searchData!: ElasticResponse;
 	selectedStageInUrl = '';
 	applicationsLimits = LIMIT_10;
@@ -300,9 +299,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 					this.applicationsLimits,
 				);
 			});
-		if (this.interviewStage) {
-			this.loadApplicationActiveInterview();
-		}
 	}
 
 	numberOfApplicationsToShow($event: any): void {
@@ -428,7 +424,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 				$event.selectionCriteria === BULK_FEEDBACK_SELECTION_CRITERIA.FILE_UPLOAD
 					? $event.file_upload_selected_applicantsIds
 					: this.selectedApplicantsIds,
-			all_applications: !!this.selectedAll,
+			all_applications: this.selectedAll,
 			search_query: this.searchQuery,
 			rejection_reason: $event.rejection_reason,
 			reason: $event.reason,
@@ -487,16 +483,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.setAllSelected(event?.checked || false);
 	}
 
-	loadApplicationActiveInterview(): void {
-		this.applicantsList?.docs.forEach((application: Applicant) => {
-			const activeInterview = this.loadActiveInterviewAndEvaluationResults(
-				application._id,
-				application.current_stage.stage._id,
-			);
-			this.jobApplicationInterview.push({ application, activeInterview });
-		});
-	}
-
 	setAllSelected(selected: boolean): void {
 		this.applicantsList?.docs.forEach((application: Applicant) => {
 			if (selected && !this.selectedAll) {
@@ -520,7 +506,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): boolean {
 		let hasActiveInterview = false;
 		this.talentAcquisitionService
-			.getInterviews({ active_interview: 'active' }, applicationId, '', stageId)
+			.getInterviews({}, applicationId, '', stageId)
 			.subscribe((activeInterview: any) => {
 				hasActiveInterview = this.filtersV2Service.formatElasticHits(activeInterview).docs.length;
 			});

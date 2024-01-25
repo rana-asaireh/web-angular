@@ -1,4 +1,4 @@
-import { URL_REGEX } from '@shared/constants/general';
+import { URL_REGEX } from '@shared/constants/regex';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { RegistrationFormStep } from '@shared/models/registration-form.model';
 import { generateDateObject } from '@shared/utilities/dates';

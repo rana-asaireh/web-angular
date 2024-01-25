@@ -382,9 +382,10 @@
 			[form]="form"
 			[stageClone]="formInitialValue?.stages_clone || []"
 			[stageList]="stageList"
-			[stageTemplate]="formInitialValue?.stage_template"
+			[stageTemplate]="stageTemplateId"
 			[numberOfApplications]="numberOfApplications"
 			(inviewsStagesChanged)="inviewsStagesChanged($event)"
+			(stageTemplateDeleted)="deleteStageTemplate()"
 			[canEditOnPublish]="canEditOnPublish"
 		></hyr-job-stage-list>
 	</div>

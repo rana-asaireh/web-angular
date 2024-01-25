@@ -48,7 +48,7 @@ import { ApplicationDetailService } from 'src/app/modules/admin/talent-acquisiti
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { RegistrationFormService } from 'src/app/modules/job-seeker/registration-form/services/registration-form.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
-import { JobExtraFieldInput } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { combineLatest, Observable } from 'rxjs';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
@@ -114,6 +114,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() canEditOnPublishChanged: EventEmitter<any> = new EventEmitter();
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
+	stageTemplateId = '';
 	keyReference = 0;
 	registrationFormsData: RegistrationForm[] = [];
 	recruitersList: AdminsList | null = null;
@@ -1666,6 +1667,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes?.formInitialValue?.currentValue) {
 			this.initializeInviewsData();
+			this.stageTemplateId = this.formInitialValue.stage_template;
 		}
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
 			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
@@ -3365,8 +3367,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	loadExtraFields(): void {
-		this.jobExtraFieldsService.findOne().subscribe(response => {
-			this.jobExtraFields = response?.job_extra_fields;
+		this.jobExtraFieldsService.getAll({ limit: 100 }).subscribe(response => {
+			this.jobExtraFields = response?.docs;
 		});
 	}
 
@@ -3511,5 +3513,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.extraDetailsFields[index] = field;
 			this.changeDetectorRef.detectChanges();
 		});
+	}
+
+	deleteStageTemplate(): void {
+		delete this.formInitialValue?.stage_template;
+		delete this.formInitialValue?.stages;
 	}
 }

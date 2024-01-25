@@ -120,3 +120,7 @@ export interface AgencyDocument {
 	description: string;
 	agency: string;
 }
+
+export interface AgencyDocuments extends PaginatedResponse {
+	docs: AgencyDocument[];
+}

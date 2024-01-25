@@ -26,7 +26,7 @@ import { JobPostSubmitService } from '../job-post-submit.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JobExtraFieldsService } from 'src/app/modules/admin/job-extra-fields/service/job-extra-fields.service';
-import { JobExtraFieldInput, JobExtraFieldsGroup } from '@shared/models/job-extra_fields.model';
+import { JobExtraFieldInput, JobExtraFields } from '@shared/models/job-extra-fields.model';
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
 	INACTIVE_INVIEWS_ACCOUNT,
@@ -184,9 +184,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
-			this.jobExtraFieldsService.findOne(),
+			this.jobExtraFieldsService.getAll({ limit: 100 }),
 		]).subscribe(
-			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsGroup]) => {
+			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFields]) => {
 				this.orgStructureList = currentUserOrgStructures.docs;
 				this.admins = admins;
 				// if id passed, then we are editing job post
@@ -238,11 +238,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 										if (this.isFullDetails) {
 											if (response?.job_extra_fields?.length) {
 												this.fillExtraFieldsValuesFromResponse(
-													jobExtraFieldsGroup?.job_extra_fields,
+													jobExtraFields.docs,
 													response?.job_extra_fields,
 												);
 											} else {
-												this.jobExtraFields = jobExtraFieldsGroup?.job_extra_fields || [];
+												this.jobExtraFields = jobExtraFields.docs;
 											}
 										}
 										setTimeout(() => {
@@ -703,8 +703,8 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		// when full details button is clicked => new job post => load website settings
 		this.getWebsiteSettings();
 		if (!this.jobExtraFields.length) {
-			this.jobExtraFieldsService.findOne().subscribe((extraFields: JobExtraFieldsGroup) => {
-				this.jobExtraFields = extraFields?.job_extra_fields || [];
+			this.jobExtraFieldsService.getAll({ limit: 1000 }).subscribe((extraFields: JobExtraFields) => {
+				this.jobExtraFields = extraFields?.docs || [];
 			});
 		}
 	}

@@ -1,25 +1,27 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { UserData, User, EncryptedUserData, UaePassUser } from '@shared/models/user.model';
+import { CryptoSettings, EncryptedUserData, UaePassUser, User, UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
-import { throwError } from 'rxjs';
 import * as crypto from 'crypto';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { Router } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { InactivityService } from '@shared/services/inactivity.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AuthService {
+	websiteSettings!: WebsiteSettings;
 	httpOptions = {
 		headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 	};
@@ -36,6 +38,8 @@ export class AuthService {
 		private localStorageService: LocalStorageService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private inactivityService: InactivityService,
 	) {}
 
 	/**
@@ -472,8 +476,7 @@ export class AuthService {
 
 	//Prepare the data after recieve the token and load as how the system need the data recieved
 	prepareUserData(data: any): UserData {
-		const userData = JSON.parse(this.decrypt(data.user));
-		data.user = userData;
+		data.user = JSON.parse(this.decrypt(data.user));
 		return data;
 	}
 
@@ -530,6 +533,13 @@ export class AuthService {
 	onLoginPassed(returnUrl?: string): void {
 		this.notificationService.initializeSocket();
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+			if (settings.token_refresh_enabled) {
+				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+				this.inactivityService.clickListening(settings.token_expiry_time);
+				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
+			}
+		});
 		if (returnUrl) {
 			this.router.navigate([returnUrl]).then(
 				success => {
@@ -546,7 +556,11 @@ export class AuthService {
 		}
 		if (routeToRedirect) {
 			this.localStorageService.removeSessionStorageItem('routeToRedirect');
-			this.router.navigateByUrl(routeToRedirect);
+			this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
+				if (!isRedirectSuccessful) {
+					this.navigateToDefaultPage();
+				}
+			});
 		}
 	}
 
@@ -579,5 +593,20 @@ export class AuthService {
 				return userData;
 			}),
 		);
+	}
+
+	getCryptoSettings(): Observable<CryptoSettings> {
+		return this.http.get<CryptoSettings>(apiPaths.auth.getCryptoSettings);
+	}
+
+	encryptValue(data: { value: string; cryptoSettings: CryptoSettings }): string {
+		return crypto
+			.publicEncrypt(
+				{
+					key: Buffer.from(data.cryptoSettings.public_key).toString(),
+				},
+				Buffer.from(data.value, 'utf-8'),
+			)
+			.toString('base64');
 	}
 }

@@ -209,6 +209,19 @@
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="disableRefresherToken"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						*ngIf="formGroup.value?.token_refresh_enabled"
+						[formGroup]="formGroup"
+						[inputData]="defaultNumberOfTimeTokenExpired"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_application' | translate }}:</h6>
@@ -357,6 +370,26 @@
 				*ngIf="formGroup.value.internal_database"
 				class="d-flex w-100"
 				[inputData]="performanceMeasurementEnabled"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideJobsFilterFromCandidateSide"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideJobsFromCandidateSide"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="jobSuggestions"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideMyJobsFromCandidateSide"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
 			<div class="d-flex flex-column align-items-start">
@@ -523,7 +556,7 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="evaluationFormScore"
-					(dropDownChanged)="evaluationformScoreUpdated($event)"
+					(dropDownChanged)="evaluationFormScoreUpdated($event)"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="d-flex w-100 my-3">

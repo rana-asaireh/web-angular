@@ -137,6 +137,7 @@
         "show_gulf_icon": "مشاركة عبر نوكري غلف ",
         "targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
         "performance_measurement_enabled": "تفعيل قياس الأداء",
+        "hide_jobs_filter_from_candidate_side": "إخفاء فلترة الوظائف من جانب المرشح",
         "internal_database": "قاعدة البيانات الداخلية",
         "can_see_all_uploaded_documents": "يستطيع رؤية جميع المستندات المرفوعة",
         "google_meet": "جوجل ميت",
@@ -202,6 +203,11 @@
         "upload_cv_educational_qualification_required":" تحميل السيرة الذاتية - المؤهل التعليمي مطلوب",
         "upload_cv_years_of_experience_required":"تحميل السيرة الذاتية - سنوات الخبرة مطلوبة",
         "upload_cv_expected_salary_percentage_range_enabled":"تحميل السيرة الذاتية - تفعيل نطاق نسبة الراتب الشهري المتوقع",
-        "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة"
+        "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة",
+        "hide_jobs_from_candidate_side":"إخفاء الوظائف من جانب المرشح",
+        "show_job_suggestions":"اظهار الوظائف المقترحة",
+        "hide_my_jobs_from_candidate_side":"اخفاء وظائفي من جهة الباحثين عن عمل",
+         "session_timeout_controls":"تسجيل الخروج التلقائي بعد انتهاء الجلسة",
+         "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق"
     }
 }

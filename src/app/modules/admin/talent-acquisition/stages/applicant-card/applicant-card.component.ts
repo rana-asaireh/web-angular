@@ -23,7 +23,6 @@ import { TagsService } from 'src/app/modules/job-seeker/profile/profile-componen
 })
 export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() applicantData!: Applicant;
-	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];

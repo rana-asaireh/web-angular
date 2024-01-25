@@ -6,6 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { InactivityService } from '@shared/services/inactivity.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -20,6 +21,7 @@ export class AppComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
 		private phoneInputService: PhoneInputService,
+		private inactivityService: InactivityService,
 	) {}
 
 	ngOnInit(): void {
@@ -37,10 +39,10 @@ export class AppComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
 			this.currentUserService.defaultLanguage = settings.default_language;
+			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 			if (settings.head_scripts) {
 				const fragment = document.createRange().createContextualFragment(settings.head_scripts);
 				document.getElementsByTagName('head')[0].prepend(fragment);
@@ -52,6 +54,11 @@ export class AppComponent implements OnInit {
 			const cachedCountryCode = localStorage.getItem('countryCode');
 			if (!cachedCountryCode) {
 				this.checkCountryCodeFromCookies();
+			}
+			if (settings.token_refresh_enabled && this.currentUserService.isCurrentUserLoggedIn()) {
+				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+				this.inactivityService.clickListening(settings.token_expiry_time);
+				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
 			}
 		});
 	}
@@ -68,13 +75,12 @@ export class AppComponent implements OnInit {
 		this.phoneInputService.lookupCurrentCountry().subscribe(
 			(result: { country: string }) => {
 				localStorage.setItem('countryCode', result.country);
+				this.phoneInputService.countyCodeObservable$.next(true);
 			},
-			error => {
-				if (
-					error?.error?.error?.title === 'Rate limit exceeded' &&
-					this.websiteSettings?.phone_default_country
-				) {
+			() => {
+				if (this.websiteSettings?.phone_default_country) {
 					localStorage.setItem('countryCode', this.websiteSettings?.phone_default_country?.iso_code || '');
+					this.phoneInputService.countyCodeObservable$.next(true);
 				}
 			},
 		);
