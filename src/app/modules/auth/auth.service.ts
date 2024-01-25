@@ -15,6 +15,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { Router } from '@angular/router';
+import { getAlpha } from '@shared/utilities/url';
 
 @Injectable({
 	providedIn: 'root',
@@ -520,7 +521,9 @@ export class AuthService {
 	}
 
 	uaePassLogout(websiteSettings: WebsiteSettings): void {
-		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
+		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${
+			window.location.origin + getAlpha()
+		}/auth`;
 	}
 
 	onLoginPassed(returnUrl?: string): void {
