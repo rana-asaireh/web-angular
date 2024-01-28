@@ -234,13 +234,6 @@ export class DynamicDocumentService {
 								name: '${Logo}',
 								value: `<img src="${logoFullPath}" alt="company logo"/>`,
 							},
-							{
-								name: '${interviewers_list}',
-								value:
-									application?.interview?.interviewers
-										.map(obj => obj?.interviewer?.full_name)
-										.join(', ') || '',
-							},
 						];
 
 						if (currentStage) {

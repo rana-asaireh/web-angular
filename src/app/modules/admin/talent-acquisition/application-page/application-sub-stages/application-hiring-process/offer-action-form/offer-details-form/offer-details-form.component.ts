@@ -248,7 +248,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				},
 			};
 		}
-
 		const currentStageIndex = this.jobPost.stages_clone?.findIndex(
 			(stageClone: Stage) => stageClone._id === this.application.current_stage?.stage?._id,
 		);
@@ -1441,7 +1440,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${interviewers_list}',
-				value: this.application?.interview?.interviewers.map(obj => obj?.interviewer?.full_name) || '',
+				value: this.getInterviewersList(),
 			},
 		];
 
@@ -1470,6 +1469,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 		});
 		return highestEducationalInformation;
+	}
+
+	getInterviewersList() {
+		let interviewersInformationTable = `<table class="main-table"><tbody> <th ${
+			this.cellBorder
+		}>${this.translateService.instant('talent_acquisition.list_of_interviewers')}</th>`;
+		this.application?.interview?.interviewers.forEach(obj => {
+			interviewersInformationTable += `<tr ${this.cellBorder}><td>${obj?.interviewer?.full_name || ''}</td></tr>`;
+		});
+		interviewersInformationTable += '</tbody></table>';
+		return interviewersInformationTable;
 	}
 
 	getOrgStructureUnit(language?: string): string {
