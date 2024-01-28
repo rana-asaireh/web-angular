@@ -768,7 +768,6 @@
         "set_reminder_v2":"Set Reminder",
         "update_reminder_v2": "Update Reminder",
         "reset_all": "Reset All",
-        "no_skills_available":"No Skills Available",
-        "more_skills":"More Skills"
+        "no_skills_available":"No Skills Available"
     }
 }

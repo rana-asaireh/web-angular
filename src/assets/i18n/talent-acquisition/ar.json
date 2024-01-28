@@ -762,7 +762,6 @@
          "set_reminder_v2":"اضافة تذكير",
          "update_reminder_v2": "تحديث التذكير",
          "reset_all": "اعادة ضبط جميع الخيارات",
-         "no_skills_available":"لا توجد مهارات متاحة",
-         "more_skills":"المزيد من المهارات"
+         "no_skills_available":"لا توجد مهارات متاحة"
         }
 }
