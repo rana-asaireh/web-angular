@@ -15,7 +15,8 @@
 					</div>
 					<div>
 						<p class="border-bottom pb-3 font-weight-bold">
-							{{ 'settings.reminders.will_start_before' | translate }}
+							<span class="mr-1">{{ 'settings.reminders.will_start' | translate }}</span>
+							<span>{{ 'settings.reminders.' + selectedAction?.when | translate }}</span>
 						</p>
 						<div class="row row-gap-2 no-gutters d-flex mt-1 w-100">
 							<div class="col-12 col-md-6 pr-1">
