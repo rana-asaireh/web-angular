@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FormGroup } from '@angular/forms';
@@ -66,8 +66,10 @@ export class SmsEditorFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	ngOnChanges(): void {
-		this.fillFormData();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.smsData?.currentValue || changes.selectedLanguage?.currentValue) {
+			this.fillFormData();
+		}
 	}
 
 	fillFormData(): void {
