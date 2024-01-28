@@ -10,15 +10,15 @@
 	</div>
 
 	<div class="d-flex flex-column align-items-end x-n1 mt-1 mt-md-0">
-		<hyr-button
-			*ngIf="showActions"
-			icon="ri-more-2-fill"
-			type="btn-outline-dark"
-			size="btn-sm"
-			[isIconBold]="true"
-			(clicked)="openModal()"
+		<hyr-nominated-candidate-actions
+			[nominatedCandidate]="nominatedCandidate"
+			[jobPostId]="jobPostId"
+			[websiteSettings]="websiteSettings"
+			(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
+			(nominatedCandidateInvited)="nominatedCandidateInvited.emit()"
 		>
-		</hyr-button>
+		</hyr-nominated-candidate-actions>
+
 		<span class="text-success font-weight-bold mt-2" *ngIf="nominatedCandidate.applied">
 			{{ 'man_power_plan.applied' | translate }}
 		</span>
