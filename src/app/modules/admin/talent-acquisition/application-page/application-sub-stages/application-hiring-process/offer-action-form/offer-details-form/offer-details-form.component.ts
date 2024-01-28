@@ -1440,7 +1440,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${interviewers_list}',
-				value: this.getInterviewersList(),
+				value:
+					this.application?.interview?.interviewers.map(obj => obj?.interviewer?.full_name).join(' , ') || '',
 			},
 		];
 
@@ -1469,17 +1470,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			}
 		});
 		return highestEducationalInformation;
-	}
-
-	getInterviewersList() {
-		let interviewersInformationTable = `<table class="main-table"><tbody> <th ${
-			this.cellBorder
-		}>${this.translateService.instant('talent_acquisition.list_of_interviewers')}</th>`;
-		this.application?.interview?.interviewers.forEach(obj => {
-			interviewersInformationTable += `<tr ${this.cellBorder}><td>${obj?.interviewer?.full_name || ''}</td></tr>`;
-		});
-		interviewersInformationTable += '</tbody></table>';
-		return interviewersInformationTable;
 	}
 
 	getOrgStructureUnit(language?: string): string {
