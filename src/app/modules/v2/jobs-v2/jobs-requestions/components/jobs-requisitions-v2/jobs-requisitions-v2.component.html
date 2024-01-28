@@ -155,8 +155,6 @@
 							<hyr-job-post-pretty-status
 								[status]="jobPost?.latest_status?.status"
 								[showInRow]="true"
-								[canSetColor]="false"
-								[setStatusBold]="true"
 								[reason]="
 									jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_REJECTED
 										? jobPost?.latest_status?.reason

@@ -14,9 +14,6 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	@Input() reason?: string;
 	@Input() showInRow = false;
 	@Input() showLeftLabel = true;
-	@Input() canSetColor = true;
-	@Input() showRightLabel = true;
-	@Input() setStatusBold = false;
 	statusTextArr: string[] = [];
 	statusClass = '';
 
@@ -37,10 +34,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 			this.status?.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()]?.name ||
 			this.status?.name;
 		this.statusTextArr = currentStatusText ? currentStatusText.split(' - ') : [];
-
-		if (this.canSetColor) {
-			this.setStatusClass();
-		}
+		this.setStatusClass();
 	}
 
 	setStatusClass(): void {
@@ -48,11 +42,15 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 		if (!originalStatusText) {
 			return;
 		}
-		if (originalStatusText[1] === 'Pending') {
+		if (originalStatusText[1] === 'Pending' || originalStatusText[1] === 'On Hold') {
 			this.statusClass = 'text-warning';
 		} else if (originalStatusText[1] === 'Approved' || originalStatusText[1] === 'Active') {
 			this.statusClass = 'text-success';
-		} else if (originalStatusText[1] === 'Rejected' || originalStatusText[1] === 'Expired') {
+		} else if (
+			originalStatusText[1] === 'Rejected' ||
+			originalStatusText[1] === 'Expired' ||
+			originalStatusText[1] === 'Cancelled'
+		) {
 			this.statusClass = 'text-danger';
 		} else {
 			this.statusClass = 'text-headings opacity-3';
