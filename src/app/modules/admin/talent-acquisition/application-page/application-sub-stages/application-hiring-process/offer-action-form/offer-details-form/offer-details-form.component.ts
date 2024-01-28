@@ -1439,6 +1439,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						?.national_id_or_passport_text_input ||
 					'',
 			},
+			{
+				name: '${interviewers_list}',
+				value: this.application?.interview?.interviewers.map(obj => obj?.interviewer?.full_name) || '',
+			},
 		];
 
 		if (offer) {
