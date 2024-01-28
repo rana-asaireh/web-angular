@@ -308,7 +308,6 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			centered: true,
 			scrollable: true,
 			size: 'xl',
-			windowClass: 'modal-dialog-scrollable',
 		});
 		modal.componentInstance.categories = evaluationForm?.categories;
 		modal.componentInstance.markingCriteria = evaluationForm?.evaluation_marking_criteria;

@@ -6,7 +6,7 @@
 
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
-			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap">
+			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap flex-md-nowrap">
 				<div class="mb-3 mb-md-0">
 					<div class="p-2 rounded border d-flex justify-content-center align-items-center logo-container">
 						<hyr-logo
@@ -19,7 +19,7 @@
 						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
 					</div>
 					<div
-						class="mb-2 font-weight-bolder fs-24 text-truncate-one-line text-wrap"
+						class="mb-2 font-weight-bolder fs-24 text-wrap"
 						[ngbTooltip]="jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title"
 						placement="top"
 					>
@@ -48,13 +48,7 @@
 						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
 					</div>
 					<div
-						*ngIf="
-							(!canApply &&
-								(!currentUserService.isCurrentUserLoggedIn() ||
-									(!jobDetails?.applied &&
-										currentUserService.getUserType() === USER_TYPES.JOB_SEEKER))) ||
-							canShowDetails
-						"
+						*ngIf="canShowJobStatus"
 						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-2"
 						[ngClass]="jobDetails?.latest_status?.status?.name?.split(' - ')?.[1] === 'Active' ? 'bg-success-100' : 'bg-danger-100'"
 					>
@@ -104,7 +98,7 @@
 				</div>
 
 				<div
-					class="d-flex flex-column flex-md-row justify-content-center gap-1 flex-wrap"
+					class="d-flex flex-column flex-md-row justify-content-center gap-1 flex-wrap flex-md-nowrap"
 					*ngIf="canShowDetails"
 				>
 					<div
@@ -142,7 +136,12 @@
 								{{ 'man_power_plan.date_published' | translate }}
 							</div>
 							<span class="text-color">
-								<hyr-date [date]="jobDetails?.publishing_date" formatType="date"></hyr-date>
+								<hyr-date
+									*ngIf="jobDetails?.publishing_date"
+									[date]="jobDetails?.publishing_date"
+									formatType="date"
+								></hyr-date>
+								<span *ngIf="!jobDetails?.publishing_date">{{ 'others.not_found' | translate }} </span>
 							</span>
 						</div>
 					</div>
@@ -194,8 +193,13 @@
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
 								<span
+									*ngIf="jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post"
 									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}</span
 								>
+								<span
+									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post)"
+									>{{ 'others.not_found' | translate }}
+								</span>
 							</div>
 						</div>
 					</div>
@@ -231,7 +235,7 @@
 			<hyr-primary-card-wrapper [showHeader]="false">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">
-						{{ 'man_power_plan.hiring_managers' | translate }}
+						{{ 'man_power_plan.hiring_managers_v2' | translate }}
 					</div>
 					<div *ngIf="hiringManagers?.length" class="py-1">
 						<hyr-name-container background="bg-success-100" [names]="hiringManagers"> </hyr-name-container>
@@ -318,7 +322,7 @@
 									class="col d-flex flex-column align-items-center justify-content-center benefit-item border p-4 rounded"
 									*ngFor="let benefit of jobDetails?.extra_details?.benefits; let last = last"
 								>
-									<div class="mb-3 benefit-icon" *ngIf="benefit.icon">
+									<div class="mb-3 benefit-icon" *ngIf="benefit.icon && !benefit.imageLoadError">
 										<img
 											draggable="false"
 											[src]="
@@ -330,6 +334,16 @@
 											alt=""
 											(error)="benefit.imageLoadError = true"
 										/>
+									</div>
+									<div
+										*ngIf="benefit.icon && benefit.imageLoadError"
+										class="benefit-icon d-flex justify-content-center align-items-center mb-3"
+									>
+										<i
+											[ngClass]="['ri-user-2-fill']"
+											[class.font-weight-bolder]="true"
+											class="fs-30 text-primary"
+										></i>
 									</div>
 									<div class="text-color text-center">
 										{{ benefit.job_post }}

@@ -1,10 +1,10 @@
-<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
-	<ng-template #itemTemplate>
+<hyr-primary-card-wrapper [showHeader]="true" [withH100]="true">
+	<ng-template #headerTemplate>
 		<div
-			class="d-flex flex-column justify-content-between h-100 py-2 py-lg-3 cursor-pointer text-capitalize"
+			class="d-flex flex-column justify-content-between h-100 cursor-pointer text-capitalize"
 			(click)="navigateToJobDetails()"
 		>
-			<div class="d-flex justify-content-between no-gutters px-2 px-lg-3">
+			<div class="d-flex justify-content-between no-gutters">
 				<div class="d-flex flex-column pr-2">
 					<div class="border-gray-light rounded fit-height-content fit-width-content">
 						<div *ngIf="!logoError && logo" class="logo rounded p-1">
@@ -143,58 +143,59 @@
 					<span class="text-color fs-14">{{ 'job_seeker.matching_score' | translate }}</span>
 				</div>
 			</div>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="w-100 d-flex align-items-center">
+			<hyr-button
+				type="btn-outline-dark"
+				icon="ri-share-forward-line"
+				(click)="openSocialSharePopup($event)"
+				*ngIf="!isAllShareOptionsOff"
+			>
+			</hyr-button>
 
-			<div class="w-100 d-flex align-items-center px-2 px-lg-3 pt-2 pt-lg-3 mt-2 mt-lg-3 border-top">
-				<hyr-button
-					type="btn-outline-dark"
-					icon="ri-share-forward-line"
-					(click)="openSocialSharePopup($event)"
-					*ngIf="!isAllShareOptionsOff"
-				>
-				</hyr-button>
+			<hyr-button
+				[label]="isApplied ? 'job_seeker.applied_v2' : 'job_seeker.view_and_apply_v2'"
+				[icon]="isApplied ? 'ri-checkbox-circle-fill' : ''"
+				[type]="isApplied ? 'btn-secondary' : 'btn-primary'"
+				[routerLink]="'/jobs/details/' + jobPost._id"
+				class="mx-2"
+			>
+			</hyr-button>
 
-				<hyr-button
-					[label]="isApplied ? 'job_seeker.applied_v2' : 'job_seeker.view_and_apply_v2'"
-					[icon]="isApplied ? 'ri-checkbox-circle-fill' : ''"
-					[type]="isApplied ? 'btn-secondary' : 'btn-primary'"
-					[routerLink]="'/jobs/details/' + jobPost._id"
-					class="mx-2"
-				>
-				</hyr-button>
+			<!-- <div
+                class="ml-auto d-flex flex-column"
+                *ngIf="
+                    jobPost?.hidden_fields?.monthly_salary_range &&
+                        !websiteSettingsService.isHiddenField('monthly_salary_range');
+                    else no_salary
+                "
+            >
+                <div class="d-flex align-items-baseline justify-content-end fs-14">
+                    <span class="font-weight-bold">
+                        {{ jobPost?.extra_details?.salary_currency?.abbreviation }}
+                    </span>
+                    <span class="font-weight-bold mx-1">{{ monthlySalaryRange }}</span>
+                    <span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
+                </div>
 
-				<!-- <div
-					class="ml-auto d-flex flex-column"
-					*ngIf="
-						jobPost?.hidden_fields?.monthly_salary_range &&
-							!websiteSettingsService.isHiddenField('monthly_salary_range');
-						else no_salary
-					"
-				>
-					<div class="d-flex align-items-baseline justify-content-end fs-14">
-						<span class="font-weight-bold">
-							{{ jobPost?.extra_details?.salary_currency?.abbreviation }}
-						</span>
-						<span class="font-weight-bold mx-1">{{ monthlySalaryRange }}</span>
-						<span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
-					</div>
-
-					<div
-						*ngIf="convertedMonthlySalaryRange"
-						class="d-flex align-items-baseline justify-content-end fs-14"
-					>
-						<span class="font-weight-bold">
-							{{ jobPost?.extra_details?.converted_currency }}
-						</span>
-						<span class="font-weight-bold mx-1">{{ convertedMonthlySalaryRange }}</span>
-						<span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
-					</div>
-				</div> -->
-				<ng-template #no_salary>
-					<span class="fs-14 font-weight-bold ml-auto">
-						{{ 'others.not_found' | translate }}
-					</span>
-				</ng-template>
-			</div>
+                <div
+                    *ngIf="convertedMonthlySalaryRange"
+                    class="d-flex align-items-baseline justify-content-end fs-14"
+                >
+                    <span class="font-weight-bold">
+                        {{ jobPost?.extra_details?.converted_currency }}
+                    </span>
+                    <span class="font-weight-bold mx-1">{{ convertedMonthlySalaryRange }}</span>
+                    <span class="fs-12 text-color">/ {{ 'job_seeker.month' | translate }}</span>
+                </div>
+            </div> -->
+			<ng-template #no_salary>
+				<span class="fs-14 font-weight-bold ml-auto">
+					{{ 'others.not_found' | translate }}
+				</span>
+			</ng-template>
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>

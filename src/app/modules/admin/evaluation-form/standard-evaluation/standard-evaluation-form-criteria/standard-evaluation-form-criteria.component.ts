@@ -126,7 +126,7 @@ export class StandardEvaluationFormCriteriaComponent implements OnInit {
 					label:
 						(!this.hideQuestionWeight
 							? this.convertScore.transform(markingCriterion.value, this.evaluationFormScore) +
-							  (this.evaluationFormScore === 100 ? ' % ' : ' ')
+							  (this.evaluationFormScore === 100 ? '% ' : ' ')
 							: '') + markingCriterion.name,
 				};
 			});

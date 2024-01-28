@@ -18,7 +18,7 @@
 			[currentStageName]="currentStageName"
 			[pageActions]="PUBLIC_PAGE_ACTIONS"
 			[offerStage]="offerStage"
-			[websiteSettings]="websiteSettings"
+			[showJustLastOrgUnit]="showJustLastOrgUnit"
 			(actionClicked)="setVariablesFromRouter()"
 		></hyr-shared-action-data>
 	</div>
@@ -34,7 +34,7 @@
 		</span>
 	</div>
 	<div
-		class="col-lg-8 d-flex justify-content-end mt-5"
+		class="d-flex justify-content-end mt-2"
 		*ngIf="
 			showPublicAction &&
 			actionType === PUBLIC_PAGE_ACTIONS.PROFILE_ACTION &&

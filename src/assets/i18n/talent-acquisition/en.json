@@ -155,7 +155,7 @@
         "add_tags_key_new": "Add Tags",
         "show_history": "Show History",
         "add_new_folder":"Add New Folder",
-        "folder_name": "Folder Name",
+        "folder_name_v1": "Folder Name",
         "save": "Save",
         "no_folder_was_selected": "No folder was selected",
         "folder_added_successfully": "Folder added successfully",
@@ -300,6 +300,7 @@
         "fixed": "Fixed",
         "calender": "Calender",
         "interview_date_and_time": "Interview date and time",
+        "date_and_time": "Date & Time",
         "invite_candidate": "Invite candidate",
         "profile_shared_with_hiring_managers": "profile shared with hiring managers",
         "on": "on",
@@ -425,7 +426,7 @@
         "rate": "Rate",
         "open_interview_date_time": "Open interview date time popup",
         "shared_profiles": "Shared profiles",
-        "interviewer": "Interviewer(s)",
+        "interviewer_v2": "Interviewer(s)",
         "filter_by": "Filter By",
         "all": "All",
         "scheduled": "Scheduled",
@@ -639,7 +640,6 @@
         "accept_reason": "Acceptance Reason",
         "view_profile_and_take_action": "View profile & take action",
         "view_uploaded_documents": "View Uploaded Documents",
-        "candidate_applied_to_job": "{{candidate_name}} Applied for the position of {{job_title}}",
         "put":"Put",
         "on_hold":"On hold",
         "cancelled":"Cancelled",
@@ -764,6 +764,10 @@
         "recruiter(s)":"Recruiter(s)",
         "last_seen_key": "Last Seen",
         "passcode":"passcode",
-        "interview_time_confirmation": "Interview Time Confirmation"
+        "interview_time_confirmation": "Interview Time Confirmation",
+        "set_reminder_v2":"Set Reminder",
+        "update_reminder_v2": "Update Reminder",
+        "reset_all": "Reset All"
+
     }
 }

@@ -1,9 +1,9 @@
 @import 'src/app/styles/variables';
 .active {
-	background-color: var(--primary);
+	background-color: var(--primary-100);
 	color: $white !important;
 	#icon {
-		background-color: var(--primary) !important;
+		background-color: var(--primary-100) !important;
 		filter: brightness(1.2);
 	}
 }

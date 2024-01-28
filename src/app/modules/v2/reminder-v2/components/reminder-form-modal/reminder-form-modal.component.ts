@@ -33,7 +33,7 @@ export class ReminderFormModalComponent implements OnInit {
 	actionsList: ReminderActionModel[] = [];
 	language = LANGUAGE.EN;
 	isLoading = false;
-	modalSchema: ModalWrapper = { title: 'settings.reminders.set_interview_reminder' };
+	modalSchema!: ModalWrapper;
 
 	action: DynamicInput = {
 		key: 'action',
@@ -142,6 +142,10 @@ export class ReminderFormModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.modalSchema = {
+			title: this.reminderId ? 'settings.reminders.update_reminder_v2' : 'settings.reminders.set_reminder',
+			submitLabel: this.reminderId ? 'others.save_changes' : 'others.submit',
+		};
 		this.fillFormData();
 	}
 

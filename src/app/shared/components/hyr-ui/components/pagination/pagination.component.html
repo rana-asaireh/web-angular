@@ -8,6 +8,7 @@
 		aria-label="Custom pagination"
 		[maxSize]="window.innerWidth <= BREAK_POINTS.lg ? (window.innerWidth <= BREAK_POINTS.md ? 3 : 5) : maxSize"
 		[size]="size"
+		[rotate]="true"
 	>
 		<ng-template ngbPaginationPrevious
 			><span class="d-none d-lg-block">{{ 'others.previous' | translate }}</span>

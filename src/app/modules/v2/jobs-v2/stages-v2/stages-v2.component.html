@@ -70,7 +70,7 @@
 		</ng-template>
 	</hyr-offcanvas-wrapper>
 
-	<div *ngIf="!applicantsList" class="col-lg-9">
+	<div *ngIf="!applicantsList" class="col-lg-12">
 		<hyr-spinner></hyr-spinner>
 	</div>
 
@@ -141,9 +141,11 @@
 				class="w-lg-100"
 			></hyr-applicants-top-bar>
 		</div>
-		<div class="bg-white p-4" *ngIf="questionnaireFilters?.filters?.length">
+		<div class="bg-white p-4 mb-3" *ngIf="questionnaireFilters?.filters?.length">
 			<div class="d-flex flex-wrap bg-primary-20 p-3 gap-1 mb-3 rounded-lg">
-				<p class="m-0 font-weight-bolder">{{ 'settings.job_questions.job_questionnaire_name' | translate }}:</p>
+				<p class="m-0 font-weight-bolder">
+					{{ 'settings.job_questions.job_questionnaire_name_v1' | translate }}:
+				</p>
 				<p class="m-0">{{ questionnaireFilters?.name }}</p>
 			</div>
 			<div class="d-flex flex-column flex-wrap gap-2">

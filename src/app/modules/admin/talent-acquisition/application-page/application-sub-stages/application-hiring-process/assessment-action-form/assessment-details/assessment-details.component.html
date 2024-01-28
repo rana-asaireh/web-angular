@@ -51,7 +51,8 @@
 					<p class="mb-0 fs-14">{{ 'talent_acquisition.status' | translate }}</p>
 				</div>
 				<div
-					class="d-flex flex-column align-items-center justify-content-center bg-success-30 rounded-lg py-2 px-3"
+					class="d-flex flex-column align-items-center justify-content-center rounded-lg py-2 px-3"
+					[ngClass]="getResultBackgroundClass()"
 				>
 					<h5 [ngClass]="getResultClass()">
 						{{ assessment.total_score }} / {{ assessment.assessment?.score }}

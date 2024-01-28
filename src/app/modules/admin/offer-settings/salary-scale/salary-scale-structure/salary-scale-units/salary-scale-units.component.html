@@ -5,6 +5,7 @@
 				<hyr-shared-filters
 					(formSubmitted)="searchSubmitted()"
 					[form]="form"
+					class="w-lg-100"
 					[filter]="selectedFilter"
 				></hyr-shared-filters>
 				<hyr-back size="btn-lg" class="w-lg-100"></hyr-back>
@@ -15,7 +16,9 @@
 	<div class="mb-4">
 		<hyr-primary-card-wrapper [showHeader]="false">
 			<ng-template #itemTemplate>
-				<div class="d-flex flex-wrap justify-content-between align-items-md-center gap-1">
+				<div
+					class="d-flex flex-wrap flex-xl-nowrap justify-content-between align-items-center align-items-xl-baseline gap-1 row-gap-2"
+				>
 					<hyr-secondary-stepper
 						[clickable]="true"
 						[highlightedStep]="selectedLevelIndex"
@@ -32,9 +35,10 @@
 						[isIconBold]="true"
 						routerLink="/admin/offer-settings/salary-scale/structure"
 						label="others.edit"
-						hideLabelOn="min-lg-d-none"
-						class="w-lg-100"
-						blockOn="lg"
+						hideLabelOn="min-xl-d-none"
+						class="w-xl-100"
+						blockOn="xl"
+						[block]="true"
 					>
 					</hyr-button>
 				</div>
@@ -49,7 +53,7 @@
 		<hyr-button
 			size="btn-lg"
 			icon="ri-add-circle-fill"
-			label="settings.offer_settings.add_units"
+			label="others.create_new_v2"
 			class="w-sm-100"
 			blockOn="sm"
 			(clicked)="openCreateModal()"
@@ -60,7 +64,7 @@
 
 	<div class="d-flex flex-wrap mx-n2">
 		<div class="col-12 col-md-6 p-2" *ngFor="let unit of units?.docs">
-			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+			<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<hyr-list-card
 						[label]="unit.name"

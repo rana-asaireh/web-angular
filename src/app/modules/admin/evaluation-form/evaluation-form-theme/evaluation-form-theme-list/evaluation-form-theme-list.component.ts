@@ -86,7 +86,6 @@ export class EvaluationFormThemeListComponent implements OnInit {
 					centered: true,
 					scrollable: true,
 					size: 'xl',
-					windowClass: 'modal-dialog-scrollable',
 				});
 				modal.componentInstance.content = layout.content;
 				modal.componentInstance.categories = this.evaluationFormThemeService.generatePreviewLayoutCategories();

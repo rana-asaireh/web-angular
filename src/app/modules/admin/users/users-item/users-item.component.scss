@@ -1,8 +1,9 @@
 @import 'variables.scss';
 
 .user-image-container {
-	width: 72px;
-	height: 58px;
+	width: 70px;
+	height: 70px;
+	flex: 0 0 auto;
 	img {
 		object-fit: cover;
 	}
@@ -14,5 +15,4 @@
 }
 .item {
 	min-height: 2.2rem;
-	// max-width: 250px;
 }

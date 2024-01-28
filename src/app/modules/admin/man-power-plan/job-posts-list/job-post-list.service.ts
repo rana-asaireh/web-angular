@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
-import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { FinalApprovers, JobPost, JobPostGETModel, JobPostsTitlesList } from '@shared/models/job-post.model';
 import { JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -57,8 +57,6 @@ export class JobPostListService {
 			icon: 'ri-send-plane-2-fill',
 			isMainActionButton: true,
 		},
-		{ key: JOB_POST_ITEM_ACTIONS.DELETE_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
-		{ key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB, roles: [FIXED_ROLES.hiring_manager.key] },
 		{
 			key: JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY,
 			label: 'man_power_plan.share_with_agency',
@@ -142,6 +140,25 @@ export class JobPostListService {
 			roles: [FIXED_ROLES.recruiter.key],
 			icon: 'ri-briefcase-2-fill',
 		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.DELETE_JOB,
+			label: 'settings.dropdown_values.delete',
+			confirmationLabel: 'man_power_plan.re_request_job_post_confirmation',
+			icon: 'ri-delete-bin-line',
+			color: 'text-danger',
+			type: 'btn-outline-danger',
+			roles: [FIXED_ROLES.recruiter.key],
+			permission: ADMIN_ROLES.JOB_POST_DELETE,
+		},
+		{
+			key: JOB_POST_ITEM_ACTIONS.MODIFY_JOB,
+			label: 'man_power_plan.edit',
+			icon: 'ri-pencil-fill',
+			color: 'text-dark',
+			type: 'btn-outline-dark',
+			roles: [FIXED_ROLES.recruiter.key],
+			permission: ADMIN_ROLES.JOB_POST_UPDATE,
+		},
 	];
 
 	receivedJobActionsArr = [
@@ -159,7 +176,7 @@ export class JobPostListService {
 			labelAll: 'man_power_plan.reject_selected_jobs',
 			confirmationLabel: 'man_power_plan.reject_job_post_confirmation',
 			roles: [FIXED_ROLES.recruiter.key],
-			icon: 'ri-eject-fill',
+			icon: 'ri-close-circle-fill',
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
@@ -345,7 +362,12 @@ export class JobPostListService {
 		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB || action.key === JOB_POST_ITEM_ACTIONS.DETAILS;
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
+				);
 			});
 		} else if (status === JOB_STATUS.REQUESTED_APPROVED) {
 			// publish, cancel, put on hold, details
@@ -353,6 +375,8 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS
 				);
 			});
@@ -362,6 +386,8 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.RE_REQUEST_JOB
 				);
 			});
@@ -371,6 +397,8 @@ export class JobPostListService {
 				return (
 					action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.CANCEL_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB ||
 					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
@@ -378,7 +406,11 @@ export class JobPostListService {
 		} else if (status === JOB_STATUS.REQUESTED_CANCELLED) {
 			// details
 			return actionsBasedOnRole.filter(action => {
-				return action.key === JOB_POST_ITEM_ACTIONS.DETAILS;
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.DETAILS ||
+					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB
+				);
 			});
 		} else if (status === JOB_STATUS.PUBLISHED_ACTIVE) {
 			// close, cancel, put on hold, details
@@ -431,11 +463,16 @@ export class JobPostListService {
 			});
 		} else if (status === JOB_STATUS.SUGGESTED_JOB) {
 			return actionsBasedOnRole.filter(action => {
-				return action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB;
+				return (
+					action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
+					action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB
+				);
 			});
 		} else {
 			if (
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) ||
+				this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 				jobPost?.basic_details?.hiring_managers?.some((hiringManager: JobPostHiringManager) =>
 					hiringManager?.admins?.some(
 						(admin: Admin) => admin._id === this.currentUserService.getUserData().user?._id,
@@ -444,7 +481,11 @@ export class JobPostListService {
 			) {
 				// request
 				return actionsBasedOnRole.filter(action => {
-					return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
+					return (
+						action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB ||
+						action.key === JOB_POST_ITEM_ACTIONS.DELETE_JOB ||
+						action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB
+					);
 				});
 			}
 
@@ -619,12 +660,12 @@ export class JobPostListService {
 		return this.http.get<{ file_key: string }>(apiPaths.admin.jobPosting.exportApplications, { params });
 	}
 
-	getOfferJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
-		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getOfferJobTitles, { params });
+	getOfferJobTitles(params: { [key in string]: string | number | boolean }): Observable<JobPostsTitlesList> {
+		return this.http.get<JobPostsTitlesList>(apiPaths.admin.jobPosting.getOfferJobTitles, { params });
 	}
 
-	getProfileJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
-		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
+	getProfileJobTitles(params: { [key in string]: string | number | boolean }): Observable<JobPostsTitlesList> {
+		return this.http.get<JobPostsTitlesList>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
 	}
 	getJobMainActionButton(status: string, jobPost: JobPostItem): any {
 		return this.filterActionsBasedOnJobPostStatus(status, jobPost).filter(action => action.isMainActionButton);

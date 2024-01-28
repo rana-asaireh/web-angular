@@ -17,7 +17,7 @@
 					<span class="text-color"> <span>#</span>{{ jobPost?.job_post_number }}</span>
 					<h5
 						[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title"
-						class="mb-1 text-truncate-md-one-line word-break-all tooltip-md-none"
+						class="mb-1 text-wrap"
 					>
 						{{ jobPost?.translations?.[lang]?.title || jobPost?.basic_details?.title }}
 					</h5>
@@ -33,11 +33,11 @@
 						<span>+</span>{{ 'talent_acquisition.more_details' | translate }}
 					</a>
 					<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="recruiters?.length">
-						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.recruiters' | translate }}</p>
+						<p class="mb-0 font-weight-bold">{{ 'man_power_plan.recruiters_v2' | translate }}</p>
 						<hyr-name-container [names]="recruiters" background="bg-primary-100"></hyr-name-container>
 					</div>
 					<div class="d-flex flex-column row-gap-1 mt-2" *ngIf="hiringManagers?.length">
-						<p class="mb-0 font-weight-bold">{{ 'talent_acquisition.hiring_managers' | translate }}</p>
+						<p class="mb-0 font-weight-bold">{{ 'man_power_plan.hiring_managers_v2' | translate }}</p>
 						<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>
 					</div>
 				</div>
@@ -49,7 +49,7 @@
 					[actions]="actions"
 					(tagsAdded)="addTags($event)"
 					(navigateToAnotherApplication)="loadAnotherApplication($event)"
-					class="w-100"
+					class="col-auto pr-0"
 				></hyr-applicant-actions-list>
 			</div>
 		</ng-template>
@@ -151,13 +151,51 @@
 							{{ 'talent_acquisition.skills' | translate }}
 						</h5>
 						<div class="p-3">
-							<div *ngFor="let field of profile?.skills; let last = last" [ngClass]="{ 'mb-4': !last }">
-								<hyr-skills-languages-form-item
-									*ngIf="field.skill && field.level"
-									[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
-								>
-								</hyr-skills-languages-form-item>
-							</div>
+							<hyr-chips-tags-list-modal
+								[itemsLength]="profile.skills.length"
+								[showMoreLength]="3"
+								showMoreLabel="fields_list.show_more"
+								alignItems="align-items-end"
+								class="w-100"
+								justifyContent="justify-content-end"
+								title="talent_acquisition.skills"
+							>
+								<ng-template #itemTemplate>
+									<div
+										class="w-100"
+										[ngClass]="{ 'mb-4': !last }"
+										*ngFor="let field of profile.skills?.slice(0, 3); let last = last"
+									>
+										<hyr-skills-languages-form-item
+											*ngIf="field.skill && field.level"
+											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+										>
+										</hyr-skills-languages-form-item>
+									</div>
+								</ng-template>
+								<ng-template #modalTemplate>
+									<hyr-scrollable-container-wrapper [withPadding]="false">
+										<ng-template #itemTemplate>
+											<div class="d-flex flex-column mr-2 skills-scroll-container">
+												<div
+													class="w-100"
+													[ngClass]="{ 'mb-4': !last }"
+													*ngFor="let field of profile.skills; let last = last"
+												>
+													<hyr-skills-languages-form-item
+														*ngIf="field.skill && field.level"
+														[field]="{
+															primaryLabel: field.skill,
+															secondaryLabel: field.level
+														}"
+													>
+													</hyr-skills-languages-form-item>
+												</div>
+											</div>
+										</ng-template>
+									</hyr-scrollable-container-wrapper>
+								</ng-template>
+							</hyr-chips-tags-list-modal>
 						</div>
 					</div>
 				</ng-template>

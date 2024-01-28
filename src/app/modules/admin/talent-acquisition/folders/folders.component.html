@@ -4,7 +4,7 @@
 			<div class="d-flex align-items-center">
 				<hyr-shared-filters [filter]="searchQuery.status" class="mr-2 flex-grow-1"> </hyr-shared-filters>
 				<hyr-button
-					label="talent_acquisition.add_new"
+					label="others.create_new_v2"
 					icon="ri-add-circle-fill"
 					size="btn-lg"
 					blockOn="lg"
@@ -16,7 +16,9 @@
 		</ng-template>
 	</hyr-page-header-wrapper>
 </div>
-<hyr-spinner *ngIf="!folderList"></hyr-spinner>
+<div class="pt-3" *ngIf="!folderList">
+	<hyr-spinner></hyr-spinner>
+</div>
 <div *ngIf="folderList" class="row no-gutters mt-3 mx-n2">
 	<div class="p-2 col-md-6 col-lg-4 col-xl-3" *ngFor="let folder of folderList?.docs">
 		<hyr-primary-card-wrapper [withPadding]="false" [withH100]="true">
@@ -28,7 +30,7 @@
 							<div class="folder rounded-right rounded-bottom bg-primary"></div>
 						</div>
 						<a
-							class="folder-name text-truncate mb-0 mt-4 text-body font-weight-bolder fs-18 text-left"
+							class="folder-name text-truncate mb-0 text-body font-weight-bolder fs-18 text-left"
 							[title]="folder.name"
 							[routerLink]="'./folder/' + folder._id"
 						>
@@ -62,7 +64,7 @@
 				</div>
 			</ng-template>
 			<ng-template #itemTemplate>
-				<div class="d-flex flex-column p-3 mx-1 fs-12 text-left">
+				<div class="d-flex flex-column p-3 mx-1 fs-14 text-left">
 					<span *ngIf="folder?.created_by?.full_name || folder?.created_by?.at" class="font-weight-bolder">{{
 						(folder?.created_by?.full_name
 							? 'talent_acquisition.created_by'

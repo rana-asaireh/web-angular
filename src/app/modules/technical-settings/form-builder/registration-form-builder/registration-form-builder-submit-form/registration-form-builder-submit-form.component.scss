@@ -1,14 +1,6 @@
-// @import 'src/app/styles/variables';
+@import 'src/app/styles/variables';
 
-// .list-container {
-// 	transition: all 300ms ease;
-// 	min-height: 600px;
-// 	max-height: 78vh;
-// 	overflow-y: auto;
-
-// 	& > div {
-// 		&:hover {
-// 			box-shadow: $light-shadow;
-// 		}
-// 	}
-// }
+.list-container {
+	transition: all 300ms ease;
+	max-height: 78vh;
+}

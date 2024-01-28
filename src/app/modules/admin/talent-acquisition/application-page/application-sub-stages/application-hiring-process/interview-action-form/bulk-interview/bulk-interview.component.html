@@ -274,7 +274,6 @@
 							<div class="d-flex flex-wrap flex-xl-nowrap">
 								<div>
 									<hyr-form-input
-										class="custom-ngb-date-picker"
 										[form]="interviewForm"
 										[input]="calendar"
 										(dateUpdated)="onDateSelection($event)"
@@ -442,7 +441,7 @@
 						{{ 'talent_acquisition.interview_platform' | translate }}<sup class="text-danger px-1">*</sup>
 					</label>
 					<div class="col-12 px-0 border-bottom">
-						<div class="col-4 mt-2 px-3 pb-3">
+						<div class="col-6 mt-2 px-3 pb-3">
 							<hyr-form-input
 								[input]="meetingLinkType"
 								[form]="interviewForm"

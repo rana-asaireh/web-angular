@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap gap-1">
+<div class="d-flex flex-column gap-1">
 	<div *ngIf="profile?.uploaded_by" class="d-flex p-2 text-primary bg-primary-100 fit-width-content rounded">
 		<i
 			[ngClass]="[profile?.uploaded_by?.is_internal ? 'ri-arrow-down-fill' : 'ri-arrow-up-fill']"
@@ -15,7 +15,10 @@
 		>
 	</div>
 
-	<span class="align-items-center bg-danger-10 d-flex fs-14 p-2 rounded text-body" *ngIf="!profile?.completed">
+	<span
+		class="align-items-center bg-danger-10 d-flex fs-14 p-2 rounded text-body fit-width-content"
+		*ngIf="!profile?.completed"
+	>
 		<span class="text-danger">
 			{{ 'talent_acquisition.incomplete_profile' | translate }}
 		</span>

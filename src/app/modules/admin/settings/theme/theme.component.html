@@ -3,7 +3,7 @@
 		<ng-template #itemTemplate>
 			<ul ngbNav #nav="ngbNav" class="py-1 bg-white pl-0" [(activeId)]="activeTab">
 				<li ngbNavItem="logo_and_theme" (click)="changeTab('logo_and_theme')" *ngIf="canListThemeSettings">
-					<a ngbNavLink>{{ 'settings.theme.logo_theme' | translate }}</a>
+					<a class="px-2" ngbNavLink>{{ 'settings.theme.logo_theme' | translate }}</a>
 					<ng-template ngbNavContent>
 						<hyr-theme-form
 							(formSubmitted)="updateTheme($event)"
@@ -19,7 +19,7 @@
 					(click)="changeTab('website_social_media')"
 					*ngIf="canListThemeSettings"
 				>
-					<a ngbNavLink class="text-transform-none">{{
+					<a ngbNavLink class="text-transform-none px-2">{{
 						'settings.theme.website_social_media' | translate
 					}}</a>
 					<ng-template ngbNavContent>

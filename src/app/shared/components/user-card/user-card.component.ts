@@ -32,7 +32,6 @@ export class UserCardComponent implements OnInit {
 	isJobseekerViewShown = false;
 	USER_TYPES = USER_TYPES;
 	userSwitch!: DynamicInput;
-
 	constructor(
 		public currentUserService: CurrentUserService,
 		private router: Router,
@@ -56,15 +55,19 @@ export class UserCardComponent implements OnInit {
 						currentUser.roles.length &&
 						currentUser.roles.map((role: any) => removeNonWord(properCase(role.name), ' ')).join(', ')) ||
 					'';
-				this.userLogo = apiPaths.files.getFile.replace(
-					'{file_key}',
-					encodeURIComponent(currentUser.profile_picture),
-				);
+				if (currentUser.profile_picture) {
+					this.userLogo = apiPaths.files.getFile.replace(
+						'{file_key}',
+						encodeURIComponent(currentUser.profile_picture),
+					);
+				} else {
+					this.userLogo = '';
+				}
 			}
 		});
 
 		this.currentUserService.profilePictureObservable$.subscribe(logo => {
-			if (logo) {
+			if (logo && Object.keys(logo).length !== 0) {
 				this.userLogo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logo));
 				this.userLogoLoadingError = false;
 			}

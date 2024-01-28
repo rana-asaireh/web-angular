@@ -1,17 +1,24 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
-		<div class="d-flex justify-content-end w-100">
-			<hyr-applicant-actions-list
-				*ngIf="applicantObject && (websiteSettings || !isCandidateSearch)"
-				[applicantData]="applicantObject"
-				[actions]="actions"
-				[websiteSettings]="websiteSettings"
-				(tagsAdded)="tagsAdded.emit($event)"
-				(removedFromFolder)="removedFromFolder.emit()"
-				(movedToInternalDatabase)="movedToInternalDatabase.emit()"
-				size="btn-md"
-				(applicationUpdated)="searchSubmitted.emit()"
-			></hyr-applicant-actions-list>
+		<div class="d-flex justify-content-between w-100 gap-2 no-gutters">
+			<div class="d-flex justify-content-end col-auto flex-grow-1">
+				<hyr-applicant-actions-list
+					*ngIf="applicantObject && (websiteSettings || !isCandidateSearch)"
+					[applicantData]="applicantObject"
+					[actions]="actions"
+					[websiteSettings]="websiteSettings"
+					(tagsAdded)="tagsAdded.emit($event)"
+					(removedFromFolder)="removedFromFolder.emit()"
+					(movedToInternalDatabase)="movedToInternalDatabase.emit()"
+					size="btn-md"
+					(applicationUpdated)="searchSubmitted.emit()"
+				></hyr-applicant-actions-list>
+			</div>
+			<div class="col-auto" *ngIf="!hideStatus && profile.last_login_date">
+				<hyr-job-applicant-looking-status
+					[loginDate]="profile.last_login_date"
+				></hyr-job-applicant-looking-status>
+			</div>
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
@@ -19,11 +26,17 @@
 			class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-2 p-3 text-left cursor-pointer"
 			(click)="viewProfile()"
 		>
-			<div class="col-12 col-lg-8 col-xl-6 col-xxl-5 d-flex flex-column flex-md-row no-gutters">
+			<div
+				class="col-12 col-lg-8 d-flex flex-column flex-md-row pr-4 no-gutters"
+				[ngClass]="[profile?.skills?.length ? 'col-xl-5 col-xxxl-4' : 'col-xl-8']"
+			>
 				<div class="mb-2 mb-md-0 mr-md-3 h-100">
-					<div *ngIf="!profileImageError && profileImage" class="profile-image h-100">
+					<div
+						*ngIf="!profileImageError && profileImage"
+						class="profile-image user-image h-100 border p-2 rounded-lg"
+					>
 						<img
-							class="w-100 h-100 rounded"
+							class="w-100 h-100 rounded profile-image user-image"
 							(error)="profileImageError = true"
 							[src]="profileImage"
 							alt="applicant-photo"
@@ -31,9 +44,13 @@
 					</div>
 					<div
 						*ngIf="profileImageError || !profileImage"
-						class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded profile-image h-100"
+						class="d-flex profile-image default-image h-100 border p-2 rounded-lg"
 					>
-						<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-40"></i>
+						<div
+							class="d-flex justify-content-center align-items-center text-primary rounded-lg min-h-100 w-100 bg-primary-100"
+						>
+							<i [ngClass]="['ri-user-2-fill']" [class.font-weight-bolder]="true" class="fs-40"></i>
+						</div>
 					</div>
 				</div>
 				<div>
@@ -87,10 +104,10 @@
 					<hyr-user-tag [profile]="profile"></hyr-user-tag>
 				</div>
 			</div>
-			<div class="col-12 col-lg-4 col-xl-4">
+			<div class="col-12 col-lg-4 col-xl-4 col-xxxl-4">
 				<div
-					class="row flex-column row-gap-1 px-3 px-lg-4 pt-3 py-lg-0 ml-xl-3 candidate-card-item gradient-border ml-1"
-					[ngClass]="[!(!hideStatus && profile.last_login_date) ? 'border-bottom-0 ' : 'pb-3']"
+					class="d-flex flex-column row-gap-1 pt-3 py-lg-0"
+					[ngClass]="[profile.skills.length ? 'gradient-border-xl px-4' : 'gradient-border-left-lg pl-4']"
 				>
 					<hyr-fade-card-wrapper [withPadding]="false">
 						<ng-template #bodyTemplate>
@@ -155,11 +172,55 @@
 					</hyr-fade-card-wrapper>
 				</div>
 			</div>
-
-			<div class="col-12 col-lg-4 col-xl-2 col-xxl-3" *ngIf="!hideStatus && profile.last_login_date">
-				<hyr-job-applicant-looking-status
-					[loginDate]="profile.last_login_date"
-				></hyr-job-applicant-looking-status>
+			<div class="col-12 col-lg-4 col-xl-3 col-xxxl-4 pl-4" *ngIf="profile?.skills?.length">
+				<div class="font-weight-bold text-headings mb-2">
+					{{ 'talent_acquisition.skills' | translate }}
+				</div>
+				<hyr-chips-tags-list-modal
+					[itemsLength]="profile.skills.length"
+					[showMoreLength]="3"
+					showMoreLabel="fields_list.show_more"
+					alignItems="align-items-end"
+					class="w-100"
+					justifyContent="justify-content-end"
+					title="talent_acquisition.skills"
+				>
+					<ng-template #itemTemplate>
+						<div
+							class="w-100"
+							[ngClass]="{ 'mb-2': !last }"
+							*ngFor="let field of profile.skills?.slice(0, 3); let last = last"
+						>
+							<hyr-skills-languages-form-item
+								*ngIf="field.skill && field.level"
+								[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
+							>
+							</hyr-skills-languages-form-item>
+						</div>
+					</ng-template>
+					<ng-template #modalTemplate>
+						<hyr-scrollable-container-wrapper [withPadding]="false">
+							<ng-template #itemTemplate>
+								<div class="d-flex flex-column mr-2 skills-scroll-container">
+									<div
+										class="w-100"
+										[ngClass]="{ 'mb-4': !last }"
+										*ngFor="let field of profile.skills; let last = last"
+									>
+										<hyr-skills-languages-form-item
+											*ngIf="field.skill && field.level"
+											[field]="{
+												primaryLabel: field.skill,
+												secondaryLabel: field.level
+											}"
+										>
+										</hyr-skills-languages-form-item>
+									</div>
+								</div>
+							</ng-template>
+						</hyr-scrollable-container-wrapper>
+					</ng-template>
+				</hyr-chips-tags-list-modal>
 			</div>
 		</div>
 		<div class="w-100" *ngIf="profile?.from_internal_database && profile?.internal_database_fields">

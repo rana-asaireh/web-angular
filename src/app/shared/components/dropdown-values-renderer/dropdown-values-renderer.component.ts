@@ -33,6 +33,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;
+	@Input() isApiCallDisabled = false;
 	@Input() inputSchema: InputBase = {
 		value: '',
 		controlType: '',
@@ -148,7 +149,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		if (this.dropdownKey === DROPDOWN_VALUES.NATIONALITIES) {
 			this.dropdownKey = DROPDOWN_VALUES.COUNTRIES;
 		}
-		if (this.dropdownKey) {
+		if (this.dropdownKey && !this.isApiCallDisabled) {
 			if (this.dropdownKey && this.dropdownType === DROPDOWN_VALUES_SECTION_TYPES.INTERNAL_DATABASE) {
 				this.dropdownListService.getList(this.dropdownKey, { name: term }, true).subscribe(data => {
 					this.setupDropDownOptions(data.docs);

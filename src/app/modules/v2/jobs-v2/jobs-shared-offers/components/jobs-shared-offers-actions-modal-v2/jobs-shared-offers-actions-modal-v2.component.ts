@@ -120,7 +120,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 							key: SHARED_OFFERS_ACTIONS.TEAM_FEEDS,
 							label: 'talent_acquisition.team_feeds',
 							// TODO:add icon
-							icon: '',
+							icon: 'ri-team-fill',
 						},
 				  ]
 				: []),
@@ -134,8 +134,8 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 		this.canViewApplicationDocuments = this.currentUserService.hasPermission(
 			ADMIN_ROLES.JOB_OFFER_VIEW_UPLOADED_DOCUMENTS,
 		);
-		this.setUpActionsList();
 		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
+		this.setUpActionsList();
 	}
 
 	viewProfile(userId: string): void {

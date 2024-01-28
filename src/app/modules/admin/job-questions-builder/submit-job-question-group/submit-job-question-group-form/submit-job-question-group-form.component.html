@@ -1,7 +1,7 @@
 <hyr-primary-card-wrapper [showHeader]="false">
 	<ng-template #itemTemplate>
 		<div class="text-wrap">
-			<header class="d-flex justify-content-between mb-3">
+			<header class="d-flex justify-content-between align-items-center mb-3">
 				<div>
 					<span class="font-weight-bolder text-heading" *ngIf="action === 'create'">{{
 						'settings.job_questions.create_new_job_questionnaire' | translate
@@ -49,7 +49,7 @@
 							></hyr-button>
 						</div>
 					</div>
-					<div class="d-flex justify-content-end mt-4 pt-3">
+					<div class="d-flex justify-content-end mt-4">
 						<hyr-button
 							[label]="
 								action === 'create'

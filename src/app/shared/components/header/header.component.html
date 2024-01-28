@@ -3,7 +3,7 @@
 </div>
 <nav class="py-2 nav-container" [ngClass]="[isFlat ? '' : 'border-bottom']">
 	<div class="d-flex justify-content-between align-items-center w-100">
-		<div class="d-flex align-items-center gap-2 logo-container px-3">
+		<div class="d-flex align-items-center gap-2 logo-container" [ngClass]="isFlat ? '' : 'px-3'">
 			<hyr-button
 				class="d-lg-none"
 				type="btn-outline-dark"

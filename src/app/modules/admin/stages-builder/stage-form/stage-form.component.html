@@ -7,10 +7,10 @@
 <div *ngIf="form" class="bg-white rounded p-3 mt-3">
 	<div class="row">
 		<div class="col-md-12">
-			<div class="row d-flex flex-wrap align-items-start">
-				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4">
+			<div class="row row-gap-2 flex-wrap align-items-start">
+				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5">
 					<div class="d-flex justify-content-between pb-2">
-						<span class="align-self-center"
+						<span class="align-self-center text-capitalize"
 							>{{ 'settings.stages_builder.en_stage_name' | translate
 							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
 								*</span
@@ -20,9 +20,9 @@
 					</div>
 					<hyr-form-input [input]="name" [form]="form"></hyr-form-input>
 				</div>
-				<div class="col-12 col-xl-6 col-xxl-5 d-flex flex-column justify-content-end mt-4">
+				<div class="col-12 col-xl-6 col-xxl-5 d-flex flex-column justify-content-end">
 					<div class="d-flex justify-content-between pb-2">
-						<span class="align-self-center"
+						<span class="align-self-center text-capitalize"
 							>{{ 'settings.stages_builder.ar_stage_name' | translate
 							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
 								*</span
@@ -36,12 +36,9 @@
 			<div class="row d-flex flex-wrap" *ngIf="!stageDetails?.fixed">
 				<div class="d-flex flex-column col-12 col-xl-6 col-xxl-5 mt-4">
 					<div class="d-flex justify-content-between pb-2">
-						<span class="align-self-center"
-							>{{ 'settings.stages_builder.associated_action' | translate
-							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">
-								*</span
-							></span
-						>
+						<span class="align-self-center text-capitalize">{{
+							'settings.stages_builder.associated_action' | translate
+						}}</span>
 						<hyr-form-input
 							[input]="canBeSkipped"
 							[form]="form"
@@ -67,9 +64,9 @@
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
-			<div class="row mt-4 align-items-end">
+			<div class="row align-items-end">
 				<div class="d-flex flex-wrap w-100 mt-2">
-					<div class="col-12 col-xl-5 col-xxl-3 d-flex flex-column gap-2">
+					<div class="col-12 col-xl-5 col-xxl-3 d-flex flex-column gap-2 text-capitalize">
 						<hyr-dynamic-input-painter
 							[inputData]="salaryScaleApprovers"
 							[formGroup]="form"
@@ -97,12 +94,14 @@
 						></hyr-dynamic-input-painter>
 
 						<hyr-dynamic-input-painter
+							class="text-transform-none"
 							[inputData]="salaryToBeOffered"
 							[formGroup]="form"
 							*ngIf="selectedAction && selectedAction.name === ACTIONS.OFFER_CYCLE"
 						></hyr-dynamic-input-painter>
 
 						<hyr-form-input
+							class="text-transform-none"
 							[input]="informCandidateToResign"
 							[form]="form"
 							*ngIf="!stageDetails?.fixed"
@@ -255,7 +254,7 @@
 								"
 							>
 								<span class="mr-2">
-									{{ 'settings.stages_builder.variable_name' | translate }}:
+									{{ 'settings.stages_builder.variable_name_v1' | translate }}:
 									{{ '${' + category.name + '_' + checkListItem.name + '}' }}
 								</span>
 							</div>

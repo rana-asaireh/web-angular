@@ -1,9 +1,9 @@
 <div class="d-flex w-100 justify-content-between" *ngIf="submission">
-	<div class="d-flex no-gutters w-100">
+	<div class="d-flex no-gutters w-100 gap-2 flex-column-reverse flex-lg-row">
 		<h5 class="col m-0">
 			{{ question?.question?.title }}
 		</h5>
-		<div class="d-flex bg-white fs-20 font-weight-bold">
+		<div class="d-flex bg-white fs-20 font-weight-bold justify-content-end">
 			<i class="ri-timer-line"></i>
 			<hyr-text-timer
 				[startTime]="question?.start_at"

@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
-		<div>
+		<div class="break-word">
 			{{ modalBody }}
 			<div class="d-flex w-100 mt-4" *ngIf="hideNotifyCandidate() && alertTemplate?.email_enabled">
 				<hyr-dynamic-input-painter

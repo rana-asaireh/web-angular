@@ -1,4 +1,4 @@
-<div class="stepper d-flex flex-md-column justify-content-end">
+<div class="stepper d-flex flex-md-column pb-2 pb-md-0">
 	<div
 		class="step d-flex align-items-center text-center px-2 px-md-0 mb-md-5 position-relative"
 		*ngFor="let step of stepsNumberArray; let index = index"
@@ -23,7 +23,7 @@
 		></div>
 		<h5
 			*ngIf="!canAdd && steps?.[index]?.title"
-			class="text-capitalize fs-16 ml-4 mb-0 text-left"
+			class="text-capitalize fs-16 ml-4 mb-0 text-left d-none d-md-block"
 			[ngClass]="{ 'text-secondary': activeStepNumber < index }"
 		>
 			{{ 'fields_list.' + steps?.[index]?.title | translate }}

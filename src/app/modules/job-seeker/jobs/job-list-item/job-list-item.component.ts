@@ -10,7 +10,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
+import { take } from 'rxjs';
 import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
+import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -44,6 +46,7 @@ export class JobListItemComponent implements OnInit {
 		public websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		private router: Router,
+		private themeService: ThemeService,
 	) {}
 
 	ngOnInit(): void {
@@ -124,9 +127,17 @@ export class JobListItemComponent implements OnInit {
 		const logoUrl =
 			this.jobPost?.basic_details?.org_structure?.logo?.translations?.[this.currentUserLanguage] ||
 			this.jobPost?.basic_details?.org_structure?.logo?.logo;
-
 		if (logoUrl) {
 			this.logo = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(logoUrl));
+		} else {
+			this.themeService.themeObservable$.pipe(take(1)).subscribe(theme => {
+				if (theme && theme.logo) {
+					this.logo = apiPaths.files.getFile.replace(
+						'{file_key}',
+						encodeURIComponent(theme.logo?.translations?.[this.currentUserLanguage] || theme.logo?.logo),
+					);
+				}
+			});
 		}
 	}
 }

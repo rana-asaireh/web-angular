@@ -190,7 +190,7 @@
 		}
 		.nav-link.active {
 			background-color: unset !important;
-			color: $primary !important;
+			color: var(--primary) !important;
 			font-weight: 500 !important;
 		}
 		.nav-link {
@@ -203,10 +203,13 @@
 	transform: rotate(180deg);
 }
 .skills-scroll-container {
-	max-height: 13rem;
+	max-height: 22rem;
 }
 
 .modal-w-full {
 	width: 99%;
 	max-width: 99%;
+}
+.min-h-100 {
+	min-height: 100%;
 }

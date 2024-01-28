@@ -2,12 +2,12 @@
 	<div class="col-md-6 py-2 pr-2 text-left">
 		<hyr-auth-info-section>
 			<ng-template #infoSectionTemplate>
-				<h1 class="font-weight-bolder fs-48">{{ 'login.hi' | translate }}</h1>
-				<h1 class="font-weight-bolder fs-48">
+				<h1 class="font-weight-bolder fs-48 w-100 auth-header">{{ 'login.hi' | translate }}</h1>
+				<h1 class="font-weight-bolder fs-48 auth-header">
 					{{ 'login.welcome_bake' | translate }}
 					<span class="text-primary">{{ 'login.hyrdd' | translate }}</span>
 				</h1>
-				<span class="fs-18 mt-3" *ngIf="isDefaultAuthVisible">
+				<span class="fs-18 mt-3 w-100" *ngIf="isDefaultAuthVisible">
 					{{ 'login.login_note' | translate }}
 					<span routerLink="/auth/signup" class="text-primary cursor-pointer">
 						{{ 'login.register' | translate }}
@@ -92,7 +92,7 @@
 				</div>
 			</ng-container>
 			<div
-				*ngIf="isDefaultAuthVisible && uaePassLoginProvider"
+				*ngIf="isDefaultAuthVisible && uaePassLoginProvider && !uaePassAccessToken"
 				class="line-with-text w-100 text-center border-bottom mt-5"
 			>
 				<span class="px-3 bg-white">

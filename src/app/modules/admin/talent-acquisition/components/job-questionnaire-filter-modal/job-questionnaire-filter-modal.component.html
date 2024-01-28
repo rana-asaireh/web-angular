@@ -2,10 +2,14 @@
 	[modalSchema]="modalSchema"
 	(submitClicked)="submitQuestionnaireFilter()"
 	(closeButtonClicked)="closeModal.emit()"
+	[submitButtonIsDisabled]="isLoading"
 >
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column border-bottom pb-3">
-			<div>{{ 'settings.job_questions.job_questionnaire_name' | translate }}</div>
+		<div class="d-flex justify-content-center align-items-center h-100 w-100" *ngIf="isLoading">
+			<hyr-primary-spinner size="spinner-lg"></hyr-primary-spinner>
+		</div>
+		<div class="d-flex flex-column border-bottom pb-3" *ngIf="!isLoading">
+			<div>{{ 'settings.job_questions.job_questionnaire_name_v1' | translate }}</div>
 			<div class="font-weight-bolder">
 				{{ questionnaireName }}
 			</div>
@@ -19,5 +23,14 @@
 				></hyr-dynamic-input-painter>
 			</div>
 		</form>
+	</ng-template>
+	<ng-template #buttonsTemplate>
+		<hyr-button
+			type="btn-secondary"
+			(clicked)="submitQuestionnaireFilter(true)"
+			label="talent_acquisition.reset_all"
+			class="mr-auto"
+			[disabled]="isLoading"
+		></hyr-button>
 	</ng-template>
 </hyr-modal-wrapper>

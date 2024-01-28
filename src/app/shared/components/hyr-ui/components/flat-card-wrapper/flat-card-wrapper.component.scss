@@ -3,8 +3,8 @@
 ::ng-deep {
 	hyr-flat-card-wrapper {
 		.invalid-feedback {
-			padding: 0px 8px 8px 8px;
-			margin: 0px;
+			padding: 0 8px 8px 8px;
+			margin: 0;
 			font-size: 10px !important;
 		}
 
@@ -32,6 +32,11 @@
 				.level {
 					width: 100%;
 				}
+			}
+		}
+		@media (max-width: $md) {
+			.level {
+				padding-top: 0 !important;
 			}
 		}
 	}

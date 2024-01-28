@@ -47,6 +47,7 @@
         "org_structure": "الهيكل التنظيمي",
         "add_budgeted_vacancy": "إضافة وظيفة شاغرة ضمن الميزانية",
         "hiring_managers": "مدراء التوظيف",
+        "hiring_managers_v2": "مديرو التوظيف",
         "approvers": "المعتمدون",
         "extra_approvers": "المعتمدون الإضافيون",
         "recruiters_v2": "مسؤولو التوظيف",
@@ -299,7 +300,7 @@
         "no_hiring_manager_for_job": "لا يوجد مدراء توظيف لهذه الوظيفة",
         "no_ recruiter_for_job": "لا يوجد مسؤولين توظيف لهذه الوظيفة",
         "recruiter(s)":"مسؤول(ين) التوظيف",
-        "hiring_manager(s)":"مدير(ي) التوظيف",
+        "hiring_manager_v2(s)":"مدير(و) التوظيف",
         "relates_to":"متعلقة في",
         "expires_on" :"تنتهي في",
         "posted_on":"نشرت في",
@@ -320,6 +321,7 @@
         "immediately": "على الفور",
         "org_structure_name_details":"تفاصيل {{orgStructureName}}",
         "org_structure_level_number":"م{{num}}",
-        "agencies":"وكالات"
+        "agencies":"وكالات",
+        "edit": "تعديل"
     }
 }

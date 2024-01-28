@@ -26,7 +26,7 @@
 			<div class="d-flex flex-wrap mt-2 row-gap-2 pb-4">
 				<ng-container *ngFor="let item of analysisItem">
 					<div class="col-12 col-xl-6 col-xxxl-3 px-1 fs-14" *ngIf="item.rejected > 0">
-						<div class="text-danger p-2 border-dashed-danger rounded-lg">
+						<div class="text-danger p-2 border-dashed-danger rounded-lg h-100">
 							<p class="m-0">{{ item.rejected }}</p>
 							<p class="m-0">{{ item?.translations?.[currentLang]?.name || item.name }}</p>
 						</div>

@@ -74,7 +74,7 @@
 			</div>
 			<div class="col-12 px-2 pt-3 pb-4">
 				<div class="d-flex flex-column">
-					<label class="mt-2 font-weight-bolder"
+					<label class="mt-2 font-weight-bolder text-capitalize"
 						>{{ 'settings.stages_builder.in_charge' | translate }}
 						<span class="text-danger fs-13" [ngbTooltip]="'validation.is_required' | translate">*</span>
 					</label>
@@ -161,12 +161,14 @@
 			<div class="row border-bottom border-top py-4 px-2">
 				<div class="d-flex flex-column gap-2 col-12 col-lg-6">
 					<hyr-form-input
+						class="text-capitalize"
 						[input]="documentUpload"
 						[form]="form"
 						(checkboxUpdated)="documentUploadUpdated($event)"
 					></hyr-form-input>
-					<hyr-form-input [input]="requiredField" [form]="form"></hyr-form-input>
+					<hyr-form-input class="text-capitalize" [input]="requiredField" [form]="form"></hyr-form-input>
 					<hyr-form-input
+						class="text-capitalize"
 						[input]="twoWayUpload"
 						[form]="form"
 						*ngIf="form.value.document"
@@ -187,6 +189,7 @@
 						(checkboxUpdated)="availableForJobSeekerUpdated()"
 					></hyr-form-input>
 					<hyr-dynamic-input-painter
+						class="text-capitalize"
 						*ngIf="form.value.document && !form.value.two_way_upload"
 						[inputData]="documentFileCheckbox"
 						[formGroup]="form"
@@ -209,9 +212,12 @@
 			*ngIf="
 				isCustomEmailEnabled &&
 				form &&
-				((getInCharge(this.form?.getRawValue())?.length && !form.value.document) ||
+				((getInCharge(this.form?.getRawValue())?.length &&
+					(!form.value.document || !form.value.two_way_upload)) ||
 					(!form.value.document && form.value?.inputTypes === DYNAMIC_DOCUMENT && form.value?.is_hospital) ||
-					(form.value.document && form.value.two_way_upload))
+					(form.value.document &&
+						form.value.two_way_upload &&
+						(this.form?.value.level1_incharge?.length || this.form?.value.level2_incharge?.length)))
 			"
 			class="border-bottom px-4 pt-3"
 		>
@@ -222,7 +228,9 @@
 			></hyr-custom-emails-checklist>
 		</div>
 		<div class="col-12 p-4 border-bottom" *ngIf="form && !form.value.document">
-			<label class="font-weight-bolder">{{ 'settings.stages_builder.form_details' | translate }} </label>
+			<div class="mb-3">
+				<label class="font-weight-bolder">{{ 'settings.stages_builder.form_details' | translate }} </label>
+			</div>
 			<hyr-input-builder-form
 				[formGroup]="form"
 				[inputData]="itemObject?.input_definition"
@@ -269,7 +277,7 @@
 							></hyr-dynamic-input-painter>
 						</div>
 					</div>
-					<div class="row mt-4 px-3" *ngIf="form.value.is_multi_levels_approvers">
+					<div class="mt-4 pr-3" *ngIf="form.value.is_multi_levels_approvers">
 						<hyr-form-input
 							[input]="approversLevelsCounter"
 							(decrement)="removeLastLevel()"
@@ -352,7 +360,7 @@
 			</div>
 			<div class="error-messages text-danger fs-11">
 				<div *ngIf="canApproveError" class="my-1">
-					{{ 'settings.stages_builder.can_confirmed_required' | translate }}
+					{{ 'settings.stages_builder.can_confirmed_required_v1' | translate }}
 				</div>
 			</div>
 		</div>

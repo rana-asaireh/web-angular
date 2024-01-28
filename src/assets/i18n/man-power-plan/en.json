@@ -297,6 +297,7 @@
         "approvers": "Approvers",
         "final_approvers": "Final Approvers",
         "hiring_managers": "Hiring Managers",
+        "hiring_managers_v2": "Hiring Managers",
         "budgeted": "Budgeted",
         "number_of_vacancies": "Number Of Vacancies",
         "job_request_limited.from": "Job Request Limited From",
@@ -353,7 +354,7 @@
         "no_hiring_manager_for_job": "There are no hiring managers for this job",
         "no_ recruiter_for_job": "There are no recruiters for this job",
         "recruiter(s)":"Recruiter(s)",
-        "hiring_manager(s)":"Hiring Manager(s)",
+        "hiring_manager_v2(s)":"Hiring Manager(s)",
         "relates_to":"Relates to",
         "expires_on" :"Expires on",
         "posted_on":"Posted on",
@@ -374,6 +375,7 @@
         "immediately": "immediately",
         "org_structure_name_details":"{{orgStructureName}}'s Details",
         "org_structure_level_number":"L{{num}}",
-        "agencies":"Agencies"
+        "agencies":"Agencies",
+        "edit": "Edit"
     }
 }

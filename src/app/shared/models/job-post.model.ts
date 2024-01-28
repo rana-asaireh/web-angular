@@ -23,6 +23,7 @@ import { CreatedBy } from './created-by.model';
 import { LogoTheme } from './web-site-settings.model';
 import { InviewsJobIds } from './inviews.model';
 import { SortingCriteriaModel } from './sorting-criteria.model';
+import { PaginatedResponse } from './paginated.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -352,6 +353,7 @@ export interface JobPostGETModel {
 	job_template: JobTemplate;
 	applied?: boolean;
 	publishing_date?: Date;
+	requisition_date?: Date;
 	job_post_number: number;
 	nominated_candidates: NominatedCandidate[];
 	visible_to_jobseeker: boolean;
@@ -388,4 +390,8 @@ export interface JobPosts {
 export interface ExcelOrgStructureAdminsUnit {
 	unit_id: string;
 	admins: string[];
+}
+
+export interface JobPostsTitlesList extends PaginatedResponse {
+	docs: { title: string }[];
 }

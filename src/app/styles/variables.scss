@@ -101,9 +101,9 @@ $spacers: map-merge(
 );
 
 //Shadows
-$box-shadow-sm: 0rem 0.25rem 0.375rem rgba(179, 155, 210, 0.2);
-$box-shadow: 0rem 0.5rem 0.625rem rgba(179, 155, 210, 0.2);
-$box-shadow-lg: 0rem 1rem 2.5rem rgba(179, 155, 210, 0.2);
+$box-shadow-sm: 0rem 0.25rem 0.375rem rgba(179, 155, 210, 0.07);
+$box-shadow: 0rem 0.5rem 0.625rem rgba(179, 155, 210, 0.07);
+$box-shadow-lg: 0rem 1rem 2.5rem rgba(179, 155, 210, 0.07);
 
 //Borders
 $border-color: $border-color;

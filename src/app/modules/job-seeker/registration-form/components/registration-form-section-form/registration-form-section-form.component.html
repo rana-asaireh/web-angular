@@ -1,7 +1,7 @@
 <h5 class="text-capitalize fs-16 mt-4 text-left" *ngIf="showMainTitles">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
-<div class="d-flex flex-wrap mx-n3">
+<div class="d-flex flex-wrap mx-n3 pb-4">
 	<div
 		[ngClass]="{
 			'col-lg-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,
@@ -269,6 +269,17 @@
 					{{ 'fields_list.' + field.label | translate }}
 				</h5>
 				<!-- composite fields groups -->
+
+				<label *ngIf="!field?.config?.hideTopLabel" [ngClass]="showMainTitles ? 'mt-3' : ''">
+					<span> {{ 'fields_list.' + field.label | translate }} </span>
+
+					<span
+						*ngIf="canShowRequiredAsterisk(field?.children)"
+						[ngbTooltip]="'validation.is_required' | translate"
+						class="text-danger fs-13"
+						>*</span
+					>
+				</label>
 				<div
 					[ngClass]="{ 'd-flex flex-wrap gabs': field.is_card }"
 					*ngFor="

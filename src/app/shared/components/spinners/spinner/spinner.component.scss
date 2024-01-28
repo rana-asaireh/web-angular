@@ -1,56 +1,56 @@
-// @import '../../../../styles/variables.scss';
-// .spinner {
-// 	.post {
-// 		width: 136px;
-// 		height: 30px;
-// 	}
-// 	.post .avatar {
-// 		float: left;
-// 		width: 12px;
-// 		height: 12px;
-// 		background-color: var(--primary);
-// 		border-radius: 25%;
-// 		margin: 8px;
-// 		background-size: 600px;
-// 		animation: shine-avatar 1.6s infinite linear;
-// 		opacity: 0.6;
-// 	}
-// 	.post .line {
-// 		float: left;
-// 		width: 70px;
-// 		height: 3px;
-// 		margin-top: 6px;
-// 		border-radius: 7px;
-// 		background-color: var(--primary);
-// 		background-size: 600px;
-// 		animation: shine-lines 1.6s infinite linear;
-// 		opacity: 0.3;
-// 	}
-// 	.post .avatar + .line {
-// 		margin-top: 9px;
-// 		width: 50px;
-// 	}
-// 	.post .line ~ .line {
-// 		background-color: var(--primary);
-// 	}
-// 	@keyframes shine-lines {
-// 		0% {
-// 			background-position: -100px;
-// 		}
+@import 'variables.scss';
+.spinner {
+	.post {
+		width: 136px;
+		height: 30px;
+	}
+	.post .avatar {
+		float: left;
+		width: 12px;
+		height: 12px;
+		background-color: var(--primary);
+		border-radius: 25%;
+		margin: 8px;
+		background-size: 600px;
+		animation: shine-avatar 1.6s infinite linear;
+		opacity: 0.6;
+	}
+	.post .line {
+		float: left;
+		width: 70px;
+		height: 3px;
+		margin-top: 6px;
+		border-radius: 7px;
+		background-color: var(--primary);
+		background-size: 600px;
+		animation: shine-lines 1.6s infinite linear;
+		opacity: 0.3;
+	}
+	.post .avatar + .line {
+		margin-top: 9px;
+		width: 50px;
+	}
+	.post .line ~ .line {
+		background-color: var(--primary);
+	}
+	@keyframes shine-lines {
+		0% {
+			background-position: -100px;
+		}
 
-// 		40%,
-// 		100% {
-// 			background-position: 140px;
-// 		}
-// 	}
-// 	@keyframes shine-avatar {
-// 		0% {
-// 			background-position: -32px;
-// 		}
+		40%,
+		100% {
+			background-position: 140px;
+		}
+	}
+	@keyframes shine-avatar {
+		0% {
+			background-position: -32px;
+		}
 
-// 		40%,
-// 		100% {
-// 			background-position: 208px;
-// 		}
-// 	}
-// }
+		40%,
+		100% {
+			background-position: 208px;
+		}
+	}
+}

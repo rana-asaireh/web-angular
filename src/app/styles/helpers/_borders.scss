@@ -35,10 +35,19 @@
 	border: $border-width solid $white-smoke !important;
 }
 
-.gradient-border {
-	border-width: 1px;
+@mixin gradient-border {
 	border-style: solid;
 	border-image: linear-gradient(to bottom, $gradient-border, rgba(0, 0, 0, 0)) 0 100%;
+}
+
+.gradient-border {
+	border-width: 1px;
+	@include gradient-border;
+}
+
+.gradient-border-left {
+	border-width: 0 0 0 1px;
+	@include gradient-border;
 }
 
 .rounded-left-0 {
@@ -59,4 +68,20 @@
 }
 .border-solid-green {
 	border: $border-width solid $green-light-200;
+}
+
+@each $breakPoint, $value in $break-points {
+	.gradient-border-#{$breakPoint} {
+		@media (min-width: $value) {
+			border-width: 1px;
+			@include gradient-border;
+		}
+	}
+
+	.gradient-border-left-#{$breakPoint} {
+		@media (min-width: $value) {
+			border-width: 0 0 0 1px;
+			@include gradient-border;
+		}
+	}
 }

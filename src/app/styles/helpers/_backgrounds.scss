@@ -48,7 +48,7 @@
 }
 
 .bg-fade {
-	background: linear-gradient(90deg, #f0effa 1.23%, rgba(240, 239, 250, 0) 100%);
+	background: linear-gradient(90deg, var(--primary-100) 1.23%, rgba(240, 239, 250, 0) 100%);
 }
 
 .bg-white-fade-vertical {

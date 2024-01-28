@@ -48,7 +48,7 @@
         "total_time":"الوقت الكلي",
         "total_score":"العلامة الكلية",
         "completed":"مكتمل",
-        "value_minute":"{{value}} دقيقة",
+        "value_minute_v2":"{{value}} دقيقة",
         "submit_and_next":"التأكيد و التالي"
 
     }

@@ -84,6 +84,7 @@ export interface DynamicInputConfigs {
 	withDeleted?: boolean;
 	markDisabled?: (date: NgbDate) => boolean;
 	days?: boolean; // Used for day picker
+	customDatePicker?: boolean; // Used to change design Date picker
 	selectedDates?: SelectedDates; // Used for select multiple dates
 	can_accept_custom_values?: boolean;
 	submitNewValueOnInsert?: boolean;
@@ -122,6 +123,7 @@ export interface DynamicInputConfigs {
 	horizontalOn?: breakPoints;
 	dateType?: 'range' | 'single';
 	isSearchableByApiDisabled?: boolean;
+	withSameSize?: boolean;
 }
 
 export interface Validations {

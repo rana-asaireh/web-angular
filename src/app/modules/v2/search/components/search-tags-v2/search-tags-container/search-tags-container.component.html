@@ -4,9 +4,9 @@
 		class="d-flex flex-wrap align-items-center mt-1 mx-1 bg-primary-100 rounded p-2"
 	>
 		<span *ngIf="showKey" class="text-primary fs-14 text-capitalize"
-			>{{ 'fields_list.' + tag.key | translate }} :</span
+			>{{ 'fields_list.' + assignAppropriateLabelForTags({ key: tag.key }) | translate }} :</span
 		>
-		<div class="d-flex mx-1 text-primary fs-14 text-capitalize text-wrap">
+		<div class="d-flex mx-1 text-primary fs-14 text-wrap">
 			<span>{{ tag.label }}</span>
 			<a
 				class="ri-close-line text-primary cursor-pointer"

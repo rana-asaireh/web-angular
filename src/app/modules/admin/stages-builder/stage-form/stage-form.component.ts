@@ -61,7 +61,7 @@ export class StageFormComponent implements OnInit {
 	});
 	canBeSkipped: InputBase<boolean> = new Checkbox({
 		key: 'skippable',
-		label: 'settings.stages_builder.can_be_skipped',
+		label: 'settings.stages_builder.can_be_skipped_v1',
 		placeholder: '',
 		config: {
 			hideTopLabel: true,
@@ -69,8 +69,8 @@ export class StageFormComponent implements OnInit {
 	});
 	informCandidateToResign: InputBase<boolean> = new Checkbox({
 		key: 'inform_candidate_to_resign',
-		label: 'settings.stages_builder.inform_candidate_to_resign',
-		placeholder: 'settings.stages_builder.inform_candidate_to_resign',
+		label: 'settings.stages_builder.inform_candidate_to_resign_v1',
+		placeholder: 'settings.stages_builder.inform_candidate_to_resign_v1',
 		config: {
 			hideTopLabel: true,
 		},
@@ -118,7 +118,7 @@ export class StageFormComponent implements OnInit {
 	});
 	ccStakeholders: InputBase<boolean> = new Checkbox({
 		key: 'cc_stakeholders_on_reject',
-		label: 'settings.stages_builder.cc_stakeholders_on_reject',
+		label: 'settings.stages_builder.cc_stakeholders_on_reject_v1',
 		config: {
 			hideTopLabel: true,
 		},
@@ -175,12 +175,13 @@ export class StageFormComponent implements OnInit {
 
 	joiningDates: DynamicInput = {
 		key: 'allowed_joining_days',
-		label: 'settings.stages_builder.salary_to_be_offered',
+		label: '',
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: {
 			hideTopLabel: true,
 			multiple: true,
 			days: true,
+			customDatePicker: true,
 		},
 	};
 

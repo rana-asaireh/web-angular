@@ -3,15 +3,16 @@
 	<div>
 		<div class="d-flex no-gutters pr-3">
 			<span
-				class="font-weight-bolder text-heading text-truncate-one-line text-wrap"
+				class="font-weight-bolder text-heading text-truncate-lg-one-line tooltip-lg-none text-wrap"
 				[ngbTooltip]="applicantData?.full_name"
 				placement="top"
 			>
 				{{ applicantData?.full_name }}
 			</span>
 			<span
-				class="text-primary cursor-pointer text-underlined ml-md-1 col-auto px-0"
+				class="text-links cursor-pointer text-underlined ml-md-1 col-auto px-0"
 				(click)="viewProfile(applicantData._id)"
+				*ngIf="canViewProfile"
 			>
 				{{ 'talent_acquisition.view_profile' | translate }}</span
 			>

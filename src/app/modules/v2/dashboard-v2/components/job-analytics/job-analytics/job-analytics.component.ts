@@ -92,9 +92,10 @@ export class JobAnalyticsComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			isNgbRadio: true,
+			withSameSize: true,
 			values: [
 				{ value: 'all_time', label: 'dashboard.all_time' },
-				{ value: 'yearly', label: 'dashboard.yearly' },
+				{ value: 'yearly', label: 'dashboard.yearly_v1' },
 				{ value: 'quarterly', label: 'dashboard.quarterly' },
 				{ value: 'custom', label: 'dashboard.custom' },
 			],
@@ -170,7 +171,7 @@ export class JobAnalyticsComponent implements OnInit {
 			hideTopLabel: true,
 			isNgbRadio: true,
 			values: [
-				{ value: 'yearly', label: 'dashboard.yearly' },
+				{ value: 'yearly', label: 'dashboard.yearly_v1' },
 				{ value: 'custom', label: 'dashboard.custom' },
 			],
 			classes: 'h-md',

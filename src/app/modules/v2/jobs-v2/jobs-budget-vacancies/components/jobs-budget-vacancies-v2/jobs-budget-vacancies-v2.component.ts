@@ -377,6 +377,8 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			this.openJobPostSubmit(result.jobPost._id, result.requestJob);
 		} else if (result?.action === 'openModal' && result.jobPost) {
 			this.openDetails(result.jobPost);
+		} else if (result?.action === 'deleteJob' && result.jobPost) {
+			this.deleteJobPostItem(result.jobPost._id);
 		}
 	}
 	openDetails(jobPost: JobPost): void {

@@ -39,6 +39,7 @@ export class DynamicInputPainterComponent implements OnChanges {
 	@Input() renderCountryWithCity = true;
 	@Input() translationsPrefix = '';
 	@Input() showComment = true;
+	@Input() isApiCallDisabled = false;
 	// this is used for loading cities and universities when a country is selected
 	@Input() selectedCountry = '';
 	@Input() keyReference: number | undefined;

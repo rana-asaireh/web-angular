@@ -17,6 +17,7 @@ export class LanguageSelectorComponent implements OnInit {
 	languages = LANGUAGE;
 	allLanguagesNamesTypes = ALL_LANGUAGES_NAMES_TYPES;
 	listValue?: string;
+	document = document;
 	constructor(public currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {

@@ -14,11 +14,15 @@
 				class="d-flex flex-wrap flex-lg-nowrap no-gutters justify-content-between row-gap-1 align-items-center mt-1 text-left"
 			>
 				<div
-					[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost.basic_details.title"
-					class="fs-17 text-capitalize cursor-pointer tooltip-lg-none text-truncate-lg-one-line word-break-all w-100 align-self-baseline"
-					(click)="showDetails()"
+					class="fs-17 text-capitalize tooltip-lg-none text-truncate-lg-one-line word-break-all w-100 align-self-baseline"
 				>
-					{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
+					<span
+						class="cursor-pointer"
+						[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost.basic_details.title"
+						(click)="showDetails()"
+					>
+						{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
+					</span>
 				</div>
 
 				<div
@@ -80,7 +84,7 @@
 				<div>
 					<div class="d-flex flex-column text-left" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
 						<div class="text-capitalize font-weight-bold fs-16 my-2">
-							{{ 'man_power_plan.hiring_managers' | translate }}
+							{{ 'man_power_plan.hiring_managers_v2' | translate }}
 						</div>
 						<div>
 							<div class="d-flex flex-wrap row-gap-1">

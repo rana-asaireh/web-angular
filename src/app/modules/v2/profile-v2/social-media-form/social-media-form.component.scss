@@ -13,5 +13,33 @@
 				background-color: #ffffff;
 			}
 		}
+
+		.social-input-container {
+			.invalid-feedback {
+				position: absolute !important;
+				top: 46px;
+				left: -48px !important;
+				margin: 0 !important;
+				width: auto !important;
+			}
+		}
 	}
+	[dir='rtl'] {
+		hyr-social-media-form {
+			.social-input-container {
+				.invalid-feedback {
+					left: auto !important;
+					right: -48px;
+				}
+			}
+		}
+	}
+}
+
+.social-input-container {
+	z-index: 3;
+}
+
+.social-icon {
+	height: $input-lg;
 }

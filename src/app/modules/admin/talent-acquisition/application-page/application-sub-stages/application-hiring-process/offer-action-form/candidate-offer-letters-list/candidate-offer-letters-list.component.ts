@@ -186,7 +186,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	}
 
 	showOffersHistoryModal(): void {
-		this.modalService.open(this.offersHistoryListModal, { centered: true }).result.then(
+		this.modalService.open(this.offersHistoryListModal, { centered: true, size: 'lg' }).result.then(
 			() => {},
 			() => {},
 		);

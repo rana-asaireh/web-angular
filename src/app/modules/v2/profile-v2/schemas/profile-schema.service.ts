@@ -520,7 +520,7 @@ export class ProfileSchemaService {
 								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 								value: 'false',
 								validations: {
-									exists: false,
+									exists: true,
 									isFloat: false,
 									isEmail: false,
 									isBoolean: true,

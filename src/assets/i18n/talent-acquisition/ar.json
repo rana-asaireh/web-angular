@@ -150,7 +150,7 @@
         "add_tags_key_new": "اضف اشارات",
         "show_history": "عرض التاريخ",
         "add_new_folder":"اضف مجلد جديد",
-        "folder_name": "إسم الملف",
+        "folder_name_v1": "اسم الملف",
         "save": "حفظ",
         "no_folder_was_selected": "لم يتم اختيار أي مجلد",
         "folder_added_successfully": "تمت إضافة المجلد بنجاح",
@@ -302,6 +302,7 @@
         "fixed": "ثابت",
         "calender": "التقويم",
         "interview_date_and_time": "تاريخ ووقت المقابلة",
+        "date_and_time": "التاريخ والوقت",
         "invite_candidate": "دعوة المرشح",
         "profile_shared_with_hiring_managers": "مشاركة الملف الشخصي للمرشح مع مدراء التوظيف",
         "on": "على",
@@ -432,7 +433,7 @@
         "rate": "معدل",
         "open_interview_date_time": "فتح نافذة منبثقة لتاريخ وقت المقابلة",
         "shared_profiles": "الملفات الشخصية المشاركة",
-        "interviewer": "المحاور (ين)",
+        "interviewer_v2": "محاور(و)",
         "filter_by": "مصنف بواسطة",
         "all": "الجميع",
         "scheduled": "المقرر",
@@ -642,7 +643,6 @@
         "candidate_accepted":"تمّ قبول المرشح",
         "candidate_rejected":"تمّ رفض المرشح",
         "uploaded_document":"الملف المرفوع",
-        "candidate_applied_to_job": "{{candidate_name}} قام بالتّقديم للوظيفة {{job_title}}",
         "country_mismatch":"دولة المتقدّم لطلب الوظيفة لا تتطابق مع الدّولة في طلب الوظيفة، ",
         "city_mismatch":"مدينة المتقدّم لطلب الوظيفة لا تتطابق مع المدينة في طلب الوظيفة، ",
         "years_of_experience_mismatch":"عدد سنوات الخبرة للمتقدّم لطلب الوظيفة لا تتطابق مع عدد سنوات الخبرة المطلوبة في طلب الوظيفة، ",
@@ -758,6 +758,9 @@
          "reject_evaluation_result": "رفض نتيجة التقييم",
          "reject_evaluation_result_msg": "هل انت متأكد من رفض نتيجة التقييم؟",
          "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
-         "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!"
+         "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!",
+         "set_reminder_v2":"اضافة تذكير",
+         "update_reminder_v2": "تحديث التذكير",
+        "reset_all": "اعادة ضبط جميع الخيارات"
         }
 }

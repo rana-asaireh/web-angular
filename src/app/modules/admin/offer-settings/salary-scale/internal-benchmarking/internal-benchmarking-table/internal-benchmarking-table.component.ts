@@ -23,7 +23,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 	tableRows: any = {};
 	pagination: Pagination = getPaginationInitials();
 	filterOptions: { id: number; key: string; value: string }[] = [
-		{ id: 1, key: 'unit_name', value: 'settings.internal_benchmarking.unit_name_filter' },
+		{ id: 1, key: 'unit_name', value: 'settings.internal_benchmarking.unit_name_filter_v1' },
 		{ id: 2, key: 'basic', value: 'settings.internal_benchmarking.basic_filter' },
 		{ id: 3, key: 'allowances', value: 'settings.internal_benchmarking.allowances_filter' },
 		{ id: 4, key: 'gross', value: 'settings.internal_benchmarking.gross_filter' },

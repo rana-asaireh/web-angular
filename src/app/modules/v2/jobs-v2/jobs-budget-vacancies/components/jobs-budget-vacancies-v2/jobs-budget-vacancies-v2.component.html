@@ -91,7 +91,6 @@
 
 <hyr-job-post-selection
 	*ngIf="jobPostList && received && jobPostList?.docs?.length"
-	]
 	[websiteSettings]="websiteSettings"
 	[totalPages]="jobPostList.totalPages"
 	[selectedJobs]="selectedJobs"
@@ -118,27 +117,14 @@
 				<div class="align-items-center d-flex flex-sm-nowrap flex-wrap w-100 justify-content-between">
 					<div class="d-flex flex-column w-100">
 						<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-						<span
-							[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
-							class="fs-17 text-capitalize text-left text-truncate-sm-one-line tooltip-sm-none"
-							>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
-						>
+						<div class="fs-17 text-capitalize text-left text-truncate-sm-one-line tooltip-sm-none">
+							<span
+								[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
+								>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
+							>
+						</div>
 					</div>
 					<div class="d-flex gap-1 flex-row-reverse align-items-center mt-2 mt-sm-0 w-100">
-						<hyr-button
-							type="btn-outline-danger"
-							icon="ri-delete-bin-line"
-							(clicked)="deleteJobPostItem(jobPost._id)"
-							*ngIf="canDelete"
-						></hyr-button>
-						<hyr-button
-							icon="ri-pencil-fill"
-							(clicked)="openJobPostSubmit(jobPost._id, false)"
-							type="btn-outline-dark"
-							[isIconBold]="true"
-							*ngIf="canUpdate"
-						></hyr-button>
-
 						<hyr-job-actions
 							[jobPost]="jobPost"
 							[type]="type"
@@ -147,6 +133,7 @@
 							(clickedAction)="clickedAction($event)"
 						></hyr-job-actions>
 						<hyr-main-job-post-action
+							class="d-none d-lg-block"
 							[jobPost]="jobPost"
 							[websiteSettings]="websiteSettings"
 							(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"

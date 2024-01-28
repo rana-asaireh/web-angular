@@ -10,6 +10,11 @@
 			[fGroupName]="removeSpaces(criteriaFormItem.name)"
 			(textBoxUpdated)="totalCriteriaWeightUpdated()"
 		></hyr-form-input>
+		<div class="text-warning fs-12 mt-1">
+			{{
+				'settings.evaluation_form.maximum_weight_value_massage' | translate: { value: this.evaluationFormScore }
+			}}
+		</div>
 	</div>
 	<div class="border-top mt-4 pt-4">
 		<div *ngFor="let criteria of criterias.controls; let index = index; let last = last">

@@ -30,6 +30,11 @@
 						border-radius: 0 $border-radius-lg $border-radius-lg 0 !important;
 					}
 				}
+				&:first-of-type:last-of-type {
+					.nav-link {
+						border-radius: $border-radius-lg !important;
+					}
+				}
 			}
 
 			@media (max-width: $xxl) {
@@ -62,6 +67,11 @@
 					&:last-of-type {
 						.nav-link {
 							border-radius: $border-radius-lg 0 0 $border-radius-lg !important;
+						}
+					}
+					&:first-of-type:last-of-type {
+						.nav-link {
+							border-radius: $border-radius-lg !important;
 						}
 					}
 				}

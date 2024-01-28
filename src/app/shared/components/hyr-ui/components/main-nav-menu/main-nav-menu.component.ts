@@ -86,6 +86,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 				(section.otherIncludedLinksInsideSection?.some(otherSection => currentRout.includes(otherSection)) &&
 					!section.linksNotToInclude?.some(otherSection => currentRout.includes(otherSection)))
 			) {
+				this.toggleSlider(true);
 				return true;
 			} else if (section.children && section.children.length) {
 				return !!this.getSelectedChild(section, currentRout);
@@ -98,6 +99,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		if (section.children && section.children.length) {
 			return section.children.find((child: MainNavItem) => {
 				if (child.link && currentRout.includes(child.link)) {
+					this.toggleSlider(true);
 					return true;
 				} else if (child.children && child.children.length) {
 					return this.getSelectedChild(child, currentRout);
@@ -129,11 +131,13 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	}
 
 	toggleSlider(close_btn = false): void {
-		if (close_btn) {
-			document.body.style.overflowY = 'scroll';
-		}
 		const slider = document.getElementById('slider');
-		slider?.classList.toggle('open');
+		if (close_btn) {
+			document.body.style.overflowY = 'auto';
+			slider?.classList.remove('open');
+		} else {
+			slider?.classList.add('open');
+		}
 	}
 
 	canShowSecondaryMenuBar(): boolean {

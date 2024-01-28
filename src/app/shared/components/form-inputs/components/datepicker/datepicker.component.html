@@ -116,7 +116,10 @@
 				: input.validation?.max || { year: 2040, month: 1, day: 1 }
 		"
 		[startDate]="input.config?.days ? { year: 2022, month: 8, day: 1 } : dateModel"
-		[ngClass]="{ 'daypicker-container date': input.config?.days }"
+		[ngClass]="{
+			'daypicker-container date': input.config?.days,
+			'custom-ngb-date-picker': input.config?.customDatePicker
+		}"
 		class="multiple-days"
 	>
 	</ngb-datepicker>
