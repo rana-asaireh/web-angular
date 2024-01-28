@@ -367,7 +367,6 @@
         "offer_letter": "Offer Letter",
         "offer_information_stage": "{{stageName}} Information",
         "select_offer_letter_stage": "Select {{stageName}} Letter",
-        "list_of_interviewers": "List Of Interviewers ",
         "offer_letter_stage": "{{stageName}} Letter",
         "name_of_issuer": "Name of Issuer",
         "pending": "Pending",

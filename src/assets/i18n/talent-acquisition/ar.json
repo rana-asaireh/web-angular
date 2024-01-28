@@ -369,7 +369,6 @@
         "offer_letter": "خطاب العرض",
         "offer_information_stage": "معلومات {{stageName}}",
         "select_offer_letter_stage": "اختيار خطاب {{stageName}}",
-        "list_of_interviewers": "قائمة المقابلين",
         "offer_letter_stage": "خطاب {{stageName}}",
         "name_of_issuer": "اسم المنشئ",
         "pending": "قيد الانتظار",
