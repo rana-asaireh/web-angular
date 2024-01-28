@@ -26,10 +26,7 @@
 			class="d-flex flex-column flex-lg-row flex-wrap flex-xl-nowrap no-gutters row-gap-2 p-3 text-left cursor-pointer"
 			(click)="viewProfile()"
 		>
-			<div
-				class="col-12 col-lg-8 d-flex flex-column flex-md-row pr-4 no-gutters"
-				[ngClass]="[profile?.skills?.length ? 'col-xl-5 col-xxxl-4' : 'col-xl-8']"
-			>
+			<div class="col-12 col-xl-5 d-flex flex-column flex-md-row pr-4 no-gutters">
 				<div class="mb-2 mb-md-0 mr-md-3 h-100">
 					<div
 						*ngIf="!profileImageError && profileImage"
@@ -104,11 +101,8 @@
 					<hyr-user-tag [profile]="profile"></hyr-user-tag>
 				</div>
 			</div>
-			<div class="col-12 col-lg-4 col-xl-4 col-xxxl-4">
-				<div
-					class="d-flex flex-column row-gap-1 pt-3 py-lg-0"
-					[ngClass]="[profile.skills.length ? 'gradient-border-xl px-4' : 'gradient-border-left-lg pl-4']"
-				>
+			<div class="col-12 col-xl-4">
+				<div class="d-flex flex-column h-100 row-gap-1 pt-3 py-lg-0 gradient-border-xl px-xl-4">
 					<hyr-fade-card-wrapper [withPadding]="false">
 						<ng-template #bodyTemplate>
 							<div class="d-flex justify-content-between p-3 w-100">
@@ -172,55 +166,69 @@
 					</hyr-fade-card-wrapper>
 				</div>
 			</div>
-			<div class="col-12 col-lg-4 col-xl-3 col-xxxl-4 pl-4" *ngIf="profile?.skills?.length">
-				<div class="font-weight-bold text-headings mb-2">
-					{{ 'talent_acquisition.skills' | translate }}
-				</div>
-				<hyr-chips-tags-list-modal
-					[itemsLength]="profile.skills.length"
-					[showMoreLength]="3"
-					showMoreLabel="fields_list.show_more"
-					alignItems="align-items-end"
-					class="w-100"
-					justifyContent="justify-content-end"
-					title="talent_acquisition.skills"
-				>
-					<ng-template #itemTemplate>
-						<div
+			<div class="col-12 col-xl-3 pl-xl-4">
+				<div *ngIf="profile?.skills?.length" class="d-flex flex-column h-100">
+					<div class="font-weight-bold text-headings mb-3">
+						{{ 'talent_acquisition.skills' | translate }}
+					</div>
+					<div class="flex-grow-1">
+						<hyr-chips-tags-list-modal
+							[itemsLength]="profile.skills.length"
+							[showMoreLength]="3"
+							[withH100]="true"
+							showMoreLabel="talent_acquisition.more_skills"
 							class="w-100"
-							[ngClass]="{ 'mb-2': !last }"
-							*ngFor="let field of profile.skills?.slice(0, 3); let last = last"
+							justifyContent="justify-content-end"
+							modalTitle="talent_acquisition.skills"
+							[alignButtonBottom]="true"
 						>
-							<hyr-skills-languages-form-item
-								*ngIf="field.skill && field.level"
-								[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
-							>
-							</hyr-skills-languages-form-item>
-						</div>
-					</ng-template>
-					<ng-template #modalTemplate>
-						<hyr-scrollable-container-wrapper [withPadding]="false">
 							<ng-template #itemTemplate>
-								<div class="d-flex flex-column mr-2 skills-scroll-container">
+								<div class="w-100">
 									<div
 										class="w-100"
 										[ngClass]="{ 'mb-4': !last }"
-										*ngFor="let field of profile.skills; let last = last"
+										*ngFor="let field of profile.skills?.slice(0, 3); let last = last"
 									>
 										<hyr-skills-languages-form-item
 											*ngIf="field.skill && field.level"
-											[field]="{
-												primaryLabel: field.skill,
-												secondaryLabel: field.level
-											}"
+											[field]="{ primaryLabel: field.skill, secondaryLabel: field.level }"
 										>
 										</hyr-skills-languages-form-item>
 									</div>
 								</div>
 							</ng-template>
-						</hyr-scrollable-container-wrapper>
-					</ng-template>
-				</hyr-chips-tags-list-modal>
+							<ng-template #modalTemplate>
+								<hyr-scrollable-container-wrapper [withPadding]="false">
+									<ng-template #itemTemplate>
+										<div class="d-flex flex-column mr-2 skills-scroll-container">
+											<div
+												class="w-100"
+												[ngClass]="{ 'mb-4': !last }"
+												*ngFor="let field of profile.skills; let last = last"
+											>
+												<hyr-skills-languages-form-item
+													*ngIf="field.skill && field.level"
+													[field]="{
+														primaryLabel: field.skill,
+														secondaryLabel: field.level
+													}"
+												>
+												</hyr-skills-languages-form-item>
+											</div>
+										</div>
+									</ng-template>
+								</hyr-scrollable-container-wrapper>
+							</ng-template>
+						</hyr-chips-tags-list-modal>
+					</div>
+				</div>
+				<div
+					*ngIf="!profile?.skills?.length"
+					class="d-flex flex-column h-100 w-100 justify-content-center align-items-center"
+				>
+					<i class="ri-equalizer-line text-primary mb-3 fs-20"></i>
+					<span class="text-color">{{ 'talent_acquisition.no_skills_available' | translate }}</span>
+				</div>
 			</div>
 		</div>
 		<div class="w-100" *ngIf="profile?.from_internal_database && profile?.internal_database_fields">

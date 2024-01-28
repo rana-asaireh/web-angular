@@ -9,7 +9,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./chips-tags-list-modal.component.scss'],
 })
 export class ChipsTagsListModalComponent implements OnInit {
-	@Input() title!: string;
+	@Input() modalTitle!: string;
 	@Input() itemsLength!: number;
 	@Input() showMoreLength!: number;
 	@Input() alignItems: '' | 'align-items-end' = '';
@@ -18,6 +18,8 @@ export class ChipsTagsListModalComponent implements OnInit {
 	@Input() alignMoreButtonWithColAndAlignRight = false;
 	@Input() moreButtonWithW100 = false;
 	@Input() noWrapBreakPoint?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl';
+	@Input() withH100 = false;
+	@Input() alignButtonBottom = false;
 	@ViewChild('modal') modal: any;
 	@ContentChild('itemTemplate') itemTemplateRef: any;
 	@ContentChild('modalTemplate') modalTemplateRef: any;
@@ -27,7 +29,7 @@ export class ChipsTagsListModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.modalSchema = {
-			title: this.title,
+			title: this.modalTitle,
 			isSubmitButtonShown: false,
 		};
 	}
