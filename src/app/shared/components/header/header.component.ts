@@ -9,7 +9,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
-import { getCurrentUrl } from '@shared/utilities/url';
 @Component({
 	selector: 'hyr-header',
 	templateUrl: './header.component.html',
@@ -26,7 +25,6 @@ export class HeaderComponent implements OnInit {
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
 	userSwitch!: DynamicInput;
-	isAuthUrl = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -34,7 +32,7 @@ export class HeaderComponent implements OnInit {
 		public router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
-		private mainNavService: MainNavMenuService,
+		public mainNavService: MainNavMenuService,
 	) {}
 
 	ngOnInit(): void {
@@ -44,8 +42,6 @@ export class HeaderComponent implements OnInit {
 		});
 		this.loadNotificationsPermissions();
 		this.getWebsiteSettings();
-		const currentUrl = getCurrentUrl(this.router);
-		this.isAuthUrl = ['/auth', '/auth/job-seeker', '/auth/registration-forms-list'].some(url => url === currentUrl);
 		this.initializeSwitch();
 	}
 
