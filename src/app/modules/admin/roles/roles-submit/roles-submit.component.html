@@ -3,7 +3,7 @@
 		class="page-head fs-18 text-capitalize d-flex gap-1 mb-3 font-weight-bolder justify-content-between align-items-center"
 		*ngIf="!isViewMode"
 	>
-		{{ 'settings.roles.' + (roleId ? 'edit_role' : 'add_role') | translate }}
+		{{ 'settings.roles.' + (roleId ? 'edit_role' : 'craete_new_role') | translate }}
 		<hyr-back></hyr-back>
 	</header>
 	<header class="page-head fs-18 text-capitalize" *ngIf="isViewMode">
