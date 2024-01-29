@@ -10,6 +10,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment.prod';
 
 @Component({
 	selector: 'hyr-landing-settings',
@@ -57,7 +58,12 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 	ngAfterViewInit(): void {
 		if (this.htmlEditor && this.javascriptEditor) {
 			ace.config.set('fontSize', '14px');
-			ace.config.set('basePath', 'https://unpkg.com/ace-builds@1.4.12/src-noconflict');
+			ace.config.set(
+				'basePath',
+				environment.onPrem
+					? `${environment.apiPath}/files?fileKey=ace-build`
+					: 'https://unpkg.com/ace-builds@1.4.12/src-noconflict',
+			);
 
 			this.htmlEditorContent = ace.edit(this.htmlEditor.nativeElement);
 			this.javascriptEditorContent = ace.edit(this.javascriptEditor.nativeElement);
