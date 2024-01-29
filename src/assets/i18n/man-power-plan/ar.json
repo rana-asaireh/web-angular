@@ -322,6 +322,8 @@
         "org_structure_name_details":"تفاصيل {{orgStructureName}}",
         "org_structure_level_number":"م{{num}}",
         "agencies":"وكالات",
-        "edit": "تعديل"
+        "edit": "تعديل",
+        "update_candidate":"تحديث المرشح"
+
     }
 }
