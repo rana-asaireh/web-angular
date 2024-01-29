@@ -304,7 +304,7 @@
 						(uploadedFile?.file?.type.includes('image') || fileItem?.file?.type?.includes('image'))
 					"
 					[src]="sanitizeURL(fileItem.file || uploadedFile?.file)"
-					class="p-4 rounded-lg border with-button-image-container w-lg-100"
+					class="p-4 rounded-lg border image-fit-container"
 					(error)="isImgBroken = true"
 				/>
 				<div
@@ -394,12 +394,15 @@
 <!-- for buttons template -->
 <ng-template #withButtonTemplate>
 	<div
-		class="d-flex flex-column justify-content-center align-items-center"
+		class="d-flex flex-column justify-content-center align-items-center pb-4"
 		*ngIf="!uploader.files?.length && !input.config?.multiple && input.config?.fileUploadType !== 'drag'"
 		[ngClass]="!this.input.config?.isReadOnly ? 'cursor-pointer' : ''"
 		[ngStyle]="{ background: input.config?.bg }"
 	>
-		<div class="rounded-lg p-5 border d-flex flex-column align-items-center justify-content-center">
+		<div
+			class="rounded-lg p-5 border d-flex flex-column align-items-center justify-content-center"
+			[ngClass]="input.config?.fileUploadType !== 'with-hovered-buttons' ? 'image-fit-container' : ''"
+		>
 			<i class="ri-image-line fs-30 file-upload"></i>
 			<span *ngIf="input.config?.fileUploadType === 'with-hovered-buttons'" class="upload-btn-on-image"
 				>{{
