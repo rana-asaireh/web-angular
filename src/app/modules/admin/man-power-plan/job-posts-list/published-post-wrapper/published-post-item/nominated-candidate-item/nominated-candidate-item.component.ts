@@ -19,8 +19,6 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
 
-	constructor() {}
-
 	ngOnInit(): void {
 		if (this.formInitialValue && this.nominatedCandidateFormGroup) {
 			const candidate = this.prepareCandidateInformation(this.nominatedCandidateFormGroup, this.formInitialValue);
