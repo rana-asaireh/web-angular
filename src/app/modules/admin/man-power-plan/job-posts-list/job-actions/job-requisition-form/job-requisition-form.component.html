@@ -7,7 +7,7 @@
 </div>
 <div *ngIf="formGroup.getRawValue()?.requisition_type === REQUISITION_TYPES.REPLACEMENT">
 	<div class="mt-2 no-gutters">
-		<div [ngClass]="{ 'col-12 col-sm-4 ': countercolumn }">
+		<div [ngClass]="{ 'col-12 col-sm-4 ': isJobPostView }">
 			<hyr-form-input
 				*ngIf="!disabled"
 				[input]="numberOfApplicants"
