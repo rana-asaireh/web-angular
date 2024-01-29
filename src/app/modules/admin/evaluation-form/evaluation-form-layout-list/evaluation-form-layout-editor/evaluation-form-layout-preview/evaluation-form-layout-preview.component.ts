@@ -213,6 +213,8 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				modalReference.componentInstance.body = this.translateService.instant(
 					'talent_acquisition.submit_evaluation_confirmation_body',
 				);
+				modalReference.componentInstance.confirmationType = 'submit';
+
 				modalReference.result.then(
 					() => {
 						this.submitEvaluationRequest(submit);

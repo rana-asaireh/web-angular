@@ -710,6 +710,7 @@
          "sure_to_move_this_candidate_to_blacklist_new": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى قائمة الحجب",
          "sure_to_remove_this_candidate_from_blacklist": "هل أنت متأكد أنك تريد إزالة هذا المرشح من قائمة الحجب",
          "move_to_blacklist_v1":"نقل إلى قائمة الحجب",
+         "sure_to_move_this_candidate_to_blacklist":"هل أنت متأكد أنك تريد من نقل هذا المرشح إلى قائمة الحجب؟",
          "remove_from_blacklist_v1":"إزالة من قائمة الحجب",
          "moved_to_blacklist_successfully":"نمت عملية النقل إلى قائمة الحجب",
          "removed_from_blacklist_successfully":"تمت عملية الإزالة من قائمة الحجب",

@@ -220,6 +220,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel + '_multi');
 		modalReference.result
 			.then(() => {
