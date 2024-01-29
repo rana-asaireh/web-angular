@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { AggregationBucket, Aggregations, ElasticResponse, Hit, Hits } from '@shared/models/elastic.model';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -33,6 +33,7 @@ export class FiltersV2Service {
 	};
 	generatedSelectedFilterTags: SelectedFilterTag[] = [];
 	searchableDynamicFieldsList: { [key: string]: DynamicInput } = {};
+	dataSourceInputOptions: { [ket in string]: Option[] } = {};
 
 	constructor(
 		private http: HttpClient,
@@ -42,21 +43,28 @@ export class FiltersV2Service {
 		private translateService: TranslateService,
 	) {}
 
+	findDataSourceOption({ key, id }: { key: string; id: string }): string {
+		return (
+			this.dataSourceInputOptions[key]?.find(option => {
+				return option._id === id;
+			})?.option || ''
+		);
+	}
+
 	addTagFromDataSourceInput({ input }: { input: DynamicInput }): void {
 		const id = this.route.snapshot.queryParams[input.key];
 		const item = this.generatedSelectedFilterTags.find(tag => tag.key === input.key);
 		if (!id || item?.label || !input.options?.length) {
 			return;
 		}
-
-		this.generatedSelectedFilterTags.push({
-			id,
-			label:
-				input.options?.find((option: any) => {
-					return option._id === id;
-				})?.option || '',
-			key: input.key,
-		});
+		this.dataSourceInputOptions[input.key] = input.options;
+		const tagIndex = this.generatedSelectedFilterTags.findIndex(tag => tag.key === input.key);
+		if (item) {
+			this.generatedSelectedFilterTags[tagIndex] = {
+				...item,
+				label: this.findDataSourceOption({ key: input.key, id }),
+			};
+		}
 	}
 
 	generateSchemaFilterTag({
@@ -84,7 +92,7 @@ export class FiltersV2Service {
 		schemaFilterTag: SchemaFilterTag;
 	}): void {
 		const paramsKeys = Object.keys(params);
-		const aggregation = searchData?.aggregations;
+		const aggregation = searchData?.all_aggregations;
 		let formattedTags: SelectedFilterTag[] = [];
 		// the value that get from aggregation is the min / max value in list
 		// but we need to show the exact value that we filter on it
@@ -122,7 +130,7 @@ export class FiltersV2Service {
 			if (['candidatesNumber', 'page'].includes(key) || params[key].length < 1) {
 				return;
 			}
-			if (aggregation[key] && !skippedKeysFromAggregation.includes(key)) {
+			if (aggregation?.[key] && !skippedKeysFromAggregation.includes(key)) {
 				if (aggregation[key].buckets) {
 					handleBucketsHelper({ key, buckets: aggregation[key]?.buckets });
 				} else if (!aggregation[key].buckets && aggregation[key].value instanceof Object) {
@@ -135,26 +143,24 @@ export class FiltersV2Service {
 					});
 				}
 			} else {
-				// handle it on addTagFromDataSourceInput because it's depend on API
-				if (['performance_result', 'latest_key_talent'].includes(key)) {
-					return;
-				} else {
-					if (Array.isArray(params[key])) {
-						const tags = params[key].map((value: string) => {
-							return {
-								key,
-								label: value,
-								id: value,
-							};
-						});
-						formattedTags = [...tags, ...formattedTags];
-					} else {
-						formattedTags.push({
+				const isDataSourceInputOptions = ['performance_result', 'latest_key_talent'].includes(key);
+				if (Array.isArray(params[key])) {
+					const tags = params[key].map((value: string) => {
+						return {
 							key,
-							label: params[key],
-							id: params[key],
-						});
-					}
+							label: isDataSourceInputOptions ? this.findDataSourceOption({ key, id: value }) : value,
+							id: value,
+						};
+					});
+					formattedTags = [...tags, ...formattedTags];
+				} else {
+					formattedTags.push({
+						key,
+						label: isDataSourceInputOptions
+							? this.findDataSourceOption({ key, id: params[key] })
+							: params[key],
+						id: params[key],
+					});
 				}
 			}
 		});
