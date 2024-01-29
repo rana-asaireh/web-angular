@@ -43,7 +43,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					affectedFiltersToReset: ['contract_period'],
 				},
 			},
@@ -53,7 +53,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 				},
 				key: 'contract_period',
@@ -86,7 +86,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					affectedFiltersToReset: ['org_structure_levels'],
 					abilityToShowDeletedItems: true,
 					deletedOptions: [],
@@ -98,7 +98,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
 					affectedFiltersToReset: ['org_structure_units'],
@@ -115,7 +115,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 					cachedOptions: [],
 					hideTopLabel: true,
 				},
-				filterConfig: {
+				schemaConfig: {
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE,
 					deletedOptions: [],
 				},
@@ -136,7 +136,7 @@ export const jobsBudgetVacanciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				answer: [],
-				filterConfig: {
+				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['enable_contract_type'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
 				},
