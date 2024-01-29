@@ -36,6 +36,7 @@
 			[dropdownPosition]="input.config?.dropdownPosition ? input.config?.dropdownPosition : 'dropdownPosition'"
 			[markFirst]="!input?.config?.addTag"
 			[isInvalid]="!!(field?.invalid && (field?.dirty || field?.touched))"
+			[isWithClearAfterSelect]="input?.config?.isWithClearAfterSelect"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">
@@ -115,6 +116,7 @@
 			dropdownPosition="bottom"
 			[markFirst]="!input?.config?.can_accept_custom_values"
 			[isInvalid]="!!(field?.invalid && (field?.dirty || field?.touched))"
+			[isWithClearAfterSelect]="input?.config?.isWithClearAfterSelect"
 		>
 			<ng-template ng-tag-tmp let-search="searchTerm">
 				<b
@@ -158,6 +160,7 @@
 			(add)="addTag.emit($event)"
 			[markFirst]="!input?.config?.addTag"
 			[isInvalid]="!!(field?.invalid && (field?.dirty || field?.touched))"
+			[isWithClearAfterSelect]="input?.config?.isWithClearAfterSelect"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">
