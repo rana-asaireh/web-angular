@@ -527,7 +527,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				isNew: new FormControl(
 					(formGroup?.controls?.[subGroupItem.key] as FormGroup)?.controls?.isNew?.value ?? null,
 				),
-				dependencyList: new FormControl(generatedValidators),
+				validatorsList: new FormControl(generatedValidators),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
@@ -915,7 +915,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												].updateValueAndValidity();
 											} else {
 												fieldControl.controls?.[fieldControl.value.subKey].setValidators(
-													fieldControl.value.dependencyList,
+													fieldControl.value.validatorsList,
 												);
 												fieldControl.controls?.[
 													fieldControl.value.subKey
@@ -963,7 +963,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												].updateValueAndValidity();
 											} else {
 												fieldControl.controls?.[fieldControl.value.subKey].addValidators(
-													fieldControl.value.dependencyList,
+													fieldControl.value.validatorsList,
 												);
 												fieldControl.controls?.[
 													fieldControl.value.subKey
