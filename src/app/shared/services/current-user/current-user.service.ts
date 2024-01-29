@@ -19,7 +19,6 @@ import {
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
-
 @Injectable({
 	providedIn: 'root',
 })
@@ -155,6 +154,36 @@ export class CurrentUserService {
 		return this.hasSuperAdminPermission(userPermissions);
 	}
 
+	isSiteManager(user?: User): boolean {
+		return (
+			this.getUserData()?.user?.multi_employer_enabled &&
+			(this.getUserData()?.user?.is_site_manager || this.hasPermission(ADMIN_ROLES.SITE_MANAGER_ADMIN, user))
+		);
+	}
+
+	isSiteEmployer(user?: User): boolean {
+		return (
+			this.getUserData()?.user?.multi_employer_enabled &&
+			(!!this.getUserData()?.user?.employer_info || this.hasPermission(ADMIN_ROLES.EMPLOYER_ADMIN, user))
+		);
+	}
+
+	isEmployerSystem(): boolean {
+		return this.getUserData()?.user?.multi_employer_enabled && this.isEmployerUser();
+	}
+
+	isEmployerUser(): boolean {
+		return !!(this.getUserData()?.user?.employer_info || this.getUserData()?.user?.employer);
+	}
+
+	isDefaultSystem(): boolean {
+		return !this.getUserData()?.user?.multi_employer_enabled;
+	}
+
+	isSiteMangerSystem(): boolean {
+		return this.getUserData()?.user?.multi_employer_enabled && !this.isEmployerUser();
+	}
+
 	getUserRoles(user?: User): string[] {
 		const userData = this.getUserData();
 		const fixedRoles: Array<string> = [];
@@ -285,7 +314,12 @@ export class CurrentUserService {
 	getUserDefaultPage(): string {
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
-				if (this.isSuperAdmin() || this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)) {
+				if (
+					this.isSuperAdmin() ||
+					this.isSiteManager() ||
+					this.isSiteEmployer() ||
+					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
+				) {
 					return '/admin/dashboard';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
@@ -389,6 +423,19 @@ export class CurrentUserService {
 			this.isSuperAdmin() ||
 			this.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			this.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
+		);
+	}
+
+	/**
+	 * get user data
+	 * @return Observable
+	 */
+
+	getCurrentUserDataAPI(): Observable<UserData> {
+		return this.http.get<UserData>(apiPaths.auth.me).pipe(
+			map((userData: UserData) => {
+				return userData;
+			}),
 		);
 	}
 }

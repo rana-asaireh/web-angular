@@ -10,6 +10,8 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class LoginBarComponent implements OnInit {
 	isUserLoggedIn = false;
+	websiteSettings: WebsiteSettings | undefined;
+
 	isSignUpShown = false;
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -24,6 +26,7 @@ export class LoginBarComponent implements OnInit {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.isSignUpShown = data?.login_and_signup_section_visibility;
+			this.websiteSettings = data;
 		});
 	}
 }

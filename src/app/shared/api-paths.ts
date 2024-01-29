@@ -24,6 +24,7 @@ export const apiPaths = {
 		refreshToken: environment.apiPath + '/auth/refresh-token',
 		confirmation: `${environment.apiPath}/job-seeker/confirm/{id}`,
 		signupJobseeker: environment.apiPath + '/job-seeker',
+		signupEmployer: environment.apiPath + '/employers/register',
 		changePassword: environment.apiPath + '/users/change-password',
 		linkedin: environment.apiPath + '/auth/linkedin',
 		facebook: environment.apiPath + '/auth/facebook',
@@ -37,6 +38,7 @@ export const apiPaths = {
 		sendZoomCodeAuth: environment.apiPath + '/integrations/zoom/generate-access-token',
 		verifyMultiFactorAuthenticationThroughEmailCode: environment.apiPath + '/auth/verify-mfa-email-code',
 		resendMultiFactorAuthenticationEmailCode: environment.apiPath + '/auth/resend-mfa-email-code?user_id={user_id}',
+		me: environment.apiPath + '/me',
 		uaePassLogin: environment.apiPath + '/auth/uae-pass',
 		toggleUser: environment.apiPath + '/users/switch',
 		saml: {
@@ -322,6 +324,30 @@ export const apiPaths = {
 				create: environment.apiPath + '/contract-periods?type={type}',
 				delete: environment.apiPath + '/contract-periods/{id}?type={type}',
 				update: environment.apiPath + '/contract-periods/{id}?type={type}',
+			},
+			companyType: {
+				get: environment.apiPath + '/company-types/{id}?type={type}',
+				list: environment.apiPath + '/company-types',
+				find: environment.apiPath + '/company-types',
+				create: environment.apiPath + '/company-types',
+				delete: environment.apiPath + '/company-types/{id}?type={type}',
+				update: environment.apiPath + '/company-types/{id}?type={type}',
+			},
+			companyClassification: {
+				get: environment.apiPath + '/company-classifications/{id}?type={type}',
+				list: environment.apiPath + '/company-classifications',
+				find: environment.apiPath + '/company-classifications',
+				create: environment.apiPath + '/company-classifications',
+				delete: environment.apiPath + '/company-classifications/{id}?type={type}',
+				update: environment.apiPath + '/company-classifications/{id}?type={type}',
+			},
+			companySize: {
+				get: environment.apiPath + '/company-sizes/{id}?type={type}',
+				list: environment.apiPath + '/company-sizes',
+				find: environment.apiPath + '/company-sizes',
+				create: environment.apiPath + '/company-sizes',
+				delete: environment.apiPath + '/company-sizes/{id}?type={type}',
+				update: environment.apiPath + '/company-sizes/{id}?type={type}',
 			},
 			expected_monthly_salary_percentage_ranges: {
 				get: environment.apiPath + '/expected-salary-percentage-ranges/{id}?type={type}',
@@ -867,5 +893,19 @@ export const apiPaths = {
 		delete: `${environment.apiPath}/career-fair-events/{id}`,
 		getForm: `${environment.apiPath}/career-fair-events/form/{id}`,
 		downloadReport: `${environment.apiPath}/career-fair-events/report`,
+	},
+	multiEmployer: {
+		company: {
+			getAll: `${environment.apiPath}/employers/search`,
+			getById: `${environment.apiPath}/employers/{id}`,
+			update: `${environment.apiPath}/employers/{id}`,
+			delete: `${environment.apiPath}/employers/{id}`,
+		},
+		jobs: {
+			getAll: `${environment.apiPath}/employers-jobs`,
+			getById: `${environment.apiPath}/employers-jobs/{id}`,
+			update: `${environment.apiPath}/employers-jobs/{id}`,
+			delete: `${environment.apiPath}/employers-jobs/{id}`,
+		},
 	},
 };

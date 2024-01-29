@@ -88,6 +88,9 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+		if (!this.currentUserService.isDefaultSystem()) {
+			this.actions = this.actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY);
+		}
 		this.canShareJob();
 		this.canCopyJob();
 		this.agenciesString = this.getAgenciesString(this.jobPost);
@@ -376,6 +379,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		if (
 			this.currentUserService.isHiringManager() &&
 			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isSiteEmployer() &&
 			!this.websiteSettings?.edit_job_on_request
 		) {
 			this.actions = this.actions.filter((action: JobAction) => {

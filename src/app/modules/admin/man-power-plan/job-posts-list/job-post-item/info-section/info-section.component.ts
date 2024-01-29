@@ -161,6 +161,15 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			}
 			this.canPublishJob();
 		}
+		if (this.websiteSettings?.multi_employer_enabled) {
+			this.actions = this.actions.filter(action => {
+				if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
+					return this.jobPost?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
+				}
+				return action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY;
+			});
+		}
+
 		this.canShareJob();
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
@@ -274,6 +283,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
 			if (
 				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
 			) {

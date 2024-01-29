@@ -66,6 +66,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	timeZoneOffset?: string;
 	currentUserLanguage = '';
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 	getClickableLink = getClickableLink;
 	isApproverView = false;
 	hasShowProfilePermission = false;
@@ -88,6 +90,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
@@ -141,7 +145,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
 		const canInterviewerCheckEvaluation =
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.interview.interviewers.some(interviewer => {
 				return (
 					interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
@@ -181,7 +186,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			if (this.currentEvaluation && !this.currentEvaluation.submitted) {
 				this.viewEvaluationForm(this.evaluationForm);
 			} else {
-				if (!this.currentUserService.isSuperAdmin()) {
+				if (this.websiteSettings.multi_employer_enabled ? !this.isSiteEmployer : !this.isSuperAdmin) {
 					// If not super admin find the corresponded form
 					const interviewer = this.interview.interviewers.find(
 						interviewerObject =>
@@ -346,7 +351,8 @@ export class ScheduledInterviewItemComponent implements OnInit {
 						interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
 						!interviewer.listener,
 				)) ||
-			this.currentUserService.isSuperAdmin();
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 		this.hasShowProfilePermission = this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SHOW_PROFILE);
 		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}

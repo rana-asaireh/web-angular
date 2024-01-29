@@ -15,6 +15,7 @@ export class ViewSharedProfilesGuard implements CanActivate {
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 				this.currentUserService.getUserData().user.can_receive_applicant) ||
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 		) {
 			return true;

@@ -201,6 +201,10 @@
             "secret_key": "Secret Key"
         },
          "hide_question_weight":"Hide question weight",
+       "multi_employer_enabled":"Multi employer enabled",
+        "enable_multi_employer_confirmation":"Enable Multi Employer Confirmation",
+        "enable_multi_employer_confirmation_msg":"Are you sure you want to enable Multi Employer ? If you enable this, you can't disable it later and will disable stage templates.",
+        "you_cant_disable_multi_employer":"you can't disable multi employer",
          "upload_cv_educational_qualification_required":"Upload cv - educational qualification required",
          "upload_cv_years_of_experience_required":"Upload cv - years of experience required",
          "upload_cv_expected_salary_percentage_range_enabled":"Upload cv - expected salary percentage range enabled",

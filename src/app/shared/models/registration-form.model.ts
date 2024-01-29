@@ -3,7 +3,7 @@ import { Translation } from '@shared/models/translations.model';
 
 export interface RegistrationFormSection {
 	_id?: string;
-	title: string;
+	title?: string;
 	fields: DynamicInput[];
 }
 
@@ -11,6 +11,7 @@ export interface RegistrationFormStep {
 	_id?: string;
 	order: number;
 	steps_count: number;
+	title?: string;
 	sections: RegistrationFormSection[];
 }
 
