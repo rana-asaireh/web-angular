@@ -17,6 +17,7 @@ import { CategoriesService } from '@shared/components/survey-components/select-c
 import { removeSpaces } from '@shared/utilities/string';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { INPUT_ACTION, SURVEY_QUESTION_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-submit-survey-form',
@@ -127,10 +128,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			const index = this.criteriaFormsList.categories.findIndex((element: any) => {
 				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
 			});
-
-			this.criteriaFormsList.categories.splice(index, 1);
-			this.surveyDetails?.categories.splice(index, 1);
-			this.criteriaForms.removeControl(event.input.key);
+			this.removeCategory(index);
 		}
 	}
 
@@ -294,5 +292,31 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		modal.componentInstance.content = this.surveyLayoutContent;
 		modal.componentInstance.markingCriteria = this.formGroup.value.survey_marking_criteria;
 		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
+	}
+
+	removeSection(index: number): void {
+		const removeSectionModalReference = this.modalService.open(ModalComponent, {
+			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
+		});
+		removeSectionModalReference.componentInstance.body = this.translate.instant(
+			'settings.form_builder.are_you_sure_want_to_delete_this_section',
+		);
+		removeSectionModalReference.result
+			.then(() => {
+				this.removeCategory(index);
+				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
+					classname: 'bg-success text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			})
+			.catch(() => {});
+	}
+
+	removeCategory(index: number) {
+		this.criteriaForms.removeControl(this.removeSpaces(this.criteriaFormsList.categories[index].name));
+		this.criteriaFormsList.categories.splice(index, 1);
+		this.surveyDetails?.categories.splice(index, 1);
+		this.getCategories();
 	}
 }
