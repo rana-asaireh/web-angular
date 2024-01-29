@@ -283,6 +283,13 @@
 	.image-container {
 		min-width: 3rem;
 	}
+
+	.image-fit-container {
+		height: 100px;
+		width: 100px;
+		object-fit: contain;
+	}
+
 	.with-button-image-container {
 		width: 200px;
 		height: 100px;
