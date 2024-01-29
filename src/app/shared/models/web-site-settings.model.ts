@@ -130,6 +130,7 @@ export interface WebsiteSettings {
 	hide_my_jobs_from_candidate_side: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
+	ai_powered_cv_download: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
