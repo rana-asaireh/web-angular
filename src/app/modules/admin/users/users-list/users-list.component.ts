@@ -64,6 +64,7 @@ export class UsersListComponent implements OnInit {
 		},
 	];
 	currentLang!: string;
+	isSiteManager = false;
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -95,6 +96,7 @@ export class UsersListComponent implements OnInit {
 		});
 		this.initRoles();
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+		this.isSiteManager = this.currentUserService.isSiteManager();
 	}
 
 	setExtraFiltersValues(param: Params): void {
