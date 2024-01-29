@@ -1,13 +1,19 @@
 <div
 	class="d-flex flex-wrap row-gap-1"
-	[ngClass]="[alignItems, justifyContent, noWrapBreakPoint ? 'flex-' + noWrapBreakPoint + '-nowrap' : '']"
+	[ngClass]="[
+		alignItems,
+		justifyContent,
+		noWrapBreakPoint ? 'flex-' + noWrapBreakPoint + '-nowrap' : '',
+		withH100 ? 'h-100' : ''
+	]"
 >
 	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 
 	<div
 		[ngClass]="{
 			'px-3 ml-auto': alignMoreButtonWithColAndAlignRight,
-			'w-100': moreButtonWithW100
+			'w-100': moreButtonWithW100,
+			'align-self-end': alignButtonBottom
 		}"
 	>
 		<hyr-button
