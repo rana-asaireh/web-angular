@@ -232,7 +232,7 @@
         "total_no_of_transfer": "إجمالي عدد التحويلات",
         "total_no_of_sourcing":"إجمالي عدد المصادر",
         "not_specified":"غير محدد",
-        "avg_time_to_stage_name": "المتوسط الزمني {{stageName}}",
+        "avg_time_to_stage_name_v2": "المتوسط الزمني {{stageName}}",
         "v2.avg_Interview":"للمقابلة",
         "v2.avg_checklist_with_upload":"للقائمة مع التحميل",
         "v2.avg_offer_cycle":"لدورة العرض",
@@ -258,6 +258,6 @@
         "side_filter":"تصنيفات",
         "applicants_analysis":"تحليل المتقدمين",
         "year":"السنة",
-        "avg_Inviews": "انفيوز"
+        "v2.avg_Inviews": "لانفيوز"
         }
 }
