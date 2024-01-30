@@ -8,11 +8,6 @@
 	}
 	border-radius: 0 !important;
 }
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-	-webkit-appearance: none;
-	margin: 0;
-}
 .input-group-prepend .input-group-text {
 	border-radius: $border-radius-md 0 0 $border-radius-md !important;
 	background: $white !important;
