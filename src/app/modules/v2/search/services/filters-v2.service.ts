@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { AggregationBucket, Aggregations, ElasticResponse, Hit, Hits } from '@shared/models/elastic.model';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -32,8 +32,7 @@ export class FiltersV2Service {
 		RANGE: 'range',
 	};
 	generatedSelectedFilterTags: SelectedFilterTag[] = [];
-	searchableDynamicFieldsList: { [key: string]: DynamicInput } = {};
-	dataSourceInputOptions: { [ket in string]: Option[] } = {};
+	cachedDynamicInputs: { [key: string]: DynamicInput } = {};
 
 	constructor(
 		private http: HttpClient,
@@ -45,7 +44,7 @@ export class FiltersV2Service {
 
 	findDataSourceOption({ key, id }: { key: string; id: string }): string {
 		return (
-			this.dataSourceInputOptions[key]?.find(option => {
+			this.cachedDynamicInputs[key]?.options?.find(option => {
 				return option._id === id;
 			})?.option || ''
 		);
@@ -57,7 +56,7 @@ export class FiltersV2Service {
 		if (!id || item?.label || !input.options?.length) {
 			return;
 		}
-		this.dataSourceInputOptions[input.key] = input.options;
+		this.cachedDynamicInputs[input.key] = input;
 		const tagIndex = this.generatedSelectedFilterTags.findIndex(tag => tag.key === input.key);
 		if (item) {
 			this.generatedSelectedFilterTags[tagIndex] = {
@@ -201,7 +200,7 @@ export class FiltersV2Service {
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
-		this.searchableDynamicFieldsList = {};
+		this.cachedDynamicInputs = {};
 		return this.http.get<DynamicInput[]>(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
 			map((searchableFields: DynamicInput[]) => {
 				const fields: DynamicInput[] = [];
@@ -265,7 +264,7 @@ export class FiltersV2Service {
 					} else {
 						delete field.validations;
 					}
-					this.searchableDynamicFieldsList[field.key] = field;
+					this.cachedDynamicInputs[field.key] = field;
 				});
 				return fields;
 			}),
