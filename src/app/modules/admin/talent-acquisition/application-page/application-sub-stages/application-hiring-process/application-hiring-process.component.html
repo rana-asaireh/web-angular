@@ -133,11 +133,7 @@
 	>
 	</hyr-shared-action>
 
-	<hyr-primary-card-wrapper
-		[showHeader]="false"
-		class="pt-4"
-		[ngClass]="{ 'mt-auto': isProfileApprovalActionVisible }"
-	>
+	<hyr-primary-card-wrapper [showHeader]="false" [withOuterBorder]="true" class="pt-4 mt-auto sticky">
 		<ng-template #itemTemplate>
 			<div class="row no-gutters">
 				<div class="col-12">

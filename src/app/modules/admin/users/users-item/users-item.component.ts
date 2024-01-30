@@ -66,10 +66,8 @@ export class UserItemComponent implements OnInit {
 
 	showFixedRoleDescription($event: any): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.modalSchema = {
-			title: 'settings.role_description',
-			isSubmitButtonShown: false,
-		};
+		modal.componentInstance.header = 'settings.role_description';
+		modal.componentInstance.isSubmitButtonShown = false;
 		modal.componentInstance.body = this.user.roles.find((role: Role) => role._id === $event._id)?.translations?.[
 			this.currentLang
 		]?.description;

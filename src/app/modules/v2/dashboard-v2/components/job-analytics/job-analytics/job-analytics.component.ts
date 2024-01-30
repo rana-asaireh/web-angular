@@ -210,6 +210,7 @@ export class JobAnalyticsComponent implements OnInit {
 		label: 'dashboard.recruiter',
 		config: {
 			classes: 'h-md',
+			isWithClearAfterSelect: true,
 		},
 	};
 	recruitmentJobs: DynamicInput = {
@@ -218,6 +219,7 @@ export class JobAnalyticsComponent implements OnInit {
 		label: 'dashboard.job',
 		config: {
 			classes: 'h-md',
+			isWithClearAfterSelect: true,
 		},
 	};
 	recruitmentFunnelStageTemplate: DynamicInput = {
@@ -690,6 +692,7 @@ export class JobAnalyticsComponent implements OnInit {
 					modalReference.componentInstance.header = this.translateService.instant(
 						'man_power_plan.stage_template',
 					);
+					modalReference.componentInstance.confirmationType = 'submit';
 					modalReference.result
 						.then((formValue: { stage_templates: string[] }) => {
 							this.submitExportRequest(formValue.stage_templates);

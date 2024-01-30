@@ -319,6 +319,7 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 				modalReference.componentInstance.body = this.translateService.instant('man_power_plan.move_back_body', {
 					stage: this.previousStage.translations?.[this.language]?.name || this.previousStage.name,
 				});
+				modalReference.componentInstance.confirmationType = 'submit';
 				modalReference.componentInstance.type = MODAL_TYPES.CONFIRMATION;
 				modalReference.result.then(() => {
 					this.submitForm();

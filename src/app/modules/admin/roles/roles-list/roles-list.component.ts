@@ -111,7 +111,9 @@ export class RolesListComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(alertText, {
 			role: role.name,
 		});
-
+		modal.componentInstance.header = role.deleted
+			? 'settings.dropdown_values.restore'
+			: 'settings.dropdown_values.delete';
 		modal.result
 			.then(result => {
 				if (result) {

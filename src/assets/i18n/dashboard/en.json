@@ -236,7 +236,7 @@
     "total_no_of_transfer": "Total No. Of Transfer",
     "total_no_of_sourcing":"Total No. Of Sourcing",
     "not_specified":"Not Specified",
-    "avg_time_to_stage_name":"Average Time To {{stageName}}",
+    "avg_time_to_stage_name_v2":"Average Time To {{stageName}}",
     "v2.avg_Interview":"Interview",
     "v2.avg_checklist_with_upload":"Checklist With Upload",
     "v2.avg_offer_cycle":"Offer Cycle",
@@ -258,6 +258,6 @@
     "side_filter":"Side Filter",
     "applicants_analysis":"Applicants Analysis",
     "year":"Year",
-    "avg_Inviews": "Inviews"
+    "v2.avg_Inviews": "Inviews"
 }
 }

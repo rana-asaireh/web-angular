@@ -79,6 +79,8 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		modal.componentInstance.body = this.translateService.instant(
 			'man_power_plan.share_with_job_posting_services_confirmation',
 		);
+		modal.componentInstance.header = 'man_power_plan.share_with_job_posting_services';
+		modal.componentInstance.confirmationType = 'submit';
 		modal.result
 			.then(() => {
 				const payload = this.formatShareJobPayload(this.jobPostId, [{ name }]);

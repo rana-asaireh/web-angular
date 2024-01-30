@@ -544,11 +544,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 		modal.componentInstance.header = this.translateService.instant(data.modalHeader);
 		modal.componentInstance.body = this.translateService.instant(`talent_acquisition.${data.message}`);
-		modal.componentInstance.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.move'),
-			submitLabel: 'others.yes',
-			closeLabel: 'others.no',
-		};
+		modal.componentInstance.confirmationType = 'submit';
 
 		modal.result
 			.then(result => {

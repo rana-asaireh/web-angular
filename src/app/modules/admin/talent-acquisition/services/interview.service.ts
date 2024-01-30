@@ -34,6 +34,7 @@ export class InterviewService {
 			const modalReference = this.modalService.open(ModalComponent, { centered: true });
 			modalReference.componentInstance.type = MODAL_TYPES.FORM;
 			modalReference.componentInstance.submitLabel = 'others.ok';
+			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.componentInstance.header = this.translateService.instant(
 				status === EVALUATION_APPROVAL_STATUS.ACCEPTED
 					? 'talent_acquisition.accept_evaluation_result'

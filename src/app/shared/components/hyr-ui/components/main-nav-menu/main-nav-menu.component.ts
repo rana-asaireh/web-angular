@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, Event, NavigationEnd } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { MainNavItem } from '@shared/models/main-nav.model';
@@ -12,7 +12,7 @@ import { skip, take } from 'rxjs';
 	templateUrl: './main-nav-menu.component.html',
 	styleUrls: ['./main-nav-menu.component.scss'],
 })
-export class MainNavMenuComponent implements OnInit, AfterViewInit {
+export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 	@ViewChild('nav') ngbNav: any;
 	@ViewChild('sidebar') sidebar: ElementRef | undefined;
 	mainNavSections: MainNavItem[] = [];
@@ -24,6 +24,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 	userTypes = USER_TYPES;
 	isMenuToggleButtonShown = false;
 	sidebarCanExpand = false;
+
 	constructor(
 		public mainNavService: MainNavMenuService,
 		public router: Router,
@@ -51,6 +52,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 		this.mainNavService.displayMainNav$.subscribe((showLeftSideBar: boolean) => {
 			this.showMainSideBar = showLeftSideBar;
 		});
+		this.mainNavService.isMainMenuAvailable = true;
 	}
 
 	handleMenuToggle(): void {
@@ -149,5 +151,9 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit {
 			!this.mainNavService.hideSlider
 		);
 		return checkIfCanShowSecondaryMenuBar;
+	}
+
+	ngOnDestroy(): void {
+		this.mainNavService.isMainMenuAvailable = false;
 	}
 }

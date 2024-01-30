@@ -9,7 +9,7 @@
 				type="btn-outline-dark"
 				icon="ri-menu-line"
 				(clicked)="triggerMainSideBar()"
-				*ngIf="isAuthenticated && !isAuthUrl"
+				*ngIf="isAuthenticated && mainNavService.isMainMenuAvailable"
 			></hyr-button>
 			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>
 		</div>

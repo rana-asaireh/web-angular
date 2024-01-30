@@ -4,6 +4,7 @@
 	[ngClass]="[
 		type,
 		size,
+		label.replace('.', '-'),
 		block ? 'w-100' : '',
 		disabled ? 'disabled' : '',
 		curve ? 'curve' : '',

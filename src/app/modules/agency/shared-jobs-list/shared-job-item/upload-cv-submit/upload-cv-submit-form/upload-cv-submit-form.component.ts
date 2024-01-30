@@ -222,8 +222,8 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				options: [],
 				validation: {
 					required: apply_new_agency_work_flow
-						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_educational_qualification_required
-						: !!upload_cv_educational_qualification_required,
+						? (candidateIdAndisAgency || !this.isAgency) && upload_cv_educational_qualification_required
+						: upload_cv_educational_qualification_required,
 				},
 				placeholder: 'others.select',
 			}),
@@ -269,8 +269,8 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.years_of_experience',
 				validation: {
 					required: apply_new_agency_work_flow
-						? (candidateIdAndisAgency || !this.isAgency) && !!upload_cv_years_of_experience_required
-						: !!upload_cv_years_of_experience_required,
+						? (candidateIdAndisAgency || !this.isAgency) && upload_cv_years_of_experience_required
+						: upload_cv_years_of_experience_required,
 					min: 0,
 					max: 60,
 				},
@@ -413,7 +413,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			this.schemas.forEach(input => {
 				if (input.key === 'email') {
 					input.config = {
-						isReadOnly: this.emailDisabled,
+						isDisabled: this.emailDisabled,
 					};
 				}
 			});
@@ -531,7 +531,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 					return {
 						id: index,
 						key: fieldObject._id,
-						value: fieldObject.translations[currentLang]?.job_seeker,
+						value: fieldObject?.translations?.[currentLang]?.job_seeker || fieldObject.job_seeker,
 					};
 				}),
 			);
