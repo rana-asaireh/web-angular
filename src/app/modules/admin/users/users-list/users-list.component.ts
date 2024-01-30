@@ -110,21 +110,17 @@ export class UsersListComponent implements OnInit {
 	deleteModal(user: User): void {
 		const name = user.first_name + ' ' + user.last_name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
-		if (user.deleted) {
-			modal.componentInstance.body = this.translateService.instant(
-				'settings.admin.users.restore_user_text_confirm',
-				{
+		modal.componentInstance.body = user.deleted
+			? this.translateService.instant('settings.admin.users.restore_user_text_confirm', {
 					user: name,
-				},
-			);
-		} else {
-			modal.componentInstance.body = this.translateService.instant(
-				'settings.admin.users.delete_user_text_confirm',
-				{
+			  })
+			: this.translateService.instant('settings.admin.users.delete_user_text_confirm', {
 					user: name,
-				},
-			);
-		}
+			  });
+
+		modal.componentInstance.header = user.deleted
+			? 'settings.dropdown_values.restore'
+			: 'settings.dropdown_values.delete';
 
 		modal.result
 			.then(result => {

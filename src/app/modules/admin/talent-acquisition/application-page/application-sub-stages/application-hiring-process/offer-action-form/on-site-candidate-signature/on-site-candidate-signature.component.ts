@@ -47,6 +47,7 @@ export class OnSiteCandidateSignatureComponent {
 		confirmRef.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.on_site_candidate_disclaimer',
 		);
+		confirmRef.componentInstance.confirmationType = 'submit';
 		confirmRef.result
 			.then(() => {
 				this.applicationDetailService

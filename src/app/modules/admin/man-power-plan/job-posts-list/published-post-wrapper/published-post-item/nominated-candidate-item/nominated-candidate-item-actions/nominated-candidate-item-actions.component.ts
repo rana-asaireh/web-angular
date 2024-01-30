@@ -114,6 +114,8 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 
 	inviteNominatedCandidate(): void {
 		const modal = this.modalService.open(ModalComponent);
+		modal.componentInstance.confirmationType = 'submit';
+		modal.componentInstance.header = this.translateService.instant('man_power_plan.invite');
 		modal.componentInstance.body = this.translateService.instant('man_power_plan.invite_nominee_confirmation');
 		modal.componentInstance.confirmationType = 'submit';
 		modal.result

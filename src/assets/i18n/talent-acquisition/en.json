@@ -723,6 +723,7 @@
          "sure_to_move_this_candidate_to_blacklist_new": "Are you sure you want to move this candidate to blacklist?",
          "sure_to_remove_this_candidate_from_blacklist": "Are you sure you want to remove this candidate from blacklist?",
          "move_to_blacklist_v1":"Move to Blacklist",
+         "sure_to_move_this_candidate_to_blacklist":"Are you sure you want to move this candidate to blacklist?",
          "remove_from_blacklist_v1":"Remove from Blacklist",
          "moved_to_blacklist_successfully":"moved to blacklist successfully",
          "removed_from_blacklist_successfully":"removed from blacklist successfully",

@@ -58,6 +58,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 			ariaLabelledBy: 'modal-basic-title',
 			centered: true,
 		});
+		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = this.reason;
 	}
 }

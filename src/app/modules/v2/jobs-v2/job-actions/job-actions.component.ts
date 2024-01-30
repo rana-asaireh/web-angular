@@ -284,6 +284,7 @@ export class JobActionsComponent implements OnInit {
 		const title = action?.label ? action.label : this.translate.instant('man_power_plan.action');
 		modalReference.componentInstance.header = title;
 		modalReference.componentInstance.body = this.translate.instant(action.confirmationLabel);
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result
 			.then(() => {
 				// perform action on job

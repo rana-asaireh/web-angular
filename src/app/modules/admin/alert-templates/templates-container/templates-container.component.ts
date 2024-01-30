@@ -235,6 +235,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 		modalReference.componentInstance.body = this.translateService.instant(
 			'settings.email_templates.reset_all_emails_confirmation_body',
 		);
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result
 			.then(() => {
 				this.alertTemplatesService.resetAllEmailTemplates().subscribe(() => {
