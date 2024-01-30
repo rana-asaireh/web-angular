@@ -22,7 +22,10 @@
 					class="d-flex font-italic text-color"
 					*ngIf="status.name === JOB_STATUS.REQUESTED_PENDING; else onHold"
 				>
-					<hyr-job-post-pretty-status [status]="status" [showLeftLabel]="false"></hyr-job-post-pretty-status>
+					<hyr-job-post-pretty-status
+						[status]="jobPost?.latest_status?.status"
+						[showLeftLabel]="false"
+					></hyr-job-post-pretty-status>
 					<span class="ml-1" *ngFor="let approver of jobPost.current_approvers; let index = index"
 						>{{ approver.full_name
 						}}<span *ngIf="index !== jobPost.current_approvers.length - 1">,</span></span
@@ -41,7 +44,7 @@
 					<span class="mr-1">{{ 'talent_acquisition.put' | translate }}</span>
 					<span class="mr-1"
 						><hyr-job-post-pretty-status
-							[status]="status"
+							[status]="jobPost?.latest_status?.status"
 							[showLeftLabel]="false"
 						></hyr-job-post-pretty-status
 					></span>
@@ -65,7 +68,7 @@
 				>
 					<span class="mr-1"
 						><hyr-job-post-pretty-status
-							[status]="status"
+							[status]="jobPost?.latest_status?.status"
 							[showLeftLabel]="false"
 						></hyr-job-post-pretty-status
 					></span>
@@ -92,7 +95,7 @@
 				>
 					<span class="mr-1"
 						><hyr-job-post-pretty-status
-							[status]="status"
+							[status]="jobPost?.latest_status?.status"
 							[showLeftLabel]="false"
 						></hyr-job-post-pretty-status
 					></span>
@@ -116,7 +119,7 @@
 					<div class="d-flex">
 						<span
 							><hyr-job-post-pretty-status
-								[status]="status"
+								[status]="jobPost?.latest_status?.status"
 								[showLeftLabel]="false"
 							></hyr-job-post-pretty-status>
 						</span>
