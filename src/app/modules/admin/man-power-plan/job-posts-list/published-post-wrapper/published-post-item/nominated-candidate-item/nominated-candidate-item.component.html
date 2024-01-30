@@ -1,6 +1,6 @@
 <div
-	class="d-flex justify-content-between align-items-start my-1 p-3 text-left"
-	[ngClass]="{ 'border-bottom': !isLast && showActions }"
+	class="d-flex justify-content-between align-items-start text-left row-gap-1"
+	[ngClass]="[!isLast && showActions ? 'border-bottom' : '', showActions ? 'p-3 ' : 'flex-column px-3']"
 	*ngIf="nominatedCandidate"
 >
 	<div class="d-flex flex-column">
@@ -11,6 +11,7 @@
 
 	<div class="d-flex flex-column align-items-end x-n1 mt-1 mt-md-0">
 		<hyr-nominated-candidate-actions
+			*ngIf="showActions"
 			[nominatedCandidate]="nominatedCandidate"
 			[jobPostId]="jobPostId"
 			[websiteSettings]="websiteSettings"
@@ -20,7 +21,7 @@
 		</hyr-nominated-candidate-actions>
 
 		<span class="text-success font-weight-bold mt-2" *ngIf="nominatedCandidate.applied">
-			{{ 'man_power_plan.applied' | translate }}
+			{{ 'man_power_plan.applied_v1' | translate }}
 		</span>
 	</div>
 </div>
