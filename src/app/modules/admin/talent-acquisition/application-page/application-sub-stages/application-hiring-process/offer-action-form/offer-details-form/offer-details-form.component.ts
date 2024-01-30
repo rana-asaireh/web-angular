@@ -248,7 +248,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				},
 			};
 		}
-
 		const currentStageIndex = this.jobPost.stages_clone?.findIndex(
 			(stageClone: Stage) => stageClone._id === this.application.current_stage?.stage?._id,
 		);
@@ -1438,6 +1437,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.application?.jobseeker?.custom_fields?.additional_details_?.[0]
 						?.national_id_or_passport_text_input ||
 					'',
+			},
+			{
+				name: '${interviewers_list}',
+				value:
+					this.application?.interview?.interviewers.map(obj => obj?.interviewer?.full_name).join(' , ') || '',
 			},
 		];
 
