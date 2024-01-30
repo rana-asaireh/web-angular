@@ -265,6 +265,11 @@
         "example_skype_url":"مثال : https://join.skype.com/invite/<<Your Id>>",
         "example_linked_in_url":"مثال : https://linkedin.com/in/<<Your Id>>",
         "accept_reject_interview_title": "قبول/ رفض المقابلة",
-        "your_download_will_start_in_a_few_seconds": "سيبدأ التنزيل خلال ثوانٍ قليلة..."
+        "your_download_will_start_in_a_few_seconds": "سيبدأ التنزيل خلال ثوانٍ قليلة...",
+        "assessment_completed_successfully": "تم مشاركة الاختبار بنجاح",
+        "the_assessment_time_has_ended_and_your_status_is_incomplete": "لقد انتهى وقت الاختبار، وحالتك غير مكتملة",
+        "start_assessment": "أبدء الاختبار",
+        "assessment_started_successfully": "بدأ الاختبار بنجاح",
+        "question_submitted_successfully": "تم إرسال السؤال بنجاح"
     }
 }

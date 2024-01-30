@@ -37,7 +37,7 @@
 			</div>
 		</div>
 	</div>
-	<div *ngIf="!submission.response" class="w-100 d-flex border-top mt-4 pt-4">
+	<div *ngIf="submission?.status === SUBMISSION_STATUS.PENDING" class="w-100 d-flex border-top mt-4 pt-4">
 		<hyr-button
 			type="button"
 			classes="btn-outline-primary"
