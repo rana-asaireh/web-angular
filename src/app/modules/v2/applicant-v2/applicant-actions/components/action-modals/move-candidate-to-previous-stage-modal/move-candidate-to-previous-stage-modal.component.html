@@ -14,18 +14,10 @@
 			<div class="d-flex gap-1">
 				<hyr-button
 					type="btn-secondary"
-					[block]="true"
-					class="modal-footer-button"
 					[label]="canMoveCandidate() ? 'others.no' : 'others.cancel'"
 					(clicked)="closeModalFunction()"
 				></hyr-button>
-				<hyr-button
-					[block]="true"
-					class="modal-footer-button"
-					*ngIf="canMoveCandidate()"
-					label="others.yes"
-					(clicked)="onSubmit()"
-				></hyr-button>
+				<hyr-button *ngIf="canMoveCandidate()" label="others.yes" (clicked)="onSubmit()"></hyr-button>
 			</div>
 		</ng-template>
 	</ng-template>
