@@ -726,7 +726,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	downloadApplicantCV(): void {
 		let fileKey = '';
-		let fileUrl = '';
 
 		if (this.applicantData.jobseeker.cvs.find(cv => cv.default)) {
 			fileKey = this.applicantData.jobseeker.cvs.find(cv => cv.default).file;
@@ -736,8 +735,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			fileKey = this.applicantData.job_seeker_cv;
 		}
 
-		fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
-
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
@@ -745,7 +742,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			});
 			return;
 		} else {
-			viewFile(fileUrl, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		}
 	}
 

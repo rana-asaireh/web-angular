@@ -41,7 +41,7 @@ export class ExtendedFieldsItemsComponent implements OnChanges {
 	downloadFile(fileKey: string): void {
 		const fileUrl = this.getCustomFieldFile(fileKey);
 		if (!isVideo(fileKey)) {
-			viewFile(fileUrl, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		} else {
 			downloadFile(fileUrl);
 		}
