@@ -8,6 +8,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-header',
@@ -26,6 +27,7 @@ export class HeaderComponent implements OnInit {
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
 	userSwitch!: DynamicInput;
+	isDesignButtonShown = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -33,6 +35,7 @@ export class HeaderComponent implements OnInit {
 		private notificationsService: NotificationsService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -83,10 +86,18 @@ export class HeaderComponent implements OnInit {
 				this.isAuthenticated &&
 				this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
 				this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
+			this.isDesignButtonShown = settings.show_switch_design_button;
 		});
 	}
 
 	switchUser(): void {
 		this.authService.toggleUser().subscribe();
+	}
+
+	switchToNewDesign(): void {
+		localStorage.setItem('masterLink', this.location.path());
+		window.location.href = `${window.location.origin}/alpha${
+			localStorage.getItem('designLink') || this.currentUserService.getUserDefaultPage()
+		}`;
 	}
 }
