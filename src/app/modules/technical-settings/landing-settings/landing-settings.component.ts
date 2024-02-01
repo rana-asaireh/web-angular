@@ -56,7 +56,6 @@ export class LandingSettingsComponent implements OnInit, AfterViewInit {
 	}
 
 	ngAfterViewInit(): void {
-		console.log(environment.onPrem);
 		if (this.htmlEditor && this.javascriptEditor) {
 			ace.config.set('fontSize', '14px');
 			ace.config.set(
