@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Admin } from '@shared/models/admin.model';
 import { Approvers, HireOfferModel } from '@shared/models/hiring-offer.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-status-approvals-list',
@@ -11,12 +12,14 @@ import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 })
 export class StatusApprovalsListComponent implements OnInit {
 	@Input() activeOffer!: HireOfferModel;
+	@Input() stageName = '';
 	document = document;
 	approverOrRejector: string[] = [];
 	constructor(public translateService: TranslateService) {}
 
 	ngOnInit(): void {
 		this.initApproversAndRejectors();
+		this.stageName = capitalizeSentences(this.stageName);
 	}
 
 	initApproversAndRejectors(): void {

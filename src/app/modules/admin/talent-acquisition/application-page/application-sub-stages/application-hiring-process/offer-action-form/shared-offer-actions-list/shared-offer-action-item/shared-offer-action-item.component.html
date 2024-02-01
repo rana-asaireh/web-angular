@@ -12,7 +12,7 @@
 		<div class="d-md-flex flex-wrap flex-md-row justify-content-md-between primary-radius p-3 pb-md-0 bg-white">
 			<div class="d-flex flex-column align-items-start flex-wrap mb-3 border-bottom-1 col-12 col-md-5 pl-0">
 				<hyr-applicant-main-info
-					[jobSeekerData]="sharedOffer.job_seeker"
+					[jobSeekerData]="sharedOffer.jobseeker"
 					[applicationDate]="sharedOffer.job_application.created_at"
 				></hyr-applicant-main-info>
 			</div>
@@ -31,7 +31,12 @@
 					>
 				</div>
 				<div class="d-flex flex-md-column py-2">
-					<span class="text-headings">{{ 'talent_acquisition.moved_to_offer_date' | translate }} </span>
+					<span class="text-headings text-capitalize"
+						>{{
+							'talent_acquisition.stage_name_moved_to_offer_date'
+								| translate: { stageName: getCurrentStageName(sharedOffer) }
+						}}
+					</span>
 					<span class="ml-2 ml-md-0">{{
 						findMoveToOfferStageTime(sharedOffer) | localizedDate: 'd MMM, y h:mm:ss a'
 					}}</span>
@@ -39,7 +44,10 @@
 			</div>
 			<div class="pl-4 col-12 col-md-2">
 				<div class="d-flex flex-md-column py-2 pt-md-0">
-					<span class="text-headings">{{ 'talent_acquisition.generated_offer_date' | translate }}</span>
+					<span class="text-headings text-capitalize">{{
+						'talent_acquisition.stage_name_generated_offer_date'
+							| translate: { stageName: getCurrentStageName(sharedOffer) }
+					}}</span>
 					<span class="ml-2 ml-md-0">{{
 						sharedOffer.created_at | localizedDate: 'd MMM, y  h:mm:ss a '
 					}}</span>
@@ -83,7 +91,7 @@
 						(sharedOffer.approved_by_jobseeker.approved === 2 || sharedOffer.approved_by_approvers === 2) &&
 						!(
 							(sharedOffer?.current_approver && sharedOffer?.current_approver?.includes(currentUserId)) ||
-							(isSuperAdmin &&
+							((isSuperAdmin || isSiteEmployer) &&
 								sharedOffer.approved_by_approvers !== 1 &&
 								sharedOffer.approved_by_approvers !== 0)
 						)
@@ -98,7 +106,7 @@
 					class="d-flex flex-column flex-md-row justify-content-md-end pt-2 pt-md-0"
 					*ngIf="
 						(sharedOffer?.current_approver && sharedOffer?.current_approver?.includes(currentUserId)) ||
-						(isSuperAdmin &&
+						((isSuperAdmin || isSiteEmployer) &&
 							sharedOffer.approved_by_approvers !== 1 &&
 							sharedOffer.approved_by_approvers !== 0)
 					"
@@ -108,7 +116,7 @@
 						classes="btn-outline-success btn-sm mx-2 w-100 "
 						label="talent_acquisition.approve"
 						class="fit-height-content"
-						(clicked)="openAcceptOfferModal(sharedOffer._id)"
+						(clicked)="openAcceptOfferModal(sharedOffer)"
 						[disabled]="!!sharedOffers.isLoading"
 					>
 					</hyr-button>
@@ -117,7 +125,7 @@
 						classes="btn-outline-danger btn-sm mx-2 w-100"
 						label="talent_acquisition.reject"
 						class="fit-height-content"
-						(clicked)="openRejectModal(sharedOffer._id)"
+						(clicked)="openRejectModal(sharedOffer)"
 						[disabled]="!!sharedOffers.isLoading"
 					>
 					</hyr-button>
@@ -127,7 +135,7 @@
 				class="d-flex flex-wrap mt-2 col-12 p-0 py-2 border-top"
 				[jobPost]="sharedOffer.job_post"
 				[jobApplication]="sharedOffer.job_application"
-				[jobSeeker]="sharedOffer.job_seeker"
+				[jobSeeker]="sharedOffer.jobseeker"
 				[canViewEvaluationForms]="true"
 			></hyr-shared-buttons>
 		</div>

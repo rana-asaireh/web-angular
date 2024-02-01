@@ -1,14 +1,26 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	ElementRef,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnDestroy,
+	OnInit,
+	Output,
+	ViewChild,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 import * as intlTelInput from 'intl-tel-input';
+import { PhoneInputService } from './phone-input.service';
 
 @Component({
 	selector: 'hyr-phone-input',
 	templateUrl: './phone-input.component.html',
 	styleUrls: ['./phone-input.component.scss'],
 })
-export class PhoneInputComponent implements OnInit, AfterViewInit {
+export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() public options: intlTelInput.Options = {
@@ -25,7 +37,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 	MAX_FIELD_LENGTH = 16;
 	invalidNumber = false;
 
-	constructor() {
+	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
 			value: '',
 			controlType: '',
@@ -37,6 +49,11 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 			config: {},
 			placeholder: '',
 		};
+	}
+	ngOnChanges(): void {
+		if (this.input?.searchable) {
+			this.form.patchValue({ [this.input.key]: this.input.value });
+		}
 	}
 
 	ngOnInit(): void {}
@@ -56,6 +73,13 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 			});
 		});
 		this.lookupCountry();
+		if (!this.phoneInputService.countyCodeObservable$.closed) {
+			this.phoneInputService.countyCodeObservable$.subscribe((initialized: boolean) => {
+				if (initialized) {
+					this.lookupCountry();
+				}
+			});
+		}
 	}
 
 	get intlTelInput(): intlTelInput.Plugin {
@@ -114,6 +138,10 @@ export class PhoneInputComponent implements OnInit, AfterViewInit {
 			}
 			$event.preventDefault();
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.phoneInputService.countyCodeObservable$.unsubscribe();
 	}
 
 	isInvalidNumber() {

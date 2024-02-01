@@ -8,7 +8,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AlertTemplatesService } from 'src/app/modules/admin/alert-templates/service/alert-templates.service';
-import { AlertTemplate } from '@shared/models/templates';
+import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { DownloadProfileService } from '../../../services/download-profile.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS, STAGE_EMAIL, STAGE_ORDER } from '@shared/constants/stages';
@@ -59,8 +59,8 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	getEmailTemplate(): void {
 		this.alertTemplatesService
 			.getItemByName(this.getStageName(this.nextStage))
-			.subscribe((data: AlertTemplate[]) => {
-				this.alertTemplate = data[0];
+			.subscribe((data: AlertTemplatesResponse) => {
+				this.alertTemplate = data.docs?.[0];
 			});
 	}
 
@@ -109,13 +109,25 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 
 	onSubmit(): void {
 		let htmlProfile = '';
-		if (this.nextStage?.actions) {
-			if (this.nextStage.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.PROFILE_APPROVAL)) {
-				this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe((data: any) => {
+		if (
+			this.nextStage?.actions &&
+			this.nextStage.actions?.find((act: StageAction) => act.name === STAGE_ACTIONS.PROFILE_APPROVAL)
+		) {
+			this.downloadProfileService.generatePdfTemplate(this.applicantData.jobseeker).subscribe(
+				(data: any) => {
 					htmlProfile = data;
-				});
-			}
+					this.closeConfirmationModal(htmlProfile);
+				},
+				() => {
+					this.closeConfirmationModal();
+				},
+			);
+		} else {
+			this.closeConfirmationModal();
 		}
+	}
+
+	closeConfirmationModal(htmlProfile?: string): void {
 		const result = {
 			applicantDataId: this.applicantData._id,
 			nextStageId: this.nextStage._id,
@@ -140,7 +152,7 @@ export class MoveCandidateToNextStageModalComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.initNotifyCandidateInput(!data.notify_candidate);
 			this.notifyCandidateOnceMoved = data?.notify_candidate_once_moved;
 		});

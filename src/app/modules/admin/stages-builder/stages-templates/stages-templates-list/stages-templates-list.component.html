@@ -7,7 +7,7 @@
 			<hyr-search-bar class="mr-1" [filter]="filter.filter || ACTIVE"></hyr-search-bar>
 			<hyr-button
 				classes="btn-primary"
-				label="settings.stages_builder.templates.create"
+				label="settings.stages_builder.templates.create_new_templeate"
 				(clicked)="openPopup()"
 				*ngIf="canCreate"
 			>
@@ -33,7 +33,7 @@
 	</div>
 	<hyr-no-results-found [noResultsFound]="!templateList || !templateList.docs.length"></hyr-no-results-found>
 	<hyr-pagination
-		*ngIf="templateList && templateList.totalPages > 1"
+		*ngIf="templateList"
 		(valueChange)="changePage($event)"
 		[page]="paginationService.pagination.page"
 		[collectionSize]="paginationService.pagination.collectionSize"

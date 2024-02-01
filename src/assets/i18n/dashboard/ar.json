@@ -1,6 +1,7 @@
 {
     "dashboard": {
         "export_dashboard_to_excel": " جار إنشاء تقرير تفاصيل الوظائف, سيتم إرساله إلى بريدك الالكتروني",
+        "data_loading_failed_pls_try_again":"فشل إنشاء تقرير تفاصيل الوظائف",
         "export_to_excel_tooltip": "سيتم تصدير تفاصيل الوظائف التي ظهرت من نتائج البحث, ويمكنك تحديد الحقول من الحقول القابلة للتصدير في الإعدادات",
         "total_count": "المجموع الكلي",
         "add_new_role": "أضف دورًا جديدًا",
@@ -94,9 +95,11 @@
         "total_number_of_transfer": "طلبات الموظفين الداخليين",
         "total_number_of_sourcing": "عدد الوظائف قيد العمل",
         "total_number_of_published": "عدد الوظائف المنشورة",
+        "total_number_of_open_vacancies": "عدد الوظائف الشاغرة المفتوحة",
         "job_number": "رقم الوظيفة",
         "job_title": "عنوان الوظيفة",
         "number_of_vacancies": "عدد الشواغر",
+        "number_of_open_vacancies":"عدد الشواغر المفتوحة",
         "salary_range": "نطاق الراتب",
         "job_details": "تفاصيل الوظيفة",
         "published_jobs": "الوظائف المنشورة",
@@ -123,6 +126,8 @@
         "rejection_date":"تاريخ الرفض",
         "rejection_reason": "سبب الرفض",
         "rejected_offers":"العروض المرفوضة",
-        "shared_offer_v2": "العرض المُشارَك"
+        "shared_offer_v2": "العرض المُشارَك",
+        "published-active_jobs":"الوظائف الشاغرة",
+        "you_are_not_authorized_to_see_the_application_details": "غير مسموح لك الاطلاع على تفاصيل الطلب"
         }
 }

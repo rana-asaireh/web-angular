@@ -1,4 +1,4 @@
-import { Applicant } from './applicant';
+import { Applicant, JobSeeker } from './applicant';
 import { EvaluationFormGetModel } from './evaluation-forms.model';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { Admin } from './admin.model';
@@ -66,8 +66,9 @@ export interface By {
 }
 
 export interface Interviewer {
-	evaluation_form: EvaluationFormGetModel;
+	evaluation_form?: EvaluationFormGetModel;
 	interviewer: Admin;
+	listener: boolean;
 }
 
 export interface InterviewApprover {
@@ -86,6 +87,7 @@ export interface InterviewGETModel {
 	details: InterviewDetails;
 	slots: Slot[];
 	created_at: string;
+	jobseeker: JobSeeker;
 	created_by: {
 		_id: string;
 		first_name: string;

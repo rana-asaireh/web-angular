@@ -15,6 +15,7 @@
 		[isLoading]="isLoading"
 		(refreshApplicant)="refreshApplicant.emit({})"
 		(rescheduleInterviewRequested)="acceptRejectRescheduleInterviewRequested($event)"
+		(viewInterviewersCalendarClicked)="viewInterviewersCalendarClicked($event)"
 	></hyr-interview-action-form>
 	<div *ngIf="isInterviewActionVisible && hasActiveInterview">
 		<hyr-interview-slot-details-with-action
@@ -60,9 +61,25 @@
 	>
 	</hyr-assessment-action-form>
 
+	<hyr-inviews-action-form
+		*ngIf="isInviewsActionVisible"
+		[editableMode]="editableMode"
+		[application]="application"
+		[inviewsInterviewResult]="inviewsInterviewResult"
+		[inviewsJobDetails]="inviewsJobDetails"
+		[inviewsInvitationStatus]="inviewsInvitationStatus"
+		[isInviewsLoading]="isInviewsLoading"
+		[isLoading]="isLoading"
+		[subscription]="inviewsSubscription"
+		(sendInvitation)="sendInvitation($event)"
+		(refreshStatus)="loadInviewsStatus()"
+		(downloadReport)="downloadInviewsReport()"
+		(invitationWithdrawed)="withdrawInviewsInvitation(currentInviewsInvitation)"
+	></hyr-inviews-action-form>
+
 	<div class="row no-gutters p-3">
 		<hyr-button
-			*ngIf="canShowAddSurveysButton() && editableMode"
+			*ngIf="canShowAddSurveysButton() && editableMode && canDoActionOnJobApplication"
 			classes="btn-primary mr-md-2 btn-sm"
 			type="button"
 			[label]="'talent_acquisition.add_surveys' | translate"
@@ -93,7 +110,8 @@
 								isCurrentUseAJobPostRecruiter() &&
 								previousStage &&
 								canShowMoveToPreviousStageButton(application.current_stage) &&
-								editableMode
+								editableMode &&
+								canDoActionOnJobApplication
 							"
 							type="button"
 							classes="btn-primary mr-md-2"
@@ -111,7 +129,8 @@
 								canShareInterview &&
 								isCurrentUseAJobPostRecruiter() &&
 								editableMode &&
-								!activeInterview?.shared_with_approvers
+								!activeInterview?.shared_with_approvers &&
+								canDoActionOnJobApplication
 							"
 						>
 						</hyr-button>
@@ -120,7 +139,8 @@
 								isCurrentUseAJobPostRecruiter() &&
 								nextStage &&
 								canShowMoveToNextStageButton(application.current_stage) &&
-								editableMode
+								editableMode &&
+								canDoActionOnJobApplication
 							"
 							type="button"
 							classes="btn-primary mr-2"
@@ -131,15 +151,17 @@
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2"
-							*ngIf="isInterviewActionVisible && editableMode"
+							*ngIf="isInterviewActionVisible && editableMode && canDoActionOnJobApplication"
 							(clicked)="
-								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
+								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
+								hasActiveInterview
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
 							[disabled]="inviteBtnDisabled"
 							[label]="
-								(activeInterview && !interviewActionFromEditMode) || hasActiveInterview
+								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
+								hasActiveInterview
 									? 'talent_acquisition.reschedule_interview'
 									: 'talent_acquisition.invite_candidate'
 							"
@@ -147,7 +169,7 @@
 						</hyr-button>
 						<hyr-button
 							classes="btn-primary mr-md-2"
-							*ngIf="canViewInviteAssessmentButton() && editableMode"
+							*ngIf="canViewInviteAssessmentButton() && editableMode && canDoActionOnJobApplication"
 							(clicked)="
 								hasActiveAssessment && !assessmentEditMode
 									? enableAssessmentEditMode()
@@ -171,7 +193,8 @@
 							unsuccessfulStage &&
 							isCurrentUseAJobPostRecruiter() &&
 							!application.current_stage.stage.final_stage &&
-							editableMode
+							editableMode &&
+							canDoActionOnJobApplication
 						"
 						[disabled]="isLoading"
 					>

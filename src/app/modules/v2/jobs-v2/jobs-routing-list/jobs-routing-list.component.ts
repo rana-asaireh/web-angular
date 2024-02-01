@@ -15,7 +15,7 @@ export class JobsRoutingListComponent {
 		{
 			route: 'budget-vacancies',
 			name: 'budgetedVacancies',
-			label: 'budget_vacancies',
+			label: 'budgeted_vacancies',
 		},
 		{
 			route: 'jobs-requisitions',
@@ -59,12 +59,15 @@ export class JobsRoutingListComponent {
 	}
 
 	isRouteVisible(routeName: string): boolean {
+		const isSuperAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const canSeeRoute = {
 			publishedJobs: () => {
 				return (
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.currentUserService.isSuperAdmin() ||
+					isSuperAdmin ||
+					isSiteEmployer ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 				);
 			},
@@ -72,7 +75,8 @@ export class JobsRoutingListComponent {
 				return (
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-					this.currentUserService.isSuperAdmin() ||
+					isSuperAdmin ||
+					isSiteEmployer ||
 					this.currentUserService.isOnBoarding() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 				);
@@ -82,12 +86,14 @@ export class JobsRoutingListComponent {
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.officer.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-					this.currentUserService.isSuperAdmin()
+					isSuperAdmin ||
+					isSiteEmployer
 				);
 			},
 			jobsRequisitions: () => {
 				return (
-					this.currentUserService.isSuperAdmin() ||
+					isSuperAdmin ||
+					isSiteEmployer ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
@@ -97,15 +103,15 @@ export class JobsRoutingListComponent {
 			},
 			interviews: () => {
 				return (
-					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
-					this.currentUserService.isSuperAdmin()
+					this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) || isSuperAdmin || isSiteEmployer
 				);
 			},
 			sharedProfiles: () => {
 				return (
 					(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 						this.currentUserService.getUserData().user.can_receive_applicant) ||
-					this.currentUserService.isSuperAdmin() ||
+					isSuperAdmin ||
+					isSiteEmployer ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 				);
 			},

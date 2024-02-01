@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -25,10 +25,9 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Unit } from '@shared/models/org-structure';
 import { Translation } from '@shared/models/translations.model';
-import { CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
+import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
-import { downloadFile } from '@shared/utilities/download-file';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { RoutingDocService } from '../../../../../../offer-settings/routing-docs/service/routing-doc.service';
 import { Stage } from '@shared/models/stages.model';
@@ -38,11 +37,12 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JOB_CURRENCY } from '@shared/constants/jobs';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
 import convertNumberToWords from '@shared/utilities/convertNumberToWords';
 import { NUMBER_TO_WORD_LOCALE_CODE } from '@shared/models/number-to-words.model';
 import { Education } from '@shared/models/education.model';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
+import { Currency } from '@shared/models/currency.model';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -57,7 +57,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		private fb: FormBuilder,
 		private websiteSettingsService: WebsiteSettingsService,
 		private translateService: TranslateService,
-		private translateFieldService: TranslateFieldService,
 		private themeService: ThemeService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
@@ -71,9 +70,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isGenerateNewOfferDisabled = true;
 	@Input() isGeneratingNewOfferLabel = false;
+	@Input() isOfferEditModeActive = false;
+	@Input() stageName = '';
+
+	@Output() isGenerateChanged = new EventEmitter<any>();
 	@ViewChild('benefitsEditor') benefitsEditor: any;
 	numberOfDecimalDigits!: number;
-	unitName = '';
 	editorConfig = {
 		readOnly: false,
 		allowedContent: true,
@@ -87,8 +89,9 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	selectedOfferId = '';
 	selectedRoutingDocId = '';
 	benefitsList = '';
-	isOfferEditModeActive = false;
+
 	preferredCurrency: string = JOB_CURRENCY.SYSTEM_CURRENCY;
+	defaultCurrency!: Currency;
 	offerLettersInput = new Dropdown({
 		key: 'offerLetters',
 		label: 'talent_acquisition.select_offer_letter',
@@ -187,7 +190,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	isThereBenefits = false;
 	withRoutingDoc = false;
 	LANGUAGE = '';
-	currentStageName = '';
 
 	generateInJobCurrency: DynamicInput = {
 		key: JOB_CURRENCY.JOB_POST_CURRENCY,
@@ -212,26 +214,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		  }
 		| undefined;
 	salaryScaleUnits: string[] = [];
+	isMatchedBenefitsClicked = false;
 
 	ngOnInit(): void {
 		this.initializeForm();
 		this.getOfferLetters();
 		this.getOfferInformation();
+		this.isOfferWithRoutingDoc();
 		this.getWebsiteSettings();
-		this.getCurrentUserData();
 		this.LANGUAGE = this.translateService.currentLang.toUpperCase();
-
-		if (this.websiteSettings?.show_routing_docs) {
-			this.isOfferWithRoutingDoc();
-			if (this.withRoutingDoc) {
-				this.getRoutingDocs();
-			}
-		}
-		this.currentStageName =
-			this.application?.current_stage?.stage?.translations?.[this.LANGUAGE]?.name ||
-			this.application?.current_stage?.stage?.name;
+		this.getCurrentUserData();
 		this.offerLettersInput.label = this.translateService.instant('talent_acquisition.select_offer_letter_stage', {
-			stageName: this.currentStageName,
+			stageName: this.stageName,
 		});
 		if (this.editableMode === false) {
 			this.setupOfferFormForView();
@@ -313,10 +307,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.editorConfig.readOnly = true;
 	}
 
-	ngOnChanges(): void {
-		if (this.websiteSettings?.show_routing_docs) {
-			this.isOfferWithRoutingDoc();
-			if (this.withRoutingDoc) {
+	ngOnChanges(changes: SimpleChanges): void {
+		this.isOfferWithRoutingDoc();
+		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
+			if (!this.routingDocsList?.length || changes?.application?.currentValue) {
 				this.getRoutingDocs();
 			}
 		} else {
@@ -347,7 +341,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	getCurrentUserData(): void {
 		this.themeService.themeObservable$.subscribe(theme => {
 			if (theme && theme.logo) {
-				this.logoFullPath = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(theme.logo));
+				this.logoFullPath = apiPaths.files.getFile.replace(
+					'{file_key}',
+					encodeURIComponent(theme.logo?.translations?.[this.LANGUAGE] || theme.logo?.logo),
+				);
 			}
 		});
 	}
@@ -423,10 +420,11 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	salaryToBeOfferUpdated(filterText: any): void {
 		if (this.salaryChanged.observers.length === 0) {
 			this.salaryChanged.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(filterQuery => {
+				this.isMatchedBenefitsClicked = false;
 				const filterControl = filterQuery.control;
 				const filterControlValidation = filterControl.valid;
 				if (this.websiteSettings.enable_salary_range && (this.salaryScale.from || this.salaryScale.to)) {
-					this.isGenerateNewOfferDisabled = true;
+					this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: true });
 					const isSalaryOutOfRange = this.isOutOfRange(
 						filterControl.value,
 						this.salaryScale.from,
@@ -435,13 +433,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.salaryScale.showSalaryOutOfRangeWarning = isSalaryOutOfRange;
 					isSalaryOutOfRange
 						? ((this.salaryScale.showSalaryOutOfRangeWarning = filterControlValidation),
-						  (this.isGenerateNewOfferDisabled = isSalaryOutOfRange))
-						: this.calculateBenefits(filterQuery);
+						  this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: isSalaryOutOfRange }))
+						: (this.isMatchedBenefitsClicked = false);
 				} else {
 					if (filterQuery.control.valid) {
-						this.calculateBenefits(filterQuery);
+						this.isMatchedBenefitsClicked = false;
 					} else {
-						this.isGenerateNewOfferDisabled = !filterControlValidation;
+						this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !filterControlValidation });
 					}
 					this.salaryScale.showSalaryOutOfRangeWarning = false;
 				}
@@ -451,9 +449,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	toggleYearlyBenefits(): void {
-		if (this.calculatedBenefits) {
-			this.assignBenefits(this.calculatedBenefits);
-		}
+		this.isMatchedBenefitsClicked = false;
 	}
 
 	calculateBenefits(event: any): void {
@@ -469,8 +465,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			.subscribe((data: CalculatedBenefitsResponse) => {
 				// to reset form on change salary after replacement
 				if (this.isOfferEditModeActive) {
-					this.isOfferEditModeActive = false;
-					this.isGenerateNewOfferDisabled = true;
+					this.isGenerateChanged.emit({ isOfferEditModeActive: false });
 					this.isThereBenefits = false;
 					this.offerLetterChanged({ id: this.currentOfferLetter._id });
 					if (this.currentRoutingDoc) {
@@ -478,7 +473,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					}
 				}
 				// and to make replacement button disabled before benefit modal is open
-				this.isGenerateNewOfferDisabled = !event.control?.valid;
+				this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !event.control?.valid });
 				this.generatedCurrency =
 					this.currencySwitchToggle?.[data.is_converted]?.convertedCurrency ??
 					this.websiteSettings.default_currency;
@@ -487,13 +482,20 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.websiteSettings.default_currency_obj.translations;
 
 				if (data.all_benefits.length === 0) {
-					this.assignBenefits({
-						_id: null,
-						benefits: [],
-						sum: 0,
-					});
+					this.assignBenefits(
+						{
+							_id: null,
+							benefits: [],
+							sum: 0,
+						},
+						{
+							_id: null,
+							benefits: [],
+							sum: 0,
+						},
+					);
 				} else if (data.all_benefits.length === 1) {
-					this.assignBenefits(data.all_benefits[0]);
+					this.assignBenefits(data.all_benefits[0], data?.default_all_benefits?.[0]);
 				} else if (data.all_benefits.length > 1) {
 					if (this.offerBenefitsModal) {
 						this.offerBenefitsModal.dismiss();
@@ -502,20 +504,42 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 						size: 'lg',
 						centered: true,
 					});
-					this.offerBenefitsModal.componentInstance.benefits = data.all_benefits;
+					this.offerBenefitsModal.componentInstance.calculatedBenefits = data;
 					this.offerBenefitsModal.componentInstance.currency = this.generatedCurrency;
 					this.offerBenefitsModal.result
 						.then(result => {
-							this.assignBenefits(result);
+							this.assignBenefits(result.benefits, result?.defaultBenefits);
 						})
 						.catch(() => {});
 				}
 			});
 	}
 
-	assignBenefits(calculatedBenefits: CalculatedBenefits): void {
+	moveFreeTextsToEndOfArray(benefits: CalculatedBenefit[]): CalculatedBenefit[] {
+		const freeTextbenefits = benefits?.filter((benefit: CalculatedBenefit) => {
+			return !benefit?.percentage && benefit?.value === undefined;
+		});
+		if (!freeTextbenefits?.length) {
+			return benefits;
+		}
+		const remainingBenefits = benefits?.filter((benefit: CalculatedBenefit) => {
+			return benefit?.percentage || benefit?.value !== undefined;
+		});
+		return [...remainingBenefits, ...freeTextbenefits];
+	}
+
+	assignBenefits(calculatedBenefits: CalculatedBenefits, defaultCalculatedBenefits?: CalculatedBenefits): void {
+		this.isMatchedBenefitsClicked = true;
 		this.calculatedBenefits = calculatedBenefits;
-		const benefits = calculatedBenefits.benefits;
+		let benefits = calculatedBenefits.benefits;
+		let defaultBenefits = defaultCalculatedBenefits?.benefits;
+		const totalDefaultBenefitsValue = defaultCalculatedBenefits?.sum;
+		if (benefits?.length) {
+			benefits = this.moveFreeTextsToEndOfArray(benefits);
+		}
+		if (defaultBenefits?.length) {
+			defaultBenefits = this.moveFreeTextsToEndOfArray(defaultBenefits);
+		}
 		this.isThereBenefits = !!calculatedBenefits?.benefits?.length;
 		this.totalBenefitsValue = parseFloat(String(calculatedBenefits.sum));
 		this.noBenefits = !benefits?.length;
@@ -525,6 +549,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			<!--we need to keep this in english always for ltr-->
 			<th ${this.cellBorder} class="ltr">${this.translateService.instant('settings.offer_settings.salary_benefits_en')}</th>
 			<th ${this.cellBorder} class="default" >${this.translateService.instant('settings.offer_settings.monthly')}</th>
+			${
+				defaultBenefits
+					? `<th ${this.cellBorder} class="multiple-currencies" >${this.translateService.instant(
+							'settings.offer_settings.monthly',
+					  )}</th>`
+					: ''
+			}
 			<th ${this.cellBorder} class="arabic-words text-align-center" >${this.translateService.instant(
 				'settings.offer_settings.monthly_ar',
 			)}</th>
@@ -545,6 +576,13 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				yearlyHeader = `<th ${this.cellBorder} class="default" >${this.translateService.instant(
 					'settings.offer_settings.yearly',
 				)}</th>
+				${
+					defaultBenefits
+						? `<th ${this.cellBorder} class="multiple-currencies" >${this.translateService.instant(
+								'settings.offer_settings.yearly',
+						  )}</th>`
+						: ''
+				}
 				<th ${this.cellBorder} class="arabic-words text-align-center">${this.translateService.instant(
 					'settings.offer_settings.yearly_ar',
 				)}</th>
@@ -567,18 +605,30 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			 </th>`;
 			this.benefitsList = mainHeaders + yearlyHeader + yearlyInWordsHeader + arabicBenefit + '</tr>';
 
-			benefits.forEach((benefit: any) => {
+			benefits.forEach((benefit: CalculatedBenefit, index: number) => {
 				const salaryBenefits = `<tr><td ${this.cellBorder} class="ltr">${benefit?.translations.EN.name}</td>
-				<td ${this.cellBorder} class="default"> ${benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
-				</td>	
+				<td ${this.cellBorder} class="default"> ${+benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''}
+				</td>
+
+				${
+					defaultBenefits
+						? `<td ${this.cellBorder} class="multiple-currencies"> ${
+								defaultBenefits[index].value
+									? this.formatBenefitNumber(defaultBenefits[index].value, false, '', true)
+									: ''
+						  }
+				</td>`
+						: ''
+				}
+
 				<td ${this.cellBorder} class="arabic-words text-align-center direction-rtl"> ${
 					benefit.value ? this.formatBenefitNumber(benefit?.value, false, LANGUAGE.AR) : ''
 				}
-				</td>	
+				</td>
 				<td ${this.cellBorder} class="english-words text-align-center"> ${
 					benefit.value ? this.formatBenefitNumber(benefit?.value, false) : ''
 				}
-				</td>	
+				</td>
 				<td ${this.cellBorder} class="arabic-words"> ${
 					benefit.value ? this.formatBenefitNumber(benefit?.value, true, LANGUAGE.AR) : ''
 				}
@@ -594,6 +644,17 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					yearlyBenefits = `
 				<td ${this.cellBorder} class="default"> ${benefit.value ? this.formatBenefitNumber(benefit?.value * 12, false) : ''}
 				</td>
+
+				${
+					defaultBenefits
+						? `<td ${this.cellBorder} class="multiple-currencies"> ${
+								defaultBenefits[index].value
+									? this.formatBenefitNumber(defaultBenefits[index].value * 12, false, '', true)
+									: ''
+						  }
+				</td>`
+						: ''
+				}
 				<td ${this.cellBorder} class="arabic-words text-align-center direction-rtl"> ${
 						benefit.value ? this.formatBenefitNumber(benefit?.value * 12, false, LANGUAGE.AR) : ''
 					}
@@ -620,17 +681,28 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 				// sub benefits
 				if (benefit.sub_benefits && benefit.sub_benefits.length) {
-					benefit.sub_benefits.forEach((info: any) => {
+					benefit.sub_benefits.forEach((info: CalculatedBenefit, subIndex: number) => {
 						const subBenefit = `<tr>
 						<td ${this.cellBorder} class="ltr">${info?.translations?.EN.name}</td>
 						<td ${this.cellBorder} class="default">${this.formatBenefitNumber(info?.value, false)}</td>
+
+						${
+							defaultBenefits
+								? `<td ${this.cellBorder} class="multiple-currencies">${this.formatBenefitNumber(
+										defaultBenefits[index].sub_benefits?.[subIndex]?.value as number,
+										false,
+										'',
+										true,
+								  )}</td>`
+								: ''
+						}
 						<td ${this.cellBorder} class="arabic-words text-align-center direction-rtl">${this.formatBenefitNumber(
 							info?.value,
 							false,
 							LANGUAGE.AR,
 						)}</td>
 						<td ${this.cellBorder} class="english-words text-align-center">${this.formatBenefitNumber(info?.value, false)}</td>
-						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>    
+						<td ${this.cellBorder} class="arabic-words"> ${this.formatBenefitNumber(info?.value, true, LANGUAGE.AR)}</td>
 						<td ${this.cellBorder} class="english-words">${this.formatBenefitNumber(info?.value, true, LANGUAGE.EN)}</td> `;
 
 						let yearlySubBenefit = '';
@@ -642,6 +714,18 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 								info?.value * 12,
 								false,
 							)}</strong></td>
+							${
+								defaultBenefits
+									? `<td ${
+											this.cellBorder
+									  } class="multiple-currencies" style="font-weight: bold;"><strong>${this.formatBenefitNumber(
+											(defaultBenefits[index].sub_benefits?.[subIndex]?.value as number) * 12,
+											false,
+											'',
+											true,
+									  )}</strong></td>`
+									: ''
+							}
 							<td ${
 								this.cellBorder
 							} class="arabic-words text-align-center direction-rtl" style="font-weight: bold;"><strong>${this.formatBenefitNumber(
@@ -684,6 +768,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.totalBenefitsValue,
 					false,
 				)}</strong></td>
+				${
+					defaultBenefits
+						? `<td ${this.cellBorder} class="multiple-currencies" ><strong>${this.formatBenefitNumber(
+								totalDefaultBenefitsValue as number,
+								false,
+								'',
+								true,
+						  )}</strong></td>`
+						: ''
+				}
 					<td ${this.cellBorder} class="arabic-words text-align-center direction-rtl" ><strong>${this.formatBenefitNumber(
 					this.totalBenefitsValue,
 					false,
@@ -692,7 +786,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					<td ${this.cellBorder} class="english-words text-align-center" ><strong>${this.formatBenefitNumber(
 					this.totalBenefitsValue,
 					false,
-				)}</strong></td> 
+				)}</strong></td>
 					<td ${this.cellBorder}  class="arabic-words"><strong>${this.formatBenefitNumber(
 					this.totalBenefitsValue,
 					true,
@@ -707,11 +801,21 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				let totalYearlyBenefits = '';
 				// show total yearly Benefits
 				if (this.formGroup.value.showYearlyBenefits) {
-					totalYearlyBenefits = ` 
+					totalYearlyBenefits = `
 					<td ${this.cellBorder}  class="default" ><strong>${this.formatBenefitNumber(
 						this.totalBenefitsValue * 12,
 						false,
 					)}</strong></td>
+					${
+						defaultBenefits
+							? `<td ${this.cellBorder}  class="multiple-currencies" ><strong>${this.formatBenefitNumber(
+									(totalDefaultBenefitsValue as number) * 12,
+									false,
+									'',
+									true,
+							  )}</strong></td>`
+							: ''
+					}
 					<td ${this.cellBorder} class="arabic-words text-align-center direction-rtl" ><strong>${this.formatBenefitNumber(
 						this.totalBenefitsValue * 12,
 						false,
@@ -748,10 +852,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.formGroup.controls.benefitsInput.patchValue(this.formatBenefitsTable(['arabic-words', 'english-words']));
 	}
 
-	formatBenefitNumber(value: number, isNumberToWords: boolean, language?: string): string {
+	formatBenefitNumber(value: number, isNumberToWords: boolean, language?: string, defaultCurrency = false): string {
 		let fixedValue: number | string = parseFloat(String(value)).toFixed(this.numberOfDecimalDigits);
 
 		if (!isNumberToWords) {
+			if (defaultCurrency) {
+				if (language === LANGUAGE.AR) {
+					return fixedValue + ' ' + this.defaultCurrency?.translations?.AR?.name;
+				}
+				return fixedValue + ' ' + this.defaultCurrency?.abbreviation;
+			}
 			if (language === LANGUAGE.AR) {
 				return fixedValue + ' ' + this.generatedCurrencyInWords?.AR?.name;
 			}
@@ -881,6 +991,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
 			this.websiteSettings = settings;
 			this.numberOfDecimalDigits = settings.number_of_decimals_digits_for_benefits;
+			this.defaultCurrency = settings.default_currency_obj;
+			if (settings?.show_routing_docs && this.withRoutingDoc) {
+				this.getRoutingDocs();
+			}
 		});
 	}
 
@@ -888,10 +1002,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	// on change of offer letter or routing doc or offer info after replacement
 	resetOfferOnChangeAfterReplacement(): void {
 		if (this.isOfferEditModeActive) {
-			this.isOfferEditModeActive = false;
-			this.isGenerateNewOfferDisabled = true;
+			this.isGenerateChanged.emit({ isOfferEditModeActive: false, isGenerateNewOfferDisabled: true });
 			this.formGroup.get('salaryToBeOffer')?.setValue('');
 			this.isThereBenefits = false;
+			this.isMatchedBenefitsClicked = false;
 			this.offerLetterChanged({ id: this.currentOfferLetter._id });
 			if (this.currentRoutingDoc) {
 				this.routingDocChanged({ id: this.currentRoutingDoc._id });
@@ -904,10 +1018,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			return offerLetter._id === $event.id;
 		});
 		this.currentOfferLetter = offer;
-		if (!offer?.is_document) {
-			this.offerEditorContent =
-				offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
-		}
+		this.offerEditorContent =
+			offer?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) || '';
 		this.resetOfferOnChangeAfterReplacement();
 	}
 
@@ -917,8 +1029,6 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		});
 		if (routingDoc) {
 			this.currentRoutingDoc = routingDoc;
-		}
-		if (!routingDoc?.is_document) {
 			this.routingDocEditorContent =
 				routingDoc?.content?.split('${Logo}').join(`<img src="${this.logoFullPath}" alt="company logo"/>`) ||
 				'';
@@ -936,7 +1046,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.generateSalaryScale();
 		}
 		if (this.formGroup.value.salaryToBeOffer) {
-			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
+			this.isMatchedBenefitsClicked = false;
 		}
 
 		this.salaryScaleUnits = this.formGroup.value.salaryScaleLevels
@@ -955,7 +1065,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			this.preferredCurrency = JOB_CURRENCY.SYSTEM_CURRENCY;
 		}
 		if (this.formGroup.value.salaryToBeOffer) {
-			this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
+			this.isMatchedBenefitsClicked = false;
 		}
 	}
 
@@ -974,12 +1084,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 					this.salaryToBeOfferUpdated({ control: salaryToBeOfferForm });
 				} else {
 					this.resetSalaryScale();
-					this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
+					this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !salaryToBeOfferForm?.valid });
 				}
 			},
 			() => {
 				this.resetSalaryScale();
-				this.isGenerateNewOfferDisabled = !salaryToBeOfferForm?.valid;
+				this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: !salaryToBeOfferForm?.valid });
 			},
 		);
 	}
@@ -992,24 +1102,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		this.routingDocEditorContent = routingDocEditorContent;
 	}
 
-	replaceOfferVariablesAndPreview(): void {
-		this.isOfferEditModeActive = true;
-		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
-		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
+	getMatchedBenefits(): void {
+		this.calculateBenefits({ control: this.formGroup.get('salaryToBeOffer') });
 	}
 
-	previewDocumentBasedOffer(): void {
-		if (this.currentOfferLetter?.is_document) {
-			this.applicationDetailService
-				.previewOfferLetterDocument(this.applicationId, {
-					document: this.currentOfferLetter?.document,
-					salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
-					show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
-				})
-				.subscribe((response: any) => {
-					downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(response.file)));
-				});
-		}
+	replaceOfferVariablesAndPreview(): void {
+		this.isGenerateChanged.emit({ isOfferEditModeActive: true });
+		this.offerEditorContent = this.replaceOfferVariables(this.offerEditorContent);
+		this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 	}
 
 	onSubmit(): void {
@@ -1022,11 +1122,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			if (this.routingDocEditorContent) {
 				this.routingDocEditorContent = this.replaceOfferVariables(this.routingDocEditorContent);
 			}
-			this.isGeneratingNewOfferLabel = true;
-			this.isGenerateNewOfferDisabled = true;
+			this.isGenerateChanged.emit({ isGenerateNewOfferDisabled: true, isGeneratingNewOfferLabel: true });
 			this.formSubmitted.emit({
-				is_document: this.currentOfferLetter?.is_document || false,
-				document: this.currentOfferLetter?.document,
 				offer_letter: this.formGroup.value.offerLetters,
 				routing_doc: this.formGroup.value.routingDocs,
 				salary_scale_units: this.salaryScaleUnits,
@@ -1040,6 +1137,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 	replaceOfferVariables(offer: string): string {
 		const formattedDate = new LocalizedDatePipe(this.translateService);
+		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		const variablesToReplace = [
 			{
 				name: '${Job_Title}',
@@ -1055,7 +1153,10 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			},
 			{
 				name: '${Candidate_Total_Experience}',
-				value: this.application?.jobseeker?.years_of_experience + ' years',
+				value: this.translateService.instant(
+					pluralTranslate.transform('nouns.year', this.application?.jobseeker?.years_of_experience),
+					{ count: this.application?.jobseeker?.years_of_experience || 0 },
+				),
 			},
 			{
 				name: '${Candidate_Highest_Education}',
@@ -1073,17 +1174,23 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				value:
 					this.jobPost.extra_details?.job_city && this.jobPost.extra_details?.job_country
 						? `${this.jobPost.extra_details?.job_city
-								?.map((jobCity: City) => jobCity.job_post)
-								?.join(', ')} - ${this.jobPost.extra_details?.job_country?.job_post}`
+								?.map(
+									(jobCity: City) =>
+										jobCity.translations?.[this.LANGUAGE]?.job_post || jobCity.job_post,
+								)
+								?.join(', ')} - ${
+								this.jobPost.extra_details?.job_country?.translations?.[this.LANGUAGE]?.job_post ||
+								this.jobPost.extra_details?.job_country?.job_post
+						  }`
 						: '',
 			},
 			{
 				name: '${Date}',
-				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, LANGUAGE.EN),
+				value: formattedDate.transform(yearMonthDay(new Date()), 'EE, MMM d, y', undefined, this.LANGUAGE),
 			},
 			{
 				name: '${Long_Date}',
-				value: formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, LANGUAGE.EN),
+				value: formattedDate.transform(yearMonthDay(new Date()), 'MMMM-d-y', undefined, this.LANGUAGE),
 			},
 			{ name: '${Logo}', value: `<img src="${this.logoFullPath}"/>` },
 			{
@@ -1114,18 +1221,25 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Yearly_Salary_English_Word}',
 				value: this.formatBenefitNumber(this.totalBenefitsValue * 12, true, LANGUAGE.EN),
 			},
-			{ name: '${Candidate_Nationality}', value: this.application?.jobseeker?.nationality?.job_seeker },
+			{
+				name: '${Candidate_Nationality}',
+				value:
+					this.application?.jobseeker?.nationality?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application?.jobseeker?.nationality?.job_seeker ||
+					'',
+			},
 			{ name: '${Candidate_ID_Number}', value: this.application?.jobseeker?.national_id || '' },
 			{
 				name: '${Candidate_Address}',
 				value: `${
-					this.application?.jobseeker?.current_city_of_residence?.job_seeker
-						? this.application?.jobseeker?.current_city_of_residence?.job_seeker
-						: ''
+					this.application?.jobseeker?.current_city_of_residence?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+					''
 				}, ${
-					this.application?.jobseeker?.current_country_of_residence?.job_seeker
-						? this.application?.jobseeker?.current_country_of_residence?.job_seeker
-						: ''
+					this.application?.jobseeker?.current_country_of_residence?.translations?.[this.LANGUAGE]
+						?.job_seeker ||
+					this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+					''
 				}`,
 			},
 			{
@@ -1135,74 +1249,93 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
-					? this.translateService.instant('settings.offer_settings.immediately')
+					? this.translateService.instant('settings.extra_fields.immediately')
 					: formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'EE, MMM d, y',
 							undefined,
-							LANGUAGE.EN,
+							this.LANGUAGE,
 					  ),
 			},
 			{
 				name: '${Long_Joining_Date}',
 				value: this.application.job_post?.extra_details?.immediately
-					? this.translateService.instant('settings.offer_settings.immediately')
+					? this.translateService.instant('settings.extra_fields.immediately')
 					: formattedDate.transform(
 							yearMonthDay(new Date(this.application.job_post?.extra_details?.joining_date)),
 							'MMMM-d-y',
 							undefined,
-							LANGUAGE.EN,
+							this.LANGUAGE,
 					  ),
 			},
 			{
 				name: '${The_City_Of_Work}',
 				value: this.application.job_post?.extra_details?.job_city
-					?.map((jobCity: City) => jobCity.job_post)
+					?.map((jobCity: City) => jobCity.translations?.[this.LANGUAGE]?.job_post || jobCity.job_post)
 					?.join(', '),
 			},
 			{ name: '${Candidate_Email}', value: this.application?.jobseeker?.email },
-			{ name: '${Benefits}', value: this.formatBenefitsTable(['arabic-words', 'english-words']) },
+			{
+				name: '${Benefits}',
+				value: this.formatBenefitsTable(['arabic-words', 'english-words', 'multiple-currencies']),
+			},
 			{
 				name: '${Benefits_Ltr}',
-				value: this.formatBenefitsTable(['rtl', 'arabic-words', 'english-words']),
+				value: this.formatBenefitsTable(['rtl', 'arabic-words', 'english-words', 'multiple-currencies']),
 			},
 			{
 				name: '${Benefits_Rtl}',
-				value: this.formatBenefitsTable(['ltr', 'arabic-words', 'english-words']),
+				value: this.formatBenefitsTable(['ltr', 'arabic-words', 'english-words', 'multiple-currencies']),
 			},
 			{
 				name: '${Benefits_English_Word}',
-				value: this.formatBenefitsTable(['arabic-words', 'default']),
+				value: this.formatBenefitsTable(['arabic-words', 'default', 'multiple-currencies']),
 			},
 			{
 				name: '${Benefits_Arabic_Word}',
-				value: this.formatBenefitsTable(['english-words', 'default']),
+				value: this.formatBenefitsTable(['english-words', 'default', 'multiple-currencies']),
 			},
 			{
 				name: '${Benefits_Ltr_Word}',
-				value: this.formatBenefitsTable(['rtl', 'arabic-words', 'default']),
+				value: this.formatBenefitsTable(['rtl', 'arabic-words', 'default', 'multiple-currencies']),
 			},
 			{
 				name: '${Benefits_Rtl_Word}',
-				value: this.formatBenefitsTable(['ltr', 'english-words', 'default']),
+				value: this.formatBenefitsTable(['ltr', 'english-words', 'default', 'multiple-currencies']),
+			},
+			{
+				name: '${Benefits_Multiple_Currencies}',
+				value: this.formatBenefitsTable(['arabic-words', 'english-words']),
+			},
+			{
+				name: '${Benefits_Multiple_Currencies_Ltr}',
+				value: this.formatBenefitsTable(['rtl', 'arabic-words', 'english-words']),
+			},
+			{
+				name: '${Benefits_Multiple_Currencies_Rtl}',
+				value: this.formatBenefitsTable(['ltr', 'arabic-words', 'english-words']),
 			},
 			{
 				name: '${Candidate_Gender}',
-				value: this.application.jobseeker?.gender?.job_seeker
-					? this.application.jobseeker?.gender?.job_seeker
-					: '',
+				value:
+					this.application.jobseeker?.gender?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application.jobseeker?.gender?.job_seeker ||
+					'',
 			},
 			{
 				name: '${Candidate_Country_Of_Residence}',
-				value: this.application?.jobseeker?.current_country_of_residence?.job_seeker
-					? this.application?.jobseeker?.current_country_of_residence?.job_seeker
-					: '',
+				value:
+					this.application?.jobseeker?.current_country_of_residence?.translations?.[this.LANGUAGE]
+						?.job_seeker ||
+					this.application?.jobseeker?.current_country_of_residence?.job_seeker ||
+					'',
 			},
 			{
 				name: '${Candidate_City_Of_Residence}',
-				value: this.application?.jobseeker?.current_city_of_residence?.job_seeker
-					? this.application?.jobseeker?.current_city_of_residence?.job_seeker
-					: '',
+				value:
+					this.application?.jobseeker?.current_city_of_residence?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application?.jobseeker?.current_city_of_residence?.job_seeker ||
+					'',
 			},
 			{
 				name: '${Candidate_Date_Of_Birth}',
@@ -1217,15 +1350,16 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 							yearMonthDay(new Date(this.application?.jobseeker?.date_of_birth)),
 							'MMMM-d-y',
 							undefined,
-							LANGUAGE.EN,
+							this.LANGUAGE,
 					  )
 					: '',
 			},
 			{
 				name: '${Candidate_Marital_Status}',
-				value: this.application?.jobseeker?.marital_status?.job_seeker
-					? this.application?.jobseeker?.marital_status?.job_seeker
-					: '',
+				value:
+					this.application?.jobseeker?.marital_status?.translations?.[this.LANGUAGE]?.job_seeker ||
+					this.application?.jobseeker?.marital_status?.job_seeker ||
+					'',
 			},
 			{
 				name: '${Org_Structure_Units}',
@@ -1261,21 +1395,55 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				name: '${Candidate_Highest_Education_Degree}',
 				value: this.application?.jobseeker?.education_information?.length
 					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.educational_qualification?.translations[this.LANGUAGE]?.job_seeker || ''
+							?.educational_qualification?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
 			},
 			{
 				name: '${Candidate_Major}',
 				value: this.application?.jobseeker?.education_information?.length
 					? this.getHighestEducationInformation(this.application.jobseeker.education_information)
-							?.field_of_study?.translations[this.LANGUAGE]?.job_seeker || ''
+							?.field_of_study?.translations?.[this.LANGUAGE]?.job_seeker || ''
 					: '',
+			},
+			{
+				name: '${Job_Title_Ar}',
+				value: this.jobPost?.translations?.[LANGUAGE.AR.toUpperCase()]?.title || '',
+			},
+			{
+				name: '${Job_Title_En}',
+				value: this.jobPost?.translations?.[LANGUAGE.EN.toUpperCase()]?.title || '',
+			},
+			{
+				name: '${Job_Unit_Ar}',
+				value: this.getOrgStructureUnit(LANGUAGE.AR) || '',
+			},
+			{
+				name: '${Base_Salary}',
+				value: this.formGroup?.get('salaryToBeOffer')?.value,
+			},
+			{
+				name: '${Applicant_Name_Ar}',
+				value:
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._first_name_ar_text_input ||
+						'') +
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._first_name_ar_text_input
+						? ' '
+						: '') +
+					(this.application?.jobseeker?.custom_fields?.full_name_in_ar?.[0]?._last_name_ar_text_input || ''),
+			},
+			{
+				name: '${Saudi_ID}',
+				value:
+					this.application?.jobseeker?.custom_fields?._saudi_id_text_input_float ||
+					this.application?.jobseeker?.custom_fields?.additional_details_?.[0]
+						?.national_id_or_passport_text_input ||
+					'',
 			},
 		];
 
 		if (offer) {
 			// replace offer variables
-			variablesToReplace.forEach((item: { name: string; value: any }) => {
+			variablesToReplace.forEach((item: { name: string; value: any; replace?: boolean }) => {
 				offer = replaceAllTemplateVariablesOccurrences(offer, item.name, item.value);
 			});
 			return offer;
@@ -1300,22 +1468,15 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 		return highestEducationalInformation;
 	}
 
-	getOrgStructureUnit(): string {
+	getOrgStructureUnit(language?: string): string {
 		const orgStructureUnit = this.jobPost?.basic_details?.org_structure_units[
 			this.jobPost?.basic_details?.org_structure_units?.length - 1
 		];
-		const unit = this.translateFieldService.translateField(
-			{
-				translations: orgStructureUnit.translations,
-			},
-			'name',
-		);
-		this.unitName = unit
-			? unit
-			: orgStructureUnit.translations?.EN?.name
-			? orgStructureUnit.translations?.EN?.name
-			: orgStructureUnit.name;
-		return this.unitName;
+
+		if (language === LANGUAGE.AR) {
+			return orgStructureUnit.translations?.[language.toUpperCase()].name || '';
+		}
+		return orgStructureUnit.translations?.EN?.name || orgStructureUnit?.name || '';
 	}
 	generateOrgStructureUnits(orgStructureUnits: OrgStructureUnit[], className: string = ''): string {
 		if (!orgStructureUnits) {

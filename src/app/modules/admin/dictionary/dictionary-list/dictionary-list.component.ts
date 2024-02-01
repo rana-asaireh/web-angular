@@ -19,6 +19,7 @@ import { LeftNavService } from '@shared/components/left-nav/left-nav.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
+import { upperCase } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-dictionary-list',
@@ -193,7 +194,6 @@ export class DictionaryListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	syncTranslations(): void {
@@ -223,6 +223,12 @@ export class DictionaryListComponent implements OnInit {
 
 	getAllLanguages(): void {
 		this.dictionaryService.getAllLanguages().subscribe(data => {
+			data.forEach((item: DictionaryLanguage) => {
+				if (item.translations) {
+					item.name =
+						item.translations[upperCase(this.currentUserService.getCurrentLanguage())].name || item.name;
+				}
+			});
 			this.languages = data;
 		});
 	}

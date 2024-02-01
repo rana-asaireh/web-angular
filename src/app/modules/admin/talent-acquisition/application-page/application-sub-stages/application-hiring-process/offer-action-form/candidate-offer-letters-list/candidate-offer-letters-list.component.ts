@@ -16,6 +16,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ApplicationDetailService } from '../../../../application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
+import { capitalizeSentences } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-candidate-offer-letters-list',
@@ -34,6 +35,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	@Input() application!: Applicant;
 	@Input() currentStageId = '';
 	@Input() jobPost!: JobPostGETModel;
+	@Input() stageName = '';
+
 	canUpdateApprovers = false;
 	@ViewChild('offersHistoryListModal') offersHistoryListModal: any;
 	currentStageClone?: Stage;
@@ -44,7 +47,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		OFFER_LETTER: 'offer_file',
 		ROUTING_DOC: 'routing_doc_file',
 	};
-	stageName!: string;
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -57,16 +60,16 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.initRoles();
 		this.getWebsiteSettings();
 		this.currentStageClone = this.jobPost.stages_clone.find((stage: Stage) => {
 			return stage._id === this.application?.current_stage.stage._id;
 		});
-		this.stageName =
-			this.currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()].name ||
-			this.currentStageClone?.name ||
-			'';
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
 		this.showStageToView();
+	}
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	showStageToView(): void {
@@ -109,7 +112,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		this.withRoutingDoc = currentClonedStage?.with_routing_doc ? currentClonedStage?.with_routing_doc : false;
 	}
 
-	showShareOfferModal(offerId: string, isApproversFirst: boolean): void {
+	showShareOfferModal(offerId: string, isApproversFirst: boolean, isSiteSignature = false): void {
 		this.selectedOfferId = offerId;
 		const modal = this.modalService.open(ShareOfferModalComponent, { centered: true });
 		modal.componentInstance.approversList = this.activeOffer.approvers.filter((approver: Approver) => {
@@ -118,6 +121,7 @@ export class CandidateOfferLettersListComponent implements OnInit {
 		modal.componentInstance.approversUpdated = this.activeOffer.approvers_updated;
 		modal.componentInstance.isApproversFirst = isApproversFirst;
 		modal.componentInstance.isApproversFirstFromActiveOffer = this.activeOffer.approvers_first;
+		modal.componentInstance.stageName = capitalizeSentences(this.stageName);
 		modal.result
 			.then((data: any) => {
 				this.offerApproversUpdated.emit({
@@ -127,7 +131,8 @@ export class CandidateOfferLettersListComponent implements OnInit {
 					approversUpdated: this.activeOffer.approvers_updated,
 					isApproversFirst,
 					updatedApproversThroughShareWithCandidateModal:
-						!isApproversFirst && data.length && data[0].approver ? true : false,
+						!isApproversFirst && data.length && data[0].approver,
+					isSiteSignature,
 				});
 			})
 			.catch(() => {})
@@ -187,13 +192,12 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	showSignatureModal(offerId: string): void {
 		if (!this.activeOffer.approvers_updated && this.canUpdateApprovers) {
 			!this.activeOffer.approvers.length
-				? this.showShareOfferModal(offerId, false)
-				: this.showShareOfferModal(offerId, this.activeOffer?.approvers_first);
+				? this.showShareOfferModal(offerId, false, true)
+				: this.showShareOfferModal(offerId, this.activeOffer?.approvers_first, true);
 		} else {
 			const modal = this.modalService.open(OnSiteCandidateSignatureComponent, { centered: true });
 			modal.componentInstance.jobOffer = this.activeOffer;
-			modal.componentInstance.initialSignatureRequired =
-				this.application?.current_stage?.stage?.initial_signature || false;
+			modal.componentInstance.initialSignatureRequired = false;
 			modal.result.then(
 				() => {
 					this.offerUpdated.emit();

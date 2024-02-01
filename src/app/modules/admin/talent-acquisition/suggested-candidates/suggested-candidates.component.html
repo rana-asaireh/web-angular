@@ -23,11 +23,12 @@
 				[profile]="suggestedCandidate.jobseekers"
 				[showScore]="true"
 				(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
+				[websiteSettings]="websiteSettings"
 				*ngFor="let suggestedCandidate of suggestedCandidates.docs"
 			></hyr-candidate-card>
 		</div>
 		<hyr-pagination
-			*ngIf="suggestedCandidates && suggestedCandidates.totalPages > 1"
+			*ngIf="suggestedCandidates"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

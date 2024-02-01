@@ -1,8 +1,8 @@
 <ul ngbNav class="nav-tabs mb-4 border-bottom" [activeId]="router.url">
-	<li ngbNavItem domId="/user-settings/change-password">
+	<li ngbNavItem domId="/user-settings/change-password" *ngIf="websiteSettings?.login_and_signup_section_visibility">
 		<a ngbNavLink routerLink="change-password">{{ 'user_settings.change_password' | translate }}</a>
 	</li>
-	<li ngbNavItem domId="/user-settings/change-profile-picture">
+	<li ngbNavItem domId="/user-settings/change-profile-picture" *ngIf="!isSiteEmployer">
 		<a ngbNavLink routerLink="change-profile-picture">{{ 'user_settings.change_profile_picture' | translate }}</a>
 	</li>
 	<li
@@ -18,6 +18,9 @@
 		*ngIf="currentUserService.getUserType() === USER_TYPES.ADMIN"
 	>
 		<a ngbNavLink routerLink="integration-settings">{{ 'user_settings.integration_settings' | translate }}</a>
+	</li>
+	<li ngbNavItem domId="/user-settings/update-profile" *ngIf="isSiteEmployer">
+		<a ngbNavLink routerLink="update-employer-profile">{{ 'user_settings.update_profile' | translate }}</a>
 	</li>
 </ul>
 <router-outlet></router-outlet>

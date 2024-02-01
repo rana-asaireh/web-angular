@@ -84,7 +84,9 @@ export class StagesTemplatesListComponent implements OnInit {
 		];
 		const modalRef = this.modalService.open(CreatePopupComponent);
 		modalRef.componentInstance.inputs = fields;
-		modalRef.componentInstance.header = this.translateService.instant('settings.stages_builder.templates.create');
+		modalRef.componentInstance.header = this.translateService.instant(
+			'settings.stages_builder.templates.create_new_templeate',
+		);
 		modalRef.result
 			.then((formValue: any) => {
 				const template: StageTemplate = {
@@ -157,6 +159,5 @@ export class StagesTemplatesListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

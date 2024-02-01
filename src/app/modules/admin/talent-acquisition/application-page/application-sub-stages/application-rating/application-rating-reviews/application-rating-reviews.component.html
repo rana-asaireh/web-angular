@@ -5,6 +5,7 @@
 		[profileFields]="review"
 	></hyr-rating-review>
 	<hyr-rating-review-form
+		*ngIf="canDoActionOnJobApplication"
 		class="border-top mt-4 pt-4"
 		(ratingSubmitted)="ratingSubmit($event)"
 	></hyr-rating-review-form>

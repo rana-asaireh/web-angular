@@ -1,9 +1,19 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Option } from '@shared/components/form-inputs/input-base';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Stage, StagesList, StageTemplate, StageTemplateList } from '@shared/models/stages.model';
@@ -23,6 +33,8 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() stageTemplate?: string;
 	@Input() canEditOnPublish!: boolean;
+	@Output() inviewsStagesChanged = new EventEmitter();
+	@Output() stageTemplateDeleted = new EventEmitter();
 	stagesDropdown: DynamicInput = {
 		key: 'stages',
 		label: 'man_power_plan.select_the_stages_you_want_to_use',
@@ -40,6 +52,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	stagesTemplate?: DynamicInput;
 	isCopy = false;
 	stageTemplateEnabled = false;
+	isInviewsEnabled = false;
 
 	constructor(
 		private translateService: TranslateService,
@@ -56,6 +69,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	loadWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
+			this.isInviewsEnabled = websiteSettings?.inviews_settings?.enabled;
 			if (websiteSettings.stage_templates_enabled) {
 				this.buildTemplatesInput();
 			}
@@ -96,13 +110,15 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
 		if (changes.stageTemplate?.currentValue) {
-			this.loadStages(this.stageTemplate || '');
 			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
 			if (!stageTemplateExists) {
 				this.stagesBuilderService
 					.getTemplateById(this.stageTemplate || '')
 					.subscribe((stageTemplateDoc: StageTemplate) => {
-						if (this.stagesTemplate) {
+						if (
+							this.stagesTemplate &&
+							(!stageTemplateDoc.deleted || (this.numberOfApplications && !this.isCopy))
+						) {
 							this.stagesTemplate = {
 								...this.stagesTemplate,
 								options: [
@@ -113,6 +129,12 @@ export class JobStageListComponent implements OnInit, OnChanges {
 									...(this.stagesTemplate?.options || []),
 								],
 							};
+							this.loadStages(this.stageTemplate || '');
+						} else if (stageTemplateDoc.deleted && (!this.numberOfApplications || this.isCopy)) {
+							this.stageTemplateDeleted.emit();
+							this.stageList = [];
+							this.stageClone = [];
+							this.initializeStageListAndStagesDropdown(this.isCopy);
 						}
 					});
 			}
@@ -168,22 +190,35 @@ export class JobStageListComponent implements OnInit, OnChanges {
 				};
 			}),
 		};
-		let selectedStagesIds: string[] = [];
+		let selectedStages: Stage[] = [];
 		if (this.stageClone.length && !isCopy) {
-			selectedStagesIds = this.stageClone.map(stage => stage._id);
+			selectedStages = this.stageClone;
 		} else {
-			selectedStagesIds = this.stageList.map(stage => stage._id);
+			selectedStages = this.stageList;
 		}
-		this.initializeForm(selectedStagesIds);
+		if (this.isInviewsEnabled) {
+			this.changeInviewsStages(selectedStages);
+		}
+
+		this.initializeForm(selectedStages.map(stage => stage._id));
+	}
+
+	changeInviewsStages(stages: Stage[]): void {
+		this.inviewsStagesChanged.emit(stages.filter(stage => stage.actions?.[0]?.name === STAGE_ACTIONS.INVIEWS));
 	}
 
 	stagesChanged(event: { event: { id: Option[] } }): void {
 		const selectedStages = event.event.id;
 		// keep the stages in the right order and keep the fixed stages
-		const orderedSelectedIds = this.stageList
-			.filter(stage => selectedStages.find(selectedStage => selectedStage.key === stage._id) || stage.fixed)
-			.map(stage => stage._id);
-		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelectedIds);
+		const orderedSelected = this.stageList.filter(
+			stage => selectedStages.find(selectedStage => selectedStage.key === stage._id) || stage.fixed,
+		);
+
+		if (this.isInviewsEnabled) {
+			this.changeInviewsStages(orderedSelected);
+		}
+
+		this.form.get(this.stagesDropdown.key)?.patchValue(orderedSelected.map(stage => stage._id));
 	}
 
 	stageTemplateCleared(event: { event: SearchEvent }): void {

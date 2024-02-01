@@ -34,7 +34,8 @@ export class SuggestedJobItemComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
-	openSocialSharePopup(): void {
+	openSocialSharePopup(event: MouseEvent): void {
+		event.stopPropagation();
 		const modal = this.modalService.open(SocialButtonsComponent);
 		modal.componentInstance.url = `${window.location.origin}/jobs/details/${this.jobPost._id}`;
 		modal.componentInstance.jobPostId = this.jobPost._id;

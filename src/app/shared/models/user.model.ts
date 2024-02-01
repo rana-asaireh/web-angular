@@ -1,8 +1,8 @@
 import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
 import { OrgStructure } from './org-structure';
+import { Employer, EmployerCompany } from './employer.model';
 import { Admin } from './admin.model';
-
 export interface User {
 	roles: Role[];
 	full_name?: string;
@@ -40,7 +40,21 @@ export interface User {
 	multi_factor_authentication_enabled: boolean;
 	job_title?: string;
 	microsoft_authentication?: MicrosoftUserAuthentication;
+	employer_info?: Employer;
+	is_site_manager: boolean;
 	uae_pass_profile_id?: string;
+	is_user_switched?: boolean;
+	fixed_user?: boolean;
+	employer?: {
+		employer_info: Omit<Employer, 'employer_company'>;
+	};
+	system_type: string;
+	multi_employer_enabled: boolean;
+	activated?: boolean;
+	address_line_1?: string;
+	address_line_2?: string;
+	p_o_box?: string;
+	employer_company?: EmployerCompany;
 }
 export interface UsersList {
 	docs?: User[];
@@ -98,6 +112,23 @@ export interface EncryptedUserData {
 	token: string;
 }
 
+export interface EncryptedUserData {
+	user: string;
+	token: string;
+}
+
+export interface CryptoSettings {
+	_id: string;
+	public_key: string;
+	oaepHash: string;
+	padding: number;
+	algorithm: string;
+	deleted: boolean;
+	created_at: string;
+	updated_at: string;
+	__v: number;
+}
+
 export interface MicrosoftUserAuthentication {
 	access_token: string;
 	refresh_token: string;
@@ -131,4 +162,23 @@ export interface UserEvent {
 		dateTime: string;
 		timeZone: string;
 	};
+}
+
+export interface UaePassUser {
+	access_token: string;
+	firstnameEN: string;
+	lastnameEN: string;
+	firstnameAR: string;
+	lastnameAR: string;
+	email: string;
+	uuid: string;
+}
+
+export interface SignupData {
+	first_name: string;
+	last_name: string;
+	email: string;
+	password: string;
+	password_confirmation: string;
+	national_id?: number;
 }

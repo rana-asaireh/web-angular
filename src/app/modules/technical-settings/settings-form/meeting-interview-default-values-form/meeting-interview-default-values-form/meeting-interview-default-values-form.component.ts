@@ -3,7 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { OnlineMeetingOption } from '@shared/models/online-meeting-option';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { URL_REGEX } from '@shared/constants/general';
+import { URL_REGEX } from '@shared/constants/regex';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { MEETING_LINK_TYPES } from '@shared/constants/stages';
 

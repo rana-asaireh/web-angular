@@ -10,10 +10,15 @@ export const CONTROLLER_TYPES = {
 	COUNTER: 'counter',
 	PHONE_INPUT: 'phone-input',
 	EMAIL: 'email',
+	WILD_SLIDER: 'wild-slider',
 };
+
+export const WILD_SLIDER = 'wild_slider';
+
 export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
 	JOB_SEEKER: 'job-seeker',
 	JOB_POST: 'job-post',
+	EMPLOYER: 'employer',
 };
 export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_SEEKER: 'job_seeker',
@@ -21,6 +26,7 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_POST_ENABLED: 'job_post_enabled',
 	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
 	INTERNAL_DATABASE: 'internal_database',
+	EMPLOYER: 'employer',
 };
 export const GRADES = [4, 5, 7, 100];
 // max file upload size in MB
@@ -129,6 +135,34 @@ export enum DROPDOWN_VALUES {
 	NOTICE_PERIODS = 'noticePeriods',
 	HOSPITAL = 'hospital',
 	CONTRACT_TYPES = 'contract_type',
+	COMPANY_SIZE = 'companySize',
+	COMPANY_ClASSIFICATION = 'companyClassification',
+	COMPANY_TYPE = 'companyType',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
+	INVIEWS_JOBS = 'inviews_jobs',
+}
+
+export enum DROPDOWN_VALUES_INPUTS {
+	SECTORS = 'sectors',
+	FUNCTIONAL_AREAS = 'functionalAreas',
+	COUNTRIES = 'countries',
+	CITIES = 'cities',
+	UNIVERSITIES = 'universities',
+	EDUCATION_LEVELS = 'educationLevels',
+	STUDY_MAJORS = 'studyMajors',
+	EXPERIENCE_LEVELS = 'experienceLevels',
+	GENDERS = 'genders',
+	MARITAL_STATUSES = 'maritalStatuses',
+	VISA_STATUSES = 'visaStatuses',
+	SKILLS = 'skills',
+	HIRING_TYPES = 'hiringTypes',
+	LOCATIONS = 'locations',
+	HIRING_SOURCES = 'hiringSources',
+	LANGUAGES = 'languages',
+	DEPARTMENTS = 'departments',
+	NOTICE_PERIODS = 'noticePeriods',
+	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
+	CURRENCIES = 'currencies',
 }
 
 export const REMINDERS_LIST = [

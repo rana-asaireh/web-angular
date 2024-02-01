@@ -43,6 +43,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Input() formValue: any;
 	@Input() websiteSettings: WebsiteSettings | undefined;
 	@Input() defaultLanguage = '';
+	@Input() isLoading = false;
 	@Output() formSubmitted = new EventEmitter();
 	hiringManagers: Option[] = [];
 	label = 'settings.admin.forms.create_to';
@@ -582,7 +583,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					formGroup[level._id] = this.inputsService.generateFormControl(schema);
 				});
 				const params = [{ name: 'status', value: 'active' }];
-				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
+				if (
+					this.filterByOrg || this.websiteSettings?.multi_employer_enabled
+						? !this.currentUserService.isSiteEmployer()
+						: !this.currentUserService.isSuperAdmin()
+				) {
 					params.push({
 						name: 'org_structures',
 						value: this.selectedOrgStructure?._id || '',
@@ -762,7 +767,10 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					);
 					if (hiringManagerInputIndex !== -1) {
 						this.filteredHiringManagers[level._id] = '';
-						if (!this.filterByOrg && this.currentUserService.isSuperAdmin()) {
+						if (
+							!this.filterByOrg &&
+							(this.currentUserService.isSiteEmployer() || this.currentUserService.isSuperAdmin())
+						) {
 							this.hiringManagerInputs[hiringManagerInputIndex] = {
 								...this.hiringManagerInputs[hiringManagerInputIndex],
 								options: this.hiringManagers,
@@ -777,7 +785,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 
 							if (
 								!this.hiringManagerInputs[hiringManagerInputIndex].options?.length &&
-								(this.currentUserService.isSuperAdmin() ||
+								(this.currentUserService.isSiteEmployer() ||
+									this.currentUserService.isSuperAdmin() ||
 									!this.currentUserService.getUserData().user.admin_org_structures?.length)
 							) {
 								// If no HMs are assigned to this unit
@@ -915,7 +924,11 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			},
 			{ name: 'name', value: event.data?.term || '' },
 		];
-		if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
+		if (
+			this.filterByOrg || this.websiteSettings?.multi_employer_enabled
+				? !this.currentUserService.isSiteEmployer
+				: !this.currentUserService.isSuperAdmin()
+		) {
 			params.push({
 				name: 'org_structures',
 				value: this.selectedOrgStructure?._id || '',
@@ -937,7 +950,9 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 			];
 			if (
 				this.filteredHiringManagers[event.input?.key] !== 'ALL' &&
-				(this.filterByOrg || !this.currentUserService.isSuperAdmin())
+				(this.filterByOrg || this.websiteSettings?.multi_employer_enabled
+					? !this.currentUserService.isSiteEmployer
+					: !this.currentUserService.isSuperAdmin())
 			) {
 				params.push({
 					name: 'org_structures',

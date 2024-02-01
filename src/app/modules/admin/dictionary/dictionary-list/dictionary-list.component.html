@@ -21,24 +21,24 @@
 		</div>
 	</div>
 	<div class="p-3 col-4">
-		<hyr-search-bar [hideFilter]="true" [form]="form"></hyr-search-bar>
+		<hyr-search-bar [hideFilter]="true" [form]="form" class="form-control-md"></hyr-search-bar>
 	</div>
 	<div class="p-3 border-top">
 		<hyr-spinner *ngIf="!dictionaryItemsList"></hyr-spinner>
 		<table class="table" *ngIf="dictionaryItemsList">
 			<tr>
 				<th scope="col" class="text-headings border-bottom border-primary border-top-0">
-					{{ 'settings.dictionary.key' | translate }}
+					{{ 'settings.dictionary.key_new' | translate }}
 				</th>
 				<th
 					scope="col"
 					*ngFor="let lang of languages"
 					class="text-headings border-bottom border-primary border-top-0"
 				>
-					{{ lang.name }}
+					<span>{{ lang.name }}</span>
 				</th>
 				<th scope="col" class="text-headings border-bottom border-primary border-top-0 text-right">
-					{{ 'settings.dictionary.actions' | translate }}
+					{{ 'settings.dictionary.actions_new' | translate }}
 				</th>
 			</tr>
 			<tbody>
@@ -69,7 +69,7 @@
 		</table>
 		<hyr-no-results-found [noResultsFound]="noResultsFound" wraperClasses="min-vh-100"></hyr-no-results-found>
 		<hyr-pagination
-			*ngIf="dictionaryItemsList && dictionaryItemsList.totalPages > 1"
+			*ngIf="dictionaryItemsList"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"

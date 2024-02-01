@@ -4,12 +4,16 @@ import { Currency } from './currency.model';
 import { SocialMediaSettings } from './social-media-settings';
 import { OnlineMeetingOption } from './online-meeting-option';
 import { UserEmail } from './system-users.model';
+import { TranslationDropdownValue } from './translations.model';
 
 export interface WebsiteSettings {
 	_id: string;
+	show_last_org_unit_only_interview_easy_approval: boolean;
+	hide_org_easy_offer_approval: boolean;
 	company_name: string;
 	company_website: string;
 	company_domain: string[];
+	user_domain_restriction: string[];
 	internal_hiring_name: string;
 	email_sender_name: string;
 	email_sender_password: string;
@@ -29,7 +33,7 @@ export interface WebsiteSettings {
 	main_site_title?: string;
 	site_description?: string;
 	site_keywords?: string[];
-	logo: string;
+	logo: { logo: string; translations: TranslationDropdownValue };
 	primary_color: string;
 	secondary_color: string;
 	heading_color: string;
@@ -102,12 +106,31 @@ export interface WebsiteSettings {
 	password_life_time_enabled: boolean;
 	ability_to_show_is_ex_employee: boolean;
 	show_nominee_section?: boolean;
+	show_full_job_details?: boolean;
 	hiring_manager_suggesting_job: boolean;
 	enable_multi_factor_authentication_through_email: boolean;
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
+	multi_employer_enabled: boolean;
 	uae_pass_settings?: ServiceProvider;
+	hide_evaluation_question_weight: boolean;
+	upload_cv_years_of_experience_required: boolean;
+	upload_cv_educational_qualification_required: boolean;
+	upload_cv_expected_salary_percentage_range_enabled: boolean;
+	evaluation_form_general_comments_required: boolean;
+	inviews_settings: ActiveService;
+	login_and_signup_section_visibility: boolean;
+	jobseeker_view_enabled: boolean;
+	enable_jobseeker_view_as_internal: boolean;
+	custom_email_enabled: boolean;
+	hide_jobs_filter_from_candidate_side: boolean;
+	hide_jobs_from_candidate_side: boolean;
+	show_job_suggestions: boolean;
+	hide_my_jobs_from_candidate_side: boolean;
+	token_expiry_time: number;
+	token_refresh_enabled: boolean;
+	ai_powered_cv_download: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
@@ -121,4 +144,9 @@ export interface WebsiteSettingsDefaultValues {
 	job_post_city?: DropdownListItem;
 	job_post_visa_status?: DropdownListItem;
 	interview_time_zone?: DropdownListItem;
+}
+
+export interface LogoTheme {
+	logo: string;
+	translations: TranslationDropdownValue;
 }

@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { ReminderActionModel } from '@shared/models/reminder-action.model';
 import { Reminder, Reminders } from '@shared/models/reminders.model';
+import { REMINDER_CATEGORY } from '@shared/constants/general';
 
 @Injectable({
 	providedIn: 'root',
@@ -29,11 +30,9 @@ export class RemindersService {
 	 * @return Observable
 	 */
 	getAllReminders(page: number = 1): Observable<Reminders> {
-		return this.http.get(`${apiPaths.admin.reminders.getAll}?page=${page}`).pipe(
-			map((data: any) => {
-				return data;
-			}),
-		);
+		return this.http.get<Reminders>(`${apiPaths.admin.reminders.getAll}`, {
+			params: { page, category: REMINDER_CATEGORY.GENERAL },
+		});
 	}
 
 	/**

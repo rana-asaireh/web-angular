@@ -53,6 +53,8 @@ export class AddRecruiterModalComponent implements OnInit {
 		},
 	});
 	currentUserLanguage = '';
+	isLoading = false;
+	isSubmitting = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -96,6 +98,7 @@ export class AddRecruiterModalComponent implements OnInit {
 	}
 
 	loadAllJobs(reason?: string): void {
+		this.isLoading = true;
 		this.jobPostListService
 			.getAllPendingJobs({
 				ids: [],
@@ -103,10 +106,16 @@ export class AddRecruiterModalComponent implements OnInit {
 				fetch_only: true,
 				...(reason && { reason }),
 			})
-			.subscribe(responses => {
-				this.jobPostList = responses;
-				this.checkIfJobsExcluded();
-			});
+			.subscribe(
+				responses => {
+					this.jobPostList = responses;
+					this.checkIfJobsExcluded();
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 
 	get orgStructureRecruiters(): FormArray {
@@ -169,6 +178,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		});
 	}
 	onSubmit(): void {
+		this.isSubmitting = true;
 		if (this.bulkApprove) {
 			this.prepareApiDataForBulkApprove();
 			this.jobPostListService
@@ -179,14 +189,18 @@ export class AddRecruiterModalComponent implements OnInit {
 					() => {
 						this.activeModal.close(1);
 					},
-					() => {},
+					() => {
+						this.isSubmitting = false;
+					},
 				);
 		} else {
 			this.jobPostListService.assignRecruiter(this.jobPostId, this.form.value.recruiters).subscribe(
 				() => {
 					this.activeModal.close(1);
 				},
-				() => {},
+				() => {
+					this.isSubmitting = false;
+				},
 			);
 		}
 	}

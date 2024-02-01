@@ -1,22 +1,27 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { UserData, User, EncryptedUserData } from '@shared/models/user.model';
+import { CryptoSettings, EncryptedUserData, UaePassUser, User, UserData } from '@shared/models/user.model';
 import { ActiveService } from '@shared/models/service-provider.model';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
-import { throwError } from 'rxjs';
 import * as crypto from 'crypto';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { NotificationsService } from '@shared/services/notifications/notifications.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { Router } from '@angular/router';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { InactivityService } from '@shared/services/inactivity.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class AuthService {
+	websiteSettings!: WebsiteSettings;
 	httpOptions = {
 		headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
 	};
@@ -25,7 +30,17 @@ export class AuthService {
 	zoomChannel: BroadcastChannel | null = null;
 	zoomLoginWindow: any;
 	oAuthService!: OAuthService;
-	constructor(private http: HttpClient, private currentUser: CurrentUserService, private injector: Injector) {}
+	constructor(
+		private http: HttpClient,
+		private currentUser: CurrentUserService,
+		private injector: Injector,
+		private notificationService: NotificationsService,
+		private localStorageService: LocalStorageService,
+		private router: Router,
+		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+		private inactivityService: InactivityService,
+	) {}
 
 	/**
 	 * Submit login request to get user data
@@ -40,6 +55,7 @@ export class AuthService {
 					email: loginData.email,
 					password: loginData.password,
 					token: loginData.token,
+					uae_pass_token: loginData.uae_pass_token,
 				},
 				this.httpOptions,
 			)
@@ -121,10 +137,23 @@ export class AuthService {
 	 *  Submit a create jobseeker request
 	 * @return Observable
 	 */
-	signupJobseeker(params: any): Observable<any> {
-		return this.http.post(apiPaths.auth.signupJobseeker, params);
+	signupJobseeker(params: any): Observable<User | UserData> {
+		return this.http.post<User | EncryptedUserData>(apiPaths.auth.signupJobseeker, params).pipe(
+			map((user: User | EncryptedUserData) => {
+				if ('token' in user && user.token) {
+					const userData = this.prepareUserData(user);
+					this.currentUser.setUserData(userData, true);
+					return userData;
+				} else {
+					return user as User;
+				}
+			}),
+		);
 	}
 
+	signupEmployer(params: any): Observable<any> {
+		return this.http.post(apiPaths.auth.signupEmployer, params);
+	}
 	// TODO:: this should be moved to the new registration form module after finishing it
 	/**
 	 * Get registration form data
@@ -314,6 +343,7 @@ export class AuthService {
 				loginUrl: ssoProvider.required_fields.login_url,
 				logoutUrl: ssoProvider.required_fields.logout_url,
 				skipIssuerCheck: true,
+				requireHttps: false,
 			};
 			this.oAuthService.configure(authCodeFlowConfig);
 			this.oAuthService
@@ -446,8 +476,7 @@ export class AuthService {
 
 	//Prepare the data after recieve the token and load as how the system need the data recieved
 	prepareUserData(data: any): UserData {
-		const userData = JSON.parse(this.decrypt(data.user));
-		data.user = userData;
+		data.user = JSON.parse(this.decrypt(data.user));
 		return data;
 	}
 
@@ -481,19 +510,103 @@ export class AuthService {
 		}
 	}
 
-	uaePassLogin(code: string): Observable<UserData> {
+	uaePassLogin(code: string): Observable<UserData | UaePassUser> {
 		return this.http
-			.post<EncryptedUserData>(apiPaths.auth.uaePassLogin, { code })
+			.post<EncryptedUserData | UaePassUser>(apiPaths.auth.uaePassLogin, { code })
 			.pipe(
-				map((encryptedUserData: EncryptedUserData) => {
-					const userData = this.prepareUserData(encryptedUserData);
-					this.currentUser.setUserData(userData, true);
-					return userData;
+				map((encryptedUserData?: EncryptedUserData | UaePassUser) => {
+					if (encryptedUserData && 'user' in encryptedUserData && encryptedUserData.user) {
+						const userData = this.prepareUserData(encryptedUserData);
+						this.currentUser.setUserData(userData, true);
+						return userData;
+					} else {
+						return encryptedUserData as UaePassUser;
+					}
 				}),
 			);
 	}
 
 	uaePassLogout(websiteSettings: WebsiteSettings): void {
 		window.location.href = `${websiteSettings.uae_pass_settings?.required_fields?.url}/idshub/logout?redirect_uri=${window.location.origin}/auth`;
+	}
+
+	onLoginPassed(returnUrl?: string): void {
+		this.notificationService.initializeSocket();
+		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
+		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+			if (settings.token_refresh_enabled) {
+				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+				this.inactivityService.clickListening(settings.token_expiry_time);
+				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
+			}
+		});
+		if (returnUrl) {
+			this.router.navigate([returnUrl]).then(
+				success => {
+					if (!success) {
+						this.navigateToDefaultPage();
+					}
+				},
+				() => {
+					this.navigateToDefaultPage();
+				},
+			);
+		} else {
+			this.navigateToDefaultPage();
+		}
+		if (routeToRedirect) {
+			this.localStorageService.removeSessionStorageItem('routeToRedirect');
+			this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
+				if (!isRedirectSuccessful) {
+					this.navigateToDefaultPage();
+				}
+			});
+		}
+	}
+
+	navigateToDefaultPage(): void {
+		this.router.navigate([this.currentUserService.getUserDefaultPage()]);
+	}
+
+	toggleUser(): Observable<UserData> {
+		return this.http.post<UserData>(apiPaths.auth.toggleUser, {}).pipe(
+			map((userData: EncryptedUserData | UserData) => {
+				const token = userData.token;
+				userData = this.prepareUserData(userData);
+				this.currentUserService.setUserData(userData, true);
+				this.currentUserService?.setToken(token);
+				location.replace(this.currentUserService.getUserDefaultPage());
+				return { user: userData.user, token };
+			}),
+		);
+	}
+
+	getSamlLoginUrl(): Observable<{ login_url: string }> {
+		return this.http.get<{ login_url: string }>(apiPaths.auth.saml.getLoginUrl);
+	}
+
+	samlLogin(data: { saml_response_id: string }): Observable<UserData> {
+		return this.http.post<EncryptedUserData>(apiPaths.auth.saml.login, data).pipe(
+			map((encryptedUserData?: EncryptedUserData) => {
+				const userData = this.prepareUserData(encryptedUserData);
+				this.currentUser.setUserData(userData, true);
+				return userData;
+			}),
+		);
+	}
+
+	getCryptoSettings(): Observable<CryptoSettings> {
+		return this.http.get<CryptoSettings>(apiPaths.auth.getCryptoSettings);
+	}
+
+	encryptValue(data: { value: string; cryptoSettings: CryptoSettings }): string {
+		return crypto
+			.publicEncrypt(
+				{
+					key: Buffer.from(data.cryptoSettings.public_key).toString(),
+				},
+				Buffer.from(data.value, 'utf-8'),
+			)
+			.toString('base64');
 	}
 }

@@ -13,6 +13,8 @@ export class FormInputComponent implements OnInit {
 	@Input() input: InputBase<any>;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() datepickerDisabled = false;
+	@Input() isLoading = false;
+	@Input() keyReference?: number;
 	@Output() textBoxUpdated = new EventEmitter<any>();
 	@Output() textBoxChange = new EventEmitter<any>();
 	@Output() textBoxBlur = new EventEmitter<any>();
@@ -40,6 +42,7 @@ export class FormInputComponent implements OnInit {
 	@Output() timePickerUpdated = new EventEmitter<any>();
 	@Output() textAreaUpdated = new EventEmitter<any>();
 	@Output() DateSchemaCreated = new EventEmitter();
+	@Output() valueChanged = new EventEmitter<any>();
 	@Input() controlName: any;
 	@Input() fGroupName = '';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
@@ -142,6 +145,28 @@ export class FormInputComponent implements OnInit {
 
 	dropdownScrolledToEndUpdated(event: any): void {
 		this.dropdownScrolledToEnd.emit(event);
+	}
+
+	checkForShouldMatchCase(): boolean {
+		const shouldMatchCaseError = !!(
+			(this.form.dirty || this.form.touched) &&
+			this.input.validation?.shouldMatch &&
+			this.form?.controls[this.controlName ? this.controlName : this.input.key].value &&
+			this.form?.controls[this.controlName ? this.controlName : this.input.key].value !==
+				this.form?.controls[this.input.validation?.shouldMatch]?.value
+		);
+		if (this.input.validation?.shouldMatch) {
+			if (shouldMatchCaseError) {
+				this.form.controls[this.input.key].setErrors({
+					...(this.form.controls[this.input.key].errors || {}),
+					shouldMatchError: shouldMatchCaseError,
+				});
+			} else {
+				this.form.controls[this.input.key].setErrors(null);
+				this.form.controls[this.input.key].updateValueAndValidity();
+			}
+		}
+		return shouldMatchCaseError;
 	}
 
 	ngOnInit(): void {}

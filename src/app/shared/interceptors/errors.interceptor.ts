@@ -9,6 +9,7 @@ import { SUPPRESS_ERRORS_FLAG, TOAST_DEFAULT_DELAY } from '@shared/constants/gen
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
@@ -23,6 +24,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		private router: Router,
 		private activatedRoute: ActivatedRoute,
 		private modalService: NgbModal,
+		private localStorageService: LocalStorageService,
 	) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
@@ -38,19 +40,30 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		suppressErrors = !!request.params.get(SUPPRESS_ERRORS_FLAG);
 		return next.handle(request).pipe(
 			catchError((error: HttpErrorResponse) => {
+				const isSessionOrExpiredMessage = ['expired_system', 'session_interrupted'].includes(
+					error?.error?.message,
+				);
+				if (error?.error?.message === 'login.needed') {
+					suppressErrors = true;
+					this.localStorageService.setSessionStorageItem('routeToRedirect', window.location.pathname);
+				}
 				// to handle when user session is interrupted or expired system
-				if (['session_interrupted', 'Invalid token', 'expired_system'].includes(error?.error?.message)) {
+				if (
+					['session_interrupted', 'Invalid token', 'expired_system', 'login.needed'].includes(
+						error?.error?.message,
+					)
+				) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
 					this.router
 						.navigate(['auth'], {
 							relativeTo: this.activatedRoute,
-							...(['session_interrupted', 'Invalid token'].includes(error?.error?.message) && {
+							...(['session_interrupted'].includes(error?.error?.message) && {
 								queryParams: { ['isSessionInterrupted']: true },
 							}),
 						})
 						.then(() => {
 							// because there is a delayed requests and we need to show expired error message one time
-							if (error?.error?.message === 'expired_system') {
+							if (isSessionOrExpiredMessage) {
 								setTimeout(() => {
 									this.isShowErrorMessage = true;
 								}, 5000);
@@ -59,7 +72,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					this.modalService.dismissAll();
 				}
 				// if TokenExpiredError, do not show error, refresh token will happen
-				if (error.status !== 401 && !suppressErrors && error?.error?.error !== 'session_interrupted') {
+				if (error.status !== 401 && !suppressErrors) {
 					let errorMessage = error?.error?.message || '';
 					if (errorMessage) {
 						errorMessage =
@@ -103,7 +116,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 						});
 					}
 
-					if (error?.error?.message === 'expired_system') {
+					if (isSessionOrExpiredMessage) {
 						this.isShowErrorMessage = false;
 					}
 				}

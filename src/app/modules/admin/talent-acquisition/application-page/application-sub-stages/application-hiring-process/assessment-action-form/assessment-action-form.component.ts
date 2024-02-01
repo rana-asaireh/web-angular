@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TimePicker } from '@shared/components/form-inputs/components/time-picker/time-picker';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -13,13 +13,15 @@ import { generateDateObject } from '@shared/utilities/dates';
 import { combineLatest } from 'rxjs';
 import { AssessmentsService } from 'src/app/modules/admin/assessment-builder/services/assessments.service';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { TranslateService } from '@ngx-translate/core';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-assessment-action-form',
 	templateUrl: './assessment-action-form.component.html',
 	styleUrls: ['./assessment-action-form.component.scss'],
 })
-export class AssessmentActionFormComponent implements OnChanges {
+export class AssessmentActionFormComponent implements OnChanges, OnDestroy {
 	@Input() editableMode = true;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;
@@ -49,17 +51,26 @@ export class AssessmentActionFormComponent implements OnChanges {
 	});
 	timeZone: DynamicInput | undefined;
 	timezones: Timezone[] = [];
+	language = '';
+	canDoActionOnJobApplication = false;
 
 	constructor(
 		private assessmentService: AssessmentsService,
 		private timezonesService: TimezonesService,
 		private inputsGeneratorService: InputsGeneratorService,
+		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.editMode?.currentValue) {
 			this.initialInputs();
 		}
+		this.initRoles();
+	}
+
+	initRoles() {
+		this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 	}
 
 	initialAssessmentDropDown(): void {
@@ -90,7 +101,7 @@ export class AssessmentActionFormComponent implements OnChanges {
 			options: this.timezones.map((timezone, index) => {
 				return {
 					_id: timezone.name || '',
-					option: timezone.name,
+					option: this.translateService.instant(`interview.timezone.${timezone.name}`),
 					id: index,
 				};
 			}),
@@ -122,5 +133,9 @@ export class AssessmentActionFormComponent implements OnChanges {
 				};
 			});
 		});
+	}
+
+	ngOnDestroy(): void {
+		this.assessmentForm.reset();
 	}
 }

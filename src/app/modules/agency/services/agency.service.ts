@@ -3,7 +3,14 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { Agency, AgencyDocument, AgencyStatistics, BulkCVObject, CandidateData } from '@shared/models/agency.model';
+import {
+	Agency,
+	AgencyDocument,
+	AgencyDocuments,
+	AgencyStatistics,
+	BulkCVObject,
+	CandidateData,
+} from '@shared/models/agency.model';
 import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import * as Excel from 'exceljs';
 import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
@@ -62,6 +69,7 @@ export class AgencyService {
 		visa_status: 'Visa Status',
 		visa_expiry_date: 'Visa Expiry Date / Optional',
 		job_post: 'Job Post',
+		expected_monthly_salary_percentage_range: 'Expected Monthly Salary Percentage Range',
 	};
 	agencyCandidateFieldsMap = {
 		first_name: 'First Name',
@@ -269,12 +277,14 @@ export class AgencyService {
 					const sheet = workbook.getWorksheet(
 						!agencyCandidateProtectedWorkFlow ? BULK_UPLOAD_SHEET_NAME : BULK_CANDIDATE_UPLOAD_SHEET_NAME,
 					);
-					const firstRow = sheet?.getRow(1);
-					sheet?.eachRow((row, index) => {
-						if (index > 1) {
-							rows.push(this.parseRow(agencyCandidateProtectedWorkFlow, firstRow, row, jobPostId));
-						}
-					});
+					if (sheet) {
+						const firstRow = sheet.getRow(1);
+						sheet.eachRow((row, index) => {
+							if (index > 1) {
+								rows.push(this.parseRow(agencyCandidateProtectedWorkFlow, firstRow, row, jobPostId));
+							}
+						});
+					}
 					if (rows.length) {
 						this.validateBulkCvs(agencyCandidateProtectedWorkFlow, rows).subscribe(
 							() => {
@@ -307,8 +317,7 @@ export class AgencyService {
 		const newRow = {};
 		const fields = !agencyCandidateProtectedWorkFlow ? this.fieldsMap : this.agencyCandidateFieldsMap;
 		Object.keys(fields).map(key => {
-			const text = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
-			newRow[key] = text;
+			newRow[key] = this.getCellValue(firstRow, row, fields[key])?.text || undefined;
 			if (key === 'job_post') {
 				newRow[key] = jobPostId;
 			} else if (key === 'cvs' || key === 'certificates') {
@@ -367,8 +376,8 @@ export class AgencyService {
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
 
-	getDocuments(id: string): Observable<AgencyDocument[]> {
-		return this.http.get(apiPaths.agency.documents.getAll.replace('{id}', id)) as Observable<AgencyDocument[]>;
+	getDocuments(id: string, params: { [param: string]: string | number }): Observable<AgencyDocuments> {
+		return this.http.get<AgencyDocuments>(apiPaths.agency.documents.getAll.replace('{id}', id), { params });
 	}
 
 	createDocument(document: AgencyDocument): Observable<AgencyDocument> {

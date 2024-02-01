@@ -71,6 +71,9 @@
         "specialty_type": "نوع التخصص",
         "specialty_level": "مستوى التخصص",
         "specialties": "التخصصات",
-        "remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟"
+        "remove_specialty_item_confirmation": "هل أنت متأكد أنك تريد إزالة هذا التخصص؟",
+        "position": "المنصب",
+        "function": "الوظيفة",
+        "duty": "المهمة"
     }
 }

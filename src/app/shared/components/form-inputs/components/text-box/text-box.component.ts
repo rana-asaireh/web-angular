@@ -6,10 +6,11 @@ import {
 	Output,
 	KeyValueDiffer,
 	KeyValueDiffers,
-	DoCheck,
+	OnChanges,
 	ElementRef,
 	ViewChild,
 	AfterViewInit,
+	SimpleChanges,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
@@ -17,15 +18,16 @@ import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { Observable, OperatorFunction } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { InputBase } from '../../input-base';
-import { WILD_REGEX } from '@shared/constants/general';
+import { WILD_REGEX } from '@shared/constants/regex';
 @Component({
 	selector: 'hyr-text-box',
 	templateUrl: './text-box.component.html',
 	styleUrls: ['./text-box.component.scss'],
 })
-export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
+export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() keyReference?: number;
 	@Output() inputUpdated = new EventEmitter<any>();
 	@Output() inputChange = new EventEmitter<any>();
 	@Output() inputBlur = new EventEmitter<any>();
@@ -157,8 +159,8 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		}
 	}
 
-	ngDoCheck(): void {
-		if (this.input.validation && this.validationDiffer) {
+	ngOnChanges(simpleChanges: SimpleChanges): void {
+		if (this.input.validation && this.validationDiffer && simpleChanges.keyReference) {
 			// detect changes in this.input.validation
 			const changes = this.validationDiffer.diff(this.input.validation);
 			if (changes) {
@@ -170,6 +172,9 @@ export class TextBoxComponent implements OnInit, AfterViewInit, DoCheck {
 		}
 		if (this.input.type !== CONTROLLER_TYPES.EMAIL) {
 			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGEX });
+		}
+		if (this.input?.searchable) {
+			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
 	}
 

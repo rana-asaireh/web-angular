@@ -8,7 +8,6 @@ import { map } from 'rxjs/operators';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { apiPaths } from '@shared/api-paths';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, LIMIT_10 } from '@shared/constants/inputs';
-import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,8 +26,8 @@ export class ListService {
 		if (!params.limit) {
 			params.limit = LIMIT_10;
 		}
-		if (!params.sort) {
-			params.sort = '_id:asc';
+		if (!params.sort && type) {
+			params.sort = `${type}:asc`;
 		}
 		Object.keys(params).forEach(key => {
 			if (params[key] === undefined) {
@@ -83,6 +82,7 @@ export class ListService {
 			...body,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: body.name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: body.name,
+			[DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER]: body.name,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 			[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER_ENABLED]: type === DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 			order,
@@ -103,14 +103,15 @@ export class ListService {
 	}
 
 	translateDropDown(list: any): any {
-		const lang = this.currentUserService.getCurrentLanguage();
-
-		if (lang !== LANGUAGE.EN) {
+		const lang = this.currentUserService.getCurrentLanguage()?.toUpperCase();
+		if (lang) {
 			return list.map((item: DropdownListItem) => {
 				return {
 					...item,
-					job_post: item.translations?.AR?.job_post || item.job_post,
-					job_seeker: item.translations?.AR?.job_seeker || item.job_seeker,
+					job_post: item.translations?.[lang]?.job_post || item.job_post,
+					job_seeker: item.translations?.[lang]?.job_seeker || item.job_seeker,
+					job_seeker_value: item.job_seeker,
+					employer: item.translations?.[lang]?.employer || item.employer,
 				};
 			});
 		}

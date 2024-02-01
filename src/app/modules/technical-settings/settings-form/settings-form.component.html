@@ -104,6 +104,12 @@
 			</div>
 			<div class="mb-2">
 				<hyr-dynamic-input-painter
+					[inputData]="signUpDomainRestriction"
+					[formGroup]="formGroup"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="mb-2">
+				<hyr-dynamic-input-painter
 					[inputData]="companyName"
 					[formGroup]="formGroup"
 				></hyr-dynamic-input-painter>
@@ -147,11 +153,34 @@
 						[inputData]="suggestInterviewDate"
 					></hyr-dynamic-input-painter>
 				</div>
+				<div class="d-flex my-3">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="showLastOrgUnitOnlyInteriewEasyApproval"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="d-flex my-3">
+					<hyr-dynamic-input-painter
+						[formGroup]="formGroup"
+						[inputData]="showLastOrgUnitOnlyOfferEasyApproval"
+					></hyr-dynamic-input-painter>
+				</div>
 			</div>
 		</div>
 		<div class="row my-3">
 			<h6 class="fs-16 px-3">{{ 'technical_settings.sign_up' | translate }}:</h6>
 			<div class="col-md-12">
+				<div
+					class="mt-2 d-flex cursor-pointer"
+					*ngIf="isMultiEmployerEnable"
+					(click)="enableMultiEmployer($event)"
+				>
+					<hyr-dynamic-input-painter
+						class="multi-employer-input"
+						[inputData]="isMultiEmployerEnable"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
 				<div class="my-2 d-flex">
 					<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
 				</div>
@@ -167,6 +196,30 @@
 					<hyr-dynamic-input-painter
 						[inputData]="abilityToShowExEmployee"
 						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
+		<div class="row my-3">
+			<h6 class="fs-16 px-3">{{ 'technical_settings.sign_in' | translate }}:</h6>
+			<div class="col-md-12">
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="loginAndSignupSectionVisibility"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						[inputData]="disableRefresherToken"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="mb-2 d-flex">
+					<hyr-dynamic-input-painter
+						*ngIf="formGroup.value?.token_refresh_enabled"
+						[formGroup]="formGroup"
+						[inputData]="defaultNumberOfTimeTokenExpired"
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
@@ -199,6 +252,24 @@
 				[inputData]="matchingScoreEnabled"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
+			<div class="d-flex my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="uploadCvEducationalQualificationRequired"
+				>
+				</hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex my-3">
+				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="uploadCvYearsOfExperienceRequired">
+				</hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="uploadCvExpectedSalaryPercentageRangeEnabled"
+				>
+				</hyr-dynamic-input-painter>
+			</div>
 		</div>
 		<h6 class="fs-16">{{ 'technical_settings.job_post' | translate }}:</h6>
 		<div class="mt-3">
@@ -271,7 +342,7 @@
 			</hyr-dynamic-input-painter>
 		</div>
 		<div class="d-flex my-3">
-			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="HideCommentSectionInEvaluationForm">
+			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="hideCommentSectionInEvaluationForm">
 			</hyr-dynamic-input-painter>
 		</div>
 		<div class="my-3">
@@ -301,9 +372,44 @@
 				[inputData]="performanceMeasurementEnabled"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideJobsFilterFromCandidateSide"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideJobsFromCandidateSide"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="jobSuggestions"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="hideMyJobsFromCandidateSide"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
+			<hyr-dynamic-input-painter
+				class="d-flex w-100"
+				[inputData]="aiPoweredCvDownload"
+				[formGroup]="formGroup"
+			></hyr-dynamic-input-painter>
 			<div class="d-flex flex-column align-items-start">
 				<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
 				<hyr-dynamic-input-painter [inputData]="canSeeCurrentProcessStage" [formGroup]="formGroup">
+				</hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter [inputData]="enableToggleUser" [formGroup]="formGroup">
+				</hyr-dynamic-input-painter>
+
+				<hyr-dynamic-input-painter
+					[inputData]="enableJobseekerViewAsInternal"
+					[formGroup]="formGroup"
+					class="ml-5"
+					*ngIf="this.formGroup.value?.jobseeker_view_enabled"
+				>
 				</hyr-dynamic-input-painter>
 				<hyr-dynamic-input-painter [inputData]="canRescheduleInterview" [formGroup]="formGroup">
 				</hyr-dynamic-input-painter>
@@ -325,6 +431,13 @@
 					[formGroup]="formGroup"
 					[websiteSettings]="websiteSettings"
 				></hyr-microsoft-settings>
+			</div>
+			<div class="my-3">
+				<hr class="w-100" />
+				<hyr-inviews-settings
+					[formGroup]="formGroup"
+					[websiteSettings]="websiteSettings"
+				></hyr-inviews-settings>
 			</div>
 			<hr class="w-100" />
 			<h6>
@@ -361,6 +474,9 @@
 				[inputData]="allowMoveToPreviousStage"
 				[formGroup]="formGroup"
 			></hyr-dynamic-input-painter>
+		</div>
+		<div class="d-flex w-100 my-3">
+			<hyr-dynamic-input-painter [inputData]="customEmails" [formGroup]="formGroup"></hyr-dynamic-input-painter>
 		</div>
 		<div class="border-top mt-4 mb-3 pt-3">
 			<h6 class="fs-16">
@@ -445,7 +561,7 @@
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="evaluationFormScore"
-					(dropDownChanged)="evaluationformScoreUpdated($event)"
+					(dropDownChanged)="evaluationFormScoreUpdated($event)"
 				></hyr-dynamic-input-painter>
 			</div>
 			<div class="d-flex w-100 my-3">
@@ -454,11 +570,22 @@
 					[inputData]="allowSkipEvaluationQuestion"
 				></hyr-dynamic-input-painter>
 			</div>
-			<div class="d-flex w-100 my-3">
+			<div class="d-flex w-100 my-3" *ngIf="showEnableLineScoreEvaluationForm">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"
 					[inputData]="enableFivePointsEvaluationQuestionFields"
-					*ngIf="showEnableLineScoreEvaluationForm"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="hideQuestionWeight"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="d-flex w-100 my-3">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="evaluationFormGeneralCommentsRequired"
 				></hyr-dynamic-input-painter>
 			</div>
 		</div>
@@ -484,6 +611,12 @@
 			<h6 class="fs-16">
 				{{ 'technical_settings.hiring_manager_settings' | translate }}
 			</h6>
+			<div class="d-flex w-100">
+				<hyr-dynamic-input-painter
+					[formGroup]="formGroup"
+					[inputData]="showFullJobDetails"
+				></hyr-dynamic-input-painter>
+			</div>
 			<div class="d-flex w-100 my-3">
 				<hyr-dynamic-input-painter
 					[formGroup]="formGroup"

@@ -19,14 +19,12 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 	styleUrls: ['./survey-builder-list.component.scss'],
 })
 export class SurveyBuilderListComponent implements OnInit {
-	forms: Surveys = { docs: [], totalDocs: 0, limit: 0 };
-	loading = false;
+	forms!: Surveys;
 	searchQuery: any = {
 		name: '',
 		status: '',
 	};
 	alertType = ALERT_TYPES.SUCCESS;
-	loaded = false;
 	noResultsFound = false;
 	canCreate = false;
 	canUpdate = false;
@@ -44,7 +42,6 @@ export class SurveyBuilderListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loading = true;
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
 			const queryParams = this.route.snapshot.queryParams;
@@ -79,14 +76,10 @@ export class SurveyBuilderListComponent implements OnInit {
 						forms.totalDocs,
 						forms.limit,
 					);
-					this.loading = false;
-					this.loaded = true;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
 				},
 				() => {
-					this.loaded = true;
-					this.loading = false;
 					this.alertType = ALERT_TYPES.ERROR;
 					this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {
 						classname: 'bg-success text-light',
@@ -102,22 +95,24 @@ export class SurveyBuilderListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
-		this.loading = true;
 	}
 
 	deleteModal(form: Survey): void {
 		const name = form.name;
 		const modal = this.modalService.open(ModalComponent, { centered: true });
 
-		modal.componentInstance.body = this.translateService.instant('settings.survey.delete_form_modal_text_confirm', {
-			form: name,
-		});
+		modal.componentInstance.body = this.translateService.instant(
+			form.deleted
+				? 'settings.survey.restore_form_modal_text_confirm'
+				: 'settings.survey.delete_form_modal_text_confirm',
+			{
+				form: name,
+			},
+		);
 
 		modal.result
 			.then(result => {
 				if (result) {
-					this.loading = true;
 					this.surveyService.delete(form._id, form.deleted || false).subscribe(
 						() => {
 							this.toastService.show(
@@ -129,7 +124,6 @@ export class SurveyBuilderListComponent implements OnInit {
 							);
 						},
 						(error: HttpErrorResponse) => {
-							this.loading = false;
 							this.alertType = ALERT_TYPES.ERROR;
 							this.toastService.show(error.error?.errors[0]?.msg, {
 								classname: 'bg-success text-light',

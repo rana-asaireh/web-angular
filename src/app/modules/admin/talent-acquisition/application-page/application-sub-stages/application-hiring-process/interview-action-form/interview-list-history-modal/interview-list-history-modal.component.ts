@@ -6,6 +6,8 @@ import { Interviewer, InterviewGETModel } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { EvaluationApproversModalComponent } from '../evaluation-approvers/evaluation-approvers-modal/evaluation-approvers-modal.component';
 import { EvaluationResultsModalComponent } from '../evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
+import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-interview-list-history-modal',
@@ -18,8 +20,13 @@ export class InterviewListHistoryModalComponent {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewersForActiveInterview!: Interviewer[];
 	@Input() application!: Applicant;
+	@Input() currentStage: Stage | undefined;
 
-	constructor(public modalService: NgbModal, public modal: NgbActiveModal) {}
+	constructor(
+		public modalService: NgbModal,
+		public modal: NgbActiveModal,
+		private currentUserService: CurrentUserService,
+	) {}
 
 	viewEvaluationForms(interview: InterviewGETModel): void {
 		const modal = this.modalService.open(EvaluationResultsModalComponent, {
@@ -33,6 +40,7 @@ export class InterviewListHistoryModalComponent {
 		modal.componentInstance.jobPost = this.jobPost;
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.application = this.application;
+		modal.componentInstance.interview = interview;
 		modal.result.then(
 			() => {},
 			() => {},
@@ -54,8 +62,13 @@ export class InterviewListHistoryModalComponent {
 		);
 	}
 	getStageName(interview: InterviewGETModel): string | undefined {
-		return this.application?.stages?.find(stage => {
-			return stage.stage._id === interview.stage;
-		})?.stage?.name;
+		const lang = this.currentUserService.getCurrentLanguage().toUpperCase();
+		return (
+			this.currentStage?.translations?.[lang]?.name ||
+			this.currentStage?.name ||
+			this.application?.stages?.find(stage => {
+				return stage.stage._id === interview.stage;
+			})?.stage?.name
+		);
 	}
 }

@@ -25,7 +25,7 @@ import { isNotNullable } from '@shared/utilities/object';
 })
 export class SalaryScaleUnitsComponent implements OnInit {
 	levels: ScaleLevel[] | undefined;
-	units: SalaryScaleUnitsModel = { limit: 0, docs: [], totalPages: 0, totalDocs: 0 };
+	units!: SalaryScaleUnitsModel;
 	selectedLevelId = '';
 	selectedLevelIndex = 0;
 	selectedFilter = FilterStatusOptions.ACTIVE;
@@ -206,7 +206,6 @@ export class SalaryScaleUnitsComponent implements OnInit {
 	changePage(event: any): void {
 		if (event > 0) {
 			this.paginationService.changePage(event);
-			this.paginationService.updateURL();
 		}
 	}
 

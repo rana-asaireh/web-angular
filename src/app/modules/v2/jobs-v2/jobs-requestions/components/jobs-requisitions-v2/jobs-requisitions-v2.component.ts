@@ -24,6 +24,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
+import { Option } from '@shared/components/form-inputs/input-base';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
@@ -32,7 +33,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any = {};
+	jobPostList: any;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
@@ -60,7 +61,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	type = JOBS_TABS.JOB_REQUISITIONS;
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
+	currentOrgStructureOption: Option | undefined;
 	queryParams: any;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -82,7 +86,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.form.addControl('jobRequisitionType', this.inputsGenerator.generateFormControl(this.jobRequisitionType));
 		this.form.addControl('posts', this.postsFormGroup);
-		this.checkPermissions();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedOrgStructId = this.queryParams?.org;
@@ -91,7 +94,9 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					? false
 					: true;
 			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
+			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 
+			this.checkPermissions();
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadOrganizationStructures();
 			this.loadPosts();
@@ -104,13 +109,12 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		if (
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-			!this.currentUserService.isSuperAdmin() &&
+			!this.isSuperAdmin &&
+			!this.isSiteEmployer &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
-				this.form.controls.jobRequisitionType.setValue(
-					this.queryParams?.requisitionType || JOB_POST_GENERAL.RECEIVED,
-				);
+				this.form.controls.jobRequisitionType.setValue(JOB_POST_GENERAL.RECEIVED);
 			});
 			this.form.controls.jobRequisitionType.disable();
 			this.received = true;
@@ -120,7 +124,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 					this.queryParams?.requisitionType || JOB_POST_GENERAL.SENT,
 				);
 			});
-			this.received = false;
+			this.received = this.queryParams?.requisitionType === JOB_POST_GENERAL.RECEIVED;
 		}
 	}
 
@@ -145,7 +149,29 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				} else {
 					this.isOrgStructureLastPage = true;
 				}
-				this.initUserOrgStructuresDropdown();
+				// if current organization structure not is not exist in organization structure dropdown option
+				if (
+					this.selectedOrgStructId &&
+					!this.userOrgStructures.some(orgStructure => {
+						return orgStructure._id === this.selectedOrgStructId;
+					})
+				) {
+					this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
+						orgStructure => {
+							this.currentOrgStructureOption = {
+								id: -1,
+								key: orgStructure._id,
+								value: orgStructure.name,
+							};
+							this.initUserOrgStructuresDropdown();
+						},
+						() => {
+							this.initUserOrgStructuresDropdown();
+						},
+					);
+				} else {
+					this.initUserOrgStructuresDropdown();
+				}
 			});
 		}
 	}
@@ -158,20 +184,25 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	initRoles(): void {
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.canCreate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 
 		this.canUpdate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 	}
 
 	initUserOrgStructuresDropdown(): void {
@@ -186,6 +217,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 				};
 			}),
 			value: this.selectedOrgStructId || null,
+			config: { currentOption: this.currentOrgStructureOption },
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
@@ -241,13 +273,12 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	setAllSelected(): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
 		this.jobPostList?.docs
-			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
 			.map((job: JobPost) => (job.jobSelected = true));
 	}
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 
@@ -310,7 +341,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.casAssignRecruiterJobsCount = 0;
 		this.selectedJobs = [];
 		this.jobPostList.docs.forEach((job: JobPost) => {
-			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+			if (event && job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
 				if (job.basic_details.org_structure_units.some(unit => unit.can_assign_recruiter)) {
 					this.casAssignRecruiterJobsCount++;
 				}

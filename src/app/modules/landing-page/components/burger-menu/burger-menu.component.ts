@@ -5,7 +5,9 @@ import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { BurgerMenuModel } from '@shared/models/burger-menu.model';
 import { User } from '@shared/models/user.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-burger-menu',
@@ -21,12 +23,27 @@ export class BurgerMenuComponent implements OnInit {
 	userLogo = '';
 	user: User | null = null;
 	userRole = '';
+	websiteSettings!: WebsiteSettings;
+	isUserLoggedIn = false;
+	isJobseeker = false;
+	isJobseekerCompletedProfile = false;
 
-	constructor(public currentUserService: CurrentUserService, private router: Router) {}
+	constructor(
+		public currentUserService: CurrentUserService,
+		private router: Router,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
 
 	ngOnInit(): void {
 		this.generateMenuLinksObject();
 		this.userInit();
+		this.loadWebsiteSettings();
+	}
+
+	loadWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
+			this.websiteSettings = websiteSettings;
+		});
 	}
 
 	/*
@@ -55,6 +72,9 @@ export class BurgerMenuComponent implements OnInit {
 
 	userInit(): void {
 		const userData = this.currentUserService.getUserData();
+		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
+		this.isJobseeker = this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.isJobseekerCompletedProfile = this.currentUserService.isProfileCompleted();
 		if (userData) {
 			this.user = userData?.user;
 			this.userRole = (this.user?.roles && this.user?.roles?.length && this.user?.roles?.[0]?.name) || '';

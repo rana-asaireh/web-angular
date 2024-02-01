@@ -1,5 +1,5 @@
 <div class="d-flex flex-column flex-md-row">
-	<div class="col-md-4 col-lg-3">
+	<div *ngIf="!webSiteSettings.hide_jobs_filter_from_candidate_side" class="col-md-4 col-lg-3">
 		<hyr-search-schema-builder
 			[searchData]="searchData"
 			[withDynamicFilter]="withDynamicFilter"
@@ -9,7 +9,11 @@
 			[websiteSettings]="webSiteSettings"
 		></hyr-search-schema-builder>
 	</div>
-	<div class="col-md-8 col-lg-9">
+	<div
+		[ngClass]="[
+			!webSiteSettings.hide_jobs_filter_from_candidate_side ? 'col-md-8 col-lg-9' : 'col-md-11 col-lg-12'
+		]"
+	>
 		<h6 class="border-bottom py-2 mb-3">{{ 'job_seeker.all_jobs' | translate }}</h6>
 		<div class="row no-gutters flex-column w-100" *ngIf="jobPosts?.docs?.length">
 			<hyr-job-list-item
@@ -21,12 +25,12 @@
 			</hyr-job-list-item>
 		</div>
 		<hyr-no-results-found
-			[noResultsFound]="!jobPosts.docs.length"
+			[noResultsFound]="!jobPosts?.docs?.length"
 			wraperClasses="min-vh-100"
 		></hyr-no-results-found>
 
 		<hyr-pagination
-			*ngIf="jobPosts && jobPosts.totalPages > 1"
+			*ngIf="jobPosts"
 			class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"

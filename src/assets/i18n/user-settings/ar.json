@@ -12,6 +12,8 @@
         "authenticated_at": "تمت المصادقة في",
         "account_connected_successfully": "تم ربط الحساب بنجاح",
         "account_disconnected_successfully": "تم الغاء الحساب بنجاح",
-        "error_while_logging_in_to_microsoft": "حدث خطأ أثناء تسجيل الدخول الى حساب مايكروسوفت الخاص بك"
+        "error_while_logging_in_to_microsoft": "حدث خطأ أثناء تسجيل الدخول الى حساب مايكروسوفت الخاص بك",
+        "update_profile":"تعديل الملف الشخصي"
+
     }
 }

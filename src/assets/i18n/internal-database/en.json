@@ -73,6 +73,9 @@
         "specialties": "Specialties",
         "remove_specialty_item_confirmation": "Are you sure you want to remove this specialty?",
         "org_structure": "Org Structure",
-        "performance_measurement": "Performance Measurement"
+        "performance_measurement": "Performance Measurement",
+        "position": "Position",
+        "function": "Function",
+        "duty": "Duty"
     }
 }

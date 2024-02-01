@@ -3,7 +3,7 @@
 </div>
 <div class="mx-1">
 	<div class="d-flex flex-column flex-md-row">
-		<div class="col-md-4 col-lg-3">
+		<div *ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side" class="col-md-4 col-lg-3">
 			<hyr-search-schema-builder
 				[searchData]="searchData"
 				[withDynamicFilter]="withDynamicFilter"
@@ -13,18 +13,22 @@
 				[websiteSettings]="websiteSettings"
 			></hyr-search-schema-builder>
 		</div>
-		<div class="col-md-8 col-lg-9">
+		<div
+			[ngClass]="[
+				!websiteSettings.hide_jobs_filter_from_candidate_side ? 'col-md-8 col-lg-9' : 'col-md-11 col-lg-12'
+			]"
+		>
 			<hyr-no-results-found
-				[noResultsFound]="!myJobsList.totalDocs"
+				[noResultsFound]="!myJobsList?.totalDocs"
 				wraperClasses="min-vh-100"
 			></hyr-no-results-found>
 			<hyr-my-job-item
 				[jobItem]="jobItem"
-				*ngFor="let jobItem of myJobsList.docs"
+				*ngFor="let jobItem of myJobsList?.docs"
 				(offerUpdated)="loadMyJobs(paginationService.pagination.page)"
 			></hyr-my-job-item>
 			<hyr-pagination
-				*ngIf="myJobsList && myJobsList.totalPages > 1"
+				*ngIf="myJobsList"
 				class="d-flex align-items-end justify-content-end text-capitalize flex-fill"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"

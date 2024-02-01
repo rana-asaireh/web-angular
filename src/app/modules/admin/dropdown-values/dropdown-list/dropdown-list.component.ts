@@ -53,8 +53,7 @@ export class DropdownListComponent implements OnInit {
 				name: queryParams?.query || '',
 			};
 
-			this.paginationService.pagination.page = +(params.get('page') || '1');
-			this.loadItems(this.paginationService.pagination.page);
+			this.loadItems(+(params.get('page') || '1'));
 		});
 		this.dictionaryService.getAllLanguages().subscribe(result => {
 			this.languages = result;
@@ -67,16 +66,16 @@ export class DropdownListComponent implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.DROPDOWN_DELETE);
 	}
 
-	loadItems(page = 1): void {
+	loadItems(page?: number): void {
 		this.dropdownListService
 			.getList(this.dropdownType, {
-				page,
+				page: page || this.paginationService.pagination.page,
 				name: this.searchQuery.name,
 				status: this.searchQuery.status,
 			})
 			.subscribe(data => {
-				this.list = data;
 				this.paginationService.setPagination(data.page || 1, data.totalDocs, data.limit);
+				this.list = data;
 			});
 	}
 
@@ -173,6 +172,5 @@ export class DropdownListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 }

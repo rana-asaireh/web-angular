@@ -14,6 +14,15 @@
 		</div>
 
 		<div class="d-flex align-items-center justify-content-center">
+			<div
+				*ngIf="isAuthenticated && isJobseekerViewShown"
+				class="d-none d-lg-flex border rounded p-3 toggle-user-border"
+			>
+				<hyr-dynamic-input-painter
+					[inputData]="userSwitch"
+					(checkboxUpdated)="switchUser()"
+				></hyr-dynamic-input-painter>
+			</div>
 			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
 			<div class="seperator"></div>
 			<div class="px-2 cursor-pointer" *ngIf="isAuthenticated">

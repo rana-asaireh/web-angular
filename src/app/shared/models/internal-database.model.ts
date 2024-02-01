@@ -66,6 +66,9 @@ export interface JobDetail {
 	recommendation?: boolean;
 	recommendation_remark?: string;
 	vacation?: number;
+	position?: string;
+	duty?: string;
+	function?: string;
 }
 
 export interface InternalDatabaseFields {
@@ -116,6 +119,9 @@ export interface JobDetailsItem {
 	project_code?: string;
 	project_location?: string;
 	project_name?: string;
+	position?: string;
+	function?: string;
+	duty?: string;
 	recommendation: string | null;
 	remark?: string;
 	specialty?: { _id?: string; name?: string };

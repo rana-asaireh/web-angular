@@ -1,9 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
+import { CUSTOM_EMAIL_ACTION } from '@shared/constants/stages';
 import { FilterOptions } from '@shared/models/dropdown-values.model';
 import {
+	CustomEmail,
 	Stage,
+	StageAction,
 	StageDto,
 	StagesList,
 	StageTemplate,
@@ -106,8 +109,8 @@ export class StagesBuilderService {
 		);
 	}
 
-	loadActions(): Observable<any> {
-		return this.http.get(`${apiPaths.admin.stagesBuilder.getActions}`);
+	loadActions(): Observable<StageAction[]> {
+		return this.http.get<StageAction[]>(`${apiPaths.admin.stagesBuilder.getActions}`);
 	}
 
 	getTemplates(params: { [key: string]: string | string[] } = {}): Observable<StageTemplateList> {
@@ -145,14 +148,20 @@ export class StagesBuilderService {
 		);
 	}
 
-	formatFormModelToAPIModel(formValue: any, templateId?: string): StageDto {
+	formatFormModelToAPIModel(
+		form: any,
+		customEmails: { email: string; action: string }[],
+		templateId?: string,
+	): StageDto {
+		const formValue = form.value;
+		const formRawValue = form.getRawValue();
 		return {
 			name: formValue.name.trim(),
 			translations: {
 				EN: { name: formValue.name.trim() },
 				AR: { name: formValue.translationName.trim() },
 			},
-			skippable: !!formValue.skippable,
+			skippable: !!formRawValue.skippable,
 			inform_candidate_to_resign: !!formValue.inform_candidate_to_resign,
 			final_stage: false,
 			joining_date_required: !!formValue.joining_date_required,
@@ -171,6 +180,17 @@ export class StagesBuilderService {
 			skip_candidate_action: !!formValue.skip_candidate_action,
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
+			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
 		};
+	}
+
+	prepareCustomEmailsForPayload(customEmails: { email: string; action: string }[]): CustomEmail[] {
+		return customEmails.map(customEmail => {
+			return {
+				action: CUSTOM_EMAIL_ACTION[customEmail.action].action,
+				send_to: CUSTOM_EMAIL_ACTION[customEmail.action].send_to,
+				email_list: [{ email: customEmail.email, level: CUSTOM_EMAIL_ACTION[customEmail.action]?.level || 1 }],
+			};
+		});
 	}
 }

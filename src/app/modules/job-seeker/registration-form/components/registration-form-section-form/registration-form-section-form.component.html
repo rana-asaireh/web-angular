@@ -1,4 +1,4 @@
-<h5 class="text-capitalize" *ngIf="showMainTitles">
+<h5 class="text-capitalize" *ngIf="showMainTitles && registrationSection.title">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
 <div class="row">
@@ -14,7 +14,7 @@
 		}"
 		*ngFor="let field of registrationSection.fields; let fieldIndex = index"
 	>
-		<div class="p-3" *ngIf="!field.children?.length && !field.isHidden">
+		<div class="px-3 py-1" *ngIf="!field.children?.length && !field.isHidden">
 			<!-- single fields input -->
 			<hyr-dynamic-input-painter
 				*ngIf="sectionField(sectionIndex, fieldIndex)"
@@ -27,6 +27,7 @@
 				(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex)"
 				(uploadStarted)="uploadStarted.emit()"
 				(uploadEnded)="uploadEnded.emit()"
+				(uploadFailed)="uploadEnded.emit()"
 				[keyReference]="field.keyReference"
 				translationsPrefix="fields_list"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"
@@ -99,7 +100,7 @@
 					let mainCompositeFieldIndex = index
 				"
 			>
-				<div class="d-flex justify-content-center position-relative" *ngIf="field.multiple">
+				<div class="d-none d-md-flex justify-content-center position-relative" *ngIf="field.multiple">
 					<div class="fields-line-link position-absolute"></div>
 					<label
 						class="d-flex justify-content-center align-items-center align-self-start z-index-1 primary-border rounded-circle px-2 bg-light-blue"

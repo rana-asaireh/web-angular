@@ -33,12 +33,14 @@
 				>
 			</label>
 			<label
-				class="d-flex align-items-center mx-1 text-success"
+				class="d-flex flex-column align-items-end justify-content-end mx-1 text-success"
 				*ngIf="approver.status === EVALUATION_APPROVAL_STATUS.ACCEPTED"
 			>
-				<span class="material-icons fs-18"> check_circle </span>
-				<span class="font-weight-bold">
-					{{ 'talent_acquisition.approved' | translate }}
+				<span class="d-flex align-items-center">
+					<span class="material-icons fs-18"> check_circle </span>
+					<span class="font-weight-bold">
+						{{ 'talent_acquisition.approved' | translate }}
+					</span>
 				</span>
 				<span
 					*ngIf="approver.reason"
@@ -58,7 +60,11 @@
 				</label>
 				<div
 					class="d-flex justify-content-end"
-					*ngIf="editableMode && canApprove && currentUserService.isSuperAdmin()"
+					*ngIf="
+						editableMode &&
+						canApprove &&
+						(currentUserService.isSuperAdmin() || currentUserService.isSiteEmployer())
+					"
 				>
 					<hyr-button
 						label="talent_acquisition.accept"

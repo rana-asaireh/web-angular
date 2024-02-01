@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { FinalApprovers, JobPost, JobPostGETModel } from '@shared/models/job-post.model';
+import { JobPostHiringManager } from '@shared/models/job-post-item.model';
 import { JobPost as JobPostItem } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Observable } from 'rxjs';
@@ -299,7 +300,7 @@ export class JobPostListService {
 	}
 
 	getActionsBasedOnRole(): any[] {
-		if (this.currentUserService.isSuperAdmin()) {
+		if (this.currentUserService.isSuperAdmin() || this.currentUserService.isSiteEmployer()) {
 			return this.allJobPostActions;
 		}
 		const roles = this.currentUserService.getUserRoles();
@@ -326,7 +327,7 @@ export class JobPostListService {
 		});
 	}
 
-	filterActionsBasedOnJobPostStatus(status: string): any[] {
+	filterActionsBasedOnJobPostStatus(status: string, jobPost?: JobPostItem): any[] {
 		const actionsBasedOnRole = this.getActionsBasedOnRole();
 		if (status === JOB_STATUS.REQUESTED_PENDING) {
 			// cancel, put on hold, details
@@ -420,20 +421,33 @@ export class JobPostListService {
 				return action.key === JOB_POST_ITEM_ACTIONS.CONVERT_JOB;
 			});
 		} else {
-			// request
-			return actionsBasedOnRole.filter(action => {
-				return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
-			});
+			if (
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_REQUEST_JOB) ||
+				jobPost?.basic_details?.hiring_managers?.some((hiringManager: JobPostHiringManager) =>
+					hiringManager?.admins?.some(
+						(admin: Admin) => admin._id === this.currentUserService.getUserData().user?._id,
+					),
+				)
+			) {
+				// request
+				return actionsBasedOnRole.filter(action => {
+					return action.key === JOB_POST_ITEM_ACTIONS.REQUEST_JOB;
+				});
+			}
+
+			return [];
 		}
 	}
 
 	getReceivedJobActions(jobPost: JobPostGETModel): any[] {
 		const superAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const jobPostApproved = this.isJobPostApproved(jobPost);
 		const jobPostRejected = this.isJobPostRejected(jobPost);
 		const superAdminTookAction = this.isLatestStatusBySuperAdmin(jobPost) && (jobPostApproved || jobPostRejected);
 		const currentUserActionTurn =
 			superAdmin ||
+			isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
 			this.isCurrentUserActionTurn(jobPost);
 		// here we need to check if the current user is approver on job post else we should not show him approve/reject actions
@@ -443,6 +457,7 @@ export class JobPostListService {
 			!jobPostApproved &&
 			currentUserActionTurn &&
 			(superAdmin ||
+				isSiteEmployer ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_APPROVE) ||
 				this.currentApproverExistsIn(jobPost.basic_details.approvers) ||
 				this.currentApproverExistsIn(jobPost.basic_details?.final_approvers || []))
@@ -459,6 +474,7 @@ export class JobPostListService {
 		else if (
 			jobPostApproved &&
 			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
 				jobPost.basic_details.recruiters.some(recruiter => {
 					return recruiter._id === this.currentUserService.getUserData().user._id;
 				}) ||
@@ -486,7 +502,7 @@ export class JobPostListService {
 
 	isCurrentUserActionTurn(jobPost: JobPostGETModel): boolean {
 		const currentUserId = this.currentUserService.getUserData().user._id.toString();
-		return jobPost?.current_approvers?.some(admin => admin === currentUserId);
+		return jobPost?.current_approvers?.some(admin => admin._id === currentUserId);
 	}
 
 	isJobPostApproved(jobPost: JobPostGETModel): boolean {
@@ -600,5 +616,12 @@ export class JobPostListService {
 
 	getProfileJobTitles(params: any): Observable<{ docs: { title: string }[] }> {
 		return this.http.get<{ docs: { title: string }[] }>(apiPaths.admin.jobPosting.getProfileJobTitles, { params });
+	}
+
+	getInterviewJobTitles(params: any): Observable<{ title: string; _id: string }[]> {
+		delete params?.page;
+		return this.http.get<{ title: string; _id: string }[]>(apiPaths.admin.jobPosting.getInterviewsJobTitle, {
+			params,
+		});
 	}
 }

@@ -10,6 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	@Input() status!: Status;
 	@Input() reason?: string;
+	@Input() isSiteManager?: boolean = false;
 	statusTextArr: string[] = [];
 	statusClass = '';
 

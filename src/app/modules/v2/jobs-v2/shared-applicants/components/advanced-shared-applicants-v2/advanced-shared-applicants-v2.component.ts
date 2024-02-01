@@ -27,6 +27,7 @@ import { Radio } from '@shared/components/form-inputs/components/radio/radio';
 })
 export class AdvancedSharedApplicantsV2Component implements OnInit {
 	applicantsList!: Applicants;
+	formGroup: FormGroup = new FormGroup({});
 	searchQuery: { page?: number; sort?: string; shared_with_officers?: boolean } = {};
 	urlParams: any = {};
 	actions = [
@@ -34,6 +35,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		JOB_POST_GENERAL.SHOW_JOB_DETAILS,
 		APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
 		APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
+		APPLICANT_ACTIONS_KEYS.TEAM_FEEDS,
 	];
 	searchData!: ElasticResponse;
 	withDynamicFilter = true;
@@ -43,11 +45,13 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 		key: 'shared_date',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 		label: '',
-		options: [
-			{ _id: '1', option: 'shared_date:1', label: this.translateService.instant('others.asc') },
-			{ _id: '2', option: 'shared_date:-1', label: this.translateService.instant('others.desc') },
-		],
-		config: { isNgbRadio: true },
+		config: {
+			isNgbRadio: true,
+			values: [
+				{ value: 'shared_date:1', label: this.translateService.instant('others.asc') },
+				{ value: 'shared_date:-1', label: this.translateService.instant('others.desc') },
+			],
+		},
 		answer: ['shared_date:-1'],
 	};
 
@@ -69,6 +73,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.searchQuery.page = this.paginationService.pagination.page;
 			this.searchQuery.sort = params.get('sort') || 'shared_date:-1';
 			this.sortInput.answer = [this.searchQuery.sort];
+			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });
 			this.getApplicantsList();
 		});
 	}
@@ -109,7 +114,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 

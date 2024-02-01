@@ -5,12 +5,14 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
-	NAME_REGEX,
+	EMAIL_REGEX,
 	NATIONAL_ID_REGEX,
 	NATIONAL_ID_WITHOUT_MIN_REGEX,
 	PASSWORD_STRENGTH_REGEX,
-} from '@shared/constants/general';
+} from '@shared/constants/regex';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { ActivatedRoute } from '@angular/router';
+import { NAME_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -19,7 +21,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class SignupFormComponent implements OnInit {
 	@Input() isLoading = false;
-	@Input() errorMsg = '';
 	@Output() formSubmitted = new EventEmitter<any>();
 
 	form: FormGroup = new FormGroup({});
@@ -31,6 +32,7 @@ export class SignupFormComponent implements OnInit {
 	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
 	nationalIdLength = '6,';
+	errorMsg = '';
 
 	firstName: InputBase<string> = new TextBox({
 		key: 'first_name',
@@ -59,7 +61,7 @@ export class SignupFormComponent implements OnInit {
 		type: 'email',
 		label: 'signup.email',
 		placeholder: 'signup.email_placeholder',
-		validation: { required: true },
+		validation: { required: true, pattern: EMAIL_REGEX },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',
@@ -80,6 +82,7 @@ export class SignupFormComponent implements OnInit {
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -110,10 +113,22 @@ export class SignupFormComponent implements OnInit {
 				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
 			}
 		});
+
+		const queryParams = this.route.snapshot.queryParams;
+		if (queryParams.token) {
+			this.form.patchValue({
+				[this.firstName.key]: queryParams.first_name,
+				[this.lastName.key]: queryParams.last_name,
+				[this.email.key]: queryParams.email,
+			});
+			this.form.get(this.firstName.key)?.disable();
+			this.form.get(this.lastName.key)?.disable();
+			this.form.get(this.email.key)?.disable();
+		}
 	}
 	// on submit signup form will send the data to signup page
 	onSubmit = () => {
-		this.formData = this.form.value;
+		this.formData = this.form.getRawValue();
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};
@@ -125,7 +140,7 @@ export class SignupFormComponent implements OnInit {
 			this.weakPassword = false;
 		} else {
 			// weak password
-			this.errorMsg = 'validation.password_strength_validation';
+			this.errorMsg = 'validation.password_strength_validation_new';
 			this.weakPassword = true;
 		}
 	}

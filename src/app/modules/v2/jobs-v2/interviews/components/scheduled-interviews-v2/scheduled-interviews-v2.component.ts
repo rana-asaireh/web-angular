@@ -12,6 +12,9 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { FormGroup } from '@angular/forms';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { apiPaths } from '@shared/api-paths';
+import { downloadFile } from '@shared/utilities/download-file';
 
 @Component({
 	selector: 'hyr-scheduled-interviews-v2',
@@ -39,6 +42,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.jobsInterviewsSchema = [...jobsInterviewsSchema];
 			this.loadInterviews();
 		});
 		this.getActiveLayout();
@@ -54,12 +58,18 @@ export class ScheduledInterviewsV2Component implements OnInit {
 	}
 
 	loadInterviews(): void {
+		const params = { ...this.route.snapshot.queryParams };
+		delete params?.page;
+		if (params.term === '') {
+			delete params?.term;
+		}
 		this.talentAcquisitionService
 			.getInterviews({
-				...this.route.snapshot.queryParams,
+				...params,
 				page: this.paginationService.pagination.page,
 				approved: true,
 				active_interview: 'active',
+				data_query_filled: !!Object.keys(params)?.length,
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
@@ -80,7 +90,6 @@ export class ScheduledInterviewsV2Component implements OnInit {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 
@@ -89,5 +98,20 @@ export class ScheduledInterviewsV2Component implements OnInit {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadInterviews();
 		}
+	}
+
+	exportExcel(): void {
+		this.talentAcquisitionService
+			.exportExcelInterview(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.queryParams,
+					approved: true,
+					active_interview: 'active',
+					page: undefined,
+				}),
+			)
+			.subscribe((file: { file_key: string }) => {
+				downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(file.file_key)));
+			});
 	}
 }

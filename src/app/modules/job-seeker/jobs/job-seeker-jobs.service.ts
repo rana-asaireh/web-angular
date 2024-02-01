@@ -5,13 +5,14 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { Hit, PublicJobsListElasticResponse } from '@shared/models/elastic.model';
 import { translateDropDownField } from '@shared/utilities/translate-dropdown-fields';
 import { City } from '@shared/models/countries-and-cities.model';
 import { JobPostGETModel, JobPosts } from '@shared/models/job-post.model';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { yearMonthDay } from '@shared/utilities/dates';
-import { TranslateFieldService } from '@shared/services/translations/translate-field.service';
+import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -23,7 +24,7 @@ export class JobSeekerJobsService {
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
-		private translateFieldService: TranslateFieldService,
+		private translateService: TranslateService,
 	) {}
 
 	/**
@@ -51,15 +52,15 @@ export class JobSeekerJobsService {
 	 * get all jobs items
 	 * @return Observable
 	 */
-	getPublicJobsList(params = {}): Observable<ElasticResponse> {
+	getPublicJobsList(params = {}): Observable<PublicJobsListElasticResponse> {
 		params = {
 			...params,
 			lang: this.currentUserService.getCurrentLanguage(),
 		};
 		return this.http
-			.get<ElasticResponse>(`${apiPaths.jobSeeker.publicJobPost}`, { params })
+			.get<PublicJobsListElasticResponse>(`${apiPaths.jobSeeker.publicJobPost}`, { params })
 			.pipe(
-				map((data: ElasticResponse) => {
+				map((data: PublicJobsListElasticResponse) => {
 					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 						data.hits?.hits?.forEach((hit: Hit) => {
 							translateDropDownField(hit._source.extra_details?.experience_level);
@@ -107,6 +108,7 @@ export class JobSeekerJobsService {
 
 	// generate main info formatted array
 	generateMainInfoData(name: string, extraDetails: any, preferable: any): any {
+		const pluralTranslate = new PluralTranslatePipe(this.currentUserService);
 		if (
 			name === 'years_of_experience' &&
 			extraDetails?.years_of_experience_from &&
@@ -114,12 +116,10 @@ export class JobSeekerJobsService {
 		) {
 			this.mainInfoList.push({
 				label: name,
-				value: this.translateFieldService.singularOrPluralFormat({
-					from: extraDetails?.years_of_experience_from,
-					to: extraDetails?.years_of_experience_to,
-					word: 'job_seeker.year',
-					words: 'job_seeker.years',
-				}),
+				value: `${extraDetails?.years_of_experience_from} - 
+					${this.translateService.instant(pluralTranslate.transform('nouns.year', extraDetails?.years_of_experience_to), {
+						count: extraDetails?.years_of_experience_to,
+					})}`,
 			});
 		} else if (
 			name === 'monthly_salary_range' &&

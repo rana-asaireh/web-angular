@@ -15,6 +15,7 @@ export interface FilterOptions {
 	exact_match?: boolean;
 	selectedCountry?: string;
 	template?: string;
+	query?: string;
 }
 
 export interface Item {
@@ -23,6 +24,7 @@ export interface Item {
 	name: string;
 	job_post: string;
 	job_seeker: string;
+	employer?: string;
 	is_other?: boolean;
 	type?: string;
 	created_at?: string;
@@ -33,6 +35,7 @@ export interface Item {
 	translations: any;
 	key?: string;
 	fixed?: boolean;
+	inviews_id?: string;
 }
 
 export interface List {

@@ -12,6 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
 import {
 	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
@@ -64,7 +65,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
-		options: Object.values(DROPDOWN_VALUES).map((value: string, index: number) => {
+		options: Object.values(DROPDOWN_VALUES_INPUTS).map((value: string, index: number) => {
 			return {
 				id: index,
 				key: value,
@@ -130,7 +131,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	};
 	vertical: DynamicInput = {
 		key: 'vertical',
-		label: 'settings.form_builder.vertical',
+		label: 'settings.form_builder.vertical_key',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -565,7 +566,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
 		} else {
-			this.formGroup.removeControl('dropdownValues');
+			this.formGroup.controls?.dropdownValues?.patchValue(null);
+			this.formGroup.controls?.dropdownValues?.clearValidators();
+			this.formGroup.controls?.dropdownValues?.updateValueAndValidity();
 		}
 
 		this.initShowFilterAsInput();

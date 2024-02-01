@@ -73,10 +73,7 @@
 			<hyr-job-post-pretty-status [status]="status"></hyr-job-post-pretty-status>
 			<div *ngIf="jobPost.last_stage">
 				<span class="text-headings mr-1">{{ 'agency.last_stage' | translate }}:</span>
-				<span
-					class="text-body fs-14"
-					>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
-				>
+				<span class="text-body fs-14">{{ lastStageName }}</span>
 			</div>
 		</div>
 	</div>

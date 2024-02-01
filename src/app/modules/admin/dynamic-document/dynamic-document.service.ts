@@ -38,7 +38,12 @@ export class DynamicDocumentService {
 	) {}
 
 	getAll(params: any = {}): Observable<DynamicDocumentsList> {
-		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, { params }) as Observable<DynamicDocumentsList>;
+		return this.http.get(apiPaths.admin.dynamicDocuments.getAll, {
+			params: {
+				...params,
+				limit: params?.limit?.toString() || '1000',
+			},
+		}) as Observable<DynamicDocumentsList>;
 	}
 
 	getById(id: string): Observable<DynamicDocument> {
@@ -136,7 +141,10 @@ export class DynamicDocumentService {
 						socialMediaTable += '</tbody></table>';
 						let logoFullPath = '';
 						if (theme?.logo) {
-							logoFullPath = apiPaths.files.getFile.replace('{file_key}', theme.logo);
+							logoFullPath = apiPaths.files.getFile.replace(
+								'{file_key}',
+								theme?.logo?.translations?.[lang] || theme?.logo?.logo,
+							);
 						}
 
 						const variablesToReplace = [
@@ -407,7 +415,7 @@ export class DynamicDocumentService {
 									input.setAttribute('checked', 'checked');
 								}
 							} else if (input.tagName === 'TEXTAREA') {
-								input.innerText = answer[0][key];
+								input.innerHTML = answer[0][key];
 							} else {
 								input.setAttribute('value', answer[0][key]);
 							}

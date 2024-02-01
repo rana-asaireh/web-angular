@@ -1,6 +1,6 @@
-import { ElasticResponse, Hit } from '@shared/models/elastic.model';
+import { ElasticResponse } from '@shared/models/elastic.model';
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { InterviewSlot, InterviewSlots, JobSeeker } from '@shared/models/applicant';
@@ -8,7 +8,11 @@ import { Applicant, ApplicantDocument, Applicants } from '@shared/models/applica
 import { Profile } from '@shared/models/profile.model';
 import { SharedApplicationsList } from '@shared/models/shared-application.model';
 import { Evaluation } from '@shared/models/evaluation.model';
-import { Stage } from '@shared/models/stages.model';
+import {
+	BulkFeedbackFileUploadCandidatesEmailListCheck,
+	BulkFeedbackUploadTemplate,
+	Stage,
+} from '@shared/models/stages.model';
 import { Folder, FolderJobseekers } from '@shared/models/folder.model';
 import { SuggestedCandidates } from '@shared/models/suggested-candidates.model';
 import { UsedRanks } from '@shared/models/used-rank.model';
@@ -33,6 +37,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { ApplicationDocumentsModalComponent } from '../application-page/application-sub-stages/application-documents/application-documents-modal/application-documents-modal.component';
 import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { isNotNullable } from '@shared/utilities/object';
+import { ApplicantHistory } from '@shared/models/applicant-history';
+import { ApplicationTeamFeedsComponent } from '../application-page/application-sub-stages/application-team-feeds/application-team-feeds.component';
 
 @Injectable({
 	providedIn: 'root',
@@ -276,7 +282,7 @@ export class TalentAcquisitionService {
 	}
 
 	createFolder(folder: { name: string }): Observable<any> {
-		return this.http.post(apiPaths.admin.talentAcquisition.foldersList, folder).pipe(
+		return this.http.post(apiPaths.admin.talentAcquisition.createFolder, folder).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -366,15 +372,17 @@ export class TalentAcquisitionService {
 	 * get candidate history
 	 * @return Observable
 	 */
-	getCandidateHistory(jobSeekerId: string): Observable<ElasticResponse> {
+	getCandidateHistory(jobSeekerId: string): Observable<ApplicantHistory[]> {
 		return this.http
-			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`)
+			.get<ApplicantHistory[]>(
+				`${apiPaths.admin.talentAcquisition.candidateHistory.replace('{id}', jobSeekerId)}`,
+			)
 			.pipe(
-				map((data: ElasticResponse) => {
+				map((data: ApplicantHistory[]) => {
 					if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
-						data.hits?.hits?.forEach((hit: Hit) => {
-							translateDropDownField(hit._source?.job_post?.extra_details?.job_country);
-							hit._source?.job_post?.extra_details?.job_city?.forEach((jobCity: JobCity) => {
+						data.forEach((applicantHistory: ApplicantHistory) => {
+							translateDropDownField(applicantHistory?.job_post?.extra_details?.job_country);
+							applicantHistory?.job_post?.extra_details?.job_city?.forEach((jobCity: JobCity) => {
 								translateDropDownField(jobCity);
 							});
 						});
@@ -396,8 +404,8 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	getApplicationById(id: string): Observable<Applicant> {
-		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`).pipe(
+	getApplicationById(id: string, params: { [key: string]: string | boolean }): Observable<Applicant> {
+		return this.http.get(`${apiPaths.admin.talentAcquisition.getApplication.replace('{id}', id)}`, { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),
@@ -663,9 +671,6 @@ export class TalentAcquisitionService {
 		const params: any = {
 			...filters,
 		};
-		if (jobApplicationId) {
-			params.job_application = jobApplicationId;
-		}
 		if (jobPostId) {
 			params.job_post = jobPostId;
 		}
@@ -673,9 +678,12 @@ export class TalentAcquisitionService {
 			params.stage = stageId;
 		}
 		return this.http
-			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, {
-				params,
-			})
+			.get<ElasticResponse>(
+				`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', jobApplicationId || '')}`,
+				{
+					params,
+				},
+			)
 			.pipe(
 				map((data: ElasticResponse) => {
 					return data;
@@ -855,5 +863,59 @@ export class TalentAcquisitionService {
 				},
 			);
 		}
+	}
+
+	bulkFeedBackDownloadFile(): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.bulkFeedBackDownloadTemplate).pipe(
+			map(data => {
+				return data;
+			}),
+		);
+	}
+
+	bulkFeedBackUploadTemplateFile({
+		payload,
+	}: {
+		payload: BulkFeedbackUploadTemplate;
+	}): Observable<BulkFeedbackFileUploadCandidatesEmailListCheck> {
+		return this.http.post<BulkFeedbackFileUploadCandidatesEmailListCheck>(
+			apiPaths.admin.talentAcquisition.bulkFeedBackUploadTemplate,
+			payload,
+		);
+	}
+
+	exportExcelSharedOffer(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportSharedOffer, { params });
+	}
+
+	exportExcelSharedProfile(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportSharedProfile, { params });
+	}
+
+	exportExcelInterview(params: HttpParams): Observable<{ file_key: string }> {
+		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportInterviews, { params });
+	}
+
+	getNextApplication(applicationId: string, params: { [key: string]: string }): Observable<string> {
+		return this.http
+			.get<{ _id: string }>(apiPaths.admin.talentAcquisition.getNextApplication.replace('{id}', applicationId), {
+				params,
+			})
+			.pipe(
+				map(data => {
+					return data._id;
+				}),
+			);
+	}
+
+	openTeamFeedsModal(applicationId: string): void | undefined {
+		const modalReference = this.modalService.open(ApplicationTeamFeedsComponent, {
+			centered: true,
+			scrollable: true,
+			size: 'xl',
+			windowClass: 'modal-dialog-scrollable',
+		});
+		modalReference.componentInstance.applicationId = applicationId;
+		modalReference.componentInstance.isModal = true;
 	}
 }

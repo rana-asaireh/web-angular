@@ -76,6 +76,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	isAssignRecruiterEnabled = false;
 	approvers: { admins: Admin[]; unit_id: string; _id: string }[] = [];
 	document = document;
+	JOBS_TABS = JOBS_TABS;
 	constructor(
 		private jobPostListService: JobPostListService,
 		private toastService: ToastService,
@@ -153,10 +154,22 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			) {
 				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(JOB_STATUS.SUGGESTED_JOB);
 			} else {
-				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+				this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(
+					this.status?.name,
+					this.jobPost,
+				);
 			}
 			this.canPublishJob();
 		}
+		if (this.websiteSettings?.multi_employer_enabled) {
+			this.actions = this.actions.filter(action => {
+				if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
+					return this.jobPost?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
+				}
+				return action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY;
+			});
+		}
+
 		this.canShareJob();
 		this.jobSelected.value = this.isSelected;
 		this.form.addControl('jobSelected', this.inputsGenerator.generateFormControl(this.jobSelected));
@@ -212,7 +225,9 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 			});
 		});
 	}
-
+	openJobPostSubmit(): void {
+		this.router.navigate([`/admin/man-power-plan/edit-vacancy/${this.jobPost._id}`]);
+	}
 	jobRequisitionsSentShowDetails(): void {
 		const queryParams = this.route.snapshot.queryParams;
 		this.localStorageService.setLocalStorageItem('path', location.pathname);
@@ -225,7 +240,14 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	}
 	performAction(action: { key: string }): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.jobRequisitionsSentShowDetails();
+			if (
+				this.websiteSettings?.show_full_job_details &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			) {
+				this.openJobPostSubmit();
+			} else {
+				this.jobRequisitionsSentShowDetails();
+			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS) {
 			this.jobRequisitionsReceivedShowDetails();
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY) {
@@ -261,6 +283,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
 			if (
 				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
 			) {

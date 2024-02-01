@@ -13,14 +13,15 @@
 		<div class="d-xl-flex justify-content-xl-between align-items-xl-center mt-3 mt-m-0 mb-2">
 			<div class="w-100 d-md-flex align-items-md-center">
 				<div class="d-md-flex justify-content-md-center align-items-md-center mr-md-1 mt-1 mt-md-0">
-					<hyr-form-input
+					<!-- #TODO: as discussed with business , we'll remove the comment in case of client report -->
+					<!-- <hyr-form-input
 						*ngIf="userOrgStructures"
 						[input]="orgStructDropdown"
 						[form]="form"
 						(dropdownScrolledToEnd)="loadOrganizationStructures(CURRENT_PAGE, true)"
 						(dropdownChanged)="orgStructureChange($event)"
 					>
-					</hyr-form-input>
+					</hyr-form-input> -->
 					<hyr-dynamic-input-painter
 						*ngIf="canSuggest || canSeeVacancyDropDown"
 						[inputData]="jobType"
@@ -46,7 +47,7 @@
 			</div>
 		</div>
 		<hyr-job-post-selection
-			*ngIf="received && jobPostList.docs?.length"
+			*ngIf="received && jobPostList?.docs?.length"
 			[websiteSettings]="websiteSettings"
 			[totalPages]="jobPostList.totalPages"
 			[selectedJobs]="selectedJobs"
@@ -64,7 +65,7 @@
 				label="man_power_plan.no_budgeted_vacancies_found"
 			>
 			</hyr-no-results-found>
-			<div *ngFor="let jobPost of jobPostList.docs">
+			<div *ngFor="let jobPost of jobPostList?.docs">
 				<hyr-job-post-item
 					*ngIf="userOrgStructures"
 					[jobPost]="jobPost"
@@ -82,7 +83,7 @@
 				></hyr-job-post-item>
 			</div>
 			<hyr-pagination
-				*ngIf="jobPostList && jobPostList.totalPages > 1"
+				*ngIf="jobPostList"
 				(valueChange)="changePage($event)"
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"

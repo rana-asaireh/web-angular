@@ -102,6 +102,9 @@ ngb-pagination {
 .bg-light-blue-300 {
 	background-color: $light-blue-300;
 }
+.bg-light-grey {
+	background-color: $light-grey;
+}
 
 .cursor-pointer {
 	cursor: pointer;
@@ -230,6 +233,10 @@ ngb-pagination {
 	font-size: 16px;
 }
 
+.text-decoration-underline {
+	text-decoration: underline;
+}
+
 .form-control-md {
 	input,
 	button:not(.btn-sm) {
@@ -282,6 +289,10 @@ ngb-pagination {
 	height: fit-content;
 }
 
+.fit-width-content {
+	width: fit-content;
+}
+
 .marker {
 	background-color: yellow;
 }
@@ -291,4 +302,11 @@ ngb-pagination {
 }
 .break-word {
 	word-break: break-word;
+}
+.cursor-not-allowed {
+	cursor: not-allowed;
+}
+
+.min-vh-50 {
+	min-height: 50vh !important;
 }

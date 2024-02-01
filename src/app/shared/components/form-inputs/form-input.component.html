@@ -32,6 +32,7 @@
 			(inputUpdated)="textBoxInputUpdated($event)"
 			(inputChange)="textBoxInputChange($event)"
 			(inputBlur)="textBoxInputBlur($event)"
+			[keyReference]="keyReference"
 		>
 		</hyr-text-box>
 
@@ -118,6 +119,7 @@
 			(uploadStarted)="fileInputUploadStarted($event)"
 			(uploadFailed)="uploadFailed.emit()"
 			[form]="form"
+			[isLoading]="isLoading"
 		>
 		</hyr-file-upload>
 
@@ -129,6 +131,13 @@
 			(inputChange)="phoneInputChanged($event)"
 		>
 		</hyr-phone-input>
+
+		<hyr-wild-slider
+			*ngSwitchCase="CONTROLLER_TYPES.WILD_SLIDER"
+			[input]="input"
+			[form]="form"
+			(valueChanged)="valueChanged.emit($event)"
+		></hyr-wild-slider>
 	</div>
 
 	<!-- Hint message -->
@@ -136,13 +145,13 @@
 		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
 	</div>
 	<!--Validation messages-->
-	<div class="text-danger fs-11 text-lowercase mt-1" *ngIf="!input.config?.isReadOnly">
+	<div class="text-danger fs-11 text-lowercase capitalize-first-letter mt-1" *ngIf="!input.config?.isReadOnly">
 		<!--<div *ngIf="!isFormValid && (form.dirty || form.touched)">Form Invalid</div>-->
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
 			class="my-1"
 		>
-			<div *ngFor="let custom_error_msg of input.config?.custom_error_msg">
+			<div class="capitalize-first-letter" *ngFor="let custom_error_msg of input.config?.custom_error_msg">
 				<span class="m-1">
 					{{ input?.key?.split('_')?.join(' ') || '' }}
 					{{
@@ -154,71 +163,60 @@
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.required"
-			class="my-1"
+			class="my-1 capitalize-first-letter"
 		>
 			{{ 'validation.is_required' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength"
-			class="my-1"
+			class="my-1 capitalize-first-letter"
 		>
 			{{
 				input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-					: (input['label'] | translate)
+					? (input?.config?.translationsPrefix + '.' + input.label | translate)
+					: (input.label | translate)
 			}}
-			{{ 'validation.should_less_than' | translate }}
-			{{ input.validation?.max || 265 }}
+			{{ 'validation.should_less_than_characters' | translate: { value: input.validation?.max || 265 } }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
-			class="my-1"
+			class="my-1 capitalize-first-letter"
 		>
 			{{
 				input?.config?.translationsPrefix
-					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
-					: (input['label'] | translate)
+					? (input?.config?.translationsPrefix + '.' + input.label | translate)
+					: (input.label | translate)
 			}}
-			{{ 'validation.should_be_at_least' | translate }}
-			{{ input.validation?.min }}
+			{{ 'validation.should_be_at_least_characters' | translate: { value: input.validation?.min } }}
 		</div>
 		<div
 			*ngIf="
 				(form.dirty || form.touched) &&
 				form!.controls[controlName ? controlName : input.key]?.errors?.noSpacesOnly
 			"
-			class="my-1"
+			class="my-1 capitalize-first-letter"
 		>
 			{{ 'validation.no_spaces_only' | translate }}
 		</div>
-		<div
-			*ngIf="
-				(form.dirty || form.touched) &&
-				input.validation?.shouldMatch &&
-				form!.controls[controlName ? controlName : input.key].value &&
-				form!.controls[controlName ? controlName : input.key].value !==
-					form!.controls[input.validation?.shouldMatch]?.value
-			"
-			class="my-1"
-		>
+		<div *ngIf="checkForShouldMatchCase()" class="my-1 capitalize-first-letter">
 			{{ 'validation.should_match' | translate }} {{ 'validation.' + input.validation?.shouldMatch | translate }}
 		</div>
 
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.phone"
-			class="my-1"
+			class="my-1 capitalize-first-letter"
 		>
 			{{ 'validation.phone_should_be_valid_syntax' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.email"
-			class="my-1"
+			class="my-1 capitalize-first-letter"
 		>
 			{{ 'validation.should_be_a_valid_email' | translate }}
 		</div>
 		<div
 			*ngIf="field?.touched && form.controls[controlName ? controlName : input.key]?.errors?.custom"
-			class="my-1"
+			class="my-1 capitalize-first-letter"
 		>
 			<ng-container
 				*ngFor="let item of form.controls[controlName ? controlName : input.key]?.errors?.custom | keyvalue"

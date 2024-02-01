@@ -4,6 +4,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
+import { SOCIAL_MEDIA_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-social-media-form',
@@ -49,9 +50,12 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.facebook_url_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.FACEBOOK,
 		},
 		config: {
+			custom_error_msg: [''],
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_facebook_url',
 		},
 	});
 
@@ -63,9 +67,12 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.linkedin_url_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.LINKEDIN,
 		},
 		config: {
+			custom_error_msg: [''],
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_linked_in_url',
 		},
 	});
 
@@ -77,9 +84,12 @@ export class SocialMediaFormComponent implements OnInit {
 		placeholder: 'job_seeker.twitter_url_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.TWITTER,
 		},
 		config: {
+			custom_error_msg: [''],
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_twitter_url',
 		},
 	});
 	skype: InputBase<string> = new TextBox({
@@ -87,12 +97,15 @@ export class SocialMediaFormComponent implements OnInit {
 		value: '',
 		type: 'text',
 		label: 'job_seeker.skype',
-		placeholder: 'job_seeker.skype_placeholder',
+		placeholder: 'job_seeker.skype_url_placeholder',
 		validation: {
 			required: false,
+			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
 		},
 		config: {
+			custom_error_msg: [''],
 			hideTopLabel: true,
+			custom_hint: 'job_seeker.example_skype_url',
 		},
 	});
 	selectedSocials: any[] = [];
@@ -115,12 +128,6 @@ export class SocialMediaFormComponent implements OnInit {
 	remove(id: any): void {
 		this.selectedSocials = this.selectedSocials.filter(item => item !== id);
 		this.formGroup.get(id)?.setValue('');
-	}
-
-	checkIfExists(id: string): boolean {
-		if (this.formGroup.get(id)?.value || this.selectedSocials.includes(id)) {
-			return true;
-		}
-		return false;
+		this.formGroup.get(id)?.markAsPristine();
 	}
 }

@@ -15,10 +15,13 @@ import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
 import { StatusHistory } from './job-post-item.model';
-import { JobExtraFieldInput } from './job-extra_fields.model';
+import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
 import { DropdownItem } from './dropdown-list-item.model';
 import { Currency } from './currency.model';
+import { LogoTheme } from './web-site-settings.model';
+import { InviewsJobIds } from './inviews.model';
+import { SortingCriteriaModel } from './sorting-criteria.model';
 
 export interface UnitApprover {
 	unit_id: string;
@@ -126,6 +129,8 @@ export interface JobPost {
 	job_extra_fields?: JobExtraFieldInput[];
 	suggested?: boolean;
 	translations: FieldsTranslations;
+	inviews_job?: InviewsJobIds[];
+	stages_clone?: string[];
 }
 
 export interface JobPostField {
@@ -152,7 +157,7 @@ export interface JobPostField {
 	validation?: {
 		[key: string]: any;
 	};
-	values?: { value: any; label: string }[];
+	values?: { value: any; label: string; classes?: string }[];
 	disabled?: boolean;
 	lastRequestedPage?: number;
 	lastScroll?: number;
@@ -198,7 +203,7 @@ export interface OrgStructure {
 	org_structure: string;
 	unit: string;
 	name?: string;
-	logo: string;
+	logo: LogoTheme;
 }
 
 export interface Admin {
@@ -332,7 +337,7 @@ export interface ExternalShare {
 export interface JobPostGETModel {
 	deleted: boolean;
 	_id: string;
-	current_approvers: string[];
+	current_approvers: Admin[];
 	basic_details: BasicDetailsPopulated;
 	extra_details: ExtraDetailsPopulated;
 	preferable: PreferablePopulated;
@@ -361,6 +366,15 @@ export interface JobPostGETModel {
 		[key in string]: { job_description: string; job_requirements: string; title: string };
 	};
 	show_nominee_section: boolean;
+	employer?: any;
+	site_manager_approval: {
+		_id: string;
+		status: StatusHistory;
+		site_manager: User;
+	};
+	inviews_job: InviewsJobIds[];
+	scoring_criteria_clone: SortingCriteriaModel[];
+	scoring_criteria_size: number;
 }
 
 export interface JobPosts {

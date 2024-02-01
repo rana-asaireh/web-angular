@@ -71,61 +71,75 @@
 
 	<div class="col-9 d-flex flex-column flex-md-column-reverse">
 		<div class="d-md-flex justify-content-md-end row flex-nowrap m-3">
-			<div
-				class="col-4 fixed-rectangle primary-border mr-md-2 mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
-			>
-				<div class="font-weight-bold text-headings f-16">
-					{{ jobPost.basic_details.number_of_vacancies }}
+			<div class="col-8 d-flex flex-wrap flex-xl-nowrap align-self-baseline justify-content-end px-0">
+				<div
+					*ngIf="type === JOBS_TABS.JOB_REQUISITIONS"
+					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded box-container col-12 col-lg-4 mr-1 mb-1 px-0"
+				>
+					<div class="font-weight-bold text-headings f-16">
+						{{ jobPost?.closed_vacancies || 0 }}
+					</div>
+					<div class="fs-14 text-body text-center">{{ 'man_power_plan.closed_vacancies' | translate }}</div>
 				</div>
-				<div class="fs-14 text-body">{{ 'man_power_plan.number_of_vacancies' | translate }}</div>
-			</div>
 
-			<div
-				*ngIf="
-					jobPost.extra_details?.expected_monthly_salary_to ||
-					jobPost.extra_details?.expected_monthly_salary_from
-				"
-				class="col-4 fixed-rectangle primary-border mr-2 d-flex flex-column justify-content-center align-items-center"
-			>
-				<div class="d-flex">
-					<span class="mr-2">{{
-						jobPost.extra_details?.salary_currency?.abbreviation || websiteSettings?.default_currency
-					}}</span>
-					<div class="font-weight-bold">
-						<span *ngIf="jobPost.extra_details?.expected_monthly_salary_from">
-							{{ jobPost.extra_details?.expected_monthly_salary_from }}
-						</span>
-						<span
-							*ngIf="
-								jobPost.extra_details?.expected_monthly_salary_to &&
-								jobPost.extra_details?.expected_monthly_salary_from
-							"
-							>-</span
-						>
-						<span *ngIf="jobPost.extra_details?.expected_monthly_salary_to">
-							{{ jobPost.extra_details?.expected_monthly_salary_to }}
-						</span>
+				<div
+					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded box-container col-12 col-lg-4 mb-1 px-0"
+				>
+					<div class="font-weight-bold text-headings f-16">
+						{{ jobPost.basic_details.number_of_vacancies }}
+					</div>
+					<div class="fs-14 text-body text-center">
+						{{ 'man_power_plan.number_of_vacancies' | translate }}
 					</div>
 				</div>
 				<div
-					class="d-flex"
 					*ngIf="
-						jobPost.extra_details?.converted_expected_monthly_salary_from &&
-						jobPost.extra_details?.converted_expected_monthly_salary_to
+						jobPost.extra_details?.expected_monthly_salary_to ||
+						jobPost.extra_details?.expected_monthly_salary_from
 					"
+					class="flex-fill align-items-center d-flex flex-column justify-content-center primary-border rounded box-container col-12 col-lg-4 mb-1 ml-1 px-0"
 				>
-					<span class="mr-2">{{ jobPost.extra_details?.converted_currency }}</span>
-					<div class="font-weight-bold">
-						<span>
-							{{ jobPost.extra_details?.converted_expected_monthly_salary_from }}
-						</span>
-						<span>-</span>
-						<span>
-							{{ jobPost.extra_details?.converted_expected_monthly_salary_to }}
-						</span>
+					<div class="d-flex">
+						<span class="mr-2">{{
+							jobPost.extra_details?.salary_currency?.abbreviation || websiteSettings?.default_currency
+						}}</span>
+						<div class="font-weight-bold">
+							<span *ngIf="jobPost.extra_details?.expected_monthly_salary_from">
+								{{ jobPost.extra_details?.expected_monthly_salary_from }}
+							</span>
+							<span
+								*ngIf="
+									jobPost.extra_details?.expected_monthly_salary_to &&
+									jobPost.extra_details?.expected_monthly_salary_from
+								"
+								>-</span
+							>
+							<span *ngIf="jobPost.extra_details?.expected_monthly_salary_to">
+								{{ jobPost.extra_details?.expected_monthly_salary_to }}
+							</span>
+						</div>
+					</div>
+					<div
+						class="d-flex flex-lg-column flex-xl-row"
+						*ngIf="
+							jobPost.extra_details?.converted_expected_monthly_salary_from &&
+							jobPost.extra_details?.converted_expected_monthly_salary_to
+						"
+					>
+						<span class="mr-2 text-center">{{ jobPost.extra_details?.converted_currency }}</span>
+						<div class="font-weight-bold">
+							<span>
+								{{ jobPost.extra_details?.converted_expected_monthly_salary_from }}
+							</span>
+							<span>-</span>
+							<span>
+								{{ jobPost.extra_details?.converted_expected_monthly_salary_to }}
+							</span>
+						</div>
 					</div>
 				</div>
 			</div>
+
 			<div class="col-4">
 				<hyr-job-post-status
 					class="d-md-flex justify-content-md-start"
@@ -136,6 +150,15 @@
 					[status]="status"
 					[reason]="this.jobPost?.latest_status?.reason"
 				></hyr-job-post-pretty-status>
+
+				<hyr-job-post-pretty-status
+					*ngIf="status && jobPost?.site_manager_approval?.status?.status"
+					class="d-md-flex justify-content-md-start"
+					[status]="jobPost.site_manager_approval.status.status"
+					[reason]="jobPost?.site_manager_approval?.status?.reason"
+					[isSiteManager]="true"
+				></hyr-job-post-pretty-status>
+
 				<div class="d-md-flex justify-content-md-start mb-2 mx-1 flex-wrap" *ngIf="showActions">
 					<hyr-button
 						*ngFor="let action of actions"

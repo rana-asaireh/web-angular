@@ -8,7 +8,7 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
-import { Item, List } from '@shared/models/dropdown-values.model';
+import { List } from '@shared/models/dropdown-values.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -125,6 +125,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		key: 'preferred_currency',
 		value: '',
 		label: 'job_seeker.preferred_currency',
+		config: { isSearchable: true },
 		validation: {
 			required: true,
 		},
@@ -261,15 +262,15 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			});
 	}
 
-	getCurrencies(searchQuery: string = ''): void {
-		this.currenciesService.getAllCurrencies({ name: searchQuery }).subscribe((data: List) => {
-			this.preferredCurrency.options = data.docs.map((currency: Item, index: number) => {
-				return {
-					id: index,
-					key: currency._id,
-					value: currency.name,
-				};
-			});
+	getCurrencies(searchQuery?: { data: { term: string } }): void {
+		this.currenciesService.getAllCurrencies({ name: searchQuery?.data?.term || '' }).subscribe((data: List) => {
+			this.fillFieldsService.fillDropDownValues(
+				this.preferredCurrency,
+				this.sectionFormData,
+				data.docs,
+				true,
+				'name',
+			);
 		});
 	}
 }

@@ -112,8 +112,8 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 		config: {
 			classes: 'mt-2',
 			values: [
-				{ value: true, label: 'yes' },
-				{ value: false, label: 'no' },
+				{ value: true, label: 'yes', classes: 'flex-grow-1' },
+				{ value: false, label: 'no', classes: 'flex-grow-1' },
 			],
 		},
 	});

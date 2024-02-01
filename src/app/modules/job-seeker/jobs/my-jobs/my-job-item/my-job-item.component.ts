@@ -33,6 +33,7 @@ export class MyJobItemComponent implements OnInit {
 	language = '';
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 	lastOffer!: JobOffer | undefined;
+	activeOffer: JobOffer | undefined;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -56,6 +57,11 @@ export class MyJobItemComponent implements OnInit {
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
 		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
 		this.getWebsiteSettings();
+		if (this.jobItem?.job_offers) {
+			this.activeOffer = this.jobItem.job_offers.find((offer: JobOffer) => {
+				return offer.active_offer && offer.stage === this.currentStage?._id;
+			});
+		}
 	}
 
 	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {

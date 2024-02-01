@@ -23,11 +23,8 @@
 				[actions]="actions"
 				[applicantData]="applicantData"
 				[jobDetails]="jobDetails"
-				(tagsAdded)="concatenateTags($event)"
-				(applicationRated)="reloadApplication.emit()"
-				(applicationRanked)="reloadApplication.emit()"
-				(candidateMovedToNextStage)="candidateMovedToNextStage.emit()"
-				(searchSubmitted)="reloadApplication.emit()"
+				(tagsAdded)="generateTags($event)"
+				(applicationUpdated)="reloadApplication.emit($event)"
 			></hyr-applicant-actions-list>
 			<span
 				class="text-primary fs-13 pl-3"
@@ -38,7 +35,9 @@
 
 	<div class="row no-gutters w-100">
 		<div
-			class="col-md-5 p-3 outline-none {{ canViewApplicantDetails ? 'cursor-pointer' : '' }}"
+			class="col-md-5 p-3 outline-none {{
+				canViewApplicantDetails || !openApplicationDetails ? 'cursor-pointer' : ''
+			}}"
 			(click)="openApplication()"
 		>
 			<div *ngIf="showJobTitle">
@@ -59,7 +58,7 @@
 					<hyr-skill-item height="5px" [field]="field"></hyr-skill-item>
 				</div>
 			</div>
-			<div class="px-md-3 fs-12 text-center">
+			<div class="px-md-3 fs-12 text-center" *ngIf="jobDetails?.scoring_criteria_size">
 				<hyr-circle-progress-bar
 					[value]="
 						applicantData.scoring_criteria_percentage
@@ -72,10 +71,36 @@
 				}}</span>
 			</div>
 			<div class="px-md-3 fs-12 text-center" *ngIf="websiteSettings?.matching_score_enabled">
-				<hyr-circle-progress-bar [value]="applicantData?.jobseeker?.score || 0"></hyr-circle-progress-bar>
+				<hyr-circle-progress-bar
+					[value]="applicantData?.jobseeker?.score || applicantData?.matching_score || 0"
+				></hyr-circle-progress-bar>
 				<span class="text-headings font-weight-bold fs-12 w-50">{{
 					'talent_acquisition.matching_score' | translate
 				}}</span>
+			</div>
+		</div>
+		<div
+			class="col-12"
+			*ngIf="
+				applicantData?.jobseeker?.from_internal_database &&
+				applicantData?.jobseeker?.internal_database_fields &&
+				openApplicationDetails
+			"
+		>
+			<div class="d-flex justify-content-between align-items-center border-top border-bottom p-3">
+				<div class="font-weight-bold fs-14">{{ 'candidate_search.internal_database_fields' | translate }}</div>
+				<hyr-button
+					classes="fs-18 btn-sm btn-outline-primary"
+					aria-controls="collapseExample"
+					[attr.aria-expanded]="!internalDatabaseSectionCollapsed"
+					[icon]="internalDatabaseSectionCollapsed ? 'add' : 'remove'"
+					(clicked)="collapse.toggle()"
+				></hyr-button>
+			</div>
+			<div #collapse="ngbCollapse" [(ngbCollapse)]="internalDatabaseSectionCollapsed" class="w-100">
+				<hyr-internal-database-section
+					[candidateData]="applicantData.jobseeker"
+				></hyr-internal-database-section>
 			</div>
 		</div>
 		<div class="row no-gutters w-100 p-2 bg-body border-top border-bottom">
@@ -145,7 +170,7 @@
 	<hyr-candidate-tags-modal
 		[isDisabled]="isTagSubmitButtonDisabled"
 		(closeModal)="closeModal()"
-		(submitTags)="concatenateTags($event)"
+		(submitTags)="generateTags($event)"
 		[jobSeekerData]="applicantData.jobseeker"
 	></hyr-candidate-tags-modal>
 </ng-template>

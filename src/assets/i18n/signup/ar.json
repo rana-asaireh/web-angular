@@ -1,4 +1,4 @@
-{    
+{
     "signup": {
     "first_name": "الاسم الاول",
     "first_name_placeholder": "أدخل الاسم الأول",
@@ -17,6 +17,14 @@
     "cancel": "إلغاء",
     "created_successfully": "تم إنشاء حسابك بنجاح ، يرجى التحقق من بريدك الإلكتروني للحصول على رابط التأكيد",
     "national_id": "الرقم الوطني",
-    "national_id_placeholder": "أدخل الرقم الوطني"
-}
+    "national_id_placeholder": "أدخل الرقم الوطني",
+    "by_clicking_signup_you_agree_to_our":"بالنقر على تسجيل ، فإنك توافق على",
+    "account_created_and_linked_with_uae_pass": "تم إنشاء حسابك بنجاح، وربطه بالهوية الرقمية الخاصة بك",
+    "jobseeker":"باحث عن عمل",
+    "employer":"صاحب عمل",
+     "join_us":"انضم إلينا",
+     "employer_signup_thanks":"شكرا لإنشاء حساب صاحب العمل الخاص بك",
+    "employer_signup_validated":"سيتم التحقق من صحة حسابك في غضون 24 ساعة",
+    "happy_recruiting":"استمتع بالتوظيف",
+    "go_to_landing_page":"انتقل إلى الصفحة المقصودة"}
 }

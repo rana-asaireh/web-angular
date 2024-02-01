@@ -3,7 +3,7 @@
 	[(ngModel)]="editorData"
 	[data]="editorData"
 	(change)="inputChanged($event)"
-	(ready)="onReady($event)"
+	(ready)="onReady()"
 	[readOnly]="isDisabled"
 	(namespaceLoaded)="ckeditorLoaded()"
 >

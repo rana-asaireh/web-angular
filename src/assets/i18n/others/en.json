@@ -1,5 +1,6 @@
 {
     "others": {
+        "invite" : "Invite",
         "create_strong_password": "Create a strong password",
         "strong_password_intro": "Making a strong password is the first step in password security. a strong password is:",
         "strong_password_first_step": "At least 12 characters long but 14 or more is better.",
@@ -97,6 +98,7 @@
         "deleted": "deleted",
         "press_enter_to_add": "Press Enter To Add Value",
         "validation_errors": "Validation Errors",
+        "row": "Row",
         "candidate_search": "Candidate search",
         "share_on_social_media": "Share on social media",
         "more_than_max": "More than {{max}}",
@@ -151,7 +153,13 @@
         "am":"AM",
         "system_expiration_date_msg":"The system will be expired after {{days}} days, and you will not be able to log in to your account.",
         "renew":"Renew",
+        "continue":"Continue",
         "warning": "Warning",
-        "comma":","
+        "comma":",",
+        "reload":"Reload",
+        "permissions_change":"Your permissions was changed please reload",
+        "data_not_allowed": "The data you are trying to enter is not allowed",
+        "switch_to_jobseeker" :"Swtich to Jobseeker",
+        "switch_to_admin" :"Switch to Admin"
     }
 }

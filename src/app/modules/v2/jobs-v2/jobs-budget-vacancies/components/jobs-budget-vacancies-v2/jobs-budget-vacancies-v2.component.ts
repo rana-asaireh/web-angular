@@ -18,7 +18,6 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { ToastService } from '@shared/services/toast/toast.service';
 import { jobsBudgetVacanciesSchema } from 'src/app/modules/v2/search/schemas/jobs-budget-vacancies-schema';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
@@ -26,6 +25,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { Option } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -35,11 +35,12 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
-	jobPostList: any = {};
+	jobPostList: any;
 	form: FormGroup = new FormGroup({});
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
 	selectedOrgStructId = '';
+	currentOrgStructureOption: Option | undefined;
 	received = false;
 	params: any = {};
 	selectedJobs: string[] = [];
@@ -85,11 +86,9 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		private route: ActivatedRoute,
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private orgStructureService: OrgStructureService,
 	) {}
 
 	ngOnInit(): void {
-		this.loadOrganizationStructures();
 		this.getWebsiteSettings();
 	}
 
@@ -112,31 +111,54 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 			if (this.activatedRoute.snapshot.queryParams?.suggested) {
 				this.jobType.answer = ['suggested'];
 			}
-
+			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			//  #TODO: as discussed with business , we'll remove the comment in case of client report
+			// this.loadOrganizationStructures();
 			this.loadPosts();
 		});
 	}
-
-	loadOrganizationStructures(page = 1, keepOldValues = false): void {
-		if (!this.isOrgStructureLastPage) {
-			this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
-				if (keepOldValues) {
-					data.docs.forEach(field => {
-						this.userOrgStructures?.push(field);
-					});
-				} else {
-					this.userOrgStructures = data.docs;
-				}
-				if (data?.hasNextPage) {
-					this.CURRENT_PAGE = data?.nextPage;
-				} else {
-					this.isOrgStructureLastPage = true;
-				}
-				this.initUserOrgStructuresDropdown();
-			});
-		}
-	}
+	//  #TODO: as discussed with business , we'll remove the comment in case of client report
+	// loadOrganizationStructures(page = 1, keepOldValues = false): void {
+	// 	if (!this.isOrgStructureLastPage) {
+	// 		this.orgStructureService.getCurrentUserOrgStructures({ page }).subscribe(data => {
+	// 			if (keepOldValues) {
+	// 				data.docs.forEach(field => {
+	// 					this.userOrgStructures?.push(field);
+	// 				});
+	// 			} else {
+	// 				this.userOrgStructures = data.docs;
+	// 			}
+	// 			if (data?.hasNextPage) {
+	// 				this.CURRENT_PAGE = data?.nextPage;
+	// 			} else {
+	// 				this.isOrgStructureLastPage = true;
+	// 			}
+	// 			if (
+	// 				this.selectedOrgStructId &&
+	// 				!this.userOrgStructures.some(orgStructure => {
+	// 					return orgStructure._id === this.selectedOrgStructId;
+	// 				})
+	// 			) {
+	// 				this.orgStructureService.getItem(this.selectedOrgStructId).subscribe(
+	// 					orgStructure => {
+	// 						this.currentOrgStructureOption = {
+	// 							id: -1,
+	// 							key: orgStructure._id,
+	// 							value: orgStructure.name,
+	// 						};
+	// 						this.initUserOrgStructuresDropdown();
+	// 					},
+	// 					() => {
+	// 						this.initUserOrgStructuresDropdown();
+	// 					},
+	// 				);
+	// 			} else {
+	// 				this.initUserOrgStructuresDropdown();
+	// 			}
+	// 		});
+	// 	}
+	// }
 
 	jobTypeChanged(event: any): void {
 		const queryParams = { ...this.route.snapshot.queryParams };
@@ -159,25 +181,29 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	}
 
 	initRoles(): void {
+		const isSuperAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteManager = this.currentUserService.isSiteManager();
 		this.canCreate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			isSuperAdmin ||
+			isSiteManager;
 
 		this.canUpdate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			isSuperAdmin ||
+			isSiteManager;
 
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			isSuperAdmin ||
+			isSiteManager;
 
 		this.canSuggest =
 			this.websiteSettings.hiring_manager_suggesting_job &&
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-				this.currentUserService.isSuperAdmin());
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) || isSuperAdmin || isSiteManager);
 
 		this.canSeeVacancyDropDown =
 			this.websiteSettings.hiring_manager_suggesting_job &&
@@ -195,13 +221,14 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 					value: value.name,
 				};
 			}),
-			value: this.selectedOrgStructId || '',
+			value: this.selectedOrgStructId || null,
+			config: { currentOption: this.currentOrgStructureOption },
 		});
 		this.form.addControl(
 			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
 			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
 		);
-		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || '');
+		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || null);
 		this.ref.detectChanges();
 	}
 
@@ -255,19 +282,19 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 		scrollTo();
 	}
 
-	orgStructureChange(event: any): void {
-		this.params = [];
-		if (event.id === undefined) {
-			this.selectedOrgStructId = '';
-		} else {
-			this.selectedOrgStructId = event.id;
-		}
-		this.filtersV2Service.submitSearch({ key: 'org', value: this.selectedOrgStructId });
-	}
+	//  #TODO: as discussed with business , we'll remove the comment in case of client report
+	// orgStructureChange(event: any): void {
+	// 	this.params = [];
+	// 	if (event.id === undefined) {
+	// 		this.selectedOrgStructId = '';
+	// 	} else {
+	// 		this.selectedOrgStructId = event.id;
+	// 	}
+	// 	this.filtersV2Service.submitSearch({ key: 'org', value: this.selectedOrgStructId });
+	// }
 
 	resetFormData(): void {
 		this.params = [];

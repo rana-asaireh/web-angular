@@ -94,7 +94,8 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		// this will show actions depends on job status
 		this.actions = this.jobPostListService.receivedJobActions;
 		this.actions = this.actions.filter(
-			(action: { key: string }) => action.key !== JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
+			(action: { key: string }) =>
+				![JOB_POST_ITEM_ACTIONS.PUBLISH_JOB, JOB_POST_ITEM_ACTIONS.RECEIVE_DETAILS].includes(action.key),
 		);
 		this.actions.push({
 			key: JOB_POST_ITEM_ACTIONS.EXPORT_JOB,
@@ -133,7 +134,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			if (
 				action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB &&
 				this.AssignRecruiterWebSettingEnabled &&
-				(this.currentUserCanAssignRecruiter || this.currentUserService.isSuperAdmin()) &&
+				(this.currentUserCanAssignRecruiter ||
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isSiteEmployer()) &&
 				(this.selectedCount || this.selectedJobPostList.length || this.allSelected)
 			) {
 				this.openAddRecruiterModal(action);
@@ -157,7 +160,10 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		if (this.selectedCount && !this.selectedJobPostList.length && !this.allSelected) {
 			this.prepareJobList();
 		}
-		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, { centered: true });
+		this.addRecruiterModalRef = this.modalService.open(AddRecruiterModalComponent, {
+			centered: true,
+			backdrop: 'static',
+		});
 		this.addRecruiterModalRef.componentInstance.jobPostList = this.selectedJobPostList;
 		this.addRecruiterModalRef.componentInstance.bulkApprove = true;
 		this.addRecruiterModalRef.componentInstance.selectAllJobs = this.allSelected;
@@ -260,7 +266,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 		this.selectedJobPostList = [];
 		this.selectedJobs = [];
 		this.jobPostList.forEach((job: JobPost) => {
-			if (event && job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING) {
+			if (event && job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING) {
 				this.selectedJobPostList.push(job);
 				job.jobSelected = event;
 				this.selectedJobs.push(job._id);
@@ -282,7 +288,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	setAllSelected(): void {
 		// set all jobs with status Request pending as selected by default if use click on select all pages
 		this.jobPostList
-			?.filter((job: JobPost) => job.latest_status.status.name === JOB_STATUS.REQUESTED_PENDING)
+			?.filter((job: JobPost) => job?.latest_status?.status?.name === JOB_STATUS.REQUESTED_PENDING)
 			.map((job: JobPost) => (job.jobSelected = true));
 	}
 

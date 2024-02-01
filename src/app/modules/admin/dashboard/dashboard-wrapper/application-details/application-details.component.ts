@@ -10,6 +10,8 @@ import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { StagesBuilderService } from '../../../stages-builder/stages-builder.service';
 import { DashboardService } from '../../service/dashboard.service';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-application-details',
@@ -19,6 +21,7 @@ import { DashboardService } from '../../service/dashboard.service';
 export class ApplicationDetailsComponent implements OnChanges {
 	@Input() stagesCount!: FunnelAnalytics[] | undefined;
 	@Input() dashboardFormGroup!: FormGroup;
+	@Input() dashboardFilterQueryString = '';
 	@Input() websiteSettings!: WebsiteSettings;
 	modal!: NgbModalRef;
 	pagination = getPaginationInitials();
@@ -63,7 +66,7 @@ export class ApplicationDetailsComponent implements OnChanges {
 	}
 
 	loadStagesCount(): void {
-		const urlParameters = this.dashboardService.generateQueryString(this.dashboardFormGroup);
+		const urlParameters = new URLSearchParams(this.dashboardFilterQueryString);
 		urlParameters.set('stage_template', this.dashboardFormGroup.value.application_stage_template || '');
 		this.dashboardService.getFunnelAnalytics(urlParameters.toString()).subscribe(data => {
 			data.shift();
@@ -73,21 +76,36 @@ export class ApplicationDetailsComponent implements OnChanges {
 
 	openApplicationsModal(stage: FunnelAnalytics): void {
 		this.modal = this.dashboardService.openJobApplicationsModal(stage.name as string);
+		this.modal.componentInstance.dashboardFilterQueryString = this.dashboardFilterQueryString;
+		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
+		this.modal.componentInstance.paramInput = { stage: stage._id as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
-		this.loadApplications({ stage: stage._id as string });
+		this.loadApplications({
+			stage: stage._id as string,
+			stage_template: this.dashboardFormGroup.value.application_stage_template,
+		});
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
-			this.loadApplications({ stage: stage._id as string, page: event?.[0] || 1 });
+			this.loadApplications({
+				stage: stage._id as string,
+				page: event?.[0] || 1,
+				email: event?.[1] || '',
+				stage_template: this.dashboardFormGroup.value.application_stage_template,
+			});
 		});
 		this.modal.componentInstance.searchChanged.subscribe((search: string) => {
-			this.loadApplications({ stage: stage._id as string, page: 1, email: search });
+			this.loadApplications({
+				stage: stage._id as string,
+				page: 1,
+				email: search,
+				stage_template: this.dashboardFormGroup.value.application_stage_template,
+			});
 		});
 	}
 
-	loadApplications(params: { stage: string; page?: number; email?: string }): void {
-		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.dashboardFormGroup);
+	loadApplications(params: { stage: string; page?: number; email?: string; stage_template?: string }): void {
 		this.modal.componentInstance.loading = true;
 		this.dashboardService
-			.getApplicationsDetails(params, dashboardFilterQueryString.toString())
+			.getApplicationsDetails(objectWithoutNullableDataV2(params), this.dashboardFilterQueryString)
 			.subscribe((data: ElasticResponse) => {
 				if (this.modal) {
 					this.modal.componentInstance.rows = this.dashboardService.mapApplicationsToDashboardColumns(data);

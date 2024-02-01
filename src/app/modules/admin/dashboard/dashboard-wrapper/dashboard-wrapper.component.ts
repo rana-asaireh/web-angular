@@ -308,6 +308,7 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	openRjectedOffersModal(): void {
 		this.modal = this.dashboardService.openRejectedOffersModal();
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.dashboardFilterQueryString = this.searchQuery;
 		this.modal.componentInstance.isShowSearchInput = false;
 		this.loadRejectedOffers({ page: 1 });
 		this.modal.componentInstance.searchButtonClicked.subscribe(
@@ -339,17 +340,18 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
-		const dashboardFilterQueryString = this.dashboardService.generateQueryString(this.formGroup).toString();
 		this.modal.componentInstance.loading = true;
-		this.dashboardService.getRejectedOffersData({ params, dashboardFilterQueryString }).subscribe(data => {
-			if (this.modal) {
-				this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
-				this.modal.componentInstance.loading = false;
-				this.pagination.page = params.page || 1;
-				this.pagination.collectionSize = data.totalDocs;
-				this.pagination.pageSize = 10;
-			}
-		});
+		this.dashboardService
+			.getRejectedOffersData({ params, dashboardFilterQueryString: this.searchQuery })
+			.subscribe(data => {
+				if (this.modal) {
+					this.modal.componentInstance.rows = this.dashboardService.mapRejectedOffersToDashboardColumns(data);
+					this.modal.componentInstance.loading = false;
+					this.pagination.page = params.page || 1;
+					this.pagination.collectionSize = data.totalDocs;
+					this.pagination.pageSize = 10;
+				}
+			});
 	}
 
 	ngOnDestroy(): void {

@@ -45,6 +45,7 @@ export class AgencyDocumentModalComponent implements OnInit {
 		key: 'description',
 		label: 'agency.documents.description',
 	});
+	loading = false;
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -74,14 +75,8 @@ export class AgencyDocumentModalComponent implements OnInit {
 
 	createOrUpdateDocument(): void {
 		this.formGroup.markAllAsTouched();
-		if (this.uploadInProgress) {
-			this.toastService.show(this.translateService.instant('settings.upload_not_done'), {
-				classname: 'bg-danger text-light',
-				delay: TOAST_DEFAULT_DELAY,
-			});
-			return;
-		}
-		if (this.formGroup.valid) {
+		if (this.formGroup.valid && !this.loading && !this.uploadInProgress) {
+			this.loading = true;
 			const data = {
 				file_key: this.formGroup.value.file_key,
 				file_name: this.formGroup.value.file_name,
@@ -89,27 +84,37 @@ export class AgencyDocumentModalComponent implements OnInit {
 				agency: this.agencyId,
 			};
 			if (this.document?._id) {
-				this.agencyService.updateDocument(this.document?._id, data).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('agency.documents.document_updated_successfully'),
-						{
-							delay: TOAST_DEFAULT_DELAY,
-							classname: 'bg-success text-light',
-						},
-					);
-					this.activeModal.close();
-				});
+				this.agencyService.updateDocument(this.document?._id, data).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('agency.documents.document_updated_successfully'),
+							{
+								delay: TOAST_DEFAULT_DELAY,
+								classname: 'bg-success text-light',
+							},
+						);
+						this.activeModal.close();
+					},
+					() => {
+						this.loading = false;
+					},
+				);
 			} else {
-				this.agencyService.createDocument(data).subscribe(() => {
-					this.toastService.show(
-						this.translateService.instant('agency.documents.document_uploaded_successfully'),
-						{
-							delay: TOAST_DEFAULT_DELAY,
-							classname: 'bg-success text-light',
-						},
-					);
-					this.activeModal.close();
-				});
+				this.agencyService.createDocument(data).subscribe(
+					() => {
+						this.toastService.show(
+							this.translateService.instant('agency.documents.document_uploaded_successfully'),
+							{
+								delay: TOAST_DEFAULT_DELAY,
+								classname: 'bg-success text-light',
+							},
+						);
+						this.activeModal.close();
+					},
+					() => {
+						this.loading = false;
+					},
+				);
 			}
 		}
 	}

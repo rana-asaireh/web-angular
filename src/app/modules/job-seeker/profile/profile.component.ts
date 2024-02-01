@@ -73,7 +73,7 @@ export class ProfileComponent implements OnInit {
 										field.children?.forEach((compositeField: DynamicInput) => {
 											if (!compositeField.pre_defined) {
 												customCompositeFields.push(compositeField);
-											} else if (this.fields) {
+											} else if (this.fields && !this.fields[compositeField.key]) {
 												this.fields[compositeField.key] = this.fields[field.key][0][
 													compositeField.key
 												];

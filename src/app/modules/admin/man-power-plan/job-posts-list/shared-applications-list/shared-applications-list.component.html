@@ -2,7 +2,8 @@
 	<hyr-spinner *ngIf="!sharedApplicationsList"></hyr-spinner>
 	<ng-container *ngIf="sharedApplicationsList">
 		<div class="d-flex flex-wrap">
-			<hyr-shared-search-filters [isSharedProfile]="true"> </hyr-shared-search-filters>
+			<hyr-shared-search-filters [isSharedProfile]="true" (exportExcel)="exportExcel()">
+			</hyr-shared-search-filters>
 			<div class="w-100 p-1" *ngIf="sharedApplicationsList">
 				<hyr-shared-application-item
 					[application]="sharedApplication"
@@ -13,13 +14,12 @@
 			</div>
 		</div>
 		<hyr-pagination
-			*ngIf="sharedApplicationsList && sharedApplicationsList.totalPages > 1"
 			(valueChange)="changePage($event)"
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill"
-			[maxSize]="2"
+			[maxSize]="5"
 		></hyr-pagination>
 	</ng-container>
 </div>

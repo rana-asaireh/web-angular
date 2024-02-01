@@ -1,4 +1,4 @@
-import { URL_REGEX } from '@shared/constants/general';
+import { URL_REGEX } from '@shared/constants/regex';
 
 export function lowerCase(str: string): string {
 	return str.toLowerCase();
@@ -152,4 +152,12 @@ export function isURL(url: string): boolean {
 		return !!url.match(isUrl);
 	}
 	return false;
+}
+
+export function capitalizeSentences(sentences: string): string {
+	return sentences
+		.toLowerCase()
+		.split(' ')
+		.map(word => word.charAt(0).toUpperCase() + word.slice(1))
+		.join(' ');
 }

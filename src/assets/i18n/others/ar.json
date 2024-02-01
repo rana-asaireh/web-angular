@@ -94,6 +94,7 @@
         "reset": "إعادة ضبط",
         "deleted": "تم الحذف",
         "validation_errors": "أخطاء التحقق من الصحة",
+        "row": "الصف",
         "candidate_search": "بحث المرشح",
         "share_on_social_media": "البحث عبر وسائل التواصل الإجتماعي",
         "more_than_max": "أكثر من {{max}}",
@@ -143,7 +144,13 @@
         "am":"صباحاً",
         "system_expiration_date_msg":"ستنتهي صلاحية النظام بعد {{days}} أيام ، ولن تتمكن من تسجيل الدخول إلى حسابك.",
         "renew":"تجديد",
+        "continue":"استمرار",
+        "warning": "تنويه",
         "comma":"،",
-        "warning": "تنويه"
+        "reload":"إعادة تحميل",
+        "permissions_change":"تم تغيير أذوناتك الرجاء إعادة التحميل",
+        "data_not_allowed": "البيانات التي تحاول ادخالها غير مسموحة",
+        "switch_to_jobseeker" :"تبديل الى باحث عن العمل",
+        "switch_to_admin" :"تبديل الى المسؤول"
     }
 }

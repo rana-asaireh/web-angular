@@ -23,7 +23,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
+import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
@@ -50,7 +50,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	numberOfDaysOpen = 0;
 	agenciesString = '';
 	document = document;
-	lastStage = '';
+	lastStageName = '';
 	canSeeApplications = false;
 	lang!: string;
 	constructor(
@@ -72,22 +72,25 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.calculateNumberOfDayOpen();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.init();
-		this.lastStage =
-			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.jobPost.currentValue) {
-			this.lastStage =
-				simpleChanges.jobPost.currentValue.stages_clone?.find(
-					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,
-				)?.name || '';
+			this.lastStageName = this.getLastStageName(this.jobPost);
 		}
+	}
+
+	getLastStageName(jobPost: JobPost): string {
+		const lastStage = jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id);
+		return lastStage?.[this.lang]?.name || lastStage?.name || '';
 	}
 
 	init(): void {
 		this.getStatus();
 		this.actions = this.jobPostListService.filterActionsBasedOnJobPostStatus(this.status?.name);
+		if (!this.currentUserService.isDefaultSystem()) {
+			this.actions = this.actions.filter(action => action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY);
+		}
 		this.canShareJob();
 		this.canCopyJob();
 		this.agenciesString = this.getAgenciesString(this.jobPost);
@@ -195,7 +198,14 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	performAction(action: any): void {
 		if (action.key === JOB_POST_ITEM_ACTIONS.DETAILS) {
-			this.showDetails();
+			if (
+				this.websiteSettings?.show_full_job_details &&
+				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER)
+			) {
+				this.openJobPostSubmit();
+			} else {
+				this.showDetails();
+			}
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB) {
 			this.openExpiryDateModal(action);
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.MODIFY_JOB) {
@@ -221,10 +231,23 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		const params = {
 			job_post: this.jobPost._id,
 		};
-		this.talentAcquisitionService.exportApplications(params).subscribe((data: { file_key: string }) => {
-			const fileName = data.file_key.split('_').splice(-1).join('_');
-			downloadFile(apiPaths.files.getFile.replace('{file_key}', data.file_key), fileName);
-		});
+		this.talentAcquisitionService.exportApplications(params).subscribe(
+			() => {
+				this.toastService.show(
+					this.translate.instant('man_power_plan.the_application_list_report_will_be_sent_to_your_email'),
+					{
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					},
+				);
+			},
+			() => {
+				this.toastService.show(this.translate.instant('man_power_plan.the_application_list_report_failed'), {
+					classname: 'bg-danger text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				});
+			},
+		);
 	}
 
 	generateReport(): void {
@@ -356,6 +379,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		if (
 			this.currentUserService.isHiringManager() &&
 			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isSiteEmployer() &&
 			!this.websiteSettings?.edit_job_on_request
 		) {
 			this.actions = this.actions.filter((action: JobAction) => {

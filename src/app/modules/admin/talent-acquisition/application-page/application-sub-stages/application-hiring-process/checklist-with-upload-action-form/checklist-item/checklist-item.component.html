@@ -92,7 +92,8 @@
 						editableMode &&
 						enabledChecklistItem &&
 						item.input_definition?.type === DYNAMIC_DOCUMENT &&
-						(!item.input_definition?.is_hospital || itemValue?.hospital)
+						(!item.input_definition?.is_hospital || itemValue?.hospital) &&
+						canDoActionOnJobApplication
 					"
 					classes="btn-primary mx-1"
 					(clicked)="openDynamicDocumentModal()"
@@ -220,7 +221,7 @@
 		</label>
 	</div>
 </ng-container>
-<div class="mt-2" *ngIf="isShowApprovers()">
+<div class="mt-2" *ngIf="this.itemValue && this.currentUserObject?.type !== USER_TYPES.JOB_SEEKER && haveApprovers">
 	<hyr-button
 		label="talent_acquisition.show_approvers"
 		classes="mx-1 btn-primary"

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
@@ -17,6 +17,9 @@ import { ALERT_TYPE } from '@shared/constants/alert';
 import { DictionaryLanguage } from '@shared/models/dictionary.model';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ThemeService } from '../../../settings/theme/theme.service';
+import { Theme } from '@shared/models/theme.model';
+import { LogoTheme } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -34,17 +37,18 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		email_variables: [],
 		email_enabled: true,
 	};
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() alertType = ALERT_TYPE.EMAIL;
 	@Input() dictionaryLanguages: DictionaryLanguage[] = [];
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
 	@Input() selectedLanguage!: string;
 	@Output() selectedLanguageChange = new EventEmitter<string>();
-	formGroup: FormGroup = new FormGroup({});
 	isDelayShown?: Boolean;
 	editorContent = '';
 	canUpdate = false;
 	emailTemplateVariables: string[] = [];
+	logo!: LogoTheme;
 	subject: InputBase<string> = new TextBox({
 		key: 'subject',
 		label: 'settings.email_templates.subject',
@@ -95,14 +99,22 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		private translateService: TranslateService,
 		private alertTemplatesService: AlertTemplatesService,
 		private toastService: ToastService,
+		private themeService: ThemeService,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
+		this.getThemesSetting();
 		this.initForm();
 		if (this.templateData) {
 			this.fillFormData();
 		}
+	}
+
+	getThemesSetting(): void {
+		this.themeService.themeObservable$.subscribe((data: Theme) => {
+			this.logo = data.logo;
+		});
 	}
 
 	initRoles(): void {
@@ -154,14 +166,18 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	ngOnChanges(): void {
-		this.fillFormData();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.templateData?.currentValue || changes.selectedLanguage?.currentValue) {
+			this.fillFormData();
+		}
 	}
 
 	fillFormData(): void {
 		this.formGroup.controls.subject?.patchValue(
 			this.templateData?.translations?.[this.selectedLanguage]?.subject || '',
 		);
+		this.formGroup.controls.name?.patchValue(this.templateData?.name);
+		this.formGroup.controls.action?.patchValue(this.templateData?.action);
 		this.formGroup.controls.email_enabled?.patchValue(!!this.templateData.email_enabled);
 		this.formGroup.controls.notification_title?.patchValue(this.templateData.notification_title);
 		this.formGroup.controls.notification_enabled?.patchValue(!!this.templateData.notification_enabled);
@@ -179,7 +195,16 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	}
 
 	preview(): void {
-		this.previewEmailClicked.emit();
+		this.previewEmailClicked.emit({
+			...this.templateData,
+			translations: {
+				...this.templateData.translations,
+				[this.selectedLanguage]: {
+					content: this.editorContent,
+					subject: this.formGroup.controls.subject?.value,
+				},
+			},
+		});
 	}
 
 	resetEmailTemplate(): void {
@@ -241,6 +266,10 @@ export class EditorFormComponent implements OnInit, OnChanges {
 				content: this.editorContent,
 				subject: this.formGroup.controls.subject?.value,
 			};
+			if (!this.templateData._id) {
+				updateData.content = this.editorContent;
+				updateData.subject = this.formGroup.controls.subject?.value;
+			}
 			updateData.delay = this.delayEnabledToggle.value ? this.formGroup.controls.delay?.value : null;
 		}
 		this.formSubmitted.emit(updateData);

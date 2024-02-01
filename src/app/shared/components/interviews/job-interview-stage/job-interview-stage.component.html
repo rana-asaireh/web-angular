@@ -1,5 +1,5 @@
 <div class="row no-gutters" *ngIf="interview">
-	<div class="col-md-5">
+	<div class="col-md-6">
 		<h6>{{ 'job_seeker.interview_details' | translate }}</h6>
 		<ul class="list-unstyled fs-14">
 			<li class="mb-1" *ngIf="interview.type === interviewTimeType.FIXED">
@@ -10,7 +10,7 @@
 				{{ 'job_seeker.interview_time' | translate }}:
 				{{ interview.details.time | localizedDate: 'h:mm a':'GMT' + timeZoneOffset }}
 				- {{ interviewEndTime | localizedDate: 'h:mm a':'GMT' + timeZoneOffset }} ({{
-					interview.details.timezone
+					translateTimeZone(interview.details.timezone)
 				}})
 			</li>
 			<li class="mb-1">

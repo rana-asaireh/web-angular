@@ -14,6 +14,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ChecklistWithUploadModalComponent } from '../../application-page/application-sub-stages/application-hiring-process/checklist-with-upload-action-modal/checklist-with-upload-action-modal.component';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 
 @Component({
 	selector: 'hyr-applicant-card',
@@ -22,7 +23,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 })
 export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() applicantData!: Applicant;
-	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
@@ -35,8 +35,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
-	@Output() candidateMovedToNextStage = new EventEmitter();
 	@ViewChild('addTagModal') addTagModal: any;
+	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
 	hasPendingInterview = false;
@@ -52,6 +52,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private router: Router,
@@ -59,18 +61,22 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		private talentAcquisitionService: TalentAcquisitionService,
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
+		private tagsService: TagsService,
 	) {}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
 		this.canViewApplicantDetails =
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS);
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION);
 		if (this.applicantData.interview_slot_object?.stage === this.applicantData.current_stage.stage?._id) {
 			this.hasPendingInterview = true;
 		}
@@ -80,7 +86,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	canAddtags(): boolean {
 		return (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		);
@@ -130,27 +137,11 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		}
 		return false;
 	}
-	concatenateTags($event: any): void {
+
+	generateTags($event: any): void {
 		this.isTagSubmitButtonDisabled = true;
-		if ($event.tags.length) {
-			$event.tags = $event.tags.map((tag: any) => {
-				if (typeof tag === 'string') {
-					return { name: tag };
-				}
-				return {
-					name: tag?.label,
-				};
-			});
-		}
-
-		const oldTags = this.applicantData.jobseeker?.tags?.map((tag: Tag) => {
-			return {
-				name: tag.name,
-			};
-		});
-
-		const newTags = $event.tags ? [...$event.tags] : [];
-		this.submitTags([...oldTags, ...newTags]);
+		const tags = this.tagsService.generateTags($event);
+		this.submitTags(tags);
 	}
 
 	submitTags(tags: any): void {

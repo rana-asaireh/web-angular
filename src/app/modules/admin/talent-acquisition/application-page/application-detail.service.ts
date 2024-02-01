@@ -10,11 +10,26 @@ import { JobOffer } from '@shared/models/applicant';
 import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
 
+import { TranslateService } from '@ngx-translate/core';
+import { Stage } from '@shared/models/stages.model';
 @Injectable({
 	providedIn: 'root',
 })
 export class ApplicationDetailService {
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {}
+	constructor(
+		private http: HttpClient,
+		private currentUserService: CurrentUserService,
+		private translationService: TranslateService,
+	) {}
+
+	getCurrentStageName(stages_clone: Stage[], id: string): string {
+		const currentStageClone = stages_clone?.find(stage => stage._id === id);
+		return (
+			currentStageClone?.translations?.[this.currentUserService.getCurrentLanguage()?.toUpperCase()]?.name ||
+			currentStageClone?.name ||
+			this.translationService.instant('job_seeker.offer')
+		);
+	}
 
 	/**
 	 * get offer letters list
@@ -121,6 +136,7 @@ export class ApplicationDetailService {
 		currentStageId: string,
 		active: boolean = true,
 		withDeleted: boolean = false,
+		sort?: string,
 	): Observable<any> {
 		return this.http.get<HiringOfferModel[]>(
 			apiPaths.admin.talentAcquisition.getApplicationOffersHistory.replace('{id}', applicationId),
@@ -128,6 +144,7 @@ export class ApplicationDetailService {
 				params: {
 					stage: currentStageId,
 					active,
+					...(sort && { sort }),
 					with_deleted: withDeleted,
 				},
 			},
