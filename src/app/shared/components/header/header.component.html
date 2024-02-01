@@ -1,6 +1,13 @@
 <div *ngIf="isShowSystemExpirationDateMsg" class="w-100 text-center bg-warning text-white p-3 fs-14">
 	{{ 'others.system_expiration_date_msg' | translate: { days: systemRemainingDays } }}
 </div>
+<hyr-button
+	class="d-flex d-lg-none w-100"
+	[block]="true"
+	label="others.switch_to_classic_ui"
+	type="btn-primary"
+	(clicked)="switchToOldDesign()"
+></hyr-button>
 <nav class="py-2 nav-container" [ngClass]="[isFlat ? '' : 'border-bottom']">
 	<div class="d-flex justify-content-between align-items-center w-100">
 		<div class="d-flex align-items-center gap-2 logo-container" [ngClass]="isFlat ? '' : 'px-3'">
@@ -50,6 +57,12 @@
 				></hyr-button>
 			</div>
 			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
+			<hyr-button
+				class="d-none d-lg-flex px-2"
+				label="others.switch_to_classic_ui"
+				type="btn-primary"
+				(clicked)="switchToOldDesign()"
+			></hyr-button>
 		</div>
 	</div>
 	<hyr-notification-panel
