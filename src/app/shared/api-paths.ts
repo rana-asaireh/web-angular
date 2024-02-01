@@ -730,7 +730,7 @@ export const apiPaths = {
 		getTheme: environment.apiPath + '/theme-settings/',
 		getWebsiteSettings: environment.apiPath + '/settings',
 		updateWebsiteSettings: environment.apiPath + '/website-settings/site-settings',
-		currentCountryLookup: `https://ipinfo.io`,
+		currentCountryLookup: environment.apiPath + '/ipinfo',
 	},
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,

@@ -12,7 +12,7 @@ export class PhoneInputService {
 	constructor(private http: HttpClient) {}
 
 	lookupCurrentCountry(): Observable<any> {
-		return this.http.get(`${apiPaths.settings.currentCountryLookup}`, {
+		return this.http.get(apiPaths.settings.currentCountryLookup, {
 			params: {
 				[SUPPRESS_ERRORS_FLAG]: 'true',
 			},
