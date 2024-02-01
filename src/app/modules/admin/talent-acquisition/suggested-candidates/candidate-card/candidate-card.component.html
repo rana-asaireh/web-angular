@@ -54,7 +54,11 @@
 					{{ 'job_seeker.last_seen' | translate }}:
 					{{ profile?.last_login_date | localizedDate: 'd MMM, y' }}
 				</span>
-				<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body" *ngIf="profile.uploaded_by">
+
+				<span
+					class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body"
+					*ngIf="profile.uploaded_by && !websiteSettings.multi_employer_enabled"
+				>
 					<span>
 						{{
 							'talent_acquisition.' + (profile.uploaded_by.is_internal ? 'internal' : 'external')

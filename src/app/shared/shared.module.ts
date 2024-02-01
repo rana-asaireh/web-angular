@@ -53,7 +53,6 @@ import { WizardNumberComponent } from './components/wizard-number/wizard-number.
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 import { AgePipe } from './pipes/age.pipe';
 import { PeriodPipe } from './pipes/period.pipe';
-import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
@@ -120,6 +119,7 @@ import { SignatureFormComponent } from '../modules/admin/talent-acquisition/appl
 import { MultiFactorAuthenticationEmailModalComponent } from './components/multi-factor-authentication-email-modal/multi-factor-authentication-email-modal.component';
 import { TextTimerComponent } from './components/text-timer/text-timer.component';
 import { CopyComponent } from './components/copy/copy.component';
+import { ReloadModalComponent } from './components/reload-modal/reload-modal.component';
 import { HtmlPreviewComponent } from './components/html-preview/html-preview.component';
 import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
 import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
@@ -165,7 +165,6 @@ const components = [
 	PeriodPipe,
 	ColoredArrowStepperComponent,
 	AgePipe,
-	JobPostAccordionContentComponent,
 	WizardNumberComponent,
 	DegreeLevelComponent,
 	RatingComponent,
@@ -231,6 +230,7 @@ const components = [
 	MultiFactorAuthenticationEmailModalComponent,
 	TextTimerComponent,
 	CopyComponent,
+	ReloadModalComponent,
 	HtmlPreviewComponent,
 	WildSliderComponent,
 ];

@@ -134,7 +134,9 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 			if (
 				action.key === JOB_POST_ITEM_ACTIONS.APPROVE_JOB &&
 				this.AssignRecruiterWebSettingEnabled &&
-				(this.currentUserCanAssignRecruiter || this.currentUserService.isSuperAdmin()) &&
+				(this.currentUserCanAssignRecruiter ||
+					this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isSiteEmployer()) &&
 				(this.selectedCount || this.selectedJobPostList.length || this.allSelected)
 			) {
 				this.openAddRecruiterModal(action);

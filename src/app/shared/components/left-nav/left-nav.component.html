@@ -18,6 +18,7 @@
 					section.icon &&
 					section.userType === userType &&
 					section.hasPermission &&
+					isSomeChildrenHavePermission({ section }) &&
 					(websiteSettings.hide_jobs_from_candidate_side ? section.link !== '/job-seeker/jobs' : true)
 				"
 				(click)="activateSection(section)"

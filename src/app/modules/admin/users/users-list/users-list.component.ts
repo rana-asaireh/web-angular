@@ -64,6 +64,7 @@ export class UsersListComponent implements OnInit {
 		},
 	];
 	currentLang!: string;
+	isSiteManager = false;
 	constructor(
 		private usersService: UsersService,
 		public modalService: NgbModal,
@@ -95,6 +96,7 @@ export class UsersListComponent implements OnInit {
 		});
 		this.initRoles();
 		this.currentLang = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
+		this.isSiteManager = this.currentUserService.isSiteManager();
 	}
 
 	setExtraFiltersValues(param: Params): void {
@@ -123,6 +125,10 @@ export class UsersListComponent implements OnInit {
 				this.loaded = true;
 				this.loading = false;
 				this.usersList = res;
+				const currentUserId = this.currentUserService.getUserData().user?._id;
+				this.usersList.docs?.forEach((user: User) => {
+					user.fixed_user = user.fixed_user || user._id === currentUserId;
+				});
 				this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
 				this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 			},

@@ -28,10 +28,10 @@ export class SharedOfferActionsListComponent implements OnInit {
 	acceptOfferModalReference: NgbModalRef | null = null;
 	canAcceptRejectOffer: boolean[][] = [];
 	offerIdToBeAcceptedOrRejected = '';
-	isSuperAdmin = false;
 	formGroup = new FormGroup({});
 	OfferStatus = SHARED_ITEM_STATUS;
 	param: SharedFilter = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
+	isSiteEmployer = false;
 	constructor(
 		private applicationDetailService: ApplicationDetailService,
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -64,7 +64,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 			this.getSharedOffersList(this.param);
 		});
 		this.currentUserId = this.userService.getUserData().user._id;
-		this.isSuperAdmin = this.userService.isSuperAdmin();
 	}
 
 	getWebsiteSettings(): void {

@@ -1,8 +1,8 @@
 import { Translation } from '@shared/models/translations.model';
 import { Agency } from './agency.model';
 import { OrgStructure } from './org-structure';
+import { Employer, EmployerCompany } from './employer.model';
 import { Admin } from './admin.model';
-
 export interface User {
 	roles: Role[];
 	full_name?: string;
@@ -40,9 +40,21 @@ export interface User {
 	multi_factor_authentication_enabled: boolean;
 	job_title?: string;
 	microsoft_authentication?: MicrosoftUserAuthentication;
+	employer_info?: Employer;
+	is_site_manager: boolean;
 	uae_pass_profile_id?: string;
 	is_user_switched?: boolean;
 	fixed_user?: boolean;
+	employer?: {
+		employer_info: Omit<Employer, 'employer_company'>;
+	};
+	system_type: string;
+	multi_employer_enabled: boolean;
+	activated?: boolean;
+	address_line_1?: string;
+	address_line_2?: string;
+	p_o_box?: string;
+	employer_company?: EmployerCompany;
 }
 export interface UsersList {
 	docs?: User[];

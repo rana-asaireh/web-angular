@@ -1,7 +1,7 @@
-<div class="d-flex p-3 align-items-center card-container">
+<div class="d-flex p-3 align-items-center card-container" [ngClass]="[backgroundColor]">
 	<span class="material-icons" *ngIf="icon">{{ icon }}</span>
 	<div class="d-flex flex-column ml-3 {{ classes || '' }}">
-		<span>{{ title }}</span>
+		<span>{{ title | translate }}</span>
 		<hyr-skeleton-loader *ngIf="count === undefined"></hyr-skeleton-loader>
 		<span *ngIf="count !== undefined" class="fs-22 text-primary">{{ count }}</span>
 	</div>

@@ -102,6 +102,9 @@ ngb-pagination {
 .bg-light-blue-300 {
 	background-color: $light-blue-300;
 }
+.bg-light-grey {
+	background-color: $light-grey;
+}
 
 .cursor-pointer {
 	cursor: pointer;
@@ -284,6 +287,10 @@ ngb-pagination {
 
 .fit-height-content {
 	height: fit-content;
+}
+
+.fit-width-content {
+	width: fit-content;
 }
 
 .marker {

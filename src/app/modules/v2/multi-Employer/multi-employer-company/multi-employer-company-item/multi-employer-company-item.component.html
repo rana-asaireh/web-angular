@@ -1,0 +1,81 @@
+<div class="mb-2 bg-white p-3 rounded-lg">
+	<div class="d-flex justify-content-between border-bottom pb-3 mb-3 no-gutters">
+		<div class="col-6 border-right">
+			<div class="mb-2">
+				<img class="primary-radius profile-image" *ngIf="profileImage" [src]="profileImage" />
+				<div
+					*ngIf="!profileImage"
+					class="d-flex justify-content-center align-items-center primary-border primary-radius py-3 profile-image"
+				>
+					<span class="rounded-circle text-primary fs-50 text-center material-icons"> apartment </span>
+				</div>
+			</div>
+			<div class="font-weight-bold text-dark">
+				{{ 'multi_employer.company_name_details' | translate }}
+			</div>
+			<div>{{ employerData?.employer_info?.employer_company?.name }}. {{ city }}, {{ country }}</div>
+
+			<div class="my-1">
+				<div class="font-weight-bold text-dark">{{ 'fields_list.establishment_date' | translate }}</div>
+				<div *ngIf="employerData?.employer_info?.employer_company?.establishment_date">
+					{{ employerData?.employer_info?.employer_company?.establishment_date | localizedDate: 'd MMMM, y' }}
+				</div>
+			</div>
+			<div class="d-flex flex-column">
+				<span class="font-weight-bold text-dark">{{ 'multi_employer.contact_person' | translate }}</span>
+				<span>{{ employerData?.full_name }}</span>
+				<span>{{ employerData?.email }}</span>
+				<span>{{ employerData?.phone_number }}</span>
+			</div>
+		</div>
+		<div class="col-6 px-3">
+			<div class="font-weight-bold text-dark">{{ 'multi_employer.employer_status' | translate }}</div>
+			<div [ngClass]="[employerData?.employer_info?.activated ? 'text-success' : 'text-danger']">
+				{{
+					(employerData?.employer_info?.activated ? 'multi_employer.active' : 'multi_employer.inactive')
+						| translate
+				}}
+			</div>
+
+			<div class="font-weight-bold text-dark">{{ 'multi_employer.publish_status' | translate }}</div>
+			<div [ngClass]="[publishJobWithoutApproval ? 'text-success' : 'text-danger']">
+				{{ (publishJobWithoutApproval ? 'multi_employer.active' : 'multi_employer.inactive') | translate }}
+			</div>
+
+			<div class="my-2">
+				<div class="font-weight-bold text-dark">{{ 'multi_employer.search_status' | translate }}</div>
+				<div [ngClass]="[abilityToSearchJobSeekers ? 'text-success' : 'text-danger']">
+					{{ (abilityToSearchJobSeekers ? 'multi_employer.active' : 'multi_employer.inactive') | translate }}
+				</div>
+			</div>
+
+			<div class="font-weight-bold text-dark">{{ 'multi_employer.tag_status' | translate }}</div>
+			<div [ngClass]="[abilityToCreateTags ? 'text-success' : 'text-danger']">
+				{{ (abilityToCreateTags ? 'multi_employer.active' : 'multi_employer.inactive') | translate }}
+			</div>
+
+			<div *ngIf="this.websiteSettings?.career_fair_enabled" class="font-weight-bold text-dark">
+				{{ 'multi_employer.career_fair_status' | translate }}
+			</div>
+			<div
+				*ngIf="this.websiteSettings?.career_fair_enabled"
+				[ngClass]="[careerFairFeatureEnabled ? 'text-success' : 'text-danger']"
+			>
+				{{ (careerFairFeatureEnabled ? 'multi_employer.active' : 'multi_employer.inactive') | translate }}
+			</div>
+		</div>
+	</div>
+
+	<div class="d-flex">
+		<hyr-button
+			*ngFor="let action of actions"
+			class="mr-2"
+			[label]="'multi_employer.' + action.key"
+			type="button"
+			[disabled]="action.disabled || isLoading"
+			(clicked)="openActionsModal({ actionKey: action.key })"
+			[classes]="action.buttonType + ' btn-sm'"
+		>
+		</hyr-button>
+	</div>
+</div>

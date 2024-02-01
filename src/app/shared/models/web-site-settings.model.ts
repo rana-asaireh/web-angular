@@ -112,6 +112,7 @@ export interface WebsiteSettings {
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
+	multi_employer_enabled: boolean;
 	uae_pass_settings?: ServiceProvider;
 	hide_evaluation_question_weight: boolean;
 	upload_cv_years_of_experience_required: boolean;
@@ -129,6 +130,7 @@ export interface WebsiteSettings {
 	hide_my_jobs_from_candidate_side: boolean;
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
+	ai_powered_cv_download: boolean;
 	outlook_provider_url: string;
 }
 

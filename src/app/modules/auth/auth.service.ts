@@ -151,6 +151,9 @@ export class AuthService {
 		);
 	}
 
+	signupEmployer(params: any): Observable<any> {
+		return this.http.post(apiPaths.auth.signupEmployer, params);
+	}
 	// TODO:: this should be moved to the new registration form module after finishing it
 	/**
 	 * Get registration form data

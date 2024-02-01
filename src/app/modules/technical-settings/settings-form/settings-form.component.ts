@@ -41,7 +41,7 @@ import { User } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RenewModalComponent } from './renew-modal/renew-modal.component';
 import spacetime from 'spacetime';
-
+import { ModalComponent } from '@shared/components/modal/modal.component';
 @Component({
 	selector: 'hyr-settings-form',
 	templateUrl: './settings-form.component.html',
@@ -284,6 +284,17 @@ export class SettingsFormComponent implements OnInit {
 	hideMyJobsFromCandidateSide: DynamicInput = {
 		key: 'hide_my_jobs_from_candidate_side',
 		label: 'technical_settings.hide_my_jobs_from_candidate_side',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	aiPoweredCvDownload: DynamicInput = {
+		key: 'ai_powered_cv_download',
+		label: 'technical_settings.ai_powered_cv_download',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -693,17 +704,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	stageTemplatesEnabled: DynamicInput = {
-		key: 'stage_templates_enabled',
-		label: 'technical_settings.stage_templates_enabled',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
+	stageTemplatesEnabled: DynamicInput | undefined;
 
 	canSeeAllUploadedDocuments = new Checkbox({
 		key: 'show_candidate_document',
@@ -850,7 +851,7 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
-	HideCommentSectionInEvaluationForm: DynamicInput = {
+	hideCommentSectionInEvaluationForm: DynamicInput = {
 		key: 'hide_comment_section_in_evaluation_form',
 		label: 'technical_settings.hide_comment_section_in_evaluation_form',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -1047,6 +1048,8 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	isMultiEmployerEnable: DynamicInput | undefined;
 
 	uploadCvEducationalQualificationRequired: DynamicInput = {
 		key: 'upload_cv_educational_qualification_required',
@@ -1263,6 +1266,30 @@ export class SettingsFormComponent implements OnInit {
 		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
+			this.isMultiEmployerEnable = {
+				key: 'multi_employer_enabled',
+				label: 'technical_settings.multi_employer_enabled',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+					isReadOnly: !!websiteSettings.multi_employer_enabled,
+				},
+			};
+			this.stageTemplatesEnabled = {
+				key: 'stage_templates_enabled',
+				label: 'technical_settings.stage_templates_enabled',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					labelClasses: 'font-weight-bold mx-1',
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+					isReadOnly: !!websiteSettings.multi_employer_enabled,
+				},
+			};
+
 			if (websiteSettings.default_values) {
 				formValue = {
 					job_post_country_of_residence: websiteSettings.default_values.job_post_country_of_residence?._id,
@@ -1387,6 +1414,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
+			formValue.ai_powered_cv_download = websiteSettings.ai_powered_cv_download;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
@@ -1401,6 +1429,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.token_expiry_time = websiteSettings.token_expiry_time;
 			formValue.edit_job_on_publish = websiteSettings.edit_job_on_publish;
 			formValue.notify_candidate_once_moved = websiteSettings.notify_candidate_once_moved;
+			formValue.multi_employer_enabled = !!websiteSettings.multi_employer_enabled;
 
 			formValue.enable_contract_type = websiteSettings.enable_contract_type;
 			formValue.hide_comment_section_in_evaluation_form = websiteSettings.hide_comment_section_in_evaluation_form;
@@ -1727,6 +1756,7 @@ export class SettingsFormComponent implements OnInit {
 				hide_jobs_filter_from_candidate_side: !!this.formGroup.value.hide_jobs_filter_from_candidate_side,
 				show_job_suggestions: !!this.formGroup.value.show_job_suggestions,
 				hide_my_jobs_from_candidate_side: !!this.formGroup.value.hide_my_jobs_from_candidate_side,
+				ai_powered_cv_download: this.formGroup.value.ai_powered_cv_download,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
@@ -1783,6 +1813,7 @@ export class SettingsFormComponent implements OnInit {
 				enable_expired_system: this.formGroup.value.enable_expired_system,
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
 				hide_evaluation_question_weight: this.formGroup.value.hide_evaluation_question_weight,
+				multi_employer_enabled: !!this.formGroup.value.multi_employer_enabled,
 				upload_cv_years_of_experience_required: this.formGroup.value.upload_cv_years_of_experience_required,
 				upload_cv_educational_qualification_required: this.formGroup.value
 					.upload_cv_educational_qualification_required,
@@ -1975,7 +2006,7 @@ export class SettingsFormComponent implements OnInit {
 	}
 
 	setMultiFactorAuthenticationExcludedUsers(): string[] {
-		return this.websiteSettings.multi_factor_authentication_excluded_users.map((user: { user: User }) => {
+		return this.websiteSettings?.multi_factor_authentication_excluded_users?.map((user: { user: User }) => {
 			if (!this.multiFactorAuthenticationExcludedUsers.options?.some(option => option.key === user.user._id)) {
 				this.multiFactorAuthenticationExcludedUsers.options?.push({
 					id: -1,
@@ -2002,5 +2033,52 @@ export class SettingsFormComponent implements OnInit {
 		modalReference.componentInstance.closeModal.subscribe(() => {
 			this.modalService.dismissAll();
 		});
+	}
+
+	enableMultiEmployer($event: any): void {
+		$event.stopPropagation();
+		const { multi_employer_enabled } = this.formGroup.getRawValue();
+		if (this.websiteSettings.multi_employer_enabled) {
+			this.toastService.show(
+				this.translateService.instant('technical_settings.you_cant_disable_multi_employer'),
+				{
+					classname: 'bg-warning text-light',
+					delay: TOAST_DEFAULT_DELAY,
+				},
+			);
+		} else {
+			if (!multi_employer_enabled) {
+				this.openMultiEmployerModal();
+			} else {
+				this.formGroup.get('multi_employer_enabled')?.patchValue(false);
+			}
+		}
+	}
+
+	openMultiEmployerModal(): void {
+		const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+		modalReference.componentInstance.header = this.translateService.instant(
+			'technical_settings.enable_multi_employer_confirmation',
+		);
+		modalReference.componentInstance.body = this.translateService.instant(
+			'technical_settings.enable_multi_employer_confirmation_msg',
+		);
+		modalReference.result
+			.then(result => {
+				if (result) {
+					this.formGroup.get('stage_templates_enabled')?.patchValue(false);
+					this.formGroup.get('multi_employer_enabled')?.patchValue(true);
+				}
+				if (this.stageTemplatesEnabled) {
+					this.stageTemplatesEnabled = {
+						...this.stageTemplatesEnabled,
+						config: {
+							...this.stageTemplatesEnabled.config,
+							isReadOnly: result === true,
+						},
+					};
+				}
+			})
+			.catch(() => {});
 	}
 }

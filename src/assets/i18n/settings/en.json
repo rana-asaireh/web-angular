@@ -263,6 +263,10 @@
         "email": "Email",
         "contract_types":"Contract Types",
         "contract_periods":"Contract Periods",
+        "multi_employer":"Multi Employer",
+        "company_types":"Company Types",
+        "company_sizes":"Company Sizes",
+        "company_classifications":"Company Classifications",
         "expected_monthly_salary_percentage_ranges":"Expected monthly salary percentage ranges"
     },
     "upload_not_done": "File upload is not done yet",
@@ -383,6 +387,8 @@
         "role_update": "Role update",
         "role_delete": "role delete",
         "super_admin": "super admin",
+        "site_manager_admin":"site manager admin",
+        "employer_admin":"employer admin",
         "add_role": "Add new role",
         "edit_role": "Update User Role",
         "view_role": "View User Role",
@@ -750,10 +756,30 @@
         "contractPeriod_delete":"Contract period - Delete",
         "Officer" : "Officer",
         "candidateSearch_blacklist":"CandidateSearch - Blacklist",
+        "MultiEmployer": "Employers",
+        "employers_list": "Employers List",
+        "career_fair_feature_enabled":"Career Fair Feature Enabled",
+        "publish_job_without_approval":"Publish Job Without Approval",
+        "ability_to_search_job_seekers":"Ability To Search Job Seekers",
+        "ability_to_create_tags":"Ability To Create Tags",
          "expectedMonthlySalaryPercentageRanges":"Expected monthly salary percentage ranges",
         "expectedMonthlySalaryPercentageRanges_create":"Expected salary percentage ranges - Create",
         "expectedMonthlySalaryPercentageRanges_update":"Expected salary percentage ranges - Update",
-        "expectedMonthlySalaryPercentageRanges_delete":"Expected salary percentage ranges - Delete"
+        "expectedMonthlySalaryPercentageRanges_delete":"Expected salary percentage ranges - Delete",
+        "companyClassification_delete":"company Classification - delete",
+        "companyClassification_update":"company Classification - update",
+        "companyClassification_create":"company Classification - create",
+        "companySize_update":"company Size - update",
+        "companySize_create":"company Size - create",
+        "companySize_delete":"company Size - delete",
+        "companyType_delete":"company Type - delete",
+        "companyType_update":"company Type - update",
+        "companyType_create":"company Type - create",
+        "jobApplication_bulk_feedback_check_excel_payload":"jobApplication bulk feedback check excel payload",
+        "jobApplication_bulk_feedback_download_template":"job Application bulk feedback download template",
+        "companyType":"Company Type",
+        "companySize":"Company Size",
+        "companyClassification":"Company Classification"
 
     },
     "evaluation_form": {
@@ -1181,8 +1207,7 @@
         "sla_reminders": "Sla reminders",
         "inviews":"Inviews",
         "job_post_offer_emails":"Job Post Offer Emails",
-        "multi_employers_emails":"Multi Employers Emails"
-        
+        "multi_employers_emails":"Multi Employers Emails" 
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",

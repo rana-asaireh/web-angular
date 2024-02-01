@@ -92,7 +92,12 @@
 	<ng-container *ngIf="isDefaultAuthVisible">
 		<div class="text-center mb-4 font-weight-bold mt-4">
 			<span>{{ 'login.dont_have_account' | translate }}</span>
-			<a routerLink="/auth/jobseeker/signup" id="signup"> {{ 'signup.register' | translate }}</a>
+			<a
+				[routerLink]="this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'"
+				id="signup"
+			>
+				{{ 'signup.register' | translate }}
+			</a>
 		</div>
 	</ng-container>
 	<div *ngIf="isUaePass" class="text-center mb-4 mt-4 fs-12">

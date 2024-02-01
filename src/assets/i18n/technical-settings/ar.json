@@ -138,6 +138,7 @@
         "targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
         "performance_measurement_enabled": "تفعيل قياس الأداء",
         "hide_jobs_filter_from_candidate_side": "إخفاء فلترة الوظائف من جانب المرشح",
+        "ai_powered_cv_download": "إنشاء السيرة الذاتية بتقنية الذكاء الاصطناعي",
         "internal_database": "قاعدة البيانات الداخلية",
         "can_see_all_uploaded_documents": "يستطيع رؤية جميع المستندات المرفوعة",
         "google_meet": "جوجل ميت",
@@ -188,6 +189,10 @@
         "system_remaining_days":"الايام المتبقية للنظام",
         "enable_expired_system":"تمكين النظام منتهي الصلاحية",
         "renew_system_remaining_days":"تجديد أيام النظام المتبقية",
+        "multi_employer_enabled":"تفعيل متعدد اصحاب العمل",
+         "enable_multi_employer_confirmation":"تمكين تأكيد أصحاب العمل المتعددين",
+         "enable_multi_employer_confirmation_msg":"هل أنت متأكد أنك تريد تمكين أصحاب العمل المتعدد؟ إذا قمت بتمكين هذا ، فلن تتمكن من تعطيله لاحقًا وسيتم تعطيل قوالب المرحلة.",
+        "you_cant_disable_multi_employer":"لا يمكنك تعطيل أصحاب العمل المتعددين",
         "can_reschedule_interview" : "يستطيع تقديم طلب إعادة تحديد مقابلة",
         "inviews": {
             "title": "إنفيوز",

@@ -103,6 +103,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	};
 	isLoading = false;
 	haveApprovers = false;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -121,6 +123,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		setTimeout(() => {
 			this.currentUserObject = this.currentUserService.getUserData().user;
+			this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+			this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 			this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 			this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(
 				this.item?.current_approver?.officer_approvers || [],
@@ -420,7 +424,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return false;
 		}
 		if (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
 			if (this.lastAction) {
@@ -545,7 +550,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.isOfficerAndInCharge ||
 			this.isCurrentUserIncharge() ||
 			this.isCurrentUserCanConfirm() ||
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
 			return true;
@@ -652,7 +658,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const lastAction = this.itemValue?.actions[this.itemValue?.actions.length - 1];
 			const beforeLastAction = this.itemValue?.actions[this.itemValue?.actions.length - 2];
 			return !!(
-				(this.currentUserService.isSuperAdmin() ||
+				(this.isSuperAdmin ||
+					this.isSiteEmployer ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 					hiringManagerTurns ||
 					userRoleInCanApprove ||
@@ -663,7 +670,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (
 			this.item.document &&
-			(this.currentUserService.isSuperAdmin() ||
+			(this.isSuperAdmin ||
+				this.isSiteEmployer ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 				hiringManagerTurns ||
 				userRoleInCanApprove ||
@@ -828,7 +836,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// if agency did the last action, admin can see it
 				(this.currentUserService.getUserType() === USER_TYPES.ADMIN &&
 					whoDidTheLastAction?.type === USER_TYPES.AGENCY) ||
-				this.currentUserService.isSuperAdmin() ||
+				this.isSuperAdmin ||
+				this.isSiteEmployer ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS))
 		);
 	}

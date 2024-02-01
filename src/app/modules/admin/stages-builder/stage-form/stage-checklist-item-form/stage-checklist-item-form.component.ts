@@ -316,12 +316,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		},
 	});
 	IN_CHARGE = IN_CHARGE;
-	inchargeOptions: Option[] = Object.values(IN_CHARGE).map((incharge: string) => {
-		return {
-			_id: incharge,
-			option: `settings.stages_builder.${incharge.toLowerCase()}`,
-		};
-	});
+	inchargeOptions: Option[] = [];
 	level1Incharge: DynamicInput = {
 		key: 'level1_incharge',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -399,6 +394,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		[IN_CHARGE.CANDIDATE]: this.candidateCanConfirm,
 		[IN_CHARGE.OFFICER]: this.officerCanConfirm,
 	};
+	multiEmployerEnabled = false;
 	hasApprovers = false;
 
 	constructor(
@@ -468,6 +464,23 @@ export class StageChecklistItemFormComponent implements OnInit {
 				}
 				this.additionalInputOptions = [...this.additionalInputOptions];
 			}
+			this.multiEmployerEnabled = websiteSettings.multi_employer_enabled;
+			this.inchargeOptions = Object.values(IN_CHARGE)
+				.filter(incharge => incharge !== IN_CHARGE.AGENCY || !this.multiEmployerEnabled)
+				.map((incharge: string) => {
+					return {
+						_id: incharge,
+						option: `settings.stages_builder.${incharge.toLowerCase()}`,
+					};
+				});
+			this.level1Incharge = {
+				...this.level1Incharge,
+				options: this.inchargeOptions,
+			};
+			this.level2Incharge = {
+				...this.level2Incharge,
+				options: this.inchargeOptions,
+			};
 		});
 		this.loadOfficers();
 		this.ref.detectChanges();

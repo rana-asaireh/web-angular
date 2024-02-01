@@ -34,11 +34,11 @@
 					[canRestore]="canDelete"
 					[canDelete]="canDelete"
 					[canEdit]="
-						item[type + '_enabled'] &&
+						(isEmployer ? !item.deleted : item[type + '_enabled']) &&
 						canUpdate &&
 						(!isAgeGroup || (item[type] !== 'Any' && item[type] !== 'أي'))
 					"
-					[deleted]="!item[type + '_enabled']"
+					[deleted]="isEmployer ? !!item.deleted : !item[type + '_enabled']"
 				></hyr-list-card>
 			</div>
 		</div>

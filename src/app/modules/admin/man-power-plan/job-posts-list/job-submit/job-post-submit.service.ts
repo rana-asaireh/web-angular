@@ -45,14 +45,16 @@ export class JobPostSubmitService {
 	) {}
 
 	initPermissions(): void {
+		const isSuperAdminOrIsSiteEmployer =
+			this.currentUserService.isSuperAdmin() || this.currentUserService.isSiteEmployer();
 		this.canEditHiringManagers =
-			this.currentUserService.isSuperAdmin() ||
+			isSuperAdminOrIsSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_HIRING_MANAGERS);
 		this.canEditApprovers =
-			this.currentUserService.isSuperAdmin() ||
+			isSuperAdminOrIsSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_APPROVERS);
 		this.canEditRecruiters =
-			this.currentUserService.isSuperAdmin() ||
+			isSuperAdminOrIsSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CHANGE_RECRUITERS);
 		this.canEditJobRequestTimeFrame = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_REQUEST_LIMIT_UPDATE);
