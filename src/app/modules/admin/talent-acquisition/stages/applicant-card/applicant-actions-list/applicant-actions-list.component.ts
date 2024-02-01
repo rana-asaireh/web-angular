@@ -121,8 +121,8 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.generateActionsList();
 		// check from settings if we able to apply candidate or invite him to the job
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.actionsList.push(
-				{
+			if (!this.currentUserService.isSiteMangerSystem()) {
+				this.actionsList.push({
 					actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
 					key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 					icon: 'fact_check',
@@ -134,7 +134,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						: 'invite_candidate_to_apply',
 					modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
 					isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
-				},
+				});
+			}
+			this.actionsList.push(
 				{
 					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
 					icon: this.document.dir === 'rtl' ? 'navigate_next' : 'navigate_before',

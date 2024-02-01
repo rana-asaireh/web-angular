@@ -91,7 +91,7 @@
 						(sharedOffer.approved_by_jobseeker.approved === 2 || sharedOffer.approved_by_approvers === 2) &&
 						!(
 							(sharedOffer?.current_approver && sharedOffer?.current_approver?.includes(currentUserId)) ||
-							(isSuperAdmin &&
+							((isSuperAdmin || isSiteEmployer) &&
 								sharedOffer.approved_by_approvers !== 1 &&
 								sharedOffer.approved_by_approvers !== 0)
 						)
@@ -106,7 +106,7 @@
 					class="d-flex flex-column flex-md-row justify-content-md-end pt-2 pt-md-0"
 					*ngIf="
 						(sharedOffer?.current_approver && sharedOffer?.current_approver?.includes(currentUserId)) ||
-						(isSuperAdmin &&
+						((isSuperAdmin || isSiteEmployer) &&
 							sharedOffer.approved_by_approvers !== 1 &&
 							sharedOffer.approved_by_approvers !== 0)
 					"

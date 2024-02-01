@@ -10,6 +10,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 export class UpdateSalaryScaleGuard implements CanActivate {
 	constructor(private currentUserService: CurrentUserService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVEL_UPDATE);
+		return this.currentUserService.hasPermission(ADMIN_ROLES.SALARY_SCALE_LEVELS_UPDATE);
 	}
 }

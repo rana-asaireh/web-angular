@@ -39,7 +39,9 @@ export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 		// this option is available to the super admin or recruiter if and only if the technical settings (can_recruiter_accept_interview) is enabled
 		return (
 			this.websiteSettings?.can_recruiter_accept_interview &&
-			(this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter())
+			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isRecruiter() ||
+				this.currentUserService.isSiteEmployer())
 		);
 	}
 	doActionOnInterview(): void {

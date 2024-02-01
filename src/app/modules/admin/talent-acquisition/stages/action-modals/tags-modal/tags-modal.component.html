@@ -4,7 +4,7 @@
 	</h6>
 </div>
 <div class="modal-body">
-	<form [formGroup]="formGroup">
+	<form [formGroup]="formGroup" *ngIf="!isEmployerSystem || employerUserAbilityToCreateTags">
 		<hyr-dynamic-input-painter
 			*ngIf="tags"
 			(dropDownSearch)="autoTagsSearch($event)"
@@ -12,7 +12,12 @@
 			[inputData]="tags"
 		></hyr-dynamic-input-painter>
 	</form>
+
+	<div *ngIf="isEmployerSystem && !employerUserAbilityToCreateTags" role="alert" class="alert alert-warning">
+		{{ 'multi_employer.ability_to_create_tags_msg' | translate }}
+	</div>
 </div>
+
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button
 		(clicked)="closeModal.emit()"
@@ -21,6 +26,8 @@
 		label="talent_acquisition.cancel"
 	></hyr-button>
 	<hyr-button
+		*ngIf="!isEmployerSystem || employerUserAbilityToCreateTags"
+		[disabled]="isDisabled"
 		[disabled]="isDisabled || (jobSeekerData?.tags?.length === 0 && formGroup?.getRawValue()?.tags?.length === 0)"
 		(clicked)="submitTags.emit(formGroup.value)"
 		type="button"

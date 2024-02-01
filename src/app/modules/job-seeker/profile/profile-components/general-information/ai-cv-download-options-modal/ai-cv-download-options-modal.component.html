@@ -1,0 +1,28 @@
+<div class="modal-header px-3 bg-white">
+	<h6 class="cursor-pointer modal-title w-100 fs-18 font-weight-bold gray-text-600">
+		{{ 'job_seeker.ai_powered_cv_download' | translate }}
+	</h6>
+	<hyr-button type="button" classes="btn-sm" icon="close" (clicked)="modal.dismiss()"></hyr-button>
+</div>
+<div class="modal-body d-flex justify-content-center">
+	<div class="d-flex justify-content-between w-60">
+		<a
+			class="cursor-pointer d-flex justify-content-center align-items-center download-cv-ai mx-3"
+			(click)="downloadCV({ language: 'en' })"
+		>
+			<div class="d-flex flex-column justify-content-center align-items-center">
+				<img src="assets/svg/ai-cv.svg" alt="ai-cv" />
+				<span class="fs-11 fw-bold pt-1"> English </span>
+			</div>
+		</a>
+		<a
+			class="cursor-pointer d-flex justify-content-center align-items-center download-cv-ai mx-3"
+			(click)="downloadCV({ language: 'ar' })"
+		>
+			<div class="d-flex flex-column justify-content-center align-items-center">
+				<img src="assets/svg/ai-cv.svg" alt="ai-cv" />
+				<span class="fs-11 fw-bold pt-1"> العربية </span>
+			</div>
+		</a>
+	</div>
+</div>

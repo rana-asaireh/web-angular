@@ -324,7 +324,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="col-md-6 px-0 pr-0 pl-md-2 mt-3" *ngIf="isFullDetails">
+		<div class="col-md-6 px-0 pr-0 pl-md-2 mt-3" *ngIf="isFullDetails && currentUserService.isDefaultSystem()">
 			<div class="bg-white primary-border primary-radius light-shadow h-100">
 				<div class="page-head py-3">
 					<h2 class="fs-16 m-0">

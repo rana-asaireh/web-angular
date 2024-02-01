@@ -14,14 +14,11 @@
 		>
 			<div class="d-flex flex-column justify-content-between w-100">
 				<div class="my-1 row">
-					<hyr-form-input class="col-md-4 px-2" [input]="firstName" [form]="form"></hyr-form-input>
-					<hyr-form-input class="col-md-4 px-2" [input]="lastName" [form]="form"></hyr-form-input>
-					<hyr-form-input class="col-md-4 px-2" [input]="email" [form]="form"></hyr-form-input>
-				</div>
-
-				<div class="my-1 row">
-					<hyr-form-input class="col-md-4 px-2" [input]="mobileNumber" [form]="form"></hyr-form-input>
-					<div class="col-md-4 d-flex flex-column px-2">
+					<hyr-form-input class="col-md-4 px-2 my-1" [input]="firstName" [form]="form"></hyr-form-input>
+					<hyr-form-input class="col-md-4 px-2 my-1" [input]="lastName" [form]="form"></hyr-form-input>
+					<hyr-form-input class="col-md-4 px-2 my-1" [input]="email" [form]="form"></hyr-form-input>
+					<hyr-form-input class="col-md-4 px-2 my-1" [input]="mobileNumber" [form]="form"></hyr-form-input>
+					<div class="col-md-4 d-flex flex-column px-2 my-1">
 						<hyr-form-input
 							class="text-capitalize w-100"
 							[class]="'w-100'"
@@ -43,14 +40,13 @@
 						</div>
 					</div>
 					<hyr-form-input
-						class="col-md-4 text-capitalize w-100 px-2"
+						*ngIf="!isSiteManager"
+						class="col-md-4 text-capitalize w-100 px-2 my-1"
 						[class]="'w-100'"
 						[input]="orgStructures"
 						[form]="form"
 						(dropDownSearch)="orgStructuresSearch($event)"
 					></hyr-form-input>
-				</div>
-				<div class="my-1 row">
 					<hyr-dynamic-input-painter [inputData]="jobTitle" [formGroup]="form" class="col-md-4 px-2">
 					</hyr-dynamic-input-painter>
 				</div>

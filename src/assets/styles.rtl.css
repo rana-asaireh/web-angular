@@ -8536,10 +8536,10 @@ a.close.disabled {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	padding: 1rem 1rem;
-	border-bottom: none solid #f1f1f1;
-	border-top-right-radius: calc(10px - none);
-	border-top-left-radius: calc(10px - none);
+	padding: 20px 60px 10px 60px;
+	/* border-bottom: none solid #f1f1f1; */
+	/* border-top-right-radius: calc(10px - none); */
+	/* border-top-left-radius: calc(10px - none); */
 }
 
 .modal-header .close {
@@ -8564,9 +8564,9 @@ a.close.disabled {
 	align-items: center;
 	justify-content: flex-end;
 	padding: 0.75rem;
-	border-top: none solid #f1f1f1;
-	border-bottom-left-radius: calc(10px - none);
-	border-bottom-right-radius: calc(10px - none);
+	/* border-top: none solid #f1f1f1; */
+	/* border-bottom-left-radius: calc(10px - none); */
+	/* border-bottom-right-radius: calc(10px - none); */
 }
 
 .modal-footer>* {
@@ -9345,6 +9345,7 @@ button.bg-gold:focus {
 
 .border-right {
 	border-left: 1px solid #f1f1f1 !important;
+	border-right: none !important;
 }
 
 .border-bottom {

@@ -15,6 +15,11 @@ import { SignupFormComponent } from './jobseeker-signup/signup-form/signup-form.
 import { JobsModule } from '../job-seeker/jobs/jobs.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { MultiFactorAuthenticationModalComponent } from '@shared/components/multi-factor-authentication-modal/multi-factor-authentication-modal.component';
+import { EmployerSignupComponent } from './employer-signup/employer-signup.component';
+import { SignupTypeComponent } from './signup-type/signup-type.component';
+import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
+import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
+import { SuccessRegisteredComponent } from './employer-signup/success-registered/success-registered.component';
 import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.component';
 import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.component';
 
@@ -29,10 +34,22 @@ import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.
 		JobseekerSignupComponent,
 		SignupFormComponent,
 		MultiFactorAuthenticationModalComponent,
+		EmployerSignupComponent,
+		SignupTypeComponent,
+		SuccessRegisteredComponent,
 		UaePassModalComponent,
 		UaePassButtonComponent,
 	],
-	imports: [CommonModule, AuthRoutingModule, SharedModule, ReactiveFormsModule, JobsModule, OAuthModule.forRoot()],
+	imports: [
+		CommonModule,
+		AuthRoutingModule,
+		SharedModule,
+		ReactiveFormsModule,
+		JobsModule,
+		FormBuilderModule,
+		NgbNavModule,
+		OAuthModule.forRoot(),
+	],
 	providers: [AuthService],
 })
 export class AuthModule {}

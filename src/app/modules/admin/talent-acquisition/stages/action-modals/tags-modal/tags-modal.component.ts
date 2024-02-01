@@ -3,6 +3,8 @@ import { FormGroup } from '@angular/forms';
 import { TagsService } from 'src/app/modules/job-seeker/profile/profile-components/tags/services/tags.service';
 import { Tag } from '@shared/models/tag.model';
 import { JobSeeker } from '@shared/models/applicant';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
@@ -12,17 +14,29 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 	styleUrls: ['./tags-modal.component.scss'],
 })
 export class TagsModalComponent implements OnInit {
-	constructor(private tagsService: TagsService, private ref: ChangeDetectorRef) {}
+	constructor(
+		private tagsService: TagsService,
+		private ref: ChangeDetectorRef,
+		public currentUserService: CurrentUserService,
+	) {}
 
 	@Output() submitTags = new EventEmitter<any>();
 	@Output() closeModal = new EventEmitter<any>();
 	@Input() jobSeekerData!: JobSeeker;
 	@Input() formGroup = new FormGroup({});
 	@Input() isDisabled = false;
+	isEmployerSystem: boolean | undefined;
+	employerUserAbilityToCreateTags: boolean | undefined;
+	isEmployer: boolean | undefined;
+	employerAbilityToCreateTags: boolean | undefined;
 	tags: DynamicInput | undefined;
 
 	ngOnInit(): void {
 		this.initTagsInput();
+		this.isEmployerSystem = this.currentUserService.isEmployerSystem();
+		this.employerUserAbilityToCreateTags = this.currentUserService.hasPermission(
+			ADMIN_ROLES.ABILITY_TO_CREATE_TAGS,
+		);
 	}
 
 	initTagsInput(): void {

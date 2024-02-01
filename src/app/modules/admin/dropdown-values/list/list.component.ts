@@ -61,7 +61,9 @@ export class ListComponent implements OnInit, OnChanges {
 	languages: any[] = [];
 	isAgeGroup = false;
 	language = '';
+	isEmployer = false;
 	isExpectedMonthlySalaryPercentageRanges = false;
+
 	constructor(
 		private listService: ListService,
 		private route: Router,
@@ -73,6 +75,7 @@ export class ListComponent implements OnInit, OnChanges {
 		private activatedRoute: ActivatedRoute,
 		public paginationService: PaginationService,
 	) {}
+
 	ngOnChanges(): void {
 		if (this.loadItem) {
 			this.loadItems();
@@ -83,7 +86,10 @@ export class ListComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.EMPLOYER)
+			? DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER
 			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
+
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
@@ -98,6 +104,7 @@ export class ListComponent implements OnInit, OnChanges {
 			this.languages = result;
 		});
 		this.isAgeGroup = this.apiPathsObject === apiPaths.admin.dropdownValues.ageGroups;
+		this.isEmployer = this.type === DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER;
 		this.isExpectedMonthlySalaryPercentageRanges =
 			this.apiPathsObject === apiPaths.admin.dropdownValues.expected_monthly_salary_percentage_ranges;
 	}
@@ -205,8 +212,12 @@ export class ListComponent implements OnInit, OnChanges {
 						const translations = {};
 						Object.keys(result.translations)?.forEach((key: string) => {
 							translations[key] = {
-								[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
-								[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+								...(this.isEmployer
+									? { [DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER]: result.translations[key] }
+									: {
+											[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+											[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+									  }),
 							};
 						});
 						const extraValues = {};
@@ -304,8 +315,12 @@ export class ListComponent implements OnInit, OnChanges {
 						Object.keys(result.translations).forEach((key: string) => {
 							if (!objectToSave.translations) {
 								translations[key] = {
-									[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
-									[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+									...(this.isEmployer
+										? { [DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER]: result.translations[key] }
+										: {
+												[DROPDOWN_VALUES_SECTION_TYPES.JOB_POST]: result.translations[key],
+												[DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER]: result.translations[key],
+										  }),
 								};
 							} else {
 								objectToSave.translations[key][this.type] = result.translations?.[key];
@@ -352,19 +367,26 @@ export class ListComponent implements OnInit, OnChanges {
 	onDelete(item: Item): void {
 		this.dropdownValuesPopupService
 			.openDeleteConfirmation(
-				item[this.type + '_enabled'] ? this.translate.instant('Delete') : this.translate.instant('Restore'),
-				item[this.type + '_enabled']
+				(this.isEmployer ? !item.deleted : item[this.type + '_enabled'])
+					? this.translate.instant('Delete')
+					: this.translate.instant('Restore'),
+				(this.isEmployer ? !item.deleted : item[this.type + '_enabled'])
 					? this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_delete')
 					: this.translate.instant('settings.dropdown_values.are_you_sure_you_want_to_restore'),
 			)
 			.result.then(
 				() => {
 					this.listService
-						.deleteItem(this.apiPathsObject, item._id, this.type, !item[this.type + '_enabled'])
+						.deleteItem(
+							this.apiPathsObject,
+							item._id,
+							this.type,
+							this.isEmployer ? !!item.deleted : !item[this.type + '_enabled'],
+						)
 						.subscribe(
 							() => {
 								this.toastService.show(
-									item[this.type + '_enabled']
+									(this.isEmployer ? !item.deleted : item[this.type + '_enabled'])
 										? this.translate.instant('settings.dropdown_values.deleted_successfully')
 										: this.translate.instant('settings.dropdown_values.restored_successfully'),
 									{
