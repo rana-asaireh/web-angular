@@ -1,17 +1,25 @@
-<div class="d-flex flex-wrap" *ngIf="loaded">
-	<ng-container *ngFor="let category of currentStage?.categories; let categoriesIndex = index">
-		<div *ngIf="category?.check_list?.length" class=" w-100  {{ categoriesIndex ? '' : '' }}">
-			<hyr-checklist-category
-				[editableMode]="editableMode"
-				[category]="category"
-				[currentStage]="currentStage"
-				[application]="application"
-				[checklistValues]="getChecklistValueByCategory(category._id)"
-				(checklistItemUpdated)="loadChecklistValues()"
-				(documentUpdated)="documentUpdated.emit($event)"
-				[jobPost]="jobPost"
-				[canDoActionOnJobApplication]="canDoActionOnJobApplication"
-			></hyr-checklist-category>
-		</div>
-	</ng-container>
+<div class="d-flex flex-wrap checklist-container" *ngIf="loaded">
+	<div *ngIf="emptyCheckList" class="w-100">
+		<ng-container *ngFor="let category of categories; let categoriesIndex = index">
+			<div *ngIf="category?.check_list?.length" class=" w-100  {{ categoriesIndex ? '' : '' }}">
+				<hyr-checklist-category
+					[editableMode]="editableMode"
+					[category]="category"
+					[currentStage]="currentStage"
+					[application]="application"
+					[checklistValues]="getChecklistValueByCategory(category._id)"
+					(checklistItemUpdated)="loadChecklistValues()"
+					(documentUpdated)="documentUpdated.emit($event)"
+					[jobPost]="jobPost"
+					[canDoActionOnJobApplication]="canDoActionOnJobApplication"
+				></hyr-checklist-category>
+			</div>
+		</ng-container>
+	</div>
+
+	<div *ngIf="!emptyCheckList" class="border-bottom d-flex justify-content-between p-3 align-items-center flex-wrap">
+		<span class="font-weight-bold">
+			{{ 'job_seeker.no_checklist_shared' | translate }}
+		</span>
+	</div>
 </div>

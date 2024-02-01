@@ -86,7 +86,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 				this.interviewLocation = this.activeInterview.details.address;
 			}
 		}
-		this.interviewLink = getClickableLink(this.activeInterview.details.online_meetings[0].link);
+		this.interviewLink = getClickableLink(this.activeInterview.details?.online_meetings[0]?.link);
 	}
 
 	getApplicationLink(slot: { time: string; jobseeker?: string; application?: string }): string {

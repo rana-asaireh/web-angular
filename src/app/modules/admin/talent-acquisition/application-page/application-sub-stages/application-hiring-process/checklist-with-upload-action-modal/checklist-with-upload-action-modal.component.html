@@ -3,18 +3,15 @@
 		<hyr-scrollable-container-wrapper [withPadding]="false">
 			<ng-template #itemTemplate>
 				<div class="modal-scrollable-container">
-					<div
-						class="bg-primary-5 p-3 rounded-lg"
-						*ngIf="!currentStage || !currentStage?.categories?.length || showEmptyMessage"
-					>
+					<div class="bg-primary-5 p-3 rounded-lg" *ngIf="!categories || (showEmptyMessage && loaded)">
 						<hyr-no-results-found
 							label="others.no_form_found"
 							[withMinVH100]="false"
-							[noResultsFound]="!currentStage || !currentStage?.categories?.length || showEmptyMessage"
+							[noResultsFound]="!categories || showEmptyMessage"
 						></hyr-no-results-found>
 					</div>
 					<div class="bg-primary-5 p-3 rounded-lg">
-						<ng-container *ngFor="let category of currentStage?.categories; let categoriesIndex = index">
+						<ng-container *ngFor="let category of categories; let categoriesIndex = index">
 							<div *ngIf="category?.check_list?.length && loaded" class="checklist-container">
 								<div class="w-100">
 									<hyr-checklist-category
@@ -22,7 +19,7 @@
 										[currentStage]="currentStage"
 										[application]="application"
 										[checklistValues]="checklistValues[category._id]"
-										(checklistItemUpdated)="loadChecklistValues()"
+										(checklistItemUpdated)="loadChecklistValues(true)"
 										[jobPost]="jobPost"
 									></hyr-checklist-category>
 								</div>

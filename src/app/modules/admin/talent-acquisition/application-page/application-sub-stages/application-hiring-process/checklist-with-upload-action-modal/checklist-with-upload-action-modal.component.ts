@@ -4,9 +4,10 @@ import { Applicant } from '@shared/models/applicant';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
-import { Stage } from '@shared/models/stages.model';
+import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ChecklistActionService } from '../checklist-with-upload-action-form/checklist-action.service';
+import { ChecklistItemService } from '../checklist-with-upload-action-form/checklist-item/checklist-item.service';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-modal',
@@ -23,10 +24,13 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 	currentLanguage = '';
 	modalSchema!: ModalWrapper;
 	showEmptyMessage = false;
+	categories: ActionCategory[] = [];
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private checklistActionService: ChecklistActionService,
 		private currentUserService: CurrentUserService,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	ngOnInit(): void {
@@ -38,13 +42,26 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			title: this.currentStage?.translations?.[this.currentLanguage]?.name || this.currentStage?.name,
 			isSubmitButtonShown: false,
 		};
+		this.loadCategories();
+	}
+	loadCategories() {
+		if (this.currentStage && this.currentStage?.categories && this.checklistValues) {
+			this.categories = this.currentStage?.categories.map(category =>
+				this.checklistItemService.fillItems(
+					category,
+					this.application,
+					this.jobPost,
+					this.checklistValues[category._id],
+				),
+			);
+		}
 		this.showEmptyMessage =
-			this.currentStage.categories?.every(category => {
+			this.categories?.every(category => {
 				return !category.check_list?.length;
 			}) || false;
 	}
 
-	loadChecklistValues(): void {
+	loadChecklistValues(isUpdate = false): void {
 		this.checklistActionService.getChecklistValues(this.application._id, this.currentStage?._id || '').subscribe(
 			(response: ChecklistResponse[]) => {
 				// Group by category Id to be able to direct access
@@ -55,6 +72,9 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			},
 			() => {},
 			() => {
+				if (!isUpdate) {
+					this.loadCategories();
+				}
 				this.loaded = true;
 			},
 		);

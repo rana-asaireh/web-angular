@@ -2,11 +2,12 @@ import { ChecklistActionService } from './checklist-action.service';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { Stage } from '@shared/models/stages.model';
+import { ActionCategory, Stage } from '@shared/models/stages.model';
 import { Applicant } from '@shared/models/applicant';
 import { TalentAcquisitionService } from '../../../../services/talent-acquisition.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { USER_TYPES } from '@shared/constants/users';
+import { ChecklistItemService } from './checklist-item/checklist-item.service';
 
 @Component({
 	selector: 'hyr-checklist-with-upload-action-form',
@@ -23,18 +24,19 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	checklistValues!: ChecklistResponse[];
 	loaded = false;
 	canDoActionOnJobApplication = true;
+	categories: ActionCategory[] = [];
+	emptyCheckList = false;
 
 	constructor(
 		private checklistActionService: ChecklistActionService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private currentUserService: CurrentUserService,
+		private checklistItemService: ChecklistItemService,
 	) {}
 
 	ngOnInit(): void {
 		this.getStageToView();
-		if (this.currentStage?._id) {
-			this.loadChecklistValues();
-		}
+		this.loadData();
 		this.initRoles();
 	}
 
@@ -54,11 +56,19 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
+		this.loadData();
+	}
+	loadData(): void {
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
+			if (this.currentStage?.categories) {
+				this.categories = this.currentStage?.categories.map(category =>
+					this.checklistItemService.fillItems(category, this.application, this.jobPost, this.checklistValues),
+				);
+				this.emptyCheckList = !!this.categories?.find(category => category.check_list?.length !== 0);
+			}
 		}
 	}
-
 	loadChecklistValues(): void {
 		this.checklistItemUpdated.emit();
 		this.checklistActionService.getChecklistValues(this.application._id, this.currentStage?._id || '').subscribe(
