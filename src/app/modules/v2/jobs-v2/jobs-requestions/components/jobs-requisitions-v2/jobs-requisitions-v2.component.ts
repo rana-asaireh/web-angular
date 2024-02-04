@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -25,14 +25,12 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { Option } from '@shared/components/form-inputs/input-base';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-jobs-requisitions-v2',
 	templateUrl: './jobs-requisitions-v2.component.html',
 	styleUrls: ['./jobs-requisitions-v2.component.scss'],
 })
 export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
-	@ViewChild('jobsRequisitionsFilterBuilder') jobsRequisitionsFilterBuilder!: SearchSchemaBuilderComponent;
 	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
@@ -67,12 +65,12 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	isOrgStructureLastPage = false;
 	currentOrgStructureOption: Option | undefined;
 	queryParams: any;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	canvasSchema = { title: 'man_power_plan.details' };
 	selectedJobPost!: JobPost;
 	currentUserLanguage = '';
 	JOB_STATUS = JOB_STATUS;
+	searchInputValue = '';
+
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,
@@ -104,6 +102,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 
 			this.checkPermissions();
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			this.loadOrganizationStructures();
 			this.loadPosts();
 		});
@@ -182,9 +181,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.jobsRequisitionsFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadPosts();
 		}

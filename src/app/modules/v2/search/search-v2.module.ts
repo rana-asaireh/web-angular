@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { TalentAcquisitionModule } from '../../admin/talent-acquisition/talent-acquisition.module';
 import { SharedModule } from '@shared/shared.module';
 import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
-import { SearchSchemaBuilderComponent } from './components/search-schema-builder/search-schema-builder.component';
-import { FiltersV2Component } from './components/filters-v2/filters-v2.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CandidateSearchV2Component } from './components/candidate-search-v2/candidate-search-v2.component';
@@ -17,8 +15,6 @@ import { SearchTagsContainerComponent } from './components/search-tags-v2/search
 	declarations: [
 		CandidateSearchV2Component,
 		CandidatesListV2Component,
-		SearchSchemaBuilderComponent,
-		FiltersV2Component,
 		FoldersDetailsV2Component,
 		SearchTagsV2Component,
 		SearchTagsContainerComponent,
@@ -33,6 +29,6 @@ import { SearchTagsContainerComponent } from './components/search-tags-v2/search
 		TranslateModule,
 		NgbTooltipModule,
 	],
-	exports: [FiltersV2Component, SearchSchemaBuilderComponent, SearchTagsContainerComponent],
+	exports: [SearchTagsContainerComponent],
 })
 export class SearchV2Module {}

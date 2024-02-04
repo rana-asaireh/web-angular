@@ -39,10 +39,10 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() searchButton = false;
 	@Input() defaultValues: { [key in string]: string } = {};
+	@Input() formGroup: FormGroup = new FormGroup({});
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
 	@Output() searchSubmit = new EventEmitter();
-
 	inputSchema: InputBase = {
 		value: '',
 		controlType: CONTROLLER_TYPES.TEXTBOX,
@@ -58,7 +58,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		term: new FormControl(''),
 	});
 	searchInputValue = '';
-	formGroup: FormGroup = new FormGroup({});
 	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;

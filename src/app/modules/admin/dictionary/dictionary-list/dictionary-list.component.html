@@ -1,23 +1,11 @@
 <div class="w-100 h-100">
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				[withDynamicFilter]="false"
-				[searchSchema]="dictionarySchema"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
 	<hyr-page-header-wrapper
 		[canShowSearch]="true"
-		(resetSearch)="reset($event)"
 		[canShowFilter]="true"
-		(filterClicked)="isFilterShown = true"
+		[withDynamicFilter]="false"
+		[searchSchema]="dictionarySchema"
+		[websiteSettings]="websiteSettings"
+		[searchInputValue]="searchInputValue"
 	>
 		<ng-template #item>
 			<hyr-button

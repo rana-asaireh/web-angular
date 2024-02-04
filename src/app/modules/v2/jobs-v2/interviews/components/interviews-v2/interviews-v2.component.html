@@ -1,26 +1,13 @@
 <div class="d-flex flex-column flex-md-row">
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#interviewsFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="jobsInterviewsSchema"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
 	<div class="w-100">
 		<hyr-page-header-wrapper
 			[canShowFilter]="true"
 			[canShowSearch]="true"
-			(resetSearch)="reset($event)"
-			(filterClicked)="isFilterShown = true"
 			[searchInputValue]="searchInputValue"
+			[searchData]="searchData"
+			[withDynamicFilter]="withDynamicFilter"
+			[searchSchema]="jobsInterviewsSchema"
+			[websiteSettings]="websiteSettings"
 		>
 			<ng-template #item>
 				<hyr-button

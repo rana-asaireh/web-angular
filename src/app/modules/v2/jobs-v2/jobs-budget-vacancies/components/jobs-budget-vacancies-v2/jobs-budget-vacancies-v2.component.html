@@ -1,21 +1,4 @@
 <hyr-offcanvas-wrapper
-	[offcanvasSchema]="offcanvasSchema"
-	(offcanvasClicked)="isFilterShown = false"
-	[isCanvasOpen]="isFilterShown"
->
-	<ng-template #itemTemplate>
-		<hyr-search-schema-builder
-			#jobsBudgetFilterBuilder
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="budgetVacanciesSchema"
-			(resetSearch)="reset($event)"
-			[websiteSettings]="websiteSettings"
-		>
-		</hyr-search-schema-builder>
-	</ng-template>
-</hyr-offcanvas-wrapper>
-<hyr-offcanvas-wrapper
 	[offcanvasSchema]="canvasSchema"
 	(offcanvasClicked)="isDetailsOpen = false"
 	[isCanvasOpen]="isDetailsOpen"
@@ -56,8 +39,11 @@
 <hyr-page-header-wrapper
 	[canShowFilter]="true"
 	[canShowSearch]="true"
-	(filterClicked)="isFilterShown = true"
-	(resetSearch)="reset($event)"
+	[searchData]="searchData"
+	[withDynamicFilter]="withDynamicFilter"
+	[searchSchema]="budgetVacanciesSchema"
+	[websiteSettings]="websiteSettings"
+	(resetSearch)="reset()"
 	class="w-100"
 >
 	<ng-template #item>

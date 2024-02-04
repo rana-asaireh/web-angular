@@ -2,26 +2,13 @@
 	<hyr-page-header-wrapper
 		[canShowFilter]="true"
 		[canShowSearch]="true"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
+		[searchData]="searchData"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="sharedApplicantsSchema"
+		[websiteSettings]="websiteSettings"
 	>
 	</hyr-page-header-wrapper>
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#sharedApplicantFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="sharedApplicantsSchema"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
+
 	<div class="d-flex justify-content-between align-items-end mb-3">
 		<p class="m-0 fs-16">
 			<span class="font-weight-bold mr-2">{{ numberOfSharedOffer }} </span

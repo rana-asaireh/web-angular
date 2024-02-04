@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ApplicationDetailService } from '../../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -7,7 +7,6 @@ import { SharedOffersModels } from '@shared/models/shared-offers.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { JOB_POST_GENERAL, SHARED_ITEM_STATUS } from '@shared/constants/general';
-import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
@@ -16,7 +15,6 @@ import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-shared-offers-and-profiles-schema';
 @Component({
 	selector: 'hyr-jobs-shared-offers-list-v2',
@@ -24,7 +22,6 @@ import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-sha
 	styleUrls: ['./jobs-shared-offers-list-v2.component.scss'],
 })
 export class JobsSharedOffersListV2Component implements OnInit {
-	@ViewChild('jobsSharedOffersFilterBuilder') jobsSharedOffersFilterBuilder!: SearchSchemaBuilderComponent;
 	isSharedWithCandidate = false;
 	websiteSettings!: WebsiteSettings;
 	sharedOffersList!: SharedOffersModels;
@@ -98,9 +95,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.jobsSharedOffersFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getSharedOffersList();
 		}
