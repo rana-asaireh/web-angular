@@ -400,8 +400,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 	}
 	openDetails(jobPost: JobPost): void {
-		this.selectedJobPost = jobPost;
-		this.isDetailsOpen = true;
+		this.router.navigateByUrl(`/admin/man-power-plan/details;jobPostId=${jobPost._id}`);
 	}
 	ngOnDestroy(): void {
 		this.isOrgStructureLastPage = false;

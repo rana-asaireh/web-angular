@@ -48,9 +48,9 @@
 						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
 					</div>
 					<div
-						*ngIf="canShowJobStatus"
+						*ngIf="canShowJobStatus && jobDetails?.latest_status?.status"
 						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-2"
-						[ngClass]="jobDetails?.latest_status?.status?.name?.split(' - ')?.[1] === 'Active' ? 'bg-success-100' : 'bg-danger-100'"
+						[ngClass]="getStatusBackground()"
 					>
 						<span>{{ 'others.status' | translate }}:</span>
 						<hyr-job-post-pretty-status

@@ -46,7 +46,11 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 			this.statusClass = 'text-warning';
 		} else if (originalStatusText[1] === 'Approved' || originalStatusText[1] === 'Active') {
 			this.statusClass = 'text-success';
-		} else if (originalStatusText[1] === 'Rejected' || originalStatusText[1] === 'Expired') {
+		} else if (
+			originalStatusText[1] === 'Rejected' ||
+			originalStatusText[1] === 'Expired' ||
+			originalStatusText[1] === 'Cancelled'
+		) {
 			this.statusClass = 'text-danger';
 		} else {
 			this.statusClass = 'text-headings opacity-3';

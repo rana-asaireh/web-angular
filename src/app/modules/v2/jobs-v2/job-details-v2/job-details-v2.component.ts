@@ -464,4 +464,16 @@ export class JobDetailsV2Component implements OnInit {
 	routeToViewApplicants(): void {
 		this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
 	}
+	getStatusBackground(): string {
+		const status = this.jobDetails?.latest_status?.status?.name?.split(' - ')?.[1];
+		if (status === 'Pending') {
+			return 'bg-warning-10';
+		} else if (status === 'Approved' || status === 'Active') {
+			return 'bg-success-10';
+		} else if (status === 'Rejected' || status === 'Expired' || status === 'Cancelled') {
+			return 'bg-danger-10';
+		} else {
+			return 'bg-gray-700-light';
+		}
+	}
 }
