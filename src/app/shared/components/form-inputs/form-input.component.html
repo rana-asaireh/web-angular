@@ -172,7 +172,7 @@
 			class="my-1 capitalize-first-letter"
 		>
 			{{ input.label | translate }}
-			{{ 'validation.should_less_than_characters' | translate: { value: input.validation?.max || 265 } }}
+			{{ 'validation.maximum_value_should_be_or_less' | translate: { value: input.validation?.max || 256 } }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
