@@ -134,7 +134,8 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			// add new criteria form to the list
 			this.criteriaFormsList.categories.push({
 				_id: this.removeSpaces(event.input.key),
-				name: event.input.label,
+				name: event.input.placeholder || event.input.label,
+				display_name: event.input.label,
 			});
 		} else {
 			// todo:: show alert on remove category

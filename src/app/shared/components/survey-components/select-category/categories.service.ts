@@ -22,6 +22,7 @@ export class CategoriesService {
 				return categories.map((item: any) => {
 					return new Checkbox({
 						key: item.name.replace(/ /g, ''),
+						placeholder: item.name,
 						label: item.translations
 							? item.translations[this.translateService.currentLang.toUpperCase()].name
 							: item.name,
