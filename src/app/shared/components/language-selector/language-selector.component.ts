@@ -16,11 +16,10 @@ export class LanguageSelectorComponent implements OnInit {
 	@Input() showTwoButtons: 'true' | 'false' | boolean = 'true';
 	@Input() showFullText: 'true' | 'false' | boolean = 'false';
 	@Input() withPaddingLeft = true;
-	@Input() changeButtonTypeOnLanguagesLength = false;
-	isMenuActive = false;
+	@Input() canChangeLanguageSelectorType = false;
 	languages = LANGUAGE;
 	allLanguagesNamesTypes = ALL_LANGUAGES_NAMES_TYPES;
-	listValue?: string;
+	currentLang?: string;
 	document = document;
 	systemLanguages?: SystemLanguages;
 	constructor(
@@ -29,22 +28,10 @@ export class LanguageSelectorComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.listValue = this.currentUserService.getCurrentLanguage();
+		this.currentLang = this.currentUserService.getCurrentLanguage();
 		this.showTwoButtons = this.showTwoButtons === 'true';
 		this.showFullText = this.showFullText === 'true';
-		this.dictionaryLanguagesService
-			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList, {})
-			.subscribe(languages => {
-				this.systemLanguages = {
-					...languages,
-					docs: languages?.docs.filter(language => {
-						return this.currentUserService.getCurrentLanguage() !== language.abbreviation.toLowerCase();
-					}),
-				};
-				if (this.changeButtonTypeOnLanguagesLength && languages?.docs?.length <= 2) {
-					this.selectorType = 'button';
-				}
-			});
+		this.loadSystemLanguages();
 	}
 
 	getNotSelectedLanguage(): string {
@@ -61,5 +48,21 @@ export class LanguageSelectorComponent implements OnInit {
 
 	selectChanged(value: string): void {
 		this.currentUserService.switchLanguage(value);
+	}
+
+	loadSystemLanguages(): void {
+		this.dictionaryLanguagesService
+			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList)
+			.subscribe(languages => {
+				this.systemLanguages = {
+					...languages,
+					docs: languages?.docs.filter(language => {
+						return this.currentLang !== language.abbreviation.toLowerCase();
+					}),
+				};
+				if (this.canChangeLanguageSelectorType && languages?.docs?.length <= 2) {
+					this.selectorType = 'button';
+				}
+			});
 	}
 }
