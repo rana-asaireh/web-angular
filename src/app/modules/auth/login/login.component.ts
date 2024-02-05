@@ -269,11 +269,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'LOGIN' }).then((token: any) => {
 				loginData.token = token;
 				this.authService.getCryptoSettings().subscribe(encryptionSettings => {
-					loginData.password = this.authService.encryptValue({
+					const password = this.authService.encryptValue({
 						value: loginData.password,
 						cryptoSettings: encryptionSettings,
 					});
-					this.submitLogin(loginData);
+					this.submitLogin({ ...loginData, password });
 				});
 			});
 		});
