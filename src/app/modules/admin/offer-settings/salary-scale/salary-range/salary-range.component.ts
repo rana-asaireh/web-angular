@@ -178,7 +178,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	openAddRangePopup(): void {
-		const modalReference = this.modalService.open(SubmitSalaryRangeComponent);
+		const modalReference = this.modalService.open(SubmitSalaryRangeComponent, { size: 'lg' });
 		modalReference.componentInstance.title = this.translateService.instant(
 			'settings.dropdown_values.create_new_dropdown_value',
 			{

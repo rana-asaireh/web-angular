@@ -5,19 +5,23 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	SimpleChanges,
 	ViewChild,
 } from '@angular/core';
 import { isNotNullable } from '@shared/utilities/object';
+import { distinctUntilChanged, Subject } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
+import { DEBOUNCE_TIME } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-slider-range',
 	templateUrl: './slider-range.component.html',
 	styleUrls: ['./slider-range.component.scss'],
 })
-export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
+export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 	@Output() changed = new EventEmitter();
 	@Input() step = 1;
 	@Input() min: undefined | number = 0;
@@ -26,13 +30,21 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() toValue: number | undefined;
 	@Input() from: undefined | number = 0;
 	@Input() to: undefined | number = 10000;
+	@Input() withTextInputsRange = false;
+	@Input() canShowSliderTextInputs = false;
 	@ViewChild('tooltipLeft') tooltipLeft!: ElementRef;
 	@ViewChild('tooltipRight') tooltipRight!: ElementRef;
+	@ViewChild('fromTextInput') fromTextInput!: ElementRef;
+	@ViewChild('toTextInput') toTextInput!: ElementRef;
 	@ViewChild('progress') progress!: ElementRef;
 	leftBar = '';
 	rightBar = '';
 	range = 0;
-
+	range$ = new Subject<{
+		key: 'from' | 'to';
+		event: number;
+		tooltipType: 'Right' | 'Left';
+	}>();
 	ngOnInit(): void {
 		this.from = this.fromValue ? this.fromValue : this.min;
 		this.to = this.toValue ? this.toValue : this.max;
@@ -46,6 +58,22 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.withTextInputsRange?.currentValue) {
+			this.range$.pipe(debounceTime(DEBOUNCE_TIME), distinctUntilChanged()).subscribe(value => {
+				if (
+					this.min !== undefined &&
+					this.max !== undefined &&
+					isNotNullable(value.event) &&
+					value.event >= this.min &&
+					value.event <= this.max
+				) {
+					this[value.key] = value.event;
+					this.sliderChanged({ key: value.key, tooltipType: value.tooltipType });
+				} else {
+					this[value.key] = this[value.key];
+				}
+			});
+		}
 		if (
 			changes.fromValue &&
 			this.fromValue !== null &&
@@ -72,6 +100,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 			this.from = this.min;
 			this.to = this.max;
 		}
+		this.canShowSliderTextInputs = this.withTextInputsRange && this.min !== undefined && this.max !== undefined;
 	}
 
 	sliderChanged(eventUpdated: { key: 'from' | 'to'; tooltipType: 'Right' | 'Left' }): void {
@@ -168,5 +197,15 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 				this.progress.nativeElement.style.width = 'calc((' + this.rightBar + ' - ' + this.leftBar + ' ))';
 			}
 		}
+	}
+
+	onInputBlur({ $event, fieldValue }: { $event: HTMLInputElement; fieldValue?: number }): void {
+		$event.value = `${fieldValue}`;
+	}
+	numberInputValidator($event: KeyboardEvent): void {
+		['e', 'E', '+', '-'].includes($event.key) && $event.preventDefault();
+	}
+	ngOnDestroy() {
+		this.range$.unsubscribe();
 	}
 }
