@@ -873,7 +873,8 @@
             "candidate_interview": "Candidate Interview",
             "evaluation_form": "Evaluation form"
         },
-        "save_as_draft": "Save as Draft"
+        "save_as_draft": "Save as Draft",
+        "the_category_already_exist": "The Category already exist!"
     },
     "survey": {
         "filled_survey_error_msg": "Your survey already filled",
