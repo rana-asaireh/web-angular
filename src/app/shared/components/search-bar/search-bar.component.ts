@@ -52,8 +52,9 @@ export class SearchBarComponent implements OnInit {
 			hideTopLabel: true,
 			classes: 'form-control-md',
 		},
-		validation: { required: false, noMaxLimitation: true },
+		validation: { required: false },
 		value: this.queryValue || '',
+		searchable: true,
 	});
 
 	rangeFrom: InputBase<string> = new TextBox({

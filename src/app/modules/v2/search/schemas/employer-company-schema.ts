@@ -51,6 +51,7 @@ export const employerCompanySchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -60,6 +61,7 @@ export const employerCompanySchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -69,6 +71,7 @@ export const employerCompanySchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -78,6 +81,7 @@ export const employerCompanySchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
+				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
