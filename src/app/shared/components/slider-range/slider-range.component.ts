@@ -5,6 +5,7 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnDestroy,
 	OnInit,
 	Output,
 	SimpleChanges,
@@ -20,7 +21,7 @@ import { DEBOUNCE_TIME } from '@shared/constants/general';
 	templateUrl: './slider-range.component.html',
 	styleUrls: ['./slider-range.component.scss'],
 })
-export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
+export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
 	@Output() changed = new EventEmitter();
 	@Input() step = 1;
 	@Input() min: undefined | number = 0;
@@ -30,6 +31,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 	@Input() from: undefined | number = 0;
 	@Input() to: undefined | number = 10000;
 	@Input() withTextInputsRange = false;
+	@Input() canShowSliderTextInputs = false;
 	@ViewChild('tooltipLeft') tooltipLeft!: ElementRef;
 	@ViewChild('tooltipRight') tooltipRight!: ElementRef;
 	@ViewChild('fromTextInput') fromTextInput!: ElementRef;
@@ -98,6 +100,7 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 			this.from = this.min;
 			this.to = this.max;
 		}
+		this.canShowSliderTextInputs = this.withTextInputsRange && this.min !== undefined && this.max !== undefined;
 	}
 
 	sliderChanged(eventUpdated: { key: 'from' | 'to'; tooltipType: 'Right' | 'Left' }): void {
@@ -207,5 +210,8 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 	}
 	numberInputValidator($event: KeyboardEvent): void {
 		['e', 'E', '+', '-'].includes($event.key) && $event.preventDefault();
+	}
+	ngOnDestroy() {
+		this.range$.unsubscribe();
 	}
 }

@@ -1,12 +1,12 @@
 <div class="d-flex no-gutters justify-content-between">
-	<div class="col-2 pt-3" *ngIf="this.withTextInputsRange && min !== undefined && max !== undefined">
+	<div class="col-2 pt-3" *ngIf="canShowSliderTextInputs">
 		<input
 			[value]="from"
 			class="w-100 form-control text-center shadow-none"
 			type="number"
 			[ngModel]="from"
-			[min]="min"
-			[max]="max"
+			[min]="min!"
+			[max]="max!"
 			(keydown)="numberInputValidator($event)"
 			(blur)="onInputBlur({ $event: fromTextInput, fieldValue: from })"
 			(ngModelChange)="range$.next({ key: 'from', event: $event, tooltipType: 'Left' })"
@@ -53,13 +53,13 @@
 		</label>
 		<div class="position-absolute bg-primary progress" #progress></div>
 	</div>
-	<div class="col-2 pt-3" *ngIf="this.withTextInputsRange && min !== undefined && max !== undefined">
+	<div class="col-2 pt-3" *ngIf="canShowSliderTextInputs">
 		<input
 			class="w-100 form-control text-center shadow-none"
 			type="number"
 			[ngModel]="to"
-			[min]="min"
-			[max]="max"
+			[min]="min!"
+			[max]="max!"
 			(keydown)="numberInputValidator($event)"
 			(blur)="onInputBlur({ $event: toTextInput, fieldValue: to })"
 			(ngModelChange)="range$.next({ key: 'to', event: $event, tooltipType: 'Right' })"
