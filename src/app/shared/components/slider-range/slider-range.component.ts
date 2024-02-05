@@ -142,36 +142,30 @@ export class SliderRangeComponent implements OnInit, OnChanges, AfterViewInit {
 			this[updatedEvent.key] = updatedEvent.event;
 			const min = this.min ?? 0;
 			const max = this.max ?? 100;
-			const position = Math.round(((updatedEvent.event - min) / (max - min)) * 100);
-			const positionOffset = Math.round((16 * position) / 100) - 16 / 2;
-			const precisePosition = `${position}%  -  ${positionOffset}px `;
-			const lengthOfTooltipNumber = tooltip?.nativeElement?.innerText?.length;
+			const position = Number(((updatedEvent.event - min) * 100) / (max - min));
+			const precisePosition = `${7 - position * 0.15}px `;
 			if (updatedEvent.tooltipType === 'Left') {
 				if (isLtr) {
-					tooltip.nativeElement.style.left = 'calc((' + precisePosition + ') - 1rem)';
-
-					this.progress.nativeElement.style.left = 'calc(' + precisePosition + ' + 5px)';
+					tooltip.nativeElement.style.left = 'calc(' + position + `% + ${precisePosition} )`;
+					this.progress.nativeElement.style.left = 'calc(' + position + `% + ${precisePosition} )`;
 				} else {
-					tooltip.nativeElement.style.right = 'calc((' + precisePosition + ') - 1rem)';
+					tooltip.nativeElement.style.right = 'calc(' + position + `% + ${precisePosition} )`;
 					tooltip.nativeElement.style.left = 'unset';
-					this.progress.nativeElement.style.right = 'calc(' + precisePosition + ' + 5px)';
+					this.progress.nativeElement.style.right = 'calc(' + position + `% + ${precisePosition} )`;
 				}
-				this.leftBar = 'calc(' + precisePosition + ')';
+				this.leftBar = 'calc(' + position + `% + ${precisePosition} )`;
 			} else {
 				if (isLtr) {
-					tooltip.nativeElement.style.left =
-						'calc((' + precisePosition + ') - 1.' + lengthOfTooltipNumber + 'rem)';
+					tooltip.nativeElement.style.left = 'calc(' + position + `% + ${precisePosition} )`;
 					tooltip.nativeElement.style.right = 'unset';
 				} else {
-					tooltip.nativeElement.style.right =
-						'calc((' + precisePosition + ') - (0.9rem + 0.' + lengthOfTooltipNumber + 'rem)';
+					tooltip.nativeElement.style.right = 'calc(' + position + `% + ${precisePosition} )`;
 				}
-				this.rightBar = 'calc(' + precisePosition + ')';
+				this.rightBar = 'calc(' + position + `% + ${precisePosition} )`;
 			}
 
 			if (this.rightBar && this.leftBar) {
-				this.progress.nativeElement.style.width =
-					'calc((' + this.rightBar + ' - ' + this.leftBar + ' ) - 9px )';
+				this.progress.nativeElement.style.width = 'calc((' + this.rightBar + ' - ' + this.leftBar + ' ))';
 			}
 		}
 	}
