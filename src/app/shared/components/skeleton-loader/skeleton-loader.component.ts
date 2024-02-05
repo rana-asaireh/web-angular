@@ -7,6 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 })
 export class SkeletonLoaderComponent implements OnInit {
 	@Input() minHeight = '40px';
+	@Input() withH100 = false;
 
 	constructor() {}
 

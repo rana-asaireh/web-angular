@@ -1,15 +1,22 @@
 <div class="d-flex flex-wrap flex-lg-nowrap row-gap-2 align-items-center">
 	<div class="mr-3 rounded fit-height-content">
-		<div *ngIf="!isProfilePicLinkBroken && applicantAvatar" class="profile-pic-container rounded-lg">
+		<div
+			*ngIf="applicantAvatar && getApplicantAvatar && !isProfilePicLinkBroken"
+			[ngClass]="{ 'profile-pic-container rounded-lg': !isLoading }"
+		>
 			<img
 				class="w-100 h-100 rounded"
 				[src]="applicantAvatar"
+				[hidden]="isLoading"
 				(error)="handleImageError()"
 				(load)="handleImageLoad()"
 			/>
 		</div>
+		<div class="profile-pic-container" *ngIf="!getApplicantAvatar || isLoading">
+			<hyr-skeleton-loader [withH100]="true"></hyr-skeleton-loader>
+		</div>
 		<div
-			*ngIf="isProfilePicLinkBroken || !applicantAvatar || isImageLoading"
+			*ngIf="(isProfilePicLinkBroken || !applicantAvatar) && getApplicantAvatar"
 			class="bg-white profile-pic-container rounded-lg"
 		>
 			<div class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded-lg h-100">
