@@ -5,6 +5,14 @@ export function lowerCase(str: string): string {
 }
 
 /**
+ * String.lowerCase() and String.trim()
+ */
+
+export function lowerCaseTrim(str: string): string {
+	return str.toLowerCase().trim();
+}
+
+/**
  * String.toUpperCase()
  */
 export function upperCase(str: string): string {

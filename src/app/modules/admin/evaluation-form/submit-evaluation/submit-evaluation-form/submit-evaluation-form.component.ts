@@ -24,6 +24,7 @@ import {
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
+import { lowerCaseTrim } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -117,7 +118,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	// add new category locally
 	addNewCategory(categoryName: string): void {
 		const newCategory = this.categoriesList.find(
-			(item: any) => item.key === categoryName || item.label === categoryName,
+			(item: any) =>
+				lowerCaseTrim(item.key) === lowerCaseTrim(categoryName) ||
+				lowerCaseTrim(item.label) === lowerCaseTrim(categoryName),
 		);
 		if (newCategory) {
 			this.toastService.show(this.translate.instant('settings.evaluation_form.the_category_already_exist'), {
