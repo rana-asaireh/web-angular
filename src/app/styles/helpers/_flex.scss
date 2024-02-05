@@ -19,7 +19,7 @@
 }
 
 .flex-grow-all-children {
-	[class^='col'] {
+	* {
 		flex-grow: 1;
 		max-width: 100%;
 	}
