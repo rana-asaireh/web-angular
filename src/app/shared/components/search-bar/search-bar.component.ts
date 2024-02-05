@@ -52,7 +52,7 @@ export class SearchBarComponent implements OnInit {
 			hideTopLabel: true,
 			classes: 'form-control-md',
 		},
-		validation: { required: false },
+		validation: { required: false, noMaxLimitation: true },
 		value: this.queryValue || '',
 	});
 
