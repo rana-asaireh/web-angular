@@ -50,7 +50,7 @@
 					<div
 						*ngIf="canShowJobStatus && jobDetails?.latest_status?.status"
 						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-2"
-						[ngClass]="getStatusBackground()"
+						[ngClass]="statusBackground"
 					>
 						<span>{{ 'others.status' | translate }}:</span>
 						<hyr-job-post-pretty-status
