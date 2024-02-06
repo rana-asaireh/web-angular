@@ -230,7 +230,6 @@ export class CurrentUserService {
 	clearUserDataAndSessionFromLocalStorage(): void {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
-		this.localStorageService.removeLocalStorageItem('masterLink');
 	}
 
 	/**

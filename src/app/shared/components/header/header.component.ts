@@ -8,7 +8,6 @@ import { USER_TYPES } from '@shared/constants/users';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
-import { Location } from '@angular/common';
 
 @Component({
 	selector: 'hyr-header',
@@ -35,7 +34,6 @@ export class HeaderComponent implements OnInit {
 		private notificationsService: NotificationsService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
-		private location: Location,
 	) {}
 
 	ngOnInit(): void {
@@ -95,9 +93,6 @@ export class HeaderComponent implements OnInit {
 	}
 
 	switchToNewDesign(): void {
-		localStorage.setItem('masterLink', this.location.path());
-		window.location.href = `${window.location.origin}/alpha${
-			localStorage.getItem('designLink') || this.currentUserService.getUserDefaultPage()
-		}`;
+		window.location.href = `${window.location.origin}/alpha${this.currentUserService.getUserDefaultPage()}`;
 	}
 }
