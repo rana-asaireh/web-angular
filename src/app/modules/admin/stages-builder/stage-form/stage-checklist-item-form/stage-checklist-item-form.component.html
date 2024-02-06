@@ -237,6 +237,7 @@
 				[availableInputTypes]="availableInputTypes"
 				[additionalInputOptions]="additionalInputOptions"
 				(inputTypeChanged)="inputTypeChanged($event)"
+				[resetOnChangeInputType]="false"
 				[fullWidth]="true"
 			></hyr-input-builder-form>
 			<div *ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT" class="mt-3">
