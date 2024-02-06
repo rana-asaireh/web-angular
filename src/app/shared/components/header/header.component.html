@@ -25,6 +25,9 @@
 			</div>
 			<hyr-language-selector
 				class="d-lg-block shadow-none"
+				[showTwoButtons]="false"
+				[canChangeLanguageSelectorType]="true"
+				showFullText="true"
 				[ngClass]="{ 'd-none': isAuthenticated }"
 			></hyr-language-selector>
 			<div class="d-inline-flex justify-content-end position-relative fs-22 ml-4" *ngIf="isAuthenticated">

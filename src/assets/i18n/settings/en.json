@@ -85,6 +85,7 @@
         "action": "Action",
         "Before": "Before",
         "After": "After",
+        "start_before": "Will Start Before",
         "show_email_template": "Show Email Template",
         "are_you_sure_you_want_to_delete_this_reminder": "Are you sure you want to delete this reminder?",
         "reminders_list": "Reminders List",

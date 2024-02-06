@@ -42,7 +42,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 		if (!originalStatusText) {
 			return;
 		}
-		if (originalStatusText[1] === 'Pending') {
+		if (originalStatusText[1] === 'Pending' || originalStatusText[1] === 'On Hold') {
 			this.statusClass = 'text-warning';
 		} else if (originalStatusText[1] === 'Approved' || originalStatusText[1] === 'Active') {
 			this.statusClass = 'text-success';
@@ -63,6 +63,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 			centered: true,
 		});
 		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.body = this.reason;
 	}
 }

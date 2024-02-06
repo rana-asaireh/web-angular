@@ -1,33 +1,69 @@
-<div class="range-group d-flex justify-content-center position-relative">
-	<span class="tooltip position-absolute tooltip-left" #tooltipLeft>{{ from }}</span>
-	<span class="tooltip position-absolute tooltip-right" #tooltipRight>{{ to }}+</span>
-	<label class="range-thumb">
+<div class="d-flex no-gutters justify-content-between">
+	<div class="col-2 pt-3" *ngIf="canShowSliderTextInputs">
 		<input
-			class="form-control-range position-absolute border-0"
 			[value]="from"
-			[min]="min"
-			[max]="max"
-			[step]="step"
-			type="range"
+			class="w-100 form-control text-center shadow-none"
+			type="number"
 			[ngModel]="from"
-			(ngModelChange)="updateProgressBarAndToolTipPosition({ key: 'from', event: $event, tooltipType: 'Left' })"
-			(change)="sliderChanged({ key: 'from', tooltipType: 'Left' })"
-			(input)="valueChanged()"
+			[min]="min!"
+			[max]="max!"
+			(keydown)="numberInputValidator($event)"
+			(blur)="onInputBlur({ $event: fromTextInput, fieldValue: from })"
+			(ngModelChange)="range$.next({ key: 'from', event: $event, tooltipType: 'Left' })"
+			#fromTextInput
 		/>
-	</label>
-	<label>
+	</div>
+	<div
+		class="range-group d-flex justify-content-center position-relative"
+		[ngClass]="this.withTextInputsRange ? 'col-7' : ''"
+	>
+		<span class="slider-tooltip position-absolute tooltip-left" #tooltipLeft>{{ from }}</span>
+		<span class="slider-tooltip position-absolute tooltip-right" #tooltipRight>{{ to }}+</span>
+		<label class="range-thumb">
+			<input
+				class="form-control-range position-absolute border-0"
+				[value]="from"
+				[min]="min"
+				[max]="max"
+				[step]="step"
+				type="range"
+				[ngModel]="from"
+				(ngModelChange)="
+					updateProgressBarAndToolTipPosition({ key: 'from', event: $event, tooltipType: 'Left' })
+				"
+				(change)="sliderChanged({ key: 'from', tooltipType: 'Left' })"
+				(input)="valueChanged()"
+			/>
+		</label>
+		<label>
+			<input
+				class="form-control-range position-absolute border-0 second-child"
+				[value]="to"
+				[min]="min"
+				[max]="max"
+				[step]="step"
+				type="range"
+				[ngModel]="to"
+				(ngModelChange)="
+					updateProgressBarAndToolTipPosition({ key: 'to', event: $event, tooltipType: 'Right' })
+				"
+				(change)="sliderChanged({ key: 'to', tooltipType: 'Right' })"
+				(input)="valueChanged()"
+			/>
+		</label>
+		<div class="position-absolute bg-primary progress" #progress></div>
+	</div>
+	<div class="col-2 pt-3" *ngIf="canShowSliderTextInputs">
 		<input
-			class="form-control-range position-absolute border-0 second-child"
-			[value]="to"
-			[min]="min"
-			[max]="max"
-			[step]="step"
-			type="range"
+			class="w-100 form-control text-center shadow-none"
+			type="number"
 			[ngModel]="to"
-			(ngModelChange)="updateProgressBarAndToolTipPosition({ key: 'to', event: $event, tooltipType: 'Right' })"
-			(change)="sliderChanged({ key: 'to', tooltipType: 'Right' })"
-			(input)="valueChanged()"
+			[min]="min!"
+			[max]="max!"
+			(keydown)="numberInputValidator($event)"
+			(blur)="onInputBlur({ $event: toTextInput, fieldValue: to })"
+			(ngModelChange)="range$.next({ key: 'to', event: $event, tooltipType: 'Right' })"
+			#toTextInput
 		/>
-	</label>
-	<div class="position-absolute bg-primary progress" #progress></div>
+	</div>
 </div>

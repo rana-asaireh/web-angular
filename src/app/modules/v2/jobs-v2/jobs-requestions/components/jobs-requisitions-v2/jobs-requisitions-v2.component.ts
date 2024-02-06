@@ -42,6 +42,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	selectedOrgStructId = '';
 	received = false;
 	params = {};
+	JOB_STATUS = JOB_STATUS;
 	selectedJobs: string[] = [];
 	selectAllJobs = false;
 	jobRequisitionType = new Dropdown({
@@ -70,7 +71,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	selectedJobPost!: JobPost;
 	currentUserLanguage = '';
-	JOB_STATUS = JOB_STATUS;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		private ref: ChangeDetectorRef,

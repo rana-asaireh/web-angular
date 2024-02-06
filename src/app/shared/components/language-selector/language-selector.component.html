@@ -14,10 +14,7 @@
 				id="languageDropdown"
 				[ngClass]="document.dir === 'ltr' ? 'pr-2' : 'pl-2'"
 			>
-				<span
-					>{{ 'others.' + currentUserService.getCurrentLanguage() | translate
-					}}<i class="ri-arrow-drop-down-fill"></i
-				></span>
+				<span>{{ 'others.' + currentLang | translate }}<i class="ri-arrow-drop-down-fill"></i></span>
 			</button>
 			<div ngbDropdownMenu class="w-100" aria-labelledby="languageDropdown">
 				<button
@@ -40,7 +37,6 @@
 				[disabled]="getNotSelectedLanguage() === languages.AR"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-button"
 			>
 			</hyr-button>
 			<hyr-button
@@ -49,14 +45,13 @@
 				[disabled]="getNotSelectedLanguage() === languages.EN"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
-				classes="d-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-button"
 			>
 			</hyr-button>
 		</div>
 		<div class="language-list-container d-flex flex-column" *ngIf="selectorType === 'list'">
-			<select [ngModel]="listValue" (ngModelChange)="selectChanged($event)" class="border-0">
-				<option [value]="currentUserService.getCurrentLanguage()">
-					{{ 'others.' + currentUserService.getCurrentLanguage() | translate }}
+			<select [ngModel]="currentLang" (ngModelChange)="selectChanged($event)" class="border-0">
+				<option [value]="currentLang">
+					{{ 'others.' + currentLang | translate }}
 				</option>
 				<option [value]="getNotSelectedLanguage()">
 					{{ 'others.' + getNotSelectedLanguage() | translate }}
