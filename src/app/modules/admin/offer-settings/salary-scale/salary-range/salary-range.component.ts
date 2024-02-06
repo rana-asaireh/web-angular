@@ -197,7 +197,7 @@ export class SalaryRangeComponent implements OnInit {
 	}
 
 	onEdit({ row }: { row: TableRow; index: number }): void {
-		const modal = this.modalService.open(SubmitSalaryRangeComponent);
+		const modal = this.modalService.open(SubmitSalaryRangeComponent, { size: 'lg' });
 		modal.componentInstance.title = 'settings.dropdown_values.update';
 		const salaryRange = this.getSalaryRangeFromRow(row);
 		modal.componentInstance.salaryRange = salaryRange;
