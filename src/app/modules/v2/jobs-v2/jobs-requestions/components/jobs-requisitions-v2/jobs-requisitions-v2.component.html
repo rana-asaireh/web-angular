@@ -65,10 +65,10 @@
 			<ng-template #headerTemplate>
 				<div class="d-flex align-items-baseline align-items-xl-center no-gutters w-100 gap-2">
 					<div
-						class="d-flex flex-wrap flex-sm-nowrap align-items-baseline align-items-xl-center col-xl gap-1"
+						class="d-flex flex-wrap flex-sm-nowrap align-items-baseline align-items-xl-center col-xl row-gap-1"
 					>
-						<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-						<div class="fs-17 w-100 text-capitalize text-left">
+						<div class="d-flex text-color mr-1"><span>#</span>{{ jobPost?.job_post_number }}</div>
+						<div class="fs-17 w-100 text-capitalize text-left font-weight-bold">
 							<span
 								class="text-truncate-sm-one-line tooltip-sm-none word-break-all fit-width-content"
 								[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"

@@ -78,9 +78,9 @@
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
 				<div class="align-items-center d-flex w-100 justify-content-between gap-2 no-gutters">
-					<div class="d-flex gap-1 flex-wrap flex-sm-nowrap align-items-baseline">
-						<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-						<div class="fs-17 text-capitalize text-left">
+					<div class="d-flex row-gap-1 flex-wrap flex-sm-nowrap align-items-baseline">
+						<div class="d-flex text-color mr-1"><span>#</span>{{ jobPost?.job_post_number }}</div>
+						<div class="fs-17 text-capitalize text-left font-weight-bold">
 							<span
 								class="text-truncate-sm-one-line tooltip-sm-none fit-width-content"
 								[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"

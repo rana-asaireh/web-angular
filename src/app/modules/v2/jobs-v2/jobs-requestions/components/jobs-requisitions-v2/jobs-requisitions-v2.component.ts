@@ -33,7 +33,6 @@ import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schem
 })
 export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	@ViewChild('jobsRequisitionsFilterBuilder') jobsRequisitionsFilterBuilder!: SearchSchemaBuilderComponent;
-	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: JobPostList | undefined = undefined;
@@ -69,7 +68,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	queryParams: any;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
-	canvasSchema = { title: 'man_power_plan.details' };
 	selectedJobPost!: JobPost;
 	currentUserLanguage = '';
 	JOB_STATUS = JOB_STATUS;
@@ -290,22 +288,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		scrollTo();
 	}
 
-	orgStructureChange(event: any): void {
-		this.params = [];
-		if (event.id === undefined) {
-			this.selectedOrgStructId = '';
-		} else {
-			this.selectedOrgStructId = event.id;
-		}
-		this.filtersV2Service.submitSearch({ key: 'org', value: this.selectedOrgStructId });
-	}
-
-	resetFormData(): void {
-		this.params = [];
-		this.paginationService.pagination.page = 1;
-		this.selectAllJobs = false;
-	}
-
 	jobRequisitionTypeChange(event: any): void {
 		this.params = [];
 		this.received = false;
@@ -313,10 +295,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		if (event.id === 'received') {
 			this.received = true;
 		}
-	}
-
-	addBudgetedVacancies(): void {
-		this.router.navigate(['admin/man-power-plan/add-vacancy']);
 	}
 
 	jobPostUpdated(): void {
