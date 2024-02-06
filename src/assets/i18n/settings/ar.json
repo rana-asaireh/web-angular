@@ -1651,15 +1651,15 @@
             "Studymajors": "التخصصات الدراسية",
             "Universities": "الجامعات",
             "Visastatuses": "حالة التأشيرة",
-            "Career fair events": "معارض الوظائف",
             "Inviews": "انفيوز",
-            "Multi employer":"متعدد اصحاب العمل",
-            "Nouns":"الأسماء",
-            "Tadawul":"Tadawul",
-            "Terms and conditions":"الشروط والاحكام",
-            "Upload cv expected salary percentage range enabled":"تحميل السيرة الذاتية - تفعيل نطاق نسبة الراتب الشهري المتوقع",
-            "Upload cv years of experience required":"تحميل السيرة الذاتية سنوات الخبرة المطلوبة",
-            "Privacy":"الخصوصية"
+            "Multi employer": "متعدد اصحاب العمل",
+            "Career fair events": "فعاليات معرض التوظيف",
+            "Nouns": "أسماء",
+            "Tadawul": "تداول",
+            "Terms and conditions": "الشروط والأحكام",
+            "Upload cv expected salary percentage range enabled": "تحميل السيرة الذاتية -  تمكين نطاق الراتب المتوقع بالنسبة المئوية",
+            "Upload cv years of experience required": "تحميل السيرة الذاتية - سنوات الخبرة المطلوبة",
+            "Privacy": "الخصوصية"
 
         },
         "job_templates": {
