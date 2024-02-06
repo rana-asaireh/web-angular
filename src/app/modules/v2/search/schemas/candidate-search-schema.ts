@@ -522,7 +522,7 @@ export const candidateSearchSchema: FiltersSchema[] = [
 			{
 				config: { hideTopLabel: true, isFilterField: true, isSearchableByApiDisabled: true },
 				key: 'performance_result',
-				label: 'latest_evaluation_rating',
+				label: 'performance_result',
 				dataSource: 'evaluationRating',
 				searchable: true,
 				options: [],
