@@ -51,16 +51,18 @@ export class FiltersV2Service {
 	}
 
 	addTagFromDataSourceInput({ input }: { input: DynamicInput }): void {
+		this.cachedDynamicInputs[input.key] = input;
 		const id = this.route.snapshot.queryParams[input.key];
-		const item = this.generatedSelectedFilterTags.find(tag => tag.key === input.key);
-		if (!id || item?.label || !input.options?.length) {
+		if (!id) {
 			return;
 		}
-		this.cachedDynamicInputs[input.key] = input;
 		const tagIndex = this.generatedSelectedFilterTags.findIndex(tag => tag.key === input.key);
-		if (item) {
+		if (this.generatedSelectedFilterTags[tagIndex]?.label || !input.options?.length) {
+			return;
+		}
+		if (this.generatedSelectedFilterTags[tagIndex]) {
 			this.generatedSelectedFilterTags[tagIndex] = {
-				...item,
+				...this.generatedSelectedFilterTags[tagIndex],
 				label: this.findDataSourceOption({ key: input.key, id }),
 			};
 		}

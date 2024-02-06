@@ -1,14 +1,7 @@
 import { Component, ContentChild, EventEmitter, Input, OnChanges, OnDestroy, Output, TemplateRef } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { JOB_POST_GENERAL } from '@shared/constants/general';
-import {
-	CONTROLLER_TYPES,
-	EXTENDED_INPUT_BUILDER_TYPES,
-	INPUT_BUILDER_TYPES,
-	SLIDER_INITIAL_VALUES,
-} from '@shared/constants/inputs';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -42,29 +35,12 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
 	@Output() searchSubmit = new EventEmitter();
-
-	inputSchema: InputBase = {
-		value: '',
-		controlType: CONTROLLER_TYPES.TEXTBOX,
-		key: JOB_POST_GENERAL.TERM,
-		label: '',
-		placeholder: 'fields_list.search',
-		validation: {},
-		type: '',
-		options: [],
-		config: {},
-	};
-	searchInputFormGroup = new FormGroup({
-		term: new FormControl(''),
-	});
 	searchInputValue = '';
 	formGroup: FormGroup = new FormGroup({});
 	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
-	INTERVIEWS = 'interviews';
-	ORG_STRUCTURE = 'org_structure';
 	defaultGradingSystem = '100';
 	userLanguage = '';
 
@@ -242,6 +218,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	getDynamicFilterFields(): void {
+		///// use cache filter
 		this.filtersV2Service.getDynamicFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
 			data.forEach(dynamicFilter => {
 				dynamicFilter.config = {
@@ -402,18 +379,18 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 				});
 			},
-			userOrganizationStructure: () => {
-				return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
-					(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
-						return {
-							_id: orgStructure._id,
-							option: orgStructure.name,
-							label: orgStructure.name,
-						};
-					})),
-						(filterInput.keyReference = Math.random());
-				});
-			},
+			// userOrganizationStructure: () => {
+			// 	return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
+			// 		(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
+			// 			return {
+			// 				_id: orgStructure._id,
+			// 				option: orgStructure.name,
+			// 				label: orgStructure.name,
+			// 			};
+			// 		})),
+			// 			(filterInput.keyReference = Math.random());
+			// 	});
+			// },
 			dictionaryCategory: () => {
 				return this.dictionaryService.getCategories().subscribe((data: DictionaryCategory[]) => {
 					filterInput.options = data.map(category => {
