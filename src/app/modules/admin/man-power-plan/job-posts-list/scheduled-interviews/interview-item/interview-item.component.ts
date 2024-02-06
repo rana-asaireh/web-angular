@@ -492,9 +492,4 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	ngOnDestroy() {
 		this.websiteSettingsSubscription.unsubscribe();
 	}
-	timerFinished(canFillEvaluation: boolean): void {
-		if (canFillEvaluation) {
-			this.getInterviewTime();
-		}
-	}
 }

@@ -62,7 +62,7 @@
 					>
 						<hyr-countdown-timer
 							[time]="interview?.details?.time"
-							(timerFinishedEmit)="timerFinished($event)"
+							(timerFinishedEmit)="getInterviewTime()"
 						></hyr-countdown-timer>
 					</div>
 
