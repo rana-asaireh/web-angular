@@ -317,8 +317,8 @@
         "example_twitter_url":"مثال : https://twitter.com/<<Your Id>>",
         "example_skype_url":"مثال : https://join.skype.com/invite/<<Your Id>>",
         "example_linked_in_url":"مثال : https://linkedin.com/in/<<Your Id>>",
-        "add_new_name_button": "زر اضافة {{name}} جديد/ة",
-        "add_new_name": "اضافة {{name}} جديد/ة",
+        "add_new_name_button": "زر اضافة المزيد من {{name}} ",
+        "add_new_name": "اضافة المزيد من {{name}}",
         "add_new_button_popover_content": "تستطيع اضافة {{name}} عند تعبئة كافة الحقول المطلوبة"
 
     }

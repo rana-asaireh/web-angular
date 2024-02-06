@@ -447,7 +447,8 @@
 					*ngIf="field.multiple"
 					[label]="
 						subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
-							? ('others.add_new' | translate) + ' ' + ('fields_list.' + field.label | translate)
+							? ('job_seeker.add_new_name'
+							  | translate: { name: 'fields_list.' + field.label | translate })
 							: ('others.add' | translate)
 					"
 					size="btn-md"
