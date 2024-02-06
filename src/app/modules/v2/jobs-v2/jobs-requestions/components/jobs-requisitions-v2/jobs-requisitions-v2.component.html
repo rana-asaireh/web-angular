@@ -137,6 +137,11 @@
 							<hyr-job-post-pretty-status
 								[status]="jobPost?.latest_status?.status"
 								[showInRow]="true"
+								[reason]="
+									jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_REJECTED
+										? jobPost?.latest_status?.reason
+										: ''
+								"
 							></hyr-job-post-pretty-status>
 						</div>
 					</div>

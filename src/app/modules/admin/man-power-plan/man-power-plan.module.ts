@@ -10,7 +10,6 @@ import { JobPostDetailsComponent } from './job-posts-list/job-post-item/job-post
 import { JobPostApproversComponent } from './job-posts-list/job-post-item/job-post-approvers/job-post-approvers.component';
 import { JobPostStatusComponent } from './job-posts-list/job-post-item/job-post-status/job-post-status.component';
 import { PublishedPostItemComponent } from './job-posts-list/published-post-wrapper/published-post-item/published-post-item.component';
-import { JobPostDetailsPageComponent } from './job-posts-list/job-post-details-page/job-post-details-page.component';
 import { ReasonForRejectionComponent } from './job-posts-list/reason-for-rejection/reason-for-rejection.component';
 import { InterviewItemComponent } from './job-posts-list/scheduled-interviews/interview-item/interview-item.component';
 import { TalentAcquisitionModule } from '../talent-acquisition/talent-acquisition.module';
@@ -54,7 +53,6 @@ const components = [
 	JobPostStatusComponent,
 	JobPostSelectionComponent,
 	PublishedPostItemComponent,
-	JobPostDetailsPageComponent,
 	ReasonForRejectionComponent,
 	InterviewItemComponent,
 	JobPostNominationFormComponent,
