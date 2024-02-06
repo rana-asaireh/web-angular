@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
 import { getDays, getMinutes, getSeconds } from '@shared/utilities/dates';
 
 @Component({
@@ -13,7 +13,7 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 	setIntervalId!: NodeJS.Timeout;
 	showTimer = false;
 	@Input() time?: Date = new Date();
-
+	@Output() timerFinishedEmit = new EventEmitter();
 	ngOnChanges(change: SimpleChanges): void {
 		if (change.time.currentValue) {
 			this.setIntervalId = setInterval(() => {
@@ -24,6 +24,9 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 					this.minutes = String(getMinutes(difference)).padStart(2, '0');
 					this.seconds = String(getSeconds(difference)).padStart(2, '0');
 					this.showTimer = true;
+					if (difference === 0 && hoursDifference === 0) {
+						this.timerFinishedEmit.emit(true);
+					}
 				}
 			}, 1000);
 		}
