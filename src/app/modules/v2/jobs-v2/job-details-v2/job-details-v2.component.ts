@@ -14,7 +14,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { Language } from '@shared/models/languages.model';
-import { OrgStructure } from '@shared/models/org-structure';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { MetaService } from '@shared/services/meta.service';
@@ -67,7 +66,6 @@ export class JobDetailsV2Component implements OnInit {
 	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
-	userOrgStructures: OrgStructure[] = [];
 	activeStatus: any = {};
 	canShowDetails = false;
 	encodeURIComponent = encodeURIComponent;
@@ -76,6 +74,7 @@ export class JobDetailsV2Component implements OnInit {
 	isCurrentUserLoggedIn = false;
 	isJobSeeker = false;
 	canShowJobStatus = false;
+	statusBackground = '';
 
 	init(): void {
 		this.canShowDetails =
@@ -456,6 +455,7 @@ export class JobDetailsV2Component implements OnInit {
 			(data: any) => {
 				this.jobDetails = data as JobPostGETModel;
 				this.init();
+				this.statusBackground = this.getStatusBackground();
 			},
 			() => {},
 		);
@@ -463,5 +463,17 @@ export class JobDetailsV2Component implements OnInit {
 
 	routeToViewApplicants(): void {
 		this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
+	}
+	getStatusBackground(): string {
+		const status = this.jobDetails?.latest_status?.status?.name?.split(' - ')?.[1];
+		if (status === 'Pending') {
+			return 'bg-warning-10';
+		} else if (status === 'Approved' || status === 'Active') {
+			return 'bg-success-10';
+		} else if (status === 'Rejected' || status === 'Expired' || status === 'Cancelled') {
+			return 'bg-danger-10';
+		} else {
+			return 'bg-gray-700-light';
+		}
 	}
 }

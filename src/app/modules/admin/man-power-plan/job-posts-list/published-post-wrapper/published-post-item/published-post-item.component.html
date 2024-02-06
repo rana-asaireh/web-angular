@@ -1,49 +1,43 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
-		<div class="d-flex flex-column w-100">
-			<div class="d-flex justify-content-between row-gap-1 text-left align-items-center">
-				<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-				<hyr-job-actions
-					[jobPost]="jobPost"
-					[type]="type"
-					[websiteSettings]="websiteSettings"
-					(clickedAction)="clickedAction($event)"
-				></hyr-job-actions>
-			</div>
-			<div
-				class="d-flex flex-wrap flex-lg-nowrap no-gutters justify-content-between row-gap-1 align-items-center mt-1 text-left"
-			>
-				<div
-					class="fs-17 text-capitalize tooltip-lg-none text-truncate-lg-one-line word-break-all w-100 align-self-baseline"
-				>
+		<div class="d-flex align-items-baseline align-items-xl-center no-gutters w-100 gap-2">
+			<div class="d-flex row-gap-1 flex-wrap flex-sm-nowrap text-left align-items-baseline col-xl">
+				<div class="d-flex text-color mr-1"><span>#</span>{{ jobPost?.job_post_number }}</div>
+				<div class="fs-17 text-capitalize w-100 align-self-baseline">
 					<span
-						class="cursor-pointer"
+						class="cursor-pointer tooltip-lg-none text-truncate-lg-one-line word-break-all fit-width-content font-weight-bold"
 						[ngbTooltip]="jobPost?.translations?.[lang]?.title || jobPost.basic_details.title"
 						(click)="showDetails()"
 					>
 						{{ jobPost?.translations?.[lang]?.title || jobPost.basic_details.title }}
 					</span>
 				</div>
+			</div>
 
+			<div class="d-flex col-xl-auto flex-wrap-reverse align-items-center no-gutters justify-content-end gap-1">
+				<hyr-job-post-pretty-status
+					class="d-flex justify-content-end col-12 col-xl-auto"
+					[status]="jobPost.latest_status.status"
+					[showInRow]="true"
+				></hyr-job-post-pretty-status>
 				<div
-					class="d-flex flex-wrap flex-column flex-lg-row align-items-lg-center gap-1 justify-content-lg-end w-100 align-self-baseline"
+					class="d-flex flex-wrap flex-lg-nowrap col-12 col-xl-auto no-gutters font-weight-bold fs-16 justify-content-end"
+					*ngIf="jobPost.last_stage"
 				>
-					<hyr-job-post-pretty-status
-						[status]="jobPost.latest_status.status"
-						[showInRow]="true"
-					></hyr-job-post-pretty-status>
-					<div
-						class="d-flex flex-wrap flex-lg-nowrap no-gutters font-weight-bold fs-16"
-						*ngIf="jobPost.last_stage"
+					<span class="text-headings col-auto mr-1">{{ 'agency.last_stage' | translate }}:</span>
+					<span
+						class="text-color text-truncate-lg-one-line tooltip-lg-none text-wrap last-stage-container fit-width-content"
+						[ngbTooltip]="jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name"
+						>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
 					>
-						<span class="text-headings col-auto mr-1">{{ 'agency.last_stage' | translate }}:</span>
-						<span
-							class="text-truncate-lg-one-line tooltip-lg-none text-wrap last-stage-container w-lg-100 font-weight-bold"
-							[ngbTooltip]="jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name"
-							>{{ jobPost?.last_stage?.translations?.[lang]?.name || jobPost?.last_stage?.name }}</span
-						>
-					</div>
 				</div>
+				<hyr-job-actions
+					class="col-auto"
+					[jobPost]="jobPost"
+					[type]="type"
+					[websiteSettings]="websiteSettings"
+					(clickedAction)="clickedAction($event)"
+				></hyr-job-actions>
 			</div>
 		</div>
 	</ng-template>
