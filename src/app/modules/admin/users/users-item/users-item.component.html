@@ -78,12 +78,12 @@
 											item.isClickable ? 'cursor-pointer' : '',
 										]"
 									>
-										<a (click)="viewRole($event)" class="flex-grow-0">
+										<a (click)="viewRole($event)">
 											{{ item.label }}
 										</a>
 
 										<i
-											class="ri-question-fill cursor-pointer px-1 flex-grow-0"
+											class="ri-question-fill cursor-pointer px-1"
 											[ngClass]="[item.icon]"
 											(click)="showFixedRoleDescription(item)"
 											*ngIf="item.icon && item.isShowIcon"
@@ -144,12 +144,12 @@
 										item.isClickable ? 'cursor-pointer' : ''
 									]"
 								>
-									<a (click)="viewRole($event)" class="flex-grow-0">
+									<a (click)="viewRole($event)">
 										{{ item.label }}
 									</a>
 
 									<i
-										class="ri-question-fill ml-1 cursor-pointer flex-grow-0"
+										class="ri-question-fill ml-1 cursor-pointer"
 										[ngClass]="[item.icon]"
 										(click)="showFixedRoleDescription(item)"
 										*ngIf="item.icon && item.isShowIcon"
