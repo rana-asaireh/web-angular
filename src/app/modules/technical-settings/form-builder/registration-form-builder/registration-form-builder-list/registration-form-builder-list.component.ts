@@ -110,11 +110,6 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		);
 	}
 
-	submitSearch($event: { query: string; filter: FilterStatusOptions }): void {
-		this.filterStatus = $event.filter;
-		this.getRegistrationFormList($event);
-	}
-
 	dropInListColumn($event: any): void {
 		if (!$event.event.data.deleted) {
 			if ($event.list === undefined) {

@@ -41,7 +41,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 	@Output() queryFieldChange = new EventEmitter<any>();
 	@Output() extraFilterSearch = new EventEmitter<any>();
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() pageUrlWithChagneStatus = true;
+	@Input() setPageUrlWithChagneStatus = true;
 	formData: any = {};
 	@Input() filterKey = '';
 	filterInput: Dropdown = new Dropdown({
@@ -214,7 +214,7 @@ export class SharedFiltersComponent implements OnInit, OnChanges {
 			queryParams: {
 				...this.route.snapshot.queryParams,
 				[$event.input.key]: $event.id,
-				...(this.pageUrlWithChagneStatus && { page: 1 }),
+				...(this.setPageUrlWithChagneStatus && { page: 1 }),
 			},
 		});
 	}
