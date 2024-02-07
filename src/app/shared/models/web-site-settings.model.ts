@@ -131,6 +131,7 @@ export interface WebsiteSettings {
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
+	outlook_provider_url: string;
 }
 
 export interface WebsiteSettingsDefaultValues {
