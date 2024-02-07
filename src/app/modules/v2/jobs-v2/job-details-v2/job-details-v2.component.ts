@@ -75,6 +75,7 @@ export class JobDetailsV2Component implements OnInit {
 	isJobSeeker = false;
 	canShowJobStatus = false;
 	statusBackground = '';
+	isLoadingData = true;
 
 	init(): void {
 		this.canShowDetails =
@@ -233,7 +234,7 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	fillOrgStructureLevels(): void {
-		this.jobDetails.basic_details.org_structure_units.forEach(orgUnit => this.levels.push(orgUnit.level as any));
+		this.jobDetails?.basic_details?.org_structure_units.forEach(orgUnit => this.levels.push(orgUnit.level as any));
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {
@@ -454,6 +455,7 @@ export class JobDetailsV2Component implements OnInit {
 		this.jobSeekerJobsService.getJobDetails(id).subscribe(
 			(data: any) => {
 				this.jobDetails = data as JobPostGETModel;
+				this.isLoadingData = false;
 				this.init();
 				this.statusBackground = this.getStatusBackground();
 			},
