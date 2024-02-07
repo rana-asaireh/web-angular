@@ -68,7 +68,7 @@
 					<ng-template #modalTemplate>
 						<div class="d-flex flex-wrap">
 							<div class="d-flex flex-grow-all-children flex-wrap row-gap-1 mx-n1">
-								<div class="item text-center px-1" *ngFor="let item of formattedRoles">
+								<div class="col-auto item text-center px-1" *ngFor="let item of formattedRoles">
 									<div
 										class="d-flex align-items-center justify-content-center h-100 rounded"
 										[ngClass]="[
@@ -78,12 +78,12 @@
 											item.isClickable ? 'cursor-pointer' : '',
 										]"
 									>
-										<a (click)="viewRole($event)" class="flex-grow-0">
+										<a (click)="viewRole($event)">
 											{{ item.label }}
 										</a>
 
 										<i
-											class="ri-question-fill cursor-pointer px-1 flex-grow-0"
+											class="ri-question-fill cursor-pointer px-1"
 											[ngClass]="[item.icon]"
 											(click)="showFixedRoleDescription(item)"
 											*ngIf="item.icon && item.isShowIcon"
@@ -135,7 +135,7 @@
 					</ng-template>
 					<ng-template #modalTemplate>
 						<div class="d-flex flex-grow-all-children flex-wrap row-gap-1 mx-n1">
-							<div class="item text-center px-1" *ngFor="let item of formattedOrgStructures">
+							<div class="col-auto item text-center px-1" *ngFor="let item of formattedOrgStructures">
 								<div
 									class="d-flex align-items-center justify-content-center h-100 px-2 rounded"
 									[ngClass]="[
@@ -144,12 +144,12 @@
 										item.isClickable ? 'cursor-pointer' : ''
 									]"
 								>
-									<a (click)="viewRole($event)" class="flex-grow-0">
+									<a (click)="viewRole($event)">
 										{{ item.label }}
 									</a>
 
 									<i
-										class="ri-question-fill ml-1 cursor-pointer flex-grow-0"
+										class="ri-question-fill ml-1 cursor-pointer"
 										[ngClass]="[item.icon]"
 										(click)="showFixedRoleDescription(item)"
 										*ngIf="item.icon && item.isShowIcon"
