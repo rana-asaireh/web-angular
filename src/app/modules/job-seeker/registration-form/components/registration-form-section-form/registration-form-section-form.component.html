@@ -1,4 +1,4 @@
-<h5 class="text-capitalize fs-16 mt-4 text-left" *ngIf="showMainTitles">
+<h5 class="text-capitalize fs-16 mt-4 text-left" *ngIf="showMainTitles && registrationSection.title">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
 <div class="d-flex flex-wrap mx-n3 pb-4">
@@ -26,6 +26,7 @@
 				(dateChanged)="dateUpdated($event, sectionIndex, fieldIndex)"
 				(uploadStarted)="uploadStarted.emit()"
 				(uploadEnded)="uploadEnded.emit()"
+				(uploadFailed)="uploadEnded.emit()"
 				[keyReference]="field.keyReference"
 				[translationsPrefix]="withTranslationPrefix ? 'fields_list' : ''"
 				[acceptMultiplePhoneControl]="acceptMultiplePhoneControl"

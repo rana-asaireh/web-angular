@@ -58,6 +58,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isCandidateStatusPending = false;
 	isLoading = false;
 	isRequiredApproveOfferFieldsLoading = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private modalService: NgbModal,
@@ -77,7 +78,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			this.isCanAcceptRejectOffer =
 				(this.sharedOffersItem?.current_approver &&
 					this.sharedOffersItem?.current_approver?.includes(this.currentUserId)) ||
-				(this.isSuperAdmin &&
+				((this.isSuperAdmin || this.isSiteEmployer) &&
 					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.ACCEPTED &&
 					this.sharedOffersItem?.approved_by_approvers !== SHARED_ITEM_STATUS.REJECTED);
 
@@ -113,6 +114,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	loadPermissions(): void {
 		this.currentUserId = this.currentUserService.getUserData().user?._id;
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 	}
 
 	generateApprovers(): void {

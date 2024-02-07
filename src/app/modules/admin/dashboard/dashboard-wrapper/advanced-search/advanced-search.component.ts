@@ -100,6 +100,9 @@ export class AdvancedSearchComponent implements OnInit {
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	queryString!: URLSearchParams;
 	showMyJobsPermission = false;
+	isSuperAdmin = false;
+	isSiteManager = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -119,6 +122,9 @@ export class AdvancedSearchComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteManager = this.currentUserService.isSiteManager();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.initializeForm();
 		this.loadJobTypes();
 		this.loadJobStatuses();
@@ -148,7 +154,9 @@ export class AdvancedSearchComponent implements OnInit {
 		if (this.byUser.config) {
 			this.byUser.config.isDisabled =
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
-				!this.currentUserService.isSuperAdmin() &&
+				!this.isSuperAdmin &&
+				!this.isSiteManager &&
+				!this.isSiteEmployer &&
 				!this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_FILTER_CONTROL) &&
 				!this.showMyJobsPermission;
 		}
@@ -171,7 +179,9 @@ export class AdvancedSearchComponent implements OnInit {
 	loadAdmins($event: any = ''): void {
 		if (
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER) &&
-			!this.currentUserService.isSuperAdmin() &&
+			!this.isSuperAdmin &&
+			!this.isSiteManager &&
+			!this.isSiteEmployer &&
 			!this.showMyJobsPermission
 		) {
 			const currentUser = this.currentUserService.getUserData().user;

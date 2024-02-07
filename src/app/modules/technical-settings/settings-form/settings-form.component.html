@@ -173,6 +173,17 @@
 				<div class="row my-3">
 					<h6 class="fs-16 px-3">{{ 'technical_settings.sign_up' | translate }}:</h6>
 					<div class="col-md-12">
+						<div
+							class="mt-2 d-flex cursor-pointer"
+							*ngIf="isMultiEmployerEnable"
+							(click)="enableMultiEmployer($event)"
+						>
+							<hyr-dynamic-input-painter
+								class="multi-employer-input"
+								[inputData]="isMultiEmployerEnable"
+								[formGroup]="formGroup"
+							></hyr-dynamic-input-painter>
+						</div>
 						<div class="my-2 d-flex">
 							<hyr-form-input [input]="addNationalId" [form]="formGroup"></hyr-form-input>
 						</div>
@@ -199,6 +210,19 @@
 							<hyr-dynamic-input-painter
 								[inputData]="loginAndSignupSectionVisibility"
 								[formGroup]="formGroup"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div class="mb-2 d-flex">
+							<hyr-dynamic-input-painter
+								[inputData]="disableRefresherToken"
+								[formGroup]="formGroup"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div class="mb-2 d-flex">
+							<hyr-dynamic-input-painter
+								*ngIf="formGroup.value?.token_refresh_enabled"
+								[formGroup]="formGroup"
+								[inputData]="defaultNumberOfTimeTokenExpired"
 							></hyr-dynamic-input-painter>
 						</div>
 					</div>
@@ -331,7 +355,7 @@
 					<div class="d-flex">
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
-							[inputData]="HideCommentSectionInEvaluationForm"
+							[inputData]="hideCommentSectionInEvaluationForm"
 						>
 						</hyr-dynamic-input-painter>
 					</div>
@@ -361,6 +385,31 @@
 						*ngIf="formGroup.value.internal_database"
 						class="d-flex w-100"
 						[inputData]="performanceMeasurementEnabled"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="d-flex w-100"
+						[inputData]="hideJobsFilterFromCandidateSide"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="d-flex w-100"
+						[inputData]="hideJobsFromCandidateSide"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="d-flex w-100"
+						[inputData]="jobSuggestions"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="d-flex w-100"
+						[inputData]="hideMyJobsFromCandidateSide"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						class="d-flex w-100"
+						[inputData]="aiPoweredCvDownload"
 						[formGroup]="formGroup"
 					></hyr-dynamic-input-painter>
 					<hyr-form-input [input]="canSeeStages" [form]="formGroup"></hyr-form-input>
@@ -453,7 +502,7 @@
 				</div>
 				<div class="border-top mt-4 mb-3 pt-3">
 					<h6 class="fs-16">
-						{{ 'technical_settings.security_settings_v1' | translate }}
+						{{ 'technical_settings.security_settings' | translate }}
 					</h6>
 					<div class="d-flex w-100 my-3">
 						<hyr-dynamic-input-painter
@@ -534,7 +583,7 @@
 						<hyr-dynamic-input-painter
 							[formGroup]="formGroup"
 							[inputData]="evaluationFormScore"
-							(dropDownChanged)="evaluationformScoreUpdated($event)"
+							(dropDownChanged)="evaluationFormScoreUpdated($event)"
 						></hyr-dynamic-input-painter>
 					</div>
 					<div class="d-flex w-100 my-3">

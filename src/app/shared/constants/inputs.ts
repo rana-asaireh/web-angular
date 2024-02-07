@@ -18,6 +18,7 @@ export const WILD_SLIDER = 'wild_slider';
 export const DROPDOWN_VALUES_SECTIONS_ROUTES = {
 	JOB_SEEKER: 'job-seeker',
 	JOB_POST: 'job-post',
+	EMPLOYER: 'employer',
 };
 export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_SEEKER: 'job_seeker',
@@ -25,6 +26,7 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 	JOB_POST_ENABLED: 'job_post_enabled',
 	JOB_SEEKER_ENABLED: 'job_seeker_enabled',
 	INTERNAL_DATABASE: 'internal_database',
+	EMPLOYER: 'employer',
 };
 export const GRADES = [4, 5, 7, 100];
 // max file upload size in MB
@@ -133,6 +135,9 @@ export enum DROPDOWN_VALUES {
 	NOTICE_PERIODS = 'noticePeriods',
 	HOSPITAL = 'hospital',
 	CONTRACT_TYPES = 'contract_type',
+	COMPANY_SIZE = 'companySize',
+	COMPANY_ClASSIFICATION = 'companyClassification',
+	COMPANY_TYPE = 'companyType',
 	EXPECTED_MONTHLY_SALARY_PERCENTAGE_RANGES = 'expectedMonthlySalaryPercentageRanges',
 	INVIEWS_JOBS = 'inviews_jobs',
 }

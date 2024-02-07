@@ -118,6 +118,7 @@ export function transformDate(data: string, format: string, localizedDatePipe: L
 	const isValidDate = dateRegex.test(data);
 	return isValidDate ? localizedDatePipe.transform(yearMonthDay(data), format) : data;
 }
+
 export function getDateString(date: NgbDate): string {
 	return `a${date.day}a${date.month}a${date.year}a`;
 }

@@ -35,7 +35,7 @@ export class RemindersService {
 				params: { page, term, category: REMINDER_CATEGORY.GENERAL },
 			})
 			.pipe(
-				map((data: any) => {
+				map(data => {
 					return data;
 				}),
 			);

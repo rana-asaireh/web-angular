@@ -138,6 +138,7 @@ export class SharedActionComponent implements OnInit, OnChanges {
 	isCurrentUserAHiringManagerAtThisJobPost(): boolean {
 		return (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 				!!this.jobPost.basic_details.hiring_managers.find(hiringManager =>

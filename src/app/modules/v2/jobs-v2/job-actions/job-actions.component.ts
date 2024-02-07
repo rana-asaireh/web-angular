@@ -92,8 +92,18 @@ export class JobActionsComponent implements OnInit {
 					this.jobPost,
 				);
 			}
+			this.canPublishJob();
 		}
+
 		this.canShareJob();
+		if (this.websiteSettings?.multi_employer_enabled) {
+			this.actions = this.actions.filter(action => {
+				if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
+					return this.jobPost?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_APPROVED;
+				}
+				return action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY;
+			});
+		}
 		this.canCopyJob();
 		this.canAssignRecruiter = !!this.websiteSettings?.can_assign_recruiter;
 	}
@@ -351,6 +361,7 @@ export class JobActionsComponent implements OnInit {
 		} else if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
 			if (
 				this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isSiteEmployer() ||
 				this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_PUBLISH)
 			) {

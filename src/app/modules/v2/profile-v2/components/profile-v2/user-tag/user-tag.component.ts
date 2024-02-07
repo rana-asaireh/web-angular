@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { JobSeeker } from '@shared/models/applicant';
 import { Profile } from '@shared/models/profile.model';
 
@@ -7,9 +7,7 @@ import { Profile } from '@shared/models/profile.model';
 	templateUrl: './user-tag.component.html',
 	styleUrls: ['./user-tag.component.scss'],
 })
-export class UserTagComponent implements OnInit {
+export class UserTagComponent {
 	@Input() profile?: JobSeeker | Profile;
-	constructor() {}
-
-	ngOnInit(): void {}
+	@Input() multiEmployerEnabled = false;
 }

@@ -4,7 +4,7 @@
 		class="d-flex align-items-center justify-content-center btn text-capitalize"
 		(click)="onClick($event)"
 		[type]="type"
-		[ngClass]="classes"
+		[ngClass]="[classes, type]"
 		[disabled]="disabled"
 	>
 		<span [ngClass]="fontIcon" *ngIf="fontIcon"></span>

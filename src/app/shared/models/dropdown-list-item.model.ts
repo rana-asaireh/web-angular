@@ -7,6 +7,7 @@ export interface DropdownListItem {
 	job_seeker_enabled: boolean;
 	job_seeker: string;
 	job_post: string;
+	employer: string;
 	__v: number;
 	created_at: Date;
 	updated_at: Date;

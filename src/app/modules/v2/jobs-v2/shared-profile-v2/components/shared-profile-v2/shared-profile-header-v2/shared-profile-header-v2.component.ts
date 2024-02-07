@@ -44,14 +44,15 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		},
 	};
 	getAlpha = getAlpha();
-	sharedProfileAction = '';
 	isApproveReasonRequired = false;
+	sharedProfileAction = '';
+
 	constructor(
 		private modalService: NgbModal,
-		private router: Router,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private toastService: ToastService,
-		private translateService: TranslateService,
+		public translateService: TranslateService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {

@@ -1,0 +1,12 @@
+.signup-type-container {
+	height: calc(100% - 90px);
+}
+
+.card {
+	width: 226px;
+	height: 226px;
+	border: 1px solid #f1f1f1;
+	&:hover {
+		border-color: #7b67fb;
+	}
+}

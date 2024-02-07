@@ -46,7 +46,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	numberOfDaysOpen = 0;
 	agenciesString = '';
 	document = document;
-	lastStage = '';
+	lastStageName = '';
 	canSeeApplications = false;
 	lang!: string;
 	numberOfVacanciesCardInfoSchema!: InfoSectionCard;
@@ -75,8 +75,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.calculateNumberOfDayOpen();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.init();
-		this.lastStage =
-			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
 
 		this.numberOfApplicationsCardInfoSchema = {
 			label: 'man_power_plan.no_of_applications',
@@ -88,12 +86,14 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges?.jobPost?.currentValue) {
-			this.lastStage =
-				simpleChanges.jobPost.currentValue.stages_clone?.find(
-					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,
-				)?.name || '';
+		if (simpleChanges.jobPost.currentValue) {
+			this.lastStageName = this.getLastStageName(this.jobPost);
 		}
+	}
+
+	getLastStageName(jobPost: JobPost): string {
+		const lastStage = jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id);
+		return lastStage?.[this.lang]?.name || lastStage?.name || '';
 	}
 
 	init(): void {

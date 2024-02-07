@@ -46,10 +46,10 @@ export class ProfileV2Component implements OnInit {
 	canShowInternalDatabaseSection = false;
 	schema = this.profileSchemaService.getProfileSchema();
 	editModal?: NgbModalRef;
-	activeSectionIndex?: number = undefined;
+	activeSectionIndex?: number;
 	allFieldsArray: any[] = [];
 	clonedApiResponse!: Profile;
-	isCandidate?: boolean;
+	isCandidate = false;
 	schemaUtils!: SchemaUtilsType;
 	applicationId?: string;
 	action?: string;

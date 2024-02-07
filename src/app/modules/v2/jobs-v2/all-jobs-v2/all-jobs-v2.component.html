@@ -1,5 +1,6 @@
 <div class="d-flex flex-column text-left">
 	<hyr-page-header-wrapper
+		*ngIf="!webSiteSettings.hide_jobs_filter_from_candidate_side"
 		[canShowFilter]="true"
 		[canShowSearch]="true"
 		[searchInputValue]="searchInputValue"

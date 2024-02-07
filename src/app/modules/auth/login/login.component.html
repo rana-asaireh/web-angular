@@ -9,7 +9,12 @@
 				</h1>
 				<span class="fs-18 mt-3 w-100" *ngIf="isDefaultAuthVisible">
 					{{ 'login.login_note' | translate }}
-					<span routerLink="/auth/signup" class="text-primary cursor-pointer">
+					<span
+						[routerLink]="
+							this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'
+						"
+						class="text-primary cursor-pointer"
+					>
 						{{ 'login.register' | translate }}
 					</span></span
 				>

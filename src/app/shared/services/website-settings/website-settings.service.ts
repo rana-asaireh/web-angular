@@ -29,7 +29,7 @@ export class WebsiteSettingsService {
 	) {}
 
 	callGetWebsiteSettingsAPI(): Observable<WebsiteSettings> {
-		return this.http.get<WebsiteSettings>(apiPaths.settings.getWebsiteSettings);
+		return this.http.get<WebsiteSettings>(`${apiPaths.settings.getWebsiteSettings}`);
 	}
 
 	getWebsiteSettings(): Observable<WebsiteSettings> {

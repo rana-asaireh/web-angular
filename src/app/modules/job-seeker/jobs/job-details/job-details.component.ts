@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
 	selector: 'hyr-job-details',
@@ -6,7 +6,5 @@ import { Component } from '@angular/core';
 	styleUrls: ['./job-details.component.scss'],
 })
 export class JobDetailsComponent {
-	constructor() {}
-
-	encodeURIComponent = encodeURIComponent;
+	@Input() isMultiEmployer = false;
 }

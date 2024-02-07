@@ -295,6 +295,7 @@
         "vacancies_filled":"تم شغل الوظائف الشاغرة",
         "vacancies_still_open":"الوظائف الشاغرة لا تزال مفتوحة",
         "stage_template": "قالب المراحل",
+        "pending_admin_approval":"في انتظار موافقة المسؤول",
         "view_applicants":"عرض المتقدمين",
         "no_of_applicants":"عدد المتقدمين",
         "no_hiring_manager_for_job": "لا يوجد مدراء توظيف لهذه الوظيفة",

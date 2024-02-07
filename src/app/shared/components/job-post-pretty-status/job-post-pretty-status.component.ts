@@ -12,6 +12,7 @@ import { ModalComponent } from '../modal/modal.component';
 export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	@Input() status?: Status;
 	@Input() reason?: string;
+	@Input() isSiteManager?: boolean = false;
 	@Input() showInRow = false;
 	@Input() showLeftLabel = true;
 	statusTextArr: string[] = [];
