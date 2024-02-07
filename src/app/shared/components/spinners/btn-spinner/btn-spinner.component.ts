@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
 	selector: 'hyr-btn-spinner',
@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
 	styleUrls: ['./btn-spinner.component.scss'],
 })
 export class BtnSpinnerComponent implements OnInit {
+	@Input() spinnerCentering = false;
 	constructor() {}
 
 	ngOnInit(): void {}

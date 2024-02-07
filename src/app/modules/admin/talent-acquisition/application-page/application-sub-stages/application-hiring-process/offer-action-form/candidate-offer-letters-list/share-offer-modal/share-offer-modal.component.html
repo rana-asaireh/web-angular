@@ -4,7 +4,8 @@
 		<span *ngIf="!isApproversFirst">{{ 'talent_acquisition.share_with_candidate' | translate }}</span>
 	</h6>
 </div>
-<div class="modal-body">
+<div><hyr-btn-spinner [spinnerCentering]="true" *ngIf="loading"></hyr-btn-spinner></div>
+<div class="modal-body" *ngIf="!loading">
 	<p *ngIf="isApproversFirst && !canUpdateApprovers">
 		{{
 			'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_approvers'
@@ -62,7 +63,7 @@
 				: 'others.share'
 		"
 		classes="btn-primary px-3 text-capitalize"
-		[disabled]="!formGroup.valid"
+		[disabled]="!formGroup.valid || loading"
 		(clicked)="submitForm()"
 	>
 	</hyr-button>

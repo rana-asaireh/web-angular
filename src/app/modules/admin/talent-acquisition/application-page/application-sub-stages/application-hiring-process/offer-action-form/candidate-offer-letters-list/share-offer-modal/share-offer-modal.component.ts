@@ -57,6 +57,7 @@ export class ShareOfferModalComponent implements OnInit {
 		options: [],
 	};
 	approversSchemas: DynamicInput[] = [];
+	loading = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -87,12 +88,17 @@ export class ShareOfferModalComponent implements OnInit {
 	}
 
 	loadUsers(searchQuery: any = '', index: number = -1): void {
+		this.loading = true;
 		this.usersService
 			.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }) })
 			.subscribe((users: any) => {
 				this.users = users.docs;
 				this.initDropDownsOptions(index);
-			});
+				this.loading = false;
+			}),
+			() => {
+				this.loading = false;
+			};
 	}
 
 	setApprover($event: any, index: number): void {
