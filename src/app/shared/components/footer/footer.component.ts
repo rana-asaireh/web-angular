@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
 	selector: 'hyr-footer',
@@ -7,6 +7,5 @@ import { Component, Input } from '@angular/core';
 })
 export class FooterComponent {
 	copyRightDate: number = new Date().getFullYear();
-	@Input() withXPadding = true;
 	constructor() {}
 }
