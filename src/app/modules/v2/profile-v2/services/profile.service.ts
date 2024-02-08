@@ -21,6 +21,7 @@ import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { isNotNullable } from '@shared/utilities/object';
 import { Translation } from '@shared/models/translations.model';
 import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.model';
+import { USER_TYPES } from '../../../../shared/constants/users';
 
 @Injectable({
 	providedIn: 'root',
@@ -54,7 +55,7 @@ export class ProfileService {
 		);
 	}
 
-	getProfileSchemaUtils(isCandidate?: boolean | undefined): any {
+	getProfileSchemaUtils(): any {
 		return {
 			pipe: {
 				age: (data: string) => this.agePipe.transform(data),
@@ -167,13 +168,12 @@ export class ProfileService {
 			},
 			changeApiValue: {
 				tags: (value: Tag[]) => {
-					if (value && value?.[0]?.hasOwnProperty('created_by_employer') && isCandidate !== undefined) {
-						if (isCandidate) {
-							return value
-								.filter((item: Tag) => !item?.created_by_employer)
-								.map((item: any) => item.name);
-						}
-						return value.filter((item: Tag) => item?.created_by_employer).map((item: any) => item.name);
+					if (
+						value &&
+						value?.[0]?.hasOwnProperty('created_by_employer') &&
+						this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER
+					) {
+						return value.filter((item: Tag) => !item?.created_by_employer).map((item: any) => item.name);
 					}
 					return value;
 				},

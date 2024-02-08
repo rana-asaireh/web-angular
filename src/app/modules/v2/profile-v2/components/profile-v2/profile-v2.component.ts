@@ -110,7 +110,7 @@ export class ProfileV2Component implements OnInit {
 				customSection: (data: { [key: string]: string }, index: number) =>
 					this.apiCallFunctionTemplate('updateCustomField', 'other_information', data, index),
 			},
-			...this.profileService.getProfileSchemaUtils(this.isCandidate),
+			...this.profileService.getProfileSchemaUtils(),
 		};
 		const id = this.route.snapshot.params.id;
 		this.applicationId = this.route.snapshot.queryParams.application;
