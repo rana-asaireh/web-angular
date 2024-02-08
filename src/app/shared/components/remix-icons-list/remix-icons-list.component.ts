@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-	selector: 'hyr-material-icons-list',
-	templateUrl: './material-icons-list.component.html',
-	styleUrls: ['./material-icons-list.component.scss'],
+	selector: 'hyr-remix-icons-list',
+	templateUrl: './remix-icons-list.component.html',
+	styleUrls: ['./remix-icons-list.component.scss'],
 })
-export class MaterialIconsListComponent {
+export class RemixIconsListComponent {
 	@Input() selectedIcon: string | undefined = '';
 	@Output() iconSelected = new EventEmitter<string>();
 	//*TODO: ADD MORE ICONS

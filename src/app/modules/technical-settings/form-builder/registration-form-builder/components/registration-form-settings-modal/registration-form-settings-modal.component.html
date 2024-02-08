@@ -5,10 +5,10 @@
 				<hyr-form-input [input]="arabicName" [form]="formGroup"></hyr-form-input>
 				<div>
 					<label>{{ 'settings.form_builder.icon' | translate }}</label>
-					<hyr-material-icons-list
+					<hyr-remix-icons-list
 						[selectedIcon]="icon.value"
 						(iconSelected)="selectIcon($event)"
-					></hyr-material-icons-list>
+					></hyr-remix-icons-list>
 				</div>
 				<hyr-form-input [input]="image" [form]="formGroup"></hyr-form-input>
 				<hyr-form-input
