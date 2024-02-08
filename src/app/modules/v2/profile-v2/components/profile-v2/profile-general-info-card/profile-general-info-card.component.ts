@@ -25,6 +25,9 @@ export class ProfileGeneralInfoCardComponent implements OnChanges {
 				this.applicantAvatar = result;
 				this.getApplicantAvatar = true;
 			});
+		} else {
+			this.isLoading = false;
+			this.getApplicantAvatar = true;
 		}
 	}
 
