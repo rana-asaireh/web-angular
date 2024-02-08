@@ -31,7 +31,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	actions: any[] = [];
 	public nominationSectionCollapsed = true;
 	numberOfDaysOpen = 0;
-	agenciesString = '';
+	agencies: string[] = [];
 	document = document;
 	lastStage = '';
 	canSeeApplications = false;
@@ -76,7 +76,7 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 
 	init(): void {
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobPost);
-		this.agenciesString = this.getAgenciesString(this.jobPost);
+		this.agencies = this.getAgencies(this.jobPost);
 		this.canSeeApplications =
 			(this.websiteSettings.show_applications_by_hiring_manager &&
 				this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) ||
@@ -98,12 +98,8 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
 	}
 
-	getAgenciesString(jobPost: JobPost): string {
-		const arr: string[] = [];
-		jobPost.shared_with?.forEach(agency => {
-			arr.push(agency.agency?.name || '');
-		});
-		return arr.join(', ');
+	getAgencies(jobPost: JobPost): string[] {
+		return jobPost.shared_with?.map(agency => agency.agency?.name).filter(name => !!name) ?? [];
 	}
 
 	calculateNumberOfDayOpen(): void {

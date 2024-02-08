@@ -76,7 +76,10 @@
 					</div>
 				</div>
 				<div>
-					<div class="d-flex flex-column text-left" *ngIf="jobPost?.basic_details?.hiring_managers?.length">
+					<div
+						class="d-flex flex-column text-left"
+						*ngIf="jobPost?.basic_details?.hiring_managers?.length && hiringManagers.length"
+					>
 						<div class="text-capitalize font-weight-bold fs-16 my-2">
 							{{ 'man_power_plan.hiring_managers_v2' | translate }}
 						</div>
@@ -104,17 +107,12 @@
 						</div>
 					</div>
 
-					<div class="text-left mt-3" *ngIf="jobPost?.shared_with?.length">
+					<div class="text-left mt-3" *ngIf="jobPost?.shared_with?.length && agencies.length">
 						<div class="text-capitalize font-weight-bold fs-16 mt-3 mb-2">
 							{{ 'man_power_plan.agencies' | translate }}
 						</div>
 						<div class="d-flex flex-wrap row-gap-1">
-							<div *ngFor="let sharedWithObject of jobPost?.shared_with">
-								<hyr-name-container
-									background="bg-info-5"
-									[names]="[sharedWithObject.agency.name]"
-								></hyr-name-container>
-							</div>
+							<hyr-name-container background="bg-info-5" [names]="agencies"></hyr-name-container>
 						</div>
 					</div>
 				</div>
