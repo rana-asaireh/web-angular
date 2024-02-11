@@ -36,9 +36,6 @@ export class JobseekerSignupComponent implements OnInit {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
 
-		if (this.registrationFormId) {
-			this.getRegistrationFormMainData(this.registrationFormId);
-		}
 		this.isUaePass = !!this.route.snapshot.queryParams?.token;
 	}
 
@@ -102,12 +99,6 @@ export class JobseekerSignupComponent implements OnInit {
 			});
 
 			this.signupJobseeker(signupData);
-		});
-	}
-
-	getRegistrationFormMainData(registrationFormId: string): void {
-		this.authService.getRegistrationFormMainData(registrationFormId).subscribe((data: RegistrationForm) => {
-			this.registrationFormData = data;
 		});
 	}
 }
