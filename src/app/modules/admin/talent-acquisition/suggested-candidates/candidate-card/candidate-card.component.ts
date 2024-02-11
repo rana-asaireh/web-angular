@@ -59,7 +59,6 @@ export class CandidateCardComponent implements OnInit {
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;
 	jobseekerSkills: ProfileSkill[] = [];
-	canShowInternalDatabaseFields: boolean | undefined = false;
 	public internalDatabaseSectionCollapsed = true;
 	currentLang!: string;
 
