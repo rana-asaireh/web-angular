@@ -244,10 +244,14 @@
 								: ('others.add' | translate)
 						"
 						size="btn-md"
-						[disabled]="subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status === 'INVALID'"
+						[disabled]="
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status ===
+							FORM_CONTROL_STATUS.INVALID
+						"
 						type="btn-outline-primary"
 						[ngbPopover]="
-							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status === 'INVALID'
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status ===
+							FORM_CONTROL_STATUS.INVALID
 								? popoverContent
 								: ''
 						"
@@ -261,7 +265,8 @@
 						container="body"
 						#popOverButton="ngbPopover"
 						[icon]="
-							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status === 'INVALID'
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status ===
+							FORM_CONTROL_STATUS.INVALID
 								? 'ri-lock-2-fill'
 								: ''
 						"

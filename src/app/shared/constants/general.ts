@@ -267,3 +267,7 @@ export const DEFAULT_DATE_FORMAT = 'd MMMM, y';
 export const DEFAULT_TIME_FORMAT = 'hh:mm a';
 export const DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_FORMAT + ' ' + DEFAULT_TIME_FORMAT;
 export type ORG_STRUCTURE_SHOW_AS_OPTIONS = 'list' | 'withCommas';
+export const FORM_CONTROL_STATUS = {
+	INVALID: 'INVALID',
+	VALID: 'VALID',
+};

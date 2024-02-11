@@ -19,7 +19,7 @@ import {
 	INPUT_DEPENDENCY_ACTIONS,
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
-import { COMPOSITE } from '@shared/constants/general';
+import { COMPOSITE, FORM_CONTROL_STATUS } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
@@ -43,7 +43,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() withTranslationPrefix = true;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
-
+	FORM_CONTROL_STATUS = FORM_CONTROL_STATUS;
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -904,9 +904,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 												...(dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW && {
 													isNew: true,
 												}),
-												...(dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW && {
-													[fieldControl?.value?.subKey]: null,
-												}),
 											});
 											if (dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW) {
 												fieldControl.controls?.[fieldControl.value.subKey].clearValidators();
@@ -962,7 +959,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 													fieldControl.value.subKey
 												].updateValueAndValidity();
 											} else {
-												fieldControl.controls?.[fieldControl.value.subKey].addValidators(
+												fieldControl.controls?.[fieldControl.value.subKey].setValidators(
 													fieldControl.value.validatorsList,
 												);
 												fieldControl.controls?.[
