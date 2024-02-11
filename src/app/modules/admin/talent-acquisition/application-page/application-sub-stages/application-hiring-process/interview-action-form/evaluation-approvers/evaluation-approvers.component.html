@@ -61,7 +61,11 @@
 				</label>
 				<div
 					class="d-flex justify-content-end gap-1"
-					*ngIf="editableMode && canApprove && currentUserService.isSuperAdmin()"
+					*ngIf="
+						editableMode &&
+						canApprove &&
+						(currentUserService.isSuperAdmin() || currentUserService.isSiteEmployer())
+					"
 				>
 					<hyr-button
 						type="btn-green-light"

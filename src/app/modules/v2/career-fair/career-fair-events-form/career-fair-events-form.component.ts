@@ -56,7 +56,6 @@ export class CareerFairEventsFormComponent implements OnInit {
 		config: {
 			withDeleted: true,
 		},
-		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	cityInput: DynamicInput = {
 		key: 'city',
@@ -69,7 +68,6 @@ export class CareerFairEventsFormComponent implements OnInit {
 		config: {
 			withDeleted: true,
 		},
-		dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 	};
 	addressInput: DynamicInput = {
 		key: 'address',

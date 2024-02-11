@@ -56,10 +56,12 @@ export class AgencySharedDocumentsComponent implements OnInit {
 	}
 
 	loadDocuments(): void {
-		this.agencyService.getDocuments({ id: this.agencyId, params: this.params }).subscribe(data => {
-			this.documents = data;
-			this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
-		});
+		this.agencyService
+			.getDocuments({ id: this.agencyId, params: { ...this.params, limit: 16 } })
+			.subscribe(data => {
+				this.documents = data;
+				this.paginationService.setPagination(data.page, data.totalDocs, data.limit);
+			});
 	}
 
 	showDocumentModal(document: AgencyDocument | any = null): void {
@@ -105,11 +107,13 @@ export class AgencySharedDocumentsComponent implements OnInit {
 			),
 		);
 	}
+
+	changePage(page: number): void {
+		this.paginationService.changePage(page);
+	}
+
 	resetSearch($event: FormGroup): void {
 		$event.reset();
 		this.filterV2Service.resetFilters($event);
-	}
-	changePage($event: any): void {
-		this.paginationService.changePage($event);
 	}
 }

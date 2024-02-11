@@ -9,6 +9,7 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { OrgStructure } from '@shared/models/org-structure';
 import { ChipsTagsList } from '@shared/models/chips-tags-list-modal-model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-users-item',
@@ -27,6 +28,7 @@ export class UserItemComponent implements OnInit {
 	profileImageError = false;
 	formattedRoles!: ChipsTagsList;
 	formattedOrgStructures!: ChipsTagsList;
+	isSiteManager = false;
 
 	constructor(
 		public modalService: NgbModal,
@@ -35,12 +37,14 @@ export class UserItemComponent implements OnInit {
 		private filesService: FilesService,
 		private sanitizer: DomSanitizer,
 		private router: Router,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
 		this.getProfileImage();
 		this.formatOrgStructures();
 		this.formatRoles();
+		this.isSiteManager = this.currentUserService.isSiteManager();
 	}
 
 	formatRoles(): void {

@@ -13,8 +13,14 @@ import { RegistrationFormsListContainerComponent } from './registration-form/com
 import { RegistrationFormComponent } from './registration-form/registration-form.component';
 import { FormBuilderModule } from '../technical-settings/form-builder/form-builder.module';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
+import { AiCvDownloadOptionsModalComponent } from './profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
 
-const components = [RegistrationFormsListComponent, RegistrationFormsListContainerComponent, RegistrationFormComponent];
+const components = [
+	RegistrationFormsListComponent,
+	RegistrationFormsListContainerComponent,
+	RegistrationFormComponent,
+	AiCvDownloadOptionsModalComponent,
+];
 @NgModule({
 	declarations: [components],
 	imports: [

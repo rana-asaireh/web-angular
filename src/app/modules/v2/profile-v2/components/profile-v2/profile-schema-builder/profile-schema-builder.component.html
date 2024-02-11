@@ -1,6 +1,6 @@
 <ng-container *ngFor="let schema of schemas; let index = index">
 	<div class="d-flex justify-content-between mt-2 mb-3 align-items-baseline">
-		<h5 class="fs-18" *ngIf="schema?.title">{{ schema!.title | translate }}</h5>
+		<h5 class="fs-18" *ngIf="schema?.title">{{ schema?.title || '' | translate }}</h5>
 		<hyr-button
 			*ngIf="canEdit && schema.editModalButtonType === 'section'"
 			icon="ri-pencil-fill"

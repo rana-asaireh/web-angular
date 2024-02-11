@@ -121,7 +121,7 @@ export class UserModalComponent implements OnInit {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
 	modalSchema!: ModalWrapper;
-
+	isSiteManager = false;
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
 		public translateService: TranslateService,
@@ -135,7 +135,11 @@ export class UserModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.action = this.userId ? 'edit' : 'create';
+		const params = this.route.snapshot.paramMap;
+		const id = params ? params.get('id') : null;
+		this.userId = id || '';
+		this.action = id ? 'edit' : 'create';
+		this.isSiteManager = this.currentUserService.isSiteManager();
 		this.loadData(this.userId || undefined);
 		this.modalSchema = {
 			title: this.userId ? 'settings.update_user_details' : 'settings.create_new_user',
@@ -149,12 +153,11 @@ export class UserModalComponent implements OnInit {
 		const orgStructuresCall = this.orgStructureService.getAll();
 		const hiringManagerCall = this.userService.getRolesList(FIXED_ROLES.hiring_manager.name);
 		if (id) {
-			combineLatest([
-				this.userService.getUserData(id),
-				rolesServiceCall,
-				orgStructuresCall,
-				hiringManagerCall,
-			]).subscribe(([userData, roles, orgStructures, hiringManagerRoles]) => {
+			const dropdownLoaders = [this.userService.getUserData(id), rolesServiceCall, hiringManagerCall];
+			if (!this.isSiteManager) {
+				dropdownLoaders.push(orgStructuresCall);
+			}
+			combineLatest(dropdownLoaders).subscribe(([userData, roles, hiringManagerRoles, orgStructures]) => {
 				this.hiringManagerId = (hiringManagerRoles.docs as Role[]).find(role => role.fixed)?._id;
 				const rolesList: Role[] = roles.docs;
 				const cleanUserRoles = userData.roles.filter(
@@ -162,7 +165,9 @@ export class UserModalComponent implements OnInit {
 				);
 				// merge user roles with first page roles
 				this.setRolesOptions(rolesList.concat(cleanUserRoles));
-				this.setOrgStructuresOptions(orgStructures.docs);
+				if (orgStructures) {
+					this.setOrgStructuresOptions(orgStructures.docs);
+				}
 				this.generateInputs();
 				if (this.email.config) {
 					this.email.config.isDisabled = true;
@@ -170,14 +175,18 @@ export class UserModalComponent implements OnInit {
 				this.setUserData(userData);
 			});
 		} else {
-			combineLatest([rolesServiceCall, orgStructuresCall, hiringManagerCall]).subscribe(
-				([roles, orgStructures, hiringManagerRoles]) => {
-					this.hiringManagerId = (hiringManagerRoles.docs as Role[]).find(role => role.fixed)?._id;
-					this.setRolesOptions(roles.docs);
+			const dropdownLoaders = [rolesServiceCall, hiringManagerCall];
+			if (!this.isSiteManager) {
+				dropdownLoaders.push(orgStructuresCall);
+			}
+			combineLatest(dropdownLoaders).subscribe(([roles, hiringManagerRoles, orgStructures]) => {
+				this.hiringManagerId = (hiringManagerRoles.docs as Role[]).find(role => role.fixed)?._id;
+				this.setRolesOptions(roles.docs);
+				if (orgStructures) {
 					this.setOrgStructuresOptions(orgStructures.docs);
-					this.generateInputs();
-				},
-			);
+				}
+				this.generateInputs();
+			});
 		}
 	}
 
@@ -188,8 +197,10 @@ export class UserModalComponent implements OnInit {
 			this.email,
 			this.mobileNumber,
 			this.roles,
-			this.orgStructures,
 		]);
+		if (!this.isSiteManager) {
+			this.form.addControl(this.orgStructures.key, this.inputsGenerator.generateFormControl(this.orgStructures));
+		}
 		this.ref.detectChanges();
 	}
 

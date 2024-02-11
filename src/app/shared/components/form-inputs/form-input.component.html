@@ -158,12 +158,12 @@
 		{{ this.input.config?.custom_hint | translate }} {{ this.input.config?.custom_hint_variable }}
 	</div>
 	<!--Validation messages-->
-	<div *ngIf="!input.config?.isDisabled">
+	<div *ngIf="!input.config?.isDisabled" class="fs-11">
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.pattern"
 			class="invalid-feedback"
 		>
-			<div *ngFor="let custom_error_msg of input.config?.custom_error_msg">
+			<div class="capitalize-first-letter" *ngFor="let custom_error_msg of input.config?.custom_error_msg">
 				<span class="m-1">
 					{{ input.label | translate }}
 					{{
@@ -183,14 +183,15 @@
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.maxlength"
 			class="invalid-feedback"
 		>
-			{{ input.label | translate }} {{ 'validation.should_less_than' | translate }}
-			{{ input.validation?.max || 265 }}
+			{{ input.label | translate }}
+			{{ 'validation.maximum_value_should_be_or_less' | translate: { value: input.validation?.max || 256 } }}
 		</div>
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.minlength"
 			class="invalid-feedback"
 		>
-			{{ input.label | translate }} {{ 'validation.should_be_at_least' | translate }} {{ input.validation?.min }}
+			{{ input.label | translate }}
+			{{ 'validation.should_be_at_least_characters' | translate: { value: input.validation?.min } }}
 		</div>
 		<div
 			*ngIf="
@@ -201,16 +202,7 @@
 		>
 			{{ 'validation.no_spaces_only' | translate }}
 		</div>
-		<div
-			*ngIf="
-				(form.dirty || form.touched) &&
-				input.validation?.shouldMatch &&
-				form!.controls[controlName ? controlName : input.key].value &&
-				form!.controls[controlName ? controlName : input.key].value !==
-					form!.controls[input.validation?.shouldMatch]?.value
-			"
-			class="invalid-feedback"
-		>
+		<div *ngIf="checkForShouldMatchCase()" class="invalid-feedback">
 			{{ 'validation.should_match' | translate }} {{ 'validation.' + input.validation?.shouldMatch | translate }}
 		</div>
 

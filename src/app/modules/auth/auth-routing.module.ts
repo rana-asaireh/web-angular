@@ -9,14 +9,20 @@ import { IsRegistrationCompletedGuard } from '../job-seeker/guards/is-registrati
 import { RegistrationFormsListContainerComponent } from '../job-seeker/registration-form/components/registration-forms-list-container/registration-forms-list-container.component';
 import { RegistrationFormComponent } from '../job-seeker/registration-form/registration-form.component';
 
+import { EmployerSignupComponent } from './employer-signup/employer-signup.component';
+import { SignupTypeComponent } from './signup-type/signup-type.component';
+import { IsMultiEmployerSystemGuard } from 'src/app/app-guards/is-multi-employer-system-guard/is-multi-employer-system-guard.guard';
+
 const routes: Routes = [
 	{ path: '', component: LoginComponent },
 	{ path: 'sso', component: LoginComponent },
 	{ path: 'uae-pass', component: LoginComponent },
 	{ path: 'saml', component: LoginComponent },
 	{ path: 'confirm/:confirmation-token', component: LoginComponent },
+	{ path: 'signup', component: SignupTypeComponent, canActivate: [IsMultiEmployerSystemGuard] },
+	{ path: 'employer/signup', component: EmployerSignupComponent, canActivate: [IsMultiEmployerSystemGuard] },
+	{ path: 'jobseeker/signup', component: SignupFormComponent },
 	{ path: 'forget-password/:type', component: ForgetPasswordComponent },
-	{ path: 'signup', component: SignupFormComponent },
 	{ path: 'reset-password/:id/:token', component: ResetPasswordComponent },
 	{ path: 'reset-mfa/:id/:token', component: MultiFactorAuthComponent },
 	{ path: 'registration-forms-list', component: RegistrationFormsListContainerComponent },

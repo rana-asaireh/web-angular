@@ -7,6 +7,7 @@ import { MainNavMenuService } from './main-nav-menu.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { BREAK_POINTS } from '@shared/constants/general';
 import { skip, take } from 'rxjs';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-main-nav-menu',
 	templateUrl: './main-nav-menu.component.html',
@@ -24,6 +25,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 	userTypes = USER_TYPES;
 	isMenuToggleButtonShown = false;
 	sidebarCanExpand = false;
+	websiteSettings!: WebsiteSettings;
 
 	constructor(
 		public mainNavService: MainNavMenuService,
@@ -70,6 +72,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 
 	getMainNavSections(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.pipe(skip(1), take(1)).subscribe(settings => {
+			this.websiteSettings = settings;
 			this.mainNavSections = this.mainNavService.getMainNavSections(settings);
 			const activeSection = this.getSelectedSection(this.mainNavSections, location.pathname);
 			if (activeSection) {
@@ -151,6 +154,10 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 			!this.mainNavService.hideSlider
 		);
 		return checkIfCanShowSecondaryMenuBar;
+	}
+
+	isSomeChildrenHavePermission({ section }: { section: MainNavItem }) {
+		return section?.children?.length > 0 ? section.children.some(childItem => childItem.hasPermission) : true;
 	}
 
 	ngOnDestroy(): void {

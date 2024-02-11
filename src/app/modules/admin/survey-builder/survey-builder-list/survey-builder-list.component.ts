@@ -21,7 +21,6 @@ import { FormGroup } from '@angular/forms';
 })
 export class SurveyBuilderListComponent implements OnInit {
 	forms: Surveys = { docs: [], totalDocs: 0, limit: 0 };
-	isLoading = true;
 	searchQuery: any = {
 		name: '',
 		status: '',
@@ -78,12 +77,10 @@ export class SurveyBuilderListComponent implements OnInit {
 						forms.totalDocs,
 						forms.limit,
 					);
-					this.isLoading = false;
 					this.forms = forms;
 					this.noResultsFound = !this.forms.docs.length;
 				},
 				() => {
-					this.isLoading = false;
 					this.alertType = ALERT_TYPES.ERROR;
 					this.toastService.show(this.translateService.instant('settings.survey.loading_failed_message'), {
 						classname: 'bg-success text-light',
@@ -99,7 +96,6 @@ export class SurveyBuilderListComponent implements OnInit {
 
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
-		this.paginationService.updateURL();
 	}
 
 	deleteModal(form: Survey): void {
@@ -121,7 +117,6 @@ export class SurveyBuilderListComponent implements OnInit {
 		modal.result
 			.then(result => {
 				if (result) {
-					this.isLoading = true;
 					this.surveyService.delete(form._id, form.deleted || false).subscribe(
 						() => {
 							this.toastService.show(
@@ -133,7 +128,6 @@ export class SurveyBuilderListComponent implements OnInit {
 							);
 						},
 						(error: HttpErrorResponse) => {
-							this.isLoading = false;
 							this.alertType = ALERT_TYPES.ERROR;
 							this.toastService.show(error.error?.errors[0]?.msg, {
 								classname: 'bg-success text-light',

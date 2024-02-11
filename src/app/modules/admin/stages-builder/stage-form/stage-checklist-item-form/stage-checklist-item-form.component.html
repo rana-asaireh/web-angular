@@ -96,7 +96,7 @@
 							[input]="uploadFromAgency"
 							[form]="form"
 							(checkboxUpdated)="inChargeCheckBoxUpdated()"
-							*ngIf="selectedInputType !== BAYANATI_GRADE"
+							*ngIf="selectedInputType !== BAYANATI_GRADE && !multiEmployerEnabled"
 						></hyr-form-input>
 						<hyr-form-input
 							[input]="uploadFromCandidate"
@@ -338,6 +338,7 @@
 								[inputData]="agencyCanConfirm"
 								[formGroup]="levelGroup(index)"
 								(checkboxUpdated)="canConfirmCheckboxUpdated()"
+								*ngIf="!multiEmployerEnabled"
 							></hyr-dynamic-input-painter>
 							<hyr-dynamic-input-painter
 								[inputData]="candidateCanConfirm"

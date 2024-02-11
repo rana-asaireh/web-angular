@@ -167,7 +167,6 @@
 			[isSelected]="applicantData?.selected"
 			[jobDetails]="jobDetails"
 			(reloadApplication)="loadData($event)"
-			[jobApplicationInterview]="jobApplicationInterview"
 			[query]="route.snapshot.queryParams"
 			[websiteSettings]="websiteSettings"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"

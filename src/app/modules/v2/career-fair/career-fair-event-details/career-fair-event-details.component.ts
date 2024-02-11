@@ -11,14 +11,14 @@ import { careerFairEventApplicationsSchema } from '@v2/search/schemas/career-fai
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { CareerFairEventsService } from '../services/career-fair-events.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FormGroup } from '@angular/forms';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TranslateService } from '@ngx-translate/core';
-import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-career-fair-event-details',
@@ -49,10 +49,10 @@ export class CareerFairEventDetailsComponent implements OnInit {
 		private candidateSearchService: CandidateSearchService,
 		public paginationService: PaginationService,
 		private filtersV2Service: FiltersV2Service,
-		private websiteSettingsService: WebsiteSettingsService,
+		private modalService: NgbModal,
 		private translateService: TranslateService,
 		private toastService: ToastService,
-		private modalService: NgbModal,
+		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
 	) {}
 

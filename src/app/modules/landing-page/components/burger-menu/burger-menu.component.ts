@@ -24,6 +24,9 @@ export class BurgerMenuComponent implements OnInit {
 	user: User | null = null;
 	userRole = '';
 	websiteSettings!: WebsiteSettings;
+	isUserLoggedIn = false;
+	isJobseeker = false;
+	isJobseekerCompletedProfile = false;
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -69,6 +72,9 @@ export class BurgerMenuComponent implements OnInit {
 
 	userInit(): void {
 		const userData = this.currentUserService.getUserData();
+		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
+		this.isJobseeker = this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER;
+		this.isJobseekerCompletedProfile = this.currentUserService.isProfileCompleted();
 		if (userData) {
 			this.user = userData?.user;
 			this.userRole = (this.user?.roles && this.user?.roles?.length && this.user?.roles?.[0]?.name) || '';

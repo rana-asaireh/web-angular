@@ -8,7 +8,10 @@
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap flex-md-nowrap">
 				<div *ngIf="!isLoadingData" class="mb-3 mb-md-0">
-					<div class="p-2 rounded border d-flex justify-content-center align-items-center logo-container">
+					<div
+						class="p-2 rounded border d-flex justify-content-center align-items-center logo-container"
+						*ngIf="!isMultiEmployer"
+					>
 						<hyr-logo
 							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
 							[loadDefaultLogo]="true"
@@ -59,7 +62,7 @@
 							[showLeftLabel]="false"
 						></hyr-job-post-pretty-status>
 					</div>
-					<div class="d-flex align-items-center mt-3 gap-1" *ngIf="!isEasyApproval">
+					<div class="d-flex align-items-center mt-3 gap-1" *ngIf="!isEasyApproval && !isMultiEmployer">
 						<hyr-button
 							label="job_seeker.apply_now"
 							[loading]="isLoading"
@@ -94,6 +97,38 @@
 							icon="ri-share-forward-line"
 							(clicked)="openSocialSharePopup()"
 						></hyr-button>
+					</div>
+					<div class="d-flex flex-column" *ngIf="isMultiEmployer">
+						<div
+							class="d-flex mb-3"
+							*ngIf="
+								jobDetails?.site_manager_approval?.status?.status?.name ===
+									JOB_STATUS.REQUESTED_PENDING && daysToClose > 0
+							"
+						>
+							<div class="mx-2">
+								<hyr-button
+									classes="btn-outline-success btn-sm"
+									label="talent_acquisition.approve"
+									(clicked)="approveJob()"
+									[disabled]="isLoading"
+								>
+								</hyr-button>
+							</div>
+							<hyr-button
+								classes="btn-outline-danger btn-sm "
+								label="talent_acquisition.reject"
+								(clicked)="openRejectModal()"
+								[disabled]="isLoading"
+							>
+							</hyr-button>
+						</div>
+						<hyr-job-post-pretty-status
+							*ngIf="jobDetails?.site_manager_approval?.status?.status"
+							class="d-md-flex justify-content-md-start"
+							[status]="jobDetails.site_manager_approval.status.status"
+							[reason]="jobDetails.site_manager_approval.status.reason"
+						></hyr-job-post-pretty-status>
 					</div>
 				</div>
 

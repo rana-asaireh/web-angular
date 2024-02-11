@@ -6,6 +6,7 @@ import { Stage } from '@shared/models/stages.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { Agency } from './agency.model';
 import { SortingCriteriaModel } from '@shared/models/sorting-criteria.model';
+import { User } from './user.model';
 import { CreatedBy } from './created-by.model';
 
 export interface Recruiter {
@@ -132,6 +133,11 @@ export interface JobPost {
 
 	translations: FieldsTranslations;
 	suggested_by?: SuggestedBy;
+	site_manager_approval: {
+		_id: string;
+		status: StatusHistory;
+		site_manager: User;
+	};
 }
 
 export interface SuggestedBy {

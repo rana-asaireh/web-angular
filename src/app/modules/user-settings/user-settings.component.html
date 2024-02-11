@@ -15,7 +15,7 @@
 							{{ 'user_settings.change_password_v1' | translate }}
 						</a>
 					</li>
-					<li ngbNavItem domId="/user-settings/change-profile-picture">
+					<li ngbNavItem domId="/user-settings/change-profile-picture" *ngIf="!isSiteEmployer">
 						<a ngbNavLink routerLink="change-profile-picture">
 							{{ 'user_settings.change_profile_picture' | translate }}
 						</a>
@@ -37,6 +37,11 @@
 						<a ngbNavLink routerLink="integration-settings">
 							{{ 'user_settings.integration_settings' | translate }}
 						</a>
+					</li>
+					<li ngbNavItem domId="/user-settings/update-profile" *ngIf="isSiteEmployer">
+						<a ngbNavLink routerLink="update-employer-profile">{{
+							'user_settings.update_profile' | translate
+						}}</a>
 					</li>
 				</ul>
 			</div>

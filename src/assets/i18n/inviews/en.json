@@ -9,7 +9,7 @@
         "withdraw_header" : "Withdraw Invitation",
         "withdraw_body" :"Are you sure you want to Withdraw Invitation?",
         "invited_inviews" : "Candidate had been invited to inviews interview",
-        "withdrawed_inviews":"Cnviews interview withdrawed",
+        "withdrawed_inviews":"Inviews interview withdrawed",
         "accepted_inviews" : "The inviews interview has been accepted by the candidate",
         "rejected_inviews" : "The inviews interview has been rejected by the candidate",
         "re_invited_inviews" : "Inviews interview re-invited",

@@ -104,7 +104,7 @@
 				</div>
 			</div>
 
-			<div class="fs-14">
+			<div class="fs-14" *ngIf="!isSiteManager && formattedOrgStructures?.length">
 				<div class="text-heading font-weight-bold mb-2">
 					{{ 'settings.admin.users.org_structures_title' | translate }}
 				</div>
