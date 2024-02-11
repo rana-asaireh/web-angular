@@ -19,7 +19,7 @@ import {
 	INPUT_DEPENDENCY_ACTIONS,
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
-import { COMPOSITE, FORM_CONTROL_STATUS } from '@shared/constants/general';
+import { COMPOSITE, FORM_STATUS } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
@@ -43,7 +43,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() withTranslationPrefix = true;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
-	FORM_CONTROL_STATUS = FORM_CONTROL_STATUS;
+	FORM_STATUS = FORM_STATUS;
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
