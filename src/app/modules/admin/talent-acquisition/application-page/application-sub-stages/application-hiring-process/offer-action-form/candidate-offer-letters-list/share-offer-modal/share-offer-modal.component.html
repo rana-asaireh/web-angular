@@ -4,47 +4,51 @@
 		<span *ngIf="!isApproversFirst">{{ 'talent_acquisition.share_with_candidate' | translate }}</span>
 	</h6>
 </div>
-<div><hyr-btn-spinner [spinnerCentering]="true" *ngIf="loading"></hyr-btn-spinner></div>
-<div class="modal-body" *ngIf="!loading">
-	<p *ngIf="isApproversFirst && !canUpdateApprovers">
-		{{
-			'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_approvers'
-				| translate: { stageName: stageName }
-		}}
-	</p>
-	<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)">
-		{{
-			'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
-				| translate: { stageName: stageName }
-		}}
-	</p>
-	<form [formGroup]="formGroup" *ngIf="canUpdateApprovers && !approversUpdated">
-		<div class="row flex-column no-gutters">
-			<div class="my-4">
-				<hyr-form-input
-					[input]="approversLevelsCounter"
-					(decrement)="removeLastLevel()"
-					(increment)="addLevel()"
-					[form]="formGroup"
-				></hyr-form-input>
-			</div>
+<div class="modal-body">
+	<div *ngIf="loading" class="d-flex justify-content-center m-5">
+		<hyr-btn-spinner [size]="'md'"></hyr-btn-spinner>
+	</div>
+	<ng-container *ngIf="!loading">
+		<p *ngIf="isApproversFirst && !canUpdateApprovers">
+			{{
+				'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_approvers'
+					| translate: { stageName: stageName }
+			}}
+		</p>
+		<p *ngIf="!isApproversFirst && (!levels?.length || approversUpdated || !canUpdateApprovers)">
+			{{
+				'talent_acquisition.are_you_sure_want_to_share_this_stage_name_with_candidate'
+					| translate: { stageName: stageName }
+			}}
+		</p>
+		<form [formGroup]="formGroup" *ngIf="canUpdateApprovers && !approversUpdated">
+			<div class="row flex-column no-gutters">
+				<div class="my-4">
+					<hyr-form-input
+						[input]="approversLevelsCounter"
+						(decrement)="removeLastLevel()"
+						(increment)="addLevel()"
+						[form]="formGroup"
+					></hyr-form-input>
+				</div>
 
-			<div *ngFor="let level of levels?.controls; let index = index">
-				<div class="form-group">
-					<label class="col-12 px-0 text-capitalize">
-						{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
-					</label>
-					<hyr-dynamic-input-painter
-						[formGroup]="levelGroup(index)"
-						[inputData]="approversSchemas[index]"
-						(dropDownSearch)="loadUsers($event, index)"
-						(dropDownChanged)="setApprover($event, index)"
-						[keyReference]="keyReference"
-					></hyr-dynamic-input-painter>
+				<div *ngFor="let level of levels?.controls; let index = index">
+					<div class="form-group">
+						<label class="col-12 px-0 text-capitalize">
+							{{ 'settings.offer_settings.approver' | translate }} {{ index + 1 }}
+						</label>
+						<hyr-dynamic-input-painter
+							[formGroup]="levelGroup(index)"
+							[inputData]="approversSchemas[index]"
+							(dropDownSearch)="loadUsers($event, index)"
+							(dropDownChanged)="setApprover($event, index)"
+							[keyReference]="keyReference"
+						></hyr-dynamic-input-painter>
+					</div>
 				</div>
 			</div>
-		</div>
-	</form>
+		</form>
+	</ng-container>
 </div>
 <div class="modal-footer d-flex justify-content-center">
 	<hyr-button (clicked)="closeModal()" type="button" classes="btn-outline-primary" label="others.close"></hyr-button>

@@ -6,7 +6,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./btn-spinner.component.scss'],
 })
 export class BtnSpinnerComponent implements OnInit {
-	@Input() spinnerCentering = false;
+	@Input() size = 'sm';
 	constructor() {}
 
 	ngOnInit(): void {}
