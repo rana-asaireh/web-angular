@@ -17,6 +17,13 @@ export class MyJobsStatisticsComponent implements OnInit {
 	ngOnInit(): void {
 		this.getStatistics();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.initTrigger();
+	}
+
+	initTrigger() {
+		this.jobsService.statisticsUpdated$.subscribe(() => {
+			this.getStatistics();
+		});
 	}
 
 	getStatistics(): void {
