@@ -10,7 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
 import { ListService } from 'src/app/modules/admin/dropdown-values/list/list.service';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import {
 	DROPDOWN_VALUES,
@@ -19,7 +19,7 @@ import {
 	INPUT_DEPENDENCY_ACTIONS,
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
-import { COMPOSITE } from '@shared/constants/general';
+import { COMPOSITE, FORM_STATUS } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
@@ -43,7 +43,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	@Input() withTranslationPrefix = true;
 	@Output() uploadStarted: EventEmitter<any> = new EventEmitter();
 	@Output() uploadEnded: EventEmitter<any> = new EventEmitter();
-
+	FORM_STATUS = FORM_STATUS;
 	constructor(
 		public modalService: NgbModal,
 		private translateService: TranslateService,
@@ -502,7 +502,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		formGroup?: FormGroup,
 	): any {
 		const compositeFieldsGroup: FormGroup | {} = {};
+
 		field?.children?.forEach((subGroupItem: DynamicInput) => {
+			const generatedValidators = this.inputsGenerator.generateValidators({
+				...field,
+				controlType: undefined,
+				subLabel: undefined,
+				type: subGroupItem.validations?.isFloat
+					? 'number'
+					: subGroupItem.validations?.isEmail
+					? 'email'
+					: 'text',
+				validation: { ...subGroupItem.validations },
+			} as InputBase);
 			compositeFieldsGroup[subGroupItem.key?.trim() as string] = new FormGroup({
 				id: new FormControl(subGroupItem._id),
 				key: new FormControl(fieldKey),
@@ -515,6 +527,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				isNew: new FormControl(
 					(formGroup?.controls?.[subGroupItem.key] as FormGroup)?.controls?.isNew?.value ?? null,
 				),
+				validatorsList: new FormControl(generatedValidators),
 				[subGroupItem.key as string]:
 					subGroupItem.type === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES
 						? new FormArray([])
@@ -525,17 +538,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											subGroupItem,
 									  )
 									: this.generateCastFieldValue(subGroupItem.answer, subGroupItem),
-								this.inputsGenerator.generateValidators({
-									...field,
-									controlType: undefined,
-									subLabel: undefined,
-									type: subGroupItem.validations?.isFloat
-										? 'number'
-										: subGroupItem.validations?.isEmail
-										? 'email'
-										: 'text',
-									validation: { ...subGroupItem.validations },
-								} as InputBase),
+								generatedValidators,
 						  ),
 			});
 		});
@@ -894,7 +897,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										if (fieldData.mainCompositeFieldIndex === index) {
 											fieldControl?.patchValue({
 												isHiddenByCompoField:
-													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? false : true,
+													dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW,
 												...(dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW && {
 													[fieldControl?.value?.subKey]: null,
 												}),
@@ -902,6 +905,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 													isNew: true,
 												}),
 											});
+											if (dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW) {
+												fieldControl.controls?.[fieldControl.value.subKey].clearValidators();
+												fieldControl.controls?.[
+													fieldControl.value.subKey
+												].updateValueAndValidity();
+											} else {
+												fieldControl.controls?.[fieldControl.value.subKey].setValidators(
+													fieldControl.value.validatorsList,
+												);
+												fieldControl.controls?.[
+													fieldControl.value.subKey
+												].updateValueAndValidity();
+											}
 										}
 									});
 								} else {
@@ -929,7 +945,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											fieldControl?.patchValue({
 												// if subFieldIndex > -1 then field in composite
 												isHiddenByCompoField:
-													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
+													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW,
 												...(dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW && {
 													[fieldControl?.value?.subKey]: null,
 												}),
@@ -937,6 +953,19 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 													isNew: true,
 												}),
 											});
+											if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
+												fieldControl.controls?.[fieldControl.value.subKey].clearValidators();
+												fieldControl.controls?.[
+													fieldControl.value.subKey
+												].updateValueAndValidity();
+											} else {
+												fieldControl.controls?.[fieldControl.value.subKey].setValidators(
+													fieldControl.value.validatorsList,
+												);
+												fieldControl.controls?.[
+													fieldControl.value.subKey
+												].updateValueAndValidity();
+											}
 										}
 									});
 								} else {
@@ -1077,5 +1106,13 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 
 	canShowRequiredAsterisk(inputs?: DynamicInput[]): boolean {
 		return !!inputs?.some(input => input?.validations?.exists);
+	}
+
+	toggleDisabledButtonPopOver({ popover, name }: { popover: NgbPopover; name: string }) {
+		if (popover.isOpen()) {
+			popover.close();
+		} else {
+			popover.open({ name });
+		}
 	}
 }

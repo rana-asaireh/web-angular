@@ -318,6 +318,13 @@
         "month":"Month",
         "assessment_form":"Assessment Form",
         "fill_assessment_form_tool_tip":"You can fill the assessment form on start time.",
+        "example_facebook_url":"example : https://facebook.com/<<Your Id>>",
+        "example_twitter_url":"example : https://twitter.com/<<Your Id>>",
+        "example_skype_url":"example : https://join.skype.com/invite/<<Your Id>>",
+        "example_linked_in_url":"example : https://linkedin.com/in/<<Your Id>>",
+        "add_new_name_button": "Add New {{name}} Button",
+        "add_new_name": "Add New {{name}}",
+        "add_new_button_popover_content": "You can Add New {{name}} When You Fill All Required Fields",
         "your_download_will_start_in_a_few_seconds":"Your download will start in few seconds"
     }
 }

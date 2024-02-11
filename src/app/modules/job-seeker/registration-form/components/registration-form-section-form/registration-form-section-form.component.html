@@ -235,16 +235,39 @@
 						</div>
 					</div>
 				</div>
-				<div class="mt-4" *ngIf="field.multiple">
+				<div class="mt-4 fit-width-content" *ngIf="field.multiple">
 					<hyr-button
 						(clicked)="addMoreFields(sectionIndex, fieldIndex, field.key)"
 						[label]="
 							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
-								? ('others.add_new' | translate) + ' ' + ('fields_list.' + field.label | translate)
+								? ('job_seeker.add_new_name'
+								  | translate: { name: 'fields_list.' + field.label | translate })
 								: ('others.add' | translate)
 						"
 						size="btn-md"
+						[disabled]="
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status === FORM_STATUS.INVALID
+						"
 						type="btn-outline-primary"
+						[ngbPopover]="
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status === FORM_STATUS.INVALID
+								? popoverContent
+								: ''
+						"
+						placement="bottom auto"
+						(mouseenter)="
+							toggleDisabledButtonPopOver({ popover: popOverButton, name: 'fields_list.' + field.label })
+						"
+						(mouseleave)="
+							toggleDisabledButtonPopOver({ popover: popOverButton, name: 'fields_list.' + field.label })
+						"
+						container="body"
+						#popOverButton="ngbPopover"
+						[icon]="
+							subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.status === FORM_STATUS.INVALID
+								? 'ri-lock-2-fill'
+								: ''
+						"
 					>
 					</hyr-button>
 				</div>
@@ -427,7 +450,8 @@
 					*ngIf="field.multiple"
 					[label]="
 						subFieldArrayOfGroup(sectionIndex, fieldIndex, field.key)?.controls?.length
-							? ('others.add_new' | translate) + ' ' + ('fields_list.' + field.label | translate)
+							? ('job_seeker.add_new_name'
+							  | translate: { name: 'fields_list.' + field.label | translate })
 							: ('others.add' | translate)
 					"
 					size="btn-md"
@@ -438,3 +462,16 @@
 		</ng-template>
 	</div>
 </div>
+<ng-template #popoverContent let-name="name">
+	<div class="text-left" *ngIf="name">
+		<div class="d-flex">
+			<i class="text-primary ri-lock-2-fill" [class.font-weight-bolder]="true"></i>
+			<span class="text-black font-weight-bold fs-16 ml-1">{{
+				'job_seeker.add_new_name_button' | translate: { name: name | translate }
+			}}</span>
+		</div>
+		<div class="mt-1 text-color fs-14">
+			{{ 'job_seeker.add_new_button_popover_content' | translate: { name: name | translate } }}
+		</div>
+	</div>
+</ng-template>
