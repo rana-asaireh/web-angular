@@ -76,6 +76,7 @@
         "action": "الحدث",
         "Before": "قبل",
         "After": "بعد",
+        "start_before": "سوف يبدأ قبل",
         "show_email_template": "عرض قالب البريد الالكتروني",
         "are_you_sure_you_want_to_delete_this_reminder": "هل انت متأكد انك تريد حذف هذا المنبه؟",
         "reminders_list": "قائمة المنبهات",

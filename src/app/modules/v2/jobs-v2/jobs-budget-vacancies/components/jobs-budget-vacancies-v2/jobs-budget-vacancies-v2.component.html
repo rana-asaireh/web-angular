@@ -15,43 +15,6 @@
 		</hyr-search-schema-builder>
 	</ng-template>
 </hyr-offcanvas-wrapper>
-<hyr-offcanvas-wrapper
-	[offcanvasSchema]="canvasSchema"
-	(offcanvasClicked)="isDetailsOpen = false"
-	[isCanvasOpen]="isDetailsOpen"
-	size="canvas-md"
-	[isFooterShown]="true"
->
-	<ng-template #itemTemplate>
-		<hyr-job-post-details
-			*ngIf="selectedJobPost"
-			[jobPost]="selectedJobPost"
-			[userOrgStructures]="userOrgStructures"
-		></hyr-job-post-details>
-	</ng-template>
-	<ng-template #footerTemplate>
-		<div class="d-flex gap-1 justify-content-end">
-			<hyr-button
-				type="btn-danger"
-				label="man_power_plan.delete"
-				(clicked)="deleteJobPostItem(selectedJobPost._id)"
-				*ngIf="canDelete"
-			></hyr-button>
-			<hyr-main-job-post-action
-				[jobPost]="selectedJobPost"
-				[websiteSettings]="websiteSettings"
-				(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
-				(jobPostUpdated)="jobPostUpdated()"
-			></hyr-main-job-post-action>
-			<hyr-button
-				type="btn-primary"
-				label="man_power_plan.edit_vacancy"
-				(clicked)="openJobPostSubmit(selectedJobPost._id, false)"
-				*ngIf="canUpdate"
-			></hyr-button>
-		</div>
-	</ng-template>
-</hyr-offcanvas-wrapper>
 
 <hyr-page-header-wrapper
 	[canShowFilter]="true"
@@ -61,7 +24,7 @@
 	class="w-100"
 >
 	<ng-template #item>
-		<div class="d-flex align-items-center gap-1 flex-wrap flex-lg-nowrap">
+		<div class="d-flex align-items-center gap-1 flex-wrap flex-lg-nowrap w-100">
 			<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
 			<div class="d-flex flex-wrap flex-md-nowrap gap-1 w-100">
 				<hyr-button
@@ -72,6 +35,7 @@
 					(clicked)="suggestJob()"
 					class="w-lg-100"
 					[block]="true"
+					type="btn-secondary"
 					hideLabelOn=" xl-xxl-d-none "
 				></hyr-button>
 				<hyr-button
@@ -114,17 +78,18 @@
 	<div *ngFor="let jobPost of jobPostList?.docs" class="mb-2">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
-				<div class="align-items-center d-flex flex-sm-nowrap flex-wrap w-100 justify-content-between">
-					<div class="d-flex flex-column w-100">
-						<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-						<div class="fs-17 text-capitalize text-left text-truncate-sm-one-line tooltip-sm-none">
+				<div class="align-items-center d-flex w-100 justify-content-between gap-2 no-gutters">
+					<div class="d-flex row-gap-1 flex-wrap flex-sm-nowrap align-items-baseline">
+						<div class="d-flex text-color mr-1"><span>#</span>{{ jobPost?.job_post_number }}</div>
+						<div class="fs-17 text-capitalize text-left font-weight-bold">
 							<span
+								class="text-truncate-sm-one-line tooltip-sm-none fit-width-content"
 								[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
 								>{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}</span
 							>
 						</div>
 					</div>
-					<div class="d-flex gap-1 flex-row-reverse align-items-center mt-2 mt-sm-0 w-100">
+					<div class="d-flex gap-1 flex-row-reverse align-self-baseline col-auto">
 						<hyr-job-actions
 							[jobPost]="jobPost"
 							[type]="type"

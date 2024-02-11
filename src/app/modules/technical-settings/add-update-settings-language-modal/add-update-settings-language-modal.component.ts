@@ -4,6 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SystemLanguage } from '@shared/models/system-languages.model';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
 	selector: 'hyr-add-update-settings-language-modal',
@@ -15,7 +16,7 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 	@Input() language!: SystemLanguage;
 	formGroup = new FormGroup({});
 	IS_DEFAULT = 'is_default';
-
+	modalSchema!: ModalWrapper;
 	languageName: DynamicInput = {
 		key: 'name',
 		label: 'technical_settings.language_name',
@@ -86,6 +87,10 @@ export class AddUpdateSettingsLanguageModalComponent implements OnInit {
 		if (this.language) {
 			this.setInitialValues();
 		}
+		this.modalSchema = {
+			submitLabel: this.header,
+			title: this.header,
+		};
 	}
 
 	setInitialValues(): void {

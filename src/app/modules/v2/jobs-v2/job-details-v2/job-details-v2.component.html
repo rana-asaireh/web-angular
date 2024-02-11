@@ -7,7 +7,7 @@
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap flex-md-nowrap">
-				<div class="mb-3 mb-md-0">
+				<div *ngIf="!isLoadingData" class="mb-3 mb-md-0">
 					<div
 						class="p-2 rounded border d-flex justify-content-center align-items-center logo-container"
 						*ngIf="!isMultiEmployer"
@@ -51,9 +51,9 @@
 						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
 					</div>
 					<div
-						*ngIf="canShowJobStatus"
+						*ngIf="canShowJobStatus && jobDetails?.latest_status?.status"
 						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-2"
-						[ngClass]="jobDetails?.latest_status?.status?.name?.split(' - ')?.[1] === 'Active' ? 'bg-success-100' : 'bg-danger-100'"
+						[ngClass]="statusBackground"
 					>
 						<span>{{ 'others.status' | translate }}:</span>
 						<hyr-job-post-pretty-status
@@ -154,6 +154,7 @@
 						>
 					</div>
 				</div>
+				<hyr-skeleton-loader *ngIf="isLoadingData" class="w-100"></hyr-skeleton-loader>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
@@ -166,7 +167,7 @@
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
 							<i [ngClass]="['ri-calendar-check-fill']" class="text-primary"></i>
 						</div>
-						<div class="ml-3 word-break">
+						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">
 								{{ 'man_power_plan.date_published' | translate }}
 							</div>
@@ -176,7 +177,10 @@
 									[date]="jobDetails?.publishing_date"
 									formatType="date"
 								></hyr-date>
-								<span *ngIf="!jobDetails?.publishing_date">{{ 'others.not_found' | translate }} </span>
+								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
+								<span *ngIf="!jobDetails?.publishing_date && !isLoadingData"
+									>{{ 'others.not_found' | translate }}
+								</span>
 							</span>
 						</div>
 					</div>
@@ -205,12 +209,16 @@
 								/>
 							</svg>
 						</div>
-						<div class="ml-3 word-break">
+						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">
 								{{ 'man_power_plan.closes_on' | translate }}
 							</div>
 							<div class="text-color">
 								<hyr-date [date]="jobDetails?.extra_details?.expiry_date" formatType="date"></hyr-date>
+								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
+								<span *ngIf="!jobDetails?.extra_details?.expiry_date && !isLoadingData"
+									>{{ 'others.not_found' | translate }}
+								</span>
 							</div>
 						</div>
 					</div>
@@ -224,15 +232,16 @@
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
 							<i [ngClass]="['ri-bubble-chart-fill']" class="text-primary"></i>
 						</div>
-						<div class="ml-3 word-break">
+						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
 								<span
 									*ngIf="jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post"
 									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}</span
 								>
+								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 								<span
-									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post)"
+									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post) && !isLoadingData"
 									>{{ 'others.not_found' | translate }}
 								</span>
 							</div>
@@ -318,6 +327,7 @@
 							<div class="mb-3 font-weight-bolder">
 								{{ 'man_power_plan.job_description' | translate }}
 							</div>
+							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<div
 								class="text-color paragraph-container"
 								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_description || jobDetails?.extra_details?.job_description
@@ -328,6 +338,7 @@
 							<div class="mb-4 font-weight-bolder">
 								{{ 'man_power_plan.job_requirements' | translate }}
 							</div>
+							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<div
 								class="text-color paragraph-container"
 								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_requirements ||

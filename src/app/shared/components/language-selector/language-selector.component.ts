@@ -1,6 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ALL_LANGUAGES_NAMES_TYPES, LANGUAGE, LANGUAGE_TEXT_TYPE } from '@shared/constants/website-settings';
+import { DictionaryLanguagesService } from '../../../modules/technical-settings/system-languages/dictionary-languages.service';
+import { apiPaths } from '@shared/api-paths';
+import { SystemLanguages } from '@shared/models/system-languages.model';
 
 @Component({
 	selector: 'hyr-language-selector',
@@ -13,17 +16,22 @@ export class LanguageSelectorComponent implements OnInit {
 	@Input() showTwoButtons: 'true' | 'false' | boolean = 'true';
 	@Input() showFullText: 'true' | 'false' | boolean = 'false';
 	@Input() withPaddingLeft = true;
-	isMenuActive = false;
+	@Input() canChangeLanguageSelectorType = false;
 	languages = LANGUAGE;
 	allLanguagesNamesTypes = ALL_LANGUAGES_NAMES_TYPES;
-	listValue?: string;
+	currentLang?: string;
 	document = document;
-	constructor(public currentUserService: CurrentUserService) {}
+	systemLanguages?: SystemLanguages;
+	constructor(
+		public currentUserService: CurrentUserService,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
+	) {}
 
 	ngOnInit(): void {
-		this.listValue = this.currentUserService.getCurrentLanguage();
+		this.currentLang = this.currentUserService.getCurrentLanguage();
 		this.showTwoButtons = this.showTwoButtons === 'true';
 		this.showFullText = this.showFullText === 'true';
+		this.loadSystemLanguages();
 	}
 
 	getNotSelectedLanguage(): string {
@@ -40,5 +48,21 @@ export class LanguageSelectorComponent implements OnInit {
 
 	selectChanged(value: string): void {
 		this.currentUserService.switchLanguage(value);
+	}
+
+	loadSystemLanguages(): void {
+		this.dictionaryLanguagesService
+			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList)
+			.subscribe(languages => {
+				this.systemLanguages = {
+					...languages,
+					docs: languages?.docs.filter(language => {
+						return this.currentLang !== language.abbreviation.toLowerCase();
+					}),
+				};
+				if (this.canChangeLanguageSelectorType && languages?.docs?.length <= 2) {
+					this.selectorType = 'button';
+				}
+			});
 	}
 }

@@ -9,6 +9,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
+
 @Component({
 	selector: 'hyr-header',
 	templateUrl: './header.component.html',
@@ -99,5 +100,9 @@ export class HeaderComponent implements OnInit {
 
 	triggerMainSideBar(): void {
 		this.mainNavService.triggerMainSideBarDisplay();
+	}
+
+	switchToOldDesign(): void {
+		window.location.href = `${window.location.origin}${this.currentUserService.getUserDefaultPage()}`;
 	}
 }

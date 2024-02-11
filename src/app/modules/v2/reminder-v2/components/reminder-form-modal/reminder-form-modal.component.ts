@@ -34,7 +34,7 @@ export class ReminderFormModalComponent implements OnInit {
 	language = LANGUAGE.EN;
 	isLoading = false;
 	modalSchema!: ModalWrapper;
-
+	REMINDERS_CATEGORY = REMINDERS_CATEGORY;
 	action: DynamicInput = {
 		key: 'action',
 		label: 'settings.reminders.action',

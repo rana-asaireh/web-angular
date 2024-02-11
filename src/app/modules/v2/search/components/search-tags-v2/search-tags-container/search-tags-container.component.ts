@@ -14,8 +14,8 @@ export class SearchTagsContainerComponent {
 	constructor(private filterV2Service: FiltersV2Service) {}
 
 	assignAppropriateLabelForTags({ key }: { key: string }): string {
-		return this.filterV2Service.searchableDynamicFieldsList?.[key]
-			? this.filterV2Service.searchableDynamicFieldsList?.[key].label
+		return this.filterV2Service.cachedDynamicInputs?.[key]
+			? this.filterV2Service.cachedDynamicInputs?.[key].label
 			: key;
 	}
 }
