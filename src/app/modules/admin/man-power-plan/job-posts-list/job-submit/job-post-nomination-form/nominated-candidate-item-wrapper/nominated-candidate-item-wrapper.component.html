@@ -1,10 +1,12 @@
 <div *ngIf="showCandidateCard; else elseBlock">
 	<hyr-nominated-candidate-item
-		[showActions]="false"
+		[showDeleteButton]="true"
+		[showInviteAndApplyButtons]="false"
 		[jobPostId]="jobPostId"
 		[formInitialValue]="formInitialValue"
 		[nominatedCandidateFormGroup]="nominatedCandidateFormGroup"
 		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
+		(removeNominateCandidateForm)="removeNominateCandidateForm.emit()"
 	></hyr-nominated-candidate-item>
 </div>
 <ng-template #elseBlock>

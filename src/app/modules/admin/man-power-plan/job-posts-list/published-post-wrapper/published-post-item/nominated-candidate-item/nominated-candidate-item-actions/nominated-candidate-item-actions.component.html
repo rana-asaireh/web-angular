@@ -4,7 +4,7 @@
 			<hyr-button
 				[icon]="action.icon"
 				[ngbTooltip]="action.label | translate"
-				type="btn-outline-dark-primary"
+				[type]="action.buttonType ? action.buttonType : 'btn-outline-dark-primary'"
 				(clicked)="performAction(action)"
 			>
 			</hyr-button>

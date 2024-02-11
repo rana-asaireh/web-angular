@@ -1,22 +1,20 @@
-<div
-	class="d-flex justify-content-between align-items-start text-left row-gap-1"
-	[ngClass]="[!isLast && showActions ? 'border-bottom' : '', showActions ? 'p-3 ' : 'flex-column px-3']"
-	*ngIf="nominatedCandidate"
->
+<div class="d-flex justify-content-between align-items-start text-left row-gap-1" *ngIf="nominatedCandidate">
 	<div class="d-flex flex-column">
-		<span class="font-weight-bold text-capitalize fs-14">{{ $any(nominatedCandidate) | fullName }}</span>
-		<span class="fs-14 my-1 text-color">{{ nominatedCandidate.email }}</span>
+		<span class="font-weight-bold text-capitalize mb-2">{{ $any(nominatedCandidate) | fullName }}</span>
+		<span class="fs-14 mb-1 text-color">{{ nominatedCandidate.email }}</span>
 		<span class="fs-14 text-ltr text-color">{{ nominatedCandidate.phone_number }}</span>
 	</div>
 
 	<div class="d-flex flex-column align-items-end row-gap-1">
 		<hyr-nominated-candidate-actions
-			*ngIf="showActions"
 			[nominatedCandidate]="nominatedCandidate"
 			[jobPostId]="jobPostId"
 			[websiteSettings]="websiteSettings"
+			[showDeleteButton]="showDeleteButton"
+			[showInviteAndApplyButtons]="showInviteAndApplyButtons"
 			(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
 			(nominatedCandidateInvited)="nominatedCandidateInvited.emit()"
+			(removeItem)="removeNominateCandidateForm.emit()"
 		>
 		</hyr-nominated-candidate-actions>
 
