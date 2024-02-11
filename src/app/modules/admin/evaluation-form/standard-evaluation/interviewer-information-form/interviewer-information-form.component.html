@@ -1,22 +1,24 @@
-<h5 class="mb-3 d-flex justify-content-start section-head">
-	{{ 'settings.evaluation_form.interviewer_information' | translate }}
-</h5>
-<div class="mb-2 text-justify row" *ngIf="!isPreview">
-	<div class="col-md-6 mr-lg-n3">
-		<hyr-form-input [input]="firstName" [form]="interviewerInformationForm"></hyr-form-input>
+<div class="d-flex flex-column row-gap-2">
+	<h5 class="d-flex justify-content-start section-head">
+		{{ 'settings.evaluation_form.interviewer_information' | translate }}
+	</h5>
+	<div class="d-flex flex-column flex-lg-row text-justify row-gap-2" *ngIf="!isPreview">
+		<div class="col-md-6 col-md-6 px-0 pr-lg-3">
+			<hyr-form-input [input]="firstName" [form]="interviewerInformationForm"></hyr-form-input>
+		</div>
+		<div class="col-md-6 p-0">
+			<hyr-form-input [input]="lastName" [form]="interviewerInformationForm"></hyr-form-input>
+		</div>
 	</div>
-	<div class="col-md-6 pt-3 pt-md-0">
-		<hyr-form-input [input]="lastName" [form]="interviewerInformationForm"></hyr-form-input>
-	</div>
-</div>
-<div class="interviewer-information d-flex flex-column flex-lg-row no-gutters w-100">
-	<div class="col-12 col-lg-4 mb-3 mb-lg-0" *ngIf="isPreview">
-		<hyr-form-input [input]="name" [form]="interviewerInformationForm"></hyr-form-input>
-	</div>
-	<div class="col-12 mb-3 mb-lg-0" [ngClass]="{ 'col-lg-4': isPreview, 'col-lg-6 pt-3': !isPreview }">
-		<hyr-form-input [input]="date" [form]="interviewerInformationForm"></hyr-form-input>
-	</div>
-	<div class="col-12" [ngClass]="{ 'col-lg-4': isPreview, 'col-lg-6 pl-lg-3 pt-3': !isPreview }">
-		<hyr-form-input [input]="role" [form]="interviewerInformationForm"></hyr-form-input>
+	<div class="d-flex flex-column flex-wrap flex-lg-row w-100 row-gap-1 no-gutters">
+		<div class="col-12 col-lg-6" *ngIf="isPreview">
+			<hyr-form-input [input]="name" [form]="interviewerInformationForm"></hyr-form-input>
+		</div>
+		<div class="col-12 col-lg-6" [ngClass]="{ 'pr-lg-3': !isPreview, 'pl-lg-3': isPreview }">
+			<hyr-form-input [input]="date" [form]="interviewerInformationForm"></hyr-form-input>
+		</div>
+		<div class="col-12 col-lg-6">
+			<hyr-form-input [input]="role" [form]="interviewerInformationForm"></hyr-form-input>
+		</div>
 	</div>
 </div>
