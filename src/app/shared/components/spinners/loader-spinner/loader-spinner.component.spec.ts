@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BtnSpinnerComponent } from './btn-spinner.component';
+import { loaderSpinnerComponent } from './loader-spinner.component';
 
-describe('BtnSpinnerComponent', () => {
-	let component: BtnSpinnerComponent;
-	let fixture: ComponentFixture<BtnSpinnerComponent>;
+describe('loaderSpinnerComponent', () => {
+	let component: loaderSpinnerComponent;
+	let fixture: ComponentFixture<loaderSpinnerComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [BtnSpinnerComponent],
+			declarations: [loaderSpinnerComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(BtnSpinnerComponent);
+		fixture = TestBed.createComponent(loaderSpinnerComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
