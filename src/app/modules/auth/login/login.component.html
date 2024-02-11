@@ -59,7 +59,7 @@
 				</div>
 				<div class="d-flex justify-content-between align-items-center mt-3 mb-4">
 					<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
-					<a routerLink="/auth/forget-password/mfa" id="forget-password" class="text-decoration-none">
+					<a routerLink="/auth/forget-password/mfa" id="forget-mfa" class="text-decoration-none">
 						<span
 							*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email && !isUaePass"
 							class="fs-16 text-primary"
@@ -129,6 +129,7 @@
 							currentLanguage
 					]"
 					(click)="loginByProvider(loginProvider)"
+					type="button"
 				>
 					<img
 						*ngIf="
