@@ -563,6 +563,7 @@
 		<ng-template #itemTemplate>
 			<hyr-job-requisition-form
 				[formGroup]="form"
+				[isJobPostView]="true"
 				[initialValue]="formInitialValue"
 				[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
 			></hyr-job-requisition-form>

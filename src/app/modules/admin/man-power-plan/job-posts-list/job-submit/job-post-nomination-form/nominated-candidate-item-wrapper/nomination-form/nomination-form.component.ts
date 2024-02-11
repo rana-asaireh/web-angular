@@ -36,7 +36,7 @@ export class NominationFormComponent implements OnInit {
 				item.value = this.nominatedCandidate?.[item.key];
 				this.formGroup.controls?.[item.key].patchValue(this.nominatedCandidate?.[item.key]);
 				if (item.key === 'email' && this.nominatedCandidate?.invited) {
-					item.config = { ...item.config, isReadOnly: true };
+					item.config = { ...item.config, isDisabled: true };
 				}
 			});
 		});

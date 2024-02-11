@@ -102,7 +102,9 @@ export class OrgListComponent implements OnInit {
 				value: orgItem.name,
 			},
 		);
-
+		modal.componentInstance.header = orgItem.deleted
+			? 'settings.dropdown_values.restore'
+			: 'settings.dropdown_values.delete';
 		modal.result
 			.then(result => {
 				if (result) {

@@ -14,6 +14,8 @@ import { EXPORTABLE_FIELD_TYPE, INTERVIEW_TYPES } from '@shared/constants/genera
 export class MainNavMenuService {
 	showMainNav = false;
 	hideSlider = false;
+	isMainMenuAvailable = false;
+
 	private triggerShowMainNavSubject: Subject<boolean> = new Subject();
 
 	constructor(private currentUserService: CurrentUserService) {}

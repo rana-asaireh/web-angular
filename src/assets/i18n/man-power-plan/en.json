@@ -211,7 +211,7 @@
         "upload_cv": "Upload CV",
         "view_cv": "View CV",
         "apply": "Apply",
-        "applied": "Applied",
+        "applied_v1": "Applied",
         "nominated_candidates": "Nominated Candidates",
         "invite": "Invite",
         "remove_nominee_confirmation": "Are you sure you want to remove this nominee?",
@@ -376,6 +376,7 @@
         "org_structure_name_details":"{{orgStructureName}}'s Details",
         "org_structure_level_number":"L{{num}}",
         "agencies":"Agencies",
-        "edit": "Edit"
+        "edit": "Edit",
+        "update_candidate":"Update Candidate"
     }
 }

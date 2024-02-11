@@ -1,9 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { NominatedCandidateItemActionsComponent } from './nominated-candidate-item-actions/nominated-candidate-item-actions.component';
 
 @Component({
 	selector: 'hyr-nominated-candidate-item',
@@ -20,8 +18,6 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Input() isLast!: boolean;
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
-
-	constructor(private modalService: NgbModal) {}
 
 	ngOnInit(): void {
 		if (this.formInitialValue && this.nominatedCandidateFormGroup) {
@@ -68,18 +64,5 @@ export class NominatedCandidateItemComponent implements OnInit {
 			};
 		}
 		return null;
-	}
-
-	openModal(): void {
-		const modal = this.modalService.open(NominatedCandidateItemActionsComponent, { size: 'sm' });
-		modal.componentInstance.nominatedCandidate = this.nominatedCandidate;
-		modal.componentInstance.jobPostId = this.jobPostId;
-		modal.componentInstance.websiteSettings = this.websiteSettings;
-		modal.componentInstance.nominatedCandidateUpdated.subscribe(() => {
-			this.nominatedCandidateUpdated.emit();
-		});
-		modal.componentInstance.nominatedCandidateInvited.subscribe(() => {
-			this.nominatedCandidateInvited.emit();
-		});
 	}
 }

@@ -220,6 +220,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.body = this.translateService.instant(
 			'settings.email_templates.reset_email_confirmation_body',
 		);
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result
 			.then(() => {
 				this.alertTemplatesService.resetEmailTemplate(this.templateData._id).subscribe((res: AlertTemplate) => {

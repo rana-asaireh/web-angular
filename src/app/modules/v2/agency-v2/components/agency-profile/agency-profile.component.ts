@@ -109,6 +109,7 @@ export class AgencyProfileComponent implements OnInit {
 
 	deleteAgency(): void {
 		const modal = this.modalService.open(ModalComponent, { centered: true });
+		modal.componentInstance.header = this.translateService.instant('settings.dropdown_values.delete');
 		modal.componentInstance.body = this.translateService.instant('agency.are_you_sure_want_to_remove_this_agency');
 		modal.result
 			.then(result => {

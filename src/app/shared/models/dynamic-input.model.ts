@@ -124,6 +124,7 @@ export interface DynamicInputConfigs {
 	dateType?: 'range' | 'single';
 	isSearchableByApiDisabled?: boolean;
 	withSameSize?: boolean;
+	isWithClearAfterSelect?: boolean;
 }
 
 export interface Validations {

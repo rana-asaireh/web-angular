@@ -3,6 +3,7 @@ import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { JobsV2Service } from '@v2/jobs-v2/jobs-v2.service';
 
@@ -16,6 +17,10 @@ export class UpdateNominationFormModalComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	schemas = this.jobsV2Service.nominationInputs();
 	isUpdateButtonDisabled = false;
+	modalSchema: ModalWrapper = {
+		title: 'man_power_plan.update_candidate',
+		submitLabel: 'others.update',
+	};
 
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,

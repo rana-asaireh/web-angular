@@ -12,7 +12,7 @@ import { apiPaths } from '@shared/api-paths';
 export class DictionaryLanguagesService {
 	constructor(private http: HttpClient) {}
 
-	getDictionaryLanguagesList(apiPath: string, params: FilterOptions): Observable<SystemLanguages> {
+	getDictionaryLanguagesList(apiPath: string, params?: FilterOptions): Observable<SystemLanguages> {
 		return this.http
 			.get<SystemLanguages>(apiPath, { params: params as any })
 			.pipe(

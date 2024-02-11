@@ -1,5 +1,6 @@
 {
     "others": {
+        "switch_to_classic_ui" :"انتقل إلى واجهة المستخدم القديمة",
         "delete_composite_field": "حذف",
         "create_strong_password": "إنشاء كلمة مرور قوية",
         "strong_password_intro": "يعد إنشاء كلمة مرور قوية الخطوة األولى في أمان كلمة المرور. كلمة المرور القوية هي:",

@@ -1,5 +1,6 @@
 {
     "others": {
+        "switch_to_classic_ui" :"Switch to Classic UI",
         "delete_composite_field": "Delete Field",
         "save_changes": "Save Changes",
         "change_photo": "Change Photo",

@@ -272,6 +272,8 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 							'interview.multipe_forms_found_please_select',
 						)}</h5>`;
 						modal.componentInstance.type = MODAL_TYPES.FORM;
+						modal.componentInstance.confirmationType = 'submit';
+
 						modal.componentInstance.inputs = [
 							{
 								key: 'evaluationFormId',

@@ -225,6 +225,7 @@ export class StandardSurveyFormComponent implements OnInit, AfterViewInit, OnDes
 			modalReference.componentInstance.body = this.translateService.instant(
 				'talent_acquisition.submit_survey_confirmation_body',
 			);
+			modalReference.componentInstance.confirmationType = 'submit';
 			modalReference.result.then(
 				() => {
 					if (this.surveyName) {

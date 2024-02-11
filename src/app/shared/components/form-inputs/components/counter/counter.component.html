@@ -2,13 +2,13 @@
 	<div class="input-group" [formGroup]="form" [ngClass]="[input.config?.inputGroupSize || '']">
 		<ng-container [ngTemplateOutlet]="prepend"> </ng-container>
 		<input
-			class="form-control shadow-none text-center border-left-0 border-right-0 pl-4"
+			class="form-control shadow-none text-center border-left-0 border-right-0"
 			[ngClass]="[input.config?.textInputSize || '', size]"
 			[attr.disabled]="input.config?.isDisabled ? input.config?.isDisabled : null"
 			[name]="input.key"
 			[(ngModel)]="counterValue"
 			autocomplete="off"
-			type="number"
+			type="text"
 			[formControlName]="input['key']"
 			[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
 			aria-label="counter"
@@ -30,7 +30,7 @@
 				[name]="input.key"
 				[(ngModel)]="counterValue"
 				autocomplete="off"
-				type="number"
+				type="text"
 				[formControlName]="input['key']"
 				[placeholder]="input['placeholder'] ? (input['placeholder'] | translate) : (input['label'] | translate)"
 				aria-label="counter"

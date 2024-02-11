@@ -14,7 +14,7 @@
 			*ngIf="(roleId && permissionsList.length) || !roleId"
 		></hyr-permissions-list>
 
-		<div class="d-flex mt-4" *ngIf="(canCreate || canUpdate) && !isViewMode">
+		<div class="d-flex justify-content-end mt-4" *ngIf="(canCreate || canUpdate) && !isViewMode">
 			<hyr-button
 				[disabled]="!formGroup.valid || isLoading"
 				[loading]="isLoading"
