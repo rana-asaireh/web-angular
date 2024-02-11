@@ -20,7 +20,7 @@ import { UpdateJoiningDateComponent } from '@shared/components/update-joining-da
 })
 export class MyJobItemComponent implements OnInit {
 	@Input() jobItem!: Applicant;
-	@Output() loadMyJobs = new EventEmitter();
+	@Output() myJobsUpdated = new EventEmitter();
 	public isCollapsed = true;
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
@@ -115,9 +115,7 @@ export class MyJobItemComponent implements OnInit {
 		);
 		if (await confirmationModal.result.catch(() => {})) {
 			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(() => {
-				setTimeout(() => {
-					this.loadMyJobs.emit();
-				}, 1000);
+				this.myJobsUpdated.emit();
 				this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
@@ -152,7 +150,7 @@ export class MyJobItemComponent implements OnInit {
 						this.toastService.show('job_seeker.joining_date_updated_successfully', {
 							classname: 'bg-success text-light',
 						});
-						this.loadMyJobs.emit();
+						this.myJobsUpdated.emit();
 					},
 					err => {
 						this.toastService.show(err.error.error, {
