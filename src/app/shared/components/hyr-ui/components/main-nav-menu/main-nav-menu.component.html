@@ -35,7 +35,7 @@
 				<ng-container *ngFor="let section of mainNavSections; index as i">
 					<li
 						[ngbNavItem]="section.id"
-						*ngIf="section.icon && section.userType === userType && isSomeChildrenHavePermission({ section }) &&
+						*ngIf="section.icon && section.userType === userType && section.hasPermission && isSomeChildrenHavePermission({ section }) &&
 				    	(websiteSettings.hide_jobs_from_candidate_side ? section.link !== '/job-seeker/jobs' : true)"
 						(click)="activateSection(section)"
 						class="d-flex align-items-center mt-3 cursor-pointer w-100"
