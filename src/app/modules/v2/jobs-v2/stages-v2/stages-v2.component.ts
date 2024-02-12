@@ -36,6 +36,7 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
+import { BulkFeedbackService } from '@shared/services/bullk-feedback/bulk-feedback.service';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -143,6 +144,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private interviewService: InterviewService,
+		private bulkFeedbackService: BulkFeedbackService,
 	) {}
 
 	ngOnInit(): void {
@@ -441,6 +443,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
+			this.updateJobDetails();
 			// refresh the stages
 			this.getJobDetails(this.jobId);
 			this.formGroup.patchValue({
@@ -448,6 +451,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 				selectAllPagesInput: false,
 			});
 			this.selectedApplicantsIds = [];
+		});
+	}
+
+	updateJobDetails() {
+		this.bulkFeedbackService.updateJobDetailsObservable$.subscribe(obj => {
+			console.log('-----------------*');
+			console.log(obj);
+			this.getJobDetails(this.jobId);
 		});
 	}
 

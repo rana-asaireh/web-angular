@@ -11,11 +11,11 @@ import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 import * as crypto from 'crypto';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
+import { SocketService } from '@shared/services/socket/socket.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -34,7 +34,7 @@ export class AuthService {
 		private http: HttpClient,
 		private currentUser: CurrentUserService,
 		private injector: Injector,
-		private notificationService: NotificationsService,
+		private socketService: SocketService,
 		private localStorageService: LocalStorageService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
@@ -531,7 +531,7 @@ export class AuthService {
 	}
 
 	onLoginPassed(returnUrl?: string): void {
-		this.notificationService.initializeSocket();
+		this.socketService.initializeSocket();
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
 		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
 			if (settings.token_refresh_enabled) {
