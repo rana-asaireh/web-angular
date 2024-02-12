@@ -11,7 +11,7 @@ import { JobsService } from '../../services/jobs.service';
 export class MyJobsStatisticsComponent implements OnInit, OnChanges {
 	statistics: TranslatedStatisticsItem[] = [];
 	currentUserLanguage = '';
-	@Input() loadStatistics = false;
+	@Input() isJobUpdated = false;
 
 	constructor(private jobsService: JobsService, private currentUserService: CurrentUserService) {}
 
@@ -20,7 +20,7 @@ export class MyJobsStatisticsComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.loadStatistics) {
+		if (changes.isJobUpdated) {
 			this.getStatistics();
 		}
 	}
