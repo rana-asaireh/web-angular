@@ -20,7 +20,7 @@ export class MyJobsStatisticsComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.isJobUpdated) {
+		if (changes.isMyJobsUpdated) {
 			this.getStatistics();
 		}
 	}
