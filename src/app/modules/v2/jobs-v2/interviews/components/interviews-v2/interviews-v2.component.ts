@@ -130,6 +130,9 @@ export class InterviewsV2Component implements OnInit {
 			.exportExcelInterview(
 				objectWithoutNullableDataV2({
 					...this.route.snapshot.queryParams,
+					...this.interviewParams[
+						this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED
+					],
 					approved: true,
 					active_interview: 'active',
 					page: undefined,
