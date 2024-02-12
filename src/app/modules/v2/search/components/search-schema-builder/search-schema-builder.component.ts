@@ -19,6 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { INTERVIEW_TYPES } from '../../../../../shared/constants/general';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -43,7 +44,18 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	defaultGradingSystem = '100';
 	userLanguage = '';
-
+	interviewParams = {
+		[INTERVIEW_TYPES.UPCOMING]: {
+			status: INTERVIEW_TYPES.UPCOMING,
+		},
+		[INTERVIEW_TYPES.SCHEDULED]: {
+			status: INTERVIEW_TYPES.SCHEDULED,
+		},
+		[INTERVIEW_TYPES.COMPLETED]: {
+			status: INTERVIEW_TYPES.COMPLETED,
+		},
+		[INTERVIEW_TYPES.CANCELLED]: {},
+	};
 	constructor(
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
@@ -287,6 +299,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						approved: true,
 						active_interview: 'active',
 						...this.route?.snapshot?.queryParams,
+						...this.interviewParams[
+							this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED
+						],
 					})
 					.subscribe((data: { title: string; _id: string }[]) => {
 						filterInput.options = data.map((option: { title: string; _id: string }) => {
