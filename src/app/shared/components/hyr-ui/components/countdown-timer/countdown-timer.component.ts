@@ -25,7 +25,7 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 					this.seconds = String(getSeconds(difference)).padStart(2, '0');
 					this.showTimer = true;
 					if (difference === 0 && hoursDifference === 0) {
-						this.timerEnded.emit(true);
+						this.timerEnded.emit();
 					}
 				}
 			}, 1000);
