@@ -6,7 +6,7 @@
 </div>
 <div class="modal-body">
 	<div *ngIf="loading" class="d-flex justify-content-center m-5">
-		<hyr-loader-spinner [size]="'md'"></hyr-loader-spinner>
+		<hyr-loader-spinner size="md"></hyr-loader-spinner>
 	</div>
 	<ng-container *ngIf="!loading">
 		<p *ngIf="isApproversFirst && !canUpdateApprovers">

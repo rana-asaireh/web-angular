@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { spinnerType } from '@shared/models/spinner.modal';
 
 @Component({
 	selector: 'hyr-loader-spinner',
@@ -6,7 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
 	styleUrls: ['./loader-spinner.component.scss'],
 })
 export class loaderSpinnerComponent implements OnInit {
-	@Input() size = 'sm';
+	@Input() size: spinnerType = 'sm';
 	constructor() {}
 
 	ngOnInit(): void {}
