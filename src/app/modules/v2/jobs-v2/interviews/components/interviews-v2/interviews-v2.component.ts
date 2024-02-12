@@ -35,7 +35,7 @@ export class InterviewsV2Component implements OnInit {
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
-			status: INTERVIEW_TYPES.SCHEDULED,
+			status: INTERVIEW_TYPES.UPCOMING,
 		},
 		[INTERVIEW_TYPES.SCHEDULED]: {
 			status: INTERVIEW_TYPES.SCHEDULED,
@@ -98,7 +98,6 @@ export class InterviewsV2Component implements OnInit {
 				...this.interviewParams[this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED],
 				approved: true,
 				active_interview: 'active',
-				data_query_filled: !!Object.keys(params)?.length,
 			})
 			.subscribe((data: any) => {
 				this.searchData = data;
