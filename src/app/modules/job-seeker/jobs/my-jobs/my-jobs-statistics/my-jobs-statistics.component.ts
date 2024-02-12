@@ -9,9 +9,9 @@ import { JobsService } from '../../services/jobs.service';
 	styleUrls: ['./my-jobs-statistics.component.scss'],
 })
 export class MyJobsStatisticsComponent implements OnInit, OnChanges {
+	@Input() isMyJobsUpdated = false;
 	statistics: TranslatedStatisticsItem[] = [];
 	currentUserLanguage = '';
-	@Input() isJobUpdated = false;
 
 	constructor(private jobsService: JobsService, private currentUserService: CurrentUserService) {}
 
