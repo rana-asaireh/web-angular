@@ -108,7 +108,7 @@ export class QuickSharedApproveComponent implements OnInit {
 				) {
 					this.invalidStage = true;
 				} else {
-					if (data?.job_application) {
+					if (data?.job_application && data.action !== this.PUBLIC_PAGE_ACTIONS.JOB_REQUISITION_ACTION) {
 						this.application = data.job_application;
 						this.jobSeeker = data?.job_application?.jobseeker;
 						this.jobPost = data?.job_application?.job_post;
