@@ -13,6 +13,7 @@ export class JobPostItemComponent implements OnInit {
 	@Input() received = false;
 	@Input() canUpdate = false;
 	@Input() canDelete = false;
+	@Input() hideViewDetails = false;
 	@Input() jobPost!: JobPost;
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() userOrgStructures: OrgStructure[] = [];
