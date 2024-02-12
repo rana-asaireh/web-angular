@@ -116,7 +116,7 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<div class="d-flex justify-content-end mt-2 gap-1 w-lg-100">
+	<div class="d-flex justify-content-end mt-2 gap-1 w-lg-100" *ngIf="!interviewSlot">
 		<hyr-button
 			label="job_seeker.reject_interview"
 			size="btn-lg"
