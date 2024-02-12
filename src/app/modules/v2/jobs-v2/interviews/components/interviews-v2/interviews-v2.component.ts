@@ -95,6 +95,7 @@ export class InterviewsV2Component implements OnInit {
 			.getInterviews({
 				...params,
 				page: this.paginationService.pagination.page,
+				...this.interviewParams[this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED],
 				approved: true,
 				active_interview: 'active',
 				data_query_filled: !!Object.keys(params)?.length,
