@@ -158,9 +158,11 @@ export class JobDetailsV2Component implements OnInit {
 		this.updateMeta(this.jobDetails);
 		this.initRoles();
 		this.findActiveStatus(this.jobDetails);
-		this.fillOrgStructureLevels();
-		this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
-		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
+		if (this.canShowDetails) {
+			this.fillOrgStructureLevels();
+			this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
+			this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
+		}
 		this.daysToClose = this.multiEmployerService.clacDaysToClose({
 			expiryDate: this.jobDetails?.extra_details?.expiry_date,
 		});
@@ -462,12 +464,16 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	getJobDetails(id: null | string): any {
-		this.isLoading = true;
-		this.jobSeekerJobsService.getJobDetails(id).subscribe((data: any) => {
-			this.jobDetails = data as JobPostGETModel;
-			this.isLoadingData = false;
-			this.init();
-		});
+		this.jobSeekerJobsService.getJobDetails(id).subscribe(
+			data => {
+				this.jobDetails = data;
+				this.isLoadingData = false;
+				this.init();
+			},
+			() => {
+				this.isLoadingData = false;
+			},
+		);
 	}
 
 	routeToViewApplicants(): void {
