@@ -188,7 +188,6 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 				key: INTERVIEWS_ACTION.INTERVIEWS_UPCOMING,
 				label: 'job_seeker.view_cv',
 				icon: 'ri-attachment-2',
-				type: 'btn-outline-dark-border-primary-icon',
 				disabled: false,
 				conditions: true,
 			},
@@ -197,7 +196,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 				label: 'talent_acquisition.team_feeds',
 				icon: 'ri-team-fill',
 				disabled: false,
-				conditions: !!this.hasTeamFeedsPermission,
+				conditions: this.hasTeamFeedsPermission,
 			},
 			{
 				key: INTERVIEWS_ACTION.VIEW_EVALUATION_FORM,
@@ -312,11 +311,6 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	}
 
 	getInterviewTime(): void {
-		this.interviewTimeStr = this.formatSlotTime(
-			this.interview.details.time,
-			this.interview.details.duration,
-			this.translateTimeZone(this.interview.details.timezone),
-		);
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
@@ -345,6 +339,11 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			this.minutesUntilInterview = getMinutes(differenceInMSeconds);
 		}
 		this.loadInterviewActions();
+		this.interviewTimeStr = this.formatSlotTime(
+			this.interview.details.time,
+			this.interview.details.duration,
+			this.translateTimeZone(this.interview.details.timezone),
+		);
 	}
 
 	checkIfCurrentUserFilledEvaluation(): boolean {
