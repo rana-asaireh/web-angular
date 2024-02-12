@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { StatisticsItem } from '@shared/models/my-jobs-statistics.model';
 import { SuggestedJobs } from '@shared/models/suggested-jobs.model';
@@ -10,8 +10,6 @@ import { SuggestedJobs } from '@shared/models/suggested-jobs.model';
 	providedIn: 'root',
 })
 export class JobsService {
-	private statisticsUpdated = new BehaviorSubject<boolean>(false);
-	statisticsUpdated$ = this.statisticsUpdated.asObservable();
 	constructor(private http: HttpClient) {}
 
 	getMyJobs(jobSeekerId: string, params = {}): Observable<any> {
@@ -72,9 +70,5 @@ export class JobsService {
 				return data as SuggestedJobs;
 			}),
 		);
-	}
-
-	setStatisticsUpdated(value: boolean): void {
-		this.statisticsUpdated.next(value);
 	}
 }

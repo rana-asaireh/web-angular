@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { TranslatedStatisticsItem } from '@shared/models/my-jobs-statistics.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobsService } from '../../services/jobs.service';
@@ -8,22 +8,21 @@ import { JobsService } from '../../services/jobs.service';
 	templateUrl: './my-jobs-statistics.component.html',
 	styleUrls: ['./my-jobs-statistics.component.scss'],
 })
-export class MyJobsStatisticsComponent implements OnInit {
+export class MyJobsStatisticsComponent implements OnInit, OnChanges {
 	statistics: TranslatedStatisticsItem[] = [];
 	currentUserLanguage = '';
+	@Input() loadStatistics = false;
 
 	constructor(private jobsService: JobsService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
-		this.getStatistics();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.initTrigger();
 	}
 
-	initTrigger() {
-		this.jobsService.statisticsUpdated$.subscribe(() => {
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.loadStatistics) {
 			this.getStatistics();
-		});
+		}
 	}
 
 	getStatistics(): void {

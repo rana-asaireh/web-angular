@@ -13,7 +13,6 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { UpdateJoiningDateComponent } from '@shared/components/update-joining-date/update-joining-date.component';
-import { JobsService } from '../../services/jobs.service';
 @Component({
 	selector: 'hyr-my-job-item',
 	templateUrl: './my-job-item.component.html',
@@ -43,7 +42,6 @@ export class MyJobItemComponent implements OnInit {
 		private toastService: ToastService,
 		public translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
-		private jobsService: JobsService,
 	) {}
 
 	ngOnInit(): void {
@@ -118,7 +116,6 @@ export class MyJobItemComponent implements OnInit {
 		if (await confirmationModal.result.catch(() => {})) {
 			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(() => {
 				this.myJobsUpdated.emit();
-				this.jobsService.setStatisticsUpdated(true);
 				this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
