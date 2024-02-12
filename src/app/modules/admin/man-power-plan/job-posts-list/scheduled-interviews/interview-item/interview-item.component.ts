@@ -42,8 +42,8 @@ import { apiPaths } from '@shared/api-paths';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { INTERVIEWS_ACTION } from '../../../../../../shared/constants/jobs';
-import { buttonType } from '../../../../../../shared/models/button.model';
+import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
+import { buttonType } from '@shared/models/button.model';
 
 @Component({
 	selector: 'hyr-interview-item',
