@@ -1,5 +1,5 @@
 <hyr-job-render-action [actions]="actions" (actionClicked)="performAction($event)">
-	<ng-template #itemTemplate>
+	<ng-template #jobRenderActionTemplate>
 		<ng-container *ngFor="let action of actions">
 			<hyr-button
 				[icon]="action.icon"

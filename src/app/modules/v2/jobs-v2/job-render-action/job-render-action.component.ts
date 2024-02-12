@@ -14,7 +14,7 @@ export class JobRenderActionComponent {
 	@Input() actions?: SheetModalActionsList | ApplicantAction[];
 	@Input() applicantData!: Applicant;
 	@Output() actionClicked = new EventEmitter();
-	@ContentChild('itemTemplate') itemTemplateRef!: TemplateRef<any>;
+	@ContentChild('jobRenderActionTemplate') itemTemplateRef!: TemplateRef<any>;
 
 	constructor(private modalService: NgbModal) {}
 

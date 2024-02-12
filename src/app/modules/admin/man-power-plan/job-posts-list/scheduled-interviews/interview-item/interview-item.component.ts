@@ -42,6 +42,8 @@ import { apiPaths } from '@shared/api-paths';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { INTERVIEWS_ACTION } from '../../../../../../shared/constants/jobs';
+import { buttonType } from '../../../../../../shared/models/button.model';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -101,6 +103,16 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			imageSrc: SVG_PATH.WEBEX,
 		},
 	];
+	interviewActions: {
+		key: string;
+		label: string;
+		icon: string;
+		conditions: boolean;
+		disabled: boolean;
+		type?: buttonType;
+		color?: string;
+		popover?: boolean;
+	}[] = [];
 	currentMeetingLinkType = -1;
 	GOOGLE_MAP_SVG = SVG_PATH.GOOGLE_MAPS;
 	hiringManagers: string[] = [];
@@ -170,7 +182,119 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		});
 		this.interviewers = interviewrs;
 	}
-
+	loadInterviewActions(): void {
+		this.interviewActions = [
+			{
+				key: INTERVIEWS_ACTION.INTERVIEWS_UPCOMING,
+				label: 'job_seeker.view_cv',
+				icon: 'ri-attachment-2',
+				type: 'btn-outline-dark-border-primary-icon',
+				disabled: false,
+				conditions: true,
+			},
+			{
+				key: INTERVIEWS_ACTION.TEAM_FEEDS,
+				label: 'talent_acquisition.team_feeds',
+				icon: 'ri-team-fill',
+				disabled: false,
+				conditions: !!this.hasTeamFeedsPermission,
+			},
+			{
+				key: INTERVIEWS_ACTION.VIEW_EVALUATION_FORM,
+				label: 'talent_acquisition.view_evaluation_form',
+				icon: 'ri-file-2-fill',
+				disabled: false,
+				conditions: !!(
+					(this.evaluationFilled && this.hasPermission) ||
+					(this.currentApprover && this.allSubmitted && this.interview.shared_with_approvers)
+				),
+			},
+			{
+				key: INTERVIEWS_ACTION.VIEW_JOB_DETAILS,
+				label: 'talent_acquisition.view_job_details',
+				icon: 'ri-eye-fill',
+				disabled: false,
+				conditions: true,
+			},
+			{
+				key: INTERVIEWS_ACTION.SET_UPDATE_REMINDER,
+				label: this.interview.reminder
+					? 'talent_acquisition.update_reminder_v2'
+					: 'talent_acquisition.set_reminder_v2',
+				icon: 'ri-notification-3-line',
+				disabled: false,
+				conditions: true,
+			},
+			{
+				key: INTERVIEWS_ACTION.FILL_EVALUATION,
+				label: 'talent_acquisition.fill_evaluation',
+				icon: this.canFillEvaluation && this.hasPermission ? 'ri-article-line' : 'ri-lock-2-line',
+				disabled: !(this.canFillEvaluation && this.hasPermission),
+				conditions: true,
+				popover: true,
+			},
+			{
+				key: INTERVIEWS_ACTION.REJECT,
+				label: 'talent_acquisition.reject',
+				type: 'btn-pink-light',
+				icon: 'ri-close-circle-fill',
+				color: 'text-danger',
+				disabled: false,
+				conditions: !!(
+					this.currentApprover &&
+					this.allSubmitted &&
+					this.interview.shared_with_approvers &&
+					this.canApprove &&
+					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
+				),
+			},
+			{
+				key: INTERVIEWS_ACTION.ACCEPT,
+				label: 'talent_acquisition.reject',
+				icon: 'ri-checkbox-circle-fill',
+				color: 'text-success',
+				disabled: false,
+				conditions: !!(
+					this.currentApprover &&
+					this.allSubmitted &&
+					this.interview.shared_with_approvers &&
+					this.canApprove &&
+					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
+				),
+			},
+		];
+		this.interviewActions = this.interviewActions.filter((action: { conditions: boolean }) => action.conditions);
+	}
+	performAction(key: string): void {
+		switch (key) {
+			case INTERVIEWS_ACTION.INTERVIEWS_UPCOMING:
+				this.getCv();
+				break;
+			case INTERVIEWS_ACTION.TEAM_FEEDS:
+				this.talentAcquisitionService.openTeamFeedsModal(this.interview.job_application._id);
+				break;
+			case INTERVIEWS_ACTION.VIEW_EVALUATION_FORM:
+				this.viewEvaluation();
+				break;
+			case INTERVIEWS_ACTION.VIEW_JOB_DETAILS:
+				this.redirectToJobDetails();
+				break;
+			case INTERVIEWS_ACTION.SET_UPDATE_REMINDER:
+				this.openReminderFormModal(this.interview, this.interview.reminder);
+				break;
+			case INTERVIEWS_ACTION.REJECT:
+				this.acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED);
+				break;
+			case INTERVIEWS_ACTION.ACCEPT:
+				this.acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED);
+				break;
+			case INTERVIEWS_ACTION.FILL_EVALUATION:
+				this.openEvaluationFormModal();
+				break;
+			default:
+				break;
+		}
+	}
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
 		const startTime = this.datePipe.transform(time, 'h:mm a', 'GMT' + this.timeZoneOffset);
 		const endTimeDateObj = new Date(time);
@@ -220,6 +344,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			this.hoursUntilInterview = getHours(differenceInMSeconds);
 			this.minutesUntilInterview = getMinutes(differenceInMSeconds);
 		}
+		this.loadInterviewActions();
 	}
 
 	checkIfCurrentUserFilledEvaluation(): boolean {

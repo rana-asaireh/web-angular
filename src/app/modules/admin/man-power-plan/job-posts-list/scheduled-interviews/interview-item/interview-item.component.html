@@ -1,6 +1,6 @@
 <hyr-primary-card-wrapper [withPadding]="false">
 	<ng-template #headerTemplate>
-		<div class="d-flex flex-column flex-xl-row justify-content-between w-100 no-gutters row-gap-2">
+		<div class="d-flex flex-column flex-sm-row justify-content-between w-100 no-gutters row-gap-2">
 			<div class="d-flex flex-column col row-gap-1 text-left">
 				<div class="d-flex no-gutters">
 					<span
@@ -33,27 +33,9 @@
 			</div>
 
 			<div
-				class="d-flex flex-column flex-xl-row col flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
+				class="d-flex flex-column flex-sm-row col flex-wrap gap-1 text-left fit-height-content no-gutters justify-content-end"
 			>
 				<div class="d-flex justify-content-lg-end flex-wrap no-gutters p-0 row-gap-1 gap-1">
-					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
-						<hyr-button
-							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
-							label="talent_acquisition.reject"
-							type="btn-pink-light"
-							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED)"
-							[block]="true"
-						></hyr-button>
-					</div>
-					<div class="header-btn" *ngIf="currentApprover && allSubmitted && interview.shared_with_approvers">
-						<hyr-button
-							*ngIf="canApprove && currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING"
-							label="talent_acquisition.accept"
-							type="btn-green-light"
-							(clicked)="acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED)"
-							[block]="true"
-						></hyr-button>
-					</div>
 					<div
 						class="header-btn"
 						placement="top"
@@ -62,69 +44,33 @@
 					>
 						<hyr-countdown-timer [time]="interview?.details?.time"></hyr-countdown-timer>
 					</div>
-
-					<div class="header-btn">
-						<hyr-button
-							[label]="
-								interview.reminder
-									? 'talent_acquisition.update_reminder_v2'
-									: 'talent_acquisition.set_reminder_v2'
-							"
-							icon="ri-notification-3-line"
-							type="btn-outline-dark"
-							(clicked)="openReminderFormModal(interview, interview.reminder)"
-							[block]="true"
-						></hyr-button>
-					</div>
-					<div class="header-btn">
-						<hyr-button
-							label="talent_acquisition.view_job_details"
-							type="btn-outline-dark"
-							(clicked)="redirectToJobDetails()"
-							[block]="true"
-						></hyr-button>
-					</div>
-
-					<div
-						class="header-btn"
-						[ngbPopover]="canFillEvaluation && hasPermission ? '' : popoverContent"
-						placement="bottom auto"
-						triggers="mouseenter:mouseleave"
-						container="body"
-						popoverClass="popover-sm"
-					>
-						<hyr-button
-							label="talent_acquisition.fill_evaluation"
-							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-line' }}"
-							(clicked)="openEvaluationFormModal()"
-							[disabled]="!(canFillEvaluation && hasPermission)"
-							[block]="true"
-						></hyr-button>
-					</div>
-					<div
-						class="header-btn"
-						*ngIf="
-							(evaluationFilled && hasPermission) ||
-							(currentApprover && allSubmitted && interview.shared_with_approvers)
-						"
-					>
-						<hyr-button
-							label="talent_acquisition.view_evaluation_form"
-							(clicked)="viewEvaluation()"
-							[block]="true"
-						></hyr-button>
-					</div>
-					<div class="header-btn">
-						<hyr-button
-							*ngIf="hasTeamFeedsPermission"
-							label="talent_acquisition.team_feeds"
-							(clicked)="talentAcquisitionService.openTeamFeedsModal(interview.job_application._id)"
-						>
-						</hyr-button>
-					</div>
-					<div class="header-btn">
-						<hyr-button label="job_seeker.view_cv" (clicked)="getCv()"> </hyr-button>
-					</div>
+					<hyr-job-render-action [actions]="interviewActions" (actionClicked)="performAction($event.key)">
+						<ng-template #jobRenderActionTemplate>
+							<ng-container *ngFor="let action of interviewActions">
+								<div
+									class="header-btn"
+									[ngbPopover]="
+										action.popover && !(canFillEvaluation && hasPermission) ? popoverContent : ''
+									"
+									placement="bottom auto"
+									triggers="mouseenter:mouseleave"
+									container="body"
+									popoverClass="popover-sm"
+								>
+									<hyr-button
+										[icon]="action.icon"
+										[ngbTooltip]="
+											action.popover && !canFillEvaluation ? '' : (action.label | translate)
+										"
+										[type]="action?.type || 'btn-outline-dark'"
+										[disabled]="action.disabled"
+										(clicked)="performAction(action.key)"
+									>
+									</hyr-button>
+								</div>
+							</ng-container>
+						</ng-template>
+					</hyr-job-render-action>
 				</div>
 				<ng-template #popoverContent>
 					<div class="text-left">
@@ -140,7 +86,7 @@
 					</div>
 				</ng-template>
 
-				<div class="d-flex flex-column row-gap-1 justify-content-xl-end align-items-xl-end w-100">
+				<div class="d-flex flex-column row-gap-1 justify-content-sm-end align-items-sm-end w-100">
 					<span class="font-weight-bold text-success" *ngIf="evaluationFilled">{{
 						'talent_acquisition.completed' | translate
 					}}</span>
