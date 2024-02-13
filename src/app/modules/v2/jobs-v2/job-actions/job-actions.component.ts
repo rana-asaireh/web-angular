@@ -142,11 +142,17 @@ export class JobActionsComponent implements OnInit {
 		this.shareToAgencyModalReference.componentInstance.jobPostId = this.jobPost._id;
 		this.shareToAgencyModalReference.result
 			.then((data: any) => {
-				this.agencyService.shareJobToAgency(this.jobPost._id, data.agencies).subscribe(() => {
-					this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
-						classname: 'bg-success text-light',
-					});
-				});
+				this.agencyService.shareJobToAgency(this.jobPost._id, data.agencies).subscribe(
+					() => {
+						this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
+							classname: 'bg-success text-light',
+						});
+					},
+					() => {},
+					() => {
+						this.clickedAction.emit({ action: 'update' });
+					},
+				);
 			})
 			.catch(() => {});
 	}
