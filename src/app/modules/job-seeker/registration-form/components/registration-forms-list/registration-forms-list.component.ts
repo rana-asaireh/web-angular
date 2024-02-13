@@ -64,7 +64,7 @@ export class RegistrationFormsListComponent implements OnInit {
 
 		// from landing page redirect to sign up form
 		if (url === '/') {
-			this.router.navigate(['./auth/signup'], {
+			this.router.navigate(['auth/jobseeker/signup'], {
 				queryParams: {
 					id: form._id,
 				},
