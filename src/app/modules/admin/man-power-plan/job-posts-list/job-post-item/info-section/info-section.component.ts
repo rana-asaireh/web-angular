@@ -23,7 +23,7 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 	@Input() jobPost!: JobPost;
 	@Input() isSelected = false;
 	@Input() form: FormGroup = new FormGroup({});
-	@Input() hideViewDetails = false;
+	@Input() hideRequisitionViewDetails = false;
 	@Output() selectedUpdated = new EventEmitter<any>();
 	numberOfVacanciesStillOpen!: number;
 	recruiterStr = '';
