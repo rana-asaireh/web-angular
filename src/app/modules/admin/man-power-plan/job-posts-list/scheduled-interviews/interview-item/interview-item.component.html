@@ -45,7 +45,7 @@
 						<hyr-countdown-timer [time]="interview?.details?.time"></hyr-countdown-timer>
 					</div>
 					<hyr-job-render-action [actions]="interviewActions" (actionClicked)="performAction($event.key)">
-						<ng-template #jobRenderActionTemplate>
+						<ng-template #jobRenderActionsTemplate>
 							<ng-container *ngFor="let action of interviewActions">
 								<div
 									class="header-btn"

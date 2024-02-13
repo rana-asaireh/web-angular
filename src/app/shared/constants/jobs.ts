@@ -22,7 +22,7 @@ export const JOBS_TABS = {
 	SHARED_SURVEYS: 'shared_surveys',
 };
 export const INTERVIEWS_ACTION = {
-	INTERVIEWS_UPCOMING: 'interviews_upcoming',
+	CV: 'cv',
 	TEAM_FEEDS: 'team_feeds',
 	VIEW_EVALUATION_FORM: 'view_evaluation_form',
 	VIEW_JOB_DETAILS: 'view_job_details',

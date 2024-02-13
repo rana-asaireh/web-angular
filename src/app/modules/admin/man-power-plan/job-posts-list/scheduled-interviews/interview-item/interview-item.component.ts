@@ -43,7 +43,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
-import { buttonType } from '@shared/models/button.model';
+import { InterviewActions } from '@shared/models/interview.model';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -103,16 +103,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			imageSrc: SVG_PATH.WEBEX,
 		},
 	];
-	interviewActions: {
-		key: string;
-		label: string;
-		icon: string;
-		conditions: boolean;
-		disabled: boolean;
-		type?: buttonType;
-		color?: string;
-		popover?: boolean;
-	}[] = [];
+	interviewActions: InterviewActions[] = [];
 	currentMeetingLinkType = -1;
 	GOOGLE_MAP_SVG = SVG_PATH.GOOGLE_MAPS;
 	hiringManagers: string[] = [];
@@ -185,7 +176,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	loadInterviewActions(): void {
 		this.interviewActions = [
 			{
-				key: INTERVIEWS_ACTION.INTERVIEWS_UPCOMING,
+				key: INTERVIEWS_ACTION.CV,
 				label: 'job_seeker.view_cv',
 				icon: 'ri-attachment-2',
 				disabled: false,
@@ -266,7 +257,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	}
 	performAction(key: string): void {
 		switch (key) {
-			case INTERVIEWS_ACTION.INTERVIEWS_UPCOMING:
+			case INTERVIEWS_ACTION.CV:
 				this.getCv();
 				break;
 			case INTERVIEWS_ACTION.TEAM_FEEDS:
