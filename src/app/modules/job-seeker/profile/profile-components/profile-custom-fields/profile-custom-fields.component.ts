@@ -15,6 +15,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { isURL } from '@shared/utilities/string';
 import { ActivatedRoute, Router } from '@angular/router';
+import { PictureModalService } from '@shared/components/picture-modal/picture-modal.service';
 @Component({
 	selector: 'hyr-profile-custom-fields',
 	templateUrl: './profile-custom-fields.component.html',
@@ -40,6 +41,7 @@ export class ProfileCustomFieldsComponent implements OnInit {
 		private translate: TranslateService,
 		private router: Router,
 		private route: ActivatedRoute,
+		public pictureModalService: PictureModalService,
 	) {}
 
 	ngOnInit(): void {
