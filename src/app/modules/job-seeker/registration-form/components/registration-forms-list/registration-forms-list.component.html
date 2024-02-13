@@ -13,8 +13,16 @@
 		</div>
 		<div class="registration-wrapper">
 			<div class="d-flex flex-column registration-form-list-container">
-				<h4 class="text-left my-4 font-weight-bolder">{{ title | translate }}</h4>
-				<div class="row">
+				<h4
+					[ngClass]="[!isUserLoggedIn && isRegistrationShown ? 'text-center' : 'text-left']"
+					class="my-4 font-weight-bolder"
+				>
+					{{ title | translate }}
+				</h4>
+				<div
+					class="row"
+					[ngClass]="!isUserLoggedIn && isRegistrationShown ? 'no-gutters justify-content-center gap-1' : ''"
+				>
 					<div
 						*ngFor="let form of registrationFormList"
 						class="d-flex flex-column col-sm-4 col-md-3 justify-content-center align-items-center form-card py-2"
