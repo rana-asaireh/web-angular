@@ -60,7 +60,10 @@
 						[ngbTooltip]="'talent_acquisition.time_to_interview' | translate"
 						*ngIf="interview?.details?.time"
 					>
-						<hyr-countdown-timer [time]="interview?.details?.time"></hyr-countdown-timer>
+						<hyr-countdown-timer
+							[time]="interview?.details?.time"
+							(timerEnded)="getInterviewTime()"
+						></hyr-countdown-timer>
 					</div>
 
 					<div class="header-btn">
