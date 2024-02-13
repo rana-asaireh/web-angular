@@ -8,7 +8,7 @@ import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { InterviewApprover, Interviewer, InterviewGETModel, interviewType } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
+import { getDifferenceInDays } from '@shared/utilities/dates';
 import { EvaluationFormService } from '../../../../evaluation-form/service/evaluation-form.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -61,8 +61,6 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	interviewDate!: Date;
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
-	hoursUntilInterview = 0;
-	minutesUntilInterview = 0;
 	evaluationForm: EvaluationFormGetModel | undefined;
 	evaluator = '';
 	evaluationFilled = false;
@@ -324,10 +322,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		}
 		if (this.interviewDate >= now) {
 			// if interview time hasn't passed yet set number of days until interview
-			const differenceInMSeconds = getDifferenceInMS(this.interviewDate, now);
 			this.daysUntilInterview = getDifferenceInDays(this.interviewDate, now);
-			this.hoursUntilInterview = getHours(differenceInMSeconds);
-			this.minutesUntilInterview = getMinutes(differenceInMSeconds);
 		}
 		this.loadInterviewActions();
 		this.interviewTimeStr = this.formatSlotTime(

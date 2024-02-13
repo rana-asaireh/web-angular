@@ -108,7 +108,7 @@
 						{{ 'talent_acquisition.completed_on' | translate }}
 						<hyr-date [date]="interview?.updated_at"></hyr-date>
 					</div>
-					<p class="fs-12 text-color" *ngIf="daysUntilInterview >= 1; else hrs_and_min">
+					<p class="fs-12 text-color" *ngIf="daysUntilInterview >= 1">
 						{{
 							'talent_acquisition.days_later'
 								| translate
@@ -117,40 +117,6 @@
 									  }
 						}}
 					</p>
-					<ng-template #hrs_and_min>
-						<p class="fs-12 text-color" *ngIf="hoursUntilInterview && minutesUntilInterview; else hrs">
-							{{
-								'talent_acquisition.hr_and_min_later'
-									| translate
-										: {
-												hrs: hoursUntilInterview,
-												mins: minutesUntilInterview
-										  }
-							}}
-						</p>
-					</ng-template>
-					<ng-template #hrs>
-						<p class="fs-12 text-color" *ngIf="hoursUntilInterview; else min">
-							{{
-								'talent_acquisition.hr_later'
-									| translate
-										: {
-												hrs: hoursUntilInterview
-										  }
-							}}
-						</p>
-					</ng-template>
-					<ng-template #min>
-						<p class="fs-12 text-color" *ngIf="minutesUntilInterview">
-							{{
-								'talent_acquisition.min_later'
-									| translate
-										: {
-												mins: minutesUntilInterview
-										  }
-							}}
-						</p>
-					</ng-template>
 				</div>
 			</div>
 		</div>
