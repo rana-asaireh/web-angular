@@ -135,10 +135,7 @@ export class UserModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		const params = this.route.snapshot.paramMap;
-		const id = params ? params.get('id') : null;
-		this.userId = id || '';
-		this.action = id ? 'edit' : 'create';
+		this.action = this.userId ? 'edit' : 'create';
 		this.isSiteManager = this.currentUserService.isSiteManager();
 		this.loadData(this.userId || undefined);
 		this.modalSchema = {
