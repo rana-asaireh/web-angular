@@ -1,21 +1,21 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
 	<ng-template #itemTemplate>
 		<form (ngSubmit)="onSubmit()" class="d-flex flex-row align-content-center" [formGroup]="formGroup">
-			<div class="d-flex flex-column w-100">
-				<hyr-form-input [input]="arabicName" [form]="formGroup" class="mb-3"></hyr-form-input>
-				<div class="mb-3">
+			<div class="d-flex flex-column w-100 gap-1">
+				<hyr-form-input [input]="arabicName" [form]="formGroup"></hyr-form-input>
+				<div>
 					<label>{{ 'settings.form_builder.icon' | translate }}</label>
-					<hyr-material-icons-list
+					<hyr-remix-icons-list
 						[selectedIcon]="icon.value"
 						(iconSelected)="selectIcon($event)"
-					></hyr-material-icons-list>
+					></hyr-remix-icons-list>
 				</div>
-				<div class="d-flex align-items-end">
-					<hyr-form-input [input]="image" [form]="formGroup" class="mb-3 px-0 col-md-4"></hyr-form-input>
-					<div class="mx-4 mb-4 pb-2" *ngIf="formGroup.value.image">
-						<hyr-form-input [input]="isBackground" [form]="formGroup"></hyr-form-input>
-					</div>
-				</div>
+				<hyr-form-input [input]="image" [form]="formGroup"></hyr-form-input>
+				<hyr-form-input
+					*ngIf="formGroup.value.image"
+					[input]="isBackground"
+					[form]="formGroup"
+				></hyr-form-input>
 			</div>
 		</form>
 	</ng-template>
