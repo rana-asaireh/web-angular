@@ -1,10 +1,6 @@
 <div
 	class="d-flex flex-column justify-content-center h-100 pt-5 registration-section"
-	*ngIf="
-		((isUserLoggedIn && router.url === '/auth/registration-forms-list') ||
-			(!isUserLoggedIn && isRegistrationShown)) &&
-		registrationFormList?.length
-	"
+	*ngIf="(isOnRegistrationFormListPage || isOnLandingPage) && registrationFormList?.length"
 >
 	<div class="registration-container">
 		<div class="registration-header-container" *ngIf="maintitle || subtitle">
@@ -14,18 +10,22 @@
 		<div class="registration-wrapper">
 			<div class="d-flex flex-column registration-form-list-container">
 				<h4
-					[ngClass]="[!isUserLoggedIn && isRegistrationShown ? 'text-center' : 'text-left']"
+					[ngClass]="[isOnLandingPage && !isOnRegistrationFormListPage ? 'text-center' : 'text-left']"
 					class="my-4 font-weight-bolder"
 				>
 					{{ title | translate }}
 				</h4>
 				<div
 					class="row"
-					[ngClass]="!isUserLoggedIn && isRegistrationShown ? 'no-gutters justify-content-center gap-1' : ''"
+					[ngClass]="
+						isOnLandingPage && !isOnRegistrationFormListPage
+							? 'no-gutters justify-content-center gap-1'
+							: ''
+					"
 				>
 					<div
 						*ngFor="let form of registrationFormList"
-						class="d-flex flex-column col-sm-4 col-md-3 justify-content-center align-items-center form-card py-2"
+						class="card-container d-flex flex-column col-sm-4 col-md-3 justify-content-center align-items-center form-card py-2"
 						[ngStyle]="{
 							'background-image': form.is_background
 								? 'url(' +
@@ -36,12 +36,16 @@
 						[ngClass]="{ 'cursor-pointer': !navigatebybutton }"
 						(click)="registrationFormClicked(router.url, form, !navigatebybutton)"
 					>
-						<hyr-primary-card-wrapper class="w-100" [showHeader]="false">
+						<hyr-primary-card-wrapper
+							class="w-100"
+							[showHeader]="false"
+							[withOuterBorder]="!isOnLandingPage && isOnRegistrationFormListPage"
+						>
 							<ng-template #itemTemplate>
 								<div
 									class="d-flex flex-column align-items-center justify-content-center text-color registration-card-body"
 								>
-									<div *ngIf="form.image || form.icon">
+									<div *ngIf="form.image || form.icon" class="assets-container">
 										<img
 											[src]="
 												apiPaths.files.getFile.replace(
@@ -51,14 +55,24 @@
 											"
 											[alt]="form.image"
 											*ngIf="form.image && !form.is_background"
+											class="registration-form-image"
 										/>
-										<i class="fs-45" [ngClass]="form.icon" *ngIf="form.icon"></i>
+										<i
+											class="fs-45 registration-form-icon"
+											[ngClass]="form.icon"
+											*ngIf="form.icon"
+										></i>
 									</div>
-									<div class="d-flex align-items-center justify-content-center">
-										<h5 class="text-capitalize text-center fs-14">{{ form.name }}</h5>
+									<div
+										class="d-flex flex-column gap-1 align-items-center justify-content-center card-content-wrapper"
+									>
+										<h5 class="text-capitalize text-center fs-16 registration-form-label m-0">
+											{{ form.name }}
+										</h5>
 										<hyr-button
 											[label]="btnlabel"
 											*ngIf="navigatebybutton"
+											class="registration-form-button"
 											(clicked)="registrationFormClicked(router.url, form, true)"
 										></hyr-button>
 									</div>
