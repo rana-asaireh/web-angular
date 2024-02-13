@@ -86,8 +86,9 @@
 					</div>
 
 					<div
+						*ngIf="hasPermission && !evaluationFilled"
 						class="header-btn"
-						[ngbPopover]="canFillEvaluation && hasPermission ? '' : popoverContent"
+						[ngbPopover]="canFillEvaluation ? '' : popoverContent"
 						placement="bottom auto"
 						triggers="mouseenter:mouseleave"
 						container="body"
@@ -95,9 +96,9 @@
 					>
 						<hyr-button
 							label="talent_acquisition.fill_evaluation"
-							icon="{{ canFillEvaluation && hasPermission ? '' : 'ri-lock-2-line' }}"
+							icon="{{ canFillEvaluation ? '' : 'ri-lock-2-line' }}"
 							(clicked)="openEvaluationFormModal()"
-							[disabled]="!(canFillEvaluation && hasPermission)"
+							[disabled]="!canFillEvaluation"
 							[block]="true"
 						></hyr-button>
 					</div>
