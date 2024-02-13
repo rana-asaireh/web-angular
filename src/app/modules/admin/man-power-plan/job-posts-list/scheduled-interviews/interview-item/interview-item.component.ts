@@ -218,7 +218,10 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 				label: 'talent_acquisition.fill_evaluation',
 				icon: this.canFillEvaluation && this.hasPermission ? 'ri-article-line' : 'ri-lock-2-line',
 				disabled: !(this.canFillEvaluation && this.hasPermission),
-				conditions: true,
+				conditions: !(
+					(this.evaluationFilled && this.hasPermission) ||
+					(this.currentApprover && this.allSubmitted && this.interview.shared_with_approvers)
+				),
 				popover: true,
 			},
 			{
