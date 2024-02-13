@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,8 +15,6 @@ import { ChecklistWithUploadModalComponent } from '../../application-page/applic
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TranslateService } from '@ngx-translate/core';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 
 @Component({
@@ -39,7 +37,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() activeStage!: Stage;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
-	@ViewChild('addTagModal') addTagModal: any;
+
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
@@ -67,7 +65,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
-		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -88,15 +85,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		}
 		this.defaultCurrency =
 			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
-	}
-
-	canAddTags(): boolean {
-		return (
-			this.isSuperAdmin ||
-			this.isSiteEmployer ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
-		);
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -123,25 +111,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 				can_remove: tag.created_by_employer,
 			};
 		});
-	}
-
-	confirmRemoveTag(index: number): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			`talent_acquisition.are_you_sure_want_to_remove_this_tag`,
-		);
-		modal.componentInstance.header = this.translateService.instant(`man_power_plan.delete`);
-		modal.result.then(() => {
-			this.applicantData.jobseeker.tags.splice(index as number, 1);
-			this.submitTags(this.applicantData.jobseeker.tags);
-		});
-	}
-
-	showAddTagsModal(): void {
-		this.modalService.open(this.addTagModal, { centered: true }).result.then(
-			() => {},
-			() => {},
-		);
 	}
 
 	hasActiveInterview(): boolean {

@@ -10,9 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { getAlpha } from '@shared/utilities/url';
 
 @Component({
@@ -26,7 +24,6 @@ export class CandidateCardComponent implements OnInit {
 	@Input() score: number | undefined;
 	@Input() showScore = false;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() isCandidateSearch = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
@@ -34,7 +31,6 @@ export class CandidateCardComponent implements OnInit {
 	currency = '';
 	applicantObject!: any;
 	currentExperience: WorkExperience | undefined;
-	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
 		label: '',
@@ -71,7 +67,6 @@ export class CandidateCardComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		public translateService: TranslateService,
 		private router: Router,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -95,6 +90,11 @@ export class CandidateCardComponent implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			translateDropDownField(this.profile?.current_country_of_residence);
 			translateDropDownField(this.profile?.current_city_of_residence);
+		}
+		if (this.websiteSettings && this.profile) {
+			this.canShowInternalDatabaseFields =
+				this.router.url.includes('candidate-search') && !!this.websiteSettings.internal_database;
+			this.currency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
 		}
 	}
 
@@ -137,13 +137,5 @@ export class CandidateCardComponent implements OnInit {
 		window.open(
 			`${getAlpha()}/admin/talent-acquisition/candidate-search/profile/${this.applicantObject.jobseeker._id}`,
 		);
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.canShowInternalDatabaseFields =
-				this.router.url.includes('candidate-search') && !!settings.internal_database;
-			this.currency = this.profile?.preferred_currency?.abbreviation || settings?.default_currency;
-		});
 	}
 }

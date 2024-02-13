@@ -195,25 +195,11 @@
 				</div>
 			</div>
 
-			<div class="d-flex p-3 flex-wrap gap-1 align-items-center" *ngIf="!hideTags && canAddTags()">
-				<div
-					*ngFor="let tag of applicantData.jobseeker.tags; let index = index"
-					class="rounded bg-primary-100 text-primary"
-				>
-					<div class="d-flex align-items-center px-2">
-						<span>#</span> <span [ngClass]="[tag?.can_remove ? 'pr-3' : 'py-2']">{{ tag.name }}</span>
-						<br />
-						<span
-							*ngIf="tag?.can_remove"
-							class="ri-delete-bin-fill py-2 pl-2 cursor-pointer delete-btn position-relative"
-							(click)="confirmRemoveTag(index)"
-						></span>
-					</div>
-				</div>
-				<a class="cursor-pointer" (click)="showAddTagsModal()">{{
-					'talent_acquisition.add_new_tag' | translate
-				}}</a>
-			</div>
+			<hyr-applicant-card-tags
+				[applicantData]="applicantData"
+				[jobseeker]="applicantData.jobseeker"
+				[hideTags]="hideTags"
+			></hyr-applicant-card-tags>
 			<div
 				class="w-100"
 				*ngIf="
@@ -242,14 +228,4 @@
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
-
-	<!--Add tag modal-->
-	<ng-template #addTagModal>
-		<hyr-candidate-tags-modal
-			[isDisabled]="isTagSubmitButtonDisabled"
-			(closeModal)="closeModal()"
-			(submitTags)="generateTags($event)"
-			[jobSeekerData]="applicantData.jobseeker"
-		></hyr-candidate-tags-modal>
-	</ng-template>
 </div>

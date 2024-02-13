@@ -3,7 +3,7 @@
 		<div class="d-flex justify-content-between w-100 gap-2 no-gutters">
 			<div class="d-flex justify-content-end col-auto flex-grow-1">
 				<hyr-applicant-actions-list
-					*ngIf="applicantObject && (websiteSettings || !isCandidateSearch)"
+					*ngIf="applicantObject && websiteSettings"
 					[applicantData]="applicantObject"
 					[actions]="actions"
 					[websiteSettings]="websiteSettings"
