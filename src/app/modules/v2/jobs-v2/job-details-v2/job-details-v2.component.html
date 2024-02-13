@@ -69,7 +69,7 @@
 							[disabled]="isLoading || !canApply"
 							(clicked)="applyJob()"
 							*ngIf="
-								!currentUserService.isCurrentUserLoggedIn() ||
+								!this.isCurrentUserLoggedIn ||
 								(!jobDetails?.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
 							"
 						></hyr-button>
