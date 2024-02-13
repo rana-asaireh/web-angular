@@ -8,10 +8,9 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { RegistrationForm } from '@shared/models/registration-form.model';
 import { upperCase } from '@shared/utilities/string';
-
 import { USER_TYPES } from '@shared/constants/users';
-import { ActivatedRoute, ParamMap } from '@angular/router';
-import { isNotNullable } from '@shared/utilities/object';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-registration-form-builder-list',
@@ -26,7 +25,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	selectedForms: RegistrationForm[] = [];
 	targetList: RegistrationForm[] = [];
 	filterStatus: FilterStatusOptions = FilterStatusOptions.ACTIVE;
-	searchQuery: { status: string } = { status: FilterStatusOptions.ACTIVE };
+	searchQuery = '';
 
 	constructor(
 		private modalService: NgbModal,
@@ -35,17 +34,16 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 		private currentUserService: CurrentUserService,
 		private registrationFormBuilderService: RegistrationFormBuilderService,
 		private activatedRoute: ActivatedRoute,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
 		this.initRoles();
-		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+		this.activatedRoute.queryParamMap.subscribe(() => {
 			// read selected filter or search term from url if exist
 			const queryParams = this.activatedRoute.snapshot.queryParams;
-			this.searchQuery = {
-				status: params.get('filter') || FilterStatusOptions.ACTIVE,
-				...(isNotNullable(queryParams?.term) && { name: queryParams?.term }),
-			};
+			this.filterStatus = queryParams?.filter || FilterStatusOptions.ACTIVE;
+			this.searchQuery = queryParams?.term || '';
 			this.getRegistrationFormList();
 		});
 
@@ -59,7 +57,7 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 	}
 
 	getRegistrationFormList(
-		$event: { query: string; filter: FilterStatusOptions } = { query: '', filter: this.filterStatus },
+		$event: { query: string; filter: FilterStatusOptions } = { query: this.searchQuery, filter: this.filterStatus },
 	): void {
 		this.registrationFormBuilderService
 			.getRegistrationFormsList($event)
@@ -110,11 +108,6 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 			},
 			() => {},
 		);
-	}
-
-	submitSearch($event: { query: string; filter: FilterStatusOptions }): void {
-		this.filterStatus = $event.filter;
-		this.getRegistrationFormList($event);
 	}
 
 	dropInListColumn($event: any): void {
@@ -184,5 +177,10 @@ export class RegistrationFormBuilderListComponent implements OnInit {
 				});
 			})
 			.catch(() => {});
+	}
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filterStatus = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
 	}
 }

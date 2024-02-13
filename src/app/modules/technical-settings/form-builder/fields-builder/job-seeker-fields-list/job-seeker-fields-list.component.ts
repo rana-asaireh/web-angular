@@ -195,4 +195,9 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 	changePage(event: any): void {
 		this.paginationService.changePage(event);
 	}
+	reset($event: FormGroup): void {
+		$event.reset();
+		this.filterStatus = FilterStatusOptions.ACTIVE;
+		this.router.navigate([], { queryParams: {} });
+	}
 }
