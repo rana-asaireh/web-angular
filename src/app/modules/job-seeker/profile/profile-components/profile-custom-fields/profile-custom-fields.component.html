@@ -75,7 +75,8 @@
 							"
 							[src]="getCustomFieldFile(profileData.custom_fields[field.key])"
 							height="80"
-							class="profile-image rounded p-3 mb-3"
+							(click)="pictureModalService.openModal(profileData.custom_fields[field.key])"
+							class="profile-image rounded p-3 mb-3 cursor-pointer"
 							alt="profile image"
 						/>
 						<hyr-button
@@ -176,8 +177,13 @@
 											profileData.custom_fields[field.key][compositeIndex][compositeField.key]
 										)
 									"
+									(click)="
+										pictureModalService.openModal(
+											profileData.custom_fields[field.key][compositeIndex][compositeField.key]
+										)
+									"
 									height="80"
-									class="profile-image rounded mb-3 d-flex align-items-center col-md-5"
+									class="profile-image rounded mb-3 d-flex align-items-center col-md-5 cursor-pointer"
 									alt="profile image"
 								/>
 								<hyr-button
