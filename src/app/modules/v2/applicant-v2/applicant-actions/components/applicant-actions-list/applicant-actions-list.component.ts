@@ -124,8 +124,8 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.generateActionsList();
 		// check from settings if we able to apply candidate or invite him to the job
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.actionsList.push(
-				{
+			if (!this.currentUserService.isSiteMangerSystem()) {
+				this.actionsList.push({
 					actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
 					key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
 					icon: 'ri-user-shared-2-fill',
@@ -137,7 +137,9 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 						: 'invite_candidate_to_apply',
 					modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
 					isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
-				},
+				});
+			}
+			this.actionsList.push(
 				{
 					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
 					icon: this.document.dir === 'rtl' ? 'ri-arrow-right-s-line' : 'ri-arrow-left-s-line',
@@ -210,7 +212,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
 				icon: 'ri-user-forbid-fill',
 				type: 'confirmation',
-				message: 'sure_to_move_this_candidate_to_blacklist',
+				message: 'sure_to_move_this_candidate_to_blacklist_new',
 				label: 'talent_acquisition.move_to_blacklist_v1',
 				actionName: 'moveToBlacklist',
 				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
@@ -878,11 +880,13 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	}
 
 	openEvaluationFormsModal(): void {
-		this.talentAcquistionService.getInterviews({}, this.applicantData._id).subscribe(data => {
-			const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
-				.docs as InterviewGETModel[];
-			this.interviewService.openEvaluationFormsModal(this.applicantData, interviews, true);
-		});
+		this.talentAcquistionService
+			.getInterviews({ sort: 'created_at', limit: 100 }, this.applicantData._id)
+			.subscribe(data => {
+				const interviews = this.proccessFilterService.parseResponse({ data, page: 1 }).responseData
+					.docs as InterviewGETModel[];
+				this.interviewService.openEvaluationFormsModal(this.applicantData, interviews);
+			});
 	}
 
 	moveCandidateToNextStage(result: {

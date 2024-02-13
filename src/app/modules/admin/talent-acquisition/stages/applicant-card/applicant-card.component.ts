@@ -26,7 +26,6 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 })
 export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() applicantData!: Applicant;
-	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
@@ -56,6 +55,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 	numberOfSkillsToShow = 3;
 	APPLICATION_STAGES = APPLICATION_STAGES;
 
@@ -71,11 +72,14 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
 		this.canViewApplicantDetails =
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION);
@@ -88,7 +92,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	canAddTags(): boolean {
 		return (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
 		);

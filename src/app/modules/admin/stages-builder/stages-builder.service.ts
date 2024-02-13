@@ -189,7 +189,7 @@ export class StagesBuilderService {
 			return {
 				action: CUSTOM_EMAIL_ACTION[customEmail.action].action,
 				send_to: CUSTOM_EMAIL_ACTION[customEmail.action].send_to,
-				email_list: [{ email: customEmail.email }],
+				email_list: [{ email: customEmail.email, level: CUSTOM_EMAIL_ACTION[customEmail.action]?.level || 1 }],
 			};
 		});
 	}

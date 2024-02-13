@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "show_switch_design_button" : "Show/Hide Design buttons",
         "no_login_options" : "No login options",
         "show_last_org_unit_only_interview_easy_approval" :"Easy approval - interview - hide organization structure",
         "custom_email_enabled": "Custom Emails",
@@ -141,6 +142,8 @@
         "show_gulf_icon": "Share through Naukrigulf ",
         "targeted_org_structure_enabled": "Targeted organization structure enabled",
         "performance_measurement_enabled": "Performance Measurement Enabled",
+        "hide_jobs_filter_from_candidate_side": "Hide Jobs Filter From Candidate Side",
+        "ai_powered_cv_download": "AI-Powered CV Generation",
         "internal_database": "Internal Database",
         "can_see_all_uploaded_documents": "Can see all uploaded documents",
         "google_meet": "Google Meet",
@@ -198,9 +201,20 @@
             "secret_key": "Secret Key"
         },
          "hide_question_weight":"Hide question weight",
+       "multi_employer_enabled":"Multi employer enabled",
+        "enable_multi_employer_confirmation":"Enable Multi Employer Confirmation",
+        "enable_multi_employer_confirmation_msg":"Are you sure you want to enable Multi Employer ? If you enable this, you can't disable it later and will disable stage templates.",
+        "you_cant_disable_multi_employer":"you can't disable multi employer",
          "upload_cv_educational_qualification_required":"Upload cv - educational qualification required",
          "upload_cv_years_of_experience_required":"Upload cv - years of experience required",
          "upload_cv_expected_salary_percentage_range_enabled":"Upload cv - expected salary percentage range enabled",
-         "evaluation_form_general_comments_required":"Evaluation form general comments is required"
+         "evaluation_form_general_comments_required":"Evaluation form general comments is required",
+         "hide_jobs_from_candidate_side":"Hide Jobs From Candidate Side",
+         "show_job_suggestions":"Show Job Suggestions",
+         "hide_my_jobs_from_candidate_side":"Hide My Jobs From Candidate Side",
+         "session_timeout_controls":"Session Auto Logout",
+         "token_expired_time_in_minutes":"Token Expired Time in Minutes"
+
+
     }
 }

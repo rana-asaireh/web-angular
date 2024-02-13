@@ -35,7 +35,7 @@
 						[deleted]="!!item.deleted"
 						[canDelete]="!item.pre_defined"
 						[canRestore]="!item.pre_defined"
-						[canEdit]="true"
+						[canEdit]="!item.deleted"
 						(edit)="editFieldClicked(item)"
 						(delete)="deleteOrRestoreCustomField(item)"
 						[iconClass]="icons[item.type]"

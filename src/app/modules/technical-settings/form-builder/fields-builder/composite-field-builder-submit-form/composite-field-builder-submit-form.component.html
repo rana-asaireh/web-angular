@@ -7,7 +7,7 @@
 	</div>
 	<form class="row no-gutters flex-column flex-md-row pt-1">
 		<div class="col-md-9">
-			<div class="list-container bg-white mr-3 p-4 mt-2">
+			<div class="bg-white mr-3 p-4 mt-2">
 				<form class="row no-gutters flex-column pt-1">
 					<div class="d-flex align-items-center justify-content-between w-100">
 						<div class="col-md-5 px-0">
@@ -87,9 +87,17 @@
 			</div>
 		</div>
 
-		<div class="col-md-3 bg-white list-container p-1 mt-2 custom-scroll-bar">
-			<hyr-form-builder-available-inputs-list [availableInputsList]="availableInputsList">
-			</hyr-form-builder-available-inputs-list>
+		<div class="col-md-3">
+			<div class="w-100 bg-white mt-2" *hyrStickySideBar="{}">
+				<hyr-scrollable-container-wrapper>
+					<ng-template #itemTemplate>
+						<div class="form-builder-available-inputs-list-container">
+							<hyr-form-builder-available-inputs-list [availableInputsList]="availableInputsList">
+							</hyr-form-builder-available-inputs-list>
+						</div>
+					</ng-template>
+				</hyr-scrollable-container-wrapper>
+			</div>
 		</div>
 	</form>
 </div>

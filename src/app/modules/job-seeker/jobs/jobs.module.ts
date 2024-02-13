@@ -43,7 +43,7 @@ import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/appli
 		MyJobAssessmentStageComponent,
 		JobDetailsV2Component,
 	],
-	exports: [JobListItemComponent, MyJobItemComponent, MyJobsStatisticsComponent],
+	exports: [JobListItemComponent, MyJobItemComponent, MyJobsStatisticsComponent, JobDetailsComponent],
 	imports: [
 		CommonModule,
 		JobsRoutingModule,

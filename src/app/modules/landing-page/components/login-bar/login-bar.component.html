@@ -6,9 +6,12 @@
 		<a [routerLink]="['/auth']" class="btn btn-primary login-btn">{{ 'login.login' | translate }}</a>
 	</li>
 	<li class="mx-2" *ngIf="isSignUpShown">
-		<a [routerLink]="['/auth/signup']" class="btn btn-primary-outline signup-btn">{{
-			'signup.register' | translate
-		}}</a>
+		<a
+			[routerLink]="this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'"
+			class="btn btn-primary-outline signup-btn"
+		>
+			{{ 'signup.register' | translate }}
+		</a>
 	</li>
 </ul>
 <hyr-user-card *ngIf="isUserLoggedIn"></hyr-user-card>

@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { NotificationsList } from '@shared/models/notification.model';
 import { Observable, Subject } from 'rxjs';
 import { io, Socket } from 'socket.io-client';
 import { environment } from 'src/environments/environment';
 import { CurrentUserService } from '../current-user/current-user.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
 	providedIn: 'root',
@@ -14,8 +15,13 @@ export class NotificationsService {
 	public notificationsObservable = new Subject<{ notifications: NotificationsList; append: boolean }>();
 	notificationsObservable$ = this.notificationsObservable.asObservable();
 	socket?: Socket;
+	isModalOpened = false;
+	translateService: TranslateService | null = null;
 
-	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
+	constructor(private injector: Injector, private http: HttpClient, private currentUserService: CurrentUserService) {
+		setTimeout(() => {
+			this.translateService = this.injector.get(TranslateService);
+		});
 		this.initializeSocket();
 	}
 
@@ -30,6 +36,10 @@ export class NotificationsService {
 			this.socket.on('notification', () => {
 				this.loadNotifications();
 			});
+			// change to depend on session instead
+			// this.socket.on('internals', data => {
+			// 	this.handleInternalMessages({ actionName: data.message_content.action });
+			// });
 		}
 	}
 
@@ -54,4 +64,42 @@ export class NotificationsService {
 	disconnectSocket(): void {
 		this.socket?.disconnect();
 	}
+
+	// handleInternalMessages({ actionName }: { actionName: string }): void {
+	// 	if (!this.currentUserService.isCurrentUserLoggedIn()) {
+	// 		return;
+	// 	}
+	// 	if (this.translateService) {
+	// 		this.toastService.show(this.translateService.instant(`multi_employer.notify_${actionName}`), {
+	// 			classname: 'bg-success text-light',
+	// 		});
+	// 	}
+
+	// 	if (actionName === EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER) {
+	// 		this.currentUserService.removeUserData();
+	// 		this.router.navigateByUrl('/auth');
+	// 		this.socket?.close();
+	// 		return;
+	// 	}
+	// 	this.currentUserService.getCurrentUserDataAPI().subscribe(data => {
+	// 		this.currentUserService.setUserData(
+	// 			{
+	// 				token: data.token,
+	// 				user: {
+	// 					...this.currentUserService.getUserData().user,
+	// 					...data.user,
+	// 				},
+	// 			},
+	// 			true,
+	// 		);
+	// 	});
+	// 	if (!this.isModalOpened) {
+	// 		this.modalService.dismissAll();
+	// 		const modalReference = this.modalService.open(ReloadModalComponent, {
+	// 			centered: true,
+	// 			backdrop: 'static',
+	// 		});
+	// 		modalReference.componentInstance.message = 'others.permissions_change';
+	// 	}
+	// }
 }

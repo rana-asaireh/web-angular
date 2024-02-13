@@ -2,22 +2,12 @@ import { Component, Input, OnInit, Output, EventEmitter, ViewChild, SimpleChange
 import { FormGroup } from '@angular/forms';
 import { JobPost, Status } from '@shared/models/job-post-item.model';
 import { JobPostListService } from '../../job-post-list.service';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
-import { TranslateService } from '@ngx-translate/core';
-import { ShareToAgencyModalComponent } from '../../../../../agency/share-to-agency-modal/share-to-agency-modal.component';
-import { AgencyService } from '../../../../../agency/services/agency.service';
-import { ToastService } from '@shared/services/toast/toast.service';
 import { getDifferenceInMS } from '@shared/utilities/dates';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { ShareWithJobProvidersModalComponent } from '../../share-with-job-providers-modal/share-with-job-providers-modal.component';
-import { ShareJobWithProviderResponseModalComponent } from '../../share-job-with-provider-response-modal/share-job-with-provider-response-modal.component';
-import { ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { Stage } from '@shared/models/stages.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
-
 import { JOBS_TABS, JOB_STATUS } from '@shared/constants/jobs';
 import { InfoSectionCard } from '@shared/models/info-section-card.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
@@ -37,34 +27,22 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	@Output() reloadJobPost: EventEmitter<JobPost> = new EventEmitter();
 	@ViewChild('expiryDateModal') expiryDateModal: any;
 	status!: Status;
-	shareToAgencyModalReference: NgbModalRef | null = null;
 	id = '';
 	actions: any[] = [];
-	expiryDateForm: FormGroup = new FormGroup({});
-	expiryDate!: Datepicker;
 	public nominationSectionCollapsed = true;
 	numberOfDaysOpen = 0;
-	agenciesString = '';
+	agencies: string[] = [];
 	document = document;
-	lastStage = '';
+	lastStageName = '';
 	canSeeApplications = false;
 	lang!: string;
-	numberOfVacanciesCardInfoSchema!: InfoSectionCard;
-	numberOfClosedVacanciesCardInfoSchema!: InfoSectionCard;
-	numberOfViewsCardInfoSchema!: InfoSectionCard;
 	numberOfApplicationsCardInfoSchema!: InfoSectionCard;
-	ApplicationRatioCardInfoSchema!: InfoSectionCard;
-	numberOfDaysOpenCardInfoSchema!: InfoSectionCard;
 	hiringManagers: string[] = [];
 	type = JOBS_TABS.PUBLISHED_JOBS;
 	constructor(
 		private jobPostListService: JobPostListService,
-		private modalService: NgbModal,
 		private route: ActivatedRoute,
 		private router: Router,
-		private translate: TranslateService,
-		private agencyService: AgencyService,
-		private toastService: ToastService,
 		private currentUserService: CurrentUserService,
 		private orgStructureService: OrgStructureService,
 		private localStorageService: LocalStorageService,
@@ -75,8 +53,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.calculateNumberOfDayOpen();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.init();
-		this.lastStage =
-			this.jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id)?.name || '';
 
 		this.numberOfApplicationsCardInfoSchema = {
 			label: 'man_power_plan.no_of_applications',
@@ -88,29 +64,24 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
-		if (simpleChanges?.jobPost?.currentValue) {
-			this.lastStage =
-				simpleChanges.jobPost.currentValue.stages_clone?.find(
-					(stage: Stage) => stage._id === this.jobPost.last_stage?._id,
-				)?.name || '';
+		if (simpleChanges.jobPost.currentValue) {
+			this.lastStageName = this.getLastStageName(this.jobPost);
 		}
+	}
+
+	getLastStageName(jobPost: JobPost): string {
+		const lastStage = jobPost?.stages_clone?.find((stage: Stage) => stage._id === this.jobPost.last_stage?._id);
+		return lastStage?.[this.lang]?.name || lastStage?.name || '';
 	}
 
 	init(): void {
 		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobPost);
-		this.agenciesString = this.getAgenciesString(this.jobPost);
+		this.agencies = this.getAgencies(this.jobPost);
 		this.canSeeApplications =
 			(this.websiteSettings.show_applications_by_hiring_manager &&
 				this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key)) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST);
-	}
-
-	getStatus(): void {
-		const status_history = this.jobPost.status_history;
-		if (status_history.length !== 0) {
-			this.status = status_history[status_history.length - 1].status;
-		}
 	}
 
 	loadJobPost(): void {
@@ -120,79 +91,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		});
 	}
 
-	openJobPostSubmit(): void {
-		this.router.navigate(['/admin/man-power-plan/edit-vacancy/', this.id]);
-	}
-
-	shareToAgency(): void {
-		this.shareToAgencyModalReference = this.modalService.open(ShareToAgencyModalComponent, { centered: true });
-		this.shareToAgencyModalReference.componentInstance.jobPostId = this.jobPost._id;
-
-		this.shareToAgencyModalReference.result.then(
-			(data: any) => {
-				this.agencyService.shareJobToAgency(this.id, data.agencies).subscribe(() => {
-					this.toastService.show(this.translate.instant('agency.job_shared_successfully'), {
-						classname: 'bg-success text-light',
-					});
-					this.reloadJobPost.emit();
-				});
-			},
-			() => {},
-		);
-	}
-
-	shareWithJobProvider(): void {
-		const modalReference = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
-		modalReference.componentInstance.jobPostId = this.jobPost._id;
-		modalReference.componentInstance.jobExternalShares = this.jobPost.external_shares;
-		modalReference.result.then(
-			responses => {
-				this.openShareWithJobProviderResponseModal(responses);
-			},
-			() => {},
-		);
-	}
-
-	openShareWithJobProviderResponseModal(responses: ShareJobRequestModel[]): void {
-		const modalReference = this.modalService.open(ShareJobWithProviderResponseModalComponent, {
-			centered: true,
-			scrollable: true,
-			windowClass: 'modal-dialog-scrollable',
-		});
-		modalReference.componentInstance.responses = responses;
-		modalReference.result.then(
-			() => {
-				this.reloadJobPost.emit();
-			},
-			() => {
-				this.reloadJobPost.emit();
-			},
-		);
-	}
-
-	makeModalFullWidth(): void {
-		// i have to do so, there is no way to change modal size after creating it
-		const modalWindowElement = document.querySelector('.jop-post-modal')?.querySelector("[role='document']");
-		modalWindowElement?.classList.add('modal-w-full');
-	}
-
-	clearRouteParameters(params: string): void {
-		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams: { [params]: undefined },
-			queryParamsHandling: 'merge',
-		});
-	}
-
-	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, expiryDate?: string, params?: any): void {
-		this.jobPostListService
-			.performAction(this.jobPost._id, action, { expiry_date: expiryDate }, params)
-			.subscribe(() => {
-				this.loadJobPost();
-			});
-	}
-
 	showDetails(): void {
 		const queryParams = this.route.snapshot.queryParams;
 		this.localStorageService.setLocalStorageItem('path', location.pathname);
@@ -200,25 +98,8 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		this.router.navigate([`admin/man-power-plan/details`, { jobPostId: this.jobPost._id }]);
 	}
 
-	getAgenciesString(jobPost: JobPost): string {
-		const arr: string[] = [];
-		jobPost.shared_with?.forEach(agency => {
-			arr.push(agency.agency?.name || '');
-		});
-		return arr.join(', ');
-	}
-
-	get closedVacancies(): number {
-		return this.jobPost?.closed_vacancies || 0;
-	}
-
-	canShareJob(): void {
-		const allShareOptionsOff = Object.values(this.websiteSettings.social_media).every(
-			shareOption => shareOption === false,
-		);
-		if (allShareOptionsOff) {
-			this.actions = this.jobPostListService.canShareJob(this.actions);
-		}
+	getAgencies(jobPost: JobPost): string[] {
+		return jobPost.shared_with?.map(agency => agency.agency?.name).filter(name => !!name) ?? [];
 	}
 
 	calculateNumberOfDayOpen(): void {
@@ -248,10 +129,6 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		if (this.numberOfDaysOpen === 0) {
 			this.numberOfDaysOpen = 1;
 		}
-	}
-
-	jobPostUpdated(): void {
-		this.loadJobPost();
 	}
 
 	clickedAction(result: { action: string; jobPost?: JobPost; requestJob?: boolean }): void {

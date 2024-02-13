@@ -14,7 +14,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
 import { JobPostGETModel, OrgStructureUnit } from '@shared/models/job-post.model';
 import { Language } from '@shared/models/languages.model';
-import { OrgStructure } from '@shared/models/org-structure';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { MetaService } from '@shared/services/meta.service';
@@ -28,6 +27,9 @@ import { FIXED_ROLES } from '@shared/constants/roles';
 import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
+import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -45,10 +47,12 @@ export class JobDetailsV2Component implements OnInit {
 		public websiteSettingsService: WebsiteSettingsService,
 		public orgStructureService: OrgStructureService,
 		public route: ActivatedRoute,
+		private multiEmployerService: MultiEmployerService,
 	) {}
 
 	@Input() isJobDetailsProvided = false;
 	@Input() title? = 'man_power_plan.vacancy_details';
+	@Input() isMultiEmployer = false;
 	mainInfoList: any[] = [];
 	jobId: string | null = '';
 	jobDetails!: JobPostGETModel;
@@ -67,7 +71,6 @@ export class JobDetailsV2Component implements OnInit {
 	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
-	userOrgStructures: OrgStructure[] = [];
 	activeStatus: any = {};
 	canShowDetails = false;
 	encodeURIComponent = encodeURIComponent;
@@ -76,6 +79,10 @@ export class JobDetailsV2Component implements OnInit {
 	isCurrentUserLoggedIn = false;
 	isJobSeeker = false;
 	canShowJobStatus = false;
+	statusBackground = '';
+	isLoadingData = true;
+	JOB_STATUS = JOB_STATUS;
+	daysToClose = -1;
 
 	init(): void {
 		this.canShowDetails =
@@ -151,9 +158,14 @@ export class JobDetailsV2Component implements OnInit {
 		this.updateMeta(this.jobDetails);
 		this.initRoles();
 		this.findActiveStatus(this.jobDetails);
-		this.fillOrgStructureLevels();
-		this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
-		this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
+		if (this.canShowDetails) {
+			this.fillOrgStructureLevels();
+			this.recruiters = this.orgStructureService.fillRecruiters(this.jobDetails);
+			this.hiringManagers = this.orgStructureService.fillHiringMangers(this.jobDetails);
+		}
+		this.daysToClose = this.multiEmployerService.clacDaysToClose({
+			expiryDate: this.jobDetails?.extra_details?.expiry_date,
+		});
 	}
 
 	ngOnInit(): void {
@@ -234,7 +246,7 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	fillOrgStructureLevels(): void {
-		this.jobDetails.basic_details.org_structure_units.forEach(orgUnit => this.levels.push(orgUnit.level as any));
+		this.jobDetails?.basic_details?.org_structure_units.forEach(orgUnit => this.levels.push(orgUnit.level as any));
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {
@@ -453,15 +465,75 @@ export class JobDetailsV2Component implements OnInit {
 
 	getJobDetails(id: null | string): any {
 		this.jobSeekerJobsService.getJobDetails(id).subscribe(
-			(data: any) => {
-				this.jobDetails = data as JobPostGETModel;
+			data => {
+				this.jobDetails = data;
+				this.isLoadingData = false;
 				this.init();
 			},
-			() => {},
+			() => {
+				this.isLoadingData = false;
+			},
 		);
 	}
 
 	routeToViewApplicants(): void {
 		this.router.navigate([`/admin/talent-acquisition/application/${this.jobDetails._id}`]);
+	}
+	getStatusBackground(): string {
+		const status = this.jobDetails?.latest_status?.status?.name?.split(' - ')?.[1];
+		if (status === 'Pending') {
+			return 'bg-warning-10';
+		} else if (status === 'Approved' || status === 'Active') {
+			return 'bg-success-10';
+		} else if (status === 'Rejected' || status === 'Expired' || status === 'Cancelled') {
+			return 'bg-danger-10';
+		} else {
+			return 'bg-gray-700-light';
+		}
+	}
+
+	takeJobsAction({ jobId, action, reason }: { jobId: string; action: string; reason?: string }): void {
+		this.isLoading = true;
+		this.multiEmployerService.jobsAction({ jobId, action, ...(reason && { reason }) }).subscribe(
+			() => {
+				this.getJobDetails(this.jobId);
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	approveJob(): void {
+		this.takeJobsAction({ jobId: this.jobDetails._id, action: EMPLOYER_JOBS_ACTIONS.APPROVE_EMPLOYER_JOB });
+	}
+
+	openRejectModal(): void {
+		const modalReference = this.modalService.open(ReasonInputModalComponent);
+		modalReference.componentInstance.config = {
+			labels: {
+				textAreaLabel: 'talent_acquisition.reject_reason',
+				confirmButtonLabel: 'talent_acquisition.reject',
+				cancelButtonLabel: 'talent_acquisition.cancel',
+			},
+			validation: {
+				required: true,
+				min: 10,
+				max: 255,
+			},
+		};
+		modalReference.componentInstance.enableNotifyCandidate = false;
+		modalReference.result.then(
+			(result: { comment: string }) => {
+				if (result) {
+					this.takeJobsAction({
+						jobId: this.jobDetails._id,
+						action: EMPLOYER_JOBS_ACTIONS.REJECT_EMPLOYER_JOB,
+						reason: result.comment,
+					});
+				}
+			},
+			() => {},
+		);
 	}
 }

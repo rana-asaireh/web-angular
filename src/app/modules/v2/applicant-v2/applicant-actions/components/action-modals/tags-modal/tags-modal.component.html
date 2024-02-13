@@ -1,6 +1,6 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (closeButtonClicked)="closeModal.emit()">
 	<ng-template #itemTemplate>
-		<form [formGroup]="formGroup" class="mb-5">
+		<form [formGroup]="formGroup" class="mb-5" *ngIf="!isEmployerSystem || employerUserAbilityToCreateTags">
 			<hyr-dynamic-input-painter
 				*ngIf="tags"
 				(dropDownSearch)="autoTagsSearch($event)"
@@ -8,6 +8,9 @@
 				[inputData]="tags"
 			></hyr-dynamic-input-painter>
 		</form>
+		<div *ngIf="isEmployerSystem && !employerUserAbilityToCreateTags" role="alert" class="alert alert-warning">
+			{{ 'multi_employer.ability_to_create_tags_msg' | translate }}
+		</div>
 	</ng-template>
 	<ng-template #buttonsTemplate>
 		<hyr-button
@@ -16,6 +19,7 @@
 			label="talent_acquisition.cancel"
 		></hyr-button>
 		<hyr-button
+			*ngIf="!isEmployerSystem || employerUserAbilityToCreateTags"
 			[disabled]="
 				isDisabled || (jobSeekerData?.tags?.length === 0 && formGroup?.getRawValue()?.tags?.length === 0)
 			"

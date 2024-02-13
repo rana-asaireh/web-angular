@@ -112,6 +112,7 @@ export interface WebsiteSettings {
 	multi_factor_authentication_excluded_users: { user: { _id: string; email: String } }[];
 	enable_expired_system: boolean;
 	system_remaining_days: number;
+	multi_employer_enabled: boolean;
 	uae_pass_settings?: ServiceProvider;
 	hide_evaluation_question_weight: boolean;
 	upload_cv_years_of_experience_required: boolean;
@@ -123,6 +124,14 @@ export interface WebsiteSettings {
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
 	custom_email_enabled: boolean;
+	hide_jobs_filter_from_candidate_side: boolean;
+	hide_jobs_from_candidate_side: boolean;
+	show_job_suggestions: boolean;
+	hide_my_jobs_from_candidate_side: boolean;
+	token_expiry_time: number;
+	token_refresh_enabled: boolean;
+	ai_powered_cv_download: boolean;
+	show_switch_design_button: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

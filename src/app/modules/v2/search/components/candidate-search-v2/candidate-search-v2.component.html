@@ -1,4 +1,17 @@
+<div
+	*ngIf="isEmployerSystem && !employerUserAbilityToSearchJobSeekers"
+	class="warning-msg d-flex justify-content-center flex-column align-items-center w-lg-25 text-center m-auto"
+>
+	<img class="service-image" [src]="'/assets/svg/warning.svg'" />
+
+	<span class="font-weight-bold text-dark mb-2">{{ 'others.warning' | translate }}</span>
+	<p class="d-flex justify-content-center">
+		<span class="col-6">{{ 'multi_employer.ability_to_search_job_seekers_msg' | translate }} </span>
+	</p>
+</div>
+
 <hyr-candidates-list-v2
+	*ngIf="!isEmployerSystem || employerUserAbilityToSearchJobSeekers"
 	searchTitle="candidate_search.all_candidates"
 	[candidates]="candidates"
 	[searchData]="searchData"

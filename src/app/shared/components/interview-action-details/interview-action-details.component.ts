@@ -21,7 +21,9 @@ export class InterviewActionDetailsComponent implements OnInit {
 		this.isAdmin =
 			this.currentUserService.isSuperAdmin() ||
 			this.currentUserService.isRecruiter() ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION);
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) ||
+			this.currentUserService.isSiteEmployer();
+
 		this.setupMessages();
 	}
 

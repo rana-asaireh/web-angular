@@ -1,5 +1,6 @@
 {
-    "technical_settings": {
+    "technical_settings": {        
+        "show_switch_design_button" : "إظهار/إخفاء زر تبديل التصميم",
         "no_login_options" : "لا يوجد خيارات لتسجيل الدخول",
         "show_last_org_unit_only_interview_easy_approval" :"سهولة الموافقة - المقابلة - إخفاء الهيكل التنظيمي",
         "custom_email_enabled": "رسائل البريد الإلكتروني المخصصة",
@@ -136,6 +137,8 @@
         "show_gulf_icon": "مشاركة عبر نوكري غلف ",
         "targeted_org_structure_enabled": "تفعيل استهداف الهيكلة",
         "performance_measurement_enabled": "تفعيل قياس الأداء",
+        "hide_jobs_filter_from_candidate_side": "إخفاء فلترة الوظائف من جانب المرشح",
+        "ai_powered_cv_download": "إنشاء السيرة الذاتية بتقنية الذكاء الاصطناعي",
         "internal_database": "قاعدة البيانات الداخلية",
         "can_see_all_uploaded_documents": "يستطيع رؤية جميع المستندات المرفوعة",
         "google_meet": "جوجل ميت",
@@ -186,6 +189,10 @@
         "system_remaining_days":"الايام المتبقية للنظام",
         "enable_expired_system":"تمكين النظام منتهي الصلاحية",
         "renew_system_remaining_days":"تجديد أيام النظام المتبقية",
+        "multi_employer_enabled":"تفعيل متعدد اصحاب العمل",
+         "enable_multi_employer_confirmation":"تمكين تأكيد أصحاب العمل المتعددين",
+         "enable_multi_employer_confirmation_msg":"هل أنت متأكد أنك تريد تمكين أصحاب العمل المتعدد؟ إذا قمت بتمكين هذا ، فلن تتمكن من تعطيله لاحقًا وسيتم تعطيل قوالب المرحلة.",
+        "you_cant_disable_multi_employer":"لا يمكنك تعطيل أصحاب العمل المتعددين",
         "can_reschedule_interview" : "يستطيع تقديم طلب إعادة تحديد مقابلة",
         "inviews": {
             "title": "إنفيوز",
@@ -197,6 +204,11 @@
         "upload_cv_educational_qualification_required":" تحميل السيرة الذاتية - المؤهل التعليمي مطلوب",
         "upload_cv_years_of_experience_required":"تحميل السيرة الذاتية - سنوات الخبرة مطلوبة",
         "upload_cv_expected_salary_percentage_range_enabled":"تحميل السيرة الذاتية - تفعيل نطاق نسبة الراتب الشهري المتوقع",
-        "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة"
+        "evaluation_form_general_comments_required":"التعليقات في استمارة التقييم العامة مطلوبة",
+        "hide_jobs_from_candidate_side":"إخفاء الوظائف من جانب المرشح",
+        "show_job_suggestions":"اظهار الوظائف المقترحة",
+        "hide_my_jobs_from_candidate_side":"اخفاء وظائفي من جهة الباحثين عن عمل",
+         "session_timeout_controls":"تسجيل الخروج التلقائي بعد انتهاء الجلسة",
+         "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق"
     }
 }

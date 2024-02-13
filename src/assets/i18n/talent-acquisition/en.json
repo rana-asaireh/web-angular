@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "published" : "Published",
         "no_feeds_available" :"No Feeds Available",
         "move_to_previous_application" : "Move to the previous application",
         "move_to_next_application" :"Move to the next application",
@@ -716,6 +717,7 @@
         "assessment_history": "Assessment History",
         "update_approvers": "Update Approvers",
         "update_and_share_approvers": "Update and share with approvers",
+        "admin":"Admin",
         "show_approvers":"Show Approvers",
         "view_schedule": "View Schedule",
         "today": "Today",

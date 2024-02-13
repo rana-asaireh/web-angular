@@ -5,7 +5,6 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
-	ALPHA_REGEX,
 	NATIONAL_ID_REGEX,
 	PASSWORD_STRENGTH_REGEX,
 	REDIRECT_AFTER_TIME,
@@ -22,7 +21,8 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { UserData, User } from '@shared/models/user.model';
+import { UserData, User, SignupData } from '@shared/models/user.model';
+import { ALPHA_REGEX, EMAIL_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -62,7 +62,7 @@ export class SignupFormComponent implements OnInit {
 		type: 'email',
 		label: 'signup.email',
 		placeholder: 'others.enter_v2',
-		validation: { required: true },
+		validation: { required: true, pattern: EMAIL_REGEX },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',
@@ -168,7 +168,7 @@ export class SignupFormComponent implements OnInit {
 			this.weakPassword = false;
 		} else {
 			// weak password
-			this.errorMsg = 'validation.password_strength_validation';
+			this.errorMsg = 'validation.password_strength_validation_new';
 			this.weakPassword = true;
 		}
 	}
@@ -188,6 +188,10 @@ export class SignupFormComponent implements OnInit {
 			signupData.registration_form = this.registrationFormId;
 		}
 		signupData.uae_pass_token = this.route.snapshot.queryParams?.token;
+		this.encryptPasswords(signupData);
+	};
+
+	signupJobseeker(signupData: SignupData): void {
 		this.authService.signupJobseeker(signupData).subscribe(
 			(userData: UserData | User) => {
 				if ('token' in userData && userData?.token) {
@@ -213,7 +217,7 @@ export class SignupFormComponent implements OnInit {
 				this.isLoading = false;
 			},
 		);
-	};
+	}
 
 	getRegistrationFormMainData(registrationFormId: string): void {
 		this.authService.getRegistrationFormMainData(registrationFormId).subscribe((data: RegistrationForm) => {
@@ -244,5 +248,20 @@ export class SignupFormComponent implements OnInit {
 			errorArr.push('validation.should_be_a_valid_national_id');
 		}
 		return errorArr;
+	}
+
+	encryptPasswords(signupData: SignupData): void {
+		this.authService.getCryptoSettings().subscribe(encryptionSettings => {
+			signupData.password = this.authService.encryptValue({
+				value: signupData.password,
+				cryptoSettings: encryptionSettings,
+			});
+			signupData.password_confirmation = this.authService.encryptValue({
+				value: signupData.password_confirmation,
+				cryptoSettings: encryptionSettings,
+			});
+
+			this.signupJobseeker(signupData);
+		});
 	}
 }

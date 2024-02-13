@@ -1,4 +1,5 @@
 <hyr-page-header-wrapper
+	*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side"
 	[canShowFilter]="true"
 	[canShowSearch]="true"
 	(filterClicked)="isFilterShown = true"

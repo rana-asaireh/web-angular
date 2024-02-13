@@ -50,6 +50,10 @@ import { HospitalsComponent } from './hospitals/hospitals.component';
 import { ContractTypesComponent } from './contract-types/contract-types.component';
 import { SubmitHospitalModalComponent } from './submit-hospital-modal/submit-hospital-modal.component';
 import { ContractPeriodsComponent } from './contract-periods/contract-periods.component';
+import { MultiEmployerComponent } from './multi-employer/multi-employer.component';
+import { CompanySizesComponent } from './company-sizes/company-sizes.component';
+import { CompanyTypesComponent } from './company-types/company-types.component';
+import { CompanyClassificationsComponent } from './company-classifications/company-classifications.component';
 import { ExpectedSalaryPercentageRangesComponent } from './expected-salary-percentage-ranges/expected-salary-percentage-ranges.component';
 
 @NgModule({
@@ -98,6 +102,10 @@ import { ExpectedSalaryPercentageRangesComponent } from './expected-salary-perce
 		ContractTypesComponent,
 		SubmitHospitalModalComponent,
 		ContractPeriodsComponent,
+		MultiEmployerComponent,
+		CompanySizesComponent,
+		CompanyTypesComponent,
+		CompanyClassificationsComponent,
 		ExpectedSalaryPercentageRangesComponent,
 	],
 	imports: [

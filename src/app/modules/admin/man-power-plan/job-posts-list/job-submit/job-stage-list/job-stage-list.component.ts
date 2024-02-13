@@ -34,6 +34,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	@Input() stageTemplate?: string;
 	@Input() canEditOnPublish!: boolean;
 	@Output() inviewsStagesChanged = new EventEmitter();
+	@Output() stageTemplateDeleted = new EventEmitter();
 	stagesDropdown: DynamicInput = {
 		key: 'stages',
 		label: 'man_power_plan.select_the_stages_you_want_to_use',
@@ -109,13 +110,15 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		this.isCopy = this.router.url.includes('requisition_type');
 		if (changes.stageTemplate?.currentValue) {
-			this.loadStages(this.stageTemplate || '');
 			const stageTemplateExists = this.stagesTemplate?.options?.find(option => option._id === this.stageTemplate);
 			if (!stageTemplateExists) {
 				this.stagesBuilderService
 					.getTemplateById(this.stageTemplate || '')
 					.subscribe((stageTemplateDoc: StageTemplate) => {
-						if (this.stagesTemplate) {
+						if (
+							this.stagesTemplate &&
+							(!stageTemplateDoc.deleted || (this.numberOfApplications && !this.isCopy))
+						) {
 							this.stagesTemplate = {
 								...this.stagesTemplate,
 								options: [
@@ -126,6 +129,12 @@ export class JobStageListComponent implements OnInit, OnChanges {
 									...(this.stagesTemplate?.options || []),
 								],
 							};
+							this.loadStages(this.stageTemplate || '');
+						} else if (stageTemplateDoc.deleted && (!this.numberOfApplications || this.isCopy)) {
+							this.stageTemplateDeleted.emit();
+							this.stageList = [];
+							this.stageClone = [];
+							this.initializeStageListAndStagesDropdown(this.isCopy);
 						}
 					});
 			}

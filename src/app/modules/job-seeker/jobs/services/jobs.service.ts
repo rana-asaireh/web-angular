@@ -34,8 +34,8 @@ export class JobsService {
 			);
 	}
 
-	getActiveInterview(params: any): Observable<any> {
-		return this.http.get(apiPaths.jobSeeker.interview, { params }).pipe(
+	getActiveInterview(applicationId: string, params: any): Observable<any> {
+		return this.http.get(apiPaths.jobSeeker.interview.replace('{id}', applicationId), { params }).pipe(
 			map((data: any) => {
 				return data;
 			}),

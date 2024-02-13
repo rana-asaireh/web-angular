@@ -155,6 +155,8 @@ export class DynamicInputPainterComponent implements OnChanges {
 						? 'number'
 						: this.inputData?.validations?.isEmail
 						? 'email'
+						: this.inputData?.validations?.isPassword
+						? 'password'
 						: 'text',
 					validation: {
 						...this.inputData?.validations,

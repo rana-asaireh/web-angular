@@ -126,7 +126,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 
 	fillData(): void {
 		if (!this.easyApproval) {
-			this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+			this.loadInterview(this.jobItem._id);
 			if (this.jobItem?.interview_slot) {
 				const interviewSlotId: string = (this.jobItem.interview_slot as Slot)?._id
 					? (this.jobItem.interview_slot as Slot)?._id
@@ -168,11 +168,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 		);
 	}
 
-	loadInterview(jobPostId: string, jobApplicationId: string): void {
+	loadInterview(jobApplicationId: string): void {
 		this.jobsService
-			.getActiveInterview({
-				job_post: jobPostId,
-				job_application: jobApplicationId,
+			.getActiveInterview(jobApplicationId, {
 				active_interview: 'active',
 				stage: this.jobItem.current_stage.stage._id,
 			})
@@ -239,7 +237,10 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					this.toastService.show(this.translate.instant('job_seeker.reschedule_interview_successfully'), {
 						classname: 'bg-success text-light',
 					});
-					this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+					this.loadInterview(this.jobItem._id);
+				},
+				() => {
+					this.isLoading = false;
 				},
 				() => {
 					this.isLoading = false;
@@ -284,7 +285,7 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 					classname: 'bg-success text-light',
 				});
 				if (!this.easyApproval) {
-					this.loadInterview(this.jobItem.job_post._id, this.jobItem._id);
+					this.loadInterview(this.jobItem._id);
 				}
 			}
 			this.actionClicked.emit();

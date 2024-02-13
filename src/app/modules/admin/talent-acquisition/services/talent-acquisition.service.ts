@@ -632,9 +632,6 @@ export class TalentAcquisitionService {
 		const params: any = {
 			...filters,
 		};
-		if (jobApplicationId) {
-			params.job_application = jobApplicationId;
-		}
 		if (jobPostId) {
 			params.job_post = jobPostId;
 		}
@@ -642,9 +639,12 @@ export class TalentAcquisitionService {
 			params.stage = stageId;
 		}
 		return this.http
-			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, {
-				params,
-			})
+			.get<ElasticResponse>(
+				`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', jobApplicationId || '')}`,
+				{
+					params,
+				},
+			)
 			.pipe(
 				map((data: ElasticResponse) => {
 					return data;

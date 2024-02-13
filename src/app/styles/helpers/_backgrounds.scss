@@ -92,6 +92,10 @@
 	background-color: $green-light;
 }
 
+.bg-light-grey {
+	background-color: $light-grey;
+}
+
 @for $i from 1 through 9 {
 	.bg-primary-#{$i*10} {
 		background-color: color-mix(in srgb, var(--primary), #0000 calc(90% - ($i * 10%)));

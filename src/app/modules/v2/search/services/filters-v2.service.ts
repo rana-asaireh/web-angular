@@ -32,7 +32,7 @@ export class FiltersV2Service {
 		RANGE: 'range',
 	};
 	generatedSelectedFilterTags: SelectedFilterTag[] = [];
-	searchableDynamicFieldsList: { [key: string]: DynamicInput } = {};
+	cachedDynamicInputs: { [key: string]: DynamicInput } = {};
 
 	constructor(
 		private http: HttpClient,
@@ -41,6 +41,33 @@ export class FiltersV2Service {
 		private paginationService: PaginationService,
 		private translateService: TranslateService,
 	) {}
+
+	findDataSourceOption({ key, id }: { key: string; id: string }): string {
+		return (
+			this.cachedDynamicInputs[key]?.options?.find(option => {
+				return option._id === id;
+			})?.option || ''
+		);
+	}
+
+	addTagFromDataSourceInput({ input }: { input: DynamicInput }): void {
+		this.cachedDynamicInputs[input.key] = input;
+		const id = this.route.snapshot.queryParams[input.key];
+		if (!id) {
+			return;
+		}
+		const tagIndex = this.generatedSelectedFilterTags.findIndex(tag => tag.key === input.key);
+		if (this.generatedSelectedFilterTags[tagIndex]?.label || !input.options?.length) {
+			return;
+		}
+		if (this.generatedSelectedFilterTags[tagIndex]) {
+			this.generatedSelectedFilterTags[tagIndex] = {
+				...this.generatedSelectedFilterTags[tagIndex],
+				label: this.findDataSourceOption({ key: input.key, id }),
+			};
+		}
+	}
+
 	generateSchemaFilterTag({
 		schemaCandidateSearch,
 	}: {
@@ -66,7 +93,7 @@ export class FiltersV2Service {
 		schemaFilterTag: SchemaFilterTag;
 	}): void {
 		const paramsKeys = Object.keys(params);
-		const aggregation = searchData?.aggregations;
+		const aggregation = searchData?.all_aggregations;
 		let formattedTags: SelectedFilterTag[] = [];
 		// the value that get from aggregation is the min / max value in list
 		// but we need to show the exact value that we filter on it
@@ -104,7 +131,7 @@ export class FiltersV2Service {
 			if (['candidatesNumber', 'page'].includes(key) || params[key].length < 1) {
 				return;
 			}
-			if (aggregation[key] && !skippedKeysFromAggregation.includes(key)) {
+			if (aggregation?.[key] && !skippedKeysFromAggregation.includes(key)) {
 				if (aggregation[key].buckets) {
 					handleBucketsHelper({ key, buckets: aggregation[key]?.buckets });
 				} else if (!aggregation[key].buckets && aggregation[key].value instanceof Object) {
@@ -117,11 +144,12 @@ export class FiltersV2Service {
 					});
 				}
 			} else {
+				const isDataSourceInputOptions = ['performance_result', 'latest_key_talent'].includes(key);
 				if (Array.isArray(params[key])) {
 					const tags = params[key].map((value: string) => {
 						return {
 							key,
-							label: value,
+							label: isDataSourceInputOptions ? this.findDataSourceOption({ key, id: value }) : value,
 							id: value,
 						};
 					});
@@ -129,7 +157,9 @@ export class FiltersV2Service {
 				} else {
 					formattedTags.push({
 						key,
-						label: params[key],
+						label: isDataSourceInputOptions
+							? this.findDataSourceOption({ key, id: params[key] })
+							: params[key],
 						id: params[key],
 					});
 				}
@@ -172,7 +202,7 @@ export class FiltersV2Service {
 
 	// method for get Dynamic Filter Fields
 	getDynamicFilterFields(searchData: ElasticResponse): Observable<any> {
-		this.searchableDynamicFieldsList = {};
+		this.cachedDynamicInputs = {};
 		return this.http.get<DynamicInput[]>(`${apiPaths.filters.getDynamicSearchableFields}`).pipe(
 			map((searchableFields: DynamicInput[]) => {
 				const fields: DynamicInput[] = [];
@@ -236,7 +266,7 @@ export class FiltersV2Service {
 					} else {
 						delete field.validations;
 					}
-					this.searchableDynamicFieldsList[field.key] = field;
+					this.cachedDynamicInputs[field.key] = field;
 				});
 				return fields;
 			}),

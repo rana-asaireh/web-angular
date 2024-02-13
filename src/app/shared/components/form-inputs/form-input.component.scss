@@ -1,1 +1,5 @@
-@import 'src/app/styles/variables.scss';
+:host-context([dir='ltr']) {
+	.capitalize-first-letter:first-letter {
+		text-transform: capitalize;
+	}
+}
