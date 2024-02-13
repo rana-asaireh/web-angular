@@ -158,6 +158,17 @@
 	<!-- STATUS -->
 	<ng-container *ngIf="!isBayanatiGrade">
 		<div class="d-flex flex-column row-gap-1 w-100 ml-lg-3 text-right">
+			<div *ngIf="isFieldStatusVisible()" class="mb-0">
+				<div *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED" class="d-flex justify-content-end">
+					<p class="font-weight-bold text-danger m-0">{{ 'talent_acquisition.rejected' | translate }}</p>
+					<p *ngIf="hasReason()" (click)="openReasonModal()" class="text-underlined cursor-pointer m-0 ml-1">
+						{{ 'talent_acquisition.reason_v2' | translate }}
+					</p>
+				</div>
+				<span *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED" class="font-weight-bold text-success">
+					{{ 'talent_acquisition.approved' | translate }}
+				</span>
+			</div>
 			<label
 				class="mb-0 d-flex flex-column row-gap-1 align-items-end"
 				*ngIf="
@@ -169,15 +180,18 @@
 				"
 			>
 				<span class="text-warning font-weight-bold">{{ 'talent_acquisition.pending' | translate }}</span>
-				<span class="fs-12 font-italic">
-					{{ 'talent_acquisition.waiting_to_be_handled' | translate: { incharge: waitingMessage } }}
-				</span>
-				<span class="fs-12 font-italic" *ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()">
-					{{ 'talent_acquisition.first' | translate }}
+				<span class="fs-12 font-italic text-color">
+					{{ 'talent_acquisition.waiting_to_be_handled_v1' | translate: { incharge: waitingMessage } }}
+					<span
+						class="fs-12 font-italic text-color"
+						*ngIf="item.two_way_upload && isCurrentUserTheFirstUploader()"
+					>
+						{{ 'talent_acquisition.first' | translate }}
+					</span>
 				</span>
 			</label>
 			<label
-				class="mb-0 fs-12 font-italic text-success align-self-end"
+				class="mb-0 fs-12 font-italic align-self-end text-color"
 				*ngIf="
 					(lastAction?.created_by?.name || lastAction?.created_by?.full_name) &&
 					(!isVisaDropdown || needsVisa) &&
@@ -191,7 +205,7 @@
 				}}
 			</label>
 			<label
-				class="mb-0 fs-12 font-italic align-self-end"
+				class="mb-0 fs-12 font-italic align-self-end text-color"
 				*ngIf="
 					lastAction &&
 					getFieldStatus() === CHECKLIST_STATUS.PENDING &&
@@ -201,11 +215,7 @@
 			>
 				<span class="text-warning">{{ 'talent_acquisition.waiting_confirmation' | translate }}</span>
 			</label>
-			<label
-				class="mb-0 fs-12 font-italic text-success align-self-end"
-				[ngClass]="{ 'align-self-center': item.document }"
-				*ngIf="isConfirmedStatusVisible()"
-			>
+			<label class="mb-0 fs-12 font-italic text-color align-self-end" *ngIf="isConfirmedStatusVisible()">
 				{{
 					'talent_acquisition.confirmed_by'
 						| translate
@@ -213,19 +223,17 @@
 									confirmedBy: lastAction?.response?.by?.name
 							  }
 				}}
-				({{ lastAction?.response?.at | date: DEFAULT_DATE_TIME_FORMAT }})
+				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
 			</label>
-			<div *ngIf="isFieldStatusVisible()">
-				<label class="font-weight-bold text-danger mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
-					>{{ 'talent_acquisition.rejected' | translate }}
-					<span class="font-italic" *ngIf="hasReason()"> ({{ getReason() }}) </span></label
-				>
-				<label class="text-success mb-0" *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
-					>{{ 'talent_acquisition.approved_by' | translate }}
-					{{ lastAction?.response?.by?.name }}
-					(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
-				</label>
-			</div>
+			<label
+				*ngIf="isFieldStatusVisible() && getFieldStatus() === CHECKLIST_STATUS.ACCEPTED"
+				class="mb-0 fs-12 text-color font-italic"
+			>
+				<span class="text-success font-weight-bold">{{ 'talent_acquisition.approved' | translate }}</span>
+				{{ 'talent_acquisition.by' | translate }}
+				{{ lastAction?.response?.by?.name }}
+				(<hyr-date [date]="lastAction?.response?.at"></hyr-date>)
+			</label>
 		</div>
 	</ng-container>
 </div>

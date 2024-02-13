@@ -492,7 +492,7 @@
         "remove_from_folder": "Remove from folder",
         "confirm_remove_from_folder": "Are you sure you want to remove this candidate from the current folder ?",
         "job_seeker_removed_from_folder": "job seeker has been removed from folder successfully",
-        "waiting_to_be_handled": "this item should be handled by {{incharge}}",
+        "waiting_to_be_handled_v1": "This item should be handled by {{incharge}}",
         "first": "first",
         "waiting_to_submit": "this field should be submitted by {{incharge}}",
         "uploaded_date": "Uploaded On",
