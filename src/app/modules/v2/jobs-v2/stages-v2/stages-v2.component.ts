@@ -443,9 +443,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
-			this.updateJobDetails();
 			// refresh the stages
-			this.getJobDetails(this.jobId);
+			this.updateJobDetails();
 			this.formGroup.patchValue({
 				selectFirstPage: false,
 				selectAllPagesInput: false,
@@ -455,9 +454,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	}
 
 	updateJobDetails() {
-		this.bulkFeedbackService.updateJobDetailsObservable$.subscribe(obj => {
-			console.log('-----------------*');
-			console.log(obj);
+		this.bulkFeedbackService.updateJobDetailsObservable$.subscribe(() => {
 			this.getJobDetails(this.jobId);
 		});
 	}

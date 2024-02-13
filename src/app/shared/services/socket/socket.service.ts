@@ -31,7 +31,6 @@ export class SocketService {
 				this.notificationService.loadNotifications();
 			});
 			this.socket.on('internals', () => {
-				console.log('internals');
 				this.bulkFeedbackService.updateJobDetails(true);
 			});
 		}
