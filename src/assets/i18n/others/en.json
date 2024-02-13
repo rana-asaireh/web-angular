@@ -206,6 +206,7 @@
         "job_seeker":"Job Seeker",
         "logo":"Logo",
         "type_something_v1":"Type something",
-        "am_v1":"AM"
+        "am_v1":"AM",
+        "no_data_available":"No data Available"
     }
 }

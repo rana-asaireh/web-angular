@@ -45,8 +45,15 @@
 
 <ng-template #value let-fieldValue>
 	<span *ngIf="fieldValue === '-' && schema.fullWidth && checkIfVideo(fieldValue)"></span>
-	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">{{
-		fieldValue | translate
-	}}</span>
+
+	<span *ngIf="!(fieldValue === '-' && schema.fullWidth) && !checkIfVideo(fieldValue)">
+		{{ fieldValue | translate }}
+	</span>
 	<video controls class="w-100 h-100" *ngIf="checkIfVideo(fieldValue)" [src]="getProfileVideo(fieldValue)"></video>
+	<hyr-no-data-available
+		*ngIf="
+			(field.key === 'profile_video' && !checkIfVideo(fieldValue)) ||
+			(field.key === 'summary' && fieldValue === '-')
+		"
+	></hyr-no-data-available>
 </ng-template>

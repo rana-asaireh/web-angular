@@ -154,6 +154,7 @@ import { ObserveVisibilityDirective } from './directives/observe-visibility.dire
 import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
 import { InterviewTypesWithIconComponent } from './components/interviews/interview-types-with-icon/interview-types-with-icon.component';
+import { NoDataAvailableComponent } from './components/hyr-ui/components/no-data-available/no-data-available.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -297,6 +298,7 @@ const components = [
 	InterviewDateTimePopUpComponent,
 	PluralTranslatePipe,
 	MapModalComponent,
+	NoDataAvailableComponent,
 ];
 
 @NgModule({
