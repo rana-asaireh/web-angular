@@ -237,6 +237,9 @@ export const EXTENSIONS_MAP = {
 	'.pdf': PDF_EXTENSIONS,
 	'.doc': ['doc'],
 	'.docx': ['docx'],
+	'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['docx'],
+	'application/pdf': PDF_EXTENSIONS,
+	'application/msword': ['doc'],
 };
 export const REJECTION_REASON = 'rejection_reason';
 export const PROFILE_FIELD_TYPES = {
