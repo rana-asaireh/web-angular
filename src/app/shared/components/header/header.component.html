@@ -2,6 +2,7 @@
 	{{ 'others.system_expiration_date_msg' | translate: { days: systemRemainingDays } }}
 </div>
 <hyr-button
+	*ngIf="isDesignButtonShown"
 	class="d-flex d-lg-none w-100"
 	[block]="true"
 	label="others.switch_to_classic_ui"
@@ -63,6 +64,7 @@
 			</div>
 			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
 			<hyr-button
+				*ngIf="isDesignButtonShown"
 				class="d-none d-lg-flex px-2"
 				label="others.switch_to_classic_ui"
 				type="btn-primary"

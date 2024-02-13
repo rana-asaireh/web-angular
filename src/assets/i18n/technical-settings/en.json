@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "show_switch_design_button" : "Show/Hide Design buttons",
         "no_login_options" : "No login options",
         "show_last_org_unit_only_interview_easy_approval" :"Easy approval - interview - hide organization structure",
         "custom_email_enabled": "Custom Emails",

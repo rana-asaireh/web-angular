@@ -26,6 +26,7 @@ export class HeaderComponent implements OnInit {
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
 	userSwitch!: DynamicInput;
+	isDesignButtonShown = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -91,6 +92,7 @@ export class HeaderComponent implements OnInit {
 				this.isAuthenticated &&
 				this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
 				this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
+			this.isDesignButtonShown = settings.show_switch_design_button;
 		});
 	}
 

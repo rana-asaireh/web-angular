@@ -19,3 +19,11 @@
 .toggle-user-border {
 	border-color: color-mix(in srgb, var(--primary), #0000 calc(70%)) !important;
 }
+
+::ng-deep {
+	hyr-header {
+		.full-width-container > div {
+			width: 100%;
+		}
+	}
+}
