@@ -1,11 +1,7 @@
 <div class="d-flex flex-column">
 	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
-			<hyr-shared-filters
-				class="mr-lg-1 w-lg-100"
-				[filter]="filterStatus"
-				[setPageUrlWithChagneStatus]="false"
-			></hyr-shared-filters>
+			<hyr-shared-filters class="mr-lg-1 w-lg-100" [filter]="filterStatus"></hyr-shared-filters>
 			<hyr-button
 				size="btn-lg"
 				label="others.create"
