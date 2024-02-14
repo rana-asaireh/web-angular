@@ -565,7 +565,9 @@ export class DynamicInputPainterComponent implements OnChanges {
 		const extensions: string[] = [];
 		if (acceptTypes?.length) {
 			acceptTypes.forEach((type: string) => {
-				extensions.push(...EXTENSIONS_MAP[type]);
+				if (EXTENSIONS_MAP[type]) {
+					extensions.push(...EXTENSIONS_MAP[type]);
+				}
 			});
 		} else {
 			Object.values(EXTENSIONS_MAP).forEach((extension: string[]) => {
