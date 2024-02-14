@@ -1,7 +1,12 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitForm()">
 	<ng-template #itemTemplate>
 		<div class="text-break" [innerHTML]="body | safeHtml"></div>
-		<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length" class="text-left">
+		<form
+			[formGroup]="formGroup"
+			*ngIf="type === modalTypes.FORM && inputs?.length"
+			class="text-left mt-2"
+			[ngClass]="[body ? 'mt-2' : '']"
+		>
 			<hyr-dynamic-input-painter
 				*ngFor="let dynamicInput of inputs"
 				[formGroup]="formGroup"
