@@ -936,7 +936,8 @@
                 "candidate_interview": "مقابلة المرشح",
                 "evaluation_form": "استمارة تقييم"
             },
-            "save_as_draft": "حفظ كمسودة"
+            "save_as_draft": "حفظ كمسودة",
+            "the_category_already_exist": "الفئة موجودة بالفعل!"
         },
         "org_structure": {
             "organization_settings": "إعدادات المؤسسة",

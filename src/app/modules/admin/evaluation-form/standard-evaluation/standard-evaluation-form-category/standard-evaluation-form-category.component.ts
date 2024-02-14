@@ -8,6 +8,7 @@ import { Category, Criterion, EvaluationMarkingCriterion } from '@shared/models/
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-category',
@@ -57,6 +58,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
 		private websiteSettingsService: WebsiteSettingsService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {

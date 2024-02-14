@@ -24,6 +24,7 @@ import {
 	TOAST_DEFAULT_DELAY,
 } from '@shared/constants/general';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
+import { lowerCaseTrim } from '@shared/utilities/string';
 
 @Component({
 	selector: 'hyr-submit-evaluation-form',
@@ -53,6 +54,7 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 	markingCriteriaNamesDuplicated = false;
 	markingCriteriaValuesDuplicated = false;
 	recommendationOptionsNamesDuplicated = false;
+	categories: Category[] = [];
 
 	constructor(
 		private categoriesService: CategoriesService,
@@ -68,8 +70,15 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.getCategories();
+		this.getPredefinedCategories();
 		this.initRoles();
 		this.getActiveLayout();
+	}
+
+	getPredefinedCategories() {
+		this.categoriesService.getPredefinedCategories().subscribe((categories: Category[]) => {
+			this.categories = categories;
+		});
 	}
 
 	ngOnChanges(): void {
@@ -79,6 +88,9 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 				return {
 					_id: this.removeSpaces(criteriaForm.name),
 					name: criteriaForm.name,
+					display_name: criteriaForm.translations
+						? criteriaForm.translations[this.translate.currentLang.toUpperCase()]?.name
+						: criteriaForm.name,
 				};
 			});
 		}
@@ -105,6 +117,18 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 
 	// add new category locally
 	addNewCategory(categoryName: string): void {
+		const newCategory = this.categoriesList.find(
+			(item: any) =>
+				lowerCaseTrim(item.key) === lowerCaseTrim(categoryName) ||
+				lowerCaseTrim(item.label) === lowerCaseTrim(categoryName),
+		);
+		if (newCategory) {
+			this.toastService.show(this.translate.instant('settings.evaluation_form.the_category_already_exist'), {
+				classname: 'bg-danger text-light',
+				delay: TOAST_DEFAULT_DELAY,
+			});
+			return;
+		}
 		this.categoriesService.addNewCategory(this.categoriesList, categoryName).subscribe(
 			(data: any) => {
 				this.categoriesList = data;
@@ -134,7 +158,8 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 			// add new criteria form to the list
 			this.criteriaFormsList.categories.push({
 				_id: this.removeSpaces(event.input.key),
-				name: event.input.label,
+				name: event.input.placeholder || event.input.label,
+				display_name: event.input.label,
 			});
 		} else {
 			// todo:: show alert on remove category
@@ -171,6 +196,8 @@ export class SubmitEvaluationFormComponent implements OnInit, OnChanges {
 					return {
 						name: criteriaForm.name,
 						weight: Number(criteriaForm.totalCriteriaWeight),
+						translations: this.categories.find((item: Category) => item.name === criteriaForm.name)
+							?.translations,
 						criteria: criteriaForm.criterias.map((item: any) => {
 							return {
 								display_name: item.name,
