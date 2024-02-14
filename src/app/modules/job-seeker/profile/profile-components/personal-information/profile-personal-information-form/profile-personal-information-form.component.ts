@@ -211,7 +211,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 							data[item.name] = item.value ? generateDateObject(item.value, true) : null;
 						}
 						if (item.name === 'driving_license') {
-							data[item.name] = item.value || false;
+							data[item.name] = item.value;
 						}
 					}
 				}
