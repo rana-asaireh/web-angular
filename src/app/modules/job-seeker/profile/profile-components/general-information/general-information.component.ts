@@ -90,8 +90,10 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	AI_CV_CHECK_STATUS_PERIOD = 20000;
 
 	ngOnChanges(): void {
+		super.ngOnInit();
 		this.getCurrentWork();
 		this.getProfileImage();
+		this.initSocialLinks();
 	}
 
 	ngOnInit(): void {
