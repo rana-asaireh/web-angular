@@ -9,7 +9,7 @@ import { Profile } from '@shared/models/profile.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { downloadFile, isVideo, viewFile } from '@shared/utilities/download-file';
 import { FilesService } from '@shared/services/files.service';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer } from '@angular/platform-browser';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Tag } from '@shared/models/tag.model';
 import { AgePipe } from '@shared/pipes/age.pipe';
@@ -271,11 +271,14 @@ export class ProfileService {
 			downloadFile(fileUrl);
 		}
 	}
-	getUserProfilePicture(profilePictureUrl: string): Observable<SafeUrl> {
+	getUserProfilePicture(profilePictureUrl: string): Observable<any> {
 		return this.filesService.getFile(profilePictureUrl).pipe(
 			map(res => {
 				const objectURL = URL.createObjectURL(res);
-				return this.sanitizer.bypassSecurityTrustUrl(objectURL);
+				return {
+					sanitizedImg: this.sanitizer.bypassSecurityTrustUrl(objectURL),
+					imgUrl: objectURL,
+				};
 			}),
 		);
 	}

@@ -1,0 +1,18 @@
+<div *ngIf="image" [ngStyle]="{ width: width + 'px', height: height + 'px' }">
+	<img class="w-100 h-100 object-fit-cover" [ngClass]="[rounded]" [src]="image" (error)="handleImageError()" />
+</div>
+<div [ngStyle]="{ width: width + 'px', height: height + 'px' }" *ngIf="isLoading">
+	<hyr-skeleton-loader [minHeight]="height + 'px'" [rounded]="rounded"></hyr-skeleton-loader>
+</div>
+
+<div
+	*ngIf="!image && !isLoading"
+	[ngClass]="[
+				 rounded,
+				 backgroundColorIcon,
+		 ]"
+	[ngStyle]="{ width: width + 'px', height: height + 'px' }"
+	class="d-flex justify-content-center align-items-center"
+>
+	<i [ngClass]="[icon, fontWeight, sizeIcon, colorIcon]"></i>
+</div>
