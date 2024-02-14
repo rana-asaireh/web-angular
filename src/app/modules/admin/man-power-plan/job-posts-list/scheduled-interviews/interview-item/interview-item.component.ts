@@ -224,9 +224,8 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			{
 				key: INTERVIEWS_ACTION.REJECT,
 				label: 'talent_acquisition.reject',
-				type: 'btn-pink-light',
 				icon: 'ri-close-circle-fill',
-				color: 'text-danger',
+				color: 'text-success',
 				disabled: false,
 				conditions: !!(
 					this.currentApprover &&
@@ -240,7 +239,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 				key: INTERVIEWS_ACTION.ACCEPT,
 				label: 'talent_acquisition.reject',
 				icon: 'ri-checkbox-circle-fill',
-				color: 'text-success',
+				color: 'text-danger',
 				disabled: false,
 				conditions: !!(
 					this.currentApprover &&
