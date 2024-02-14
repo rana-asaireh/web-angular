@@ -596,7 +596,8 @@
                 "completed": "Completed",
                 "accepted": "Accepted",
                 "rejected": "Rejected",
-                "started": "Started"
+                "started": "Started",
+                "incomplete": "Incomplete"
             }
         },
         "approvers": "Approvers",

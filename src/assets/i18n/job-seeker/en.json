@@ -280,6 +280,7 @@
         "assessment_started_successfully": "Assessment started successfully!",
         "question_submitted_successfully": "Question submitted successfully!",
         "assessment_completed_successfully": "Assessment completed successfully!",
+        "the_assessment_time_has_ended_and_your_status_is_incomplete": "The assessment time has ended, and your status is incomplete!",
         "you_have_no_scheduled_assessments_yet": "You have no scheduled assessments yet",
         "view_documents":"View Documents",
         "expected_monthly_salary_percentage_range":"Expected monthly salary percentage range",

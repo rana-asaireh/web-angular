@@ -587,7 +587,8 @@
                 "completed": "تم الاكمال",
                 "accepted": "تم القبول",
                 "rejected": "تم الرفض",
-                "started": "تم البدء"
+                "started": "تم البدء",
+                "incomplete": "غير مكتمل"
             }
         },
         "suggest_interview_date": "اقتراح موعد المقابلة",
