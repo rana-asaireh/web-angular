@@ -6,7 +6,7 @@
 >
 	<div>
 		<span class="text-dark font-weight-bold">
-			{{ subscription?.plan_title || ('inviews.custom_plan' | translate) }}
+			{{ subscription?.translations?.[currentLanguage]?.title || subscription?.plan_title || ('inviews.custom_plan' | translate) }}
 		</span>
 		<span *ngIf="subscription?.end_date" class="fs-13">
 			(
