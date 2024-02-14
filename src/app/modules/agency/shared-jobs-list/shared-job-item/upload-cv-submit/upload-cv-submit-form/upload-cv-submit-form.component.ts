@@ -271,7 +271,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				key: 'current_salary',
 				type: 'number',
 				label: 'agency.current_salary',
-				validation: { required: false, min: 0, max: 10000000 },
+				validation: { required: false, min: 0, max: 9999999999 },
 				config: { hideField: true },
 			}),
 			upload_cv_expected_salary_percentage_range_enabled
@@ -290,7 +290,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 						key: 'expected_monthly_salary',
 						type: 'number',
 						label: 'agency.expected_salary',
-						validation: { required: false, min: 0, max: 10000000 },
+						validation: { required: false, min: 0, max: 9999999999 },
 						config: { hideField: true },
 				  }),
 
