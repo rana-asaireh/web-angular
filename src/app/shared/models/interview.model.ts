@@ -5,6 +5,7 @@ import { Admin } from './admin.model';
 import { LocationGetModel } from './locations.model';
 import { Evaluation } from './evaluation.model';
 import { CreatedBy } from './created-by.model';
+import { buttonType } from './button.model';
 export interface OnlineMeeting {
 	_id: string;
 	link: string;
@@ -101,6 +102,17 @@ export interface InterviewGETModel {
 	updated_at?: string;
 }
 
+export interface InterviewActions {
+	key: string;
+	label: string;
+	icon: string;
+	conditions: boolean;
+	disabled: boolean;
+	type?: buttonType;
+	color?: string;
+	popover?: boolean;
+}
+[] = [];
 export interface RescheduleInterviewBody {
 	dates: Date[];
 	timeszone: string;

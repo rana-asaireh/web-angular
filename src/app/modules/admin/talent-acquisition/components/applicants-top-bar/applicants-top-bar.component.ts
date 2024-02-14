@@ -102,6 +102,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		},
 		validations: { exists: true },
 	};
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 	questionnaireFilters?: JobQuestionsFilterResult;
 
 	ngOnInit(): void {
@@ -140,6 +142,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 		if (changes?.websiteSettings?.currentValue) {
 			this.canViewUploadedByAgency =
 				(this.currentUserService.isSuperAdmin() ||
+					this.currentUserService.isSiteEmployer() ||
 					this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key)) &&
 				this.websiteSettings.apply_new_agency_work_flow;
 		}
@@ -191,19 +194,23 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	}
 
 	initRoles(): void {
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+
 		this.canAccessSuggestedCandidates =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
 
 		this.canUploadCV =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
 
 		this.canBulkFeedback =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_BULK_FEEDBACK_STAGE);
 
 		this.canAccessApplicantAnalysis =
-			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.currentUserService.isSuperAdmin();
+			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
 	}
 	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
@@ -226,7 +233,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	canViewSuggestedCandidates(): boolean {
 		return (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
@@ -237,7 +245,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	canUploadCv(): boolean {
 		return (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||
@@ -248,7 +257,8 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 
 	canViewAnalytics(): boolean {
 		return (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||

@@ -217,6 +217,7 @@
 			<div
 				class="w-100"
 				*ngIf="
+					websiteSettings.internal_database &&
 					applicantData?.jobseeker?.from_internal_database &&
 					applicantData?.jobseeker?.internal_database_fields &&
 					openApplicationDetails

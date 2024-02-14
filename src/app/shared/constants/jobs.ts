@@ -21,6 +21,16 @@ export const JOBS_TABS = {
 	SHARED_APPLICANTS: 'shared_applicants',
 	SHARED_SURVEYS: 'shared_surveys',
 };
+export const INTERVIEWS_ACTION = {
+	CV: 'cv',
+	TEAM_FEEDS: 'team_feeds',
+	VIEW_EVALUATION_FORM: 'view_evaluation_form',
+	VIEW_JOB_DETAILS: 'view_job_details',
+	SET_UPDATE_REMINDER: 'set_update_reminder',
+	REJECT: 'reject',
+	ACCEPT: 'accept',
+	FILL_EVALUATION: 'fill_evaluation',
+};
 
 export const JOB_DETAILS_FIELDS = {
 	LANGUAGES: 'languages',

@@ -15,7 +15,8 @@ export class JobCreateGuard implements CanActivate {
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin()
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer()
 		) {
 			return true;
 		}

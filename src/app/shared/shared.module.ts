@@ -49,7 +49,6 @@ import { WizardNumberComponent } from './components/wizard-number/wizard-number.
 import { DegreeLevelComponent } from './components/degree-level/degree-level.component';
 import { AgePipe } from './pipes/age.pipe';
 import { PeriodPipe } from './pipes/period.pipe';
-import { JobPostAccordionContentComponent } from './components/left-side-filter/job-post-accordion-content/job-post-accordion-content.component';
 import { RatingComponent } from './components/rating/rating.component';
 import { SliderRangeComponent } from './components/slider-range/slider-range.component';
 import { ReverseArrayPipe } from './pipes/reverse-array.pipe';
@@ -75,7 +74,7 @@ import { InputDependencyFormComponent } from './components/input-builder/input-b
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
-import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
+import { RemixIconsListComponent } from './components/remix-icons-list/remix-icons-list.component';
 import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/components/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
@@ -141,6 +140,7 @@ import { IconCardComponent } from './components/icon-card/icon-card.component';
 import { ProfileImageComponent } from '@v2/profile-v2/components/profile-v2/profile-image/profile-image.component';
 import { InterviewDateTimePopUpComponent } from './components/interviews/interview-slot-details/interview-date-time-pop-up/interview-date-time-pop-up.component';
 import { DateComponent } from './components/date/date.component';
+import { ReloadModalComponent } from './components/reload-modal/reload-modal.component';
 import { HtmlPreviewComponent } from './components/html-preview/html-preview.component';
 import { DashboardExportComponent } from '../modules/v2/dashboard-v2/components/shared-analytics/dashboard-export/dashboard-export.component';
 import { SocialMediaButtonsComponent } from './components/hyr-ui/components/social-media-buttons/social-media-buttons.component';
@@ -202,7 +202,6 @@ const components = [
 	PeriodPipe,
 	ColoredArrowStepperComponent,
 	AgePipe,
-	JobPostAccordionContentComponent,
 	WizardNumberComponent,
 	DegreeLevelComponent,
 	RatingComponent,
@@ -232,7 +231,7 @@ const components = [
 	BackComponent,
 	InputDependencyComponent,
 	InputDependencyFormComponent,
-	MaterialIconsListComponent,
+	RemixIconsListComponent,
 	SelectionBarComponent,
 	AcceptOfferModalComponent,
 	SignaturePadComponent,
@@ -287,6 +286,7 @@ const components = [
 	FolderShapedButtonComponent,
 	IconCardComponent,
 	DateComponent,
+	ReloadModalComponent,
 	HtmlPreviewComponent,
 	SocialMediaButtonsComponent,
 	WildSliderComponent,

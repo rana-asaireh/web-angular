@@ -18,10 +18,12 @@ export class InviewsGuard implements CanActivate {
 		return new Observable<boolean>(subject => {
 			this.websiteSettingsService.getWebsiteSettings().subscribe(
 				(websiteSettings: WebsiteSettings) => {
-					if (!!!websiteSettings.inviews_settings.enabled) {
+					if (!!!websiteSettings.inviews_settings.enabled || this.currentUserService.isEmployerSystem()) {
 						this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 					}
-					return subject.next(!!websiteSettings.inviews_settings.enabled);
+					return subject.next(
+						!!websiteSettings.inviews_settings.enabled && !this.currentUserService.isEmployerSystem(),
+					);
 				},
 				() => {
 					this.router.navigate([this.currentUserService.getUserDefaultPage()]);

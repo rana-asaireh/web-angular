@@ -47,7 +47,7 @@
 					</hyr-dynamic-input-painter>
 				</div>
 
-				<div>
+				<div *ngIf="!isSiteManager">
 					<hyr-form-input
 						class="w-100"
 						[input]="orgStructures"

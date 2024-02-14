@@ -41,7 +41,7 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	}
 
 	initRoles() {
-		if (this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER) {
+		if (![USER_TYPES.AGENCY, USER_TYPES.JOB_SEEKER].includes(this.currentUserService.getUserType())) {
 			this.canDoActionOnJobApplication = this.currentUserService.canDoActionOnJobApplication();
 		}
 	}

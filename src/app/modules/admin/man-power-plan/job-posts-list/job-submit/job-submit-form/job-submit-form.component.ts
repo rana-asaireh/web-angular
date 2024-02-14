@@ -116,6 +116,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Output() extraFieldUploadStarted: EventEmitter<void> = new EventEmitter();
 	@Output() extraFieldUploadEnded: EventEmitter<void> = new EventEmitter();
 	@Output() changeLanguage = new EventEmitter<any>();
+	stageTemplateId = '';
 	keyReference = 0;
 	registrationFormsData: RegistrationForm[] = [];
 	recruitersList: AdminsList | null = null;
@@ -1145,6 +1146,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	enableVisibiltyBoxOrgStructureUnits = false;
 	contratJobTypeId = '';
 	isNomineeShown = true;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
 	inviewsDropdowns: DynamicInput[] = [];
@@ -1183,6 +1186,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.jobId = this.activatedRoute?.snapshot?.paramMap?.get('id') || '';
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.form.addControl('job_code', new FormControl(''));
 		this.form.addControl('job_template', new FormControl(''));
 		this.form.addControl('job_questions_groups', new FormControl(''));
@@ -1674,6 +1679,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 		if (changes?.formInitialValue?.currentValue) {
 			this.initializeInviewsData();
+			this.stageTemplateId = this.formInitialValue.stage_template;
 		}
 		if (changes?.formInitialValue?.currentValue?.isJobRequestLimited !== undefined) {
 			this.isJobRequestLimited.value = changes.formInitialValue.currentValue.isJobRequestLimited;
@@ -1821,7 +1827,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.hideSalaryScale &&
 			this.currentUserService?.isHiringManager() &&
 			!this.currentUserService?.isRecruiter() &&
-			!this.currentUserService?.isSuperAdmin()
+			!this.isSuperAdmin &&
+			!this.isSiteEmployer
 		) {
 			const monthlySalaryRange = this.extraDetailsFields.find(extraDetailsField => {
 				return extraDetailsField.groupLabel === 'monthly_salary_range';
@@ -1872,7 +1879,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	checkIfCantEditBeforePublish(): boolean {
 		return (
 			this.currentUserService.isRecruiter() &&
-			!this.currentUserService.isSuperAdmin() &&
+			!this.isSuperAdmin &&
+			!this.isSiteEmployer &&
 			this.isPublish &&
 			!this.websiteSettings.edit_job_on_publish &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
@@ -2133,7 +2141,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.orgStructureLevelApproverSchemas = [];
 			if (this.selectedOrgStructure) {
 				const params = [{ name: 'status', value: 'active' }];
-				if (this.filterByOrg || !this.currentUserService.isSuperAdmin()) {
+				if (
+					this.filterByOrg || this.websiteSettings.multi_employer_enabled
+						? !this.isSiteEmployer
+						: !this.isSuperAdmin
+				) {
 					params.push({
 						name: 'org_structures',
 						value: this.selectedOrgStructure._id,
@@ -2605,7 +2617,8 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		const options = this.convertAdminsToOptions(this.recruitersList?.docs || []);
 		if (
 			!options.length &&
-			(this.currentUserService.isSuperAdmin() ||
+			(this.isSuperAdmin ||
+				this.isSiteEmployer ||
 				!this.currentUserService.getUserData().user.admin_org_structures?.length)
 		) {
 			this.usersService
@@ -3412,7 +3425,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			];
 			if (
 				this.filteredHiringManagers[level._id] !== 'ALL' &&
-				(this.websiteSettings?.filter_by_org || !this.currentUserService.isSuperAdmin())
+				(this.websiteSettings?.filter_by_org || this.websiteSettings.multi_employer_enabled
+					? !this.isSiteEmployer
+					: !this.isSuperAdmin)
 			) {
 				params.push({
 					name: 'org_structures',
@@ -3519,6 +3534,11 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.extraDetailsFields[index] = field;
 			this.changeDetectorRef.detectChanges();
 		});
+	}
+
+	deleteStageTemplate(): void {
+		delete this.formInitialValue?.stage_template;
+		delete this.formInitialValue?.stages;
 	}
 
 	benefitCheckboxUpdated({ input }: { input: InputBase }) {

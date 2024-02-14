@@ -1,3 +1,4 @@
+import { Employer } from './employer.model';
 import { Role } from './user.model';
 
 export interface Admin {
@@ -28,6 +29,7 @@ export interface Admin {
 	__v: number;
 	can_request_job?: boolean;
 	can_receive_applicant?: boolean;
+	employer_info?: Employer;
 }
 
 export interface AdminsList {

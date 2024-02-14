@@ -4,7 +4,7 @@ import { ProfileSchemaBuilderCustomView } from './profile-schema-builder.model';
 
 export interface RegistrationFormSection {
 	_id?: string;
-	title: string;
+	title?: string;
 	fields: DynamicInput[];
 	modalTitle?: string;
 }

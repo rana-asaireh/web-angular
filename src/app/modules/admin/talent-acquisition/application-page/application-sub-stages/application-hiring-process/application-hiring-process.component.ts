@@ -23,7 +23,6 @@ import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { CheckListItem, Stage, StageAction } from '@shared/models/stages.model';
 import { PermissionsService } from '../../../services/permissions.service';
-import { ElasticResponse } from '@shared/models/elastic.model';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { ChecklistActionService } from './checklist-with-upload-action-form/checklist-action.service';
 import { ChecklistResponse } from '@shared/models/checklist.mode';
@@ -151,6 +150,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	currentInviewsInvitation: InviewsInvitation | undefined;
 	isInviewsInActive = true;
 	canDoActionOnJobApplication = false;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -189,6 +190,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.cuurentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		if (this.application) {
 			this.nextStage = this.getNextStage(this.application, this.stages);
 			this.previousStage = this.getPreviousStage(this.application, this.stages);
@@ -386,10 +389,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				}
 			},
 		);
-	}
-
-	loadInterviews(application: Applicant, page = 1): Observable<ElasticResponse> {
-		return this.talentAcquisitionService.getInterviews({ page }, application._id);
 	}
 
 	loadActiveInterviewAndEvaluationResults(applicationId: string, stageId: string): void {
@@ -974,7 +973,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 
 	isCurrentUseAJobPostRecruiter(): boolean {
 		return (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			// if there is no recruiters, allow any one
 			!this.jobPost.basic_details.recruiters.length ||
@@ -1057,7 +1057,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.checklistActionService.checkIfCheckListWithUploadStageReady(this.checklistValues)) ||
 			(this.checkActionVisible(this.ACTIONS.OFFER_CYCLE, this.application.current_stage) &&
 				this.offerReadyAndApproved) ||
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			currentStage.stage.skippable ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_SKIP_STAGES) ||
 			!currentStage.actions.length
@@ -1075,7 +1076,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.activeInterview?.shared_with_approvers &&
 				this.activeInterview?.approvers?.length
 			) {
-				return !!(
+				return (
 					this.activeInterview &&
 					this.evaluationResults &&
 					!this.activeInterview.approvers.find(

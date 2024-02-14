@@ -1,5 +1,5 @@
 <div class="d-flex flex-column">
-	<hyr-page-header-wrapper [canShowSearch]="true">
+	<hyr-page-header-wrapper [canShowSearch]="true" (resetSearch)="reset($event)">
 		<ng-template #item>
 			<hyr-shared-filters class="mr-lg-1 w-lg-100" [filter]="filterStatus"></hyr-shared-filters>
 			<hyr-button
@@ -35,7 +35,7 @@
 						[deleted]="!!item.deleted"
 						[canDelete]="!item.pre_defined"
 						[canRestore]="!item.pre_defined"
-						[canEdit]="true"
+						[canEdit]="!item.deleted"
 						(edit)="editFieldClicked(item)"
 						(delete)="deleteOrRestoreCustomField(item)"
 						[iconClass]="icons[item.type]"

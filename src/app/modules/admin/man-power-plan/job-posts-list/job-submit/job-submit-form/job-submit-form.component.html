@@ -446,10 +446,11 @@
 		[form]="form"
 		[stageClone]="formInitialValue?.stages_clone || []"
 		[stageList]="stageList"
-		[stageTemplate]="formInitialValue?.stage_template"
+		[stageTemplate]="stageTemplateId"
 		[numberOfApplications]="numberOfApplications"
 		[canEditOnPublish]="canEditOnPublish"
 		(inviewsStagesChanged)="inviewsStagesChanged($event)"
+		(stageTemplateDeleted)="deleteStageTemplate()"
 	>
 	</hyr-job-stage-list>
 

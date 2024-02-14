@@ -82,6 +82,7 @@ export const EMAIL_ACTION = {
 	SHARE_WITH_APPROVERS: 'share with approvers',
 	MEDICAL_CHECKUP: 'medical checkup',
 	SHARE_WITH_AGENCY: 'share with agency',
+	CANDIDATE_INCHARGE_LEVEL_2: 'candidate incharge level 2',
 };
 
 export const USER_ACTION = {
@@ -135,6 +136,12 @@ export const CUSTOM_EMAIL_ACTION = {
 		action: EMAIL_ACTION.SHARE_WITH_AGENCY,
 		send_to: USER_ACTION.AGENCY,
 		translations: { EN: 'Share with Agency', AR: 'شارك مع الوكالة' },
+	},
+	[`${EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2} - ${USER_ACTION.CANDIDATE}`]: {
+		action: EMAIL_ACTION.CANDIDATE_INCHARGE_LEVEL_2,
+		send_to: USER_ACTION.CANDIDATE,
+		translations: { EN: 'Candidate Incharge Level 2', AR: 'المرشح في المستوى الثاني' },
+		level: 2,
 	},
 };
 

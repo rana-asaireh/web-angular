@@ -29,7 +29,7 @@ export class JobPostDetailsComponent implements OnInit, OnChanges {
 		this.levels = [];
 		if (
 			(changes.userOrgStructures || this.userOrgStructures) &&
-			changes.jobPost.currentValue.basic_details.org_structure
+			changes?.jobPost?.currentValue?.basic_details?.org_structure
 		) {
 			const jobPostOrgStructure = this.userOrgStructures.find(
 				org => this.jobPost.basic_details.org_structure._id === org._id,

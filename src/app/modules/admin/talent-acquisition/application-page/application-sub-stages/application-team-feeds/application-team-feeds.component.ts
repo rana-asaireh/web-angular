@@ -26,7 +26,6 @@ export class ApplicationTeamFeedsComponent implements OnInit {
 	) {}
 
 	@Input() applicationId = '';
-	// TODO: zaid need to handle it, we should ask ihab
 	@Output() TeamFeedUpdated = new EventEmitter<any>();
 	feeds: TeamFeed[] = [];
 	formGroup: FormGroup = new FormGroup({});

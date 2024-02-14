@@ -52,23 +52,32 @@ export class ResetPasswordComponent implements OnInit {
 	submitResetPassword = (passwordData: any) => {
 		this.isLoading = true;
 		this.isPasswordUpdated = false;
-
-		this.authService
-			.resetPassword({
-				password: passwordData.password,
-				password_confirmation: passwordData.confirmPassword,
-				userId: this.userId,
-				token: this.token,
-			})
-			.subscribe(
-				() => {
-					this.isPasswordUpdated = true;
-					this.isLoading = false;
-				},
-				_ => {
-					this.isLoading = false;
-				},
-			);
+		this.errorMsg = '';
+		this.authService.getCryptoSettings().subscribe(encryptionSettings => {
+			this.authService
+				.resetPassword({
+					password: this.authService.encryptValue({
+						value: passwordData.password,
+						cryptoSettings: encryptionSettings,
+					}),
+					password_confirmation: this.authService.encryptValue({
+						value: passwordData.confirmPassword,
+						cryptoSettings: encryptionSettings,
+					}),
+					userId: this.userId,
+					token: this.token,
+				})
+				.subscribe(
+					() => {
+						this.isPasswordUpdated = true;
+						this.isLoading = false;
+					},
+					error => {
+						this.isLoading = false;
+						this.errorMsg = error?.error?.message;
+					},
+				);
+		});
 	};
 
 	// on submit reset password form will send the data to reset password page

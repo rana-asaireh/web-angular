@@ -98,7 +98,10 @@
 						></hyr-date>
 					</div>
 
-					<hyr-user-tag [profile]="profile"></hyr-user-tag>
+					<hyr-user-tag
+						[profile]="profile"
+						[multiEmployerEnabled]="websiteSettings.multi_employer_enabled"
+					></hyr-user-tag>
 				</div>
 			</div>
 			<div class="col-12 col-xl-4">
@@ -231,7 +234,14 @@
 				</div>
 			</div>
 		</div>
-		<div class="w-100" *ngIf="profile?.from_internal_database && profile?.internal_database_fields">
+		<div
+			class="w-100"
+			*ngIf="
+				websiteSettings.internal_database &&
+				profile?.from_internal_database &&
+				profile?.internal_database_fields
+			"
+		>
 			<div
 				class="d-flex justify-content-between align-items-center border-top border-bottom p-3 cursor-pointer"
 				(click)="collapse.toggle()"

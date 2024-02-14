@@ -1,12 +1,7 @@
 @import 'variables.scss';
 
 .header-btn {
-	@media (min-width: $xl) {
-		max-width: fit-content;
-	}
-	@media (max-width: $xl) {
-		width: 100%;
-	}
+	max-width: fit-content;
 }
 
 .col-border-seperator {
@@ -15,7 +10,7 @@
 
 @media (max-width: $md) {
 	.col-border-seperator {
-		border-right: 0px !important;
+		border-right: 0 !important;
 		border-bottom: 1px solid $border-color;
 	}
 }

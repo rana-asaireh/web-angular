@@ -9,7 +9,12 @@
 				</h1>
 				<span class="fs-18 mt-3 w-100" *ngIf="isDefaultAuthVisible">
 					{{ 'login.login_note' | translate }}
-					<span routerLink="/auth/signup" class="text-primary cursor-pointer">
+					<span
+						[routerLink]="
+							this.websiteSettings?.multi_employer_enabled ? '/auth/signup' : '/auth/jobseeker/signup'
+						"
+						class="text-primary cursor-pointer"
+					>
 						{{ 'login.register' | translate }}
 					</span></span
 				>
@@ -59,7 +64,7 @@
 				</div>
 				<div class="d-flex justify-content-between align-items-center mt-3 mb-4">
 					<hyr-form-input [input]="rememberMe" [form]="form" id="remember-me"></hyr-form-input>
-					<a routerLink="/auth/forget-password/mfa" id="forget-password" class="text-decoration-none">
+					<a routerLink="/auth/forget-password/mfa" id="forget-mfa" class="text-decoration-none">
 						<span
 							*ngIf="!websiteSettings.enable_multi_factor_authentication_through_email && !isUaePass"
 							class="fs-16 text-primary"
@@ -129,14 +134,12 @@
 							currentLanguage
 					]"
 					(click)="loginByProvider(loginProvider)"
+					type="button"
 				>
 					<img
-						*ngIf="
-							loginProvider.name !== LOGIN_PROVIDERS.SSO &&
-							loginProvider.name !== LOGIN_PROVIDERS.SAML_SSO
-						"
 						[src]="'assets/images/login/' + loginProvider.name + '1.svg'"
-						style="width: 40px; height: 40px"
+						style="width: 30px; height: 30px"
+						[alt]="loginProvider.name + ' logo'"
 					/>
 				</button>
 			</div>

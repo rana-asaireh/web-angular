@@ -13,6 +13,7 @@
         "authenticated_at": "Authenticated At",
         "account_connected_successfully": "Account connected successfully!",
         "account_disconnected_successfully": "Account disconnected successfully!",
-        "error_while_logging_in_to_microsoft": "Error occurred while logging in it to your microsoft account"
+        "error_while_logging_in_to_microsoft": "Error occurred while logging in it to your microsoft account",
+        "update_profile":"Update Profile"
     }
 }
