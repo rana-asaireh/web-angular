@@ -37,7 +37,15 @@
         "updated_successfully": "تم التحديث بنجاح",
         "update": "تحديث",
         "job-post_exportable_fields": "حقول إعلان الوظيفة المصدرة الى قائمة إكسل",
-        "job-application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل"
+        "job-application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل",
+        "move_first": "الانتقال إلى البداية",
+        "move_down": "الانتقال للأسفل",
+        "exclude_all": "استبعاد الكل",
+        "include_all": "تضمين الكل",
+        "include_selected": "تضمين المحدد",
+        "exclude_selected": "استبعاد المحدد",
+        "move_last": "الانتقال إلى الأخير",
+        "move_up": "الانتقال للأعلى"
     },
     "extra_fields": {
         "is_exportable": "عرض في الاكسل؟",
