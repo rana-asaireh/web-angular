@@ -131,6 +131,7 @@ export interface WebsiteSettings {
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
+	show_switch_design_button: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {
