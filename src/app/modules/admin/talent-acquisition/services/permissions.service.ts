@@ -132,7 +132,9 @@ export class PermissionsService {
 		} else if (ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE === action) {
 			return (
 				this.isApplicationPages() &&
-				(additionalData as CurrentStage).stage?.order !== STAGE_ORDER.UNSUCCESSFUL &&
+				![STAGE_ORDER.SUCCESSFUL, STAGE_ORDER.UNSUCCESSFUL, STAGE_ORDER.JUNK].includes(
+					(additionalData as CurrentStage).stage?.order,
+				) &&
 				(this.currentUserService.isSuperAdmin() ||
 					this.userService.isSiteEmployer() ||
 					this.currentUserService.hasPermission(action))
