@@ -11,7 +11,6 @@ import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { apiPaths } from '@shared/api-paths';
 import { ActivatedRoute, Router } from '@angular/router';
 import { viewFile } from '@shared/utilities/download-file';
 import { USER_TYPES } from '@shared/constants/users';
@@ -145,7 +144,6 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	}
 	getCv(): void {
 		let fileKey = '';
-		let file = '';
 
 		if (this.fields && this.fields.cvs && this.fields.cvs.find(item => item.default)) {
 			fileKey = this.fields.cvs.find(item => item.default)?.file;
@@ -153,15 +151,13 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 			fileKey = this.fields.cvs[0]?.file;
 		}
 
-		file = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
-
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else {
-			viewFile(file, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		}
 	}
 
