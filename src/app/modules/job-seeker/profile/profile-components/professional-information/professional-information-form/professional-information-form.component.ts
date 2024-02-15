@@ -119,6 +119,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		validation: {
 			required: true,
 			min: 0,
+			max: 9999999999,
 		},
 	});
 	expectedMonthlySalary: InputBase<string> = new TextBox({
@@ -130,6 +131,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		validation: {
 			required: true,
 			min: 0,
+			max: 9999999999,
 		},
 	});
 	preferredCurrency: InputBase<string> = new Dropdown({

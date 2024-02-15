@@ -182,9 +182,9 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 
 	changeLanguage(language: string): void {
 		if (language !== this.defaultLanguage) {
-			this.formGroup.get('job_title')?.clearValidators();
+			this.formGroup.get('job_title')?.setValidators(Validators.maxLength(256));
 		} else {
-			this.formGroup.get('job_title')?.setValidators(Validators.required);
+			this.formGroup.get('job_title')?.setValidators([Validators.required, Validators.maxLength(256)]);
 		}
 		this.formGroup.get('job_title')?.updateValueAndValidity();
 		this.generateTranslations();

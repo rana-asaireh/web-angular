@@ -141,7 +141,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	title: InputBase<string> = new TextBox({
 		key: 'title',
 		label: 'man_power_plan.job_title',
-		validation: { required: true },
+		validation: { required: true, max: 256 },
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -150,7 +150,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobCode: InputBase<string> = new TextBox({
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
-		validation: { required: true },
+		validation: { required: true, max: 256 },
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -600,13 +600,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
 					placeHolder: 'from',
-					validation: { min: 1 },
+					validation: { min: 1, max: 9999999999 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'to',
-					validation: { min: 1 },
+					validation: { min: 1, max: 9999999999 },
 				},
 			],
 		},
@@ -1176,7 +1176,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		this.form.addControl('job_code', new FormControl(''));
+		this.form.addControl('job_code', this.inputsGenerator.generateFormControl(this.jobCode));
 		this.form.addControl('job_template', new FormControl(''));
 		this.form.addControl('job_questions_groups', new FormControl(''));
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
