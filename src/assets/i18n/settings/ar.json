@@ -1667,7 +1667,7 @@
             "deleted_successfully": "تم حذف قالب الوظيفة بنجاح",
             "restored_successfully": "تمت استعادة قالب الوظيفة بنجاح",
             "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف {{template}}؟",
-            "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة {{template}}؟?"
+            "restore_form_modal_text_new": "هل أنت متأكد أنك تريد استعادة {{template}}؟"
         },
         "visa_management": {
             "issue_date_v1": "تاريخ الاصدار",
