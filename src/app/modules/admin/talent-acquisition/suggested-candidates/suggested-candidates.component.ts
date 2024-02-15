@@ -50,7 +50,7 @@ export class SuggestedCandidatesComponent implements OnInit {
 				this.jobId = param.get('jobId') as string;
 				this.jobPostSubmitService.getJobPost(this.jobId).subscribe(response => {
 					this.jobTitle =
-						response?.translations?.[this.currentUserLanguage]?.title || response?.basic_details?.title;
+						response?.basic_details?.title || response?.translations?.[this.currentUserLanguage]?.title;
 				});
 				this.getSuggestedCandidates(this.jobId, this.paginationService.pagination.page);
 			});
