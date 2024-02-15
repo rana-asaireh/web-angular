@@ -24,12 +24,13 @@ import { JobQuestionnaireModalComponent } from '../../../job-seeker/jobs/job-que
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FIXED_ROLES } from '@shared/constants/roles';
-import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
+import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { getAlpha } from '@shared/utilities/url';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -383,8 +384,9 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	openSocialSharePopup(): void {
-		const modal = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
+		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobDetails._id;
+		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobDetails._id;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
