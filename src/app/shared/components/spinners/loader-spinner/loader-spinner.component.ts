@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { spinnerType } from '@shared/models/spinner.model';
 
 @Component({
@@ -6,9 +6,7 @@ import { spinnerType } from '@shared/models/spinner.model';
 	templateUrl: './loader-spinner.component.html',
 	styleUrls: ['./loader-spinner.component.scss'],
 })
-export class loaderSpinnerComponent implements OnInit {
+export class loaderSpinnerComponent {
 	@Input() size: spinnerType = 'sm';
 	constructor() {}
-
-	ngOnInit(): void {}
 }
