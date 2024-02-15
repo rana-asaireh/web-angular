@@ -111,7 +111,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 					id: criterion._id,
 					weight:
 						this.categoryFreeQuestions.length &&
-						this.weightedQuestionsWeightSum &&
 						criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION
 							? (100 - this.weightedQuestionsWeightSum) / this.categoryFreeQuestions.length
 							: criterion.weight,

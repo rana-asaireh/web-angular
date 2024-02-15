@@ -374,23 +374,17 @@ export class StandardEvaluationFormComponent implements OnInit, AfterViewInit, O
 	}
 
 	categoryScoreChanged(event: { id: string; score: number }): void {
-		const sum = this.evaluationInformation
-			.filter(info => info.score || !info.allFreeQuestions)
-			.reduce((total, info) => total + info.weight, 0);
 		const categoryToUpdate = this.evaluationInformation.find(category => category.categoryId === event.id);
 		if (categoryToUpdate) {
 			categoryToUpdate.score = event.score;
-			const reWeight = !!this.evaluationInformation.filter(info => !info.score && info.allFreeQuestions).length;
-			this.calculateTotalScore(reWeight, sum);
+			this.calculateTotalScore();
 		}
 	}
 
-	calculateTotalScore(reWeight: boolean, weightSum: number): void {
+	calculateTotalScore(): void {
 		this.totalScore = 0;
 		this.evaluationInformation.forEach(evaluationInformationItem => {
-			this.totalScore += reWeight
-				? (evaluationInformationItem.score * 100.0) / weightSum
-				: evaluationInformationItem.score;
+			this.totalScore += evaluationInformationItem.score;
 		});
 		// the calculated score is out of 100, convert it to out of 5
 		this.totalScore = (this.totalScore / 100.0) * this.scoreFullMark;
