@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { spinnerType } from '@shared/models/spinner.modal';
+import { spinnerType } from '@shared/models/spinner.model';
 
 @Component({
 	selector: 'hyr-loader-spinner',
