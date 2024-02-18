@@ -156,7 +156,13 @@
 				*ngFor="let custom_error_msg of input.config?.custom_error_msg || ['']"
 			>
 				<span class="m-1">
-					{{ input?.label || '' | translate }}
+					{{
+						input?.config?.translationsPrefix && input?.label
+							? (input?.config?.translationsPrefix + '.' + input.label | translate)
+							: input?.label
+							? (input.label | translate)
+							: input?.key?.split('_')?.join(' ')
+					}}
 					{{
 						custom_error_msg || 'validation.should_be_valid_syntax'
 							| translate: { value: input.config?.custom_error_variable }
