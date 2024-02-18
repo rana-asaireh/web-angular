@@ -18,7 +18,7 @@ import {
 	PDF_EXTENSIONS,
 	VIDEO_EXTENSIONS,
 } from '@shared/constants/inputs';
-import { NAME_REGEX } from '@shared/constants/general';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-general-information-form',

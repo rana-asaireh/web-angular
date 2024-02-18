@@ -13,6 +13,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { List } from '@shared/models/dropdown-values.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ALPHA_NUM_DASH_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
@@ -90,7 +91,7 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		},
 		validation: {
 			required: true,
-			pattern: /^[A-Za-z0-9أ-ي\-\s]+$/,
+			pattern: ALPHA_NUM_DASH_REGEX,
 			min: 4,
 			max: 100,
 		},

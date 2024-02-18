@@ -6,13 +6,13 @@ import { InputsGeneratorService } from '@shared/components/form-inputs/services/
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
 	EMAIL_REGEX,
+	NAME_REGEX,
 	NATIONAL_ID_REGEX,
 	NATIONAL_ID_WITHOUT_MIN_REGEX,
 	PASSWORD_STRENGTH_REGEX,
 } from '@shared/constants/regex';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
-import { NAME_REGEX } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-signup-form',

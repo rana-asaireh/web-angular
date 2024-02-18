@@ -13,14 +13,14 @@ import { FileUpload } from '../components/file-upload/file-upload';
 import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { TextBox } from '../components/text-box/text-box';
 import { PhoneInput } from '../components/phone-input/phone-input';
-import { NAME_REGEX } from '@shared/constants/general';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
 	generateValidators(input: InputBase<any>): ValidatorFn[] {
 		const validators: ValidatorFn[] = [];
 
-		if (input?.validation?.required || input?.validation?.exists) {
+		if (input?.validation?.required) {
 			validators.push(Validators.required);
 		}
 		if (input?.validation?.min && input?.type !== 'number') {

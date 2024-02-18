@@ -19,7 +19,7 @@ import { DropdownListService } from 'src/app/modules/admin/dropdown-values/dropd
 import { combineLatest } from 'rxjs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
-import { ALPHA_NUM_REGEX } from '@shared/constants/general';
+import { ALPHA_NUM_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-work-experiences-form',

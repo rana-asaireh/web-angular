@@ -112,7 +112,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 	}
 
 	onChange(): void {
-		this.isInvalidNumber();
+		this.isValidNumber();
 		this.inputChange.emit({
 			input: this.input,
 			control: this.form.controls[this.input.key],
@@ -144,7 +144,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 		this.phoneInputService.countyCodeObservable$.unsubscribe();
 	}
 
-	isInvalidNumber() {
+	isValidNumber() {
 		this.invalidNumber = false;
 		if (!this.privateIntlTelInput.isValidNumber()) {
 			this.invalidNumber = true;

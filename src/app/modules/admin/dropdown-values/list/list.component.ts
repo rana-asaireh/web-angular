@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { SKILL_REGEX, STUDY_MAJOR_REGEX, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
@@ -21,6 +21,7 @@ import {
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { FormInputConfig } from '@shared/components/form-inputs/input-base';
+import { SKILL_REGEX, STUDY_MAJOR_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-list',

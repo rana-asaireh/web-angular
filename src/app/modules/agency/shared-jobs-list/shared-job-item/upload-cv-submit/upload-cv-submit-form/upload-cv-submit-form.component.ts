@@ -25,7 +25,7 @@ import {
 	PDF_EXTENSIONS,
 	VISA_STATUSES_KEYS,
 } from '@shared/constants/inputs';
-import { NAME_REGEX } from '@shared/constants/general';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',

@@ -8,7 +8,7 @@
 		#intlTelInput
 		(change)="onChange()"
 		(keypress)="numberInputValidator($event)"
-		(keyup)="isInvalidNumber()"
+		(keyup)="isValidNumber()"
 		[attr.readOnly]="input?.config?.isReadOnly ? false : null"
 		[attr.disabled]="input?.config?.disabled ? false : null"
 	/>
