@@ -62,7 +62,6 @@ export const careerFairEventApplicationsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 				},
-				searchable: true,
 			},
 		],
 	},
@@ -93,7 +92,6 @@ export const careerFairEventApplicationsSchema: FiltersSchema[] = [
 				config: {
 					hideTopLabel: true,
 				},
-				searchable: true,
 			},
 		],
 	},

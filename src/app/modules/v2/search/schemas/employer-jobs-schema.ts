@@ -81,7 +81,6 @@ export const employerJobsSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				searchable: true,
 			},
 		] as DynamicInput[],
 	},

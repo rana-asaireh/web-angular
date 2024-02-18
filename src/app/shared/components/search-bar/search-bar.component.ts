@@ -55,7 +55,6 @@ export class SearchBarComponent implements OnInit {
 		},
 		validation: { required: false },
 		value: this.queryValue || '',
-		searchable: true,
 	});
 
 	rangeFrom: InputBase<string> = new TextBox({
