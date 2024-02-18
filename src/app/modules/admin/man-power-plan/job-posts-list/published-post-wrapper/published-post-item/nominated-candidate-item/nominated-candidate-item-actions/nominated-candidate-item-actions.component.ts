@@ -28,7 +28,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
-	@Output() removeItem = new EventEmitter<any>();
+	@Output() nominatedCandidateRemoved = new EventEmitter<any>();
 
 	actions!: SheetModalActionsList;
 	// TODO: handel Update action
@@ -37,7 +37,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 		[NOMINATED_CANDIDATE_ACTIONS.INVITE]: () => this.inviteNominatedCandidate(),
 		[NOMINATED_CANDIDATE_ACTIONS.VIEW_CV]: () => this.downloadCandidateCV(),
 		[NOMINATED_CANDIDATE_ACTIONS.UPDATE]: () => this.updateNominationModal(),
-		[NOMINATED_CANDIDATE_ACTIONS.REMOVE]: () => this.removeItem.emit(),
+		[NOMINATED_CANDIDATE_ACTIONS.REMOVE]: () => this.nominatedCandidateRemoved.emit(),
 	};
 
 	constructor(

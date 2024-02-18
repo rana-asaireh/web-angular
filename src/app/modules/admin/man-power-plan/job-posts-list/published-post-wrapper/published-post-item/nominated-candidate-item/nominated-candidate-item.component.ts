@@ -18,7 +18,7 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
-	@Output() removeNominateCandidateForm = new EventEmitter<any>();
+	@Output() nominateCandidateRemoved = new EventEmitter<any>();
 
 	ngOnInit(): void {
 		if (this.formInitialValue && this.nominatedCandidateFormGroup) {
