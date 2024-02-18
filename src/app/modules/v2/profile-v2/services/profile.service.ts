@@ -125,10 +125,10 @@ export class ProfileService {
 						: this.translateService.instant('job_seeker.no');
 				},
 				rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
-					if (rolesAndResponsibilities.length === 1) {
+					if (rolesAndResponsibilities?.length === 1) {
 						rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
 						return rolesAndResponsibilities[0].split('\n');
-					} else if (rolesAndResponsibilities.length) {
+					} else if (rolesAndResponsibilities?.length) {
 						return rolesAndResponsibilities;
 					}
 					return '-';
@@ -140,7 +140,7 @@ export class ProfileService {
 							Object.entries(val)?.forEach(([key, value]: [string, any]) => {
 								array.push(
 									`${this.translateService.instant(`fields_list.${key}`)} : ${
-										value?.translaذtions?.[this.currentLang]?.job_seeker ||
+										value?.translations?.[this.currentLang]?.job_seeker ||
 										value?.job_seeker ||
 										value
 									}`,
