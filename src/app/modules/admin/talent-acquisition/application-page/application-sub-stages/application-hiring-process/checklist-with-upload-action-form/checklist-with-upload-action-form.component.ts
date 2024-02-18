@@ -61,12 +61,6 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	loadData(): void {
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
-			if (this.currentStage?.categories) {
-				this.categories = this.currentStage?.categories.map(category =>
-					this.checklistItemService.fillItems(category, this.application, this.jobPost, this.checklistValues),
-				);
-				this.emptyCheckList = !!this.categories?.find(category => category.check_list?.length !== 0);
-			}
 		}
 	}
 	loadChecklistValues(): void {
@@ -77,6 +71,17 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 			},
 			() => {},
 			() => {
+				if (this.currentStage?.categories) {
+					this.categories = this.currentStage?.categories.map(category =>
+						this.checklistItemService.fillItems(
+							category,
+							this.application,
+							this.jobPost,
+							this.checklistValues,
+						),
+					);
+					this.emptyCheckList = !!this.categories?.find(category => category.check_list?.length);
+				}
 				this.loaded = true;
 			},
 		);

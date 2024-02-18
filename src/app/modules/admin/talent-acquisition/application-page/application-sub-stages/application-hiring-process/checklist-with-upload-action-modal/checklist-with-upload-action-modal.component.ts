@@ -42,7 +42,6 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			title: this.currentStage?.translations?.[this.currentLanguage]?.name || this.currentStage?.name,
 			isSubmitButtonShown: false,
 		};
-		this.loadCategories();
 	}
 	loadCategories() {
 		if (this.currentStage && this.currentStage?.categories && this.checklistValues) {
@@ -61,7 +60,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			}) || false;
 	}
 
-	loadChecklistValues(isUpdate = false): void {
+	loadChecklistValues(): void {
 		this.checklistActionService.getChecklistValues(this.application._id, this.currentStage?._id || '').subscribe(
 			(response: ChecklistResponse[]) => {
 				// Group by category Id to be able to direct access
@@ -72,9 +71,7 @@ export class ChecklistWithUploadModalComponent implements OnInit {
 			},
 			() => {},
 			() => {
-				if (!isUpdate) {
-					this.loadCategories();
-				}
+				this.loadCategories();
 				this.loaded = true;
 			},
 		);

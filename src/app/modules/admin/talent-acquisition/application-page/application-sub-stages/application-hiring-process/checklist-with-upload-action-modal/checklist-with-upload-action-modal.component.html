@@ -7,7 +7,7 @@
 						<hyr-no-results-found
 							label="others.no_form_found"
 							[withMinVH100]="false"
-							[noResultsFound]="!categories || showEmptyMessage"
+							[noResultsFound]="!categories || (showEmptyMessage && loaded)"
 						></hyr-no-results-found>
 					</div>
 					<div class="bg-primary-5 p-3 rounded-lg">
@@ -19,7 +19,7 @@
 										[currentStage]="currentStage"
 										[application]="application"
 										[checklistValues]="checklistValues[category._id]"
-										(checklistItemUpdated)="loadChecklistValues(true)"
+										(checklistItemUpdated)="loadChecklistValues()"
 										[jobPost]="jobPost"
 									></hyr-checklist-category>
 								</div>
