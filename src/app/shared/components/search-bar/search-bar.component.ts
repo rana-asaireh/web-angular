@@ -51,6 +51,7 @@ export class SearchBarComponent implements OnInit {
 		config: {
 			hideTopLabel: true,
 			classes: 'form-control-md',
+			isFilterField: true,
 		},
 		validation: { required: false },
 		value: this.queryValue || '',

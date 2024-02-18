@@ -42,6 +42,7 @@ export interface DynamicInput {
 }
 
 export interface DynamicInputConfigs {
+	isFilterField?: boolean;
 	mainHint?: string;
 	hideTopLabel?: boolean;
 	classes?: string;

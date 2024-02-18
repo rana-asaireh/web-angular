@@ -173,7 +173,7 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 		if (this.input.type !== CONTROLLER_TYPES.EMAIL) {
 			Object.assign(this.input.validation, { pattern: this.input.validation?.pattern || WILD_REGEX });
 		}
-		if (this.input?.searchable) {
+		if (this.input?.config?.isFilterField) {
 			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
 	}
