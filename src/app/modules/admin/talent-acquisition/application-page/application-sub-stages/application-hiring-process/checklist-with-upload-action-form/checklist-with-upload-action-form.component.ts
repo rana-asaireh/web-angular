@@ -36,7 +36,9 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.getStageToView();
-		this.loadData();
+		if (this.currentStage?._id) {
+			this.loadChecklistValues();
+		}
 		this.initRoles();
 	}
 
@@ -56,9 +58,6 @@ export class ChecklistWithUploadFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		this.loadData();
-	}
-	loadData(): void {
 		if (this.currentStage?._id) {
 			this.loadChecklistValues();
 		}
