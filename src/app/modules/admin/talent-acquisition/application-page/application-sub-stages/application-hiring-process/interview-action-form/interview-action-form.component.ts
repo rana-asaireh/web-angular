@@ -422,7 +422,6 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				max: 2000,
 			},
 			config: {
-				custom_error_msg: [''],
 				isReadOnly: !this.editableMode || this.isHiringManagerHasViewOnly,
 			},
 		});

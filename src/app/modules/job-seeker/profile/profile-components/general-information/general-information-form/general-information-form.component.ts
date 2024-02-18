@@ -54,7 +54,6 @@ export class GeneralInformationFormComponent implements OnInit {
 		placeholder: 'job_seeker.first_name',
 		config: {
 			custom_hint: 'job_seeker.name_hint',
-			custom_error_msg: [''],
 		},
 		validation: {
 			required: true,
@@ -78,7 +77,6 @@ export class GeneralInformationFormComponent implements OnInit {
 		placeholder: 'job_seeker.last_name',
 		config: {
 			custom_hint: 'job_seeker.name_hint',
-			custom_error_msg: [''],
 		},
 		validation: {
 			required: true,

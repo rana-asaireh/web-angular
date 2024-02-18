@@ -78,9 +78,6 @@ export class InputsGeneratorService extends InputBase<string> {
 				key: 'first_name',
 				value: '',
 				label: 'man_power_plan.first_name',
-				config: {
-					custom_error_msg: [''],
-				},
 				validation: {
 					required: true,
 					min: 2,
@@ -92,9 +89,6 @@ export class InputsGeneratorService extends InputBase<string> {
 				key: 'last_name',
 				value: '',
 				label: 'man_power_plan.last_name',
-				config: {
-					custom_error_msg: [''],
-				},
 				validation: {
 					required: true,
 					min: 2,

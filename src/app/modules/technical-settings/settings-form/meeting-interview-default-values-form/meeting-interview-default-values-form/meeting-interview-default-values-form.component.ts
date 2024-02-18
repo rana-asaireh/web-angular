@@ -25,9 +25,7 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 		key: 'link',
 		label: 'talent_acquisition.interview_link',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			custom_error_msg: [''],
-		},
+		config: {},
 		validations: {
 			pattern: URL_REGEX,
 		},
@@ -41,9 +39,7 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 		key: 'link',
 		label: 'talent_acquisition.interview_link',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			custom_error_msg: [''],
-		},
+		config: {},
 		validations: {
 			pattern: URL_REGEX,
 		},
@@ -57,9 +53,7 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 		key: 'link',
 		label: 'talent_acquisition.interview_link',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			custom_error_msg: [''],
-		},
+		config: {},
 		validations: {
 			pattern: URL_REGEX,
 		},
@@ -73,9 +67,7 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 		key: 'link',
 		label: 'talent_acquisition.interview_link',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			custom_error_msg: [''],
-		},
+		config: {},
 		validations: {
 			pattern: URL_REGEX,
 		},
@@ -89,9 +81,7 @@ export class MeetingInterviewDefaultValuesFormComponent implements OnInit, OnCha
 		key: 'link',
 		label: 'talent_acquisition.interview_link',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			custom_error_msg: [''],
-		},
+		config: {},
 		validations: {
 			pattern: URL_REGEX,
 		},

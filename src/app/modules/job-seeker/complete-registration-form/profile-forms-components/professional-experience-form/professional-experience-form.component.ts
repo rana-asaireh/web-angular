@@ -87,7 +87,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		placeholder: 'job_seeker.enter_job_title',
 		config: {
 			custom_hint: 'job_seeker.job_by_title_hint',
-			custom_error_msg: [''],
 		},
 		validation: {
 			required: true,

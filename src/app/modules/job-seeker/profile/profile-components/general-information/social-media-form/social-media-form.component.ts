@@ -53,7 +53,6 @@ export class SocialMediaFormComponent implements OnInit {
 			pattern: SOCIAL_MEDIA_REGEX.FACEBOOK,
 		},
 		config: {
-			custom_error_msg: [''],
 			hideTopLabel: true,
 			custom_hint: 'job_seeker.example_facebook_url',
 		},
@@ -70,7 +69,6 @@ export class SocialMediaFormComponent implements OnInit {
 			pattern: SOCIAL_MEDIA_REGEX.LINKEDIN,
 		},
 		config: {
-			custom_error_msg: [''],
 			hideTopLabel: true,
 			custom_hint: 'job_seeker.example_linked_in_url',
 		},
@@ -87,7 +85,6 @@ export class SocialMediaFormComponent implements OnInit {
 			pattern: SOCIAL_MEDIA_REGEX.TWITTER,
 		},
 		config: {
-			custom_error_msg: [''],
 			hideTopLabel: true,
 			custom_hint: 'job_seeker.example_twitter_url',
 		},
@@ -103,7 +100,6 @@ export class SocialMediaFormComponent implements OnInit {
 			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
 		},
 		config: {
-			custom_error_msg: [''],
 			hideTopLabel: true,
 			custom_hint: 'job_seeker.example_skype_url',
 		},

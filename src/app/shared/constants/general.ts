@@ -218,3 +218,6 @@ export const REMINDER_CATEGORY = {
 
 export const ALPHA_NUM_SPACE_REGEX = /^[a-zA-Z0-9أ-ي]+(?:\s[a-zA-Z0-9أ-ي]+)*$/;
 export const ALPHA_NUM_REGEX = /^[a-zA-Z0-9أ-ي]+$/;
+export const SKILL_REGEX = /^(?!.*\s{2})[\p{L}\p{N}\s+&()'.,!*#:_@’$;/-]+$/u;
+export const UNIVERSITY_REGEX = /^(?!.* {2})[\p{L}\p{N}\s.,+_/“”#;^'()"&.*:@’$|´\x93\x94-]+$/u;
+export const STUDY_MAJOR_REGEX = /^(?!.*\s{2})[\p{L}\p{N}\s\-&]+$/u;

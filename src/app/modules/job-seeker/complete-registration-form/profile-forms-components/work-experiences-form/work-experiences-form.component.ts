@@ -104,7 +104,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.completeRegistrationFormService.getFieldValidation('company', this.fields).exists || false,
 			'',
 			'',
-			{ custom_hint: 'job_seeker.company_hint', custom_error_msg: [''] },
+			{ custom_hint: 'job_seeker.company_hint' },
 			{ pattern: ALPHA_NUM_REGEX, min: 4, max: 100 },
 		);
 		this.job = this.schemaGeneratorService.generateSchema(
@@ -112,7 +112,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 			this.completeRegistrationFormService.getFieldValidation('job', this.fields).exists || false,
 			'',
 			'job_title',
-			{ custom_hint: 'job_seeker.job_hint', custom_error_msg: [''] },
+			{ custom_hint: 'job_seeker.job_hint' },
 			{ pattern: ALPHA_NUM_REGEX, min: 4, max: 100 },
 		);
 		this.sector = this.schemaGeneratorService.generateSchema(

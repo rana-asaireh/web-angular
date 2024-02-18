@@ -11,7 +11,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { ALPHA_NUM_REGEX, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { SKILL_REGEX, STUDY_MAJOR_REGEX, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DROPDOWN_VALUES_SECTIONS_ROUTES,
@@ -111,7 +111,15 @@ export class ListComponent implements OnInit, OnChanges {
 		this.isExpectedMonthlySalaryPercentageRanges =
 			this.apiPathsObject === apiPaths.admin.dropdownValues.expected_monthly_salary_percentage_ranges;
 		if (this.apiPathsObject === apiPaths.admin.dropdownValues.skills) {
-			this.initValidations();
+			this.initValidations(
+				{ pattern: SKILL_REGEX, min: 2, max: 100 },
+				{ custom_hint: 'validation.alpha_num_hint' },
+			);
+		} else if (this.apiPathsObject === apiPaths.admin.dropdownValues.studyMajors) {
+			this.initValidations(
+				{ pattern: STUDY_MAJOR_REGEX, min: 4, max: 100 },
+				{ custom_hint: 'validation.alpha_num_space_hint' },
+			);
 		}
 	}
 
@@ -123,16 +131,12 @@ export class ListComponent implements OnInit, OnChanges {
 		}
 	}
 
-	initValidations(): void {
-		this.nameValidations = {
-			pattern: ALPHA_NUM_REGEX,
-			min: 2,
-			max: 100,
-		};
-		this.nameConfig = {
-			custom_hint: 'validation.alpha_num_hint',
-			custom_error_msg: [''],
-		};
+	initValidations(
+		validation: { pattern: RegExp; min: number; max: number },
+		nameConfig: { custom_hint: string },
+	): void {
+		this.nameValidations = validation;
+		this.nameConfig = nameConfig;
 	}
 
 	loadItems(params?: { page: number }): void {
