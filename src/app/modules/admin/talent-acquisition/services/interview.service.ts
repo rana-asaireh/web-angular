@@ -40,11 +40,13 @@ export class InterviewService {
 					? 'talent_acquisition.accept_evaluation_result'
 					: 'talent_acquisition.reject_evaluation_result',
 			);
-			modalReference.componentInstance.body = this.translateService.instant(
-				status === EVALUATION_APPROVAL_STATUS.ACCEPTED
-					? 'talent_acquisition.accept_evaluation_result_msg'
-					: 'talent_acquisition.reject_evaluation_result_msg',
-			);
+			modalReference.componentInstance.body = `<div class="mb-2">  
+				${this.translateService.instant(
+					status === EVALUATION_APPROVAL_STATUS.ACCEPTED
+						? 'talent_acquisition.accept_evaluation_result_msg'
+						: 'talent_acquisition.reject_evaluation_result_msg',
+				)}
+			</div>`;
 			modalReference.componentInstance.inputs = [
 				{
 					key: 'reason',
