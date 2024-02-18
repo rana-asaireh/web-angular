@@ -14,7 +14,7 @@ import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
 import { Stage } from './stages.model';
-import { StatusHistory } from './job-post-item.model';
+import { SharedWith, StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
 import { DropdownItem } from './dropdown-list-item.model';
@@ -365,7 +365,19 @@ export interface JobPostGETModel {
 	external_shares?: ExternalShare[];
 	latest_status: StatusHistory;
 	job_extra_fields?: JobExtraFieldInput[];
-	comment?: string;
+	comment: {
+		_id: string;
+		by: {
+			first_name: string;
+			full_name: string;
+			last_name: string;
+			middle_name: string;
+			type: string;
+			_id: string;
+		};
+		body: string;
+		at: Date;
+	};
 	translations: {
 		[key in string]: { job_description: string; job_requirements: string; title: string };
 	};
@@ -380,6 +392,11 @@ export interface JobPostGETModel {
 	scoring_criteria_clone: SortingCriteriaModel[];
 	scoring_criteria_size: number;
 	closed_vacancies: number;
+	shared_with: SharedWith[];
+	requested_by: Admin;
+	published_by: Admin;
+	closed_by: Admin;
+	closing_date?: Date;
 }
 
 export interface JobPosts {
