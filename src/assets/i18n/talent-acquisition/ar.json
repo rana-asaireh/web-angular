@@ -497,7 +497,7 @@
         "confirm_remove_from_folder": "هل أنت متأكد أنك تريد إزالة هذا المرشح من المجلد الحالي؟",
         "job_seeker_removed_from_folder": "تمت إزالة الباحث عن عمل من المجلد بنجاح",
         "candidate_invited_successfully": "تمت دعوة المرشح بنجاح",
-        "waiting_to_be_handled": "يجب معالجة هذا العنصر بواسطة {{incharge}}",
+        "waiting_to_be_handled_v1": "يجب معالجة هذا العنصر بواسطة {{incharge}}",
         "first": "أول",
         "waiting_to_submit": "يجب إرسال هذا الحقل بواسطة {{incharge}}",
         "uploaded_date": "تاريخ الرفع",
