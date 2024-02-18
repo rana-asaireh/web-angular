@@ -229,8 +229,7 @@
 					*ngIf="!profile?.skills?.length"
 					class="d-flex flex-column h-100 w-100 justify-content-center align-items-center"
 				>
-					<i class="ri-equalizer-line text-primary mb-3 fs-20"></i>
-					<span class="text-color">{{ 'talent_acquisition.no_skills_available' | translate }}</span>
+					<hyr-no-data-available></hyr-no-data-available>
 				</div>
 			</div>
 		</div>
