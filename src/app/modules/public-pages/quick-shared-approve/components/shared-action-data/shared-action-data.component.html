@@ -1,12 +1,12 @@
 <div>
-	<div class="px-0 mb-3 mt-8" *ngIf="actionType === pageActions.JOB_REQUISITION_ACTION">
+	<div class="px-0" *ngIf="actionType === pageActions.JOB_REQUISITION_ACTION">
 		<hyr-shared-approve-job-info
 			[approver]="approver"
 			[jobPost]="jobPost"
 			[showJustLastOrgUnit]="showJustLastOrgUnit"
 		></hyr-shared-approve-job-info>
 	</div>
-	<div class="pb-3 px-0 mb-3 mt-8" *ngIf="actionType === pageActions.INTERVIEW_ACTION">
+	<div class="px-0" *ngIf="actionType === pageActions.INTERVIEW_ACTION">
 		<hyr-shared-approve-interview
 			[jobItem]="jobItem"
 			[interview]="interview"
@@ -23,7 +23,7 @@
 		</hyr-shared-approve-interview>
 	</div>
 	<div *ngIf="actionType === pageActions.APPROVER_OFFER_ACTION || actionType === pageActions.CANDIDATE_OFFER_ACTION">
-		<div class="d-flex flex-wrap flex-lg-nowrap no-gutters gap-2 px-0">
+		<div class="d-flex flex-wrap flex-lg-nowrap mx-n3 px-0">
 			<hyr-shared-approve-offer-info
 				[offer]="offer"
 				[currentStageName]="currentStageName"
@@ -55,7 +55,7 @@
 		</ng-container>
 	</div>
 </div>
-<div class="px-0 pb-2" *ngIf="actionType === pageActions.PROFILE_ACTION">
+<div class="px-0" *ngIf="actionType === pageActions.PROFILE_ACTION">
 	<hyr-shared-approve-profile-info
 		[jobApplication]="jobItem"
 		[currentLang]="language"

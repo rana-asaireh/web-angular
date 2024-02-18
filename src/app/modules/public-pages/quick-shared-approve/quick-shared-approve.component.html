@@ -1,4 +1,4 @@
-<div class="container p-5 text-left">
+<div class="py-5 text-left">
 	<div *ngIf="invalidStage">
 		<span class="w-100 text-center fs-20">{{ 'talent_acquisition.you_cant_submit_feedback_now' | translate }}</span>
 	</div>
@@ -34,7 +34,7 @@
 		</span>
 	</div>
 	<div
-		class="d-flex justify-content-end mt-2"
+		class="d-flex justify-content-end mt-3"
 		*ngIf="
 			showPublicAction &&
 			actionType === PUBLIC_PAGE_ACTIONS.PROFILE_ACTION &&
@@ -43,13 +43,13 @@
 	>
 		<hyr-button
 			label="talent_acquisition.view_profile_and_take_action"
-			classes="btn-outline-primary"
+			size="btn-lg"
 			(click)="viewProfileAndTakeAction()"
 		>
 		</hyr-button>
 	</div>
 	<div
-		class="gap-1 d-flex justify-content-end mt-2"
+		class="gap-1 d-flex justify-content-end mt-3"
 		*ngIf="
 			showPublicAction &&
 			actionType !== PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION &&
@@ -67,7 +67,6 @@
 		</hyr-button>
 		<hyr-button
 			label="others.accept"
-			size="btn-lg"
 			[disabled]="isActionButtonDisabled"
 			(clicked)="openActionModal(actionType, true)"
 			size="btn-lg"

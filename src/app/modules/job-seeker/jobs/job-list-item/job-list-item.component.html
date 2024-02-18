@@ -143,7 +143,7 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="w-100 d-flex align-items-center">
+		<div class="w-100 d-flex align-items-center gap-1">
 			<hyr-button
 				type="btn-outline-dark"
 				icon="ri-share-forward-line"
@@ -157,7 +157,6 @@
 				[icon]="isApplied ? 'ri-checkbox-circle-fill' : ''"
 				[type]="isApplied ? 'btn-secondary' : 'btn-primary'"
 				[routerLink]="'/jobs/details/' + jobPost._id"
-				class="mx-2"
 			>
 			</hyr-button>
 
