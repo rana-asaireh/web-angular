@@ -41,7 +41,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		true,
 		'',
 		'',
-		{ custom_hint: 'job_seeker.company_hint', custom_error_msg: [''] },
+		{ custom_hint: 'job_seeker.company_hint' },
 		{ pattern: ALPHA_NUM_REGEX, min: 4, max: 100 },
 	);
 	job = this.schemaGeneratorService.generateSchema(
@@ -49,7 +49,7 @@ export class WorkExperiencesFormComponent implements OnInit, OnChanges {
 		true,
 		'',
 		'',
-		{ custom_hint: 'job_seeker.job_hint', custom_error_msg: [''] },
+		{ custom_hint: 'job_seeker.job_hint' },
 		{ pattern: ALPHA_NUM_REGEX, min: 4, max: 100 },
 	);
 	sector = this.schemaGeneratorService.generateSchema('sector');

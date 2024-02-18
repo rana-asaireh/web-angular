@@ -36,9 +36,6 @@ export class ZoomSettingsComponent implements OnChanges {
 		key: 'zoom_api_link',
 		label: 'technical_settings.zoom_api_link',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-		config: {
-			custom_error_msg: [''],
-		},
 		validations: {
 			pattern: URL_REGEX,
 			exists: true,
