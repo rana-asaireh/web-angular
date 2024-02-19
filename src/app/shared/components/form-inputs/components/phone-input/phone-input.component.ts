@@ -35,7 +35,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 	@ViewChild('containerDiv') private containerDiv!: ElementRef;
 	private privateIntlTelInput!: intlTelInput.Plugin;
 	MAX_FIELD_LENGTH = 16;
-	invalidNumber = false;
+	validNumber = true;
 
 	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
@@ -145,9 +145,9 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 	}
 
 	isValidNumber() {
-		this.invalidNumber = false;
-		if (!this.privateIntlTelInput.isValidNumber()) {
-			this.invalidNumber = true;
+		this.validNumber = true;
+		if (this.form.controls[this.input.key].value && !this.privateIntlTelInput.isValidNumber()) {
+			this.validNumber = false;
 			this.form.controls[this.input.key].setErrors({ invalidPhoneNumber: true });
 		}
 	}

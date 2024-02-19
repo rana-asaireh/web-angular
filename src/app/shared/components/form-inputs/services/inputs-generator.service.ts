@@ -20,7 +20,7 @@ export class InputsGeneratorService extends InputBase<string> {
 	generateValidators(input: InputBase<any>): ValidatorFn[] {
 		const validators: ValidatorFn[] = [];
 
-		if (input?.validation?.required) {
+		if (input?.validation?.required || input?.validation?.exists) {
 			validators.push(Validators.required);
 		}
 		if (input?.validation?.min && input?.type !== 'number') {
