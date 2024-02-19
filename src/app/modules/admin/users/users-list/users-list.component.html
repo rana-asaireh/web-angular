@@ -120,7 +120,10 @@
 							</span>
 						</div>
 					</div>
-					<div class="row user-roles" *ngIf="!isSiteManager && user.admin_org_structures && user.admin_org_structures.length">
+					<div
+						class="row user-roles"
+						*ngIf="!isSiteManager && user.admin_org_structures && user.admin_org_structures.length"
+					>
 						<div class="col-12 user-roles-title">
 							{{ 'settings.admin.users.org_structures_title' | translate }}
 						</div>

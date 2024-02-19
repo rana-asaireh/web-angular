@@ -1441,7 +1441,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${interviewers_list}',
 				value:
-					this.application?.interview?.interviewers.map(obj => obj?.interviewer?.full_name).join(' , ') || '',
+					this.application?.interview?.interviewers?.map(obj => obj?.interviewer?.full_name).join(' , ') ||
+					'',
 			},
 		];
 

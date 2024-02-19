@@ -24,6 +24,7 @@ export class MyJobsV2Component implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	myJobsSchema = [...myJobsSchema];
+	isMyJobsUpdated = false;
 
 	constructor(
 		private jobsService: JobsService,
@@ -45,6 +46,7 @@ export class MyJobsV2Component implements OnInit {
 	}
 
 	loadMyJobs(page: number): void {
+		this.isMyJobsUpdated = !this.isMyJobsUpdated;
 		this.params = {
 			...this.activatedRoute.snapshot.queryParams,
 			page,

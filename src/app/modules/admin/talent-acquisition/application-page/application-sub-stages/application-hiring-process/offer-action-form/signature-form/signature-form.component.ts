@@ -13,6 +13,7 @@ export class SignatureFormComponent implements OnInit {
 	@Input() controlName = '';
 	@Input() publicActionId!: string;
 	signatureImage!: DynamicInput;
+	@Input() isInitialSignatureRequired = false;
 	constructor() {}
 
 	ngOnInit(): void {

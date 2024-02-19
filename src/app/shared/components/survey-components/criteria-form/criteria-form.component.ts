@@ -25,7 +25,7 @@ import { Checkbox } from '@shared/components/form-inputs/components/checkbox/che
 })
 export class CriteriaFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
-	@Input() criteriaFormItem = { _id: '', name: '' };
+	@Input() criteriaFormItem = { _id: '', name: '', display_name: '' };
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() evaluationFormDetails: any;
 	@Input() action = 'create';

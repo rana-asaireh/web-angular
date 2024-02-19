@@ -1225,9 +1225,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isAssessmentActionVisible &&
 			((this.isAssessmentActionVisible && this.assessmentEditMode) ||
 				(this.hasActiveAssessment &&
-					[SUBMISSION_STATUS.PENDING, SUBMISSION_STATUS.REJECTED, SUBMISSION_STATUS.COMPLETED].includes(
-						this.activeAssessment?.status || '',
-					)))
+					[
+						SUBMISSION_STATUS.PENDING,
+						SUBMISSION_STATUS.REJECTED,
+						SUBMISSION_STATUS.COMPLETED,
+						SUBMISSION_STATUS.INCOMPLETE,
+					].includes(this.activeAssessment?.status || '')))
 		);
 	}
 	resetInterviewToDefault(): void {

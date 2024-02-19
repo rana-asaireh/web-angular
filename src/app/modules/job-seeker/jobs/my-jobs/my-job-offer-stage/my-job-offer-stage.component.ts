@@ -1,10 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ApplicationDetailService } from '../../../../admin/talent-acquisition/application-page/application-detail.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant, JobOffer } from '@shared/models/applicant';
-import { SharedOffersModel } from '@shared/models/shared-offers.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { apiPaths } from '@shared/api-paths';
@@ -33,11 +32,9 @@ export class MyJobOfferStageComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	@ViewChild('reasonModal') reasonModal: any;
 	@Output() offerUpdated = new EventEmitter();
-	sharedOffersList!: SharedOffersModel[];
 	isOfferActionButtonShown = true;
 	activeOffer: JobOffer | undefined;
 	stageName = '';
-	acceptOfferModalReference: NgbModalRef | null = null;
 	modalConfigInput = {
 		labels: {
 			modalTitle: 'talent_acquisition.reject_offer',

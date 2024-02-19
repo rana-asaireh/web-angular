@@ -898,9 +898,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	changeLanguage(language: string): void {
 		if (language !== this.defaultLanguage) {
-			this.form.get('title')?.clearValidators();
+			this.form.get('title')?.setValidators(Validators.maxLength(256));
 		} else {
-			this.form.get('title')?.setValidators(Validators.required);
+			this.form.get('title')?.setValidators([Validators.required, Validators.maxLength(256)]);
 		}
 		this.form.get('title')?.updateValueAndValidity();
 		this.generateTranslations();

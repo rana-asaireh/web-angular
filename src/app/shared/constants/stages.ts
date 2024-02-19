@@ -200,4 +200,5 @@ export const SUBMISSION_STATUS = {
 	REJECTED: 'rejected',
 	STARTED: 'started',
 	COMPLETED: 'completed',
+	INCOMPLETE: 'incomplete',
 };
