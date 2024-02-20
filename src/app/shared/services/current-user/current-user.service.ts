@@ -350,13 +350,13 @@ export class CurrentUserService {
 				}
 			case USER_TYPES.JOB_SEEKER:
 				if (this.isProfileCompleted()) {
-					return '/job-seeker/profile';
+					return 'job-seeker/profile';
 				} else {
 					if (this.getRegistrationForm()) {
-						return this.showDynamicRegistrationForm() ? '/auth/job-seeker' : '/auth/complete-registration';
+						return this.showDynamicRegistrationForm() ? 'auth/job-seeker' : 'auth/complete-registration';
 					} else {
 						// show registration forms list to select from in case upload CV
-						return '/auth/registration-forms-list';
+						return 'auth/registration-forms-list';
 					}
 				}
 			case USER_TYPES.AGENCY:
