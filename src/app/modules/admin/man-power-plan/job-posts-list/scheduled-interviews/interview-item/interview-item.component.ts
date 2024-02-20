@@ -224,7 +224,6 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			{
 				key: INTERVIEWS_ACTION.REJECT,
 				label: 'talent_acquisition.reject',
-				type: 'btn-pink-light',
 				icon: 'ri-close-circle-fill',
 				color: 'text-danger',
 				disabled: false,

@@ -65,7 +65,7 @@
 										[ngbTooltip]="
 											action.popover && !canFillEvaluation ? '' : (action.label | translate)
 										"
-										[type]="action?.type || 'btn-outline-dark'"
+										type="btn-outline-dark-primary"
 										[disabled]="action.disabled"
 										(clicked)="performAction(action.key)"
 									>
