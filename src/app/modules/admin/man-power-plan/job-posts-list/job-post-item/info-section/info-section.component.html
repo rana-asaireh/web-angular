@@ -21,7 +21,7 @@
 				[reason]="jobPost?.site_manager_approval?.status?.reason"
 				[isSiteManager]="true"
 			></hyr-job-post-pretty-status>
-			<span class="text-danger" *ngIf="!status; else pending">
+			<span class="text-danger text-capitalize" *ngIf="!status; else pending">
 				{{ 'man_power_plan.not_requested' | translate }}
 			</span>
 			<ng-template #pending>
