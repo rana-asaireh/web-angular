@@ -237,7 +237,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			},
 			{
 				key: INTERVIEWS_ACTION.ACCEPT,
-				label: 'talent_acquisition.reject',
+				label: 'talent_acquisition.accept',
 				icon: 'ri-checkbox-circle-fill',
 				color: 'text-success',
 				disabled: false,
