@@ -29,10 +29,14 @@ export class InterviewActionDetailsComponent implements OnInit {
 
 	setupMessages(): void {
 		this.acceptedMessage = this.isAdmin
-			? this.translate.instant('job_seeker.accepted_this_interview')
-			: this.translate.instant('job_seeker.accepted_interview');
+			? this.translate.instant('job_seeker.accepted_this_interview_v1', {
+					name: this.interview?.details?.response?.by?.name,
+			  })
+			: this.translate.instant('job_seeker.accepted_interview_v1');
 		this.rejectedMessage = this.isAdmin
-			? this.translate.instant('job_seeker.rejected_this_interview')
-			: this.translate.instant('job_seeker.rejected_interview');
+			? this.translate.instant('job_seeker.rejected_this_interview_v1', {
+					name: this.interview?.details?.response?.by?.name,
+			  })
+			: this.translate.instant('job_seeker.rejected_interview_v1');
 	}
 }

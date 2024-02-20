@@ -270,6 +270,10 @@
         "the_assessment_time_has_ended_and_your_status_is_incomplete": "لقد انتهى وقت الاختبار، وحالتك غير مكتملة",
         "start_assessment": "ابدء الاختبار",
         "assessment_started_successfully": "بدأ الاختبار بنجاح",
-        "question_submitted_successfully": "تم إرسال السؤال بنجاح"
+        "question_submitted_successfully": "تم إرسال السؤال بنجاح",
+        "accepted_this_interview_v1": "تم قبول هذه المقابلة من قبل {{name}}",
+        "rejected_this_interview_v1": "تم رفض هذه المقابلة من قبل {{name}}",
+        "accepted_interview_v1": "المقابلة مقبولة",
+        "rejected_interview_v1": "المقابلة مرفوضة"
     }
 }
