@@ -5,12 +5,10 @@ import { BehaviorSubject } from 'rxjs';
 	providedIn: 'root',
 })
 export class BulkFeedbackService {
-	private updateJobDetailsObservable = new BehaviorSubject<boolean>(false);
+	private updateJobDetailsObservable = new BehaviorSubject<string>('');
 	updateJobDetailsObservable$ = this.updateJobDetailsObservable.asObservable();
 
-	constructor() {}
-
-	updateJobDetails(value: boolean): void {
-		this.updateJobDetailsObservable.next(value);
+	updateJobDetails(jobPostId: string): void {
+		this.updateJobDetailsObservable.next(jobPostId);
 	}
 }

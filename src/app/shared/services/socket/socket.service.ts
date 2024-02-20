@@ -4,6 +4,8 @@ import { io, Socket } from 'socket.io-client';
 import { environment } from 'src/environments/environment';
 import { NotificationsService } from '../notifications/notifications.service';
 import { BulkFeedbackService } from '../bullk-feedback/bulk-feedback.service';
+import { SocketData } from '@shared/models/socket.model';
+import { SOCKET_CHANNELS } from '@shared/constants/socket';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,11 +29,11 @@ export class SocketService {
 				},
 				transports: ['websocket'],
 			});
-			this.socket.on('notification', () => {
+			this.socket.on(SOCKET_CHANNELS.NOTIFICATION, () => {
 				this.notificationService.loadNotifications();
 			});
-			this.socket.on('internals', () => {
-				this.bulkFeedbackService.updateJobDetails(true);
+			this.socket.on(SOCKET_CHANNELS.INTERNALS, (socketData: SocketData) => {
+				this.bulkFeedbackService.updateJobDetails(socketData.message_content.job_post_id);
 			});
 		}
 	}
