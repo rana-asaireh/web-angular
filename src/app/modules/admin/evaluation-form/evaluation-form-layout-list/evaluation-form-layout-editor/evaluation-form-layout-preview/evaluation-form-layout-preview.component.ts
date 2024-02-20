@@ -93,7 +93,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				? this.scoreFullMark
 				: DEFAULT_EVALUATION_FORM_SCORE;
 			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
-			console.log(settings.company_name, this.candidateName, this.candidate_reference_no);
 			this.content = this.content
 				.replace(
 					/\$\{company_name\}/g,
@@ -128,7 +127,6 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 					this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
 				});
 			}
-			console.log(this.content);
 			this.hideQuestionWeight =
 				!this.isApproverView &&
 				settings.hide_evaluation_question_weight &&
