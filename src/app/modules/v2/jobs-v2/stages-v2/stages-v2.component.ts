@@ -163,8 +163,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 				}
 			});
 		});
-		// refresh the stages
-		this.updateJobDetails();
+		this.initializeUpdateJobDetailsListener();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getWebsiteSettings();
 	}
@@ -455,7 +454,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		});
 	}
 
-	updateJobDetails() {
+	initializeUpdateJobDetailsListener() {
 		this.socketSubscription = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe(
 			(jobPostId: String) => {
 				if (this.jobId === jobPostId) {
