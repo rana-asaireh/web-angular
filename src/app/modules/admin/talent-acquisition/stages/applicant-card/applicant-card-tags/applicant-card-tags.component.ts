@@ -22,6 +22,7 @@ export class ApplicantCardTagsComponent {
 	isTagSubmitButtonDisabled = false;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+
 	constructor(
 		private modalService: NgbModal,
 		private translateService: TranslateService,
@@ -33,8 +34,8 @@ export class ApplicantCardTagsComponent {
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 	}
 
-	confirmRemoveTag(index: number): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
+	showConfirmRemoveTagModal(index: number): void {
+		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.body = this.translateService.instant(
 			`talent_acquisition.are_you_sure_want_to_remove_this_tag`,
 		);
@@ -51,15 +52,15 @@ export class ApplicantCardTagsComponent {
 			() => {},
 		);
 	}
-	generateTags($event: any): void {
+	generateTags($event: { tags: (string | { label: string })[] }): void {
 		this.isTagSubmitButtonDisabled = true;
 		const tags = this.tagsService.generateTags($event);
 		this.submitTags(tags);
 	}
 
-	submitTags(tags: any): void {
+	submitTags(tags: Tag[]): void {
 		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe(
-			(data: any) => {
+			data => {
 				this.formatTags(data);
 				this.isTagSubmitButtonDisabled = false;
 				this.closeModal();
@@ -69,9 +70,11 @@ export class ApplicantCardTagsComponent {
 			},
 		);
 	}
+
 	closeModal(): void {
 		this.modalService.dismissAll();
 	}
+
 	formatTags(tagsToFormat: Tag[]): void {
 		this.jobseeker.tags = tagsToFormat.map((tag: Tag) => {
 			return {

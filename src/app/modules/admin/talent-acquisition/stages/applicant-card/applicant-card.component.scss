@@ -3,23 +3,6 @@
 	height: 161px;
 }
 
-.delete-btn::after {
-	top: 0;
-	content: '';
-	height: 100%;
-	border-color: #e5e5e5;
-	left: 0;
-	position: absolute;
-	border-style: solid;
-	margin: 0;
-	border-width: 0px 0px 0px 1px;
-}
-:host-context([dir='rtl']) {
-	.delete-btn::after {
-		left: unset;
-		right: 0;
-	}
-}
 @media (min-width: $lg) {
 	.current-stage-container {
 		max-width: 100px;

@@ -1,19 +1,16 @@
 <hyr-primary-card-wrapper [withPadding]="false" headerBackground="bg-body">
 	<ng-template #headerTemplate>
-		<div class="d-flex justify-content-between w-100 gap-2 no-gutters">
-			<div class="d-flex justify-content-end col-auto flex-grow-1">
-				<hyr-applicant-actions-list
-					*ngIf="applicantObject && websiteSettings"
-					[applicantData]="applicantObject"
-					[actions]="actions"
-					[websiteSettings]="websiteSettings"
-					(tagsAdded)="tagsAdded.emit($event)"
-					(removedFromFolder)="removedFromFolder.emit()"
-					(movedToInternalDatabase)="movedToInternalDatabase.emit()"
-					size="btn-md"
-					(applicationUpdated)="applicationUpdated.emit()"
-				></hyr-applicant-actions-list>
-			</div>
+		<div class="d-flex justify-content-end w-100 gap-2 no-gutters">
+			<hyr-applicant-actions-list
+				*ngIf="applicant && websiteSettings"
+				[applicantData]="applicant"
+				[actions]="actions"
+				[websiteSettings]="websiteSettings"
+				(tagsAdded)="tagsAdded.emit($event)"
+				(removedFromFolder)="removedFromFolder.emit()"
+				(movedToInternalDatabase)="movedToInternalDatabase.emit()"
+				(applicationUpdated)="applicationUpdated.emit()"
+			></hyr-applicant-actions-list>
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>

@@ -128,7 +128,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	submitTags(tags: any): void {
 		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe(
-			(data: any) => {
+			data => {
 				this.formatTags(data);
 				this.isTagSubmitButtonDisabled = false;
 				this.closeModal();

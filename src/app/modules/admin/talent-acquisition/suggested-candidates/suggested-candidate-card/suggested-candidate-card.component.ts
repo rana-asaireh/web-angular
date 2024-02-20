@@ -18,7 +18,7 @@ export class SuggestedCandidateCardComponent implements OnInit {
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
 	@Output() applicationUpdated = new EventEmitter<any>();
-	applicantObject: any;
+	applicant?: any;
 	numberOfSkillsToShow = 3;
 	actions = [
 		'rate_applicant',
@@ -36,8 +36,12 @@ export class SuggestedCandidateCardComponent implements OnInit {
 		'remove_candidate_from_blacklist',
 	];
 	defaultCurrency?: string;
-	constructor() {}
-	generateApplicantObject(profile: JobSeeker): any {
+	generateApplicantObject(
+		profile: JobSeeker,
+	): {
+		_id: string;
+		jobseeker: JobSeeker;
+	} {
 		return {
 			_id: profile?._id,
 			jobseeker: profile,
@@ -45,7 +49,7 @@ export class SuggestedCandidateCardComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.applicantObject = this.generateApplicantObject(this.profile);
+		this.applicant = this.generateApplicantObject(this.profile);
 		this.defaultCurrency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
 	}
 }

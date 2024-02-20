@@ -39,7 +39,6 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
-import { buttonSize } from '@shared/models/button.model';
 import { getAlpha } from '@shared/utilities/url';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -70,7 +69,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	@Input() actions: string[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
-	@Input() size: buttonSize = 'btn-sm';
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() applicationUpdated = new EventEmitter<{ actionName: string } | undefined>();
