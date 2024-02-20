@@ -38,27 +38,5 @@
 			}}</span>
 		</div>
 	</div>
-	<div *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.ONLINE">
-		<label class="font-weight-bolder"> {{ 'talent_acquisition.interview_link' | translate }}: </label>
-		<div>
-			<a [href]="interviewLink" class="text-underlined" target="_blank">
-				{{ 'talent_acquisition.click_here' | translate }}
-			</a>
-		</div>
-	</div>
-	<div *ngIf="interview?.details?.type === INTERVIEW_CHANNEL.FACE_TO_FACE" class="d-flex">
-		<label class="mr-1"> {{ 'talent_acquisition.interview_venue' | translate }}: </label>
-
-		<div *ngIf="interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE">
-			<span *ngIf="!interviewLocation">{{ interview.details.address }}</span>
-			<span *ngIf="interviewLocation && !interviewLocation.show_on_map">{{ interviewLocation.address }}</span>
-			<a
-				*ngIf="interviewLocation && interviewLocation.show_on_map"
-				class="text-primary text-decoration-underline-hover cursor-pointer text-underlined"
-				(click)="locationsService.openLocationOnMap(interviewLocation)"
-			>
-				{{ 'talent_acquisition.click_here' | translate }}
-			</a>
-		</div>
-	</div>
+	<hyr-interview-types-with-icon [interview]="interview"></hyr-interview-types-with-icon>
 </div>
