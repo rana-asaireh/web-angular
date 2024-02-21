@@ -148,7 +148,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			schema.fields.forEach(field => {
 				if (field.children?.length) {
 					field.children.forEach(childField => {
-						if (childField && childField.dataSource) {
+						if (this.canEdit && childField && childField.dataSource) {
 							this.schemaUtils?.dataSource?.[childField.dataSource](childField);
 						}
 						this.addDependencies(childField);
@@ -166,7 +166,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 						}
 					});
 				} else {
-					if (field && field.dataSource) {
+					if (this.canEdit && field && field.dataSource) {
 						this.schemaUtils?.dataSource?.[field.dataSource](field);
 					}
 					this.addDependencies(field);
