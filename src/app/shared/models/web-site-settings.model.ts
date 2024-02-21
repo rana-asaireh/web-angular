@@ -71,6 +71,7 @@ export interface WebsiteSettings {
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
+	evaluation_form_refill: boolean;
 	stage_templates_enabled: boolean;
 	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;

@@ -132,6 +132,13 @@
 					></hyr-dynamic-input-painter>
 				</div>
 				<div class="my-3 d-flex">
+					<hyr-dynamic-input-painter
+						*ngIf="formGroup.value.interview_evaluation_approval_enabled"
+						[inputData]="evaluationFormRefillEnabled"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
+				</div>
+				<div class="my-3 d-flex">
 					<hyr-dynamic-input-painter [inputData]="canFillEvaluationBeforeTime" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
 				</div>
