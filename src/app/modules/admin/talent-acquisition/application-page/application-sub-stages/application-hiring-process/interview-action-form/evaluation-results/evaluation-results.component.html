@@ -48,6 +48,22 @@
 				></hyr-button>
 
 				<hyr-button
+					*ngIf="canViewEvaluation && evaluationResult.version > 1"
+					label="talent_acquisition.view_evaluation_form_history"
+					classes="btn-sm btn-outline-primary fs-13"
+					(clicked)="
+						evaluationResultsService.viewEvaluationForm(
+							evaluationResult,
+							true,
+							true,
+							evaluationFormLayoutContent,
+							application,
+							interviewers,
+							interview
+						)
+					"
+				></hyr-button>
+				<hyr-button
 					*ngIf="canViewEvaluation && evaluationResult.score && evaluationResult.submitted"
 					label="talent_acquisition.view_evaluation_form"
 					classes="btn-sm btn-outline-primary fs-13"

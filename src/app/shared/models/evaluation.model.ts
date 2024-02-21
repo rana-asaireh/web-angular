@@ -10,4 +10,5 @@ export interface Evaluation {
 	created_at: Date;
 	updated_at: Date;
 	show_comment: boolean;
+	version: number;
 }

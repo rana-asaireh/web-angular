@@ -31,6 +31,7 @@ export class EvaluationResultsComponent implements OnInit {
 	averageScore = 0;
 	scoreFullMark = 5;
 	evaluationFormLayoutContent = '';
+	isRefillEvaluationEnabled = false;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
@@ -64,6 +65,7 @@ export class EvaluationResultsComponent implements OnInit {
 	loadWebsiteSetting(): void {
 		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.scoreFullMark = data.evaluation_form_score;
+			this.isRefillEvaluationEnabled = data.evaluation_form_refill_enabled;
 		});
 	}
 
