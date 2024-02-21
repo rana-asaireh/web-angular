@@ -1,7 +1,7 @@
 {
     "talent_acquisition": {
         "you_want_to_refill_this_evaluation_form": "هل أنت متأكد أنك تريد إعادة تعبئة هذا النموذج التقييم؟",
-        "refill" : "Refill Evaluations",
+        "refill" : "طلب إعادة تعبئة النماذج",
         "evaluation_form_history" : "تاريخ نموذج التقييم",
         "no_feeds_available" :"لا تتوفر تعليقات حالياً",
         "move_to_previous_application" : "الذهاب إلى طلب الوظيفة السابقة",
