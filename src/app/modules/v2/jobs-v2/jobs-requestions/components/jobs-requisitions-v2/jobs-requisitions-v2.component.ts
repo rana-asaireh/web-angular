@@ -31,7 +31,6 @@ import { Option } from '@shared/components/form-inputs/input-base';
 	styleUrls: ['./jobs-requisitions-v2.component.scss'],
 })
 export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
-	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: JobPostList | undefined = undefined;
