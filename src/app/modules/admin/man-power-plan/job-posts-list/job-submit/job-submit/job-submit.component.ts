@@ -218,6 +218,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 										this.isDisabled = !!(
 											this.currentUserService.isHiringManager() &&
 											!this.currentUserService.isSuperAdmin() &&
+											!this.currentUserService.isSiteEmployer() &&
 											!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
 											(!websiteSettings?.edit_job_on_request ||
 												this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
@@ -315,6 +316,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
 			const formData = this.form.getRawValue();
+			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
+				formData.internalHiring = 'both';
+			}
 			this.generateTranslations();
 
 			if (extraData?.comment) {

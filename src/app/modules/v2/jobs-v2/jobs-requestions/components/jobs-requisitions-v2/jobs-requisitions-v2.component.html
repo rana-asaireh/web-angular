@@ -1,40 +1,3 @@
-<hyr-offcanvas-wrapper
-	[offcanvasSchema]="canvasSchema"
-	(offcanvasClicked)="isDetailsOpen = false"
-	[isCanvasOpen]="isDetailsOpen"
-	size="canvas-md"
-	[isFooterShown]="true"
->
-	<ng-template #itemTemplate>
-		<hyr-job-post-details
-			*ngIf="selectedJobPost"
-			[jobPost]="selectedJobPost"
-			[userOrgStructures]="userOrgStructures"
-		></hyr-job-post-details>
-	</ng-template>
-	<ng-template #footerTemplate>
-		<div class="d-flex gap-1 justify-content-end">
-			<hyr-button
-				type="btn-danger"
-				label="man_power_plan.delete"
-				(clicked)="deleteJobPostItem(selectedJobPost._id)"
-				*ngIf="canDelete"
-			></hyr-button>
-			<hyr-main-job-post-action
-				[jobPost]="selectedJobPost"
-				[websiteSettings]="websiteSettings"
-				(editJobPostItem)="openJobPostSubmit($event.jobPost._id, $event.requestJob)"
-				(jobPostUpdated)="jobPostUpdated()"
-			></hyr-main-job-post-action>
-			<hyr-button
-				type="btn-primary"
-				label="man_power_plan.edit_vacancy"
-				(clicked)="openJobPostSubmit(selectedJobPost._id, false)"
-				*ngIf="canUpdate"
-			></hyr-button>
-		</div>
-	</ng-template>
-</hyr-offcanvas-wrapper>
 <div class="col-md-12 p-0">
 	<hyr-page-header-wrapper
 		[canShowFilter]="true"
@@ -48,8 +11,8 @@
 		class="w-100"
 	>
 		<ng-template #item>
-			<div class="d-flex flex-wrap align-items-center gap-1 no-gutters">
-				<div class="dropdownsizeAlignment">
+			<div class="d-flex flex-wrap align-items-center gap-1 no-gutters w-lg-100">
+				<div class="dropdownsizeAlignment w-lg-100">
 					<hyr-form-input
 						*ngIf="type === 'job_requisitions'"
 						[input]="jobRequisitionType"
@@ -58,7 +21,7 @@
 						(dropdownChanged)="jobRequisitionTypeChange($event)"
 					></hyr-form-input>
 				</div>
-				<hyr-job-post-import (importedJobs)="loadPosts()" class="col-12 col-sm-auto"></hyr-job-post-import>
+				<hyr-job-post-import (importedJobs)="loadPosts()" class="w-lg-100"></hyr-job-post-import>
 			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>
@@ -88,21 +51,34 @@
 	<div *ngFor="let jobPost of jobPostList?.docs" class="mb-2">
 		<hyr-primary-card-wrapper [withPadding]="false">
 			<ng-template #headerTemplate>
-				<div class="d-flex no-gutters w-100">
-					<div class="d-flex flex-column col">
-						<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
-						<div
-							class="fs-17 text-truncate-sm-one-line tooltip-sm-none word-break-all w-100 text-capitalize text-left"
-						>
+				<div class="d-flex align-items-baseline align-items-xl-center no-gutters w-100 gap-2">
+					<div
+						class="d-flex flex-wrap flex-sm-nowrap align-items-baseline align-items-xl-center col-xl row-gap-1"
+					>
+						<div class="d-flex text-color mr-1"><span>#</span>{{ jobPost?.job_post_number }}</div>
+						<div class="fs-17 w-100 text-capitalize text-left font-weight-bold">
 							<span
+								class="text-truncate-sm-one-line tooltip-sm-none word-break-all fit-width-content"
 								[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
 							>
 								{{ jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title }}
 							</span>
 						</div>
 					</div>
-					<div class="d-flex flex-column col row-gap-1 text-left align-items-end">
-						<div class="d-flex gap-1" *ngIf="!isLoading">
+					<div
+						class="d-flex flex-wrap-reverse align-items-center justify-content-end col-xl-auto gap-1 w-lg-100 no-gutters text-left"
+					>
+						<hyr-job-post-pretty-status
+							class="d-flex justify-content-end col-12 col-xl-auto"
+							[status]="jobPost?.latest_status?.status"
+							[showInRow]="true"
+							[reason]="
+								jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_REJECTED
+									? jobPost?.latest_status?.reason
+									: ''
+							"
+						></hyr-job-post-pretty-status>
+						<div class="d-flex flex-wrap-reverse no-gutters gap-1" *ngIf="!isLoading">
 							<hyr-main-job-post-action
 								class="d-none d-lg-block"
 								[jobPost]="jobPost"
@@ -111,21 +87,13 @@
 								(jobPostUpdated)="jobPostUpdated()"
 							></hyr-main-job-post-action>
 							<hyr-job-actions
+								class="col-auto"
 								[jobPost]="jobPost"
 								[type]="type"
 								[received]="received"
 								[websiteSettings]="websiteSettings"
 								(clickedAction)="clickedAction($event)"
 							></hyr-job-actions>
-						</div>
-
-						<div
-							class="d-flex flex-wrap align-items-center gap-1 justify-content-end w-100 align-self-baseline"
-						>
-							<hyr-job-post-pretty-status
-								[status]="jobPost?.latest_status?.status"
-								[showInRow]="true"
-							></hyr-job-post-pretty-status>
 						</div>
 					</div>
 				</div>
@@ -156,7 +124,6 @@
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-		[maxSize]="5"
 	>
 	</hyr-pagination>
 </div>

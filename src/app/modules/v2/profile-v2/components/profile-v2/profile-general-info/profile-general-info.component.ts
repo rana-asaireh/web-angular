@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,7 +9,7 @@ import { Profile } from '@shared/models/profile.model';
 import { WorkExperience } from '@shared/models/work-experience.model';
 import { FilesService } from '@shared/services/files.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { viewFile } from '@shared/utilities/download-file';
+import { downloadFile, viewFile } from '@shared/utilities/download-file';
 import { ProfileVideoModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/profile-video-modal/profile-video-modal.component';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
@@ -20,34 +20,28 @@ import { USER_TYPES } from '@shared/constants/users';
 import { PROFILE_SOCIAL_MEDIA } from '@shared/constants/general';
 import { getClickableLink } from '@shared/utilities/url';
 import { Tag } from '@shared/models/tag.model';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { Subscription, interval } from 'rxjs';
+import { AiCvDownloadOptionsModalComponent } from 'src/app/modules/job-seeker/profile/profile-components/general-information/ai-cv-download-options-modal/ai-cv-download-options-modal.component';
+import { LANGUAGE } from '@shared/constants/website-settings';
 
 @Component({
 	selector: 'hyr-profile-general-info',
 	templateUrl: './profile-general-info.component.html',
 	styleUrls: ['./profile-general-info.component.scss'],
 })
-export class ProfileGeneralInfoComponent implements OnChanges {
+export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() canEdit = false;
 	@Input() canShowInternalDatabaseSection = false;
 	@Input() profile?: Profile;
 	@Input() applicantObject!: Applicant;
+	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isJobSeeker = false;
 	@Output() profileUpdated = new EventEmitter();
 	listCurrentWorkExperience: WorkExperience[] = [];
 	currentWorkExperience?: WorkExperience;
 	socialMedia: { key: string; icon: string; value: string }[] = [];
 	getClickableLink = getClickableLink;
-	constructor(
-		private filesService: FilesService,
-		private sanitizer: DomSanitizer,
-		private modalService: NgbModal,
-		private toastService: ToastService,
-		private translateService: TranslateService,
-		private candidateSearchService: CandidateSearchService,
-		private tagsService: TagsService,
-		private router: Router,
-		private route: ActivatedRoute,
-		public currentUserService: CurrentUserService,
-	) {}
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;
 	actions = [
@@ -62,6 +56,39 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 	];
 	socials: { key: string; type: string; icon?: string; existed: boolean }[] = [];
 	USER_TYPES = USER_TYPES;
+	aiPoweredCVGenerationloading = false;
+	CHECK_DOWNLOAD_STATUS = {
+		NOT_REQUEST: 'not_requested',
+		IN_PROGRESS: 'in_progress',
+		SUCCESSFUL: 'successful',
+	};
+	intervalSubscription: Subscription | undefined;
+	selectedLanguage = '';
+	aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+	AI_CV_CHECK_STATUS_PERIOD = 20000;
+
+	constructor(
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+		private modalService: NgbModal,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private candidateSearchService: CandidateSearchService,
+		private tagsService: TagsService,
+		private router: Router,
+		private route: ActivatedRoute,
+		public currentUserService: CurrentUserService,
+	) {}
+
+	ngOnInit(): void {
+		if (this.isJobSeeker && this.websiteSettings?.ai_powered_cv_download) {
+			this.checkDownloadStatus();
+			this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
+				this.checkDownloadStatus();
+			});
+		}
+	}
+
 	ngOnChanges(): void {
 		this.getProfileImage();
 		this.getCurrentWork();
@@ -160,5 +187,82 @@ export class ProfileGeneralInfoComponent implements OnChanges {
 				this.socialMedia.push({ ...social, value: this.profile?.[social.key] });
 			}
 		});
+	}
+
+	downloadCVPopup(): void {
+		if (this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL !== this.aIPoweredCVGenerationStatus) {
+			this.aiPoweredCVGenerationloading = true;
+			this.downloadCV(LANGUAGE.EN);
+		} else {
+			const ref = this.modalService.open(AiCvDownloadOptionsModalComponent, {
+				size: 'md',
+				ariaLabelledBy: 'modal-basic-title',
+				centered: true,
+			});
+			ref.result
+				.then((language: string) => {
+					this.aiPoweredCVGenerationloading = true;
+					this.downloadCV(language);
+					this.selectedLanguage = language;
+				})
+				.catch(() => {});
+		}
+	}
+
+	downloadCV(language: string): void {
+		this.filesService.downloadFile(this.currentUserService.getUserData().user._id, { lang: language }).subscribe(
+			(fileData: { file_key: string }) => {
+				if (fileData.file_key) {
+					this.aiPoweredCVGenerationloading = false;
+					this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+					downloadFile(apiPaths.files.getFile.replace('{file_key}', fileData.file_key), fileData.file_key);
+				} else {
+					this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
+						this.checkDownloadStatus();
+					});
+				}
+			},
+			() => {},
+		);
+	}
+
+	checkDownloadStatus() {
+		this.filesService.checkDownloadAiCVStatus(this.currentUserService.getUserData().user._id).subscribe(
+			(obj: { status: string }) => {
+				switch (obj.status) {
+					case this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL:
+						this.aiPoweredCVGenerationloading = false;
+						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
+						if (this.intervalSubscription) {
+							this.intervalSubscription.unsubscribe();
+						}
+						break;
+					case this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS:
+						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.IN_PROGRESS;
+						this.aiPoweredCVGenerationloading = true;
+						break;
+					case this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST:
+						this.aiPoweredCVGenerationloading = false;
+						this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
+						if (this.intervalSubscription) {
+							this.intervalSubscription.unsubscribe();
+						}
+						break;
+				}
+			},
+			() => {
+				this.aiPoweredCVGenerationloading = false;
+				this.aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.NOT_REQUEST;
+				if (this.intervalSubscription) {
+					this.intervalSubscription.unsubscribe();
+				}
+			},
+		);
+	}
+
+	ngOnDestroy() {
+		if (this.intervalSubscription) {
+			this.intervalSubscription.unsubscribe();
+		}
 	}
 }

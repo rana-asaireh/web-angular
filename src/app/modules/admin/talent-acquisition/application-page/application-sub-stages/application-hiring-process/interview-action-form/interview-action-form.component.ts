@@ -34,7 +34,7 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/ro
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { InterviewListHistoryModalComponent } from './interview-list-history-modal/interview-list-history-modal.component';
 import { Stage } from '@shared/models/stages.model';
-import { SVG_PATH, TIME_ZONES, URL_REGEX } from '@shared/constants/general';
+import { TIME_ZONES, SVG_PATH, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -215,7 +215,9 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		// this option is available to the super admin or recruiter if and only if the technical settings (can_recruiter_accept_interview) is enabled
 		return (
 			this.websiteSettings.can_recruiter_accept_interview &&
-			(this.currentUserService.isSuperAdmin() || this.currentUserService.isRecruiter())
+			(this.currentUserService.isSuperAdmin() ||
+				this.currentUserService.isRecruiter() ||
+				this.currentUserService.isSiteEmployer())
 		);
 	}
 

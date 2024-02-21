@@ -41,6 +41,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	selectedOrgStructId = '';
 	received = false;
 	params = {};
+	JOB_STATUS = JOB_STATUS;
 	selectedJobs: string[] = [];
 	selectAllJobs = false;
 	jobRequisitionType = new Dropdown({
@@ -65,10 +66,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	isOrgStructureLastPage = false;
 	currentOrgStructureOption: Option | undefined;
 	queryParams: any;
-	canvasSchema = { title: 'man_power_plan.details' };
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 	selectedJobPost!: JobPost;
 	currentUserLanguage = '';
-	JOB_STATUS = JOB_STATUS;
 	searchInputValue = '';
 
 	constructor(
@@ -115,7 +116,8 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		if (
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 			!this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) &&
-			!this.currentUserService.isSuperAdmin() &&
+			!this.isSuperAdmin &&
+			!this.isSiteEmployer &&
 			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_LIST)
 		) {
 			Promise.resolve().then(() => {
@@ -188,20 +190,25 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	}
 
 	initRoles(): void {
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.canCreate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 
 		this.canUpdate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 	}
 
 	initUserOrgStructuresDropdown(): void {
@@ -287,22 +294,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		scrollTo();
 	}
 
-	orgStructureChange(event: any): void {
-		this.params = [];
-		if (event.id === undefined) {
-			this.selectedOrgStructId = '';
-		} else {
-			this.selectedOrgStructId = event.id;
-		}
-		this.filtersV2Service.submitSearch({ key: 'org', value: this.selectedOrgStructId });
-	}
-
-	resetFormData(): void {
-		this.params = [];
-		this.paginationService.pagination.page = 1;
-		this.selectAllJobs = false;
-	}
-
 	jobRequisitionTypeChange(event: any): void {
 		this.params = [];
 		this.received = false;
@@ -310,10 +301,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		if (event.id === 'received') {
 			this.received = true;
 		}
-	}
-
-	addBudgetedVacancies(): void {
-		this.router.navigate(['admin/man-power-plan/add-vacancy']);
 	}
 
 	jobPostUpdated(): void {
@@ -397,8 +384,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		}
 	}
 	openDetails(jobPost: JobPost): void {
-		this.selectedJobPost = jobPost;
-		this.isDetailsOpen = true;
+		this.router.navigateByUrl(`/admin/man-power-plan/details;jobPostId=${jobPost._id}`);
 	}
 	ngOnDestroy(): void {
 		this.isOrgStructureLastPage = false;

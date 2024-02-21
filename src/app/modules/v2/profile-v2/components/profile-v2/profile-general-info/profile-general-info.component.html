@@ -90,6 +90,24 @@
 					></a>
 				</ng-container>
 			</div>
+			<div *ngIf="websiteSettings?.ai_powered_cv_download && isJobSeeker" class="w-100 pt-2">
+				<hyr-button
+					(clicked)="downloadCVPopup()"
+					size="btn-lg"
+					[label]="
+						aIPoweredCVGenerationStatus === CHECK_DOWNLOAD_STATUS.SUCCESSFUL
+							? 'job_seeker.ai_powered_cv_download'
+							: 'job_seeker.ai_powered_cv_generate'
+					"
+					[loading]="aiPoweredCVGenerationloading"
+					[disabled]="aiPoweredCVGenerationloading"
+					type="btn-gradient"
+					[block]="true"
+				></hyr-button>
+				<div *ngIf="aiPoweredCVGenerationloading" class="text-transform-none text-warning mt-2">
+					{{ 'job_seeker.your_download_will_start_in_a_few_seconds' | translate }}
+				</div>
+			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<hyr-primary-card-wrapper [showHeader]="false" class="mt-3">

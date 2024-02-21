@@ -1,5 +1,12 @@
+@import 'variables.scss';
 .profile-pic-container {
 	object-fit: cover;
 	height: 160px;
 	width: 160px;
+}
+@media (max-width: $md) {
+	.profile-pic-container {
+		height: 80px;
+		width: 80px;
+	}
 }

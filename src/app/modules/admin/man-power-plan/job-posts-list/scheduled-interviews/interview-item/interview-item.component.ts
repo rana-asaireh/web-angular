@@ -8,7 +8,7 @@ import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { InterviewApprover, Interviewer, InterviewGETModel, interviewType } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
+import { getDifferenceInDays, getDifferenceInMS } from '@shared/utilities/dates';
 import { EvaluationFormService } from '../../../../evaluation-form/service/evaluation-form.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -42,6 +42,8 @@ import { apiPaths } from '@shared/api-paths';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
+import { InterviewActions } from '@shared/models/interview.model';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -59,8 +61,6 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	interviewDate!: Date;
 	canFillEvaluation = false;
 	daysUntilInterview = 0;
-	hoursUntilInterview = 0;
-	minutesUntilInterview = 0;
 	evaluationForm: EvaluationFormGetModel | undefined;
 	evaluator = '';
 	evaluationFilled = false;
@@ -76,6 +76,8 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	allSubmitted = false;
 	websiteSettings!: WebsiteSettings;
 	timeZoneOffset?: string;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 	getClickableLink = getClickableLink;
 	MEETING_LINK_TYPES = [
 		{
@@ -99,6 +101,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			imageSrc: SVG_PATH.WEBEX,
 		},
 	];
+	interviewActions: InterviewActions[] = [];
 	currentMeetingLinkType = -1;
 	GOOGLE_MAP_SVG = SVG_PATH.GOOGLE_MAPS;
 	hiringManagers: string[] = [];
@@ -110,6 +113,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	websiteSettingsSubscription!: Subscription;
 	hasShowProfilePermission = false;
 	hasTeamFeedsPermission = false;
+	msPerDay = 1000 * 60 * 60 * 24;
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -129,6 +133,8 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
@@ -166,7 +172,117 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		});
 		this.interviewers = interviewrs;
 	}
-
+	loadInterviewActions(): void {
+		this.interviewActions = [
+			{
+				key: INTERVIEWS_ACTION.CV,
+				label: 'job_seeker.view_cv',
+				icon: 'ri-attachment-2',
+				disabled: false,
+				conditions: true,
+			},
+			{
+				key: INTERVIEWS_ACTION.TEAM_FEEDS,
+				label: 'talent_acquisition.team_feeds',
+				icon: 'ri-team-fill',
+				disabled: false,
+				conditions: this.hasTeamFeedsPermission,
+			},
+			{
+				key: INTERVIEWS_ACTION.VIEW_EVALUATION_FORM,
+				label: 'talent_acquisition.view_evaluation_form',
+				icon: 'ri-file-2-fill',
+				disabled: false,
+				conditions: !!(
+					(this.evaluationFilled && this.hasPermission) ||
+					(this.currentApprover && this.allSubmitted && this.interview.shared_with_approvers)
+				),
+			},
+			{
+				key: INTERVIEWS_ACTION.VIEW_JOB_DETAILS,
+				label: 'talent_acquisition.view_job_details',
+				icon: 'ri-eye-fill',
+				disabled: false,
+				conditions: true,
+			},
+			{
+				key: INTERVIEWS_ACTION.SET_UPDATE_REMINDER,
+				label: this.interview.reminder
+					? 'talent_acquisition.update_reminder_v2'
+					: 'talent_acquisition.set_reminder_v2',
+				icon: 'ri-notification-3-line',
+				disabled: false,
+				conditions: true,
+			},
+			{
+				key: INTERVIEWS_ACTION.FILL_EVALUATION,
+				label: 'talent_acquisition.fill_evaluation',
+				icon: this.canFillEvaluation && this.hasPermission ? 'ri-article-line' : 'ri-lock-2-line',
+				disabled: !(this.canFillEvaluation && this.hasPermission),
+				conditions: !this.evaluationFilled && this.hasPermission,
+				popover: true,
+			},
+			{
+				key: INTERVIEWS_ACTION.REJECT,
+				label: 'talent_acquisition.reject',
+				icon: 'ri-close-circle-fill',
+				color: 'text-danger',
+				disabled: false,
+				conditions: !!(
+					this.currentApprover &&
+					this.allSubmitted &&
+					this.interview.shared_with_approvers &&
+					this.canApprove &&
+					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
+				),
+			},
+			{
+				key: INTERVIEWS_ACTION.ACCEPT,
+				label: 'talent_acquisition.accept',
+				icon: 'ri-checkbox-circle-fill',
+				color: 'text-success',
+				disabled: false,
+				conditions: !!(
+					this.currentApprover &&
+					this.allSubmitted &&
+					this.interview.shared_with_approvers &&
+					this.canApprove &&
+					this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING
+				),
+			},
+		];
+		this.interviewActions = this.interviewActions.filter((action: { conditions: boolean }) => action.conditions);
+	}
+	performAction(key: string): void {
+		switch (key) {
+			case INTERVIEWS_ACTION.CV:
+				this.getCv();
+				break;
+			case INTERVIEWS_ACTION.TEAM_FEEDS:
+				this.talentAcquisitionService.openTeamFeedsModal(this.interview.job_application._id);
+				break;
+			case INTERVIEWS_ACTION.VIEW_EVALUATION_FORM:
+				this.viewEvaluation();
+				break;
+			case INTERVIEWS_ACTION.VIEW_JOB_DETAILS:
+				this.redirectToJobDetails();
+				break;
+			case INTERVIEWS_ACTION.SET_UPDATE_REMINDER:
+				this.openReminderFormModal(this.interview, this.interview.reminder);
+				break;
+			case INTERVIEWS_ACTION.REJECT:
+				this.acceptReject(EVALUATION_APPROVAL_STATUS.REJECTED);
+				break;
+			case INTERVIEWS_ACTION.ACCEPT:
+				this.acceptReject(EVALUATION_APPROVAL_STATUS.ACCEPTED);
+				break;
+			case INTERVIEWS_ACTION.FILL_EVALUATION:
+				this.openEvaluationFormModal();
+				break;
+			default:
+				break;
+		}
+	}
 	formatSlotTime(time: Date, duration: number, timezone: string): string {
 		const startTime = this.datePipe.transform(time, 'h:mm a', 'GMT' + this.timeZoneOffset);
 		const endTimeDateObj = new Date(time);
@@ -184,16 +300,12 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	}
 
 	getInterviewTime(): void {
-		this.interviewTimeStr = this.formatSlotTime(
-			this.interview.details.time,
-			this.interview.details.duration,
-			this.translateTimeZone(this.interview.details.timezone),
-		);
 		this.interviewDate = new Date(this.interview.details.time);
 		const now = new Date();
 		this.evaluationFilled = this.checkIfCurrentUserFilledEvaluation();
 		const canInterviewerCheckEvaluation =
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.interview.interviewers.some(interviewer => {
 				return (
 					interviewer.interviewer._id === this.currentUserService.getUserData().user._id &&
@@ -208,13 +320,18 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
 		}
-		if (this.interviewDate >= now) {
-			// if interview time hasn't passed yet set number of days until interview
-			const differenceInMSeconds = getDifferenceInMS(this.interviewDate, now);
-			this.daysUntilInterview = getDifferenceInDays(this.interviewDate, now);
-			this.hoursUntilInterview = getHours(differenceInMSeconds);
-			this.minutesUntilInterview = getMinutes(differenceInMSeconds);
-		}
+		const differenceInMSeconds = getDifferenceInMS(this.interviewDate, now);
+		// if interview time hasn't passed yet set number of days until interview
+		this.daysUntilInterview =
+			this.interviewDate >= now && differenceInMSeconds > this.msPerDay
+				? getDifferenceInDays(this.interviewDate, now)
+				: 0;
+		this.loadInterviewActions();
+		this.interviewTimeStr = this.formatSlotTime(
+			this.interview.details.time,
+			this.interview.details.duration,
+			this.translateTimeZone(this.interview.details.timezone),
+		);
 	}
 
 	checkIfCurrentUserFilledEvaluation(): boolean {
@@ -237,7 +354,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			if (this.currentEvaluation && !this.currentEvaluation.submitted) {
 				this.viewEvaluationForm(this.evaluationForm);
 			} else {
-				if (!this.currentUserService.isSuperAdmin()) {
+				if (this.websiteSettings.multi_employer_enabled ? !this.isSiteEmployer : !this.isSuperAdmin) {
 					// If not super admin find the corresponded form
 					const interviewer = this.interview.interviewers.find(
 						interviewerObject =>
@@ -400,7 +517,8 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 						interviewer?.interviewer?._id === this.currentUserService.getUserData().user?._id &&
 						!interviewer.listener,
 				)) ||
-			this.currentUserService.isSuperAdmin();
+			this.isSuperAdmin ||
+			this.isSiteEmployer;
 		this.hasShowProfilePermission = this.currentUserService.hasPermission(ADMIN_ROLES.INTERVIEW_SHOW_PROFILE);
 		this.hasTeamFeedsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS);
 	}

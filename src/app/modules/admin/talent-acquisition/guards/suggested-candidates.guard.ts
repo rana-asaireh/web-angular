@@ -13,6 +13,7 @@ export class SuggestedCandidatesGuard implements CanActivate {
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 		if (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.approver.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key) ||

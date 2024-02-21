@@ -69,6 +69,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	};
 	closeListenerSubscription?: Subscription;
 	isImgBroken = false;
+	fileSrcs: SafeResourceUrl[] = [];
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
@@ -134,10 +135,14 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 						},
 					] as FilePreviewModel[];
 					this.uploader.setFiles(files);
+					this.fileSrcs = this.uploader.files.map((fileItem: FilePreviewModel) =>
+						this.sanitizeURL(fileItem.file),
+					);
 					this.adapter.uploadProgress = 100;
 				}
 			});
 		} else if (!this.input.value && !this.form.value?.[this.input.key] && this.uploader) {
+			this.fileSrcs = [];
 			this.uploader.setFiles([]);
 		}
 		if (changes?.input?.currentValue?.config?.isCropEnabled) {
@@ -177,6 +182,8 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	fileAdded(): void {
 		if (this.uploader) {
 			this.uploadStarted.emit({});
+			this.fileSrcs = this.uploader.files.map((fileItem: FilePreviewModel) => this.sanitizeURL(fileItem.file));
+			this.isImgBroken = false;
 		}
 	}
 

@@ -161,6 +161,8 @@
         "profile_grade": "الدرجة: {{grade}} من {{grading_system}}",
         "general_information": "معلومات عامة",
         "contact_information_key": "معلومات الاتصال",
+        "ai_powered_cv_download": "تنزيل السيرة الذاتية المدعمة بالذكاء الاصطناعي",
+        "ai_powered_cv_generate": "انشاء السيرة الذاتية المدعمة بالذكاء الاصطناعي",
         "registration_date": "تاريخ التسجيل",
         "last_seen_key": "اخر ظهور",
         "reference": "الرقم المرجعي:",
@@ -282,7 +284,7 @@
         "thirty_second_upload_video": "تحميل فيديو مدته 30 ثانية",
         "profile_video_new": "فيديو",
         "other_information": "معلومات أخرى",
-        "other_information_update_success": "تم تحديث المعلومات الأخرى بنجاح !",    
+        "other_information_update_success": "تم تحديث المعلومات الأخرى بنجاح !",
         "candidate_details":"تفاصيل المرشح",
         "create_tags":"انشاء #العلامات",
         "social_media":"وسائل التواصل الاجتماعي",
@@ -316,6 +318,10 @@
         "example_facebook_url":"مثال : https://facebook.com/<<Your Id>>",
         "example_twitter_url":"مثال : https://twitter.com/<<Your Id>>",
         "example_skype_url":"مثال : https://join.skype.com/invite/<<Your Id>>",
-        "example_linked_in_url":"مثال : https://linkedin.com/in/<<Your Id>>"
+        "example_linked_in_url":"مثال : https://linkedin.com/in/<<Your Id>>",
+        "add_new_name_button": "زر اضافة المزيد من {{name}} ",
+        "add_new_name": "اضافة المزيد من {{name}}",
+        "add_new_button_popover_content": "تستطيع اضافة {{name}} عند تعبئة كافة الحقول المطلوبة",
+        "your_download_will_start_in_a_few_seconds": "سيبدأ التنزيل خلال ثوانٍ قليلة..."
     }
 }

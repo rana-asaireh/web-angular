@@ -26,8 +26,8 @@
 						[showActiveLabel]="false"
 						[id]="item._id"
 						[deleted]="item.deleted"
-						[canDelete]="true"
-						[canRestore]="true"
+						[canDelete]="canChangeOnLanguage(item)"
+						[canRestore]="canChangeOnLanguage(item)"
 						[canEdit]="!item.deleted"
 						(edit)="createUpdateLanguage(item)"
 						(delete)="onDelete(item)"
@@ -45,6 +45,5 @@
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-		[maxSize]="2"
 	></hyr-pagination>
 </div>

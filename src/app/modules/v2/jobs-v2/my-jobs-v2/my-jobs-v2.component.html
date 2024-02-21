@@ -1,4 +1,5 @@
 <hyr-page-header-wrapper
+	*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side"
 	[canShowFilter]="true"
 	[canShowSearch]="true"
 	[searchData]="searchData"
@@ -28,7 +29,6 @@
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"
 				[pageSize]="paginationService.pagination.pageSize"
-				[maxSize]="5"
 			></hyr-pagination>
 		</div>
 	</div>

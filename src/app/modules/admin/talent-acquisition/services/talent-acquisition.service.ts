@@ -38,6 +38,7 @@ import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.mod
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
+import { Tag } from '@shared/models/tag.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -154,7 +155,7 @@ export class TalentAcquisitionService {
 	 * update tags
 	 * @return Observable
 	 */
-	submitTags(jobApplicationId: string, tagsList: any): Observable<Applicants> {
+	submitTags(jobApplicationId: string, tagsList: any): Observable<Tag[]> {
 		return this.http
 			.put(`${apiPaths.jobSeeker.submitTags}`, { job_application: jobApplicationId, tags: tagsList })
 			.pipe(
@@ -632,9 +633,6 @@ export class TalentAcquisitionService {
 		const params: any = {
 			...filters,
 		};
-		if (jobApplicationId) {
-			params.job_application = jobApplicationId;
-		}
 		if (jobPostId) {
 			params.job_post = jobPostId;
 		}
@@ -642,9 +640,12 @@ export class TalentAcquisitionService {
 			params.stage = stageId;
 		}
 		return this.http
-			.get<ElasticResponse>(`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', '')}`, {
-				params,
-			})
+			.get<ElasticResponse>(
+				`${apiPaths.admin.talentAcquisition.interviews.replace('{id}', jobApplicationId || '')}`,
+				{
+					params,
+				},
+			)
 			.pipe(
 				map((data: ElasticResponse) => {
 					return data;

@@ -80,6 +80,10 @@ export class UsersListComponent implements OnInit {
 			.subscribe(
 				(res: UsersList) => {
 					this.usersList = res;
+					const currentUserId = this.currentUserService.getUserData().user?._id;
+					this.usersList.docs?.forEach((user: User) => {
+						user.fixed_user = user.fixed_user || user._id === currentUserId;
+					});
 					this.noResultsFound = !!(this.usersList.docs && !this.usersList.docs.length);
 					this.paginationService.setPagination(res.page, res.totalDocs, res.limit);
 					this.isLoading = false;

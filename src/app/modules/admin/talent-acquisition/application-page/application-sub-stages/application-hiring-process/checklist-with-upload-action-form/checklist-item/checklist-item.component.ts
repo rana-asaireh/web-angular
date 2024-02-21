@@ -50,6 +50,7 @@ import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stage
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -105,6 +106,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	isLoading = false;
 	haveApprovers = false;
 	DEFAULT_DATE_TIME_FORMAT = DEFAULT_DATE_TIME_FORMAT;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 
 	constructor(
 		private checklistItemService: ChecklistItemService,
@@ -123,6 +126,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		setTimeout(() => {
 			this.currentUserObject = this.currentUserService.getUserData().user;
+			this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+			this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 			this.isCandidate = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 			this.isOfficerAndCanApprove = this.checkOfficersCanDoActions(
 				this.item?.current_approver?.officer_approvers || [],
@@ -420,7 +425,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			return false;
 		}
 		if (
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
 			if (this.lastAction) {
@@ -545,7 +551,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			this.isOfficerAndInCharge ||
 			this.isCurrentUserIncharge() ||
 			this.isCurrentUserCanConfirm() ||
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS)
 		) {
 			return true;
@@ -652,7 +659,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 			const lastAction = this.itemValue?.actions[this.itemValue?.actions.length - 1];
 			const beforeLastAction = this.itemValue?.actions[this.itemValue?.actions.length - 2];
 			return !!(
-				(this.currentUserService.isSuperAdmin() ||
+				(this.isSuperAdmin ||
+					this.isSiteEmployer ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 					hiringManagerTurns ||
 					userRoleInCanApprove ||
@@ -663,7 +671,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 		}
 		if (
 			this.item.document &&
-			(this.currentUserService.isSuperAdmin() ||
+			(this.isSuperAdmin ||
+				this.isSiteEmployer ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 				hiringManagerTurns ||
 				userRoleInCanApprove ||
@@ -828,7 +837,8 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 				// if agency did the last action, admin can see it
 				(this.currentUserService.getUserType() === USER_TYPES.ADMIN &&
 					whoDidTheLastAction?.type === USER_TYPES.AGENCY) ||
-				this.currentUserService.isSuperAdmin() ||
+				this.isSuperAdmin ||
+				this.isSiteEmployer ||
 				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS))
 		);
 	}
@@ -1039,5 +1049,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	showApprovers() {
 		const modal = this.modalService.open(ChecklistItemApproversModalComponent, { centered: true });
 		modal.componentInstance.approvers = this.item.can_confirm || [];
+	}
+
+	openReasonModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
+		modalReference.componentInstance.body = this.getReason();
 	}
 }

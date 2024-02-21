@@ -21,6 +21,8 @@ import { isObject } from '@shared/scripts/ng-select/value-utils';
 import { isNotNullable } from '@shared/utilities/object';
 import { Translation } from '@shared/models/translations.model';
 import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.model';
+import { USER_TYPES } from '@shared/constants/users';
+import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -54,7 +56,7 @@ export class ProfileService {
 		);
 	}
 
-	getProfileSchemaUtils(isCandidate?: boolean | undefined): any {
+	getProfileSchemaUtils(): SchemaUtilsType {
 		return {
 			pipe: {
 				age: (data: string) => this.agePipe.transform(data),
@@ -123,10 +125,10 @@ export class ProfileService {
 						: this.translateService.instant('job_seeker.no');
 				},
 				rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
-					if (rolesAndResponsibilities.length === 1) {
+					if (rolesAndResponsibilities?.length === 1) {
 						rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
 						return rolesAndResponsibilities[0].split('\n');
-					} else if (rolesAndResponsibilities.length) {
+					} else if (rolesAndResponsibilities?.length) {
 						return rolesAndResponsibilities;
 					}
 					return '-';
@@ -138,7 +140,7 @@ export class ProfileService {
 							Object.entries(val)?.forEach(([key, value]: [string, any]) => {
 								array.push(
 									`${this.translateService.instant(`fields_list.${key}`)} : ${
-										value?.translaذtions?.[this.currentLang]?.job_seeker ||
+										value?.translations?.[this.currentLang]?.job_seeker ||
 										value?.job_seeker ||
 										value
 									}`,
@@ -167,13 +169,14 @@ export class ProfileService {
 			},
 			changeApiValue: {
 				tags: (value: Tag[]) => {
-					if (value && value?.[0]?.hasOwnProperty('created_by_employer') && isCandidate !== undefined) {
-						if (isCandidate) {
-							return value
-								.filter((item: Tag) => !item?.created_by_employer)
-								.map((item: any) => item.name);
-						}
-						return value.filter((item: Tag) => item?.created_by_employer).map((item: any) => item.name);
+					if (
+						value &&
+						value?.[0]?.hasOwnProperty('created_by_employer') &&
+						this.currentUser.getUserType() === USER_TYPES.JOB_SEEKER
+					) {
+						return value
+							.filter((item: Tag) => !item?.created_by_employer)
+							.map((item: { name: string }) => item.name);
 					}
 					return value;
 				},

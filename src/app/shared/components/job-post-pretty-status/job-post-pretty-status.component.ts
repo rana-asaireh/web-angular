@@ -12,6 +12,7 @@ import { ModalComponent } from '../modal/modal.component';
 export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 	@Input() status?: Status;
 	@Input() reason?: string;
+	@Input() isSiteManager?: boolean = false;
 	@Input() showInRow = false;
 	@Input() showLeftLabel = true;
 	statusTextArr: string[] = [];
@@ -42,11 +43,15 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 		if (!originalStatusText) {
 			return;
 		}
-		if (originalStatusText[1] === 'Pending') {
+		if (originalStatusText[1] === 'Pending' || originalStatusText[1] === 'On Hold') {
 			this.statusClass = 'text-warning';
 		} else if (originalStatusText[1] === 'Approved' || originalStatusText[1] === 'Active') {
 			this.statusClass = 'text-success';
-		} else if (originalStatusText[1] === 'Rejected' || originalStatusText[1] === 'Expired') {
+		} else if (
+			originalStatusText[1] === 'Rejected' ||
+			originalStatusText[1] === 'Expired' ||
+			originalStatusText[1] === 'Cancelled'
+		) {
 			this.statusClass = 'text-danger';
 		} else {
 			this.statusClass = 'text-headings opacity-3';
@@ -59,6 +64,7 @@ export class JobPostPrettyStatusComponent implements OnInit, OnChanges {
 			centered: true,
 		});
 		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
 		modalReference.componentInstance.body = this.reason;
 	}
 }

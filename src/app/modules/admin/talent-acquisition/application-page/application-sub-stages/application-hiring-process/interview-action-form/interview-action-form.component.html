@@ -89,7 +89,7 @@
 		>
 			<div *ngIf="bulkInterview && selectedInterviewees" class="d-flex align-items-center gap-1 mb-3">
 				<div
-					class="d-flex align-items-center justify-content-center p-4 bg-primary-100 number-of-interviewees-container"
+					class="d-flex align-items-center justify-content-center p-4 bg-primary-100 number-of-interviewees-container rounded-lg"
 				>
 					<span class="font-weight-bolder">{{ selectedInterviewees }}</span>
 				</div>
@@ -133,7 +133,7 @@
 			<div class="d-flex flex-wrap px-0" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
 				<p
 					*ngIf="!evaluationFormInputs?.length"
-					class="d-flex flex-column align-items-center justify-content-center text-warning text-left w-100 p-5 bg-gold-100 m-0"
+					class="d-flex flex-column align-items-center justify-content-center text-warning text-left w-100 p-5 bg-gold-100 m-0 rounded-lg"
 				>
 					<span class="ri-error-warning-line fs-24"></span>
 					<span>{{ 'interview.no_interviewers_selected' | translate }}</span>

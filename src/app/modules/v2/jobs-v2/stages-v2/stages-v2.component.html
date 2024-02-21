@@ -154,7 +154,6 @@
 			[isSelected]="applicantData?.selected"
 			[jobDetails]="jobDetails"
 			(reloadApplication)="loadData($event)"
-			[jobApplicationInterview]="jobApplicationInterview"
 			[query]="route.snapshot.queryParams"
 			[websiteSettings]="websiteSettings"
 			*ngFor="let applicantData of applicantsList.docs; let applicantIndex = index"
@@ -177,7 +176,6 @@
 				[page]="paginationService.pagination.page"
 				[collectionSize]="paginationService.pagination.collectionSize"
 				[pageSize]="paginationService.pagination.pageSize"
-				[maxSize]="5"
 			></hyr-pagination>
 		</div>
 	</div>

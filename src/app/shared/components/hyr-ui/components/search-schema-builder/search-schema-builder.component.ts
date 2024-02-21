@@ -1,14 +1,7 @@
 import { Component, ContentChild, EventEmitter, Input, OnChanges, OnDestroy, Output, TemplateRef } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { InputBase } from '@shared/components/form-inputs/input-base';
-import { JOB_POST_GENERAL } from '@shared/constants/general';
-import {
-	CONTROLLER_TYPES,
-	EXTENDED_INPUT_BUILDER_TYPES,
-	INPUT_BUILDER_TYPES,
-	SLIDER_INITIAL_VALUES,
-} from '@shared/constants/inputs';
+import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { AggregationBucket, Aggregations, ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -26,6 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { INTERVIEW_TYPES } from '../../../../../shared/constants/general';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -43,30 +37,25 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
 	@Output() searchSubmit = new EventEmitter();
-	inputSchema: InputBase = {
-		value: '',
-		controlType: CONTROLLER_TYPES.TEXTBOX,
-		key: JOB_POST_GENERAL.TERM,
-		label: '',
-		placeholder: 'fields_list.search',
-		validation: {},
-		type: '',
-		options: [],
-		config: {},
-	};
-	searchInputFormGroup = new FormGroup({
-		term: new FormControl(''),
-	});
 	searchInputValue = '';
 	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
-	INTERVIEWS = 'interviews';
-	ORG_STRUCTURE = 'org_structure';
 	defaultGradingSystem = '100';
 	userLanguage = '';
-
+	interviewParams = {
+		[INTERVIEW_TYPES.UPCOMING]: {
+			status: INTERVIEW_TYPES.UPCOMING,
+		},
+		[INTERVIEW_TYPES.SCHEDULED]: {
+			status: INTERVIEW_TYPES.SCHEDULED,
+		},
+		[INTERVIEW_TYPES.COMPLETED]: {
+			status: INTERVIEW_TYPES.COMPLETED,
+		},
+		[INTERVIEW_TYPES.CANCELLED]: {},
+	};
 	constructor(
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
@@ -241,6 +230,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	getDynamicFilterFields(): void {
+		///// use cache filter
 		this.filtersV2Service.getDynamicFilterFields(this.searchData).subscribe((data: DynamicInput[]) => {
 			data.forEach(dynamicFilter => {
 				dynamicFilter.config = {
@@ -309,6 +299,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						approved: true,
 						active_interview: 'active',
 						...this.route?.snapshot?.queryParams,
+						...this.interviewParams[
+							this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED
+						],
 					})
 					.subscribe((data: { title: string; _id: string }[]) => {
 						filterInput.options = data.map((option: { title: string; _id: string }) => {
@@ -401,18 +394,18 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput.keyReference = Math.random();
 				});
 			},
-			userOrganizationStructure: () => {
-				return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
-					(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
-						return {
-							_id: orgStructure._id,
-							option: orgStructure.name,
-							label: orgStructure.name,
-						};
-					})),
-						(filterInput.keyReference = Math.random());
-				});
-			},
+			// userOrganizationStructure: () => {
+			// 	return this.orgStructureService.getAll().subscribe((data: { docs: OrgStructure[] }) => {
+			// 		(filterInput.options = data.docs?.map((orgStructure: OrgStructure) => {
+			// 			return {
+			// 				_id: orgStructure._id,
+			// 				option: orgStructure.name,
+			// 				label: orgStructure.name,
+			// 			};
+			// 		})),
+			// 			(filterInput.keyReference = Math.random());
+			// 	});
+			// },
 			dictionaryCategory: () => {
 				return this.dictionaryService.getCategories().subscribe((data: DictionaryCategory[]) => {
 					filterInput.options = data.map(category => {
@@ -543,6 +536,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				option: dataList._source.name,
 			};
 		});
+		this.filtersV2Service.addTagFromDataSourceInput({ input: { ...filterInput } });
 		filterInput.keyReference = Math.random();
 	}
 

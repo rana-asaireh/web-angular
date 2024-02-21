@@ -113,25 +113,20 @@ export class JobTemplatesListComponent implements OnInit {
 	}
 
 	initRoles(): void {
+		const isSuperAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteEmployer = this.currentUserService.isSiteEmployer();
+
 		this.canCreate =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_CREATE) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_CREATE) || isSuperAdmin || isSiteEmployer;
 
 		this.canUpdate =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPDATE) ||
-			this.currentUserService.isSuperAdmin();
-
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPDATE) || isSuperAdmin || isSiteEmployer;
 		this.canDelete =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DELETE) ||
-			this.currentUserService.isSuperAdmin();
-
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DELETE) || isSuperAdmin || isSiteEmployer;
 		this.canDownload =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DOWNLOAD) ||
-			this.currentUserService.isSuperAdmin();
-
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_DOWNLOAD) || isSuperAdmin || isSiteEmployer;
 		this.canUpload =
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPLOAD) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_TEMPLATES_UPLOAD) || isSuperAdmin || isSiteEmployer;
 	}
 
 	getJobTemplates(page = 1, params = {}): void {

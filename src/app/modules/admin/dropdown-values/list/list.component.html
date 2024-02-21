@@ -39,11 +39,11 @@
 					[canRestore]="canDelete"
 					[canDelete]="canDelete"
 					[canEdit]="
-						item[type + '_enabled'] &&
+						(isEmployer ? !item.deleted : item[type + '_enabled']) &&
 						canUpdate &&
 						(!isAgeGroup || (item[type] !== 'Any' && item[type] !== 'أي'))
 					"
-					[deleted]="!item[type + '_enabled']"
+					[deleted]="isEmployer ? !!item.deleted : !item[type + '_enabled']"
 				></hyr-list-card>
 			</div>
 		</div>
@@ -107,6 +107,5 @@
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-		[maxSize]="5"
 	></hyr-pagination>
 </div>

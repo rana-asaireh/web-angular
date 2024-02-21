@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -30,13 +30,14 @@ import { OrgStructure, Unit } from '@shared/models/org-structure';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { UsersList } from '@shared/models/user.model';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-job-analytics',
 	templateUrl: './job-analytics.component.html',
 	styleUrls: ['./job-analytics.component.scss'],
 })
-export class JobAnalyticsComponent implements OnInit {
+export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allData: any;
 	currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	STAGE_ORDER = STAGE_ORDER;
@@ -262,6 +263,7 @@ export class JobAnalyticsComponent implements OnInit {
 		recruitmentConversions: {},
 	};
 	isFilterLoaded = false;
+	allDataSubscription: Subscription | undefined;
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -295,7 +297,7 @@ export class JobAnalyticsComponent implements OnInit {
 		this.getRecruitersList();
 		this.getJobstitlesList();
 
-		this.dashboardV2Service.allDataObservable$.subscribe(data => {
+		this.allDataSubscription = this.dashboardV2Service.allDataObservable$.subscribe(data => {
 			this.allData = data;
 			this.dropdownYears.forEach(dropdownYear => {
 				if (this.allData?.years_dropdown && !this[dropdownYear]?.options?.length) {
@@ -907,5 +909,9 @@ export class JobAnalyticsComponent implements OnInit {
 				withCurrentHiringStatusParams: true,
 			});
 		});
+	}
+
+	ngOnDestroy() {
+		this.allDataSubscription?.unsubscribe();
 	}
 }

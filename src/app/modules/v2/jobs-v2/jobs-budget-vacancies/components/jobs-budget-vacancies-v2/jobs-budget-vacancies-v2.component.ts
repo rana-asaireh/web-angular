@@ -1,8 +1,6 @@
-import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
-import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { TranslateService } from '@ngx-translate/core';
 import { JobPost, JobPostList } from '@shared/models/job-post-item.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -24,15 +22,12 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 
-import { Option } from '@shared/components/form-inputs/input-base';
-
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
 	templateUrl: './jobs-budget-vacancies-v2.component.html',
 	styleUrls: ['./jobs-budget-vacancies-v2.component.scss'],
 })
 export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
-	isDetailsOpen = false;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList?: JobPostList;
@@ -40,7 +35,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	postsFormGroup: FormGroup = new FormGroup({});
 	orgStructDropdown: any;
 	selectedOrgStructId = '';
-	currentOrgStructureOption: Option | undefined;
 	received = false;
 	params: any = {};
 	selectedJobs: string[] = [];
@@ -55,9 +49,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	withDynamicFilter = false;
 	budgetVacanciesSchema = [...jobsBudgetVacanciesSchema];
 	type = JOBS_TABS.BUDGETED_VACANCIES;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
-	canvasSchema = { title: 'man_power_plan.details' };
 	selectedJobPost!: JobPost;
 	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
@@ -65,9 +56,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	vacancyType = 'planned';
 
 	constructor(
-		private inputsGenerator: InputsGeneratorService,
 		private translate: TranslateService,
-		private ref: ChangeDetectorRef,
 		private currentUserService: CurrentUserService,
 		private router: Router,
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -172,52 +161,57 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	}
 
 	initRoles(): void {
+		const isSuperAdmin = this.currentUserService.isSuperAdmin();
+		const isSiteManager = this.currentUserService.isSiteManager();
 		this.canCreate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_CREATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			isSuperAdmin ||
+			isSiteManager;
 
 		this.canUpdate =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			isSuperAdmin ||
+			isSiteManager;
 
 		this.canDelete =
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_DELETE) ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) ||
-			this.currentUserService.isSuperAdmin();
+			isSuperAdmin ||
+			isSiteManager;
 
 		this.canSuggest =
 			this.websiteSettings.hiring_manager_suggesting_job &&
-			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-				this.currentUserService.isSuperAdmin());
+			(this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) || isSuperAdmin || isSiteManager);
 
 		this.canSeeVacancyDropDown =
 			this.websiteSettings.hiring_manager_suggesting_job &&
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key);
 	}
 
-	initUserOrgStructuresDropdown(): void {
-		this.orgStructDropdown = new Dropdown({
-			key: JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
-			label: 'man_power_plan.org_structure',
-			options: this.userOrgStructures.map((value: any, index: any) => {
-				return {
-					id: index,
-					key: value._id,
-					value: value.name,
-				};
-			}),
-			value: this.selectedOrgStructId || null,
-			config: { hideTopLabel: true, currentOption: this.currentOrgStructureOption },
-		});
-		this.form.addControl(
-			JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
-			this.inputsGenerator.generateFormControl(this.orgStructDropdown),
-		);
-		this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || null);
-		this.ref.detectChanges();
-	}
+	//  #TODO: as discussed with business , we'll remove the comment in case of client report
+	// initUserOrgStructuresDropdown(): void {
+	// 	this.orgStructDropdown = new Dropdown({
+	// 		key: JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
+	// 		label: 'man_power_plan.org_structure',
+	// 		options: this.userOrgStructures.map((value: any, index: any) => {
+	// 			return {
+	// 				id: index,
+	// 				key: value._id,
+	// 				value: value.name,
+	// 			};
+	// 		}),
+	// 		value: this.selectedOrgStructId || null,
+	// 		config: { hideTopLabel: true, currentOption: this.currentOrgStructureOption },
+	// 	});
+	// 	this.form.addControl(
+	// 		JOB_POST_GENERAL.ORG_STRUCT_DROPDOWN,
+	// 		this.inputsGenerator.generateFormControl(this.orgStructDropdown),
+	// 	);
+	// 	this.form.controls?.orgStructDropdown.setValue(this.selectedOrgStructId || null);
+	// 	this.ref.detectChanges();
+	// }
 
 	loadPosts(): void {
 		this.params = {
@@ -378,8 +372,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		}
 	}
 	openDetails(jobPost: JobPost): void {
-		this.selectedJobPost = jobPost;
-		this.isDetailsOpen = true;
+		this.router.navigateByUrl(`admin/man-power-plan/details;jobPostId=${jobPost._id}`);
 	}
 
 	ngOnDestroy(): void {

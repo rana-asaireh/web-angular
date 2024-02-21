@@ -23,10 +23,7 @@
 				</a>
 			</div>
 		</div>
-		<div
-			class="px-3 py-5 bg-primary d-flex border-bottom align-items-center"
-			*ngIf="currentUserService.isCurrentUserLoggedIn()"
-		>
+		<div class="px-3 py-5 bg-primary d-flex border-bottom align-items-center" *ngIf="isUserLoggedIn">
 			<div
 				class="d-flex align-items-center user-logo-container align-items-center justify-content-center primary-border rounded-circle sidebar_user_avatar"
 			>
@@ -61,24 +58,21 @@
 				<hr *ngIf="linksData?.length" />
 				<li
 					class="p-4 font-weight-bold d-flex flex-row align-items-center"
-					*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
+					*ngIf="isUserLoggedIn && !isJobseeker"
 					[routerLink]="currentUserService.getUserDefaultPage()"
 				>
 					<span class="fs-16 text-dark font-weight-600">{{ 'others.to_the_system' | translate }}</span>
 				</li>
 				<li
 					class="p-4 font-weight-bold d-flex flex-row align-items-center"
-					*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
+					*ngIf="isUserLoggedIn && isJobseeker"
 					[routerLink]="currentUserService.getUserDefaultPage()"
 				>
 					<span class="fs-16 text-dark font-weight-600">{{ 'others.profile' | translate }}</span>
 				</li>
 				<li
 					class="p-4 fs-14 font-weight-bold d-flex flex-row align-items-center"
-					*ngIf="
-						currentUserService.isProfileCompleted() ||
-						currentUserService.getUserType() !== userTypes.JOB_SEEKER
-					"
+					*ngIf="isUserLoggedIn && (isJobseekerCompletedProfile || !isJobseeker)"
 					[routerLink]="
 						'/user-settings/' +
 						(websiteSettings.login_and_signup_section_visibility
@@ -88,20 +82,18 @@
 				>
 					<span class="fs-16 text-dark font-weight-600">{{ 'others.settings' | translate }}</span>
 				</li>
-				<li
-					class="p-4 d-flex flex-row align-items-center"
-					*ngIf="currentUserService.isCurrentUserLoggedIn()"
-					(click)="logout()"
-				>
+				<li class="p-4 d-flex flex-row align-items-center" *ngIf="isUserLoggedIn" (click)="logout()">
 					<span class="fs-16 text-dark font-weight-600">{{ 'others.sign_out' | translate }}</span>
 				</li>
-				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!currentUserService.isCurrentUserLoggedIn()">
-					<a routerLink="/auth" class="fs-16 text-dark font-weight-600">{{ 'login.login' | translate }}</a>
+				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!isUserLoggedIn" routerLink="/auth">
+					<span class="fs-16 text-dark font-weight-600">{{ 'login.login' | translate }}</span>
 				</li>
-				<li class="p-4 d-flex flex-row align-items-cente" *ngIf="!currentUserService.isCurrentUserLoggedIn()">
-					<a routerLink="/auth/jobseeker/signup" class="fs-16 text-dark font-weight-600">{{
-						'login.sign_up' | translate
-					}}</a>
+				<li
+					class="p-4 d-flex flex-row align-items-cente"
+					*ngIf="!isUserLoggedIn"
+					routerLink="/auth/jobseeker/signup"
+				>
+					<span class="fs-16 text-dark font-weight-600">{{ 'login.sign_up' | translate }}</span>
 				</li>
 			</ul>
 		</div>

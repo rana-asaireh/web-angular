@@ -225,7 +225,7 @@ export interface Applicant {
 	questionnaire: JobQuestionsGroup;
 	selected?: boolean;
 	interview_slot?: Slot | string;
-	interview?: string;
+	interview?: { _id: string; interviewers: InterviewerInfo[] };
 	interview_object?: InterviewGETModel;
 	interview_slot_object?: Slot;
 	approvers: ApproversData[];
@@ -335,6 +335,14 @@ export interface ApplicantDocument {
 	created_by: User;
 	roles: string;
 	translations: Translation;
+}
+
+export interface InterviewerInfo {
+	interviewer: {
+		_id: string;
+		type: string;
+		full_name: string;
+	};
 }
 
 export interface sharedApplication {

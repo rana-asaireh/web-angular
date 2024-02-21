@@ -125,4 +125,12 @@ export class FilesService {
 		modal.componentInstance.header = this.translate.instant('others.validation_errors');
 		modal.componentInstance.type = MODAL_TYPES.ERROR;
 	}
+
+	downloadFile(jobSeekerId: string, params: { [key: string]: string }): Observable<any> {
+		return this.http.get(apiPaths.jobSeeker.downloadCVAi.replace('{jobSeekerId}', jobSeekerId), { params });
+	}
+
+	checkDownloadAiCVStatus(jobSeekerId: string): Observable<any> {
+		return this.http.get(apiPaths.jobSeeker.checkDownloadAiCVStatus.replace('{jobSeekerId}', jobSeekerId));
+	}
 }

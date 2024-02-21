@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap flex-lg-nowrap row-gap-2 align-items-center">
+<div class="d-flex flex-column flex-md-row row-gap-2 align-items-md-center">
 	<div class="mr-3 rounded fit-height-content">
 		<div *ngIf="!isProfilePicLinkBroken && applicantAvatar" class="profile-pic-container rounded-lg">
 			<img
@@ -30,7 +30,7 @@
 			{{ applicantData?.job_title }}
 		</span>
 		<span *ngIf="applicantData?.sector_experience">
-			{{ applicantData?.sector_experience?.translations?.[currentLanguage]?.job_post }}
+			{{ applicantData?.sector_experience?.translations?.[currentLanguage]?.job_post || applicantData?.sector_experience?.name}}
 		</span>
 		<span>
 			{{applicantData.current_city_of_residence?.translations?.[currentLanguage]?.job_post ||

@@ -1,8 +1,9 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="inviteCandidate()">
+<hyr-modal-wrapper
+	[modalSchema]="modalSchema"
+	(submitClicked)="inviteCandidate()"
+	(closeButtonClicked)="closeModal.emit()"
+>
 	<ng-template #itemTemplate>
 		<hyr-form-input [input]="jobsList" [form]="formGroup" (dropDownSearch)="getJobsList($event)"></hyr-form-input>
-		<ng-template #buttonsTemplate>
-			<hyr-button (clicked)="closeModal.emit()" label="others.cancel"></hyr-button>
-		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>

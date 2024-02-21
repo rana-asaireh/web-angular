@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -15,8 +15,6 @@ import { ChecklistWithUploadModalComponent } from '../../application-page/applic
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
-import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TranslateService } from '@ngx-translate/core';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
 
 @Component({
@@ -26,7 +24,6 @@ import { APPLICATION_STAGES } from '@shared/constants/stages';
 })
 export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() applicantData!: Applicant;
-	@Input() jobApplicationInterview!: { application: Applicant; activeInterview: boolean }[];
 	@Input() jobDetails!: JobPost | JobPostGETModel;
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() actions: string[] = [];
@@ -40,7 +37,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	@Input() activeStage!: Stage;
 	@Output() applicantToggled = new EventEmitter();
 	@Output() reloadApplication = new EventEmitter();
-	@ViewChild('addTagModal') addTagModal: any;
+
 	internalDatabaseSectionCollapsed = true;
 	defaultCurrency = '';
 	currentStageName: Stage | undefined;
@@ -56,6 +53,8 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 	isTagSubmitButtonDisabled = false;
 	currentLanguage = 'EN';
 	canViewApplicantDetails = false;
+	isSuperAdmin = false;
+	isSiteEmployer = false;
 	numberOfSkillsToShow = 3;
 	APPLICATION_STAGES = APPLICATION_STAGES;
 
@@ -66,16 +65,18 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		public modalService: NgbModal,
 		private currentUserService: CurrentUserService,
 		private tagsService: TagsService,
-		private translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
+		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 		this.formGroup.addControl('selectApplicant', this.inputsGenerator.generateFormControl(this.selectApplicant));
 		this.formatTags(this.applicantData.jobseeker?.tags);
 		this.setCurrentStage();
 		this.canViewApplicantDetails =
-			this.currentUserService.isSuperAdmin() ||
+			this.isSuperAdmin ||
+			this.isSiteEmployer ||
 			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_HIRING_PROCESS) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION);
@@ -84,14 +85,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		}
 		this.defaultCurrency =
 			this.applicantData?.jobseeker?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
-	}
-
-	canAddTags(): boolean {
-		return (
-			this.currentUserService.isSuperAdmin() ||
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG) ||
-			this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.RECRUITER)
-		);
 	}
 
 	ngOnChanges(simpleChanges: SimpleChanges): void {
@@ -120,25 +113,6 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 		});
 	}
 
-	confirmRemoveTag(index: number): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
-		modal.componentInstance.body = this.translateService.instant(
-			`talent_acquisition.are_you_sure_want_to_remove_this_tag`,
-		);
-		modal.componentInstance.header = this.translateService.instant(`man_power_plan.delete`);
-		modal.result.then(() => {
-			this.applicantData.jobseeker.tags.splice(index as number, 1);
-			this.submitTags(this.applicantData.jobseeker.tags);
-		});
-	}
-
-	showAddTagsModal(): void {
-		this.modalService.open(this.addTagModal, { centered: true }).result.then(
-			() => {},
-			() => {},
-		);
-	}
-
 	hasActiveInterview(): boolean {
 		if (this.applicantData.interview) {
 			return this.applicantData.interview_object?.stage === this.applicantData?.current_stage?.stage?._id;
@@ -154,7 +128,7 @@ export class ApplicantCardComponent implements OnInit, OnChanges {
 
 	submitTags(tags: any): void {
 		this.talentAcquisitionService.submitTags(this.applicantData._id, tags).subscribe(
-			(data: any) => {
+			data => {
 				this.formatTags(data);
 				this.isTagSubmitButtonDisabled = false;
 				this.closeModal();

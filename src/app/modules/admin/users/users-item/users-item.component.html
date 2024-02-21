@@ -53,12 +53,12 @@
 							*ngFor="let item of formattedRoles.slice(0, 3)"
 							[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
 						>
-							<a (click)="viewRole(item)" class="text-truncate-lg-one-line" [ngbTooltip]="item.label">
+							<a (click)="viewRole(item)" class="text-truncate" [ngbTooltip]="item.label">
 								{{ item.label }}
 							</a>
 
 							<i
-								class="ml-1 cursor-pointer fs-16"
+								class="ml-1 cursor-pointer"
 								[ngClass]="[item.icon]"
 								(click)="showFixedRoleDescription(item)"
 								*ngIf="item.icon && item.isShowIcon"
@@ -66,33 +66,26 @@
 						</div>
 					</ng-template>
 					<ng-template #modalTemplate>
-						<div class="d-flex flex-wrap">
-							<div class="d-flex flex-wrap row-gap-1 mx-n1">
-								<div
-									class="rounded item col-12 col-lg-3 text-center px-1"
-									*ngFor="let item of formattedRoles"
-								>
+						<div class="d-flex flex-wrap text-capitalize">
+							<div class="d-flex flex-grow-all-children flex-wrap row-gap-1 mx-n1">
+								<div class="col-auto item text-center px-1" *ngFor="let item of formattedRoles">
 									<div
-										class="d-flex align-items-center justify-content-center h-100"
+										class="d-flex align-items-center justify-content-center h-100 rounded"
 										[ngClass]="[
 											'text-primary',
 											'bg-primary-100',
+											'px-2',
 											item.isClickable ? 'cursor-pointer' : '',
-											item.icon && item.isShowIcon ? '' : 'px-2'
 										]"
 									>
-										<a
-											(click)="viewRole($event)"
-											class="text-truncate-lg-one-line"
-											[ngbTooltip]="item.label"
-										>
+										<a (click)="viewRole($event)">
 											{{ item.label }}
 										</a>
 
 										<i
-											class="ri-question-fill cursor-pointer fs-16 px-1"
+											class="ri-question-fill cursor-pointer px-1"
 											[ngClass]="[item.icon]"
-											(click)="showFixedRoleDescription($event)"
+											(click)="showFixedRoleDescription(item)"
 											*ngIf="item.icon && item.isShowIcon"
 										>
 										</i>
@@ -111,7 +104,7 @@
 				</div>
 			</div>
 
-			<div class="fs-14">
+			<div class="fs-14" *ngIf="!isSiteManager && formattedOrgStructures?.length">
 				<div class="text-heading font-weight-bold mb-2">
 					{{ 'settings.admin.users.org_structures_title' | translate }}
 				</div>
@@ -129,43 +122,36 @@
 							*ngFor="let item of formattedOrgStructures.slice(0, 3)"
 							[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
 						>
-							<label class="text-truncate-lg-one-line m-0" [ngbTooltip]="item.label">
+							<label class="text-truncate m-0" [ngbTooltip]="item.label">
 								{{ item.label }}
 							</label>
 
 							<i
-								class="ml-1 cursor-pointer fs-16"
+								class="ml-1 cursor-pointer"
 								[ngClass]="[item.icon]"
 								*ngIf="item.icon && item.isShowIcon"
 							></i>
 						</div>
 					</ng-template>
 					<ng-template #modalTemplate>
-						<div class="d-flex flex-wrap row-gap-1 mx-n1">
-							<div
-								class="rounded item col-12 col-lg-3 text-center px-1"
-								*ngFor="let item of formattedOrgStructures"
-							>
+						<div class="d-flex flex-grow-all-children flex-wrap row-gap-1 mx-n1 text-capitalize">
+							<div class="col-auto item text-center px-1" *ngFor="let item of formattedOrgStructures">
 								<div
-									class="d-flex align-items-center justify-content-center h-100 px-2"
+									class="d-flex align-items-center justify-content-center h-100 px-2 rounded"
 									[ngClass]="[
 										'text-primary',
 										'bg-primary-100',
 										item.isClickable ? 'cursor-pointer' : ''
 									]"
 								>
-									<a
-										(click)="viewRole($event)"
-										class="text-truncate-lg-one-line"
-										[ngbTooltip]="item.label"
-									>
+									<a (click)="viewRole($event)">
 										{{ item.label }}
 									</a>
 
 									<i
-										class="ri-question-fill ml-1 cursor-pointer fs-16"
+										class="ri-question-fill ml-1 cursor-pointer"
 										[ngClass]="[item.icon]"
-										(click)="showFixedRoleDescription($event)"
+										(click)="showFixedRoleDescription(item)"
 										*ngIf="item.icon && item.isShowIcon"
 									>
 									</i>

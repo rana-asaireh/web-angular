@@ -3,7 +3,7 @@
 	(actionClicked)="performAction($event)"
 	[applicantData]="applicantData"
 >
-	<ng-template #itemTemplate>
+	<ng-template #jobRenderActionsTemplate>
 		<ng-container *ngFor="let action of generatedActions; let last = last">
 			<hyr-button
 				*ngIf="action.isAllowed"

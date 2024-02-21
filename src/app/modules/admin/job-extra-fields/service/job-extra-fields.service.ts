@@ -15,7 +15,7 @@ export class JobExtraFieldsService {
 	 * get job extra fields group list
 	 * @return Observable
 	 */
-	getAll(filter: {} = {}): Observable<JobExtraFieldsList> {
+	getAll(filter: { [param: string]: string | number } = {}): Observable<JobExtraFieldsList> {
 		return this.http.get(`${apiPaths.admin.jobExtraFields.getAll}`, { params: filter }).pipe(
 			map((data: any) => {
 				return data;

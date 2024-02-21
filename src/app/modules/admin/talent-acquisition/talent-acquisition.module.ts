@@ -18,7 +18,6 @@ import { ApplicantCardComponent } from './stages/applicant-card/applicant-card.c
 import { NgbCollapseModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { FoldersComponent } from './folders/folders.component';
 import { SuggestedCandidatesComponent } from './suggested-candidates/suggested-candidates.component';
-import { CandidateCardComponent } from './suggested-candidates/candidate-card/candidate-card.component';
 import { JobApplicantLookingStatusComponent } from './suggested-candidates/job-applicant-looking-status/job-applicant-looking-status.component';
 import { ApplicantMainInfoComponent } from './components/applicant-main-info/applicant-main-info.component';
 import { InterviewActionComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interview-action-form.component';
@@ -93,6 +92,8 @@ import { InviewsModule } from '@v2/inviews/inviews.module';
 import { ApplicationDocumentsListDetailsComponent } from './application-page/application-sub-stages/application-documents-list-details/application-documents-list-details.component';
 import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 import { ApplicationTeamFeedsModalComponent } from './application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
+import { SuggestedCandidateCardComponent } from './suggested-candidates/suggested-candidate-card/suggested-candidate-card.component';
+import { ApplicantCardTagsComponent } from './stages/applicant-card/applicant-card-tags/applicant-card-tags.component';
 
 const declarations = [
 	StagesListComponent,
@@ -106,7 +107,6 @@ const declarations = [
 	ApplicationRatingComponent,
 	ApplicantCardComponent,
 	SuggestedCandidatesComponent,
-	CandidateCardComponent,
 	JobApplicantLookingStatusComponent,
 	FoldersComponent,
 	FolderModalComponent,
@@ -133,7 +133,6 @@ const declarations = [
 	BoardingActionFormComponent,
 	ActionsListPipe,
 	SharedActionComponent,
-	CandidateCardComponent,
 	OffersListHistoryComponent,
 	ShareOfferModalComponent,
 	EvaluationResultsComponent,
@@ -181,6 +180,8 @@ const declarations = [
 		BulkInterviewComponent,
 		ApplicationDocumentsListDetailsComponent,
 		ApplicationTeamFeedsModalComponent,
+		SuggestedCandidateCardComponent,
+		ApplicantCardTagsComponent,
 	],
 	imports: [
 		CommonModule,

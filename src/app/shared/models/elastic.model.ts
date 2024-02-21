@@ -29,3 +29,10 @@ export interface Hits {
 export interface HitsTotal {
 	value: number;
 }
+export interface PublicJobsListElasticResponse extends ElasticResponse {
+	multi_employer_module_total_number_of_jobs?: number;
+	multi_employer_module_total_number_of_published_jobs?: number;
+	multi_employer_module_total_number_of_pending_jobs?: number;
+	total_job_applications?: number;
+	total_expired_count?: number;
+}

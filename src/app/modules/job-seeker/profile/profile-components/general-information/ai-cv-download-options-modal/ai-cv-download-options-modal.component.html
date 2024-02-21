@@ -1,0 +1,24 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="d-flex justify-content-center">
+			<a
+				class="cursor-pointer d-flex justify-content-center align-items-center download-cv-ai mx-2"
+				(click)="downloadCV({ language: 'en' })"
+			>
+				<div class="d-flex flex-column justify-content-center align-items-center">
+					<img src="assets/svg/ai-cv.svg" alt="ai-cv" />
+					<span class="fs-11 fw-bold pt-1"> English </span>
+				</div>
+			</a>
+			<a
+				class="cursor-pointer d-flex justify-content-center align-items-center download-cv-ai mx-2"
+				(click)="downloadCV({ language: 'ar' })"
+			>
+				<div class="d-flex flex-column justify-content-center align-items-center">
+					<img src="assets/svg/ai-cv.svg" alt="ai-cv" />
+					<span class="fs-11 fw-bold pt-1"> العربية </span>
+				</div>
+			</a>
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

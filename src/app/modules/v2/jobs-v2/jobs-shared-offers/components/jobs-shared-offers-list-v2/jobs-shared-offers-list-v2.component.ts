@@ -29,8 +29,6 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	offerIdToBeAcceptedOrRejected = '';
 	isSuperAdmin = false;
 	OfferStatus = SHARED_ITEM_STATUS;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	jobsSharedOffersSchema = getJobsSharedOffersOrProfilesSchema({});
 	searchInputValue = '';
 

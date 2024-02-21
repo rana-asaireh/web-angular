@@ -7,8 +7,11 @@
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-column flex-md-row justify-content-between gap-1 flex-wrap flex-md-nowrap">
-				<div class="mb-3 mb-md-0">
-					<div class="p-2 rounded border d-flex justify-content-center align-items-center logo-container">
+				<div *ngIf="!isLoadingData" class="mb-3 mb-md-0">
+					<div
+						class="p-2 rounded border d-flex justify-content-center align-items-center logo-container"
+						*ngIf="!isMultiEmployer"
+					>
 						<hyr-logo
 							[logoUrl]="jobDetails?.basic_details?.org_structure?.logo?.translations?.[currentUserLanguage] ||jobDetails?.basic_details?.org_structure?.logo?.logo"
 							[loadDefaultLogo]="true"
@@ -48,9 +51,9 @@
 						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
 					</div>
 					<div
-						*ngIf="canShowJobStatus"
+						*ngIf="canShowJobStatus && jobDetails?.latest_status?.status"
 						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-2"
-						[ngClass]="jobDetails?.latest_status?.status?.name?.split(' - ')?.[1] === 'Active' ? 'bg-success-100' : 'bg-danger-100'"
+						[ngClass]="statusBackground"
 					>
 						<span>{{ 'others.status' | translate }}:</span>
 						<hyr-job-post-pretty-status
@@ -59,14 +62,14 @@
 							[showLeftLabel]="false"
 						></hyr-job-post-pretty-status>
 					</div>
-					<div class="d-flex align-items-center mt-3 gap-1" *ngIf="!isEasyApproval">
+					<div class="d-flex align-items-center mt-3 gap-1" *ngIf="!isEasyApproval && !isMultiEmployer">
 						<hyr-button
 							label="job_seeker.apply_now"
 							[loading]="isLoading"
 							[disabled]="isLoading || !canApply"
 							(clicked)="applyJob()"
 							*ngIf="
-								!currentUserService.isCurrentUserLoggedIn() ||
+								!this.isCurrentUserLoggedIn ||
 								(!jobDetails?.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
 							"
 						></hyr-button>
@@ -95,6 +98,38 @@
 							(clicked)="openSocialSharePopup()"
 						></hyr-button>
 					</div>
+					<div class="d-flex flex-column" *ngIf="isMultiEmployer">
+						<div
+							class="d-flex mb-3"
+							*ngIf="
+								jobDetails?.site_manager_approval?.status?.status?.name ===
+									JOB_STATUS.REQUESTED_PENDING && daysToClose > 0
+							"
+						>
+							<div class="mx-2">
+								<hyr-button
+									classes="btn-outline-success btn-sm"
+									label="talent_acquisition.approve"
+									(clicked)="approveJob()"
+									[disabled]="isLoading"
+								>
+								</hyr-button>
+							</div>
+							<hyr-button
+								classes="btn-outline-danger btn-sm "
+								label="talent_acquisition.reject"
+								(clicked)="openRejectModal()"
+								[disabled]="isLoading"
+							>
+							</hyr-button>
+						</div>
+						<hyr-job-post-pretty-status
+							*ngIf="jobDetails?.site_manager_approval?.status?.status"
+							class="d-md-flex justify-content-md-start"
+							[status]="jobDetails.site_manager_approval.status.status"
+							[reason]="jobDetails.site_manager_approval.status.reason"
+						></hyr-job-post-pretty-status>
+					</div>
 				</div>
 
 				<div
@@ -119,6 +154,7 @@
 						>
 					</div>
 				</div>
+				<hyr-skeleton-loader *ngIf="isLoadingData" class="w-100"></hyr-skeleton-loader>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
@@ -131,7 +167,7 @@
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
 							<i [ngClass]="['ri-calendar-check-fill']" class="text-primary"></i>
 						</div>
-						<div class="ml-3 word-break">
+						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">
 								{{ 'man_power_plan.date_published' | translate }}
 							</div>
@@ -141,7 +177,10 @@
 									[date]="jobDetails?.publishing_date"
 									formatType="date"
 								></hyr-date>
-								<span *ngIf="!jobDetails?.publishing_date">{{ 'others.not_found' | translate }} </span>
+								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
+								<span *ngIf="!jobDetails?.publishing_date && !isLoadingData"
+									>{{ 'others.not_found' | translate }}
+								</span>
 							</span>
 						</div>
 					</div>
@@ -170,12 +209,16 @@
 								/>
 							</svg>
 						</div>
-						<div class="ml-3 word-break">
+						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">
 								{{ 'man_power_plan.closes_on' | translate }}
 							</div>
 							<div class="text-color">
 								<hyr-date [date]="jobDetails?.extra_details?.expiry_date" formatType="date"></hyr-date>
+								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
+								<span *ngIf="!jobDetails?.extra_details?.expiry_date && !isLoadingData"
+									>{{ 'others.not_found' | translate }}
+								</span>
 							</div>
 						</div>
 					</div>
@@ -189,15 +232,16 @@
 						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
 							<i [ngClass]="['ri-bubble-chart-fill']" class="text-primary"></i>
 						</div>
-						<div class="ml-3 word-break">
+						<div class="ml-3 word-break w-100">
 							<div class="font-weight-bolder mb-1">{{ 'job_seeker.sector' | translate }}</div>
 							<div class="text-color">
 								<span
 									*ngIf="jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post"
 									>{{ jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post }}</span
 								>
+								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 								<span
-									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post)"
+									*ngIf="!(jobDetails?.extra_details?.sector?.translations?.[currentUserLanguage]?.job_post ||jobDetails?.extra_details?.sector?.job_post) && !isLoadingData"
 									>{{ 'others.not_found' | translate }}
 								</span>
 							</div>
@@ -283,6 +327,7 @@
 							<div class="mb-3 font-weight-bolder">
 								{{ 'man_power_plan.job_description' | translate }}
 							</div>
+							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<div
 								class="text-color paragraph-container"
 								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_description || jobDetails?.extra_details?.job_description
@@ -293,6 +338,7 @@
 							<div class="mb-4 font-weight-bolder">
 								{{ 'man_power_plan.job_requirements' | translate }}
 							</div>
+							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<div
 								class="text-color paragraph-container"
 								[innerHTML]="jobDetails?.translations?.[currentUserLanguage]?.job_requirements ||

@@ -10,6 +10,9 @@ import { CandidatesListV2Component } from './components/candidates-list-v2/candi
 import { FoldersDetailsV2Component } from './components/folders-details-v2/folders-details-v2.component';
 import { SearchTagsV2Component } from './components/search-tags-v2/search-tags-v2.component';
 import { SearchTagsContainerComponent } from './components/search-tags-v2/search-tags-container/search-tags-container.component';
+import { CandidateCardComponent } from '@v2/search/components/candidate-card/candidate-card/candidate-card.component';
+import { ApplicantActionsModule } from '@v2/applicant-v2/applicant-actions/applicant-actions.module';
+import { ProfileV2Module } from '@v2/profile-v2/profile-v2.module';
 
 @NgModule({
 	declarations: [
@@ -18,6 +21,7 @@ import { SearchTagsContainerComponent } from './components/search-tags-v2/search
 		FoldersDetailsV2Component,
 		SearchTagsV2Component,
 		SearchTagsContainerComponent,
+		CandidateCardComponent,
 	],
 	imports: [
 		CommonModule,
@@ -28,6 +32,8 @@ import { SearchTagsContainerComponent } from './components/search-tags-v2/search
 		NgbModule,
 		TranslateModule,
 		NgbTooltipModule,
+		ApplicantActionsModule,
+		ProfileV2Module,
 	],
 	exports: [SearchTagsContainerComponent],
 })

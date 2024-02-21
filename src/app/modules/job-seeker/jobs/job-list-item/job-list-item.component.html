@@ -1,9 +1,6 @@
-<hyr-primary-card-wrapper [showHeader]="true" [withH100]="true">
+<hyr-primary-card-wrapper [showHeader]="true" [withH100]="true" (click)="navigateToJobDetails()" class="cursor-pointer">
 	<ng-template #headerTemplate>
-		<div
-			class="d-flex flex-column justify-content-between h-100 cursor-pointer text-capitalize"
-			(click)="navigateToJobDetails()"
-		>
+		<div class="d-flex flex-column justify-content-between h-100 w-100 text-capitalize">
 			<div class="d-flex justify-content-between no-gutters">
 				<div class="d-flex flex-column pr-2">
 					<div class="border-gray-light rounded fit-height-content fit-width-content">
@@ -146,7 +143,7 @@
 		</div>
 	</ng-template>
 	<ng-template #itemTemplate>
-		<div class="w-100 d-flex align-items-center">
+		<div class="w-100 d-flex align-items-center gap-1">
 			<hyr-button
 				type="btn-outline-dark"
 				icon="ri-share-forward-line"
@@ -160,7 +157,6 @@
 				[icon]="isApplied ? 'ri-checkbox-circle-fill' : ''"
 				[type]="isApplied ? 'btn-secondary' : 'btn-primary'"
 				[routerLink]="'/jobs/details/' + jobPost._id"
-				class="mx-2"
 			>
 			</hyr-button>
 

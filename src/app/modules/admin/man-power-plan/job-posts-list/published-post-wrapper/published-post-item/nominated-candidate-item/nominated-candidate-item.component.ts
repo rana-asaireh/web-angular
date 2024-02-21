@@ -13,11 +13,12 @@ export class NominatedCandidateItemComponent implements OnInit {
 	@Input() formInitialValue: any;
 	@Input() nominatedCandidateFormGroup: FormGroup | undefined;
 	@Input() jobPostId = '';
-	@Input() showActions = true;
+	@Input() showDeleteButton = false;
+	@Input() showInviteAndApplyButtons = true;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() isLast!: boolean;
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
+	@Output() nominateCandidateRemoved = new EventEmitter<any>();
 
 	ngOnInit(): void {
 		if (this.formInitialValue && this.nominatedCandidateFormGroup) {

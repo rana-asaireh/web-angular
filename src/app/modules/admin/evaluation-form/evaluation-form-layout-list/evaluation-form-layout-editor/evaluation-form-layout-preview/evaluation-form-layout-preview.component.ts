@@ -96,10 +96,10 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 			this.content = this.content
 				.replace(
 					/\$\{company_name\}/g,
-					`<div class="d-none w-100 justify-content-center"> ${settings.company_name} </div>`,
+					`<div class="w-100 justify-content-center"> ${settings.company_name} </div>`,
 				)
 				.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
-				.replace(/\$\{candidate_name\}/g, `<div class="d-none">${this.candidateName}</div>`)
+				.replace(/\$\{candidate_name\}/g, `<div>${this.candidateName}</div>`)
 				.replace(
 					/\$\{interviewers\}/g,
 					`<div>${this.interviewers
@@ -107,7 +107,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 						?.join(this.translateService.instant('others.comma') + ' ')}</div>`,
 				)
 				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
-				.replace(/\$\{candidate_reference_no\}/g, `<div class="d-none">${this.candidate_reference_no}</div>`)
+				.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
 				.replace(
 					/\$\{Saudi_ID\}/g,
 					this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
@@ -121,6 +121,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
 				// This is for to translate values inside the template
 				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
+
 			if (this.layoutVariables) {
 				Object.keys(this.layoutVariables).forEach(field => {
 					this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);

@@ -45,9 +45,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	withDynamicFilter = true;
 	sharedApplicantsSchema = [...sharedApplicantsSchema];
 	websiteSettings!: WebsiteSettings;
-	isFilterShown = false;
 	numberOfSharedOffer = 0;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	sortInput: DynamicInput = {
 		key: 'shared_date',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,

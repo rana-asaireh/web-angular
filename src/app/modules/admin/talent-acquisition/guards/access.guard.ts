@@ -24,6 +24,7 @@ export class AccessGuard implements CanActivate {
 			return this.checkInJob(route.params.jobId);
 		} else if (
 			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_LIST)
 		) {
 			return true;

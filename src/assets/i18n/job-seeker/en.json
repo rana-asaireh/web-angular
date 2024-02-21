@@ -160,6 +160,8 @@
         "profile_grade": "Grade: {{grade}} out of {{grading_system}}",
         "general_information": "General Information",
         "contact_information_key": "Contact Information",
+        "ai_powered_cv_download": "Download AI Powered CV",
+        "ai_powered_cv_generate": "Generate AI Powered CV",
         "registration_date_key": "Registration Date",
         "last_seen_key": "Last Seen",
         "reference": "Reference Id:",
@@ -319,6 +321,10 @@
         "example_facebook_url":"example : https://facebook.com/<<Your Id>>",
         "example_twitter_url":"example : https://twitter.com/<<Your Id>>",
         "example_skype_url":"example : https://join.skype.com/invite/<<Your Id>>",
-        "example_linked_in_url":"example : https://linkedin.com/in/<<Your Id>>"
+        "example_linked_in_url":"example : https://linkedin.com/in/<<Your Id>>",
+        "add_new_name_button": "Add New {{name}} Button",
+        "add_new_name": "Add New {{name}}",
+        "add_new_button_popover_content": "You can Add New {{name}} When You Fill All Required Fields",
+        "your_download_will_start_in_a_few_seconds":"Your download will start in few seconds"
     }
 }

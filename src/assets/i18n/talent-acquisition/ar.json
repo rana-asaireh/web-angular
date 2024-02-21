@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "published" : "تم النشر",
         "no_feeds_available" :"لا تتوفر تعليقات حالياً",
         "move_to_previous_application" : "الذهاب إلى طلب الوظيفة السابقة",
         "move_to_next_application" :"الذهاب إلى طلب الوظيفة التالية",
@@ -496,7 +497,7 @@
         "confirm_remove_from_folder": "هل أنت متأكد أنك تريد إزالة هذا المرشح من المجلد الحالي؟",
         "job_seeker_removed_from_folder": "تمت إزالة الباحث عن عمل من المجلد بنجاح",
         "candidate_invited_successfully": "تمت دعوة المرشح بنجاح",
-        "waiting_to_be_handled": "يجب معالجة هذا العنصر بواسطة {{incharge}}",
+        "waiting_to_be_handled_v1": "يجب معالجة هذا العنصر بواسطة {{incharge}}",
         "first": "أول",
         "waiting_to_submit": "يجب إرسال هذا الحقل بواسطة {{incharge}}",
         "uploaded_date": "تاريخ الرفع",
@@ -703,10 +704,12 @@
         "assessment_history": "تاريخ التقييم",
         "update_approvers": "تحديث المعتمدين",
         "update_and_share_approvers": "تحديث و مشاركة المعتمدين",
+         "admin":"المشرف",
         "show_approvers": "عرض المعتمدين",
         "view_schedule": "عرض الجدول",
         "today": "اليوم",
         "schedule": "جدول المواعيد",
+        "reason?": "السبب؟",
          "sure_to_move_this_candidate_to_blacklist_new": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى قائمة الحجب",
          "sure_to_remove_this_candidate_from_blacklist": "هل أنت متأكد أنك تريد إزالة هذا المرشح من قائمة الحجب",
          "move_to_blacklist_v1":"نقل إلى قائمة الحجب",

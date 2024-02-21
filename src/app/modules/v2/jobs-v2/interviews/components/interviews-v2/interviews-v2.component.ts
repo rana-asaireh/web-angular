@@ -30,7 +30,7 @@ export class InterviewsV2Component implements OnInit {
 	websiteSettings!: WebsiteSettings;
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
-			status: INTERVIEW_TYPES.SCHEDULED,
+			status: INTERVIEW_TYPES.UPCOMING,
 		},
 		[INTERVIEW_TYPES.SCHEDULED]: {
 			status: INTERVIEW_TYPES.SCHEDULED,
@@ -81,11 +81,16 @@ export class InterviewsV2Component implements OnInit {
 	}
 
 	loadInterviews(): void {
+		const params = { ...this.route.snapshot.queryParams };
+		delete params?.page;
+		if (params.term === '') {
+			delete params?.term;
+		}
 		this.talentAcquisitionService
 			.getInterviews({
-				...this.route.snapshot.queryParams,
-				...this.interviewParams[this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED],
+				...params,
 				page: this.paginationService.pagination.page,
+				...this.interviewParams[this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED],
 				approved: true,
 				active_interview: 'active',
 			})
@@ -116,6 +121,9 @@ export class InterviewsV2Component implements OnInit {
 			.exportExcelInterview(
 				objectWithoutNullableDataV2({
 					...this.route.snapshot.queryParams,
+					...this.interviewParams[
+						this.route.snapshot.paramMap.get('interviewType') ?? INTERVIEW_TYPES.SCHEDULED
+					],
 					approved: true,
 					active_interview: 'active',
 					page: undefined,

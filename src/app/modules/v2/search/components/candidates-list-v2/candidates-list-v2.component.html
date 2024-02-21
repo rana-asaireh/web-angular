@@ -59,7 +59,6 @@
 						*ngFor="let candidate of candidates?.docs"
 						[profile]="candidate"
 						[websiteSettings]="websiteSettings"
-						[isCandidateSearch]="isCandidateSearch"
 						(tagsAdded)="addTags($event, candidate)"
 						(movedToInternalDatabase)="moveToInternal()"
 						(searchSubmitted)="searchSubmitted.emit()"
@@ -82,7 +81,6 @@
 						[collectionSize]="paginationService.pagination.collectionSize"
 						[pageSize]="paginationService.pagination.pageSize"
 						class="d-flex align-items-end justify-content-end text-capitalize"
-						[maxSize]="5"
 						(valueChange)="pageChanged.emit($event)"
 					>
 					</hyr-pagination>

@@ -1,6 +1,6 @@
 <ng-container *ngFor="let schema of schemas; let index = index">
 	<div class="d-flex justify-content-between mt-2 mb-3 align-items-baseline">
-		<h5 class="fs-18" *ngIf="schema?.title">{{ schema!.title | translate }}</h5>
+		<h5 class="fs-18" *ngIf="schema?.title">{{ schema?.title || '' | translate }}</h5>
 		<hyr-button
 			*ngIf="canEdit && schema.editModalButtonType === 'section'"
 			icon="ri-pencil-fill"
@@ -175,7 +175,7 @@
 						</ng-container>
 					</ng-template>
 					<ng-template #empty>
-						<p class="m-0"></p>
+						<hyr-no-data-available></hyr-no-data-available>
 					</ng-template>
 				</ng-template>
 			</hyr-primary-card-wrapper>
@@ -189,6 +189,7 @@
 		*ngIf="!last && fieldProperties?.separator && fieldValue !== '-'"
 		class="text-color"
 		[ngClass]="[fieldProperties?.withSpacing??'']"
-		>{{ fieldProperties.separator | translate }}</span
+	>
+		{{ fieldProperties.separator | translate }}</span
 	>
 </ng-template>

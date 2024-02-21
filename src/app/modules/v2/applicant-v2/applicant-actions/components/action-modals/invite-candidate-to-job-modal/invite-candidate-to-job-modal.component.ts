@@ -20,7 +20,7 @@ export class InviteCandidateToJobModalComponent implements OnInit {
 	modalSchema: ModalWrapper = {
 		title: 'candidate_search.invite_candidate_to_apply',
 		submitLabel: 'others.invite',
-		isCloseButtonShown: false,
+		isCloseButtonShown: true,
 	};
 	formGroup = new FormGroup({});
 	jobsList: InputBase<string> = new Dropdown({
