@@ -2,6 +2,7 @@ import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/cor
 import { SafeUrl } from '@angular/platform-browser';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
 import { isNotNullable } from '@shared/utilities/object';
+import { rounded } from '@shared/models/image.model';
 
 @Component({
 	selector: 'hyr-image',
@@ -12,16 +13,16 @@ export class ImageComponent implements OnInit, OnChanges {
 	@Input() url?: string = '';
 	@Input() height?: number = 160;
 	@Input() width?: number = 160;
-	@Input() rounded?: string = 'rounded';
-	@Input() backgroundColorIcon?: string = 'bg-primary-100';
-	@Input() colorIcon?: string = 'text-primary';
-	@Input() sizeIcon?: string = 'fs-40';
+	@Input() rounded?: rounded = 'rounded';
 	@Input() icon?: string = 'ri-user-2-fill';
-	@Input() fontWeight?: string = 'font-weight-bolder';
-
+	@Input() iconClasses: { size: string; color: string; fontWeight: string; backgroundColor: string } = {
+		size: 'fs-40',
+		color: 'text-primary',
+		fontWeight: 'font-weight-bolder',
+		backgroundColor: 'bg-primary-100',
+	};
 	image?: SafeUrl = '';
 	isLoading = true;
-
 	constructor(private profileService: ProfileService) {}
 	ngOnInit(): void {
 		if (!this.url) {

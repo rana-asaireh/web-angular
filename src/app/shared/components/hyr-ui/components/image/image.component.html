@@ -9,10 +9,10 @@
 	*ngIf="!image && !isLoading"
 	[ngClass]="[
 				 rounded,
-				 backgroundColorIcon,
+				 iconClasses.backgroundColor,
 		 ]"
 	[ngStyle]="{ width: width + 'px', height: height + 'px' }"
 	class="d-flex justify-content-center align-items-center"
 >
-	<i [ngClass]="[icon, fontWeight, sizeIcon, colorIcon]"></i>
+	<i [ngClass]="[icon, iconClasses.fontWeight, iconClasses.size, iconClasses.color]"></i>
 </div>
