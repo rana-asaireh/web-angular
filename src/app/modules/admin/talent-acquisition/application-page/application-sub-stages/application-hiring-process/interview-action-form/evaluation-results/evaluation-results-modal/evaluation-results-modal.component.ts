@@ -4,6 +4,7 @@ import { Applicant } from '@shared/models/applicant';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
+import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 
 @Component({
 	selector: 'hyr-evaluation-results-modal',
@@ -19,6 +20,14 @@ export class EvaluationResultsModalComponent {
 	@Input() interview?: InterviewGETModel;
 	@Input() showApprovers = false;
 	@Input() isHistory = false;
+	@Input() canRequestRefillEvaluations = false;
 
-	constructor(public modal: NgbActiveModal) {}
+	constructor(public modal: NgbActiveModal, private evaluationFormService: EvaluationFormService) {}
+
+	openRefillModal(): void {
+		const modalReference = this.evaluationFormService.openRefillEvaluationFormModal(this.evaluationResults);
+		modalReference.result.then(result => {
+			this.modal.close(result);
+		});
+	}
 }

@@ -3,12 +3,18 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
+import { InterviewGETModel } from '@shared/models/interview.model';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateService } from '@ngx-translate/core';
+import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { Evaluation } from '@shared/models/evaluation.model';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class EvaluationFormService {
-	constructor(private http: HttpClient) {}
+	constructor(private http: HttpClient, private ngbModal: NgbModal, private translateService: TranslateService) {}
 
 	// get all list
 	getAll(filter: {}): Observable<any> {
@@ -57,5 +63,36 @@ export class EvaluationFormService {
 		return this.http.delete(
 			`${apiPaths.admin.evaluationForm.delete.replace('{id}', id as string)}?_restore=${isDeleted}`,
 		);
+	}
+
+	refillEvaluationForms(data: { interviewId: string; interviewers: string[] }): Observable<InterviewGETModel> {
+		return this.http.post<InterviewGETModel>(
+			apiPaths.admin.talentAcquisition.refillEvaluations.replace('{interview_id}', data.interviewId),
+			{
+				interviewer_id: data.interviewers,
+			},
+		);
+	}
+
+	openRefillEvaluationFormModal(evaluationForms: Evaluation[]): NgbModalRef {
+		const modalReference = this.ngbModal.open(ModalComponent, { centered: true });
+		modalReference.componentInstance.type = MODAL_TYPES.FORM;
+		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.refill');
+		modalReference.componentInstance.body = this.translateService.instant(
+			'talent_acquisition.you_want_to_refill_this_evaluation_form',
+		);
+		modalReference.componentInstance.inputs = [
+			{
+				key: 'interviewers',
+				label: 'talent_acquisition.interviewers',
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: evaluationForms.map(evaluation => {
+					return { _id: evaluation.by._id, option: evaluation.by.full_name };
+				}),
+				validations: { exists: true },
+				config: { multiple: true },
+			},
+		];
+		return modalReference;
 	}
 }

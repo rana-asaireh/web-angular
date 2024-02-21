@@ -78,6 +78,7 @@ import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 import { INVIEWS_INVITATION_STATUS } from '@shared/constants/inviews';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 @Component({
 	selector: 'hyr-application-hiring-process',
 	templateUrl: './application-hiring-process.component.html',
@@ -141,6 +142,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	activeAssessment?: AssessmentSubmission;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
 	canShareInterview = false;
+	isInterviewApprover = false;
 	cuurentLanguage = '';
 	inviewsInvitationStatus: inviewsInvitationStatus = { status: '' };
 	inviewsJobDetails: InviewsJobDetails | undefined = { name: '' };
@@ -151,6 +153,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	canDoActionOnJobApplication = false;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+	isRefillEvaluationsEnabled = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -171,6 +174,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		private ref: ChangeDetectorRef,
 		private inviewsService: InviewsService,
 		private router: Router,
+		private evaluationFormService: EvaluationFormService,
 	) {}
 
 	loadChecklistValues(): void {
@@ -250,6 +254,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			const websiteSettingsIsCalled = !!this.websiteSettings;
 			this.websiteSettings = data;
+			this.isRefillEvaluationsEnabled = data.evaluation_form_refill_enabled;
 			if (!websiteSettingsIsCalled) {
 				this.setUpStageData();
 			}
@@ -388,6 +393,9 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.interviewsHistory = responseData.docs;
 					if (responseData.docs[0]?.active) {
 						this.activeInterview = responseData.docs[0];
+						this.isInterviewApprover = this.checkIfCurrentUserInterviewApprover(
+							this.activeInterview as InterviewGETModel,
+						);
 						if (
 							!this.websiteSettings.interview_evaluation_approval_enabled ||
 							!this.activeInterview?.approvers?.length
@@ -410,6 +418,27 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				}
 				this.interviewActionFromEditMode = !responseData?.docs?.length || !responseData?.docs[0]?.active;
 			});
+	}
+
+	checkIfCurrentUserInterviewApprover(activeInterview: InterviewGETModel): boolean {
+		const loggedInUser = this.currentUserService.getUserData().user;
+		return !!activeInterview.approvers?.find(approver => approver.approver._id === loggedInUser._id);
+	}
+
+	refillEvaluationForms(): void {
+		const modalReference = this.evaluationFormService.openRefillEvaluationFormModal(
+			this.activeInterview?.evaluation as Evaluation[],
+		);
+		modalReference.result.then((result: { interviewers: string[] }) => {
+			this.evaluationFormService
+				.refillEvaluationForms({
+					interviewId: this.activeInterview?._id as string,
+					interviewers: result.interviewers,
+				})
+				.subscribe(() => {
+					this.refreshApplicant.emit();
+				});
+		});
 	}
 
 	loadInviewsStatus(): void {

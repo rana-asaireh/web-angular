@@ -1478,6 +1478,7 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
 			];
 			this.numberOfPasswords.answer = [websiteSettings?.password_history?.toString() || 0 + ''];
+			this.evaluationFormRefillEnabled.value = websiteSettings?.evaluation_form_refill_enabled;
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;

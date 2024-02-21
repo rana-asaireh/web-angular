@@ -22,3 +22,11 @@
 		></hyr-evaluation-approvers>
 	</div>
 </div>
+
+<div class="modal-footer d-flex justify-content-end px-5" *ngIf="canRequestRefillEvaluations && !isHistory">
+	<hyr-button
+		label="talent_acquisition.refill"
+		classes="btn-lg btn-primary fs-13"
+		(clicked)="openRefillModal()"
+	></hyr-button>
+</div>
