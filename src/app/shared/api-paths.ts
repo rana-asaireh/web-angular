@@ -518,6 +518,7 @@ export const apiPaths = {
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
 			evaluationResults: `${environment.apiPath}/interviews/{id}/evaluation`,
+			getEvaluationHistory: `${environment.apiPath}/interviews//{interview_id}/evaluation-archive`,
 			acceptRejectInterview: `${environment.apiPath}/interviews/{id}/accept-reject`,
 			shareInterviewWithApprovers: `${environment.apiPath}/interviews/{id}/share-with-approvers`,
 			rescheduleInterviewAction: `${environment.apiPath}/interviews/{id}/reschedule-action`,

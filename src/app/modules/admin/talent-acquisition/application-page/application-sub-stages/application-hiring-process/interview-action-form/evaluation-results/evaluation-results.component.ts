@@ -14,6 +14,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { Router } from '@angular/router';
+import { EvaluationResultsModalComponent } from './evaluation-results-modal/evaluation-results-modal.component';
 @Component({
 	selector: 'hyr-evaluation-results',
 	templateUrl: './evaluation-results.component.html',
@@ -26,6 +27,7 @@ export class EvaluationResultsComponent implements OnInit {
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
 	@Input() interview?: InterviewGETModel;
+	@Input() isHistory = false;
 	canViewEvaluation = false;
 	allEvaluationResults: Evaluation[] = [];
 	averageScore = 0;
@@ -126,5 +128,29 @@ export class EvaluationResultsComponent implements OnInit {
 			() => {},
 			() => {},
 		);
+	}
+
+	openEvaluationHistory(evaluation: Evaluation): void {
+		this.evaluationResultsService
+			.getEvaluationFormsHistory({ interviewId: this.interview?._id || '', interviewerId: evaluation.by._id })
+			.subscribe(data => {
+				const modal = this.modalService.open(EvaluationResultsModalComponent, {
+					size: 'xl',
+					centered: true,
+					scrollable: true,
+					windowClass: 'modal-dialog-scrollable',
+				});
+				modal.componentInstance.title = 'talent_acquisition.evaluation_form_history';
+				modal.componentInstance.isHistory = true;
+				modal.componentInstance.evaluationResults = data.docs;
+				modal.componentInstance.jobPost = this.jobPost;
+				modal.componentInstance.interviewers = this.interviewers;
+				modal.componentInstance.application = this.application;
+				modal.componentInstance.interview = this.interview;
+				modal.result.then(
+					() => {},
+					() => {},
+				);
+			});
 	}
 }

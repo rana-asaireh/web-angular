@@ -1,6 +1,6 @@
 <div class="modal-header align-items-center">
 	<h6 class="modal-title w-100 fs-15 font-weight-bold gray-text-600 mb-3 text-center">
-		{{ 'talent_acquisition.evaluation_results' | translate }}
+		{{ title | translate }}
 	</h6>
 	<hyr-button type="button" classes="fs-18" icon="close" (clicked)="modal.dismiss()"></hyr-button>
 </div>
@@ -11,6 +11,7 @@
 		[interviewers]="interviewers"
 		[application]="application"
 		[interview]="interview"
+		[isHistory]="isHistory"
 	></hyr-evaluation-results>
 
 	<div class="border">

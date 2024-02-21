@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "evaluation_form_history" : "Evaluation Form History",
         "no_feeds_available" :"No Feeds Available",
         "move_to_previous_application" : "Move to the previous application",
         "move_to_next_application" :"Move to the next application",
@@ -245,6 +246,7 @@
         "type": "Type",
         "interview_date": "Interview Date",
         "view_evaluation_form": "View Evaluation Form",
+        "view_evaluation_form_history": "Evaluation Form History",
         "name_of_evaluator": "Name of Evaluator",
         "date_shared": "Date Shared",
         "date_submitted": "Date Submitted",

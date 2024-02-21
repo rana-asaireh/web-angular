@@ -1,9 +1,12 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { Evaluation } from '@shared/models/evaluation.model';
+import { Evaluation, EvaluationsHistory } from '@shared/models/evaluation.model';
 import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
+import { Observable } from 'rxjs';
 import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 
 @Injectable({
@@ -11,7 +14,7 @@ import { EvaluationFormLayoutPreviewComponent } from 'src/app/modules/admin/eval
 })
 export class EvaluationResultsService {
 	fullNamePipe = new FullNamePipe();
-	constructor(private modalService: NgbModal) {}
+	constructor(private modalService: NgbModal, private http: HttpClient) {}
 
 	viewEvaluationForm(
 		evaluationResult: Evaluation,
@@ -59,5 +62,17 @@ export class EvaluationResultsService {
 			full_name: `${application.jobseeker.first_name} ${application.jobseeker.last_name}`,
 		};
 		modal.componentInstance.interview = interview;
+	}
+
+	getEvaluationFormsHistory(data: { interviewId: string; interviewerId: string }): Observable<EvaluationsHistory> {
+		return this.http.get<EvaluationsHistory>(
+			apiPaths.admin.talentAcquisition.getEvaluationHistory.replace('{interview_id}', data.interviewId),
+			{
+				params: {
+					interviewer_id: data.interviewerId,
+					limit: 100,
+				},
+			},
+		);
 	}
 }

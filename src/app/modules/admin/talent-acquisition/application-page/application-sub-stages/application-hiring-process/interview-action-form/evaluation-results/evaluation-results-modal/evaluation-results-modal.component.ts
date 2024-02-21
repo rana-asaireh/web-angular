@@ -11,12 +11,14 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	styleUrls: ['./evaluation-results-modal.component.scss'],
 })
 export class EvaluationResultsModalComponent {
+	@Input() title = 'talent_acquisition.evaluation_results';
 	@Input() evaluationResults: Evaluation[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
 	@Input() interview?: InterviewGETModel;
 	@Input() showApprovers = false;
+	@Input() isHistory = false;
 
 	constructor(public modal: NgbActiveModal) {}
 }
