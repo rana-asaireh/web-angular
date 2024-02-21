@@ -45,6 +45,7 @@
 						<hyr-countdown-timer
 							[time]="interview?.details?.time"
 							(timerEnded)="getInterviewTime()"
+							(timerStarted)="getInterviewTime()"
 						></hyr-countdown-timer>
 					</div>
 					<hyr-job-render-action [actions]="interviewActions" (actionClicked)="performAction($event.key)">
