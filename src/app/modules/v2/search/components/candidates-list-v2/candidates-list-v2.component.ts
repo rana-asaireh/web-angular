@@ -29,6 +29,7 @@ export class CandidatesListV2Component implements OnInit {
 	@Input() withDynamicFilter = true;
 	@Input() searchData!: ElasticResponse;
 	@Input() candidateSearchSchema: FiltersSchema[] = [];
+	@Input() isLoading = false;
 	@Output() searchSubmitted = new EventEmitter();
 	@Output() cardLimitUpdated = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();

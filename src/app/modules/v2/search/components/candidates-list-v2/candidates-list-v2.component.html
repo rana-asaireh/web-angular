@@ -32,11 +32,16 @@
 			</div>
 		</div>
 	</div>
+
+	<hyr-spinner class="mt-3" *ngIf="isLoading"></hyr-spinner>
+
 	<!-- no results found -->
 	<hyr-no-results-found
+		*ngIf="!isLoading"
 		[noResultsFound]="!candidates || !candidates.docs || !candidates.docs.length"
 		wraperClasses="min-vh-100"
-		secondaryLabel="others.candidate_search_no_found_message"
+		[label]="candidates ? 'others.no_results_found' : 'others.type_something_and_search_for_candidates'"
+		[secondaryLabel]="candidates ? 'others.candidate_search_no_found_message' : ''"
 		><ng-template #customTemplate>
 			<div>
 				<img
