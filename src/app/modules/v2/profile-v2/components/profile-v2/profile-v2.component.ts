@@ -192,7 +192,9 @@ export class ProfileV2Component implements OnInit {
 								if (!field?.children?.length) {
 									this.allFieldsArray.push(field);
 								} else {
-									this.allFieldsArray.push(field?.children);
+									field.children.forEach(childField => {
+										this.allFieldsArray.push({ ...childField, sectionKey: field.key });
+									});
 								}
 								if (field.type === COMPOSITE) {
 									const customCompositeFields: DynamicInput[] = [];
@@ -219,7 +221,9 @@ export class ProfileV2Component implements OnInit {
 										field.children = customCompositeFields;
 										if (field.children.length) {
 											customFields.push(field);
-											this.allFieldsArray.push(field.children);
+											field.children.forEach(childField => {
+												this.allFieldsArray.push({ ...childField, sectionKey: field.key });
+											});
 										}
 									}
 								} else if (!field.pre_defined) {
@@ -239,7 +243,6 @@ export class ProfileV2Component implements OnInit {
 				});
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
-			this.allFieldsArray = [].concat.apply([], this.allFieldsArray);
 		});
 	}
 
