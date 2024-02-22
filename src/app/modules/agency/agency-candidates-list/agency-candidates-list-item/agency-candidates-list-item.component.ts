@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -10,6 +9,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { AgencyService } from '../../services/agency.service';
+import { UploadCvSubmitComponent } from '../../shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 
 @Component({
 	selector: 'hyr-agency-candidates-list-item',
@@ -35,7 +35,6 @@ export class AgencyCandidatesListItemComponent {
 		private modalService: NgbModal,
 		public translateService: TranslateService,
 		private agencyService: AgencyService,
-		private router: Router,
 		private toastService: ToastService,
 	) {}
 
@@ -65,7 +64,12 @@ export class AgencyCandidatesListItemComponent {
 	}
 
 	convertCandidateToApplication(): void {
-		this.router.navigate(['agency/upload-cv', { jobPost: this.user.job_post, candidate: this.user._id }]);
+		const agencyModal = this.modalService.open(UploadCvSubmitComponent, { size: 'xl' });
+		agencyModal.componentInstance.candidateId = this.user._id;
+		agencyModal.componentInstance.jobPostId = this.user.job_post;
+		agencyModal.result.then(() => {
+			this.refreshApplicants.emit();
+		});
 	}
 
 	acceptCandidate(): void {
@@ -76,6 +80,7 @@ export class AgencyCandidatesListItemComponent {
 		modalReference.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.accept_candidate_body',
 		);
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.result.then(
 			() => {
 				this.agencyService.agencyCandidateAction(this.user._id, true).subscribe(() => {
