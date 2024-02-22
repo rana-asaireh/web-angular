@@ -76,7 +76,7 @@ export class HeaderComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.systemRemainingDays = settings.system_remaining_days;
 			this.isJobseekerViewShown =
 				settings?.jobseeker_view_enabled &&
