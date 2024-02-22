@@ -44,6 +44,7 @@ import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
 import { Currency } from '@shared/models/currency.model';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -1079,7 +1080,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		this.applicationDetailService.generateSalaryScale({ units: this.salaryScaleSelectedUnits }).subscribe(
 			(data: SalaryRange) => {
-				if (data.range_from && data.range_to) {
+				if (isNotNullable(data.range_from) && isNotNullable(data.range_to)) {
 					this.salaryScale = {
 						label: `${data.range_from} - ${data.range_to}`,
 						from: data.range_from,
