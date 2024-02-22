@@ -6,6 +6,7 @@
 				[src]="applicantAvatar"
 				(error)="handleImageError()"
 				(load)="handleImageLoad()"
+				alt="Profile pic"
 			/>
 		</div>
 		<div
@@ -26,8 +27,8 @@
 		<span class="font-weight-bolder text-heading text-truncate-sm-one-line" *ngIf="applicantData?.full_name">
 			{{ applicantData?.full_name }}
 		</span>
-		<span *ngIf="showJobTitle && applicantData?.job_title">
-			{{ applicantData?.job_title }}
+		<span *ngIf="showJobTitle && currentCompany">
+			{{ currentCompany.job }}
 		</span>
 		<span *ngIf="applicantData?.sector_experience">
 			{{ applicantData?.sector_experience?.translations?.[currentLanguage]?.job_post || applicantData?.sector_experience?.name}}
