@@ -23,7 +23,7 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 	@Input() activeInterview!: InterviewSlotGET;
 	@Input() interviewForm: FormGroup = new FormGroup({});
 	@Input() jobSeekerView = false;
-	@Input() isLast = false;
+	@Input() isLast = true;
 	interviewersForActiveInterview: Interviewer[] = [];
 	INTERVIEW_CHANNEL = INTERVIEW_CHANNEL;
 	fullNamePipe: FullNamePipe;
