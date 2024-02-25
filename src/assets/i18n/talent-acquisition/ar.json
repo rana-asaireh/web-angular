@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "refill_evaluation_requested" : "تم إرسال طلب إعادة تعبئة النماذج بنجاح",
         "you_want_to_refill_this_evaluation_form": "هل أنت متأكد أنك تريد إعادة تعبئة هذا النموذج التقييم؟",
         "refill" : "طلب إعادة تعبئة النماذج",
         "evaluation_form_history" : "تاريخ نموذج التقييم",

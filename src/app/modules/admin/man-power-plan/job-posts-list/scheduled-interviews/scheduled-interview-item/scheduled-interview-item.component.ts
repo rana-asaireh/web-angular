@@ -324,6 +324,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				this.evaluationFormService
 					.refillEvaluationForms({ interviewId: this.interview._id, interviewers: data.interviewers })
 					.subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.refill_evaluation_requested'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
 						this.evaluationFormActionSubmitted.emit();
 					});
 			});

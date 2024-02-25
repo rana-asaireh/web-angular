@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "refill_evaluation_requested" : "Refill Evaluations Requested Successfully",
         "you_want_to_refill_this_evaluation_form": "Are you sure you want to refill this evaluation form?",
         "refill" : "Refill Evaluations",
         "evaluation_form_history" : "Evaluation Form History",

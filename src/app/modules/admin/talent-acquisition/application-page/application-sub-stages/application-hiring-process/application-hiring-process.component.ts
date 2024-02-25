@@ -436,6 +436,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					interviewers: result.interviewers,
 				})
 				.subscribe(() => {
+					this.toastService.show(
+						this.translateService.instant('talent_acquisition.refill_evaluation_requested'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
 					this.refreshApplicant.emit();
 				});
 		});
