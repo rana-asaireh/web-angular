@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { apiPaths } from '@shared/api-paths';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFileUsingBlob } from '@shared/utilities/download-file';
 
@@ -16,8 +17,8 @@ export class FilesViewerComponent implements OnInit {
 	constructor(private route: ActivatedRoute, private filesService: FilesService) {}
 
 	ngOnInit(): void {
-		this.fileUrl = this.route.snapshot.queryParams?.fileUrl || '';
 		this.fileKey = this.route.snapshot.queryParams?.fileKey || '';
+		this.fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(this.fileKey));
 	}
 
 	downloadFile(): void {
