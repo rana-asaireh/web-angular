@@ -112,11 +112,13 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			if (field.key === registrationField.key) {
 				field.dependency = registrationField.dependency;
 				field._id = registrationField?._id;
-			}
-			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
-				field.config = { ...field.config, withDeleted: true };
+			} else {
+				field.dependency = [];
 			}
 		});
+		if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
+			field.config = { ...field.config, withDeleted: true };
+		}
 	}
 
 	checkIfHiddenField(key: string): boolean {
