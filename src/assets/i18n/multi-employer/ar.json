@@ -13,7 +13,7 @@
 		"disable_career_fair_feature":"تعطيل معرض الوظائف",
 		"total_number_jobs":"العدد الكلي للوظائف",
 	    "total_number_published_jobs":"العدد الكلي للوظائف المنشورة",
-		"total_number_pending_approval_jobs":"العدد الكلي للوظائف بانتظار الموافقة عليها",
+		"total_number_pending_jobs":"العدد الكلي للوظائف قيد الإنتظار",
 		"total_number_active_jobs":"العدد الكلي للوظائف الفعالة",
 		"total_number_expired_jobs":"العدد الكلي للوظائف المنتهية",
 		"total_number_applications":"العدد الكلي للتطبيقات",
@@ -24,6 +24,7 @@
 		"tag_status":"حالة العلامة",
 		"career_fair_status":"حالة معرض الوظائف",
 		"publish_status":"حالة النشر",
+		"activity_status":"حالة النشاط",
 		"total_number_registered_companies":"العدد الكلي للشركات المسجلة",
 		"total_number_active_companies":"العدد الكلي للشركات الفعالة",
 		"total_number_inactive_companies":"العدد الكلي للشركات المنتهية",
@@ -61,6 +62,9 @@
 	    "notify_activate_multi_employer":"تم تفعيل نظام أرباب العمل المتعددين",
 		"edit_employer_permission_confirmation":"هل أنت متأكد أنك تريد {{actionName}}؟",
 		"edit_employer_permissions":"تعديل أذونات صاحب العمل",
-		"profile_updated_successfully": "تم تعديل الملف بنجاح!"
+		"profile_updated_successfully": "تم تعديل الملف بنجاح!",
+		"company_name": "اسم الشركة",
+		"contact_person_name":"اسم الشخص الذي يمكن الاتصال به",
+		"location":"الموقع"
 	}
 }

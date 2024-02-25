@@ -393,7 +393,7 @@
 		[showHeader]="false"
 		[withPadding]="true"
 		[withH100]="true"
-		*ngIf="isFullDetails"
+		*ngIf="isFullDetails && currentUserService.isDefaultSystem()"
 		class="col-12 col-xl-6 pl-xl-2"
 	>
 		<ng-template #itemTemplate>

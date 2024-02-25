@@ -100,23 +100,22 @@
 					</div>
 					<div class="d-flex flex-column" *ngIf="isMultiEmployer">
 						<div
-							class="d-flex mb-3"
+							class="d-flex mb-2"
 							*ngIf="
 								jobDetails?.site_manager_approval?.status?.status?.name ===
 									JOB_STATUS.REQUESTED_PENDING && daysToClose > 0
 							"
 						>
-							<div class="mx-2">
-								<hyr-button
-									classes="btn-outline-success btn-sm"
-									label="talent_acquisition.approve"
-									(clicked)="approveJob()"
-									[disabled]="isLoading"
-								>
-								</hyr-button>
-							</div>
 							<hyr-button
-								classes="btn-outline-danger btn-sm "
+								type="btn-green-light"
+								label="talent_acquisition.approve"
+								(clicked)="approveJob()"
+								[disabled]="isLoading"
+							>
+							</hyr-button>
+							<hyr-button
+								class="ml-2"
+								type="btn-pink-light"
 								label="talent_acquisition.reject"
 								(clicked)="openRejectModal()"
 								[disabled]="isLoading"
@@ -128,6 +127,7 @@
 							class="d-md-flex justify-content-md-start"
 							[status]="jobDetails.site_manager_approval.status.status"
 							[reason]="jobDetails.site_manager_approval.status.reason"
+							[showInRow]="true"
 						></hyr-job-post-pretty-status>
 					</div>
 				</div>

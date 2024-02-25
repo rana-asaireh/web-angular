@@ -4,7 +4,10 @@
 	</ng-template>
 	<ng-template #itemTemplate>
 		<div class="text-left">
-			<div class="tabs-container fs-14 mb-4 py-3 px-3">
+			<div
+				class="tabs-container fs-14 py-3 px-3"
+				[ngClass]="[router.url !== '/user-settings/update-employer-profile' ? 'mb-3' : '']"
+			>
 				<ul ngbNav [activeId]="router.url">
 					<li
 						ngbNavItem
@@ -38,7 +41,7 @@
 							{{ 'user_settings.integration_settings' | translate }}
 						</a>
 					</li>
-					<li ngbNavItem domId="/user-settings/update-profile" *ngIf="isSiteEmployer">
+					<li ngbNavItem domId="/user-settings/update-employer-profile" *ngIf="isSiteEmployer">
 						<a ngbNavLink routerLink="update-employer-profile">{{
 							'user_settings.update_profile' | translate
 						}}</a>

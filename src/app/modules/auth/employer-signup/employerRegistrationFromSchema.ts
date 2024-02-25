@@ -7,7 +7,7 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 	{
 		order: 1,
 		steps_count: 3,
-		title: 'fields_list.company_information',
+		title: 'company_information',
 		sections: [
 			{
 				fields: [
@@ -289,7 +289,7 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 	{
 		order: 2,
 		steps_count: 3,
-		title: 'fields_list.login_information',
+		title: 'login_information',
 		sections: [
 			{
 				fields: [

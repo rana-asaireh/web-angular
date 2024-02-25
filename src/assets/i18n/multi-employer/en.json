@@ -13,7 +13,7 @@
 		"disable_career_fair_feature":"Disable Career Fair",
 		"total_number_jobs":"Total NO. Jobs",
 	    "total_number_published_jobs":"Total NO. Published Jobs",
-		"total_number_pending_approval_jobs":"Total NO. pending Approval Jobs",
+		"total_number_pending_jobs":"Total NO. Pending Jobs",
 		"total_number_active_jobs":"Total NO. Active Jobs",
 		"total_number_expired_jobs":"Total NO. Expired Jobs",
 		"total_number_applications":"Total NO. Applications",
@@ -24,6 +24,7 @@
 		 "tag_status":"Tag Status",
 		 "career_fair_status":"Career Fair Status",
 		 "publish_status":"Publish Status",
+		"activity_status":"Activity Status",
 		"total_number_registered_companies":"Total NO. Registered Companies",
 		"total_number_active_companies":"Total NO. Active Companies",
 		"total_number_inactive_companies":"Total NO. Inactive Companies",
@@ -61,7 +62,9 @@
 		"notify_activate_multi_employer":"The multi employers system have been activated",
 		"edit_employer_permission_confirmation":"Are you sure you want to {{actionName}}?",
 		"edit_employer_permissions":"Edit Employer Permissions",
-		"profile_updated_successfully": "Profile updated successfully!"
-
+		"profile_updated_successfully": "Profile updated successfully!",
+		"company_name": "Company Name",
+		"contact_person_name":"Contact Person Name",
+		"location":"Location"
 	}
 }

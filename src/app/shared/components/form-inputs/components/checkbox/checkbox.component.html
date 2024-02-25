@@ -3,7 +3,13 @@
 		[ngClass]="[input.config?.direction || '', input.config?.vertical ? 'flex-column' : 'flex-row']"
 		[formGroup]="form"
 	>
-		<div class="custom-control" [ngClass]="input.config?.isSwitch ? 'custom-switch' : 'custom-checkbox'">
+		<div
+			class="custom-control"
+			[ngClass]="[
+				input.config?.isSwitch ? 'custom-switch' : 'custom-checkbox',
+				input.config?.asButton ? 'as-button' : ''
+			]"
+		>
 			<input
 				type="checkbox"
 				[disabled]="input.config?.isDisabled || form.disabled"
