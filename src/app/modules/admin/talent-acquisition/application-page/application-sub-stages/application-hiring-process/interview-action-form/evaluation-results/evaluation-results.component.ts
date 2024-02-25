@@ -85,7 +85,8 @@ export class EvaluationResultsComponent implements OnInit {
 				!interviewer.listener &&
 				!this.evaluationResults.find(
 					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
-				)
+				) &&
+				!this.isHistory
 			) {
 				// add the interviewers that didn't submit any evaluation yet
 				this.allEvaluationResults.push({
@@ -142,7 +143,7 @@ export class EvaluationResultsComponent implements OnInit {
 				});
 				modal.componentInstance.title = 'talent_acquisition.evaluation_form_history';
 				modal.componentInstance.isHistory = true;
-				modal.componentInstance.evaluationResults = data.docs;
+				modal.componentInstance.evaluationResults = data;
 				modal.componentInstance.jobPost = this.jobPost;
 				modal.componentInstance.interviewers = this.interviewers;
 				modal.componentInstance.application = this.application;

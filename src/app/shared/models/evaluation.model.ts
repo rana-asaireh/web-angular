@@ -12,7 +12,3 @@ export interface Evaluation {
 	show_comment: boolean;
 	version: number;
 }
-
-export interface EvaluationsHistory {
-	docs: Evaluation[];
-}

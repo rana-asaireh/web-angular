@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Applicant } from '@shared/models/applicant';
-import { Evaluation, EvaluationsHistory } from '@shared/models/evaluation.model';
+import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { Observable } from 'rxjs';
@@ -64,8 +64,8 @@ export class EvaluationResultsService {
 		modal.componentInstance.interview = interview;
 	}
 
-	getEvaluationFormsHistory(data: { interviewId: string; interviewerId: string }): Observable<EvaluationsHistory> {
-		return this.http.get<EvaluationsHistory>(
+	getEvaluationFormsHistory(data: { interviewId: string; interviewerId: string }): Observable<Evaluation[]> {
+		return this.http.get<Evaluation[]>(
 			apiPaths.admin.talentAcquisition.getEvaluationHistory.replace('{interview_id}', data.interviewId),
 			{
 				params: {
