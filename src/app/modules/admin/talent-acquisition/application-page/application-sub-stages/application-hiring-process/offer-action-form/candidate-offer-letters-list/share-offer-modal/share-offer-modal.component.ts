@@ -69,7 +69,7 @@ export class ShareOfferModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		this.loadUsers();
+		this.loadUsers('', -1, true);
 		this.approversListClone = JSON.parse(
 			JSON.stringify(
 				this.approversList.map(approvers => {
@@ -87,8 +87,10 @@ export class ShareOfferModalComponent implements OnInit {
 		return this.formGroup.get('levels') as FormArray;
 	}
 
-	loadUsers(searchQuery: any = '', index: number = -1): void {
-		this.loading = true;
+	loadUsers(searchQuery: any = '', index: number = -1, isFirstTimeLoad = false): void {
+		if (isFirstTimeLoad) {
+			this.loading = true;
+		}
 		this.usersService
 			.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }) })
 			.subscribe((users: any) => {
@@ -167,7 +169,7 @@ export class ShareOfferModalComponent implements OnInit {
 				});
 			});
 			this.formGroup.addControl('levels', new FormArray(this.approversList.map(() => new FormGroup({}))));
-
+			this.approversLevelsCounter.value = this.approversList.length++;
 			this.formGroup.get('approversLevelsCounter')?.patchValue(this.approversList.length++);
 		}
 	}
