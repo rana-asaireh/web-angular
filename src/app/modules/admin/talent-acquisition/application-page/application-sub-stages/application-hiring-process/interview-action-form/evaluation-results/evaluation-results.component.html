@@ -48,9 +48,7 @@
 				></hyr-button>
 
 				<hyr-button
-					*ngIf="
-						!isHistory && !isRefillEvaluationEnabled && canViewEvaluation && evaluationResult.version > 1
-					"
+					*ngIf="!isHistory && isRefillEvaluationEnabled && canViewEvaluation && evaluationResult.version > 1"
 					label="talent_acquisition.view_evaluation_form_history"
 					classes="btn-sm btn-outline-primary fs-13"
 					class="mx-2"
