@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -76,8 +75,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 	}
 
 	previewOffer(fileName: string): void {
-		const file = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName));
-		viewFile(file, fileName, this.route, this.router);
+		viewFile(fileName, this.route, this.router);
 	}
 
 	acceptOffer(
