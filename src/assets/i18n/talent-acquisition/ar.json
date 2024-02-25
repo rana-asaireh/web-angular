@@ -709,7 +709,6 @@
         "view_schedule": "عرض الجدول",
         "today": "اليوم",
         "schedule": "جدول المواعيد",
-        "reason?": "السبب؟",
          "sure_to_move_this_candidate_to_blacklist_new": "هل أنت متأكد أنك تريد نقل هذا المرشح إلى قائمة الحجب",
          "sure_to_remove_this_candidate_from_blacklist": "هل أنت متأكد أنك تريد إزالة هذا المرشح من قائمة الحجب",
          "move_to_blacklist_v1":"نقل إلى قائمة الحجب",
@@ -766,6 +765,7 @@
          "set_reminder_v2":"اضافة تذكير",
          "update_reminder_v2": "تحديث التذكير",
          "reset_all": "اعادة ضبط جميع الخيارات",
-         "no_skills_available":"لا توجد مهارات متاحة"
+         "no_skills_available":"لا توجد مهارات متاحة",
+        "applied_to": "قدم ل"
         }
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -30,7 +30,7 @@ import { LANGUAGE } from '@shared/constants/website-settings';
 	templateUrl: './profile-general-info.component.html',
 	styleUrls: ['./profile-general-info.component.scss'],
 })
-export class ProfileGeneralInfoComponent implements OnChanges, OnDestroy {
+export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy {
 	@Input() canEdit = false;
 	@Input() canShowInternalDatabaseSection = false;
 	@Input() profile?: Profile;
@@ -42,18 +42,6 @@ export class ProfileGeneralInfoComponent implements OnChanges, OnDestroy {
 	currentWorkExperience?: WorkExperience;
 	socialMedia: { key: string; icon: string; value: string }[] = [];
 	getClickableLink = getClickableLink;
-	constructor(
-		private filesService: FilesService,
-		private sanitizer: DomSanitizer,
-		private modalService: NgbModal,
-		private toastService: ToastService,
-		private translateService: TranslateService,
-		private candidateSearchService: CandidateSearchService,
-		private tagsService: TagsService,
-		private router: Router,
-		private route: ActivatedRoute,
-		public currentUserService: CurrentUserService,
-	) {}
 	profileImage: SafeUrl | undefined = undefined;
 	profileImageError = false;
 	actions = [
@@ -79,18 +67,34 @@ export class ProfileGeneralInfoComponent implements OnChanges, OnDestroy {
 	aIPoweredCVGenerationStatus = this.CHECK_DOWNLOAD_STATUS.SUCCESSFUL;
 	AI_CV_CHECK_STATUS_PERIOD = 20000;
 
-	ngOnChanges(): void {
-		this.getProfileImage();
-		this.getCurrentWork();
-		// ::TODO: implement it with social media for profiles
-		// this.initSocialLinks()
-		this.getFilledSocialMedia();
+	constructor(
+		private filesService: FilesService,
+		private sanitizer: DomSanitizer,
+		private modalService: NgbModal,
+		private toastService: ToastService,
+		private translateService: TranslateService,
+		private candidateSearchService: CandidateSearchService,
+		private tagsService: TagsService,
+		private router: Router,
+		private route: ActivatedRoute,
+		public currentUserService: CurrentUserService,
+	) {}
+
+	ngOnInit(): void {
 		if (this.isJobSeeker && this.websiteSettings?.ai_powered_cv_download) {
 			this.checkDownloadStatus();
 			this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 				this.checkDownloadStatus();
 			});
 		}
+	}
+
+	ngOnChanges(): void {
+		this.getProfileImage();
+		this.getCurrentWork();
+		// ::TODO: implement it with social media for profiles
+		// this.initSocialLinks()
+		this.getFilledSocialMedia();
 	}
 
 	getProfileImage(): void {

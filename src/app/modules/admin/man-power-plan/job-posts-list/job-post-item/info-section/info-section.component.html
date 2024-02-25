@@ -14,7 +14,7 @@
 	<div class="col-12 col-md-8 justify-content-end">
 		<div class="d-flex flex-column justify-content-end align-items-md-end mb-3 mt-2">
 			<hyr-job-post-status [jobPost]="jobPost" [showStepper]="!!status"></hyr-job-post-status>
-			<span class="text-danger" *ngIf="!status; else pending">
+			<span class="text-danger text-capitalize" *ngIf="!status; else pending">
 				{{ 'man_power_plan.not_requested' | translate }}
 			</span>
 			<ng-template #pending>
@@ -175,7 +175,7 @@
 			>
 				{{ 'man_power_plan.view_details' | translate }}
 			</span>
-			<div class="mt-2 d-flex flex-wrap flex-xl-nowrap justify-content-md-end w-100 row-gap-1 no-gutters">
+			<div class="mt-5 d-flex flex-wrap flex-xl-nowrap justify-content-md-end w-100 row-gap-1 no-gutters">
 				<hyr-fade-card-wrapper class="mr-2 w-100 stats-card" [withH100]="true">
 					<ng-template #bodyTemplate>
 						<div>

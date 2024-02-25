@@ -5,9 +5,13 @@
 		(queryChanges)="changeQuery($event)"
 	></hyr-agency-candidates-filter>
 </div>
-<hyr-agency-shared-buttons *ngIf="isAgencyUser" [jobId]="jobInfo?.jobId"></hyr-agency-shared-buttons>
-<div *ngIf="agencyCandidates && agencyCandidates.docs?.length">
-	<hr class="mx-n4" />
+<hyr-agency-shared-buttons
+	*ngIf="isAgencyUser"
+	[jobId]="jobInfo?.jobId"
+	(cvAdded)="loadCandidates()"
+></hyr-agency-shared-buttons>
+<div class="d-flex flex-column gap-2" *ngIf="agencyCandidates && agencyCandidates.docs?.length">
+	<hr class="mx-n3" />
 	<hyr-agency-candidates-list-item
 		[user]="agencyCandidate"
 		[isAgencyUser]="isAgencyUser"
@@ -26,6 +30,5 @@
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
-		[maxSize]="5"
 	></hyr-pagination>
 </div>

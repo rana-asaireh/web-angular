@@ -8,7 +8,7 @@ import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
 import { InterviewApprover, Interviewer, InterviewGETModel, interviewType } from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { getDifferenceInDays } from '@shared/utilities/dates';
+import { getDifferenceInDays, getDifferenceInMS } from '@shared/utilities/dates';
 import { EvaluationFormService } from '../../../../evaluation-form/service/evaluation-form.service';
 import { EvaluationFormLayoutPreviewComponent } from '../../../../evaluation-form/evaluation-form-layout-list/evaluation-form-layout-editor/evaluation-form-layout-preview/evaluation-form-layout-preview.component';
 import { ModalComponent, MODAL_TYPES } from '@shared/components/modal/modal.component';
@@ -113,6 +113,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	websiteSettingsSubscription!: Subscription;
 	hasShowProfilePermission = false;
 	hasTeamFeedsPermission = false;
+	msPerDay = 1000 * 60 * 60 * 24;
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -218,13 +219,12 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 				label: 'talent_acquisition.fill_evaluation',
 				icon: this.canFillEvaluation && this.hasPermission ? 'ri-article-line' : 'ri-lock-2-line',
 				disabled: !(this.canFillEvaluation && this.hasPermission),
-				conditions: true,
+				conditions: !this.evaluationFilled && this.hasPermission,
 				popover: true,
 			},
 			{
 				key: INTERVIEWS_ACTION.REJECT,
 				label: 'talent_acquisition.reject',
-				type: 'btn-pink-light',
 				icon: 'ri-close-circle-fill',
 				color: 'text-danger',
 				disabled: false,
@@ -238,7 +238,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			},
 			{
 				key: INTERVIEWS_ACTION.ACCEPT,
-				label: 'talent_acquisition.reject',
+				label: 'talent_acquisition.accept',
 				icon: 'ri-checkbox-circle-fill',
 				color: 'text-success',
 				disabled: false,
@@ -320,10 +320,12 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			// if interview time passed and evaluation form not filled allow filling evaluation form
 			this.canFillEvaluation = true;
 		}
-		if (this.interviewDate >= now) {
-			// if interview time hasn't passed yet set number of days until interview
-			this.daysUntilInterview = getDifferenceInDays(this.interviewDate, now);
-		}
+		const differenceInMSeconds = getDifferenceInMS(this.interviewDate, now);
+		// if interview time hasn't passed yet set number of days until interview
+		this.daysUntilInterview =
+			this.interviewDate >= now && differenceInMSeconds > this.msPerDay
+				? getDifferenceInDays(this.interviewDate, now)
+				: 0;
 		this.loadInterviewActions();
 		this.interviewTimeStr = this.formatSlotTime(
 			this.interview.details.time,

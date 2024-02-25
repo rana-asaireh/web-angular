@@ -9,7 +9,6 @@ import { translateDropDownField } from '@shared/utilities/translate-dropdown-fie
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { DEFAULT_USER_LOGO_CLASS } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { getAlpha } from '@shared/utilities/url';
 
@@ -24,7 +23,6 @@ export class CandidateCardComponent implements OnInit {
 	@Input() score: number | undefined;
 	@Input() showScore = false;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() isCandidateSearch = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
@@ -32,7 +30,6 @@ export class CandidateCardComponent implements OnInit {
 	currency = '';
 	applicantObject!: any;
 	currentExperience: WorkExperience | undefined;
-	DEFAULT_USER_LOGO_CLASS = DEFAULT_USER_LOGO_CLASS;
 	selectApplicant = new Checkbox({
 		key: 'selectApplicant',
 		label: '',
@@ -90,6 +87,9 @@ export class CandidateCardComponent implements OnInit {
 		if (this.currentUserService.getCurrentLanguage() !== LANGUAGE.EN) {
 			translateDropDownField(this.profile?.current_country_of_residence);
 			translateDropDownField(this.profile?.current_city_of_residence);
+		}
+		if (this.websiteSettings && this.profile) {
+			this.currency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
 		}
 	}
 

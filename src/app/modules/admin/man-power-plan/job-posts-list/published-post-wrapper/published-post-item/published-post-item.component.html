@@ -233,15 +233,18 @@
 		</div>
 
 		<div #collapse="ngbCollapse" [(ngbCollapse)]="nominationSectionCollapsed" class="w-100 pb-2">
-			<hyr-nominated-candidate-item
+			<div
 				*ngFor="let nominatedCandidate of jobPost.nominated_candidates; let isLast = last"
-				[nominatedCandidate]="nominatedCandidate"
-				[jobPostId]="jobPost._id"
-				[websiteSettings]="websiteSettings"
-				[isLast]="isLast"
-				(nominatedCandidateUpdated)="loadJobPost()"
-				(nominatedCandidateInvited)="loadJobPost()"
-			></hyr-nominated-candidate-item>
+				[ngClass]="['p-3', !isLast ? 'border-bottom' : '']"
+			>
+				<hyr-nominated-candidate-item
+					[nominatedCandidate]="nominatedCandidate"
+					[jobPostId]="jobPost._id"
+					[websiteSettings]="websiteSettings"
+					(nominatedCandidateUpdated)="loadJobPost()"
+					(nominatedCandidateInvited)="loadJobPost()"
+				></hyr-nominated-candidate-item>
+			</div>
 		</div>
 	</ng-template>
 </hyr-primary-card-wrapper>

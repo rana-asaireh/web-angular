@@ -107,9 +107,9 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 		}
 	}
 
-	addDependencies(field: DynamicInput): void {
-		this.allFieldsArray.forEach(registrationField => {
-			if (field.key === registrationField.key) {
+	addDependencies(field: DynamicInput, currentSection?: string): void {
+		this.allFieldsArray.forEach((registrationField: DynamicInput & { sectionKey?: string }) => {
+			if (field.key === registrationField.key && registrationField?.sectionKey === currentSection) {
 				field.dependency = registrationField.dependency;
 				field._id = registrationField?._id;
 			}
@@ -148,10 +148,10 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 			schema.fields.forEach(field => {
 				if (field.children?.length) {
 					field.children.forEach(childField => {
-						if (childField && childField.dataSource) {
+						if (this.canEdit && childField && childField.dataSource) {
 							this.schemaUtils?.dataSource?.[childField.dataSource](childField);
 						}
-						this.addDependencies(childField);
+						this.addDependencies(childField, schema?.section);
 						if (field.children?.length) {
 							field.children = this.checkIfFieldShouldBeRemoved(childField, field.children);
 						}
@@ -166,10 +166,10 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 						}
 					});
 				} else {
-					if (field && field.dataSource) {
+					if (this.canEdit && field && field.dataSource) {
 						this.schemaUtils?.dataSource?.[field.dataSource](field);
 					}
-					this.addDependencies(field);
+					this.addDependencies(field, schema?.section);
 					schema.fields = this.checkIfFieldShouldBeRemoved(field, schema.fields);
 					if (this.schemaUtils.changeApiValue?.[field.key]) {
 						this.setFieldValue(

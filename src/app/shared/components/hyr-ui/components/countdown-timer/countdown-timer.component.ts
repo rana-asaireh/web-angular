@@ -14,6 +14,8 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 	showTimer = false;
 	@Input() time?: Date = new Date();
 	@Output() timerEnded = new EventEmitter();
+	@Output() timerStarted = new EventEmitter();
+
 	ngOnChanges(change: SimpleChanges): void {
 		if (change.time.currentValue) {
 			this.setIntervalId = setInterval(() => {
@@ -23,9 +25,14 @@ export class CountdownTimerComponent implements OnChanges, OnDestroy {
 					this.hours = String(getDays(difference, true)).padStart(2, '0');
 					this.minutes = String(getMinutes(difference)).padStart(2, '0');
 					this.seconds = String(getSeconds(difference)).padStart(2, '0');
+					if (!this.showTimer) {
+						this.timerStarted.emit();
+					}
 					this.showTimer = true;
 					if (difference === 0 && hoursDifference === 0) {
+						this.showTimer = false;
 						this.timerEnded.emit();
+						clearInterval(this.setIntervalId);
 					}
 				}
 			}, 1000);

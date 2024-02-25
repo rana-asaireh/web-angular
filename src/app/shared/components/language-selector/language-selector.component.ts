@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ALL_LANGUAGES_NAMES_TYPES, LANGUAGE, LANGUAGE_TEXT_TYPE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from '../../../modules/technical-settings/system-languages/dictionary-languages.service';
@@ -10,7 +10,7 @@ import { SystemLanguages } from '@shared/models/system-languages.model';
 	templateUrl: './language-selector.component.html',
 	styleUrls: ['./language-selector.component.scss'],
 })
-export class LanguageSelectorComponent implements OnInit {
+export class LanguageSelectorComponent implements OnInit, OnChanges {
 	// To use it on landing page editor instead of capital case use hyphens.For example: selector-type instead of selectorType
 	@Input() selectorType: 'dropdown' | 'button' | 'list' = 'dropdown';
 	@Input() showTwoButtons: 'true' | 'false' | boolean = 'true';
@@ -27,11 +27,15 @@ export class LanguageSelectorComponent implements OnInit {
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.canChangeLanguageSelectorType && this.canChangeLanguageSelectorType) {
+			this.loadSystemLanguages();
+		}
+	}
 	ngOnInit(): void {
 		this.currentLang = this.currentUserService.getCurrentLanguage();
 		this.showTwoButtons = this.showTwoButtons === 'true';
 		this.showFullText = this.showFullText === 'true';
-		this.loadSystemLanguages();
 	}
 
 	getNotSelectedLanguage(): string {

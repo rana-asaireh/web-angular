@@ -1,7 +1,7 @@
 <h5 class="text-capitalize fs-16 mt-4 text-left" *ngIf="showMainTitles && registrationSection.title">
 	{{ 'fields_list.' + registrationSection.title | translate }}
 </h5>
-<div class="d-flex flex-wrap mx-n3 pb-4">
+<div class="d-flex flex-wrap row-gap-1 mx-n3 pb-4">
 	<div
 		[ngClass]="{
 			'col-lg-6 ': !field.children?.length && !field?.schemaConfig?.fullWidth,
@@ -93,11 +93,11 @@
 					'col-12 mt-md-4': field.flat_field,
 					'd-flex flex-column': field.is_card
 				}"
-				class="text-left pt-4"
+				class="text-left"
 			>
 				<h5
 					[ngClass]="{
-						'mb-4': !field.is_card
+						'my-4': !field.is_card
 					}"
 					class="text-capitalize fs-16 text-left"
 					*ngIf="showMainTitles && !field.flat_field"
@@ -105,11 +105,16 @@
 					{{ 'fields_list.' + field.label | translate }}
 				</h5>
 				<!-- composite fields groups -->
-				<div [ngClass]="{ 'd-flex flex-wrap gabs': field.is_card }">
+				<div
+					[ngClass]="{
+						'd-flex flex-wrap gabs': field.is_card,
+						'd-flex flex-column row-gap-3': !field.is_card
+					}"
+				>
 					<div
 						class="composite-section"
 						[ngClass]="{
-							'bg-gray-light px-2 my-4 d-flex flex-wrap': !field.is_card,
+							'bg-gray-600 px-2 mb-4 d-flex flex-wrap rounded-lg': !field.is_card,
 							'col-12 align-items-center justify-content-between shadow-sm mb-4 px-0': field.is_card
 						}"
 						*ngFor="
@@ -277,7 +282,7 @@
 			<div
 				*ngIf="field.children?.length && !field.isHidden && !field.flat_field"
 				[ngClass]="{
-					'bg-white pt-4 w-100': showCompositeWrapper && !field.flat_field && field.multiple,
+					'bg-white w-100': showCompositeWrapper && !field.flat_field && field.multiple,
 					'col-12 mt-md-4': field.flat_field,
 					'd-flex flex-column': field.is_card
 				}"
@@ -314,7 +319,7 @@
 					<div
 						class="composite-section"
 						[ngClass]="{
-							'bg-gray-light p-4 my-4 d-flex flex-wrap': !field.is_card,
+							'bg-gray-600 p-4 mb-4 d-flex flex-wrap rounded-lg': !field.is_card,
 							'col-12 align-items-center justify-content-between mb-4 px-0': field.is_card
 						}"
 					>

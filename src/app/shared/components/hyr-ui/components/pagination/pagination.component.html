@@ -6,7 +6,9 @@
 		[(page)]="page"
 		[hidden]="!!!(collectionSize > pageSize)"
 		aria-label="Custom pagination"
-		[maxSize]="window.innerWidth <= BREAK_POINTS.lg ? (window.innerWidth <= BREAK_POINTS.md ? 3 : 5) : maxSize"
+		[maxSize]="
+			window.innerWidth <= BREAK_POINTS.lg ? (window.innerWidth <= BREAK_POINTS.md ? 3 : 5) : DEFAULT_MAX_SIZE
+		"
 		[size]="size"
 		[rotate]="true"
 	>
