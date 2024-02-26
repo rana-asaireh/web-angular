@@ -11,8 +11,9 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
 import { take } from 'rxjs';
-import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
+import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { getAlpha } from '@shared/utilities/url';
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -99,8 +100,10 @@ export class JobListItemComponent implements OnInit {
 
 	openSocialSharePopup(event: MouseEvent): void {
 		event.stopPropagation();
-		const modal = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
+		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobPost._id;
+		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobPost._id;
+
 		modal.result.then(() => {}).catch(() => {});
 	}
 
