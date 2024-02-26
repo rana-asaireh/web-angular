@@ -271,11 +271,14 @@ export class ProfileService {
 			downloadFile(fileUrl);
 		}
 	}
-	getUserProfilePicture(profilePictureUrl: string): Observable<SafeUrl> {
+	getUserProfilePicture(profilePictureUrl: string): Observable<{ sanitizedImg: SafeUrl; imgUrl: string }> {
 		return this.filesService.getFile(profilePictureUrl).pipe(
 			map(res => {
 				const objectURL = URL.createObjectURL(res);
-				return this.sanitizer.bypassSecurityTrustUrl(objectURL);
+				return {
+					sanitizedImg: this.sanitizer.bypassSecurityTrustUrl(objectURL),
+					imgUrl: objectURL,
+				};
 			}),
 		);
 	}

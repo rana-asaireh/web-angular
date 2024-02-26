@@ -154,6 +154,7 @@ import { ObserveVisibilityDirective } from './directives/observe-visibility.dire
 import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
 import { InterviewTypesWithIconComponent } from './components/interviews/interview-types-with-icon/interview-types-with-icon.component';
+import { ImageComponent } from './components/hyr-ui/components/image/image.component';
 import { NoDataAvailableComponent } from './components/hyr-ui/components/no-data-available/no-data-available.component';
 import { FiltersV2Component } from './components/hyr-ui/components/filters-v2/filters-v2.component';
 import { SearchSchemaBuilderComponent } from './components/hyr-ui/components/search-schema-builder/search-schema-builder.component';
@@ -300,6 +301,7 @@ const components = [
 	InterviewDateTimePopUpComponent,
 	PluralTranslatePipe,
 	MapModalComponent,
+	ImageComponent,
 	NoDataAvailableComponent,
 	FiltersV2Component,
 	SearchSchemaBuilderComponent,

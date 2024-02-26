@@ -1,21 +1,6 @@
 <div class="d-flex flex-column flex-md-row row-gap-2 align-items-md-center">
-	<div class="mr-3 rounded fit-height-content">
-		<div *ngIf="!isProfilePicLinkBroken && applicantAvatar" class="profile-pic-container rounded-lg">
-			<img
-				class="w-100 h-100 rounded"
-				[src]="applicantAvatar"
-				(error)="handleImageError()"
-				(load)="handleImageLoad()"
-			/>
-		</div>
-		<div
-			*ngIf="isProfilePicLinkBroken || !applicantAvatar || isImageLoading"
-			class="bg-white profile-pic-container rounded-lg"
-		>
-			<div class="d-flex justify-content-center align-items-center bg-primary-100 text-primary rounded-lg h-100">
-				<i [class.font-weight-bolder]="true" class="ri-user-2-fill text-primary fs-40"></i>
-			</div>
-		</div>
+	<div class="mr-3 fit-height-content">
+		<hyr-image [url]="this.applicantData?.profile_picture"></hyr-image>
 	</div>
 
 	<div class="d-flex flex-column row-gap-1">
