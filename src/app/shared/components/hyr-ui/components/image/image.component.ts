@@ -14,8 +14,8 @@ export class ImageComponent implements OnInit, OnChanges {
 	@Input() height?: number = 160;
 	@Input() width?: number = 160;
 	@Input() rounded?: rounded = 'rounded';
-	@Input() icon?: string = 'ri-user-2-fill';
-	@Input() iconClasses: { size: string; color: string; fontWeight: string; backgroundColor: string } = {
+	@Input() icon: { value?: string; size: string; color: string; fontWeight: string; backgroundColor: string } = {
+		value: 'ri-user-2-fill',
 		size: 'fs-40',
 		color: 'text-primary',
 		fontWeight: 'font-weight-bolder',
@@ -23,6 +23,7 @@ export class ImageComponent implements OnInit, OnChanges {
 	};
 	image?: SafeUrl = '';
 	isLoading = true;
+
 	constructor(private profileService: ProfileService) {}
 	ngOnInit(): void {
 		if (!this.url) {
