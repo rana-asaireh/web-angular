@@ -78,7 +78,7 @@ export class EvaluationFormService {
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.refill');
 		modalReference.componentInstance.body = this.translateService.instant(
-			'talent_acquisition.you_want_to_refill_this_evaluation_form',
+			'talent_acquisition.you_want_to_refill_evaluation_form',
 		);
 		modalReference.componentInstance.inputs = [
 			{
