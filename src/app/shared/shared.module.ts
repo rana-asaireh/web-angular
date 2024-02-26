@@ -155,6 +155,8 @@ import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-rend
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
 import { InterviewTypesWithIconComponent } from './components/interviews/interview-types-with-icon/interview-types-with-icon.component';
 import { NoDataAvailableComponent } from './components/hyr-ui/components/no-data-available/no-data-available.component';
+import { FiltersV2Component } from './components/hyr-ui/components/filters-v2/filters-v2.component';
+import { SearchSchemaBuilderComponent } from './components/hyr-ui/components/search-schema-builder/search-schema-builder.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -299,6 +301,8 @@ const components = [
 	PluralTranslatePipe,
 	MapModalComponent,
 	NoDataAvailableComponent,
+	FiltersV2Component,
+	SearchSchemaBuilderComponent,
 ];
 
 @NgModule({

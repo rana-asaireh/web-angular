@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { UsersList, User } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -6,7 +6,6 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { FormGroup } from '@angular/forms';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { JOB_POST_GENERAL, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -16,14 +15,12 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { usersSchema } from '@v2/search/schemas/users-schema';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
 	styleUrls: ['./users-list.component.scss'],
 })
 export class UsersListComponent implements OnInit {
-	@ViewChild('usersFilterBuilder') usersFilterBuilder!: SearchSchemaBuilderComponent;
 	usersList!: UsersList;
 	websiteSettings!: WebsiteSettings;
 	searchLoading = false;
@@ -32,9 +29,7 @@ export class UsersListComponent implements OnInit {
 	canDelete = false;
 	isLoading = false;
 	noResultsFound = false;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
-	usersSchema = usersSchema;
+	usersSchema = [...usersSchema];
 	currentLang!: string;
 	searchInputValue = '';
 
@@ -155,9 +150,7 @@ export class UsersListComponent implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.usersFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadUsers();
 		}

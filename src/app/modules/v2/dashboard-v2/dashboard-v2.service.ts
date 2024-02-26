@@ -306,7 +306,6 @@ export class DashboardV2Service {
 			this.templateApi(apiPaths.dashboard.jobRequisitions.budgetedVacancies);
 			this.templateApi(apiPaths.dashboard.jobRequisitions.vacancieStats);
 			this.templateApi(apiPaths.dashboard.jobRequisitions.requisitionCalculation, {}, 'requisitionCalculation');
-			this.templateApi(apiPaths.jobSeeker.publicJobPost, {}, 'jobPostSearch');
 		},
 	};
 

@@ -4,27 +4,12 @@
 		[canShowFilter]="true"
 		[canShowSearch]="true"
 		[searchInputValue]="searchInputValue"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
+		[searchData]="searchData"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="allJobsSchema"
+		[websiteSettings]="webSiteSettings"
 	>
 	</hyr-page-header-wrapper>
-
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#allJobsFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="allJobsSchema"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="webSiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
 
 	<div
 		class="d-flex flex-wrap align-items-stretch row-cols-1 row-cols-sm-2 row-cols-xxl-3 mt-3 mx-n2 row-gap-2"

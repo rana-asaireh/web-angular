@@ -1,6 +1,6 @@
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { Component, Input, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { JobSeeker, JobSeekers } from '@shared/models/applicant';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -9,7 +9,6 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES, LIMIT_10 } from '@shared/constants/inputs';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { SearchSchemaBuilderComponent } from '../search-schema-builder/search-schema-builder.component';
 import { TagsService } from '@v2/profile-v2/services/tags.service';
 import { CandidateSearchService } from 'src/app/modules/admin/talent-acquisition/candidate-search/services/candidate-search.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -33,9 +32,6 @@ export class CandidatesListV2Component implements OnInit {
 	@Output() cardLimitUpdated = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
-	@ViewChild('candidateSearchFilterBuilder') candidateSearchFilterBuilder!: SearchSchemaBuilderComponent;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	numberOfApplications: DynamicInput = {
 		key: JOB_POST_GENERAL.SORT_APPLICATION_BY,
 		label: 'talent_acquisition.number_of_candidates',
@@ -58,6 +54,7 @@ export class CandidatesListV2Component implements OnInit {
 	numberOfSelectedCards = LIMIT_10;
 	searchInputValue = '';
 	JOB_POST_GENERAL = JOB_POST_GENERAL;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		private router: Router,
@@ -87,9 +84,7 @@ export class CandidatesListV2Component implements OnInit {
 		this.searchSubmitted.emit();
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.candidateSearchFilterBuilder.reset();
+	reset(): void {
 		this.resetSearch.emit(true);
 	}
 

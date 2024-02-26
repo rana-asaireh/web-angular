@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -36,15 +36,12 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
 	styleUrls: ['./stages-v2.component.scss'],
 })
 export class StagesV2Component implements OnInit, OnDestroy {
-	@ViewChild('stagesFilterBuilder') stagesFilterBuilder!: SearchSchemaBuilderComponent;
-
 	stagesList: Stage[] = [];
 	actions: string[] = [
 		APPLICANT_ACTIONS_KEYS.ADD_TAG,
@@ -134,8 +131,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	isSearchInputVisible = true;
 	lang!: string;
 	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
+	searchInputValue = '';
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -156,6 +152,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedApplicantsIds = [];
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			const newSelectedStageInUrl = (params.get('selected-stage') as string) || '';
 			this.activeStage = this.stagesList.find(stage => stage._id === newSelectedStageInUrl) || this.defaultStage;
 			this.selectedStageInUrl = newSelectedStageInUrl;
@@ -465,9 +462,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		});
 	}
 
-	searchReset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.stagesFilterBuilder.reset();
+	searchReset(): void {
 		this.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getApplicantsList(this.jobId, this.activeStage, 1, this.urlParams);

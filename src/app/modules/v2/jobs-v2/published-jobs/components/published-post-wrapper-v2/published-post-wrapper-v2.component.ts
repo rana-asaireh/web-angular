@@ -1,7 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ToastService } from 'src/app/shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { FormGroup } from '@angular/forms';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
@@ -15,7 +14,6 @@ import { jobsPublishedSchema } from '@v2/search/schemas/jobs-published-schema';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-published-post-wrapper-v2',
@@ -23,15 +21,12 @@ import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schem
 	styleUrls: ['./published-post-wrapper-v2.component.scss'],
 })
 export class PublishedPostWrapperV2Component implements OnInit {
-	@ViewChild('publishedPostFilterBuilder') publishedPostFilterBuilder!: SearchSchemaBuilderComponent;
 	websiteSettings!: WebsiteSettings;
 	jobPostsList: any;
 	postCount = 0;
 	params = [];
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	jobsPublishedSchema = [...jobsPublishedSchema];
 	searchInputValue = '';
 
@@ -85,9 +80,7 @@ export class PublishedPostWrapperV2Component implements OnInit {
 			});
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.publishedPostFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadPublishedPosts();
 		}

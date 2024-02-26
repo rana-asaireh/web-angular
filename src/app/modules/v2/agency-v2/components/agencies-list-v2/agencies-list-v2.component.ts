@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Filters } from '@shared/models/filterAccordionSection.model';
 import { TranslateService } from '@ngx-translate/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
@@ -20,14 +20,12 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-agencies-list-v2',
 	templateUrl: './agencies-list-v2.component.html',
 	styleUrls: ['./agencies-list-v2.component.scss'],
 })
 export class AgenciesListV2Component implements OnInit {
-	@ViewChild('agencySearchFilterBuilder') agencySearchFilterBuilder!: SearchSchemaBuilderComponent;
 	agenciesList!: AgencyModel;
 	addAgencyModalReference: NgbModalRef | null = null;
 	formGroup: FormGroup = new FormGroup({});
@@ -41,9 +39,8 @@ export class AgenciesListV2Component implements OnInit {
 	selectedFilter: string = FilterStatusOptions.ACTIVE;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	agenciesSchema = [...agenciesSchema];
+	searchInputValue = '';
 
 	constructor(
 		private translateService: TranslateService,
@@ -60,13 +57,12 @@ export class AgenciesListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.selectedFilter = params.get('filter') || FilterStatusOptions.ACTIVE;
-
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			this.getAgenciesList();
 		});
 		this.initRoles();
 		this.getWebsiteSettings();
-		this.isFilterShown = false;
 	}
 
 	getWebsiteSettings(): void {
@@ -81,10 +77,8 @@ export class AgenciesListV2Component implements OnInit {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_DELETE);
 	}
 
-	reset(event: FormGroup): void {
+	reset(): void {
 		this.selectedFilter = FilterStatusOptions.ACTIVE;
-		this.filtersV2Service.resetFilters(event);
-		this.agencySearchFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.paginationService.updateURL();
 		}

@@ -22,7 +22,7 @@ export class MultiEmployerJobsComponent implements OnInit {
 	@ViewChild('multiEmployerJobsFilterBuilder') multiEmployerJobsFilterBuilder!: SearchSchemaBuilderComponent;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	employerJobsSchema = employerJobsSchema;
+	employerJobsSchema = [...employerJobsSchema];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
 	postCount = 0;

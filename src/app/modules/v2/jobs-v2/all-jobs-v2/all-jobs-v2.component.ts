@@ -1,16 +1,14 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { JobPosts } from '@shared/models/job-post.model';
-import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker-jobs.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -18,14 +16,11 @@ import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schem
 	styleUrls: ['./all-jobs-v2.component.scss'],
 })
 export class AllJobsV2Component implements OnInit {
-	@ViewChild('allJobsFilterBuilder') allJobsFilterBuilder!: SearchSchemaBuilderComponent;
 	jobPosts!: JobPosts;
 	params = {};
 	webSiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	allJobsSchema = [...allJobsSchema];
 	isLoading = true;
 	searchInputValue = '';
@@ -37,7 +32,6 @@ export class AllJobsV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
-		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -78,10 +72,5 @@ export class AllJobsV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
-	}
-
-	reset($event: FormGroup): void {
-		$event.reset();
-		this.router.navigate([], { queryParams: {} });
 	}
 }

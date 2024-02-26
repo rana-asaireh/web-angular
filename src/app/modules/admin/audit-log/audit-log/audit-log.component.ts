@@ -2,8 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { AuditLogList } from '@shared/models/audit-log.model';
 import { AuditLogService } from '../services/audit-log.service';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { FormGroup } from '@angular/forms';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { auditLogSchema } from '@v2/search/schemas/audit-log-schema';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -19,16 +18,13 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	websiteSettings!: WebsiteSettings;
 	isLoading = true;
 	searchInputValue = '';
-	isFilterShown = false;
 	withDynamicFilter = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
-	auditLogSchema = auditLogSchema;
+	auditLogSchema = [...auditLogSchema];
 
 	constructor(
 		private auditLogService: AuditLogService,
 		public paginationService: PaginationService,
 		private route: ActivatedRoute,
-		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		public mainNavService: MainNavMenuService,
 	) {}
@@ -71,11 +67,6 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
-	}
-
-	reset($event: FormGroup): void {
-		$event.reset();
-		this.router.navigate([], { queryParams: {} });
 	}
 
 	ngOnDestroy(): void {

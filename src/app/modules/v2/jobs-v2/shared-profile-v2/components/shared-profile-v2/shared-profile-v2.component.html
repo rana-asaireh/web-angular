@@ -1,26 +1,12 @@
-<hyr-offcanvas-wrapper
-	[offcanvasSchema]="offcanvasSchema"
-	(offcanvasClicked)="isFilterShown = false"
-	[isCanvasOpen]="isFilterShown"
->
-	<ng-template #itemTemplate>
-		<hyr-search-schema-builder
-			#jobsSharedProfileFilterBuilder
-			[withDynamicFilter]="false"
-			[searchSchema]="sharedProfileSchema"
-			[websiteSettings]="websiteSettings"
-			[defaultValues]="defaultValues"
-		>
-		</hyr-search-schema-builder>
-	</ng-template>
-</hyr-offcanvas-wrapper>
 <div class="text-left">
 	<hyr-page-header-wrapper
 		[canShowSearch]="true"
 		[canShowFilter]="true"
 		[searchInputValue]="searchInputValue"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
+		[withDynamicFilter]="false"
+		[searchSchema]="sharedProfileSchema"
+		[websiteSettings]="websiteSettings"
+		[defaultValues]="defaultValues"
 	>
 		<ng-template #item>
 			<hyr-button

@@ -3,25 +3,11 @@
 		[canShowSearch]="true"
 		[canShowFilter]="true"
 		[searchInputValue]="searchInputValue"
-		(resetSearch)="reset($event)"
-		(filterClicked)="isFilterShown = true"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="auditLogSchema"
+		[websiteSettings]="websiteSettings"
 	>
 	</hyr-page-header-wrapper>
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#sharedJobsFilterBuilder
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="auditLogSchema"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
 
 	<div class="d-flex flex-column mt-3" *ngIf="auditLogList?.docs?.length && !isLoading">
 		<ngb-alert type="warning" [dismissible]="false">

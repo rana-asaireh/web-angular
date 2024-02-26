@@ -53,23 +53,6 @@
 		</hyr-stages-list>
 	</div>
 
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#stagesFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="jobsStagesSchema"
-				(resetSearch)="searchReset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
-
 	<div *ngIf="!applicantsList" class="col-lg-12">
 		<hyr-spinner></hyr-spinner>
 	</div>
@@ -79,10 +62,14 @@
 			<div class="d-flex">
 				<hyr-page-header-wrapper
 					class="w-100"
-					(resetSearch)="searchReset($event)"
 					[canShowFilter]="true"
 					[canShowSearch]="isSearchInputVisible"
-					(filterClicked)="isFilterShown = true"
+					[searchData]="searchData"
+					[withDynamicFilter]="withDynamicFilter"
+					[searchSchema]="jobsStagesSchema"
+					[websiteSettings]="websiteSettings"
+					[searchInputValue]="searchInputValue"
+					(resetSearch)="searchReset()"
 				>
 					<ng-template #item>
 						<hyr-applicants-top-bar
