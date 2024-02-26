@@ -46,7 +46,13 @@
 				<span class="icon material-icons p-2 rounded-circle bg-body fs-32"> notifications </span>
 			</div>
 			<div class="seperator"></div>
-			<hyr-language-selector class="d-flex align-items-center"></hyr-language-selector>
+			<hyr-language-selector
+				class="d-flex align-items-center"
+				showFullText="true"
+				[canChangeLanguageSelectorType]="true"
+				[showTwoButtons]="false"
+				[isOnLandingPage]="false"
+			></hyr-language-selector>
 		</div>
 	</div>
 	<div
