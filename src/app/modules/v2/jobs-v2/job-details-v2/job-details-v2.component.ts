@@ -87,7 +87,10 @@ export class JobDetailsV2Component implements OnInit {
 	init(): void {
 		this.canShowDetails =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteManager() ||
+			this.currentUserService.isSiteEmployer();
+
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {

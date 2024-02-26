@@ -50,6 +50,14 @@
 			left: -2.4rem !important;
 		}
 	}
+
+	&.as-button {
+		.custom-control-label {
+			&::before {
+				pointer-events: none;
+			}
+		}
+	}
 }
 .custom-control-filter {
 	padding-left: 0 !important;

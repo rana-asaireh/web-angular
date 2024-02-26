@@ -335,7 +335,7 @@
         "joining_date_from" : "تاريخ الانضمام من",
         "joining_date_to" : "تاريخ الانضمام إلى",
         "site_manager_approval": "حالة موافقة مدير الموقع",
-        "employer":"صاحب عمل"
-
+        "employer":"صاحب عمل",
+        "cover_picture":"صورة الغلاف"
     }
 }

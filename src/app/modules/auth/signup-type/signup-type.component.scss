@@ -1,12 +1,13 @@
-.signup-type-container {
-	height: calc(100% - 90px);
-}
+@import 'variables.scss';
 
 .card {
 	width: 226px;
 	height: 226px;
-	border: 1px solid #f1f1f1;
+	box-shadow: $box-shadow-sm;
 	&:hover {
-		border-color: #7b67fb;
+		border-color: var(--primary);
+		i {
+			color: var(--primary) !important;
+		}
 	}
 }

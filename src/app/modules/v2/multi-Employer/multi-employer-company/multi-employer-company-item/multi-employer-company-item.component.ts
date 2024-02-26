@@ -1,11 +1,13 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { EMPLOYER_ACTIONS } from '@shared/constants/employer';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ADMIN_ROLES } from '@shared/constants/roles';
-import { buttonType } from '@shared/models/button.model';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -22,7 +24,6 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 	@Input() currentUserLanguage = '';
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() updateEmployersList = new EventEmitter<any>();
-	actions: { key: string; buttonType: buttonType; disabled: boolean }[] = [];
 	city = '';
 	country = '';
 	isLoading = false;
@@ -31,6 +32,32 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 	abilityToCreateTags = false;
 	abilityToSearchJobSeekers = false;
 	publishJobWithoutApproval = false;
+	profileImageError = false;
+	isMultiEmployerEnable: DynamicInput | undefined;
+	formGroup: FormGroup = new FormGroup({});
+	actionsInputsList: { inputSchema: DynamicInput }[] = [];
+	actionsStatusKeys = {
+		activity_status: {
+			false: EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER,
+			true: EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER,
+		},
+		publish_status: {
+			false: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_PUBLISH,
+			true: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_PUBLISH,
+		},
+		search_status: {
+			false: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_SEARCH_JOB_SEEKERS,
+			true: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_SEARCH_JOB_SEEKERS,
+		},
+		tag_status: {
+			false: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_CREATE_TAGS,
+			true: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_CREATE_TAGS,
+		},
+		career_fair_status: {
+			false: EMPLOYER_ACTIONS.DISABLE_CAREER_FAIR_FEATURE,
+			true: EMPLOYER_ACTIONS.ENABLE_CAREER_FAIR_FEATURE,
+		},
+	};
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -65,75 +92,68 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 		);
 		const employerDataInfo = this.employerData?.employer_info;
 		const employerCompanyInfo = employerDataInfo?.employer_company;
-
-		this.actions = [
-			employerDataInfo?.activated
-				? {
-						key: EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER,
-						buttonType: 'btn-outline-primary',
-						disabled: false,
-				  }
-				: { key: EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER, buttonType: 'btn-primary', disabled: false },
-
-			this.publishJobWithoutApproval
-				? {
-						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_PUBLISH,
-						buttonType: 'btn-outline-primary',
-						disabled: false,
-				  }
-				: {
-						key: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_PUBLISH,
-						buttonType: 'btn-primary',
-						disabled: !employerDataInfo?.activated,
-				  },
-
-			this.abilityToCreateTags
-				? {
-						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_CREATE_TAGS,
-						buttonType: 'btn-outline-primary',
-						disabled: false,
-				  }
-				: {
-						key: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_CREATE_TAGS,
-						buttonType: 'btn-primary',
-						disabled: !employerDataInfo?.activated,
-				  },
-
-			this.abilityToSearchJobSeekers
-				? {
-						key: EMPLOYER_ACTIONS.INVOKE_ABILITY_TO_SEARCH_JOB_SEEKERS,
-						buttonType: 'btn-outline-primary',
-						disabled: false,
-				  }
-				: {
-						key: EMPLOYER_ACTIONS.GRANT_ABILITY_TO_SEARCH_JOB_SEEKERS,
-						buttonType: 'btn-primary',
-						disabled: !employerDataInfo?.activated,
-				  },
-
-			...(this.websiteSettings?.career_fair_enabled
+		this.actionsInputsList = [
+			{
+				inputSchema: this.generatePermissionInputSchema({
+					key: 'activity_status',
+					value: !!employerDataInfo?.activated,
+				}),
+			},
+			...(employerDataInfo?.activated
 				? [
-						this.careerFairFeatureEnabled
-							? {
-									key: EMPLOYER_ACTIONS.DISABLE_CAREER_FAIR_FEATURE,
-									buttonType: 'btn-outline-primary' as buttonType,
-									disabled: false,
-							  }
-							: {
-									key: EMPLOYER_ACTIONS.ENABLE_CAREER_FAIR_FEATURE,
-									buttonType: 'btn-primary' as buttonType,
-									disabled: !employerDataInfo?.activated,
-							  },
+						{
+							inputSchema: this.generatePermissionInputSchema({
+								key: 'publish_status',
+								value: this.publishJobWithoutApproval,
+							}),
+						},
+						{
+							inputSchema: this.generatePermissionInputSchema({
+								key: 'search_status',
+								value: this.abilityToSearchJobSeekers,
+							}),
+						},
+						{
+							inputSchema: this.generatePermissionInputSchema({
+								key: 'tag_status',
+								value: this.abilityToCreateTags,
+							}),
+						},
+						...(this.websiteSettings?.career_fair_enabled
+							? [
+									{
+										inputSchema: this.generatePermissionInputSchema({
+											key: 'career_fair_status',
+											value: this.careerFairFeatureEnabled,
+										}),
+									},
+							  ]
+							: []),
 				  ]
 				: []),
 		];
-
 		this.city =
 			employerCompanyInfo?.city?.translations[this.currentUserLanguage]?.job_post ||
 			employerCompanyInfo?.city?.job_post;
 		this.country =
 			employerCompanyInfo?.country?.translations[this.currentUserLanguage]?.job_post ||
 			employerCompanyInfo?.country?.job_post;
+	}
+
+	generatePermissionInputSchema({ key, value }: { key: string; value: boolean }): DynamicInput {
+		return {
+			key,
+			label: `multi_employer.${key}`,
+			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+			config: {
+				hideTopLabel: true,
+				isSwitch: true,
+				switchSize: 'sm',
+				isDisabled: true,
+				asButton: true,
+			},
+			value,
+		};
 	}
 
 	getProfileImage(): void {
@@ -147,7 +167,9 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 		}
 	}
 
-	openActionsModal({ actionKey }: { actionKey: string }): void {
+	openActionsModal({ statusKey }: { statusKey: string }): void {
+		const value = this.formGroup.getRawValue()?.[statusKey];
+		const actionKey = this.actionsStatusKeys?.[statusKey]?.[`${!value}`];
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.header = this.translateService.instant(
 			'multi_employer.edit_employer_permissions',
@@ -156,6 +178,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 			'multi_employer.edit_employer_permission_confirmation',
 			{ actionName: this.translateService.instant(`multi_employer.${actionKey}`) },
 		);
+		modalReference.componentInstance.confirmationType = 'submit';
 
 		modalReference.result.then(
 			() => {

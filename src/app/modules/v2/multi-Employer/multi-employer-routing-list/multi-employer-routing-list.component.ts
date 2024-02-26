@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -8,7 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './multi-employer-routing-list.component.html',
 	styleUrls: ['./multi-employer-routing-list.component.scss'],
 })
-export class MultiEmployerRoutingListComponent {
+export class MultiEmployerRoutingListComponent implements OnInit {
 	activeId = 'company';
 	routing = [
 		{
@@ -25,11 +25,19 @@ export class MultiEmployerRoutingListComponent {
 
 	constructor(public router: Router, private currentUserService: CurrentUserService) {
 		this.router.events.subscribe(() => {
-			const tree: UrlTree = this.router.parseUrl(this.router.url);
-			const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
-			const segments: UrlSegment[] = segmentsGroup.segments;
-			this.activeId = segments[segments.length - 1].path;
+			this.getActiveId();
 		});
+	}
+
+	ngOnInit(): void {
+		this.getActiveId();
+	}
+
+	getActiveId(): void {
+		const tree: UrlTree = this.router.parseUrl(this.router.url);
+		const segmentsGroup: UrlSegmentGroup = tree.root.children[PRIMARY_OUTLET];
+		const segments: UrlSegment[] = segmentsGroup.segments;
+		this.activeId = segments[segments.length - 1].path;
 	}
 
 	isRouteVisible(routeName: string): boolean {
