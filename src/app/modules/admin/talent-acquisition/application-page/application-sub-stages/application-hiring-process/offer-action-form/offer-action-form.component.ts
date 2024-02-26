@@ -20,6 +20,7 @@ import { TalentAcquisitionService } from '../../../../services/talent-acquisitio
 import { Stage } from '@shared/models/stages.model';
 import { JOB_OFFER_LINK_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { BenefitsDetails } from '@shared/models/benefits.model';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -97,10 +98,16 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				$event.salary_scale_units.push(null);
 			}
 			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(
-				() => {
+				({ _id, job_application, stage }: { _id: string; job_application: string; stage: string }) => {
 					this.isGenerateNewOfferDisabled = false;
 					this.isGeneratingNewOfferLabel = false;
 					this.getApplicationOffers();
+					this.createOfferBenefits({
+						job_offer: _id,
+						benefits_details: $event.benefits_details,
+						job_application,
+						stage,
+					});
 
 					this.toastService.show(
 						this.translationService.instant('talent_acquisition.offer_letter_generated_successfully'),
@@ -249,5 +256,14 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				delay: TOAST_DEFAULT_DELAY,
 			},
 		);
+	}
+
+	createOfferBenefits(payload: {
+		job_offer: string;
+		stage: string;
+		job_application: string;
+		benefits_details: BenefitsDetails;
+	}): void {
+		this.applicationDetailService.createOfferBenefits(payload).subscribe();
 	}
 }

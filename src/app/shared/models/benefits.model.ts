@@ -59,3 +59,10 @@ export interface BenefitFormValue {
 	percentage?: number;
 	subBenefits: BenefitFormValue[];
 }
+
+export interface BenefitsDetails {
+	base_salary: string;
+	total_salary?: number;
+	benefits?: CalculatedBenefit[];
+	currency?: string;
+}

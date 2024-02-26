@@ -446,6 +446,7 @@ export const apiPaths = {
 			createRoutingDoc: `${environment.apiPath}/routing-docs`,
 			updateRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 			deleteRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
+			createOfferBenefits: `${environment.apiPath}/offer-benefits`,
 		},
 		alertTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
