@@ -1,9 +1,9 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { InputBase } from '@shared/components/form-inputs/input-base';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { CONTROLLER_TYPES } from '@shared/constants/inputs';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 
 @Component({
@@ -16,32 +16,31 @@ export class SearchInputComponent implements OnChanges {
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
 	@Input() value = '';
-	@Input() formGroup = new FormGroup({});
+	@Input() searchInputFormGroup = new FormGroup({ term: new FormControl('') });
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
 	@Output() termUpdated = new EventEmitter();
-	inputSchema: DynamicInput = {
+	inputSchema: InputBase = {
 		value: '',
+		controlType: CONTROLLER_TYPES.TEXTBOX,
 		key: JOB_POST_GENERAL.TERM,
 		label: '',
 		placeholder: 'fields_list.search',
+		validation: {},
+		type: '',
 		options: [],
 		config: {
 			hideTopLabel: true,
 		},
-		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
 	searchInputValue = '';
 
-	constructor(
-		private filtersV2Service: FiltersV2Service,
-		private paginationService: PaginationService,
-		private ref: ChangeDetectorRef,
-	) {}
+	constructor(private filtersV2Service: FiltersV2Service, private paginationService: PaginationService) {}
 
 	ngOnChanges(): void {
-		this.ref.detectChanges();
-		this.formGroup.patchValue({ term: this.value ? this.value : this.filtersV2Service.setSearchInputValue() });
+		this.searchInputFormGroup
+			.get(JOB_POST_GENERAL.TERM)
+			?.patchValue(this.value ? this.value : this.filtersV2Service.setSearchInputValue());
 	}
 
 	searchSubmit(event: FormGroup): void {
@@ -56,7 +55,7 @@ export class SearchInputComponent implements OnChanges {
 	}
 
 	resetSearchClicked(): void {
-		this.resetSearch.emit(this.formGroup);
+		this.resetSearch.emit(this.searchInputFormGroup);
 		this.paginationService.resetPage();
 	}
 }

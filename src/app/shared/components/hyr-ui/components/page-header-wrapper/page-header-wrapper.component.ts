@@ -1,5 +1,5 @@
 import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -31,7 +31,7 @@ export class PageHeaderWrapperComponent {
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
-	formGroup = new FormGroup({});
+	searchInputAndschemaBuilderFormGroup = new FormGroup({ term: new FormControl('') });
 	isFilterLoaded = false;
 
 	constructor(private filtersV2Service: FiltersV2Service) {}

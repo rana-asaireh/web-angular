@@ -29,7 +29,7 @@ export class UsersListComponent implements OnInit {
 	canDelete = false;
 	isLoading = false;
 	noResultsFound = false;
-	usersSchema = usersSchema;
+	usersSchema = [...usersSchema];
 	currentLang!: string;
 	searchInputValue = '';
 

@@ -20,7 +20,7 @@ export class MultiEmployerCompanyComponent implements OnInit {
 	employerList: EmployerList | undefined;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	employerCompanySchema = employerCompanySchema;
+	employerCompanySchema = [...employerCompanySchema];
 	websiteSettings!: WebsiteSettings;
 	isLoading = false;
 	currentUserLanguage = '';

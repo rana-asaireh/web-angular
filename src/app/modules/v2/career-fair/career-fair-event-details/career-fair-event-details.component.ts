@@ -28,7 +28,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	careerFairEvent!: CareerFairEvent;
 	canUpdate = false;
 	canDelete = false;
-	careerFairEventApplicationsSchema = careerFairEventApplicationsSchema;
+	careerFairEventApplicationsSchema = [...careerFairEventApplicationsSchema];
 	candidates!: JobSeekers;
 	elasticData!: ElasticResponse;
 	filter: { [key: string]: string } = {};

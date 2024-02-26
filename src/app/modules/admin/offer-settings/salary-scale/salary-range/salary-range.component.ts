@@ -38,7 +38,7 @@ export class SalaryRangeComponent implements OnInit {
 	noResultsFound = false;
 	defaultCurrency = '';
 	searchInputValue = '';
-	salaryRangeSchema = salaryRangeSchema;
+	salaryRangeSchema = [...salaryRangeSchema];
 	currentLang = '';
 
 	constructor(

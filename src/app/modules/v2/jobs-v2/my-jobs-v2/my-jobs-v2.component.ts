@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { Applicants } from '@shared/models/applicant';
@@ -7,7 +7,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { SearchSchemaBuilderComponent } from '@shared/components/hyr-ui/components/search-schema-builder/search-schema-builder.component';
 import { myJobsSchema } from '@v2/search/schemas/my-jobs-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
@@ -18,7 +17,6 @@ import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.servi
 	styleUrls: ['./my-jobs-v2.component.scss'],
 })
 export class MyJobsV2Component implements OnInit {
-	@ViewChild('myJobsFilterBuilder') myJobsFilterBuilder!: SearchSchemaBuilderComponent;
 	myJobsList!: Applicants;
 	params: any = {};
 	websiteSettings!: WebsiteSettings;

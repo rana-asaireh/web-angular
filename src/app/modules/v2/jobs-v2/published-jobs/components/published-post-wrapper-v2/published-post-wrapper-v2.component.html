@@ -1,43 +1,41 @@
 <div>
-	<div>
-		<hyr-page-header-wrapper
-			[canShowSearch]="true"
-			[canShowFilter]="true"
-			[searchInputValue]="searchInputValue"
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="jobsPublishedSchema"
-			[websiteSettings]="websiteSettings"
-			(resetSearch)="reset()"
-		></hyr-page-header-wrapper>
+	<hyr-page-header-wrapper
+		[canShowSearch]="true"
+		[canShowFilter]="true"
+		[searchInputValue]="searchInputValue"
+		[searchData]="searchData"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="jobsPublishedSchema"
+		[websiteSettings]="websiteSettings"
+		(resetSearch)="reset()"
+	></hyr-page-header-wrapper>
 
-		<div class="d-flex mt-3 mb-4">
-			<span class="text-headings mr-2 font-weight-bolder fs-18">{{ postCount }}</span>
-			<span class="text-headings opacity-3 text-color fs-18">{{ 'man_power_plan.vacancies' | translate }}</span>
-		</div>
-		<div class="w-100">
-			<hyr-no-results-found
-				[noResultsFound]="jobPostsList?.docs && jobPostsList?.docs?.length === 0"
-				wraperClasses="min-vh-100"
-			></hyr-no-results-found>
-			<div *ngFor="let jobPost of jobPostsList?.docs" class="pb-3">
-				<hyr-published-post-item
-					[jobPost]="jobPost"
-					[websiteSettings]="websiteSettings"
-					(deleteJobPostItem)="deleteJobPostItem($event._id)"
-					(reloadJobPost)="loadPublishedPosts(params)"
-				>
-				</hyr-published-post-item>
-			</div>
-			<hyr-pagination
-				*ngIf="jobPostsList"
-				(valueChange)="changePage($event)"
-				[page]="paginationService.pagination.page"
-				[collectionSize]="paginationService.pagination.collectionSize"
-				[pageSize]="paginationService.pagination.pageSize"
-				class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+	<div class="d-flex mt-3 mb-4">
+		<span class="text-headings mr-2 font-weight-bolder fs-18">{{ postCount }}</span>
+		<span class="text-headings opacity-3 text-color fs-18">{{ 'man_power_plan.vacancies' | translate }}</span>
+	</div>
+	<div class="w-100">
+		<hyr-no-results-found
+			[noResultsFound]="jobPostsList?.docs && jobPostsList?.docs?.length === 0"
+			wraperClasses="min-vh-100"
+		></hyr-no-results-found>
+		<div *ngFor="let jobPost of jobPostsList?.docs" class="pb-3">
+			<hyr-published-post-item
+				[jobPost]="jobPost"
+				[websiteSettings]="websiteSettings"
+				(deleteJobPostItem)="deleteJobPostItem($event._id)"
+				(reloadJobPost)="loadPublishedPosts(params)"
 			>
-			</hyr-pagination>
+			</hyr-published-post-item>
 		</div>
+		<hyr-pagination
+			*ngIf="jobPostsList"
+			(valueChange)="changePage($event)"
+			[page]="paginationService.pagination.page"
+			[collectionSize]="paginationService.pagination.collectionSize"
+			[pageSize]="paginationService.pagination.pageSize"
+			class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
+		>
+		</hyr-pagination>
 	</div>
 </div>

@@ -19,7 +19,7 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 	isLoading = true;
 	searchInputValue = '';
 	withDynamicFilter = false;
-	auditLogSchema = auditLogSchema;
+	auditLogSchema = [...auditLogSchema];
 
 	constructor(
 		private auditLogService: AuditLogService,

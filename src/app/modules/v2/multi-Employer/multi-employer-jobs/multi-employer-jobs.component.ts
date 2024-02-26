@@ -20,7 +20,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 export class MultiEmployerJobsComponent implements OnInit {
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	employerJobsSchema = employerJobsSchema;
+	employerJobsSchema = [...employerJobsSchema];
 	websiteSettings!: WebsiteSettings;
 	jobPostList: any = {};
 	postCount = 0;

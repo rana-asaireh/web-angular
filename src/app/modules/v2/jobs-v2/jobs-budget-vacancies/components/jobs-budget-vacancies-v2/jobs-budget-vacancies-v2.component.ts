@@ -50,7 +50,6 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	budgetVacanciesSchema = [...jobsBudgetVacanciesSchema];
 	type = JOBS_TABS.BUDGETED_VACANCIES;
 	selectedJobPost!: JobPost;
-	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
 	currentUserLanguage = '';
 	vacancyType = 'planned';
