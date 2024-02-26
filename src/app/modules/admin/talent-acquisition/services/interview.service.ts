@@ -146,7 +146,6 @@ export class InterviewService {
 			modal.componentInstance.evaluationResults = activeInterview?.evaluation;
 			modal.componentInstance.interviewsHistory = interviews;
 			modal.componentInstance.canViewEvaluationFormHistory = canViewEvaluationFormHistory;
-			console.log(canViewEvaluationFormHistory);
 		} else {
 			this.toastService.show(
 				this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
