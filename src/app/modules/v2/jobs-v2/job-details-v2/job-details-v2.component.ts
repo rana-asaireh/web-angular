@@ -83,6 +83,7 @@ export class JobDetailsV2Component implements OnInit {
 	isLoadingData = true;
 	JOB_STATUS = JOB_STATUS;
 	daysToClose = -1;
+	agencies = '';
 
 	init(): void {
 		this.canShowDetails =
@@ -138,6 +139,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.jobDetails?.extra_details) {
 			// generate main job info details
 			[
+				...(this.canShowDetails ? ['sector'] : []),
 				'functional_area',
 				'experience_level',
 				'years_of_experience',
@@ -169,6 +171,7 @@ export class JobDetailsV2Component implements OnInit {
 		this.daysToClose = this.multiEmployerService.clacDaysToClose({
 			expiryDate: this.jobDetails?.extra_details?.expiry_date,
 		});
+		this.agencies = this.getAgenciesString();
 	}
 
 	ngOnInit(): void {
@@ -186,6 +189,14 @@ export class JobDetailsV2Component implements OnInit {
 		this.getJobDetails(this.jobId);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isNewWindowTab = window.history.length === 1;
+	}
+
+	getAgenciesString(): string {
+		const agencies: string[] = [];
+		this.jobDetails.shared_with?.forEach(agency => {
+			agencies.push(agency.agency?.name || '');
+		});
+		return agencies.join(`${this.translateService.instant('others.comma')} `);
 	}
 
 	formatExtraFields(): void {
@@ -472,6 +483,7 @@ export class JobDetailsV2Component implements OnInit {
 				this.jobDetails = data;
 				this.isLoadingData = false;
 				this.init();
+				this.statusBackground = this.getStatusBackground();
 			},
 			() => {
 				this.isLoadingData = false;

@@ -84,7 +84,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
-	hiringManagerComment?: string;
+	isHiringManagerComment?: boolean;
 	hideSaveButton = false;
 	isPublish = false;
 	canEditOnPublish = true;
@@ -263,7 +263,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 								this.isLoading = false;
 							},
 						);
-						this.hiringManagerComment = response.comment;
+						this.isHiringManagerComment = !!response.comment;
 					},
 					() => {
 						this.isLoading = false;
@@ -291,7 +291,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	checkForCommentAndSubmitJobForm(): void {
-		if (this.websiteSettings?.comment_on_request_job && !this.hiringManagerComment && this.requestJob) {
+		if (this.websiteSettings?.comment_on_request_job && !this.isHiringManagerComment && this.requestJob) {
 			const reasonModal = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
 			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
