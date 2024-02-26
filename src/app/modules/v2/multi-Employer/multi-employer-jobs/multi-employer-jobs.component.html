@@ -1,21 +1,4 @@
 <div class="text-left">
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#multiEmployerJobsFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="employerJobsSchema"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
-
 	<div class="d-flex flex-wrap row-cols-1 row-cols-xl-3 row-cols-xxxl-5 no-gutters mx-n2 row-gap-2 mb-4">
 		<hyr-primary-card-wrapper [showHeader]="false" class="px-2" *ngFor="let item of stats">
 			<ng-template #itemTemplate>
@@ -33,11 +16,14 @@
 	</div>
 
 	<hyr-page-header-wrapper
-		[canShowFilter]="true"
 		[canShowSearch]="true"
+		[canShowFilter]="true"
+		[searchData]="searchData"
 		[searchInputValue]="searchInputValue"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="employerJobsSchema"
+		[websiteSettings]="websiteSettings"
+		(resetSearch)="reset()"
 		class="w-100"
 	>
 	</hyr-page-header-wrapper>
