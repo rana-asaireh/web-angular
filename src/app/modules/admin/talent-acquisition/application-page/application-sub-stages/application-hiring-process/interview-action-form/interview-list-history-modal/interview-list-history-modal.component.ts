@@ -21,6 +21,7 @@ export class InterviewListHistoryModalComponent {
 	@Input() interviewersForActiveInterview!: Interviewer[];
 	@Input() application!: Applicant;
 	@Input() currentStage: Stage | undefined;
+	@Input() canViewEvaluationFormHistory = true;
 
 	constructor(
 		public modalService: NgbModal,
@@ -41,6 +42,7 @@ export class InterviewListHistoryModalComponent {
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.interview = interview;
+		modal.componentInstance.isEvaluationFormHistory = !this.canViewEvaluationFormHistory;
 		modal.result.then(
 			() => {},
 			() => {},

@@ -19,13 +19,15 @@ export class EvaluationResultsModalComponent {
 	@Input() application!: Applicant;
 	@Input() interview?: InterviewGETModel;
 	@Input() showApprovers = false;
-	@Input() isHistory = false;
+	@Input() isEvaluationFormHistory = false;
 	@Input() canRequestRefillEvaluations = false;
 
 	constructor(public modal: NgbActiveModal, private evaluationFormService: EvaluationFormService) {}
 
 	openRefillModal(): void {
-		const modalReference = this.evaluationFormService.openRefillEvaluationFormModal(this.evaluationResults);
+		const modalReference = this.evaluationFormService.openRefillEvaluationFormModal(
+			this.interview?.interviewers as Interviewer[],
+		);
 		modalReference.result.then(result => {
 			this.modal.close(result);
 		});

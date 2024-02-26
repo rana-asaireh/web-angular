@@ -1,5 +1,13 @@
 <div>
-	<div *ngIf="!editMode && activeInterview && !evaluationResults.length" class="bg-body pb-4">
+	<div
+		*ngIf="
+			!editMode &&
+			activeInterview &&
+			!evaluationResults.length &&
+			!(activeInterview.evaluation_version?.length && isRefillEvaluationEnabled)
+		"
+		class="bg-body pb-4"
+	>
 		<div class="card w-100 mb-4 p-3">
 			<div class="d-flex justify-content-between">
 				<h6 class="col-sm-3">
@@ -55,7 +63,13 @@
 			</div>
 		</div>
 	</div>
-	<div *ngIf="evaluationResults.length && interviewersForActiveInterview.length" class="bg-body">
+	<div
+		*ngIf="
+			(evaluationResults.length || (activeInterview?.evaluation_version?.length && isRefillEvaluationEnabled)) &&
+			interviewersForActiveInterview.length
+		"
+		class="bg-body"
+	>
 		<hyr-evaluation-results
 			[evaluationResults]="evaluationResults"
 			[jobPost]="jobPost"

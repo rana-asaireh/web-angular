@@ -2,7 +2,7 @@
     "talent_acquisition": {
         "refill_evaluation_requested" : "Refill Evaluations Requested Successfully",
         "you_want_to_refill_this_evaluation_form": "Are you sure you want to refill this evaluation form?",
-        "refill" : "Refill Evaluations",
+        "refill" : "Refill Evaluations Request",
         "evaluation_form_history" : "Evaluation Form History",
         "no_feeds_available" :"No Feeds Available",
         "move_to_previous_application" : "Move to the previous application",

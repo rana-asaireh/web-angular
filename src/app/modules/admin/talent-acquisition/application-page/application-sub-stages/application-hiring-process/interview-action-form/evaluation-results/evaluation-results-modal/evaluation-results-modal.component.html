@@ -11,7 +11,7 @@
 		[interviewers]="interviewers"
 		[application]="application"
 		[interview]="interview"
-		[isHistory]="isHistory"
+		[isEvaluationFormHistory]="isEvaluationFormHistory"
 	></hyr-evaluation-results>
 
 	<div class="border">
@@ -23,7 +23,10 @@
 	</div>
 </div>
 
-<div class="modal-footer d-flex justify-content-end px-5" *ngIf="canRequestRefillEvaluations && !isHistory">
+<div
+	class="modal-footer d-flex justify-content-end px-5"
+	*ngIf="canRequestRefillEvaluations && !isEvaluationFormHistory"
+>
 	<hyr-button
 		label="talent_acquisition.refill"
 		classes="btn-lg btn-primary fs-13"

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
@@ -20,14 +20,14 @@ import { EvaluationResultsModalComponent } from './evaluation-results-modal/eval
 	templateUrl: './evaluation-results.component.html',
 	styleUrls: ['./evaluation-results.component.scss'],
 })
-export class EvaluationResultsComponent implements OnInit {
+export class EvaluationResultsComponent implements OnInit, OnChanges {
 	@Input() evaluationResults: Evaluation[] = [];
 	@Input() interviewsHistory: InterviewGETModel[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
 	@Input() application!: Applicant;
 	@Input() interview?: InterviewGETModel;
-	@Input() isHistory = false;
+	@Input() isEvaluationFormHistory = false;
 	canViewEvaluation = false;
 	allEvaluationResults: Evaluation[] = [];
 	averageScore = 0;
@@ -60,8 +60,13 @@ export class EvaluationResultsComponent implements OnInit {
 					this.currentUserService.getUserData().user._id === approver?.approver?._id,
 			);
 		this.loadWebsiteSetting();
-		this.prepareAllEvaluationResultsArray();
 		this.getActiveLayout();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.evaluationResults?.currentValue) {
+			this.prepareAllEvaluationResultsArray();
+		}
 	}
 
 	loadWebsiteSetting(): void {
@@ -72,6 +77,7 @@ export class EvaluationResultsComponent implements OnInit {
 	}
 
 	prepareAllEvaluationResultsArray(): void {
+		this.allEvaluationResults = [];
 		this.evaluationResults.forEach(evaluationResult => {
 			this.allEvaluationResults.push(evaluationResult);
 			this.averageScore += evaluationResult.score;
@@ -86,15 +92,21 @@ export class EvaluationResultsComponent implements OnInit {
 				!this.evaluationResults.find(
 					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
 				) &&
-				!this.isHistory
+				!this.isEvaluationFormHistory
 			) {
 				// add the interviewers that didn't submit any evaluation yet
 				this.allEvaluationResults.push({
 					by: {
+						_id: interviewer.interviewer._id,
 						first_name: interviewer.interviewer.first_name,
 						middle_name: interviewer.interviewer.middle_name,
 						last_name: interviewer.interviewer.last_name,
 					},
+					version: this.interview?.evaluation_version?.find(
+						evaluation => evaluation.by === interviewer.interviewer._id,
+					)
+						? 2
+						: 1,
 				} as Evaluation);
 			}
 		});
@@ -142,7 +154,7 @@ export class EvaluationResultsComponent implements OnInit {
 					windowClass: 'modal-dialog-scrollable',
 				});
 				modal.componentInstance.title = 'talent_acquisition.evaluation_form_history';
-				modal.componentInstance.isHistory = true;
+				modal.componentInstance.isEvaluationFormHistory = true;
 				modal.componentInstance.evaluationResults = data;
 				modal.componentInstance.jobPost = this.jobPost;
 				modal.componentInstance.interviewers = this.interviewers;

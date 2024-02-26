@@ -26,16 +26,16 @@
 				</div>
 			</div>
 		</div>
-		<div class="d-flex flex-column align-items-md-end w-50">
+		<div class="d-flex flex-column align-items-md-end w-75">
 			<label
 				*ngIf="evaluationResult.score && evaluationResult.submitted"
-				class="fs-14 font-weight-bold text-success"
+				class="fs-14 font-weight-bold text-success mx-1"
 			>
 				{{ 'talent_acquisition.completed' | translate }}
 			</label>
 			<label
 				*ngIf="!evaluationResult.score || !evaluationResult.submitted"
-				class="fs-14 font-weight-bold text-warning"
+				class="fs-14 font-weight-bold text-warning mx-1"
 			>
 				{{ 'talent_acquisition.pending' | translate }}
 			</label>
@@ -44,20 +44,23 @@
 					*ngIf="!index && interviewsHistory.length > 1"
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
-					classes="btn-sm btn-outline-primary mr-2"
+					classes="btn-sm btn-outline-primary mx-1"
 				></hyr-button>
-
 				<hyr-button
-					*ngIf="!isHistory && isRefillEvaluationEnabled && canViewEvaluation && evaluationResult.version > 1"
+					*ngIf="
+						!isEvaluationFormHistory &&
+						isRefillEvaluationEnabled &&
+						canViewEvaluation &&
+						evaluationResult.version > 1
+					"
 					label="talent_acquisition.view_evaluation_form_history"
-					classes="btn-sm btn-outline-primary fs-13"
-					class="mx-2"
+					classes="btn-sm btn-outline-primary fs-13 mx-1"
 					(clicked)="openEvaluationHistory(evaluationResult)"
 				></hyr-button>
 				<hyr-button
 					*ngIf="canViewEvaluation && evaluationResult.score && evaluationResult.submitted"
 					label="talent_acquisition.view_evaluation_form"
-					classes="btn-sm btn-outline-primary fs-13"
+					classes="btn-sm btn-outline-primary fs-13 mx-1"
 					(clicked)="
 						evaluationResultsService.viewEvaluationForm(
 							evaluationResult,
@@ -83,7 +86,7 @@
 		</div>
 	</div>
 </div>
-<div *ngIf="!isHistory" class="bg-white d-flex align-items-baseline mt-3 p-3">
+<div *ngIf="!isEvaluationFormHistory" class="bg-white d-flex align-items-baseline mt-3 p-3">
 	<h6 class="mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
 	{{ averageScore | number: NUMBER_ROUND_2_DIGITS }}/{{ scoreFullMark }}
 </div>

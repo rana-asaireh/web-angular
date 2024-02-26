@@ -3,12 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { MODAL_TYPES, ModalComponent } from '@shared/components/modal/modal.component';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { Evaluation } from '@shared/models/evaluation.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -74,7 +73,7 @@ export class EvaluationFormService {
 		);
 	}
 
-	openRefillEvaluationFormModal(evaluationForms: Evaluation[]): NgbModalRef {
+	openRefillEvaluationFormModal(interviewers: Interviewer[]): NgbModalRef {
 		const modalReference = this.ngbModal.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.refill');
@@ -86,8 +85,13 @@ export class EvaluationFormService {
 				key: 'interviewers',
 				label: 'talent_acquisition.interviewers',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: evaluationForms.map(evaluation => {
-					return { _id: evaluation.by._id, option: evaluation.by.full_name };
+				options: interviewers.map(interviewer => {
+					return {
+						_id: interviewer.interviewer._id,
+						option:
+							interviewer?.interviewer?.full_name ||
+							`${interviewer.interviewer.first_name} ${interviewer.interviewer.last_name}`,
+					};
 				}),
 				validations: { exists: true },
 				config: { multiple: true },

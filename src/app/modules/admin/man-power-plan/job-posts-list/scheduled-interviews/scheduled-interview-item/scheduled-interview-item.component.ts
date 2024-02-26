@@ -319,7 +319,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
 			modalReference.componentInstance.application = this.interview.job_application;
 			modalReference.componentInstance.canRequestRefillEvaluations =
-				this.canRequestRefillEvaluations && this.currentApprover;
+				this.canRequestRefillEvaluations && this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING;
 			modalReference.result.then((data: { interviewers: string[] }) => {
 				this.evaluationFormService
 					.refillEvaluationForms({ interviewId: this.interview._id, interviewers: data.interviewers })

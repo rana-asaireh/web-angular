@@ -134,23 +134,6 @@
 							"
 						>
 						</hyr-button>
-
-						<hyr-button
-							(clicked)="refillEvaluationForms()"
-							label="talent_acquisition.refill"
-							classes="btn-primary mr-2"
-							[disabled]="isLoading"
-							*ngIf="
-								canShareInterview &&
-								isCurrentUseAJobPostRecruiter() &&
-								editableMode &&
-								activeInterview?.shared_with_approvers &&
-								canDoActionOnJobApplication &&
-								isRefillEvaluationsEnabled &&
-								isInterviewApprover
-							"
-						>
-						</hyr-button>
 						<hyr-button
 							*ngIf="
 								isCurrentUseAJobPostRecruiter() &&
