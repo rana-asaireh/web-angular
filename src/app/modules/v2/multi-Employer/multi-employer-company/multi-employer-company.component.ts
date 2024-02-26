@@ -1,16 +1,14 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MultiEmployerService } from '../service/multi-employer.service';
 import { EmployerList } from '@shared/models/employer.model';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { FormGroup } from '@angular/forms';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { employerCompanySchema } from '@v2/search/schemas/employer-company-schema';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
@@ -19,7 +17,6 @@ import { JOB_POST_GENERAL } from '@shared/constants/general';
 	styleUrls: ['./multi-employer-company.component.scss'],
 })
 export class MultiEmployerCompanyComponent implements OnInit {
-	@ViewChild('multiEmployerCompanyFilterBuilder') multiEmployerCompanyFilterBuilder!: SearchSchemaBuilderComponent;
 	employerList: EmployerList | undefined;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
@@ -30,8 +27,6 @@ export class MultiEmployerCompanyComponent implements OnInit {
 	numOfActiveCompanies = 0;
 	numOfAllCompanies = 0;
 	numOfInactiveCompanies = 0;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	searchInputValue = '';
 
 	constructor(
@@ -104,9 +99,7 @@ export class MultiEmployerCompanyComponent implements OnInit {
 		);
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.multiEmployerCompanyFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getEmployersList();
 		}

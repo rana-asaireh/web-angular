@@ -1,6 +1,5 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MultiEmployerService } from '../service/multi-employer.service';
-import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { ElasticResponse } from '@shared/models/elastic.model';
@@ -11,7 +10,6 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-multi-employer-jobs',
@@ -19,7 +17,6 @@ import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schem
 	styleUrls: ['./multi-employer-jobs.component.scss'],
 })
 export class MultiEmployerJobsComponent implements OnInit {
-	@ViewChild('multiEmployerJobsFilterBuilder') multiEmployerJobsFilterBuilder!: SearchSchemaBuilderComponent;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	employerJobsSchema = [...employerJobsSchema];
@@ -29,8 +26,6 @@ export class MultiEmployerJobsComponent implements OnInit {
 	currentUserLanguage = '';
 	stats: { count: number; label: string; icon: string; isExpiredJobs?: boolean }[] = [];
 	isLoading = false;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	searchInputValue = '';
 
 	constructor(
@@ -122,9 +117,7 @@ export class MultiEmployerJobsComponent implements OnInit {
 		});
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.multiEmployerJobsFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getJobsList();
 		}
