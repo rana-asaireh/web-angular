@@ -1,10 +1,16 @@
-<div class="d-flex flex-column align-items-center justify-content-center h-100">
-	<span class="material-icons fs-48 text-success"> check_circle </span>
-	<span class="text-center text-dark font-weight-bold mt-4">
-		{{ 'signup.employer_signup_thanks' | translate }}
-	</span>
-	<span class="fs-14">{{ 'signup.employer_signup_validated' | translate }}</span>
-	<span class="text-dark font-weight-bold my-4">{{ 'signup.happy_recruiting' | translate }}</span>
-
-	<hyr-button label="signup.go_to_landing_page" (clicked)="onClick()" classes="btn-primary"> </hyr-button>
+<div class="col-md-7 text-left">
+	<hyr-auth-info-section>
+		<ng-template #infoSectionTemplate>
+			<div class="d-flex flex-column h-100">
+				<i class="ri-checkbox-circle-line text-success icon-container mb-2"></i>
+				<h1 class="font-weight-bolder w-100 auth-header mb-4">
+					{{ 'signup.employer_signup_thanks' | translate }}
+				</h1>
+				<span class="text-color">{{ 'signup.employer_signup_validated' | translate }}</span>
+				<span class="text-heading font-weight-bold my-3">{{ 'signup.happy_recruiting' | translate }}</span>
+				<hyr-button label="signup.go_to_landing_page" (clicked)="onClick()" type="btn-primary" size="btn-lg">
+				</hyr-button>
+			</div>
+		</ng-template>
+	</hyr-auth-info-section>
 </div>

@@ -24,12 +24,13 @@ import { JobQuestionnaireModalComponent } from '../../../job-seeker/jobs/job-que
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { FIXED_ROLES } from '@shared/constants/roles';
-import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { scrollToInvalidInput } from '@shared/utilities/scroll-to';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { EMPLOYER_JOBS_ACTIONS } from '@shared/constants/employer';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
+import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { getAlpha } from '@shared/utilities/url';
 @Component({
 	selector: 'hyr-job-details-v2',
 	templateUrl: './job-details-v2.component.html',
@@ -83,11 +84,15 @@ export class JobDetailsV2Component implements OnInit {
 	isLoadingData = true;
 	JOB_STATUS = JOB_STATUS;
 	daysToClose = -1;
+	agencies = '';
 
 	init(): void {
 		this.canShowDetails =
 			this.currentUserService.hasFixedRole(FIXED_ROLES.hiring_manager.key) ||
-			this.currentUserService.isSuperAdmin();
+			this.currentUserService.isSuperAdmin() ||
+			this.currentUserService.isSiteManager() ||
+			this.currentUserService.isSiteEmployer();
+
 		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
@@ -135,6 +140,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (this.jobDetails?.extra_details) {
 			// generate main job info details
 			[
+				...(this.canShowDetails ? ['sector'] : []),
 				'functional_area',
 				'experience_level',
 				'years_of_experience',
@@ -166,6 +172,7 @@ export class JobDetailsV2Component implements OnInit {
 		this.daysToClose = this.multiEmployerService.clacDaysToClose({
 			expiryDate: this.jobDetails?.extra_details?.expiry_date,
 		});
+		this.agencies = this.getAgenciesString();
 	}
 
 	ngOnInit(): void {
@@ -183,6 +190,14 @@ export class JobDetailsV2Component implements OnInit {
 		this.getJobDetails(this.jobId);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isNewWindowTab = window.history.length === 1;
+	}
+
+	getAgenciesString(): string {
+		const agencies: string[] = [];
+		this.jobDetails.shared_with?.forEach(agency => {
+			agencies.push(agency.agency?.name || '');
+		});
+		return agencies.join(`${this.translateService.instant('others.comma')} `);
 	}
 
 	formatExtraFields(): void {
@@ -383,8 +398,9 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	openSocialSharePopup(): void {
-		const modal = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
+		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobDetails._id;
+		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobDetails._id;
 		modal.result.then(() => {}).catch(() => {});
 	}
 
@@ -469,6 +485,7 @@ export class JobDetailsV2Component implements OnInit {
 				this.jobDetails = data;
 				this.isLoadingData = false;
 				this.init();
+				this.statusBackground = this.getStatusBackground();
 			},
 			() => {
 				this.isLoadingData = false;

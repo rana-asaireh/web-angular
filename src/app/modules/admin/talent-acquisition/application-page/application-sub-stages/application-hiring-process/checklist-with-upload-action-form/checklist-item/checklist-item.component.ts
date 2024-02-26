@@ -50,6 +50,7 @@ import { CHECKLIST_STATUS, CHECKLIST_STATUS_CODE } from '@shared/constants/stage
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { ChecklistItemApproversModalComponent } from './checklist-item-approvers-modal/checklist-item-approvers-modal.component';
 import { DEFAULT_DATE_TIME_FORMAT } from '@shared/constants/general';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-checklist-item',
@@ -1048,5 +1049,12 @@ export class ChecklistItemComponent implements OnInit, OnChanges {
 	showApprovers() {
 		const modal = this.modalService.open(ChecklistItemApproversModalComponent, { centered: true });
 		modal.componentInstance.approvers = this.item.can_confirm || [];
+	}
+
+	openReasonModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
+		modalReference.componentInstance.body = this.getReason();
 	}
 }

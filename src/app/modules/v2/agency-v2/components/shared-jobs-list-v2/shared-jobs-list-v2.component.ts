@@ -1,5 +1,5 @@
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AgencySharedJobsGetModel } from '@shared/models/agency-shared-jobs.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { apiPaths } from '@shared/api-paths';
@@ -7,7 +7,6 @@ import { USER_TYPES } from '@shared/constants/users';
 import { AgencyService } from 'src/app/modules/agency/services/agency.service';
 
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { agencySharedJobsSchema } from '@v2/search/schemas/agency-shared-jobs-schema';
 import { scrollTo } from '@shared/utilities/scroll-to';
@@ -15,7 +14,6 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-shared-jobs-list-v2',
@@ -23,7 +21,6 @@ import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schem
 	styleUrls: ['./shared-jobs-list-v2.component.scss'],
 })
 export class SharedJobsListV2Component implements OnInit {
-	@ViewChild('sharedJobsFilterBuilder') sharedJobsFilterBuilder!: SearchSchemaBuilderComponent;
 	agencyId = '';
 	sharedJobsList!: AgencySharedJobsGetModel;
 	noResultsFound = false;
@@ -33,8 +30,8 @@ export class SharedJobsListV2Component implements OnInit {
 	withDynamicFilter = false;
 	agencySharedJobsSchema = [...agencySharedJobsSchema];
 	websiteSettings!: WebsiteSettings;
-	offcanvasSchema = { title: 'others.side_filter_new' };
-	isFilterShown = false;
+	searchInputValue = '';
+
 	constructor(
 		private agencyService: AgencyService,
 		public currentUserService: CurrentUserService,
@@ -48,6 +45,7 @@ export class SharedJobsListV2Component implements OnInit {
 		this.agencyId = this.activatedRoute.parent?.snapshot.params?.id;
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get('term') || '';
 			this.loadSharedJobs(this.paginationService.pagination.page);
 		});
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
@@ -64,11 +62,6 @@ export class SharedJobsListV2Component implements OnInit {
 					fileData.file_key,
 				);
 			});
-	}
-
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.sharedJobsFilterBuilder.reset();
 	}
 
 	loadSharedJobs(page: number = 1): void {

@@ -1,123 +1,160 @@
-<div class="mb-2 bg-white p-3 rounded-lg" *ngIf="jobPostItem">
-	<div class="d-flex justify-content-between mb-2">
-		<div class="col-6 col-xl-8">
-			<div class="d-flex align-items-center">
-				<div>{{ '#' + jobPostItem.job_post_number }}</div>
-			</div>
-			<div
-				class="font-weight-bold text-dark text-truncate title"
-				[ngbTooltip]="jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title"
-			>
-				{{ jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title }}
-			</div>
-			<div>{{ jobPostItem?.employer?.employer_info?.employer_company?.name }}</div>
-			<div>{{ jobPostItem?.employer | fullName }}</div>
-			<div *ngIf="jobPostItem?.extra_details">
-				{{
-					(jobPostItem?.extra_details?.job_city?.length
-						? (jobPostItem?.extra_details?.job_city | joinArray) + ', '
-						: '') + jobPostItem?.extra_details?.job_country?.job_post
-				}}
-			</div>
-			<div class="d-flex align-items-center" *ngIf="jobPostItem?.publishing_date">
-				<div class="font-weight-bold text-dark">{{ 'multi_employer.posted_date' | translate }}:</div>
-				<div class="mx-2">
-					{{ jobPostItem.publishing_date | localizedDate: 'd MMMM, y' }}
+<hyr-primary-card-wrapper *ngIf="jobPostItem">
+	<ng-template #headerTemplate>
+		<div class="d-flex justify-content-between gap-2 w-100">
+			<div class="d-flex flex-column row-gap-1">
+				<div class="d-flex align-items-center">
+					<div>{{ '#' + jobPostItem.job_post_number }}</div>
+				</div>
+				<div
+					class="font-weight-bold text-heading text-truncate title"
+					[ngbTooltip]="jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title"
+				>
+					{{ jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title }}
 				</div>
 			</div>
-			<div class="d-flex align-items-center" *ngIf="jobPostItem?.extra_details?.expiry_date">
-				<div class="font-weight-bold text-dark">{{ 'multi_employer.days_to_close' | translate }}:</div>
-				<div class="d-flex mx-2">
-					<span>{{ daysToclose }}</span>
+
+			<div class="d-flex flex-column align-items-end row-gap-1">
+				<div class="d-flex justify-content-end">
+					<hyr-button
+						type="btn-green-light"
+						label="talent_acquisition.approve"
+						(clicked)="approveJob()"
+						*ngIf="canApproveReject"
+					>
+					</hyr-button>
+					<hyr-button
+						type="btn-pink-light"
+						label="talent_acquisition.reject"
+						class="mx-1"
+						(clicked)="openRejectModal()"
+						*ngIf="canApproveReject"
+					>
+					</hyr-button>
+					<hyr-button
+						type="btn-outline-dark"
+						label="multi_employer.view_details"
+						(clicked)="viewJobDetails()"
+					>
+					</hyr-button>
+				</div>
+				<hyr-job-post-pretty-status
+					*ngIf="jobPostItem?.site_manager_approval?.status?.status"
+					class="d-md-flex justify-content-md-start"
+					[status]="jobPostItem.site_manager_approval.status.status"
+					[reason]="jobPostItem?.site_manager_approval?.status?.reason"
+					[showInRow]="true"
+				></hyr-job-post-pretty-status>
+			</div>
+		</div>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="d-flex justify-content-between no-gutters gap-2">
+			<div class="d-flex flex-column row-gap-1">
+				<div>
+					<div class="font-weight-bold text-heading mb-1">
+						{{ 'multi_employer.company_name' | translate }}
+					</div>
+					<div class="text-color">
+						{{ jobPostItem?.employer?.employer_info?.employer_company?.name }}
+					</div>
+				</div>
+				<div>
+					<div class="font-weight-bold text-heading mb-1">
+						{{ 'multi_employer.contact_person_name' | translate }}
+					</div>
+					<div class="text-color">
+						{{ jobPostItem?.employer | fullName }}
+					</div>
+				</div>
+
+				<div *ngIf="jobPostItem?.extra_details">
+					<div class="font-weight-bold text-heading mb-1">{{ 'multi_employer.location' | translate }}</div>
+					<div class="text-color">
+						{{
+							(jobPostItem?.extra_details?.job_city?.length
+								? (jobPostItem?.extra_details?.job_city | joinArray) + ', '
+								: '') + jobPostItem?.extra_details?.job_country?.job_post
+						}}
+					</div>
+				</div>
+				<div *ngIf="jobPostItem?.publishing_date">
+					<div class="font-weight-bold text-heading mb-1">
+						{{ 'multi_employer.posted_date' | translate }}
+					</div>
+					<hyr-date [date]="jobPostItem.publishing_date" formatType="date" class="text-color"> > </hyr-date>
+				</div>
+				<div *ngIf="jobPostItem?.extra_details?.expiry_date">
+					<div class="font-weight-bold text-heading mb-1">
+						{{ 'multi_employer.days_to_close' | translate }}
+					</div>
+					<div class="text-color">
+						<span>{{ daysToclose }}</span>
+					</div>
+				</div>
+			</div>
+			<div class="col-auto">
+				<div class="d-flex flex-column flex-lg-row flex-wrap row-cols-3 mx-n2 no-gutters row-gap-2">
+					<hyr-analytics-info-card
+						class="px-2"
+						[info]="{
+							count: jobPostItem.basic_details.number_of_vacancies || 0,
+							description: 'multi_employer.number_vacancies',
+							rounded: true
+						}"
+					>
+					</hyr-analytics-info-card>
+
+					<hyr-analytics-info-card
+						class="px-2"
+						[info]="{
+							count: jobPostItem?.applicants_count || 0,
+							description: 'multi_employer.number_applications',
+							rounded: true
+						}"
+					>
+					</hyr-analytics-info-card>
+
+					<hyr-analytics-info-card
+						class="px-2"
+						[info]="{
+							count: stats?.reviewed || 0,
+							description: 'multi_employer.number_reviewed',
+							rounded: true
+						}"
+					>
+					</hyr-analytics-info-card>
+
+					<hyr-analytics-info-card
+						class="px-2"
+						[info]="{
+							count: stats?.interview || 0,
+							description: 'multi_employer.number_interviewed',
+							rounded: true
+						}"
+					>
+					</hyr-analytics-info-card>
+
+					<hyr-analytics-info-card
+						class="px-2"
+						[info]="{
+							count: stats?.selectd || 0,
+							description: 'multi_employer.number_selected',
+							rounded: true
+						}"
+					>
+					</hyr-analytics-info-card>
+
+					<hyr-analytics-info-card
+						class="px-2"
+						[info]="{
+							count: stats?.successful || 0,
+							description: 'multi_employer.number_hired',
+							rounded: true
+						}"
+					>
+					</hyr-analytics-info-card>
 				</div>
 			</div>
 		</div>
-
-		<div class="d-flex flex-column align-items-end col-6 col-xl-4">
-			<div class="d-flex mb-3">
-				<hyr-button
-					type="btn-outline-success"
-					label="talent_acquisition.approve"
-					class="fit-height-content"
-					(clicked)="approveJob()"
-					*ngIf="canApproveReject"
-				>
-				</hyr-button>
-				<hyr-button
-					type="btn-outline-danger"
-					label="talent_acquisition.reject"
-					class="fit-height-content"
-					(clicked)="openRejectModal()"
-					*ngIf="canApproveReject"
-				>
-				</hyr-button>
-				<hyr-button type="btn-primary" label="multi_employer.view_details" (clicked)="viewJobDetails()">
-				</hyr-button>
-			</div>
-			<hyr-job-post-pretty-status
-				*ngIf="jobPostItem?.site_manager_approval?.status?.status"
-				class="d-md-flex justify-content-md-start"
-				[status]="jobPostItem.site_manager_approval.status.status"
-				[reason]="jobPostItem?.site_manager_approval?.status?.reason"
-			></hyr-job-post-pretty-status>
-		</div>
-	</div>
-
-	<div class="d-flex flex-column flex-lg-row stats-container">
-		<div
-			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-		>
-			<div class="font-weight-bold text-headings f-16">
-				{{ jobPostItem.basic_details.number_of_vacancies || 0 }}
-			</div>
-			<div class="fs-14 text-body">
-				{{ 'multi_employer.number_vacancies' | translate }}
-			</div>
-		</div>
-
-		<div
-			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-		>
-			<div class="font-weight-bold text-headings f-16">{{ jobPostItem?.applicants_count || 0 }}</div>
-			<div class="fs-14 text-body">
-				{{ 'multi_employer.number_applications' | translate }}
-			</div>
-		</div>
-
-		<div
-			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-		>
-			<div class="font-weight-bold text-headings f-16">{{ stats?.reviewed || 0 }}</div>
-			<div class="fs-14 text-body">
-				{{ 'multi_employer.number_reviewed' | translate }}
-			</div>
-		</div>
-
-		<div
-			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-		>
-			<div class="font-weight-bold text-headings f-16">{{ stats?.interview || 0 }}</div>
-			<div class="fs-14 text-body">
-				{{ 'multi_employer.number_interviewed' | translate }}
-			</div>
-		</div>
-
-		<div
-			class="w-100 stats-card primary-border gap-1 d-flex flex-column justify-content-center align-items-center rounded p-3"
-		>
-			<div class="font-weight-bold text-headings f-16">{{ stats?.selectd || 0 }}</div>
-			<div class="fs-14 text-body">
-				{{ 'multi_employer.number_selected' | translate }}
-			</div>
-		</div>
-
-		<div
-			class="w-100 stats-card primary-border mb-2 mb-md-0 d-flex flex-column justify-content-center align-items-center rounded p-3"
-		>
-			<div class="font-weight-bold text-headings f-16">{{ stats?.successful || 0 }}</div>
-			<div class="fs-14 text-body">
-				{{ 'multi_employer.number_hired' | translate }}
-			</div>
-		</div>
-	</div>
-</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

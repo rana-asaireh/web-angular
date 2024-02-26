@@ -23,7 +23,7 @@ import { Subscription } from 'rxjs';
 	styleUrls: ['./agency-applications-list-v2.component.scss'],
 })
 export class AgencyApplicationsListV2Component implements OnInit, OnDestroy {
-	jobInfo: { jobId: string; jobTitle: string } | undefined;
+	jobInfo: { jobId: string; jobTitle: string; id: string } | undefined;
 	agencyCandidateProtectedWorkFlow = false;
 	activeComponent = 'applications';
 	routing = [
@@ -65,8 +65,12 @@ export class AgencyApplicationsListV2Component implements OnInit, OnDestroy {
 		const segments: UrlSegment[] = segmentsGroup.segments;
 		const lastSegment = segments.slice(-1)[0];
 		this.activeId = lastSegment.path;
-		if (lastSegment?.parameters.jobId && lastSegment?.parameters?.jobTitle) {
-			this.jobInfo = { jobId: lastSegment?.parameters.jobId, jobTitle: lastSegment.parameters.jobTitle };
+		if (lastSegment?.parameters.jobId && lastSegment?.parameters?.jobTitle && lastSegment?.parameters?.id) {
+			this.jobInfo = {
+				jobId: lastSegment?.parameters.jobId,
+				jobTitle: lastSegment.parameters.jobTitle,
+				id: lastSegment?.parameters?.id,
+			};
 		}
 	}
 

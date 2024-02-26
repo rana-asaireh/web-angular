@@ -1,7 +1,6 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { InterviewGETModelPaginated, interviewType } from '@shared/models/interview.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
-import { FormGroup } from '@angular/forms';
 import { INTERVIEW_TYPES, JOB_POST_GENERAL } from '@shared/constants/general';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -15,7 +14,6 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { apiPaths } from '@shared/api-paths';
 import { downloadFile } from '@shared/utilities/download-file';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-interviews-v2',
@@ -23,7 +21,6 @@ import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schem
 	styleUrls: ['./interviews-v2.component.scss'],
 })
 export class InterviewsV2Component implements OnInit {
-	@ViewChild('interviewsFilterBuilder') interviewsFilterBuilder!: SearchSchemaBuilderComponent;
 	interviewList!: InterviewGETModelPaginated;
 	noResultsFound = false;
 	evaluationFormLayoutContent = '';
@@ -31,8 +28,6 @@ export class InterviewsV2Component implements OnInit {
 	withDynamicFilter = false;
 	jobsInterviewsSchema = [...jobsInterviewsSchema];
 	websiteSettings!: WebsiteSettings;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
 			status: INTERVIEW_TYPES.UPCOMING,
@@ -119,10 +114,6 @@ export class InterviewsV2Component implements OnInit {
 	changePage(event: number): void {
 		this.paginationService.changePage(event);
 		scrollTo();
-	}
-	reset($event: FormGroup): void {
-		this.filtersV2Service.resetFilters($event);
-		this.interviewsFilterBuilder.reset();
 	}
 
 	exportExcel(): void {

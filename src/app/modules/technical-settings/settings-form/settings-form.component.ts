@@ -1283,7 +1283,8 @@ export class SettingsFormComponent implements OnInit {
 					hideTopLabel: true,
 					isSwitch: true,
 					switchSize: 'sm',
-					isReadOnly: !!websiteSettings.multi_employer_enabled,
+					isDisabled: !!websiteSettings.multi_employer_enabled,
+					asButton: true,
 				},
 			};
 			this.stageTemplatesEnabled = {
@@ -1295,7 +1296,7 @@ export class SettingsFormComponent implements OnInit {
 					hideTopLabel: true,
 					isSwitch: true,
 					switchSize: 'sm',
-					isReadOnly: !!websiteSettings.multi_employer_enabled,
+					isDisabled: !!websiteSettings.multi_employer_enabled,
 				},
 			};
 
@@ -2082,7 +2083,7 @@ export class SettingsFormComponent implements OnInit {
 						...this.stageTemplatesEnabled,
 						config: {
 							...this.stageTemplatesEnabled.config,
-							isReadOnly: result === true,
+							isDisabled: result === true,
 						},
 					};
 				}

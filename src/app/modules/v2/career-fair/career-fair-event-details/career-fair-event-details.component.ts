@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -17,26 +17,21 @@ import { TranslateService } from '@ngx-translate/core';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { FormGroup } from '@angular/forms';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 @Component({
 	selector: 'hyr-career-fair-event-details',
 	templateUrl: './career-fair-event-details.component.html',
 	styleUrls: ['./career-fair-event-details.component.scss'],
 })
 export class CareerFairEventDetailsComponent implements OnInit {
-	@ViewChild('careerFairFilterBuilder') careerFairFilterBuilder!: SearchSchemaBuilderComponent;
 	id!: string;
 	careerFairEvent!: CareerFairEvent;
 	canUpdate = false;
 	canDelete = false;
-	careerFairEventApplicationsSchema = careerFairEventApplicationsSchema;
+	careerFairEventApplicationsSchema = [...careerFairEventApplicationsSchema];
 	candidates!: JobSeekers;
 	elasticData!: ElasticResponse;
 	filter: { [key: string]: string } = {};
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	withDynamicFilter = false;
 	websiteSettings!: WebsiteSettings;
 	searchInputValue = '';
@@ -137,9 +132,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 		});
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.careerFairFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadCandidates();
 		}

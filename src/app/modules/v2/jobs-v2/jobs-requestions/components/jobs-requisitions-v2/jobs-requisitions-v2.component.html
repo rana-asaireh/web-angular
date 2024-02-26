@@ -1,25 +1,13 @@
-<hyr-offcanvas-wrapper
-	[offcanvasSchema]="offcanvasSchema"
-	(offcanvasClicked)="isFilterShown = false"
-	[isCanvasOpen]="isFilterShown"
->
-	<ng-template #itemTemplate>
-		<hyr-search-schema-builder
-			#jobsRequisitionsFilterBuilder
-			[searchData]="searchData"
-			[withDynamicFilter]="withDynamicFilter"
-			[searchSchema]="jobsRequestionsSchema"
-			(resetSearch)="reset($event)"
-			[websiteSettings]="websiteSettings"
-		></hyr-search-schema-builder>
-	</ng-template>
-</hyr-offcanvas-wrapper>
 <div class="col-md-12 p-0">
 	<hyr-page-header-wrapper
 		[canShowFilter]="true"
 		[canShowSearch]="true"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
+		[searchData]="searchData"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="jobsRequestionsSchema"
+		[websiteSettings]="websiteSettings"
+		[searchInputValue]="searchInputValue"
+		(resetSearch)="reset()"
 		class="w-100"
 	>
 		<ng-template #item>
@@ -80,16 +68,26 @@
 					<div
 						class="d-flex flex-wrap-reverse align-items-center justify-content-end col-xl-auto gap-1 w-lg-100 no-gutters text-left"
 					>
-						<hyr-job-post-pretty-status
-							class="d-flex justify-content-end col-12 col-xl-auto"
-							[status]="jobPost?.latest_status?.status"
-							[showInRow]="true"
-							[reason]="
-								jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_REJECTED
-									? jobPost?.latest_status?.reason
-									: ''
-							"
-						></hyr-job-post-pretty-status>
+						<div class="d-flex justify-content-end col-12 col-xl-auto gap-2">
+							<hyr-job-post-pretty-status
+								[status]="jobPost?.latest_status?.status"
+								[showInRow]="true"
+								[reason]="
+									jobPost?.latest_status?.status?.name === JOB_STATUS.REQUESTED_REJECTED
+										? jobPost?.latest_status?.reason
+										: ''
+								"
+							></hyr-job-post-pretty-status>
+							<hyr-job-post-pretty-status
+								*ngIf="jobPost?.status_history?.[jobPost.status_history.length - 1]?.status && jobPost?.site_manager_approval?.status?.status"
+								class="d-md-flex justify-content-md-start"
+								[status]="jobPost.site_manager_approval.status.status"
+								[reason]="jobPost?.site_manager_approval?.status?.reason"
+								[showInRow]="true"
+								[isSiteManager]="true"
+							></hyr-job-post-pretty-status>
+						</div>
+
 						<div class="d-flex flex-wrap-reverse no-gutters gap-1" *ngIf="!isLoading">
 							<hyr-main-job-post-action
 								class="d-none d-lg-block"
@@ -136,7 +134,6 @@
 		[collectionSize]="paginationService.pagination.collectionSize"
 		[pageSize]="paginationService.pagination.pageSize"
 		class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-		[maxSize]="5"
 	>
 	</hyr-pagination>
 </div>

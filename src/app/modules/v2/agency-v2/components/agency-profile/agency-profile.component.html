@@ -24,8 +24,11 @@
 		<div class="d-flex flex-column col-12 no-gutters fs-16 px-0">
 			<div class="d-flex col-12 flex-column align-items-start pb-3 mb-md-0 border-bottom">
 				<div class="text-heading fs-14 mb-2 px-3">
-					{{ agency?.city?.translations?.[currentLang]?.job_post }}{{ 'others.comma' | translate }}
-					{{ agency?.country?.translations?.[currentLang]?.job_post }}
+					{{ agency?.city?.translations?.[currentLang]?.job_post || agency?.city?.job_post
+
+
+					}}{{ 'others.comma' | translate }}
+					{{ agency?.country?.translations?.[currentLang]?.job_post || agency?.country?.job_post }}
 				</div>
 				<div class="text-heading fs-14 mb-2 px-3">
 					{{ agency?.email }}

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { OrgStructure } from '@shared/models/org-structure';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
@@ -21,7 +21,6 @@ import { isNotNullable } from '@shared/utilities/object';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-jobs-budget-vacancies-v2',
@@ -29,7 +28,6 @@ import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schem
 	styleUrls: ['./jobs-budget-vacancies-v2.component.scss'],
 })
 export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
-	@ViewChild('jobsBudgetFilterBuilder') jobsBudgetFilterBuilder!: SearchSchemaBuilderComponent;
 	userOrgStructures: OrgStructure[] = [];
 	websiteSettings!: WebsiteSettings;
 	jobPostList?: JobPostList;
@@ -51,10 +49,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 	withDynamicFilter = false;
 	budgetVacanciesSchema = [...jobsBudgetVacanciesSchema];
 	type = JOBS_TABS.BUDGETED_VACANCIES;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	selectedJobPost!: JobPost;
-	CURRENT_PAGE = 1;
 	isOrgStructureLastPage = false;
 	currentUserLanguage = '';
 	vacancyType = 'planned';
@@ -158,9 +153,7 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 		});
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.jobsBudgetFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadPosts();
 		}

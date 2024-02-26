@@ -22,7 +22,7 @@
 						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
 					</div>
 					<div
-						class="mb-2 font-weight-bolder fs-24 text-wrap"
+						class="mb-2 text-color fs-24 text-wrap"
 						[ngbTooltip]="jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title"
 						placement="top"
 					>
@@ -45,14 +45,30 @@
 					</div>
 					<div *ngIf="canShowDetails" class="d-flex mt-2">
 						<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
-						<span class="text-headings mx-1 font-weight-bold">
+						<span class="text-color mx-1 text-color">
 							{{ 'man_power_plan.posted_by' | translate }}
 						</span>
 						<span class="text-color">{{ jobDetails?.created_by?.full_name }}</span>
 					</div>
+
+					<div *ngIf="canShowDetails" class="mt-2">
+						<div class="d-flex align-items-center" *ngIf="jobDetails?.shared_with?.length && agencies">
+							<i class="ri-building-2-fill text-primary"></i>
+							<span class="mx-1 text-color">{{ 'agency.agencies' | translate }}:</span>
+							<span class="text-color">{{ agencies }}</span>
+						</div>
+						<div class="d-flex align-items-center mt-2" *ngIf="jobDetails?.basic_details?.requisition_type">
+							<i class="ri-grid-line text-primary"></i>
+							<span class="mx-1 text-color"> {{ 'man_power_plan.requisition_type' | translate }}:</span>
+							<span class="text-color">
+								{{ 'man_power_plan.' + jobDetails?.basic_details?.requisition_type | translate }}
+							</span>
+						</div>
+					</div>
+
 					<div
 						*ngIf="canShowJobStatus && jobDetails?.latest_status?.status"
-						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-2"
+						class="d-flex align-content-center fit-width-content py-2 px-3 rounded-pill mt-3"
 						[ngClass]="statusBackground"
 					>
 						<span>{{ 'others.status' | translate }}:</span>
@@ -69,7 +85,7 @@
 							[disabled]="isLoading || !canApply"
 							(clicked)="applyJob()"
 							*ngIf="
-								!currentUserService.isCurrentUserLoggedIn() ||
+								!this.isCurrentUserLoggedIn ||
 								(!jobDetails?.applied && currentUserService.getUserType() === USER_TYPES.JOB_SEEKER)
 							"
 						></hyr-button>
@@ -100,23 +116,22 @@
 					</div>
 					<div class="d-flex flex-column" *ngIf="isMultiEmployer">
 						<div
-							class="d-flex mb-3"
+							class="d-flex mb-2"
 							*ngIf="
 								jobDetails?.site_manager_approval?.status?.status?.name ===
 									JOB_STATUS.REQUESTED_PENDING && daysToClose > 0
 							"
 						>
-							<div class="mx-2">
-								<hyr-button
-									classes="btn-outline-success btn-sm"
-									label="talent_acquisition.approve"
-									(clicked)="approveJob()"
-									[disabled]="isLoading"
-								>
-								</hyr-button>
-							</div>
 							<hyr-button
-								classes="btn-outline-danger btn-sm "
+								type="btn-green-light"
+								label="talent_acquisition.approve"
+								(clicked)="approveJob()"
+								[disabled]="isLoading"
+							>
+							</hyr-button>
+							<hyr-button
+								class="ml-2"
+								type="btn-pink-light"
 								label="talent_acquisition.reject"
 								(clicked)="openRejectModal()"
 								[disabled]="isLoading"
@@ -128,6 +143,7 @@
 							class="d-md-flex justify-content-md-start"
 							[status]="jobDetails.site_manager_approval.status.status"
 							[reason]="jobDetails.site_manager_approval.status.reason"
+							[showInRow]="true"
 						></hyr-job-post-pretty-status>
 					</div>
 				</div>
@@ -159,8 +175,61 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<div class="d-flex flex-column flex-md-row justify-content-between my-2">
-		<div class="col-12 col-md-4 py-2 pr-md-2 p-0">
+	<div
+		class="d-flex flex-column flex-md-row flex-wrap justify-content-between my-2 mx-n2 no-gutters row-cols-1"
+		[ngClass]="[canShowDetails ? 'row-cols-md-2 row-cols-xl-4' : 'row-cols-md-3']"
+	>
+		<div class="py-2 px-2" *ngIf="canShowDetails">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+				<ng-template #itemTemplate>
+					<div class="d-flex h-100">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
+						</div>
+						<div class="ml-3 w-100">
+							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_created' | translate }}</div>
+							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
+							<hyr-date class="text-color" [date]="jobDetails?.created_at" formatType="date"></hyr-date>
+							<div class="text-color mt-1" *ngIf="jobDetails?.created_by?.full_name">
+								{{ 'others.by' | translate }}
+								{{ jobDetails.created_by.full_name }}
+							</div>
+							<span *ngIf="!jobDetails?.created_by?.full_name && !isLoadingData" class="text-color">
+								{{ 'others.not_found' | translate }}
+							</span>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="py-2 px-2" *ngIf="canShowDetails">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+				<ng-template #itemTemplate>
+					<div class="d-flex h-100">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
+						</div>
+						<div class="ml-3 w-100">
+							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_requested' | translate }}</div>
+							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
+							<hyr-date
+								class="text-color"
+								[date]="jobDetails?.requisition_date"
+								formatType="date"
+							></hyr-date>
+							<div class="text-color mt-1" *ngIf="jobDetails?.requested_by?.full_name">
+								{{ 'others.by' | translate }}
+								{{ jobDetails.requested_by.full_name }}
+							</div>
+							<span *ngIf="!jobDetails.requested_by.full_name && !isLoadingData" class="text-color">
+								{{ 'others.not_found' | translate }}
+							</span>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="py-2 px-2">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -177,9 +246,16 @@
 									[date]="jobDetails?.publishing_date"
 									formatType="date"
 								></hyr-date>
+								<div
+									class="text-color mt-1"
+									*ngIf="canShowDetails && jobDetails?.published_by?.full_name"
+								>
+									{{ 'others.by' | translate }}
+									{{ jobDetails.published_by.full_name }}
+								</div>
 								<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
-								<span *ngIf="!jobDetails?.publishing_date && !isLoadingData"
-									>{{ 'others.not_found' | translate }}
+								<span *ngIf="!jobDetails?.publishing_date && !isLoadingData">
+									{{ 'others.not_found' | translate }}
 								</span>
 							</span>
 						</div>
@@ -187,7 +263,30 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-md-4 px-md-2 py-2 p-0">
+		<div class="py-2 px-2" *ngIf="canShowDetails">
+			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+				<ng-template #itemTemplate>
+					<div class="d-flex h-100">
+						<div class="icon d-flex align-items-center justify-content-center bg-primary-100 rounded">
+							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
+						</div>
+						<div class="ml-3 w-100">
+							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_closed' | translate }}</div>
+							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
+							<hyr-date class="text-color" [date]="jobDetails?.closing_date" formatType="date"></hyr-date>
+							<div class="text-color mt-1" *ngIf="jobDetails?.closed_by?.full_name">
+								{{ 'others.by' | translate }}
+								{{ jobDetails?.closed_by?.full_name }}
+							</div>
+							<span *ngIf="!jobDetails?.closed_by?.full_name && !isLoadingData" class="text-color">
+								{{ 'others.not_found' | translate }}
+							</span>
+						</div>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="py-2 px-2" *ngIf="!canShowDetails">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -225,7 +324,7 @@
 				</ng-template>
 			</hyr-primary-card-wrapper>
 		</div>
-		<div class="col-12 col-md-4 py-2 pl-md-2 p-0">
+		<div class="py-2 px-2" *ngIf="!canShowDetails">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="d-flex h-100">
@@ -252,17 +351,41 @@
 		</div>
 	</div>
 
+	<div class="mb-2 pb-2" *ngIf="canShowDetails">
+		<hyr-primary-card-wrapper [showHeader]="false">
+			<ng-template #itemTemplate>
+				<div>
+					<div class="font-weight-bolder mb-3">
+						{{ 'man_power_plan.comment' | translate }}
+					</div>
+					<div class="text-color" *ngIf="jobDetails?.comment">
+						<div class="mb-1">
+							{{ jobDetails?.comment?.body }}
+						</div>
+						<div>
+							{{ 'others.by' | translate }}
+							{{ jobDetails?.comment?.by?.full_name }}
+						</div>
+					</div>
+					<span *ngIf="!jobDetails?.comment" class="text-color">
+						{{ 'others.not_found' | translate }}
+					</span>
+				</div>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+	</div>
+
 	<ng-container *ngIf="canShowDetails">
 		<hyr-primary-card-wrapper [showHeader]="false" id="orgStructure">
 			<ng-template #itemTemplate>
-				<h5 class="mb-3">{{ 'talent_acquisition.org_structure' | translate }}</h5>
+				<div class="font-weight-bolder mb-3">{{ 'talent_acquisition.org_structure' | translate }}</div>
 				<hyr-secondary-stepper [steps]="levels" [title]="'talent_acquisition.level'"></hyr-secondary-stepper>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</ng-container>
 
 	<div *ngIf="canShowDetails" class="d-flex flex-column flex-md-row justify-content-between my-3">
-		<div class="col-12 col-md-6 mb-3 mb-md-0 pr-md-2 p-0">
+		<div class="col-12 col-md-6 mb-3 mb-md-0 p-0">
 			<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
 				<ng-template #itemTemplate>
 					<div class="mb-2 font-weight-bolder">{{ 'man_power_plan.recruiters_v2' | translate }}</div>

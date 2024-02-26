@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
@@ -13,12 +13,10 @@ import { TranslateFieldService } from '@shared/services/translations/translate-f
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
-import { FormGroup } from '@angular/forms';
 import { JOB_POST_GENERAL } from '@shared/constants/general';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { salaryRangeSchema } from '@v2/search/schemas/salary-range-schema';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
 
 @Component({
 	selector: 'hyr-salary-range',
@@ -26,7 +24,6 @@ import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schem
 	styleUrls: ['./salary-range.component.scss'],
 })
 export class SalaryRangeComponent implements OnInit {
-	@ViewChild('salaryRangeFilterBuilder') salaryRangeFilterBuilder!: SearchSchemaBuilderComponent;
 	websiteSettings!: WebsiteSettings;
 	columns: TableColumn[] = [];
 	rows: TableRow[] = [];
@@ -40,10 +37,8 @@ export class SalaryRangeComponent implements OnInit {
 	};
 	noResultsFound = false;
 	defaultCurrency = '';
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	searchInputValue = '';
-	salaryRangeSchema = salaryRangeSchema;
+	salaryRangeSchema = [...salaryRangeSchema];
 	currentLang = '';
 
 	constructor(
@@ -246,9 +241,7 @@ export class SalaryRangeComponent implements OnInit {
 		this.paginationService.changePage(event);
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
-		this.salaryRangeFilterBuilder.reset();
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getSalaryScaleLevels();
 		}

@@ -175,7 +175,7 @@
 						</ng-container>
 					</ng-template>
 					<ng-template #empty>
-						<p class="m-0"></p>
+						<hyr-no-data-available></hyr-no-data-available>
 					</ng-template>
 				</ng-template>
 			</hyr-primary-card-wrapper>
@@ -189,6 +189,7 @@
 		*ngIf="!last && fieldProperties?.separator && fieldValue !== '-'"
 		class="text-color"
 		[ngClass]="[fieldProperties?.withSpacing??'']"
-		>{{ fieldProperties.separator | translate }}</span
+	>
+		{{ fieldProperties.separator | translate }}</span
 	>
 </ng-template>

@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {
 	DictionaryItemGetModel,
@@ -13,7 +12,7 @@ import { DictionaryService } from '../services/dictionary.service';
 import { combineLatest, Observable } from 'rxjs';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
@@ -37,10 +36,9 @@ export class DictionaryListComponent implements OnInit {
 	searchQuery = '';
 	noResultsFound = false;
 	languages: DictionaryLanguage[] = [];
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	dictionarySchema = dictionarySchema;
 	websiteSettings!: WebsiteSettings;
+	searchInputValue = '';
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -50,7 +48,6 @@ export class DictionaryListComponent implements OnInit {
 		private translateService: TranslateService,
 		private route: ActivatedRoute,
 		public paginationService: PaginationService,
-		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
@@ -64,7 +61,7 @@ export class DictionaryListComponent implements OnInit {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchQuery = queryParams?.term || '';
 			this.category = queryParams?.category || '';
-
+			this.searchInputValue = queryParams.term || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadDictionaryItems(this.paginationService.pagination.page);
 		});
@@ -244,10 +241,5 @@ export class DictionaryListComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
 			this.websiteSettings = websiteSettings;
 		});
-	}
-
-	reset($event: FormGroup): void {
-		$event.reset();
-		this.router.navigate([], { queryParams: {} });
 	}
 }

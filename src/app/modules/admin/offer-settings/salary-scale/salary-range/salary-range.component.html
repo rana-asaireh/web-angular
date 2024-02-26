@@ -1,26 +1,12 @@
 <div>
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#salaryRangeFilterBuilder
-				[withDynamicFilter]="false"
-				[searchSchema]="salaryRangeSchema"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
-
 	<hyr-page-header-wrapper
 		[canShowSearch]="true"
 		[canShowFilter]="true"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
+		(resetSearch)="reset()"
 		[searchInputValue]="searchInputValue"
+		[withDynamicFilter]="false"
+		[searchSchema]="salaryRangeSchema"
+		[websiteSettings]="websiteSettings"
 	>
 		<ng-template #item>
 			<hyr-button
@@ -55,7 +41,6 @@
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
 			class="mt-1 d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="2"
 		></hyr-pagination>
 	</div>
 </div>

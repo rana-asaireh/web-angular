@@ -17,6 +17,7 @@ export class NominatedCandidateItemWrapperComponent implements OnInit {
 	@Output() fileRemoved = new EventEmitter<any>();
 	@Output() emailUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
+	@Output() nominateCandidateRemoved = new EventEmitter();
 	showCandidateCard = true;
 	isEmailUnique = true;
 

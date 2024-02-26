@@ -25,7 +25,6 @@ export class ProfileSchemaBuilderSingularComponent {
 	@Input() INPUT_BUILDER_TYPES?: typeof INPUT_BUILDER_TYPES;
 	@Output() actionButtonClicked = new EventEmitter<ActionButtonClickedType>();
 	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
-	constructor() {}
 
 	openModalClicked(): void {
 		let clonedSchema = JSON.parse(JSON.stringify(this.schema));

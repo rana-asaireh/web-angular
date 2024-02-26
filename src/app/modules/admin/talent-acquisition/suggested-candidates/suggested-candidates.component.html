@@ -1,10 +1,7 @@
 <div class="row text-headings">
 	<div class="col-12 mb-4">
-		<div class="d-flex justify-content-between align-items-center pb-3 pb-lg-2 border-bottom flex-wrap row-gap-2">
-			<div class="fs-14 d-flex justify-content-center align-items-center w-lg-100">
-				<span class="opacity-3 mr-1"> {{ jobTitle }} / </span>
-				<span class="font-weight-bold">{{ 'talent_acquisition.suggested_candidates' | translate }}</span>
-			</div>
+		<div class="d-flex justify-content-between align-items-center flex-wrap row-gap-2">
+			<h4 class="font-weight-bold mb-0">{{ 'talent_acquisition.suggested_candidates' | translate }}</h4>
 			<hyr-back class="w-lg-100"></hyr-back>
 		</div>
 	</div>
@@ -18,13 +15,15 @@
 		></hyr-no-results-found>
 		<ng-container *ngIf="suggestedCandidates">
 			<div class="mb-3" *ngFor="let suggestedCandidate of suggestedCandidates.docs">
-				<hyr-candidate-card
+				<hyr-suggested-candidate-card
+					[websiteSettings]="websiteSettings"
+					[currentLang]="currentUserLanguage"
 					[score]="suggestedCandidate.score"
 					[profile]="suggestedCandidate.jobseekers"
-					[websiteSettings]="websiteSettings"
-					[showScore]="true"
 					(tagsAdded)="addTags($event, suggestedCandidate.jobseekers)"
-				></hyr-candidate-card>
+					(applicationUpdated)="getSuggestedCandidates(this.jobId, this.paginationService.pagination.page)"
+				>
+				</hyr-suggested-candidate-card>
 			</div>
 		</ng-container>
 		<hyr-pagination
@@ -34,7 +33,6 @@
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
-			[maxSize]="2"
 		></hyr-pagination>
 	</div>
 </div>

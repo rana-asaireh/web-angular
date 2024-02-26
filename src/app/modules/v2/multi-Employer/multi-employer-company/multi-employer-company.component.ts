@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MultiEmployerService } from '../service/multi-employer.service';
 import { EmployerList } from '@shared/models/employer.model';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
@@ -10,6 +10,8 @@ import { employerCompanySchema } from '@v2/search/schemas/employer-company-schem
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { SearchSchemaBuilderComponent } from '@v2/search/components/search-schema-builder/search-schema-builder.component';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-multi-employer-company',
@@ -17,16 +19,20 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 	styleUrls: ['./multi-employer-company.component.scss'],
 })
 export class MultiEmployerCompanyComponent implements OnInit {
+	@ViewChild('multiEmployerCompanyFilterBuilder') multiEmployerCompanyFilterBuilder!: SearchSchemaBuilderComponent;
 	employerList: EmployerList | undefined;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	employerCompanySchema = employerCompanySchema;
+	employerCompanySchema = [...employerCompanySchema];
 	websiteSettings!: WebsiteSettings;
 	isLoading = false;
 	currentUserLanguage = '';
 	numOfActiveCompanies = 0;
 	numOfAllCompanies = 0;
 	numOfInactiveCompanies = 0;
+	isFilterShown = false;
+	offcanvasSchema = { title: 'others.side_filter_new' };
+	searchInputValue = '';
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -43,6 +49,7 @@ export class MultiEmployerCompanyComponent implements OnInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.getEmployersList();
 		});
 	}
@@ -99,6 +106,7 @@ export class MultiEmployerCompanyComponent implements OnInit {
 
 	reset(event: FormGroup): void {
 		this.filtersV2Service.resetFilters(event);
+		this.multiEmployerCompanyFilterBuilder.reset();
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getEmployersList();
 		}

@@ -4,9 +4,13 @@
 		<hyr-page-header-wrapper
 			[canShowFilter]="true"
 			[canShowSearch]="true"
-			(resetSearch)="reset($event)"
-			(filterClicked)="isFilterShown = true"
 			[searchInputValue]="searchInputValue"
+			[searchData]="searchData"
+			[withDynamicFilter]="withDynamicFilter"
+			[searchSchema]="candidateSearchSchema"
+			[websiteSettings]="websiteSettings"
+			[isCandidateSearch]="true"
+			(resetSearch)="reset()"
 		>
 			<ng-template #item>
 				<hyr-button
@@ -48,24 +52,6 @@
 	</hyr-no-results-found>
 	<!-- Search page content -->
 	<div class="no-gutters">
-		<hyr-offcanvas-wrapper
-			[offcanvasSchema]="offcanvasSchema"
-			(offcanvasClicked)="isFilterShown = false"
-			[isCanvasOpen]="isFilterShown"
-		>
-			<ng-template #itemTemplate>
-				<hyr-search-schema-builder
-					#candidateSearchFilterBuilder
-					*ngIf="searchData"
-					[searchData]="searchData"
-					[withDynamicFilter]="withDynamicFilter"
-					[searchSchema]="candidateSearchSchema"
-					[websiteSettings]="websiteSettings"
-					(resetSearch)="reset($event)"
-				></hyr-search-schema-builder>
-			</ng-template>
-		</hyr-offcanvas-wrapper>
-
 		<div class="col-12 no-gutters">
 			<ng-container *ngIf="candidates?.docs?.length">
 				<div class="col-12 d-flex flex-column row-gap-2 no-gutters">
@@ -73,7 +59,6 @@
 						*ngFor="let candidate of candidates?.docs"
 						[profile]="candidate"
 						[websiteSettings]="websiteSettings"
-						[isCandidateSearch]="isCandidateSearch"
 						(tagsAdded)="addTags($event, candidate)"
 						(movedToInternalDatabase)="moveToInternal()"
 						(searchSubmitted)="searchSubmitted.emit()"
@@ -96,7 +81,6 @@
 						[collectionSize]="paginationService.pagination.collectionSize"
 						[pageSize]="paginationService.pagination.pageSize"
 						class="d-flex align-items-end justify-content-end text-capitalize"
-						[maxSize]="5"
 						(valueChange)="pageChanged.emit($event)"
 					>
 					</hyr-pagination>

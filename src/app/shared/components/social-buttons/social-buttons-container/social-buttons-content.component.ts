@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ContentChild, Input, OnInit, TemplateRef } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
@@ -7,6 +7,10 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobPostListService } from '../../../../modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { ToastService } from '@shared/services/toast/toast.service';
+
 @Component({
 	selector: 'hyr-social-buttons-content',
 	templateUrl: './social-buttons-content.component.html',
@@ -15,6 +19,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 export class SocialButtonsContentComponent implements OnInit {
 	@Input() url = '';
 	@Input() jobPostId = '';
+	@ContentChild('socialItemsTemplate') itemTemplateRef!: TemplateRef<any>;
 	formGroup = new FormGroup({});
 	socialMediaSettings: SocialMediaSettings = {
 		show_facebook_icon: false,
@@ -24,11 +29,18 @@ export class SocialButtonsContentComponent implements OnInit {
 		show_email_icon: false,
 		show_gulf_icon: false,
 	};
+	isLoggedIn = false;
+	isLoading = false;
+
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
 		public activeModal: NgbActiveModal,
 		public translateService: TranslateService,
+		public currentUserService: CurrentUserService,
+		private toastService: ToastService,
+		private jobPostListService: JobPostListService,
 	) {}
+	isAllShareOptionsOff = false;
 
 	copyLinkInput: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -39,13 +51,46 @@ export class SocialButtonsContentComponent implements OnInit {
 			isDisabled: true,
 		},
 	};
+
+	email: DynamicInput = {
+		key: 'email',
+		placeholder: 'man_power_plan.email',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: '',
+		validations: {
+			exists: true,
+		},
+		config: { hideTopLabel: true },
+	};
 	ngOnInit(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.socialMediaSettings = data.social_media;
+			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(data);
 		});
 		this.copyLinkInput.answer = [this.url];
+		this.isLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 	}
 	onSocialIconClicked(href: string): void {
 		window.open(href + this.url, '_blank');
+	}
+	onEmailShareClicked(): void {
+		this.formGroup.markAllAsTouched();
+		if (this.formGroup.invalid) {
+			return;
+		}
+		this.isLoading = true;
+		this.jobPostListService
+			.shareJobViaEmail({ email: (this.formGroup.controls.email.value as string).trim(), jobId: this.jobPostId })
+			.subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('others.share_via_email_msg'), {
+						classname: 'bg-success text-light',
+					});
+					this.activeModal.dismiss();
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 	}
 }

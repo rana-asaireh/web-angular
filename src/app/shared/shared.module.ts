@@ -74,7 +74,7 @@ import { InputDependencyFormComponent } from './components/input-builder/input-b
 import { SocialButtonsContentComponent } from './components/social-buttons/social-buttons-container/social-buttons-content.component';
 import { DateRangeComponent } from './components/left-side-filter/date-range/date-range.component';
 import { JobPostPrettyStatusComponent } from './components/job-post-pretty-status/job-post-pretty-status.component';
-import { MaterialIconsListComponent } from '@shared/components/material-icons-list/material-icons-list.component';
+import { RemixIconsListComponent } from './components/remix-icons-list/remix-icons-list.component';
 import { JobExtraInputFieldModalComponent } from '../modules/admin/job-extra-fields/components/job-extra-input-field-modal/job-extra-input-field-modal.component';
 import { ExportableFieldCardComponent } from '../modules/admin/exportable-fields/exportable-field-card/exportable-field-card.component';
 import { CKEditorModule } from 'ckeditor4-angular';
@@ -155,6 +155,9 @@ import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-rend
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
 import { InterviewTypesWithIconComponent } from './components/interviews/interview-types-with-icon/interview-types-with-icon.component';
 import { ImageComponent } from './components/hyr-ui/components/image/image.component';
+import { NoDataAvailableComponent } from './components/hyr-ui/components/no-data-available/no-data-available.component';
+import { FiltersV2Component } from './components/hyr-ui/components/filters-v2/filters-v2.component';
+import { SearchSchemaBuilderComponent } from './components/hyr-ui/components/search-schema-builder/search-schema-builder.component';
 
 const components = [
 	LazyLoadingTemplateComponent,
@@ -232,7 +235,7 @@ const components = [
 	BackComponent,
 	InputDependencyComponent,
 	InputDependencyFormComponent,
-	MaterialIconsListComponent,
+	RemixIconsListComponent,
 	SelectionBarComponent,
 	AcceptOfferModalComponent,
 	SignaturePadComponent,
@@ -299,6 +302,9 @@ const components = [
 	PluralTranslatePipe,
 	MapModalComponent,
 	ImageComponent,
+	NoDataAvailableComponent,
+	FiltersV2Component,
+	SearchSchemaBuilderComponent,
 ];
 
 @NgModule({

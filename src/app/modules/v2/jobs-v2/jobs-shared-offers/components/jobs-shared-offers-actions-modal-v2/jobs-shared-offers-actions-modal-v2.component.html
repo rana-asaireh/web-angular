@@ -1,5 +1,5 @@
 <hyr-job-render-action [actions]="actionList" (actionClicked)="actionClicked($event)">
-	<ng-template #itemTemplate>
+	<ng-template #jobRenderActionsTemplate>
 		<ng-container *ngFor="let action of actionList">
 			<hyr-button
 				[ngbTooltip]="action.label | translate"

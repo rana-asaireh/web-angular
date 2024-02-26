@@ -5,7 +5,7 @@
 	<ng-template #itemTemplate>
 		<div class="py-3">
 			<div
-				class="d-flex justify-content-between mb-3 border-bottom pb-3"
+				class="d-flex justify-content-between w-100 mb-3 border-bottom pb-3"
 				*ngFor="let nominatedCandidateFormGroup of nominatedCandidatesFormArray.controls; index as i"
 			>
 				<hyr-nominated-candidate-item-wrapper
@@ -17,19 +17,10 @@
 					(fileRemoved)="fileRemoved(i)"
 					(emailUpdated)="emailUpdated($event, i)"
 					(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
-					class="px-2"
+					(nominateCandidateRemoved)="removeNominateCandidateForm(i)"
+					class="w-100 px-3"
 				>
 				</hyr-nominated-candidate-item-wrapper>
-				<div class="px-3">
-					<hyr-button
-						type="btn-outline-danger"
-						icon="ri-delete-bin-line"
-						size="btn-lg"
-						(clicked)="removeNominateCandidateForm(i)"
-						[disabled]="disabled"
-					>
-					</hyr-button>
-				</div>
 			</div>
 			<div class="px-3 d-flex">
 				<hyr-button

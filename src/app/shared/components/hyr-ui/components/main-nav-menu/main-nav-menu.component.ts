@@ -6,7 +6,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { MainNavMenuService } from './main-nav-menu.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { BREAK_POINTS } from '@shared/constants/general';
-import { skip, take } from 'rxjs';
+
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-main-nav-menu',
@@ -71,9 +71,10 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 	}
 
 	getMainNavSections(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.pipe(skip(1), take(1)).subscribe(settings => {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
 			this.websiteSettings = settings;
 			this.mainNavSections = this.mainNavService.getMainNavSections(settings);
+			this.ref.detectChanges();
 			const activeSection = this.getSelectedSection(this.mainNavSections, location.pathname);
 			if (activeSection) {
 				this.activeSection = activeSection;

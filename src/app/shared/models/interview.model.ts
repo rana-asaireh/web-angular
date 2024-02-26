@@ -101,6 +101,16 @@ export interface InterviewGETModel {
 	updated_at?: string;
 }
 
+export interface InterviewActions {
+	key: string;
+	label: string;
+	icon: string;
+	conditions: boolean;
+	disabled: boolean;
+	color?: string;
+	popover?: boolean;
+}
+[] = [];
 export interface RescheduleInterviewBody {
 	dates: Date[];
 	timeszone: string;
