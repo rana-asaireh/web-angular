@@ -19,6 +19,7 @@ export class WebsiteSettingsService {
 	private websiteSettingsObservable = new BehaviorSubject<any>({});
 	websiteSettingsObservable$ = this.websiteSettingsObservable.asObservable();
 	hiddenFields: string[] = [];
+	private websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private http: HttpClient,
@@ -32,7 +33,10 @@ export class WebsiteSettingsService {
 		return this.http.get<WebsiteSettings>(`${apiPaths.settings.getWebsiteSettings}`);
 	}
 
-	getWebsiteSettings(): Observable<WebsiteSettings> {
+	getWebsiteSettings(): WebsiteSettings {
+		return this.websiteSettings;
+	}
+	loadWebsiteSettings(): Observable<WebsiteSettings> {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
 			map((data: any) => {
 				data.default_currency_obj = data.default_currency;
@@ -58,6 +62,7 @@ export class WebsiteSettingsService {
 				});
 				this.setTitleAndIcon(data);
 				this.updateMetaTags(data);
+				this.websiteSettings = data;
 				return data;
 			}),
 		);
@@ -71,7 +76,7 @@ export class WebsiteSettingsService {
 	updateWebsiteSettings(websiteSettings: WebsiteSettings): Observable<WebsiteSettings> {
 		return this.http.put(`${apiPaths.settings.updateWebsiteSettings}`, websiteSettings).pipe(
 			map((data: any) => {
-				this.getWebsiteSettings();
+				this.loadWebsiteSettings();
 				return data;
 			}),
 		);

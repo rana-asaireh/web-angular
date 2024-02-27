@@ -17,7 +17,6 @@ import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Stage, StagesList, StageTemplate, StageTemplateList } from '@shared/models/stages.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
 
@@ -67,13 +66,12 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
-			this.isInviewsEnabled = websiteSettings?.inviews_settings?.enabled;
-			if (websiteSettings.stage_templates_enabled) {
-				this.buildTemplatesInput();
-			}
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
+		this.isInviewsEnabled = websiteSettings?.inviews_settings?.enabled;
+		if (websiteSettings.stage_templates_enabled) {
+			this.buildTemplatesInput();
+		}
 	}
 
 	buildTemplatesInput(): void {

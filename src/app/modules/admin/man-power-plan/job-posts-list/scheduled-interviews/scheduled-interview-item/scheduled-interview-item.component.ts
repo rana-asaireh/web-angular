@@ -102,14 +102,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			if (websiteSettings.interview_evaluation_approval_enabled) {
-				this.checkApproval();
-			}
-			this.websiteSettings = websiteSettings;
-			this.scoreFullMark = this.websiteSettings.evaluation_form_score;
-			this.getInterviewTime();
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.websiteSettings.interview_evaluation_approval_enabled) {
+			this.checkApproval();
+		}
+		this.scoreFullMark = this.websiteSettings.evaluation_form_score;
+		this.getInterviewTime();
 	}
 
 	formatInterviewerStr(): void {

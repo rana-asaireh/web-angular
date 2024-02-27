@@ -67,23 +67,22 @@ export class HeaderComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			this.systemRemainingDays = settings.system_remaining_days;
-			this.isJobseekerViewShown =
-				settings?.jobseeker_view_enabled &&
-				!(
-					this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
-					this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
-					(this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER &&
-						!this.currentUserService?.getUserData().user.is_user_switched)
-				);
-			this.isShowSystemExpirationDateMsg =
-				settings.enable_expired_system &&
-				settings.system_remaining_days <= 14 &&
-				this.isAuthenticated &&
-				this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
-				this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.systemRemainingDays = websiteSettings.system_remaining_days;
+		this.isJobseekerViewShown =
+			websiteSettings?.jobseeker_view_enabled &&
+			!(
+				this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
+				this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
+				(this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER &&
+					!this.currentUserService?.getUserData().user.is_user_switched)
+			);
+		this.isShowSystemExpirationDateMsg =
+			websiteSettings.enable_expired_system &&
+			websiteSettings.system_remaining_days <= 14 &&
+			this.isAuthenticated &&
+			this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
+			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
 	}
 
 	switchUser(): void {

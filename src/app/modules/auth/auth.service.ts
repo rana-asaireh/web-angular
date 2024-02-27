@@ -533,13 +533,13 @@ export class AuthService {
 	onLoginPassed(returnUrl?: string): void {
 		this.notificationService.initializeSocket();
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			if (settings.token_refresh_enabled) {
-				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-				this.inactivityService.clickListening(settings.token_expiry_time);
-				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
-			}
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (websiteSettings.token_refresh_enabled) {
+			localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
+			this.inactivityService.clickListening(websiteSettings.token_expiry_time);
+			this.inactivityService.tabChangeRevalidation(websiteSettings.token_expiry_time);
+		}
+
 		if (returnUrl) {
 			this.router.navigate([returnUrl]).then(
 				success => {

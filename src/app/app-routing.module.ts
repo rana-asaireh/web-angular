@@ -301,7 +301,7 @@ const routes: Routes = [
 	imports: [
 		AdminRoutingModule,
 		RouterModule.forRoot(routes, {
-			initialNavigation: 'enabled',
+			initialNavigation: 'disabled',
 		}),
 	],
 	exports: [RouterModule],
