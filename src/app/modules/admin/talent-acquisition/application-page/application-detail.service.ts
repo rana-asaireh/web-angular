@@ -302,12 +302,19 @@ export class ApplicationDetailService {
 		return this.http.put<JobOffer>(apiPaths.admin.talentAcquisition.onSiteCandidateSign.replace('{id}', id), body);
 	}
 
-	createOfferBenefits(payload: {
+	createOfferBenefits({
+		payload,
+		job_offer,
+	}: {
+		payload: {
+			stage: string;
+			job_application: string;
+			benefits_details: BenefitsDetails;
+		};
 		job_offer: string;
-		stage: string;
-		job_application: string;
-		benefits_details: BenefitsDetails;
 	}): Observable<void> {
-		return this.http.post<void>(apiPaths.admin.offerSettings.createOfferBenefits, { ...payload });
+		return this.http.post<void>(apiPaths.admin.offerSettings.createOfferBenefits.replace('{id}', job_offer), {
+			...payload,
+		});
 	}
 }

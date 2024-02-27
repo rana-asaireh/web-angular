@@ -103,10 +103,12 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 					this.isGeneratingNewOfferLabel = false;
 					this.getApplicationOffers();
 					this.createOfferBenefits({
+						payload: {
+							benefits_details: $event.benefits_details,
+							job_application,
+							stage,
+						},
 						job_offer: _id,
-						benefits_details: $event.benefits_details,
-						job_application,
-						stage,
 					});
 
 					this.toastService.show(
@@ -258,12 +260,17 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 		);
 	}
 
-	createOfferBenefits(payload: {
+	createOfferBenefits({
+		payload,
+		job_offer,
+	}: {
+		payload: {
+			stage: string;
+			job_application: string;
+			benefits_details: BenefitsDetails;
+		};
 		job_offer: string;
-		stage: string;
-		job_application: string;
-		benefits_details: BenefitsDetails;
 	}): void {
-		this.applicationDetailService.createOfferBenefits(payload).subscribe();
+		this.applicationDetailService.createOfferBenefits({ payload, job_offer }).subscribe();
 	}
 }
