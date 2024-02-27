@@ -27,7 +27,7 @@ export class SignupFormComponent implements OnInit {
 	formData = {};
 	showNationalIdInput = false;
 	passwordStrengthRegex = PASSWORD_STRENGTH_REGEX;
-	MinimumnationalIdLengthErr = false;
+	nationalIdLengthErr = false;
 	nationalIdWithoutRegexErr = false;
 	websiteSettingsNationalIdLength!: number;
 	weakPassword = true;
@@ -138,7 +138,7 @@ export class SignupFormComponent implements OnInit {
 	}
 
 	validateNationalId(event: any): void {
-		this.MinimumnationalIdLengthErr = parseInt(this.nationalIdLength, 10) > event.control.value.length;
+		this.nationalIdLengthErr = parseInt(this.nationalIdLength, 10) !== event.control.value.length;
 		this.nationalIdWithoutRegexErr = !!NATIONAL_ID_WITHOUT_MIN_REGEX().test(event.control.value);
 
 		if (this.nationalId && this.nationalId?.config) {
@@ -150,7 +150,7 @@ export class SignupFormComponent implements OnInit {
 	}
 	getcustomErrorMsg(): any {
 		const errorArr = [];
-		if (this.MinimumnationalIdLengthErr) {
+		if (this.nationalIdLengthErr) {
 			errorArr.push(
 				this.websiteSettingsNationalIdLength
 					? 'validation.should_be_num_characters'
