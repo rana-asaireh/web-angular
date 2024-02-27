@@ -318,21 +318,21 @@ export class CurrentUserService {
 					this.isSiteEmployer() ||
 					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
 				) {
-					return '/admin/dashboard/job-analytics';
+					return 'admin/dashboard/job-analytics';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
 				) {
-					return '/admin/man-power-plan/shared-profiles';
+					return 'admin/man-power-plan/shared-profiles';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.recruiter.key) ||
 					this.hasPermission(ADMIN_ROLES.JOB_POST_TAB_VIEW)
 				) {
-					return '/admin/man-power-plan/budget-vacancies';
+					return 'admin/man-power-plan/budget-vacancies';
 				} else if (this.hasFixedRole(FIXED_ROLES.officer.key)) {
-					return '/admin/man-power-plan/shared-applicants';
+					return 'admin/man-power-plan/shared-applicants';
 				} else if (this.hasFixedRole(FIXED_ROLES.interviewer.key)) {
-					return '/admin/man-power-plan/interviews/upcoming';
+					return 'admin/man-power-plan/interviews/upcoming';
 				} else {
 					const path: string | undefined = Object.entries(ROLES_NAVIGATIONS).find(role =>
 						this.hasPermission(role[0]),
@@ -345,7 +345,7 @@ export class CurrentUserService {
 								(this.websiteSettings[role[1].key] || this.websiteSettings[role[1].key]?.enabled) &&
 								this.hasPermission(role[0]),
 						)?.[1].link;
-						return link || '/admin/no-permission';
+						return link || 'admin/no-permission';
 					}
 				}
 			case USER_TYPES.JOB_SEEKER:
@@ -360,9 +360,9 @@ export class CurrentUserService {
 					}
 				}
 			case USER_TYPES.AGENCY:
-				return `/agency/agency-details/${this.getUserData().user._id}/shared-jobs`;
+				return `agency/agency-details/${this.getUserData().user._id}/shared-jobs`;
 			case USER_TYPES.SYSTEM:
-				return '/system-admin/website-settings';
+				return 'system-admin/website-settings';
 		}
 		return '';
 	}
