@@ -14,13 +14,16 @@
 				class="d-flex flex-column align-items-end p-2"
 				*ngIf="assessment.status !== SUBMISSION_STATUS.COMPLETED"
 			>
-				<p
-					class="font-weight-bold mb-0 fs-16 text-headings"
-					[ngClass]="getActionClass()"
-					[ngbTooltip]="assessment.response?.reason"
-				>
-					{{ 'talent_acquisition.assessments.assessment_status.' + assessment.status | translate }}
-				</p>
+				<div class="d-flex">
+					<p
+						class="font-weight-bold mb-0 fs-16 text-headings"
+						[ngClass]="[getActionClass(), reason ? 'cursor-pointer' : '']"
+						(click)="reason && openReasonModal()"
+					>
+						{{ 'talent_acquisition.assessments.assessment_status.' + assessment.status | translate }}
+					</p>
+				</div>
+
 				<p class="mb-0 fs-14">{{ 'talent_acquisition.status' | translate }}</p>
 			</div>
 		</div>
