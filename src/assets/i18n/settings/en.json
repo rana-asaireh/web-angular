@@ -1688,7 +1688,7 @@
         "deleted_successfully": "Job Template has been deleted successfully",
         "restored_successfully": "Job Template has been restored successfully",
         "delete_form_modal_text": "Are you sure you want to delete {{template}}?",
-        "restore_form_modal_text": "Are you sure you want to restore {{template}}?",
+        "restore_form_modal_text_new": "Are you sure you want to restore {{template}}?",
         "no_bayanati_grades_available": "No Bayanati Grades Available",
         "bayanati_grade_pushed_by": "Bayanati grade pushed by",
         "bayanati_grade_pushed_at": "Bayanati grade pushed at"
