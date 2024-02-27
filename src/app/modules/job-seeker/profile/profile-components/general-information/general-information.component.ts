@@ -21,6 +21,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Subscription, interval } from 'rxjs';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AiCvDownloadOptionsModalComponent } from './ai-cv-download-options-modal/ai-cv-download-options-modal.component';
+import { apiPaths } from '@shared/api-paths';
 
 @Component({
 	selector: 'hyr-general-information',

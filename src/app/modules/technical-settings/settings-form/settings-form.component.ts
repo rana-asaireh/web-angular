@@ -1138,6 +1138,11 @@ export class SettingsFormComponent implements OnInit {
 			min: 1,
 		},
 	};
+	outlookProviderUrl: DynamicInput = {
+		key: 'outlook_provider_url',
+		label: 'technical_settings.outlook_provider_url',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 
 	showSwitchDesignButton: DynamicInput = {
 		key: 'show_switch_design_button',
@@ -1486,6 +1491,7 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings?.upload_cv_expected_salary_percentage_range_enabled;
 			formValue.evaluation_form_general_comments_required =
 				websiteSettings?.evaluation_form_general_comments_required;
+			formValue.outlook_provider_url = websiteSettings?.outlook_provider_url;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1833,6 +1839,7 @@ export class SettingsFormComponent implements OnInit {
 				token_expiry_time: !!this.formGroup.value.token_refresh_enabled
 					? this.formGroup.value.token_expiry_time
 					: SESSION_TIMEOUT_PERIOD,
+				outlook_provider_url: this.formGroup.value.outlook_provider_url,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
