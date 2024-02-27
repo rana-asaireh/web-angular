@@ -32,7 +32,7 @@ export class CandidateSearchV2Component implements OnInit {
 	wasHaveData = false;
 	isEmployerSystem = false;
 	employerUserAbilityToSearchJobSeekers = false;
-
+	isLoading = false;
 	constructor(
 		protected candidateSearchService: CandidateSearchService,
 		public talentAcquisitionService: TalentAcquisitionService,
@@ -63,6 +63,7 @@ export class CandidateSearchV2Component implements OnInit {
 	}
 
 	loadCandidates(listCandidates: boolean): any {
+		this.isLoading = true;
 		const activeCheckboxes = listCandidates ? this.route.snapshot.queryParams : {};
 		this.searchQuery.page = this.paginationService.pagination?.page;
 		Object.keys(this.searchQuery).forEach((prop: string) => {
@@ -76,9 +77,8 @@ export class CandidateSearchV2Component implements OnInit {
 			limit: this.numberOfCardsToShow,
 			...this.customParams,
 		};
-		return this.candidateSearchService
-			.get({ ...this.searchQuery, ...this.route.snapshot.queryParams })
-			.subscribe((data: ElasticResponse) => {
+		return this.candidateSearchService.get({ ...this.searchQuery, ...this.route.snapshot.queryParams }).subscribe(
+			(data: ElasticResponse) => {
 				this.searchData = data;
 				this.filtersV2Service.allAggregations = data?.all_aggregations;
 
@@ -96,7 +96,10 @@ export class CandidateSearchV2Component implements OnInit {
 					);
 					this.resetFlag = false;
 				}
-			});
+			},
+			() => {},
+			() => (this.isLoading = false),
+		);
 	}
 
 	changePage(event: number): void {

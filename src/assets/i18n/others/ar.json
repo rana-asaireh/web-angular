@@ -201,6 +201,7 @@
         "logo":"الشعار",
         "type_something_v1":"اكتب شيئا",
         "am_v1":"صباحًا",
-        "no_data_available":"لا توجد معلومات متاحة"
+        "no_data_available":"لا توجد معلومات متاحة",
+        "type_something_and_search_for_candidates": "اكتب شيئًا وابحث عن المرشحين"
     }
 }
