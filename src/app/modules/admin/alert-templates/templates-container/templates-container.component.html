@@ -77,10 +77,10 @@
 					</a>
 					<ng-template ngbNavContent>
 						<hyr-sms-template-editor-form
+							[(selectedLanguage)]="selectedLanguage"
 							[formGroup]="smsFormGroup"
 							[smsData]="selectedAlertTemplate"
 							[isLoading]="isLoading"
-							[formGroup]="formGroup"
 							(formSubmitted)="submitSmsTemplate($event)"
 						>
 						</hyr-sms-template-editor-form>

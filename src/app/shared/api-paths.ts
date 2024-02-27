@@ -452,6 +452,7 @@ export const apiPaths = {
 			getItemByName: `${environment.apiPath}/email-templates/search`,
 			getItem: `${environment.apiPath}/email-templates/{id}`,
 			update: `${environment.apiPath}/email-templates/{id}`,
+			updateNotification: `${environment.apiPath}/email-templates/{id}/notification`,
 			create: `${environment.apiPath}/email-templates/`,
 			resetAllEmailTemplates: `${environment.apiPath}/email-templates/reset-all-email-template`,
 			resetEmailTemplate: `${environment.apiPath}/email-templates/reset/{id}`,
@@ -758,7 +759,7 @@ export const apiPaths = {
 		getTheme: environment.apiPath + '/theme-settings/',
 		getWebsiteSettings: environment.apiPath + '/settings',
 		updateWebsiteSettings: environment.apiPath + '/website-settings/site-settings',
-		currentCountryLookup: `https://ipinfo.io`,
+		currentCountryLookup: environment.apiPath + '/ipinfo',
 	},
 	candidate_search: {
 		get: `${environment.apiPath}/candidate-search`,

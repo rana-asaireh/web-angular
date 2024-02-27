@@ -1,5 +1,6 @@
 {
-    "technical_settings": {
+    "technical_settings": {        
+        "show_switch_design_button" : "إظهار/إخفاء زر تبديل التصميم",
         "no_login_options" : "لا يوجد خيارات لتسجيل الدخول",
         "show_last_org_unit_only_interview_easy_approval" :"سهولة الموافقة - المقابلة - إخفاء الهيكل التنظيمي",
         "custom_email_enabled": "رسائل البريد الإلكتروني المخصصة",

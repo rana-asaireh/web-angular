@@ -4,7 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { Applicant, JobOffer, Stage2 } from '@shared/models/applicant';
+import { Applicant, JobOffer } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -46,7 +46,6 @@ export class MyJobItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.language = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
-		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
 		this.currentStage =
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage?._id === this.jobItem.current_stage.stage?._id;
@@ -55,7 +54,7 @@ export class MyJobItemComponent implements OnInit {
 			this.jobItem.job_offers?.findIndex(offer => offer.approved_by_jobseeker.joining_date)
 		];
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
-		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
+		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post?.stages_clone || []);
 		this.getWebsiteSettings();
 		if (this.jobItem?.job_offers) {
 			this.activeOffer = this.jobItem.job_offers.find((offer: JobOffer) => {
@@ -66,7 +65,7 @@ export class MyJobItemComponent implements OnInit {
 
 	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {
 		if (
-			stages[stages.length - 1].order === STAGE_ORDER.JUNK &&
+			stages[stages.length - 1]?.order === STAGE_ORDER.JUNK &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
 			stages.pop();

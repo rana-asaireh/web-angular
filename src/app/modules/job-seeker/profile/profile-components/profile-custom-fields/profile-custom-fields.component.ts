@@ -71,7 +71,7 @@ export class ProfileCustomFieldsComponent implements OnInit {
 	downloadFile(fileKey: string): void {
 		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey)) {
-			viewFile(fileUrl, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		} else {
 			downloadFile(fileUrl);
 		}

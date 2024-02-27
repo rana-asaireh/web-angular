@@ -1,6 +1,13 @@
 <div *ngIf="isShowSystemExpirationDateMsg" class="w-100 text-center bg-warning text-white p-3 fs-14">
 	{{ 'others.system_expiration_date_msg' | translate: { days: systemRemainingDays } }}
 </div>
+<hyr-button
+	*ngIf="isDesignButtonShown"
+	class="d-flex d-lg-none full-width-container w-100"
+	label="others.try_our_new_design"
+	classes="btn-primary align-self-center w-100"
+	(clicked)="switchToNewDesign()"
+></hyr-button>
 <nav class="navbar navbar-expand-lg navbar-light bg-white w-100 light-shadow px-2 py-0">
 	<div class="d-flex justify-content-between align-items-center w-100">
 		<div class="d-flex align-items-center">
@@ -47,6 +54,13 @@
 			</div>
 			<div class="seperator"></div>
 			<hyr-language-selector class="d-flex align-items-center"></hyr-language-selector>
+			<hyr-button
+				*ngIf="isDesignButtonShown"
+				class="d-none d-lg-flex px-2"
+				label="others.try_our_new_design"
+				classes="btn-primary align-self-center"
+				(clicked)="switchToNewDesign()"
+			></hyr-button>
 		</div>
 	</div>
 	<div
