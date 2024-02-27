@@ -11,10 +11,10 @@
 		icon && !label ? 'icon-button' : '',
 		blockOn !== 'none' ? 'w-' + blockOn + '-100' : '',
 		isCenter ? 'justify-content-center' : '',
-		!label ? 'p-0' : '',
+		!label ? 'p-0' : 'd-flex align-items-center text-capitalize',
 		iconPosition === 'right' ? 'flex-row-reverse gap-1' : ''
 	]"
-	class="d-flex align-items-center text-capitalize btn"
+	class="btn"
 	[disabled]="disabled"
 >
 	<hyr-primary-spinner
@@ -25,7 +25,11 @@
 	<i
 		class="btn-icon"
 		*ngIf="icon"
-		[ngClass]="[icon, curve ? 'd-flex align-items-center justify-content-center' : '']"
+		[ngClass]="[
+			icon,
+			curve ? 'd-flex align-items-center justify-content-center' : '',
+			!label ? 'btn-icon-only' : ''
+		]"
 		[class.font-weight-bolder]="isIconBold"
 	></i>
 	<img *ngIf="img" [src]="img" alt="button Image" />

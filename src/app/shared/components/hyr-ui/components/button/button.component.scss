@@ -21,6 +21,9 @@
 .btn-icon {
 	margin-top: -1px;
 }
+.btn-icon-only {
+	margin-top: 0 !important;
+}
 .btn {
 	font-size: inherit;
 	min-width: max-content !important;
@@ -43,7 +46,7 @@
 		border-radius: 50%;
 		&.btn-sm {
 			width: $input-sm;
-			font-size: 0.8rem;
+			font-size: 0.9rem;
 		}
 		&.btn-md {
 			width: $input-md;
@@ -52,9 +55,6 @@
 		&.btn-lg {
 			width: $input-lg;
 			font-size: 1.5rem;
-		}
-		i::before {
-			line-height: 0.5;
 		}
 	}
 }
