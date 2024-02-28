@@ -92,19 +92,29 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 			this.translationService.instant('job_seeker.offer');
 	}
 
-	offerSubmitted($event: any): void {
+	offerSubmitted($event: {
+		offer_letter: string;
+		offer_letter_content: string;
+		routing_doc: string;
+		routing_doc_content: string;
+		salary_to_be_offered: string;
+		show_yearly_benefits: string;
+		salary_scale_units: (string | null)[];
+		benefits_details: BenefitsDetails;
+	}): void {
+		const { benefits_details, ...offerRelatedData } = $event;
 		if (this.applicationId) {
-			if (!$event.salary_scale_units.length) {
-				$event.salary_scale_units.push(null);
+			if (!offerRelatedData.salary_scale_units.length) {
+				offerRelatedData.salary_scale_units.push(null);
 			}
-			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(
+			this.applicationDetailService.generateOfferLetter(this.applicationId, offerRelatedData).subscribe(
 				({ _id, job_application, stage }: { _id: string; job_application: string; stage: string }) => {
 					this.isGenerateNewOfferDisabled = false;
 					this.isGeneratingNewOfferLabel = false;
 					this.getApplicationOffers();
 					this.createOfferBenefits({
 						payload: {
-							benefits_details: $event.benefits_details,
+							benefits_details,
 							job_application,
 							stage,
 						},
@@ -118,7 +128,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					if ($event.routing_doc) {
+					if (offerRelatedData.routing_doc) {
 						this.offerUpdated.emit({ count: 2, type: 'updateCounter' });
 					} else {
 						this.offerUpdated.emit({ count: 1, type: 'updateCounter' });
