@@ -5,7 +5,7 @@
 			[readOnly]="input.config?.isReadOnly"
 			[name]="input.key"
 			autocomplete="off"
-			[type]="input['type'] || 'text'"
+			[type]="input['type'] === 'email' ? 'text' : input['type'] || 'text'"
 			[formControlName]="controlName || controlName === 0 ? controlName : input['key']"
 			[placeholder]="
 				input['placeholder']
@@ -55,7 +55,7 @@
 				autocomplete="off"
 				[min]="input?.validation?.min"
 				[max]="input?.validation?.max"
-				[type]="input['type'] || 'text'"
+				[type]="input['type'] === 'email' ? 'text' : input['type'] || 'text'"
 				[formControlName]="controlName ? controlName : input['key']"
 				[placeholder]="
 					input['placeholder']

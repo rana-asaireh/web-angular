@@ -13,7 +13,7 @@ import { FileUpload } from '../components/file-upload/file-upload';
 import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { TextBox } from '../components/text-box/text-box';
 import { PhoneInput } from '../components/phone-input/phone-input';
-import { NAME_REGEX } from '@shared/constants/regex';
+import { EMAIL_REGEX, NAME_REGEX } from '@shared/constants/regex';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
@@ -32,7 +32,7 @@ export class InputsGeneratorService extends InputBase<string> {
 			validators.push(Validators.maxLength(256));
 		}
 		if (input?.type === 'email') {
-			validators.push(Validators.email);
+			validators.push(this.emailValidator());
 		}
 		// push string limit validator and no spaces only validator
 		validators.push(this.noSpacesOnly);
@@ -61,6 +61,12 @@ export class InputsGeneratorService extends InputBase<string> {
 		});
 
 		return new FormGroup(group);
+	}
+
+	emailValidator(): ValidatorFn {
+		return (control: AbstractControl): ValidationErrors | null => {
+			return EMAIL_REGEX.test(control.value) ? null : { email: true };
+		};
 	}
 
 	noSpacesOnly(abstractControl: AbstractControl): ValidationErrors | null {
