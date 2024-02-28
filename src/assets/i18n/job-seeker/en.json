@@ -326,6 +326,7 @@
         "add_new_name_button": "Add New {{name}} Button",
         "add_new_name": "Add New {{name}}",
         "add_new_button_popover_content": "You can Add New {{name}} When You Fill All Required Fields",
-        "your_download_will_start_in_a_few_seconds":"Your download will start in few seconds"
+        "your_download_will_start_in_a_few_seconds":"Your download will start in few seconds",
+        "summary_update_success": "Summary updated successfully"
     }
 }

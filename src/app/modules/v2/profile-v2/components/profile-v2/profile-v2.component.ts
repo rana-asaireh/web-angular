@@ -106,7 +106,7 @@ export class ProfileV2Component implements OnInit {
 					this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);
 				},
 				summary: (data: { [key: string]: string }, index: number) =>
-					this.apiCallFunctionTemplate('submitSummary', 'other_information', data, index),
+					this.apiCallFunctionTemplate('submitSummary', 'summary', data, index),
 				customSection: (data: { [key: string]: string }, index: number) =>
 					this.apiCallFunctionTemplate('updateCustomField', 'other_information', data, index),
 			},
