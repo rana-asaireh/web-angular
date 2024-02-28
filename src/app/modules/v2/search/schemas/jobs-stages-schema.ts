@@ -64,7 +64,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				searchable: true,
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
@@ -238,7 +237,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				},
 				key: 'grading_system',
 				label: 'grading_system',
-				searchable: true,
 				options: [
 					{
 						_id: '1',
@@ -362,7 +360,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'name',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				searchable: true,
 				answer: [],
 			},
 			{
@@ -371,7 +368,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'Mobile Number',
 				options: [],
 				type: INPUT_BUILDER_TYPES.PHONE,
-				searchable: true,
 				answer: [],
 			},
 			{
@@ -380,7 +376,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'Email',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				searchable: true,
 				answer: [],
 			},
 			{
@@ -389,7 +384,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'reference_id_number',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				searchable: true,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -404,7 +398,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'last_active',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				searchable: true,
 				answer: [],
 			},
 		] as DynamicInput[],
@@ -481,7 +474,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'latest_position',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				searchable: true,
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -494,7 +486,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'Grade',
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-				searchable: true,
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -507,7 +498,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				label: 'latest_key_talent',
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				searchable: true,
 				answer: [],
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
@@ -521,7 +511,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				answer: [],
-				searchable: true,
 				schemaConfig: {
 					dependsOnWebsiteSettingKeys: ['internal_database'],
 					fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
@@ -555,7 +544,6 @@ export const jobsStagesSchema: FiltersSchema[] = [
 						option: 'no',
 					},
 				],
-				searchable: true,
 				type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 				answer: [],
 				schemaConfig: {

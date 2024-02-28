@@ -105,6 +105,7 @@ export class SelectCategoryComponent implements OnChanges {
 				name: this.inputsGenerator.generateFormControl(
 					new Checkbox({
 						key: this.removeSpaces(categoryName),
+						placeholder: categoryName,
 						label: categoryName,
 						value: false,
 						config: {

@@ -378,6 +378,7 @@
         "org_structure_level_number":"L{{num}}",
         "agencies":"Agencies",
         "edit": "Edit",
-        "update_candidate":"Update Candidate"
+        "update_candidate":"Update Candidate",
+        "update_nominee": "Update Nominee"
     }
 }

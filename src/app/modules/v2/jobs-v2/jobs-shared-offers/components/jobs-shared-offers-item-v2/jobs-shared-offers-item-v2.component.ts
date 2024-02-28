@@ -261,7 +261,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	}
 
 	findMoveToOfferStageTime(sharedOffer: SharedOffersModel): Date | undefined {
-		const offerStage = sharedOffer.job_application.stages?.find(stage => {
+		const offerStage = sharedOffer.job_application.stages?.reverse()?.find(stage => {
 			return stage.stage === sharedOffer.stage._id;
 		});
 		return offerStage?.at;

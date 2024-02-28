@@ -19,7 +19,7 @@ export class CertificateEditDeleteContainerComponent {
 	downloadOrViewFile(fileKey: any): void {
 		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey)) {
-			viewFile(fileUrl, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		} else {
 			downloadFile(fileUrl);
 		}

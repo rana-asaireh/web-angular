@@ -147,6 +147,7 @@ export class ProfileSchemaService {
 						validations: {
 							exists: true,
 							min: 0,
+							max: 9999999999,
 						},
 						formatterKey: 'text',
 					},
@@ -158,6 +159,7 @@ export class ProfileSchemaService {
 						validations: {
 							exists: true,
 							min: 0,
+							max: 9999999999,
 						},
 						formatterKey: 'text',
 					},

@@ -132,6 +132,7 @@ export interface WebsiteSettings {
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
 	show_switch_design_button: boolean;
+	outlook_provider_url: string;
 }
 
 export interface WebsiteSettingsDefaultValues {

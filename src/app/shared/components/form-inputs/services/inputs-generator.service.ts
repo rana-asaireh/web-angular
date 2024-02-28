@@ -23,7 +23,7 @@ export class InputsGeneratorService extends InputBase<string> {
 		}
 		if (input?.validation?.max && input?.type !== 'number') {
 			validators.push(Validators.maxLength(input.validation?.max));
-		} else if (input.controlType === 'textbox') {
+		} else if (input.controlType === 'textbox' && !input?.config?.isFilterField) {
 			validators.push(Validators.maxLength(256));
 		}
 		if (input?.type === 'email') {

@@ -13,7 +13,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 				fields: [
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -34,7 +33,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
@@ -56,7 +54,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
@@ -76,7 +73,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
@@ -97,7 +93,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.DATE,
 						pre_defined: true,
@@ -119,7 +114,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
@@ -140,7 +134,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
@@ -161,7 +154,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						pre_defined: true,
@@ -183,7 +175,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -205,7 +196,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -227,7 +217,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: 'composite',
 						pre_defined: false,
@@ -238,7 +227,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 						children: [
 							{
 								allowed_effect: 'move',
-								searchable: false,
 								multiple: false,
 								children: [],
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -259,7 +247,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 							},
 							{
 								allowed_effect: 'move',
-								searchable: false,
 								multiple: false,
 								children: [],
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -295,7 +282,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 				fields: [
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -315,7 +301,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -335,7 +320,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: 'phone',
 						pre_defined: true,
@@ -355,7 +339,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -375,7 +358,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -394,7 +376,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -413,7 +394,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -434,7 +414,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -455,7 +434,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -476,7 +454,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						pre_defined: true,
@@ -508,7 +485,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 				fields: [
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.UPLOAD,
 						pre_defined: true,
@@ -534,7 +510,6 @@ export const employerRegistrationFromStepsSchema: RegistrationFormStep[] | any[]
 					},
 					{
 						allowed_effect: 'move',
-						searchable: false,
 						multiple: false,
 						type: INPUT_BUILDER_TYPES.UPLOAD,
 						pre_defined: true,

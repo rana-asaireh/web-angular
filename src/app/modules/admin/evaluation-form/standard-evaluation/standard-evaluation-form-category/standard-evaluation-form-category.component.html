@@ -1,7 +1,13 @@
 <div class="mb-4 border-bottom pb-4 px-4 evaluation-category">
 	<div class="d-flex evaluation-category-header">
 		<div class="d-flex justify-content-center align-items-center category-header mt-2">
-			<h4 class="category-name">{{ category.name }}</h4>
+			<h4 class="category-name">
+				{{
+					category.translations
+						? category.translations[translateService.currentLang.toUpperCase()]?.name
+						: category.name
+				}}
+			</h4>
 			<span *ngIf="!hideQuestionWeight" class="fs-24 text-heading px-2 mb-2 opacity-3 category-weight">
 				({{ category.weight | convertScore: evaluationFormScore | number: NUMBER_ROUND_2_DIGITS }}
 				<ng-container *ngIf="evaluationFormScore === 100">%</ng-container>

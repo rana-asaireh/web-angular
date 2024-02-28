@@ -138,19 +138,17 @@ export class ProfileGeneralInfoComponent implements OnInit, OnChanges, OnDestroy
 	}
 	getCv(): void {
 		let fileKey = '';
-		let file = '';
 		if (this.profile && this.profile.cvs && this.profile.cvs.find(item => item.default)) {
 			fileKey = this.profile.cvs.find(item => item.default)?.file;
 		} else if (this.profile?.cvs?.[0]) {
 			fileKey = this.profile.cvs[0]?.file;
 		}
-		file = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
 			});
 		} else {
-			viewFile(file, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		}
 	}
 

@@ -50,7 +50,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 		};
 	}
 	ngOnChanges(): void {
-		if (this.input?.searchable) {
+		if (this.input?.config?.isFilterField) {
 			this.form.patchValue({ [this.input.key]: this.input.value });
 		}
 	}

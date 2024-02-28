@@ -213,8 +213,8 @@
          "show_job_suggestions":"Show Job Suggestions",
          "hide_my_jobs_from_candidate_side":"Hide My Jobs From Candidate Side",
          "session_timeout_controls":"Session Auto Logout",
-         "token_expired_time_in_minutes":"Token Expired Time in Minutes"
-
+         "token_expired_time_in_minutes":"Token Expired Time in Minutes",
+        "outlook_provider_url": "Outlook provider URL"
 
     }
 }

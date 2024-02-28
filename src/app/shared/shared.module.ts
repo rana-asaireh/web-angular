@@ -158,7 +158,7 @@ import { ImageComponent } from './components/hyr-ui/components/image/image.compo
 import { NoDataAvailableComponent } from './components/hyr-ui/components/no-data-available/no-data-available.component';
 import { FiltersV2Component } from './components/hyr-ui/components/filters-v2/filters-v2.component';
 import { SearchSchemaBuilderComponent } from './components/hyr-ui/components/search-schema-builder/search-schema-builder.component';
-
+import { PictureModalComponent } from './components/picture-modal/picture-modal.component';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -305,6 +305,8 @@ const components = [
 	NoDataAvailableComponent,
 	FiltersV2Component,
 	SearchSchemaBuilderComponent,
+	PluralTranslatePipe,
+	PictureModalComponent,
 ];
 
 @NgModule({

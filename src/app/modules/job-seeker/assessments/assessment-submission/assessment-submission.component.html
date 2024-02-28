@@ -73,6 +73,9 @@
 					<p class="fs-24 text-color m-0">{{ submission.assessment?.score }}</p>
 				</div>
 			</div>
+			<div *ngIf="submission?.status === SUBMISSION_STATUS.INCOMPLETE" class="text-warning fs-39">
+				{{ 'talent_acquisition.assessments.assessment_status.incomplete' | translate }}
+			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 	<div class="d-flex justify-content-end mt-3 w-100">

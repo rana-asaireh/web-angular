@@ -542,7 +542,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			type: 'number',
 			validation: {
 				required: true,
-				min: 1,
+				min: 15,
 			},
 			config: {
 				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,

@@ -19,8 +19,7 @@
 				class="font-weight-bold text-capitalize text-black mb-1 text-truncate-sm-one-line text-wrap"
 			>
 				{{
-					sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
-						sharedJob?.job_post?.basic_details?.title
+					sharedJob?.job_post?.basic_details?.title || sharedJob?.job_post?.translations?.[currentUserLanguage]?.title
 				}}
 			</div>
 			<div class="text-capitalize fs-14 mb-1 text-truncate-sm-one-line">

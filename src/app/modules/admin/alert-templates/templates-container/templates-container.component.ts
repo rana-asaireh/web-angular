@@ -193,7 +193,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 			request.action = formValue.action;
 			request.category = CUSTOM_EMAIL_KEY;
 		} else {
-			type = 'updateEmailTemplate';
+			type = alertType === ALERT_TYPE.EMAIL ? 'updateEmailTemplate' : 'updateNotificationTemplate';
 			if (!alertTemplateData.pre_defined) {
 				request.name = formValue.name;
 				request.action = formValue.action;
@@ -262,11 +262,8 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
 				this.getAlertTemplateDetails(smsTemplateData._id);
 			},
-			error => {
+			() => {
 				this.isLoading = false;
-				this.toastService.show(this.translateService.instant(error?.error?.message), {
-					classname: 'bg-danger text-light',
-				});
 			},
 		);
 	}

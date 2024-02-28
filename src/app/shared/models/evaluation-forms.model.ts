@@ -35,6 +35,7 @@ export interface Category {
 	weight: number;
 	comment?: string;
 	number_of_free_questions: number;
+	translations?: Translation;
 }
 
 export interface EvaluationMarkingCriterion {

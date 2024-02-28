@@ -24,6 +24,7 @@ export class MyJobAssessmentStageComponent implements OnInit {
 	submission!: AssessmentSubmission;
 	TIME_ZONES = TIME_ZONES;
 	reasonForm: FormGroup = new FormGroup({});
+	SUBMISSION_STATUS = SUBMISSION_STATUS;
 
 	constructor(
 		private assessmentService: AssessmentsService,

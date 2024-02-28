@@ -209,6 +209,7 @@
         "show_job_suggestions":"اظهار الوظائف المقترحة",
         "hide_my_jobs_from_candidate_side":"اخفاء وظائفي من جهة الباحثين عن عمل",
          "session_timeout_controls":"تسجيل الخروج التلقائي بعد انتهاء الجلسة",
-         "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق"
+         "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق",
+         "outlook_provider_url": "رابط الoutlook"
     }
 }

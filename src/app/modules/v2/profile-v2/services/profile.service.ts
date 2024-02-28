@@ -266,7 +266,7 @@ export class ProfileService {
 	downloadORViewFile(fileKey: string, route: ActivatedRoute, router: Router): void {
 		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey)) {
-			viewFile(fileUrl, fileKey, route, router);
+			viewFile(fileKey, route, router);
 		} else {
 			downloadFile(fileUrl);
 		}
