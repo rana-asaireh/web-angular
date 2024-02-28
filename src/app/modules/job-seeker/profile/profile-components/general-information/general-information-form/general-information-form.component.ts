@@ -68,6 +68,10 @@ export class GeneralInformationFormComponent implements OnInit {
 		type: 'text',
 		label: 'job_seeker.middle_name',
 		placeholder: 'job_seeker.middle_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
+		validation: { pattern: NAME_REGEX, min: 2, max: 50 },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
