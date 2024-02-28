@@ -322,6 +322,7 @@
         "add_new_name_button": "زر اضافة المزيد من {{name}} ",
         "add_new_name": "اضافة المزيد من {{name}}",
         "add_new_button_popover_content": "تستطيع اضافة {{name}} عند تعبئة كافة الحقول المطلوبة",
-        "your_download_will_start_in_a_few_seconds": "سيبدأ التنزيل خلال ثوانٍ قليلة..."
+        "your_download_will_start_in_a_few_seconds": "سيبدأ التنزيل خلال ثوانٍ قليلة...",
+        "summary_update_success": "تم تحديث الملخص بنجاح"
     }
 }
