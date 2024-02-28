@@ -295,6 +295,7 @@
         "joining_date_to" : "Joining Date To",
         "job_status":"Job Status",
         "site_manager_approval": "Site Manager approval status",
-        "employer": "Employer"
+        "employer": "Employer",
+        "offer_benefits_exported": "offer Benefits Exported"
     }
 }
