@@ -73,13 +73,7 @@ export class CandidateProfileComponent implements OnInit {
 		if (this.action) {
 			this.loadActionDetails();
 		}
-		this.loadWebsiteSettings();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
-			this.websiteSettings = websiteSettings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadActionDetails(): void {

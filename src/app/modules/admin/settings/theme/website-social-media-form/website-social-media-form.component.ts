@@ -6,7 +6,6 @@ import { TextBox } from '@shared/components/form-inputs/components/text-box/text
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { IMAGE_EXTENSIONS } from '@shared/constants/inputs';
 
@@ -75,28 +74,27 @@ export class WebsiteSocialMediaFormComponent implements OnInit, OnChanges {
 	}
 
 	ngOnChanges(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.siteTitle.value = settings.main_site_title;
-			this.siteKeywords.options = settings.site_keywords?.map((keyword: string, index: number) => {
-				return {
-					id: index,
-					value: keyword,
-					key: keyword,
-				};
-			});
+		const websiteSetting = this.websiteSettingsService.getWebsiteSettings();
+		this.siteTitle.value = websiteSetting.main_site_title;
+		this.siteKeywords.options = websiteSetting.site_keywords?.map((keyword: string, index: number) => {
+			return {
+				id: index,
+				value: keyword,
+				key: keyword,
+			};
+		});
 
-			this.siteDescription.value = settings.site_description;
-			this.sharingImage.value = settings.default_social_sharing_image;
-			this.formGroup = this.inputsGenerator.generateFormGroup([
-				this.siteTitle,
-				this.siteKeywords,
-				this.siteDescription,
-				this.sharingImage,
-			]);
-			Promise.resolve().then(() => {
-				this.formGroup.patchValue({ site_keywords: settings.site_keywords });
-				this.formGroup.controls.default_social_sharing_image.setValue(settings.default_social_sharing_image);
-			});
+		this.siteDescription.value = websiteSetting.site_description;
+		this.sharingImage.value = websiteSetting.default_social_sharing_image;
+		this.formGroup = this.inputsGenerator.generateFormGroup([
+			this.siteTitle,
+			this.siteKeywords,
+			this.siteDescription,
+			this.sharingImage,
+		]);
+		Promise.resolve().then(() => {
+			this.formGroup.patchValue({ site_keywords: websiteSetting.site_keywords });
+			this.formGroup.controls.default_social_sharing_image.setValue(websiteSetting.default_social_sharing_image);
 		});
 	}
 

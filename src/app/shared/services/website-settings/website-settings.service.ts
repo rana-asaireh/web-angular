@@ -36,6 +36,7 @@ export class WebsiteSettingsService {
 	getWebsiteSettings(): WebsiteSettings {
 		return this.websiteSettings;
 	}
+
 	loadWebsiteSettings(): Observable<WebsiteSettings> {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
 			map((data: any) => {

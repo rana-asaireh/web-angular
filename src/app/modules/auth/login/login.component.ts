@@ -84,13 +84,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.websiteSettingsService.callGetWebsiteSettingsAPI().subscribe((result: WebsiteSettings) => {
-			this.websiteSettings = result;
-			this.isDefaultAuthVisible =
-				result.login_and_signup_section_visibility ||
-				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
-			this.loadLoginProviders();
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isDefaultAuthVisible =
+			this.websiteSettings.login_and_signup_section_visibility ||
+			this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+		this.loadLoginProviders();
 	}
 
 	ngOnDestroy(): void {
