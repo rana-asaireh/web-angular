@@ -26,7 +26,6 @@ export class AppComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.readLanguageFromUrl();
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
 	}
@@ -42,6 +41,7 @@ export class AppComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
+			this.currentUserService.websiteSettings = settings;
 			this.currentUserService.defaultLanguage = settings.default_language;
 			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 			if (settings.head_scripts) {
@@ -61,6 +61,7 @@ export class AppComponent implements OnInit {
 				this.inactivityService.clickListening(settings.token_expiry_time);
 				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
 			}
+			this.readLanguageFromUrl();
 			this.router.initialNavigation();
 		});
 	}

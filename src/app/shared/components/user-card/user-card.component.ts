@@ -71,7 +71,8 @@ export class UserCardComponent implements OnInit {
 				this.userLogoLoadingError = false;
 			}
 		});
-		this.loadWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.checkIfCanShowJobseekerViewButton();
 	}
 
 	initializeSwitch(): void {
@@ -85,13 +86,6 @@ export class UserCardComponent implements OnInit {
 				isSwitch: true,
 			},
 		};
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-			this.checkIfCanShowJobseekerViewButton();
-		});
 	}
 
 	checkIfCanShowJobseekerViewButton(): void {

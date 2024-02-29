@@ -7,7 +7,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { WebsiteSettingsService } from '../website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import {
 	ADMIN_ROLES,
@@ -34,7 +33,6 @@ export class CurrentUserService {
 	currentLanguage$ = this.currentLanguage.asObservable();
 	headObserver: MutationObserver | null = null;
 	isDynamicRegistrationForm = false;
-	websiteSettingsService: WebsiteSettingsService | null = null;
 	defaultLanguage = '';
 	websiteSettings!: WebsiteSettings;
 
@@ -44,15 +42,7 @@ export class CurrentUserService {
 		private injector: Injector,
 		private http: HttpClient,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
-	) {
-		setTimeout(() => {
-			this.websiteSettingsService = this.injector.get(WebsiteSettingsService);
-			this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-				this.websiteSettings = settings;
-				this.defaultLanguage = settings.default_language;
-			});
-		});
-	}
+	) {}
 
 	switchPreferredLanguage(lang: string): void {
 		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
