@@ -32,12 +32,14 @@ export class UserCardComponent implements OnInit {
 	isJobseekerViewShown = false;
 	USER_TYPES = USER_TYPES;
 	userSwitch!: DynamicInput;
+
 	constructor(
 		public currentUserService: CurrentUserService,
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
 	) {}
+
 	ngOnInit(): void {
 		// Todo:: example to be removed
 		this.initializeSwitch();
@@ -124,11 +126,16 @@ export class UserCardComponent implements OnInit {
 	switchUser(): void {
 		this.authService.toggleUser().subscribe();
 	}
+
 	dropDownButtonClicked(dropdown: NgbDropdown): void {
 		if (document.documentElement.clientWidth > BREAK_POINTS.lg) {
 			dropdown.open();
 		} else {
 			this.showUserDrawer = true;
 		}
+	}
+
+	viewProfile(): void {
+		this.router.navigateByUrl(`/job-seeker/profile`);
 	}
 }

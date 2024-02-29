@@ -41,7 +41,7 @@
 			<hyr-date [date]="jobSeekerData.created_at" formatType="date"></hyr-date>
 		</span>
 		<span *ngIf="jobSeekerData.last_login_date" class="fs-14">
-			{{ 'job_seeker.last_seen_key' | translate }}:
+			{{ 'job_seeker.last_seen_v1' | translate }}:
 			<hyr-date [date]="jobSeekerData.last_login_date" formatType="date"></hyr-date>
 		</span>
 		<span class="bg-light-blue-200 fs-13 px-2 py-1 rounded text-body" *ngIf="jobSeekerData.uploaded_by">

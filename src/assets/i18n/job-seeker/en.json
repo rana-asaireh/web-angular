@@ -163,7 +163,7 @@
         "ai_powered_cv_download": "Download AI Powered CV",
         "ai_powered_cv_generate": "Generate AI Powered CV",
         "registration_date_key": "Registration Date",
-        "last_seen_key": "Last Seen",
+        "last_seen_v1": "Last Seen",
         "reference": "Reference Id:",
         "summary": "Summary",
         "tags": "#Tags",
