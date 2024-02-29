@@ -2,9 +2,7 @@
 	<ng-template #headerTemplate>
 		<div class="d-flex justify-content-between gap-2 w-100">
 			<div class="d-flex flex-column row-gap-1">
-				<div class="d-flex align-items-center">
-					<div>{{ '#' + jobPostItem.job_post_number }}</div>
-				</div>
+				<hyr-job-post-number [jobPostNumber]="jobPostItem?.job_post_number"></hyr-job-post-number>
 				<div
 					class="font-weight-bold text-heading text-truncate title"
 					[ngbTooltip]="jobPostItem?.translations?.[currentUserLanguage]?.title || jobPostItem.basic_details?.title"

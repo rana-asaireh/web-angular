@@ -1,10 +1,7 @@
 <div class="d-flex flex-column w-100 mb-4 text-left text-wrap" *ngIf="sharedOffers">
 	<div class="d-flex justify-content-between align-items-end flex-wrap mb-1 ml-1 no-gutters">
 		<div class="col-12 col-lg-8">
-			<div class="d-flex text-color">
-				<span>#</span>
-				{{ sharedOffers.job_post_number }}
-			</div>
+			<hyr-job-post-number [jobPostNumber]="sharedOffers.job_post_number"></hyr-job-post-number>
 			<div class="my-1 font-weight-bolder fs-18">
 				<span
 					class="text-primary text-truncate-one-line text-wrap fit-width-content"

@@ -159,6 +159,7 @@ import { NoDataAvailableComponent } from './components/hyr-ui/components/no-data
 import { FiltersV2Component } from './components/hyr-ui/components/filters-v2/filters-v2.component';
 import { SearchSchemaBuilderComponent } from './components/hyr-ui/components/search-schema-builder/search-schema-builder.component';
 import { PictureModalComponent } from './components/picture-modal/picture-modal.component';
+import { JobPostNumberComponent } from './components/hyr-ui/components/job-post-number/job-post-number.component';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -307,6 +308,7 @@ const components = [
 	SearchSchemaBuilderComponent,
 	PluralTranslatePipe,
 	PictureModalComponent,
+	JobPostNumberComponent,
 ];
 
 @NgModule({
