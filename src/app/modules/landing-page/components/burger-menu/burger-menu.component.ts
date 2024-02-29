@@ -37,13 +37,7 @@ export class BurgerMenuComponent implements OnInit {
 	ngOnInit(): void {
 		this.generateMenuLinksObject();
 		this.userInit();
-		this.loadWebsiteSettings();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	/*

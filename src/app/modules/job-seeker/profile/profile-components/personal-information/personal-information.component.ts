@@ -45,9 +45,7 @@ export class PersonalInformationComponent extends ProfileBaseComponent implement
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

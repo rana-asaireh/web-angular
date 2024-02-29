@@ -117,15 +117,15 @@ export class WebsiteSettingsService {
 		return this.hiddenFields.includes(camelCase(field));
 	}
 
-	isAllSharingOptionsOff(data: any): boolean {
-		if (data?.social_media) {
+	isAllSharingOptionsOff(): boolean {
+		if (this.websiteSettings?.social_media) {
 			const {
 				show_facebook_icon,
 				show_twitter_icon,
 				show_whatsapp_icon,
 				show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
 				show_email_icon,
-			} = data.social_media;
+			} = this.websiteSettings?.social_media;
 			if (
 				!show_facebook_icon &&
 				!show_twitter_icon &&

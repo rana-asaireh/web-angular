@@ -20,13 +20,7 @@ export class LoginBarComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-		this.loadWebsiteSettings();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.isSignUpShown = data?.login_and_signup_section_visibility;
-			this.websiteSettings = data;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isSignUpShown = this.websiteSettings?.login_and_signup_section_visibility;
 	}
 }

@@ -55,7 +55,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 		this.getJobPostingProviders();
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.socialMediaSettings = websiteSettings.social_media;
-		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(websiteSettings);
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 	}
 
 	getJobPostingProviders(): void {
