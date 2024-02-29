@@ -2,10 +2,20 @@
 .col-border-seperator {
 	border-right: 1px solid $border-color;
 }
-
+:host-context([dir='rtl']) {
+	.col-border-seperator {
+		border-left: 1px solid $border-color;
+		border-right: 0;
+	}
+}
 @media (max-width: $md) {
 	.col-border-seperator {
-		border-right: 0px !important;
+		border-right: 0 !important;
 		border-bottom: 1px solid $border-color;
+	}
+	:host-context([dir='rtl']) {
+		.col-border-seperator {
+			border-left: 0 !important;
+		}
 	}
 }
