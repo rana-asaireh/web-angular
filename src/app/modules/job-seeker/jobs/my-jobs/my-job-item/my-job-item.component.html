@@ -68,6 +68,8 @@
 					icon="cancel"
 					classes="btn-outline-danger btn-sm "
 					class="mr-md-2 mb-2 mb-md-0"
+					[loading]="isWithdrawButtonLoading"
+					[disabled]="isWithdrawButtonLoading"
 					*ngIf="this.jobItem?.current_stage?.stage?.order === 1"
 					(clicked)="withdrawJobApplication()"
 				></hyr-button>
