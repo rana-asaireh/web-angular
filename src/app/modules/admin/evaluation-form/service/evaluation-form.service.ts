@@ -85,14 +85,16 @@ export class EvaluationFormService {
 				key: 'interviewers',
 				label: 'talent_acquisition.interviewers',
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: interviewers.map(interviewer => {
-					return {
-						_id: interviewer.interviewer._id,
-						option:
-							interviewer?.interviewer?.full_name ||
-							`${interviewer.interviewer.first_name} ${interviewer.interviewer.last_name}`,
-					};
-				}),
+				options: interviewers
+					.filter(interviewer => !interviewer?.listener)
+					.map(interviewer => {
+						return {
+							_id: interviewer.interviewer._id,
+							option:
+								interviewer?.interviewer?.full_name ||
+								`${interviewer.interviewer.first_name} ${interviewer.interviewer.last_name}`,
+						};
+					}),
 				validations: { exists: true },
 				config: { multiple: true },
 			},

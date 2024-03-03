@@ -78,6 +78,7 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 
 	prepareAllEvaluationResultsArray(): void {
 		this.allEvaluationResults = [];
+		this.averageScore = 0;
 		this.evaluationResults.forEach(evaluationResult => {
 			this.allEvaluationResults.push(evaluationResult);
 			this.averageScore += evaluationResult.score;
