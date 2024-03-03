@@ -53,9 +53,10 @@
 			<ng-template #headerTemplate>
 				<div class="d-flex align-items-baseline align-items-xl-center no-gutters w-100 gap-2">
 					<div
-						class="d-flex flex-wrap flex-sm-nowrap align-items-baseline align-items-xl-center col-xl row-gap-1"
+						class="d-flex flex-wrap flex-sm-nowrap align-items-baseline align-items-xl-center col-xl gap-1"
 					>
-						<div class="d-flex text-color mr-1"><span>#</span>{{ jobPost?.job_post_number }}</div>
+						<hyr-job-post-number [jobPostNumber]="jobPost?.job_post_number"></hyr-job-post-number>
+
 						<div class="fs-17 w-100 text-capitalize text-left font-weight-bold">
 							<span
 								class="text-truncate-sm-one-line tooltip-sm-none word-break-all fit-width-content"

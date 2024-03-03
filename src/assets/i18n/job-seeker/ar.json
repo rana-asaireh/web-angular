@@ -164,7 +164,7 @@
         "ai_powered_cv_download": "تنزيل السيرة الذاتية المدعمة بالذكاء الاصطناعي",
         "ai_powered_cv_generate": "انشاء السيرة الذاتية المدعمة بالذكاء الاصطناعي",
         "registration_date": "تاريخ التسجيل",
-        "last_seen_key": "اخر ظهور",
+        "last_seen_v1": "آخر ظهور",
         "reference": "الرقم المرجعي:",
         "summary": "ملخص",
         "tags": "# العلامات",
@@ -324,6 +324,7 @@
         "start_assessment": "ابدء الاختبار",
         "assessment_started_successfully": "بدأ الاختبار بنجاح",
         "question_submitted_successfully": "تم إرسال السؤال بنجاح",
-        "summary_update_success": "تم تحديث الملخص بنجاح"
+        "summary_update_success": "تم تحديث الملخص بنجاح",
+        "registration_date_key": "تاريخ التسجيل"
     }
 }

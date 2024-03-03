@@ -141,9 +141,9 @@
 		class="d-flex flex-row align-items-center px-0 py-2"
 		[ngClass]="actionsClass"
 		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
-		[routerLink]="currentUserService.getUserDefaultPage()"
+		(click)="viewProfile()"
 	>
-		<i class="ri-briefcase-4-fill fs-16 px-2 py-2" [ngClass]="iconClass"></i>
+		<i class="ri-user-2-fill fs-16 px-2 py-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 px-2">{{ 'others.profile' | translate }}</span>
 	</button>
 	<button

@@ -1,25 +1,29 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { AssessmentSubmission } from '@shared/models/assessment.model';
 import { TIME_ZONES } from '@shared/constants/general';
 import { SUBMISSION_STATUS } from '@shared/constants/stages';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AssessmentHistoryModalComponent } from '../assessment-history-modal/assessment-history-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-assessment-details',
 	templateUrl: './assessment-details.component.html',
 	styleUrls: ['./assessment-details.component.scss'],
 })
-export class AssessmentDetailsComponent {
+export class AssessmentDetailsComponent implements OnInit {
 	@Input() assessment?: AssessmentSubmission;
 	@Input() assessmentSubmissionHistory?: AssessmentSubmission[];
 	isResultCollapsed = true;
 	TIME_ZONES = TIME_ZONES;
 	SUBMISSION_STATUS = SUBMISSION_STATUS;
+	reason: string | undefined;
 
-	constructor(private modalService: NgbModal, private translateService: TranslateService) {}
+	constructor(private modalService: NgbModal) {}
+
+	ngOnInit(): void {
+		this.reason = this.assessment?.response?.reason;
+	}
 
 	getActionClass(): string {
 		switch (this.assessment?.status) {
@@ -61,11 +65,8 @@ export class AssessmentDetailsComponent {
 
 	openReasonModal(): void {
 		const modalReference = this.modalService.open(ModalComponent);
-		modalReference.componentInstance.modalSchema = {
-			title: this.translateService.instant('talent_acquisition.reason_v2'),
-			isSubmitButtonShown: false,
-		};
-
-		modalReference.componentInstance.body = this.assessment?.response?.reason;
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.reason_v2';
+		modalReference.componentInstance.body = this.reason;
 	}
 }
