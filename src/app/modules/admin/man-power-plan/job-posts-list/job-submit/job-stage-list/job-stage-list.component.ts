@@ -138,7 +138,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 			}
 		}
 		if (changes.stageClone?.currentValue || changes.stageList?.currentValue) {
-			if (this.stageTemplateEnabled) {
+			if (this.stageTemplateEnabled && this.stageTemplate) {
 				this.loadStages(this.stageTemplate || '', false);
 			} else {
 				this.initializeStageListAndStagesDropdown(this.isCopy);
