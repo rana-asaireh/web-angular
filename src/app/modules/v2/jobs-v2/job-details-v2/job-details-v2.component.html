@@ -18,9 +18,13 @@
 							[clickable]="false"
 						></hyr-logo>
 					</div>
-					<div *ngIf="jobDetails?.job_post_number" class="d-flex text-color mt-2">
-						<span>#</span><span>{{ jobDetails?.job_post_number }}</span>
+					<div class="mt-2">
+						<hyr-job-post-number
+							*ngIf="jobDetails?.job_post_number"
+							[jobPostNumber]="jobDetails?.job_post_number"
+						></hyr-job-post-number>
 					</div>
+
 					<div
 						class="mb-2 text-color fs-24 text-wrap"
 						[ngbTooltip]="jobDetails?.translations?.[currentUserLanguage]?.title || jobDetails?.basic_details?.title"

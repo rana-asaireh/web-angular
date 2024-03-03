@@ -3,7 +3,7 @@
 	<hyr-primary-card-wrapper>
 		<ng-template #headerTemplate>
 			<div class="d-flex flex-column col-8 px-0">
-				<div class="d-flex text-color"><span>#</span>{{ jobPost?.job_post_number }}</div>
+				<hyr-job-post-number [jobPostNumber]="jobPost?.job_post_number"></hyr-job-post-number>
 				<span
 					[ngbTooltip]="jobPost?.translations?.[currentUserLanguage]?.title || jobPost?.basic_details?.title"
 					class="text-capitalize text-truncate-one-line fit-width-content"
