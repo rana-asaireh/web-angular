@@ -128,10 +128,6 @@ export class LeftNavComponent implements OnInit {
 		this.activeSection = section;
 	}
 
-	logout(): void {
-		this.currentUserService.logoutAndRedirect();
-	}
-
 	subNavMouseleave(): void {
 		this.subNavMouseleaveTimer = setTimeout(() => {
 			this.isMenuCollapsed = true;

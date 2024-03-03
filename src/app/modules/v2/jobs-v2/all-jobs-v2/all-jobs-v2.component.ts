@@ -20,7 +20,7 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 export class AllJobsV2Component implements OnInit {
 	jobPosts!: JobPosts;
 	params = {};
-	webSiteSettings!: WebsiteSettings;
+	websiteSettings!: WebsiteSettings;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
 	allJobsSchema = [...allJobsSchema];
@@ -35,8 +35,7 @@ export class AllJobsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.webSiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		console.log(this.webSiteSettings);
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getJobsList(this.paginationService.pagination.page);

@@ -9,7 +9,6 @@ import { Observable } from 'rxjs';
 export class MyJobsGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		console.log(this.websiteSettingsService.getWebsiteSettings()?.hide_my_jobs_from_candidate_side);
 		return !!!this.websiteSettingsService.getWebsiteSettings()?.hide_my_jobs_from_candidate_side;
 	}
 }

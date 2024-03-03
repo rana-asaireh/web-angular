@@ -61,7 +61,9 @@ export class BurgerMenuComponent implements OnInit {
 
 	logout(): void {
 		this.currentUserService.removeUserData();
-		this.router.navigateByUrl('/auth');
+		this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
+			this.router.navigateByUrl('/auth');
+		});
 	}
 
 	userInit(): void {

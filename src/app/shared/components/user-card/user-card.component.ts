@@ -107,7 +107,9 @@ export class UserCardComponent implements OnInit {
 		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
 			this.authService.uaePassLogout(this.websiteSettings);
 		} else {
-			this.router.navigateByUrl('/auth');
+			this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
+				this.router.navigateByUrl('/auth');
+			});
 		}
 	}
 

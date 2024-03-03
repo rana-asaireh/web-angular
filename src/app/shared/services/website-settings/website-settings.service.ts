@@ -46,7 +46,6 @@ export class WebsiteSettingsService {
 							upperCase(this.currentUserService.getCurrentLanguage())
 						].name;
 				}
-
 				this.hiddenFields = data.hidden_fields;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
 				this.propagateWebsiteObservable(data);
@@ -60,6 +59,8 @@ export class WebsiteSettingsService {
 				this.setTitleAndIcon(data);
 				this.updateMetaTags(data);
 				this.websiteSettings = data;
+				this.currentUserService.websiteSettings = data;
+				this.currentUserService.defaultLanguage = data.default_language;
 				return data;
 			}),
 		);

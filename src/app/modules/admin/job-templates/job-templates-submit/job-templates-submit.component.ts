@@ -51,9 +51,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getDictionaryDefaultLanguage();
 		this.id = this.route.snapshot.params.id;
-		if (!this.id) {
-			this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-		}
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	getDictionaryDefaultLanguage(): void {

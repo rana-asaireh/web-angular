@@ -41,8 +41,6 @@ export class AppComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.loadWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
-			this.currentUserService.websiteSettings = settings;
-			this.currentUserService.defaultLanguage = settings.default_language;
 			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 			if (settings.head_scripts) {
 				const fragment = document.createRange().createContextualFragment(settings.head_scripts);
