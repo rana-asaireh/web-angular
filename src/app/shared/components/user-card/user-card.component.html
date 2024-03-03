@@ -57,8 +57,8 @@
 	<ng-container
 		[ngTemplateOutlet]="userInfo"
 		[ngTemplateOutletContext]="{
-			containerClass: 'col text-right d-none d-lg-block',
-			nameClass: 'text-dark fs-14',
+			containerClass: 'col text-right d-none d-lg-block menu',
+			nameClass: 'gray-text fs-14',
 			roleClass: 'fs-14 text-secondary'
 		}"
 	></ng-container>
@@ -72,7 +72,7 @@
 		class="d-lg-inline-block d-none"
 		ngbDropdown
 		#dropdown="ngbDropdown"
-		[placement]="document.dir === 'ltr' ? 'bottom-end' : 'bottom-start'"
+		[placement]="['bottom-end', 'bottom-start']"
 	>
 		<button class="btn btn-link mr-2 drop" id="userDropdown" ngbDropdownToggle></button>
 		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="userDropdown">

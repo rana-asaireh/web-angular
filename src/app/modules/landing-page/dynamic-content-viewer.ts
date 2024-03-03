@@ -92,6 +92,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 			this.handleAlpha();
 		});
 		this.compileCustomJavascript();
+		this.addMaterialIconCDN();
 	}
 
 	compileCustomJavascript(): void {
@@ -122,6 +123,14 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		});
 	}
 
+	addMaterialIconCDN() {
+		const linkTag = document?.createElement('link');
+		linkTag.href = 'https://fonts.googleapis.com/icon?family=Material+Icons';
+		linkTag.rel = 'stylesheet';
+		linkTag.id = 'materialIconCdn';
+		document.head.appendChild(linkTag);
+	}
+
 	ngDoCheck(): void {
 		this.embeddedComponents.forEach(comp => comp.changeDetectorRef.detectChanges());
 	}
@@ -130,5 +139,9 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		// destroy these components else there will be memory leaks
 		this.embeddedComponents.forEach(comp => comp.destroy());
 		this.embeddedComponents.length = 0;
+		const materialIconCdn = document.getElementById('materialIconCdn');
+		if (materialIconCdn) {
+			document.head.removeChild(materialIconCdn);
+		}
 	}
 }

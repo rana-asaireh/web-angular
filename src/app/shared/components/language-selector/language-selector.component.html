@@ -2,7 +2,7 @@
 	<div class="d-flex flex-column justify-content-center position-relative">
 		<div
 			ngbDropdown
-			class="d-inline-block dropdown-container language-switch-btn-container"
+			class="d-inline-block dropdown-container language-switch-btn-container language-switch"
 			#myDrop="ngbDropdown"
 			(mouseover)="myDrop.open()"
 			(mouseout)="myDrop.close()"
@@ -10,11 +10,13 @@
 			*ngIf="selectorType === 'dropdown'"
 		>
 			<button
-				class="btn btn-outline-dark no-rtl"
+				class="btn no-rtl"
 				id="languageDropdown"
-				[ngClass]="document.dir === 'ltr' ? 'pr-2' : 'pl-2'"
+				[ngClass]="[document.dir === 'ltr' ? 'pr-2' : 'pl-2', !isOnLandingPage ? 'btn-outline-dark' : '']"
 			>
-				<span>{{ 'others.' + currentLang | translate }}<i class="ri-arrow-drop-down-fill"></i></span>
+				<span class="gray-text"
+					>{{ 'others.' + currentLang | translate }}<i class="ri-arrow-drop-down-fill"></i
+				></span>
 			</button>
 			<div ngbDropdownMenu class="w-100" aria-labelledby="languageDropdown">
 				<button
@@ -32,19 +34,21 @@
 			[ngClass]="[showTwoButtons ? 'mr-2 mr-md-5' : '']"
 		>
 			<hyr-button
-				type="btn-outline-dark"
+				[type]="isOnLandingPage ? 'btn-unstyled' : 'btn-outline-dark'"
 				[label]="allLanguagesNamesTypes?.[languages.EN.toUpperCase()]?.[matchTextType()]"
 				[disabled]="getNotSelectedLanguage() === languages.AR"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+				class="language-button"
 			>
 			</hyr-button>
 			<hyr-button
-				type="btn-outline-dark"
+				[type]="isOnLandingPage ? 'btn-unstyled' : 'btn-outline-dark'"
 				[label]="allLanguagesNamesTypes?.[languages.AR.toUpperCase()]?.[matchTextType()]"
 				[disabled]="getNotSelectedLanguage() === languages.EN"
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
+				class="language-button"
 			>
 			</hyr-button>
 		</div>

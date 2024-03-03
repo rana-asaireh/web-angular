@@ -204,3 +204,9 @@ html {
 .btn:hover:not(.disabled) {
 	box-shadow: none !important;
 }
+
+span,
+i,
+div {
+	font-weight: normal;
+}
