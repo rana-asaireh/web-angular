@@ -296,6 +296,6 @@
         "job_status":"Job Status",
         "site_manager_approval": "Site Manager approval status",
         "employer": "Employer",
-        "offer_benefits_exported": "offer Benefits Exported"
+        "offer_benefits_exported": "Exported offer Benefits"
     }
 }
