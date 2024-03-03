@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { InterviewGETModel } from '@shared/models/interview.model';
@@ -9,7 +9,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './interview-action-details.component.html',
 	styleUrls: ['./interview-action-details.component.scss'],
 })
-export class InterviewActionDetailsComponent implements OnInit {
+export class InterviewActionDetailsComponent implements OnInit, OnChanges {
 	@Input() interview!: InterviewGETModel;
 	isAdmin = false;
 	acceptedMessage = '';
@@ -23,8 +23,12 @@ export class InterviewActionDetailsComponent implements OnInit {
 			this.currentUserService.isRecruiter() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_VIEW_JOB_APPLICATION) ||
 			this.currentUserService.isSiteEmployer();
+	}
 
-		this.setupMessages();
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.interview?.currentValue) {
+			this.setupMessages();
+		}
 	}
 
 	setupMessages(): void {
