@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { camelCase, upperCase } from '@shared/utilities/string';
@@ -16,8 +16,6 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 	providedIn: 'root',
 })
 export class WebsiteSettingsService {
-	private websiteSettingsObservable = new BehaviorSubject<any>({});
-	websiteSettingsObservable$ = this.websiteSettingsObservable.asObservable();
 	hiddenFields: string[] = [];
 	private websiteSettings!: WebsiteSettings;
 
@@ -48,7 +46,6 @@ export class WebsiteSettingsService {
 				}
 				this.hiddenFields = data.hidden_fields;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
-				this.propagateWebsiteObservable(data);
 				this.updateTheme({
 					logo: data.logo,
 					primary_color: data.primary_color,
@@ -78,10 +75,6 @@ export class WebsiteSettingsService {
 				return data;
 			}),
 		);
-	}
-
-	propagateWebsiteObservable(websiteData: WebsiteSettings): void {
-		this.websiteSettingsObservable.next(websiteData);
 	}
 
 	updateMetaTags(websiteSettings: WebsiteSettings): void {
