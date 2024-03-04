@@ -135,7 +135,7 @@ export class UserCardComponent implements OnInit {
 		}
 	}
 
-	viewProfile(): void {
-		this.router.navigateByUrl(`/job-seeker/profile`);
+	redirectUserToDefaultPage(): void {
+		this.router.navigateByUrl(this.currentUserService.getUserDefaultPage());
 	}
 }

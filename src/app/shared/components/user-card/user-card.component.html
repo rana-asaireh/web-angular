@@ -131,7 +131,7 @@
 		class="d-flex flex-row align-items-center px-0 py-2"
 		[ngClass]="actionsClass"
 		*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
-		[routerLink]="currentUserService.getUserDefaultPage()"
+		(click)="redirectUserToDefaultPage()"
 	>
 		<i class="ri-home-3-line fs-16 px-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 px-2">{{ 'others.to_the_system' | translate }}</span>
@@ -141,7 +141,7 @@
 		class="d-flex flex-row align-items-center px-0 py-2"
 		[ngClass]="actionsClass"
 		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
-		(click)="viewProfile()"
+		(click)="redirectUserToDefaultPage()"
 	>
 		<i class="ri-user-2-fill fs-16 px-2 py-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 px-2">{{ 'others.profile' | translate }}</span>
