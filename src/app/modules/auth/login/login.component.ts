@@ -371,10 +371,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 			data.userData.qr_code ||
 			(data.userData.user.multi_factor_authentication_enabled &&
 				!this.websiteSettings.enable_multi_factor_authentication_through_email) ||
-			(this.websiteSettings.enable_multi_factor_authentication_through_email &&
-				this.websiteSettings?.multi_factor_authentication_excluded_users?.findIndex(
-					item => item?.user?.email === data?.userData?.user?.email,
-				) === -1)
+			data.userData?.user?.check_mfa
 		) {
 			this.openMfaModal(data);
 			return true;
