@@ -107,7 +107,13 @@ export class InterviewSlotDetailsComponent implements OnChanges {
 			.sort((slot1, slot2) => new Date(slot1.time).getTime() - new Date(slot2.time).getTime())
 			.forEach(item => {
 				rows.push([
-					UTCToTimezone(item.time.toString(), interview.timezone || '', this.localizedDatePipe),
+					UTCToTimezone(
+						item.time.toString(),
+						interview.timezone
+							? this.translateService.instant(`interview.timezone.${interview.timezone}`)
+							: '',
+						this.localizedDatePipe,
+					),
 					this.getApplicationLink(item),
 				]);
 			});
