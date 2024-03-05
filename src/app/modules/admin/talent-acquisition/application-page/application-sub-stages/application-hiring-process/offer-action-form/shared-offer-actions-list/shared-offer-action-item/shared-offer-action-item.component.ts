@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { apiPaths } from '@shared/api-paths';
 import { AcceptOfferModalComponent } from '@shared/components/accept-offer-modal/accept-offer-modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { ADMIN_ROLES } from '@shared/constants/roles';
@@ -9,9 +8,10 @@ import { JobOffers, SharedOffersModel } from '@shared/models/shared-offers.model
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
-import { downloadFile } from '@shared/utilities/download-file';
+import { viewFile } from '@shared/utilities/download-file';
 import { ApplicationDetailService } from '../../../../../application-detail.service';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-shared-offer-action-item',
@@ -49,6 +49,8 @@ export class SharedOfferActionItemComponent implements OnInit {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private currentUserService: CurrentUserService,
+		private router: Router,
+		private route: ActivatedRoute,
 	) {}
 
 	ngOnInit(): void {
@@ -73,7 +75,7 @@ export class SharedOfferActionItemComponent implements OnInit {
 	}
 
 	previewOffer(fileName: string): void {
-		downloadFile(apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName)), fileName);
+		viewFile(fileName, this.route, this.router);
 	}
 
 	acceptOffer(

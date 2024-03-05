@@ -446,6 +446,7 @@ export const apiPaths = {
 			createRoutingDoc: `${environment.apiPath}/routing-docs`,
 			updateRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
 			deleteRoutingDoc: `${environment.apiPath}/routing-docs/{id}`,
+			createOfferBenefits: `${environment.apiPath}/job-offer/{id}/offer-benefits`,
 		},
 		alertTemplates: {
 			getAll: `${environment.apiPath}/email-templates/`,
@@ -519,6 +520,8 @@ export const apiPaths = {
 			getApplicationOffers: environment.apiPath + '/job-offer/{id}',
 			submitEvaluation: `${environment.apiPath}/interviews/{id}/evaluation`,
 			evaluationResults: `${environment.apiPath}/interviews/{id}/evaluation`,
+			getEvaluationHistory: `${environment.apiPath}/interviews/{interview_id}/evaluation-archive`,
+			refillEvaluations: `${environment.apiPath}/interviews/{interview_id}/refill-evaluation`,
 			acceptRejectInterview: `${environment.apiPath}/interviews/{id}/accept-reject`,
 			shareInterviewWithApprovers: `${environment.apiPath}/interviews/{id}/share-with-approvers`,
 			rescheduleInterviewAction: `${environment.apiPath}/interviews/{id}/reschedule-action`,
