@@ -10,6 +10,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { SocketService } from '@shared/services/socket/socket.service';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -36,6 +37,7 @@ export class UserCardComponent implements OnInit {
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private socketService: SocketService,
 	) {}
 
 	ngOnInit(): void {
@@ -110,6 +112,7 @@ export class UserCardComponent implements OnInit {
 	logout(): void {
 		const user = this.currentUserService.getUserData();
 		this.currentUserService.removeUserData();
+		this.socketService.disconnectSocket();
 		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
 			this.authService.uaePassLogout(this.websiteSettings);
 		} else {
