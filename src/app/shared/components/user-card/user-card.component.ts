@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { User } from '@shared/models/user.model';
 import { properCase, removeNonWord } from '../../utilities/string';
-import { Router } from '@angular/router';
+import { PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -32,6 +32,9 @@ export class UserCardComponent implements OnInit {
 	isJobseekerViewShown = false;
 	USER_TYPES = USER_TYPES;
 	userSwitch!: DynamicInput;
+	isAdminOnSystem = false;
+	isJobseekerOnSystemOrRegistration = false;
+	isUserOnSettingsPage = false;
 
 	constructor(
 		public currentUserService: CurrentUserService,
@@ -43,6 +46,7 @@ export class UserCardComponent implements OnInit {
 	ngOnInit(): void {
 		// Todo:: example to be removed
 		this.initializeSwitch();
+		this.checkCurrentUserPath();
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
 			this.user = userData.user;
@@ -78,6 +82,20 @@ export class UserCardComponent implements OnInit {
 			}
 		});
 		this.loadWebsiteSettings();
+
+		this.router.events.subscribe(() => {
+			this.checkCurrentUserPath();
+		});
+	}
+
+	checkCurrentUserPath(): void {
+		const tree: UrlTree = this.router.parseUrl(this.router.url);
+		const segmentsGroup: UrlSegmentGroup = tree?.root?.children?.[PRIMARY_OUTLET];
+		const segments: UrlSegment[] = segmentsGroup?.segments;
+		const path = segments?.[0]?.path;
+		this.isAdminOnSystem = path === 'admin';
+		this.isJobseekerOnSystemOrRegistration = ['job-seeker', 'auth'].includes(path);
+		this.isUserOnSettingsPage = path === 'user-settings';
 	}
 
 	initializeSwitch(): void {

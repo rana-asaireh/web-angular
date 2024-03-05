@@ -130,7 +130,7 @@
 		ngbDropdownItem
 		class="d-flex flex-row align-items-center px-0 py-2"
 		[ngClass]="actionsClass"
-		*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER"
+		*ngIf="currentUserService.getUserType() !== userTypes.JOB_SEEKER && !isAdminOnSystem"
 		(click)="redirectUserToDefaultPage()"
 	>
 		<i class="ri-home-3-line fs-16 px-2" [ngClass]="iconClass"></i>
@@ -140,17 +140,20 @@
 		ngbDropdownItem
 		class="d-flex flex-row align-items-center px-0 py-2"
 		[ngClass]="actionsClass"
-		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER"
+		*ngIf="currentUserService.getUserType() === userTypes.JOB_SEEKER && !isJobseekerOnSystemOrRegistration"
 		(click)="redirectUserToDefaultPage()"
 	>
-		<i class="ri-user-2-fill fs-16 px-2 py-2" [ngClass]="iconClass"></i>
+		<i class="ri-user-2-fill fs-16 px-2" [ngClass]="iconClass"></i>
 		<span class="fs-16 px-2">{{ 'others.profile' | translate }}</span>
 	</button>
 	<button
 		ngbDropdownItem
 		class="d-flex flex-row align-items-center px-0 py-2"
 		[ngClass]="actionsClass"
-		*ngIf="currentUserService.isProfileCompleted() || currentUserService.getUserType() !== userTypes.JOB_SEEKER"
+		*ngIf="
+			(currentUserService.isProfileCompleted() || currentUserService.getUserType() !== userTypes.JOB_SEEKER) &&
+			!isUserOnSettingsPage
+		"
 		routerLink="/user-settings/change-password"
 	>
 		<i class="ri-settings-4-line fs-16 px-2" [ngClass]="iconClass"></i>
