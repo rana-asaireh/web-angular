@@ -30,7 +30,6 @@ import spacetime from 'spacetime';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { getClickableLink } from '@shared/utilities/interview-utils';
 import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
-import { apiPaths } from '@shared/api-paths';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
@@ -390,7 +389,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	getCv(): void {
 		let fileKey = '';
-		let file = '';
 		const cvs = this.interview?.jobseeker?.cvs;
 		const defaultCv = cvs.find(item => item.default);
 		if (defaultCv) {
@@ -398,7 +396,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		} else if (cvs?.[0]) {
 			fileKey = cvs[0]?.file;
 		}
-		file = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
@@ -406,7 +403,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else {
-			viewFile(file, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		}
 	}
 
