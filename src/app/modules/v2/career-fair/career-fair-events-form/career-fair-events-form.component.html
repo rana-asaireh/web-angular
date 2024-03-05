@@ -5,7 +5,13 @@
 <div class="w-100 bg-white">
 	<div class="d-flex flex-wrap border-bottom p-3">
 		<div class="col-12 border-bottom mb-2 d-flex align-items-center">
-			<hyr-dynamic-input-painter class="w-100" [inputData]="imageInput" [formGroup]="formGroup">
+			<hyr-dynamic-input-painter
+				class="w-100"
+				[inputData]="imageInput"
+				[formGroup]="formGroup"
+				(uploadStarted)="uploadStatus({ isUploading: true })"
+				(uploadEnded)="uploadStatus({ isUploading: false })"
+			>
 			</hyr-dynamic-input-painter>
 		</div>
 		<hyr-dynamic-input-painter
@@ -58,6 +64,7 @@
 			classes="btn-primary"
 			(clicked)="saveEvent()"
 			type="button"
+			[disabled]="isUploading"
 		></hyr-button>
 	</div>
 </div>
