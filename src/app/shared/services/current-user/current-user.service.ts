@@ -309,7 +309,7 @@ export class CurrentUserService {
 		);
 	}
 
-	getUserDefaultPage(): string {
+	getUserDefaultPage(switchToClassicUi = false): string {
 		switch (this.getUserType()) {
 			case USER_TYPES.ADMIN:
 				if (
@@ -318,6 +318,9 @@ export class CurrentUserService {
 					this.isSiteEmployer() ||
 					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
 				) {
+					if (switchToClassicUi) {
+						return 'admin/dashboard';
+					}
 					return 'admin/dashboard/job-analytics';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
