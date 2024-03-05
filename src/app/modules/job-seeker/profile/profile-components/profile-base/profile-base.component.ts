@@ -115,7 +115,7 @@ export class ProfileBaseComponent implements OnInit {
 			} else {
 				if (this.fields) {
 					const values = Object.keys(this.schema).map((field: any) => {
-						if (field && this.fields && this.fields[field]) {
+						if (field && this.fields && (this.fields[field] || field === 'driving_license')) {
 							return {
 								name: field,
 								value: this.fields[field],
