@@ -19,7 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { INTERVIEW_TYPES } from '../../../../../shared/constants/general';
+import { INTERVIEW_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
