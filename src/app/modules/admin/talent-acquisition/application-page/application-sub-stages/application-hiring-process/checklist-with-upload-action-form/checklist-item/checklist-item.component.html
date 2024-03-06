@@ -159,13 +159,24 @@
 	<ng-container *ngIf="!isBayanatiGrade">
 		<div class="d-flex flex-column row-gap-1 w-100 ml-lg-3 text-right">
 			<div *ngIf="isFieldStatusVisible()" class="mb-0">
-				<div *ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED" class="d-flex justify-content-end">
-					<p class="font-weight-bold text-danger m-0">{{ 'talent_acquisition.rejected' | translate }}</p>
-					<p *ngIf="hasReason()" (click)="openReasonModal()" class="text-underlined cursor-pointer m-0 ml-1">
+				<div
+					*ngIf="getFieldStatus() === CHECKLIST_STATUS.REJECTED"
+					class="d-flex flex-column justify-content-end"
+				>
+					<p class="font-weight-bold text-danger m-0">
+						<i class="ri-close-circle-fill fs-16 mr-1"></i>
+						{{ 'talent_acquisition.rejected' | translate }}
+					</p>
+					<p
+						*ngIf="hasReason()"
+						(click)="openReasonModal()"
+						class="text-underlined cursor-pointer m-0 fs-14 text-primary"
+					>
 						{{ 'talent_acquisition.reason_v2' | translate }}
 					</p>
 				</div>
 				<span *ngIf="getFieldStatus() === CHECKLIST_STATUS.ACCEPTED" class="font-weight-bold text-success">
+					<i class="ri-checkbox-circle-fill fs-16 mr-1"></i>
 					{{ 'talent_acquisition.approved' | translate }}
 				</span>
 			</div>
