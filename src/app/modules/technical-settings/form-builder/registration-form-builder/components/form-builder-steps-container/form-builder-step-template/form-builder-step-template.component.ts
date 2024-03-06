@@ -129,6 +129,7 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 	): void {
 		const inputConfigModalReference = this.modalService.open(InputBuilderModalComponent, {
 			centered: true,
+			size: 'lg',
 		});
 
 		// generate list of step fields

@@ -67,6 +67,12 @@
 			>{{ 'settings.form_builder.max_is_affecting_action_warning' | translate }}</label
 		>
 	</div>
-	<hyr-button type="btn-outline-primary" icon="delete" (clicked)="removeDependency.emit(dependencyIndex)">
-	</hyr-button>
+	<div class="py-2">
+		<hyr-button
+			icon="ri-delete-bin-fill"
+			type="btn-outline-danger"
+			(clicked)="removeDependency.emit(dependencyIndex)"
+		>
+		</hyr-button>
+	</div>
 </div>
