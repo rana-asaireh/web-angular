@@ -31,6 +31,8 @@ export class AssessmentDetailsComponent implements OnInit {
 				return 'text-warning';
 			case SUBMISSION_STATUS.REJECTED:
 				return 'text-danger';
+			case SUBMISSION_STATUS.INCOMPLETE:
+				return 'text-danger';
 			default:
 				return 'text-success';
 		}
