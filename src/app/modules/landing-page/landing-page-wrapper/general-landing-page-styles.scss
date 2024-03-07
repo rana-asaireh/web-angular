@@ -198,3 +198,12 @@
 // 		}
 // 	}
 // }
+div,
+.text-black,
+.text-body {
+	color: var(--body-color) !important;
+}
+
+.btn {
+	padding: 0.6rem 10px;
+}

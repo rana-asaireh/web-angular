@@ -39,6 +39,7 @@
 						<hyr-primary-card-wrapper
 							class="w-100 h-100"
 							[withH100]="true"
+							[background]="'bg-inherit'"
 							[showHeader]="false"
 							[withOuterBorder]="!isOnLandingPage && isOnRegistrationFormListPage"
 						>
@@ -46,7 +47,10 @@
 								<div
 									class="d-flex flex-column align-items-center justify-content-center text-color registration-card-body h-100"
 								>
-									<div *ngIf="form.image || form.icon" class="d-flex flex-column assets-container">
+									<div
+										*ngIf="form.image || form.icon"
+										class="d-flex flex-column assets-container align-items-center"
+									>
 										<img
 											[src]="
 												apiPaths.files.getFile.replace(

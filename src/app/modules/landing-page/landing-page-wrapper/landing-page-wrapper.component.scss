@@ -13,5 +13,11 @@
 		}
 	}
 }
-
-@import './general-landing-page-styles.scss';
+::ng-deep {
+	hyr-landing-page-wrapper {
+		#userDropdown {
+			color: #6c757d !important;
+		}
+		@import './general-landing-page-styles.scss';
+	}
+}

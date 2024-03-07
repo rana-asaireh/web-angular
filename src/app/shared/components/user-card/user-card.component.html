@@ -37,11 +37,7 @@
 				[ngTemplateOutletContext]="{ actionsClass: 'mb-4 font-weight-bold', iconClass: 'fs-20' }"
 			></ng-container>
 			<div class="pl-2">
-				<hyr-language-selector
-					selectorType="list"
-					showFullText="true"
-					[withPaddingLeft]="false"
-				></hyr-language-selector>
+				<hyr-language-selector selectorType="list" showFullText="true"></hyr-language-selector>
 			</div>
 		</div>
 	</ng-template>
@@ -49,7 +45,7 @@
 
 <a
 	*ngIf="user"
-	class="d-flex align-items-center user-card-container mx-2 mx-lg-0 position-relative"
+	class="d-flex align-items-center user-card-container mx-2 mx-lg-0 position-relative menu-title"
 	(mouseout)="dropdown.close()"
 	(mouseover)="dropdown.open()"
 	(click)="dropDownButtonClicked(dropdown)"
@@ -72,7 +68,7 @@
 		class="d-lg-inline-block d-none"
 		ngbDropdown
 		#dropdown="ngbDropdown"
-		[placement]="['bottom-end', 'bottom-start']"
+		[placement]="document.dir === 'ltr' ? 'bottom-right' : 'bottom-left'"
 	>
 		<button class="btn btn-link mr-2 drop" id="userDropdown" ngbDropdownToggle></button>
 		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="userDropdown">
