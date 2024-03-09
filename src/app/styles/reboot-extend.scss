@@ -3,10 +3,6 @@ html,
 body {
 	width: 100% !important;
 	height: 100%;
-	line-height: normal !important;
-	p {
-		line-height: 1.25;
-	}
 }
 
 .iti--allow-dropdown {
@@ -18,4 +14,13 @@ body {
 }
 .visually-hidden {
 	display: none;
+}
+
+[dir='ltr'] {
+	body {
+		line-height: normal !important;
+		p {
+			line-height: 1.25;
+		}
+	}
 }
