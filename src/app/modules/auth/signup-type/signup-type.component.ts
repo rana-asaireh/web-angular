@@ -8,8 +8,8 @@ import { Router } from '@angular/router';
 })
 export class SignupTypeComponent {
 	types = [
-		{ key: 'jobseeker', icon: 'ri-building-4-fill' },
-		{ key: 'employer', icon: 'ri-user-2-fill' },
+		{ key: 'jobseeker', icon: 'ri-user-2-fill' },
+		{ key: 'employer', icon: 'ri-building-4-fill' },
 	];
 
 	constructor(private router: Router) {}
