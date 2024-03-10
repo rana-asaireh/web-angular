@@ -310,3 +310,26 @@ ngb-pagination {
 .min-vh-50 {
 	min-height: 50vh !important;
 }
+@mixin text-truncate-one-line {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	overflow: hidden;
+}
+.text-truncate-one-line {
+	@include text-truncate-one-line;
+}
+@each $name, $value in $break-points {
+	@media (min-width: $value) {
+		.text-truncate-#{$name}-one-line {
+			@include text-truncate-one-line;
+		}
+	}
+}
+@each $name, $value in $break-points {
+	@media (max-width: $value) {
+		.tooltip-#{$name}-none {
+			pointer-events: none;
+		}
+	}
+}
