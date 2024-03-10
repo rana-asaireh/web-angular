@@ -49,7 +49,7 @@
 		"inactive":"Inactive",
 		"ability_to_create_tags_msg":"You don't have the access to add tags to candidates, ask your Site Manager to get the permission.",
 		"ability_to_search_job_seekers_msg":"You don't have the access to candidate search, ask your Site Manager to get the permission.",
-		"view_details":"View Details",
+		"view_job_details":"View Job Details",
 		"notify_deactivate_employer":"You have been deactivated",
 		"notify_grant_ability_to_publish":"You have the ability to Publish",
 		"notify_revoke_ability_to_publish":"You have been Disabled from Publish",
