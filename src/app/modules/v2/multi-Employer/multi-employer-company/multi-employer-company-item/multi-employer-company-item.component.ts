@@ -37,7 +37,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 	formGroup: FormGroup = new FormGroup({});
 	actionsInputsList: { inputSchema: DynamicInput }[] = [];
 	actionsStatusKeys = {
-		activity_status: {
+		active_status: {
 			false: EMPLOYER_ACTIONS.DEACTIVATE_EMPLOYER,
 			true: EMPLOYER_ACTIONS.ACTIVATE_EMPLOYER,
 		},
@@ -95,7 +95,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 		this.actionsInputsList = [
 			{
 				inputSchema: this.generatePermissionInputSchema({
-					key: 'activity_status',
+					key: 'active_status',
 					value: !!employerDataInfo?.activated,
 				}),
 			},
@@ -105,18 +105,6 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 							inputSchema: this.generatePermissionInputSchema({
 								key: 'publish_status',
 								value: this.publishJobWithoutApproval,
-							}),
-						},
-						{
-							inputSchema: this.generatePermissionInputSchema({
-								key: 'search_status',
-								value: this.abilityToSearchJobSeekers,
-							}),
-						},
-						{
-							inputSchema: this.generatePermissionInputSchema({
-								key: 'tag_status',
-								value: this.abilityToCreateTags,
 							}),
 						},
 						...(this.websiteSettings?.career_fair_enabled
@@ -129,6 +117,19 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 									},
 							  ]
 							: []),
+
+						{
+							inputSchema: this.generatePermissionInputSchema({
+								key: 'tag_status',
+								value: this.abilityToCreateTags,
+							}),
+						},
+						{
+							inputSchema: this.generatePermissionInputSchema({
+								key: 'search_status',
+								value: this.abilityToSearchJobSeekers,
+							}),
+						},
 				  ]
 				: []),
 		];
