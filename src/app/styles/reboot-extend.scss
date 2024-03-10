@@ -19,3 +19,12 @@ body {
 .visually-hidden {
 	display: none;
 }
+
+[dir='ltr'] {
+	body {
+		line-height: normal !important;
+		p {
+			line-height: 1.25;
+		}
+	}
+}
