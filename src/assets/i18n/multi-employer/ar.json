@@ -49,7 +49,7 @@
 		"inactive":"غير فعال",
 		"ability_to_create_tags_msg":"ليس لديك حق الوصول لإضافة اشارات إلى المرشحين ، اطلب من مدير الموقع الخاص بك الحصول على الإذن.",
 		"ability_to_search_job_seekers_msg":"ليس لديك حق الوصول إلى البحث عن المرشح ، اطلب من مدير الموقع الخاص بك الحصول على الإذن.",
-	    "view_details":"عرض التفاصيل",
+	    "view_job_details":"عرض تفاصيل الوظيفة",
 		"notify_deactivate_employer":"لقد تم إلغاء تنشيط حسابك",
 		"notify_grant_ability_to_publish":"لديك القدرة على النشر",
 		"notify_revoke_ability_to_publish":"لقد تم تعطيل القدرة على النشر",
