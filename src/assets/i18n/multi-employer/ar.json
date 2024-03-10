@@ -24,7 +24,7 @@
 		"tag_status":"حالة العلامة",
 		"career_fair_status":"حالة معرض الوظائف",
 		"publish_status":"حالة النشر",
-		"activity_status":"حالة النشاط",
+		"active_status":"حالة النشاط",
 		"total_number_registered_companies":"العدد الكلي للشركات المسجلة",
 		"total_number_active_companies":"العدد الكلي للشركات الفعالة",
 		"total_number_inactive_companies":"العدد الكلي للشركات المنتهية",
