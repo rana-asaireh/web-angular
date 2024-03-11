@@ -15,10 +15,10 @@ export function getCurrentUrl(router: Router): string {
 
 //TODO:: Remove after removing old design from master.
 export function getAlpha(): string {
-	return window.location.pathname.includes('/alpha') ? '/alpha' : '';
+	return window.location.pathname.includes('/v2') ? '/v2' : '';
 }
 
 //TODO:: Remove after removing old design from master.
 export function removeAlpha(path: string): string {
-	return path.replace('/alpha/', '');
+	return path.replace('/v2/', '');
 }
