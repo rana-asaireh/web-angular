@@ -1,4 +1,4 @@
-<hyr-primary-card-wrapper>
+<hyr-primary-card-wrapper [withH100]="true">
 	<ng-template #headerTemplate>
 		<div class="d-flex w-100 gap-2 text-left no-gutters">
 			<div class="d-flex col-6 gap-1">
@@ -55,7 +55,7 @@
 	<ng-template #itemTemplate>
 		<div>
 			<div class="font-weight-bold text-heading mb-3">{{ 'multi_employer.employer_status' | translate }}</div>
-			<div class="d-flex gap-2">
+			<div class="d-flex flex-wrap gap-2">
 				<div
 					class="cursor-pointer"
 					(click)="openActionsModal({ statusKey: action.inputSchema.key })"
