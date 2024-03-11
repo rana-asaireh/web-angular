@@ -13,5 +13,8 @@
 		}
 	}
 }
-
-@import './general-landing-page-styles.scss';
+::ng-deep {
+	hyr-landing-page-wrapper {
+		@import './general-landing-page-styles.scss';
+	}
+}

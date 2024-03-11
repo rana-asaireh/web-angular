@@ -36,6 +36,7 @@
 			<hyr-language-selector
 				class="d-lg-block shadow-none"
 				[showTwoButtons]="false"
+				[isOnLandingPage]="false"
 				showFullText="true"
 				[ngClass]="{ 'd-none': isAuthenticated }"
 			></hyr-language-selector>
@@ -61,7 +62,7 @@
 					(clicked)="helpPanelShown(!isHelpPanelShown)"
 				></hyr-button>
 			</div>
-			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
+			<hyr-user-card [isOnLandingPage]="false" *ngIf="isAuthenticated"></hyr-user-card>
 			<hyr-button
 				*ngIf="isDesignButtonShown"
 				class="d-none d-lg-flex px-2"

@@ -1,65 +1,65 @@
-// @import 'src/app/styles/variables';
-// @import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
-// .company-avatar {
-// 	height: 90px;
-// 	width: 90px;
-// }
-// @include media-breakpoint-up('md') {
-// 	.company-avatar {
-// 		height: 136px;
-// 		width: 136px;
-// 	}
-// }
-// .arabic {
-// 	.mr-2 {
-// 		margin-right: inherit !important;
-// 		margin-left: 0.5rem !important;
-// 	}
-// 	.text-left {
-// 		text-align: right !important;
-// 	}
-// }
-// .line-h-1-5 {
-// 	line-height: 1.5;
-// }
+@import 'variables.scss';
+@import 'node_modules/bootstrap/scss/mixins/_breakpoints.scss';
+.company-avatar {
+	height: 90px;
+	width: 90px;
+}
+@include media-breakpoint-up('md') {
+	.company-avatar {
+		height: 136px;
+		width: 136px;
+	}
+}
+.arabic {
+	.mr-2 {
+		margin-right: inherit !important;
+		margin-left: 0.5rem !important;
+	}
+	.text-left {
+		text-align: right !important;
+	}
+}
+.line-h-1-5 {
+	line-height: 1.5;
+}
 
-// .small-job-card-list-container {
-// 	.site-logo {
-// 		width: 140px;
-// 	}
-// 	.job-information {
-// 		width: calc(100% - 140px);
-// 	}
-// }
+.small-job-card-list-container {
+	.site-logo {
+		width: 140px;
+	}
+	.job-information {
+		width: calc(100% - 140px);
+	}
+}
 
-// @include media-breakpoint-down('lg') {
-// 	.small-job-card-list-container {
-// 		.site-logo {
-// 			width: auto;
-// 			height: 140px;
-// 			::ng-deep {
-// 				a {
-// 					height: 140px;
-// 				}
-// 			}
-// 		}
-// 		.job-information {
-// 			width: 100%;
-// 		}
-// 	}
-// }
+@include media-breakpoint-down('lg') {
+	.small-job-card-list-container {
+		.site-logo {
+			width: auto;
+			height: 140px;
+			::ng-deep {
+				a {
+					height: 140px;
+				}
+			}
+		}
+		.job-information {
+			width: 100%;
+		}
+	}
+}
 
-// .flat-job-container {
-// 	justify-content: center;
-// }
+.flat-job-container {
+	justify-content: center;
+}
 
-// .line {
-// 	height: 8px;
-// 	width: 42px;
-// 	background-color: #666;
-// 	opacity: 0.2;
-// }
+.line {
+	height: 8px;
+	width: 42px;
+	background-color: #666;
+	opacity: 0.2;
+}
 
-// .bg-light-job-card {
-// 	background-color: rgb(114 199 216 / 20%);
-// }
+.bg-light-job-card {
+	background-color: rgb(114 199 216 / 20%);
+}

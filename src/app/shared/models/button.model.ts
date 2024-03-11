@@ -28,7 +28,8 @@ export type buttonType =
 	| 'btn-pink-light'
 	| 'btn-green-light'
 	| 'btn-purple-light'
-	| 'btn-gradient';
+	| 'btn-gradient'
+	| 'btn-unstyled';
 
 export type buttonSize = 'btn-sm' | 'btn-md' | 'btn-lg' | 'btn-xl';
 export type buttonBlockOn = 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { User } from '@shared/models/user.model';
 import { properCase, removeNonWord } from '../../utilities/string';
@@ -18,6 +18,7 @@ import { BREAK_POINTS } from '@shared/constants/general';
 	styleUrls: ['./user-card.component.scss'],
 })
 export class UserCardComponent implements OnInit {
+	@Input() isOnLandingPage = true;
 	user: User | null = null;
 	userRole = '';
 	userLogo = '';

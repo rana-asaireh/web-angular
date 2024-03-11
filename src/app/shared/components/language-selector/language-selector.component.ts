@@ -14,7 +14,7 @@ export class LanguageSelectorComponent implements OnInit {
 	@Input() selectorType: 'dropdown' | 'button' | 'list' = 'dropdown';
 	@Input() showTwoButtons: 'true' | 'false' | boolean = 'true';
 	@Input() showFullText: 'true' | 'false' | boolean = 'false';
-	@Input() withPaddingLeft = true;
+	@Input() isOnLandingPage = true;
 	languages = LANGUAGE;
 	allLanguagesNamesTypes = ALL_LANGUAGES_NAMES_TYPES;
 	currentLang?: string;
