@@ -50,9 +50,9 @@ export class ForgetPasswordFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
 		// generate the password form
 		this.form = this.inputsGenerator.generateFormGroup([this.email]);
+		this.getWebsiteSettings();
 	}
 
 	getWebsiteSettings(): void {
