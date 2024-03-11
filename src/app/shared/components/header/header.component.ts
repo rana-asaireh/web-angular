@@ -102,6 +102,6 @@ export class HeaderComponent implements OnInit {
 	}
 
 	switchToNewDesign(): void {
-		window.location.href = `${window.location.origin}/alpha${this.currentUserService.getUserDefaultPage()}`;
+		window.location.href = `${window.location.origin}/v2${this.currentUserService.getUserDefaultPage()}`;
 	}
 }
