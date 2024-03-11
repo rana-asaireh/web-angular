@@ -363,6 +363,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: { currentOption: [] },
 		options: this.customEmailsOptions,
 	};
+
 	dynamicDocumentPage = 1;
 	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
@@ -564,6 +565,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					level.officer_approvers
 						?.map((officer: User) => officer?._id || officer.toString())
 						?.filter((item: string) => item) || [],
+				isExportable: itemObject?.isExportable,
 			};
 		});
 		this.form?.patchValue({
@@ -1040,6 +1042,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
+				isExportable: formValue.isExportable,
 			});
 		}
 	}

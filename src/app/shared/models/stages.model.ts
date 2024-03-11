@@ -120,6 +120,7 @@ export interface CheckListItem {
 	level1_incharge?: string[];
 	level2_incharge?: string[];
 	custom_emails?: CustomEmail[];
+	isExportable?: boolean;
 }
 
 export interface ActionCategory {

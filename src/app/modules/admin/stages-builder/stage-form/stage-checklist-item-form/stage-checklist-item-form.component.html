@@ -225,6 +225,7 @@
 			[additionalInputOptions]="additionalInputOptions"
 			(inputTypeChanged)="inputTypeChanged($event)"
 			[fullWidth]="true"
+			[showIsExportableCheckbox]="true"
 		></hyr-input-builder-form>
 		<hyr-form-input
 			*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT"
@@ -240,7 +241,6 @@
 			></hyr-dynamic-input-painter>
 		</div>
 	</div>
-
 	<div class="d-flex flex-column border-bottom" *ngIf="form">
 		<label class="mt-2">
 			{{ 'settings.stages_builder.can_approve' | translate }}

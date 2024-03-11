@@ -1150,7 +1150,7 @@
             "generate_in_job_currency": "إنشاء بعملة الوظيفة",
             "approvers": "الموافقون"
         },
-        
+
         "email_templates": {
             "checklist_item": "عنصر القائمة",
             "job_applications": "تطبيقات الوظيفة",
@@ -1242,9 +1242,9 @@
             "agency_custom_email_enabled" :"البريد الالكتروني المخصص للمشاركة مع الوكالة",
             "incharge_custom_email_enabled" : "البريد الالكتروني المخصص للمسؤول عن في مرحلة نقل المرحلة",
             "incharge_level2_custom_email_enabled" : "البريد الالكتروني المخصص في المرحلة الثانية للمسؤول عن في مرحلة نقل المرحلة",
-            "incharge_candidate_custom_email_enabled" : "البريد الالكتروني المخصص للمرشح في مرحلة نقل المرحلة",   
-            "incharge_candidate_second_level_custom_email_enabled" : "الايميل المخصص للمستوى الثاني للمرشح",   
-            "incharge_second_level_candidate_custom_email" : "المرشح",   
+            "incharge_candidate_custom_email_enabled" : "البريد الالكتروني المخصص للمرشح في مرحلة نقل المرحلة",
+            "incharge_candidate_second_level_custom_email_enabled" : "الايميل المخصص للمستوى الثاني للمرشح",
+            "incharge_second_level_candidate_custom_email" : "المرشح",
             "email" : "قالب البريد الالكتروني",
             "action" : "عمل المرحلة",
             "document_file_upload" : "رفع ملف",
@@ -1330,6 +1330,7 @@
             "salary_scale_approvers": "موافقو هيكلة الرواتب",
             "all_approvers_signature_required": "جميع تواقيع الموافقون مطلوبة",
             "salary_to_be_offered": "الراتب المعروض",
+            "exportable": "قابل للتصدير",
             "templates": {
                 "header": "قوالب المراحل",
                 "create": "انشاء قال جديد",

@@ -245,6 +245,12 @@
 								{{ '${' + category.name + '_' + checkListItem.name + '}' }}
 							</span>
 						</div>
+						<div class="d-flex fs-12" *ngIf="checkListItem.isExportable">
+							<span class="mr-2">
+								{{ 'settings.stages_builder.exportable' | translate }}:
+								{{ (checkListItem.isExportable ? 'others.yes' : 'others.no') | translate }}
+							</span>
+						</div>
 					</div>
 					<div class="d-flex user-actions justify-content-md-end justify-content-sm-start align-items-start">
 						<hyr-button
