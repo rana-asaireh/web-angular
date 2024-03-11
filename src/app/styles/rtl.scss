@@ -101,7 +101,7 @@
 
 					&.offset-#{$breakPoint}-#{$index} {
 						@media (min-width: $value) {
-							margin-right: percentage($index/12);
+							margin-right: percentage(calc($index/12));
 							margin-left: 0 !important;
 						}
 					}
