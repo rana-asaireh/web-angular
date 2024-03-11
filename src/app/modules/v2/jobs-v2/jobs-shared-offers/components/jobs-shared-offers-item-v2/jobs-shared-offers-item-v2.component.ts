@@ -59,6 +59,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 	isLoading = false;
 	isRequiredApproveOfferFieldsLoading = false;
 	isSiteEmployer = false;
+	moveToOfferStageTime: Date | undefined;
 
 	constructor(
 		private modalService: NgbModal,
@@ -102,6 +103,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 				this.sharedOffersItem?.approved_by_jobseeker?.approved === SHARED_ITEM_STATUS.PENDING;
 		}
 		this.generatereasonMessage();
+		this.findMoveToOfferStageTime();
 	}
 
 	getCurrentStageName(sharedOffer: SharedOffersModel): string {
@@ -260,11 +262,10 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 			);
 	}
 
-	findMoveToOfferStageTime(sharedOffer: SharedOffersModel): Date | undefined {
-		const offerStage = sharedOffer.job_application.stages?.reverse()?.find(stage => {
-			return stage.stage === sharedOffer.stage._id;
-		});
-		return offerStage?.at;
+	findMoveToOfferStageTime() {
+		this.moveToOfferStageTime = this.sharedOffersItem.job_application.stages?.reverse()?.find(stage => {
+			return stage.stage === this.sharedOffersItem.stage._id;
+		})?.at;
 	}
 
 	viewJobDetails(jobId: string): void {
