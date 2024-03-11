@@ -4,15 +4,6 @@ body {
 	width: 100% !important;
 	height: 100%;
 }
-[dir='ltr'] {
-	html,
-	body {
-		line-height: normal !important;
-		p {
-			line-height: 1.25;
-		}
-	}
-}
 
 .iti--allow-dropdown {
 	width: 100%;
