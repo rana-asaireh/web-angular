@@ -62,7 +62,7 @@
 					(clicked)="helpPanelShown(!isHelpPanelShown)"
 				></hyr-button>
 			</div>
-			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
+			<hyr-user-card [isOnLandingPage]="false" *ngIf="isAuthenticated"></hyr-user-card>
 			<hyr-button
 				*ngIf="isDesignButtonShown"
 				class="d-none d-lg-flex px-2"

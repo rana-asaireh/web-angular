@@ -3,6 +3,7 @@
 	[hideOfCanvasHeader]="true"
 	[withPadding]="false"
 	(offcanvasClicked)="showUserDrawer = false"
+	*ngIf="!isOnLandingPage"
 >
 	<ng-template #itemTemplate>
 		<div class="offCanvas-user-card-background w-100 p-4">
@@ -70,7 +71,7 @@
 		#dropdown="ngbDropdown"
 		[placement]="document.dir === 'ltr' ? 'bottom-right' : 'bottom-left'"
 	>
-		<button class="btn btn-link mr-2 drop" id="userDropdown" ngbDropdownToggle></button>
+		<a class="btn mr-2 drop" id="userDropdown" ngbDropdownToggle></a>
 		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="userDropdown">
 			<ng-container [ngTemplateOutlet]="userActions"></ng-container>
 		</div>

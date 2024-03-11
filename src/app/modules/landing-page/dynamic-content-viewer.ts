@@ -93,6 +93,7 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		});
 		this.compileCustomJavascript();
 		this.addMaterialIconCDN();
+		this.addCustomStyleOnlyForLandingPage();
 	}
 
 	compileCustomJavascript(): void {
@@ -139,9 +140,21 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		// destroy these components else there will be memory leaks
 		this.embeddedComponents.forEach(comp => comp.destroy());
 		this.embeddedComponents.length = 0;
-		const materialIconCdn = document.getElementById('materialIconCdn');
-		if (materialIconCdn) {
-			document.head.removeChild(materialIconCdn);
+		this.removeTagFromHead({ tagId: 'materialIconCdn' });
+		this.removeTagFromHead({ tagId: 'customLandingPageCss' });
+	}
+
+	addCustomStyleOnlyForLandingPage() {
+		const styleTag = document?.createElement('style');
+		styleTag.id = 'customLandingPageCss';
+		styleTag.innerText = 'body,\n' + '.text-black,\n' + '.text-body {\n' + '    color: var(--body-color);\n' + '}';
+		document.head.appendChild(styleTag);
+	}
+
+	removeTagFromHead({ tagId }: { tagId: string }) {
+		const tag = document.getElementById(tagId);
+		if (tag) {
+			document.head.removeChild(tag);
 		}
 	}
 }

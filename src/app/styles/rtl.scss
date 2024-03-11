@@ -98,6 +98,13 @@
 							margin-left: 0 !important;
 						}
 					}
+
+					&.offset-#{$breakPoint}-#{$index} {
+						@media (min-width: $value) {
+							margin-right: percentage($index/12);
+							margin-left: 0 !important;
+						}
+					}
 				}
 				&.pr-#{$breakPoint}-#{$index} {
 					@media (min-width: $value) {

@@ -198,12 +198,17 @@
 // 		}
 // 	}
 // }
-div,
-.text-black,
-.text-body {
-	color: var(--body-color) !important;
-}
 
 .btn {
 	padding: 0.6rem 10px;
+}
+.gray-text {
+	color: #333333;
+}
+
+.bg-body {
+	background-color: #f4f7fc !important;
+}
+#userDropdown {
+	color: inherit;
 }
