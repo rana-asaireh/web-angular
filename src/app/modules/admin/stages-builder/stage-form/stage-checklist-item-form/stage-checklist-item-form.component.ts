@@ -565,7 +565,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 					level.officer_approvers
 						?.map((officer: User) => officer?._id || officer.toString())
 						?.filter((item: string) => item) || [],
-				isExportable: itemObject?.isExportable,
+				isExportable: itemObject?.is_exportable,
 			};
 		});
 		this.form?.patchValue({
@@ -1042,7 +1042,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
-				isExportable: formValue.isExportable,
+				isExportable: formValue.is_exportable,
 			});
 		}
 	}

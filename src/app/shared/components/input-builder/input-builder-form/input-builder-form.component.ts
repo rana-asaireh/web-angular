@@ -290,7 +290,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		},
 	};
 	isExportableCheckbox: DynamicInput = {
-		key: 'isExportable',
+		key: 'is_exportable',
 		label: 'settings.stages_builder.exportable',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
