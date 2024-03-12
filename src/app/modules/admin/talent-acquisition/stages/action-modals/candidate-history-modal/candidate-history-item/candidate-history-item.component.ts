@@ -18,13 +18,13 @@ export class CandidateHistoryItemComponent implements OnInit {
 	public isCollapsed = true;
 	dangerStages = ['Junk', 'Unsuccessful'];
 	currentLanguage = 'EN';
-	fullNameCandidate = '';
-	titleJobPost = '';
+	candidateFullName = '';
+	jobPostTitle = '';
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.fullNameCandidate = this.applicant?.jobseeker?.first_name + ' ' + this.applicant?.jobseeker?.last_name;
-		this.titleJobPost =
+		this.candidateFullName = `${this.applicant?.jobseeker?.first_name} ${this.applicant?.jobseeker?.last_name}`;
+		this.jobPostTitle =
 			this.applicant?.job_post?.translations?.[this.currentLanguage]?.title ||
 			this.applicant?.job_post?.basic_details?.title;
 		this.translateCommentStageName();
@@ -55,7 +55,6 @@ export class CandidateHistoryItemComponent implements OnInit {
 				}),
 			};
 		});
-		console.log(this.historyItem);
 	}
 
 	getStage(stageName: string): Stage | undefined {
