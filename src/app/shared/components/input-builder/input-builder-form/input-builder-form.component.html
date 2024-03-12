@@ -34,7 +34,7 @@
 			*ngIf="
 				showIsExportableCheckbox &&
 				formGroup &&
-				isExportableAllowList.includes(formGroup.getRawValue().inputTypes)
+				IS_EXPORTABLE_ALLOW_LIST.includes(formGroup.getRawValue().inputTypes)
 			"
 		>
 			<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="isExportableCheckbox">

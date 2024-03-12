@@ -245,7 +245,10 @@
 								{{ '${' + category.name + '_' + checkListItem.name + '}' }}
 							</span>
 						</div>
-						<div class="d-flex fs-12">
+						<div
+							class="d-flex fs-12"
+							*ngIf="IS_EXPORTABLE_ALLOW_LIST.includes(checkListItem?.input_definition?.type)"
+						>
 							<span class="mr-2">
 								{{ 'settings.stages_builder.exportable' | translate }}:
 								{{ (checkListItem.is_exportable ? 'others.yes' : 'others.no') | translate }}

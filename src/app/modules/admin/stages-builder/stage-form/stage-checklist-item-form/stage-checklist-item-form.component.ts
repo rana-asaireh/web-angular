@@ -565,7 +565,6 @@ export class StageChecklistItemFormComponent implements OnInit {
 					level.officer_approvers
 						?.map((officer: User) => officer?._id || officer.toString())
 						?.filter((item: string) => item) || [],
-				is_exportable: itemObject?.is_exportable,
 			};
 		});
 		this.form?.patchValue({
@@ -600,6 +599,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			document_upload: this.itemObject?.document_upload?.file_key,
 			is_multi_levels_approvers: itemObject.is_multi_levels_approvers,
 			approversLevelsCounter: itemObject.can_confirm.length || 1,
+			is_exportable: itemObject.is_exportable,
 		});
 		// this for patch  officer approvers because there is ngif on the input
 		this.ref.detectChanges();

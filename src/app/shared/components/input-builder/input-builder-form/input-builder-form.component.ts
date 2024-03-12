@@ -11,13 +11,12 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { TranslateService } from '@ngx-translate/core';
 import { convertCamelToSnake } from '@shared/utilities/string';
 import {
-	BAYANATI_GRADE,
 	DROPDOWN_VALUES,
 	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
+	IS_EXPORTABLE_ALLOW_LIST,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
-	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
 
@@ -52,7 +51,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
-	isExportableAllowList = [...this.availableInputTypes, BAYANATI_GRADE, VISA_MANAGEMENT];
+	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
