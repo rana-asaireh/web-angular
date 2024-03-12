@@ -134,6 +134,7 @@ export interface WebsiteSettings {
 	ai_powered_cv_download: boolean;
 	show_switch_design_button: boolean;
 	outlook_provider_url: string;
+	company_url_allow_list: string[];
 }
 
 export interface WebsiteSettingsDefaultValues {

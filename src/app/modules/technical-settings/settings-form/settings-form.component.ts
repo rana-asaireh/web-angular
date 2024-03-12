@@ -595,6 +595,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	companyUrlAllowList: DynamicInput = {
+		key: 'company_url_allow_list',
+		label: 'technical_settings.company_url_allow_list',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -1525,6 +1535,15 @@ export class SettingsFormComponent implements OnInit {
 					};
 				}),
 			};
+			this.companyUrlAllowList = {
+				...this.companyUrlAllowList,
+				options: websiteSettings.company_url_allow_list.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
 			if (formValue.job_post_country_of_residence) {
 				this.selectedCountryId = formValue.job_post_country_of_residence;
 				this.getCitiesList();
@@ -1856,6 +1875,7 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.token_expiry_time
 					: SESSION_TIMEOUT_PERIOD,
 				outlook_provider_url: this.formGroup.value.outlook_provider_url,
+				company_url_allow_list: this.formGroup.value.company_url_allow_list,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
