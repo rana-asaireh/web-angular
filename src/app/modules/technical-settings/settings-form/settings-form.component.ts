@@ -1537,7 +1537,7 @@ export class SettingsFormComponent implements OnInit {
 			};
 			this.companyUrlAllowList = {
 				...this.companyUrlAllowList,
-				options: websiteSettings.company_url_allow_list.map(domain => {
+				options: websiteSettings?.company_url_allow_list?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1875,7 +1875,14 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.token_expiry_time
 					: SESSION_TIMEOUT_PERIOD,
 				outlook_provider_url: this.formGroup.value.outlook_provider_url,
-				company_url_allow_list: this.formGroup.value.company_url_allow_list,
+				company_url_allow_list: this.formGroup
+					?.getRawValue()
+					?.company_url_allow_list?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
