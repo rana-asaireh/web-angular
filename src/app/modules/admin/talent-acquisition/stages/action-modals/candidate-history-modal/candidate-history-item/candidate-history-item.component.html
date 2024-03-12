@@ -33,7 +33,7 @@
 	<div class="py-3">
 		<div>
 			<h6 class="">{{ 'talent_acquisition.communication_logs' | translate }}</h6>
-			<div class="text-capitalize fs-13 mt-3" *ngFor="let stage of historyItem?.process_logs">
+			<div class="text-capitalize fs-13 mt-3 border-bottom" *ngFor="let stage of historyItem?.process_logs">
 				<label class="fs-13">{{ stage?.at | localizedDate: 'short' }}</label>
 				<div [ngSwitch]="stage.stage?.name">
 					<div *ngSwitchCase="'Applied'">
@@ -81,16 +81,6 @@
 						</p>
 					</div>
 				</div>
-				<div *ngIf="stage?.stage?.actions?.[0]?.name === STAGE_ACTIONS.PROFILE_APPROVAL">
-					<ng-container *ngFor="let shared of stage.shared?.shared || []">
-						<div class="mt-2 p-2 bg-light-pink rounded-lg" *ngIf="shared.accepted === false">
-							<span class="text-danger">{{ 'talent_acquisition.rejected' | translate }}</span
-							>{{ 'others.comma' | translate }} {{ 'talent_acquisition.reason' | translate }}:
-							{{ shared.reason }}"
-						</div>
-					</ng-container>
-				</div>
-				<hr />
 			</div>
 		</div>
 	</div>
