@@ -418,6 +418,7 @@ export class StageFormComponent implements OnInit {
 							level1_incharge: item.level1_incharge,
 							level2_incharge: item.level2_incharge,
 							custom_emails: item.custom_emails,
+							is_exportable: item.is_exportable,
 						};
 					}),
 				};
