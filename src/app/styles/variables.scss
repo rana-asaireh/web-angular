@@ -34,6 +34,8 @@ $uaepass-hover: rgba(0, 172, 117, 0.3);
 $theme-colors: () !default;
 $placeholder-color: #999;
 $squid-ink: #2d2f39;
+$light-pink: #f5e8ee;
+
 $theme-colors: map-merge(
 	(
 		'primary': $primary,
@@ -51,6 +53,7 @@ $theme-colors: map-merge(
 		'gold': $gold,
 		'placeholder-color': $placeholder-color,
 		'squid-ink': $squid-ink,
+		'$light-pink': $light-pink,
 	),
 	$theme-colors
 );
