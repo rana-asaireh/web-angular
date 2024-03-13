@@ -46,6 +46,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
 				const newActiveSection = this.getSelectedSection(this.mainNavSections, event.url);
+				this.isMenuCollapsed = !newActiveSection;
 				if (newActiveSection) {
 					this.activeSection = newActiveSection;
 				}
