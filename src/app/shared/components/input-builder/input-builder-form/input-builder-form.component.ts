@@ -15,7 +15,6 @@ import {
 	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
-	IS_EXPORTABLE_ALLOW_LIST,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
@@ -44,14 +43,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showWithCheckbox = false;
 	@Input() defaultCheckboxLabel!: string;
 	@Input() disableOnEdit = false;
-	@Input() showIsExportableCheckbox = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
-	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
@@ -283,16 +280,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		value: false,
 		config: {
 			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
-	isExportableCheckbox: DynamicInput = {
-		key: 'is_exportable',
-		label: 'settings.stages_builder.exportable',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
 			hideTopLabel: true,
 			isSwitch: true,
 			switchSize: 'sm',

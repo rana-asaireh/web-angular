@@ -159,6 +159,15 @@
 				class="col-auto"
 			></hyr-form-input>
 			<hyr-form-input [input]="requiredField" [form]="form"></hyr-form-input>
+			<div
+				class="fit-width-content"
+				*ngIf="
+					form && (IS_EXPORTABLE_ALLOW_LIST.includes(form.getRawValue().inputTypes) || form.value.document)
+				"
+			>
+				<hyr-dynamic-input-painter [formGroup]="form" [inputData]="isExportableCheckbox">
+				</hyr-dynamic-input-painter>
+			</div>
 			<hyr-form-input
 				[input]="twoWayUpload"
 				[form]="form"
@@ -225,7 +234,6 @@
 			[additionalInputOptions]="additionalInputOptions"
 			(inputTypeChanged)="inputTypeChanged($event)"
 			[fullWidth]="true"
-			[showIsExportableCheckbox]="true"
 		></hyr-input-builder-form>
 		<hyr-form-input
 			*ngIf="form.value?.inputTypes === DYNAMIC_DOCUMENT"

@@ -247,7 +247,10 @@
 						</div>
 						<div
 							class="d-flex fs-12"
-							*ngIf="IS_EXPORTABLE_ALLOW_LIST.includes(checkListItem?.input_definition?.type)"
+							*ngIf="
+								IS_EXPORTABLE_ALLOW_LIST.includes(checkListItem?.input_definition?.type) ||
+								checkListItem.document
+							"
 						>
 							<span class="mr-2">
 								{{ 'settings.stages_builder.exportable' | translate }}:
