@@ -925,7 +925,9 @@ export class TalentAcquisitionService {
 		modalReference.componentInstance.isModal = true;
 	}
 
-	getExportableFieldsList(): Observable<ExportableFieldsType> {
-		return this.http.get<ExportableFieldsType>(apiPaths.admin.talentAcquisition.getExportableFieldsList);
+	getExportableFieldsList({ job_id }: { job_id: string }): Observable<ExportableFieldsType> {
+		return this.http.get<ExportableFieldsType>(
+			apiPaths.admin.talentAcquisition.getExportableFieldsList.replace('{jobPostId}', job_id),
+		);
 	}
 }

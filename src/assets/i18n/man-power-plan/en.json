@@ -341,6 +341,7 @@
         "update_nominee": "Update Nominee",
         "exportable_fields": "Exportable Fields",
         "form_builder_exportable_fields": "Form Builder Exportable Fields",
-        "select_all": "Select All"
+        "select_all": "Select All",
+        "select_exportable_fields": "Select Exportable Fields"
     }
 }

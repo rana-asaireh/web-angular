@@ -232,9 +232,10 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 		let params = {
 			job_post: this.jobPost._id,
 		};
-		this.modalService
-			.open(ExportApplicationModalComponent)
-			.result.then(result => {
+		const exportApplicationModal = this.modalService.open(ExportApplicationModalComponent);
+		exportApplicationModal.componentInstance.jobPostId = this.jobPost._id;
+		exportApplicationModal.result
+			.then(result => {
 				params = { ...params, ...result };
 				this.talentAcquisitionService.exportApplications(params).subscribe(
 					() => {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -13,6 +13,7 @@ import { ExportableFieldsType } from '@shared/models/job-post.model';
 	styleUrls: ['./export-application-modal.component.scss'],
 })
 export class ExportApplicationModalComponent implements OnInit {
+	@Input() jobPostId!: string;
 	FORM_GROUPS_TYPES = {
 		EXPORTABLE_FIELDS_FORM_GROUP: {
 			CAMEL_CASE: 'exportableFieldsFormGroup',
@@ -59,7 +60,7 @@ export class ExportApplicationModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.talentAcquisition.getExportableFieldsList().subscribe(data => {
+		this.talentAcquisition.getExportableFieldsList({ job_id: this.jobPostId }).subscribe(data => {
 			this.exportableList = data;
 		});
 	}
