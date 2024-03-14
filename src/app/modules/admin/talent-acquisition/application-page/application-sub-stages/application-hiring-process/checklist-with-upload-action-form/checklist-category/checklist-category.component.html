@@ -1,5 +1,5 @@
-<div class="border-bottom">
-	<hyr-primary-card-wrapper [withPadding]="false">
+<div [ngClass]="[!isLast ? 'border-bottom' : '']">
+	<hyr-primary-card-wrapper [withPadding]="false" [rounded]="false" [roundedBottom]="isLast" [roundedTop]="isFirst">
 		<ng-template #headerTemplate>
 			<h6 class="m-0">{{ category.name }}</h6>
 		</ng-template>

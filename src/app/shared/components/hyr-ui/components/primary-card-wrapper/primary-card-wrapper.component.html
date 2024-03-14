@@ -1,5 +1,5 @@
 <div
-	class="d-flex flex-column rounded-lg"
+	class="d-flex flex-column"
 	[ngClass]="[
 		background,
 		withH100 ? 'h-100' : '',
@@ -7,6 +7,9 @@
 		fullHeightWithMinVh100 ? 'min-vh-100' : '',
 		withShadow ? 'shadow-sm' : '',
 		withOuterBorder ? 'border-white-smoke' : '',
+		rounded ? 'rounded-lg' : '',
+		roundedTop ? 'rounded-top-lg' : '',
+		roundedBottom ? 'rounded-bottom-lg' : ''
 	]"
 >
 	<div

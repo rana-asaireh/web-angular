@@ -19,6 +19,8 @@ export class ChecklistCategoryComponent implements OnChanges, OnInit {
 	@Input() application!: Applicant;
 	@Input() checklistValues!: ChecklistResponse[];
 	@Input() jobPost: JobPostGETModel | null = null;
+	@Input() isLast = false;
+	@Input() isFirst = false;
 	@Output() checklistItemUpdated = new EventEmitter();
 	@Output() documentUpdated = new EventEmitter();
 	constructor(private checklistItemService: ChecklistItemService) {}
