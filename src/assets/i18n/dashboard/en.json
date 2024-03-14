@@ -105,7 +105,7 @@
     "successful_jobs": "Successful Jobs",
     "requested_jobs": "Requested Jobs",
     "hold_jobs": "On-Hold Jobs",
-    "canceled_jobs": "Canceled Jobs",
+    "canceled_jobs_v1": "Canceled Jobs",
     "transfer_jobs": "Transfer Jobs",
     "sourcing_jobs": "Sourcing Jobs",
     "balance_jobs": "Balance Jobs",

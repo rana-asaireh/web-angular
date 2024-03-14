@@ -276,7 +276,7 @@
 							<i [ngClass]="['ri-calendar-event-line']" class="text-primary"></i>
 						</div>
 						<div class="ml-3 w-100">
-							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_closed' | translate }}</div>
+							<div class="font-weight-bolder mb-1">{{ 'man_power_plan.date_closed_v1' | translate }}</div>
 							<hyr-skeleton-loader *ngIf="isLoadingData"></hyr-skeleton-loader>
 							<hyr-date class="text-color" [date]="jobDetails?.closing_date" formatType="date"></hyr-date>
 							<div class="text-color mt-1" *ngIf="jobDetails?.closed_by?.full_name">
