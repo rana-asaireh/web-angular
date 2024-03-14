@@ -39,6 +39,7 @@ import { UpdateNominatedCandidate } from '@shared/models/nominated-candidate.mod
 import { isNotNullable } from '@shared/utilities/object';
 import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsComponent } from '../application-page/application-sub-stages/application-team-feeds/application-team-feeds.component';
+import { ExportableFieldsType } from '@shared/models/job-post.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -830,7 +831,12 @@ export class TalentAcquisitionService {
 	}
 
 	exportApplications(params: { [key: string]: string | string[] } = {}): Observable<{ file_key: string }> {
-		return this.http.get<{ file_key: string }>(apiPaths.admin.talentAcquisition.exportApplications, { params });
+		const { job_post, ...exportable_fields } = params;
+		return this.http.post<{ file_key: string }>(
+			apiPaths.admin.talentAcquisition.exportApplications,
+			{ ...exportable_fields },
+			{ params: { job_post } },
+		);
 	}
 
 	shareInterviewWithApprovers(id: string): Observable<InterviewGETModel> {
@@ -917,5 +923,9 @@ export class TalentAcquisitionService {
 		});
 		modalReference.componentInstance.applicationId = applicationId;
 		modalReference.componentInstance.isModal = true;
+	}
+
+	getExportableFieldsList(): Observable<ExportableFieldsType> {
+		return this.http.get<ExportableFieldsType>(apiPaths.admin.talentAcquisition.getExportableFieldsList);
 	}
 }

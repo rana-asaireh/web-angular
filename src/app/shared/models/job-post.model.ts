@@ -392,3 +392,7 @@ export interface ExcelOrgStructureAdminsUnit {
 	unit_id: string;
 	admins: string[];
 }
+
+export interface ExportableFieldsType {
+	[key: string]: { label: string; key: string }[];
+}

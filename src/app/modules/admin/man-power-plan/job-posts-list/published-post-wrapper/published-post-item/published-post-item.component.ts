@@ -27,6 +27,7 @@ import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/ro
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { ExportApplicationModalComponent } from '../../job-actions/generate-report-modal/export-application-modal.component';
 
 @Component({
 	selector: 'hyr-published-post-item',
@@ -228,26 +229,38 @@ export class PublishedPostItemComponent implements OnInit, OnChanges {
 	}
 
 	exportApplications(): void {
-		const params = {
+		let params = {
 			job_post: this.jobPost._id,
 		};
-		this.talentAcquisitionService.exportApplications(params).subscribe(
-			() => {
-				this.toastService.show(
-					this.translate.instant('man_power_plan.the_application_list_report_will_be_sent_to_your_email'),
-					{
-						classname: 'bg-success text-light',
-						delay: TOAST_DEFAULT_DELAY,
+		this.modalService
+			.open(ExportApplicationModalComponent)
+			.result.then(result => {
+				params = { ...params, ...result };
+				this.talentAcquisitionService.exportApplications(params).subscribe(
+					() => {
+						this.toastService.show(
+							this.translate.instant(
+								'man_power_plan.the_application_list_report_will_be_sent_to_your_email',
+							),
+							{
+								classname: 'bg-success text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
+					},
+					() => {
+						this.toastService.show(
+							this.translate.instant('man_power_plan.the_application_list_report_failed'),
+							{
+								classname: 'bg-danger text-light',
+								delay: TOAST_DEFAULT_DELAY,
+							},
+						);
 					},
 				);
-			},
-			() => {
-				this.toastService.show(this.translate.instant('man_power_plan.the_application_list_report_failed'), {
-					classname: 'bg-danger text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			},
-		);
+			})
+			.catch(() => {});
+		return;
 	}
 
 	generateReport(): void {

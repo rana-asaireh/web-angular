@@ -284,7 +284,9 @@
         "the_application_list_report_failed":"فشل إنشاء تقرير قائمة الطلبات",
         "you_have_file_upload_in_progress": "يوجد ملفات قيد الرفع، يجب الانتظار حتى انتهاء عملية الرفع",
         "no_hiring_managers_selected": "* في حال عدم اختيار مدير توظيف، فقط الادمن يمكنه طلب الوظيفة",
-        "update_nominee": "تحديث المرشح"
-        
+        "update_nominee": "تحديث المرشح",
+        "exportable_fields": "حقول القابلة للتصدير",
+        "form_builder_exportable_fields": "حقول منشئ النماذج القابلة للتصدير",
+        "select_all": "حدد الكل"
     }
 }
