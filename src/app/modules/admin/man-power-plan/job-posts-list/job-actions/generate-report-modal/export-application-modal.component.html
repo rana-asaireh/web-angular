@@ -50,5 +50,11 @@
 		classes="btn-outline-primary"
 		label="others.cancel"
 	></hyr-button>
-	<hyr-button type="button" classes="btn-primary" label="others.ok" (clicked)="submitModal()"></hyr-button>
+	<hyr-button
+		type="button"
+		[disabled]="isLoading"
+		classes="btn-primary"
+		label="others.ok"
+		(clicked)="submitModal()"
+	></hyr-button>
 </div>

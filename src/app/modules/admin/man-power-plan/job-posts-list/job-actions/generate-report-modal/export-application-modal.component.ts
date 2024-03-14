@@ -52,7 +52,7 @@ export class ExportApplicationModalComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
-
+	isLoading = false;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private fb: FormBuilder,
@@ -60,8 +60,10 @@ export class ExportApplicationModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isLoading = true;
 		this.talentAcquisition.getExportableFieldsList({ job_id: this.jobPostId }).subscribe(data => {
 			this.exportableList = data;
+			this.isLoading = false;
 		});
 	}
 
