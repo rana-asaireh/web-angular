@@ -158,6 +158,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.initializeForm();
+		this.getWebsiteSettings();
 	}
 	initializeForm(): void {
 		this.getSectorsList();
