@@ -91,7 +91,7 @@ export const TIME_ZONES: TimeZones = {
 	'Asia/Kuwait': 3,
 	'Africa/Cairo': 2,
 	'America/New_York': -5,
-	'India/New Delhi': '5.30',
+	'India/New Delhi': '5:30',
 	'South Korea/Seoul': 9,
 };
 
