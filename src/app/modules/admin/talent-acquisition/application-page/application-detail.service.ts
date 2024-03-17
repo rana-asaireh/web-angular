@@ -5,7 +5,12 @@ import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
-import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
+import {
+	BenefitsDetails,
+	CalculatedBenefit,
+	CalculatedBenefits,
+	CalculatedBenefitsResponse,
+} from '@shared/models/benefits.model';
 import { ApplicantDocument, JobOffer } from '@shared/models/applicant';
 import { JOB_OFFER_LINK_TYPES } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
@@ -296,6 +301,22 @@ export class ApplicationDetailService {
 			body.initial_pad_signature = '';
 		}
 		return this.http.put<JobOffer>(apiPaths.admin.talentAcquisition.onSiteCandidateSign.replace('{id}', id), body);
+	}
+
+	createOfferBenefits({
+		payload,
+		job_offer,
+	}: {
+		payload: {
+			stage: string;
+			job_application: string;
+			benefits_details: BenefitsDetails;
+		};
+		job_offer: string;
+	}): Observable<void> {
+		return this.http.post<void>(apiPaths.admin.offerSettings.createOfferBenefits.replace('{id}', job_offer), {
+			...payload,
+		});
 	}
 
 	translateRoles(documents: ApplicantDocument[]): ApplicantDocument[] {

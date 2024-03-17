@@ -12,6 +12,8 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { BREAK_POINTS } from '@shared/constants/general';
+import { SocketService } from '@shared/services/socket/socket.service';
+
 @Component({
 	selector: 'hyr-user-card',
 	templateUrl: './user-card.component.html',
@@ -42,6 +44,7 @@ export class UserCardComponent implements OnInit {
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private socketService: SocketService,
 	) {}
 
 	ngOnInit(): void {
@@ -135,6 +138,7 @@ export class UserCardComponent implements OnInit {
 	logout(): void {
 		const user = this.currentUserService.getUserData();
 		this.currentUserService.removeUserData();
+		this.socketService.disconnectSocket();
 		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
 			this.authService.uaePassLogout(this.websiteSettings);
 		} else {

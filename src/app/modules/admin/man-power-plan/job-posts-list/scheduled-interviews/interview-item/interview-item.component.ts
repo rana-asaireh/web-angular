@@ -56,6 +56,8 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	@Input() interviewType!: interviewType;
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewers: string[] = [];
+	@Output() evaluationFormActionSubmitted: EventEmitter<any> = new EventEmitter<any>();
+	interviewerStr = '';
 	interviewTimeStr = '';
 	interviewDate!: Date;
 	canFillEvaluation = false;
@@ -113,6 +115,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	hasShowProfilePermission = false;
 	hasTeamFeedsPermission = false;
 	msPerDay = 1000 * 60 * 60 * 24;
+	canRequestRefillEvaluations = false;
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -157,6 +160,8 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 				}
 				this.websiteSettings = websiteSettings;
 				this.scoreFullMark = this.websiteSettings.evaluation_form_score;
+				this.scoreFullMark = this.websiteSettings.evaluation_form_score;
+				this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled;
 				this.getInterviewTime();
 			},
 		);
@@ -460,7 +465,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 		modal.result
 			.then(
 				() => {
-					this.evaluationFormSubmitted.emit();
+					this.evaluationFormActionSubmitted.emit();
 				},
 				() => {},
 			)
@@ -481,6 +486,21 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 			modalReference.componentInstance.interviewers = this.interview.interviewers;
 			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
 			modalReference.componentInstance.application = this.interview.job_application;
+			modalReference.componentInstance.canRequestRefillEvaluations =
+				this.canRequestRefillEvaluations && this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING;
+			modalReference.result.then((data: { interviewers: string[] }) => {
+				this.evaluationFormService
+					.refillEvaluationForms({ interviewId: this.interview._id, interviewers: data.interviewers })
+					.subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.refill_evaluation_requested'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.evaluationFormActionSubmitted.emit();
+					});
+			});
 		} else {
 			this.viewEvaluationForm(this.evaluationForm);
 		}
@@ -549,7 +569,7 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 
 	acceptReject(status: number): void {
 		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
-			this.evaluationFormSubmitted.emit();
+			this.evaluationFormActionSubmitted.emit();
 		});
 	}
 

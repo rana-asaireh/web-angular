@@ -8,6 +8,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
 
 @Component({
@@ -25,6 +26,7 @@ export class HeaderComponent implements OnInit {
 	isShowSystemExpirationDateMsg = false;
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
+	isDesignNotificationHidden = false;
 	userSwitch!: DynamicInput;
 	isDesignButtonShown = false;
 
@@ -34,11 +36,13 @@ export class HeaderComponent implements OnInit {
 		public router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private localStorageService: LocalStorageService,
 		public mainNavService: MainNavMenuService,
 	) {}
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+		this.isDesignNotificationHidden = !!this.localStorageService.getLocalStorageItem('isDesignNotificationHidden');
 		this.router.events.subscribe(() => {
 			this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
 		});
@@ -67,6 +71,11 @@ export class HeaderComponent implements OnInit {
 				isSwitch: true,
 			},
 		};
+	}
+
+	hideDesignNotification(): void {
+		this.isDesignNotificationHidden = true;
+		this.localStorageService.setLocalStorageItem('isDesignNotificationHidden', 'true');
 	}
 
 	loadNotificationsPermissions(): void {

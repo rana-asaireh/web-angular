@@ -156,7 +156,9 @@ export class JobInterviewStageComponent implements OnInit, OnChanges {
 				key: time.toString(),
 				value: UTCToTimezone(
 					time.toString(),
-					this.interviewSlot?.timezone || '',
+					this.interviewSlot.timezone
+						? this.translate.instant(`interview.timezone.${this.interviewSlot.timezone}`)
+						: '',
 					this.localizedDatePipe,
 					true,
 				) as string,

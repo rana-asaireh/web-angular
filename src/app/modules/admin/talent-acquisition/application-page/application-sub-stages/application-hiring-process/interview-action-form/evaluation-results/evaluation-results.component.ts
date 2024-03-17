@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, EventEmitter, Output } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
@@ -14,12 +14,13 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { Router } from '@angular/router';
+import { EvaluationResultsModalComponent } from './evaluation-results-modal/evaluation-results-modal.component';
 @Component({
 	selector: 'hyr-evaluation-results',
 	templateUrl: './evaluation-results.component.html',
 	styleUrls: ['./evaluation-results.component.scss'],
 })
-export class EvaluationResultsComponent implements OnInit {
+export class EvaluationResultsComponent implements OnInit, OnChanges {
 	@Input() evaluationResults: Evaluation[] = [];
 	@Input() interviewsHistory: InterviewGETModel[] = [];
 	@Input() jobPost!: JobPostGETModel;
@@ -28,11 +29,13 @@ export class EvaluationResultsComponent implements OnInit {
 	@Input() showInterviewsHistory = true;
 	@Output() averageScoreCalculated = new EventEmitter();
 	@Input() interview?: InterviewGETModel;
+	@Input() isEvaluationFormHistory = false;
 	canViewEvaluation = false;
 	allEvaluationResults: Evaluation[] = [];
 	averageScore = 0;
 	scoreFullMark = 5;
 	evaluationFormLayoutContent = '';
+	isRefillEvaluationEnabled = false;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 
 	constructor(
@@ -59,17 +62,25 @@ export class EvaluationResultsComponent implements OnInit {
 					this.currentUserService.getUserData().user._id === approver?.approver?._id,
 			);
 		this.loadWebsiteSetting();
-		this.prepareAllEvaluationResultsArray();
 		this.getActiveLayout();
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes?.evaluationResults?.currentValue) {
+			this.prepareAllEvaluationResultsArray();
+		}
 	}
 
 	loadWebsiteSetting(): void {
 		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
 			this.scoreFullMark = data.evaluation_form_score;
+			this.isRefillEvaluationEnabled = data.evaluation_form_refill_enabled;
 		});
 	}
 
 	prepareAllEvaluationResultsArray(): void {
+		this.allEvaluationResults = [];
+		this.averageScore = 0;
 		this.evaluationResults.forEach(evaluationResult => {
 			this.allEvaluationResults.push(evaluationResult);
 			this.averageScore += evaluationResult.score;
@@ -84,15 +95,22 @@ export class EvaluationResultsComponent implements OnInit {
 				!interviewer.listener &&
 				!this.evaluationResults.find(
 					evaluationResult => evaluationResult.by._id === interviewer.interviewer._id,
-				)
+				) &&
+				!this.isEvaluationFormHistory
 			) {
 				// add the interviewers that didn't submit any evaluation yet
 				this.allEvaluationResults.push({
 					by: {
+						_id: interviewer.interviewer._id,
 						first_name: interviewer.interviewer.first_name,
 						middle_name: interviewer.interviewer.middle_name,
 						last_name: interviewer.interviewer.last_name,
 					},
+					version: this.interview?.evaluation_version?.find(
+						evaluation => evaluation.by === interviewer.interviewer._id,
+					)
+						? 2
+						: 1,
 				} as Evaluation);
 			}
 		});
@@ -127,5 +145,29 @@ export class EvaluationResultsComponent implements OnInit {
 			() => {},
 			() => {},
 		);
+	}
+
+	openEvaluationHistory(evaluation: Evaluation): void {
+		this.evaluationResultsService
+			.getEvaluationFormsHistory({ interviewId: this.interview?._id || '', interviewerId: evaluation.by._id })
+			.subscribe(data => {
+				const modal = this.modalService.open(EvaluationResultsModalComponent, {
+					size: 'xl',
+					centered: true,
+					scrollable: true,
+					windowClass: 'modal-dialog-scrollable',
+				});
+				modal.componentInstance.title = 'talent_acquisition.evaluation_form_history';
+				modal.componentInstance.isEvaluationFormHistory = true;
+				modal.componentInstance.evaluationResults = data;
+				modal.componentInstance.jobPost = this.jobPost;
+				modal.componentInstance.interviewers = this.interviewers;
+				modal.componentInstance.application = this.application;
+				modal.componentInstance.interview = this.interview;
+				modal.result.then(
+					() => {},
+					() => {},
+				);
+			});
 	}
 }
