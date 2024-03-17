@@ -106,7 +106,7 @@
         "successful_jobs": "الوظائف التي في مرحلة النجاح",
         "requested_jobs": "الوظائف المطلوبة",
         "hold_jobs": "الوظائف الموقفة مؤقتا",
-        "canceled_jobs": "الوظائف الملغى",
+        "canceled_jobs_v1": "الوظائف الملغاه",
         "sourcing_jobs": "الوظائف قيد العمل",
         "balance_jobs": "الوظائف النشطة",
         "ref_number": "الرقم المرجعي",

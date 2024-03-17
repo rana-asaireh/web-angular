@@ -10,6 +10,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { User } from '@shared/models/user.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { CapitalizeFirstLetterPipe } from '@shared/pipes/capitalize-first-letter.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FilesService } from '@shared/services/files.service';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
@@ -58,6 +59,7 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 			true: EMPLOYER_ACTIONS.ENABLE_CAREER_FAIR_FEATURE,
 		},
 	};
+	capitalizeFirstLetterPipe = new CapitalizeFirstLetterPipe();
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -175,9 +177,10 @@ export class MultiEmployerCompanyItemComponent implements OnChanges {
 		modalReference.componentInstance.header = this.translateService.instant(
 			'multi_employer.edit_employer_permissions',
 		);
-		modalReference.componentInstance.body = this.translateService.instant(
-			'multi_employer.edit_employer_permission_confirmation',
-			{ actionName: this.translateService.instant(`multi_employer.${actionKey}`) },
+		modalReference.componentInstance.body = this.capitalizeFirstLetterPipe.transform(
+			this.translateService.instant('multi_employer.edit_employer_permission_confirmation', {
+				actionName: this.translateService.instant(`multi_employer.${actionKey}`),
+			}),
 		);
 		modalReference.componentInstance.confirmationType = 'submit';
 
