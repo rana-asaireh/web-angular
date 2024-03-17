@@ -33,6 +33,12 @@
 	<hyr-form-input
 		class="col-lg-4 mb-2"
 		[form]="professionalExperiencesForms"
+		[input]="yearOfExperience"
+		*ngIf="canShowYearsOfExperienceField"
+	></hyr-form-input>
+	<hyr-form-input
+		class="col-lg-4 mb-2"
+		[form]="professionalExperiencesForms"
 		[input]="preferredCurrency"
 		(dropDownSearch)="getCurrencies($event)"
 	></hyr-form-input>

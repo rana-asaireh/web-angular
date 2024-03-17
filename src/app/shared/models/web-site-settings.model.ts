@@ -134,6 +134,7 @@ export interface WebsiteSettings {
 	ai_powered_cv_download: boolean;
 	show_switch_design_button: boolean;
 	outlook_provider_url: string;
+	enable_automatic_years_of_experience_calculation: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

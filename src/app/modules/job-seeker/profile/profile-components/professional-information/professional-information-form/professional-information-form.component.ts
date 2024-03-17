@@ -10,6 +10,7 @@ import { apiPaths } from '@shared/api-paths';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { List } from '@shared/models/dropdown-values.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-professional-information-form',
@@ -21,6 +22,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	@Input() fields: any;
 	@Input() sectionFormData: any[] = [];
 	fieldsList = [];
+	canShowYearsOfExperienceField = false;
 	sector: InputBase<string> = new Dropdown({
 		key: 'sector_experience',
 		value: '',
@@ -99,6 +101,17 @@ export class ProfessionalInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	yearOfExperience: InputBase<string> = new TextBox({
+		key: 'years_of_experience',
+		value: '',
+		type: 'number',
+		label: 'job_seeker.year_of_experience',
+		placeholder: 'job_seeker.please_enter_your_total_years_of_experience',
+		validation: {
+			required: true,
+			min: 0,
+		},
+	});
 	lastMonthSalary: InputBase<string> = new TextBox({
 		key: 'last_month_salary',
 		value: '',
@@ -140,6 +153,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
 		private currenciesService: CurrenciesService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -161,6 +175,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
 				experience_level: this.inputsGenerator.generateFormControl(this.experienceLevel),
 				last_month_salary: this.inputsGenerator.generateFormControl(this.lastMonthSalary),
+				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
 				highest_education: this.inputsGenerator.generateFormControl(this.highestEducation),
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
 				notice_period: this.inputsGenerator.generateFormControl(this.noticePeriod),
@@ -273,6 +288,12 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				true,
 				'name',
 			);
+		});
+	}
+
+	getWebsiteSettings(): void {
+		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
+			this.canShowYearsOfExperienceField = data.enable_automatic_years_of_experience_calculation;
 		});
 	}
 }
