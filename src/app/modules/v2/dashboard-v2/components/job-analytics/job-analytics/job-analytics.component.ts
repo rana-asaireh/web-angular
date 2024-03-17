@@ -30,7 +30,8 @@ import { OrgStructure, Unit } from '@shared/models/org-structure';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { UsersList } from '@shared/models/user.model';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
 	selector: 'hyr-job-analytics',
@@ -61,6 +62,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	selectedJobsTags: SelectedFilterTag[] = [];
 	websiteSettings!: WebsiteSettings;
 	formGroup = new FormGroup({});
+	isDestroyed = new Subject();
 	vacancyAnalysisCountryCity: DynamicInput = {
 		key: 'vacancy_analysis_type',
 		type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -297,124 +299,126 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.getRecruitersList();
 		this.getJobstitlesList();
 
-		this.allDataSubscription = this.dashboardV2Service.allDataObservable$.subscribe(data => {
-			this.allData = data;
-			this.dropdownYears.forEach(dropdownYear => {
-				if (this.allData?.years_dropdown && !this[dropdownYear]?.options?.length) {
-					this[dropdownYear] = {
-						...this[dropdownYear],
-						options: this.allData?.years_dropdown?.map((item: any) => {
-							return {
-								_id: item,
-								option: item,
-							};
-						}),
-						answer: [this.allData?.years_dropdown.at(-1)],
-					};
-				}
-			});
+		this.allDataSubscription = this.dashboardV2Service.allDataObservable$
+			.pipe(takeUntil(this.isDestroyed))
+			.subscribe(data => {
+				this.allData = data;
+				this.dropdownYears.forEach(dropdownYear => {
+					if (this.allData?.years_dropdown && !this[dropdownYear]?.options?.length) {
+						this[dropdownYear] = {
+							...this[dropdownYear],
+							options: this.allData?.years_dropdown?.map((item: any) => {
+								return {
+									_id: item,
+									option: item,
+								};
+							}),
+							answer: [this.allData?.years_dropdown.at(-1)],
+						};
+					}
+				});
 
-			this.jobsByCountriesAndCitiesStatus.options = this.allData?.job_status?.map((item: any) => {
-				return {
-					_id: item?._id,
-					option: item?.translations?.[this.currentLang].name,
-				};
-			});
-			// for initial load
-			const jobStatus = this.route.snapshot.queryParams?.job_status;
-			if (jobStatus && !this.formGroup.getRawValue()?.jobs_by_country_status) {
-				this.handleJobStatus({ jobStatus });
-			}
-			this.jobsByCountriesAndCitiesStatus = { ...this.jobsByCountriesAndCitiesStatus };
-
-			this.dropdownStageTemplates.forEach(stageTemplateInput => {
-				this[stageTemplateInput].options = this.allData?.template_list?.docs?.map((stages: any) => {
+				this.jobsByCountriesAndCitiesStatus.options = this.allData?.job_status?.map((item: any) => {
 					return {
-						_id: stages?._id,
-						option: stages?.translations?.[this.currentLang]?.name,
+						_id: item?._id,
+						option: item?.translations?.[this.currentLang].name,
 					};
 				});
-				this[stageTemplateInput] = { ...this[stageTemplateInput] };
+				// for initial load
+				const jobStatus = this.route.snapshot.queryParams?.job_status;
+				if (jobStatus && !this.formGroup.getRawValue()?.jobs_by_country_status) {
+					this.handleJobStatus({ jobStatus });
+				}
+				this.jobsByCountriesAndCitiesStatus = { ...this.jobsByCountriesAndCitiesStatus };
+
+				this.dropdownStageTemplates.forEach(stageTemplateInput => {
+					this[stageTemplateInput].options = this.allData?.template_list?.docs?.map((stages: any) => {
+						return {
+							_id: stages?._id,
+							option: stages?.translations?.[this.currentLang]?.name,
+						};
+					});
+					this[stageTemplateInput] = { ...this[stageTemplateInput] };
+				});
+
+				this.jobDetails = [
+					{
+						description: 'dashboard.total_no_of_requested_jobs',
+						total: this.allData?.total_number_of_requisitions,
+						icon: 'ri-arrow-right-line',
+						status: DASHBOARD_JOB_STATUS.REQUESTED,
+					},
+					{
+						description: 'dashboard.total_no_of_successful',
+						total: this.allData?.total_number_of_successful,
+						icon: 'ri-checkbox-circle-line',
+						status: DASHBOARD_JOB_STATUS.SUCCESSFUL,
+					},
+					{
+						description: 'dashboard.total_no_of_published',
+						total: this.allData?.total_published_jobs,
+						icon: 'ri-check-double-line',
+						status: DASHBOARD_JOB_STATUS.PUBLISHED,
+					},
+					{
+						description: 'dashboard.total_no_of_balance',
+						total: this.allData?.total_number_of_balance,
+						icon: 'ri-checkbox-blank-circle-fill',
+						status: DASHBOARD_JOB_STATUS.BALANCE,
+					},
+					{
+						description: 'dashboard.total_no_of_on_hold',
+						total: this.allData?.total_on_hold_count,
+						icon: 'ri-file-shield-line',
+						status: DASHBOARD_JOB_STATUS.HOLD,
+					},
+					{
+						description: 'dashboard.total_no_of_cancelled',
+						total: this.allData?.cancelled_job,
+						icon: 'ri-close-circle-fill',
+						status: DASHBOARD_JOB_STATUS.CANCELED,
+					},
+					{
+						description: 'dashboard.total_no_of_transfer',
+						total: this.allData?.total_number_of_transfer,
+						icon: 'ri-send-plane-fill',
+						status: DASHBOARD_JOB_STATUS.TRANSFER,
+					},
+					{
+						description: 'dashboard.total_no_of_sourcing',
+						total: this.allData?.total_number_of_sourcing,
+						icon: 'ri-list-check-3',
+						status: DASHBOARD_JOB_STATUS.SOURCING,
+					},
+					{
+						description: 'dashboard.total_number_of_open_vacancies',
+						total: this.allData?.total_number_of_vacancies,
+						icon: 'ri-briefcase-fill',
+						status: DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE,
+					},
+				];
+
+				this.applicationsStats = [
+					{ name: 'dashboard.by_country', path: this.allData?.percentages?.applications?.country },
+					{ name: 'dashboard.by_city', path: this.allData?.percentages?.applications?.city },
+					{ name: 'dashboard.by_nationality', path: this.allData?.percentages?.applications?.nationality },
+					{ name: 'dashboard.by_age_groups', path: this.allData?.percentages?.applications?.age_group },
+					{
+						name: 'dashboard.by_education_backgrounds',
+						path: this.allData?.percentages?.applications?.education,
+					},
+				];
+
+				this.allData.common_keywords = this.allData?.search?.common_keywords?.docs?.map((item: any) => {
+					return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
+				});
+
+				this.paginationService.setPagination(
+					this.paginationService.pagination.page,
+					this.allData.latest_activities?.totalDocs,
+					this.allData.latest_activities?.limit,
+				);
 			});
-
-			this.jobDetails = [
-				{
-					description: 'dashboard.total_no_of_requested_jobs',
-					total: this.allData?.total_number_of_requisitions,
-					icon: 'ri-arrow-right-line',
-					status: DASHBOARD_JOB_STATUS.REQUESTED,
-				},
-				{
-					description: 'dashboard.total_no_of_successful',
-					total: this.allData?.total_number_of_successful,
-					icon: 'ri-checkbox-circle-line',
-					status: DASHBOARD_JOB_STATUS.SUCCESSFUL,
-				},
-				{
-					description: 'dashboard.total_no_of_published',
-					total: this.allData?.total_published_jobs,
-					icon: 'ri-check-double-line',
-					status: DASHBOARD_JOB_STATUS.PUBLISHED,
-				},
-				{
-					description: 'dashboard.total_no_of_balance',
-					total: this.allData?.total_number_of_balance,
-					icon: 'ri-checkbox-blank-circle-fill',
-					status: DASHBOARD_JOB_STATUS.BALANCE,
-				},
-				{
-					description: 'dashboard.total_no_of_on_hold',
-					total: this.allData?.total_on_hold_count,
-					icon: 'ri-file-shield-line',
-					status: DASHBOARD_JOB_STATUS.HOLD,
-				},
-				{
-					description: 'dashboard.total_no_of_cancelled',
-					total: this.allData?.cancelled_job,
-					icon: 'ri-close-circle-fill',
-					status: DASHBOARD_JOB_STATUS.CANCELED,
-				},
-				{
-					description: 'dashboard.total_no_of_transfer',
-					total: this.allData?.total_number_of_transfer,
-					icon: 'ri-send-plane-fill',
-					status: DASHBOARD_JOB_STATUS.TRANSFER,
-				},
-				{
-					description: 'dashboard.total_no_of_sourcing',
-					total: this.allData?.total_number_of_sourcing,
-					icon: 'ri-list-check-3',
-					status: DASHBOARD_JOB_STATUS.SOURCING,
-				},
-				{
-					description: 'dashboard.total_number_of_open_vacancies',
-					total: this.allData?.total_number_of_vacancies,
-					icon: 'ri-briefcase-fill',
-					status: DASHBOARD_JOB_STATUS.PUBLISHED_ACTIVE,
-				},
-			];
-
-			this.applicationsStats = [
-				{ name: 'dashboard.by_country', path: this.allData?.percentages?.applications?.country },
-				{ name: 'dashboard.by_city', path: this.allData?.percentages?.applications?.city },
-				{ name: 'dashboard.by_nationality', path: this.allData?.percentages?.applications?.nationality },
-				{ name: 'dashboard.by_age_groups', path: this.allData?.percentages?.applications?.age_group },
-				{
-					name: 'dashboard.by_education_backgrounds',
-					path: this.allData?.percentages?.applications?.education,
-				},
-			];
-
-			this.allData.common_keywords = this.allData?.search?.common_keywords?.docs?.map((item: any) => {
-				return { name: item._id, percentage: (item.count / this.allData.search.total_searches).toFixed(2) };
-			});
-
-			this.paginationService.setPagination(
-				this.paginationService.pagination.page,
-				this.allData.latest_activities?.totalDocs,
-				this.allData.latest_activities?.limit,
-			);
-		});
 	}
 
 	handleJobStatus({ jobStatus }: { jobStatus: string }) {
@@ -912,6 +916,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy() {
+		this.isDestroyed.next(true);
+		this.isDestroyed.complete();
 		this.allDataSubscription?.unsubscribe();
 	}
 }

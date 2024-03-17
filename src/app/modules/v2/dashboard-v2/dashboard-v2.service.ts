@@ -213,7 +213,7 @@ export class DashboardV2Service {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
-		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
+		modal.componentInstance.title = `dashboard.${title}_jobs${title === 'canceled' ? '_v1' : ''}`;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.columns = [
 			{

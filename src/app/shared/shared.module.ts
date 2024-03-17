@@ -160,6 +160,7 @@ import { SearchSchemaBuilderComponent } from './components/hyr-ui/components/sea
 import { PictureModalComponent } from './components/picture-modal/picture-modal.component';
 import { JobPostNumberComponent } from './components/hyr-ui/components/job-post-number/job-post-number.component';
 import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loader-spinner.component';
+import { CapitalizeFirstLetterPipe } from './pipes/capitalize-first-letter.pipe';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -309,6 +310,7 @@ const components = [
 	PictureModalComponent,
 	JobPostNumberComponent,
 	loaderSpinnerComponent,
+	CapitalizeFirstLetterPipe,
 ];
 
 @NgModule({
