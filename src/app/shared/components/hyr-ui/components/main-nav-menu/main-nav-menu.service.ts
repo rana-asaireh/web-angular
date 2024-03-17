@@ -245,6 +245,7 @@ export class MainNavMenuService {
 				hasPermission:
 					!websiteSettings?.multi_employer_enabled &&
 					this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
+				otherIncludedLinksInsideSection: ['/admin/agency/details/'],
 			},
 			{
 				section: 'candidate-search',
