@@ -1,5 +1,5 @@
 <div class="mb-3">
-	<hyr-my-jobs-statistics></hyr-my-jobs-statistics>
+	<hyr-my-jobs-statistics [isMyJobsUpdated]="isMyJobsUpdated"></hyr-my-jobs-statistics>
 </div>
 <div class="mx-1">
 	<div class="d-flex flex-column flex-md-row">
@@ -25,7 +25,7 @@
 			<hyr-my-job-item
 				[jobItem]="jobItem"
 				*ngFor="let jobItem of myJobsList?.docs"
-				(offerUpdated)="loadMyJobs(paginationService.pagination.page)"
+				(myJobsUpdated)="loadMyJobs(paginationService.pagination.page)"
 			></hyr-my-job-item>
 			<hyr-pagination
 				*ngIf="myJobsList"

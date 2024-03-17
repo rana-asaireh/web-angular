@@ -71,6 +71,7 @@ export interface WebsiteSettings {
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
+	evaluation_form_refill_enabled: boolean;
 	stage_templates_enabled: boolean;
 	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
@@ -131,6 +132,8 @@ export interface WebsiteSettings {
 	token_expiry_time: number;
 	token_refresh_enabled: boolean;
 	ai_powered_cv_download: boolean;
+	show_switch_design_button: boolean;
+	outlook_provider_url: string;
 }
 
 export interface WebsiteSettingsDefaultValues {

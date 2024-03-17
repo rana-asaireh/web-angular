@@ -10,6 +10,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { SocketService } from '@shared/services/socket/socket.service';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
@@ -25,6 +26,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 		private activatedRoute: ActivatedRoute,
 		private modalService: NgbModal,
 		private localStorageService: LocalStorageService,
+		private socketService: SocketService,
 	) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
@@ -54,6 +56,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
 					)
 				) {
 					this.currentUserService.clearUserDataAndSessionFromLocalStorage();
+					this.socketService?.disconnectSocket();
 					this.router
 						.navigate(['auth'], {
 							relativeTo: this.activatedRoute,

@@ -63,6 +63,9 @@ export class AcceptOfferModalComponent implements OnInit {
 	}
 
 	checkIfReasonRequired(): void {
+		if (this.joiningDate?.validations) {
+			this.joiningDate.validations = { ...this.joiningDate.validations, exists: this.isJoiningDateRequired };
+		}
 		if (this.reason?.validations) {
 			this.reason.validations.exists = this.isApproveReasonRequired;
 			this.reason.validations.min = this.isApproveReasonRequired ? 10 : 1;

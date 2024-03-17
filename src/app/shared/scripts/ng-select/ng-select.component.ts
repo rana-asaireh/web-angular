@@ -559,9 +559,9 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		}
 
 		if (isFunction(this.addTag)) {
-			tag = (<AddTagFn>this.addTag)(sanitizedTerm);
+			tag = (<AddTagFn>this.addTag)(this.searchTerm);
 		} else {
-			tag = this._primitive ? sanitizedTerm : { [this.bindLabel]: sanitizedTerm };
+			tag = this._primitive ? this.searchTerm : { [this.bindLabel]: this.searchTerm };
 		}
 
 		const handleTag = (item: any) =>

@@ -86,9 +86,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		options: [
 			{ id: 1, key: 'image/*', value: 'Image' },
 			{ id: 2, key: 'video/*', value: 'Video' },
-			{ id: 3, key: '.pdf', value: 'PDF' },
-			{ id: 4, key: '.doc', value: 'Doc' },
-			{ id: 5, key: '.docx', value: 'Docx' },
+			{ id: 3, key: 'application/pdf', value: 'PDF' },
+			{ id: 4, key: 'application/msword', value: 'Doc' },
+			{ id: 5, key: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', value: 'Docx' },
 		],
 		config: {
 			multiple: true,

@@ -146,10 +146,10 @@ export class JobTemplatesListComponent implements OnInit {
 
 		modal.componentInstance.body = this.translateService.instant(
 			template.deleted
-				? 'settings.job_templates.restore_form_modal_text'
-				: 'settings.survey.delete_form_modal_text_confirm',
+				? 'settings.job_templates.restore_form_modal_text_new'
+				: 'settings.job_templates.delete_form_modal_text',
 			{
-				form: template.title,
+				template: template.title,
 			},
 		);
 

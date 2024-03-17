@@ -3,7 +3,7 @@
 		<div class="d-flex flex-column">
 			<a href="/jobs/details/{{ jobItem.job_post._id }}"
 				><h6 class="font-weight-bold fs-16 text-capitalize">
-					{{ jobItem?.job_post?.translations?.[language]?.title || jobItem?.job_post?.basic_details?.title }}
+					{{ jobItem?.job_post?.basic_details?.title || jobItem?.job_post?.translations?.[language]?.title }}
 				</h6></a
 			>
 
@@ -68,6 +68,8 @@
 					icon="cancel"
 					classes="btn-outline-danger btn-sm "
 					class="mr-md-2 mb-2 mb-md-0"
+					[loading]="isWithdrawButtonLoading"
+					[disabled]="isWithdrawButtonLoading"
 					*ngIf="this.jobItem?.current_stage?.stage?.order === 1"
 					(clicked)="withdrawJobApplication()"
 				></hyr-button>
@@ -112,7 +114,7 @@
 				<hyr-my-job-offer-stage
 					[jobItem]="jobItem"
 					[currentStage]="currentStage"
-					(offerUpdated)="offerUpdated.emit()"
+					(offerUpdated)="myJobsUpdated.emit()"
 					[websiteSettings]="websiteSettings"
 				></hyr-my-job-offer-stage>
 			</div>

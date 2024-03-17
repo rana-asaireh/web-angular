@@ -1,7 +1,10 @@
 <div class="mb-2 mt-3" *ngIf="!formGroup.value[(controlName ? controlName + '_' : '') + 'signature_image']">
-	<label class="mb-1">{{
-		'talent_acquisition.use_mouse_to_draw_' + (controlName ? controlName + '_' : '') + 'signature' | translate
-	}}</label>
+	<label class="mb-1"
+		>{{
+			'talent_acquisition.use_mouse_to_draw_' + (controlName ? controlName + '_' : '') + 'signature' | translate
+		}}
+		<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">* </span>
+	</label>
 	<div class="primary-border primary-radius">
 		<hyr-signature-pad
 			[controlName]="(controlName ? controlName + '_' : '') + 'pad_signature'"

@@ -35,7 +35,6 @@ export class JobseekerSignupComponent implements OnInit {
 		if (this.currentUserService.isCurrentUserLoggedIn()) {
 			this.router.navigate([this.currentUserService.getUserDefaultPage()]);
 		}
-
 		if (this.registrationFormId) {
 			this.getRegistrationFormMainData(this.registrationFormId);
 		}
@@ -104,7 +103,6 @@ export class JobseekerSignupComponent implements OnInit {
 			this.signupJobseeker(signupData);
 		});
 	}
-
 	getRegistrationFormMainData(registrationFormId: string): void {
 		this.authService.getRegistrationFormMainData(registrationFormId).subscribe((data: RegistrationForm) => {
 			this.registrationFormData = data;

@@ -57,6 +57,7 @@ export class ShareOfferModalComponent implements OnInit {
 		options: [],
 	};
 	approversSchemas: DynamicInput[] = [];
+	loading = false;
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -68,7 +69,7 @@ export class ShareOfferModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.canUpdateApprovers = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_UPDATE_APPROVERS);
-		this.loadUsers();
+		this.loadUsers('', -1, true);
 		this.approversListClone = JSON.parse(
 			JSON.stringify(
 				this.approversList.map(approvers => {
@@ -86,13 +87,20 @@ export class ShareOfferModalComponent implements OnInit {
 		return this.formGroup.get('levels') as FormArray;
 	}
 
-	loadUsers(searchQuery: any = '', index: number = -1): void {
+	loadUsers(searchQuery: any = '', index: number = -1, isFirstTimeLoad = false): void {
+		if (isFirstTimeLoad) {
+			this.loading = true;
+		}
 		this.usersService
 			.getUsersList({ ...(searchQuery?.data?.term && { name: searchQuery.data.term }) })
 			.subscribe((users: any) => {
 				this.users = users.docs;
 				this.initDropDownsOptions(index);
-			});
+				this.loading = false;
+			}),
+			() => {
+				this.loading = false;
+			};
 	}
 
 	setApprover($event: any, index: number): void {
@@ -161,7 +169,7 @@ export class ShareOfferModalComponent implements OnInit {
 				});
 			});
 			this.formGroup.addControl('levels', new FormArray(this.approversList.map(() => new FormGroup({}))));
-
+			this.approversLevelsCounter.value = this.approversList.length++;
 			this.formGroup.get('approversLevelsCounter')?.patchValue(this.approversList.length++);
 		}
 	}

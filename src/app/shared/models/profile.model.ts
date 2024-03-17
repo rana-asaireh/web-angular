@@ -167,4 +167,8 @@ export interface Profile {
 	uploaded_by: UploadedBy;
 	blacklisted: boolean;
 	uae_pass_profile_id?: string;
+	skype_id?: string;
+	linkedin_url?: string;
+	facebook_url?: string;
+	twitter_url?: string;
 }

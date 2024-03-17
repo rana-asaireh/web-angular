@@ -49,8 +49,8 @@ export class ApplicationProcessLogsComponent implements OnInit {
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.fullNameCandidate = this.application?.jobseeker?.first_name + ' ' + this.application?.jobseeker?.last_name;
 		this.titleJobPost =
-			this.application?.job_post?.translations?.[this.lang]?.title ||
-			this.application?.job_post?.basic_details?.title;
+			this.application?.job_post?.basic_details?.title ||
+			this.application?.job_post?.translations?.[this.lang]?.title;
 	}
 
 	getInviewsReport(inviewsProcessLog?: InviewsProcessLog): void {

@@ -87,10 +87,20 @@ export class AssessmentSubmissionComponent implements OnInit {
 
 	completeAssessment(): void {
 		this.assessmentsService.performAction(this.submission?._id || '', ASSESSMENT_ACTIONS.COMPLETE).subscribe(() => {
-			this.toastService.show('job_seeker.assessment_completed_successfully', {
-				delay: TOAST_DEFAULT_DELAY,
-				classname: 'bg-success text-light',
-			});
+			setTimeout(() => {
+				this.toastService.show(
+					this.submission?.status === SUBMISSION_STATUS.INCOMPLETE
+						? 'job_seeker.the_assessment_time_has_ended_and_your_status_is_incomplete'
+						: 'job_seeker.assessment_completed_successfully',
+					{
+						delay: TOAST_DEFAULT_DELAY,
+						classname:
+							this.submission?.status === SUBMISSION_STATUS.INCOMPLETE
+								? 'bg-warning text-light'
+								: 'bg-success text-light',
+					},
+				);
+			}, 1000);
 			this.loadData(this.submission?._id || '');
 		});
 	}

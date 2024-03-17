@@ -33,6 +33,9 @@
 	<h4 *ngIf="submission?.status === SUBMISSION_STATUS.COMPLETED" class="text-success">
 		{{ 'talent_acquisition.assessments.assessment_status.completed' | translate }}
 	</h4>
+	<h4 *ngIf="submission?.status === SUBMISSION_STATUS.INCOMPLETE" class="text-warning">
+		{{ 'talent_acquisition.assessments.assessment_status.incomplete' | translate }}
+	</h4>
 </div>
 <div *ngIf="submission && submission.status === SUBMISSION_STATUS.STARTED">
 	<div class="bg-white d-flex justify-content-between align-items-center p-3 mb-2">

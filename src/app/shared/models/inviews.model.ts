@@ -152,6 +152,7 @@ export interface InviewsSubscription {
 	plan_title: string;
 	days: number;
 	status: string;
+	translations: Translation;
 }
 
 export interface inviewsInvitationStatus {

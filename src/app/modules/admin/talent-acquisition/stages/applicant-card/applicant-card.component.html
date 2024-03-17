@@ -84,7 +84,8 @@
 			*ngIf="
 				applicantData?.jobseeker?.from_internal_database &&
 				applicantData?.jobseeker?.internal_database_fields &&
-				openApplicationDetails
+				openApplicationDetails &&
+				websiteSettings?.internal_database
 			"
 		>
 			<div class="d-flex justify-content-between align-items-center border-top border-bottom p-3">

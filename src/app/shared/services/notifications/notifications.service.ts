@@ -3,9 +3,6 @@ import { Injectable, Injector } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { NotificationsList } from '@shared/models/notification.model';
 import { Observable, Subject } from 'rxjs';
-import { io, Socket } from 'socket.io-client';
-import { environment } from 'src/environments/environment';
-import { CurrentUserService } from '../current-user/current-user.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
@@ -14,33 +11,13 @@ import { TranslateService } from '@ngx-translate/core';
 export class NotificationsService {
 	public notificationsObservable = new Subject<{ notifications: NotificationsList; append: boolean }>();
 	notificationsObservable$ = this.notificationsObservable.asObservable();
-	socket?: Socket;
 	isModalOpened = false;
 	translateService: TranslateService | null = null;
 
-	constructor(private injector: Injector, private http: HttpClient, private currentUserService: CurrentUserService) {
+	constructor(private injector: Injector, private http: HttpClient) {
 		setTimeout(() => {
 			this.translateService = this.injector.get(TranslateService);
 		});
-		this.initializeSocket();
-	}
-
-	initializeSocket(): void {
-		if (this.currentUserService.isCurrentUserLoggedIn() && (!this.socket || !this.socket.active)) {
-			this.socket = io(environment.apiPath.replace('/api', ''), {
-				auth: {
-					token: `Bearer ${this.currentUserService.getUserData().token}`,
-				},
-				transports: ['websocket'],
-			});
-			this.socket.on('notification', () => {
-				this.loadNotifications();
-			});
-			// change to depend on session instead
-			// this.socket.on('internals', data => {
-			// 	this.handleInternalMessages({ actionName: data.message_content.action });
-			// });
-		}
 	}
 
 	loadNotifications(page: number = 1): void {
@@ -59,10 +36,6 @@ export class NotificationsService {
 
 	markAllAsSeen(): Observable<void> {
 		return this.http.put<void>(apiPaths.notifications.markAllAsSeen, {});
-	}
-
-	disconnectSocket(): void {
-		this.socket?.disconnect();
 	}
 
 	// handleInternalMessages({ actionName }: { actionName: string }): void {

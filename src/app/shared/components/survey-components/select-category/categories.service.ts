@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TranslateService } from '@ngx-translate/core';
+import { Category } from '@shared/models/evaluation-forms.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -22,6 +23,7 @@ export class CategoriesService {
 				return categories.map((item: any) => {
 					return new Checkbox({
 						key: item.name.replace(/ /g, ''),
+						placeholder: item.name,
 						label: item.translations
 							? item.translations[this.translateService.currentLang.toUpperCase()].name
 							: item.name,
@@ -32,6 +34,14 @@ export class CategoriesService {
 						},
 					});
 				});
+			}),
+		);
+	}
+
+	getPredefinedCategories(): Observable<Category[]> {
+		return this.http.get<Category[]>(apiPaths.categories.getAll).pipe(
+			map((categories: Category[]) => {
+				return categories;
 			}),
 		);
 	}

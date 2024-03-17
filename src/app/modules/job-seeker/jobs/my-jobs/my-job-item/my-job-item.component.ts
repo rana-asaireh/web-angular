@@ -3,8 +3,8 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { Applicant, JobOffer, Stage2 } from '@shared/models/applicant';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Applicant, JobOffer } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -18,9 +18,9 @@ import { UpdateJoiningDateComponent } from '@shared/components/update-joining-da
 	templateUrl: './my-job-item.component.html',
 	styleUrls: ['./my-job-item.component.scss'],
 })
-export class MyJobItemComponent implements OnInit {
+export class MyJobItemComponent implements OnInit, OnChanges {
 	@Input() jobItem!: Applicant;
-	@Output() offerUpdated = new EventEmitter();
+	@Output() myJobsUpdated = new EventEmitter();
 	public isCollapsed = true;
 	stageActions = STAGE_ACTIONS;
 	currentStage: Stage | null = null;
@@ -34,6 +34,7 @@ export class MyJobItemComponent implements OnInit {
 	@ViewChild('viewDocumentsModal') viewDocumentsModal: any;
 	lastOffer!: JobOffer | undefined;
 	activeOffer: JobOffer | undefined;
+	isWithdrawButtonLoading = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -46,7 +47,6 @@ export class MyJobItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.language = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
-		this.jobItem.stages = (this.jobItem.stages as Array<Stage2>).reverse();
 		this.currentStage =
 			this.jobItem.job_post?.stages_clone?.find((stage: Stage) => {
 				return stage?._id === this.jobItem.current_stage.stage?._id;
@@ -55,7 +55,7 @@ export class MyJobItemComponent implements OnInit {
 			this.jobItem.job_offers?.findIndex(offer => offer.approved_by_jobseeker.joining_date)
 		];
 		this.replaceJunkStageWithUnsuccessfulStageIfNeeded(this.jobItem);
-		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post.stages_clone);
+		this.removeJunkStageFromArrowStepperForJobSeeker(this.jobItem.job_post?.stages_clone || []);
 		this.getWebsiteSettings();
 		if (this.jobItem?.job_offers) {
 			this.activeOffer = this.jobItem.job_offers.find((offer: JobOffer) => {
@@ -64,9 +64,16 @@ export class MyJobItemComponent implements OnInit {
 		}
 	}
 
+	ngOnChanges(changes: SimpleChanges) {
+		if (changes.jobItem) {
+			// To prevent withdraw button from being clickable while new data is being fetched
+			this.isWithdrawButtonLoading = false;
+		}
+	}
+
 	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {
 		if (
-			stages[stages.length - 1].order === STAGE_ORDER.JUNK &&
+			stages[stages.length - 1]?.order === STAGE_ORDER.JUNK &&
 			this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER
 		) {
 			stages.pop();
@@ -114,12 +121,19 @@ export class MyJobItemComponent implements OnInit {
 			'job_seeker.withdraw_confirmation_message',
 		);
 		if (await confirmationModal.result.catch(() => {})) {
-			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(() => {
-				this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
-					classname: 'bg-success text-light',
-					delay: TOAST_DEFAULT_DELAY,
-				});
-			});
+			this.isWithdrawButtonLoading = true;
+			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(
+				() => {
+					this.myJobsUpdated.emit();
+					this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
+						classname: 'bg-success text-light',
+						delay: TOAST_DEFAULT_DELAY,
+					});
+				},
+				() => {
+					this.isWithdrawButtonLoading = false;
+				},
+			);
 		}
 	}
 
@@ -149,7 +163,7 @@ export class MyJobItemComponent implements OnInit {
 						this.toastService.show('job_seeker.joining_date_updated_successfully', {
 							classname: 'bg-success text-light',
 						});
-						this.offerUpdated.emit();
+						this.myJobsUpdated.emit();
 					},
 					err => {
 						this.toastService.show(err.error.error, {

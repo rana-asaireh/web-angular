@@ -56,13 +56,13 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		type: 'text',
 		label: 'settings.job_templates.title',
-		validation: { required: true },
+		validation: { required: true, max: 256 },
 	});
 	code: InputBase<string> = new TextBox({
 		key: 'job_code',
 		type: 'text',
 		label: 'settings.job_templates.job_code',
-		validation: { required: true },
+		validation: { required: true, max: 256 },
 	});
 	functionalArea: InputBase<any> = new Dropdown({
 		key: 'functional_area',
@@ -100,7 +100,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		key: 'job_title',
 		type: 'text',
 		label: 'settings.job_templates.job_title',
-		validation: { required: true },
+		validation: { required: true, max: 256 },
 	});
 	orgStructure: InputBase<string> = new Dropdown({
 		key: 'org_structure',

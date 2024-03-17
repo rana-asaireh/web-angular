@@ -5,6 +5,12 @@
 				<h5>{{ 'settings.email_templates.template_editor' | translate }}</h5>
 				<hyr-form-input [input]="smsEnabled" [form]="formGroup"></hyr-form-input>
 			</div>
+			<div class="mb-4">
+				<hyr-languages-tabs
+					(changeLanguage)="changeLanguage($event)"
+					[selectedLanguage]="selectedLanguage"
+				></hyr-languages-tabs>
+			</div>
 			<p class="fs-14">{{ 'settings.email_templates.template_editor_hint' | translate }}</p>
 			<div class="variables-list">
 				<div

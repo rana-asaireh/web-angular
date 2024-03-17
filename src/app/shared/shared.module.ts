@@ -41,7 +41,7 @@ import { LogoComponent } from './components/logo/logo.component';
 import { ModalComponent } from './components/modal/modal.component';
 import { PaginationComponent } from './components/pagination/pagination.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
-import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
+import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loader-spinner.component';
 import { SpinnerComponent } from './components/spinners/spinner/spinner.component';
 import { ToastsContainerComponent } from './components/toast/toast.component';
 import { UserCardComponent } from './components/user-card/user-card.component';
@@ -124,6 +124,7 @@ import { HtmlPreviewComponent } from './components/html-preview/html-preview.com
 import { DashboardExportComponent } from '../modules/admin/dashboard/dashboard-wrapper/dashboard-export/dashboard-export.component';
 import { WildSliderComponent } from './components/form-inputs/components/wild-slider/wild-slider.component';
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
+import { PictureModalComponent } from './components/picture-modal/picture-modal.component';
 const components = [
 	InterviewActionDetailsComponent,
 	TextBoxComponent,
@@ -135,7 +136,7 @@ const components = [
 	TimePickerComponent,
 	ButtonComponent,
 	FormInputComponent,
-	BtnSpinnerComponent,
+	loaderSpinnerComponent,
 	JobInterviewStageComponent,
 	InterviewSlotDetailsComponent,
 	HeaderComponent,
@@ -236,7 +237,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components, PluralTranslatePipe],
+	declarations: [components, PluralTranslatePipe, PictureModalComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

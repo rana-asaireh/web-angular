@@ -3,7 +3,6 @@
 	[ngClass]="interview.details.response?.accepted ? 'text-success' : 'text-danger'"
 	class="opacity-3"
 >
-	<span *ngIf="isAdmin">{{ interview.details.response?.by?.name }} </span>
 	<span> {{ interview.details.response?.accepted ? acceptedMessage : rejectedMessage }}, </span>
 	<span>
 		{{

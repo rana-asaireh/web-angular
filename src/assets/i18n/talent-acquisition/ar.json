@@ -1,5 +1,9 @@
 {
     "talent_acquisition": {
+        "refill_evaluation_requested" : "تم إرسال طلب إعادة تعبئة النماذج بنجاح",
+        "you_want_to_refill_evaluation_form": "هل أنت متأكد من رغبتك في طلب إعادة تعبئة نماذج التقييم؟",
+        "refill" : "طلب إعادة تعبئة النماذج",
+        "evaluation_form_history" : "تاريخ نموذج التقييم",
         "no_feeds_available" :"لا تتوفر تعليقات حالياً",
         "move_to_previous_application" : "الذهاب إلى طلب الوظيفة السابقة",
         "move_to_next_application" :"الذهاب إلى طلب الوظيفة التالية",
@@ -246,6 +250,7 @@
         "type": "نوع المقابلة",
         "interview_date": "موعد المقابلة",
         "view_evaluation_form": "عرض نموذج التقييم",
+        "view_evaluation_form_history": "تاريخ نموذج التقييم",
         "name_of_evaluator": "اسم المقيّم",
         "date_shared": "تاريخ المشاركة",
         "date_submitted": "تاريخ التقديم",
@@ -587,7 +592,8 @@
                 "completed": "تم الاكمال",
                 "accepted": "تم القبول",
                 "rejected": "تم الرفض",
-                "started": "تم البدء"
+                "started": "تم البدء",
+                "incomplete": "غير مكتمل"
             }
         },
         "suggest_interview_date": "اقتراح موعد المقابلة",
