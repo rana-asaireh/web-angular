@@ -176,7 +176,9 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
 				experience_level: this.inputsGenerator.generateFormControl(this.experienceLevel),
 				last_month_salary: this.inputsGenerator.generateFormControl(this.lastMonthSalary),
-				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
+				...(this.canShowYearsOfExperienceField && {
+					years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
+				}),
 				highest_education: this.inputsGenerator.generateFormControl(this.highestEducation),
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
 				notice_period: this.inputsGenerator.generateFormControl(this.noticePeriod),
