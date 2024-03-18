@@ -33,7 +33,7 @@ export interface SharedOffersModel {
 	org_structure: string;
 	recruiter: string[];
 	stage: Stage;
-	rejected_reason: string[];
+	rejection_reason: string[];
 }
 
 export interface SharedOffersModels extends PaginatedResponse {
