@@ -157,7 +157,6 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.initializeForm();
 		this.getWebsiteSettings();
 	}
 	initializeForm(): void {
@@ -297,6 +296,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	getWebsiteSettings(): void {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
 			this.canShowYearsOfExperienceField = !data.enable_automatic_years_of_experience_calculation;
+			this.initializeForm();
 		});
 	}
 }
