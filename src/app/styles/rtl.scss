@@ -258,12 +258,10 @@
 		}
 
 		&.tabs-container {
-			.nav-tabs {
-				.nav-link,
-				.nav-link.active {
-					margin-left: 20px !important;
-					margin-right: 0 !important;
-				}
+			.nav-link,
+			.nav-link.active {
+				margin-left: 20px !important;
+				margin-right: 0 !important;
 			}
 		}
 
