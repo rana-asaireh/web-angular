@@ -8,8 +8,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
-import { Subject, Subscription } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-job-requisitions',
@@ -70,8 +69,6 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 	};
 	currentLang = '';
 	allDataSubscription: Subscription | undefined;
-	isDestroyed = new Subject();
-
 	constructor(
 		public mainNavService: MainNavMenuService,
 		private dashboardV2Service: DashboardV2Service,
@@ -83,30 +80,28 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		this.mainNavService.hideSlider = true;
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.dashboardV2Service.prepareApi.callJobRequisitionsApis();
-		this.allDataSubscription = this.dashboardV2Service.allDataObservable$
-			.pipe(takeUntil(this.isDestroyed))
-			.subscribe((data: any) => {
-				this.allData = data;
-				if (this.allData?.years_dropdown && !this.year?.options?.length) {
-					const yearsOptions =
-						data?.years_dropdown?.map((year: string) => {
-							return {
-								_id: year,
-								option: year,
-							};
-						}) || [];
-					this.year = {
-						...this.year,
-						options: [...yearsOptions],
-					};
-				}
+		this.allDataSubscription = this.dashboardV2Service.allDataObservable$.subscribe((data: any) => {
+			this.allData = data;
+			if (this.allData?.years_dropdown && !this.year?.options?.length) {
+				const yearsOptions =
+					data?.years_dropdown?.map((year: string) => {
+						return {
+							_id: year,
+							option: year,
+						};
+					}) || [];
+				this.year = {
+					...this.year,
+					options: [...yearsOptions],
+				};
+			}
 
-				this.paginationService.setPagination(
-					this.paginationService.pagination.page,
-					data.requisitionCalculation?.data.totalDocs,
-					data.requisitionCalculation?.data.limit,
-				);
-			});
+			this.paginationService.setPagination(
+				this.paginationService.pagination.page,
+				data.requisitionCalculation?.data.totalDocs,
+				data.requisitionCalculation?.data.limit,
+			);
+		});
 		this.getJobsTitlesList();
 	}
 
@@ -152,8 +147,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.mainNavService.hideSlider = false;
-		this.isDestroyed.next(true);
-		this.isDestroyed.complete();
+		this.dashboardV2Service.destroyApiCall();
 		this.allDataSubscription?.unsubscribe();
 	}
 }
