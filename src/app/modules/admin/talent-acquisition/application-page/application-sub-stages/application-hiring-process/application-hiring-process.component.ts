@@ -152,6 +152,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	canDoActionOnJobApplication = false;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+	isRefillEvaluationsEnabled = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,

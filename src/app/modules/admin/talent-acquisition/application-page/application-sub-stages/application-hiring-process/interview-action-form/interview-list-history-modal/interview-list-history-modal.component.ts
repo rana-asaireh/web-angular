@@ -24,6 +24,7 @@ export class InterviewListHistoryModalComponent implements OnInit {
 	@Input() isEvaluation = false;
 	@Input() currentStage: Stage | undefined;
 	modalSchema!: ModalWrapper;
+	@Input() canViewEvaluationFormHistory = true;
 
 	constructor(
 		public modalService: NgbModal,
@@ -51,6 +52,7 @@ export class InterviewListHistoryModalComponent implements OnInit {
 		modal.componentInstance.interviewers = interview.interviewers;
 		modal.componentInstance.application = this.application;
 		modal.componentInstance.interview = interview;
+		modal.componentInstance.isEvaluationFormHistory = !this.canViewEvaluationFormHistory;
 		modal.result.then(
 			() => {},
 			() => {},

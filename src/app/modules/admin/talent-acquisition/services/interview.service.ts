@@ -129,7 +129,7 @@ export class InterviewService {
 	openEvaluationFormsModal(
 		application: Applicant,
 		interviews?: InterviewGETModel[],
-		isEvaluationModal = false,
+		canViewEvaluationFormHistory = true,
 	): void {
 		if (interviews?.length) {
 			const activeInterview = interviews.find(interivew => interivew.active);
@@ -140,11 +140,11 @@ export class InterviewService {
 				scrollable: true,
 			});
 			modal.componentInstance.application = application;
-			modal.componentInstance.isEvaluation = isEvaluationModal;
 			modal.componentInstance.jobPost = application.job_post;
 			modal.componentInstance.interviewers = activeInterview?.interviewers;
 			modal.componentInstance.evaluationResults = activeInterview?.evaluation;
 			modal.componentInstance.interviewsHistory = interviews;
+			modal.componentInstance.canViewEvaluationFormHistory = canViewEvaluationFormHistory;
 		} else {
 			this.toastService.show(
 				this.translateService.instant('talent_acquisition.no_evaluation_forms_for_this_candidate'),
