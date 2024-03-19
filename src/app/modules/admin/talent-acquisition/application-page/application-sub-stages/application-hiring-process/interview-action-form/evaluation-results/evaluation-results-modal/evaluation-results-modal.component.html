@@ -17,11 +17,16 @@
 		</div>
 	</ng-template>
 	<ng-template #buttonsTemplate>
-		<div class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg">
-			<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
-			<h6 class="mb-0 text-primary">
-				{{ calculatedAverageScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
-			</h6>
+		<div class="d-flex flex-grow-1">
+			<div class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg">
+				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
+				<h6 class="mb-0 text-primary">
+					{{ calculatedAverageScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
+				</h6>
+			</div>
+			<div *ngIf="canRequestRefillEvaluations && !isEvaluationFormHistory">
+				<hyr-button label="talent_acquisition.refill" (clicked)="openRefillModal()"></hyr-button>
+			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

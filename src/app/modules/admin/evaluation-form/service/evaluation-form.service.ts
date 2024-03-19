@@ -76,6 +76,7 @@ export class EvaluationFormService {
 	openRefillEvaluationFormModal(interviewers: Interviewer[]): NgbModalRef {
 		const modalReference = this.ngbModal.open(ModalComponent, { centered: true });
 		modalReference.componentInstance.type = MODAL_TYPES.FORM;
+		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.header = this.translateService.instant('talent_acquisition.refill');
 		modalReference.componentInstance.body = this.translateService.instant(
 			'talent_acquisition.you_want_to_refill_evaluation_form',
