@@ -28,7 +28,7 @@ import { environment } from 'src/environments/environment';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ViewUploadedComponent } from './view-uploaded/view-uploaded.component';
+import { PictureModalComponent } from '@shared/components/picture-modal/picture-modal.component';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -254,7 +254,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	}
 
 	viewClick({ index }: { index: number }): void {
-		const modalReference = this.modalService.open(ViewUploadedComponent, {
+		const modalReference = this.modalService.open(PictureModalComponent, {
 			centered: true,
 			size: 'lg',
 		});
