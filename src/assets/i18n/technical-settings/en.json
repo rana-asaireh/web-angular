@@ -1,5 +1,7 @@
 {
     "technical_settings": {
+        "show_switch_design_button" : "Show/Hide Design buttons",
+        "evaluation_form_refill" : "Evaluation Form Refill",
         "no_login_options" : "No login options",
         "show_last_org_unit_only_interview_easy_approval" :"Easy approval - interview - hide organization structure",
         "custom_email_enabled": "Custom Emails",
@@ -214,7 +216,8 @@
          "hide_my_jobs_from_candidate_side":"Hide My Jobs From Candidate Side",
          "session_timeout_controls":"Session Auto Logout",
          "token_expired_time_in_minutes":"Token Expired Time in Minutes",
-        "outlook_provider_url": "Outlook provider URL"
+        "outlook_provider_url": "Outlook provider URL",
+        "company_url_allow_list": "Company url allow list"
 
     }
 }

@@ -197,6 +197,8 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 						answer: item.value._id,
 					};
+				} else if (item.name === 'driving_license') {
+					data[item.name] = item.value;
 				} else if (this.personalInformationForm.controls[item.name]) {
 					if (item.value._id) {
 						data[item.name] = item.value._id;
@@ -209,9 +211,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 						data[item.name] = item.value === '' ? null : item.value;
 						if (item.name === 'date_of_birth' || item.name === 'joining_date') {
 							data[item.name] = item.value ? generateDateObject(item.value, true) : null;
-						}
-						if (item.name === 'driving_license') {
-							data[item.name] = item.value || false;
 						}
 					}
 				}

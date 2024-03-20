@@ -8,6 +8,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 
 @Component({
 	selector: 'hyr-header',
@@ -25,7 +26,9 @@ export class HeaderComponent implements OnInit {
 	isShowSystemExpirationDateMsg = false;
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
+	isDesignNotificationHidden = false;
 	userSwitch!: DynamicInput;
+	isDesignButtonShown = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -33,10 +36,12 @@ export class HeaderComponent implements OnInit {
 		private notificationsService: NotificationsService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private localStorageService: LocalStorageService,
 	) {}
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+		this.isDesignNotificationHidden = !!this.localStorageService.getLocalStorageItem('isDesignNotificationHidden');
 		this.loadNotificationsPermissions();
 		this.getWebsiteSettings();
 		this.initializeSwitch();
@@ -54,6 +59,11 @@ export class HeaderComponent implements OnInit {
 				isSwitch: true,
 			},
 		};
+	}
+
+	hideDesignNotification(): void {
+		this.isDesignNotificationHidden = true;
+		this.localStorageService.setLocalStorageItem('isDesignNotificationHidden', 'true');
 	}
 
 	loadNotificationsPermissions(): void {
@@ -83,9 +93,14 @@ export class HeaderComponent implements OnInit {
 			this.isAuthenticated &&
 			this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
+		this.isDesignButtonShown = websiteSettings.show_switch_design_button;
 	}
 
 	switchUser(): void {
 		this.authService.toggleUser().subscribe();
+	}
+
+	switchToNewDesign(): void {
+		window.location.href = `${window.location.origin}/v2${this.currentUserService.getUserDefaultPage()}`;
 	}
 }

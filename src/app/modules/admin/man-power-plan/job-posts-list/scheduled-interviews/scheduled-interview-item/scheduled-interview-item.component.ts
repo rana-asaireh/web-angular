@@ -30,11 +30,9 @@ import spacetime from 'spacetime';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { getClickableLink } from '@shared/utilities/interview-utils';
 import { EvaluationResultsModalComponent } from 'src/app/modules/admin/talent-acquisition/application-page/application-sub-stages/application-hiring-process/interview-action-form/evaluation-results/evaluation-results-modal/evaluation-results-modal.component';
-import { apiPaths } from '@shared/api-paths';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-
 @Component({
 	selector: 'hyr-scheduled-interview-item',
 	templateUrl: './scheduled-interview-item.component.html',
@@ -44,7 +42,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 export class ScheduledInterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
 	@Input() evaluationFormLayoutContent = '';
-	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
+	@Output() evaluationFormActionSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewerStr = '';
 	interviewTimeStr = '';
 	interviewDate!: Date;
@@ -72,6 +70,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	isApproverView = false;
 	hasShowProfilePermission = false;
 	hasTeamFeedsPermission = false;
+	canRequestRefillEvaluations = false;
 
 	constructor(
 		private datePipe: DatePipe,
@@ -106,6 +105,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		if (this.websiteSettings.interview_evaluation_approval_enabled) {
 			this.checkApproval();
 		}
+		this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled;
 		this.scoreFullMark = this.websiteSettings.evaluation_form_score;
 		this.getInterviewTime();
 	}
@@ -293,7 +293,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		modal.result
 			.then(
 				() => {
-					this.evaluationFormSubmitted.emit();
+					this.evaluationFormActionSubmitted.emit();
 				},
 				() => {},
 			)
@@ -314,6 +314,21 @@ export class ScheduledInterviewItemComponent implements OnInit {
 			modalReference.componentInstance.interviewers = this.interview.interviewers;
 			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
 			modalReference.componentInstance.application = this.interview.job_application;
+			modalReference.componentInstance.canRequestRefillEvaluations =
+				this.canRequestRefillEvaluations && this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING;
+			modalReference.result.then((data: { interviewers: string[] }) => {
+				this.evaluationFormService
+					.refillEvaluationForms({ interviewId: this.interview._id, interviewers: data.interviewers })
+					.subscribe(() => {
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.refill_evaluation_requested'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						this.evaluationFormActionSubmitted.emit();
+					});
+			});
 		} else {
 			this.viewEvaluationForm(this.evaluationForm);
 		}
@@ -382,13 +397,12 @@ export class ScheduledInterviewItemComponent implements OnInit {
 
 	acceptReject(status: number): void {
 		this.interviewService.acceptRejectEvaluation(this.interview?._id || '', status).subscribe(() => {
-			this.evaluationFormSubmitted.emit();
+			this.evaluationFormActionSubmitted.emit();
 		});
 	}
 
 	getCv(): void {
 		let fileKey = '';
-		let file = '';
 		const cvs = this.interview?.jobseeker?.cvs;
 		const defaultCv = cvs.find(item => item.default);
 		if (defaultCv) {
@@ -396,7 +410,6 @@ export class ScheduledInterviewItemComponent implements OnInit {
 		} else if (cvs?.[0]) {
 			fileKey = cvs[0]?.file;
 		}
-		file = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
@@ -404,7 +417,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 				delay: TOAST_DEFAULT_DELAY,
 			});
 		} else {
-			viewFile(file, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		}
 	}
 

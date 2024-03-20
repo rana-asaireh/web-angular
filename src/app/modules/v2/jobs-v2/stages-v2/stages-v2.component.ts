@@ -36,6 +36,8 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { scrollTo } from '@shared/utilities/scroll-to';
 import { isNotNullable } from '@shared/utilities/object';
+import { BulkFeedbackService } from '@shared/services/bullk-feedback/bulk-feedback.service';
+import { Subscription } from 'rxjs';
 @Component({
 	selector: 'hyr-stages-v2',
 	templateUrl: './stages-v2.component.html',
@@ -131,6 +133,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	isSearchInputVisible = true;
 	lang!: string;
 	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
+	socketSubscription!: Subscription;
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
 		public route: ActivatedRoute,
@@ -143,6 +146,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private interviewService: InterviewService,
+		private bulkFeedbackService: BulkFeedbackService,
 	) {}
 
 	ngOnInit(): void {
@@ -159,6 +163,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 				}
 			});
 		});
+		this.initializeUpdateJobDetailsListener();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
@@ -435,14 +440,22 @@ export class StagesV2Component implements OnInit, OnDestroy {
 					delay: TOAST_DEFAULT_DELAY,
 				},
 			);
-			// refresh the stages
-			this.getJobDetails(this.jobId);
 			this.formGroup.patchValue({
 				selectFirstPage: false,
 				selectAllPagesInput: false,
 			});
 			this.selectedApplicantsIds = [];
 		});
+	}
+
+	initializeUpdateJobDetailsListener() {
+		this.socketSubscription = this.bulkFeedbackService.updateJobDetailsObservable$.subscribe(
+			(jobPostId: String) => {
+				if (this.jobId === jobPostId) {
+					this.getJobDetails(this.jobId);
+				}
+			},
+		);
 	}
 
 	searchReset(event: FormGroup): void {
@@ -643,5 +656,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
+		this.socketSubscription.unsubscribe();
 	}
 }

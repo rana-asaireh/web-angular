@@ -595,6 +595,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	companyUrlAllowList: DynamicInput = {
+		key: 'company_url_allow_list',
+		label: 'technical_settings.company_url_allow_list',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -729,6 +739,17 @@ export class SettingsFormComponent implements OnInit {
 	interviewEvaluationApprovalEnabled: DynamicInput = {
 		key: 'interview_evaluation_approval_enabled',
 		label: 'technical_settings.interview_evaluation_approval_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	evaluationFormRefillEnabled: DynamicInput = {
+		key: 'evaluation_form_refill_enabled',
+		label: 'technical_settings.evaluation_form_refill',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1143,6 +1164,19 @@ export class SettingsFormComponent implements OnInit {
 		label: 'technical_settings.outlook_provider_url',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
+
+	showSwitchDesignButton: DynamicInput = {
+		key: 'show_switch_design_button',
+		label: 'technical_settings.show_switch_design_button',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			labelClasses: 'font-weight-bold mx-1',
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1414,6 +1448,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
+			formValue.evaluation_form_refill_enabled = websiteSettings.evaluation_form_refill_enabled;
 			formValue.ai_powered_cv_download = websiteSettings.ai_powered_cv_download;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
@@ -1445,6 +1480,7 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings.show_last_org_unit_only_interview_easy_approval;
 			formValue.custom_email_enabled = websiteSettings.custom_email_enabled;
 			formValue.hide_org_easy_offer_approval = websiteSettings.hide_org_easy_offer_approval;
+			formValue.show_switch_design_button = websiteSettings.show_switch_design_button;
 			formValue.microsoft_enabled = !!websiteSettings.microsoft_settings?.enabled;
 			formValue.microsoft_api_link = websiteSettings.microsoft_settings?.required_fields?.api_link;
 			formValue.microsoft_scope = websiteSettings.microsoft_settings?.required_fields?.scope;
@@ -1466,6 +1502,7 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
 			];
 			this.numberOfPasswords.answer = [websiteSettings?.password_history?.toString() || 0 + ''];
+			this.evaluationFormRefillEnabled.value = websiteSettings?.evaluation_form_refill_enabled;
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
@@ -1492,6 +1529,15 @@ export class SettingsFormComponent implements OnInit {
 			this.signUpDomainRestriction = {
 				...this.signUpDomainRestriction,
 				options: websiteSettings?.user_domain_restriction?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.companyUrlAllowList = {
+				...this.companyUrlAllowList,
+				options: websiteSettings?.company_url_allow_list?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1759,6 +1805,9 @@ export class SettingsFormComponent implements OnInit {
 				ai_powered_cv_download: this.formGroup.value.ai_powered_cv_download,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
+				evaluation_form_refill_enabled:
+					!!this.formGroup.value.interview_evaluation_approval_enabled &&
+					!!this.formGroup.value.evaluation_form_refill_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
@@ -1789,6 +1838,7 @@ export class SettingsFormComponent implements OnInit {
 					.show_last_org_unit_only_interview_easy_approval,
 				custom_email_enabled: this.formGroup.value.custom_email_enabled,
 				hide_org_easy_offer_approval: this.formGroup.value.hide_org_easy_offer_approval,
+				show_switch_design_button: this.formGroup.value.show_switch_design_button,
 				edit_job_on_request: this.formGroup.value.edit_job_on_request,
 				password_life_time: this.formGroup.value.password_life_time,
 				password_life_time_excluded_users: this.formGroup.getRawValue().password_life_time_excluded_users,
@@ -1825,6 +1875,14 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.token_expiry_time
 					: SESSION_TIMEOUT_PERIOD,
 				outlook_provider_url: this.formGroup.value.outlook_provider_url,
+				company_url_allow_list: this.formGroup
+					?.getRawValue()
+					?.company_url_allow_list?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

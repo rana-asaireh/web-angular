@@ -20,6 +20,7 @@ import { TalentAcquisitionService } from '../../../../services/talent-acquisitio
 import { Stage } from '@shared/models/stages.model';
 import { JOB_OFFER_LINK_TYPES, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { capitalizeSentences } from '@shared/utilities/string';
+import { BenefitsDetails } from '@shared/models/benefits.model';
 
 @Component({
 	selector: 'hyr-offer-action-form',
@@ -91,16 +92,34 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 			this.translationService.instant('job_seeker.offer');
 	}
 
-	offerSubmitted($event: any): void {
+	offerSubmitted($event: {
+		offer_letter: string;
+		offer_letter_content: string;
+		routing_doc: string;
+		routing_doc_content: string;
+		salary_to_be_offered: string;
+		show_yearly_benefits: string;
+		salary_scale_units: (string | null)[];
+		benefits_details: BenefitsDetails;
+	}): void {
+		const { benefits_details, ...offerRelatedData } = $event;
 		if (this.applicationId) {
-			if (!$event.salary_scale_units.length) {
-				$event.salary_scale_units.push(null);
+			if (!offerRelatedData.salary_scale_units.length) {
+				offerRelatedData.salary_scale_units.push(null);
 			}
-			this.applicationDetailService.generateOfferLetter(this.applicationId, $event).subscribe(
-				() => {
+			this.applicationDetailService.generateOfferLetter(this.applicationId, offerRelatedData).subscribe(
+				({ _id, job_application, stage }: { _id: string; job_application: string; stage: string }) => {
 					this.isGenerateNewOfferDisabled = false;
 					this.isGeneratingNewOfferLabel = false;
 					this.getApplicationOffers();
+					this.createOfferBenefits({
+						payload: {
+							benefits_details,
+							job_application,
+							stage,
+						},
+						job_offer: _id,
+					});
 
 					this.toastService.show(
 						this.translationService.instant('talent_acquisition.offer_letter_generated_successfully'),
@@ -109,7 +128,7 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 							delay: TOAST_DEFAULT_DELAY,
 						},
 					);
-					if ($event.routing_doc) {
+					if (offerRelatedData.routing_doc) {
 						this.offerUpdated.emit({ count: 2, type: 'updateCounter' });
 					} else {
 						this.offerUpdated.emit({ count: 1, type: 'updateCounter' });
@@ -249,5 +268,19 @@ export class OfferActionFormComponent implements OnInit, OnChanges {
 				delay: TOAST_DEFAULT_DELAY,
 			},
 		);
+	}
+
+	createOfferBenefits({
+		payload,
+		job_offer,
+	}: {
+		payload: {
+			stage: string;
+			job_application: string;
+			benefits_details: BenefitsDetails;
+		};
+		job_offer: string;
+	}): void {
+		this.applicationDetailService.createOfferBenefits({ payload, job_offer }).subscribe();
 	}
 }

@@ -82,7 +82,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 			});
 	}
 
-	evaluationFormSubmitted(): void {
+	evaluationFormActionSubmitted(): void {
 		this.loadInterviews();
 	}
 

@@ -887,7 +887,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										if (fieldData.mainCompositeFieldIndex === index) {
 											fieldControl?.patchValue({
 												isHiddenByCompoField:
-													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? false : true,
+													dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW,
 												...(dependency.action !== INPUT_DEPENDENCY_ACTIONS.SHOW && {
 													[fieldControl?.value?.subKey]: null,
 												}),
@@ -902,10 +902,37 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										registrationFormField.isHidden = false;
 									} else {
 										registrationFormField.isHidden = true;
-										this.sectionField(
-											targetFieldIndex[0]?.sectionIndex,
-											targetFieldIndex[0].fieldIndex,
-										).controls?.[registrationFormField.key].patchValue(null);
+										const formControl =
+											this.sectionField(
+												targetFieldIndex[0]?.sectionIndex,
+												targetFieldIndex[0].fieldIndex,
+											).controls?.[registrationFormField.key] ||
+											(this.sectionField(
+												targetFieldIndex[0]?.sectionIndex,
+												targetFieldIndex[0].fieldIndex,
+											).controls?.[
+												this.sectionField(
+													targetFieldIndex[0]?.sectionIndex,
+													targetFieldIndex[0].fieldIndex,
+												).controls.key.value
+											] as FormArray);
+										if (formControl instanceof FormArray) {
+											formControl.controls.forEach(formGroup => {
+												const selectedFormGroup =
+													registrationFormField &&
+													((formGroup as FormGroup).controls?.[
+														registrationFormField.key
+													] as FormGroup);
+												return selectedFormGroup?.controls?.[
+													selectedFormGroup.value.subKey
+												].patchValue(null);
+											});
+										} else {
+											this.sectionField(
+												targetFieldIndex[0]?.sectionIndex,
+												targetFieldIndex[0].fieldIndex,
+											).controls?.[registrationFormField.key].patchValue(null);
+										}
 										registrationFormField.answer = undefined;
 									}
 								}
@@ -922,7 +949,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											fieldControl?.patchValue({
 												// if subFieldIndex > -1 then field in composite
 												isHiddenByCompoField:
-													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW ? true : false,
+													dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW,
 												...(dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW && {
 													[fieldControl?.value?.subKey]: null,
 												}),
@@ -935,10 +962,37 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 								} else {
 									if (dependency.action === INPUT_DEPENDENCY_ACTIONS.SHOW) {
 										registrationFormField.isHidden = true;
-										this.sectionField(
-											targetFieldIndex[0]?.sectionIndex,
-											targetFieldIndex[0].fieldIndex,
-										).controls?.[registrationFormField.key].patchValue(null);
+										const formControl =
+											this.sectionField(
+												targetFieldIndex[0]?.sectionIndex,
+												targetFieldIndex[0].fieldIndex,
+											).controls?.[registrationFormField.key] ||
+											(this.sectionField(
+												targetFieldIndex[0]?.sectionIndex,
+												targetFieldIndex[0].fieldIndex,
+											).controls?.[
+												this.sectionField(
+													targetFieldIndex[0]?.sectionIndex,
+													targetFieldIndex[0].fieldIndex,
+												).controls.key.value
+											] as FormArray);
+										if (formControl instanceof FormArray) {
+											formControl.controls.forEach(formGroup => {
+												const selectedFormGroup =
+													registrationFormField &&
+													((formGroup as FormGroup).controls?.[
+														registrationFormField.key
+													] as FormGroup);
+												return selectedFormGroup?.controls?.[
+													selectedFormGroup.value.subKey
+												].patchValue(null);
+											});
+										} else {
+											this.sectionField(
+												targetFieldIndex[0]?.sectionIndex,
+												targetFieldIndex[0].fieldIndex,
+											).controls?.[registrationFormField.key].patchValue(null);
+										}
 										registrationFormField.answer = undefined;
 									} else {
 										registrationFormField.isHidden = false;

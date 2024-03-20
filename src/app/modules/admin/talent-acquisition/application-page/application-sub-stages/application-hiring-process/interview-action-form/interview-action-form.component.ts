@@ -157,7 +157,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	interviewersLabels: string[] = [];
 	suggestedDates?: SuggestedDate;
 	candidateSuggestedDates?: SuggestedDate;
-
+	isRefillEvaluationEnabled = false;
 	approvers: DynamicInput = {
 		key: 'approvers',
 		label: 'talent_acquisition.approvers',
@@ -231,6 +231,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 
 	loadWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isRefillEvaluationEnabled = this.websiteSettings.evaluation_form_refill_enabled;
 		this.microsoftSettingsEnabled = this.websiteSettings.microsoft_settings?.enabled;
 		if (this.websiteSettings.interview_evaluation_approval_enabled) {
 			this.loadApprovers();
