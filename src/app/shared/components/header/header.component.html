@@ -1,4 +1,4 @@
-<div class="d-flex bg-purple" *ngIf="!isDesignNotificationHidden && isAuthenticated">
+<div class="d-flex bg-purple" *ngIf="!isDesignNotificationHidden && isAuthenticated && !isDesignButtonShown">
 	<div class="w-100 text-center text-white p-3 fs-14 font-weight-bold">
 		<img src="assets/svg/starts.svg" alt="starts" /> {{ 'others.design_notification' | translate }}
 	</div>
