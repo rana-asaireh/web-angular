@@ -74,7 +74,10 @@
 								{{ schema.label | translate }}
 								<span *ngIf="schema?.validation?.required" class="text-danger fs-13">*</span>
 							</label>
-							<div class="d-flex mt-1 visibility-input-container">
+							<div
+								class="d-flex mt-1 visibility-input-container"
+								[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
+							>
 								<hyr-form-input
 									[input]="orgStructureVisibilityLevels[i]"
 									[form]="visibilityOrgStructureLevels"
