@@ -22,34 +22,6 @@
 						{{ service.response }}
 					</div>
 				</div>
-				<div class="row my-1" *ngIf="service.error?.Field?.$t">
-					<div class="col-md-4 text-headings">{{ 'man_power_plan.field' | translate }}:</div>
-					<div class="col-md-8">
-						{{ service.error?.Field?.$t }}
-					</div>
-				</div>
-				<div class="row my-1" *ngIf="service.error?.Message?.$t">
-					<div class="col-md-4 text-headings">{{ 'man_power_plan.error' | translate }}:</div>
-					<div class="col-md-8 text-danger">
-						{{ service.error?.Message?.$t }}
-					</div>
-				</div>
-				<ng-container *ngIf="service.error && service.error[0]">
-					<ng-container *ngFor="let error of service.error">
-						<div class="row my-1" *ngIf="error?.Field?.$t">
-							<div class="col-md-4 text-headings">{{ 'man_power_plan.field' | translate }}:</div>
-							<div class="col-md-8">
-								{{ error?.Field?.$t }}
-							</div>
-						</div>
-						<div class="row my-1" *ngIf="error?.Message?.$t">
-							<div class="col-md-4 text-headings">{{ 'man_power_plan.error' | translate }}:</div>
-							<div class="col-md-8 text-danger">
-								{{ error?.Message?.$t }}
-							</div>
-						</div>
-					</ng-container>
-				</ng-container>
 			</div>
 		</ng-container>
 	</div>
