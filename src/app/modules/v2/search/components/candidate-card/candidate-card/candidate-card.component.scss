@@ -3,18 +3,18 @@
 .profile-image {
 	width: 108px;
 	&.user-image {
-		max-height: 108px;
+		max-height: 116px;
 	}
 	&.default-image {
-		min-height: 108px;
+		max-height: 116px;
 	}
 	@media (min-width: $md) {
 		width: 216px;
 		&.user-image {
-			max-height: 216px;
+			max-height: 232px;
 		}
 		&.default-image {
-			min-height: 216px;
+			max-height: 232px;
 		}
 	}
 	> img {

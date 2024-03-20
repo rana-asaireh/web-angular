@@ -18,7 +18,10 @@
 	</ng-template>
 	<ng-template #buttonsTemplate>
 		<div class="d-flex flex-grow-1">
-			<div class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg">
+			<div
+				class="bg-white d-flex align-items-center px-3 mr-auto h-md rounded-lg"
+				*ngIf="!isEvaluationFormHistory"
+			>
 				<h6 class="mb-0 mr-2">{{ 'talent_acquisition.average_score' | translate }}:</h6>
 				<h6 class="mb-0 text-primary">
 					{{ calculatedAverageScore | number: NUMBER_ROUND_2_DIGITS }} / {{ scoreFullMark }}
