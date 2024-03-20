@@ -44,6 +44,7 @@ export class TemplatesContainerComponent implements OnInit {
 	logo!: LogoTheme;
 	isCustomTemplates = false;
 	currentSystemLanguage = '';
+	primary_color = '';
 	isCustomEmailsShown = false;
 	name: DynamicInput = {
 		key: 'name',
@@ -132,6 +133,7 @@ export class TemplatesContainerComponent implements OnInit {
 		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
 			this.smsEnabled = settings.sms_settings?.enabled;
 			this.websiteSettings = settings;
+			this.primary_color = settings.primary_color;
 			this.logo = settings.logo;
 			this.isCustomEmailsShown = settings?.custom_email_enabled;
 			if (this.isCustomEmailsShown) {

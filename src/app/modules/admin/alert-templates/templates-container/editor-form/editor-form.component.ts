@@ -20,6 +20,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { ThemeService } from '../../../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { LogoTheme } from '@shared/models/web-site-settings.model';
+import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -43,6 +44,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
 	@Input() selectedLanguage!: string;
+	@Input() bgActionButton!: string;
 	@Output() selectedLanguageChange = new EventEmitter<string>();
 	isDelayShown?: Boolean;
 	editorContent = '';
@@ -187,6 +189,13 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			(this.alertType === ALERT_TYPE.NOTIFICATION
 				? this.templateData.notification_translations?.[this.selectedLanguage]?.notification_content || ''
 				: (this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '')) || '';
+		if (this.editorContent.includes('primary_color') && this.bgActionButton) {
+			this.editorContent = replaceAllTemplateVariablesOccurrences(
+				this.editorContent,
+				'${primary_color}',
+				this.bgActionButton,
+			);
+		}
 		this.emailTemplateVariables = this.templateData.email_variables.map((variable: string) => {
 			return '${' + variable + '}';
 		});
