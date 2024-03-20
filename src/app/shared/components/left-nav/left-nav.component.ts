@@ -80,14 +80,12 @@ export class LeftNavComponent implements OnInit {
 			title: string;
 		}[],
 	): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-			this.leftNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories, settings);
-			const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
-			if (activeSection) {
-				this.activeSection = activeSection;
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.leftNavSections = this.leftNavService.getLeftNavSections(dictionaryCategories, this.websiteSettings);
+		const activeSection = this.getSelectedSection(this.leftNavSections, location.pathname);
+		if (activeSection) {
+			this.activeSection = activeSection;
+		}
 	}
 
 	getSelectedSection(leftNav: any, currentRout: string): any {
@@ -128,10 +126,6 @@ export class LeftNavComponent implements OnInit {
 		}
 
 		this.activeSection = section;
-	}
-
-	logout(): void {
-		this.currentUserService.logoutAndRedirect();
 	}
 
 	subNavMouseleave(): void {

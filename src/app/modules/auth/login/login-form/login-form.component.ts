@@ -73,9 +73,7 @@ export class LoginFormComponent implements OnInit {
 	ngOnInit(): void {
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
-		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
+		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 	}
 

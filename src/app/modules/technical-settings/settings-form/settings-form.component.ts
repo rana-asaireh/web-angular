@@ -595,6 +595,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	companyUrlAllowList: DynamicInput = {
+		key: 'company_url_allow_list',
+		label: 'technical_settings.company_url_allow_list',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -1299,7 +1309,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1533,6 +1543,15 @@ export class SettingsFormComponent implements OnInit {
 			this.signUpDomainRestriction = {
 				...this.signUpDomainRestriction,
 				options: websiteSettings?.user_domain_restriction?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.companyUrlAllowList = {
+				...this.companyUrlAllowList,
+				options: websiteSettings?.company_url_allow_list?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1872,6 +1891,14 @@ export class SettingsFormComponent implements OnInit {
 				outlook_provider_url: this.formGroup.value.outlook_provider_url,
 				enable_automatic_years_of_experience_calculation: this.formGroup.value
 					.enable_automatic_years_of_experience_calculation,
+				company_url_allow_list: this.formGroup
+					?.getRawValue()
+					?.company_url_allow_list?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

@@ -121,6 +121,7 @@ export interface WebsiteSettings {
 	upload_cv_expected_salary_percentage_range_enabled: boolean;
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
+	sms_settings: ActiveService;
 	login_and_signup_section_visibility: boolean;
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
@@ -135,6 +136,7 @@ export interface WebsiteSettings {
 	show_switch_design_button: boolean;
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
+	company_url_allow_list: string[];
 }
 
 export interface WebsiteSettingsDefaultValues {

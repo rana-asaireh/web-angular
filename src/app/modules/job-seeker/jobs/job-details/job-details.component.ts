@@ -67,12 +67,8 @@ export class JobDetailsComponent implements OnInit {
 	daysToClose = -1;
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettingsData = settings;
-			if (settings) {
-				this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-			}
-		});
+		this.websiteSettingsData = this.websiteSettingsService.getWebsiteSettings();
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.jobId = params.get('id') as string;

@@ -132,10 +132,9 @@ export class CandidateCardComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.canShowInternalDatabaseFields =
-				this.router.url.includes('candidate-search') && !!settings.internal_database;
-			this.currency = this.profile?.preferred_currency?.abbreviation || settings?.default_currency;
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.canShowInternalDatabaseFields =
+			this.router.url.includes('candidate-search') && !!websiteSettings.internal_database;
+		this.currency = this.profile?.preferred_currency?.abbreviation || websiteSettings?.default_currency;
 	}
 }

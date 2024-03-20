@@ -56,10 +56,8 @@ export class SuggestedCandidatesComponent implements OnInit {
 			});
 		});
 
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-			this.currency = settings.default_currency;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.currency = this.websiteSettings.default_currency;
 	}
 
 	goBack(): void {

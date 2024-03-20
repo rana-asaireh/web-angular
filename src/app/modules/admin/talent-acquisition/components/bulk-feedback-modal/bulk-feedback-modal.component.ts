@@ -14,7 +14,6 @@ import { EXCEL_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs'
 import { STAGE_ACTIONS, STAGE_ORDER } from '@shared/constants/stages';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { TranslateService } from '@ngx-translate/core';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { MODAL_TYPES } from '@shared/components/modal/modal.component';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
@@ -161,23 +160,22 @@ export class BulkFeedbackModalComponent implements OnInit, AfterViewInit {
 	}
 
 	loadWebsiteSettings(): void {
-		this.webSiteSettingsServise.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.showPreviousStage = settings.allow_move_to_previous_stage;
-			this.initNotifyCandidateInput(!!!settings.notify_candidate);
-			if (settings.matching_score_enabled) {
-				this.filter = {
-					...this.filter,
-					options: [
-						...(this.filter.options || []),
-						{
-							_id: 'matching_score',
-							option: 'matching_score',
-							label: 'talent_acquisition.matching_score',
-						},
-					],
-				};
-			}
-		});
+		const websiteSettings = this.webSiteSettingsServise.getWebsiteSettings();
+		this.showPreviousStage = websiteSettings.allow_move_to_previous_stage;
+		this.initNotifyCandidateInput(!!!websiteSettings.notify_candidate);
+		if (websiteSettings.matching_score_enabled) {
+			this.filter = {
+				...this.filter,
+				options: [
+					...(this.filter.options || []),
+					{
+						_id: 'matching_score',
+						option: 'matching_score',
+						label: 'talent_acquisition.matching_score',
+					},
+				],
+			};
+		}
 		this.getDestinationStages();
 		this.ref.detectChanges();
 	}

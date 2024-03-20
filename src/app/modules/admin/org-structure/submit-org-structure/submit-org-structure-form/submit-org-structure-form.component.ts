@@ -81,7 +81,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 	ngOnInit(): void {
 		this.defaultLanguage = this.selectedLanguage;
 		this.changeLanguage(this.selectedLanguage);
-		this.loadWebsiteSettings();
+		this.websiteSetting = this.websiteSettingService.getWebsiteSettings();
 	}
 
 	ngOnChanges(change: SimpleChanges): void {
@@ -194,12 +194,6 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 				this.logoData.translations[this.selectedLanguage] = this.websiteSetting?.logo.logo;
 			}
 		}
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.websiteSetting = data;
-		});
 	}
 
 	uploadStatus($event: { isUploading: boolean }): void {

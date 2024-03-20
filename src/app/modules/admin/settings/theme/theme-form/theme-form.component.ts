@@ -4,7 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
-import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -100,27 +100,30 @@ export class ThemeFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getDefaultLanguage();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.primaryColor.value = settings.primary_color;
-			this.secondaryColor.value = settings.secondary_color;
-			this.headingColor.value = settings.heading_color;
-			this.textColor.value = settings.text_color;
-			this.favIcon.value = settings.favicon;
-			this.favIcon = { ...this.favIcon };
-			this.formGroup = this.inputsGenerator.generateFormGroup([
-				this.primaryColor,
-				this.secondaryColor,
-				this.headingColor,
-				this.textColor,
-				this.favIcon,
-			]);
-			if (settings.logo) {
-				this.logoData = settings.logo;
-				this.logo.answer = [settings.logo?.translations?.[this.selectedLanguage]];
-				this.logoForm?.patchValue(settings.logo?.translations?.[this.selectedLanguage]);
-			}
-			this.formGroup.controls.favicon.setValue(settings.favicon);
-		});
+		this.getWebsiteSettings();
+	}
+
+	getWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.primaryColor.value = websiteSettings.primary_color;
+		this.secondaryColor.value = websiteSettings.secondary_color;
+		this.headingColor.value = websiteSettings.heading_color;
+		this.textColor.value = websiteSettings.text_color;
+		this.favIcon.value = websiteSettings.favicon;
+		this.favIcon = { ...this.favIcon };
+		this.formGroup = this.inputsGenerator.generateFormGroup([
+			this.primaryColor,
+			this.secondaryColor,
+			this.headingColor,
+			this.textColor,
+			this.favIcon,
+		]);
+		if (websiteSettings.logo) {
+			this.logoData = websiteSettings.logo;
+			this.logo.answer = [websiteSettings.logo?.translations?.[this.selectedLanguage]];
+			this.logoForm?.patchValue(websiteSettings.logo?.translations?.[this.selectedLanguage]);
+		}
+		this.formGroup.controls.favicon.setValue(websiteSettings.favicon);
 	}
 
 	get logoForm(): AbstractControl {

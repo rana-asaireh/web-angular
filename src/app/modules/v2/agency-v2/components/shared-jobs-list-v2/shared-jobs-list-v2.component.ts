@@ -47,9 +47,7 @@ export class SharedJobsListV2Component implements OnInit {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadSharedJobs(this.paginationService.pagination.page);
 		});
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
-			this.websiteSettings = websiteSetting;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	downloadBulkCvTemplate(): void {
