@@ -25,8 +25,8 @@ export class CandidateHistoryItemComponent implements OnInit {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.candidateFullName = `${this.applicant?.jobseeker?.first_name} ${this.applicant?.jobseeker?.last_name}`;
 		this.jobPostTitle =
-			this.applicant?.job_post?.translations?.[this.currentLanguage]?.title ||
-			this.applicant?.job_post?.basic_details?.title;
+			this.historyItem?.job_post?.translations?.[this.currentLanguage]?.title ||
+			this.historyItem?.job_post?.basic_details?.title;
 		this.translateCommentStageName();
 	}
 
