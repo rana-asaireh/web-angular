@@ -24,7 +24,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	id = '';
 	loaded = false;
 	data: any;
-	websiteSettings: WebsiteSettings | undefined;
+	websiteSettings!: WebsiteSettings;
 	translations = {};
 	selectedLanguage = '';
 	currentUserLanguage = '';
@@ -51,9 +51,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getDictionaryDefaultLanguage();
 		this.id = this.route.snapshot.params.id;
-		if (!this.id) {
-			this.getWebsiteSettings();
-		}
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	getDictionaryDefaultLanguage(): void {
@@ -156,12 +154,6 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 
 	goBack(): void {
 		this.location.back();
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 
 	// TODO:unify the code with job post and handle duplicates

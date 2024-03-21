@@ -230,14 +230,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.websiteSettings = data;
-			this.microsoftSettingsEnabled = data.microsoft_settings?.enabled;
-			this.isRefillEvaluationEnabled = data.evaluation_form_refill_enabled;
-			if (this.websiteSettings.interview_evaluation_approval_enabled) {
-				this.loadApprovers();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isRefillEvaluationEnabled = this.websiteSettings.evaluation_form_refill_enabled;
+		this.microsoftSettingsEnabled = this.websiteSettings.microsoft_settings?.enabled;
+		if (this.websiteSettings.interview_evaluation_approval_enabled) {
+			this.loadApprovers();
+		}
 	}
 
 	loadApprovers(): void {

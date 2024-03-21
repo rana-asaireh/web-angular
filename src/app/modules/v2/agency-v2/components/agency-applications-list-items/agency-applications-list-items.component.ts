@@ -45,10 +45,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadApplicationList(this.paginationService.pagination.page);
 		});
-
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((website: WebsiteSettings) => {
-			this.websiteSettings = website;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadApplicationList(page = 1): void {

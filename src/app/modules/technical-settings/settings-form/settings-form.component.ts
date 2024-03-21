@@ -1297,7 +1297,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {

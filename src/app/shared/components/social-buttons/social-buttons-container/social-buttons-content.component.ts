@@ -7,7 +7,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { CopyText } from '@shared/models/copy-text.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -52,10 +51,8 @@ export class SocialButtonsContentComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.socialMediaSettings = data.social_media;
-			this.isLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-		});
+		this.socialMediaSettings = this.websiteSettingsService.getWebsiteSettings().social_media;
+		this.isLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 		this.copyLink = {
 			text: this.url,
 			msg: { error: 'settings.unable_to_copy_link', success: 'settings.copied' },

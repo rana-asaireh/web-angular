@@ -90,14 +90,12 @@ export class MyJobItemComponent implements OnInit, OnChanges {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-			this.canSeeStages = settings.job_seeker_can_see_stages;
-			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
-			this.canSeeCurrentProcessStage = settings.job_seeker_can_see_current_process_stage;
-			this.candidateCanUpdateJoiningDate = settings.job_seeker_can_update_joining_date;
-			this.canRescheduleInterview = settings.job_seeker_can_reschedule_interview;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.canSeeStages = this.websiteSettings.job_seeker_can_see_stages;
+		this.canSeeAllUploadedDocuments = this.websiteSettings.show_candidate_document;
+		this.canSeeCurrentProcessStage = this.websiteSettings.job_seeker_can_see_current_process_stage;
+		this.candidateCanUpdateJoiningDate = this.websiteSettings.job_seeker_can_update_joining_date;
+		this.canRescheduleInterview = this.websiteSettings.job_seeker_can_reschedule_interview;
 	}
 
 	getActiveStageIndex(): number {

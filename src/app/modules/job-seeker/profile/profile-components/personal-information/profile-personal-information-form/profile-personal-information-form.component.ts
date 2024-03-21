@@ -137,7 +137,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.convertHiddenFieldsIntoOptional();
 		this.initializeForm();
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.validateDateOfBirth();
 	}
 
@@ -271,12 +271,6 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 			.subscribe((data: any) => {
 				this.fillFieldsService.fillDropDownValues(this.visaStatus, this.sectionFormData, data.docs);
 			});
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.websiteSettings = settings;
-		});
 	}
 
 	validateDateOfBirth(): void {

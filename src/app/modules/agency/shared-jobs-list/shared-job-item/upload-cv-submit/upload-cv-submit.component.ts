@@ -199,11 +199,9 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-			if (this.websiteSettings?.apply_new_agency_work_flow) {
-				this.isEmailRequired = !!((this.isAgency && this.candidateId) || !this.isAgency);
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.websiteSettings?.apply_new_agency_work_flow) {
+			this.isEmailRequired = !!((this.isAgency && this.candidateId) || !this.isAgency);
+		}
 	}
 }

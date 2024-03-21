@@ -46,9 +46,7 @@ export class ScheduledInterviewsV2Component implements OnInit {
 			this.loadInterviews();
 		});
 		this.getActiveLayout();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
-			this.websiteSettings = websiteSetting;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	getActiveLayout(): void {

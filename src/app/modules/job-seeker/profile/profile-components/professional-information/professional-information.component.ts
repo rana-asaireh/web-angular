@@ -1,4 +1,3 @@
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ProfessionalInformationModalComponent } from './professional-information-modal/professional-information-modal.component';
 import { ProfileBaseComponent } from '../profile-base/profile-base.component';
 import { Component, OnChanges, OnInit, SimpleChanges } from '@angular/core';
@@ -21,7 +20,6 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 
 	constructor(
 		modalService: NgbModal,
-		private websiteSettings: WebsiteSettingsService,
 		public schemaGeneratorService: SchemaGeneratorService,
 		public currentUserService: CurrentUserService,
 		public websiteSettingsService: WebsiteSettingsService,
@@ -39,9 +37,7 @@ export class ProfessionalInformationComponent extends ProfileBaseComponent imple
 	ngOnInit(): void {
 		this.generateSchema();
 		super.ngOnInit();
-		this.websiteSettings.websiteSettingsObservable$.subscribe((result: WebsiteSettings) => {
-			this.currency = result.default_currency;
-		});
+		this.currency = this.websiteSettingsService.getWebsiteSettings().default_currency;
 	}
 
 	openModal(): void {

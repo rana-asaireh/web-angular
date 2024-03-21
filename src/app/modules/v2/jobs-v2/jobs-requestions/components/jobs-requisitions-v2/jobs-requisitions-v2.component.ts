@@ -101,7 +101,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			this.loadOrganizationStructures();
 			this.loadPosts();
 		});
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.initRoles();
 	}
 
@@ -126,12 +126,6 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			});
 			this.received = this.queryParams?.requisitionType === JOB_POST_GENERAL.RECEIVED;
 		}
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 
 	loadOrganizationStructures(page = 1, keepOldValues = false): void {

@@ -30,7 +30,7 @@ export class WorkExperienceModalComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	submit(): void {
@@ -61,11 +61,5 @@ export class WorkExperienceModalComponent implements OnInit {
 				);
 			}
 		}
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.websiteSettings = settings;
-		});
 	}
 }

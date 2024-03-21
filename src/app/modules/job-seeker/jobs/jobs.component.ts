@@ -13,9 +13,7 @@ export class JobsComponent {
 	websiteSettings!: WebsiteSettings;
 	constructor(public router: Router, private websiteSettingsService: WebsiteSettingsService) {
 		this.activeId = router.url.split('?')[0];
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			this.websiteSettings = settings;
-			this.showJobSuggestions = settings.show_job_suggestions;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.showJobSuggestions = this.websiteSettings.show_job_suggestions;
 	}
 }

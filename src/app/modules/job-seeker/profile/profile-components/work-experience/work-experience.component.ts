@@ -50,9 +50,7 @@ export class WorkExperienceComponent extends ProfileBaseComponent implements OnI
 
 	ngOnInit(): void {
 		super.ngOnInit();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	get currentFields(): any[] {
