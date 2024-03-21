@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "grandfather_name" :"اسم الجد",
         "reschedule_interview_successfully" : "تم إرسال طلب إعادة تقديم مقابلة بنجاح",
         "reschedule_interview" : "طلب إعادة تعيين موعد المقابلة",
         "rejection_reason" : "سبب الرفض",

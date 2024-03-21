@@ -72,6 +72,16 @@ export class GeneralInformationFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	grandfatherName: InputBase<string> = new TextBox({
+		key: 'grandfather_name',
+		value: '',
+		type: 'text',
+		label: 'job_seeker.grandfather_name',
+		placeholder: 'job_seeker.grandfather_name',
+		validation: {
+			required: true,
+		},
+	});
 	exEmployee: InputBase<string> = new TextBox({
 		key: 'employee_id',
 		value: '',
@@ -186,6 +196,7 @@ export class GeneralInformationFormComponent implements OnInit {
 				summary: this.inputsGenerator.generateFormControl(this.summary),
 				first_name: this.inputsGenerator.generateFormControl(this.firstName),
 				middle_name: this.inputsGenerator.generateFormControl(this.middleName),
+				grandfather_name: this.inputsGenerator.generateFormControl(this.grandfatherName),
 				last_name: this.inputsGenerator.generateFormControl(this.lastName),
 				current_city_of_residence: this.inputsGenerator.generateFormControl(this.city),
 				current_country_of_residence: this.inputsGenerator.generateFormControl(this.country),
