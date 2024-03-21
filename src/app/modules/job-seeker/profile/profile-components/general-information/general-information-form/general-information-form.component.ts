@@ -78,9 +78,6 @@ export class GeneralInformationFormComponent implements OnInit {
 		type: 'text',
 		label: 'job_seeker.grandfather_name',
 		placeholder: 'job_seeker.grandfather_name',
-		validation: {
-			required: true,
-		},
 	});
 	exEmployee: InputBase<string> = new TextBox({
 		key: 'employee_id',
