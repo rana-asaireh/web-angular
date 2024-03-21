@@ -916,8 +916,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy() {
-		this.isDestroyed.next(true);
-		this.isDestroyed.complete();
+		this.dashboardV2Service.destroyApiCall();
 		this.allDataSubscription?.unsubscribe();
 	}
 }
