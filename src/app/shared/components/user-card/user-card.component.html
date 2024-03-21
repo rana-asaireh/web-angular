@@ -43,41 +43,41 @@
 		</div>
 	</ng-template>
 </hyr-offcanvas-wrapper>
-
-<a
-	*ngIf="user"
-	class="d-flex align-items-center user-card-container mx-2 mx-lg-0 position-relative menu-title"
-	(mouseout)="dropdown.close()"
-	(mouseover)="dropdown.open()"
-	(click)="dropDownButtonClicked(dropdown)"
->
-	<ng-container
-		[ngTemplateOutlet]="userInfo"
-		[ngTemplateOutletContext]="{
-			containerClass: 'col text-right d-none d-lg-block menu',
-			nameClass: 'gray-text fs-14',
-			roleClass: 'fs-14 text-secondary'
-		}"
-	></ng-container>
-
-	<ng-container
-		[ngTemplateOutlet]="!userLogo || (userLogoLoadingError && imageLoaded) ? defaultImage : userCardContainer"
-		[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
-	></ng-container>
-
-	<div
-		class="d-lg-inline-block d-none"
-		ngbDropdown
-		#dropdown="ngbDropdown"
-		[placement]="document.dir === 'ltr' ? 'bottom-right' : 'bottom-left'"
+<div class="d-flex align-items-center menu">
+	<a
+		*ngIf="user"
+		class="d-flex align-items-center user-card-container mx-2 mx-lg-0 position-relative menu-title"
+		(mouseout)="dropdown.close()"
+		(mouseover)="dropdown.open()"
+		(click)="dropDownButtonClicked(dropdown)"
 	>
-		<a class="btn mr-2 drop" id="userDropdown" ngbDropdownToggle></a>
-		<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="userDropdown">
-			<ng-container [ngTemplateOutlet]="userActions"></ng-container>
-		</div>
-	</div>
-</a>
+		<ng-container
+			[ngTemplateOutlet]="userInfo"
+			[ngTemplateOutletContext]="{
+				containerClass: 'col text-right d-none d-lg-block',
+				nameClass: 'gray-text fs-14',
+				roleClass: 'fs-14 text-secondary'
+			}"
+		></ng-container>
 
+		<ng-container
+			[ngTemplateOutlet]="!userLogo || (userLogoLoadingError && imageLoaded) ? defaultImage : userCardContainer"
+			[ngTemplateOutletContext]="{ userImageClass: 'user-image' }"
+		></ng-container>
+
+		<div
+			class="d-lg-inline-block d-none"
+			ngbDropdown
+			#dropdown="ngbDropdown"
+			[placement]="document.dir === 'ltr' ? 'bottom-right' : 'bottom-left'"
+		>
+			<a class="btn mr-2 drop" id="userDropdown" ngbDropdownToggle></a>
+			<div class="p-2 drop-menu shadow-lg border-0" ngbDropdownMenu aria-labelledby="userDropdown">
+				<ng-container [ngTemplateOutlet]="userActions"></ng-container>
+			</div>
+		</div>
+	</a>
+</div>
 <ng-template #userCardContainer let-userImageClass="userImageClass">
 	<img
 		(error)="userLogoLoadingError = true"
