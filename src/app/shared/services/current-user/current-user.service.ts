@@ -318,7 +318,8 @@ export class CurrentUserService {
 					this.isSuperAdmin() ||
 					this.isSiteManager() ||
 					this.isSiteEmployer() ||
-					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
+					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+					Object.values(this.getUserDashboardPermissions()).some(permission => permission)
 				) {
 					return '/admin/dashboard';
 				} else if (

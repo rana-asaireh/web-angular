@@ -561,6 +561,7 @@
         "job_extra_fields_delete": "Job Extra Fields - Delete",
         "job_extra_fields_list": "Job Extra Fields - List",
         "dashboard_view": "Dashboard View",
+        "dashboardItems": "Dashboard Sections",
         "dashboardItems_view_advanced_filter": "View Advanced Filter",
 	    "dashboardItems_view_jobs_details": "View Jobs Details",
 	    "dashboardItems_view_applications_details": "View Application Details",
