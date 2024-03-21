@@ -6,6 +6,7 @@ import { Profile } from '@shared/models/profile.model';
 import { RegistrationFormStep, Schema } from '@shared/models/registration-form.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { yearMonthDay } from '@shared/utilities/dates';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-profile-submit-modal',
 	templateUrl: './profile-submit-modal.component.html',
@@ -48,7 +49,7 @@ export class ProfileSubmitModalComponent implements OnInit {
 		this.sectionFormArray.getRawValue()[0].fields.forEach((field: DynamicInput) => {
 			if (this.schema.apiCallKey === 'customSection') {
 				formattedResponse = { ...field };
-				if (field.type === 'date') {
+				if (field.type === 'date' && isNotNullable(field?.[field.key])) {
 					formattedResponse[field.key] = yearMonthDay(field?.[field.key]);
 				}
 			} else if (field.type === 'composite') {
@@ -61,6 +62,9 @@ export class ProfileSubmitModalComponent implements OnInit {
 							if (!formattedResponse[field.key][index]) {
 								formattedResponse[field.key][index] = {};
 							}
+							if (!isNotNullable(value?.[key])) {
+								return;
+							}
 							if (value.type === 'date') {
 								formattedResponse[field.key][index][key] = yearMonthDay(value?.[key]);
 							} else {
@@ -70,6 +74,9 @@ export class ProfileSubmitModalComponent implements OnInit {
 					});
 				}
 			} else {
+				if (!isNotNullable(field?.[field.key])) {
+					return;
+				}
 				if (field.type === 'date') {
 					formattedResponse[field.key] = yearMonthDay(field?.[field.key]);
 				} else {
