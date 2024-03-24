@@ -675,7 +675,7 @@
         "last_modified_by":"آخر تعديل من قبل",
         "created_at":"أنشئ في",
         "last_modified_at":"آخر تعديل في",
-        "total_no_of_levels":"المجموع الكلي لعدد المستويات",
+        "total_no_of_levels_v1":"المجموع الكلي لعدد المستويات",
         "for_the_position_of":"عن المنصب",
         "set_reminder":"ضبط تذكير",
         "edit_reminder":"تعديل التذكير",
