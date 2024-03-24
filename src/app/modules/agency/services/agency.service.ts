@@ -50,9 +50,7 @@ export class AgencyService {
 		private websiteSettingsService: WebsiteSettingsService,
 		private talentAcquisitionService: TalentAcquisitionService,
 	) {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	fieldsMap: any = {

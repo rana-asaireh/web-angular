@@ -46,7 +46,7 @@ export class RegistrationFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.getRegistrationFormData();
 		this.getRegistrationFormSteps();
 		const userData = this.currentUserService.getUserData();
@@ -57,12 +57,6 @@ export class RegistrationFormComponent implements OnInit {
 
 	navigateToProfile(): void {
 		this.router.navigate(['/job-seeker/profile']);
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.websiteSettings = settings;
-		});
 	}
 
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {

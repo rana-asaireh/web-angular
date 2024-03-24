@@ -25,9 +25,7 @@ export class ApplicationProfileComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.websiteSettings = settings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	actionLookup($event: { actionKey?: string; fileKey?: string }): void {

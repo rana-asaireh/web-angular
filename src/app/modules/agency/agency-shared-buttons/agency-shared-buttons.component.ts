@@ -4,7 +4,6 @@ import { apiPaths } from '@shared/api-paths';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { EXCEL_EXTENSIONS } from '@shared/constants/inputs';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { map, Observable } from 'rxjs';
@@ -61,13 +60,7 @@ export class AgencySharedButtonsComponent implements OnInit {
 			},
 		});
 		this.bulkCVFormGroup = this.inputsGeneratorService.generateFormGroup([this.bulkCvs]);
-		this.loadWebSiteSettings();
-	}
-
-	loadWebSiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.agencyCandidateProtectedWorkFlow = data.apply_new_agency_work_flow;
-		});
+		this.agencyCandidateProtectedWorkFlow = this.websiteSettingsService.getWebsiteSettings().apply_new_agency_work_flow;
 	}
 
 	downloadBulkCvTemplate(): void {

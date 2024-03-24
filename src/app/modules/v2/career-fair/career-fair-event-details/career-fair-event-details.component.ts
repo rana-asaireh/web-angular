@@ -52,6 +52,7 @@ export class CareerFairEventDetailsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.id = this.route.snapshot.paramMap.get('id') || '';
 		if (this.id) {
 			this.loadData();
@@ -124,12 +125,6 @@ export class CareerFairEventDetailsComponent implements OnInit {
 			.subscribe(data => {
 				downloadFileUsingBlob(this.careerFairEvent.job_title + 'Report.xlsx', data);
 			});
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-		});
 	}
 
 	reset(): void {

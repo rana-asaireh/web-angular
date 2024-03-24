@@ -1,13 +1,13 @@
 <div class="d-flex flex-column text-left">
 	<hyr-page-header-wrapper
-		*ngIf="!webSiteSettings.hide_jobs_filter_from_candidate_side"
+		*ngIf="!websiteSettings.hide_jobs_filter_from_candidate_side"
 		[canShowFilter]="true"
 		[canShowSearch]="true"
 		[searchInputValue]="searchInputValue"
 		[searchData]="searchData"
 		[withDynamicFilter]="withDynamicFilter"
 		[searchSchema]="allJobsSchema"
-		[websiteSettings]="webSiteSettings"
+		[websiteSettings]="websiteSettings"
 	>
 	</hyr-page-header-wrapper>
 
@@ -18,7 +18,7 @@
 		<hyr-job-list-item
 			[jobPost]="jobPost"
 			[isPublic]="true"
-			[WebsiteSettings]="webSiteSettings"
+			[WebsiteSettings]="websiteSettings"
 			class="w-100 px-2 d-block"
 			*ngFor="let jobPost of jobPosts.docs"
 		>

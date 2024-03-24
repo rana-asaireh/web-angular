@@ -123,13 +123,7 @@ export class ProfileV2Component implements OnInit {
 		if (this.action) {
 			this.loadActionDetails();
 		}
-		this.loadWebsiteSettings();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
-			this.websiteSettings = websiteSettings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadProfileData = (): void => {

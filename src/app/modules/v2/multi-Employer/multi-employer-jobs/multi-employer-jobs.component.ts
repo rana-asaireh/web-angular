@@ -39,7 +39,7 @@ export class MultiEmployerJobsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.getJobsList();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
@@ -47,10 +47,6 @@ export class MultiEmployerJobsComponent implements OnInit {
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.getJobsList();
 		});
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => (this.websiteSettings = data));
 	}
 
 	getJobsList(): void {

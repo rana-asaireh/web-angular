@@ -39,7 +39,7 @@
 
 					<span
 						class="fs-14 text-color"
-						*ngIf="isVisibilityWebsiteSettingEnabled && jobPost?.hidden_fields?.org_structure_units"
+						*ngIf="isOrgStructureUnitsVisible && jobPost?.hidden_fields?.org_structure_units"
 					>
 						{{ getOrgStructureUnitsName() }}
 					</span>

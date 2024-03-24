@@ -31,17 +31,12 @@ export class AuditLogComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.mainNavService.hideSlider = true;
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			const queryParams = this.route.snapshot.queryParams;
 			this.searchInputValue = queryParams?.term || '';
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.loadData();
-		});
-	}
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			this.websiteSettings = settings;
 		});
 	}
 

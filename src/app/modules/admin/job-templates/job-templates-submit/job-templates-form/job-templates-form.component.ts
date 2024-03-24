@@ -30,7 +30,6 @@ import { Admin, AdminsList } from '@shared/models/admin.model';
 import { combineLatest, Observable } from 'rxjs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 
 @Component({
@@ -41,7 +40,7 @@ import { DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/cons
 export class JobTemplatesFormComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() formValue: any;
-	@Input() websiteSettings: WebsiteSettings | undefined;
+	@Input() websiteSettings!: WebsiteSettings;
 	@Input() defaultLanguage = '';
 	@Input() isLoading = false;
 	@Input() selectedLanguage = '';
@@ -204,7 +203,6 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		private jobTemplteService: JobTemplateService,
 		private usersService: UsersService,
 		private currentUserService: CurrentUserService,
-		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnChanges(changes: SimpleChanges): void {
@@ -327,10 +325,8 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 		this.getEducationList();
 		this.getLanguageList();
 		this.getSkillList();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.filterByOrg = websiteSettings?.filter_by_org;
-			this.disableHiringManagersAndApprovers = websiteSettings?.connect_org_structure_with_job_template;
-		});
+		this.filterByOrg = this.websiteSettings.filter_by_org;
+		this.disableHiringManagersAndApprovers = this.websiteSettings.connect_org_structure_with_job_template;
 	}
 
 	get salaryScaleLevelsFormGroup(): FormGroup {
@@ -899,7 +895,7 @@ export class JobTemplatesFormComponent implements OnInit, OnChanges {
 					key: websiteSettings.default_values.job_post_sector._id,
 					value: websiteSettings.default_values.job_post_sector.job_post,
 				},
-				this.sector,
+				{ ...this.sector, value: websiteSettings.default_values.job_post_sector._id },
 			);
 		}
 	}

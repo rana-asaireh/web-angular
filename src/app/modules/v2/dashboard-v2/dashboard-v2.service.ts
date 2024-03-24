@@ -35,9 +35,7 @@ export class DashboardV2Service {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.showApplicationsByHiringManager = data.show_applications_by_hiring_manager;
-		});
+		this.showApplicationsByHiringManager = this.websiteSettingsService.getWebsiteSettings()?.show_applications_by_hiring_manager;
 	}
 	allData?: any;
 	allDataObservable$ = new Subject();

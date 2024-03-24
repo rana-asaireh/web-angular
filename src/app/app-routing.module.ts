@@ -302,7 +302,7 @@ const routes: Routes = [
 	imports: [
 		AdminRoutingModule,
 		RouterModule.forRoot(routes, {
-			initialNavigation: 'enabled',
+			initialNavigation: 'disabled',
 			scrollPositionRestoration: 'enabled',
 			scrollOffset: [0, 0],
 		}),

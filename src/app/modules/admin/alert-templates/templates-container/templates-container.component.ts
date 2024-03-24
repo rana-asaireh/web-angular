@@ -139,15 +139,13 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.smsEnabled = settings.sms_settings?.enabled;
-			this.websiteSettings = settings;
-			this.logo = settings.logo;
-			this.isCustomEmailsShown = settings?.custom_email_enabled;
-			if (this.isCustomEmailsShown) {
-				this.getStageActions();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.smsEnabled = this.websiteSettings.sms_settings?.enabled;
+		this.logo = this.websiteSettings.logo;
+		this.isCustomEmailsShown = this.websiteSettings?.custom_email_enabled;
+		if (this.isCustomEmailsShown) {
+			this.getStageActions();
+		}
 	}
 
 	getAlertTemplateDetails(id: string): void {

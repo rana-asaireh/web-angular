@@ -169,7 +169,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		});
 		this.initializeUpdateJobDetailsListener();
 		this.lang = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	getJobDetails(jobId: string): void {
@@ -201,12 +201,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		} else {
 			this.actions = [];
 		}
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-		});
 	}
 
 	setupStagesList(stages: any): void {

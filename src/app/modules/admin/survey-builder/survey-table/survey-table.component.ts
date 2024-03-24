@@ -41,10 +41,8 @@ export class SurveyTableComponent implements OnInit, OnChanges {
 		this.prepareColumnsLabels();
 		this.pendingStatusTranslations = this.translateService.instant(`settings.survey.${this.SURVEY_STATUS.PENDING}`);
 		this.doneStatusTranslations = this.translateService.instant(`settings.survey.${this.SURVEY_STATUS.DONE}`);
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.defaultCurrency = settings.default_currency;
-			this.getTableData();
-		});
+		this.defaultCurrency = this.websiteSettingsService.getWebsiteSettings().default_currency;
+		this.getTableData();
 	}
 
 	prepareColumnsLabels(): void {

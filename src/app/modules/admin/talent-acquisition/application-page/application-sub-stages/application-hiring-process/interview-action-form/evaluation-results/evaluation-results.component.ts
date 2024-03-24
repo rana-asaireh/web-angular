@@ -10,7 +10,6 @@ import { EvaluationFormLayoutService } from 'src/app/modules/admin/evaluation-fo
 import { EvaluationResultsService } from './evaluation-results.service';
 import { ADMIN_ROLES, FIXED_ROLES } from '@shared/constants/roles';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { Router } from '@angular/router';
@@ -72,10 +71,9 @@ export class EvaluationResultsComponent implements OnInit, OnChanges {
 	}
 
 	loadWebsiteSetting(): void {
-		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.scoreFullMark = data.evaluation_form_score;
-			this.isRefillEvaluationEnabled = data.evaluation_form_refill_enabled;
-		});
+		const websiteSettings = this.websiteSettingService.getWebsiteSettings();
+		this.scoreFullMark = websiteSettings.evaluation_form_score;
+		this.isRefillEvaluationEnabled = websiteSettings.evaluation_form_refill_enabled;
 	}
 
 	prepareAllEvaluationResultsArray(): void {
