@@ -1054,7 +1054,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
-				is_exportable: formValue.is_exportable,
+				is_exportable: !!formValue.is_exportable,
 			});
 		}
 	}
