@@ -2,20 +2,11 @@
 
 .profile-image {
 	width: 108px;
-	&.user-image {
-		max-height: 116px;
-	}
-	&.default-image {
-		max-height: 116px;
-	}
+	max-height: 116px;
+
 	@media (min-width: $md) {
 		width: 216px;
-		&.user-image {
-			max-height: 232px;
-		}
-		&.default-image {
-			max-height: 232px;
-		}
+		max-height: 232px;
 	}
 	> img {
 		object-fit: contain;
