@@ -95,6 +95,10 @@ export class GeneralInformationFormComponent implements OnInit {
 		type: 'text',
 		label: 'job_seeker.grandfather_name',
 		placeholder: 'job_seeker.grandfather_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
+		validation: { pattern: NAME_REGEX, min: 2, max: 50 },
 	});
 	exEmployee: InputBase<string> = new TextBox({
 		key: 'employee_id',
