@@ -3,6 +3,8 @@ import { Routes, RouterModule } from '@angular/router';
 import { JobAnalyticsComponent } from './components/job-analytics/job-analytics/job-analytics.component';
 import { DashboardGuard } from '../../admin/dashboard/guards/dashboard.guard';
 import { DashboardV2WrapperComponent } from './dashboard-v2-wrapper/dashboard-v2-wrapper.component';
+import { AnalyticsDashboardGuard } from '../../admin/dashboard/guards/analytics-dashboard.guard';
+import { RequisitionDashboardGuard } from '../../admin/dashboard/guards/requisition-dashboard.guard';
 
 const routes: Routes = [
 	{
@@ -14,11 +16,13 @@ const routes: Routes = [
 				path: 'job-analytics',
 				loadChildren: () =>
 					import('./components/job-analytics/job-analytics.module').then(m => m.JobAnalyticsModule),
+				canActivate: [AnalyticsDashboardGuard],
 			},
 			{
 				path: 'job-requisitions',
 				loadChildren: () =>
 					import('./components/job-requisitions/job-requisitions.module').then(m => m.JobRequisitionsModule),
+				canActivate: [RequisitionDashboardGuard],
 			},
 		],
 		canActivate: [DashboardGuard],

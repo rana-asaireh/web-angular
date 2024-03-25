@@ -442,9 +442,9 @@ export class CurrentUserService {
 		);
 	}
 
-	getUserDashboardPermissions(): { [key: string]: boolean } {
+	getUserDashboardAnalyticsPermissions(): { [key: string]: boolean } {
 		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
-		const permissions = {
+		return {
 			[ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER) || seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING]:
@@ -488,6 +488,12 @@ export class CurrentUserService {
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS) || seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS) || seeAllDashboardSectionsPermission,
+		};
+	}
+
+	getUserDashboardRequistionPermissions(): { [key: string]: boolean } {
+		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
+		return {
 			[ADMIN_ROLES.DASHBOARD_VIEW_BUDGETED_VACANCIES]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_BUDGETED_VACANCIES) || seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_TIME_TO_APPROVE_REQUISITION]:
@@ -502,6 +508,13 @@ export class CurrentUserService {
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN) ||
 				seeAllDashboardSectionsPermission,
 		};
+	}
+
+	getUserDashboardPermissions(): { [key: string]: boolean } {
+		const permissions: { [key: string]: boolean } = {
+			...this.getUserDashboardAnalyticsPermissions(),
+			...this.getUserDashboardRequistionPermissions(),
+		};
 		permissions.viewjobVacancyStats =
 			permissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES] ||
 			permissions[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS] ||
@@ -515,5 +528,13 @@ export class CurrentUserService {
 
 	haveDashboardPermissions(): boolean {
 		return Object.values(this.getUserDashboardPermissions()).some(permission => permission);
+	}
+
+	haveDashboardAnalyticsPermissions(): boolean {
+		return Object.values(this.getUserDashboardAnalyticsPermissions()).some(permission => permission);
+	}
+
+	haveDashboardRequisitionPermissions(): boolean {
+		return Object.values(this.getUserDashboardRequistionPermissions()).some(permission => permission);
 	}
 }
