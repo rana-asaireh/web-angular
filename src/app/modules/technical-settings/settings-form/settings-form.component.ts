@@ -1517,6 +1517,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_general_comments_required =
 				websiteSettings?.evaluation_form_general_comments_required;
 			formValue.outlook_provider_url = websiteSettings?.outlook_provider_url;
+			formValue.company_url_allow_list = websiteSettings?.company_url_allow_list;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
