@@ -46,6 +46,22 @@
 		</ng-container>
 	</div>
 
+	<div
+		*ngIf="
+			exportableList &&
+			!exportableList?.exportable_fields?.length &&
+			!exportableList?.check_list_exportable_fields?.length
+		"
+	>
+		<hyr-no-results-found
+			[noResultsFound]="
+				!exportableList?.exportable_fields?.length && !exportableList?.check_list_exportable_fields?.length
+			"
+			label="man_power_plan.no_items_available_for_export_at_the_moment"
+		>
+		</hyr-no-results-found>
+	</div>
+
 	<div class="d-flex align-items-center justify-content-center" *ngIf="!exportableList">
 		<hyr-loader-spinner></hyr-loader-spinner>
 	</div>

@@ -342,6 +342,7 @@
         "exportable_fields": "Exportable Fields",
         "form_builder_exportable_fields": "Form Builder Exportable Fields",
         "select_all": "Select All",
-        "select_exportable_fields": "Select Exportable Fields"
+        "select_exportable_fields": "Select Exportable Fields",
+        "no_items_available_for_export_at_the_moment": "No items available for export at the moment"
     }
 }
