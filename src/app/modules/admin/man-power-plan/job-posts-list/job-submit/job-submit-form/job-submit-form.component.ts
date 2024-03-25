@@ -1071,7 +1071,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	targetedOrgStructures: DynamicInput = {
 		key: 'targetedOrgStructures',
 		label: '',
-		placeholder: 'man_power_plan.targeted_org_structures',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 		options: [],
 		config: {
@@ -1082,7 +1082,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	convertToBePublicDate: DynamicInput = {
 		key: 'convertToBePublicDate',
 		label: '',
-		placeholder: 'man_power_plan.convert_to_be_public_date',
+		placeholder: 'others.select',
 		type: INPUT_BUILDER_TYPES.DATE,
 		config: { hideTopLabel: true },
 	};
