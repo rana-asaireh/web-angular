@@ -1,30 +1,13 @@
-<hyr-spinner *ngIf="!sharedOffersList"></hyr-spinner>
-
-<hyr-offcanvas-wrapper
-	[offcanvasSchema]="offcanvasSchema"
-	(offcanvasClicked)="isFilterShown = false"
-	[isCanvasOpen]="isFilterShown"
->
-	<ng-template #itemTemplate>
-		<hyr-search-schema-builder
-			#jobsSharedOffersFilterBuilder
-			[withDynamicFilter]="false"
-			[searchSchema]="jobsSharedOffersSchema"
-			(resetSearch)="reset($event)"
-			[websiteSettings]="websiteSettings"
-		>
-		</hyr-search-schema-builder>
-	</ng-template>
-</hyr-offcanvas-wrapper>
-
 <div *ngIf="sharedOffersList">
 	<div class="d-flex flex-column">
 		<hyr-page-header-wrapper
 			[canShowSearch]="true"
 			[canShowFilter]="true"
-			(filterClicked)="isFilterShown = true"
-			(resetSearch)="reset($event)"
 			[searchInputValue]="searchInputValue"
+			[withDynamicFilter]="false"
+			[searchSchema]="jobsSharedOffersSchema"
+			[websiteSettings]="websiteSettings"
+			(resetSearch)="reset()"
 			class="mb-4"
 		>
 			<ng-template #item>
@@ -54,7 +37,6 @@
 			[page]="paginationService.pagination.page"
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
-			[maxSize]="5"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
 		></hyr-pagination>
 	</div>

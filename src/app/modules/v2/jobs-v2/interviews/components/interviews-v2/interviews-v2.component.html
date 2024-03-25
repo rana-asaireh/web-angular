@@ -1,26 +1,13 @@
 <div class="d-flex flex-column flex-md-row">
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#interviewsFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="jobsInterviewsSchema"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
 	<div class="w-100">
 		<hyr-page-header-wrapper
 			[canShowFilter]="true"
 			[canShowSearch]="true"
-			(resetSearch)="reset($event)"
-			(filterClicked)="isFilterShown = true"
 			[searchInputValue]="searchInputValue"
+			[searchData]="searchData"
+			[withDynamicFilter]="withDynamicFilter"
+			[searchSchema]="jobsInterviewsSchema"
+			[websiteSettings]="websiteSettings"
 		>
 			<ng-template #item>
 				<hyr-button
@@ -46,8 +33,7 @@
 				<hyr-interview-item
 					[interview]="interview"
 					[evaluationFormLayoutContent]="evaluationFormLayoutContent"
-					(evaluationFormSubmitted)="evaluationFormSubmitted()"
-					[interviewType]="interviewType"
+					(evaluationFormActionSubmitted)="evaluationFormActionSubmitted()"
 				>
 				</hyr-interview-item>
 			</div>
@@ -60,7 +46,6 @@
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="2"
 		></hyr-pagination>
 	</div>
 </div>

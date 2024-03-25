@@ -4,12 +4,12 @@ import { EmployerList } from '@shared/models/employer.model';
 import { AggregationBucket, ElasticResponse } from '@shared/models/elastic.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { FormGroup } from '@angular/forms';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { employerCompanySchema } from '@v2/search/schemas/employer-company-schema';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
+import { JOB_POST_GENERAL } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-multi-employer-company',
@@ -20,13 +20,14 @@ export class MultiEmployerCompanyComponent implements OnInit {
 	employerList: EmployerList | undefined;
 	searchData!: ElasticResponse;
 	withDynamicFilter = false;
-	employerCompanySchema = employerCompanySchema;
+	employerCompanySchema = [...employerCompanySchema];
 	websiteSettings!: WebsiteSettings;
 	isLoading = false;
 	currentUserLanguage = '';
 	numOfActiveCompanies = 0;
 	numOfAllCompanies = 0;
 	numOfInactiveCompanies = 0;
+	searchInputValue = '';
 
 	constructor(
 		private multiEmployerService: MultiEmployerService,
@@ -38,17 +39,14 @@ export class MultiEmployerCompanyComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.getEmployersList();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
+			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.getEmployersList();
 		});
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(data => (this.websiteSettings = data));
 	}
 
 	getEmployersList(): void {
@@ -97,8 +95,7 @@ export class MultiEmployerCompanyComponent implements OnInit {
 		);
 	}
 
-	reset(event: FormGroup): void {
-		this.filtersV2Service.resetFilters(event);
+	reset(): void {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.getEmployersList();
 		}

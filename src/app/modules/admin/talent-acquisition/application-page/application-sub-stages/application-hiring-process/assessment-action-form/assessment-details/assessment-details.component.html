@@ -14,14 +14,28 @@
 				class="d-flex flex-column align-items-end p-2"
 				*ngIf="assessment.status !== SUBMISSION_STATUS.COMPLETED"
 			>
-				<p
-					class="font-weight-bold mb-0 fs-16 text-headings"
-					[ngClass]="getActionClass()"
-					[ngbTooltip]="assessment.response?.reason"
+				<div class="d-flex">
+					<i
+						*ngIf="assessment.status === SUBMISSION_STATUS.REJECTED"
+						class="ri-close-circle-fill fs-16 mr-1 text-danger"
+					>
+					</i>
+					<i
+						*ngIf="assessment.status === SUBMISSION_STATUS.ACCEPTED"
+						class="ri-checkbox-circle-fill fs-16 mr-1 text-success"
+					>
+					</i>
+					<p class="font-weight-bold mb-0 fs-16 text-headings" [ngClass]="[getActionClass()]">
+						{{ 'talent_acquisition.assessments.assessment_status.' + assessment.status | translate }}
+					</p>
+				</div>
+				<span
+					class="cursor-pointer text-underlined fs-14 text-primary"
+					*ngIf="reason"
+					(click)="openReasonModal()"
 				>
-					{{ 'talent_acquisition.assessments.assessment_status.' + assessment.status | translate }}
-				</p>
-				<p class="mb-0 fs-14">{{ 'talent_acquisition.status' | translate }}</p>
+					{{ 'talent_acquisition.reason_v2' | translate }}
+				</span>
 			</div>
 		</div>
 		<div class="d-flex flex-column align-items-end">

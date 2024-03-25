@@ -1,68 +1,44 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<div class="d-flex flex-column">
-			<div class="d-flex flex-column flex-md-row text-center gap-1">
-				<div
-					class="p-0 light-bg w-100"
-					*ngIf="jobPostingServices?.length && socialMediaSettings.show_gulf_icon"
-				>
-					<div class="row mt-3 justify-content-center p-4 h-100">
-						<div
-							class="d-flex flex-column justify-content-center align-items-center"
-							*ngFor="let service of jobPostingServices"
-						>
-							<a
-								(click)="onShareClicked(service.name)"
-								class="cursor-pointer border rounded p-2"
-								[ngbTooltip]="service.name"
+		<div class="d-flex flex-column flex-md-row text-center gap-1">
+			<hyr-social-buttons-content [url]="url" [jobPostId]="jobPostId" class="w-100 p-0">
+				<ng-template #socialItemsTemplate>
+					<div
+						class="light-bg w-100"
+						*ngIf="jobPostingServices?.length && socialMediaSettings.show_gulf_icon"
+					>
+						<div class="row mt-3 justify-content-center p-4 h-100">
+							<div
+								class="d-flex flex-column justify-content-center align-items-center"
+								*ngFor="let service of jobPostingServices"
 							>
-								<img
-									class="service-image"
-									[src]="'/assets/job-posting-services-icons/' + service.icon + '.png'"
-								/>
-							</a>
-							<span class="fs-16 mt-4">{{
-								'man_power_plan.share_with_job_posting_services' | translate
-							}}</span>
-							<div class="fs-11" *ngIf="getLatestShare(service) as latestShare">
-								{{
-									latestShare.action === 'undo'
-										? ('man_power_plan.share_removed_at' | translate)
-										: ('man_power_plan.latest_share_at' | translate)
-								}}
-								<hyr-date [date]="latestShare.at" formatType="date"></hyr-date>
+								<a
+									(click)="onShareClicked(service.name)"
+									class="cursor-pointer border rounded p-2"
+									[ngbTooltip]="service.name"
+								>
+									<img
+										alt=""
+										class="service-image"
+										[src]="'/assets/job-posting-services-icons/' + service.icon + '.png'"
+									/>
+								</a>
+								<span class="fs-16 mt-4">{{
+									'man_power_plan.share_with_job_posting_services' | translate
+								}}</span>
+								<div class="fs-11" *ngIf="getLatestShare(service) as latestShare">
+									{{
+										latestShare.action === 'undo'
+											? ('man_power_plan.share_removed_at' | translate)
+											: ('man_power_plan.latest_share_at' | translate)
+									}}
+									<hyr-date [date]="latestShare.at" formatType="date"></hyr-date>
+								</div>
 							</div>
 						</div>
 					</div>
-				</div>
-				<hyr-social-buttons-content
-					[url]="url"
-					[jobPostId]="jobPostId"
-					*ngIf="!isAllShareOptionsOff"
-					class="w-100 p-0"
-				></hyr-social-buttons-content>
-			</div>
-			<div class="mt-3 text-left" *ngIf="socialMediaSettings.show_email_icon && isLoggedIn">
-				<span class="fs-16">{{ 'others.input.label.email' | translate }}</span>
-
-				<div class="input-group flex-wrap flex-lg-nowrap mt-lg-1">
-					<hyr-dynamic-input-painter
-						[formGroup]="form"
-						[inputData]="email"
-						class="w-100"
-					></hyr-dynamic-input-painter>
-					<div class="input-group-append w-50 w-lg-100 mt-2 mt-lg-0">
-						<hyr-button
-							label="man_power_plan.share_via_email"
-							(clicked)="onEmailShareClicked()"
-							[disabled]="isLoading || form.invalid"
-							size="btn-lg"
-							[block]="true"
-							class="w-100"
-						></hyr-button>
-					</div>
-				</div>
-			</div>
+				</ng-template>
+			</hyr-social-buttons-content>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>

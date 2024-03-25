@@ -17,7 +17,7 @@ export class BasePayFormComponent implements OnInit {
 		label: 'internal_database.basic_salary',
 		placeholder: 'others.enter_v2',
 		type: 'number',
-		validation: { min: 0 },
+		validation: { min: 0, max: 9999999999 },
 	});
 	fixedOT = new TextBox({
 		key: 'fixed_ot',

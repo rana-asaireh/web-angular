@@ -25,7 +25,12 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Unit } from '@shared/models/org-structure';
 import { Translation } from '@shared/models/translations.model';
-import { CalculatedBenefit, CalculatedBenefits, CalculatedBenefitsResponse } from '@shared/models/benefits.model';
+import {
+	BenefitsDetails,
+	CalculatedBenefit,
+	CalculatedBenefits,
+	CalculatedBenefitsResponse,
+} from '@shared/models/benefits.model';
 import { OfferBenefitsModalComponent } from '../offer-benefits-modal/offer-benefits-modal.component';
 import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 import { RoutingDoc } from '@shared/models/routing-doc';
@@ -44,6 +49,7 @@ import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { PluralTranslatePipe } from '@shared/pipes/plural-translate.pipe';
 import { Currency } from '@shared/models/currency.model';
 import { HiringOfferModel } from '@shared/models/hiring-offer.model';
+import { isNotNullable } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-offer-details-form',
 	templateUrl: './offer-details-form.component.html',
@@ -993,14 +999,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-			this.numberOfDecimalDigits = settings.number_of_decimals_digits_for_benefits;
-			this.defaultCurrency = settings.default_currency_obj;
-			if (settings?.show_routing_docs && this.withRoutingDoc) {
-				this.getRoutingDocs();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.numberOfDecimalDigits = this.websiteSettings.number_of_decimals_digits_for_benefits;
+		this.defaultCurrency = this.websiteSettings.default_currency_obj;
+		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
+			this.getRoutingDocs();
+		}
 	}
 
 	// reset offer letter and benefits table and show replace button
@@ -1079,7 +1083,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 
 		this.applicationDetailService.generateSalaryScale({ units: this.salaryScaleSelectedUnits }).subscribe(
 			(data: SalaryRange) => {
-				if (data.range_from && data.range_to) {
+				if (isNotNullable(data.range_from) && isNotNullable(data.range_to)) {
 					this.salaryScale = {
 						label: `${data.range_from} - ${data.range_to}`,
 						from: data.range_from,
@@ -1136,6 +1140,7 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 				routing_doc_content: this.routingDocEditorContent,
 				salary_to_be_offered: this.formGroup.controls.salaryToBeOffer?.value,
 				show_yearly_benefits: this.formGroup.get('showYearlyBenefits')?.value,
+				benefits_details: this.formatBenefitsPayload(),
 			});
 		}
 	}
@@ -1447,7 +1452,8 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			{
 				name: '${interviewers_list}',
 				value:
-					this.application?.interview?.interviewers.map(obj => obj?.interviewer?.full_name).join(' , ') || '',
+					this.application?.interview?.interviewers?.map(obj => obj?.interviewer?.full_name).join(' , ') ||
+					'',
 			},
 		];
 
@@ -1560,6 +1566,14 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 			from: 0,
 			to: 0,
 			showSalaryOutOfRangeWarning: false,
+		};
+	}
+	formatBenefitsPayload(): BenefitsDetails {
+		return {
+			base_salary: this.formGroup?.get('salaryToBeOffer')?.value,
+			total_salary: this.calculatedBenefits?.sum,
+			benefits: this.calculatedBenefits?.benefits,
+			currency: this.generatedCurrency,
 		};
 	}
 }

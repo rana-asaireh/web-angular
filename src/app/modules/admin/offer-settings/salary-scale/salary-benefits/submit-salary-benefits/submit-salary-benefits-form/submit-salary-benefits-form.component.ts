@@ -91,7 +91,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			});
 		} else if (this.action === 'create') {
 			this.initializeForm();
-			this.getWebsiteSettings();
+			this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 			this.getAvailableSystemLanguages();
 		}
 
@@ -354,11 +354,5 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			});
 		}
 		return !errors.length;
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 }

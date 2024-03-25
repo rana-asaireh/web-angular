@@ -106,7 +106,7 @@ export class ProfileV2Component implements OnInit {
 					this.apiCallFunctionTemplate('submitTags', 'tags', formattedTags, index);
 				},
 				summary: (data: { [key: string]: string }, index: number) =>
-					this.apiCallFunctionTemplate('submitSummary', 'other_information', data, index),
+					this.apiCallFunctionTemplate('submitSummary', 'summary', data, index),
 				customSection: (data: { [key: string]: string }, index: number) =>
 					this.apiCallFunctionTemplate('updateCustomField', 'other_information', data, index),
 			},
@@ -123,13 +123,7 @@ export class ProfileV2Component implements OnInit {
 		if (this.action) {
 			this.loadActionDetails();
 		}
-		this.loadWebsiteSettings();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
-			this.websiteSettings = websiteSettings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadProfileData = (): void => {
@@ -192,7 +186,9 @@ export class ProfileV2Component implements OnInit {
 								if (!field?.children?.length) {
 									this.allFieldsArray.push(field);
 								} else {
-									this.allFieldsArray.push(field?.children);
+									field.children.forEach(childField => {
+										this.allFieldsArray.push({ ...childField, sectionKey: field.key });
+									});
 								}
 								if (field.type === COMPOSITE) {
 									const customCompositeFields: DynamicInput[] = [];
@@ -219,7 +215,9 @@ export class ProfileV2Component implements OnInit {
 										field.children = customCompositeFields;
 										if (field.children.length) {
 											customFields.push(field);
-											this.allFieldsArray.push(field.children);
+											field.children.forEach(childField => {
+												this.allFieldsArray.push({ ...childField, sectionKey: field.key });
+											});
 										}
 									}
 								} else if (!field.pre_defined) {
@@ -239,7 +237,6 @@ export class ProfileV2Component implements OnInit {
 				});
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
-			this.allFieldsArray = [].concat.apply([], this.allFieldsArray);
 		});
 	}
 

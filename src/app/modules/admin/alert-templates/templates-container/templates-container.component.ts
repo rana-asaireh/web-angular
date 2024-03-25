@@ -139,15 +139,13 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.smsEnabled = settings.sms_settings?.enabled;
-			this.websiteSettings = settings;
-			this.logo = settings.logo;
-			this.isCustomEmailsShown = settings?.custom_email_enabled;
-			if (this.isCustomEmailsShown) {
-				this.getStageActions();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.smsEnabled = this.websiteSettings.sms_settings?.enabled;
+		this.logo = this.websiteSettings.logo;
+		this.isCustomEmailsShown = this.websiteSettings?.custom_email_enabled;
+		if (this.isCustomEmailsShown) {
+			this.getStageActions();
+		}
 	}
 
 	getAlertTemplateDetails(id: string): void {
@@ -193,7 +191,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 			request.action = formValue.action;
 			request.category = CUSTOM_EMAIL_KEY;
 		} else {
-			type = 'updateEmailTemplate';
+			type = alertType === ALERT_TYPE.EMAIL ? 'updateEmailTemplate' : 'updateNotificationTemplate';
 			if (!alertTemplateData.pre_defined) {
 				request.name = formValue.name;
 				request.action = formValue.action;
@@ -262,11 +260,8 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
 				this.getAlertTemplateDetails(smsTemplateData._id);
 			},
-			error => {
+			() => {
 				this.isLoading = false;
-				this.toastService.show(this.translateService.instant(error?.error?.message), {
-					classname: 'bg-danger text-light',
-				});
 			},
 		);
 	}

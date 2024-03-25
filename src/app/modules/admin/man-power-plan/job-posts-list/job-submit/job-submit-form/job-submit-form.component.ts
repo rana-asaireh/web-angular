@@ -144,7 +144,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		key: 'title',
 		label: 'man_power_plan.job_title',
 		placeholder: 'others.enter_v2',
-		validation: { required: true },
+		validation: { required: true, max: 256 },
 		config: {
 			inputClasses: 'mb-3',
 			labelSize: 'fs-15',
@@ -153,6 +153,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	jobCode: InputBase<string> = new TextBox({
 		key: 'job_code',
 		label: 'man_power_plan.job_code',
+		validation: { required: true, max: 256 },
 		placeholder: 'others.enter_v2',
 		config: {
 			inputClasses: 'mb-3',
@@ -617,13 +618,13 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					classes: 'col-md-6',
 					key: 'expectedMonthlySalaryFrom',
 					placeHolder: 'from',
-					validation: { min: 1 },
+					validation: { min: 1, max: 9999999999 },
 				},
 				{
 					classes: 'col-md-6 mt-2 mt-md-0',
 					key: 'expectedMonthlySalaryTo',
 					placeHolder: 'to',
-					validation: { min: 1 },
+					validation: { min: 1, max: 9999999999 },
 				},
 			],
 		},
@@ -1188,7 +1189,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		this.form.addControl('job_code', new FormControl(''));
+		this.form.addControl('job_code', this.inputsGenerator.generateFormControl(this.jobCode));
 		this.form.addControl('job_template', new FormControl(''));
 		this.form.addControl('job_questions_groups', new FormControl(''));
 		this.form.addControl('orgStructure', this.inputsGenerator.generateFormControl(this.orgStructure));
@@ -1236,53 +1237,52 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.loadWebsiteSettings();
 	}
 	loadWebsiteSettings(): any {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.hideSalaryScale = websiteSettings.hide_salary_scale;
-			this.filterByOrg = websiteSettings.filter_by_org;
-			this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
-			this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
-			this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
-			this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
-			this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
-			websiteSettings.enable_contract_type &&
-			!this.extraDetailsFields.some((item: any) => {
-				return item.key === 'contract_type';
-			})
-				? this.extraDetailsFields.push({
-						classes: 'col-md-6 mb-3',
-						key: 'contract_type',
-						label: 'contract_type',
-						// its important to define options here so the field take it when you edit on it
-						options: [],
-						dropDownSearch: (event: any, field: JobPostField) => {
-							field.lastRequestedPage = 0;
-							this.loadContractTypes(1, false, event.data.term);
-						},
-						dropdownScrolledToEnd: (field: JobPostField) => {
-							if (field.lastRequestedPage === this.contractTypesInfo.contractTypeList.nextPage) {
-								return;
-							}
-							if (this.contractTypesInfo.contractTypeList.nextPage) {
-								field.lastRequestedPage = this.contractTypesInfo.contractTypeList.nextPage;
-								this.loadContractTypes(
-									this.contractTypesInfo.contractTypeList.nextPage,
-									true,
-									this.contractTypesInfo.term,
-								);
-							}
-						},
-						lastRequestedPage: 0,
-						lastScroll: 0,
-				  })
-				: '';
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.hideSalaryScale = websiteSettings.hide_salary_scale;
+		this.filterByOrg = websiteSettings.filter_by_org;
+		this.targetedOrgStructureEnabled = websiteSettings.targeted_org_structure_enabled;
+		this.stageTemplatesEnabled = websiteSettings.stage_templates_enabled;
+		this.enableVisibiltyBoxOrgStructureUnits = websiteSettings.show_org_structure_unit;
+		this.form.controls.numberOfVacancies.patchValue(websiteSettings.number_of_vacancies);
+		this.inviewsApiLink = websiteSettings?.inviews_settings?.required_fields?.api_link;
+		websiteSettings.enable_contract_type &&
+		!this.extraDetailsFields.some((item: any) => {
+			return item.key === 'contract_type';
+		})
+			? this.extraDetailsFields.push({
+					classes: 'col-md-6 mb-3',
+					key: 'contract_type',
+					label: 'contract_type',
+					// its important to define options here so the field take it when you edit on it
+					options: [],
+					dropDownSearch: (event: any, field: JobPostField) => {
+						field.lastRequestedPage = 0;
+						this.loadContractTypes(1, false, event.data.term);
+					},
+					dropdownScrolledToEnd: (field: JobPostField) => {
+						if (field.lastRequestedPage === this.contractTypesInfo.contractTypeList.nextPage) {
+							return;
+						}
+						if (this.contractTypesInfo.contractTypeList.nextPage) {
+							field.lastRequestedPage = this.contractTypesInfo.contractTypeList.nextPage;
+							this.loadContractTypes(
+								this.contractTypesInfo.contractTypeList.nextPage,
+								true,
+								this.contractTypesInfo.term,
+							);
+						}
+					},
+					lastRequestedPage: 0,
+					lastScroll: 0,
+			  })
+			: '';
 
-			this.websiteSettings = websiteSettings;
-			this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
-			if (this.websiteSettings?.inviews_settings?.enabled) {
-				this.loadInviewsJobs();
-				this.loadInviewsLanguages();
-			}
-		});
+		this.websiteSettings = websiteSettings;
+		this.canEditInviewsJobs = this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS);
+		if (this.websiteSettings?.inviews_settings?.enabled) {
+			this.loadInviewsJobs();
+			this.loadInviewsLanguages();
+		}
 	}
 
 	loadInviewsLanguages(): void {
@@ -1394,11 +1394,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.currenciesService.getAllCurrencies({ name: params.term || '' }).subscribe(data => {
 			this.populateDropdownValues(data, 'salaryCurrency');
 			if (params.loadDefault && !this.form.value.salaryCurrency) {
-				this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-					if (websiteSettings.default_currency_obj) {
-						this.assignDefaultCurrency(websiteSettings);
-					}
-				});
+				const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+				if (websiteSettings.default_currency_obj) {
+					this.assignDefaultCurrency(websiteSettings);
+				}
 			}
 		});
 	}

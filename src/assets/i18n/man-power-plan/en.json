@@ -112,7 +112,7 @@
         "date_published": "Date Published",
         "published_by": "Published by",
         "closed_by": "Closed by",
-        "date_closed": "Date Closed",
+        "date_closed_v1": "Date Closed",
         "approver": "Approver",
         "current_requisition_status": "Current Requisition Status",
         "no_of_vacancies_closed": "No. Of Vacancies Closed",
@@ -378,6 +378,7 @@
         "org_structure_level_number":"L{{num}}",
         "agencies":"Agencies",
         "edit": "Edit",
-        "update_candidate":"Update Candidate"
+        "update_candidate":"Update Candidate",
+        "update_nominee": "Update Nominee"
     }
 }

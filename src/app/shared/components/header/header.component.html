@@ -5,7 +5,7 @@
 	*ngIf="isDesignButtonShown"
 	class="d-flex d-lg-none w-100"
 	[block]="true"
-	label="others.switch_to_classic_ui"
+	label="others.classic_version"
 	type="btn-primary"
 	icon="ri-arrow-right-circle-line"
 	iconPosition="right"
@@ -24,7 +24,7 @@
 			<hyr-logo [loadDefaultLogo]="true"></hyr-logo>
 		</div>
 		<div class="d-flex align-items-center px-3 px-lg-0">
-			<div
+			<!-- <div
 				*ngIf="isAuthenticated && isJobseekerViewShown"
 				class="d-none d-lg-flex border rounded p-3 toggle-user-border"
 			>
@@ -32,11 +32,11 @@
 					[inputData]="userSwitch"
 					(checkboxUpdated)="switchUser()"
 				></hyr-dynamic-input-painter>
-			</div>
+			</div> -->
 			<hyr-language-selector
 				class="d-lg-block shadow-none"
 				[showTwoButtons]="false"
-				[canChangeLanguageSelectorType]="true"
+				[isOnLandingPage]="false"
 				showFullText="true"
 				[ngClass]="{ 'd-none': isAuthenticated }"
 			></hyr-language-selector>
@@ -62,11 +62,11 @@
 					(clicked)="helpPanelShown(!isHelpPanelShown)"
 				></hyr-button>
 			</div>
-			<hyr-user-card *ngIf="isAuthenticated"></hyr-user-card>
+			<hyr-user-card [isOnLandingPage]="false" *ngIf="isAuthenticated"></hyr-user-card>
 			<hyr-button
 				*ngIf="isDesignButtonShown"
 				class="d-none d-lg-flex px-2"
-				label="others.switch_to_classic_ui"
+				label="others.classic_version"
 				type="btn-primary"
 				(clicked)="switchToOldDesign()"
 			></hyr-button>

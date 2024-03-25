@@ -45,6 +45,7 @@
 						<hyr-countdown-timer
 							[time]="interview?.details?.time"
 							(timerEnded)="getInterviewTime()"
+							(timerStarted)="getInterviewTime()"
 						></hyr-countdown-timer>
 					</div>
 					<hyr-job-render-action [actions]="interviewActions" (actionClicked)="performAction($event.key)">
@@ -65,7 +66,7 @@
 										[ngbTooltip]="
 											action.popover && !canFillEvaluation ? '' : (action.label | translate)
 										"
-										[type]="action?.type || 'btn-outline-dark'"
+										type="btn-outline-dark-primary"
 										[disabled]="action.disabled"
 										(clicked)="performAction(action.key)"
 									>

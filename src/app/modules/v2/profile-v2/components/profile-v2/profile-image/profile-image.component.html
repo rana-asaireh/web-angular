@@ -6,6 +6,7 @@
 		*ngIf="profileLink && profileImage && !profileImageError"
 		[src]="profileImage"
 		(error)="profileImageError = true"
+		class="w-100"
 		alt="applicant-photo"
 	/>
 	<div

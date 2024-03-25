@@ -2,12 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { environment } from 'src/environments/environment';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { PhoneInputService } from '@shared/components/form-inputs/components/phone-input/phone-input.service';
 import { NgbModalConfig, NgbTooltipConfig } from '@ng-bootstrap/ng-bootstrap';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InactivityService } from '@shared/services/inactivity.service';
+import { apiPaths } from '@shared/api-paths';
+import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -25,14 +27,16 @@ export class AppComponent implements OnInit {
 		private inactivityService: InactivityService,
 		private modalConfig: NgbModalConfig,
 		private toolTipConfig: NgbTooltipConfig,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
-		this.readLanguageFromUrl();
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
+		this.loadSystemLanguages();
 	}
 
 	readLanguageFromUrl(): void {
@@ -44,9 +48,8 @@ export class AppComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
+		this.websiteSettingsService.loadWebsiteSettings().subscribe(settings => {
 			this.websiteSettings = settings;
-			this.currentUserService.defaultLanguage = settings.default_language;
 			this.currentUserService.switchLanguage(this.currentUserService.getCurrentLanguage());
 			if (settings.head_scripts) {
 				const fragment = document.createRange().createContextualFragment(settings.head_scripts);
@@ -65,6 +68,8 @@ export class AppComponent implements OnInit {
 				this.inactivityService.clickListening(settings.token_expiry_time);
 				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
 			}
+			this.readLanguageFromUrl();
+			this.router.initialNavigation();
 		});
 	}
 
@@ -106,5 +111,11 @@ export class AppComponent implements OnInit {
 		this.toolTipConfig.triggers = 'hover';
 		// used to make sure the ngToolTip overflow over an element
 		this.toolTipConfig.container = 'body';
+	}
+
+	loadSystemLanguages(): void {
+		this.dictionaryLanguagesService
+			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList)
+			.subscribe();
 	}
 }

@@ -1,6 +1,6 @@
 <!-- this is to make sure no errors arise if the status text is not in the format we need -->
 <div *ngIf="statusTextArr.length === 2" class="font-weight-bold text-center" [class.d-flex]="showInRow">
-	<span *ngIf="isSiteManager">{{ 'talent_acquisition.admin' | translate }}</span>
+	<span *ngIf="isSiteManager" class="mr-1">{{ 'talent_acquisition.admin' | translate }}</span>
 	<span class="fs-16" *ngIf="showLeftLabel">{{ statusTextArr[0] }} </span
 	><span *ngIf="showInRow && showLeftLabel">:</span>
 	<div [class]="statusClass" [class.ml-1]="showInRow">{{ statusTextArr[1] }}</div>

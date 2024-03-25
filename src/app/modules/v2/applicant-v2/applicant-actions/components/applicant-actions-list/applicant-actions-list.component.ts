@@ -39,7 +39,6 @@ import { STAGE_ORDER } from '@shared/constants/stages';
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from '../../../../../admin/talent-acquisition/services/interview.service';
-import { buttonSize } from '@shared/models/button.model';
 import { getAlpha } from '@shared/utilities/url';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -70,7 +69,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	@Input() actions: string[] = [];
 	@Input() websiteSettings: WebsiteSettings | undefined;
-	@Input() size: buttonSize = 'btn-sm';
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() applicationUpdated = new EventEmitter<{ actionName: string } | undefined>();
@@ -122,46 +120,45 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	ngAfterViewInit(): void {
 		this.generateActionsList();
+		const settings = this.websiteSettingsService.getWebsiteSettings();
 		// check from settings if we able to apply candidate or invite him to the job
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			if (!this.currentUserService.isSiteMangerSystem()) {
-				this.actionsList.push({
-					actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
-					key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
-					icon: 'ri-user-shared-2-fill',
-					label: settings.can_apply_candidate_to_job
-						? 'candidate_search.shortlist_against_job'
-						: 'candidate_search.invite_candidate_to_apply',
-					message: settings.can_apply_candidate_to_job
-						? 'supre_to_move_this_candidate_to_applied'
-						: 'invite_candidate_to_apply',
-					modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
-					isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
-				});
-			}
-			this.actionsList.push(
-				{
-					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
-					icon: this.document.dir === 'rtl' ? 'ri-arrow-right-s-line' : 'ri-arrow-left-s-line',
-					type: 'custom',
-					action: () => {
-						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
-					},
-					label: 'talent_acquisition.move_to_previous_application',
-					isAllowed: true,
+		if (!this.currentUserService.isSiteMangerSystem()) {
+			this.actionsList.push({
+				actionName: settings.can_apply_candidate_to_job ? 'apply' : 'inviteCandidateToApply',
+				key: APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT,
+				icon: 'ri-user-shared-2-fill',
+				label: settings.can_apply_candidate_to_job
+					? 'candidate_search.shortlist_against_job'
+					: 'candidate_search.invite_candidate_to_apply',
+				message: settings.can_apply_candidate_to_job
+					? 'supre_to_move_this_candidate_to_applied'
+					: 'invite_candidate_to_apply',
+				modal: settings.can_apply_candidate_to_job ? this.applyToJobModal : this.inviteCandidateToJobModal,
+				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+			});
+		}
+		this.actionsList.push(
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION,
+				icon: this.document.dir === 'rtl' ? 'ri-arrow-right-s-line' : 'ri-arrow-left-s-line',
+				type: 'custom',
+				action: () => {
+					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
 				},
-				{
-					key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
-					icon: this.document.dir === 'rtl' ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line',
-					type: 'custom',
-					action: () => {
-						this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
-					},
-					label: 'talent_acquisition.move_to_next_application',
-					isAllowed: true,
+				label: 'talent_acquisition.move_to_previous_application',
+				isAllowed: true,
+			},
+			{
+				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
+				icon: this.document.dir === 'rtl' ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line',
+				type: 'custom',
+				action: () => {
+					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
 				},
-			);
-		});
+				label: 'talent_acquisition.move_to_next_application',
+				isAllowed: true,
+			},
+		);
 
 		// show only the required icons if actions input is passed
 		Promise.resolve().then(() => {
@@ -756,7 +753,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 
 	downloadApplicantCV(): void {
 		let fileKey = '';
-		let fileUrl = '';
 
 		if (this.applicantData.jobseeker.cvs.find(cv => cv.default)) {
 			fileKey = this.applicantData.jobseeker.cvs.find(cv => cv.default).file;
@@ -766,15 +762,13 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 			fileKey = this.applicantData.job_seeker_cv;
 		}
 
-		fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
-
 		if (!fileKey) {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',
 			});
 			return;
 		} else {
-			viewFile(fileUrl, fileKey, this.route, this.router);
+			viewFile(fileKey, this.route, this.router);
 		}
 	}
 

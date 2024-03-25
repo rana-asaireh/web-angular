@@ -20,6 +20,8 @@ export interface AlertTemplate {
 	pre_defined?: boolean;
 	action?: string;
 	deleted?: boolean;
+	notification_translations?: Translation;
+	sms_translations?: Translation;
 }
 
 export interface AlertTemplatesResponse {
@@ -29,6 +31,7 @@ export interface AlertTemplatesResponse {
 export interface SmsTemplate extends AlertTemplate {
 	sms_content?: string;
 	sms_enabled?: boolean;
+	sms_translations?: Translation;
 }
 
 export interface Translation {

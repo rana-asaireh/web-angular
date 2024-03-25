@@ -129,10 +129,7 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 			const index = this.criteriaFormsList.categories.findIndex((element: any) => {
 				return this.removeSpaces(element?.name) === this.removeSpaces(event.input.key);
 			});
-
-			this.criteriaFormsList.categories.splice(index, 1);
-			this.surveyDetails?.categories.splice(index, 1);
-			this.criteriaForms.removeControl(event.input.key);
+			this.removeCategory(index);
 		}
 	}
 
@@ -294,19 +291,10 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		modal.componentInstance.recommendationOptions = this.formGroup.value.recommendation_options;
 	}
 
-	removeCategory(key: string): void {
-		const index = this.criteriaFormsList.categories.findIndex((element: any) => {
-			return this.removeSpaces(element?.name) === this.removeSpaces(key);
-		});
-		this.criteriaFormsList.categories.splice(index, 1);
-		// this.evaluationFormDetails?.categories.splice(index, 1);
-		this.criteriaForms.removeControl(key);
-		this.categoriesList = [...this.categoriesList];
-	}
-
 	removeSection(index: number): void {
 		const removeSectionModalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
+			centered: true,
 		});
 		removeSectionModalReference.componentInstance.body = this.translate.instant(
 			'settings.form_builder.are_you_sure_want_to_delete_this_section',
@@ -316,11 +304,19 @@ export class SubmitSurveyFormComponent implements OnInit, OnChanges {
 		);
 		removeSectionModalReference.result
 			.then(() => {
-				this.removeCategory(this.criteriaFormsList.categories[index].name);
+				this.removeCategory(index);
 				this.toastService.show(this.translate.instant('settings.form_builder.section_deleted_successfully'), {
 					classname: 'bg-success text-light',
 				});
 			})
 			.catch(() => {});
+	}
+
+	removeCategory(index: number) {
+		this.criteriaForms.removeControl(this.removeSpaces(this.criteriaFormsList.categories[index].name));
+		this.criteriaFormsList.categories.splice(index, 1);
+		this.surveyDetails?.categories.splice(index, 1);
+		//retrigger child component
+		this.categoriesList = [...this.categoriesList];
 	}
 }

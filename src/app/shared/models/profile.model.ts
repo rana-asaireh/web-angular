@@ -168,4 +168,8 @@ export interface Profile {
 	from_internal_database?: boolean;
 	blacklisted: boolean;
 	uae_pass_profile_id?: string;
+	skype_id?: string;
+	linkedin_url?: string;
+	facebook_url?: string;
+	twitter_url?: string;
 }

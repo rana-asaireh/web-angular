@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { User } from '@shared/models/user.model';
 import { properCase, removeNonWord } from '../../utilities/string';
-import { Router } from '@angular/router';
+import { PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
 import { DEFAULT_USER_LOGO_CLASS, USER_TYPES } from '@shared/constants/users';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -12,12 +12,15 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { BREAK_POINTS } from '@shared/constants/general';
+import { SocketService } from '@shared/services/socket/socket.service';
+
 @Component({
 	selector: 'hyr-user-card',
 	templateUrl: './user-card.component.html',
 	styleUrls: ['./user-card.component.scss'],
 })
 export class UserCardComponent implements OnInit {
+	@Input() isOnLandingPage = true;
 	user: User | null = null;
 	userRole = '';
 	userLogo = '';
@@ -32,15 +35,22 @@ export class UserCardComponent implements OnInit {
 	isJobseekerViewShown = false;
 	USER_TYPES = USER_TYPES;
 	userSwitch!: DynamicInput;
+	isAdminOnSystem = false;
+	isJobseekerOnSystemOrRegistration = false;
+	isUserOnSettingsPage = false;
+
 	constructor(
 		public currentUserService: CurrentUserService,
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private socketService: SocketService,
 	) {}
+
 	ngOnInit(): void {
 		// Todo:: example to be removed
 		this.initializeSwitch();
+		this.checkCurrentUserPath();
 		const userData = this.currentUserService.getUserData();
 		if (userData) {
 			this.user = userData.user;
@@ -75,7 +85,21 @@ export class UserCardComponent implements OnInit {
 				this.userLogoLoadingError = false;
 			}
 		});
-		this.loadWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.checkIfCanShowJobseekerViewButton();
+		this.router.events.subscribe(() => {
+			this.checkCurrentUserPath();
+		});
+	}
+
+	checkCurrentUserPath(): void {
+		const tree: UrlTree = this.router.parseUrl(this.router.url);
+		const segmentsGroup: UrlSegmentGroup = tree?.root?.children?.[PRIMARY_OUTLET];
+		const segments: UrlSegment[] = segmentsGroup?.segments;
+		const path = segments?.[0]?.path;
+		this.isAdminOnSystem = path === 'admin';
+		this.isJobseekerOnSystemOrRegistration = ['job-seeker', 'auth'].includes(path);
+		this.isUserOnSettingsPage = path === 'user-settings';
 	}
 
 	initializeSwitch(): void {
@@ -89,13 +113,6 @@ export class UserCardComponent implements OnInit {
 				isSwitch: true,
 			},
 		};
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-			this.checkIfCanShowJobseekerViewButton();
-		});
 	}
 
 	checkIfCanShowJobseekerViewButton(): void {
@@ -114,21 +131,29 @@ export class UserCardComponent implements OnInit {
 	logout(): void {
 		const user = this.currentUserService.getUserData();
 		this.currentUserService.removeUserData();
+		this.socketService.disconnectSocket();
 		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
 			this.authService.uaePassLogout(this.websiteSettings);
 		} else {
-			this.router.navigateByUrl('/auth');
+			this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
+				this.router.navigateByUrl('/auth');
+			});
 		}
 	}
 
 	switchUser(): void {
 		this.authService.toggleUser().subscribe();
 	}
+
 	dropDownButtonClicked(dropdown: NgbDropdown): void {
 		if (document.documentElement.clientWidth > BREAK_POINTS.lg) {
 			dropdown.open();
 		} else {
 			this.showUserDrawer = true;
 		}
+	}
+
+	redirectUserToDefaultPage(): void {
+		this.router.navigateByUrl(this.currentUserService.getUserDefaultPage());
 	}
 }

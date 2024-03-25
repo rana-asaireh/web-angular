@@ -40,7 +40,15 @@
         "updated_successfully": "تم التحديث بنجاح",
         "update_changes": "تحديث التغييرات",
         "job-post_exportable_fields": "حقول إعلان الوظيفة المصدرة الى قائمة إكسل",
-        "job-application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل"
+        "job-application_exportable_fields": "حقول طلبات المتقدمين المصدرة إلى قائمة إكسل",
+        "move_first": "الانتقال إلى البداية",
+        "move_down": "الانتقال للأسفل",
+        "exclude_all": "استبعاد الكل",
+        "include_all": "تضمين الكل",
+        "include_selected": "تضمين المحدد",
+        "exclude_selected": "استبعاد المحدد",
+        "move_last": "الانتقال إلى الأخير",
+        "move_up": "الانتقال للأعلى"
     },
     "extra_fields": {
         "is_exportable": "عرض في الاكسل؟",
@@ -971,7 +979,8 @@
                 "evaluation_form": "استمارة تقييم"
             },
             "save_as_draft": "حفظ كمسودة",
-             "select": "اختر"
+             "select": "اختر",
+            "the_category_already_exist": "الفئة موجودة بالفعل!"
         },
         "org_structure": {
             "organization_settings": "إعدادات المؤسسة",
@@ -1565,6 +1574,7 @@
             "step_title": "عنوان الخطوة"
         },
         "dictionary": {
+            "Multi employer":"أرباب العمل",
             "Jobpost" : "رسائل أخطاء طلب الوظيفة",
             "Admins" : "رسائل أخطاء المستخدمين الرّئيسيّين",
             "Age-group" : "رسائل أخطاء المجموعة العمريّة",
@@ -1575,7 +1585,6 @@
             "Audit log" :"رسائل أخطاء سجل التّعديلات",
             "Auth" : "رسائل أخطاء المصادقة",
             "Benefit" : "رسائل أخطاء الفوائد",
-            "Benefits" : "الفوائد",
             "Candidate-search" : "رسائل أخطاء بحث المرشّح",
             "Certification" : "رسائل أخطاء الشّهادات",
             "Contract-types" : "رسائل أخطاء أنواع العقود",
@@ -1595,7 +1604,6 @@
             "Files" : "رسائل أخطاء الملفّات",
             "Folders" : "رسائل أخطاء المجلّدات",
             "Functional-areas" : "رسائل أخطاء المجالات الوظيفيّة",
-            "Gender" : "رسائل أخطاء النّوع الاجتماعيّ",
             "General" : "رسائل الأخطاء العامّة",
             "Hiring-sources" : "رسائل أخطاء مصادر التّوظيف",
             "Hiring-types" : "رسائل أخطاء أنواع التّوظيف",
@@ -1647,7 +1655,6 @@
             "Tags" : "رسائل أخطاء العلامات",
             "Assessment builder": "منشئ التقييمات",
             "Candidate search": "بحث المرشح",
-            "Data translations": "ترجمة البيانات",
             "Fields list": "قائمة الحقول",
             "Forget password": "نسيت كلمة السر!",
             "Home page": "الصفحة الرئيسية",
@@ -1689,31 +1696,20 @@
             "dictionary_synced_successfully": "تمت مزامنة القاموس بنجاح",
             "Agency": "الوكالة",
             "benefits_and_deductions": "المزايا/ الخصومات",
-            "Cities": "المدن",
-            "Countries": "الدول",
             "Dashboard": "لوحة التحكم",
-            "Departments": "الاقسام",
-            "Educationallevels": "مستويات التعليم",
-            "Experiencelevels": "مستويات الخبرة",
-            "Functionalareas": "الوحدة الوظيفية",
-            "Genders": "الجنس",
-            "Jobtypes": "نوع الوظيفة",
-            "Languages": "اللغة",
-            "Maritalstatuses": "الحالة الإجتماعية",
-            "Sectors": "الأقسام",
-            "Studymajors": "التخصصات الدراسية",
             "Universities": "الجامعات",
             "Visastatuses": "حالة التأشيرة",
-            "Career fair events": "معارض الوظائف",
             "category": "الفئة",
             "Fahr": "FAHR",
             "Inviews": "انفيوز",
-            "Nouns": "Nouns",
             "Ntis": "NTIS",
-            "Privacy": "الخصوصةي",
             "Snb": "SNB",
             "Tadawul": "تداول",
-            "Terms and conditions": "الشروط واﻷحكام"
+            "Career fair events": "فعاليات معرض التوظيف",
+            "Nouns": "أسماء",
+            "Terms and conditions": "الشروط والأحكام",
+            "Privacy": "الخصوصية"
+
         },
         "job_templates": {
             "job_templates": "قوالب الوظائف",
@@ -1733,7 +1729,8 @@
             "delete_form_modal_text": "هل أنت متأكد أنك تريد حذف {{template}}؟",
             "restore_form_modal_text": "هل أنت متأكد أنك تريد استعادة {{template}}؟?",
             "create_new_template": "انشاء قالب جديد",
-            "update_template": "تحرير القالب"
+            "update_template": "تحرير القالب",
+            "restore_form_modal_text_new": "هل أنت متأكد أنك تريد استعادة {{template}}؟"
         },
         "visa_management": {
             "issue_date_v1": "تاريخ الاصدار",

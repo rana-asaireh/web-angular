@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { JOB_POST_ITEM_ACTIONS } from '@shared/constants/jobs';
+import { JOB_POST_ITEM_ACTIONS, JOB_STATUS } from '@shared/constants/jobs';
 import { FIXED_ROLES_KEYS, ADMIN_ROLES } from '@shared/constants/roles';
 import { EditJobPostEvent, JobPost, Status } from '@shared/models/job-post-item.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -44,6 +44,16 @@ export class MainJobPostActionComponent implements OnChanges {
 		if (change?.jobPost?.currentValue) {
 			this.getStatus();
 			this.mainActions = this.jobListService.getJobMainActionButton(this.status?.name ?? '', this.jobPost);
+			if (this.websiteSettings?.multi_employer_enabled) {
+				this.mainActions = this.mainActions?.filter(action => {
+					if (action.key === JOB_POST_ITEM_ACTIONS.PUBLISH_JOB) {
+						return (
+							this.jobPost?.site_manager_approval?.status?.status?.name === JOB_STATUS.REQUESTED_APPROVED
+						);
+					}
+					return action.key !== JOB_POST_ITEM_ACTIONS.SHARE_TO_AGENCY;
+				});
+			}
 		}
 	}
 

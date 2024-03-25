@@ -16,11 +16,7 @@
 			<span class="mb-2">
 				<i class="ri-close-circle-fill fs-18 text-danger"></i>
 
-				<span
-					class="font-weight-bold pl-1 text-danger"
-					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-					[ngbTooltip]="approverOrRejector[i]"
-				>
+				<span class="font-weight-bold pl-1 text-danger">
 					{{ 'talent_acquisition.rejected' | translate }}
 				</span>
 			</span>
@@ -36,11 +32,7 @@
 		<div class="d-flex align-items-end flex-column" *ngIf="approver.approved === 1">
 			<div class="mb-2">
 				<i class="ri-checkbox-circle-fill fs-18 text-success"></i>
-				<span
-					class="font-weight-bold pl-1 text-success"
-					[placement]="document.dir === 'rtl' ? 'right' : 'left'"
-					[ngbTooltip]="approverOrRejector[i]"
-				>
+				<span class="font-weight-bold pl-1 text-success">
 					{{ 'talent_acquisition.approved' | translate }}
 				</span>
 			</div>

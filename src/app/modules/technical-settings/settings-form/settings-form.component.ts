@@ -596,6 +596,16 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
+	companyUrlAllowList: DynamicInput = {
+		key: 'company_url_allow_list',
+		label: 'technical_settings.company_url_allow_list',
+		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+		config: {
+			classes: 'mb-2',
+			addTag: true,
+			multiple: true,
+		},
+	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -730,6 +740,17 @@ export class SettingsFormComponent implements OnInit {
 	interviewEvaluationApprovalEnabled: DynamicInput = {
 		key: 'interview_evaluation_approval_enabled',
 		label: 'technical_settings.interview_evaluation_approval_enabled',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+	evaluationFormRefillEnabled: DynamicInput = {
+		key: 'evaluation_form_refill_enabled',
+		label: 'technical_settings.evaluation_form_refill',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1139,6 +1160,11 @@ export class SettingsFormComponent implements OnInit {
 			min: 1,
 		},
 	};
+	outlookProviderUrl: DynamicInput = {
+		key: 'outlook_provider_url',
+		label: 'technical_settings.outlook_provider_url',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 
 	showSwitchDesignButton: DynamicInput = {
 		key: 'show_switch_design_button',
@@ -1272,7 +1298,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1283,7 +1309,8 @@ export class SettingsFormComponent implements OnInit {
 					hideTopLabel: true,
 					isSwitch: true,
 					switchSize: 'sm',
-					isReadOnly: !!websiteSettings.multi_employer_enabled,
+					isDisabled: !!websiteSettings.multi_employer_enabled,
+					asButton: true,
 				},
 			};
 			this.stageTemplatesEnabled = {
@@ -1295,7 +1322,7 @@ export class SettingsFormComponent implements OnInit {
 					hideTopLabel: true,
 					isSwitch: true,
 					switchSize: 'sm',
-					isReadOnly: !!websiteSettings.multi_employer_enabled,
+					isDisabled: !!websiteSettings.multi_employer_enabled,
 				},
 			};
 
@@ -1423,6 +1450,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.show_candidate_document = websiteSettings.show_candidate_document;
 			formValue.suggest_interview_date = websiteSettings.suggest_interview_date;
 			formValue.interview_evaluation_approval_enabled = websiteSettings.interview_evaluation_approval_enabled;
+			formValue.evaluation_form_refill_enabled = websiteSettings.evaluation_form_refill_enabled;
 			formValue.ai_powered_cv_download = websiteSettings.ai_powered_cv_download;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
@@ -1476,6 +1504,7 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings?.number_of_decimals_digits_for_benefits?.toString(),
 			];
 			this.numberOfPasswords.answer = [websiteSettings?.password_history?.toString() || 0 + ''];
+			this.evaluationFormRefillEnabled.value = websiteSettings?.evaluation_form_refill_enabled;
 			this.enableFivePointsEvaluationQuestionFields.value = websiteSettings?.enable_line_score_evaluation_form;
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
@@ -1487,6 +1516,8 @@ export class SettingsFormComponent implements OnInit {
 				websiteSettings?.upload_cv_expected_salary_percentage_range_enabled;
 			formValue.evaluation_form_general_comments_required =
 				websiteSettings?.evaluation_form_general_comments_required;
+			formValue.outlook_provider_url = websiteSettings?.outlook_provider_url;
+			formValue.company_url_allow_list = websiteSettings?.company_url_allow_list;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1501,6 +1532,15 @@ export class SettingsFormComponent implements OnInit {
 			this.signUpDomainRestriction = {
 				...this.signUpDomainRestriction,
 				options: websiteSettings?.user_domain_restriction?.map(domain => {
+					return {
+						_id: domain,
+						option: domain,
+					};
+				}),
+			};
+			this.companyUrlAllowList = {
+				...this.companyUrlAllowList,
+				options: websiteSettings?.company_url_allow_list?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1768,6 +1808,9 @@ export class SettingsFormComponent implements OnInit {
 				ai_powered_cv_download: this.formGroup.value.ai_powered_cv_download,
 				suggest_interview_date: this.formGroup.value.suggest_interview_date,
 				interview_evaluation_approval_enabled: !!this.formGroup.value.interview_evaluation_approval_enabled,
+				evaluation_form_refill_enabled:
+					!!this.formGroup.value.interview_evaluation_approval_enabled &&
+					!!this.formGroup.value.evaluation_form_refill_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
@@ -1834,6 +1877,15 @@ export class SettingsFormComponent implements OnInit {
 				token_expiry_time: !!this.formGroup.value.token_refresh_enabled
 					? this.formGroup.value.token_expiry_time
 					: SESSION_TIMEOUT_PERIOD,
+				outlook_provider_url: this.formGroup.value.outlook_provider_url,
+				company_url_allow_list: this.formGroup
+					?.getRawValue()
+					?.company_url_allow_list?.map((domain: string | { label: string }) => {
+						if (typeof domain === 'string') {
+							return domain;
+						}
+						return domain.label;
+					}),
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable
@@ -2082,7 +2134,7 @@ export class SettingsFormComponent implements OnInit {
 						...this.stageTemplatesEnabled,
 						config: {
 							...this.stageTemplatesEnabled.config,
-							isReadOnly: result === true,
+							isDisabled: result === true,
 						},
 					};
 				}

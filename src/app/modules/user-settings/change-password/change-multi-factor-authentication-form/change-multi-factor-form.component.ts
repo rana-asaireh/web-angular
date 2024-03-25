@@ -28,9 +28,7 @@ export class ChangeMultiFactorFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.webSiteSettingsMultiFactorIsEnabled = settings.multi_factor_authentication;
-		});
+		this.webSiteSettingsMultiFactorIsEnabled = this.websiteSettingsService.getWebsiteSettings().multi_factor_authentication;
 		this.userData = this.currentUserService.getUserData();
 	}
 

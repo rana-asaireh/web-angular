@@ -152,6 +152,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	canDoActionOnJobApplication = false;
 	isSuperAdmin = false;
 	isSiteEmployer = false;
+	isRefillEvaluationsEnabled = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -203,7 +204,8 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.canShowAddSurveysButton();
 			this.setRequiredItems();
 		}
-		this.loadWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.setUpStageData();
 		if (this.application._id && this.currentStage._id) {
 			this.loadChecklistValues();
 		}
@@ -244,16 +246,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 					this.requiredItems.push(checklist);
 				}
 			});
-		});
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			const websiteSettingsIsCalled = !!this.websiteSettings;
-			this.websiteSettings = data;
-			if (!websiteSettingsIsCalled) {
-				this.setUpStageData();
-			}
 		});
 	}
 
@@ -1234,9 +1226,12 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.isAssessmentActionVisible &&
 			((this.isAssessmentActionVisible && this.assessmentEditMode) ||
 				(this.hasActiveAssessment &&
-					[SUBMISSION_STATUS.PENDING, SUBMISSION_STATUS.REJECTED, SUBMISSION_STATUS.COMPLETED].includes(
-						this.activeAssessment?.status || '',
-					)))
+					[
+						SUBMISSION_STATUS.PENDING,
+						SUBMISSION_STATUS.REJECTED,
+						SUBMISSION_STATUS.COMPLETED,
+						SUBMISSION_STATUS.INCOMPLETE,
+					].includes(this.activeAssessment?.status || '')))
 		);
 	}
 	resetInterviewToDefault(): void {

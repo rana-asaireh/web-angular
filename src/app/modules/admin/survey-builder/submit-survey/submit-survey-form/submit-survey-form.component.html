@@ -27,7 +27,7 @@
 		<ng-template #itemTemplate>
 			<div
 				[ngClass]="{ 'border-top': !first }"
-				*ngFor="let criteriaForm of criteriaFormsList.categories; let first = first"
+				*ngFor="let criteriaForm of criteriaFormsList.categories; let first = first; let index = index"
 			>
 				<hyr-criteria-form
 					[evaluationFormDetails]="surveyDetails"
@@ -35,7 +35,7 @@
 					[action]="action"
 					[criteriaFormItem]="criteriaForm"
 					[evaluationFormScore]="100"
-					(removeSectionClicked)="removeSection($event)"
+					(removeSectionClicked)="removeSection(index)"
 				>
 				</hyr-criteria-form>
 			</div>

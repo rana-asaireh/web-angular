@@ -7,7 +7,7 @@ import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { Category, Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
 	selector: 'hyr-standard-evaluation-form-category',
@@ -57,6 +57,7 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	constructor(
 		private inputsGeneratorService: InputsGeneratorService,
 		private websiteSettingsService: WebsiteSettingsService,
+		public translateService: TranslateService,
 	) {}
 
 	ngOnInit(): void {
@@ -68,10 +69,9 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.canSkipQuestion = settings.allow_skip_evaluation_question;
-			this.hideCommentSectionInEvaluationForm = settings.hide_comment_section_in_evaluation_form;
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.canSkipQuestion = websiteSettings.allow_skip_evaluation_question;
+		this.hideCommentSectionInEvaluationForm = websiteSettings.hide_comment_section_in_evaluation_form;
 	}
 	addCommentsToCategoryForm(): void {
 		let inputKey = '';
@@ -109,7 +109,6 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 					id: criterion._id,
 					weight:
 						this.categoryFreeQuestions.length &&
-						this.weightedQuestionsWeightSum &&
 						criterion.type === EVALUATION_FORM_QUESTION_TYPES.FREE_QUESTION
 							? (100 - this.weightedQuestionsWeightSum) / this.categoryFreeQuestions.length
 							: criterion.weight,

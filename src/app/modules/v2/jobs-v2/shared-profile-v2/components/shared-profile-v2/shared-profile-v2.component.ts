@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { SHARED_ITEM_STATUS, getPaginationInitials } from '@shared/constants/general';
@@ -22,8 +21,6 @@ import { getJobsSharedOffersOrProfilesSchema } from '@v2/search/schemas/jobs-sha
 })
 export class SharedProfileV2Component implements OnInit {
 	@ViewChild('jobsSharedProfileFilterBuilder') jobsSharedProfileFilterBuilder: any;
-	isFilterShown = false;
-	offcanvasSchema = { title: 'others.side_filter_new' };
 	sharedProfileSchema = getJobsSharedOffersOrProfilesSchema({ isSharedProfile: true });
 	websiteSettings!: WebsiteSettings;
 	sharedApplicationsList?: SharedApplicationsList;
@@ -45,8 +42,8 @@ export class SharedProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
 		this.setUpLoadSharedApplications();
-		this.getWebsiteSetting();
 		this.getUserCurrentLanguage();
 	}
 
@@ -80,15 +77,6 @@ export class SharedProfileV2Component implements OnInit {
 			this.searchInputValue = params.get('term') || '';
 			this.loadSharedApplications();
 		});
-	}
-	getWebsiteSetting(): void {
-		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
-	}
-
-	reset(event: FormGroup): void {
-		this.jobsSharedProfileFilterBuilder.reset(event);
 	}
 	exportExcel(): void {
 		this.talentAcquisitionService

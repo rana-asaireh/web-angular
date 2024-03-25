@@ -84,7 +84,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	numberOfApplications = 0;
 	fixedStages: string[] = [];
 	jobExtraFields: JobExtraFieldInput[];
-	hiringManagerComment?: string;
+	isHiringManagerComment?: boolean;
 	hideSaveButton = false;
 	isPublish = false;
 	canEditOnPublish = true;
@@ -159,20 +159,19 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			if (websiteSettings?.inviews_settings?.enabled) {
-				this.inviewsService.checkInviewsSubsicription().subscribe(
-					(subscription: InviewsSubscription) => {
-						this.checkInviewsSubscription(subscription);
-					},
-					(error: HttpErrorResponse) => {
-						if (error?.error?.message === INACTIVE_INVIEWS_ACCOUNT) {
-							this.isInviewsInActive = true;
-						}
-					},
-				);
-			}
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (websiteSettings?.inviews_settings?.enabled) {
+			this.inviewsService.checkInviewsSubsicription().subscribe(
+				(subscription: InviewsSubscription) => {
+					this.checkInviewsSubscription(subscription);
+				},
+				(error: HttpErrorResponse) => {
+					if (error?.error?.message === INACTIVE_INVIEWS_ACCOUNT) {
+						this.isInviewsInActive = true;
+					}
+				},
+			);
+		}
 	}
 
 	getDictionaryDefaultLanguage(): void {
@@ -213,57 +212,51 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 								if (!orgExists) {
 									this.orgStructureList = [orgStructure, ...this.orgStructureList];
 								}
-								this.websiteSettingsService.websiteSettingsObservable$.subscribe(
-									(websiteSettings: WebsiteSettings) => {
-										this.isDisabled = !!(
-											this.currentUserService.isHiringManager() &&
-											!this.currentUserService.isSuperAdmin() &&
-											!this.currentUserService.isSiteEmployer() &&
-											!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-											(!websiteSettings?.edit_job_on_request ||
-												this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
-											this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
-											((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
-												!this.currentUserService.isRecruiter()) ||
-												this.requestJob ||
-												(!this.isPublish && this.jobPost?.latest_status))
-										);
-										this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
-										this.websiteSettings = websiteSettings;
-										this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-											response,
-											websiteSettings,
-											this.activatedRoute?.snapshot?.queryParams,
-											this.defaultLanguage,
-											this.selectedInviewsData,
-										);
-										this.jobHiringManagers = response.basic_details.hiring_managers;
-										this.jobApprovers = response.basic_details.approvers;
-										this.numberOfApplications = response.applicants_count;
-										if (this.isFullDetails) {
-											if (response?.job_extra_fields?.length) {
-												this.fillExtraFieldsValuesFromResponse(
-													jobExtraFieldsList.docs,
-													response?.job_extra_fields,
-												);
-											} else {
-												this.jobExtraFields = jobExtraFieldsList?.docs || [];
-											}
-										}
-										setTimeout(() => {
-											this.isLoading = false;
-										}, 2000);
-									},
-									() => {
-										this.isLoading = false;
-									},
+								const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+								this.isDisabled = !!(
+									this.currentUserService.isHiringManager() &&
+									!this.currentUserService.isSuperAdmin() &&
+									!this.currentUserService.isSiteEmployer() &&
+									!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+									(!websiteSettings?.edit_job_on_request ||
+										this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
+									this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
+									((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
+										!this.currentUserService.isRecruiter()) ||
+										this.requestJob ||
+										(!this.isPublish && this.jobPost?.latest_status))
 								);
+								this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
+								this.websiteSettings = websiteSettings;
+								this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+									response,
+									websiteSettings,
+									this.activatedRoute?.snapshot?.queryParams,
+									this.defaultLanguage,
+									this.selectedInviewsData,
+								);
+								this.jobHiringManagers = response.basic_details.hiring_managers;
+								this.jobApprovers = response.basic_details.approvers;
+								this.numberOfApplications = response.applicants_count;
+								if (this.isFullDetails) {
+									if (response?.job_extra_fields?.length) {
+										this.fillExtraFieldsValuesFromResponse(
+											jobExtraFieldsList.docs,
+											response?.job_extra_fields,
+										);
+									} else {
+										this.jobExtraFields = jobExtraFieldsList?.docs || [];
+									}
+								}
+								setTimeout(() => {
+									this.isLoading = false;
+								}, 2000);
 							},
 							() => {
 								this.isLoading = false;
 							},
 						);
-						this.hiringManagerComment = response.comment;
+						this.isHiringManagerComment = !!response.comment;
 					},
 					() => {
 						this.isLoading = false;
@@ -291,7 +284,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	checkForCommentAndSubmitJobForm(): void {
-		if (this.websiteSettings?.comment_on_request_job && !this.hiringManagerComment && this.requestJob) {
+		if (this.websiteSettings?.comment_on_request_job && !this.isHiringManagerComment && this.requestJob) {
 			const reasonModal = this.modalService.open(ReasonInputModalComponent, { centered: true });
 			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
 			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
@@ -703,7 +696,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	seeFullDetails(): void {
 		this.isFullDetails = true;
 		// when full details button is clicked => new job post => load website settings
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		if (!this.jobExtraFields.length) {
 			this.jobExtraFieldsService
 				.getAll({ limit: this.extraFieldsLimit })
@@ -795,12 +788,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		} else {
 			this.isFullDetails = isFullDetails;
 		}
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 
 	fillExtraFieldsValuesFromForm(): void {
@@ -905,9 +892,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	changeLanguage(language: string): void {
 		if (language !== this.defaultLanguage) {
-			this.form.get('title')?.clearValidators();
+			this.form.get('title')?.setValidators(Validators.maxLength(256));
 		} else {
-			this.form.get('title')?.setValidators(Validators.required);
+			this.form.get('title')?.setValidators([Validators.required, Validators.maxLength(256)]);
 		}
 		this.form.get('title')?.updateValueAndValidity();
 		this.generateTranslations();

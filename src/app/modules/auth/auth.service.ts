@@ -11,12 +11,12 @@ import { LoginData } from '@shared/models/login-data';
 import { VerifyMfaData } from '@shared/models/verify-mfa-data';
 import * as crypto from 'crypto';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { NotificationsService } from '@shared/services/notifications/notifications.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { InactivityService } from '@shared/services/inactivity.service';
 import { getAlpha } from '@shared/utilities/url';
+import { SocketService } from '@shared/services/socket/socket.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -35,7 +35,7 @@ export class AuthService {
 		private http: HttpClient,
 		private currentUser: CurrentUserService,
 		private injector: Injector,
-		private notificationService: NotificationsService,
+		private socketService: SocketService,
 		private localStorageService: LocalStorageService,
 		private router: Router,
 		private currentUserService: CurrentUserService,
@@ -533,37 +533,38 @@ export class AuthService {
 	}
 
 	onLoginPassed(returnUrl?: string): void {
-		this.notificationService.initializeSocket();
+		this.socketService.initializeSocket();
 		const routeToRedirect = this.localStorageService.getSessionStorageItem('routeToRedirect');
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			if (settings.token_refresh_enabled) {
+		this.websiteSettingsService.loadWebsiteSettings().subscribe((websiteSettings: WebsiteSettings) => {
+			if (websiteSettings.token_refresh_enabled) {
 				localStorage.setItem('lastActivityTime', JSON.stringify(new Date().getTime()));
-				this.inactivityService.clickListening(settings.token_expiry_time);
-				this.inactivityService.tabChangeRevalidation(settings.token_expiry_time);
+				this.inactivityService.clickListening(websiteSettings.token_expiry_time);
+				this.inactivityService.tabChangeRevalidation(websiteSettings.token_expiry_time);
 			}
-		});
-		if (returnUrl) {
-			this.router.navigate([returnUrl]).then(
-				success => {
-					if (!success) {
+
+			if (returnUrl) {
+				this.router.navigate([returnUrl]).then(
+					success => {
+						if (!success) {
+							this.navigateToDefaultPage();
+						}
+					},
+					() => {
+						this.navigateToDefaultPage();
+					},
+				);
+			} else {
+				this.navigateToDefaultPage();
+			}
+			if (routeToRedirect) {
+				this.localStorageService.removeSessionStorageItem('routeToRedirect');
+				this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
+					if (!isRedirectSuccessful) {
 						this.navigateToDefaultPage();
 					}
-				},
-				() => {
-					this.navigateToDefaultPage();
-				},
-			);
-		} else {
-			this.navigateToDefaultPage();
-		}
-		if (routeToRedirect) {
-			this.localStorageService.removeSessionStorageItem('routeToRedirect');
-			this.router.navigateByUrl(routeToRedirect).then(isRedirectSuccessful => {
-				if (!isRedirectSuccessful) {
-					this.navigateToDefaultPage();
-				}
-			});
-		}
+				});
+			}
+		});
 	}
 
 	navigateToDefaultPage(): void {

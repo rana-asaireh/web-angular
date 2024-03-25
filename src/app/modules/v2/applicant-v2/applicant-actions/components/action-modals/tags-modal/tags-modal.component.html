@@ -8,9 +8,11 @@
 				[inputData]="tags"
 			></hyr-dynamic-input-painter>
 		</form>
-		<div *ngIf="isEmployerSystem && !employerUserAbilityToCreateTags" role="alert" class="alert alert-warning">
-			{{ 'multi_employer.ability_to_create_tags_msg' | translate }}
-		</div>
+		<ngb-alert type="warning" [dismissible]="false" *ngIf="isEmployerSystem && !employerUserAbilityToCreateTags">
+			<div class="text-heading">
+				{{ 'multi_employer.ability_to_create_tags_msg' | translate }}
+			</div>
+		</ngb-alert>
 	</ng-template>
 	<ng-template #buttonsTemplate>
 		<hyr-button

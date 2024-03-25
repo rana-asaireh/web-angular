@@ -2,8 +2,8 @@
 	<h5 class="font-weight-bolder mb-4">{{ 'talent_acquisition.offer_approval' | translate }}</h5>
 	<div class="d-flex flex-wrap row-gap-1 mb-3">
 		<div>
-			<p class="mb-1 text-color">
-				<span>#</span><span>{{ jobApplication?.job_post?.job_post_number }}</span>
+			<p class="mb-1">
+				<hyr-job-post-number [jobPostNumber]="jobApplication?.job_post?.job_post_number"></hyr-job-post-number>
 			</p>
 			<h5 class="text-primary">
 				{{jobApplication?.job_post?.translations?.[currentLang]?.title || jobApplication?.job_post?.basic_details?.title }}

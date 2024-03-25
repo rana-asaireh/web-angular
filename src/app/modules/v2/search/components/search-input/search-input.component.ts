@@ -12,6 +12,14 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 	styleUrls: ['./search-input.component.scss'],
 })
 export class SearchInputComponent implements OnChanges {
+	@Input() canShowSearch = false;
+	@Input() canShowFilter = false;
+	@Input() functionProvided = false;
+	@Input() value = '';
+	@Input() searchInputFormGroup = new FormGroup({ term: new FormControl('') });
+	@Output() resetSearch = new EventEmitter();
+	@Output() filterClicked = new EventEmitter();
+	@Output() termUpdated = new EventEmitter();
 	inputSchema: InputBase = {
 		value: '',
 		controlType: CONTROLLER_TYPES.TEXTBOX,
@@ -25,17 +33,7 @@ export class SearchInputComponent implements OnChanges {
 			hideTopLabel: true,
 		},
 	};
-	searchInputFormGroup = new FormGroup({
-		term: new FormControl(''),
-	});
 	searchInputValue = '';
-	@Input() canShowSearch = false;
-	@Input() canShowFilter = false;
-	@Input() functionProvided = false;
-	@Input() value = '';
-	@Output() resetSearch = new EventEmitter();
-	@Output() filterClicked = new EventEmitter();
-	@Output() termUpdated = new EventEmitter();
 
 	constructor(private filtersV2Service: FiltersV2Service, private paginationService: PaginationService) {}
 

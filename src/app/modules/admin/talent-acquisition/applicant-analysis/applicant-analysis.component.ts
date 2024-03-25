@@ -6,7 +6,6 @@ import { NOT_AVAILABLE, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general'
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-applicant-analysis',
@@ -32,9 +31,7 @@ export class ApplicantAnalysisComponent implements OnInit {
 			this.getApplicantAnalysis(jobId);
 		});
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.systemDefaultCurrency = data?.default_currency_obj?.abbreviation;
-		});
+		this.systemDefaultCurrency = this.websiteSettingService.getWebsiteSettings()?.default_currency_obj?.abbreviation;
 	}
 
 	setupAnalysisBarData(allData: any): void {

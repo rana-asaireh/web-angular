@@ -8,6 +8,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-job-requisitions',
@@ -67,7 +68,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		requisitionCalculation: apiPaths.dashboard.jobRequisitions.requisitionCalculation,
 	};
 	currentLang = '';
-
+	allDataSubscription: Subscription | undefined;
 	constructor(
 		public mainNavService: MainNavMenuService,
 		private dashboardV2Service: DashboardV2Service,
@@ -79,7 +80,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 		this.mainNavService.hideSlider = true;
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.dashboardV2Service.prepareApi.callJobRequisitionsApis();
-		this.dashboardV2Service.allDataObservable$.subscribe((data: any) => {
+		this.allDataSubscription = this.dashboardV2Service.allDataObservable$.subscribe((data: any) => {
 			this.allData = data;
 			if (this.allData?.years_dropdown && !this.year?.options?.length) {
 				const yearsOptions =
@@ -146,5 +147,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.mainNavService.hideSlider = false;
+		this.dashboardV2Service.destroyApiCall();
+		this.allDataSubscription?.unsubscribe();
 	}
 }

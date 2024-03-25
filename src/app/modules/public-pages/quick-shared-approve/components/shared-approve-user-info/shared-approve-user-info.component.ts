@@ -42,7 +42,7 @@ export class SharedApproveUserInfoComponent implements OnInit {
 	}
 
 	viewEvaluationForms(): void {
-		this.interviewService.openEvaluationFormsModal(this.application, this.interviews);
+		this.interviewService.openEvaluationFormsModal(this.application, this.interviews, false);
 	}
 
 	viewUploadedDocuments(): void {

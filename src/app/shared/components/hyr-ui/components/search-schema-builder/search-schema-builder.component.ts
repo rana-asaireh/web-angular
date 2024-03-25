@@ -19,7 +19,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
-import { INTERVIEW_TYPES } from '../../../../../shared/constants/general';
+import { INTERVIEW_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -33,11 +33,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() searchButton = false;
 	@Input() defaultValues: { [key in string]: string } = {};
+	@Input() schemaBuilderFormGroup: FormGroup = new FormGroup({});
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
 	@Output() searchSubmit = new EventEmitter();
 	searchInputValue = '';
-	formGroup: FormGroup = new FormGroup({});
 	thereIsDynamicFilters = false;
 	expandedPanelsIds: string[] = [];
 	INPUTS_TYPES = INPUT_BUILDER_TYPES;
@@ -91,6 +91,10 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		}
 		this.searchSchema.forEach((filter: FiltersSchema) => {
 			filter.filter_inputs.forEach((filterInput: DynamicInput) => {
+				filterInput.config
+					? (filterInput.config.isFilterField = true)
+					: (filterInput.config = { isFilterField: true });
+				filterInput.keyReference = Math.random();
 				// to hide deleted items on reset
 				if (
 					filterInput?.schemaConfig?.abilityToShowDeletedItems &&
@@ -238,6 +242,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					hideTopLabel: true,
 					custom_hint: '',
 					custom_hint_variable: '',
+					isFilterField: true,
 				};
 
 				this.filtersV2Service.fillFilterAnswers(dynamicFilter, this.route);
@@ -260,7 +265,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		if (event) {
 			this.filtersV2Service.resetFilters(event, this.defaultValues);
 		}
-		this.formGroup.reset(this.defaultValues);
+		this.schemaBuilderFormGroup.reset(this.defaultValues);
 		this.resetSearch.emit(event);
 	}
 	dropDownSearched(event: { data: { term: string }; filterInput: DynamicInput }): void {

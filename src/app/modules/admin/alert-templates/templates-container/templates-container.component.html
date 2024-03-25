@@ -104,6 +104,7 @@
 							</a>
 							<ng-template ngbNavContent>
 								<hyr-sms-template-editor-form
+									[(selectedLanguage)]="selectedLanguage"
 									[formGroup]="smsFormGroup"
 									[smsData]="selectedAlertTemplate"
 									[isLoading]="isLoading"

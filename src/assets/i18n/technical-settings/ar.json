@@ -1,6 +1,7 @@
 {
-    "technical_settings": {        
+    "technical_settings": {
         "show_switch_design_button" : "إظهار/إخفاء زر تبديل التصميم",
+        "evaluation_form_refill" : "إعادة تعبئة نموذج التقييم",
         "no_login_options" : "لا يوجد خيارات لتسجيل الدخول",
         "show_last_org_unit_only_interview_easy_approval" :"سهولة الموافقة - المقابلة - إخفاء الهيكل التنظيمي",
         "custom_email_enabled": "رسائل البريد الإلكتروني المخصصة",
@@ -209,6 +210,8 @@
         "show_job_suggestions":"اظهار الوظائف المقترحة",
         "hide_my_jobs_from_candidate_side":"اخفاء وظائفي من جهة الباحثين عن عمل",
          "session_timeout_controls":"تسجيل الخروج التلقائي بعد انتهاء الجلسة",
-         "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق"
+         "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق",
+         "outlook_provider_url": "رابط الoutlook",
+        "company_url_allow_list": "قائمة السماح لعناوين url الخاصة بالشركة"
     }
 }

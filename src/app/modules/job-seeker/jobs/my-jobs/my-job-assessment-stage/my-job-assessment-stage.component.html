@@ -43,7 +43,7 @@
 			</div>
 		</div>
 	</div>
-	<div *ngIf="!submission.response" class="ml-auto d-flex flex-wrap gap-1 w-lg-100">
+	<div *ngIf="submission?.status === SUBMISSION_STATUS.PENDING" class="ml-auto d-flex flex-wrap gap-1 w-lg-100">
 		<hyr-button
 			label="job_seeker.reject"
 			(clicked)="rejectAssessment()"

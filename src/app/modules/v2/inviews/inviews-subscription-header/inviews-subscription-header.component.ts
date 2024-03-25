@@ -1,18 +1,26 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { InviewsSubscription } from '@shared/models/inviews.model';
 import { InviewsService } from '../services/inviews.service';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-inviews-subscription-header',
 	templateUrl: './inviews-subscription-header.component.html',
 	styleUrls: ['./inviews-subscription-header.component.scss'],
 })
-export class InviewsSubscriptionHeaderComponent implements OnChanges {
+export class InviewsSubscriptionHeaderComponent implements OnChanges, OnInit {
 	@Input() subscription: InviewsSubscription | undefined;
 	subscriptionClass = '';
 	expired = false;
 	document = document;
-	constructor(private inviewsService: InviewsService) {}
+	currentLanguage = '';
+
+	constructor(private inviewsService: InviewsService, private currentUserService: CurrentUserService) {}
+
+	ngOnInit(): void {
+		this.getCurrentLang();
+	}
+
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes.subscription?.currentValue) {
 			this.changeBackgroundClass();
@@ -48,5 +56,9 @@ export class InviewsSubscriptionHeaderComponent implements OnChanges {
 			return (date2.getTime() - date1.getTime()) / 86400000;
 		}
 		return 999999999;
+	}
+
+	getCurrentLang() {
+		this.currentLanguage = this.currentUserService?.getCurrentLanguage()?.toUpperCase();
 	}
 }

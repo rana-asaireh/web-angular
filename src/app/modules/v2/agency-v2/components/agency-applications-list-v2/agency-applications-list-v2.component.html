@@ -9,13 +9,22 @@
 		<hyr-back></hyr-back>
 	</div>
 	<ng-container *ngIf="jobInfo && agencyCandidateProtectedWorkFlow">
-		<ul ngbNav class="nav-tabs my-4 border-bottom" [activeId]="activeId">
-			<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
-				<a ngbNavLink [routerLink]="['./' + route.route, jobInfo]">{{
-					'fields_list.' + route.label | translate
-				}}</a>
-			</li>
-		</ul>
+		<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
+			<ng-template #itemTemplate>
+				<ul ngbNav class="border-bottom nav" [activeId]="activeId">
+					<li
+						class="agency-tab nav-item py-2"
+						*ngFor="let route of routing; index as i"
+						ngbNavItem
+						[domId]="route.route"
+					>
+						<a ngbNavLink [routerLink]="['./' + route.route,jobInfo,]">{{
+							'fields_list.' + route.label | translate
+						}}</a>
+					</li>
+				</ul>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</ng-container>
 	<router-outlet></router-outlet>
 </div>

@@ -125,10 +125,10 @@ export class ProfileService {
 						: this.translateService.instant('job_seeker.no');
 				},
 				rolesAndResponsibilities: (rolesAndResponsibilities: string[]) => {
-					if (rolesAndResponsibilities.length === 1) {
+					if (rolesAndResponsibilities?.length === 1) {
 						rolesAndResponsibilities[0] = rolesAndResponsibilities[0].replace(/^\s+|\s+$/g, '');
 						return rolesAndResponsibilities[0].split('\n');
-					} else if (rolesAndResponsibilities.length) {
+					} else if (rolesAndResponsibilities?.length) {
 						return rolesAndResponsibilities;
 					}
 					return '-';
@@ -140,7 +140,7 @@ export class ProfileService {
 							Object.entries(val)?.forEach(([key, value]: [string, any]) => {
 								array.push(
 									`${this.translateService.instant(`fields_list.${key}`)} : ${
-										value?.translaذtions?.[this.currentLang]?.job_seeker ||
+										value?.translations?.[this.currentLang]?.job_seeker ||
 										value?.job_seeker ||
 										value
 									}`,
@@ -266,16 +266,19 @@ export class ProfileService {
 	downloadORViewFile(fileKey: string, route: ActivatedRoute, router: Router): void {
 		const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileKey));
 		if (!isVideo(fileKey)) {
-			viewFile(fileUrl, fileKey, route, router);
+			viewFile(fileKey, route, router);
 		} else {
 			downloadFile(fileUrl);
 		}
 	}
-	getUserProfilePicture(profilePictureUrl: string): Observable<SafeUrl> {
+	getUserProfilePicture(profilePictureUrl: string): Observable<{ sanitizedImg: SafeUrl; imgUrl: string }> {
 		return this.filesService.getFile(profilePictureUrl).pipe(
 			map(res => {
 				const objectURL = URL.createObjectURL(res);
-				return this.sanitizer.bypassSecurityTrustUrl(objectURL);
+				return {
+					sanitizedImg: this.sanitizer.bypassSecurityTrustUrl(objectURL),
+					imgUrl: objectURL,
+				};
 			}),
 		);
 	}

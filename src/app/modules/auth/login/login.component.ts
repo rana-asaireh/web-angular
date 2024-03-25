@@ -97,9 +97,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		// generate the login form
 		this.form = this.inputsGenerator.generateFormGroup([this.email, this.password, this.rememberMe]);
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.sessionInterruptedError = params.get('isSessionInterrupted') === 'true';
 			this.InviewsAccountInActiveError = params.get('isInviewsAccountInactive') === 'true';
@@ -125,13 +122,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 		if (type === LOGIN_PROVIDERS.LINKEDIN) {
 			this.linkedinLogin(this.activatedRoute.snapshot.queryParams.code);
 		}
-		this.websiteSettingsService.callGetWebsiteSettingsAPI().subscribe((result: WebsiteSettings) => {
-			this.websiteSettings = result;
-			this.isDefaultAuthVisible =
-				result.login_and_signup_section_visibility ||
-				this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
-			this.loadLoginProviders();
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isDefaultAuthVisible =
+			this.websiteSettings.login_and_signup_section_visibility ||
+			this.activatedRoute?.snapshot?.queryParams?.login === LOGIN_USER_TYPES.ADMIN;
+		this.loadLoginProviders();
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
 	}
 
@@ -311,11 +306,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 			grecaptcha.enterprise.execute(environment.recaptchaSiteKey, { action: 'LOGIN' }).then((token: any) => {
 				loginData.token = token;
 				this.authService.getCryptoSettings().subscribe(encryptionSettings => {
-					loginData.password = this.authService.encryptValue({
+					const password = this.authService.encryptValue({
 						value: loginData.password,
 						cryptoSettings: encryptionSettings,
 					});
-					this.submitLogin(loginData);
+					this.submitLogin({ ...loginData, password });
 				});
 			});
 		});
@@ -357,7 +352,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 	};
 
 	openEmailDialog(accessToken: string): void {
-		const modal = this.modalService.open(ModalComponent, { centered: true });
+		const modal = this.modalService.open(ModalComponent);
 		modal.componentInstance.header = this.translateService.instant('login.enter_your_email');
 		modal.componentInstance.body = `<h5 class="mb-4">${this.translateService.instant(
 			'login.no_email_found_please_enter_your_email',
@@ -411,10 +406,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 			data.userData.qr_code ||
 			(data.userData.user.multi_factor_authentication_enabled &&
 				!this.websiteSettings.enable_multi_factor_authentication_through_email) ||
-			(this.websiteSettings.enable_multi_factor_authentication_through_email &&
-				this.websiteSettings?.multi_factor_authentication_excluded_users?.findIndex(
-					item => item?.user?.email === data?.userData?.user?.email,
-				) === -1)
+			data.userData?.user?.check_mfa
 		) {
 			this.openMfaModal(data);
 			return true;

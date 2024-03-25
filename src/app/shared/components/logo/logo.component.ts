@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { apiPaths } from '../../api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -9,10 +9,10 @@ import { Router } from '@angular/router';
 	templateUrl: './logo.component.html',
 	styleUrls: ['./logo.component.scss'],
 })
-export class LogoComponent implements OnChanges {
+export class LogoComponent implements OnInit {
 	@Input() clickable: boolean | string = true;
 	@Input() logoUrl? = '';
-	@Input() loadDefaultLogo = false;
+	@Input() loadDefaultLogo = true;
 	failedToLoadImage = false;
 	logoFullPath: any = undefined;
 
@@ -22,7 +22,7 @@ export class LogoComponent implements OnChanges {
 		private router: Router,
 	) {}
 
-	ngOnChanges(): void {
+	ngOnInit(): void {
 		this.loadImage();
 	}
 

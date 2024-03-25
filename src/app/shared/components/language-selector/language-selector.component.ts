@@ -1,8 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ALL_LANGUAGES_NAMES_TYPES, LANGUAGE, LANGUAGE_TEXT_TYPE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from '../../../modules/technical-settings/system-languages/dictionary-languages.service';
-import { apiPaths } from '@shared/api-paths';
 import { SystemLanguages } from '@shared/models/system-languages.model';
 
 @Component({
@@ -10,23 +9,29 @@ import { SystemLanguages } from '@shared/models/system-languages.model';
 	templateUrl: './language-selector.component.html',
 	styleUrls: ['./language-selector.component.scss'],
 })
-export class LanguageSelectorComponent implements OnInit {
+export class LanguageSelectorComponent implements OnInit, OnChanges {
 	// To use it on landing page editor instead of capital case use hyphens.For example: selector-type instead of selectorType
 	@Input() selectorType: 'dropdown' | 'button' | 'list' = 'dropdown';
 	@Input() showTwoButtons: 'true' | 'false' | boolean = 'true';
 	@Input() showFullText: 'true' | 'false' | boolean = 'false';
-	@Input() withPaddingLeft = true;
 	@Input() canChangeLanguageSelectorType = false;
+	@Input() isOnLandingPage = true;
 	languages = LANGUAGE;
 	allLanguagesNamesTypes = ALL_LANGUAGES_NAMES_TYPES;
+	systemLanguages?: SystemLanguages;
 	currentLang?: string;
 	document = document;
-	systemLanguages?: SystemLanguages;
+
 	constructor(
 		public currentUserService: CurrentUserService,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {}
 
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.canChangeLanguageSelectorType && this.canChangeLanguageSelectorType) {
+			this.loadSystemLanguages();
+		}
+	}
 	ngOnInit(): void {
 		this.currentLang = this.currentUserService.getCurrentLanguage();
 		this.showTwoButtons = this.showTwoButtons === 'true';
@@ -51,18 +56,17 @@ export class LanguageSelectorComponent implements OnInit {
 	}
 
 	loadSystemLanguages(): void {
-		this.dictionaryLanguagesService
-			.getDictionaryLanguagesList(apiPaths?.dictionaryLanguages?.dictionaryLanguagesList)
-			.subscribe(languages => {
-				this.systemLanguages = {
-					...languages,
-					docs: languages?.docs.filter(language => {
-						return this.currentLang !== language.abbreviation.toLowerCase();
-					}),
-				};
-				if (this.canChangeLanguageSelectorType && languages?.docs?.length <= 2) {
-					this.selectorType = 'button';
-				}
-			});
+		this.dictionaryLanguagesService.languageObservable$.subscribe((languages: SystemLanguages) => {
+			this.systemLanguages = {
+				...languages,
+				docs: languages?.docs?.filter(language => {
+					return this.currentLang !== language.abbreviation.toLowerCase();
+				}),
+			};
+			if (languages.docs?.length <= 2) {
+				this.selectorType = 'button';
+				this.showTwoButtons = false;
+			}
+		});
 	}
 }

@@ -1,8 +1,19 @@
-<ul ngbNav class="nav-tabs mb-2 border-bottom" [activeId]="activeId">
-	<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
-		<a *ngIf="isRouteVisible(route.name)" ngbNavLink [routerLink]="route.route">
-			{{ 'fields_list.' + route.label | translate }}
-		</a>
-	</li>
-</ul>
-<router-outlet></router-outlet>
+<hyr-primary-card-wrapper [withPadding]="false">
+	<ng-template #headerTemplate>
+		<span class="font-weight-bolder text-heading"> {{ 'multi_employer.employers' | translate }} </span>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<div class="tabs-container py-3 px-3 border-none rounded-bottom-lg">
+			<ul ngbNav class="nav-tabs border-bottom" [activeId]="activeId">
+				<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
+					<a *ngIf="isRouteVisible(route.name)" ngbNavLink [routerLink]="route.route">
+						{{ 'fields_list.' + route.label | translate }}
+					</a>
+				</li>
+			</ul>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>
+<div class="mt-3 w-100">
+	<router-outlet></router-outlet>
+</div>

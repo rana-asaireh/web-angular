@@ -160,6 +160,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		submitLabel: 'others.ok',
 		closeLabel: 'others.cancel',
 	};
+	isRefillEvaluationEnabled = false;
 	approvers: DynamicInput = {
 		key: 'approvers',
 		label: 'talent_acquisition.approvers',
@@ -250,13 +251,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.websiteSettings = data;
-			this.microsoftSettingsEnabled = data.microsoft_settings?.enabled;
-			if (this.websiteSettings.interview_evaluation_approval_enabled) {
-				this.loadApprovers();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isRefillEvaluationEnabled = this.websiteSettings.evaluation_form_refill_enabled;
+		this.microsoftSettingsEnabled = this.websiteSettings.microsoft_settings?.enabled;
+		if (this.websiteSettings.interview_evaluation_approval_enabled) {
+			this.loadApprovers();
+		}
 	}
 
 	loadApprovers(): void {
@@ -542,7 +542,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 			type: 'number',
 			validation: {
 				required: true,
-				min: 1,
+				min: 15,
 			},
 			config: {
 				isDisabled: !this.editableMode || this.isHiringManagerHasViewOnly,

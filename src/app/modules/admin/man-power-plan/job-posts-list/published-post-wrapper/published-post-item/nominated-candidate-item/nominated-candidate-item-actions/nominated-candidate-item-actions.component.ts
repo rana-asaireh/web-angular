@@ -13,6 +13,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { UploadCvSubmitComponent } from 'src/app/modules/agency/shared-jobs-list/shared-job-item/upload-cv-submit/upload-cv-submit.component';
 import { JobPostListService } from '../../../../job-post-list.service';
 import { UpdateNominationFormModalComponent } from '../../../../job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
+import { buttonType } from '@shared/models/button.model';
 
 @Component({
 	selector: 'hyr-nominated-candidate-actions',
@@ -22,9 +23,13 @@ import { UpdateNominationFormModalComponent } from '../../../../job-submit/job-p
 export class NominatedCandidateItemActionsComponent implements OnInit {
 	@Input() nominatedCandidate!: NominatedCandidate;
 	@Input() jobPostId = '';
+	@Input() showDeleteButton = false;
+	@Input() showInviteAndApplyButtons = true;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() nominatedCandidateInvited = new EventEmitter<any>();
+	@Output() nominatedCandidateRemoved = new EventEmitter<any>();
+
 	actions!: SheetModalActionsList;
 	// TODO: handel Update action
 	nominatedCandidateActions = {
@@ -32,6 +37,7 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 		[NOMINATED_CANDIDATE_ACTIONS.INVITE]: () => this.inviteNominatedCandidate(),
 		[NOMINATED_CANDIDATE_ACTIONS.VIEW_CV]: () => this.downloadCandidateCV(),
 		[NOMINATED_CANDIDATE_ACTIONS.UPDATE]: () => this.updateNominationModal(),
+		[NOMINATED_CANDIDATE_ACTIONS.REMOVE]: () => this.nominatedCandidateRemoved.emit(),
 	};
 
 	constructor(
@@ -46,25 +52,39 @@ export class NominatedCandidateItemActionsComponent implements OnInit {
 		this.actions = [
 			...(!this.nominatedCandidate.applied
 				? [
-						{
-							key: NOMINATED_CANDIDATE_ACTIONS.INVITE,
-							label: 'man_power_plan.invite',
-							icon: 'ri-user-add-line',
-						},
-						{
-							key: NOMINATED_CANDIDATE_ACTIONS.Apply,
-							label: 'man_power_plan.apply',
-							icon: 'ri-file-list-line',
-						},
+						...(this.showInviteAndApplyButtons
+							? [
+									{
+										key: NOMINATED_CANDIDATE_ACTIONS.INVITE,
+										label: 'man_power_plan.invite',
+										icon: 'ri-user-add-line',
+									},
+									{
+										key: NOMINATED_CANDIDATE_ACTIONS.Apply,
+										label: 'man_power_plan.apply',
+										icon: 'ri-file-list-line',
+									},
+							  ]
+							: []),
 						{
 							key: NOMINATED_CANDIDATE_ACTIONS.UPDATE,
 							label: 'man_power_plan.update',
-							icon: 'ri-pencil-line',
+							icon: 'ri-pencil-fill',
 						},
 				  ]
 				: []),
 
 			{ key: NOMINATED_CANDIDATE_ACTIONS.VIEW_CV, label: 'man_power_plan.view_cv', icon: 'ri-eye-fill' },
+			...(this.showDeleteButton
+				? [
+						{
+							key: NOMINATED_CANDIDATE_ACTIONS.REMOVE,
+							label: 'man_power_plan.delete',
+							icon: 'ri-delete-bin-line',
+							buttonType: 'btn-outline-danger' as buttonType,
+						},
+				  ]
+				: []),
 		];
 	}
 	downloadCandidateCV(): void {

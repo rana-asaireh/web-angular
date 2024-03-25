@@ -3,14 +3,32 @@
 		<hyr-search-input
 			[canShowFilter]="canShowFilter"
 			[canShowSearch]="canShowSearch"
-			(resetSearch)="resetSearch.emit($event)"
-			(filterClicked)="filterClicked.emit()"
+			(resetSearch)="reset($event)"
+			(filterClicked)="handelFilterButton()"
 			[functionProvided]="functionProvided"
 			(termUpdated)="TermUpdated.emit($event)"
 			[value]="searchInputValue"
+			[searchInputFormGroup]="searchInputAndschemaBuilderFormGroup"
 		></hyr-search-input>
 	</div>
 	<div *ngIf="itemTemplateRef" class="d-flex col-lg-auto w-lg-100 gap-1">
 		<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
 	</div>
+	<hyr-offcanvas-wrapper
+		[offcanvasSchema]="offcanvasSchema"
+		(offcanvasClicked)="isFilterShown = false"
+		[isCanvasOpen]="isFilterShown"
+	>
+		<ng-template #itemTemplate>
+			<hyr-search-schema-builder
+				*ngIf="isCandidateSearch ? searchData : isFilterLoaded"
+				[searchData]="searchData"
+				[withDynamicFilter]="withDynamicFilter"
+				[searchSchema]="searchSchema"
+				[websiteSettings]="websiteSettings"
+				[schemaBuilderFormGroup]="searchInputAndschemaBuilderFormGroup"
+				(resetSearch)="resetSearch.emit($event)"
+			></hyr-search-schema-builder>
+		</ng-template>
+	</hyr-offcanvas-wrapper>
 </div>

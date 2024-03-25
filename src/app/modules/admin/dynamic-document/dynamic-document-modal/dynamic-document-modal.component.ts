@@ -21,7 +21,7 @@ export class DynamicDocumentModalComponent implements OnInit {
 	@Input() currentStage!: Stage;
 	@Input() hospital?: string;
 	dynamicDocument?: DynamicDocument;
-	modalSchema: ModalWrapper = { title: this.dynamicDocument?.name, isSubmitButtonShown: false };
+	modalSchema: ModalWrapper = { isSubmitButtonShown: false };
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -46,6 +46,11 @@ export class DynamicDocumentModalComponent implements OnInit {
 				)
 				.subscribe((data: DynamicDocument) => {
 					this.dynamicDocument = data;
+					this.modalSchema = {
+						...this.modalSchema,
+						title: this.dynamicDocument?.name,
+					};
+
 					setTimeout(() => {
 						if (this.readOnly) {
 							this.disableInputs();

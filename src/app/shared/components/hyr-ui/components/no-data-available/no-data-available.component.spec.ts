@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BtnSpinnerComponent } from './btn-spinner.component';
+import { NoDataAvailableComponent } from './no-data-available.component';
 
-describe('BtnSpinnerComponent', () => {
-	let component: BtnSpinnerComponent;
-	let fixture: ComponentFixture<BtnSpinnerComponent>;
+describe('NoDataAvailableComponent', () => {
+	let component: NoDataAvailableComponent;
+	let fixture: ComponentFixture<NoDataAvailableComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [BtnSpinnerComponent],
+			declarations: [NoDataAvailableComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(BtnSpinnerComponent);
+		fixture = TestBed.createComponent(NoDataAvailableComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

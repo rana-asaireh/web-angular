@@ -11,7 +11,6 @@ import {
 } from '@shared/models/evaluation-forms.model';
 import { DEFAULT_EVALUATION_FORM_SCORE, REDIRECT_AFTER_TIME } from '@shared/constants/general';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ConvertScorePipe } from '@shared/pipes/convert-score.pipe';
 
 @Component({
@@ -45,14 +44,13 @@ export class SubmitEvaluationComponent implements OnInit {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.enableLineScore = !!websiteSettings.enable_line_score_evaluation_form;
-			this.evaluationFormScore = websiteSettings.evaluation_form_score;
-			if (this.evaluationFormId) {
-				this.action = 'update';
-				this.checkIfUpdateAction();
-			}
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.enableLineScore = !!websiteSettings.enable_line_score_evaluation_form;
+		this.evaluationFormScore = websiteSettings.evaluation_form_score;
+		if (this.evaluationFormId) {
+			this.action = 'update';
+			this.checkIfUpdateAction();
+		}
 	}
 
 	checkIfUpdateAction(): void {

@@ -92,6 +92,7 @@ export const NOMINATED_CANDIDATE_ACTIONS = {
 	Apply: 'apply',
 	VIEW_CV: 'view_cv',
 	UPDATE: 'update',
+	REMOVE: 'remove',
 };
 
 export const DASHBOARD_JOB_STATUS = {

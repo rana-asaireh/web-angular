@@ -6,13 +6,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
 import { take } from 'rxjs';
-import { ShareWithJobProvidersModalComponent } from 'src/app/modules/admin/man-power-plan/job-posts-list/share-with-job-providers-modal/share-with-job-providers-modal.component';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
+import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
+import { getAlpha } from '@shared/utilities/url';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -25,7 +26,7 @@ export class JobListItemComponent implements OnInit {
 	@Input() score: number | undefined;
 	@Input() WebsiteSettings!: WebsiteSettings;
 	isAllShareOptionsOff = false;
-	isVisibilityWebsiteSettingEnabled = false;
+	isOrgStructureUnitsVisible = false;
 	canSeeStartDate = false;
 	isStartDateBiggerThanTodayDate = true;
 	currentUserLanguage = '';
@@ -52,10 +53,7 @@ export class JobListItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.canSeeStartDate = this.isLoggedInAndNotJobSeeker();
 		this.isStartDateBiggerThanTodayDate = this.checkStartDateBiggerThanTodayDate();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-			this.isVisibilityWebsiteSettingEnabled = settings.show_org_structure_unit;
-		});
+		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
 		// this.getMonthlySalaryRange();
@@ -86,6 +84,12 @@ export class JobListItemComponent implements OnInit {
 		this.publishingTime.publishingDateMinutes = getMinutes(differenceInMSeconds);
 	}
 
+	getWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
+		this.isOrgStructureUnitsVisible = websiteSettings.show_org_structure_unit;
+	}
+
 	checkStartDateBiggerThanTodayDate(): boolean {
 		return new Date() < new Date(this.jobPost?.extra_details?.start_date);
 	}
@@ -99,8 +103,10 @@ export class JobListItemComponent implements OnInit {
 
 	openSocialSharePopup(event: MouseEvent): void {
 		event.stopPropagation();
-		const modal = this.modalService.open(ShareWithJobProvidersModalComponent, { size: 'lg' });
+		const modal = this.modalService.open(SocialButtonsComponent, { size: 'lg' });
 		modal.componentInstance.jobPostId = this.jobPost._id;
+		modal.componentInstance.url = window.location.origin + getAlpha() + '/jobs/details/' + this.jobPost._id;
+
 		modal.result.then(() => {}).catch(() => {});
 	}
 

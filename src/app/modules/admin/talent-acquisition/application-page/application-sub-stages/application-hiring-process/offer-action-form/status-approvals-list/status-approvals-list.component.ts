@@ -3,7 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { Admin } from '@shared/models/admin.model';
-import { Approvers, HireOfferModel } from '@shared/models/hiring-offer.model';
+import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { capitalizeSentences } from '@shared/utilities/string';
 
@@ -16,29 +16,10 @@ export class StatusApprovalsListComponent implements OnInit {
 	@Input() activeOffer!: HireOfferModel;
 	@Input() stageName = '';
 	document = document;
-	approverOrRejector: string[] = [];
 	constructor(public translateService: TranslateService, private modalService: NgbModal) {}
 
 	ngOnInit(): void {
-		this.initApproversAndRejectors();
 		this.stageName = capitalizeSentences(this.stageName);
-	}
-
-	initApproversAndRejectors(): void {
-		this.activeOffer.approvers.forEach(level => {
-			if (level.action_by) {
-				this.approverOrRejector.push(this.getApproverOrRejector(level));
-			}
-		});
-	}
-
-	getApproverOrRejector(approvers: Approvers): string {
-		const approverIndex = approvers.approver
-			.map(approver => {
-				return approver._id;
-			})
-			.indexOf(approvers.action_by);
-		return (approvers.approved ? 'Approved by : ' : 'Rejected by : ') + approvers.approver[approverIndex].full_name;
 	}
 
 	formatAdminsStr(admins: Admin[]): string {

@@ -125,6 +125,7 @@ export interface DynamicInputConfigs {
 	isSearchableByApiDisabled?: boolean;
 	withSameSize?: boolean;
 	isWithClearAfterSelect?: boolean;
+	asButton?: boolean;
 }
 
 export interface Validations {

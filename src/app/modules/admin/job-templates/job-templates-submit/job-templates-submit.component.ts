@@ -24,7 +24,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 	id = '';
 	loaded = false;
 	data: any;
-	websiteSettings: WebsiteSettings | undefined;
+	websiteSettings!: WebsiteSettings;
 	translations = {};
 	selectedLanguage = '';
 	currentUserLanguage = '';
@@ -51,9 +51,7 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getDictionaryDefaultLanguage();
 		this.id = this.route.snapshot.params.id;
-		if (!this.id) {
-			this.getWebsiteSettings();
-		}
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	getDictionaryDefaultLanguage(): void {
@@ -156,12 +154,6 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 		this.location.back();
 	}
 
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
-	}
-
 	// TODO:unify the code with job post and handle duplicates
 	generateTranslations(): void {
 		const formData = this.formGroup.getRawValue();
@@ -180,9 +172,9 @@ export class JobTemplatesSubmitComponent implements OnInit, AfterViewInit {
 
 	changeLanguage(language: string): void {
 		if (language !== this.defaultLanguage) {
-			this.formGroup.get('job_title')?.clearValidators();
+			this.formGroup.get('job_title')?.setValidators(Validators.maxLength(256));
 		} else {
-			this.formGroup.get('job_title')?.setValidators(Validators.required);
+			this.formGroup.get('job_title')?.setValidators([Validators.required, Validators.maxLength(256)]);
 		}
 		this.formGroup.get('job_title')?.updateValueAndValidity();
 		this.generateTranslations();

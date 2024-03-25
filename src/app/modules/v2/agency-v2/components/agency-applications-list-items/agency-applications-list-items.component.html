@@ -2,8 +2,11 @@
 	<hyr-page-header-wrapper
 		[canShowFilter]="true"
 		[canShowSearch]="true"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
+		[searchData]="searchData"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="agencySharedApplicationsSchema"
+		[websiteSettings]="websiteSettings"
+		[searchInputValue]="searchInputValue"
 	>
 		<ng-template #item>
 			<hyr-agency-shared-buttons
@@ -13,22 +16,7 @@
 			></hyr-agency-shared-buttons>
 		</ng-template>
 	</hyr-page-header-wrapper>
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#sharedApplicationsFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="agencySharedApplicationsSchema"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
+
 	<div class="d-flex flex-wrap no-gutters py-3">
 		<div class="col-12 col-lg-3 pr-lg-3" *ngIf="jobInfo?.jobId">
 			<hyr-agency-profile></hyr-agency-profile>
@@ -64,7 +52,6 @@
 				[collectionSize]="paginationService.pagination.collectionSize"
 				[pageSize]="paginationService.pagination.pageSize"
 				class="d-flex align-items-end justify-content-end flex-fill text-capitalize my-3"
-				[maxSize]="5"
 			></hyr-pagination>
 		</div>
 	</div>

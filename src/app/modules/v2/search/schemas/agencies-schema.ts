@@ -44,7 +44,6 @@ export const agenciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -53,7 +52,6 @@ export const agenciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -62,7 +60,6 @@ export const agenciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -71,7 +68,6 @@ export const agenciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.PHONE,
 				answer: [],
-				searchable: true,
 			},
 			{
 				config: { hideTopLabel: true },
@@ -80,7 +76,6 @@ export const agenciesSchema: FiltersSchema[] = [
 				options: [],
 				type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 				answer: [],
-				searchable: true,
 			},
 		] as DynamicInput[],
 	},

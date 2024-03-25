@@ -1,40 +1,48 @@
-<div class="d-flex flex-column justify-content-center row-gap-1 p-4 w-100 light-bg fs-29">
-	<div class="d-flex justify-content-center">
-		<a
-			class="p-4 text-white icomoon-facebook facebook-bg primary-radius d-block overflow-hidden position-relative mx-2 social-media-icons-container cursor-pointer"
-			(click)="onSocialIconClicked('https://www.facebook.com/sharer/sharer.php?u=')"
-			*ngIf="socialMediaSettings.show_facebook_icon"
-		></a>
-		<a
-			class="p-3 text-white icomoon-twitter-x bg-dark primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
-			(click)="onSocialIconClicked('https://x.com/intent/tweet?url=')"
-			*ngIf="socialMediaSettings.show_twitter_icon"
-		></a>
+<div class="d-flex flex-wrap flex-lg-nowrap gap-1 text-center">
+	<ng-container [ngTemplateOutlet]="itemTemplateRef"></ng-container>
+	<div
+		*ngIf="
+			socialMediaSettings.show_facebook_icon ||
+			socialMediaSettings.show_linkedIn_icon ||
+			socialMediaSettings.show_twitter_icon ||
+			socialMediaSettings.show_whatsapp_icon
+		"
+		class="d-flex flex-column justify-content-center row-gap-1 p-4 w-100 light-bg fs-29"
+	>
+		<div class="d-flex justify-content-center">
+			<a
+				class="p-4 text-white icomoon-facebook facebook-bg primary-radius d-block overflow-hidden position-relative mx-2 social-media-icons-container cursor-pointer"
+				(click)="onSocialIconClicked('https://www.facebook.com/sharer/sharer.php?u=')"
+				*ngIf="socialMediaSettings.show_facebook_icon"
+			></a>
+			<a
+				class="p-3 text-white icomoon-twitter-x bg-dark primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
+				(click)="onSocialIconClicked('https://x.com/intent/tweet?url=')"
+				*ngIf="socialMediaSettings.show_twitter_icon"
+			></a>
+		</div>
+		<div class="d-flex justify-content-center">
+			<a
+				class="p-4 text-white icomoon-linkedin2 linkedin-bg primary-radius d-block overflow-hidden position-relative mx-2 social-media-icons-container cursor-pointer"
+				(click)="onSocialIconClicked('https://www.linkedin.com/sharing/share-offsite/?url=')"
+				*ngIf="socialMediaSettings.show_linkedIn_icon"
+			></a>
+			<a
+				class="p-4 text-white icomoon-whatsapp whatsapp-bg primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
+				(click)="onSocialIconClicked('https://api.whatsapp.com/send?text=')"
+				*ngIf="socialMediaSettings.show_whatsapp_icon"
+			></a>
+		</div>
+		<span class="fs-16 mt-4">{{ 'others.share_on_social_media' | translate }}</span>
 	</div>
-	<div class="d-flex justify-content-center">
-		<a
-			class="p-4 text-white icomoon-linkedin2 linkedin-bg primary-radius d-block overflow-hidden position-relative mx-2 social-media-icons-container cursor-pointer"
-			(click)="onSocialIconClicked('https://www.linkedin.com/sharing/share-offsite/?url=')"
-			*ngIf="socialMediaSettings.show_linkedIn_icon"
-		></a>
-		<a
-			class="p-4 text-white icomoon-whatsapp whatsapp-bg primary-radius d-block overflow-hidden position-relative social-media-icons-container cursor-pointer"
-			(click)="onSocialIconClicked('https://api.whatsapp.com/send?text=')"
-			*ngIf="socialMediaSettings.show_whatsapp_icon"
-		></a>
-	</div>
-	<span class="fs-16 mt-4">{{ 'others.share_on_social_media' | translate }}</span>
 </div>
-<div class="input-group flex-lg-nowrap mt-4">
+<div class="input-group flex-wrap flex-lg-nowrap mt-4" *ngIf="!isAllShareOptionsOff">
 	<hyr-dynamic-input-painter
 		[inputData]="copyLinkInput"
 		[formGroup]="formGroup"
 		class="w-100"
 	></hyr-dynamic-input-painter>
-	<div
-		class="input-group-append w-lg-100 mt-2 mt-lg-0"
-		[ngClass]="[socialMediaSettings.show_gulf_icon ? 'w-50' : 'w-25']"
-	>
+	<div class="input-group-append w-lg-100 mt-2 mt-lg-0 w-50">
 		<hyr-copy
 			icon="ri-link"
 			label="job_seeker.copy_link_new"
@@ -44,5 +52,26 @@
 			class="w-100"
 			[valueToCopy]="url"
 		></hyr-copy>
+	</div>
+</div>
+<div class="mt-3 text-left" *ngIf="socialMediaSettings.show_email_icon && isLoggedIn">
+	<span class="fs-16">{{ 'others.input.label.email' | translate }}</span>
+
+	<div class="input-group flex-wrap flex-lg-nowrap mt-lg-1">
+		<hyr-dynamic-input-painter
+			[formGroup]="formGroup"
+			[inputData]="email"
+			class="w-100"
+		></hyr-dynamic-input-painter>
+		<div class="input-group-append w-50 w-lg-100 mt-2 mt-lg-0">
+			<hyr-button
+				label="man_power_plan.share_via_email"
+				(clicked)="onEmailShareClicked()"
+				[disabled]="isLoading || formGroup.invalid"
+				size="btn-lg"
+				[block]="true"
+				class="w-100"
+			></hyr-button>
+		</div>
 	</div>
 </div>

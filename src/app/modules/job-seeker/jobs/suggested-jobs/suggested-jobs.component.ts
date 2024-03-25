@@ -24,9 +24,7 @@ export class SuggestedJobsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.WebsiteSettings = data;
-		});
+		this.WebsiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.getSuggestedJobs(this.paginationService.pagination.page);

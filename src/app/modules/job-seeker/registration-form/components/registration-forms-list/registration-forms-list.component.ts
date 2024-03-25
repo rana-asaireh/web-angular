@@ -6,7 +6,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { apiPaths } from '@shared/api-paths';
 import { upperCase } from '@shared/utilities/string';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -25,7 +24,8 @@ export class RegistrationFormsListComponent implements OnInit {
 	isRegistrationShown = false;
 	apiPaths = apiPaths;
 	encodeURIComponent = encodeURIComponent;
-
+	isOnLandingPage = false;
+	isOnRegistrationFormListPage = false;
 	constructor(
 		private registrationFormService: RegistrationFormService,
 		public router: Router,
@@ -35,14 +35,9 @@ export class RegistrationFormsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-		this.loadWebsiteSettings();
+		this.isRegistrationShown = this.websiteSettingsService.getWebsiteSettings()?.login_and_signup_section_visibility;
 		this.getRegistrationFormsList();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.isRegistrationShown = websiteSettings?.login_and_signup_section_visibility;
-		});
+		this.init();
 	}
 
 	getRegistrationFormsList(): void {
@@ -64,7 +59,7 @@ export class RegistrationFormsListComponent implements OnInit {
 
 		// from landing page redirect to sign up form
 		if (url === '/') {
-			this.router.navigate(['./auth/signup'], {
+			this.router.navigate(['auth/jobseeker/signup'], {
 				queryParams: {
 					id: form._id,
 				},
@@ -81,5 +76,9 @@ export class RegistrationFormsListComponent implements OnInit {
 				this.router.navigate(['/auth/job-seeker']);
 			});
 		}
+	}
+	init(): void {
+		this.isOnLandingPage = !this.isUserLoggedIn && this.isRegistrationShown;
+		this.isOnRegistrationFormListPage = this.isUserLoggedIn && this.router.url === '/auth/registration-forms-list';
 	}
 }

@@ -36,7 +36,6 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Counter } from '@shared/components/form-inputs/components/counter/counter';
 import { AlertTemplatesService } from '../../../alert-templates/service/alert-templates.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 
 @Component({
@@ -457,36 +456,36 @@ export class StageChecklistItemFormComponent implements OnInit {
 			});
 		});
 		this.buildForm();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			if (websiteSettings.bayanati_settings?.enabled) {
-				this.additionalInputOptions.push({
-					key: BAYANATI_GRADE,
-					value: BAYANATI_GRADE,
-				});
-				this.isCustomEmailEnabled = websiteSettings?.custom_email_enabled;
-				if (this.isCustomEmailEnabled) {
-					this.loadCustomEmail();
-				}
-				this.additionalInputOptions = [...this.additionalInputOptions];
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (websiteSettings.bayanati_settings?.enabled) {
+			this.additionalInputOptions.push({
+				key: BAYANATI_GRADE,
+				value: BAYANATI_GRADE,
+			});
+			this.isCustomEmailEnabled = websiteSettings?.custom_email_enabled;
+			if (this.isCustomEmailEnabled) {
+				this.loadCustomEmail();
 			}
-			this.multiEmployerEnabled = websiteSettings.multi_employer_enabled;
-			this.inchargeOptions = Object.values(IN_CHARGE)
-				.filter(incharge => incharge !== IN_CHARGE.AGENCY || !this.multiEmployerEnabled)
-				.map((incharge: string) => {
-					return {
-						_id: incharge,
-						option: `settings.stages_builder.${incharge.toLowerCase()}`,
-					};
-				});
-			this.level1Incharge = {
-				...this.level1Incharge,
-				options: this.inchargeOptions,
-			};
-			this.level2Incharge = {
-				...this.level2Incharge,
-				options: this.inchargeOptions,
-			};
-		});
+			this.additionalInputOptions = [...this.additionalInputOptions];
+		}
+		this.multiEmployerEnabled = websiteSettings.multi_employer_enabled;
+		this.inchargeOptions = Object.values(IN_CHARGE)
+			.filter(incharge => incharge !== IN_CHARGE.AGENCY || !this.multiEmployerEnabled)
+			.map((incharge: string) => {
+				return {
+					_id: incharge,
+					option: `settings.stages_builder.${incharge.toLowerCase()}`,
+				};
+			});
+		this.level1Incharge = {
+			...this.level1Incharge,
+			options: this.inchargeOptions,
+		};
+		this.level2Incharge = {
+			...this.level2Incharge,
+			options: this.inchargeOptions,
+		};
+
 		this.loadOfficers();
 		this.ref.detectChanges();
 		if (this.itemObject) {

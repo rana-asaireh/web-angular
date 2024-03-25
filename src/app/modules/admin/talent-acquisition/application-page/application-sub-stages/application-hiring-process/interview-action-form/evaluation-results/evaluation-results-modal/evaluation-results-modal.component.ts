@@ -6,6 +6,7 @@ import { Evaluation } from '@shared/models/evaluation.model';
 import { InterviewGETModel, Interviewer } from '@shared/models/interview.model';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { EvaluationFormService } from 'src/app/modules/admin/evaluation-form/service/evaluation-form.service';
 
 @Component({
 	selector: 'hyr-evaluation-results-modal',
@@ -13,6 +14,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./evaluation-results-modal.component.scss'],
 })
 export class EvaluationResultsModalComponent {
+	@Input() title = 'talent_acquisition.evaluation_results';
 	@Input() evaluationResults: Evaluation[] = [];
 	@Input() jobPost!: JobPostGETModel;
 	@Input() interviewers: Interviewer[] = [];
@@ -26,9 +28,17 @@ export class EvaluationResultsModalComponent {
 	};
 	@Input() interview?: InterviewGETModel;
 	@Input() showApprovers = false;
+	@Input() isEvaluationFormHistory = false;
+	@Input() canRequestRefillEvaluations = false;
 
-	constructor(public modal: NgbActiveModal) {}
-	averageScoreCalculated($event: { score: number; scoreFullMark: number }): void {
-		[this.calculatedAverageScore, this.scoreFullMark] = [$event.score, $event.scoreFullMark];
+	constructor(public modal: NgbActiveModal, private evaluationFormService: EvaluationFormService) {}
+
+	openRefillModal(): void {
+		const modalReference = this.evaluationFormService.openRefillEvaluationFormModal(
+			this.interview?.interviewers as Interviewer[],
+		);
+		modalReference.result.then(result => {
+			this.modal.close(result);
+		});
 	}
 }

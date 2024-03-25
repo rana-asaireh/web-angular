@@ -114,7 +114,6 @@ import { FadeCardWrapperComponent } from './components/hyr-ui/components/fade-ca
 import { UpdateJoiningDateComponent } from './components/update-joining-date/update-joining-date.component';
 import { InfoCardComponent } from './components/info-card/info-card.component';
 import { DashboardModalComponent } from '../modules/v2/dashboard-v2/components/shared-analytics/dashboard-modal/dashboard-modal.component';
-import { BtnSpinnerComponent } from './components/spinners/btn-spinner/btn-spinner.component';
 import { UpdateDeleteRestoreComponent } from './components/hyr-ui/components/update-delete-restore/update-delete-restore.component';
 import { CopyComponent } from './components/hyr-ui/components/copy/copy.component';
 import { RegistrationFormSectionFormComponent } from '../modules/job-seeker/registration-form/components/registration-form-section-form/registration-form-section-form.component';
@@ -154,7 +153,14 @@ import { ObserveVisibilityDirective } from './directives/observe-visibility.dire
 import { JobRenderActionComponent } from '@v2/jobs-v2/job-render-action/job-render-action.component';
 import { PluralTranslatePipe } from './pipes/plural-translate.pipe';
 import { InterviewTypesWithIconComponent } from './components/interviews/interview-types-with-icon/interview-types-with-icon.component';
-
+import { ImageComponent } from './components/hyr-ui/components/image/image.component';
+import { NoDataAvailableComponent } from './components/hyr-ui/components/no-data-available/no-data-available.component';
+import { FiltersV2Component } from './components/hyr-ui/components/filters-v2/filters-v2.component';
+import { SearchSchemaBuilderComponent } from './components/hyr-ui/components/search-schema-builder/search-schema-builder.component';
+import { PictureModalComponent } from './components/picture-modal/picture-modal.component';
+import { JobPostNumberComponent } from './components/hyr-ui/components/job-post-number/job-post-number.component';
+import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loader-spinner.component';
+import { CapitalizeFirstLetterPipe } from './pipes/capitalize-first-letter.pipe';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -259,7 +265,6 @@ const components = [
 	CountdownTimerComponent,
 	NameContainerComponent,
 	FadeCardWrapperComponent,
-	BtnSpinnerComponent,
 	UpdateDeleteRestoreComponent,
 	CopyComponent,
 	UpdateDeleteRestoreComponent,
@@ -297,6 +302,15 @@ const components = [
 	InterviewDateTimePopUpComponent,
 	PluralTranslatePipe,
 	MapModalComponent,
+	ImageComponent,
+	NoDataAvailableComponent,
+	FiltersV2Component,
+	SearchSchemaBuilderComponent,
+	PluralTranslatePipe,
+	PictureModalComponent,
+	JobPostNumberComponent,
+	loaderSpinnerComponent,
+	CapitalizeFirstLetterPipe,
 ];
 
 @NgModule({

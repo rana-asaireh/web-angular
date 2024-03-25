@@ -92,6 +92,8 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 			this.handleAlpha();
 		});
 		this.compileCustomJavascript();
+		this.addMaterialIconCDN();
+		this.addCustomStyleOnlyForLandingPage();
 	}
 
 	compileCustomJavascript(): void {
@@ -122,6 +124,14 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		});
 	}
 
+	addMaterialIconCDN() {
+		const linkTag = document?.createElement('link');
+		linkTag.href = 'https://fonts.googleapis.com/icon?family=Material+Icons';
+		linkTag.rel = 'stylesheet';
+		linkTag.id = 'materialIconCdn';
+		document.head.appendChild(linkTag);
+	}
+
 	ngDoCheck(): void {
 		this.embeddedComponents.forEach(comp => comp.changeDetectorRef.detectChanges());
 	}
@@ -130,5 +140,21 @@ export class ContentViewerComponent implements OnDestroy, DoCheck {
 		// destroy these components else there will be memory leaks
 		this.embeddedComponents.forEach(comp => comp.destroy());
 		this.embeddedComponents.length = 0;
+		this.removeTagFromHead({ tagId: 'materialIconCdn' });
+		this.removeTagFromHead({ tagId: 'customLandingPageCss' });
+	}
+
+	addCustomStyleOnlyForLandingPage() {
+		const styleTag = document?.createElement('style');
+		styleTag.id = 'customLandingPageCss';
+		styleTag.innerText = 'body,\n' + '.text-black,\n' + '.text-body {\n' + '    color: var(--body-color);\n' + '}';
+		document.head.appendChild(styleTag);
+	}
+
+	removeTagFromHead({ tagId }: { tagId: string }) {
+		const tag = document.getElementById(tagId);
+		if (tag) {
+			document.head.removeChild(tag);
+		}
 	}
 }

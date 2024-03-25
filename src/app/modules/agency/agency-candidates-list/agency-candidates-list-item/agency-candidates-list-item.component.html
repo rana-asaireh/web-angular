@@ -1,31 +1,39 @@
-<div class="bg-white light-shadow mb-2 d-lg-flex justify-content-lg-between">
-	<hyr-agency-applicant-info [applicant]="user" [hideRating]="true"> </hyr-agency-applicant-info>
-	<!-- actions for agency user to do-->
-	<div *ngIf="isAgencyUser" class="p-4 mt-2 mt-md-0 d-flex justify-content-center align-items-center">
-		<ng-container *ngIf="user.recruiter_response?.status === STATUS.ACCEPTED">
-			<hyr-button label="settings.convert_candidate" (clicked)="convertCandidateToApplication()"> </hyr-button>
-		</ng-container>
-		<ng-container *ngIf="user.recruiter_response?.status === STATUS.PENDING">
-			<hyr-button label="settings.delete" (clicked)="deleteCandidate()"> </hyr-button>
-		</ng-container>
-	</div>
-	<!-- actions for recruiter or admin to do -->
-	<div *ngIf="!isAgencyUser && user.recruiter_response?.status === STATUS.PENDING" class="d-flex gap-1 mt-3 mt-lg-0">
-		<hyr-button
-			class="w-lg-100"
-			blockOn="lg"
-			label="settings.reject_candidate"
-			type="btn-pink-light"
-			(clicked)="rejectCandidate()"
-		>
-		</hyr-button>
-		<hyr-button
-			class="w-lg-100"
-			blockOn="lg"
-			label="settings.accept_candidate"
-			type="btn-green-light"
-			(clicked)="acceptCandidate()"
-		>
-		</hyr-button>
-	</div>
-</div>
+<hyr-primary-card-wrapper [showHeader]="false" [withOuterBorder]="true">
+	<ng-template #itemTemplate>
+		<div class="bg-white light-shadow d-lg-flex justify-content-lg-between">
+			<hyr-agency-applicant-info [applicant]="user" [hideRating]="true"> </hyr-agency-applicant-info>
+			<!-- actions for agency user to do-->
+			<div *ngIf="isAgencyUser" class="p-4 mt-2 mt-md-0 d-flex justify-content-center align-items-center">
+				<ng-container *ngIf="user.recruiter_response?.status === STATUS.ACCEPTED">
+					<hyr-button label="settings.convert_candidate" (clicked)="convertCandidateToApplication()">
+					</hyr-button>
+				</ng-container>
+				<ng-container *ngIf="user.recruiter_response?.status === STATUS.PENDING">
+					<hyr-button label="settings.delete" type="btn-danger" (clicked)="deleteCandidate()"> </hyr-button>
+				</ng-container>
+			</div>
+			<!-- actions for recruiter or admin to do -->
+			<div
+				*ngIf="!isAgencyUser && user.recruiter_response?.status === STATUS.PENDING"
+				class="d-flex gap-1 mt-3 mt-lg-0"
+			>
+				<hyr-button
+					class="w-lg-100"
+					blockOn="lg"
+					label="settings.reject_candidate"
+					type="btn-pink-light"
+					(clicked)="rejectCandidate()"
+				>
+				</hyr-button>
+				<hyr-button
+					class="w-lg-100"
+					blockOn="lg"
+					label="settings.accept_candidate"
+					type="btn-green-light"
+					(clicked)="acceptCandidate()"
+				>
+				</hyr-button>
+			</div>
+		</div>
+	</ng-template>
+</hyr-primary-card-wrapper>

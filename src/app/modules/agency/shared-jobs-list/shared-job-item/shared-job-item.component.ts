@@ -77,9 +77,7 @@ export class SharedJobItemComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			this.websiteSettings = settings;
-			this.agencyCandidateProtectedWorkFlow = settings.apply_new_agency_work_flow;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.agencyCandidateProtectedWorkFlow = this.websiteSettings.apply_new_agency_work_flow;
 	}
 }

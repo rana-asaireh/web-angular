@@ -16,7 +16,6 @@ import {
 	RecommendationOption,
 } from '@shared/models/evaluation-forms.model';
 import { InterviewApprover, InterviewGETModel, Interviewer } from '@shared/models/interview.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { print } from '@shared/utilities/print';
@@ -87,73 +86,73 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 	}
 
 	loadData(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.scoreFullMark = settings.evaluation_form_score;
-			this.evaluationFormScore = settings.enable_line_score_evaluation_form
-				? this.scoreFullMark
-				: DEFAULT_EVALUATION_FORM_SCORE;
-			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
-			this.content = this.content
-				.replace(
-					/\$\{company_name\}/g,
-					`<div class="d-none w-100 justify-content-center"> ${settings.company_name} </div>`,
-				)
-				.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
-				.replace(/\$\{candidate_name\}/g, `<div class="d-none">${this.candidateName}</div>`)
-				.replace(
-					/\$\{interviewers\}/g,
-					`<div>${this.interviewers
-						?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-						?.join(this.translateService.instant('others.comma') + ' ')}</div>`,
-				)
-				.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
-				.replace(/\$\{candidate_reference_no\}/g, `<div class="d-none">${this.candidate_reference_no}</div>`)
-				.replace(
-					/\$\{Saudi_ID\}/g,
-					this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
-						this.jobseeker?.custom_fields?.additional_details_?.[0]?.national_id_or_passport_text_input ||
-						'',
-				)
-				.replace(
-					/\$\{logo\}/g,
-					'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
-				)
-				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
-				// This is for to translate values inside the template
-				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
-			if (this.layoutVariables) {
-				Object.keys(this.layoutVariables).forEach(field => {
-					this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
-				});
-			}
-			this.hideQuestionWeight =
-				!this.isApproverView &&
-				settings.hide_evaluation_question_weight &&
-				!!this.interviewers.find(
-					interviewer => interviewer.interviewer._id === this.currentUserService.getUserData()?.user?._id,
-				);
-			this.contentToBeViewed = {
-				content: this.content,
-				inputs: {
-					categories: this.categories,
-					form: this.form,
-					isPreview: this.isPreview,
-					formValue: this.formValue,
-					disableForm: this.disableForm,
-					totalScore: this.totalScore,
-					markingCriteria: this.markingCriteria,
-					recommendationOptions: this.recommendationOptions,
-					evaluationFormName: this.evaluationFormName,
-					interviewId: this.interviewId,
-					themeContent: this.themeContent,
-					scoreFullMark: this.scoreFullMark,
-					evaluationFormScore: this.evaluationFormScore,
-					showComment: this.showComment,
-					hideQuestionWeight: this.hideQuestionWeight,
-					evaluationFormGeneralCommentsRequired: settings.evaluation_form_general_comments_required,
-				},
-			};
-		});
+		const settings = this.websiteSettingsService.getWebsiteSettings();
+		this.scoreFullMark = settings.evaluation_form_score;
+		this.evaluationFormScore = settings.enable_line_score_evaluation_form
+			? this.scoreFullMark
+			: DEFAULT_EVALUATION_FORM_SCORE;
+		const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
+		this.content = this.content
+			.replace(
+				/\$\{company_name\}/g,
+				`<div class="w-100 justify-content-center"> ${settings.company_name} </div>`,
+			)
+			.replace(/\$\{content\}/g, '<hyr-standard-evaluation-form></hyr-standard-evaluation-form>')
+			.replace(/\$\{candidate_name\}/g, `<div>${this.candidateName}</div>`)
+			.replace(
+				/\$\{interviewers\}/g,
+				`<div>${this.interviewers
+					?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
+					?.join(this.translateService.instant('others.comma') + ' ')}</div>`,
+			)
+			.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
+			.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
+			.replace(
+				/\$\{Saudi_ID\}/g,
+				this.jobseeker?.custom_fields?._saudi_id_text_input_float ||
+					this.jobseeker?.custom_fields?.additional_details_?.[0]?.national_id_or_passport_text_input ||
+					'',
+			)
+			.replace(
+				/\$\{logo\}/g,
+				'<hyr-logo class="d-flex w-100 justify-content-center border-top border-bottom py-3"></hyr-logo>',
+			)
+			.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
+			// This is for to translate values inside the template
+			.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
+
+		if (this.layoutVariables) {
+			Object.keys(this.layoutVariables).forEach(field => {
+				this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
+			});
+		}
+		this.hideQuestionWeight =
+			!this.isApproverView &&
+			settings.hide_evaluation_question_weight &&
+			!!this.interviewers.find(
+				interviewer => interviewer.interviewer._id === this.currentUserService.getUserData()?.user?._id,
+			);
+		this.contentToBeViewed = {
+			content: this.content,
+			inputs: {
+				categories: this.categories,
+				form: this.form,
+				isPreview: this.isPreview,
+				formValue: this.formValue,
+				disableForm: this.disableForm,
+				totalScore: this.totalScore,
+				markingCriteria: this.markingCriteria,
+				recommendationOptions: this.recommendationOptions,
+				evaluationFormName: this.evaluationFormName,
+				interviewId: this.interviewId,
+				themeContent: this.themeContent,
+				scoreFullMark: this.scoreFullMark,
+				evaluationFormScore: this.evaluationFormScore,
+				showComment: this.showComment,
+				hideQuestionWeight: this.hideQuestionWeight,
+				evaluationFormGeneralCommentsRequired: settings.evaluation_form_general_comments_required,
+			},
+		};
 		this.score = this.totalScore;
 	}
 

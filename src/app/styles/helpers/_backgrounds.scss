@@ -109,4 +109,7 @@
 	.bg-success-#{$i*10} {
 		background-color: rgba($success-color, calc($i / 10));
 	}
+	.bg-inherit {
+		background: inherit;
+	}
 }

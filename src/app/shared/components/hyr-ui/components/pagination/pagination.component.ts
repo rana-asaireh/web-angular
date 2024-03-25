@@ -13,13 +13,13 @@ export class PaginationComponent implements OnChanges, OnDestroy {
 	@Input() page = getPaginationInitials().page;
 	@Input() pageSize = getPaginationInitials().pageSize;
 	@Input() collectionSize = getPaginationInitials().collectionSize;
-	@Input() maxSize = getPaginationInitials().collectionSize;
 	@Input() size!: 'lg' | 'sm';
 	@Input() isWithScrollTo = true;
 	@Output() valueChange = new EventEmitter();
 	window = window;
 	BREAK_POINTS = BREAK_POINTS;
 	document = document;
+	DEFAULT_MAX_SIZE = 5;
 	constructor(private paginationService: PaginationService) {}
 
 	ngOnChanges(): void {}

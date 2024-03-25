@@ -213,3 +213,8 @@
 .min-h-100 {
 	min-height: 100%;
 }
+
+.rounded-bottom-lg {
+	border-bottom-right-radius: $border-radius-lg;
+	border-bottom-left-radius: $border-radius-lg;
+}

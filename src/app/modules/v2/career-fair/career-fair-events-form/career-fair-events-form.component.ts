@@ -23,6 +23,7 @@ import { CareerFairEventsService } from '../services/career-fair-events.service'
 export class CareerFairEventsFormComponent implements OnInit {
 	formGroup: FormGroup = new FormGroup({});
 	id?: string;
+	isUploading = false;
 	imageInput: DynamicInput = {
 		key: 'image',
 		label: 'career_fair_events.event_image',
@@ -234,5 +235,9 @@ export class CareerFairEventsFormComponent implements OnInit {
 				});
 			}
 		}
+	}
+
+	uploadStatus($event: { isUploading: boolean }): void {
+		this.isUploading = $event.isUploading;
 	}
 }

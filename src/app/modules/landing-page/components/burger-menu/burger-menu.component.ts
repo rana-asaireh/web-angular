@@ -7,6 +7,7 @@ import { BurgerMenuModel } from '@shared/models/burger-menu.model';
 import { User } from '@shared/models/user.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { SocketService } from '@shared/services/socket/socket.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -32,18 +33,13 @@ export class BurgerMenuComponent implements OnInit {
 		public currentUserService: CurrentUserService,
 		private router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
+		private socketService: SocketService,
 	) {}
 
 	ngOnInit(): void {
 		this.generateMenuLinksObject();
 		this.userInit();
-		this.loadWebsiteSettings();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	/*
@@ -67,7 +63,10 @@ export class BurgerMenuComponent implements OnInit {
 
 	logout(): void {
 		this.currentUserService.removeUserData();
-		this.router.navigateByUrl('/auth');
+		this.socketService?.disconnectSocket();
+		this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
+			this.router.navigateByUrl('/auth');
+		});
 	}
 
 	userInit(): void {

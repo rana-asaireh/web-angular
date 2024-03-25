@@ -2,8 +2,11 @@
 	<hyr-page-header-wrapper
 		[canShowFilter]="true"
 		[canShowSearch]="true"
-		(filterClicked)="isFilterShown = true"
-		(resetSearch)="reset($event)"
+		[searchData]="searchData"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="agencySharedJobsSchema"
+		[websiteSettings]="websiteSettings"
+		[searchInputValue]="searchInputValue"
 	>
 		<ng-template #item>
 			<div
@@ -22,22 +25,7 @@
 			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>
-	<hyr-offcanvas-wrapper
-		[offcanvasSchema]="offcanvasSchema"
-		(offcanvasClicked)="isFilterShown = false"
-		[isCanvasOpen]="isFilterShown"
-	>
-		<ng-template #itemTemplate>
-			<hyr-search-schema-builder
-				#sharedJobsFilterBuilder
-				[searchData]="searchData"
-				[withDynamicFilter]="withDynamicFilter"
-				[searchSchema]="agencySharedJobsSchema"
-				(resetSearch)="reset($event)"
-				[websiteSettings]="websiteSettings"
-			></hyr-search-schema-builder>
-		</ng-template>
-	</hyr-offcanvas-wrapper>
+
 	<hyr-primary-spinner
 		*ngIf="!sharedJobsList"
 		class="d-flex align-items-center justify-content-center min-vh-100 text-primary"
@@ -72,7 +60,6 @@
 			[collectionSize]="paginationService.pagination.collectionSize"
 			[pageSize]="paginationService.pagination.pageSize"
 			class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
-			[maxSize]="5"
 		></hyr-pagination>
 	</div>
 </div>

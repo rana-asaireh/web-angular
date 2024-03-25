@@ -3,7 +3,7 @@
 		<div class="d-flex flex-column row-gap-2 border-bottom overflow-auto process-logs-container">
 			<div class="border-bottom d-flex flex-column" *ngFor="let log of logs; let last = last; let index = index">
 				<div class="d-flex flex-column flex-lg-row justify-content-lg-between p-3 row-gap-1">
-					<div>
+					<div class="flex-grow-1">
 						<hyr-date class="fs-12 text-color mb-1" [date]="log.created_at"></hyr-date>
 						<div *ngIf="log.created_by?._id; else elseBlock" class="d-flex flex-column">
 							<span class="font-weight-bold text-capitalize">
@@ -188,16 +188,6 @@
 							</div>
 						</div>
 
-						<div class="bg-body px-3" [ngClass]="{ 'border-top': !isProcessLogCollapsed[index] }">
-							<hyr-process-log-stage-info
-								[processLog]="log"
-								[jobPost]="jobPost"
-								[last]="last"
-								[isProcessLogCollapsed]="isProcessLogCollapsed[index]"
-							>
-							</hyr-process-log-stage-info>
-						</div>
-
 						<div class="mt-4">
 							<span class="text-capitalize text-primary">
 								{{ 'talent_acquisition.at_stage' | translate }}:
@@ -217,6 +207,15 @@
 						(clicked)="processLogCollapsedChange(index)"
 					>
 					</hyr-button>
+				</div>
+				<div class="bg-body px-3" [ngClass]="{ 'border-top': !isProcessLogCollapsed[index] }">
+					<hyr-process-log-stage-info
+						[processLog]="log"
+						[jobPost]="jobPost"
+						[last]="last"
+						[isProcessLogCollapsed]="isProcessLogCollapsed[index]"
+					>
+					</hyr-process-log-stage-info>
 				</div>
 			</div>
 		</div>

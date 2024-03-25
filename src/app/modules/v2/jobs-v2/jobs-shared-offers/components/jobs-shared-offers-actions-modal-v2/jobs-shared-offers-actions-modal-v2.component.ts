@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { apiPaths } from '@shared/api-paths';
 import { ActivatedRoute, Router } from '@angular/router';
 import { combineLatest } from 'rxjs';
 import { viewFile } from '@shared/utilities/download-file';
@@ -148,8 +147,7 @@ export class JobsSharedOffersActionsModalV2Component implements OnInit {
 
 	downloadCV(fileName: string): void {
 		if (fileName) {
-			const fileUrl = apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(fileName));
-			viewFile(fileUrl, fileName, this.route, this.router);
+			viewFile(fileName, this.route, this.router);
 		} else {
 			this.toastService.show(this.translateService.instant('talent_acquisition.no_cv_found_for_this_candidate'), {
 				classname: 'bg-danger text-light',

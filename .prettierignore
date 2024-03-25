@@ -51,3 +51,5 @@ Thumbs.db
 .editorconfig
 nginx/*
 Dockerfile
+.github/*
+sonar-project.properties

@@ -18,7 +18,7 @@ export class UpdateNominationFormModalComponent implements OnInit {
 	schemas = this.jobsV2Service.nominationInputs();
 	isUpdateButtonDisabled = false;
 	modalSchema: ModalWrapper = {
-		title: 'man_power_plan.update_candidate',
+		title: 'man_power_plan.update_nominee',
 		submitLabel: 'others.update',
 	};
 

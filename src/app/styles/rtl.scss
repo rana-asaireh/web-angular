@@ -98,6 +98,13 @@
 							margin-left: 0 !important;
 						}
 					}
+
+					&.offset-#{$breakPoint}-#{$index} {
+						@media (min-width: $value) {
+							margin-right: percentage(calc($index/12));
+							margin-left: 0 !important;
+						}
+					}
 				}
 				&.pr-#{$breakPoint}-#{$index} {
 					@media (min-width: $value) {
@@ -251,12 +258,10 @@
 		}
 
 		&.tabs-container {
-			.nav-tabs {
-				.nav-link,
-				.nav-link.active {
-					margin-left: 20px !important;
-					margin-right: 0 !important;
-				}
+			.nav-link,
+			.nav-link.active {
+				margin-left: 20px !important;
+				margin-right: 0 !important;
 			}
 		}
 

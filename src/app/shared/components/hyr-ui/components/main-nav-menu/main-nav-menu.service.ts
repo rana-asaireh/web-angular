@@ -245,6 +245,7 @@ export class MainNavMenuService {
 				hasPermission:
 					!websiteSettings?.multi_employer_enabled &&
 					this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
+				otherIncludedLinksInsideSection: ['/admin/agency/details/'],
 			},
 			{
 				section: 'candidate-search',
@@ -278,7 +279,7 @@ export class MainNavMenuService {
 				section: 'multi-employer',
 				title: 'multi_employer.employers',
 				id: '17',
-				icon: '<span class="material-icons-outlined">group</span>',
+				icon: 'ri-building-4-fill',
 				children: [],
 				link: '/admin/multi-employer/company',
 				userType: USER_TYPES.ADMIN,

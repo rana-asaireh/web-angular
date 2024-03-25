@@ -53,9 +53,7 @@ export class InternalBenchmarkingTableComponent implements OnInit, OnChanges {
 		this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_BENCHMARK_DELETE);
 		this.loadSalaryScaleLevels();
 		this.loadTableRows();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.defaultCurrency = settings.default_currency;
-		});
+		this.defaultCurrency = this.websiteSettingsService.getWebsiteSettings().default_currency;
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {

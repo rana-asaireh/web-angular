@@ -1,5 +1,5 @@
 <div class="bg-white">
-	<form [formGroup]="formGroup">
+	<form [formGroup]="schemaBuilderFormGroup">
 		<div *ngFor="let filter of searchSchema">
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 				<ngb-accordion
@@ -38,7 +38,7 @@
 						<ng-template ngbPanelContent>
 							<hyr-filters-v2
 								[searchData]="section"
-								[formGroup]="formGroup"
+								[formGroup]="schemaBuilderFormGroup"
 								(filterDropDownSearched)="
 									!section?.config?.isSearchableByApiDisabled &&
 										dropDownSearched({ data: $event.data, filterInput: section })
@@ -106,7 +106,7 @@
 		></hyr-button>
 		<hyr-button
 			label="others.reset"
-			(clicked)="reset(formGroup)"
+			(clicked)="reset(schemaBuilderFormGroup)"
 			[block]="true"
 			size="btn-lg"
 			icon="ri-restart-line"
