@@ -73,7 +73,8 @@ export class UserCardComponent implements OnInit {
 				this.userLogoLoadingError = false;
 			}
 		});
-		this.loadWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.checkIfCanShowJobseekerViewButton();
 	}
 
 	initializeSwitch(): void {
@@ -87,13 +88,6 @@ export class UserCardComponent implements OnInit {
 				isSwitch: true,
 			},
 		};
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-			this.checkIfCanShowJobseekerViewButton();
-		});
 	}
 
 	checkIfCanShowJobseekerViewButton(): void {
@@ -116,7 +110,9 @@ export class UserCardComponent implements OnInit {
 		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
 			this.authService.uaePassLogout(this.websiteSettings);
 		} else {
-			this.router.navigateByUrl('/auth');
+			this.websiteSettingsService.loadWebsiteSettings().subscribe(() => {
+				this.router.navigateByUrl('/auth');
+			});
 		}
 	}
 

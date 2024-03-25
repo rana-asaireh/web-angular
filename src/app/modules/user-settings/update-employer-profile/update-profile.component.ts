@@ -6,9 +6,7 @@ import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { User } from '@shared/models/user.model';
 import { MultiEmployerService } from '@v2/multi-Employer/service/multi-employer.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { Profile } from '@shared/models/profile.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { formatStepSectionsFormToApiData } from '@shared/utilities/employer';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -22,7 +20,6 @@ export class UpdateEmployerProfileComponent implements OnInit {
 	inputs: { [key in string]: DynamicInput } = {};
 	formGroup: FormGroup = new FormGroup({});
 	userData!: User;
-	websiteSettings!: WebsiteSettings;
 	profileData: Profile | {} = {};
 	isLoading = false;
 	registrationFormStep: RegistrationFormStep | undefined;
@@ -36,7 +33,6 @@ export class UpdateEmployerProfileComponent implements OnInit {
 	constructor(
 		private currentUserService: CurrentUserService,
 		private multiEmployerService: MultiEmployerService,
-		private websiteSettingsService: WebsiteSettingsService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
 	) {}
@@ -48,12 +44,6 @@ export class UpdateEmployerProfileComponent implements OnInit {
 
 	get sectionsFormArray(): FormArray {
 		return this.registrationStepFormGroup.controls.sections as FormArray;
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.websiteSettings = settings;
-		});
 	}
 
 	fillFormData(): void {

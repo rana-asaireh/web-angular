@@ -9,6 +9,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Profile } from '@shared/models/profile.model';
 import { generateDateObject } from '@shared/utilities/dates';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-internal-database-personal-information-form',
@@ -28,6 +29,10 @@ export class InternalDatabasePersonalInformationFormComponent implements OnInit 
 	middleName = new TextBox({
 		key: 'middle_name',
 		label: 'job_seeker.middle_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
+		validation: { pattern: NAME_REGEX, min: 2, max: 50 },
 	});
 	secondNationality: DynamicInput = {
 		key: 'second_nationality',

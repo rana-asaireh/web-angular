@@ -67,7 +67,7 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchQuery.page = this.paginationService.pagination.page;
@@ -75,12 +75,6 @@ export class AdvancedSharedApplicantsV2Component implements OnInit {
 			this.sortInput.answer = [this.searchQuery.sort];
 			this.formGroup.patchValue({ [this.sortInput.key]: this.searchQuery.sort });
 			this.getApplicantsList();
-		});
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
 		});
 	}
 

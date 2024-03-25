@@ -10,6 +10,7 @@ import { apiPaths } from '@shared/api-paths';
 import { CurrenciesService } from '@shared/services/currencies/currencies.service';
 import { List } from '@shared/models/dropdown-values.model';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
 	selector: 'hyr-professional-information-form',
@@ -21,6 +22,7 @@ export class ProfessionalInformationFormComponent implements OnInit {
 	@Input() fields: any;
 	@Input() sectionFormData: any[] = [];
 	fieldsList = [];
+	canShowYearsOfExperienceField = false;
 	sector: InputBase<string> = new Dropdown({
 		key: 'sector_experience',
 		value: '',
@@ -151,9 +153,12 @@ export class ProfessionalInformationFormComponent implements OnInit {
 		private ref: ChangeDetectorRef,
 		private fillFieldsService: FillFieldsService,
 		private currenciesService: CurrenciesService,
+		private websiteSettingsService: WebsiteSettingsService,
 	) {}
 
 	ngOnInit(): void {
+		this.canShowYearsOfExperienceField = !this.websiteSettingsService.getWebsiteSettings()
+			.enable_automatic_years_of_experience_calculation;
 		this.initializeForm();
 	}
 	initializeForm(): void {
@@ -171,8 +176,10 @@ export class ProfessionalInformationFormComponent implements OnInit {
 				sector_experience: this.inputsGenerator.generateFormControl(this.sector),
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
 				experience_level: this.inputsGenerator.generateFormControl(this.experienceLevel),
-				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
 				last_month_salary: this.inputsGenerator.generateFormControl(this.lastMonthSalary),
+				...(this.canShowYearsOfExperienceField && {
+					years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
+				}),
 				highest_education: this.inputsGenerator.generateFormControl(this.highestEducation),
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
 				notice_period: this.inputsGenerator.generateFormControl(this.noticePeriod),

@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { CanActivate } from '@angular/router';
-import { Observable, map } from 'rxjs';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
@@ -8,11 +7,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 })
 export class IsDefaultSystemGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
-	canActivate(): Observable<boolean> {
-		return this.websiteSettingsService.callGetWebsiteSettingsAPI().pipe(
-			map(websiteSettings => {
-				return !websiteSettings.multi_employer_enabled;
-			}),
-		);
+	canActivate(): boolean {
+		return !this.websiteSettingsService.getWebsiteSettings().multi_employer_enabled;
 	}
 }

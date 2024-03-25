@@ -100,15 +100,13 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	ngOnInit(): void {
 		super.ngOnInit();
 		this.initSocialLinks();
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			this.websiteSettings = settings;
-			if (this.isJobSeeker && settings?.ai_powered_cv_download) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.isJobSeeker && this.websiteSettings?.ai_powered_cv_download) {
+			this.checkDownloadStatus();
+			this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 				this.checkDownloadStatus();
-				this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
-					this.checkDownloadStatus();
-				});
-			}
-		});
+			});
+		}
 	}
 	openModal(): void {
 		super.openModal(GeneralInformationModalComponent, 'general_information');

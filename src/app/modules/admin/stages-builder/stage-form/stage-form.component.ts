@@ -211,28 +211,21 @@ export class StageFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.buildForm();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			this.templateId = params.get('templateId') || '';
 			// load stage data
 			this.loadStageData();
 		});
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
-			this.websiteSettings = webSiteSettings;
-			this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
-		});
+		this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
 	}
 
 	loadStageData(): void {
-		combineLatest([
-			this.loadStageInfo(this.id),
-			this.loadActions(),
-			this.websiteSettingsService.websiteSettingsObservable$,
-		]).subscribe(([stageDetails, actions, webSiteSettings]) => {
+		combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
 			this.stageDetails = stageDetails;
 			this.associatedActionsList = actions;
 			this.fillStageData(stageDetails, actions);
-			this.websiteSettings = webSiteSettings;
 			if (!this.websiteSettings?.inviews_settings?.enabled) {
 				this.disableInviewsOption(actions);
 			}

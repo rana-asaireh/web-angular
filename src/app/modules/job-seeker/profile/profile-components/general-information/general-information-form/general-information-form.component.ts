@@ -18,6 +18,7 @@ import {
 	PDF_EXTENSIONS,
 	VIDEO_EXTENSIONS,
 } from '@shared/constants/inputs';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-general-information-form',
@@ -51,8 +52,14 @@ export class GeneralInformationFormComponent implements OnInit {
 		type: 'text',
 		label: 'job_seeker.first_name',
 		placeholder: 'job_seeker.first_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 		validation: {
 			required: true,
+			pattern: NAME_REGEX,
+			min: 2,
+			max: 50,
 		},
 	});
 	middleName: InputBase<string> = new TextBox({
@@ -61,6 +68,10 @@ export class GeneralInformationFormComponent implements OnInit {
 		type: 'text',
 		label: 'job_seeker.middle_name',
 		placeholder: 'job_seeker.middle_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
+		validation: { pattern: NAME_REGEX, min: 2, max: 50 },
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
@@ -68,8 +79,14 @@ export class GeneralInformationFormComponent implements OnInit {
 		type: 'text',
 		label: 'job_seeker.last_name',
 		placeholder: 'job_seeker.last_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 		validation: {
 			required: true,
+			pattern: NAME_REGEX,
+			min: 2,
+			max: 50,
 		},
 	});
 	grandfatherName: InputBase<string> = new TextBox({

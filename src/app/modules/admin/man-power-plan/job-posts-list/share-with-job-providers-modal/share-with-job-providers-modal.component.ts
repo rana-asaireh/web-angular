@@ -8,7 +8,6 @@ import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/
 import { JobPostListService } from '../job-post-list.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -54,10 +53,9 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getJobPostingProviders();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.socialMediaSettings = settings.social_media;
-			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.socialMediaSettings = websiteSettings.social_media;
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 	}
 
 	getJobPostingProviders(): void {

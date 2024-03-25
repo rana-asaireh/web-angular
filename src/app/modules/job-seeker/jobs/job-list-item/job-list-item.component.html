@@ -17,7 +17,7 @@
 			</h6>
 			<span class="font-weight-bold fs-14">{{ jobPost?.basic_details?.org_structure?.name }}</span>
 			<span
-				*ngIf="isVisbilityWebsiteSettingEnabled && jobPost?.hidden_fields?.org_structure_units"
+				*ngIf="isOrgStructureUnitsVisible && jobPost?.hidden_fields?.org_structure_units"
 				[innerText]="getOrgStructureUnitsName()"
 			></span>
 			<span class="fs-14">

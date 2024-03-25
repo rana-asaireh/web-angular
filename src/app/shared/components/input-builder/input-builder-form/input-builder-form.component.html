@@ -32,7 +32,7 @@
 	</div>
 
 	<div
-		[ngClass]="hideMainFields ? 'px-0' : ''"
+		[ngClass]="{ 'px-0': hideMainFields }"
 		class="d-flex flex-wrap col-md-5 mt-3"
 		*ngIf="showValidations || showFilterConfig"
 	>
@@ -97,6 +97,12 @@
 							[input]="max"
 						></hyr-form-input>
 					</div>
+				</div>
+				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isFloat">
+					<hyr-dynamic-input-painter
+						[inputData]="pattern"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 				</div>
 			</ng-container>
 			<div

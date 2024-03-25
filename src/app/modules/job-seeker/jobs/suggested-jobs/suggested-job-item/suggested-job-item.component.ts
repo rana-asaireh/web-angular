@@ -4,7 +4,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { JobPostGETModel } from '@shared/models/job-post.model';
 import { SuggestedJobItem } from '@shared/models/suggested-jobs.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
@@ -28,9 +27,7 @@ export class SuggestedJobItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.jobPost = this.suggestedJobItem.job_post;
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-		});
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 
