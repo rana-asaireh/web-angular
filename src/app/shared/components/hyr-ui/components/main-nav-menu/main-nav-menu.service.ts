@@ -37,7 +37,8 @@ export class MainNavMenuService {
 					this.currentUserService.isSiteEmployer() ||
 					this.currentUserService.isSiteManager() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS),
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS) ||
+					this.currentUserService.haveDashboardPermissions(),
 			},
 			{
 				section: 'man-power-plan',
