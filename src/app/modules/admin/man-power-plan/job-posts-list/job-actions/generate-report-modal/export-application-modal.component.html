@@ -75,7 +75,10 @@
 	></hyr-button>
 	<hyr-button
 		type="button"
-		[disabled]="isLoading"
+		[disabled]="
+			isLoading ||
+			(!exportableList?.exportable_fields?.length && !exportableList?.check_list_exportable_fields?.length)
+		"
 		classes="btn-primary"
 		label="others.ok"
 		(clicked)="submitModal()"
