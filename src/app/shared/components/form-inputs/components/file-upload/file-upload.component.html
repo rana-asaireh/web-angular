@@ -383,13 +383,14 @@
 			<span class="text-primary">{{ 'others.browse' | translate }}</span>
 			{{ 'others.your_files' | translate }}</span
 		>
-		<span class="drag-drop-text drag-drop-hint"
-			>{{ 'others.only' | translate }}
-			<span [title]="uploader.fileExtensions.toString()">{{
-				' ' + truncate(uploader.fileExtensions.join(', '), 26)
-			}}</span>
-			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize + ' MB' }}</span
-		>
+		<span class="drag-drop-text drag-drop-hint">
+			{{ 'others.only' | translate }}
+			<span [title]="uploader.fileExtensions.toString()">
+				{{ ' ' + truncate(uploader.fileExtensions.join(translateService.instant('others.comma_v2')), 26) }}
+			</span>
+			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize
+			}}{{ 'others.mb_are_accepted' | translate }}
+		</span>
 	</div>
 </ng-template>
 
