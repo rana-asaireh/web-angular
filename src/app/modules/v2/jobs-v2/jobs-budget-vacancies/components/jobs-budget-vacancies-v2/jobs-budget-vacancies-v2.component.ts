@@ -76,15 +76,13 @@ export class JobsBudgetVacanciesV2Component implements OnInit, OnDestroy {
 
 	getWebsiteSettings(): void {
 		let subscriptionGotData = false;
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-			this.initRoles();
-			// To not call listener twice.
-			if (Object.keys(data).length && !subscriptionGotData) {
-				subscriptionGotData = true;
-				this.queryParamsListener();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.initRoles();
+		// To not call listener twice.
+		if (Object.keys(this.websiteSettings).length && !subscriptionGotData) {
+			subscriptionGotData = true;
+			this.queryParamsListener();
+		}
 	}
 
 	queryParamsListener(): void {

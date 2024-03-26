@@ -6,7 +6,6 @@ import { ExternalShare } from '@shared/models/job-post.model';
 import { JobPostingServiceGetModel, ShareJobRequestModel } from '@shared/models/job-posting-service.model';
 import { JobPostListService } from '../job-post-list.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { getAlpha } from '@shared/utilities/url';
@@ -41,9 +40,7 @@ export class ShareWithJobProvidersModalComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getJobPostingProviders();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.socialMediaSettings = settings.social_media;
-		});
+		this.socialMediaSettings = this.websiteSettingsService.getWebsiteSettings().social_media;
 	}
 
 	getJobPostingProviders(): void {

@@ -999,14 +999,12 @@ export class OfferDetailsFormComponent implements OnInit, OnChanges {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-			this.numberOfDecimalDigits = settings.number_of_decimals_digits_for_benefits;
-			this.defaultCurrency = settings.default_currency_obj;
-			if (settings?.show_routing_docs && this.withRoutingDoc) {
-				this.getRoutingDocs();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.numberOfDecimalDigits = this.websiteSettings.number_of_decimals_digits_for_benefits;
+		this.defaultCurrency = this.websiteSettings.default_currency_obj;
+		if (this.websiteSettings?.show_routing_docs && this.withRoutingDoc) {
+			this.getRoutingDocs();
+		}
 	}
 
 	// reset offer letter and benefits table and show replace button

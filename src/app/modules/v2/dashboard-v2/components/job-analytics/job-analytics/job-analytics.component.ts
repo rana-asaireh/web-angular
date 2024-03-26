@@ -290,9 +290,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.getDataAnalytics();
 	}
 	initData(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe((websiteSetting: WebsiteSettings) => {
-			this.websiteSettings = websiteSetting;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.showMyJobsPermission = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.dashboardShowMyJobs = this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS);
 		this.isHiringManager = this.currentUserService.hasFixedRole(FIXED_ROLES_KEYS.HIRING_MANAGER);

@@ -42,8 +42,8 @@ export class SharedProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
 		this.setUpLoadSharedApplications();
-		this.getWebsiteSetting();
 		this.getUserCurrentLanguage();
 	}
 
@@ -78,12 +78,6 @@ export class SharedProfileV2Component implements OnInit {
 			this.loadSharedApplications();
 		});
 	}
-	getWebsiteSetting(): void {
-		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
-	}
-
 	exportExcel(): void {
 		this.talentAcquisitionService
 			.exportExcelSharedProfile(

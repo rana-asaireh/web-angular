@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { camelCase, upperCase } from '@shared/utilities/string';
@@ -16,9 +16,8 @@ import { LANGUAGE, META_TAGS_NAMES } from '@shared/constants/website-settings';
 	providedIn: 'root',
 })
 export class WebsiteSettingsService {
-	private websiteSettingsObservable = new BehaviorSubject<any>({});
-	websiteSettingsObservable$ = this.websiteSettingsObservable.asObservable();
 	hiddenFields: string[] = [];
+	private websiteSettings!: WebsiteSettings;
 
 	constructor(
 		private http: HttpClient,
@@ -28,11 +27,11 @@ export class WebsiteSettingsService {
 		private currentUserService: CurrentUserService,
 	) {}
 
-	callGetWebsiteSettingsAPI(): Observable<WebsiteSettings> {
-		return this.http.get<WebsiteSettings>(`${apiPaths.settings.getWebsiteSettings}`);
+	getWebsiteSettings(): WebsiteSettings {
+		return this.websiteSettings;
 	}
 
-	getWebsiteSettings(): Observable<WebsiteSettings> {
+	loadWebsiteSettings(): Observable<WebsiteSettings> {
 		return this.http.get(`${apiPaths.settings.getWebsiteSettings}`).pipe(
 			map((data: any) => {
 				data.default_currency_obj = data.default_currency;
@@ -45,10 +44,8 @@ export class WebsiteSettingsService {
 							upperCase(this.currentUserService.getCurrentLanguage())
 						].name;
 				}
-
 				this.hiddenFields = data.hidden_fields;
 				data.default_currency = data?.default_currency.abbreviation || data?.default_currency || '';
-				this.propagateWebsiteObservable(data);
 				this.updateTheme({
 					logo: data.logo,
 					primary_color: data.primary_color,
@@ -58,6 +55,9 @@ export class WebsiteSettingsService {
 				});
 				this.setTitleAndIcon(data);
 				this.updateMetaTags(data);
+				this.websiteSettings = data;
+				this.currentUserService.websiteSettings = data;
+				this.currentUserService.defaultLanguage = data.default_language;
 				return data;
 			}),
 		);
@@ -71,14 +71,10 @@ export class WebsiteSettingsService {
 	updateWebsiteSettings(websiteSettings: WebsiteSettings): Observable<WebsiteSettings> {
 		return this.http.put(`${apiPaths.settings.updateWebsiteSettings}`, websiteSettings).pipe(
 			map((data: any) => {
-				this.getWebsiteSettings();
+				this.loadWebsiteSettings();
 				return data;
 			}),
 		);
-	}
-
-	propagateWebsiteObservable(websiteData: WebsiteSettings): void {
-		this.websiteSettingsObservable.next(websiteData);
 	}
 
 	updateMetaTags(websiteSettings: WebsiteSettings): void {
@@ -111,15 +107,15 @@ export class WebsiteSettingsService {
 		return this.hiddenFields.includes(camelCase(field));
 	}
 
-	isAllSharingOptionsOff(data: any): boolean {
-		if (data?.social_media) {
+	isAllSharingOptionsOff(): boolean {
+		if (this.websiteSettings?.social_media) {
 			const {
 				show_facebook_icon,
 				show_twitter_icon,
 				show_whatsapp_icon,
 				show_linkedIn_icon, // eslint-disable-line  @typescript-eslint/naming-convention
 				show_email_icon,
-			} = data?.social_media || {};
+			} = this.websiteSettings?.social_media || {};
 			if (
 				!show_facebook_icon &&
 				!show_twitter_icon &&

@@ -46,7 +46,7 @@ export class JobsSharedOffersListV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.currentUserId = this.userService.getUserData().user._id;
 		this.isSuperAdmin = this.userService.isSuperAdmin();
 		this.router
@@ -67,12 +67,6 @@ export class JobsSharedOffersListV2Component implements OnInit {
 					this.getSharedOffersList(this.paginationService.pagination.page);
 				});
 			});
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 
 	getSharedOffersList(page: number = 1): void {

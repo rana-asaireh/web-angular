@@ -1,6 +1,6 @@
 {
     "others": {
-        "switch_to_classic_ui" :"Switch to Classic UI",
+        "classic_version" :"Classic Version",
         "delete_composite_field": "Delete Field",
         "save_changes": "Save Changes",
         "change_photo": "Change Photo",
@@ -12,6 +12,7 @@
         "files_max_size": "files with max size of",
         "confirmation": "Confirmation",
         "try_our_new_design": "TRY OUR NEW UI",
+        "new_version": "New Version",
         "design_notification" : "Exciting news! The new version of HYRDD is coming soon. Stay tuned!",
         "invite" : "Invite",
         "create_strong_password": "Create a strong password",

@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Component({
@@ -13,9 +12,7 @@ export class StagesBuilderComponent implements OnInit {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.showTemplates = websiteSettings.stage_templates_enabled;
-			this.loading = false;
-		});
+		this.showTemplates = this.websiteSettingsService.getWebsiteSettings().stage_templates_enabled;
+		this.loading = false;
 	}
 }

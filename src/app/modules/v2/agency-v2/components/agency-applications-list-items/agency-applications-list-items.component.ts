@@ -47,10 +47,7 @@ export class AgencyApplicationsListItemsComponent implements OnInit {
 			this.searchInputValue = params.get('term') || '';
 			this.loadApplicationList(this.paginationService.pagination.page);
 		});
-
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((website: WebsiteSettings) => {
-			this.websiteSettings = website;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadApplicationList(page = 1): void {

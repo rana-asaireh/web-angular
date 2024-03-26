@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -50,7 +50,7 @@ import { InterviewActions } from '@shared/models/interview.model';
 	styleUrls: ['./interview-item.component.scss'],
 	providers: [DatePipe],
 })
-export class InterviewItemComponent implements OnInit, OnDestroy {
+export class InterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
 	@Input() evaluationFormLayoutContent = '';
 	@Input() interviewType!: interviewType;
@@ -153,18 +153,13 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsSubscription = this.websiteSettingsService.websiteSettingsObservable$.subscribe(
-			(websiteSettings: WebsiteSettings) => {
-				if (websiteSettings.interview_evaluation_approval_enabled) {
-					this.checkApproval();
-				}
-				this.websiteSettings = websiteSettings;
-				this.scoreFullMark = this.websiteSettings.evaluation_form_score;
-				this.scoreFullMark = this.websiteSettings.evaluation_form_score;
-				this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled;
-				this.getInterviewTime();
-			},
-		);
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.websiteSettings.interview_evaluation_approval_enabled) {
+			this.checkApproval();
+		}
+		this.scoreFullMark = this.websiteSettings.evaluation_form_score;
+		this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled;
+		this.getInterviewTime();
 	}
 
 	formatInterviewerStr(): void {
@@ -622,9 +617,5 @@ export class InterviewItemComponent implements OnInit, OnDestroy {
 
 	translateTimeZone(timeZone: string | undefined) {
 		return this.translate.instant(`interview.timezone.${timeZone}`);
-	}
-
-	ngOnDestroy() {
-		this.websiteSettingsSubscription.unsubscribe();
 	}
 }

@@ -72,18 +72,16 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 	}
 
 	getMainNavSections(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.websiteSettings = settings;
-			this.mainNavSections = this.mainNavService.getMainNavSections(settings);
-			this.ref.detectChanges();
-			const activeSection = this.getSelectedSection(this.mainNavSections, location.pathname);
-			if (activeSection) {
-				this.activeSection = activeSection;
-				if (activeSection.children.length) {
-					this.isMenuCollapsed = false;
-				}
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.mainNavSections = this.mainNavService.getMainNavSections(this.websiteSettings);
+		this.ref.detectChanges();
+		const activeSection = this.getSelectedSection(this.mainNavSections, location.pathname);
+		if (activeSection) {
+			this.activeSection = activeSection;
+			if (activeSection.children.length) {
+				this.isMenuCollapsed = false;
 			}
-		});
+		}
 	}
 
 	getSelectedSection(MainNav: any, currentRout: string): any {
@@ -131,10 +129,6 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 		}
 
 		this.activeSection = section;
-	}
-
-	logout(): void {
-		this.currentUserService.logoutAndRedirect();
 	}
 
 	toggleSlider(close_btn = false): void {

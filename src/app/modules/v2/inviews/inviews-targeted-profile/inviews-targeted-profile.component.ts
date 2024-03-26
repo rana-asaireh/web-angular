@@ -8,7 +8,6 @@ import { INPUT_BUILDER_TYPES, WILD_SLIDER } from '@shared/constants/inputs';
 import { CULTURE_FITS, INVIEWS_LEVEL } from '@shared/constants/inviews';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { BigFiveMapper, InviewsTargetedProfileGetModel, calculationResult } from '@shared/models/inviews.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -101,11 +100,10 @@ export class InviewsTargetedProfileComponent implements OnInit {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			if (data?.inviews_settings?.required_fields?.api_link) {
-				this.loadInviewsBigFiveMapping(data.inviews_settings.required_fields.api_link);
-			}
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (websiteSettings?.inviews_settings?.required_fields?.api_link) {
+			this.loadInviewsBigFiveMapping(websiteSettings.inviews_settings.required_fields.api_link);
+		}
 	}
 
 	get values() {

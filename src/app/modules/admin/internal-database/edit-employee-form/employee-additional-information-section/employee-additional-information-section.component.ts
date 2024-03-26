@@ -173,12 +173,10 @@ export class EmployeeAdditionalInformationSectionComponent implements OnInit, On
 	}
 
 	loadSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
-			this.websiteSettings = websiteSettings;
-			if (this.websiteSettings?.targeted_org_structure_enabled) {
-				this.loadOrgStructures();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.websiteSettings?.targeted_org_structure_enabled) {
+			this.loadOrgStructures();
+		}
 	}
 
 	loadOrgStructures(): void {
