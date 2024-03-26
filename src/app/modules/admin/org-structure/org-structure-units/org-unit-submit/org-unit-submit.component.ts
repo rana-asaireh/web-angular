@@ -41,9 +41,7 @@ export class OrgUnitSubmitComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.modal = activeModal;
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(websiteSettings => {
-			this.websiteSettings = websiteSettings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	ngOnInit(): void {

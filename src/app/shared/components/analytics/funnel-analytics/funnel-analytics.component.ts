@@ -5,7 +5,6 @@ import { FunnelAnalytics } from '@shared/models/dashboard-data.model';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { FormGroup } from '@angular/forms';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stages-builder.service';
 import { StageTemplate, StageTemplateList } from '@shared/models/stages.model';
 import { DashboardService } from 'src/app/modules/admin/dashboard/service/dashboard.service';
@@ -50,33 +49,27 @@ export class FunnelAnalyticsComponent implements OnChanges, OnInit, OnDestroy {
 	}
 
 	loadWebsiteSettings(): void {
-		if (this.websiteSettingsSubscription) {
-			this.websiteSettingsSubscription.unsubscribe();
-		}
-		this.websiteSettingsSubscription = this.websiteSettingsService.websiteSettingsObservable$.subscribe(
-			(websiteSettings: WebsiteSettings) => {
-				if (websiteSettings.stage_templates_enabled) {
-					this.stagesBuilderService.getTemplates().subscribe((templatesList: StageTemplateList) => {
-						this.stageTemplates = {
-							key: 'stage_template',
-							label: '',
-							answer: [this.formGroup?.value?.stage_template || ''],
-							placeholder: 'man_power_plan.stage_template',
-							config: {
-								hideTopLabel: true,
-							},
-							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-							options: templatesList.docs.map((template: StageTemplate) => {
-								return {
-									_id: template._id || '',
-									option: template.name,
-								};
-							}),
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (websiteSettings.stage_templates_enabled) {
+			this.stagesBuilderService.getTemplates().subscribe((templatesList: StageTemplateList) => {
+				this.stageTemplates = {
+					key: 'stage_template',
+					label: '',
+					answer: [this.formGroup?.value?.stage_template || ''],
+					placeholder: 'man_power_plan.stage_template',
+					config: {
+						hideTopLabel: true,
+					},
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					options: templatesList.docs.map((template: StageTemplate) => {
+						return {
+							_id: template._id || '',
+							option: template.name,
 						};
-					});
-				}
-			},
-		);
+					}),
+				};
+			});
+		}
 	}
 
 	orderBarsAscending(): void {

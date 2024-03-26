@@ -121,6 +121,7 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	FILE_UPLOAD: 'file_upload',
 };
 
+// Regex will allow letters numbers and dashes only and up to one space only
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
 	LINKEDIN: 'linkedin',

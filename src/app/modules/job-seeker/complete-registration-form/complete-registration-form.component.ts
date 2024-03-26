@@ -44,7 +44,7 @@ export class CompleteRegistrationFormComponent implements OnInit {
 		this.activeStep = this.currentUserService.getCompleteRegistrationStep();
 		// activate next step to already completed one
 		this.getFormValues();
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 
 		const userData = this.currentUserService.getUserData();
 		if (!userData?.user?.registration_form?._id) {
@@ -168,10 +168,5 @@ export class CompleteRegistrationFormComponent implements OnInit {
 
 	redirectToAllJobsPage(): void {
 		this.router.navigate(['/jobs']);
-	}
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 }

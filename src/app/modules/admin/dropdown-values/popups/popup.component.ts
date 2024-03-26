@@ -4,9 +4,9 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { FormInputConfig, InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
@@ -24,6 +24,8 @@ export class CreatePopupComponent implements OnInit {
 		inputName: string;
 		inputValue: string;
 		fields?: any;
+		validations?: Validations;
+		config: FormInputConfig<unknown>['config']
 	}[] = [];
 	@Input() extraFields?: DynamicInput[];
 
@@ -140,6 +142,14 @@ export class CreatePopupComponent implements OnInit {
 							key: field.inputName,
 							label: field.inputName,
 							value: field.inputValue,
+							validation: {
+								...this.translationInputSchema.validation,
+								...(input.validations || {}),
+							},
+							config: {
+								...this.translationInputSchema.config,
+								...(input.config || {})
+							}
 						};
 					});
 					break;

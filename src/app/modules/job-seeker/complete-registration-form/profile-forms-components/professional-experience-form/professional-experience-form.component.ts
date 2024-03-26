@@ -13,6 +13,7 @@ import { apiPaths } from '@shared/api-paths';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { List } from '@shared/models/dropdown-values.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ALPHA_NUM_DASH_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-professional-experience-form',
@@ -85,18 +86,14 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 		value: '',
 		label: 'job_seeker.job_by_title',
 		placeholder: 'job_seeker.enter_job_title',
-		validation: {
-			required: true,
+		config: {
+			custom_hint: 'job_seeker.job_by_title_hint',
 		},
-	});
-	yearOfExperience: InputBase<string> = new TextBox({
-		key: 'years_of_experience',
-		type: 'number',
-		label: 'job_seeker.year_of_experience',
-		placeholder: 'job_seeker.please_enter_your_total_years_of_experience',
 		validation: {
 			required: true,
-			min: 0,
+			pattern: ALPHA_NUM_DASH_REGEX,
+			min: 4,
+			max: 100,
 		},
 	});
 	lastMonthSalary: InputBase<string> = new TextBox({
@@ -254,11 +251,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 				this.completeRegistrationFormService.getFieldValidation('experience_level', this.fields).exists ||
 				false;
 		}
-		if (this.yearOfExperience.validation) {
-			this.yearOfExperience.validation.required =
-				this.completeRegistrationFormService.getFieldValidation('years_of_experience', this.fields).exists ||
-				false;
-		}
 		if (this.lastMonthSalary.validation) {
 			this.lastMonthSalary.validation.required =
 				this.completeRegistrationFormService.getFieldValidation('last_month_salary', this.fields).exists ||
@@ -286,7 +278,6 @@ export class ProfessionalExperienceFormComponent implements OnInit, OnChanges {
 				job_by_title: this.inputsGenerator.generateFormControl(this.jobByTitle),
 				functional_area: this.inputsGenerator.generateFormControl(this.functionalArea),
 				experience_level: this.inputsGenerator.generateFormControl(this.experienceLevel),
-				years_of_experience: this.inputsGenerator.generateFormControl(this.yearOfExperience),
 				last_month_salary: this.inputsGenerator.generateFormControl(this.lastMonthSalary),
 				expected_monthly_salary: this.inputsGenerator.generateFormControl(this.expectedMonthlySalary),
 				notice_period: this.inputsGenerator.generateFormControl(this.noticePeriod),

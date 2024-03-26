@@ -55,10 +55,8 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.defaultCurrency = settings.default_currency;
-			this.websiteSettings = settings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.defaultCurrency = this.websiteSettings.default_currency;
 	}
 
 	getAdvancedFiltersData($event: any = ''): void {

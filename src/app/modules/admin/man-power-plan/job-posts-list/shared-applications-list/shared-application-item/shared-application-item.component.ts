@@ -61,7 +61,8 @@ export class SharedApplicationItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
 		// check if current stage contain profile approval action to show action buttons
 		this.isActionButtonsShown = this.application?.current_stage?.actions?.some(
 			(currentStageAction: StageAction) => {
@@ -69,19 +70,6 @@ export class SharedApplicationItemComponent implements OnInit {
 			},
 		);
 		this.getSharedWithHiringManagerArray();
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-			this.checkIfReasonRequired();
-		});
-	}
-
-	checkIfReasonRequired(): void {
-		if (this.websiteSettings) {
-			this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
-		}
 	}
 
 	getSharedWithHiringManagerArray(): void {

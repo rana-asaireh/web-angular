@@ -68,12 +68,10 @@ export class AcceptProfileModalComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-			if (this.websiteSettings.suggest_interview_date) {
-				this.initializeTimeZone();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.websiteSettings.suggest_interview_date) {
+			this.initializeTimeZone();
+		}
 	}
 	initializeTimeZone(): void {
 		this.loadTimeZones().subscribe(data => {

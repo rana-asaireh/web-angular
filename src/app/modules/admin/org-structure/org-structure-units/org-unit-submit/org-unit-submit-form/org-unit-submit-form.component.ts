@@ -127,15 +127,10 @@ export class OrgUnitSubmitFormComponent implements OnInit, AfterViewInit, OnChan
 				}),
 			),
 		);
-		this.loadWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.enableAssignRecruiter = this.websiteSettings.can_assign_recruiter;
 	}
 
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.websiteSettings = data;
-		});
-	}
 	nameGroup(index: number): FormGroup {
 		const translationFormArray: FormArray = this.form.get('translations') as FormArray;
 		const translationFormGroup: FormGroup = translationFormArray?.controls[index] as FormGroup;

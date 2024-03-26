@@ -52,7 +52,7 @@ export class JobPostDetailsPageComponent implements OnInit, OnDestroy {
 			this.loadJobPost();
 		});
 		this.initRoles();
-		this.loadWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	initRoles(): void {
@@ -91,12 +91,6 @@ export class JobPostDetailsPageComponent implements OnInit, OnDestroy {
 				{ name: META_TAGS_NAMES.TYPE, content: 'article' },
 			]);
 			this.titleService.setTitle(data.basic_details.title);
-		});
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.websiteSettings = data;
 		});
 	}
 

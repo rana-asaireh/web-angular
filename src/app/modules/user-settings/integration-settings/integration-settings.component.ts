@@ -15,19 +15,13 @@ export class IntegrationSettingsComponent implements OnInit {
 	constructor(private usersService: UsersService, private websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnInit(): void {
-		this.loadWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.loadData();
 	}
 
 	loadData(): void {
 		this.usersService.getMyProfile().subscribe((user: User) => {
 			this.user = user;
-		});
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
 		});
 	}
 }

@@ -45,7 +45,7 @@ export class RegistrationFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.getRegistrationFormData();
 		const userData = this.currentUserService.getUserData();
 		if (!userData.user.registration_form?.dynamic_registration_form) {
@@ -57,11 +57,6 @@ export class RegistrationFormComponent implements OnInit {
 		this.router.navigate(['/job-seeker/profile']);
 	}
 
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.websiteSettings = settings;
-		});
-	}
 	getRegistrationFormData(actionType: string = this.formActionTypes.next): any {
 		this.registrationFormService.getRegistrationFormData().subscribe((data: Profile) => {
 			if (!data.completed) {

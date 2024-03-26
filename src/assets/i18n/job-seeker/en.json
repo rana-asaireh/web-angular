@@ -288,6 +288,10 @@
         "example_twitter_url":"example : https://twitter.com/<<Your Id>>",
         "example_skype_url":"example : https://join.skype.com/invite/<<Your Id>>",
         "example_linked_in_url":"example : https://linkedin.com/in/<<Your Id>>",
-        "your_download_will_start_in_a_few_seconds":"Your download will start in few seconds"
+        "your_download_will_start_in_a_few_seconds":"Your download will start in few seconds",
+        "name_hint": "Must only contain alphabetical characters, up to one space or hyphens (-)",
+        "job_by_title_hint": "Must only contain alphabetical characters, numbers, spaces and hyphens (-)",
+        "job_hint": "Must only contain alphabetical characters and numbers",
+        "company_hint": "Must only contain alphabetical characters and numbers"
     }
 }

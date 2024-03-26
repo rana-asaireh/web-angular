@@ -7,7 +7,6 @@ import { ThemeVariables } from '@shared/models/evaluation-form-theme.model';
 import { Category, Criterion, EvaluationMarkingCriterion } from '@shared/models/evaluation-forms.model';
 import { EVALUATION_FORM_QUESTION_TYPES, NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -70,10 +69,9 @@ export class StandardEvaluationFormCategoryComponent implements OnInit, AfterVie
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.canSkipQuestion = settings.allow_skip_evaluation_question;
-			this.hideCommentSectionInEvaluationForm = settings.hide_comment_section_in_evaluation_form;
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.canSkipQuestion = websiteSettings.allow_skip_evaluation_question;
+		this.hideCommentSectionInEvaluationForm = websiteSettings.hide_comment_section_in_evaluation_form;
 	}
 	addCommentsToCategoryForm(): void {
 		let inputKey = '';

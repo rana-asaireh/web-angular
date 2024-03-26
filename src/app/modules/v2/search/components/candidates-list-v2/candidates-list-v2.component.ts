@@ -89,9 +89,7 @@ export class CandidatesListV2Component implements OnInit, OnChanges {
 			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
 			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
 		});
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isCandidateSearch = this.router.url.includes('candidate-search');
 	}
 

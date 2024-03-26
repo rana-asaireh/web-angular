@@ -13,13 +13,14 @@ import { FileUpload } from '../components/file-upload/file-upload';
 import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
 import { TextBox } from '../components/text-box/text-box';
 import { PhoneInput } from '../components/phone-input/phone-input';
+import { EMAIL_REGEX, NAME_REGEX } from '@shared/constants/regex';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
 	generateValidators(input: InputBase<any>): ValidatorFn[] {
 		const validators: ValidatorFn[] = [];
 
-		if (input?.validation?.required) {
+		if (input?.validation?.required || input?.validation?.exists) {
 			validators.push(Validators.required);
 		}
 		if (input?.validation?.min && input?.type !== 'number') {
@@ -31,7 +32,7 @@ export class InputsGeneratorService extends InputBase<string> {
 			validators.push(Validators.maxLength(256));
 		}
 		if (input?.type === 'email') {
-			validators.push(Validators.email);
+			validators.push(this.emailValidator());
 		}
 		// push string limit validator and no spaces only validator
 		validators.push(this.noSpacesOnly);
@@ -62,6 +63,12 @@ export class InputsGeneratorService extends InputBase<string> {
 		return new FormGroup(group);
 	}
 
+	emailValidator(): ValidatorFn {
+		return (control: AbstractControl): ValidationErrors | null => {
+			return EMAIL_REGEX.test(control.value) ? null : { email: true };
+		};
+	}
+
 	noSpacesOnly(abstractControl: AbstractControl): ValidationErrors | null {
 		const value = abstractControl.value;
 		return value && typeof value === 'string' && !value.trim()
@@ -79,6 +86,9 @@ export class InputsGeneratorService extends InputBase<string> {
 				label: 'man_power_plan.first_name',
 				validation: {
 					required: true,
+					min: 2,
+					max: 50,
+					pattern: NAME_REGEX,
 				},
 			}),
 			new TextBox({
@@ -87,6 +97,9 @@ export class InputsGeneratorService extends InputBase<string> {
 				label: 'man_power_plan.last_name',
 				validation: {
 					required: true,
+					min: 2,
+					max: 50,
+					pattern: NAME_REGEX,
 				},
 			}),
 			new PhoneInput({

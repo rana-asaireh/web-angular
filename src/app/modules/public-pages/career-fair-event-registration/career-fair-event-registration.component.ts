@@ -41,7 +41,7 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.loadWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		const id = this.route.snapshot.paramMap.get('id');
 		if (id) {
 			this.loadCareerFairRegistrationForm(id);
@@ -66,12 +66,6 @@ export class CareerFairEventRegistrationComponent implements OnInit {
 				this.regitrationResultMessage = error?.error?.message ? error?.error?.message : 'others.api_error';
 			},
 		);
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-		});
 	}
 
 	saveProfile(): void {
