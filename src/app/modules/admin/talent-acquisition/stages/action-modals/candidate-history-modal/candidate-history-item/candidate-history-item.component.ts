@@ -18,8 +18,15 @@ export class CandidateHistoryItemComponent implements OnInit {
 	public isCollapsed = true;
 	dangerStages = ['Junk', 'Unsuccessful'];
 	currentLanguage = 'EN';
+	candidateFullName = '';
+	jobPostTitle = '';
+
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.candidateFullName = `${this.applicant?.jobseeker?.first_name} ${this.applicant?.jobseeker?.last_name}`;
+		this.jobPostTitle =
+			this.historyItem?.job_post?.translations?.[this.currentLanguage]?.title ||
+			this.historyItem?.job_post?.basic_details?.title;
 		this.translateCommentStageName();
 	}
 
