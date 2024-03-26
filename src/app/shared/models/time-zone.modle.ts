@@ -1,3 +1,3 @@
 export interface TimeZones {
-	[key: string]: number;
+	[key: string]: number | string;
 }
