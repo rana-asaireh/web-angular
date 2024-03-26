@@ -608,17 +608,17 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			},
 			answer: inputData?.config?.show_filter_as
 				? [inputData?.config?.show_filter_as]
-				: this.formGroup.value.inputTypes
+				: this.formGroup.getRawValue().inputTypes
 				? [
-						this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+						this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
 							? INPUT_BUILDER_TYPES.DROPDOWN_LIST
-							: this.formGroup.value.inputTypes,
+							: this.formGroup.getRawValue().inputTypes,
 				  ]
 				: [],
 			options: [
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
-				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
-				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
+				...(this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
+				this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES ||
+				this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST
 					? [
 							{
 								_id: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -629,7 +629,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 							},
 					  ]
 					: []),
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.SINGLE_CHOICES
+				...(this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.SINGLE_CHOICES
 					? [
 							{
 								_id: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -640,8 +640,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 							},
 					  ]
 					: []),
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
-				this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
+				...(this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST ||
+				this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_VALUES
 					? [
 							{
 								_id: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -652,7 +652,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 							},
 					  ]
 					: []),
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT
+				...(this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT
 					? [
 							{
 								_id: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -663,7 +663,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 							},
 					  ]
 					: []),
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+				...(this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.DATE
 					? [
 							{
 								_id: INPUT_BUILDER_TYPES.DATE,
@@ -674,7 +674,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 							},
 					  ]
 					: []),
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.DATE
+				...(this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.DATE
 					? [
 							{
 								_id: EXTENDED_INPUT_BUILDER_TYPES.DATE_RANGE,
@@ -685,7 +685,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 							},
 					  ]
 					: []),
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.PHONE
+				...(this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.PHONE
 					? [
 							{
 								_id: INPUT_BUILDER_TYPES.PHONE,
@@ -696,7 +696,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 							},
 					  ]
 					: []),
-				...(this.formGroup.value.inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT && this.formGroup.value.isFloat
+				...(this.formGroup.getRawValue().inputTypes === INPUT_BUILDER_TYPES.TEXT_INPUT &&
+				this.formGroup.value.isFloat
 					? [
 							{
 								_id: EXTENDED_INPUT_BUILDER_TYPES.SLIDER,
