@@ -15,16 +15,16 @@
 			[ngClass]="[listItem.number_of_children && listItem.children?.length ? 'has-children' : '']"
 		>
 			<div
-				class="position-relative"
+				class="position-relative pb-2 pb-lg-0"
 				*ngIf="listItem.number_of_children"
-				[ngClass]="listItem.children?.length ? 'pr-4' : ''"
+				[ngClass]="listItem.children?.length ? 'pr-lg-4 pl-0' : ''"
 			>
 				<hyr-button
 					[icon]="listItem.children?.length ? 'ri-subtract-line' : 'ri-add-line'"
 					(click)="toggleItem($event, listItem)"
 					[ngClass]="[
-						listItem.number_of_children ? 'visible mr-2 collapse-button' : 'invisible d-none',
-						!listItem.children?.length ? 'ml-n4' : ''
+						listItem.number_of_children ? 'visible mr-lg-2 collapse-button' : 'invisible d-none',
+						!listItem.children?.length ? 'ml-lg-n4' : ''
 					]"
 					[type]="listItem.children?.length ? 'btn-outline-primary' : 'btn-primary'"
 				>
