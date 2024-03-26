@@ -31,7 +31,8 @@
 				<span
 					class="ml-2 ml-md-0 text-truncate"
 					placement="bottom"
-					[ngbTooltip]="application.recruiter?.join(',')"
+					`[ngbTooltip]="application.recruiter?.join(',')"
+					`
 					>{{ application.recruiter?.join(',') }}</span
 				>
 			</div>

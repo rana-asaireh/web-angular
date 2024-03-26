@@ -4,6 +4,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Applicant } from '@shared/models/applicant';
 import { StageObj } from '@shared/models/process-logs.model';
 import { Stage } from '@shared/models/stages.model';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -18,6 +19,7 @@ export class CandidateHistoryItemComponent implements OnInit {
 	public isCollapsed = true;
 	dangerStages = ['Junk', 'Unsuccessful'];
 	currentLanguage = 'EN';
+	STAGE_ACTIONS = STAGE_ACTIONS;
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.translateCommentStageName();

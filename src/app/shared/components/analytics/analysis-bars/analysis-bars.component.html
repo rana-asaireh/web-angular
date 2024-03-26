@@ -4,7 +4,11 @@
 		<div class="items-list px-1">
 			<div class="my-2" *ngFor="let value of valuesToPopulate">
 				<div class="d-flex justify-content-between fs-13">
-					<span>{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span>
+					<span
+						class="break-word text-truncate-md-one-line tooltip-md-none"
+						[ngbTooltip]="value?.name || value?.value?.buckets[0]?.key || value?.key"
+						>{{ value?.name || value?.value?.buckets[0]?.key || value?.key }}</span
+					>
 					<span
 						>{{
 							value?.percentage || (value?.doc_count / total) * 100 | number: NUMBER_ROUND_2_DIGITS
