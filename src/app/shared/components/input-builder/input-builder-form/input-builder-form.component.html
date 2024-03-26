@@ -67,37 +67,7 @@
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="formGroup.value.isEmail">
 					<hyr-form-input [form]="formGroup" [input]="isUnique"></hyr-form-input>
 				</div>
-				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12">
-					<hyr-form-input
-						[form]="formGroup"
-						[input]="inputLength"
-						(checkboxUpdated)="inputLengthUpdated($event)"
-					></hyr-form-input>
-					<hyr-slider-range
-						*ngIf="formGroup.value?.inputLength"
-						[fromValue]="min.value"
-						[toValue]="max.value"
-						[min]="textInputMinMax.min"
-						[max]="textInputMinMax.max"
-						class="w-100"
-						(changed)="lengthSliderRangeChanged($event)"
-					></hyr-slider-range>
-					<br />
-					<div>
-						<hyr-form-input
-							*ngIf="formGroup.value?.inputLength"
-							[form]="formGroup"
-							(textBoxChange)="minValueChanges($event)"
-							[input]="min"
-						></hyr-form-input>
-						<hyr-form-input
-							*ngIf="formGroup.value?.inputLength"
-							[form]="formGroup"
-							(textBoxChange)="maxValueChanges($event)"
-							[input]="max"
-						></hyr-form-input>
-					</div>
-				</div>
+
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12" *ngIf="!formGroup.value.isFloat">
 					<hyr-dynamic-input-painter
 						[inputData]="pattern"
@@ -105,6 +75,45 @@
 					></hyr-dynamic-input-painter>
 				</div>
 			</ng-container>
+			<div
+				*ngIf="
+					formGroup.getRawValue().inputTypes === inputBuilderInputs.TEXT_INPUT ||
+					formGroup.getRawValue().inputTypes === inputBuilderInputs.FREE_TEXT
+				"
+				[ngClass]="hideMainFields ? 'px-0' : ''"
+				class="col-12"
+			>
+				<hyr-form-input
+					[form]="formGroup"
+					[input]="inputLength"
+					(checkboxUpdated)="inputLengthUpdated($event)"
+				></hyr-form-input>
+				<hyr-slider-range
+					*ngIf="formGroup.value?.inputLength"
+					[fromValue]="min.value"
+					[toValue]="max.value"
+					[min]="textInputMinMax.min"
+					[max]="textInputMinMax.max"
+					class="w-100"
+					(changed)="lengthSliderRangeChanged($event)"
+				></hyr-slider-range>
+				<br />
+				<div>
+					<hyr-form-input
+						*ngIf="formGroup.value?.inputLength"
+						[form]="formGroup"
+						(textBoxChange)="minValueChanges($event)"
+						[input]="min"
+					></hyr-form-input>
+					<hyr-form-input
+						*ngIf="formGroup.value?.inputLength"
+						[form]="formGroup"
+						(textBoxChange)="maxValueChanges($event)"
+						[input]="max"
+					></hyr-form-input>
+				</div>
+			</div>
+
 			<div
 				[ngClass]="hideMainFields ? 'px-0' : ''"
 				class="col-12"

@@ -45,8 +45,8 @@
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.EN"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
 				[classes]="
-					'd-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-button' +
-					(!isOnLandingPage ? ' btn btn-primary' : '')
+					'd-flex align-items-center justify-content-center text-decoration-none cursor-pointer language-button' +
+					(!isOnLandingPage ? 'btn bg-white border rounded' : 'text-white')
 				"
 			>
 			</hyr-button>
@@ -56,8 +56,8 @@
 				*ngIf="showTwoButtons || getNotSelectedLanguage() === languages.AR"
 				(clicked)="currentUserService.switchLanguage(getNotSelectedLanguage())"
 				[classes]="
-					'd-flex align-items-center justify-content-center text-decoration-none cursor-pointer text-white language-button' +
-					(!isOnLandingPage ? ' btn btn-primary' : '')
+					'd-flex align-items-center justify-content-center text-decoration-none cursor-pointer language-button' +
+					(!isOnLandingPage ? 'btn bg-white border rounded' : 'text-white')
 				"
 			>
 			</hyr-button>

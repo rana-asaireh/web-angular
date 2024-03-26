@@ -91,6 +91,8 @@ export const TIME_ZONES: TimeZones = {
 	'Asia/Kuwait': 3,
 	'Africa/Cairo': 2,
 	'America/New_York': -5,
+	'Asia/Kolkata': '5:30',
+	'Asia/Seoul': 9,
 };
 
 export const SERVICE_PROVIDER_GROUPS = {
