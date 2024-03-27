@@ -1,5 +1,6 @@
 {
     "job_seeker": {
+        "grandfather_name" :"Grandfather name",
         "reschedule_interview_successfully" : "Reschedule interview request sent successfully ",
         "reschedule_interview" : "Request Reschedule Interview",
         "rejection_reason" : "Rejection reason",
