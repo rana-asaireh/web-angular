@@ -1,4 +1,4 @@
-<div class="d-flex bg-purple" *ngIf="!isDesignNotificationHidden && isAuthenticated">
+<div class="d-flex bg-purple" *ngIf="!isDesignNotificationHidden && isAuthenticated && !isDesignButtonShown">
 	<div class="w-100 text-center text-white p-3 fs-14 font-weight-bold">
 		<img src="assets/svg/starts.svg" alt="starts" /> {{ 'others.design_notification' | translate }}
 	</div>
@@ -16,7 +16,7 @@
 <hyr-button
 	*ngIf="isDesignButtonShown"
 	class="d-flex d-lg-none full-width-container w-100"
-	label="others.try_our_new_design"
+	label="others.new_version"
 	classes="btn-primary align-self-center w-100"
 	(clicked)="switchToNewDesign()"
 ></hyr-button>
@@ -75,7 +75,7 @@
 			<hyr-button
 				*ngIf="isDesignButtonShown"
 				class="d-none d-lg-flex px-2"
-				label="others.try_our_new_design"
+				label="others.new_version"
 				classes="btn-primary align-self-center"
 				(clicked)="switchToNewDesign()"
 			></hyr-button>

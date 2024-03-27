@@ -1189,6 +1189,7 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1529,6 +1530,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.outlook_provider_url = websiteSettings?.outlook_provider_url;
 			formValue.enable_automatic_years_of_experience_calculation =
 				websiteSettings.enable_automatic_years_of_experience_calculation;
+			formValue.company_url_allow_list = websiteSettings?.company_url_allow_list;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
