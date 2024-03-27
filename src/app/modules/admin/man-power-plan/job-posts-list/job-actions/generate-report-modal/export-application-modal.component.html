@@ -1,0 +1,86 @@
+<div class="modal-header">
+	<h6 class="modal-title w-100 fs-20 font-weight-bold gray-text-600 mb-3 text-center">
+		{{ 'man_power_plan.select_exportable_fields' | translate }}
+	</h6>
+</div>
+<div class="modal-body">
+	<div *ngIf="exportableList">
+		<ng-container *ngIf="exportableList?.exportable_fields?.length">
+			<div class="d-flex flex-column px-2">
+				<h5>{{ 'man_power_plan.exportable_fields' | translate }}</h5>
+				<hyr-dynamic-input-painter
+					[formGroup]="exportableFieldsFormGroup"
+					[inputData]="selectAllExportableFields"
+					(checkboxUpdated)="selectAllUpdated({$event,formGroupName:FORM_GROUPS_TYPES.EXPORTABLE_FIELDS_FORM_GROUP.CAMEL_CASE,formGroupKey:FORM_GROUPS_TYPES.EXPORTABLE_FIELDS_FORM_GROUP.SNAKE_CASE})"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="overflow-auto w-100 px-2 scroll-container">
+				<hyr-generate-report-modal-form
+					*ngFor="let data of exportableList.exportable_fields"
+					[formGroup]="exportableFieldsFormGroup"
+					[dataInfo]="data"
+					[selectedByDefault]="true"
+				></hyr-generate-report-modal-form>
+			</div>
+		</ng-container>
+		<hr
+			class="w-100 application-separator-modal"
+			*ngIf="exportableList?.exportable_fields?.length && exportableList?.check_list_exportable_fields?.length"
+		/>
+		<ng-container *ngIf="exportableList?.check_list_exportable_fields?.length">
+			<div class="d-flex flex-column px-2">
+				<h5>{{ 'man_power_plan.form_builder_exportable_fields' | translate }}</h5>
+				<hyr-dynamic-input-painter
+					[formGroup]="checkListExportableFieldsFormGroup"
+					[inputData]="selectAllCheckListExportableFields"
+					(checkboxUpdated)="selectAllUpdated({$event,formGroupName:FORM_GROUPS_TYPES.CHECK_LIST_EXPORTABLE_FIELDS_FORM_GROUP.CAMEL_CASE,formGroupKey:FORM_GROUPS_TYPES.CHECK_LIST_EXPORTABLE_FIELDS_FORM_GROUP.SNAKE_CASE})"
+				></hyr-dynamic-input-painter>
+			</div>
+			<div class="overflow-auto w-100 px-2 scroll-container">
+				<hyr-generate-report-modal-form
+					*ngFor="let data of exportableList.check_list_exportable_fields"
+					[formGroup]="checkListExportableFieldsFormGroup"
+					[dataInfo]="data"
+				></hyr-generate-report-modal-form>
+			</div>
+		</ng-container>
+	</div>
+
+	<div
+		*ngIf="
+			exportableList &&
+			!exportableList?.exportable_fields?.length &&
+			!exportableList?.check_list_exportable_fields?.length
+		"
+	>
+		<hyr-no-results-found
+			[noResultsFound]="
+				!exportableList?.exportable_fields?.length && !exportableList?.check_list_exportable_fields?.length
+			"
+			label="man_power_plan.no_items_available_for_export_at_the_moment"
+		>
+		</hyr-no-results-found>
+	</div>
+
+	<div class="d-flex align-items-center justify-content-center" *ngIf="!exportableList">
+		<hyr-loader-spinner></hyr-loader-spinner>
+	</div>
+</div>
+<div class="modal-footer d-flex justify-content-center">
+	<hyr-button
+		(clicked)="activeModal.dismiss()"
+		type="button"
+		classes="btn-outline-primary"
+		label="others.cancel"
+	></hyr-button>
+	<hyr-button
+		type="button"
+		[disabled]="
+			isLoading ||
+			(!exportableList?.exportable_fields?.length && !exportableList?.check_list_exportable_fields?.length)
+		"
+		classes="btn-primary"
+		label="others.ok"
+		(clicked)="submitModal()"
+	></hyr-button>
+</div>

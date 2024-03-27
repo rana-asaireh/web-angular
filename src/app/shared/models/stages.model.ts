@@ -120,6 +120,7 @@ export interface CheckListItem {
 	level1_incharge?: string[];
 	level2_incharge?: string[];
 	custom_emails?: CustomEmail[];
+	is_exportable?: boolean;
 }
 
 export interface ActionCategory {
@@ -183,6 +184,7 @@ export interface StageDto {
 	all_approvers_signature_required: boolean;
 	salary_to_be_offered: boolean;
 	custom_emails?: CustomEmail[];
+	is_exportable: boolean;
 }
 export interface BulkFeedbackUploadTemplate {
 	bulk_back_to_stage: boolean;

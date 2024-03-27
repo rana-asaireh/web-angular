@@ -1232,7 +1232,7 @@
         "sla_reminders": "Sla reminders",
         "inviews":"Inviews",
         "job_post_offer_emails":"Job Post Offer Emails",
-        "multi_employers_emails":"Multi Employers Emails" 
+        "multi_employers_emails":"Multi Employers Emails"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1285,8 +1285,8 @@
         "incharge_custom_email_enabled" : "Moved to Next Stage for Incharge Custom Emails",
         "incharge_level2_custom_email_enabled" : "Moved to Next Stage Level 2 for Incharge Custom Emails",
         "incharge_candidate_custom_email_enabled" : "Moved to Next Stage for Candidate Custom Emails",
-        "incharge_candidate_second_level_custom_email_enabled" : "Incharge Candidate Level 2 Custom Email",   
-        "incharge_second_level_candidate_custom_email" : "Candidate",   
+        "incharge_candidate_second_level_custom_email_enabled" : "Incharge Candidate Level 2 Custom Email",
+        "incharge_second_level_candidate_custom_email" : "Candidate",
         "email" : "Email Template",
         "action" : "Action",
         "document_file_upload" : "Document file upload",
@@ -1376,6 +1376,7 @@
         "salary_scale_approvers": "Salary scale approvers",
         "all_approvers_signature_required": "All approvers signature required",
         "salary_to_be_offered": "Salary to be Offered",
+        "exportable": "Exportable",
         "templates": {
             "header": "Stage Templates",
             "create": "Create new template",

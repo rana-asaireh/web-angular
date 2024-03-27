@@ -266,3 +266,5 @@ export const TIME_PICKER_KEYS = {
 	SECOND: 'second',
 	HOUR_IN_12H: 'hourIn12Format',
 };
+
+export const IS_EXPORTABLE_ALLOW_LIST = [...Object.values(INPUT_BUILDER_TYPES), BAYANATI_GRADE, VISA_MANAGEMENT];
