@@ -226,8 +226,7 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 				// get current selected educations qualifications
 				this.selectedEducationQualification = educationsLessThanHighestEducation.find((educationLevel: any) => {
 					return educationLevel._id === this.educationForms?.value[this.index]?.educational_qualification;
-				})?.job_seeker;
-
+				})?.job_seeker_value;
 				this.fillDropDownOptions(educationsLessThanHighestEducation, 'educationalQualification');
 				this.updateUniversityAndFieldOfStudyValidation();
 			});
