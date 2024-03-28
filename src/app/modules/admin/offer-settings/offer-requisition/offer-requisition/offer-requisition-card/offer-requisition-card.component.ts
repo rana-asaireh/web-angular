@@ -15,5 +15,4 @@ export class offerRequisitionCardComponent {
 	@Input() label!: string;
 	@Input() icon!: string;
 	@Output() itemClicked = new EventEmitter<any>();
-	@Output() checkboxUpdated = new EventEmitter<any>();
 }

@@ -1189,7 +1189,8 @@
             "name_units":"وحدات {{index}}"   ,
              "approvers_list":"قائمة المعتمدين",
              "add_variable":"أضف {{variable}}",
-            "approvers": "الموافقون"
+            "approvers": "الموافقون",
+            "approval_flow":"مسار الموافقة"
         },
 
         "email_templates": {
