@@ -25,6 +25,7 @@ import { InviewsGuard } from '@v2/inviews/guards/inviews.guard';
 import { PermissionWarningComponent } from './modules/admin/permission-warning/permission-warning.component';
 import { IsNotSiteManagerSystemGuard } from './app-guards/not-siteManager-system-guard/not-siteManager-system.guard';
 import { IsDefaultSystemGuard } from './app-guards/Is-default-system-guard/Is-default-system-guard.guard';
+import { KabiPioneersCampaignComponent } from '@v2/static-pages/kabi-pioneers-campaign/kabi-pioneers-campaign.component';
 
 const routes: Routes = [
 	{
@@ -46,6 +47,11 @@ const routes: Routes = [
 		path: 'terms-and-conditions',
 		component: AuthLayoutComponent,
 		children: [{ path: '', component: TermsOfServiceComponent }],
+	},
+	{
+		path: 'kabi-pioneers',
+		component: AuthLayoutComponent,
+		children: [{ path: '', component: KabiPioneersCampaignComponent }],
 	},
 	{
 		path: 'admin',

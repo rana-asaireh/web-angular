@@ -7,6 +7,7 @@ import { Stage } from '@shared/models/stages.model';
 import { isString } from '@shared/utilities/string';
 import { Comment } from '@shared/models/team-feeds.model';
 import { ApplicantHistory } from '@shared/models/applicant-history';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 
 @Component({
 	selector: 'hyr-candidate-history-item',
@@ -22,8 +23,16 @@ export class CandidateHistoryItemComponent implements OnInit {
 	public isCollapsed = true;
 	dangerStages = ['Junk', 'Unsuccessful'];
 	currentLanguage = 'EN';
+	candidateFullName = '';
+	jobPostTitle = '';
+	STAGE_ACTIONS = STAGE_ACTIONS;
+
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.candidateFullName = `${this.applicant?.jobseeker?.first_name} ${this.applicant?.jobseeker?.last_name}`;
+		this.jobPostTitle =
+			this.historyItem?.job_post?.translations?.[this.currentLanguage]?.title ||
+			this.historyItem?.job_post?.basic_details?.title;
 		this.translateCommentStageName();
 	}
 
@@ -66,7 +75,13 @@ export class CandidateHistoryItemComponent implements OnInit {
 	}
 	customComments(comment: Comment, stageName: string): string {
 		if (isString(comment?.comment)) {
-			return this.translateService.instant(comment.comment);
+			return this.translateService.instant(
+				comment.comment,
+				stageName === 'Applied' && {
+					job_title: this.jobPostTitle,
+					candidate_name: this.candidateFullName,
+				},
+			);
 		} else {
 			const arrayOfComments = comment?.comment
 				.filter(commentValue => {

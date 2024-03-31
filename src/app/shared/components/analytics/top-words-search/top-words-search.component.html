@@ -5,7 +5,7 @@ test
 	</div>
 	<div class="p-3 keywords-list custom-scroll-bar">
 		<div class="d-flex align-items-center justify-content-between" *ngFor="let item of keywordsList">
-			<label class="text-body w-100">
+			<label class="text-body w-100 break-word text-truncate-md-one-line tooltip-md-none" [ngbTooltip]="item._id">
 				{{ item._id }}
 			</label>
 			<label

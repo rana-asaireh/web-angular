@@ -21,7 +21,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { AuthService } from '../../auth.service';
 import { environment } from 'src/environments/environment';
 import { UserData, User, SignupData } from '@shared/models/user.model';
-import { ALPHA_REGEX, EMAIL_REGEX } from '@shared/constants/regex';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-signup-form',
@@ -47,21 +47,27 @@ export class SignupFormComponent implements OnInit {
 		type: 'text',
 		label: 'signup.first_name',
 		placeholder: 'others.enter_v2',
-		validation: { required: true, pattern: ALPHA_REGEX },
+		validation: { required: true, pattern: NAME_REGEX, min: 2, max: 50 },
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'signup.last_name',
 		placeholder: 'others.enter_v2',
-		validation: { required: true, pattern: ALPHA_REGEX },
+		validation: { required: true, pattern: NAME_REGEX, min: 2, max: 50 },
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
 		label: 'signup.email',
 		placeholder: 'others.enter_v2',
-		validation: { required: true, pattern: EMAIL_REGEX },
+		validation: { required: true },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',

@@ -11,6 +11,8 @@ import { DashboardDataModel, MonthlyDashboard, MonthlyData } from '@shared/model
 import { yearMonthDay } from '@shared/utilities/dates';
 import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ADMIN_ROLES } from '@shared/constants/roles';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-dashboard-wrapper',
@@ -50,14 +52,18 @@ export class DashboardWrapperComponent implements OnInit, OnDestroy {
 	isDestroyed = new Subject();
 	modal!: NgbModalRef;
 	pagination = getPaginationInitials();
+	userPermissions: { [key: string]: boolean } = {};
+	ADMIN_ROLES = ADMIN_ROLES;
 
 	constructor(
+		private currentUserService: CurrentUserService,
 		private dashboardService: DashboardService,
 		public websiteSettingsService: WebsiteSettingsService,
 		public modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
+		this.userPermissions = this.currentUserService.getUserDashboardPermissions();
 		this.getAdvancedFiltersData();
 		this.getWebsiteSettings();
 	}

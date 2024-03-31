@@ -10,7 +10,9 @@
             "Asia/Riyadh" : "آسيا/ الرياض",
             "Asia/Kuwait" :"آسيا/ الكويت",
             "Africa/Cairo" : "أفريقيا/ القاهرة",
-            "America/New_York" : "أمريكا/ نيويورك"
+            "America/New_York" : "أمريكا/ نيويورك",
+            "Asia/Kolkata" : "آسيا/ نيودلهي",
+            "Asia/Seoul" : "آسيا/ سيول"
         }
     }
 }

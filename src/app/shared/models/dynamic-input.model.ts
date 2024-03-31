@@ -126,6 +126,7 @@ export interface DynamicInputConfigs {
 	withSameSize?: boolean;
 	isWithClearAfterSelect?: boolean;
 	asButton?: boolean;
+	custom_error_msg?: string[];
 }
 
 export interface Validations {
@@ -142,6 +143,7 @@ export interface Validations {
 	isInteger?: boolean;
 	isPassword?: boolean;
 	maxNumberLength?: number;
+	max_date?: string;
 }
 
 export interface Option {

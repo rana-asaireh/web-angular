@@ -212,6 +212,7 @@
          "session_timeout_controls":"تسجيل الخروج التلقائي بعد انتهاء الجلسة",
          "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق",
          "outlook_provider_url": "رابط الoutlook",
-        "company_url_allow_list": "قائمة السماح لعناوين url الخاصة بالشركة"
+        "company_url_allow_list": "قائمة السماح لعناوين url الخاصة بالشركة",
+        "calculate_years_of_experience_automatically": "حساب عدد سنوات الخبرة تلقائياً"
     }
 }

@@ -35,6 +35,7 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 	@ViewChild('containerDiv') private containerDiv!: ElementRef;
 	private privateIntlTelInput!: intlTelInput.Plugin;
 	MAX_FIELD_LENGTH = 16;
+	validNumber = true;
 
 	constructor(private phoneInputService: PhoneInputService) {
 		this.input = {
@@ -111,7 +112,11 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 	}
 
 	onChange(): void {
-		this.inputChange.emit({ input: this.input, control: this.form.controls[this.input.key] });
+		this.isValidNumber();
+		this.inputChange.emit({
+			input: this.input,
+			control: this.form.controls[this.input.key],
+		});
 	}
 	// This function insures that input field for phone number accepts one plus sign for international numbers followed by numbers only ex: +972 5992323233
 	numberInputValidator($event: any): void {
@@ -141,5 +146,13 @@ export class PhoneInputComponent implements OnInit, AfterViewInit, OnChanges, On
 
 	ngOnDestroy(): void {
 		this.phoneInputService.countyCodeObservable$.unsubscribe();
+	}
+
+	isValidNumber() {
+		this.validNumber = true;
+		if (this.form.controls[this.input.key].value && !this.privateIntlTelInput.isValidNumber()) {
+			this.validNumber = false;
+			this.form.controls[this.input.key].setErrors({ invalidPhoneNumber: true });
+		}
 	}
 }

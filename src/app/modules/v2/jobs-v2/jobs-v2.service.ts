@@ -4,6 +4,7 @@ import { PhoneInput } from '@shared/components/form-inputs/components/phone-inpu
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { DOC_EXTENSIONS, PDF_EXTENSIONS } from '@shared/constants/inputs';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Injectable({
 	providedIn: 'root',
@@ -19,6 +20,9 @@ export class JobsV2Service {
 						label: 'man_power_plan.first_name',
 						validation: {
 							required: true,
+							min: 2,
+							max: 50,
+							pattern: NAME_REGEX,
 						},
 					}),
 					new TextBox({
@@ -27,6 +31,9 @@ export class JobsV2Service {
 						label: 'man_power_plan.last_name',
 						validation: {
 							required: true,
+							min: 2,
+							max: 50,
+							pattern: NAME_REGEX,
 						},
 					}),
 					new TextBox({

@@ -306,7 +306,8 @@ export class CurrentUserService {
 					this.isSuperAdmin() ||
 					this.isSiteManager() ||
 					this.isSiteEmployer() ||
-					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW)
+					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
+					Object.values(this.getUserDashboardPermissions()).some(permission => permission)
 				) {
 					if (switchToClassicUi) {
 						return 'admin/dashboard';
@@ -429,5 +430,67 @@ export class CurrentUserService {
 				return userData;
 			}),
 		);
+	}
+
+	getUserDashboardPermissions(): { [key: string]: boolean } {
+		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
+		return {
+			[ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_APPLICATIONS_DETAILS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_APPLICATIONS_DETAILS) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_JOB_VIEWS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_JOB_VIEWS) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_JOB_APPLICATION]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_JOB_APPLICATION) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_APPLICATION_RATIO]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_APPLICATION_RATIO) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_MAP]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_MAP) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_REQUISITION]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_REQUISITION) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISH_JOBS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_PUBLISH_JOBS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_TOP_KEYWORD_SEARCHES_RUN]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_TOP_KEYWORD_SEARCHES_RUN) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_CANDIDATE_SEARCHES_RUN]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_CANDIDATE_SEARCHES_RUN) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_DELAYED_VACANCIES]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_DELAYED_VACANCIES) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_VIEWS_JOB_POST]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_VIEWS_JOB_POST) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_APPLICANT_JOB_POST]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_APPLICANT_JOB_POST) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_JOB_POSTING]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOB_POSTING) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_APPLICATIONS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOBS_APPLICATIONS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_APPLICATIONS_DATA_ANALYST]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_APPLICATIONS_DATA_ANALYST) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_FUNNEL_ANALYTICS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_FUNNEL_ANALYTICS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_COST_HIRE]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_COST_HIRE) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_DAYS_TO_HIRE]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_DAYS_TO_HIRE) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_HIRING_SOURCE]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_HIRING_SOURCE) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_HIRING_TYPE]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_HIRING_TYPE) || seeAllDashboardSectionsPermission,
+		};
 	}
 }

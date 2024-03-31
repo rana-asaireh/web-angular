@@ -1168,6 +1168,19 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	calculateYearsOfExperienceAutomatically: DynamicInput = {
+		key: 'enable_automatic_years_of_experience_calculation',
+		label: 'technical_settings.calculate_years_of_experience_automatically',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1507,6 +1520,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_general_comments_required =
 				websiteSettings?.evaluation_form_general_comments_required;
 			formValue.outlook_provider_url = websiteSettings?.outlook_provider_url;
+			formValue.enable_automatic_years_of_experience_calculation =
+				websiteSettings.enable_automatic_years_of_experience_calculation;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1858,6 +1873,8 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.token_expiry_time
 					: SESSION_TIMEOUT_PERIOD,
 				outlook_provider_url: this.formGroup.value.outlook_provider_url,
+				enable_automatic_years_of_experience_calculation: this.formGroup.value
+					.enable_automatic_years_of_experience_calculation,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

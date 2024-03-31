@@ -60,6 +60,7 @@ export interface SharedOffersModel {
 	stage: Stage;
 	offer_letter_content?: string;
 	routing_doc_content?: string;
+	rejection_reason: string[];
 }
 
 export interface SharedOffersModels extends PaginatedResponse {

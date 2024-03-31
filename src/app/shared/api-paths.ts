@@ -552,6 +552,7 @@ export const apiPaths = {
 			exportSharedProfile: `${environment.apiPath}/job-applications/export-shared-profile`,
 			exportSharedOffer: `${environment.apiPath}/job-offer/export-shared-offer`,
 			exportInterviews: `${environment.apiPath}/interviews/export-interviews`,
+			getExportableFieldsList: `${environment.apiPath}/job-post/{jobPostId}/exportable-fields`,
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,

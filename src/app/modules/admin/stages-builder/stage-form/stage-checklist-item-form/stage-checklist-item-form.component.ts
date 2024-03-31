@@ -27,6 +27,7 @@ import {
 	DROPDOWN_VALUES_SECTION_TYPES,
 	DYNAMIC_DOCUMENT,
 	INPUT_BUILDER_TYPES,
+	IS_EXPORTABLE_ALLOW_LIST,
 	PDF_EXTENSIONS,
 	VISA_MANAGEMENT,
 } from '@shared/constants/inputs';
@@ -61,6 +62,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	customEmailsOptions: Option[] = [];
 	isCustomEmailEnabled = false;
 	keyReference = Math.random();
+	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.stages_builder.item_name_v1',
@@ -363,6 +365,15 @@ export class StageChecklistItemFormComponent implements OnInit {
 		config: { currentOption: [] },
 		options: this.customEmailsOptions,
 	};
+	isExportableCheckbox: DynamicInput = {
+		key: 'is_exportable',
+		label: 'settings.stages_builder.exportable',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
+
 	dynamicDocumentPage = 1;
 	dynamicDocumentLastPage = 1;
 	inChargeRequiredError = false;
@@ -640,6 +651,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 		this.form?.patchValue({
 			levels,
+		});
+		this.form?.patchValue({
+			is_exportable: itemObject.is_exportable,
 		});
 	}
 
@@ -1044,6 +1058,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level1_incharge: formValue.level1_incharge,
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
+				is_exportable: !!formValue.is_exportable,
 			});
 		}
 	}

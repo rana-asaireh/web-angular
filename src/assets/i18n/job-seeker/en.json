@@ -2,6 +2,7 @@
     "job_seeker": {
         "apply_to_job_header" :"Apply for Job",
         "apply_to_job_body" :"Are you sure you want to apply for the {{name}} position?",
+        "grandfather_name" :"Grandfather name",
         "reschedule_interview_successfully" : "Reschedule interview request sent successfully ",
         "reschedule_interview" : "Request Reschedule Interview",
         "rejection_reason" : "Rejection reason",
@@ -323,10 +324,14 @@
         "example_twitter_url":"example : https://twitter.com/<<Your Id>>",
         "example_skype_url":"example : https://join.skype.com/invite/<<Your Id>>",
         "example_linked_in_url":"example : https://linkedin.com/in/<<Your Id>>",
+        "your_download_will_start_in_a_few_seconds":"Your download will start in few seconds",
+        "name_hint": "Must only contain alphabetical characters, up to one space or hyphens (-)",
+        "job_by_title_hint": "Must only contain alphabetical characters, numbers, spaces and hyphens (-)",
+        "job_hint": "Must only contain alphabetical characters and numbers",
+        "company_hint": "Must only contain alphabetical characters and numbers",
         "add_new_name_button": "Add New {{name}} Button",
         "add_new_name": "Add New {{name}}",
         "add_new_button_popover_content": "You can Add New {{name}} When You Fill All Required Fields",
-        "your_download_will_start_in_a_few_seconds":"Your download will start in few seconds",
         "summary_update_success": "Summary updated successfully"
     }
 }

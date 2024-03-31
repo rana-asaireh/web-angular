@@ -418,3 +418,7 @@ export interface ExcelOrgStructureAdminsUnit {
 export interface JobPostsTitlesList extends PaginatedResponse {
 	docs: { title: string }[];
 }
+
+export interface ExportableFieldsType {
+	[key: string]: { label: string; key: string }[];
+}

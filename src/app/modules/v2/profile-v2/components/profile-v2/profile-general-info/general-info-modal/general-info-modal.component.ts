@@ -17,6 +17,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { ProfileService } from '@v2/profile-v2/services/profile.service';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-general-info-modal',
@@ -104,9 +105,13 @@ export class GeneralInfoModalComponent implements OnInit {
 		label: 'job_seeker.first_name',
 		config: {
 			hideTopLabel: false,
+			custom_hint: 'job_seeker.name_hint',
 		},
 		validations: {
 			exists: true,
+			pattern: NAME_REGEX,
+			min: 2,
+			max: 50,
 		},
 	};
 	middle_name: DynamicInput = {
@@ -115,7 +120,9 @@ export class GeneralInfoModalComponent implements OnInit {
 		label: 'job_seeker.middle_name',
 		config: {
 			hideTopLabel: false,
+			custom_hint: 'job_seeker.name_hint',
 		},
+		validations: { pattern: NAME_REGEX, min: 2, max: 50 },
 	};
 	last_name: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -123,10 +130,24 @@ export class GeneralInfoModalComponent implements OnInit {
 		label: 'job_seeker.last_name',
 		config: {
 			hideTopLabel: false,
+			custom_hint: 'job_seeker.name_hint',
 		},
 		validations: {
 			exists: true,
+			pattern: NAME_REGEX,
+			min: 2,
+			max: 50,
 		},
+	};
+	grandfatherName: DynamicInput = {
+		key: 'grandfather_name',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		label: 'job_seeker.grandfather_name',
+		placeholder: 'job_seeker.grandfather_name',
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
+		validations: { pattern: NAME_REGEX, min: 2, max: 50 },
 	};
 	mobile_number: DynamicInput = {
 		type: INPUT_BUILDER_TYPES.PHONE,
@@ -183,6 +204,7 @@ export class GeneralInfoModalComponent implements OnInit {
 		this.current_city_of_residence.answer = [this.profile?.current_city_of_residence?._id || ''];
 		this.first_name.answer = [this.profile?.first_name || ''];
 		this.middle_name.answer = [this.profile?.middle_name || ''];
+		this.grandfatherName.answer = [this.profile?.grandfather_name || ''];
 		this.last_name.answer = [this.profile?.last_name || ''];
 		this.email.answer = [this.profile?.email || ''];
 		this.mobile_number.answer = [this.profile?.mobile_number || ''];

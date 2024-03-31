@@ -26,6 +26,7 @@ import {
 } from '@shared/constants/inputs';
 import { CertificatesModalComponent } from '../../certificates-modal/certificates-modal.component';
 import { isNotNullable } from '@shared/utilities/object';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',
@@ -154,6 +155,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				placeholder: 'others.enter_v2',
 				validation: {
 					required: true,
+					min: 2,
+					max: 50,
+					pattern: NAME_REGEX,
+				},
+				config: {
+					custom_hint: 'job_seeker.name_hint',
 				},
 			}),
 			new TextBox({
@@ -163,6 +170,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				placeholder: 'others.enter_v2',
 				validation: {
 					required: true,
+					min: 2,
+					max: 50,
+					pattern: NAME_REGEX,
+				},
+				config: {
+					custom_hint: 'job_seeker.name_hint',
 				},
 			}),
 			new TextBox({

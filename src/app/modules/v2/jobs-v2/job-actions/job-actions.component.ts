@@ -28,6 +28,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { JobAction, JobPost } from '@shared/models/job-post-item.model';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { ExportApplicationModalComponent } from '../../../admin/man-power-plan/job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
 @Component({
 	selector: 'hyr-job-actions',
 	templateUrl: './job-actions.component.html',
@@ -272,26 +273,38 @@ export class JobActionsComponent implements OnInit {
 	}
 
 	exportApplications(): void {
-		const params = {
+		let params = {
 			job_post: this.jobPost._id,
 		};
-		this.talentAcquisitionService.exportApplications(params).subscribe(
-			() => {
-				this.toastService.show(
-					this.translate.instant('man_power_plan.the_application_list_report_will_be_sent_to_your_email'),
-					{
-						classname: 'bg-success text-light',
+		const exportApplicationModal = this.modalService.open(ExportApplicationModalComponent);
+		exportApplicationModal.componentInstance.jobPostId = this.jobPost._id;
+		exportApplicationModal.result
+			.then(result => {
+				params = { ...params, ...result };
+				this.talentAcquisitionService.exportApplications(params).subscribe(
+					() => {
+						this.toastService.show(
+							this.translate.instant(
+								'man_power_plan.the_application_list_report_will_be_sent_to_your_email',
+							),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+					},
+					() => {
+						this.toastService.show(
+							this.translate.instant('man_power_plan.the_application_list_report_failed'),
+							{
+								classname: 'bg-danger text-light',
+							},
+						);
 					},
 				);
-			},
-			() => {
-				this.toastService.show(this.translate.instant('man_power_plan.the_application_list_report_failed'), {
-					classname: 'bg-danger text-light',
-				});
-			},
-		);
+			})
+			.catch(() => {});
+		return;
 	}
-
 	openConfirmation(action: any): void {
 		const modalReference = this.modalService.open(ModalComponent, {
 			ariaLabelledBy: 'modal-basic-title',
@@ -384,7 +397,7 @@ export class JobActionsComponent implements OnInit {
 		}
 	}
 	canOpenAssignRecruitersModal(action: { key: string }): void {
-		if (this.approvers.length) {
+		if (this.approvers.length && this.approvers?.[0]?.unit_id) {
 			this.orgStructureUnitsService.getUnit(this.approvers[0].unit_id).subscribe(data => {
 				data?.can_assign_recruiter ? this.openAddRecruiterModal(action) : this.openConfirmation(action);
 			});

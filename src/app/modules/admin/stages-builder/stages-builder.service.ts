@@ -181,6 +181,7 @@ export class StagesBuilderService {
 			all_approvers_signature_required: !!formValue.all_approvers_signature_required,
 			salary_to_be_offered: !!formValue.salary_to_be_offered,
 			custom_emails: this.prepareCustomEmailsForPayload(customEmails),
+			is_exportable: !!formValue.is_exportable,
 		};
 	}
 
