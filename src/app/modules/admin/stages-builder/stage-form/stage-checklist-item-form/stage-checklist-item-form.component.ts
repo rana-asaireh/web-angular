@@ -61,6 +61,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	isCustomEmailEnabled = false;
 	keyReference = Math.random();
 	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
+	isFormLoading = true;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.stages_builder.item_name',
@@ -497,6 +498,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 		if (this.itemObject) {
 			this.fillFormWithCheckListItem(this.itemObject);
 		}
+		// Used to make sure approvers custom emails get filled on Edit.
+		this.isFormLoading = false;
 	}
 
 	loadCustomEmail(): void {
@@ -988,8 +991,26 @@ export class StageChecklistItemFormComponent implements OnInit {
 		}
 	}
 
-	canConfirmCheckboxUpdated(): void {
+	canConfirmCheckboxUpdated(index?: number): void {
 		this.validateForm();
+		if (index !== undefined && index >= 0) {
+			const canShowApprover =
+				this.form?.value?.levels?.[index]?.recruiterCanConfirm ||
+				this.form?.value?.levels?.[index]?.hiringManagerCanConfirm ||
+				this.form?.value?.levels?.[index]?.agencyCanConfirm ||
+				this.form?.value?.levels?.[index]?.candidateCanConfirm ||
+				this.form?.value?.levels?.[index]?.officerCanConfirm;
+
+			if (!canShowApprover) {
+				(this.form?.controls.levels as FormArray).controls?.[index].patchValue({
+					approvers_custom_email_enabled: false,
+					reject_custom_email: null,
+					approve_custom_email: null,
+				});
+
+				this.ref.detectChanges();
+			}
+		}
 	}
 
 	documentFileCheckboxUpdated(event: { event: { control: FormControl } }): void {
