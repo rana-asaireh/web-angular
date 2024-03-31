@@ -81,6 +81,7 @@
 	}
 	:host-context([dir='rtl']) {
 		.collapse-button {
+			left: inherit;
 			right: -18px;
 			z-index: 2;
 			&::before {
