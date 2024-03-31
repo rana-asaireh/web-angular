@@ -1072,6 +1072,7 @@
         "delete_form_success": "{{form}} was deleted successfully",
         "restore_form_success": "{{form}} was restored successfully",
         "update_salary_scale": "Update Salary Scale",
+        "update_levels": "Update Levels",
         "salary_range_usd": "Salary Range USD",
         "salary_scale.to": "To",
         "salary_scale.range_created_successfully": "Range created successfully",
@@ -1190,7 +1191,7 @@
         "variable_cant_be_found": "Variable ({{variableName}}) can't be found",
         "invalid_variables": "Formula contains invalid variable",
         "generate_in_job_currency":"Generate in job currency",
-         
+
          "number_of_levels":"Number of Levels",
          "add_units":"Add Units",
          "list_of_levels":"List Of Levels",
@@ -1244,7 +1245,7 @@
         "sla_reminders": "Sla reminders",
         "inviews":"Inviews",
         "job_post_offer_emails":"Job Post Offer Emails",
-        "multi_employers_emails":"Multi Employers Emails" 
+        "multi_employers_emails":"Multi Employers Emails"
     },
     "notification_templates": {
         "notification_templates": "Notification Templates",
@@ -1297,8 +1298,8 @@
         "incharge_custom_email_enabled" : "Moved to Next Stage for Incharge Custom Emails",
         "incharge_level2_custom_email_enabled" : "Moved to Next Stage Level 2 for Incharge Custom Emails",
         "incharge_candidate_custom_email_enabled" : "Moved to Next Stage for Candidate Custom Emails",
-        "incharge_candidate_second_level_custom_email_enabled" : "Incharge Candidate Level 2 Custom Email",   
-        "incharge_second_level_candidate_custom_email" : "Candidate",   
+        "incharge_candidate_second_level_custom_email_enabled" : "Incharge Candidate Level 2 Custom Email",
+        "incharge_second_level_candidate_custom_email" : "Candidate",
         "email" : "Email Template",
         "action" : "Action",
         "form_details" : "Form Details",
