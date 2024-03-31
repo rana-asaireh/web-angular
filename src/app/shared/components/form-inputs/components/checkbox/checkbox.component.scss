@@ -30,11 +30,10 @@
 		&::before {
 			left: -2.75rem;
 			width: 2rem;
-			top: 0.11rem;
 		}
 		&::after {
-			width: calc(1rem - 5px);
-			height: calc(1rem - 5px);
+			width: calc(1rem - 4px);
+			height: calc(1rem - 4px);
 			left: -2.6rem;
 		}
 	}
@@ -85,7 +84,6 @@
 				left: inherit !important;
 				right: -2.1rem;
 				width: 2rem;
-				top: 0.11rem;
 			}
 		}
 		.switch {
@@ -104,7 +102,7 @@
 			}
 			&.custom-control-input:checked ~ .switch.custom-control-label::after {
 				left: inherit !important;
-				right: -2.2rem;
+				right: -2.3rem;
 			}
 		}
 	}
