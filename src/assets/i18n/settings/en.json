@@ -1096,6 +1096,7 @@
         "delete_form_success": "{{form}} was deleted successfully",
         "restore_form_success": "{{form}} was restored successfully",
         "update_salary_scale": "Update Salary Scale",
+        "update_levels": "Update Levels",
         "salary_range_usd": "Salary Range USD",
         "salary_scale.to": "To",
         "salary_scale.range_created_successfully": "Range created successfully",

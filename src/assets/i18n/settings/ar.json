@@ -1107,6 +1107,7 @@
             "delete_form_success": "تم حذف {{form}} بنجاح",
             "restore_form_success": "تمت استعادة {{form}} بنجاح",
             "update_salary_scale": "تحديث سلم الرواتب",
+            "update_levels": "تحديث المستويات",
             "salary_range_usd": "نطاق الراتب بالدولار الأمريكي",
             "salary_scale.to": "إلى",
             "salary_scale.range_created_successfully": "تم إنشاء النطاق بنجاح",
