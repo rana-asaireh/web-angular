@@ -1450,6 +1450,7 @@
             "number_of_questions":"عدد الأسئلة"
         },
         "form_builder": {
+            "number_of_characters" : "Number of Characters",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
             "label": "ملصق",

@@ -204,6 +204,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		label: 'settings.form_builder.length',
 		config: { hideTopLabel: true },
 	});
+	numberOfCharactersCheckbox: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'numberOfCharactersCheckbox',
+		label: 'settings.form_builder.number_of_characters',
+		config: { hideTopLabel: true },
+	});
 	min: InputBase<number> = new TextBox({
 		value: TEXT_INPUT_DEFAULT_MIN_MAX.min,
 		label: 'others.min',
@@ -279,6 +285,16 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		label: 'settings.form_builder.pattern',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 	};
+
+	numberOfCharacters: DynamicInput = {
+		key: 'number_of_characters',
+		label: 'settings.form_builder.number_of_characters',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+		},
+	};
+
 	choice: InputBase | undefined = undefined;
 	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
@@ -383,6 +399,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
 			this.minDate.value = !!this.inputData.validations?.min;
 			this.maxDate.value = !!this.inputData.validations?.max;
+			this.numberOfCharactersCheckbox.value = !!this.inputData.validations?.number_of_characters;
+			this.numberOfCharacters.value = this.inputData.validations?.number_of_characters;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
@@ -411,6 +429,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.addControl('isFloat', this.inputsGenerator.generateFormControl(this.isFloat));
 		this.formGroup.addControl('isEmail', this.inputsGenerator.generateFormControl(this.isEmail));
 		this.formGroup.addControl('isUnique', this.inputsGenerator.generateFormControl(this.isUnique));
+		this.formGroup.addControl(
+			'numberOfCharactersCheckbox',
+			this.inputsGenerator.generateFormControl(this.numberOfCharactersCheckbox),
+		);
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
 		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
@@ -542,11 +564,21 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	removeInputValue(index: number): void {
 		this.inputValues.removeAt(index);
 	}
+
 	resetInputLength(): void {
 		this.min.value = TEXT_INPUT_DEFAULT_MIN_MAX.min;
 		this.max.value = TEXT_INPUT_DEFAULT_MIN_MAX.max;
 		this.formGroup.get('min')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.min);
 		this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
+		this.formGroup.get('number_of_characters_checkbox')?.patchValue(false);
+		this.formGroup.get('number_of_characters')?.reset();
+	}
+
+	numberOfCharactersCheckboxUpdated($event: any): void {
+		if ($event.control.value) {
+			this.resetInputLength();
+			this.formGroup.get('inputLength')?.patchValue(false);
+		}
 	}
 
 	inputLengthUpdated($event: any): void {

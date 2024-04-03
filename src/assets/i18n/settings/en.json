@@ -1464,6 +1464,7 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "number_of_characters" : "Number of Characters",
         "use_as_filter": "Use as a filter",
         "show_filter_as": "Show  Filter As",
         "label": "Label",

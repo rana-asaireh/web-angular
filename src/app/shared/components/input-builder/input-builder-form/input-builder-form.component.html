@@ -57,6 +57,11 @@
 							[input]="inputLength"
 							(checkboxUpdated)="inputLengthUpdated($event)"
 						></hyr-form-input>
+						<hyr-form-input
+							[form]="formGroup"
+							[input]="numberOfCharactersCheckbox"
+							(checkboxUpdated)="numberOfCharactersCheckboxUpdated($event)"
+						></hyr-form-input>
 						<hyr-slider-range
 							*ngIf="formGroup.value?.inputLength"
 							[fromValue]="min.value"
@@ -78,6 +83,11 @@
 								(textBoxChange)="maxValueChanges($event)"
 								[input]="max"
 							></hyr-form-input>
+							<hyr-dynamic-input-painter
+								*ngIf="formGroup.value?.numberOfCharactersCheckbox"
+								[formGroup]="formGroup"
+								[inputData]="numberOfCharacters"
+							></hyr-dynamic-input-painter>
 						</div>
 					</div>
 
