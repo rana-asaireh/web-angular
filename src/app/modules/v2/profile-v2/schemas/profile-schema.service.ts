@@ -40,9 +40,6 @@ export class ProfileSchemaService {
 					autoResize: true,
 					maxRows: 20,
 				},
-				validations: {
-					exists: true,
-				},
 			},
 		];
 		if (isHiringProcessProfile) {
