@@ -73,7 +73,6 @@ export class SharedProfileV2Component implements OnInit {
 			queryParams: { ...queryParams, status: queryParams.status || `${SHARED_ITEM_STATUS.PENDING}` },
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';
 			this.loadSharedApplications();
 		});
