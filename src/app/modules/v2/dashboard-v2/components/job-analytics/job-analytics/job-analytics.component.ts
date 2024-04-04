@@ -267,7 +267,6 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	isFilterLoaded = false;
 	allDataSubscription: Subscription | undefined;
 	userPermissions: { [key: string]: boolean } = {};
-	dashboardCss: { [key: string]: string } = {};
 	ADMIN_ROLES = ADMIN_ROLES;
 
 	constructor(
