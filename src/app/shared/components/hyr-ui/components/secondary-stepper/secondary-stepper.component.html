@@ -15,11 +15,9 @@
 			<span class="fs-12 text-left" [ngClass]="index === highlightedStep ? 'text-white' : 'text-color'">{{
 				title | translate
 			}}</span>
-			<span
-				class="fs-14 font-weight-bold text-truncate-one-line step-name-container text-left"
-				[title]="step.name"
-				>{{ step.name }}</span
-			>
+			<span class="fs-14 font-weight-bold text-truncate-one-line text-left" [title]="step.name">{{
+				step.name
+			}}</span>
 		</div>
 		<span class="triangle position-absolute"></span>
 	</div>
