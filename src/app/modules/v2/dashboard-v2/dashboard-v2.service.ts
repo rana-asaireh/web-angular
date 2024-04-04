@@ -521,45 +521,4 @@ export class DashboardV2Service {
 	destroyApiCall(): void {
 		this.isDestroyed.next(true);
 	}
-
-	prepareAnalyticsDashboardCss(permissions: { [key: string]: boolean }): { [key: string]: string } {
-		const dashboardCss: { [key: string]: string } = {};
-		const funnelRecruitementCounter =
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL] +
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS] +
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS];
-		dashboardCss.funnelRecruitement =
-			funnelRecruitementCounter === 1
-				? 'col-12 px-2'
-				: funnelRecruitementCounter === 2
-				? 'col-12 col-lg-6 px-2'
-				: '';
-		const funnelJobs =
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS] +
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS] +
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS];
-		dashboardCss.funnelJobs = funnelJobs === 1 ? 'col-12 px-2' : funnelJobs === 2 ? 'col-12 col-xxl-6 px-2' : '';
-		const jobsByCountriesAndCitiesSectionCounter =
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES] +
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVITIES];
-		dashboardCss.jobsByCountriesAndCities = jobsByCountriesAndCitiesSectionCounter === 1 ? 'col-12 px-2' : '';
-		const vacancyStatsSectionsCounter =
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING] +
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS] +
-			+permissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES];
-		dashboardCss.vacancyStats =
-			vacancyStatsSectionsCounter === 1
-				? 'col-12 px-2'
-				: vacancyStatsSectionsCounter === 2
-				? 'col-12 col-xl-6 px-2'
-				: '';
-		dashboardCss.jobDetails = !permissions[ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS]
-			? 'd-flex flex-column no-gutters col-12 row-gap-2'
-			: '';
-		dashboardCss.rejectedOffers = !permissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS]
-			? 'd-flex flex-column col-12 row-gap-2'
-			: '';
-
-		return dashboardCss;
-	}
 }
