@@ -75,20 +75,18 @@ export class CandidateHistoryItemComponent implements OnInit {
 	}
 	customComments(comment: Comment, stageName: string): string {
 		if (isString(comment?.comment)) {
-			return this.translateService.instant(
-				comment.comment,
-				stageName === 'Applied' && {
-					job_title: this.jobPostTitle,
-					candidate_name: this.candidateFullName,
-				},
-			);
+			return this.translateService.instant(comment.comment);
 		} else {
 			const arrayOfComments = comment?.comment
 				.filter(commentValue => {
 					return commentValue;
 				})
 				.map((item: string) => {
-					return this.translateService.instant(item, { stageName: this.translateField(stageName) });
+					return this.translateService.instant(item, {
+						stageName: this.translateField(stageName),
+						job_title: this.jobPostTitle,
+						candidate_name: this.candidateFullName,
+					});
 				});
 			return arrayOfComments.join(' ');
 		}
