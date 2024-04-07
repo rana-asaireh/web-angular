@@ -21,7 +21,6 @@ import { ThemeService } from '../../../settings/theme/theme.service';
 import { Theme } from '@shared/models/theme.model';
 import { LogoTheme } from '@shared/models/web-site-settings.model';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
-import { BackgroundColorButton } from '@shared/models/editor-form';
 @Component({
 	selector: 'hyr-alerts-center-editor-form',
 	templateUrl: './editor-form.component.html',
@@ -45,7 +44,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
 	@Input() selectedLanguage!: string;
-	@Input() backgroundColorButton!: BackgroundColorButton;
+	@Input() backgroundColorButton!: string;
 	@Output() selectedLanguageChange = new EventEmitter<string>();
 	isDelayShown?: Boolean;
 	editorContent = '';
