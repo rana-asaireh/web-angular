@@ -1,0 +1,49 @@
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="submitButtonClicked()">
+	<ng-template #itemTemplate>
+		<hyr-scrollable-container-wrapper [withPadding]="false">
+			<ng-template #itemTemplate>
+				<div class="dates-form-container px-4 pt-1">
+					<div
+						*ngFor="let suggestDate of suggestedDates?.controls; let index = index; let last = last"
+						class="d-flex flex-column row-gap-1 mb-4"
+						[ngClass]="[!last ? 'border-bottom pb-4' : '']"
+					>
+						<div class="w-100 position-relative">
+							<hyr-dynamic-input-painter
+								[inputData]="date"
+								[formGroup]="$any(suggestDate)"
+								(dropDownChanged)="removeFormGroup(index)"
+							></hyr-dynamic-input-painter>
+							<div class="position-absolute remove-button right-0">
+								<hyr-button
+									type="btn-outline-danger"
+									size="btn-sm"
+									icon="ri-delete-bin-fill"
+									(clicked)="removeFormGroup(index)"
+									*ngIf="suggestedDates.length > 1"
+								></hyr-button>
+							</div>
+						</div>
+						<hyr-dynamic-input-painter [inputData]="time" [formGroup]="$any(suggestDate)">
+						</hyr-dynamic-input-painter>
+						<hyr-dynamic-input-painter
+							*ngIf="timeZone"
+							[inputData]="timeZone"
+							[formGroup]="$any(suggestDate)"
+						>
+						</hyr-dynamic-input-painter>
+					</div>
+					<div class="pb-3">
+						<hyr-button
+							type="btn-secondary"
+							icon="ri-add-line"
+							label="talent_acquisition.suggest_interview_date"
+							(clicked)="addNewDate()"
+						>
+						</hyr-button>
+					</div>
+				</div>
+			</ng-template>
+		</hyr-scrollable-container-wrapper>
+	</ng-template>
+</hyr-modal-wrapper>

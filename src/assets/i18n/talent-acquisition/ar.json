@@ -772,6 +772,14 @@
          "update_reminder_v2": "تحديث التذكير",
          "reset_all": "اعادة ضبط جميع الخيارات",
          "no_skills_available":"لا توجد مهارات متاحة",
-        "applied_to": "قدم ل"
+        "applied_to": "قدم ل",
+        "request_suggestion_date":"طلب تاريح مقترح",
+        "requested_suggested_date":"تم طلب تاريح مقترح",
+        "show_suggested_dates":"اضهار التاريح المقترح",
+        "suggestion_date_request":"طلب اقتراح للتاريخ",
+        "suggest_date":"اقترح تاريخ",
+        "pending_suggestion_date":"في انتظار تاريخ الاقتراح",
+        "cancel_interviewer_confirmation_message":"هل أنت متأكد أنك تريد إلغاء هذا المقابل؟",
+        "suggested_dates":"التواريخ المقترحة"
         }
 }

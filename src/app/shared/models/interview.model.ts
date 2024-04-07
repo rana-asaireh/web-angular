@@ -132,3 +132,9 @@ export interface SuggestedDate {
 	_id: string;
 	reason?: string;
 }
+
+export interface InterviewerPayload {
+	evaluation_form: string;
+	interviewer: string;
+	listener: boolean;
+}

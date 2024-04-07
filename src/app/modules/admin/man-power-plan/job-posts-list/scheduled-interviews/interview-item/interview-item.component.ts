@@ -43,6 +43,7 @@ import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewActions } from '@shared/models/interview.model';
+import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -54,6 +55,7 @@ export class InterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
 	@Input() evaluationFormLayoutContent = '';
 	@Input() interviewType!: interviewType;
+	@Input() isShowInterviewDetails = true;
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewers: string[] = [];
 	@Output() evaluationFormActionSubmitted: EventEmitter<any> = new EventEmitter<any>();
@@ -617,5 +619,12 @@ export class InterviewItemComponent implements OnInit {
 
 	translateTimeZone(timeZone: string | undefined) {
 		return this.translate.instant(`interview.timezone.${timeZone}`);
+	}
+
+	suggestDates(): void {
+		const modal = this.modalService.open(SelectSuggestedDatesComponent, {});
+		modal.componentInstance.submitClicked.subscribe((dates: { date: Date; timezone: string }[]) => {
+			console.log(dates);
+		});
 	}
 }

@@ -156,6 +156,7 @@
         "suggest_interview_date": "Suggest Interview Date",
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
         "can_fill_evaluation_before_time": "Can fill evaluation before interview time",
+        "enable_interviewer_suggested_date":"Enable interviewer suggested date",
         "company_name": "Company Name",
         "company_website": "Company Website",
         "zoom_api_link": "Zoom Api Link",

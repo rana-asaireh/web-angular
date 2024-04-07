@@ -153,6 +153,7 @@
         "company_website": "موقع الشركة الالكتروني",
         "interview_evaluation_approval_enabled": "تفعيل الموافقة على التقييمات",
         "can_fill_evaluation_before_time": "يستطيع ملئ التقييم قبل وقت المقابلة",
+        "enable_interviewer_suggested_date":"تفعيل اقتراح المُقابِل تاريخًا للمقابلة",
         "default_number_of_vacancies": "العدد الافتراضي للوظائف الشاغرة",
         "zoom_api_link": "زووم لينك Api",
         "zoom_client_id": "رقم الزووم للعميل",

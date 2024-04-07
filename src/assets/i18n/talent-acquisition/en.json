@@ -778,6 +778,14 @@
         "update_reminder_v2": "Update Reminder",
         "reset_all": "Reset All",
         "no_skills_available":"No Skills Available",
-        "applied_to": "Applied To"
+        "applied_to": "Applied To",
+        "request_suggestion_date":"Request suggestion date",
+        "requested_suggested_date":"Requested Suggested Date ",
+        "show_suggested_dates":"Show suggested dates",
+        "suggestion_date_request":"Suggestion Date Request",
+        "suggest_date":"Suggest Date",
+        "pending_suggestion_date":"Pending Suggestion Date",
+        "cancel_interviewer_confirmation_message":"Are you sure want to cancel this interviewer?",
+        "suggested_dates":"Suggested Dates"
     }
 }

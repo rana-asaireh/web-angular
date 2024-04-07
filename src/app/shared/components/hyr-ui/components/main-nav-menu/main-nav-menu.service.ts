@@ -109,6 +109,13 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
 							{
+								title: 'talent_acquisition.suggestion_date_request',
+								link: '/admin/man-power-plan/interviews/suggestion-date-request',
+								hasPermission:
+									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
+							},
+							{
 								title: 'fields_list.completed_interviews',
 								link: `/admin/man-power-plan/interviews/${INTERVIEW_TYPES.COMPLETED}`,
 								hasPermission:
@@ -157,6 +164,13 @@ export class MainNavMenuService {
 								title: 'fields_list.offers_shared_with_candidates',
 								link: '/admin/man-power-plan/shared-offers/with-candidates',
 								hasPermission: true,
+							},
+							{
+								title: 'talent_acquisition.suggestion_date_request',
+								link: '/admin/man-power-plan/shared-offers/suggestion-date-request',
+								hasPermission:
+									this.currentUserService.isSuperAdmin() ||
+									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
 						],
 					},

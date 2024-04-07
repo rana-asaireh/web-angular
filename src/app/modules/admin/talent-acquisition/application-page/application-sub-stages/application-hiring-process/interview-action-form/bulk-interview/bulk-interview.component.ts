@@ -15,7 +15,7 @@ import { UsersService } from 'src/app/modules/admin/users/services/users.service
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Applicant } from '@shared/models/applicant';
 import { Timezone } from '@shared/models/timezones.model';
-import { Interviewer, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
+import { Interviewer, InterviewerPayload, InterviewGETModel, SuggestedDate } from '@shared/models/interview.model';
 import { TranslateService } from '@ngx-translate/core';
 import { fromNgbDateToDate, generateDateObject, getDateString } from '@shared/utilities/dates';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -48,6 +48,7 @@ import { RescheduleInterviewRequestModalComponent } from '../reschedule-intervie
 import { InterviewListHistoryModalComponent } from '../interview-list-history-modal/interview-list-history-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
+import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -238,6 +239,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		if (this.websiteSettings.interview_evaluation_approval_enabled) {
 			this.loadApprovers();
 		}
+		this.websiteSettings.enable_interviewer_suggested_date = true;
 	}
 
 	loadApprovers(): void {
@@ -390,6 +392,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				multiple: true,
 				isSearchable: true,
 				isDisabled: !this.editableMode,
+				isWithCancelSelectedItemConfirmation: true,
+				cancelConfirmationMessage: 'talent_acquisition.cancel_interviewer_confirmation_message',
 			},
 			validation: {
 				required: true,
@@ -857,6 +861,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			`evaluationForm${currentInterviewers[index]}`,
 			new FormControl(event.event.id),
 		);
+		if (this.websiteSettings.enable_interviewer_suggested_date) {
+			this.generateInterviewers();
+		}
 	}
 
 	interviewersDropdownChanged(): void {
@@ -918,6 +925,23 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				this.interviewersLabels.push(interviewerObject.value);
 			}
 		});
+		if (this.websiteSettings.enable_interviewer_suggested_date) {
+			this.generateInterviewers();
+		}
+	}
+
+	generateInterviewers(): InterviewerPayload[] {
+		const interviewers: InterviewerPayload[] = [];
+		const formValue = this.interviewForm.value;
+		formValue.interviewers.forEach((interviewer: string) => {
+			interviewers.push({
+				interviewer,
+				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
+				listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
+				...(this.websiteSettings.enable_interviewer_suggested_date ? {} : {}),
+			});
+		});
+		return interviewers;
 	}
 
 	interviewListenerChanged($event: any, index: number): void {
@@ -925,6 +949,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		$event.event?.control?.value
 			? (evaluationFormControl?.disable(), evaluationFormControl?.patchValue(undefined))
 			: (evaluationFormControl?.enable(), evaluationFormControl?.reset());
+		if (this.websiteSettings.enable_interviewer_suggested_date) {
+			this.generateInterviewers();
+		}
 	}
 
 	loadLocations(name = ''): Observable<LocationList> {
@@ -961,15 +988,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		}
 		if (this.interviewForm.valid) {
 			const formValue = this.interviewForm.value;
-			const interviewers: { interviewer: string; evaluation_form: string; listener: boolean }[] = [];
-			formValue.interviewers.forEach((interviewer: string) => {
-				interviewers.push({
-					interviewer,
-					evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
-					listener: !!formValue?.evaluationForms?.[`listener${interviewer}`],
-				});
-			});
-			formValue.interviewers = interviewers;
+			formValue.interviewers = this.generateInterviewers();
 			this.modal.close(formValue);
 		}
 	}
@@ -1045,4 +1064,13 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.isSubmitButtonShown = false;
 		modalReference.componentInstance.body = reason;
 	}
+
+	openSuggestedDatesModal(): void {
+		const modal = this.modalService.open(InterviewerSuggestedDatesModalComponent, {
+			centered: true,
+		});
+		modal.componentInstance.suggestedDates = this.activeInterview?.reschedule_suggestions;
+	}
+
+	requestSuggestionDate(): void {}
 }

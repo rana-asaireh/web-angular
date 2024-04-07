@@ -170,27 +170,45 @@
 						<span>{{ 'interview.no_interviewers_selected' | translate }}</span>
 					</p>
 					<div
-						class="d-flex align-items-end w-100 mb-3 px-0 gap-2 flex-wrap flex-md-nowrap"
+						class="d-flex align-items-end w-100 mb-3 px-0 flex-wrap flex-md-nowrap mx-n1"
+						[ngClass]="[websiteSettings?.enable_interviewer_suggested_date ? 'row-cols-3' : 'row-cols-2']"
 						*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 					>
-						<div class="d-flex flex-column w-50 bg-gray-600 p-2 rounded-lg col-12 col-md-6 px-0">
-							<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
-							<hyr-dynamic-input-painter
-								[inputData]="interviewListenersFormInputs[i]"
-								[formGroup]="evaluationFromGroup"
-								(checkboxUpdated)="interviewListenerChanged($event, i)"
-								[disabled]="!editableMode"
-							></hyr-dynamic-input-painter>
+						<div class="px-1">
+							<div class="d-flex flex-column bg-gray-600 p-2 rounded-lg">
+								<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
+								<hyr-dynamic-input-painter
+									[inputData]="interviewListenersFormInputs[i]"
+									[formGroup]="evaluationFromGroup"
+									(checkboxUpdated)="interviewListenerChanged($event, i)"
+									[disabled]="!editableMode"
+								></hyr-dynamic-input-painter>
+							</div>
 						</div>
 						<hyr-dynamic-input-painter
 							[inputData]="evaluationFormInput"
 							[formGroup]="evaluationFromGroup"
-							class="w-100"
 							(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
 							(dropDownSearch)="searchEvaluationForms($event)"
 							[disabled]="!editableMode"
 							size="md"
+							class="px-1"
 						></hyr-dynamic-input-painter>
+						<div class="px-1" *ngIf="websiteSettings?.enable_interviewer_suggested_date">
+							<hyr-button
+								*ngIf="true"
+								[label]="
+									true
+										? 'talent_acquisition.show_suggested_dates'
+										: 'talent_acquisition.request_suggestion_date'
+								"
+								[disabled]="isLoading"
+								(clicked)="true ? openSuggestedDatesModal() : requestSuggestionDate()"
+							></hyr-button>
+							<div class="text-warning font-weight-bold fs-14 py-2">
+								{{ 'talent_acquisition.requested_suggested_date' | translate }}
+							</div>
+						</div>
 					</div>
 				</div>
 				<div

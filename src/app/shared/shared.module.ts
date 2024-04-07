@@ -161,6 +161,7 @@ import { PictureModalComponent } from './components/picture-modal/picture-modal.
 import { JobPostNumberComponent } from './components/hyr-ui/components/job-post-number/job-post-number.component';
 import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loader-spinner.component';
 import { CapitalizeFirstLetterPipe } from './pipes/capitalize-first-letter.pipe';
+import { SelectSuggestedDatesComponent } from './components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -314,7 +315,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, SelectSuggestedDatesComponent],
 	imports: [
 		CommonModule,
 		FormsModule,

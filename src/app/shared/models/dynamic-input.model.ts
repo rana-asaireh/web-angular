@@ -127,6 +127,7 @@ export interface DynamicInputConfigs {
 	isWithClearAfterSelect?: boolean;
 	asButton?: boolean;
 	custom_error_msg?: string[];
+	isWithCancelSelectedItemConfirmation?: boolean;
 }
 
 export interface Validations {

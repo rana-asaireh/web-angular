@@ -94,6 +94,7 @@ import { SettingsV2Module } from '@v2/settings-v2/settings-v2.module';
 import { ApplicationTeamFeedsModalComponent } from './application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { SuggestedCandidateCardComponent } from './suggested-candidates/suggested-candidate-card/suggested-candidate-card.component';
 import { ApplicantCardTagsComponent } from './stages/applicant-card/applicant-card-tags/applicant-card-tags.component';
+import { InterviewerSuggestedDatesModalComponent } from './application-page/application-sub-stages/application-hiring-process/interview-action-form/interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 
 const declarations = [
 	StagesListComponent,
@@ -182,6 +183,7 @@ const declarations = [
 		ApplicationTeamFeedsModalComponent,
 		SuggestedCandidateCardComponent,
 		ApplicantCardTagsComponent,
+		InterviewerSuggestedDatesModalComponent,
 	],
 	imports: [
 		CommonModule,
