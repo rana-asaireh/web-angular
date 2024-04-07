@@ -44,7 +44,7 @@ export class EditorFormComponent implements OnInit, OnChanges {
 	@Output() formSubmitted = new EventEmitter<any>();
 	@Output() previewEmailClicked = new EventEmitter<AlertTemplate>();
 	@Input() selectedLanguage!: string;
-	@Input() bgActionButton!: string;
+	@Input() backgroundColorButton!: string;
 	@Output() selectedLanguageChange = new EventEmitter<string>();
 	isDelayShown?: Boolean;
 	editorContent = '';
@@ -189,11 +189,11 @@ export class EditorFormComponent implements OnInit, OnChanges {
 			(this.alertType === ALERT_TYPE.NOTIFICATION
 				? this.templateData.notification_translations?.[this.selectedLanguage]?.notification_content || ''
 				: (this.editorContent = this.templateData?.translations?.[this.selectedLanguage]?.content || '')) || '';
-		if (this.editorContent.includes('primary_color') && this.bgActionButton) {
+		if (this.editorContent.includes('primary_color') && this.backgroundColorButton) {
 			this.editorContent = replaceAllTemplateVariablesOccurrences(
 				this.editorContent,
 				'${primary_color}',
-				this.bgActionButton,
+				this.backgroundColorButton,
 			);
 		}
 		this.emailTemplateVariables = this.templateData.email_variables.map((variable: string) => {

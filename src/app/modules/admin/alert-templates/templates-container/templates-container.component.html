@@ -65,7 +65,7 @@
 							[(selectedLanguage)]="selectedLanguage"
 							[canResetTemplate]="canResetAllEmailsTemplate && !isCustomTemplates"
 							[formGroup]="formGroup"
-							[bgActionButton]="primary_color"
+							[backgroundColorButton]="primary_color"
 							(previewEmailClicked)="preview($event)"
 							(formSubmitted)="submitAlertTemplate($event)"
 						>
@@ -100,7 +100,7 @@
 							[formGroup]="formGroup"
 							(formSubmitted)="submitAlertTemplate($event, ALERT_TYPE.NOTIFICATION)"
 							[alertType]="ALERT_TYPE.NOTIFICATION"
-							[bgActionButton]="this.primary_color"
+							[backgroundColorButton]="primary_color"
 						>
 						</hyr-alerts-center-editor-form>
 					</ng-template>
