@@ -17,7 +17,7 @@ export class DashboardGuard implements CanActivate {
 			this.currentUserService.isSiteEmployer() ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
 			this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS) ||
-			Object.values(this.currentUserService.getUserDashboardPermissions())?.some(permission => permission)
+			this.currentUserService.haveDashboardPermissions()
 		) {
 			return true;
 		}

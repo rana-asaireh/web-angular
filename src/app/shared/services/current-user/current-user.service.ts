@@ -307,7 +307,7 @@ export class CurrentUserService {
 					this.isSiteManager() ||
 					this.isSiteEmployer() ||
 					this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					Object.values(this.getUserDashboardPermissions()).some(permission => permission)
+					this.haveDashboardPermissions()
 				) {
 					if (switchToClassicUi) {
 						return 'admin/dashboard';
@@ -432,65 +432,99 @@ export class CurrentUserService {
 		);
 	}
 
-	getUserDashboardPermissions(): { [key: string]: boolean } {
+	getUserDashboardAnalyticsPermissions(): { [key: string]: boolean } {
 		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
 		return {
 			[ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_ADVANCED_FILTER) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_APPLICATION_STATS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_APPLICATION_STATS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVITIES]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_ACTIVITIES) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_APPLICANTS_ANALYSIS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_APPLICANTS_ANALYSIS) || seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_APPLICATIONS_DETAILS]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_APPLICATIONS_DETAILS) ||
-				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_JOB_VIEWS]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_JOB_VIEWS) ||
-				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_JOB_APPLICATION]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_JOB_APPLICATION) ||
-				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_APPLICATION_RATIO]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_APPLICATION_RATIO) ||
-				seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_MAP]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_MAP) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_REQUISITION]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_TOTAL_NO_OF_REQUISITION) ||
+			[ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS) ||
 				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISH_JOBS]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_PUBLISH_JOBS) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_TOP_KEYWORD_SEARCHES_RUN]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_TOP_KEYWORD_SEARCHES_RUN) ||
+			[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_FUNNEL) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS) ||
 				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_CANDIDATE_SEARCHES_RUN]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_CANDIDATE_SEARCHES_RUN) ||
+			[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_METRICS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_RECRUITMENT_CONVERSIONS) ||
 				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_DELAYED_VACANCIES]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_DELAYED_VACANCIES) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_VIEWS_JOB_POST]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_VIEWS_JOB_POST) ||
-				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_APPLICANT_JOB_POST]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_APPLICANT_JOB_POST) ||
-				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_JOB_POSTING]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOB_POSTING) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_APPLICATIONS]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOBS_APPLICATIONS) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_APPLICATIONS_DATA_ANALYST]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_APPLICATIONS_DATA_ANALYST) ||
-				seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_FUNNEL_ANALYTICS]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_FUNNEL_ANALYTICS) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_COST_HIRE]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_COST_HIRE) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_DAYS_TO_HIRE]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_DAYS_TO_HIRE) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_HIRING_SOURCE]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_HIRING_SOURCE) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_HIRING_TYPE]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_HIRING_TYPE) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_SOON_TO_EXPIRE_JOBS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_RECENTLY_ADDED_JOBS) || seeAllDashboardSectionsPermission,
 		};
+	}
+
+	getUserDashboardRequistionPermissions(): { [key: string]: boolean } {
+		const seeAllDashboardSectionsPermission = this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW);
+		return {
+			[ADMIN_ROLES.DASHBOARD_VIEW_BUDGETED_VACANCIES]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_BUDGETED_VACANCIES) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_TIME_TO_APPROVE_REQUISITION]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_AVERAGE_TIME_TO_APPROVE_REQUISITION) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_REQUESTED_VACANCIES]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_REQUESTED_VACANCIES) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_AND_REQUISITION_TIME_CALCULATION]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOBS_AND_REQUISITION_TIME_CALCULATION) ||
+				seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOB_REQUISITION_BREAKDOWN) ||
+				seeAllDashboardSectionsPermission,
+		};
+	}
+
+	getUserDashboardPermissions(): { [key: string]: boolean } {
+		const permissions: { [key: string]: boolean } = {
+			...this.getUserDashboardAnalyticsPermissions(),
+			...this.getUserDashboardRequistionPermissions(),
+		};
+		permissions.viewjobVacancyStats =
+			permissions[ADMIN_ROLES.DASHBOARD_VIEW_EXPIRED_JOBS_STATUS_AND_CANDIDATE_SEARCHES] ||
+			permissions[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVE_VACANCIES_BREAKDOWN_AND_VACANCY_ANALYSIS] ||
+			permissions[ADMIN_ROLES.DASHBOARD_VIEW_PUBLISHED_JOBS_BREAKDOWN_AND_ACTIVE_JOBS_AGEING];
+		permissions.viewJobsByCountriesAndCities =
+			permissions[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_BY_COUNTRIES_AND_CITIES] ||
+			permissions[ADMIN_ROLES.DASHBOARD_VIEW_ACTIVITIES];
+
+		return permissions;
+	}
+
+	haveDashboardPermissions(): boolean {
+		return Object.values(this.getUserDashboardPermissions()).some(permission => permission);
+	}
+
+	haveDashboardAnalyticsPermissions(): boolean {
+		return Object.values(this.getUserDashboardAnalyticsPermissions()).some(permission => permission);
+	}
+
+	haveDashboardRequisitionPermissions(): boolean {
+		return Object.values(this.getUserDashboardRequistionPermissions()).some(permission => permission);
 	}
 }
