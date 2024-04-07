@@ -50,6 +50,7 @@ export interface DynamicInput {
 }
 
 export interface DynamicInputConfigs {
+	prefix?: string;
 	mainHint?: string;
 	hideTopLabel?: boolean;
 	classes?: string;
@@ -143,7 +144,7 @@ export interface Validations {
 	isInteger?: boolean;
 	isPassword?: boolean;
 	maxNumberLength?: number;
-	number_of_characters?: number;
+	textLength?: number;
 	max_date?: string;
 }
 

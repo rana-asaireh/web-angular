@@ -1,5 +1,17 @@
+@import 'variables.scss';
+
 :host-context([dir='ltr']) {
 	.capitalize-first-letter:first-letter {
 		text-transform: capitalize;
 	}
+}
+
+.input-group-with-prefix {
+	.input-group-prepend > .input-group-text {
+		background-color: #f2f3f9;
+	}
+}
+
+.prefix-height {
+	height: $input-lg;
 }

@@ -37,6 +37,25 @@
 						<div *ngIf="formGroup.value.isEmail">
 							<hyr-form-input [form]="formGroup" [input]="isUnique"></hyr-form-input>
 						</div>
+						<div>
+							<hyr-form-input
+								[form]="formGroup"
+								[input]="numberOfCharactersCheckbox"
+								(checkboxUpdated)="numberOfCharactersCheckboxUpdated($event)"
+							></hyr-form-input>
+						</div>
+						<div class="d-flex flex gap-2 w-100">
+							<hyr-dynamic-input-painter
+								*ngIf="!formGroup.value?.isFloat"
+								[formGroup]="formGroup"
+								[inputData]="prefix"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								*ngIf="formGroup.value?.numberOfCharactersCheckbox"
+								[formGroup]="formGroup"
+								[inputData]="numberOfCharacters"
+							></hyr-dynamic-input-painter>
+						</div>
 						<div *ngIf="!formGroup.value.isFloat">
 							<hyr-dynamic-input-painter
 								[inputData]="pattern"
@@ -56,11 +75,6 @@
 							[form]="formGroup"
 							[input]="inputLength"
 							(checkboxUpdated)="inputLengthUpdated($event)"
-						></hyr-form-input>
-						<hyr-form-input
-							[form]="formGroup"
-							[input]="numberOfCharactersCheckbox"
-							(checkboxUpdated)="numberOfCharactersCheckboxUpdated($event)"
 						></hyr-form-input>
 						<hyr-slider-range
 							*ngIf="formGroup.value?.inputLength"
@@ -83,11 +97,6 @@
 								(textBoxChange)="maxValueChanges($event)"
 								[input]="max"
 							></hyr-form-input>
-							<hyr-dynamic-input-painter
-								*ngIf="formGroup.value?.numberOfCharactersCheckbox"
-								[formGroup]="formGroup"
-								[inputData]="numberOfCharacters"
-							></hyr-dynamic-input-painter>
 						</div>
 					</div>
 
