@@ -141,8 +141,7 @@ export class JobsSharedOffersItemV2Component implements OnInit {
 
 	generatereasonMessage(): void {
 		if (this.rejectedApprover && !this.isSharedWithCandidate) {
-			const i = this.rejectedApprover.reason.search('reason') + 7;
-			this.reasonMessage = this.rejectedApprover.reason.slice(i);
+			this.reasonMessage = this.rejectedApprover.reason;
 		}
 
 		if (this.isCandidateStatusRejected && this.isSharedWithCandidate) {
