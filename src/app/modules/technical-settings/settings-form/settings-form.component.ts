@@ -762,8 +762,8 @@ export class SettingsFormComponent implements OnInit {
 	};
 
 	enableInterviewerSuggestedDate: DynamicInput = {
-		key: 'enable_interviewer_suggested_date',
-		label: 'technical_settings.enable_interviewer_suggested_date',
+		key: 'enable_interviewer_suggested_dates',
+		label: 'technical_settings.enable_interviewer_suggested_dates',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {
@@ -1469,7 +1469,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_refill_enabled = websiteSettings.evaluation_form_refill_enabled;
 			formValue.ai_powered_cv_download = websiteSettings.ai_powered_cv_download;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
-			formValue.enable_interviewer_suggested_date = websiteSettings.enable_interviewer_suggested_date;
+			formValue.enable_interviewer_suggested_dates = websiteSettings.enable_interviewer_suggested_dates;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
@@ -1821,7 +1821,7 @@ export class SettingsFormComponent implements OnInit {
 					!!this.formGroup.value.interview_evaluation_approval_enabled &&
 					!!this.formGroup.value.evaluation_form_refill_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
-				enable_interviewer_suggested_date: !!this.formGroup.value.enable_interviewer_suggested_date,
+				enable_interviewer_suggested_dates: !!this.formGroup.value.enable_interviewer_suggested_dates,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',

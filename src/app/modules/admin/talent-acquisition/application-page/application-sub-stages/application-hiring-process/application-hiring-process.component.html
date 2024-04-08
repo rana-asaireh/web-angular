@@ -39,6 +39,7 @@
 
 	<hyr-bulk-interview
 		*ngIf="isInterviewActionVisible && !hasActiveInterview"
+		[applicationId]="applicationId"
 		[application]="application"
 		[stageToView]="stageToView"
 		[interviewForm]="interviewForm"

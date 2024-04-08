@@ -24,7 +24,12 @@ import { JobCity } from '@shared/models/agency-shared-jobs.model';
 import { TranslateService } from '@ngx-translate/core';
 import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.model';
 import { Comment } from '@shared/models/team-feeds.model';
-import { InterviewGETModel } from '@shared/models/interview.model';
+import {
+	InterviewGETModel,
+	InterviewerPayload,
+	InterviewerSuggestedDate,
+	interviewerSuggestedDatesList,
+} from '@shared/models/interview.model';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { ALL_OPTIONS_ID } from '@shared/constants/general';
 import { APPLICATION_STAGES } from '@shared/constants/stages';
@@ -887,6 +892,69 @@ export class TalentAcquisitionService {
 	getExportableFieldsList({ job_id }: { job_id: string }): Observable<ExportableFieldsType> {
 		return this.http.get<ExportableFieldsType>(
 			apiPaths.admin.talentAcquisition.getExportableFieldsList.replace('{jobPostId}', job_id),
+		);
+	}
+
+	saveInterviewers({
+		applicationId,
+		interviewers,
+	}: {
+		applicationId: string;
+		interviewers: InterviewerPayload[];
+	}): Observable<Object> {
+		return this.http.post(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveInterviewers.replace(
+				'{application_id}',
+				applicationId,
+			),
+			{ interviewers },
+		);
+	}
+
+	requestSuggestedDate({
+		applicationId,
+		interviewer,
+	}: {
+		applicationId: string;
+		interviewer: string;
+	}): Observable<object> {
+		return this.http.post(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
+				'{application_id}',
+				applicationId,
+			),
+			{ interviewer },
+		);
+	}
+
+	getInterviewersSuggestedDates({
+		applicationId,
+	}: {
+		applicationId: string;
+	}): Observable<interviewerSuggestedDatesList> {
+		return this.http.get<interviewerSuggestedDatesList>(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.getInterviewersSuggestedDates.replace(
+				'{application_id}',
+				applicationId,
+			),
+		);
+	}
+
+	saveSuggestedDates({
+		application,
+		interviewerId,
+		suggestedDates,
+	}: {
+		application: string;
+		interviewerId: string;
+		suggestedDates: InterviewerSuggestedDate;
+	}): Observable<object> {
+		return this.http.post(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveSuggestedDates.replace(
+				'{application_id}',
+				application,
+			),
+			{ interviewerId, suggestedDates },
 		);
 	}
 }

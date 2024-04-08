@@ -84,6 +84,7 @@ import { SelectedDates } from '@shared/models/dynamic-input.model';
 	styleUrls: ['./application-hiring-process.component.scss'],
 })
 export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
+	@Input() applicationId = '';
 	@Input() stageToView: Stage | undefined;
 	@Input() application!: Applicant;
 	@Input() jobPost!: JobPostGETModel;

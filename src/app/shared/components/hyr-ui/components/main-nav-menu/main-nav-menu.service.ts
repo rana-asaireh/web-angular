@@ -165,13 +165,6 @@ export class MainNavMenuService {
 								link: '/admin/man-power-plan/shared-offers/with-candidates',
 								hasPermission: true,
 							},
-							{
-								title: 'talent_acquisition.suggestion_date_request',
-								link: '/admin/man-power-plan/shared-offers/suggestion-date-request',
-								hasPermission:
-									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
-							},
 						],
 					},
 					{

@@ -30,7 +30,13 @@ const routes: Routes = [
 			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component },
 			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component },
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
+			{
+				path: 'interviews/suggestion-date-request',
+				component: SuggestionDateRequestListComponent,
+				canActivate: [SuggestionDateRequestGuard],
+			},
 			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
+
 			{
 				path: 'shared-profiles',
 				component: SharedProfileV2Component,
@@ -46,11 +52,6 @@ const routes: Routes = [
 					{
 						path: 'with-candidates',
 						component: JobsSharedOffersListV2Component,
-					},
-					{
-						path: 'suggestion-date-request',
-						component: SuggestionDateRequestListComponent,
-						canActivate: [SuggestionDateRequestGuard],
 					},
 				],
 			},

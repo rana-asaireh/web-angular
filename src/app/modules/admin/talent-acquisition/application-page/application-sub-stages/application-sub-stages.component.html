@@ -20,6 +20,7 @@
 			<ng-template ngbNavContent>
 				<hyr-application-hiring-process
 					*ngIf="application && jobPost && stages"
+					[applicationId]="applicationId"
 					[application]="application"
 					[stages]="stages"
 					[jobPost]="jobPost"

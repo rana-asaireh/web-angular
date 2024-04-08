@@ -138,3 +138,10 @@ export interface InterviewerPayload {
 	interviewer: string;
 	listener: boolean;
 }
+export type InterviewerSuggestedDate = { date: Date; timezone: string }[];
+type interviewerSuggestedDatesItem = InterviewerPayload &
+	Admin & {
+		status: string;
+		suggested_dates: InterviewerSuggestedDate[];
+	};
+export type interviewerSuggestedDatesList = interviewerSuggestedDatesItem[];

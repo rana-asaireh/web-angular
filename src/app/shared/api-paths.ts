@@ -553,6 +553,12 @@ export const apiPaths = {
 			exportSharedOffer: `${environment.apiPath}/job-offer/export-shared-offer`,
 			exportInterviews: `${environment.apiPath}/interviews/export-interviews`,
 			getExportableFieldsList: `${environment.apiPath}/job-post/{jobPostId}/exportable-fields`,
+			interviewerSuggestedDates: {
+				saveInterviewers: `${environment.apiPath}/interviews/{job_application}/save-interviewers`,
+				requestSuggestedDate: `${environment.apiPath}/interviews/{job_application}/request-suggested-date`,
+				getInterviewersSuggestedDates: `${environment.apiPath}/interviews/{job_application}/interviewers-suggested-dates`,
+				saveSuggestedDates: `${environment.apiPath}/interviews/{job_application}/save-suggested-dates`,
+			},
 		},
 		jobPosting: {
 			createWithBasicDetails: `${environment.apiPath}/job-post/basic-details`,
