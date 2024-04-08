@@ -10,6 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { InactivityService } from '@shared/services/inactivity.service';
 import { apiPaths } from '@shared/api-paths';
 import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
+import { BackButtonService } from '@shared/components/back/back.service';
 
 @Component({
 	selector: 'hyr-root',
@@ -29,6 +30,7 @@ export class AppComponent implements OnInit {
 		private toolTipConfig: NgbTooltipConfig,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private router: Router,
+		private backButtonService: BackButtonService,
 	) {}
 
 	ngOnInit(): void {
@@ -37,6 +39,7 @@ export class AppComponent implements OnInit {
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
 		this.loadSystemLanguages();
+		this.backButtonService.generatePreviousUrl();
 	}
 
 	readLanguageFromUrl(): void {
