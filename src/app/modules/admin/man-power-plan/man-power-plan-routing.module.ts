@@ -31,7 +31,7 @@ const routes: Routes = [
 			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component },
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
 			{
-				path: 'interviews/suggestion-date-request',
+				path: 'interviews/suggested-dates-request',
 				component: SuggestionDateRequestListComponent,
 				canActivate: [SuggestionDateRequestGuard],
 			},

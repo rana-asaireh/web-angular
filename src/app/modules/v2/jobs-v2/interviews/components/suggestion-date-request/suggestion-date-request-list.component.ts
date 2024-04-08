@@ -9,6 +9,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { suggestionDateRequestListSchema } from '@v2/search/schemas/suggestion-date-request-List-schema';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-suggestion-date-request-list',
@@ -39,27 +40,25 @@ export class SuggestionDateRequestListComponent implements OnInit {
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
 			this.loadSuggestionDateRequestList();
 		});
-
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	loadSuggestionDateRequestList(): void {
 		this.isLoading = true;
 		this.talentAcquisitionService
-			.getInterviews({
-				...this.route.snapshot.queryParams,
-				status: 'scheduled',
-			})
-			.subscribe((data: any) => {
-				this.searchData = data;
-				this.filtersV2Service.allAggregations = data?.all_aggregations;
-				this.suggestionDateRequestList = this.filtersV2Service.formatElasticHits(data.hits);
+			.getInterviewersSuggestedDatesList(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.queryParams,
+				}),
+			)
+			.subscribe(data => {
+				this.suggestionDateRequestList = data;
+				this.noResultsFound = !data.docs.length;
 				this.paginationService.setPagination(
-					this.paginationService.pagination?.page,
-					data?.hits?.total?.value,
-					this.paginationService.pagination.pageSize,
+					this.paginationService.pagination.page,
+					data.totalDocs,
+					data.limit,
 				);
-				this.noResultsFound = !data?.hits?.hits?.length;
 			});
 	}
 

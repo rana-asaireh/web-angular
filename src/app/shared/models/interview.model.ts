@@ -139,9 +139,14 @@ export interface InterviewerPayload {
 	listener: boolean;
 }
 export type InterviewerSuggestedDate = { date: Date; timezone: string }[];
-type interviewerSuggestedDatesItem = InterviewerPayload &
-	Admin & {
-		status: string;
-		suggested_dates: InterviewerSuggestedDate[];
+type interviewerSuggestedDatesItem = {
+	interviewer: Admin;
+	status: number;
+	suggested_dates: InterviewerSuggestedDate[];
+	listener: boolean;
+	evaluation_form: {
+		_id: string;
+		name: string;
 	};
+};
 export type interviewerSuggestedDatesList = interviewerSuggestedDatesItem[];

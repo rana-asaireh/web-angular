@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+	ChangeDetectorRef,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -39,7 +48,7 @@ import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
-import { SVG_PATH, TIME_ZONES, URL_REGEX } from '@shared/constants/general';
+import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS, SVG_PATH, TIME_ZONES, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -195,7 +204,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	calculatedAverageScore = 0;
 	scoreFullMark = 5;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
-
+	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS;
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -210,6 +219,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
+		private ref: ChangeDetectorRef,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -638,24 +648,41 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	prepareInterviewers(): void {
 		const evaluationFormInputs: DynamicInput[] = [];
 		const interviewListenersFormInputs: DynamicInput[] = [];
-
+		const selectedInterviewers: string[] = [];
 		this.interviewersSuggestedDatesList?.forEach(interviewerSuggestedDatesItem => {
+			selectedInterviewers.push(interviewerSuggestedDatesItem.interviewer._id);
 			evaluationFormInputs.push(
 				this.generateEvaluationFormInput({
-					interviewerId: interviewerSuggestedDatesItem._id,
+					interviewerId: interviewerSuggestedDatesItem.interviewer._id,
 					isDisabled: interviewerSuggestedDatesItem.listener,
-					value: interviewerSuggestedDatesItem.evaluation_form,
+					value: interviewerSuggestedDatesItem.evaluation_form?._id || '',
 				}),
 			);
 			interviewListenersFormInputs.push(
 				this.generateInterviewListenerinput({
-					interviewerId: interviewerSuggestedDatesItem._id,
+					interviewerId: interviewerSuggestedDatesItem.interviewer._id,
 					value: interviewerSuggestedDatesItem.listener,
 				}),
 			);
 		});
 		this.evaluationFormInputs = [...evaluationFormInputs];
 		this.interviewListenersFormInputs = [...interviewListenersFormInputs];
+		this.ref.detectChanges();
+		this.patchInterviewersValues({ selectedInterviewers });
+	}
+
+	patchInterviewersValues({ selectedInterviewers }: { selectedInterviewers: string[] }): void {
+		this.interviewForm.patchValue({ interviewers: selectedInterviewers });
+		this.evaluationFormInputs.forEach(input => {
+			const evaluationFormControl = this.evaluationFormsFormGroup.get(input?.key);
+			if (input.value && evaluationFormControl) {
+				evaluationFormControl?.patchValue(input?.value);
+			}
+		});
+		this.interviewListenersFormInputs.forEach(input => {
+			const evaluationFormControl = this.evaluationFormsFormGroup.get(input?.key);
+			evaluationFormControl?.patchValue(input?.value);
+		});
 	}
 
 	get evaluationFromGroup(): FormGroup {
@@ -986,7 +1013,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	generateInterviewers(): InterviewerPayload[] {
 		const interviewers: InterviewerPayload[] = [];
 		const formValue = this.interviewForm.value;
-		formValue.interviewers.forEach((interviewer: string) => {
+		formValue?.interviewers?.forEach((interviewer: string) => {
 			interviewers.push({
 				interviewer,
 				evaluation_form: formValue?.evaluationForms?.[`evaluationForm${interviewer}`],
@@ -997,10 +1024,14 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	saveInterviewers(): void {
-		this.talentAcquisitionService.saveInterviewers({
-			interviewers: this.generateInterviewers(),
-			applicationId: this.applicationId,
-		});
+		this.talentAcquisitionService
+			.saveInterviewers({
+				interviewers: this.generateInterviewers(),
+				applicationId: this.applicationId,
+			})
+			.subscribe(data => {
+				this.interviewersSuggestedDatesList = data;
+			});
 	}
 
 	interviewListenerChanged($event: any, index: number): void {
@@ -1125,14 +1156,14 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		modalReference.componentInstance.body = reason;
 	}
 
-	openSuggestedDatesModal(): void {
+	openSuggestedDatesModal({ index }: { index: number }): void {
 		const modal = this.modalService.open(InterviewerSuggestedDatesModalComponent, {
 			centered: true,
 		});
-		modal.componentInstance.suggestedDates = this.activeInterview?.reschedule_suggestions;
+		modal.componentInstance.suggestedDates = this.interviewersSuggestedDatesList?.[index]?.suggested_dates;
 	}
 
-	requestSuggestednDate(): void {
+	requestSuggestednDate({ index }: { index: number }): void {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.header = this.translateService.instant(
@@ -1143,7 +1174,14 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		);
 		modalReference.result.then(data => {
 			if (data) {
-				console.log(data);
+				this.talentAcquisitionService
+					.requestSuggestedDate({
+						interviewer: this.interviewersSuggestedDatesList?.[index]?.interviewer._id,
+						applicationId: this.applicationId,
+					})
+					.subscribe(() => {
+						this.interviewersSuggestedDatesList[index].status = 2;
+					});
 			}
 		});
 	}

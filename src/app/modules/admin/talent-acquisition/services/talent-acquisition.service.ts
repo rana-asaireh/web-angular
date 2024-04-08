@@ -26,6 +26,7 @@ import { DownloadProcessLogs, ProcessLog } from '@shared/models/process-logs.mod
 import { Comment } from '@shared/models/team-feeds.model';
 import {
 	InterviewGETModel,
+	InterviewGETModelPaginated,
 	InterviewerPayload,
 	InterviewerSuggestedDate,
 	interviewerSuggestedDatesList,
@@ -901,8 +902,8 @@ export class TalentAcquisitionService {
 	}: {
 		applicationId: string;
 		interviewers: InterviewerPayload[];
-	}): Observable<Object> {
-		return this.http.post(
+	}): Observable<interviewerSuggestedDatesList> {
+		return this.http.put<interviewerSuggestedDatesList>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveInterviewers.replace(
 				'{application_id}',
 				applicationId,
@@ -918,7 +919,7 @@ export class TalentAcquisitionService {
 		applicationId: string;
 		interviewer: string;
 	}): Observable<object> {
-		return this.http.post(
+		return this.http.post<object>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
 				'{application_id}',
 				applicationId,
@@ -942,19 +943,24 @@ export class TalentAcquisitionService {
 
 	saveSuggestedDates({
 		application,
-		interviewerId,
-		suggestedDates,
+		suggested_dates,
 	}: {
 		application: string;
-		interviewerId: string;
-		suggestedDates: InterviewerSuggestedDate;
+		suggested_dates: InterviewerSuggestedDate;
 	}): Observable<object> {
-		return this.http.post(
+		return this.http.post<object>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveSuggestedDates.replace(
 				'{application_id}',
 				application,
 			),
-			{ interviewerId, suggestedDates },
+			{ suggested_dates },
+		);
+	}
+
+	getInterviewersSuggestedDatesList(params: HttpParams): Observable<InterviewGETModelPaginated> {
+		return this.http.get<InterviewGETModelPaginated>(
+			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.list,
+			{ params },
 		);
 	}
 }

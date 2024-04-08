@@ -623,8 +623,10 @@ export class InterviewItemComponent implements OnInit {
 
 	suggestDates(): void {
 		const modal = this.modalService.open(SelectSuggestedDatesComponent, {});
-		modal.componentInstance.submitClicked.subscribe((dates: { date: Date; timezone: string }[]) => {
-			console.log(dates);
+		modal.componentInstance.submitClicked.subscribe((suggested_dates: { date: Date; timezone: string }[]) => {
+			this.talentAcquisitionService
+				.saveSuggestedDates({ application: this.interview.job_application._id, suggested_dates })
+				.subscribe({});
 		});
 	}
 }

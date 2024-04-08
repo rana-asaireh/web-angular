@@ -776,7 +776,7 @@
         "request_suggested_dates":"طلب تواريخ مقترحة",
         "requested_suggested_dates":"تم طلب تواريخ مقترحة",
         "show_suggested_dates":"اظهار التواريخ المقترحة",
-        "suggestion_date_request":"طلب اقتراح للتاريخ",
+        "suggested_dates_request":"طلب اقتراح التواريخ",
         "suggest_date":"اقترح تاريخ",
         "pending_suggestion_date":"في انتظار تاريخ الاقتراح",
         "cancel_interviewer_confirmation_message":"هل أنت متأكد أنك تريد إلغاء هذا المقابل؟",

@@ -109,11 +109,12 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
 							{
-								title: 'talent_acquisition.suggestion_date_request',
-								link: '/admin/man-power-plan/interviews/suggestion-date-request',
+								title: 'talent_acquisition.suggested_dates_request',
+								link: '/admin/man-power-plan/interviews/suggested-dates-request',
 								hasPermission:
-									this.currentUserService.isSuperAdmin() ||
-									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
+									websiteSettings.enable_interviewer_suggested_dates &&
+									(this.currentUserService.isSuperAdmin() ||
+										this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key)),
 							},
 							{
 								title: 'fields_list.completed_interviews',
