@@ -1,0 +1,784 @@
+<style>
+	@font-face {
+		font-family: 'Bahnschrift';
+		src: url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.eot');
+		src: url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.eot?#iefix')
+				format('embedded-opentype'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.woff2') format('woff2'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.woff') format('woff'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift.ttf') format('truetype');
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
+	}
+	@font-face {
+		font-family: 'Bahnschrift';
+		src: url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.eot');
+		src: url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.eot?#iefix')
+				format('embedded-opentype'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.woff2') format('woff2'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.woff') format('woff'),
+			url('https://bloovo-internal-use.s3.me-south-1.amazonaws.com/fonts/Bahnschrift_1.ttf') format('truetype');
+		font-weight: normal;
+		font-style: normal;
+		font-display: swap;
+	}
+	.font-weight-light {
+		font-weight: 300 !important;
+	}
+	.letter-space {
+		letter-spacing: 1px;
+	}
+
+	/************ BASIC STYLES ***************/
+
+	body {
+		font-family: 'Bahnschrift', 'FS Albert Arabic Web', sans-serif !important;
+		text-align: inherit;
+		font-weight: normal;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	a {
+		text-decoration: none !important;
+	}
+	a.text-primary:hover,
+	a.text-primary:focus {
+		color: var(--primary) !important;
+	}
+	.line-h-32 {
+		line-height: 32px;
+	}
+	.line-h-50 {
+		line-height: 50px;
+	}
+	.line-h-normal {
+		line-height: 70px;
+	}
+	.btn:focus-visible {
+		outline: 0 !important;
+	}
+	.btn:focus {
+		-webkit-box-shadow: none !important;
+		box-shadow: none !important;
+	}
+	.btn:active {
+		-webkit-box-shadow: none;
+		box-shadow: none;
+		background-color: var(--primary) !important;
+		border-color: var(--primary) !important;
+	}
+	.small-job-card-list-container .col-md-6 .bg-white {
+		border: solid 1px #f1f1f1;
+		border-radius: 24px 24px 0px 0px;
+	}
+	.d-flex.flex-column.mb-3.col-md-6.mb-4 .bg-body {
+		background-color: #fff !important;
+		background-color: #ffffff !important;
+		border: solid 1px #f1f1f1;
+		border-top: none;
+		border-radius: 0px 0px 24px 24px;
+	}
+	.d-flex.flex-column.mb-3.col-md-6.mb-4 .bg-body button {
+		border-radius: 30px;
+		padding: 0px 20px;
+	}
+	.language-switch,
+	.menu-title {
+		min-height: 35px !important;
+		font-size: 14px;
+	}
+	.language-switch .gray-text {
+		color: #fff !important;
+	}
+	.language-switch .material-icons {
+		color: #fff !important;
+	}
+	.border-top {
+		border-top: 1px solid #f1f1f1 !important;
+	}
+	.menu-container {
+		min-height: auto !important;
+	}
+	.menu .gray-text {
+		color: #fff;
+	}
+	.top_nav {
+		padding: 20px 20px;
+		position: relative;
+		z-index: 99;
+	}
+	@media (max-width: 767px) {
+		.top_nav {
+			padding: 20px 0px;
+		}
+	}
+	.top_nav .btn-primary {
+		background: transparent !important;
+		border: none !important;
+		height: 40px;
+		min-width: 70px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #fff;
+		font-size: 14px;
+		border-radius: 6px;
+		text-transform: uppercase;
+	}
+	.top_nav .btn-primary:hover {
+		background: var(--primary) !important;
+		color: #fff !important;
+	}
+	.top_nav .btn-primary-outline {
+		border: 1px solid var(--primary);
+		background: var(--primary);
+		color: #fff;
+		height: 40px;
+		min-width: 120px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 14px;
+		border-radius: 6px;
+		text-transform: uppercase;
+	}
+	.top_nav .btn-primary-outline:hover {
+		color: var(--primary);
+		background: transparent !important;
+		border-color: var(--primary) !important;
+	}
+	.banner {
+		position: relative;
+	}
+	.banner .row {
+		min-height: 590px;
+	}
+	.banner .container-content {
+		z-index: 1;
+		position: relative;
+		background: transparent;
+	}
+	.rtl {
+		direction: rtl;
+	}
+	.bg-video-wrap {
+		top: 0;
+		position: absolute;
+		overflow: hidden;
+		width: 100%;
+		height: 590px;
+		background: url(https://careers.kabi.ai/api/files?fileKey=bg.webp) no-repeat center bottom/cover;
+	}
+	video {
+		min-width: 100%;
+		min-height: 590px;
+		z-index: 1;
+	}
+	.overlay-1 {
+		top: 0;
+		bottom: 0;
+		position: absolute;
+		overflow: hidden;
+		width: 100%;
+		height: 590px;
+		background: rgba(0, 0, 0, 0.7);
+	}
+	.overlay-2 {
+		top: 0;
+		bottom: 0;
+		position: absolute;
+		overflow: hidden;
+		width: 100%;
+		height: 590px;
+		background: rgb(0, 0, 0);
+		background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
+	}
+	.text-dark {
+		color: #000 !important;
+	}
+	.text-body {
+		color: rgba(0, 0, 0, 0.6) !important;
+	}
+	.logo-height {
+		height: 24px;
+	}
+	.career-growth {
+		background-image: url(https://careers.kabi.ai/api/files?fileKey=career-growth.webp);
+		width: 100%;
+		background-position: bottom;
+		background-size: cover;
+		background-repeat: no-repeat;
+	}
+	.bg-dark {
+		background: #000 !important;
+	}
+	.career-grid {
+		padding: 30px;
+		border-radius: 20px;
+		background-color: rgba(255, 255, 255, 0.1);
+		border: solid 1px rgba(255, 255, 255, 0.1);
+	}
+	.btn-view-openrole {
+		background-color: #3f9f78 !important;
+		border-color: #3f9f78 !important;
+	}
+	.btn-view-openrole:hover {
+		background-color: #49a982 !important;
+		border-color: #49a982 !important;
+	}
+	.ic-box {
+		width: 120px;
+		height: 120px;
+	}
+	.flex-auto {
+		flex: 0 0 auto;
+	}
+	.about .border-bottom {
+		border-color: #262626 !important;
+	}
+	.job-card {
+		background-color: #0f1011;
+		border-radius: 20px;
+		padding: 40px;
+		text-align: center;
+		min-height: 420px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.job-card .btn-primary {
+		background-color: #3f9f78 !important;
+		border-color: #3f9f78 !important;
+	}
+	.job-card .btn-primary:hover {
+		background-color: #49a982 !important;
+		border-color: #49a982 !important;
+	}
+	.btn-primary:not(:disabled):not(.disabled):active {
+		background-color: #3f9f78 !important;
+		border-color: #3f9f78 !important;
+	}
+	.job-container {
+		margin-left: 0px !important;
+		margin-right: 0px !important;
+	}
+	footer {
+		background-color: #201f1c;
+	}
+
+	footer ul li a {
+		color: var(--white);
+		font-size: 14px;
+	}
+
+	footer ul li a:hover {
+		color: var(--white);
+	}
+
+	footer span {
+		font-size: 14px;
+	}
+
+	footer .newsletter-box a {
+		background-color: var(--black);
+		color: #fff;
+		height: 44px;
+		border-radius: 6px;
+	}
+
+	footer .newsletter-box input {
+		border-radius: 6px;
+		border: none;
+		height: 44px;
+		padding: 0px 20px;
+	}
+
+	footer .social a {
+		color: var(--white);
+		font-size: 24px;
+	}
+
+	.copyright {
+		line-height: 22px;
+		font-size: 14px;
+	}
+
+	.gap-3 {
+		gap: 16px;
+	}
+
+	a:hover {
+		cursor: pointer;
+	}
+
+	.bg-black {
+		background-color: #000 !important;
+	}
+
+	.opacity-50 {
+		opacity: 0.5 !important;
+	}
+
+	.gap-1 {
+		gap: 8px;
+	}
+	.text-gradient {
+		background: -webkit-linear-gradient(48deg, rgb(0, 255, 133) 0%, rgb(38, 81, 154) 53%, rgb(114, 199, 216) 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		display: inline-block;
+		height: fit-content;
+		padding-bottom: 10px;
+	}
+</style>
+<div class="bg-dark">
+	<section class="banner">
+		<!-- <nav class="top_nav">
+            <div class="container d-flex align-items-center justify-content-between">
+                <a href=""><img
+                        src="https://kabi.ai/wp-content/themes/vesta-child/img/logo.svg"
+                        class="logo-height" alt=""></a>
+                <div class="d-flex align-items-center">
+                    <hyr-burger-menu></hyr-burger-menu>
+                </div>
+
+                <div class="d-none d-lg-flex align-items-center justify-content-end mt-2 mb-2">
+                    <hyr-language-selector></hyr-language-selector>
+                    <hyr-login-bar></hyr-login-bar>
+                </div>
+            </div>
+        </nav> -->
+		<div class="container container-content">
+			<div class="row d-flex align-items-center justify-content-center">
+				<div class="col-md-12 text-center">
+					<div class="fs-50 text-white line-h-50">
+						<span class="translate mr-2">{{ 'landing_page.translation_1' | translate }}</span>
+						<span class="text-gradient translate">{{ 'landing_page.translation_2' | translate }}</span>
+					</div>
+					<div class="fs-24 text-white mt-4 translate">{{ 'landing_page.translation_3' | translate }}</div>
+					<a
+						href="/jobs"
+						class="btn btn-primary btn-view-openrole mt-5 px-5 py-3 fs-16 text-uppercase translate"
+						>{{ 'landing_page.translation_4' | translate }}</a
+					>
+				</div>
+			</div>
+		</div>
+		<div class="bg-video-wrap">
+			<!-- <div class="overlay-2"></div>
+            <div class="overlay-1"></div>
+            <video src="https://framerusercontent.com/assets/Ji57Ag3HAMoPzUpO2zO0v93mBqg.mp4" loop muted autoplay playsinline></video> -->
+		</div>
+	</section>
+	<div class="text-center">
+		<img
+			src="https://careers.kabi.ai/api/files?fileKey=divider.webp"
+			alt="divider"
+			border="0"
+			class="position-relative img-fluid"
+		/>
+	</div>
+
+	<section class="about py-5">
+		<div class="container my-5">
+			<div class="row col">
+				<div class="fs-42 w-100 text-white text-center mb-3 font-weight-light">
+					<span class="text-gradient translate mr-2">{{ 'landing_page.translation_5' | translate }}</span>
+					<span class="translate">{{ 'landing_page.translation_6' | translate }}</span>
+				</div>
+				<div class="d-lg-flex align-items-center border-bottom py-4">
+					<div class="ic-box flex-auto">
+						<img
+							src="https://careers.kabi.ai/api/files?fileKey=ic-1.webp"
+							alt="ic-1"
+							border="0"
+							class="img-fluid"
+						/>
+					</div>
+					<div class="mx-lg-4 mt-4 mt-lg-0">
+						<div class="fs-26 text-white mb-2 translate">
+							{{ 'landing_page.translation_7' | translate }}
+						</div>
+						<div class="fs-18 text-white letter-space font-weight-light opacity-3 translate">
+							{{ 'landing_page.translation_8' | translate }}
+						</div>
+					</div>
+				</div>
+				<div class="d-lg-flex align-items-center border-bottom py-4">
+					<div class="ic-box flex-auto">
+						<img
+							src="https://careers.kabi.ai/api/files?fileKey=ic-2.webp"
+							alt="ic-1"
+							border="0"
+							class="img-fluid"
+						/>
+					</div>
+					<div class="mx-lg-4 mt-4 mt-lg-0">
+						<div class="fs-26 text-white mb-2 translate">
+							{{ 'landing_page.translation_9' | translate }}
+						</div>
+						<div class="fs-18 text-white letter-space font-weight-light opacity-3 translate">
+							{{ 'landing_page.translation_10' | translate }}
+						</div>
+					</div>
+				</div>
+				<div class="d-lg-flex align-items-center py-4">
+					<div class="ic-box flex-auto">
+						<img
+							src="https://careers.kabi.ai/api/files?fileKey=ic-3.webp"
+							alt="ic-1"
+							border="0"
+							class="img-fluid"
+						/>
+					</div>
+					<div class="mx-lg-4 mt-4 mt-lg-0">
+						<div class="fs-26 text-white mb-2 translate">
+							{{ 'landing_page.translation_11' | translate }}
+						</div>
+						<div class="fs-18 text-white letter-space font-weight-light opacity-3 translate">
+							{{ 'landing_page.translation_12' | translate }}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="bg-white career-growth py-5">
+		<div class="container my-5">
+			<div class="row">
+				<div class="fs-42 w-100 text-white text-center mb-3 font-weight-light">
+					<span class="text-gradient translate mr-2">{{ 'landing_page.translation_13' | translate }}</span>
+					<span class="translate">{{ 'landing_page.translation_14' | translate }}</span>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 mt-4">
+					<div class="career-grid d-lg-flex h-100">
+						<div class="flex-auto ic-box">
+							<img
+								src="https://careers.kabi.ai/api/files?fileKey=ic-4.webp"
+								alt="ic-4"
+								border="0"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="mx-lg-4 mt-4 mt-lg-0">
+							<div class="fs-26 text-white mb-2 translate">
+								{{ 'landing_page.translation_15' | translate }}
+							</div>
+							<div class="fs-18 text-white letter-space font-weight-light opacity-3 translate">
+								{{ 'landing_page.translation_16' | translate }}
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 mt-4">
+					<div class="career-grid d-lg-flex h-100">
+						<div class="flex-auto ic-box">
+							<img
+								src="https://careers.kabi.ai/api/files?fileKey=ic-5.webp"
+								alt="ic-4"
+								border="0"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="mx-lg-4 mt-4 mt-lg-0">
+							<div class="fs-26 text-white mb-2 translate">
+								{{ 'landing_page.translation_17' | translate }}
+							</div>
+							<div class="fs-18 text-white letter-space font-weight-light opacity-3 translate">
+								{{ 'landing_page.translation_18' | translate }}
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-12 mt-4">
+					<div class="career-grid d-lg-flex">
+						<div class="flex-auto ic-box">
+							<img
+								src="https://careers.kabi.ai/api/files?fileKey=ic-6.webp"
+								alt="ic-4"
+								border="0"
+								class="img-fluid"
+							/>
+						</div>
+						<div class="mx-lg-4 mt-4 mt-lg-0">
+							<div class="fs-26 text-white mb-2 translate">
+								{{ 'landing_page.translation_19' | translate }}
+							</div>
+							<div class="fs-18 text-white letter-space font-weight-light opacity-3 translate">
+								{{ 'landing_page.translation_20' | translate }}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-5">
+		<div class="container mt-5">
+			<div class="row col">
+				<div class="fs-42 w-100 text-white text-center mb-3 font-weight-light">
+					<span class="translate mr-2">{{ 'landing_page.translation_21' | translate }}</span>
+					<span class="text-gradient translate">{{ 'landing_page.translation_22' | translate }}</span>
+				</div>
+				<div class="fs-24 w-100 text-white text-center font-weight-light translate">
+					{{ 'landing_page.translation_23' | translate }}
+				</div>
+				<div class="w-100 fs-18 text-white letter-space mt-4 text-center font-weight-light opacity-3 translate">
+					{{ 'landing_page.translation_24' | translate }}
+				</div>
+			</div>
+		</div>
+		<div class="row job-container justify-content-center mt-4 mb-5">
+			<div class="col-lg-4 mt-4">
+				<div class="job-card">
+					<div>
+						<div class="fs-26 w-100 text-white text-center font-weight-light translate">
+							{{ 'landing_page.translation_25' | translate }}
+						</div>
+						<div
+							class="fs-18 text-white letter-space mt-5 text-center font-weight-light opacity-3 translate"
+						>
+							{{ 'landing_page.translation_26' | translate }}
+						</div>
+						<a
+							href="https://careers.kabi.ai/jobs/details/65fc0681b5ff988286a7916d"
+							class="btn btn-primary mt-5 px-4 fs-14 text-uppercase translate"
+							>{{ 'landing_page.translation_28' | translate }}</a
+						>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-4 mt-4">
+				<div class="job-card">
+					<div>
+						<div class="fs-26 w-100 text-white text-center font-weight-light translate">
+							{{ 'landing_page.translation_29' | translate }}
+						</div>
+						<div
+							class="fs-18 text-white letter-space mt-5 text-center font-weight-light opacity-3 translate"
+						>
+							{{ 'landing_page.translation_26' | translate }}
+						</div>
+						<a
+							href="https://careers.kabi.ai/jobs/details/65fc080eb5ff988286a7955d"
+							class="btn btn-primary mt-5 px-4 fs-14 text-uppercase translate"
+							>{{ 'landing_page.translation_28' | translate }}</a
+						>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-4 mt-4">
+				<div class="job-card">
+					<div>
+						<div class="fs-26 w-100 text-white text-center font-weight-light translate">
+							{{ 'landing_page.translation_30' | translate }}
+						</div>
+						<div
+							class="fs-18 text-white letter-space mt-5 text-center font-weight-light opacity-3 translate"
+						>
+							{{ 'landing_page.translation_26' | translate }}
+						</div>
+						<a
+							href="https://careers.kabi.ai/jobs/details/65fc0925b5ff988286a7979e"
+							class="btn btn-primary mt-5 px-4 fs-14 text-uppercase translate"
+							>{{ 'landing_page.translation_28' | translate }}</a
+						>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-4 mt-4">
+				<div class="job-card">
+					<div>
+						<div class="fs-26 w-100 text-white text-center font-weight-light translate">
+							{{ 'landing_page.translation_31' | translate }}
+						</div>
+						<div
+							class="fs-18 text-white letter-space mt-5 text-center font-weight-light opacity-3 translate"
+						>
+							{{ 'landing_page.translation_26' | translate }}
+						</div>
+						<a
+							href="https://careers.kabi.ai/jobs/details/65fc02c8b5ff988286a77dd5"
+							class="btn btn-primary mt-5 px-4 fs-14 text-uppercase translate"
+							>{{ 'landing_page.translation_28' | translate }}</a
+						>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-4 mt-4">
+				<div class="job-card">
+					<div>
+						<div class="fs-26 w-100 text-white text-center font-weight-light translate">
+							{{ 'landing_page.translation_32' | translate }}
+						</div>
+						<div
+							class="fs-18 text-white letter-space mt-5 text-center font-weight-light opacity-3 translate"
+						>
+							{{ 'landing_page.translation_26' | translate }}
+						</div>
+						<a
+							href="https://careers.kabi.ai/jobs/details/65fc04bdb5ff988286a78848"
+							class="btn btn-primary mt-5 px-4 fs-14 text-uppercase translate"
+							>{{ 'landing_page.translation_28' | translate }}</a
+						>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<footer class="pt-5 mt-5">
+		<div class="container-fluid pb-4 px-4 px-lg-5">
+			<div class="row">
+				<div class="col-lg-3 mb-2">
+					<img src="https://careers.kabi.ai/api/files?fileKey=4128891_logo.png" class="mb-3" />
+					<div class="text-white mb-2 translate">{{ 'landing_page.ksa' | translate }}</div>
+					<div class="d-flex flex-column gap-1 text-white opacity-50 mb-4">
+						<span class="translate">{{ 'landing_page.kabi_technologies' | translate }}</span
+						><span class="translate">{{ 'landing_page.lumiere_Center_floor' | translate }}</span
+						><span class="translate">{{ 'landing_page.prince_turki_bin_abdulaziz' | translate }}</span
+						><span class="translate">{{ 'landing_page.hiteen_district' | translate }}</span>
+						<span class="translate">{{ 'landing_page.riyadh_saudi_arabia' | translate }}</span>
+					</div>
+					<div class="text-white mb-2 translate">{{ 'landing_page.united_arab_emirates' | translate }}</div>
+					<div class="d-flex flex-column gap-1 text-white opacity-50 mb-4">
+						<span class="translate">{{ 'landing_page.dubai_internet_city_building' | translate }}</span
+						><span class="translate">{{ 'landing_page.third_floor' | translate }}</span
+						><span class="translate">{{ 'landing_page.Dubai_uae' | translate }}</span>
+					</div>
+					<div class="text-white mb-2 translate">{{ 'landing_page.other_locations' | translate }}</div>
+					<div class="d-flex flex-row gap-1 text-white opacity-50 flex-wrap">
+						<span class="translate">{{ 'landing_page.kwt' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.omn' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.egy' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.jor' | translate }}</span
+						><span>|</span> <span class="translate">{{ 'landing_page.bhr' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.usa' | translate }}</span
+						><span>|</span><span class="translate">{{ 'landing_page.uk' | translate }}</span>
+					</div>
+				</div>
+				<div class="col-lg-9">
+					<div class="row">
+						<div class="col-lg-3 mb-2 mb-lg-4 mt-4 mt-lg-0">
+							<div class="text-white translate">{{ 'landing_page.about_us' | translate }}</div>
+							<ul class="d-flex flex-column gap-1 mt-3 opacity-50">
+								<li>
+									<a href="https://staging.kabi.ai/kabi" class="text-white translate">{{
+										'landing_page.kabi' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://staging.kabi.ai/team/" class="text-white translate">{{
+										'landing_page.team' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://staging.kabi.ai/culture" class="text-white translate">{{
+										'landing_page.culture' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://staging.kabi.ai/clients" class="text-white translate">{{
+										'landing_page.clients' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://staging.kabi.ai/whykabi" class="text-white translate">{{
+										'landing_page.why_kabi' | translate
+									}}</a>
+								</li>
+							</ul>
+						</div>
+						<div class="col-lg-3 mb-2 mb-lg-4 mt-4 mt-lg-0">
+							<div class="text-white translate">{{ 'landing_page.product' | translate }}</div>
+							<ul class="d-flex flex-column gap-1 mt-3 opacity-50">
+								<li>
+									<a href="#" class="text-white translate">{{ 'landing_page.hyrdd' | translate }}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{
+										'landing_page.inviews' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{
+										'landing_page.bkathon' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{
+										'landing_page.algorthmus' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{ 'landing_page.bloovo' | translate }}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{ 'landing_page.wardia' | translate }}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{ 'landing_page.ohr' | translate }}</a>
+								</li>
+								<li>
+									<a href="#" class="text-white translate">{{
+										'landing_page.kabi_academy' | translate
+									}}</a>
+								</li>
+							</ul>
+						</div>
+						<div class="col-lg-3 mb-2 mb-lg-4 mt-4 mt-lg-0">
+							<div class="text-white translate">{{ 'landing_page.other' | translate }}</div>
+							<ul class="d-flex flex-column gap-1 mt-3 opacity-50">
+								<li>
+									<a href="https://kabi.ai/blogs/" class="text-white translate">{{
+										'landing_page.blogs' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://kabi.ai/terms/" class="text-white translate">{{
+										'landing_page.terms_and_conditions' | translate
+									}}</a>
+								</li>
+								<li>
+									<a href="https://kabi.ai/policy/" class="text-white translate">{{
+										'landing_page.privacy_policy' | translate
+									}}</a>
+								</li>
+							</ul>
+						</div>
+						<div class="col-lg-3 mt-4 mt-lg-0 position-relative">
+							<div class="d-flex social gap-3">
+								<a href="https://www.linkedin.com/company/kabi/mycompany/" target="_blank"
+									><i class="ri-linkedin-fill"></i></a
+								><a href="https://twitter.com/kabi_ai?s=21&t=rQwxOX-_brNKsonnfQQIFA" target="_blank"
+									><i class="ri-twitter-fill"></i></a
+								><a href="https://www.instagram.com/kabi__ai/?hl=en" target="_blank"
+									><i class="ri-instagram-line"></i
+								></a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+	<section class="py-4 bg-black">
+		<div class="container-fluid px-5">
+			<div class="row">
+				<div class="col-lg-12 text-white text-center opacity-50 copyright translate">
+					{{ 'landing_page.copyright' | translate }}
+				</div>
+			</div>
+		</div>
+	</section>
+</div>

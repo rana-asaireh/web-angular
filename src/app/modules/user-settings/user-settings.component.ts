@@ -22,9 +22,7 @@ export class UserSettingsComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.websiteSettingService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.websiteSettings = data;
-		});
+		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
 	}
 }

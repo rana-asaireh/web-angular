@@ -5,7 +5,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Component({
@@ -17,7 +16,7 @@ export class JobListItemComponent implements OnInit {
 	@Input() jobPost!: JobPostGETModel;
 	@Input() isPublic = false;
 	isAllShareOptionsOff = false;
-	isVisbilityWebsiteSettingEnabled = false;
+	isOrgStructureUnitsVisible = false;
 	canSeeStartDate = false;
 	isStartDateBiggerThanTodayDate = true;
 	currentUserLanguage = '';
@@ -32,11 +31,14 @@ export class JobListItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.canSeeStartDate = this.isLoggedInAndNotJobSeeker();
 		this.isStartDateBiggerThanTodayDate = this.checkStartDateBiggerThanTodayDate();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-			this.isVisbilityWebsiteSettingEnabled = settings.show_org_structure_unit;
-		});
+		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	getWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
+		this.isOrgStructureUnitsVisible = websiteSettings.show_org_structure_unit;
 	}
 
 	checkStartDateBiggerThanTodayDate(): boolean {

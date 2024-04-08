@@ -5,13 +5,11 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import {
-	ALPHA_REGEX,
-	EMAIL_REGEX,
+	NAME_REGEX,
 	NATIONAL_ID_REGEX,
 	NATIONAL_ID_WITHOUT_MIN_REGEX,
 	PASSWORD_STRENGTH_REGEX,
 } from '@shared/constants/regex';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -39,21 +37,27 @@ export class SignupFormComponent implements OnInit {
 		type: 'text',
 		label: 'signup.first_name',
 		placeholder: 'signup.first_name_placeholder',
-		validation: { required: true, pattern: ALPHA_REGEX },
+		validation: { required: true, pattern: NAME_REGEX, min: 2, max: 50 },
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 	});
 	lastName: InputBase<string> = new TextBox({
 		key: 'last_name',
 		type: 'text',
 		label: 'signup.last_name',
 		placeholder: 'signup.last_name_placeholder',
-		validation: { required: true, pattern: ALPHA_REGEX },
+		validation: { required: true, pattern: NAME_REGEX, min: 2, max: 50 },
+		config: {
+			custom_hint: 'job_seeker.name_hint',
+		},
 	});
 	email: InputBase<string> = new TextBox({
 		key: 'email',
 		type: 'email',
 		label: 'signup.email',
 		placeholder: 'signup.email_placeholder',
-		validation: { required: true, pattern: EMAIL_REGEX },
+		validation: { required: true },
 	});
 	password: InputBase<string> = new TextBox({
 		key: 'password',
@@ -86,25 +90,24 @@ export class SignupFormComponent implements OnInit {
 			this.password,
 			this.confirmPassword,
 		]);
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.showNationalIdInput = !!websiteSettings.show_national_id;
-			this.nationalIdLength = websiteSettings?.national_id_length?.toString() ?? '6,';
-			this.websiteSettingsNationalIdLength = websiteSettings?.national_id_length;
-			if (this.showNationalIdInput) {
-				this.nationalId = new TextBox({
-					key: 'national_id',
-					label: 'signup.national_id',
-					placeholder: 'signup.national_id_placeholder',
-					type: 'text',
-					config: {
-						custom_error_msg: this.getcustomErrorMsg(),
-						custom_error_variable: parseInt(this.nationalIdLength, 10),
-					},
-					validation: { required: true, pattern: NATIONAL_ID_REGEX(this.nationalIdLength) },
-				});
-				this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
-			}
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.showNationalIdInput = !!websiteSettings.show_national_id;
+		this.nationalIdLength = websiteSettings?.national_id_length?.toString() ?? '6,';
+		this.websiteSettingsNationalIdLength = websiteSettings?.national_id_length;
+		if (this.showNationalIdInput) {
+			this.nationalId = new TextBox({
+				key: 'national_id',
+				label: 'signup.national_id',
+				placeholder: 'signup.national_id_placeholder',
+				type: 'text',
+				config: {
+					custom_error_msg: this.getcustomErrorMsg(),
+					custom_error_variable: parseInt(this.nationalIdLength, 10),
+				},
+				validation: { required: true, pattern: NATIONAL_ID_REGEX(this.nationalIdLength) },
+			});
+			this.form.addControl(this.nationalId.key, this.inputsGenerator.generateFormControl(this.nationalId));
+		}
 
 		const queryParams = this.route.snapshot.queryParams;
 		if (queryParams.token) {

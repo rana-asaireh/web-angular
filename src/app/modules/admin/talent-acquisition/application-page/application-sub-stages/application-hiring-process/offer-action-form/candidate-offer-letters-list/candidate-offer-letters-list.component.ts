@@ -79,12 +79,10 @@ export class CandidateOfferLettersListComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.websiteSettings = settings;
-			if (settings.show_routing_docs) {
-				this.isOfferWithRoutingDoc();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.websiteSettings.show_routing_docs) {
+			this.isOfferWithRoutingDoc();
+		}
 	}
 
 	previewOffer(offerType: string): void {

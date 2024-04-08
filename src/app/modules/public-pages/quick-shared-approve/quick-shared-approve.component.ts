@@ -93,10 +93,8 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-			this.isApproveReasonRequired = websiteSettings?.acceptance_reason_required;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
 	}
 
 	setupPageData(id: string): void {

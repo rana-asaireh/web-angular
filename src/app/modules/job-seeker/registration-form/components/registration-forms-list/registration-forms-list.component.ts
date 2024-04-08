@@ -6,7 +6,6 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { apiPaths } from '@shared/api-paths';
 import { upperCase } from '@shared/utilities/string';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-registration-forms-list',
@@ -35,14 +34,8 @@ export class RegistrationFormsListComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.isUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-		this.loadWebsiteSettings();
+		this.isRegistrationShown = this.websiteSettingsService.getWebsiteSettings()?.login_and_signup_section_visibility;
 		this.getRegistrationFormsList();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.isRegistrationShown = websiteSettings?.login_and_signup_section_visibility;
-		});
 	}
 
 	getRegistrationFormsList(): void {

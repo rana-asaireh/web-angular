@@ -44,7 +44,7 @@ export class SharedOfferActionsListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.param = { page: 1, status: SHARED_ITEM_STATUS.PENDING };
 			this.paginationService.pagination.page = +(params.get('page') || '1');
@@ -64,12 +64,6 @@ export class SharedOfferActionsListComponent implements OnInit {
 			this.getSharedOffersList(this.param);
 		});
 		this.currentUserId = this.userService.getUserData().user._id;
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 
 	getSharedOffersList(param: object): void {

@@ -53,6 +53,7 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 		profile_video: { existed: false, type: 'text' },
 		first_name: { existed: false, type: 'text' },
 		middle_name: { existed: false, type: 'text' },
+		grandfather_name: { existed: false, type: 'text' },
 		last_name: { existed: false, type: 'text' },
 		job_by_title: { existed: false, type: 'text' },
 		job_seeker_sequential_id: { existed: false, type: 'text' },
@@ -99,15 +100,13 @@ export class GeneralInformationComponent extends ProfileBaseComponent implements
 	ngOnInit(): void {
 		super.ngOnInit();
 		this.initSocialLinks();
-		this.websiteSettingsService.getWebsiteSettings().subscribe(settings => {
-			this.websiteSettings = settings;
-			if (this.isJobSeeker && settings?.ai_powered_cv_download) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.isJobSeeker && this.websiteSettings?.ai_powered_cv_download) {
+			this.checkDownloadStatus();
+			this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
 				this.checkDownloadStatus();
-				this.intervalSubscription = interval(this.AI_CV_CHECK_STATUS_PERIOD).subscribe(() => {
-					this.checkDownloadStatus();
-				});
-			}
-		});
+			});
+		}
 	}
 	openModal(): void {
 		super.openModal(GeneralInformationModalComponent, 'general_information');

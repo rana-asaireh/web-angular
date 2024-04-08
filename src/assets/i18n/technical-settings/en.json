@@ -217,7 +217,8 @@
          "session_timeout_controls":"Session Auto Logout",
          "token_expired_time_in_minutes":"Token Expired Time in Minutes",
         "outlook_provider_url": "Outlook provider URL",
-        "company_url_allow_list": "Company url allow list"
+        "company_url_allow_list": "Company url allow list",
+        "calculate_years_of_experience_automatically": "Calculate years of experience automatically"
 
     }
 }

@@ -130,16 +130,14 @@ export class TemplatesContainerComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: any) => {
-			this.smsEnabled = settings.sms_settings?.enabled;
-			this.websiteSettings = settings;
-			this.primaryColor = settings.primary_color;
-			this.logo = settings.logo;
-			this.isCustomEmailsShown = settings?.custom_email_enabled;
-			if (this.isCustomEmailsShown) {
-				this.getStageActions();
-			}
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.smsEnabled = this.websiteSettings.sms_settings?.enabled;
+		this.primaryColor = this.websiteSettings.primary_color;
+		this.logo = this.websiteSettings.logo;
+		this.isCustomEmailsShown = this.websiteSettings?.custom_email_enabled;
+		if (this.isCustomEmailsShown) {
+			this.getStageActions();
+		}
 	}
 
 	getAlertTemplateDetails(id: string): void {

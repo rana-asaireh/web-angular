@@ -1,5 +1,5 @@
 <div class="d-flex flex-wrap offer-approver-container">
-	<div class="w-100 p-3 border-bottom" *ngIf="activeOffer">
+	<div class="w-100" *ngIf="activeOffer" [ngClass]="{ 'border-bottom p-3': activeOffer?.approvers?.length }">
 		<div
 			class="d-flex justify-content-between w-100 mb-4"
 			*ngFor="let approver of activeOffer?.approvers; index as i"

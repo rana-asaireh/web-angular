@@ -595,16 +595,6 @@ export class SettingsFormComponent implements OnInit {
 			multiple: true,
 		},
 	};
-	companyUrlAllowList: DynamicInput = {
-		key: 'company_url_allow_list',
-		label: 'technical_settings.company_url_allow_list',
-		type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-		config: {
-			classes: 'mb-2',
-			addTag: true,
-			multiple: true,
-		},
-	};
 	internalDatabase: DynamicInput = {
 		key: 'internal_database',
 		label: 'technical_settings.internal_database',
@@ -1177,6 +1167,19 @@ export class SettingsFormComponent implements OnInit {
 			switchSize: 'sm',
 		},
 	};
+
+	calculateYearsOfExperienceAutomatically: DynamicInput = {
+		key: 'enable_automatic_years_of_experience_calculation',
+		label: 'technical_settings.calculate_years_of_experience_automatically',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	constructor(
 		private inputGeneratorService: InputsGeneratorService,
 		private technicalSettingsService: TechnicalSettingsService,
@@ -1297,7 +1300,7 @@ export class SettingsFormComponent implements OnInit {
 	};
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.getWebsiteSettings().subscribe(websiteSettings => {
+		this.websiteSettingsService.loadWebsiteSettings().subscribe(websiteSettings => {
 			this.websiteSettings = websiteSettings;
 			let formValue: any = {};
 			this.isMultiEmployerEnable = {
@@ -1515,6 +1518,8 @@ export class SettingsFormComponent implements OnInit {
 			formValue.evaluation_form_general_comments_required =
 				websiteSettings?.evaluation_form_general_comments_required;
 			formValue.outlook_provider_url = websiteSettings?.outlook_provider_url;
+			formValue.enable_automatic_years_of_experience_calculation =
+				websiteSettings.enable_automatic_years_of_experience_calculation;
 			this.ref.detectChanges();
 			this.formGroup.patchValue(formValue);
 			this.companyDomain = {
@@ -1529,15 +1534,6 @@ export class SettingsFormComponent implements OnInit {
 			this.signUpDomainRestriction = {
 				...this.signUpDomainRestriction,
 				options: websiteSettings?.user_domain_restriction?.map(domain => {
-					return {
-						_id: domain,
-						option: domain,
-					};
-				}),
-			};
-			this.companyUrlAllowList = {
-				...this.companyUrlAllowList,
-				options: websiteSettings?.company_url_allow_list?.map(domain => {
 					return {
 						_id: domain,
 						option: domain,
@@ -1875,14 +1871,8 @@ export class SettingsFormComponent implements OnInit {
 					? this.formGroup.value.token_expiry_time
 					: SESSION_TIMEOUT_PERIOD,
 				outlook_provider_url: this.formGroup.value.outlook_provider_url,
-				company_url_allow_list: this.formGroup
-					?.getRawValue()
-					?.company_url_allow_list?.map((domain: string | { label: string }) => {
-						if (typeof domain === 'string') {
-							return domain;
-						}
-						return domain.label;
-					}),
+				enable_automatic_years_of_experience_calculation: this.formGroup.value
+					.enable_automatic_years_of_experience_calculation,
 			};
 			this.technicalSettingsService.setTechnicalSettings(body).subscribe(() => {
 				// in order to update observable

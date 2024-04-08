@@ -27,12 +27,7 @@ export class InterviewActionBehalfOfCandidateComponent implements OnInit {
 		private translateService: TranslateService,
 	) {}
 	ngOnInit(): void {
-		this.loadWebsiteSettings();
-	}
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.websiteSettings = data;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	canRecruiterAcceptInterview(): boolean {

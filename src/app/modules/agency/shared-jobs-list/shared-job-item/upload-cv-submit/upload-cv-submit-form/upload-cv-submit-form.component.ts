@@ -25,6 +25,7 @@ import {
 	PDF_EXTENSIONS,
 	VISA_STATUSES_KEYS,
 } from '@shared/constants/inputs';
+import { NAME_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',
@@ -155,6 +156,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.first_name',
 				validation: {
 					required: true,
+					min: 2,
+					max: 50,
+					pattern: NAME_REGEX,
+				},
+				config: {
+					custom_hint: 'job_seeker.name_hint',
 				},
 			}),
 			new TextBox({
@@ -163,6 +170,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.last_name',
 				validation: {
 					required: true,
+					min: 2,
+					max: 50,
+					pattern: NAME_REGEX,
+				},
+				config: {
+					custom_hint: 'job_seeker.name_hint',
 				},
 			}),
 			new TextBox({

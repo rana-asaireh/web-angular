@@ -52,8 +52,22 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 	@Input() educationalQualification = this.schemaGeneratorService.generateSchema('educational_qualification');
 	@Input() gradingSystem = this.schemaGeneratorService.generateSchema('grading_system');
 	@Input() grade = this.schemaGeneratorService.generateSchema('grade');
-	@Input() startDate = this.schemaGeneratorService.generateSchema('start_date');
-	@Input() endDate = this.schemaGeneratorService.generateSchema('end_date');
+	@Input() startDate = this.schemaGeneratorService.generateSchema(
+		'start_date',
+		true,
+		'',
+		'',
+		{ is_birth_date: true },
+		{ max_date: 'now' },
+	);
+	@Input() endDate = this.schemaGeneratorService.generateSchema(
+		'end_date',
+		true,
+		'',
+		'',
+		{ is_birth_date: true },
+		{ max_date: 'now' },
+	);
 	@Input() currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
 	@Input() initialCountry = '';
 	selectedCountryId = '';
@@ -212,8 +226,7 @@ export class EducationFormComponent implements OnInit, OnChanges, AfterViewInit 
 				// get current selected educations qualifications
 				this.selectedEducationQualification = educationsLessThanHighestEducation.find((educationLevel: any) => {
 					return educationLevel._id === this.educationForms?.value[this.index]?.educational_qualification;
-				})?.job_seeker;
-
+				})?.job_seeker_value;
 				this.fillDropDownOptions(educationsLessThanHighestEducation, 'educationalQualification');
 				this.updateUniversityAndFieldOfStudyValidation();
 			});

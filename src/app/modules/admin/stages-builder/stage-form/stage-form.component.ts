@@ -21,7 +21,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES, IS_EXPORTABLE_ALLOW_LIST } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetter } from '@shared/models/hiring-offer.model';
@@ -37,6 +37,7 @@ import { AlertTemplate } from '@shared/models/templates';
 export class StageFormComponent implements OnInit {
 	id = '';
 	form: FormGroup | null = null;
+	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: 'settings.stages_builder.en_stage_name',
@@ -211,28 +212,21 @@ export class StageFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.buildForm();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.route.paramMap.subscribe(params => {
 			this.id = params.get('id') || '';
 			this.templateId = params.get('templateId') || '';
 			// load stage data
 			this.loadStageData();
 		});
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((webSiteSettings: WebsiteSettings) => {
-			this.websiteSettings = webSiteSettings;
-			this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
-		});
+		this.isManageNotificationsButtonEnabled = this.websiteSettings?.custom_email_enabled;
 	}
 
 	loadStageData(): void {
-		combineLatest([
-			this.loadStageInfo(this.id),
-			this.loadActions(),
-			this.websiteSettingsService.websiteSettingsObservable$,
-		]).subscribe(([stageDetails, actions, webSiteSettings]) => {
+		combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
 			this.stageDetails = stageDetails;
 			this.associatedActionsList = actions;
 			this.fillStageData(stageDetails, actions);
-			this.websiteSettings = webSiteSettings;
 			if (!this.websiteSettings?.inviews_settings?.enabled) {
 				this.disableInviewsOption(actions);
 			}
@@ -418,6 +412,7 @@ export class StageFormComponent implements OnInit {
 							level1_incharge: item.level1_incharge,
 							level2_incharge: item.level2_incharge,
 							custom_emails: item.custom_emails,
+							is_exportable: item.is_exportable,
 						};
 					}),
 				};
