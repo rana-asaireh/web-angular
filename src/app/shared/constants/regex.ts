@@ -16,7 +16,7 @@ export const SOCIAL_MEDIA_REGEX = {
 };
 // this regular expression is used to validate that a string consists of one or more words,
 // with each word containing only alphanumeric characters (letters and numbers), including Arabic characters
-export const ALPHA_NUM_REGEX = /^[a-zA-Z0-9أ-ي]+$/;
+export const ALPHA_NUM_REGEX = /^([a-zA-Z0-9أ-ي]+\s)*[a-zA-Z0-9أ-ي]+$/;
 // this regular expression is used to validate that a string consists of one word,
 // with each word containing only alphanumeric characters (letters from any language and numbers) with some sympols and separated by one space
 export const SKILL_REGEX = /^(?!.*\s{2})[\p{L}\p{N}\s+&()'.,!*#:_@’$;\/-]+$/u;
