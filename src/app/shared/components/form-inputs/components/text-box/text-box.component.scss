@@ -14,6 +14,15 @@
 	font-size: inherit;
 }
 
+::ng-deep {
+	.input-group-with-prefix {
+		input {
+			border-top-left-radius: 0 !important;
+			border-bottom-left-radius: 0 !important;
+		}
+	}
+}
+
 :host-context([dir='rtl']) {
 	.input-group-text {
 		border-right: 0;

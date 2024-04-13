@@ -42,6 +42,7 @@ export interface DynamicInput {
 }
 
 export interface DynamicInputConfigs {
+	prefix?: string;
 	isFilterField?: boolean;
 	mainHint?: string;
 	hideTopLabel?: boolean;
@@ -110,6 +111,7 @@ export interface Validations {
 	minAge?: number;
 	isInteger?: boolean;
 	isPassword?: boolean;
+	textLength?: number;
 }
 
 export interface Option {

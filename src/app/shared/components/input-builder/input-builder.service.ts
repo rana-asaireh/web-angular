@@ -39,6 +39,7 @@ export class InputBuilderService {
 				isFloat: !!formValues.isFloat,
 				isEmail: !!formValues.isEmail,
 				...(isNotNullable(formValues.isUnique) && { isUnique: formValues.isUnique }),
+				...(isNotNullable(formValues.textLength) && { textLength: formValues.textLength }),
 				...(!!(isNotNullable(formValues.min) && (formValues.inputLength || formValues.min_date)) && {
 					min: formValues.min,
 				}),
@@ -61,6 +62,7 @@ export class InputBuilderService {
 					customTagHint: 'others.press_enter_to_add',
 					can_accept_custom_values: formValues.can_accept_custom_values,
 				}),
+				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				show_filter_as: formValues.show_filter_as,
 				...(isNotNullable(formValues.minAge) && {
 					custom_hint: formValues.is_birth_date ? `fields_list.minimum_age_is` : '',
