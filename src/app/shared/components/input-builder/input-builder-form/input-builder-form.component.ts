@@ -602,6 +602,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		if ($event.control.value) {
 			this.resetInputLength();
 			this.formGroup.get('inputLength')?.patchValue(false);
+		} else {
+			this.formGroup.get('textLength')?.patchValue(undefined);
 		}
 	}
 
