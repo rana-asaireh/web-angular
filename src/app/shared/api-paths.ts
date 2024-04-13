@@ -558,7 +558,7 @@ export const apiPaths = {
 				requestSuggestedDate: `${environment.apiPath}/interviews/{application_id}/request-suggested-date`,
 				getInterviewersSuggestedDates: `${environment.apiPath}/interviews/{application_id}/interviewers-suggested-dates`,
 				saveSuggestedDates: `${environment.apiPath}/interviews/{application_id}/save-suggested-dates`,
-				list: `${environment.apiPath}/interviewers-suggested-dates`,
+				list: `${environment.apiPath}/interviews/interviewers-suggested-dates`,
 			},
 		},
 		jobPosting: {

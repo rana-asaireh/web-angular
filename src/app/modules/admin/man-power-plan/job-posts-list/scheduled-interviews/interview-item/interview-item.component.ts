@@ -5,7 +5,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { InterviewApprover, Interviewer, InterviewGETModel, interviewType } from '@shared/models/interview.model';
+import {
+	InterviewApprover,
+	Interviewer,
+	InterviewerSuggestedDate,
+	InterviewGETModel,
+	interviewType,
+} from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays, getDifferenceInMS } from '@shared/utilities/dates';
@@ -57,8 +63,9 @@ export class InterviewItemComponent implements OnInit {
 	@Input() interviewType!: interviewType;
 	@Input() isShowInterviewDetails = true;
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
-	interviewers: string[] = [];
 	@Output() evaluationFormActionSubmitted: EventEmitter<any> = new EventEmitter<any>();
+	@Output() suggestDatesSubmitted: EventEmitter<any> = new EventEmitter<any>();
+	interviewers: string[] = [];
 	interviewerStr = '';
 	interviewTimeStr = '';
 	interviewDate!: Date;
@@ -139,7 +146,7 @@ export class InterviewItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
+		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 		this.checkPermissions();
@@ -161,7 +168,9 @@ export class InterviewItemComponent implements OnInit {
 		}
 		this.scoreFullMark = this.websiteSettings.evaluation_form_score;
 		this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled;
-		this.getInterviewTime();
+		if (this.isShowInterviewDetails) {
+			this.getInterviewTime();
+		}
 	}
 
 	formatInterviewerStr(): void {
@@ -623,10 +632,26 @@ export class InterviewItemComponent implements OnInit {
 
 	suggestDates(): void {
 		const modal = this.modalService.open(SelectSuggestedDatesComponent, {});
-		modal.componentInstance.submitClicked.subscribe((suggested_dates: { date: Date; timezone: string }[]) => {
+		modal.componentInstance.submitClicked.subscribe((suggested_dates: InterviewerSuggestedDate[]) => {
+			modal.componentInstance.isLoading = true;
 			this.talentAcquisitionService
 				.saveSuggestedDates({ application: this.interview.job_application._id, suggested_dates })
-				.subscribe({});
+				.subscribe(
+					() => {
+						modal.componentInstance.isLoading = false;
+						this.suggestDatesSubmitted.emit();
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.suggested_dates_request_message'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						modal.componentInstance.close();
+					},
+					() => {
+						modal.componentInstance.isLoading = false;
+					},
+				);
 		});
 	}
 }

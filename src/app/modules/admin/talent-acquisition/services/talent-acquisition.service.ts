@@ -946,7 +946,7 @@ export class TalentAcquisitionService {
 		suggested_dates,
 	}: {
 		application: string;
-		suggested_dates: InterviewerSuggestedDate;
+		suggested_dates: InterviewerSuggestedDate[];
 	}): Observable<object> {
 		return this.http.post<object>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveSuggestedDates.replace(

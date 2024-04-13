@@ -205,6 +205,8 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	scoreFullMark = 5;
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS;
+	interviewersSuggestedDatesList: interviewerSuggestedDatesList = [];
+
 	constructor(
 		public activeModal: NgbActiveModal,
 		private usersService: UsersService,
@@ -338,7 +340,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		return this.timezonesService.loadTimeZones();
 	}
 
-	interviewersSuggestedDatesList: interviewerSuggestedDatesList = [];
 	showInterviewSetup(): void {
 		// load timezones...
 		// if we do not have any interview, then show setup interview form
@@ -347,9 +348,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.loadEvaluationForms(),
 			this.loadLocations(),
 			this.loadTimeZones(),
-			...(this.websiteSettings?.enable_interviewer_suggested_dates
-				? [this.talentAcquisitionService.getInterviewersSuggestedDates({ applicationId: this.applicationId })]
-				: []),
+			this.talentAcquisitionService.getInterviewersSuggestedDates({ applicationId: this.applicationId }),
 		]).subscribe(([adminsList, evaluationFormsList, locationList, timezones, interviewersSuggestedDatesList]) => {
 			this.adminsList = adminsList;
 			this.evaluationFormsList = evaluationFormsList;
@@ -420,6 +419,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isDisabled: !this.editableMode,
 				isWithCancelSelectedItemConfirmation: true,
 				cancelConfirmationMessage: 'talent_acquisition.cancel_interviewer_confirmation_message',
+				canClearAll: false,
 			},
 			validation: {
 				required: true,
@@ -649,6 +649,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		const evaluationFormInputs: DynamicInput[] = [];
 		const interviewListenersFormInputs: DynamicInput[] = [];
 		const selectedInterviewers: string[] = [];
+		const interviewersLabels: string[] = [];
 		this.interviewersSuggestedDatesList?.forEach(interviewerSuggestedDatesItem => {
 			selectedInterviewers.push(interviewerSuggestedDatesItem.interviewer._id);
 			evaluationFormInputs.push(
@@ -665,8 +666,15 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				}),
 			);
 		});
+		selectedInterviewers.forEach(interviewerId => {
+			const interviewerObject = this.interviewersDropdown.options?.find(option => option.key === interviewerId);
+			if (interviewerObject && interviewerObject.value) {
+				interviewersLabels.push(interviewerObject.value);
+			}
+		});
 		this.evaluationFormInputs = [...evaluationFormInputs];
 		this.interviewListenersFormInputs = [...interviewListenersFormInputs];
+		this.interviewersLabels = [...interviewersLabels];
 		this.ref.detectChanges();
 		this.patchInterviewersValues({ selectedInterviewers });
 	}
@@ -947,7 +955,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 			options: this.evaluationFormOptions,
 			validations: {
-				exists: true,
+				exists: !isDisabled,
 			},
 			config: {
 				classes: 'w-100',
@@ -1181,6 +1189,12 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 					})
 					.subscribe(() => {
 						this.interviewersSuggestedDatesList[index].status = 2;
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.suggested_dates_submitted_successfully'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
 					});
 			}
 		});

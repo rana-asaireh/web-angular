@@ -1,8 +1,11 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema">
 	<ng-template #itemTemplate>
-		<hyr-interview-suggested-dates
-			[suggestedDates]="suggestedDates"
-			[ShowHeader]="false"
-		></hyr-interview-suggested-dates>
+		<div class="d-flex flex-wrap mx-n1 row-gap-1">
+			<div *ngFor="let suggestedDateItem of suggestedDates" class="px-1">
+				<div class="px-3 py-2 fs-14 border-solid-green bg-success-10 text-darker-green rounded">
+					<hyr-date [date]="suggestedDateItem.date" [gmt]="'GMT+'"></hyr-date>
+				</div>
+			</div>
+		</div>
 	</ng-template>
 </hyr-modal-wrapper>

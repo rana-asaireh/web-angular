@@ -23,7 +23,12 @@
 				*ngFor="let interview of suggestionDateRequestList.docs; let last = last"
 				[ngClass]="{ 'mb-3': !last }"
 			>
-				<hyr-interview-item [interview]="interview" [isShowInterviewDetails]="false"> </hyr-interview-item>
+				<hyr-interview-item
+					[interview]="interview"
+					[isShowInterviewDetails]="false"
+					(suggestDatesSubmitted)="loadSuggestionDateRequestList()"
+				>
+				</hyr-interview-item>
 			</div>
 		</div>
 

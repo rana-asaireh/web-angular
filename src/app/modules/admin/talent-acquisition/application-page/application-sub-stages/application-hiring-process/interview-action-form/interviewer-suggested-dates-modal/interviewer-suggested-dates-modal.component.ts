@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { SuggestedDate } from '@shared/models/interview.model';
+import { InterviewerSuggestedDate } from '@shared/models/interview.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -8,7 +8,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	styleUrls: ['./interviewer-suggested-dates-modal.component.scss'],
 })
 export class InterviewerSuggestedDatesModalComponent {
-	@Input() suggestedDates?: SuggestedDate;
+	@Input() suggestedDates!: InterviewerSuggestedDate[];
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.suggested_dates',
 		isSubmitButtonShown: false,

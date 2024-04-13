@@ -1,5 +1,6 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -15,6 +16,7 @@ import { generateDateObject } from '@shared/utilities/dates';
 })
 export class SelectSuggestedDatesComponent implements OnInit {
 	@Output() submitClicked = new EventEmitter();
+	@Input() isLoading = false;
 	formGroup = new FormGroup({ suggestedDates: this.fb.array([]) });
 	timezones: Timezone[] = [];
 	date: DynamicInput = {
@@ -39,17 +41,18 @@ export class SelectSuggestedDatesComponent implements OnInit {
 			exists: true,
 		},
 	};
-
 	modalSchema: ModalWrapper = {
 		title: 'talent_acquisition.interview_suggested_date',
 		submitLabel: 'others.save',
 		withPadding: false,
 	};
+	isLoadingTimeZone = true;
 
 	constructor(
 		private fb: FormBuilder,
 		private timezonesService: TimezonesService,
 		private translateService: TranslateService,
+		public activeModal: NgbActiveModal,
 	) {}
 
 	ngOnInit(): void {
@@ -61,28 +64,34 @@ export class SelectSuggestedDatesComponent implements OnInit {
 	}
 
 	initializeTimeZone(): void {
-		this.timezonesService.loadTimeZones().subscribe(timezones => {
-			this.timezones = timezones;
-			this.timeZone = {
-				key: 'timezone',
-				label: 'talent_acquisition.time_zone',
-				// answer: [this.websiteSettings.default_values?.interview_time_zone?.name ?? ''],
-				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: this.timezones.map((timezone, index) => {
-					return {
-						_id: timezone.name || '',
-						option: this.translateService.instant(`interview.timezone.${timezone.name}`),
-						id: index,
-					};
-				}),
-				validations: {
-					exists: true,
-				},
-			};
-			if (!this.suggestedDates?.length) {
-				this.addNewDate();
-			}
-		});
+		this.timezonesService.loadTimeZones().subscribe(
+			timezones => {
+				this.timezones = timezones;
+				this.timeZone = {
+					key: 'timezone',
+					label: 'talent_acquisition.time_zone',
+					// answer: [this.websiteSettings.default_values?.interview_time_zone?.name ?? ''],
+					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+					options: this.timezones.map((timezone, index) => {
+						return {
+							_id: timezone.name || '',
+							option: this.translateService.instant(`interview.timezone.${timezone.name}`),
+							id: index,
+						};
+					}),
+					validations: {
+						exists: true,
+					},
+				};
+				if (!this.suggestedDates?.length) {
+					this.addNewDate();
+				}
+				this.isLoadingTimeZone = false;
+			},
+			() => {
+				this.isLoadingTimeZone = false;
+			},
+		);
 	}
 
 	addNewDate(): void {
@@ -99,7 +108,7 @@ export class SelectSuggestedDatesComponent implements OnInit {
 	}
 
 	submitButtonClicked(): void {
-		const formattedDates = this.formGroup.value.suggestedDates.map(
+		const formattedDates = this.formGroup?.value?.suggestedDates.map(
 			(suggestedDate: {
 				date: { year: number; month: number; day: number };
 				time: { hour: number; minute: number; second: number };
@@ -107,17 +116,21 @@ export class SelectSuggestedDatesComponent implements OnInit {
 			}) => {
 				return {
 					date: new Date(
-						suggestedDate.date.year,
-						suggestedDate.date.month,
-						suggestedDate.date.day,
-						suggestedDate.time.hour,
-						suggestedDate.time.minute,
-						suggestedDate.time.second,
+						suggestedDate?.date?.year,
+						suggestedDate?.date?.month,
+						suggestedDate?.date?.day,
+						suggestedDate?.time?.hour,
+						suggestedDate?.time?.minute,
+						suggestedDate?.time?.second,
 					),
-					timezone: suggestedDate.timezone,
+					timezone: suggestedDate?.timezone,
 				};
 			},
 		);
 		this.submitClicked.emit(formattedDates);
+	}
+
+	close(): void {
+		this.activeModal.dismiss(false);
 	}
 }

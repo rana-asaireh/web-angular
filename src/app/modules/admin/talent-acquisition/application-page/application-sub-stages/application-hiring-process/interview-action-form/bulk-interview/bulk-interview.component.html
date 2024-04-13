@@ -202,7 +202,6 @@
 							<hyr-button
 								*ngIf="!interviewersSuggestedDatesList?.[i]?.status"
 								[label]="'talent_acquisition.request_suggested_dates'"
-								[disabled]="isLoading"
 								(clicked)="requestSuggestednDate({ index: i })"
 							></hyr-button>
 							<hyr-button
