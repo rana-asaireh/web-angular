@@ -255,10 +255,9 @@
 				{{ $any(item.value) | translate }}
 			</ng-container>
 		</div>
-
 		<div
 			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.lengthError"
-			class="invalid-feedback"
+			class="my-1 capitalize-first-letter"
 		>
 			{{
 				input?.config?.translationsPrefix
