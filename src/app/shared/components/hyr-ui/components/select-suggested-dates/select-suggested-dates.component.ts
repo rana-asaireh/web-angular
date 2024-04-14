@@ -70,7 +70,6 @@ export class SelectSuggestedDatesComponent implements OnInit {
 				this.timeZone = {
 					key: 'timezone',
 					label: 'talent_acquisition.time_zone',
-					// answer: [this.websiteSettings.default_values?.interview_time_zone?.name ?? ''],
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					options: this.timezones.map((timezone, index) => {
 						return {

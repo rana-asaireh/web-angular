@@ -109,7 +109,7 @@ export class MainNavMenuService {
 									this.currentUserService.hasFixedRole(FIXED_ROLES.interviewer.key),
 							},
 							{
-								title: 'talent_acquisition.suggested_dates_request',
+								title: 'talent_acquisition.suggested_dates_requests',
 								link: '/admin/man-power-plan/interviews/suggested-dates-request',
 								hasPermission:
 									websiteSettings.enable_interviewer_suggested_dates &&

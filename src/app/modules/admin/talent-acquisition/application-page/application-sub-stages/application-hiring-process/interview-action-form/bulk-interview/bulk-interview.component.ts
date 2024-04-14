@@ -285,6 +285,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			} else if (this.editMode && this.formPrepared) {
 				this.resetInterviewForm();
 			}
+			if (this.editMode && this.websiteSettings?.enable_interviewer_suggested_dates) {
+				this.patchInterviewersValues();
+			}
 		}
 		if (simpleChanges.activeInterview && this.activeInterview) {
 			this.interviewersForActiveInterview = this.activeInterview?.interviewers || [];
@@ -644,7 +647,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewForm.addControl('evaluationForms', this.evaluationFormsFormGroup);
 		this.setInterviewTimeZoneDefaultValue();
 	}
-
+	selectedInterviewers: string[] = [];
 	prepareInterviewers(): void {
 		const evaluationFormInputs: DynamicInput[] = [];
 		const interviewListenersFormInputs: DynamicInput[] = [];
@@ -675,12 +678,13 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.evaluationFormInputs = [...evaluationFormInputs];
 		this.interviewListenersFormInputs = [...interviewListenersFormInputs];
 		this.interviewersLabels = [...interviewersLabels];
-		this.ref.detectChanges();
-		this.patchInterviewersValues({ selectedInterviewers });
+		this.selectedInterviewers = [...selectedInterviewers];
+		this.patchInterviewersValues();
 	}
 
-	patchInterviewersValues({ selectedInterviewers }: { selectedInterviewers: string[] }): void {
-		this.interviewForm.patchValue({ interviewers: selectedInterviewers });
+	patchInterviewersValues(): void {
+		this.ref.detectChanges();
+		this.interviewForm.patchValue({ interviewers: this.selectedInterviewers });
 		this.evaluationFormInputs.forEach(input => {
 			const evaluationFormControl = this.evaluationFormsFormGroup.get(input?.key);
 			if (input.value && evaluationFormControl) {
