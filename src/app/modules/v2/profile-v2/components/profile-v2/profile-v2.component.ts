@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
@@ -37,7 +37,7 @@ import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
 	styleUrls: ['./profile-v2.component.scss'],
 })
 export class ProfileV2Component implements OnInit {
-	@Input() extendedFields: any = {};
+	extendedFields: { [key: string]: DynamicInput[] } = {};
 	profile!: Profile;
 	customSections: Schema[] = [];
 	applicantObject!: Applicant;
@@ -192,14 +192,13 @@ export class ProfileV2Component implements OnInit {
 								}
 								if (field.type === COMPOSITE) {
 									const customCompositeFields: DynamicInput[] = [];
-									if (field.pre_defined) {
-										this.extendedFields[field.key] = field?.children?.filter(
+									if (field.pre_defined && field.children) {
+										this.extendedFields[field.key] = field.children.filter(
 											(compositeField: DynamicInput) => {
 												return !compositeField.pre_defined;
 											},
 										);
 									}
-
 									// this.extendedFields = { ...JSON.parse(JSON.stringify(this.extendedFields)) };
 									if (!field.pre_defined) {
 										field.children?.forEach((compositeField: DynamicInput) => {

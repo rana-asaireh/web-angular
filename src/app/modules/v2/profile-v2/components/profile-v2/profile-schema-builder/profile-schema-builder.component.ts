@@ -25,6 +25,7 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 	@Input() schemaUtils!: SchemaUtilsType;
 	@Input() allFieldsArray: DynamicInput[] = [];
 	@Input() activeSectionIndex?: number = undefined;
+	@Input() extendedFields?: { [key: string]: DynamicInput[] };
 	@Output() editModalClicked = new EventEmitter();
 	@Output() actionClicked = new EventEmitter();
 	Array = Array;
@@ -150,6 +151,9 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 		schemasToBeLooped.forEach(schema => {
 			schema.fields.forEach(field => {
 				if (field.children?.length) {
+					if (this.extendedFields && this.extendedFields?.[field.key]) {
+						field.children = [...field.children, ...this.extendedFields?.[field.key]];
+					}
 					field.children.forEach(childField => {
 						if (this.canEdit && childField && childField.dataSource) {
 							this.schemaUtils?.dataSource?.[childField.dataSource](childField);
