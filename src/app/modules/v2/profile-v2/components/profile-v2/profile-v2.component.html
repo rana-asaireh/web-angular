@@ -26,6 +26,7 @@
 			[canEdit]="canEdit"
 			(editModalClicked)="openEditModal($event)"
 			(actionClicked)="actionLookup($event)"
+			[extendedFields]="extendedFields"
 			[activeSectionIndex]="activeSectionIndex"
 		></hyr-profile-schema-builder>
 		<hyr-primary-card-wrapper class="action-bar" *ngIf="applicationId" [withPadding]="false" [showHeader]="false">
