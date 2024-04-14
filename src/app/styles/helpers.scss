@@ -239,7 +239,8 @@ ngb-pagination {
 
 .form-control-md {
 	input,
-	button:not(.btn-sm) {
+	button:not(.btn-sm),
+	.prefix-height {
 		height: 40px;
 	}
 }
