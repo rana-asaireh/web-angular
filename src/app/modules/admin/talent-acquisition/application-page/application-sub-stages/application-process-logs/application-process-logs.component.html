@@ -188,16 +188,6 @@
 							</div>
 						</div>
 
-						<div class="bg-body px-3" [ngClass]="{ 'border-top': !isProcessLogCollapsed[index] }">
-							<hyr-process-log-stage-info
-								[processLog]="log"
-								[jobPost]="jobPost"
-								[last]="last"
-								[isProcessLogCollapsed]="isProcessLogCollapsed[index]"
-							>
-							</hyr-process-log-stage-info>
-						</div>
-
 						<div class="mt-4">
 							<span class="text-capitalize text-primary">
 								{{ 'talent_acquisition.at_stage' | translate }}:
@@ -217,6 +207,15 @@
 						(clicked)="processLogCollapsedChange(index)"
 					>
 					</hyr-button>
+				</div>
+				<div class="bg-body px-3" [ngClass]="{ 'border-top': !isProcessLogCollapsed[index] }">
+					<hyr-process-log-stage-info
+						[processLog]="log"
+						[jobPost]="jobPost"
+						[last]="last"
+						[isProcessLogCollapsed]="isProcessLogCollapsed[index]"
+					>
+					</hyr-process-log-stage-info>
 				</div>
 			</div>
 		</div>

@@ -38,37 +38,36 @@ export class SurveyLayoutPreviewComponent implements OnInit {
 	}
 
 	loadData(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
-			this.content = this.content
-				?.replace(/\$\{company_name\}/g, settings.company_name)
-				.replace(/\$\{content\}/g, '<hyr-standard-survey-form></hyr-standard-survey-form>')
-				.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
-				.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
-				// This is for to translate values inside the template
-				.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
-			if (this.layoutVariables) {
-				Object.keys(this.layoutVariables).forEach(field => {
-					this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
-				});
-			}
-			this.contentToBeViewed = {
-				content: this.content,
-				inputs: {
-					categories: this.categories,
-					form: this.form,
-					isPreview: this.isPreview,
-					formValue: this.formValue,
-					disableForm: this.disableForm,
-					totalScore: this.totalScore,
-					markingCriteria: this.markingCriteria,
-					recommendationOptions: this.recommendationOptions,
-					surveyId: this.surveyId,
-					surveyName: this.surveyName,
-					interviewId: this.interviewId,
-					themeContent: this.themeContent,
-				},
-			};
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		const translationRegex = /\[(([^\]]+)|(R))*\]/gm;
+		this.content = this.content
+			?.replace(/\$\{company_name\}/g, websiteSettings.company_name)
+			.replace(/\$\{content\}/g, '<hyr-standard-survey-form></hyr-standard-survey-form>')
+			.replace(/\$\{logo\}/g, '<hyr-logo></hyr-logo>')
+			.replace(/\<table\>/g, '<table style="display:table;width:100%;border-style:hidden">')
+			// This is for to translate values inside the template
+			.replace(translationRegex, (_, inside) => this.translateService.instant(inside));
+		if (this.layoutVariables) {
+			Object.keys(this.layoutVariables).forEach(field => {
+				this.content = this.content.replace('${' + field + '}', this.layoutVariables[field]);
+			});
+		}
+		this.contentToBeViewed = {
+			content: this.content,
+			inputs: {
+				categories: this.categories,
+				form: this.form,
+				isPreview: this.isPreview,
+				formValue: this.formValue,
+				disableForm: this.disableForm,
+				totalScore: this.totalScore,
+				markingCriteria: this.markingCriteria,
+				recommendationOptions: this.recommendationOptions,
+				surveyId: this.surveyId,
+				surveyName: this.surveyName,
+				interviewId: this.interviewId,
+				themeContent: this.themeContent,
+			},
+		};
 	}
 }

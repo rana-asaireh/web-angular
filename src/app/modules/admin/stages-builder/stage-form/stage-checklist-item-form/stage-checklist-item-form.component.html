@@ -167,6 +167,16 @@
 						(checkboxUpdated)="documentUploadUpdated($event)"
 					></hyr-form-input>
 					<hyr-form-input class="text-capitalize" [input]="requiredField" [form]="form"></hyr-form-input>
+					<div
+						class="fit-width-content"
+						*ngIf="
+							form &&
+							(IS_EXPORTABLE_ALLOW_LIST.includes(form.getRawValue().inputTypes) || form.value.document)
+						"
+					>
+						<hyr-dynamic-input-painter [formGroup]="form" [inputData]="isExportableCheckbox">
+						</hyr-dynamic-input-painter>
+					</div>
 					<hyr-form-input
 						class="text-capitalize"
 						[input]="twoWayUpload"

@@ -27,7 +27,7 @@
 					(click)="!alertTemplate.deleted && showEmailTemplate(alertTemplate)"
 					[ngbTooltip]="alertTemplate.name | titlecase"
 					[ngClass]="{
-						'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name,
+						'font-weight-bold text-primary': alertTemplateDetails?.name === alertTemplate.name,
 						'cursor-not-allowed': !!alertTemplate.deleted,
 						'align-self-center': !alertTemplate.pre_defined
 					}"
@@ -44,7 +44,7 @@
 					(click)="showEmailTemplate(alertTemplate)"
 					[ngbTooltip]="alertTemplate.name | titlecase"
 					[ngClass]="{
-						'font-weight-bold': alertTemplateDetails?.name === alertTemplate.name,
+						'font-weight-bold text-primary': alertTemplateDetails?.name === alertTemplate.name,
 						'align-self-center': !alertTemplate.pre_defined
 					}"
 				>

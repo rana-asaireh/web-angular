@@ -1,6 +1,10 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="moveToFolder()" (closeButtonClicked)="onClose()">
 	<ng-template #itemTemplate>
-		<hyr-scrollable-container-wrapper (scrolledToEnd)="changePage()" [hasNextPage]="folderList.hasNextPage">
+		<hyr-scrollable-container-wrapper
+			(scrolledToEnd)="changePage()"
+			[hasNextPage]="folderList.hasNextPage"
+			[withPadding]="false"
+		>
 			<ng-template #itemTemplate>
 				<div *ngIf="folderList" class="add-to-folder-container">
 					<div
@@ -21,7 +25,7 @@
 								[class.font-weight-bolder]="true"
 								class="fs-40 text-primary"
 							></i>
-							<div class="ml-2 folder-name text-truncate" [title]="folder.name">
+							<div class="ml-2 text-truncate-one-line" [title]="folder.name">
 								{{ folder.name }}
 							</div>
 						</div>

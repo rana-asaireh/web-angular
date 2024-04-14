@@ -119,7 +119,10 @@ export class ProfileService {
 					}
 					return '-';
 				},
-				booleanType: (data: boolean) => {
+				booleanType: (data: boolean | undefined) => {
+					if (data === undefined) {
+						return '-';
+					}
 					return data
 						? this.translateService.instant('job_seeker.yes')
 						: this.translateService.instant('job_seeker.no');

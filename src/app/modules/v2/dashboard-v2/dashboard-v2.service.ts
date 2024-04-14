@@ -13,7 +13,7 @@ import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { formatDate } from '@angular/common';
-import { map } from 'rxjs/operators';
+import { map, takeUntil } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DEFAULT_DATE_FORMAT, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { getAlpha } from '@shared/utilities/url';
@@ -35,14 +35,12 @@ export class DashboardV2Service {
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.showApplicationsByHiringManager = data.show_applications_by_hiring_manager;
-		});
+		this.showApplicationsByHiringManager = this.websiteSettingsService.getWebsiteSettings()?.show_applications_by_hiring_manager;
 	}
 	allData?: any;
 	allDataObservable$ = new Subject();
 	showApplicationsByHiringManager = false;
-
+	isDestroyed = new Subject();
 	openJobApplicationsModal(title: string): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
@@ -213,7 +211,7 @@ export class DashboardV2Service {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
-		modal.componentInstance.title = 'dashboard.' + title + '_jobs';
+		modal.componentInstance.title = `dashboard.${title}_jobs${title === 'canceled' ? '_v1' : ''}`;
 		modal.componentInstance.searchPlaceholder = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.columns = [
 			{
@@ -310,14 +308,17 @@ export class DashboardV2Service {
 	};
 
 	templateApi(url: string, params?: { [key: string]: string | string[] }, wantedKey?: string): void {
-		this.http.get(url, { params }).subscribe(data => {
-			if (wantedKey) {
-				this.allData = { ...this.allData, [wantedKey]: data };
-			} else {
-				this.allData = { ...this.allData, ...data };
-			}
-			this.allDataObservable$.next(this.allData);
-		});
+		this.http
+			.get(url, { params })
+			.pipe(takeUntil(this.isDestroyed))
+			.subscribe(data => {
+				if (wantedKey) {
+					this.allData = { ...this.allData, [wantedKey]: data };
+				} else {
+					this.allData = { ...this.allData, ...data };
+				}
+				this.allDataObservable$.next(this.allData);
+			});
 	}
 	openRejectedOffersModal(): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
@@ -513,5 +514,9 @@ export class DashboardV2Service {
 					return data;
 				}),
 			);
+	}
+
+	destroyApiCall(): void {
+		this.isDestroyed.next(true);
 	}
 }

@@ -45,17 +45,11 @@ export class EmployerSignupComponent implements OnInit {
 	ngOnInit(): void {
 		this.registrationFormStep = this.employerRegistrationFromStepsSchema[0];
 		this.formSections = this.employerRegistrationFromStepsSchema[0].sections;
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	get sectionsFormArray(): FormArray {
 		return this.registrationStepFormGroup.controls.sections as FormArray;
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.websiteSettings = settings;
-		});
 	}
 
 	back(): void {

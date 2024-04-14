@@ -93,22 +93,20 @@ export class QuickSharedApproveComponent implements OnInit {
 	}
 
 	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
-			this.isApproveReasonRequired = websiteSettings?.acceptance_reason_required;
-			this.showJustLastOrgUnit =
-				!!(
-					this.websiteSettings?.show_last_org_unit_only_interview_easy_approval &&
-					this.actionType === this.PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION
-				) ||
-				!!(
-					this.websiteSettings?.hide_org_easy_offer_approval &&
-					[
-						this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION,
-						this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION,
-					].includes(this.actionType)
-				);
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isApproveReasonRequired = this.websiteSettings?.acceptance_reason_required;
+		this.showJustLastOrgUnit =
+			!!(
+				this.websiteSettings?.show_last_org_unit_only_interview_easy_approval &&
+				this.actionType === this.PUBLIC_PAGE_ACTIONS.INTERVIEW_ACTION
+			) ||
+			!!(
+				this.websiteSettings?.hide_org_easy_offer_approval &&
+				[
+					this.PUBLIC_PAGE_ACTIONS.APPROVER_OFFER_ACTION,
+					this.PUBLIC_PAGE_ACTIONS.CANDIDATE_OFFER_ACTION,
+				].includes(this.actionType)
+			);
 	}
 
 	setupPageData(id: string): void {

@@ -1,1 +1,7 @@
-<img [src]="imgSrc" class="image-container" />
+<hyr-modal-wrapper [modalSchema]="modalSchema">
+	<ng-template #itemTemplate>
+		<div class="m-auto view-image-container" *ngIf="imgSrc">
+			<img [src]="imgSrc" class="w-100" />
+		</div>
+	</ng-template>
+</hyr-modal-wrapper>

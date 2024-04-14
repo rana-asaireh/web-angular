@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AdvancedSearchComponent } from './advanced-search.component';
+import { loaderSpinnerComponent } from './loader-spinner.component';
 
-describe('AdvancedSearchComponent', () => {
-	let component: AdvancedSearchComponent;
-	let fixture: ComponentFixture<AdvancedSearchComponent>;
+describe('loaderSpinnerComponent', () => {
+	let component: loaderSpinnerComponent;
+	let fixture: ComponentFixture<loaderSpinnerComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [AdvancedSearchComponent],
+			declarations: [loaderSpinnerComponent],
 		}).compileComponents();
 	});
 
 	beforeEach(() => {
-		fixture = TestBed.createComponent(AdvancedSearchComponent);
+		fixture = TestBed.createComponent(loaderSpinnerComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

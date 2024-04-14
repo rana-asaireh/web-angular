@@ -29,9 +29,7 @@ export class SuggestedJobItemComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.jobPost = this.suggestedJobItem.job_post;
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-		});
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
 

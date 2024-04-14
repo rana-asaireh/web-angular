@@ -143,6 +143,11 @@
 							type="btn-outline-dark-border-primary-icon"
 							[ngbTooltip]="action.label | translate"
 							(clicked)="actionClicked({ key: action.key })"
+							[disabled]="
+								action.key === JOB_SEEKER_ACTIONS_KEYS.WITHDRAW_APPLICATION
+									? isWithdrawButtonLoading
+									: false
+							"
 						>
 						</hyr-button>
 					</ng-container>

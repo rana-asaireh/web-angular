@@ -5,7 +5,6 @@ import { isNotNullable } from '@shared/utilities/object';
 import { JobSeekerJobsService } from '../../../job-seeker/jobs/job-seeker-jobs.service';
 import { Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-post-small-card',
@@ -36,17 +35,11 @@ export class JobPostSmallCardComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.getJobsList(this.limit);
-		this.loadWebsiteSettings();
+		this.isSignupVisible = this.websiteSettingsService.getWebsiteSettings()?.login_and_signup_section_visibility;
 		this.isFlatCard = this.isFlatCard === 'true';
 		this.showViewAllJobsButton = this.showViewAllJobsButton === 'true';
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isCurrentUserLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
-	}
-
-	loadWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.isSignupVisible = websiteSettings?.login_and_signup_section_visibility;
-		});
 	}
 
 	getJobsList(limit: string): any {

@@ -56,6 +56,8 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
+		// check if current stage contain profile approval action to show action buttons
 		this.isActionButtonsShown = this.sharedApplication?.current_stage?.actions?.some(
 			(currentStageAction: StageAction) => {
 				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;

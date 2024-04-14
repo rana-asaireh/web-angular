@@ -5,8 +5,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { SocialMediaSettings } from '@shared/models/social-media-settings';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPostListService } from '../../../../modules/admin/man-power-plan/job-posts-list/job-post-list.service';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -63,10 +63,10 @@ export class SocialButtonsContentComponent implements OnInit {
 		config: { hideTopLabel: true },
 	};
 	ngOnInit(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((data: WebsiteSettings) => {
-			this.socialMediaSettings = data.social_media;
-			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(data);
-		});
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.socialMediaSettings = websiteSettings.social_media;
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
+
 		this.copyLinkInput.answer = [this.url];
 		this.isLoggedIn = this.currentUserService.isCurrentUserLoggedIn();
 	}

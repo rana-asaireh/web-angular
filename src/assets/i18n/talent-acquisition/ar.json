@@ -1,6 +1,10 @@
 {
     "talent_acquisition": {
         "published" : "تم النشر",
+        "refill_evaluation_requested" : "تم إرسال طلب إعادة تعبئة النماذج بنجاح",
+        "you_want_to_refill_evaluation_form": "هل أنت متأكد من رغبتك في طلب إعادة تعبئة نماذج التقييم؟",
+        "refill" : "طلب إعادة تعبئة النماذج",
+        "evaluation_form_history" : "تاريخ نموذج التقييم",
         "no_feeds_available" :"لا تتوفر تعليقات حالياً",
         "move_to_previous_application" : "الذهاب إلى طلب الوظيفة السابقة",
         "move_to_next_application" :"الذهاب إلى طلب الوظيفة التالية",
@@ -251,6 +255,7 @@
         "type": "نوع المقابلة",
         "interview_date": "موعد المقابلة",
         "view_evaluation_form": "عرض نموذج التقييم",
+        "view_evaluation_form_history": "تاريخ نموذج التقييم",
         "name_of_evaluator": "اسم المقيّم",
         "date_shared": "تاريخ المشاركة",
         "date_submitted": "تاريخ التقديم",
@@ -670,7 +675,7 @@
         "last_modified_by":"آخر تعديل من قبل",
         "created_at":"أنشئ في",
         "last_modified_at":"آخر تعديل في",
-        "total_no_of_levels":"المجموع الكلي لعدد المستويات",
+        "total_no_of_levels_v1":"المجموع الكلي لعدد المستويات",
         "for_the_position_of":"عن المنصب",
         "set_reminder":"ضبط تذكير",
         "edit_reminder":"تعديل التذكير",

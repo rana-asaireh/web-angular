@@ -172,4 +172,5 @@ export interface Profile {
 	linkedin_url?: string;
 	facebook_url?: string;
 	twitter_url?: string;
+	grandfather_name?: string;
 }

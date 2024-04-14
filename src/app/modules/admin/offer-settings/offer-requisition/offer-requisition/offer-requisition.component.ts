@@ -133,7 +133,8 @@ export class OfferRequisitionComponent implements OnInit {
 		}
 	}
 
-	setApproversFirst(): void {
+	setApproversFirst(value = true): void {
+		this.formGroup.patchValue({ approvers_first: value });
 		if (this.currentRequisition) {
 			this.currentRequisition.approvers_first = this.formGroup.controls.approvers_first.value;
 		}
@@ -146,9 +147,5 @@ export class OfferRequisitionComponent implements OnInit {
 		this.router.navigate([`/admin/offer-settings/offer-requisition/fixed`], {
 			queryParams: { approvers_first: this.formGroup.controls.approvers_first.value, in_range: inRange },
 		});
-	}
-
-	toggleCheckboxInTheSameSectionOff(data: { checkboxKey: string }): void {
-		this.formGroup?.controls?.[data.checkboxKey]?.patchValue(false);
 	}
 }

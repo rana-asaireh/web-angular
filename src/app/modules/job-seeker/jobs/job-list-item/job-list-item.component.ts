@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { apiPaths } from '@shared/api-paths';
 import { USER_TYPES } from '@shared/constants/users';
 import { JobPostGETModel } from '@shared/models/job-post.model';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { getDifferenceInDays, getDifferenceInMS, getHours, getMinutes } from '@shared/utilities/dates';
@@ -14,6 +13,7 @@ import { take } from 'rxjs';
 import { ThemeService } from 'src/app/modules/admin/settings/theme/theme.service';
 import { SocialButtonsComponent } from '@shared/components/social-buttons/social-buttons.component';
 import { getAlpha } from '@shared/utilities/url';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 @Component({
 	selector: 'hyr-job-list-item',
 	templateUrl: './job-list-item.component.html',
@@ -26,7 +26,7 @@ export class JobListItemComponent implements OnInit {
 	@Input() score: number | undefined;
 	@Input() WebsiteSettings!: WebsiteSettings;
 	isAllShareOptionsOff = false;
-	isVisibilityWebsiteSettingEnabled = false;
+	isOrgStructureUnitsVisible = false;
 	canSeeStartDate = false;
 	isStartDateBiggerThanTodayDate = true;
 	currentUserLanguage = '';
@@ -53,10 +53,7 @@ export class JobListItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.canSeeStartDate = this.isLoggedInAndNotJobSeeker();
 		this.isStartDateBiggerThanTodayDate = this.checkStartDateBiggerThanTodayDate();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff(settings);
-			this.isVisibilityWebsiteSettingEnabled = settings.show_org_structure_unit;
-		});
+		this.getWebsiteSettings();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.getLogo();
 		// this.getMonthlySalaryRange();
@@ -85,6 +82,12 @@ export class JobListItemComponent implements OnInit {
 		this.publishingTime.publishingDatedDays = getDifferenceInDays(this.publishingDate, now);
 		this.publishingTime.publishingDateHours = getHours(differenceInMSeconds);
 		this.publishingTime.publishingDateMinutes = getMinutes(differenceInMSeconds);
+	}
+
+	getWebsiteSettings(): void {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.isAllShareOptionsOff = this.websiteSettingsService.isAllSharingOptionsOff();
+		this.isOrgStructureUnitsVisible = websiteSettings.show_org_structure_unit;
 	}
 
 	checkStartDateBiggerThanTodayDate(): boolean {

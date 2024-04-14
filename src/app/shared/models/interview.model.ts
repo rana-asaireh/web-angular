@@ -97,6 +97,7 @@ export interface InterviewGETModel {
 	stage: string;
 	approvers: InterviewApprover[];
 	shared_with_approvers: boolean;
+	evaluation_version?: { by: string; version: number }[];
 	reminder?: string;
 	updated_at?: string;
 }

@@ -8,10 +8,27 @@ export const ALPHA_REGEX = /^[a-zA-Z\u0621-\u064A\u0660-\u06690-9\-.'_ ]+$/;
 export const AUDIT_ARRAY_INDEX_REGEX = /\_[0-9]+/g;
 export const DATE_VALIDATION_REGEX = /[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.[0-9]{3}Z/;
 export const EMAIL_REGEX = /(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
-
 export const SOCIAL_MEDIA_REGEX = {
 	FACEBOOK: /^(https?:\/\/)?(www\.)?facebook\.com\/[a-zA-Z0-9._-]+\/?$/,
 	LINKEDIN: /^(https?:\/\/)?(www\.)?linkedin\.com\/(in|company)\/[a-zA-Z0-9._-]+\/?$/,
 	SKYPE: /^https:\/\/join\.skype\.com\/invite\/[a-zA-Z0-9_.-]{5,31}$/,
 	TWITTER: /^(https?:\/\/)?(www\.)?twitter\.com\/[a-zA-Z0-9_]+\/?$/,
 };
+// this regular expression is used to validate that a string consists of one or more words,
+// with each word containing only alphanumeric characters (letters and numbers), including Arabic characters
+export const ALPHA_NUM_REGEX = /^[a-zA-Z0-9أ-ي]+$/;
+// this regular expression is used to validate that a string consists of one word,
+// with each word containing only alphanumeric characters (letters from any language and numbers) with some sympols and separated by one space
+export const SKILL_REGEX = /^(?!.*\s{2})[\p{L}\p{N}\s+&()'.,!*#:_@’$;\/-]+$/u;
+// this regular expression is used to validate that a string consists of one or more words,
+// with each word containing only alphanumeric characters (letters from any language and numbers) with some symbols	, and separated by one space
+export const UNIVERSITY_REGEX = /^(?!.* {2})[\p{L}\p{N}\s.,+_\/“”#;^'()"&.*:@’$|´\x93\x94-]+$/u;
+// this regular expression is used to validate that a string consists of one or more words,
+// with each word containing only alphanumeric characters (letters from any language and numbers), and separated by one space
+export const STUDY_MAJOR_REGEX = /^(?!.*\s{2})[\p{L}\p{N}\s\-&]+$/u;
+// this regular expression is used to validate that a string consists of one or two words,
+// with each word containing only alphanumeric characters (letters and numbers), including Arabic characters separated by one space
+export const NAME_REGEX = /^\s*[a-zA-Z\u0621-\u064A\u0660-\u0669]+([- ]?[a-zA-Z\u0621-\u064A\u0660-\u0669]+)?\s*$/;
+// this regular expression is used to validate that a string consists of one or more words,
+// with each word containing only alphanumeric characters (letters and numbers), including Arabic characters and dash symbol, and separated by one space
+export const ALPHA_NUM_DASH_REGEX = /^[A-Za-z0-9أ-ي\-\s]+$/;

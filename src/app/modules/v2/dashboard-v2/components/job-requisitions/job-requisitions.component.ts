@@ -5,6 +5,7 @@ import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-na
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { ADMIN_ROLES } from '@shared/constants/roles';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
@@ -69,7 +70,8 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 	};
 	currentLang = '';
 	allDataSubscription: Subscription | undefined;
-
+	userPermissions: { [key: string]: boolean } = {};
+	ADMIN_ROLES = ADMIN_ROLES;
 	constructor(
 		public mainNavService: MainNavMenuService,
 		private dashboardV2Service: DashboardV2Service,
@@ -79,6 +81,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.mainNavService.hideSlider = true;
+		this.userPermissions = this.currentUserService.getUserDashboardPermissions();
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.dashboardV2Service.prepareApi.callJobRequisitionsApis();
 		this.allDataSubscription = this.dashboardV2Service.allDataObservable$.subscribe((data: any) => {
@@ -148,6 +151,7 @@ export class JobRequisitionsComponent implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.mainNavService.hideSlider = false;
+		this.dashboardV2Service.destroyApiCall();
 		this.allDataSubscription?.unsubscribe();
 	}
 }

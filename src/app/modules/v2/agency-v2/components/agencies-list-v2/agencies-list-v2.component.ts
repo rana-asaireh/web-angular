@@ -62,13 +62,7 @@ export class AgenciesListV2Component implements OnInit {
 			this.getAgenciesList();
 		});
 		this.initRoles();
-		this.getWebsiteSettings();
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	initRoles(): void {

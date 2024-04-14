@@ -6,6 +6,7 @@
 
 import { ActivatedRoute, Router } from '@angular/router';
 import { VIDEO_EXTENSIONS } from '@shared/constants/inputs';
+import { getAlpha } from './url';
 
 export function downloadFileUsingBlob(fileName: string, object: any): void {
 	const a = document.createElement('a');
@@ -34,7 +35,7 @@ export function downloadFile(fileUlr: string, fileName?: string): void {
 
 export function viewFile(fileKey: string, route?: ActivatedRoute, router?: Router): void {
 	const queryParams = { fileKey };
-	const url = router?.createUrlTree(['/viewer'], { queryParams, relativeTo: route }).toString();
+	const url = router?.createUrlTree([`${getAlpha()}/viewer`], { queryParams, relativeTo: route }).toString();
 	window.open(url, '_blank');
 }
 

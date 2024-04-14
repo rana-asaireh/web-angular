@@ -66,7 +66,7 @@ export class DictionaryListComponent implements OnInit {
 			this.loadDictionaryItems(this.paginationService.pagination.page);
 		});
 		this.getAllLanguages();
-		this.getWebsiteSettings();
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	openCreateDictionaryModal(formValue?: any, dictionaryItem?: DictionaryItemGetModel): void {
@@ -234,12 +234,6 @@ export class DictionaryListComponent implements OnInit {
 				}
 			});
 			this.languages = data;
-		});
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSettings: WebsiteSettings) => {
-			this.websiteSettings = websiteSettings;
 		});
 	}
 }

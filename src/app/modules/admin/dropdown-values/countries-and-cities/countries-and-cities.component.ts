@@ -17,6 +17,7 @@ import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FormGroup } from '@angular/forms';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { UNIVERSITY_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -411,24 +412,18 @@ export class CountriesAndCitiesComponent implements OnInit {
 			};
 		});
 		if (this.selectedCountry) {
-			const translateTitle = this.translate.instant('settings.dropdown_values.create_new_dropdown_value', {
-				dropdown_value: this.translate.instant(
-					this.isUniversity ? 'settings.dropdown_values.university' : 'settings.dropdown_values.city',
-				),
-			});
 			this.dropdownValuesPopupService
-				.openCreatePopup(
-					translateTitle,
-					[
-						{
-							inputName: 'translations',
-							inputValue: '',
-							fields: translationFields,
-						},
-					],
-					undefined,
-					'others.submit',
-				)
+				.openCreatePopup(this.translate.instant('settings.dropdown_values.add'), [
+					{
+						inputName: 'translations',
+						inputValue: '',
+						...(this.isUniversity && { validations: { pattern: UNIVERSITY_REGEX, min: 4, max: 100 } }),
+						...(this.isUniversity && {
+							config: { custom_hint: 'validation.alpha_num_space_hint' },
+						}),
+						fields: translationFields,
+					},
+				])
 				.result.then(
 					(result: any) => {
 						this.loading = true;
@@ -494,6 +489,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 				{
 					inputName: 'translations',
 					inputValue: '',
+					...(this.isUniversity && { validations: { pattern: UNIVERSITY_REGEX, min: 4, max: 100 } }),
+					...(this.isUniversity && {
+						config: { custom_hint: 'validation.alpha_num_space_hint' },
+					}),
 					fields: translationFields,
 				},
 			])

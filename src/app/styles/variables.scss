@@ -61,6 +61,8 @@ $pink-light: #fff0f0;
 $pinkish-red: #fd8485;
 $purple: #7b61ff;
 $purple-light: #e5e0fe;
+$light-pink: #f5e8ee;
+
 $theme-colors: map-merge(
 	(
 		'primary': $primary,
@@ -74,6 +76,7 @@ $theme-colors: map-merge(
 		'gray': $gray,
 		'dark': $gray-700,
 		'squid-ink': $squid-ink,
+		'light-pink': $light-pink,
 	),
 	$theme-colors
 );

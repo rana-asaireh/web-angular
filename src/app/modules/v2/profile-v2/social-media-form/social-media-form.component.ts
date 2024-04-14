@@ -56,7 +56,6 @@ export class SocialMediaFormComponent implements OnInit {
 			pattern: SOCIAL_MEDIA_REGEX.FACEBOOK,
 		},
 		config: {
-			custom_error_msg: [''],
 			hideTopLabel: true,
 		},
 	});
@@ -72,7 +71,6 @@ export class SocialMediaFormComponent implements OnInit {
 			pattern: SOCIAL_MEDIA_REGEX.LINKEDIN,
 		},
 		config: {
-			custom_error_msg: [''],
 			hideTopLabel: true,
 		},
 	});
@@ -88,7 +86,6 @@ export class SocialMediaFormComponent implements OnInit {
 			pattern: SOCIAL_MEDIA_REGEX.TWITTER,
 		},
 		config: {
-			custom_error_msg: [''],
 			hideTopLabel: true,
 		},
 	});
@@ -103,7 +100,6 @@ export class SocialMediaFormComponent implements OnInit {
 			pattern: SOCIAL_MEDIA_REGEX.SKYPE,
 		},
 		config: {
-			custom_error_msg: [''],
 			hideTopLabel: true,
 		},
 	});

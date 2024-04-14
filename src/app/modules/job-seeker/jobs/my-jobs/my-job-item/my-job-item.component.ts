@@ -3,7 +3,7 @@ import { JobSeekerJobsService } from 'src/app/modules/job-seeker/jobs/job-seeker
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { Applicant, JobOffer } from '@shared/models/applicant';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -21,7 +21,7 @@ import { isNotNullable } from '@shared/utilities/object';
 	templateUrl: './my-job-item.component.html',
 	styleUrls: ['./my-job-item.component.scss'],
 })
-export class MyJobItemComponent implements OnInit {
+export class MyJobItemComponent implements OnInit, OnChanges {
 	@Input() jobItem!: Applicant;
 	@Output() myJobsUpdated = new EventEmitter();
 	public isCollapsed = true;
@@ -52,6 +52,8 @@ export class MyJobItemComponent implements OnInit {
 		};
 	}[];
 	JOINING_DATE_KEY = 'joining_date';
+	isWithdrawButtonLoading = false;
+	JOB_SEEKER_ACTIONS_KEYS = JOB_SEEKER_ACTIONS_KEYS;
 	constructor(
 		private currentUserService: CurrentUserService,
 		private modalService: NgbModal,
@@ -81,6 +83,13 @@ export class MyJobItemComponent implements OnInit {
 		}
 	}
 
+	ngOnChanges(changes: SimpleChanges) {
+		if (changes.jobItem) {
+			// To prevent withdraw button from being clickable while new data is being fetched
+			this.isWithdrawButtonLoading = false;
+		}
+	}
+
 	removeJunkStageFromArrowStepperForJobSeeker(stages: Stage[]): void {
 		if (
 			stages[stages.length - 1]?.order === STAGE_ORDER.JUNK &&
@@ -100,16 +109,14 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((settings: WebsiteSettings) => {
-			this.websiteSettings = settings;
-			this.canSeeStages = settings.job_seeker_can_see_stages;
-			this.canSeeAllUploadedDocuments = settings.show_candidate_document;
-			this.canSeeCurrentProcessStage = settings.job_seeker_can_see_current_process_stage;
-			this.candidateCanUpdateJoiningDate = settings.job_seeker_can_update_joining_date;
-			this.canRescheduleInterview = settings.job_seeker_can_reschedule_interview;
-			this.setUpActionList();
-			this.setUpJobDetailsCard();
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.canSeeStages = this.websiteSettings.job_seeker_can_see_stages;
+		this.canSeeAllUploadedDocuments = this.websiteSettings.show_candidate_document;
+		this.canSeeCurrentProcessStage = this.websiteSettings.job_seeker_can_see_current_process_stage;
+		this.candidateCanUpdateJoiningDate = this.websiteSettings.job_seeker_can_update_joining_date;
+		this.canRescheduleInterview = this.websiteSettings.job_seeker_can_reschedule_interview;
+		this.setUpActionList();
+		this.setUpJobDetailsCard();
 	}
 
 	getActiveStageIndex(): number {
@@ -128,22 +135,28 @@ export class MyJobItemComponent implements OnInit {
 	}
 
 	async withdrawJobApplication(): Promise<void> {
-		const confirmationModal = this.modalService.open(ModalComponent, { centered: true });
+		const confirmationModal = this.modalService.open(ModalComponent);
 		confirmationModal.componentInstance.body = this.translateService.instant(
 			'job_seeker.withdraw_confirmation_message_v1',
 		);
 		if (await confirmationModal.result.catch(() => {})) {
-			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(() => {
-				this.myJobsUpdated.emit();
-				this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
-					classname: 'bg-success text-light',
-				});
-			});
+			this.isWithdrawButtonLoading = true;
+			this.jobSeekerJobService.withdrawJobApplication(this.jobItem._id).subscribe(
+				() => {
+					this.myJobsUpdated.emit();
+					this.toastService.show(this.translateService.instant('job_seeker.withdraw_success_message'), {
+						classname: 'bg-success text-light',
+					});
+				},
+				() => {
+					this.isWithdrawButtonLoading = false;
+				},
+			);
 		}
 	}
 
 	openDocsModal(): void {
-		this.modalService.open(this.viewDocumentsModal, { centered: true });
+		this.modalService.open(this.viewDocumentsModal);
 	}
 	closeViewDocumentsModal(): void {
 		this.modalService.dismissAll();

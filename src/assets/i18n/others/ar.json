@@ -1,8 +1,9 @@
 {
     "others": {
-        "switch_to_classic_ui" :"انتقل إلى واجهة المستخدم القديمة",
+        "classic_version" :"التصميم السابق",
         "delete_composite_field": "حذف",
-        "try_our_new_design": "اكتشف واجهة المستخدم الجديدة",
+        "design_notification" : "أخبار رائعة! سيصدر الإصدار الجديد من HYRDD قريبًا. ترقبوا!",
+        "new_version": "التصميم الجديد",
         "create_strong_password": "إنشاء كلمة مرور قوية",
         "strong_password_intro": "يعد إنشاء كلمة مرور قوية الخطوة األولى في أمان كلمة المرور. كلمة المرور القوية هي:",
         "strong_password_first_step": "طول 12 حرفًا على الأقل ولكن يفضل 14 حرفًا أو أكثر.",
@@ -202,6 +203,8 @@
         "type_something_v1":"اكتب شيئا",
         "am_v1":"صباحًا",
         "no_data_available":"لا توجد معلومات متاحة",
-        "type_something_and_search_for_candidates": "اكتب شيئًا وابحث عن المرشحين"
+        "type_something_and_search_for_candidates": "اكتب شيئًا وابحث عن المرشحين",
+        "mb_are_accepted":"ميغا بايت مسموحة.",
+        "comma_v2":" ،"
     }
 }

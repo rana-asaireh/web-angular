@@ -40,6 +40,8 @@ import { NominatedCandidateItemActionsComponent } from './job-posts-list/publish
 import { JobPostTranslationFieldsComponent } from './job-posts-list/job-submit/job-post-translation-fields/job-post-translation-fields.component';
 import { UpdateNominationFormModalComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/update-nomination-form-modal/update-nomination-form-modal.component';
 import { NominationFormComponent } from './job-posts-list/job-submit/job-post-nomination-form/nominated-candidate-item-wrapper/nomination-form/nomination-form.component';
+import { ExportApplicationModalComponent } from './job-posts-list/job-actions/generate-report-modal/export-application-modal.component';
+import { ExportApplicationModalFormComponent } from './job-posts-list/job-actions/generate-report-modal/generate-report-modal-form/export-application-modal-form.component';
 
 const components = [
 	JobApproversModalComponent,
@@ -77,6 +79,8 @@ const components = [
 	JobPostTranslationFieldsComponent,
 	UpdateNominationFormModalComponent,
 	NominationFormComponent,
+	ExportApplicationModalComponent,
+	ExportApplicationModalFormComponent,
 ];
 
 @NgModule({

@@ -139,6 +139,13 @@
 						</div>
 						<div class="my-3 d-flex">
 							<hyr-dynamic-input-painter
+								*ngIf="formGroup.value.interview_evaluation_approval_enabled"
+								[inputData]="evaluationFormRefillEnabled"
+								[formGroup]="formGroup"
+							></hyr-dynamic-input-painter>
+						</div>
+						<div class="my-3 d-flex">
+							<hyr-dynamic-input-painter
 								[inputData]="canFillEvaluationBeforeTime"
 								[formGroup]="formGroup"
 							>
@@ -433,12 +440,15 @@
 					<hyr-dynamic-input-painter
 						[inputData]="enableJobseekerViewAsInternal"
 						[formGroup]="formGroup"
-						class="ml-5"
 						*ngIf="this.formGroup.value?.jobseeker_view_enabled"
 					>
 					</hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter [inputData]="canRescheduleInterview" [formGroup]="formGroup">
 					</hyr-dynamic-input-painter>
+					<hyr-dynamic-input-painter
+						[inputData]="calculateYearsOfExperienceAutomatically"
+						[formGroup]="formGroup"
+					></hyr-dynamic-input-painter>
 					<hyr-form-input [input]="canSeeAllUploadedDocuments" [form]="formGroup"></hyr-form-input>
 					<hyr-form-input [input]="canUpdateJobSeekerJoiningDate" [form]="formGroup"></hyr-form-input>
 				</div>

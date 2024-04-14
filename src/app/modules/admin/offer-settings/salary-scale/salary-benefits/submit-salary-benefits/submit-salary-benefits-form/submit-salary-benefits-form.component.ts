@@ -53,6 +53,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	percentage: InputBase<string> = new TextBox({
 		key: 'percentage',
 		label: 'settings.offer_settings.percentage_100',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: {
 			required: true,
@@ -63,6 +64,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	amount: InputBase<string> = new TextBox({
 		key: 'amount',
 		label: 'settings.offer_settings.amount',
+		placeholder: 'others.enter',
 		type: 'number',
 		validation: {
 			required: true,
@@ -71,6 +73,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 	formula: InputBase<string> = new TextArea({
 		key: 'formula',
 		label: 'settings.offer_settings.formula',
+		placeholder: 'others.enter',
 		type: 'text',
 		validation: {
 			required: true,
@@ -91,7 +94,7 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			});
 		} else if (this.action === 'create') {
 			this.initializeForm();
-			this.getWebsiteSettings();
+			this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 			this.getAvailableSystemLanguages();
 		}
 
@@ -354,11 +357,5 @@ export class SubmitSalaryBenefitsFormComponent implements OnInit {
 			});
 		}
 		return !errors.length;
-	}
-
-	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
 	}
 }

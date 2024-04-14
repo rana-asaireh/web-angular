@@ -37,7 +37,8 @@ export class MainNavMenuService {
 					this.currentUserService.isSiteEmployer() ||
 					this.currentUserService.isSiteManager() ||
 					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW) ||
-					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS),
+					this.currentUserService.hasPermission(ADMIN_ROLES.DASHBOARD_SHOW_MY_JOBS) ||
+					this.currentUserService.haveDashboardPermissions(),
 			},
 			{
 				section: 'man-power-plan',
@@ -245,6 +246,7 @@ export class MainNavMenuService {
 				hasPermission:
 					!websiteSettings?.multi_employer_enabled &&
 					this.currentUserService.hasPermission(ADMIN_ROLES.AGENCY_LIST),
+				otherIncludedLinksInsideSection: ['/admin/agency/details/'],
 			},
 			{
 				section: 'candidate-search',

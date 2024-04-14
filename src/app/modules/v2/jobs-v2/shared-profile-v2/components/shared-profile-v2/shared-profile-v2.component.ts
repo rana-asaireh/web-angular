@@ -42,8 +42,8 @@ export class SharedProfileV2Component implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.websiteSettings = this.websiteSettingService.getWebsiteSettings();
 		this.setUpLoadSharedApplications();
-		this.getWebsiteSetting();
 		this.getUserCurrentLanguage();
 	}
 
@@ -73,17 +73,10 @@ export class SharedProfileV2Component implements OnInit {
 			queryParams: { ...queryParams, status: queryParams.status || `${SHARED_ITEM_STATUS.PENDING}` },
 		});
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.paginationService.pagination.page = +(params.get('page') || '1');
 			this.searchInputValue = params.get('term') || '';
 			this.loadSharedApplications();
 		});
 	}
-	getWebsiteSetting(): void {
-		this.websiteSettingService.websiteSettingsObservable$.subscribe(data => {
-			this.websiteSettings = data;
-		});
-	}
-
 	exportExcel(): void {
 		this.talentAcquisitionService
 			.exportExcelSharedProfile(

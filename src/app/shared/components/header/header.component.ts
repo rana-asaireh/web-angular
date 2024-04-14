@@ -8,6 +8,7 @@ import { USER_TYPES } from '@shared/constants/users';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 import { MainNavMenuService } from '../hyr-ui/components/main-nav-menu/main-nav-menu.service';
 
 @Component({
@@ -25,6 +26,7 @@ export class HeaderComponent implements OnInit {
 	isShowSystemExpirationDateMsg = false;
 	systemRemainingDays = 0;
 	isJobseekerViewShown = false;
+	isDesignNotificationHidden = false;
 	userSwitch!: DynamicInput;
 	isDesignButtonShown = false;
 
@@ -34,11 +36,13 @@ export class HeaderComponent implements OnInit {
 		public router: Router,
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
+		private localStorageService: LocalStorageService,
 		public mainNavService: MainNavMenuService,
 	) {}
 
 	ngOnInit(): void {
 		this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
+		this.isDesignNotificationHidden = !!this.localStorageService.getLocalStorageItem('isDesignNotificationHidden');
 		this.router.events.subscribe(() => {
 			this.isAuthenticated = this.currentUserService.isCurrentUserLoggedIn();
 		});
@@ -69,6 +73,11 @@ export class HeaderComponent implements OnInit {
 		};
 	}
 
+	hideDesignNotification(): void {
+		this.isDesignNotificationHidden = true;
+		this.localStorageService.setLocalStorageItem('isDesignNotificationHidden', 'true');
+	}
+
 	loadNotificationsPermissions(): void {
 		this.notificationsService.notificationsObservable$.subscribe((event: { notifications: NotificationsList }) => {
 			this.unseenNotificationsCount = event?.notifications?.unseen_notifications;
@@ -76,24 +85,23 @@ export class HeaderComponent implements OnInit {
 	}
 
 	getWebsiteSettings(): void {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe(settings => {
-			this.systemRemainingDays = settings.system_remaining_days;
-			this.isJobseekerViewShown =
-				settings?.jobseeker_view_enabled &&
-				!(
-					this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
-					this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
-					(this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER &&
-						!this.currentUserService?.getUserData().user.is_user_switched)
-				);
-			this.isShowSystemExpirationDateMsg =
-				settings.enable_expired_system &&
-				settings.system_remaining_days <= 14 &&
-				this.isAuthenticated &&
-				this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
-				this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
-			this.isDesignButtonShown = settings.show_switch_design_button;
-		});
+		const settings = this.websiteSettingsService.getWebsiteSettings();
+		this.systemRemainingDays = settings.system_remaining_days;
+		this.isJobseekerViewShown =
+			settings?.jobseeker_view_enabled &&
+			!(
+				this.currentUserService?.getUserType() === USER_TYPES.SYSTEM ||
+				this.currentUserService?.getUserType() === USER_TYPES.AGENCY ||
+				(this.currentUserService?.getUserType() === USER_TYPES.JOB_SEEKER &&
+					!this.currentUserService?.getUserData().user.is_user_switched)
+			);
+		this.isShowSystemExpirationDateMsg =
+			settings.enable_expired_system &&
+			settings.system_remaining_days <= 14 &&
+			this.isAuthenticated &&
+			this.currentUserService.getUserType() !== USER_TYPES.SYSTEM &&
+			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
+		this.isDesignButtonShown = settings.show_switch_design_button;
 	}
 
 	switchUser(): void {

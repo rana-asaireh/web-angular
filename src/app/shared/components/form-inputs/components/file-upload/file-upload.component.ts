@@ -27,6 +27,8 @@ import { ALL_EXTENSIONS, FILE_MAX_SIZE } from '@shared/constants/inputs';
 import { environment } from 'src/environments/environment';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PictureModalComponent } from '@shared/components/picture-modal/picture-modal.component';
 @Component({
 	selector: 'hyr-file-upload',
 	templateUrl: './file-upload.component.html',
@@ -70,6 +72,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	closeListenerSubscription?: Subscription;
 	isImgBroken = false;
 	fileSrcs: SafeResourceUrl[] = [];
+
 	constructor(
 		public httpClient: HttpClient,
 		private uploadService: UploadService,
@@ -77,6 +80,7 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 		public translateService: TranslateService,
 		private currentUserService: CurrentUserService,
 		private sanitizer: DomSanitizer,
+		private modalService: NgbModal,
 	) {
 		this.input = {
 			value: '',
@@ -247,6 +251,21 @@ export class FileUploadComponent implements OnInit, OnChanges, AfterViewInit, On
 	sanitizeURL(blob: Blob): SafeResourceUrl {
 		const imageUrl = URL.createObjectURL(blob);
 		return this.sanitizer.bypassSecurityTrustResourceUrl(imageUrl);
+	}
+
+	viewClick({ index }: { index: number }): void {
+		const modalReference = this.modalService.open(PictureModalComponent, {
+			centered: true,
+			size: 'lg',
+		});
+		modalReference.componentInstance.imgSrc = this.fileSrcs[index];
+		modalReference.componentInstance.title = `${this.translateService.instant(
+			'talent_acquisition.view',
+		)} ${this.translateService.instant(
+			this.input?.config?.translationsPrefix
+				? this.input?.config?.translationsPrefix + '.' + this.input.label
+				: this.input.label,
+		)}`;
 	}
 
 	ngOnDestroy(): void {

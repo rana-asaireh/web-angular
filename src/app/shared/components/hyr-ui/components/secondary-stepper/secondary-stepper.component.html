@@ -1,4 +1,4 @@
-<div class="d-flex align-items-center flex-wrap row-gap-1">
+<div class="d-flex align-items-center flex-wrap row-gap-xl-1">
 	<div
 		[ngClass]="{
 			'last-step': steps && index === steps.length - 1,
@@ -10,12 +10,12 @@
 		*ngFor="let step of steps; let index = index"
 		(click)="clickable && index <= clickableUpToIndex && setActiveStep(step, index)"
 	>
-		<span class="p-4 fs-18 font-weight-bolder">{{ index + 1 }}</span>
-		<div class="d-flex flex-column py-2 mx-n2">
+		<span class="pl-4 pr-3 fs-18 font-weight-bolder">{{ index + 1 }}</span>
+		<div class="d-flex flex-column py-2">
 			<span class="fs-12 text-left" [ngClass]="index === highlightedStep ? 'text-white' : 'text-color'">{{
 				title | translate
 			}}</span>
-			<span class="fs-14 font-weight-bold text-truncate step-name-container text-left" [title]="step.name">{{
+			<span class="fs-14 font-weight-bold text-truncate-one-line text-left" [title]="step.name">{{
 				step.name
 			}}</span>
 		</div>

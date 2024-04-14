@@ -1,19 +1,19 @@
-<div class="d-flex flex-wrap" *ngIf="loaded">
-	<ng-container *ngFor="let category of currentStage?.categories; let last = last; let first = first">
-		<div *ngIf="category?.check_list?.length" class="w-100">
-			<hyr-checklist-category
-				[editableMode]="editableMode"
-				[category]="category"
-				[currentStage]="currentStage"
-				[application]="application"
-				[checklistValues]="getChecklistValueByCategory(category._id)"
-				(checklistItemUpdated)="loadChecklistValues()"
-				(documentUpdated)="documentUpdated.emit($event)"
-				[jobPost]="jobPost"
-				[canDoActionOnJobApplication]="canDoActionOnJobApplication"
-				[isLast]="last"
-				[isFirst]="first"
-			></hyr-checklist-category>
-		</div>
-	</ng-container>
+<div class="d-flex flex-wrap rounded-lg overflow-hidden" *ngIf="loaded">
+	<div *ngIf="emptyCheckList" class="w-100">
+		<ng-container *ngFor="let category of categories; let categoriesIndex = index; let last = last">
+			<div *ngIf="category?.check_list?.length" class="w-100" [ngClass]="[!last ? 'border-bottom' : '']">
+				<hyr-checklist-category
+					[editableMode]="editableMode"
+					[category]="category"
+					[currentStage]="currentStage"
+					[application]="application"
+					[checklistValues]="getChecklistValueByCategory(category._id)"
+					(checklistItemUpdated)="loadChecklistValues()"
+					(documentUpdated)="documentUpdated.emit($event)"
+					[jobPost]="jobPost"
+					[canDoActionOnJobApplication]="canDoActionOnJobApplication"
+				></hyr-checklist-category>
+			</div>
+		</ng-container>
+	</div>
 </div>

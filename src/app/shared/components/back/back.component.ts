@@ -1,15 +1,15 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { buttonSize } from '@shared/models/button.model';
+import { BackButtonService } from './back.service';
 
 @Component({
 	selector: 'hyr-back',
 	templateUrl: './back.component.html',
 	styleUrls: ['./back.component.scss'],
 })
-export class BackComponent {
-	constructor(private location: Location, private router: Router) {}
+export class BackComponent implements OnInit {
 	@Input() url: { link?: string; id?: string; query?: any } = {
 		link: '',
 		id: '',
@@ -17,6 +17,13 @@ export class BackComponent {
 	};
 	currentLang = '';
 	@Input() size: buttonSize = 'btn-md';
+	isShowBackButton = false;
+
+	constructor(private location: Location, private router: Router, private backButtonService: BackButtonService) {}
+
+	ngOnInit(): void {
+		this.isShowBackButton = this.backButtonService.canGoBack();
+	}
 
 	goBack(): void {
 		if (this.url.link) {

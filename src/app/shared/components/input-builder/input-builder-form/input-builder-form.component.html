@@ -37,23 +37,28 @@
 						<div *ngIf="formGroup.value.isEmail">
 							<hyr-form-input [form]="formGroup" [input]="isUnique"></hyr-form-input>
 						</div>
-						<div>
-							<hyr-form-input
-								[form]="formGroup"
-								[input]="inputLength"
-								(checkboxUpdated)="inputLengthUpdated($event)"
-							></hyr-form-input>
+						<div *ngIf="!formGroup.value.isFloat">
+							<hyr-dynamic-input-painter
+								[inputData]="pattern"
+								[formGroup]="formGroup"
+							></hyr-dynamic-input-painter>
 						</div>
 					</ng-container>
 
 					<div
 						class="w-100"
 						*ngIf="
-							formGroup.getRawValue().inputTypes === inputBuilderInputs.TEXT_INPUT &&
-							formGroup.value?.inputLength
+							formGroup.getRawValue().inputTypes === inputBuilderInputs.TEXT_INPUT ||
+							formGroup.getRawValue().inputTypes === inputBuilderInputs.FREE_TEXT
 						"
 					>
+						<hyr-form-input
+							[form]="formGroup"
+							[input]="inputLength"
+							(checkboxUpdated)="inputLengthUpdated($event)"
+						></hyr-form-input>
 						<hyr-slider-range
+							*ngIf="formGroup.value?.inputLength"
 							[fromValue]="min.value"
 							[toValue]="max.value"
 							[min]="textInputMinMax.min"
@@ -62,11 +67,13 @@
 						></hyr-slider-range>
 						<div class="d-flex justify-content-between mt-4">
 							<hyr-form-input
+								*ngIf="formGroup.value?.inputLength"
 								[form]="formGroup"
 								(textBoxChange)="minValueChanges($event)"
 								[input]="min"
 							></hyr-form-input>
 							<hyr-form-input
+								*ngIf="formGroup.value?.inputLength"
 								[form]="formGroup"
 								(textBoxChange)="maxValueChanges($event)"
 								[input]="max"

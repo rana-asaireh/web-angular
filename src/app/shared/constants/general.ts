@@ -97,6 +97,8 @@ export const TIME_ZONES: TimeZones = {
 	'Asia/Kuwait': 3,
 	'Africa/Cairo': 2,
 	'America/New_York': -5,
+	'Asia/Kolkata': '5:30',
+	'Asia/Seoul': 9,
 };
 
 export const SERVICE_PROVIDER_GROUPS = {
@@ -136,6 +138,7 @@ export const BULK_FEEDBACK_SELECTION_CRITERIA = {
 	FILE_UPLOAD: 'file_upload',
 };
 
+// Regex will allow letters numbers and dashes only and up to one space only
 export const LOGIN_PROVIDERS = {
 	FACEBOOK: 'facebook',
 	LINKEDIN: 'linkedin',

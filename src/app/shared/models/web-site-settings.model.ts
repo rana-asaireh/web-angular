@@ -71,6 +71,7 @@ export interface WebsiteSettings {
 	online_meeting: OnlineMeetingOption;
 	suggest_interview_date: boolean;
 	interview_evaluation_approval_enabled: boolean;
+	evaluation_form_refill_enabled: boolean;
 	stage_templates_enabled: boolean;
 	can_fill_evaluation_before_time: boolean;
 	evaluation_form_score: number;
@@ -120,6 +121,7 @@ export interface WebsiteSettings {
 	upload_cv_expected_salary_percentage_range_enabled: boolean;
 	evaluation_form_general_comments_required: boolean;
 	inviews_settings: ActiveService;
+	sms_settings: ActiveService;
 	login_and_signup_section_visibility: boolean;
 	jobseeker_view_enabled: boolean;
 	enable_jobseeker_view_as_internal: boolean;
@@ -133,6 +135,8 @@ export interface WebsiteSettings {
 	ai_powered_cv_download: boolean;
 	show_switch_design_button: boolean;
 	outlook_provider_url: string;
+	enable_automatic_years_of_experience_calculation: boolean;
+	company_url_allow_list: string[];
 }
 
 export interface WebsiteSettingsDefaultValues {

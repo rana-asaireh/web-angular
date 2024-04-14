@@ -11,11 +11,16 @@ import { Schema } from '@shared/models/registration-form.model';
 import { generateDateObject } from '@shared/utilities/dates';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/constants/regex';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 @Injectable({
 	providedIn: 'root',
 })
 export class ProfileSchemaService {
-	constructor(private currentUserService: CurrentUserService) {}
+	constructor(
+		private currentUserService: CurrentUserService,
+		private websiteSettingsService: WebsiteSettingsService,
+	) {}
 
 	schema: Schema[] = [];
 
@@ -34,9 +39,6 @@ export class ProfileSchemaService {
 					rows: 7,
 					autoResize: true,
 					maxRows: 20,
-				},
-				validations: {
-					exists: true,
 				},
 			},
 		];
@@ -80,17 +82,38 @@ export class ProfileSchemaService {
 						dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
 						formatterKey: 'text',
 					},
+					...(!this.websiteSettingsService.getWebsiteSettings()
+						.enable_automatic_years_of_experience_calculation
+						? [
+								{
+									key: 'years_of_experience',
+									value: '',
+									label: 'job_seeker.year_of_experience',
+									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+									validations: {
+										exists: true,
+										min: 0,
+										isFloat: true,
+									},
+									formatterKey: 'text',
+								},
+						  ]
+						: []),
 					{
-						key: 'years_of_experience',
+						key: 'job_by_title',
 						value: '',
-						label: 'job_seeker.year_of_experience',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+						label: 'job_seeker.job_by_title',
+						placeholder: 'job_seeker.enter_job_title',
+						config: {
+							custom_hint: 'job_seeker.job_by_title_hint',
+						},
 						validations: {
 							exists: true,
-							min: 0,
-							isFloat: true,
+							pattern: ALPHA_NUM_DASH_REGEX,
+							min: 4,
+							max: 100,
 						},
-						formatterKey: 'text',
 					},
 					{
 						key: 'experience_level',
@@ -312,6 +335,10 @@ export class ProfileSchemaService {
 						label: 'job_seeker.middle_name',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						formatterKey: 'text',
+						config: {
+							custom_hint: 'job_seeker.name_hint',
+						},
+						validations: { pattern: NAME_REGEX, min: 2, max: 50 },
 						schemaConfig: {
 							dependsOnWebsiteSettingKeys: ['internal_database'],
 							fieldVisibiltyDependsOn: FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS,
@@ -445,6 +472,12 @@ export class ProfileSchemaService {
 								formatterKey: 'text',
 								validations: {
 									exists: true,
+									pattern: ALPHA_NUM_REGEX,
+									min: 4,
+									max: 100,
+								},
+								config: {
+									custom_hint: 'job_seeker.company_hint',
 								},
 							},
 							{
@@ -454,6 +487,12 @@ export class ProfileSchemaService {
 								formatterKey: 'text',
 								validations: {
 									exists: true,
+									pattern: ALPHA_NUM_REGEX,
+									min: 4,
+									max: 100,
+								},
+								config: {
+									custom_hint: 'job_seeker.job_hint',
 								},
 							},
 							{
@@ -493,6 +532,10 @@ export class ProfileSchemaService {
 								formatterKey: 'date',
 								validations: {
 									exists: true,
+									max_date: 'now',
+								},
+								config: {
+									is_birth_date: true,
 								},
 							},
 							{
@@ -502,6 +545,10 @@ export class ProfileSchemaService {
 								formatterKey: 'date',
 								validations: {
 									exists: true,
+									max_date: 'now',
+								},
+								config: {
+									is_birth_date: true,
 								},
 							},
 							{
@@ -754,6 +801,10 @@ export class ProfileSchemaService {
 								type: INPUT_BUILDER_TYPES.DATE,
 								validations: {
 									exists: true,
+									max_date: 'now',
+								},
+								config: {
+									is_birth_date: true,
 								},
 							},
 							{
@@ -762,6 +813,10 @@ export class ProfileSchemaService {
 								type: INPUT_BUILDER_TYPES.DATE,
 								validations: {
 									exists: true,
+									max_date: 'now',
+								},
+								config: {
+									is_birth_date: true,
 								},
 							},
 							{

@@ -1,4 +1,30 @@
-<div class="text-capitalize text-left">
+<div class="col-lg-11 col-xl-10 col-xxl-9 text-capitalize text-left" *ngIf="currentRequisition">
+	<div class="font-weight-bold mb-2">
+		{{ 'settings.offer_settings.approval_flow' | translate }}
+	</div>
+	<div class="d-flex flex-wrap row-cols-md-2 mx-n2 mb-3">
+		<div class="p-2 cursor-pointer" (click)="setApproversFirst()">
+			<hyr-primary-card-wrapper
+				[showHeader]="false"
+				[withPrimaryBorder]="formGroup.getRawValue().approvers_first"
+			>
+				<ng-template #itemTemplate>
+					<div class="py-1">{{ 'settings.offer_settings.approvers_first' | translate }}</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+		<div class="p-2 cursor-pointer" (click)="setApproversFirst(false)">
+			<hyr-primary-card-wrapper
+				[showHeader]="false"
+				[withPrimaryBorder]="!formGroup.getRawValue().approvers_first"
+			>
+				<ng-template #itemTemplate>
+					<div class="py-1">{{ 'settings.offer_settings.candidate_first' | translate }}</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</div>
+
 	<div class="font-weight-bold mb-2">
 		{{ 'settings.offer_settings.in_range_offer_requisition' | translate }}
 	</div>
@@ -9,7 +35,6 @@
 			[formGroup]="formGroup"
 			[input]="inRangeOrgCheckBox"
 			(itemClicked)="orgStructureModal(true)"
-			(checkboxUpdated)="toggleCheckboxInTheSameSectionOff({ checkboxKey: inRangeFixedCheckBox.key })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 
@@ -19,7 +44,6 @@
 			[formGroup]="formGroup"
 			[input]="inRangeFixedCheckBox"
 			(itemClicked)="viewFixed({ inRange: true })"
-			(checkboxUpdated)="toggleCheckboxInTheSameSectionOff({ checkboxKey: inRangeOrgCheckBox.key })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 	</div>
@@ -34,7 +58,6 @@
 			[formGroup]="formGroup"
 			[input]="aboveRangeOrgCheckBox"
 			(itemClicked)="orgStructureModal(false)"
-			(checkboxUpdated)="toggleCheckboxInTheSameSectionOff({ checkboxKey: aboveRangeFixedCheckBox.key })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
 
@@ -44,18 +67,7 @@
 			[formGroup]="formGroup"
 			[input]="aboveRangeFixedCheckBox"
 			(itemClicked)="viewFixed({ inRange: false })"
-			(checkboxUpdated)="toggleCheckboxInTheSameSectionOff({ checkboxKey: aboveRangeOrgCheckBox.key })"
 			class="w-100 w-md-auto p-2"
 		></hyr-offer-requisition-card>
-	</div>
-
-	<div>
-		<hyr-form-input
-			(radioUpdated)="setApproversFirst()"
-			controlName="approvers_first"
-			[input]="isApproverFirst"
-			[form]="formGroup"
-		>
-		</hyr-form-input>
 	</div>
 </div>

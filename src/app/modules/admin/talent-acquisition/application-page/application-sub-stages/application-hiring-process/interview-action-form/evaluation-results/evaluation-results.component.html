@@ -38,7 +38,17 @@
 					label="talent_acquisition.interviews_history"
 					(clicked)="openInterviewHistoryModal()"
 				></hyr-button>
-
+				<hyr-button
+					*ngIf="
+						!isEvaluationFormHistory &&
+						isRefillEvaluationEnabled &&
+						canViewEvaluation &&
+						evaluationResult.version > 1
+					"
+					label="talent_acquisition.view_evaluation_form_history"
+					classes="btn-sm btn-outline-primary fs-13 mx-1"
+					(clicked)="openEvaluationHistory(evaluationResult)"
+				></hyr-button>
 				<hyr-button
 					type="btn-secondary"
 					[disabled]="!(canViewEvaluation && evaluationResult.score && evaluationResult.submitted)"

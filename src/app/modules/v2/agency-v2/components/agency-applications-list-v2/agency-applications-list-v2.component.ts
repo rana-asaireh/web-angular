@@ -75,10 +75,8 @@ export class AgencyApplicationsListV2Component implements OnInit, OnDestroy {
 	}
 
 	loadWebsiteSettings() {
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((website: WebsiteSettings) => {
-			this.websiteSettings = website;
-			this.agencyCandidateProtectedWorkFlow = website.apply_new_agency_work_flow;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.agencyCandidateProtectedWorkFlow = this.websiteSettings.apply_new_agency_work_flow;
 	}
 
 	goBack(): void {

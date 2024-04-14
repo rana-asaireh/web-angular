@@ -9,7 +9,7 @@ import { DndDropEvent, DropEffect, EffectAllowed } from 'ngx-drag-drop';
 import { apiPaths } from '@shared/api-paths';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { DictionaryService } from '../../dictionary/services/dictionary.service';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Validations } from '@shared/models/dynamic-input.model';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import {
 	DROPDOWN_VALUES_SECTION_TYPES,
@@ -20,6 +20,8 @@ import {
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { isNotNullable } from '@shared/utilities/object';
 import { FormGroup } from '@angular/forms';
+import { FormInputConfig } from '@shared/components/form-inputs/input-base';
+import { SKILL_REGEX, STUDY_MAJOR_REGEX } from '@shared/constants/regex';
 
 @Component({
 	selector: 'hyr-list',
@@ -66,6 +68,8 @@ export class ListComponent implements OnInit, OnChanges {
 	isEmployer = false;
 	isReset = false;
 	isExpectedMonthlySalaryPercentageRanges = false;
+	nameValidations: Validations = {};
+	nameConfig: FormInputConfig<unknown>['config'] = {};
 
 	constructor(
 		private listService: ListService,
@@ -111,6 +115,17 @@ export class ListComponent implements OnInit, OnChanges {
 		this.isEmployer = this.type === DROPDOWN_VALUES_SECTION_TYPES.EMPLOYER;
 		this.isExpectedMonthlySalaryPercentageRanges =
 			this.apiPathsObject === apiPaths.admin.dropdownValues.expected_monthly_salary_percentage_ranges;
+		if (this.apiPathsObject === apiPaths.admin.dropdownValues.skills) {
+			this.initValidations(
+				{ pattern: SKILL_REGEX, min: 2, max: 100 },
+				{ custom_hint: 'validation.alpha_num_hint' },
+			);
+		} else if (this.apiPathsObject === apiPaths.admin.dropdownValues.studyMajors) {
+			this.initValidations(
+				{ pattern: STUDY_MAJOR_REGEX, min: 4, max: 100 },
+				{ custom_hint: 'validation.alpha_num_space_hint' },
+			);
+		}
 	}
 
 	initRoles(): void {
@@ -119,6 +134,14 @@ export class ListComponent implements OnInit, OnChanges {
 			this.canUpdate = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_UPDATE']);
 			this.canDelete = this.currentUserService.hasPermission(ADMIN_ROLES[this.rolePrefix + '_DELETE']);
 		}
+	}
+
+	initValidations(
+		validation: { pattern: RegExp; min: number; max: number },
+		nameConfig: { custom_hint: string },
+	): void {
+		this.nameValidations = validation;
+		this.nameConfig = nameConfig;
 	}
 
 	loadItems(params?: { page: number }): void {
@@ -185,6 +208,8 @@ export class ListComponent implements OnInit, OnChanges {
 				nameFields = {
 					inputName: 'translations',
 					inputValue: '',
+					validations: this.nameValidations,
+					config: this.nameConfig,
 					fields: translationFields,
 				};
 			} else {
@@ -287,6 +312,8 @@ export class ListComponent implements OnInit, OnChanges {
 				nameFields = {
 					inputName: 'translations',
 					inputValue: '',
+					validations: this.nameValidations,
+					config: this.nameConfig,
 					fields: translationFields,
 				};
 			} else {

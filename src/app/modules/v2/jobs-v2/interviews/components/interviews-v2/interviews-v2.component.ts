@@ -69,9 +69,7 @@ export class InterviewsV2Component implements OnInit {
 			}
 		});
 		this.getActiveLayout();
-		this.websiteSettingsService.websiteSettingsObservable$.subscribe((websiteSetting: WebsiteSettings) => {
-			this.websiteSettings = websiteSetting;
-		});
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	getActiveLayout(): void {
@@ -107,7 +105,7 @@ export class InterviewsV2Component implements OnInit {
 			});
 	}
 
-	evaluationFormSubmitted(): void {
+	evaluationFormActionSubmitted(): void {
 		this.loadInterviews();
 	}
 

@@ -9,6 +9,7 @@ import {
 	Validators,
 } from '@angular/forms';
 import { Injectable } from '@angular/core';
+import { EMAIL_REGEX } from '@shared/constants/regex';
 
 @Injectable({ providedIn: 'root' })
 export class InputsGeneratorService extends InputBase<string> {
@@ -27,7 +28,7 @@ export class InputsGeneratorService extends InputBase<string> {
 			validators.push(Validators.maxLength(256));
 		}
 		if (input?.type === 'email') {
-			validators.push(Validators.email);
+			validators.push(this.emailValidator());
 		}
 		// push string limit validator and no spaces only validator
 		validators.push(this.noSpacesOnly);
@@ -56,6 +57,12 @@ export class InputsGeneratorService extends InputBase<string> {
 		});
 
 		return new FormGroup(group);
+	}
+
+	emailValidator(): ValidatorFn {
+		return (control: AbstractControl): ValidationErrors | null => {
+			return EMAIL_REGEX.test(control.value?.toLowerCase()) ? null : { email: true };
+		};
 	}
 
 	noSpacesOnly(abstractControl: AbstractControl): ValidationErrors | null {
