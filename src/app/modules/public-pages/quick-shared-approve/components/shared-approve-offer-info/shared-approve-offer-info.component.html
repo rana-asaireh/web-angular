@@ -84,14 +84,14 @@
 								{{ jobApplication.job_post.basic_details.org_structure_units.slice(-1)[0].translations?.[currentLang]?.name ||  jobApplication.job_post.basic_details.org_structure_units.slice(-1)[0].name }}
 							</p>
 						</div>
-						<div class="d-flex flex-column" *ngIf="recruiters?.length">
+						<div class="d-flex flex-column" *ngIf="recruiters?.length && !isJobSeeker">
 							<div class="font-weight-bolder text-headings mb-2">
 								{{ 'talent_acquisition.recruiter' | translate }}
 							</div>
 							<hyr-name-container background="bg-primary-100" [names]="recruiters"> </hyr-name-container>
 						</div>
 
-						<div class="d-flex flex-column" *ngIf="hiringManagers?.length">
+						<div class="d-flex flex-column" *ngIf="hiringManagers?.length && !isJobSeeker">
 							<div class="font-weight-bolder text-headings mb-2">
 								{{ 'talent_acquisition.hiring_managers' | translate }}
 							</div>
