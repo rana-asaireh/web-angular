@@ -15,8 +15,8 @@
 			}}
 		</h5>
 		<span *ngIf="subTitle" class="text-headings text-muted fs-13"
-			>{{ subTitle | translate }}
-			<span
+			>{{ subTitle | translate
+			}}<span
 				*ngIf="subTitleRequiredWithTooltip"
 				[ngbTooltip]="subTitleRequiredWithTooltip | translate"
 				class="text-danger"
