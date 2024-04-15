@@ -763,7 +763,7 @@ export class SettingsFormComponent implements OnInit {
 
 	enableInterviewerSuggestedDate: DynamicInput = {
 		key: 'enable_interviewer_suggested_dates',
-		label: 'technical_settings.enable_interviewer_suggested_dates',
+		label: 'technical_settings.enable_interviewer_suggested_dates_v1',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		value: false,
 		config: {

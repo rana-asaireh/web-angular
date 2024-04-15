@@ -202,23 +202,19 @@
 							class="px-2 suggested-dates-container"
 							*ngIf="websiteSettings?.enable_interviewer_suggested_dates"
 						>
-							<div>
-								<hyr-button
-									*ngIf="!interviewersSuggestedDatesList?.[i]?.status"
-									[label]="'talent_acquisition.request_suggested_dates'"
-									(clicked)="requestSuggestednDate({ index: i })"
-								></hyr-button>
-							</div>
-							<div>
-								<hyr-button
-									*ngIf="
+							<hyr-button
+								*ngIf="!interviewersSuggestedDatesList?.[i]?.status"
+								label="talent_acquisition.request_suggested_dates"
+								(clicked)="requestSuggestedDates({ index: i })"
+							></hyr-button>
+							<hyr-button
+								*ngIf="
 									interviewersSuggestedDatesList?.[i]?.status ===
 									INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS.COMPLETED
 								"
-									[label]="'talent_acquisition.show_suggested_dates'"
-									(clicked)="openSuggestedDatesModal({ index: i })"
-								></hyr-button>
-							</div>
+								label="talent_acquisition.show_suggested_dates"
+								(clicked)="openSuggestedDatesModal({ index: i })"
+							></hyr-button>
 
 							<div
 								class="text-warning font-weight-bold fs-14 h-100 py-2"

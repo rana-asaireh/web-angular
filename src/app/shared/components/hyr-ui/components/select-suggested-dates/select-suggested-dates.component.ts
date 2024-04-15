@@ -102,7 +102,7 @@ export class SelectSuggestedDatesComponent implements OnInit {
 		this.suggestedDates.push(suggestedDatesForm);
 	}
 
-	removeFormGroup(index: number): void {
+	removeSuggestedDate(index: number): void {
 		this.suggestedDates.removeAt(index);
 	}
 

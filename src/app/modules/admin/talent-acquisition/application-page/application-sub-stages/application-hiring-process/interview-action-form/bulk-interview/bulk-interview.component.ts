@@ -48,7 +48,7 @@ import { DynamicInput, Option, SearchEvent, SelectedDate, SelectedDates } from '
 import { FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Stage } from '@shared/models/stages.model';
-import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS, SVG_PATH, TIME_ZONES, URL_REGEX } from '@shared/constants/general';
+import { SVG_PATH, TIME_ZONES, URL_REGEX } from '@shared/constants/general';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import {
 	INTERVIEW_CHANNEL,
@@ -65,6 +65,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
+import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -206,6 +207,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	NUMBER_ROUND_2_DIGITS = NUMBER_ROUND_2_DIGITS;
 	INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS = INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS;
 	interviewersSuggestedDatesList: interviewerSuggestedDatesList = [];
+	selectedInterviewers: string[] = [];
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -647,38 +649,36 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		this.interviewForm.addControl('evaluationForms', this.evaluationFormsFormGroup);
 		this.setInterviewTimeZoneDefaultValue();
 	}
-	selectedInterviewers: string[] = [];
 	prepareInterviewers(): void {
 		const evaluationFormInputs: DynamicInput[] = [];
 		const interviewListenersFormInputs: DynamicInput[] = [];
 		const selectedInterviewers: string[] = [];
-		const interviewersLabels: string[] = [];
 		this.interviewersSuggestedDatesList?.forEach(interviewerSuggestedDatesItem => {
-			selectedInterviewers.push(interviewerSuggestedDatesItem.interviewer._id);
+			const interviewerId = interviewerSuggestedDatesItem.interviewer._id;
+			selectedInterviewers.push(interviewerId);
 			evaluationFormInputs.push(
 				this.generateEvaluationFormInput({
-					interviewerId: interviewerSuggestedDatesItem.interviewer._id,
+					interviewerId,
 					isDisabled: interviewerSuggestedDatesItem.listener,
 					value: interviewerSuggestedDatesItem.evaluation_form?._id || '',
 				}),
 			);
 			interviewListenersFormInputs.push(
 				this.generateInterviewListenerinput({
-					interviewerId: interviewerSuggestedDatesItem.interviewer._id,
+					interviewerId,
 					value: interviewerSuggestedDatesItem.listener,
 				}),
 			);
 		});
-		selectedInterviewers.forEach(interviewerId => {
-			const interviewerObject = this.interviewersDropdown.options?.find(option => option.key === interviewerId);
-			if (interviewerObject && interviewerObject.value) {
-				interviewersLabels.push(interviewerObject.value);
-			}
-		});
+
 		this.evaluationFormInputs = [...evaluationFormInputs];
 		this.interviewListenersFormInputs = [...interviewListenersFormInputs];
-		this.interviewersLabels = [...interviewersLabels];
 		this.selectedInterviewers = [...selectedInterviewers];
+		this.interviewersLabels =
+			this.interviewersDropdown?.options
+				?.filter(option => selectedInterviewers.includes(option.key) && option.value)
+				.map(option => option.value) ?? [];
+
 		this.patchInterviewersValues();
 	}
 
@@ -940,7 +940,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			new FormControl(event.event.id),
 		);
 		if (this.websiteSettings.enable_interviewer_suggested_dates) {
-			this.saveInterviewers();
+			this.saveSelectedInterviewersDataOnCahnge();
 		}
 	}
 
@@ -1018,7 +1018,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			}
 		});
 		if (this.websiteSettings.enable_interviewer_suggested_dates) {
-			this.saveInterviewers();
+			this.saveSelectedInterviewersDataOnCahnge();
 		}
 	}
 
@@ -1035,9 +1035,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		return interviewers;
 	}
 
-	saveInterviewers(): void {
+	saveSelectedInterviewersDataOnCahnge(): void {
 		this.talentAcquisitionService
-			.saveInterviewers({
+			.saveSelectedInterviewersDataOnCahnge({
 				interviewers: this.generateInterviewers(),
 				applicationId: this.applicationId,
 			})
@@ -1052,7 +1052,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			? (evaluationFormControl?.disable(), evaluationFormControl?.patchValue(undefined))
 			: (evaluationFormControl?.enable(), evaluationFormControl?.reset());
 		if (this.websiteSettings.enable_interviewer_suggested_dates) {
-			this.saveInterviewers();
+			this.saveSelectedInterviewersDataOnCahnge();
 		}
 	}
 
@@ -1176,7 +1176,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		modal.componentInstance.suggestedDates = this.interviewersSuggestedDatesList?.[index]?.suggested_dates;
 	}
 
-	requestSuggestednDate({ index }: { index: number }): void {
+	requestSuggestedDates({ index }: { index: number }): void {
 		const modalReference = this.modalService.open(ModalComponent);
 		modalReference.componentInstance.confirmationType = 'submit';
 		modalReference.componentInstance.header = this.translateService.instant(

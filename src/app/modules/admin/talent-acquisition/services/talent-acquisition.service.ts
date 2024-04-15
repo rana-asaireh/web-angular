@@ -46,6 +46,7 @@ import { ApplicantHistory } from '@shared/models/applicant-history';
 import { ApplicationTeamFeedsModalComponent } from '../application-page/application-sub-stages/application-team-feeds-modal/application-team-feeds-modal.component';
 import { Tag } from '@shared/models/tag.model';
 import { ExportableFieldsType } from '@shared/models/job-post.model';
+import { apiResponse } from '@shared/models/api-response';
 
 @Injectable({
 	providedIn: 'root',
@@ -896,7 +897,7 @@ export class TalentAcquisitionService {
 		);
 	}
 
-	saveInterviewers({
+	saveSelectedInterviewersDataOnCahnge({
 		applicationId,
 		interviewers,
 	}: {
@@ -918,8 +919,8 @@ export class TalentAcquisitionService {
 	}: {
 		applicationId: string;
 		interviewer: string;
-	}): Observable<object> {
-		return this.http.post<object>(
+	}): Observable<apiResponse> {
+		return this.http.post<apiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.requestSuggestedDate.replace(
 				'{application_id}',
 				applicationId,
@@ -947,8 +948,8 @@ export class TalentAcquisitionService {
 	}: {
 		application: string;
 		suggested_dates: InterviewerSuggestedDate[];
-	}): Observable<object> {
-		return this.http.post<object>(
+	}): Observable<apiResponse> {
+		return this.http.post<apiResponse>(
 			apiPaths.admin.talentAcquisition.interviewerSuggestedDates.saveSuggestedDates.replace(
 				'{application_id}',
 				application,

@@ -66,7 +66,6 @@ export class InterviewItemComponent implements OnInit {
 	@Output() evaluationFormActionSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	@Output() suggestDatesSubmitted: EventEmitter<any> = new EventEmitter<any>();
 	interviewers: string[] = [];
-	interviewerStr = '';
 	interviewTimeStr = '';
 	interviewDate!: Date;
 	canFillEvaluation = false;
@@ -631,14 +630,14 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	suggestDates(): void {
-		const modal = this.modalService.open(SelectSuggestedDatesComponent, {});
-		modal.componentInstance.submitClicked.subscribe((suggested_dates: InterviewerSuggestedDate[]) => {
-			modal.componentInstance.isLoading = true;
+		const modalReference = this.modalService.open(SelectSuggestedDatesComponent, {});
+		modalReference.componentInstance.submitClicked.subscribe((suggested_dates: InterviewerSuggestedDate[]) => {
+			modalReference.componentInstance.isLoading = true;
 			this.talentAcquisitionService
 				.saveSuggestedDates({ application: this.interview.job_application._id, suggested_dates })
 				.subscribe(
 					() => {
-						modal.componentInstance.isLoading = false;
+						modalReference.componentInstance.isLoading = false;
 						this.suggestDatesSubmitted.emit();
 						this.toastService.show(
 							this.translateService.instant('talent_acquisition.suggested_dates_request_message'),
@@ -646,10 +645,10 @@ export class InterviewItemComponent implements OnInit {
 								classname: 'bg-success text-light',
 							},
 						);
-						modal.componentInstance.close();
+						modalReference.componentInstance.close();
 					},
 					() => {
-						modal.componentInstance.isLoading = false;
+						modalReference.componentInstance.isLoading = false;
 					},
 				);
 		});

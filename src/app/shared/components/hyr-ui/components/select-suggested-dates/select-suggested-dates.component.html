@@ -14,14 +14,13 @@
 					<hyr-dynamic-input-painter
 						[inputData]="date"
 						[formGroup]="$any(suggestDate)"
-						(dropDownChanged)="removeFormGroup(index)"
 					></hyr-dynamic-input-painter>
 					<div class="position-absolute remove-button right-0">
 						<hyr-button
 							type="btn-outline-danger"
 							size="btn-sm"
 							icon="ri-delete-bin-fill"
-							(clicked)="removeFormGroup(index)"
+							(clicked)="removeSuggestedDate(index)"
 							*ngIf="suggestedDates.length > 1"
 						></hyr-button>
 					</div>

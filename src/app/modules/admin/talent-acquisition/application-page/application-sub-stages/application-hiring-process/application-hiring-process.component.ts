@@ -391,12 +391,14 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			.getInterviews({ sort: 'created_at', limit: 100 }, applicationId, '', stageId)
 			.subscribe(
 				activeInterview => {
-					const responseData = this.processFilterService.parseResponse({ data: activeInterview, page: 1 })
-						.responseData;
-					if (responseData.docs.length) {
-						this.interviewsHistory = responseData.docs;
-						if (responseData.docs[0]?.active) {
-							this.activeInterview = responseData.docs[0];
+					const interviewsHistory = this.processFilterService.parseResponse({
+						data: activeInterview,
+						page: 1,
+					}).responseData?.docs;
+					if (interviewsHistory.length) {
+						this.interviewsHistory = interviewsHistory;
+						if (interviewsHistory?.[0]?.active) {
+							this.activeInterview = interviewsHistory[0];
 							if (
 								!this.websiteSettings.interview_evaluation_approval_enabled ||
 								!this.activeInterview?.approvers?.length
@@ -406,7 +408,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 								this.canShareInterview = this.isAllEvaluationsFilled();
 							}
 							this.talentAcquisitionService
-								.getEvaluationResults(responseData.docs[0]._id)
+								.getEvaluationResults(interviewsHistory[0]._id)
 								.subscribe(data => {
 									this.evaluationResults = data;
 								});
@@ -419,7 +421,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 						this.activeInterview = undefined;
 						this.evaluationResults = [];
 					}
-					this.interviewActionFromEditMode = !responseData?.docs?.length || !responseData?.docs[0]?.active;
+					this.interviewActionFromEditMode = !interviewsHistory?.length || !interviewsHistory?.[0]?.active;
 					this.isLoadingActiveInterview = false;
 				},
 				() => {
