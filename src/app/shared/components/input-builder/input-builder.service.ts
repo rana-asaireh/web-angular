@@ -51,13 +51,13 @@ export class InputBuilderService {
 					minAge: formValues.is_birth_date ? formValues.minAge : '',
 				}),
 				pattern: formValues.pattern || '',
+				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
 				...(isNotNullable(formValues.withBar) && { with_bar: formValues.withBar }),
 				...(isNotNullable(formValues.vertical) && { vertical: formValues.vertical }),
 				...(isNotNullable(formValues.dropdownValues) && { withDeleted: true }),
-				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				...(isNotNullable(formValues.can_accept_custom_values) && {
 					isTagMenu: true,
 					customTagHint: 'others.press_enter_to_add',

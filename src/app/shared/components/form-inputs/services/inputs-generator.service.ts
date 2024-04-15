@@ -23,7 +23,9 @@ export class InputsGeneratorService extends InputBase<string> {
 			validators.push(Validators.minLength(input.validation?.min));
 		}
 		if (input?.validation?.textLength) {
-			validators.push(this.textLengthValidator(input?.validation?.textLength));
+			validators.push(
+				this.textLengthValidator(+input?.validation?.textLength - (input.validation?.prefix?.length || 0)),
+			);
 		}
 		if (input?.validation?.max && input?.type !== 'number') {
 			validators.push(Validators.maxLength(input.validation?.max));
@@ -71,7 +73,7 @@ export class InputsGeneratorService extends InputBase<string> {
 	textLengthValidator(length: number): ValidatorFn {
 		return (control: AbstractControl) => {
 			const value: string = control.value;
-			if (value && value.length !== +length) {
+			if (value && value.length !== length) {
 				return { lengthError: true };
 			}
 			return null;
