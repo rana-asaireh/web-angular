@@ -76,12 +76,13 @@ export class ChecklistItemService {
 				(!item.exclude_countries_of_residence && candidateCountryOfResidenceMatched) ||
 				!item?.countries_of_residence?.length) &&
 			// check if salary scale units in checklist item exact matches salary scale units in jobPost
-			item.salary_scale_units?.length ===
-				jobPost?.extra_details.salary_scale_units?.filter((unit: SalaryRangeUnitJobPost) =>
-					item.salary_scale_units?.some(
-						unitItem => unitItem.level === (unit.level._id as string) && unitItem._id === unit._id,
-					),
-				)
+			(!item.salary_scale_units?.length ||
+				item.salary_scale_units?.length ===
+					jobPost?.extra_details.salary_scale_units?.filter((unit: SalaryRangeUnitJobPost) =>
+						item.salary_scale_units?.some(
+							unitItem => unitItem.level === (unit.level._id || unit.level) && unitItem._id === unit._id,
+						),
+					)?.length)
 		) {
 			// return true if the current user role is listed in the "incharge" roles
 			// if super admin, can do anything, if recruiter, need to see it to approve/reject
