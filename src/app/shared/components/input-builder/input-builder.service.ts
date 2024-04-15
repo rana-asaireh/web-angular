@@ -51,6 +51,7 @@ export class InputBuilderService {
 					minAge: formValues.is_birth_date ? formValues.minAge : '',
 				}),
 				pattern: formValues.pattern || '',
+				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
@@ -62,7 +63,6 @@ export class InputBuilderService {
 					customTagHint: 'others.press_enter_to_add',
 					can_accept_custom_values: formValues.can_accept_custom_values,
 				}),
-				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 				show_filter_as: formValues.show_filter_as,
 				...(isNotNullable(formValues.minAge) && {
 					custom_hint: formValues.is_birth_date ? `fields_list.minimum_age_is` : '',

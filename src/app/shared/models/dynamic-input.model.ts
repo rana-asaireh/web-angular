@@ -42,7 +42,6 @@ export interface DynamicInput {
 }
 
 export interface DynamicInputConfigs {
-	prefix?: string;
 	isFilterField?: boolean;
 	mainHint?: string;
 	hideTopLabel?: boolean;
@@ -99,6 +98,7 @@ export interface DynamicInputConfigs {
 }
 
 export interface Validations {
+	prefix?: string;
 	exists?: boolean;
 	isEmail?: boolean;
 	isUnique?: boolean;

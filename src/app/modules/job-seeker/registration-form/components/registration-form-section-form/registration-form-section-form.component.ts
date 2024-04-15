@@ -560,8 +560,8 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		} else if (value?._id) {
 			fieldValue = value._id;
 		} else {
-			if (field.config?.prefix) {
-				fieldValue = String(value).substring(field?.config?.prefix.length);
+			if (field.validations?.prefix) {
+				fieldValue = String(value).substring(field?.validations?.prefix.length);
 			} else {
 				fieldValue = String(value);
 			}
