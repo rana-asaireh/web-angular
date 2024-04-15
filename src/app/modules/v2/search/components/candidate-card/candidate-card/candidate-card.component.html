@@ -28,12 +28,9 @@
 		>
 			<div class="col-12 col-xl-5 d-flex flex-column flex-md-row pr-4 no-gutters">
 				<div class="mb-2 mb-md-0 mr-md-3 h-100">
-					<div
-						*ngIf="!profileImageError && profileImage"
-						class="profile-image user-image h-100 border p-2 rounded-lg"
-					>
+					<div *ngIf="!profileImageError && profileImage" class="profile-image h-100 border p-2 rounded-lg">
 						<img
-							class="w-100 h-100 rounded profile-image user-image"
+							class="w-100 h-100 rounded profile-image"
 							(error)="profileImageError = true"
 							[src]="profileImage"
 							alt="applicant-photo"
@@ -41,7 +38,7 @@
 					</div>
 					<div
 						*ngIf="profileImageError || !profileImage"
-						class="d-flex profile-image default-image h-100 border p-2 rounded-lg"
+						class="d-flex profile-image h-100 border p-2 rounded-lg"
 					>
 						<div
 							class="d-flex justify-content-center align-items-center text-primary rounded-lg min-h-100 w-100 bg-primary-100"
@@ -55,18 +52,19 @@
 						<span
 							class="text-headings text-truncate-lg-one-line word-break-all"
 							[ngbTooltip]="profile | fullName"
-							>{{ profile | fullName }}</span
+						>
+							{{ profile | fullName }}</span
 						>
 					</div>
-					<div class="text-capitalize my-1 fs-15 font-weight-bold">
+					<div class="text-capitalize mt-1 fs-15 font-weight-bold">
 						<span class="text-dark"> {{ 'talent_acquisition.reference_id' | translate }}: </span>
 						<span class="text-dark">{{ profile.job_seeker_sequential_id }}</span>
 					</div>
-					<div *ngIf="profile.blacklisted">
+					<div *ngIf="profile.blacklisted" class="mt-1">
 						<span class="text-danger">{{ 'talent_acquisition.blacklisted' | translate }} </span>
 					</div>
 					<div
-						class="my-3 d-flex flex-column text-capitalize"
+						class="mt-2 d-flex flex-column text-capitalize"
 						*ngIf="
 							currentExperience?.job ||
 							currentExperience?.company ||
@@ -74,11 +72,19 @@
 						"
 					>
 						<span *ngIf="currentExperience?.job" class="text-color">{{ currentExperience?.job }}</span>
-						<span *ngIf="currentExperience?.company" class="text-color mt-1">{{
-							currentExperience?.company
-						}}</span>
-						<span *ngIf="profile.current_city_of_residence?.job_seeker" class="text-color mt-1"
-							>{{ profile.current_city_of_residence?.job_seeker
+						<span
+							*ngIf="currentExperience?.company"
+							class="text-color"
+							[ngClass]="{ 'mt-1': currentExperience?.job }"
+						>
+							{{ currentExperience?.company }}
+						</span>
+						<span
+							*ngIf="profile.current_city_of_residence?.job_seeker"
+							class="text-color"
+							[ngClass]="{ 'mt-1': currentExperience?.company }"
+						>
+							{{ profile.current_city_of_residence?.job_seeker
 							}}{{
 								profile?.current_country_of_residence?.job_seeker ? ('others.comma' | translate) : ''
 							}}
@@ -88,7 +94,7 @@
 
 					<div
 						*ngIf="profile.last_login_date"
-						class="mb-2 rounded-pill border border-success fit-width-content px-2 py-1"
+						class="mt-2 rounded-pill border border-success fit-width-content px-2 py-1"
 					>
 						<span class="text-color fs-14">{{ 'job_seeker.last_seen_v1' | translate }} </span>
 						<hyr-date
@@ -97,11 +103,13 @@
 							formatType="date"
 						></hyr-date>
 					</div>
-
-					<hyr-user-tag
-						[profile]="profile"
-						[multiEmployerEnabled]="websiteSettings.multi_employer_enabled"
-					></hyr-user-tag>
+					<div class="mt-2">
+						<hyr-user-tag
+							[profile]="profile"
+							[multiEmployerEnabled]="websiteSettings.multi_employer_enabled"
+						>
+						</hyr-user-tag>
+					</div>
 				</div>
 			</div>
 			<div class="col-12 col-xl-4">
