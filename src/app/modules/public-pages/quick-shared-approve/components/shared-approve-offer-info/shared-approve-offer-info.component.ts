@@ -1,9 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
+import { USER_TYPES } from '@shared/constants/users';
 import { Applicant, JobSeeker } from '@shared/models/applicant';
 import { HireOfferModel } from '@shared/models/hiring-offer.model';
 import { Stage } from '@shared/models/stages.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { downloadFile } from '@shared/utilities/download-file';
 import { replaceAllTemplateVariablesOccurrences } from '@shared/utilities/string';
 
@@ -22,7 +24,10 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	@Input() showJustLastOrgUnit = true;
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
-	constructor(private router: Router) {}
+	isJobSeeker = false;
+
+	constructor(private router: Router, private currentUserService: CurrentUserService) {}
+
 	ngOnInit(): void {
 		this.replaceOfferVariables();
 		this.currentLang = this.currentLang.toUpperCase();
@@ -32,7 +37,9 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 		this.hiringManagers = this.jobApplication?.job_post?.basic_details?.hiring_managers.map(hiringManager => {
 			return hiringManager?.admins?.[0]?.full_name;
 		});
+		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 	}
+
 	replaceOfferLetterVariables(offerLetterContent: string): string {
 		return [
 			'${Candidate_Joining_Date}',
