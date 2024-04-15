@@ -4,12 +4,12 @@
 	max-width: fit-content;
 }
 
-.col-border-seperator {
+.col-border-separator {
 	border-right: 1px solid $border-color;
 }
 
 @media (max-width: $md) {
-	.col-border-seperator {
+	.col-border-separator {
 		border-right: 0 !important;
 		border-bottom: 1px solid $border-color;
 	}

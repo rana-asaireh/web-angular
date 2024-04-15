@@ -1,0 +1,39 @@
+<div class="w-100">
+	<hyr-page-header-wrapper
+		[canShowFilter]="true"
+		[canShowSearch]="true"
+		[searchInputValue]="searchInputValue"
+		[searchData]="searchData"
+		[withDynamicFilter]="withDynamicFilter"
+		[searchSchema]="suggestionDateRequestListSchema"
+		[websiteSettings]="websiteSettings"
+	>
+	</hyr-page-header-wrapper>
+
+	<div class="d-flex justify-content-center align-items-center mt-2" *ngIf="noResultsFound">
+		<hyr-no-results-found [noResultsFound]="noResultsFound"></hyr-no-results-found>
+	</div>
+	<div class="mt-4" *ngIf="!suggestionDateRequestList">
+		<hyr-spinner></hyr-spinner>
+	</div>
+
+	<div *ngIf="suggestionDateRequestList" class="mt-4">
+		<div *ngFor="let interview of suggestionDateRequestList.docs; let last = last" [ngClass]="{ 'mb-3': !last }">
+			<hyr-interview-item
+				[interview]="interview"
+				[isShowInterviewDetails]="false"
+				(suggestDatesSubmitted)="loadSuggestionDateRequestList()"
+			>
+			</hyr-interview-item>
+		</div>
+	</div>
+
+	<hyr-pagination
+		*ngIf="suggestionDateRequestList"
+		(valueChange)="changePage($event)"
+		[page]="paginationService.pagination.page"
+		[collectionSize]="paginationService.pagination.collectionSize"
+		[pageSize]="paginationService.pagination.pageSize"
+		class="d-flex align-items-end justify-content-end flex-fill text-capitalize"
+	></hyr-pagination>
+</div>

@@ -37,6 +37,8 @@
 			[markFirst]="!input?.config?.addTag"
 			[isInvalid]="!!(field?.invalid && (field?.dirty || field?.touched))"
 			[isWithClearAfterSelect]="input?.config?.isWithClearAfterSelect"
+			[isWithCancelSelectedItemConfirmation]="input?.config?.isWithCancelSelectedItemConfirmation"
+			[cancelConfirmationMessage]="input?.config?.cancelConfirmationMessage"
 		>
 			<ng-template #searchBox ng-header-tmp *ngIf="input?.config?.isSearchable">
 				<div class="input-group" [formGroup]="form">

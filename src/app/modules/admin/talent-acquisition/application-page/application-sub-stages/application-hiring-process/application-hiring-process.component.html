@@ -38,7 +38,8 @@
 	</hyr-primary-card-wrapper>
 
 	<hyr-bulk-interview
-		*ngIf="isInterviewActionVisible && !hasActiveInterview"
+		*ngIf="isInterviewActionVisible && !hasActiveInterview && !isLoadingActiveInterview"
+		[applicationId]="applicationId"
 		[application]="application"
 		[stageToView]="stageToView"
 		[interviewForm]="interviewForm"

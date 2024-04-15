@@ -772,6 +772,17 @@
          "update_reminder_v2": "تحديث التذكير",
          "reset_all": "اعادة ضبط جميع الخيارات",
          "no_skills_available":"لا توجد مهارات متاحة",
-        "applied_to": "قدم ل"
+        "applied_to": "قدم ل",
+        "request_suggested_dates":"طلب تواريخ مقترحة",
+        "requested_suggested_dates":"تم طلب تواريخ مقترحة",
+        "show_suggested_dates":"اظهار التواريخ المقترحة",
+        "suggested_dates_requests":"طلبات التواريخ المقترحة",
+        "add_suggested_dates":"اضافة تواريخ مقترحة",
+        "pending_suggestion":"في انتظار الاقتراح",
+        "cancel_interviewer_confirmation_message":"هل أنت متأكد أنك تريد إلغاء هذا المقابل؟",
+        "suggested_dates":"التواريخ المقترحة",
+         "request_suggested_dates_message":"هل أنت متأكد أنك تريد طلب التواريخ المقترحة؟",
+         "suggested_dates_submitted_successfully": "تم إرسال التواريخ المقترحة بنجاح",
+        "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح"
         }
 }

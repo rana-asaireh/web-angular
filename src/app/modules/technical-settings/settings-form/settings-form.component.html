@@ -1,4 +1,4 @@
-<div class="d-flex flex-column">
+<div class="d-flex flex-column text-left">
 	<h2 class="fs-20 text-capitalize">{{ 'others.settings' | translate }}</h2>
 	<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="true">
 		<ng-template #itemTemplate>
@@ -147,6 +147,13 @@
 						<div class="my-3 d-flex">
 							<hyr-dynamic-input-painter
 								[inputData]="canFillEvaluationBeforeTime"
+								[formGroup]="formGroup"
+							>
+							</hyr-dynamic-input-painter>
+						</div>
+						<div class="my-3 d-flex">
+							<hyr-dynamic-input-painter
+								[inputData]="enableInterviewerSuggestedDate"
 								[formGroup]="formGroup"
 							>
 							</hyr-dynamic-input-painter>

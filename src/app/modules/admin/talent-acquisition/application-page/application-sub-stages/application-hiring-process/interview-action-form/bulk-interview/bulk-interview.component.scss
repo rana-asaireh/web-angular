@@ -24,3 +24,10 @@
 ::-webkit-scrollbar-thumb {
 	background-color: var(--primary);
 }
+
+.suggested-dates-container {
+	& > * {
+		display: block;
+		margin-top: 27px;
+	}
+}

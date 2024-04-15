@@ -5,7 +5,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
 import { EvaluationFormGetModel } from '@shared/models/evaluation-forms.model';
-import { InterviewApprover, Interviewer, InterviewGETModel, interviewType } from '@shared/models/interview.model';
+import {
+	InterviewApprover,
+	Interviewer,
+	InterviewerSuggestedDate,
+	InterviewGETModel,
+	interviewType,
+} from '@shared/models/interview.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { getDifferenceInDays, getDifferenceInMS } from '@shared/utilities/dates';
@@ -43,6 +49,7 @@ import { viewFile } from '@shared/utilities/download-file';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWS_ACTION } from '@shared/constants/jobs';
 import { InterviewActions } from '@shared/models/interview.model';
+import { SelectSuggestedDatesComponent } from '@shared/components/hyr-ui/components/select-suggested-dates/select-suggested-dates.component';
 
 @Component({
 	selector: 'hyr-interview-item',
@@ -54,10 +61,11 @@ export class InterviewItemComponent implements OnInit {
 	@Input() interview!: InterviewGETModel;
 	@Input() evaluationFormLayoutContent = '';
 	@Input() interviewType!: interviewType;
+	@Input() isShowInterviewDetails = true;
 	@Output() evaluationFormSubmitted: EventEmitter<any> = new EventEmitter<any>();
-	interviewers: string[] = [];
 	@Output() evaluationFormActionSubmitted: EventEmitter<any> = new EventEmitter<any>();
-	interviewerStr = '';
+	@Output() suggestDatesSubmitted: EventEmitter<any> = new EventEmitter<any>();
+	interviewers: string[] = [];
 	interviewTimeStr = '';
 	interviewDate!: Date;
 	canFillEvaluation = false;
@@ -137,7 +145,7 @@ export class InterviewItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		const interviewTimeZoneOffset = spacetime.now(this.interview.details.timezone).offset() / 60;
+		const interviewTimeZoneOffset = spacetime.now(this.interview?.details?.timezone)?.offset() / 60;
 		this.timeZoneOffset =
 			interviewTimeZoneOffset >= 0 ? `+${interviewTimeZoneOffset}` : `${interviewTimeZoneOffset}`;
 		this.checkPermissions();
@@ -159,7 +167,9 @@ export class InterviewItemComponent implements OnInit {
 		}
 		this.scoreFullMark = this.websiteSettings.evaluation_form_score;
 		this.canRequestRefillEvaluations = this.websiteSettings.evaluation_form_refill_enabled;
-		this.getInterviewTime();
+		if (this.isShowInterviewDetails) {
+			this.getInterviewTime();
+		}
 	}
 
 	formatInterviewerStr(): void {
@@ -617,5 +627,30 @@ export class InterviewItemComponent implements OnInit {
 
 	translateTimeZone(timeZone: string | undefined) {
 		return this.translate.instant(`interview.timezone.${timeZone}`);
+	}
+
+	suggestDates(): void {
+		const modalReference = this.modalService.open(SelectSuggestedDatesComponent, {});
+		modalReference.componentInstance.submitClicked.subscribe((suggested_dates: InterviewerSuggestedDate[]) => {
+			modalReference.componentInstance.isLoading = true;
+			this.talentAcquisitionService
+				.saveSuggestedDates({ application: this.interview.job_application._id, suggested_dates })
+				.subscribe(
+					() => {
+						modalReference.componentInstance.isLoading = false;
+						this.suggestDatesSubmitted.emit();
+						this.toastService.show(
+							this.translateService.instant('talent_acquisition.suggested_dates_request_message'),
+							{
+								classname: 'bg-success text-light',
+							},
+						);
+						modalReference.componentInstance.close();
+					},
+					() => {
+						modalReference.componentInstance.isLoading = false;
+					},
+				);
+		});
 	}
 }

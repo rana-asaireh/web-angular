@@ -137,6 +137,7 @@ export interface WebsiteSettings {
 	outlook_provider_url: string;
 	enable_automatic_years_of_experience_calculation: boolean;
 	company_url_allow_list: string[];
+	enable_interviewer_suggested_dates: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

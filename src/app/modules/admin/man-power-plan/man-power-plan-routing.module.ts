@@ -17,6 +17,8 @@ import { JobSuggestGuard } from './job-posts-list/job-submit/guards/job-suggest.
 import { JobConvertGuard } from './job-posts-list/job-submit/guards/job-convert.guard';
 import { ViewSharedProfilesGuard } from '@v2/jobs-v2/shared-profile-v2/guards/view-shared-profiles.guard';
 import { SharedProfileV2Component } from '@v2/jobs-v2/shared-profile-v2/components/shared-profile-v2/shared-profile-v2.component';
+import { SuggestionDateRequestListComponent } from '@v2/jobs-v2/interviews/components/suggestion-date-request/suggestion-date-request-list.component';
+import { SuggestionDateRequestGuard } from './job-posts-list/guards/suggestion-date-request.guard';
 
 const routes: Routes = [
 	{
@@ -28,7 +30,13 @@ const routes: Routes = [
 			{ path: 'budget-vacancies', component: JobsBudgetVacanciesV2Component },
 			{ path: 'jobs-requisitions', component: JobsRequisitionsV2Component },
 			{ path: 'published-jobs', component: PublishedPostWrapperV2Component },
+			{
+				path: 'interviews/suggested-dates-request',
+				component: SuggestionDateRequestListComponent,
+				canActivate: [SuggestionDateRequestGuard],
+			},
 			{ path: 'interviews/:interviewType', component: InterviewsV2Component },
+
 			{
 				path: 'shared-profiles',
 				component: SharedProfileV2Component,

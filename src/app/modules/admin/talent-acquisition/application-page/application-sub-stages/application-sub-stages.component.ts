@@ -18,6 +18,7 @@ export class ApplicationSubStagesComponent implements OnInit {
 	@Input() stages: Stage[] = [];
 	@Input() jobPost!: any;
 	@Input() stageToView: Stage | undefined;
+	@Input() applicationId = '';
 	@Output() refreshApplicant: EventEmitter<any> = new EventEmitter();
 	HIRING_PROCESS = 'hiring_process';
 	PROFILE = 'profile';

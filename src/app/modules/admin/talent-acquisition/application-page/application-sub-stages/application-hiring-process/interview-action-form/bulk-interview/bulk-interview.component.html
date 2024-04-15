@@ -161,36 +161,71 @@
 					></hyr-form-input>
 				</div>
 
-				<div class="d-flex flex-wrap px-3 mb-3" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
-					<p
-						*ngIf="!evaluationFormInputs?.length"
-						class="d-flex flex-column align-items-center justify-content-center text-warning text-left w-100 p-5 bg-gold-100 m-0 rounded-lg"
-					>
-						<span class="ri-error-warning-line fs-24"></span>
-						<span>{{ 'interview.no_interviewers_selected' | translate }}</span>
-					</p>
+				<div class="d-flex flex-wrap px-0 mb-3" [ngClass]="{ 'col-12': fullWidth, 'col-md-8': !fullWidth }">
+					<div class="w-100 px-3">
+						<p
+							*ngIf="!evaluationFormInputs?.length"
+							class="d-flex flex-column align-items-center justify-content-center text-warning text-left w-100 p-5 bg-gold-100 m-0 rounded-lg"
+						>
+							<span class="ri-error-warning-line fs-24"></span>
+							<span>{{ 'interview.no_interviewers_selected' | translate }}</span>
+						</p>
+					</div>
+
 					<div
-						class="d-flex align-items-end w-100 mb-3 px-0 gap-2 flex-wrap flex-md-nowrap"
+						class="d-flex no-gutters w-100 mb-3 px-2 flex-wrap"
+						[ngClass]="[websiteSettings?.enable_interviewer_suggested_dates ? 'row-cols-3' : 'row-cols-2']"
 						*ngFor="let evaluationFormInput of evaluationFormInputs; let i = index"
 					>
-						<div class="d-flex flex-column w-50 bg-gray-600 p-2 rounded-lg col-12 col-md-6 px-0">
-							<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
+						<div class="px-2">
+							<div class="d-flex flex-column bg-gray-600 p-2 rounded-lg">
+								<label class="text-black font-weight-bold mb-2">{{ interviewersLabels[i] }}</label>
+								<hyr-dynamic-input-painter
+									[inputData]="interviewListenersFormInputs[i]"
+									[formGroup]="evaluationFromGroup"
+									(checkboxUpdated)="interviewListenerChanged($event, i)"
+									[disabled]="!editableMode"
+								></hyr-dynamic-input-painter>
+							</div>
+						</div>
+						<div class="px-2">
 							<hyr-dynamic-input-painter
-								[inputData]="interviewListenersFormInputs[i]"
+								[inputData]="evaluationFormInput"
 								[formGroup]="evaluationFromGroup"
-								(checkboxUpdated)="interviewListenerChanged($event, i)"
+								(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
+								(dropDownSearch)="searchEvaluationForms($event)"
 								[disabled]="!editableMode"
+								size="md"
 							></hyr-dynamic-input-painter>
 						</div>
-						<hyr-dynamic-input-painter
-							[inputData]="evaluationFormInput"
-							[formGroup]="evaluationFromGroup"
-							class="w-100"
-							(dropDownChanged)="evaluationFormDropdownChanged($event, i)"
-							(dropDownSearch)="searchEvaluationForms($event)"
-							[disabled]="!editableMode"
-							size="md"
-						></hyr-dynamic-input-painter>
+						<div
+							class="px-2 suggested-dates-container"
+							*ngIf="websiteSettings?.enable_interviewer_suggested_dates"
+						>
+							<hyr-button
+								*ngIf="!interviewersSuggestedDatesList?.[i]?.status"
+								label="talent_acquisition.request_suggested_dates"
+								(clicked)="requestSuggestedDates({ index: i })"
+							></hyr-button>
+							<hyr-button
+								*ngIf="
+									interviewersSuggestedDatesList?.[i]?.status ===
+									INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS.COMPLETED
+								"
+								label="talent_acquisition.show_suggested_dates"
+								(clicked)="openSuggestedDatesModal({ index: i })"
+							></hyr-button>
+
+							<div
+								class="text-warning font-weight-bold fs-14 h-100 py-2"
+								*ngIf="
+									interviewersSuggestedDatesList?.[i]?.status ===
+									INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS.REQUESTED
+								"
+							>
+								{{ 'talent_acquisition.requested_suggested_dates' | translate }}
+							</div>
+						</div>
 					</div>
 				</div>
 				<div

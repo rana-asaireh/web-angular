@@ -55,6 +55,8 @@ import { NgDropdownPanelService } from './ng-dropdown-panel.service';
 import { SanitizerService } from '@shared/services/sanitizer/sanitizer.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 export const SELECTION_MODEL_FACTORY = new InjectionToken<SelectionModelFactory>('ng-select-selection-model');
 export type AddTagFn = (term: string) => any | Promise<any>;
@@ -114,6 +116,8 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 	@Input() keyDownFn = (_: KeyboardEvent) => true;
 	@Input() isInvalid = false;
 	@Input() isWithClearAfterSelect = false;
+	@Input() isWithCancelSelectedItemConfirmation = false;
+	@Input() cancelConfirmationMessage = '';
 	@Input() @HostBinding('class.ng-select-typeahead') typeahead: any;
 	@Input() @HostBinding('class.ng-select-multiple') multiple = false;
 	@Input() @HostBinding('class.ng-select-taggable') addTag: boolean | AddTagFn = false;
@@ -247,6 +251,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		private sanitizer: SanitizerService,
 		private toastService: ToastService,
 		private translateService: TranslateService,
+		private modalService: NgbModal,
 	) {
 		this._mergeGlobalConfig(config);
 		this.itemsList = new ItemsList(this, newSelectionModel());
@@ -537,7 +542,21 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 		if (!item) {
 			return;
 		}
+		if (this.isWithCancelSelectedItemConfirmation) {
+			const modalReference = this.modalService.open(ModalComponent);
+			modalReference.componentInstance.header = 'others.cancel';
+			modalReference.componentInstance.body = this.translateService.instant(this.cancelConfirmationMessage);
+			modalReference.result.then(result => {
+				if (result) {
+					this.unselectss(item);
+				}
+			});
+		} else {
+			this.unselectss(item);
+		}
+	}
 
+	unselectss(item: NgOption): void {
 		this.itemsList.unselect(item);
 		this.focus();
 		this._updateNgModel();

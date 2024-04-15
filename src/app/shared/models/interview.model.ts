@@ -132,3 +132,21 @@ export interface SuggestedDate {
 	_id: string;
 	reason?: string;
 }
+
+export interface InterviewerPayload {
+	evaluation_form: string;
+	interviewer: string;
+	listener: boolean;
+}
+export type InterviewerSuggestedDate = { date: Date; timezone: string };
+type interviewerSuggestedDatesItem = {
+	interviewer: Admin;
+	status: number;
+	suggested_dates: InterviewerSuggestedDate[];
+	listener: boolean;
+	evaluation_form: {
+		_id: string;
+		name: string;
+	};
+};
+export type interviewerSuggestedDatesList = interviewerSuggestedDatesItem[];

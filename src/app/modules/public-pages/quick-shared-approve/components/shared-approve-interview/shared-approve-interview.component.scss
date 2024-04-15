@@ -1,20 +1,20 @@
 @import 'variables.scss';
-.col-border-seperator {
+.col-border-separator {
 	border-right: 1px solid $border-color;
 }
 :host-context([dir='rtl']) {
-	.col-border-seperator {
+	.col-border-separator {
 		border-left: 1px solid $border-color;
 		border-right: 0;
 	}
 }
 @media (max-width: $md) {
-	.col-border-seperator {
+	.col-border-separator {
 		border-right: 0 !important;
 		border-bottom: 1px solid $border-color;
 	}
 	:host-context([dir='rtl']) {
-		.col-border-seperator {
+		.col-border-separator {
 			border-left: 0 !important;
 		}
 	}
