@@ -39,3 +39,13 @@ export interface SalaryRangeUnit {
 	__v: number;
 	translations: Translation;
 }
+
+export interface SalaryRangeUnitJobPost {
+	deleted: boolean;
+	_id: string;
+	name: string;
+	level: SalaryRange;
+	parent: string;
+	__v: number;
+	translations: Translation;
+}
