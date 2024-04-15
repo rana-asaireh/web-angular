@@ -427,7 +427,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.currentLanguage = this.currentUserService.getCurrentLanguage();
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalSchema.title = this.editMode
 			? 'settings.stages_builder.edit_check_list_item_v1'
 			: 'settings.stages_builder.add_new_check_list_item_v1';
