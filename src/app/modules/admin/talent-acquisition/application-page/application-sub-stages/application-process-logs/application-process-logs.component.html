@@ -174,14 +174,36 @@
 											{{ 'talent_acquisition.reason_v2' | translate }}: "{{ comment.reason }}"
 										</span>
 										<div class="mt-2" *ngIf="comment?.suggested_dates?.length">
-											<span class="text-capitalize font-weight-bold"
-												>{{ 'talent_acquisition.interview_suggested_date' | translate }}
+											<span class="text-capitalize font-weight-bold">
+												{{ 'talent_acquisition.interview_suggested_date' | translate }}
 											</span>
 											<hyr-date
 												*ngFor="let date of comment.suggested_dates"
 												class="font-italic d-block"
 												[date]="date"
 											></hyr-date>
+										</div>
+										<div *ngIf="comment?.interviewer_suggested_dates?.length" class="mt-2">
+											<div class="font-weight-bold">
+												{{ 'interview.suggested_dates' | translate }}
+											</div>
+											<div class="d-flex gap-1 mt-2">
+												<div
+													*ngFor="
+														let suggestedDateItem of comment.interviewer_suggested_dates
+													"
+													class="d-flex px-3 py-2 fs-14 border-solid-green bg-success-10 text-darker-green rounded"
+												>
+													<hyr-date [date]="suggestedDateItem.date" [gmt]="'GMT+'"></hyr-date>
+													<span class="mr-1">{{ 'others.comma' | translate }}</span>
+													<span
+														>{{
+															'interview.timezone.' + suggestedDateItem.timezone
+																| translate
+														}}
+													</span>
+												</div>
+											</div>
 										</div>
 									</ng-template>
 								</div>
