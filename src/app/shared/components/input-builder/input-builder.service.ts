@@ -39,7 +39,9 @@ export class InputBuilderService {
 				isFloat: !!formValues.isFloat,
 				isEmail: !!formValues.isEmail,
 				...(isNotNullable(formValues.isUnique) && { isUnique: formValues.isUnique }),
-				...(isNotNullable(formValues.textLength) && { textLength: formValues.textLength }),
+				...(isNotNullable(formValues.number_of_characters) && {
+					number_of_characters: formValues.number_of_characters,
+				}),
 				...(!!(isNotNullable(formValues.min) && (formValues.inputLength || formValues.min_date)) && {
 					min: formValues.min,
 				}),

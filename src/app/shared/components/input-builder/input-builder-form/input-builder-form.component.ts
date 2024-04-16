@@ -288,8 +288,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	};
 
 	numberOfCharacters: DynamicInput = {
-		key: 'textLength',
-		label: 'settings.form_builder.number_of_characters',
+		key: 'number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,
@@ -421,8 +421,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
 			this.pattern.answer = [this.inputData.validations?.pattern + '' || ''];
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
-			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.textLength;
-			this.numberOfCharacters.answer = [this.inputData.validations?.textLength + '' || ''];
+			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
+			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -561,7 +561,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		if (this.numberOfCharacters.validations) {
 			if (this.formGroup.get('isFloat')?.value) {
 				this.numberOfCharacters.validations.max = MAX_FLOAT_LENGTH;
-				const numberOfCharactersFormControl = this.formGroup.get('textLength');
+				const numberOfCharactersFormControl = this.formGroup.get('number_of_characters');
 				if (numberOfCharactersFormControl?.value > MAX_FLOAT_LENGTH) {
 					numberOfCharactersFormControl?.patchValue(undefined);
 				}
@@ -599,12 +599,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.get('number_of_characters')?.reset();
 	}
 
-	numberOfCharactersLengthUpdated($event: any): void {
+	numberOfCharactersLengthUpdated($event: { control: FormControl }): void {
 		if ($event.control.value) {
 			this.resetInputLength();
 			this.formGroup.get('inputLength')?.patchValue(false);
 		} else {
-			this.formGroup.get('textLength')?.patchValue(undefined);
+			this.formGroup.get('number_of_characters')?.patchValue(undefined);
 		}
 	}
 

@@ -144,7 +144,7 @@ export interface Validations {
 	isInteger?: boolean;
 	isPassword?: boolean;
 	maxNumberLength?: number;
-	textLength?: number;
+	number_of_characters?: number;
 	max_date?: string;
 }
 
