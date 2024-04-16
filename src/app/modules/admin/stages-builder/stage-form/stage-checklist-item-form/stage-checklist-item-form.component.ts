@@ -38,6 +38,8 @@ import { Counter } from '@shared/components/form-inputs/components/counter/count
 import { AlertTemplatesService } from '../../../alert-templates/service/alert-templates.service';
 import { AlertTemplate, AlertTemplatesResponse } from '@shared/models/templates';
 import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
+import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-stage-checklist-item-form',
@@ -47,6 +49,7 @@ import { EMAIL_ACTION, USER_ACTION } from '@shared/constants/stages';
 export class StageChecklistItemFormComponent implements OnInit {
 	@Input() itemObject: CheckListItem | null = null;
 	@Input() editMode = false;
+	@Input() salaryScaleLevels: SalaryScaleLevel[] = [];
 	form: FormGroup | null = null;
 	modalSchema: ModalWrapper = { isHeaderWithBorder: true, withPadding: false };
 	availableInputTypes = [
@@ -407,6 +410,8 @@ export class StageChecklistItemFormComponent implements OnInit {
 	};
 	multiEmployerEnabled = false;
 	hasApprovers = false;
+	salaryScaleLevelsInputs: DynamicInput[] = [];
+	currentLanguage = '';
 
 	constructor(
 		public modal: NgbActiveModal,
@@ -418,9 +423,11 @@ export class StageChecklistItemFormComponent implements OnInit {
 		private usersService: UsersService,
 		private ref: ChangeDetectorRef,
 		private alertTemplatesService: AlertTemplatesService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.modalSchema.title = this.editMode
 			? 'settings.stages_builder.edit_check_list_item_v1'
 			: 'settings.stages_builder.add_new_check_list_item_v1';
@@ -689,7 +696,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 			this.dynamicDocument,
 		]);
 		this.form.addControl('levels', new FormArray([new FormGroup({})]));
-
+		this.initializeSalaryScaleLevels();
 		this.itemObject?.can_confirm.forEach((_, index) => {
 			if (index > 0) {
 				this.addLevel();
@@ -749,6 +756,37 @@ export class StageChecklistItemFormComponent implements OnInit {
 					return response;
 				}),
 			);
+	}
+
+	initializeSalaryScaleLevels(): void {
+		const salaryInputs: DynamicInput[] = [];
+		this.salaryScaleLevels.forEach((level: SalaryScaleLevel) => {
+			const currentSelectedUnit = this.itemObject?.salary_scale_units?.find(unit => unit.level === level._id);
+			salaryInputs.push({
+				key: `salaryScaleUnit${level._id}`,
+				label: level.name,
+				placeholder: 'others.select',
+				answer: [currentSelectedUnit?._id || ''],
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: level.units.map((unit: SalaryRangeUnit) => {
+					return {
+						_id: unit._id,
+						option: unit.name,
+					};
+				}),
+				config: {
+					isSearchable: true,
+					currentOption: currentSelectedUnit
+						? {
+								id: 0,
+								key: currentSelectedUnit._id,
+								value: currentSelectedUnit.translations?.[this.currentLanguage]?.name,
+						  }
+						: [],
+				},
+			});
+		});
+		this.salaryScaleLevelsInputs = salaryInputs;
 	}
 
 	documentUploadUpdated($event: any): void {
@@ -1059,6 +1097,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 				level2_incharge: formValue.level2_incharge,
 				custom_emails: this.prepareCustomEmails(),
 				is_exportable: !!formValue.is_exportable,
+				salary_scale_units: this.salaryScaleLevels
+					.filter(level => formValue[`salaryScaleUnit${level._id}`])
+					.map(level => formValue[`salaryScaleUnit${level._id}`]),
 			});
 		}
 	}
