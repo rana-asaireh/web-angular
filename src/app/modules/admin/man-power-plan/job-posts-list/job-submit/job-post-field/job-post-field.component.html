@@ -6,7 +6,7 @@
 	>
 		<label>
 			{{ inputSchema.label | translate
-			}}<span *ngIf="inputSchema?.validation?.required" class="text-danger fs-13">*</span>1
+			}}<span *ngIf="inputSchema?.validation?.required" class="text-danger fs-13">*</span>
 		</label>
 		<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
 			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
