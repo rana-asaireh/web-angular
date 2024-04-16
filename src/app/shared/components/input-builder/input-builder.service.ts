@@ -51,7 +51,6 @@ export class InputBuilderService {
 					minAge: formValues.is_birth_date ? formValues.minAge : '',
 				}),
 				pattern: formValues.pattern || '',
-				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
@@ -74,6 +73,7 @@ export class InputBuilderService {
 				...(formValues.inputTypes === INPUT_BUILDER_TYPES.TIME_PICKER && {
 					setCurrentTimeAsValueForTimePicker: false,
 				}),
+				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

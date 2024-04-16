@@ -1451,7 +1451,7 @@
         },
         "form_builder": {
             "prefix" : "البادئة",
-            "number_of_characters" : "عدد الأحرف",
+            "number_of_characters" : "أقصى عدد الأحرف",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
             "label": "ملصق",

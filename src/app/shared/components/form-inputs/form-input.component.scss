@@ -8,10 +8,6 @@
 
 .input-group-with-prefix {
 	.input-group-prepend > .input-group-text {
-		background-color: #f2f3f9;
+		background-color: $body;
 	}
-}
-
-.prefix-height {
-	height: $input-lg;
 }

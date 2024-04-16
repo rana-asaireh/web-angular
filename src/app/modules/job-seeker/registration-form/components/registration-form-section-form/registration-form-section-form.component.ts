@@ -506,6 +506,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		field?.children?.forEach((subGroupItem: DynamicInput) => {
 			const generatedValidators = this.inputsGenerator.generateValidators({
 				...field,
+				config: { ...field.config, ...subGroupItem.config },
 				controlType: undefined,
 				subLabel: undefined,
 				type: subGroupItem.validations?.isFloat
@@ -570,11 +571,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		} else if (value?._id) {
 			fieldValue = value._id;
 		} else {
-			if (field.validations?.prefix) {
-				fieldValue = String(value).substring(field?.validations?.prefix.length);
-			} else {
-				fieldValue = String(value);
-			}
+			fieldValue = field?.config?.prefix ? String(value).substring(field?.config?.prefix.length) : String(value);
 		}
 		return fieldValue;
 	}

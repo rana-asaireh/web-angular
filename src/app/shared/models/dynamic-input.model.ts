@@ -127,6 +127,7 @@ export interface DynamicInputConfigs {
 	isWithClearAfterSelect?: boolean;
 	asButton?: boolean;
 	custom_error_msg?: string[];
+	prefix?: string;
 }
 
 export interface Validations {
@@ -145,7 +146,6 @@ export interface Validations {
 	maxNumberLength?: number;
 	textLength?: number;
 	max_date?: string;
-	prefix?: string;
 }
 
 export interface Option {
