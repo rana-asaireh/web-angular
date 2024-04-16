@@ -22,5 +22,16 @@
 			>
 			{{ countriesOfResidence || '-' }}
 		</div>
+		<div
+			class="mt-1"
+			*ngIf="
+				IS_EXPORTABLE_ALLOW_LIST.includes(checklistItem?.input_definition?.type || '') || checklistItem.document
+			"
+		>
+			<span class="text-headings text-primary mr-1">
+				{{ 'settings.stages_builder.exportable' | translate }}:
+				{{ (checklistItem.is_exportable ? 'others.yes' : 'others.no') | translate }}
+			</span>
+		</div>
 	</div>
 </div>

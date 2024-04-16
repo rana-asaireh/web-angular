@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CheckListItem } from '@shared/models/stages.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { HIDDEN_FIELDS } from '@shared/constants/general';
+import { IS_EXPORTABLE_ALLOW_LIST } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-checklist-item-criteria-section',
@@ -15,6 +16,7 @@ export class ChecklistItemCriteriaSectionComponent implements OnInit {
 	candidateNationalities = '';
 	countriesOfResidence = '';
 	HIDDEN_FIELDS = HIDDEN_FIELDS;
+	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
 
 	constructor(public websiteSettingsService: WebsiteSettingsService) {}
 
