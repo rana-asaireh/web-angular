@@ -25,22 +25,23 @@
 			</div>
 		</ng-template>
 	</hyr-page-header-wrapper>
-	<!-- <hyr-job-post-selection
-		*ngIf="received && jobPostList?.docs?.length"
+</div>
+<div class="my-4 font-weight-bold text-left">
+	{{ searchData?.hits?.total?.value }} <span class="text-color">{{ 'man_power_plan.vacancies' | translate }}</span>
+</div>
+<div class="mb-2" *ngIf="jobPostList && received && jobPostList?.docs?.length">
+	<hyr-job-post-selection
 		[websiteSettings]="websiteSettings"
 		[totalPages]="jobPostList.totalPages"
 		[selectedJobs]="selectedJobs"
 		[jobPostList]="jobPostList.docs"
 		(selectCurrentPage)="onSelectFirstPage($event)"
 		(selectAllPages)="onSelectAllPages()"
-		(resetFormData)="resetFormData()"
+		(resetData)="resetData()"
 	>
-	</hyr-job-post-selection> -->
+	</hyr-job-post-selection>
 </div>
-<div class="mt-4 font-weight-bold text-left">
-	{{ searchData?.hits?.total?.value }} <span class="text-color">{{ 'man_power_plan.vacancies' | translate }}</span>
-</div>
-<div class="w-100 mt-4">
+<div class="w-100">
 	<hyr-no-results-found
 		[noResultsFound]="jobPostList?.docs?.length === 0"
 		wraperClasses="min-vh-100"
