@@ -1171,7 +1171,6 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	openSuggestedDatesModal({ index }: { index: number }): void {
 		const modal = this.modalService.open(InterviewerSuggestedDatesModalComponent, {
 			centered: true,
-			size: 'lg',
 		});
 		modal.componentInstance.suggestedDates = this.interviewersSuggestedDatesList?.[index]?.suggested_dates;
 	}

@@ -13,6 +13,7 @@
             "America/New_York" : "أمريكا/ نيويورك",
             "Asia/Kolkata" : "آسيا/ نيودلهي",
             "Asia/Seoul" : "آسيا/ سيول"
-        }
+        },
+        "suggested_dates":"تم اضافة تواريخ مقترحة"
     }
 }
