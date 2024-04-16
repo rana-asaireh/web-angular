@@ -18,8 +18,8 @@
 	</div>
 	<div class="d-flex fs-14 text-max-width-calculated-based-on-vh text-truncate">
 		<span class="text-heading mr-1"> {{ 'settings.phone_number' | translate }}: </span>
-		<span class="text-color text-truncate" [ngbTooltip]="user.phone_number ? user.phone_number : ''">{{
-			user.phone_number ? user.phone_number : ('others.not_found' | translate)
-		}}</span>
+		<span class="text-color text-truncate ltr" [ngbTooltip]="user.phone_number ? user.phone_number : ''">
+			{{ user.phone_number ? user.phone_number : ('others.not_found' | translate) }}
+		</span>
 	</div>
 </div>
