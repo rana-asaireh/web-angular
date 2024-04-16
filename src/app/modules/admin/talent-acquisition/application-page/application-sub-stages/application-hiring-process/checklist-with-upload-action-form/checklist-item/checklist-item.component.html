@@ -4,8 +4,11 @@
 >
 	<label class="mr-4 mb-0 min-width-100" *ngIf="item.document || item.input_definition?.type === DYNAMIC_DOCUMENT">
 		{{ item.name }}
+		<span *ngIf="item.required_field" [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13"
+			>*</span
+		>
 		<span
-			*ngIf="itemValue?.fixed_document"
+			*ngIf="true || itemValue?.fixed_document"
 			(click)="viewDefaultDocument()"
 			class="fs-12 font-italic text-primary cursor-pointer"
 		>
