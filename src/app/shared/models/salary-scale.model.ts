@@ -40,12 +40,6 @@ export interface SalaryRangeUnit {
 	translations: Translation;
 }
 
-export interface SalaryRangeUnitJobPost {
-	deleted: boolean;
-	_id: string;
-	name: string;
+export interface SalaryRangeUnitJobPost extends Omit<SalaryRangeUnit, 'level'> {
 	level: SalaryRange;
-	parent: string;
-	__v: number;
-	translations: Translation;
 }
