@@ -1401,6 +1401,8 @@
             "please_answer_following_questions_before_apply_job": "الرجاء اجابة الاسئلة قبل التقدم للوظيفة"
         },
         "form_builder": {
+            "use_as_filter": "استعمال ك مُرشح",
+            "show_filter_as": "عرض المُرشح ك",
             "prefix" : "البادئة",
             "max_number_of_characters" : "أقصى عدد الأحرف",
             "label": "ملصق",
