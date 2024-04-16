@@ -26,9 +26,11 @@ export class InputsGeneratorService extends InputBase<string> {
 		if (input?.validation?.min && input?.type !== 'number') {
 			validators.push(Validators.minLength(input.validation?.min));
 		}
-		if (input?.validation?.textLength) {
+		if (input?.validation?.number_of_characters) {
 			validators.push(
-				this.textLengthValidator(+input?.validation?.textLength - (input.validation?.prefix?.length || 0)),
+				this.textLengthValidator(
+					+input?.validation?.number_of_characters - (input.config?.prefix?.length || 0),
+				),
 			);
 		}
 		if (input?.validation?.max && input?.type !== 'number') {

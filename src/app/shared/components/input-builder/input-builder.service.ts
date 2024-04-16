@@ -39,7 +39,9 @@ export class InputBuilderService {
 				isFloat: !!formValues.isFloat,
 				isEmail: !!formValues.isEmail,
 				...(isNotNullable(formValues.isUnique) && { isUnique: formValues.isUnique }),
-				...(isNotNullable(formValues.textLength) && { textLength: formValues.textLength }),
+				...(isNotNullable(formValues.number_of_characters) && {
+					number_of_characters: formValues.number_of_characters,
+				}),
 				...(!!(isNotNullable(formValues.min) && (formValues.inputLength || formValues.min_date)) && {
 					min: formValues.min,
 				}),
@@ -51,7 +53,6 @@ export class InputBuilderService {
 					minAge: formValues.is_birth_date ? formValues.minAge : '',
 				}),
 				pattern: formValues.pattern || '',
-				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),
@@ -74,6 +75,7 @@ export class InputBuilderService {
 				...(formValues.inputTypes === INPUT_BUILDER_TYPES.TIME_PICKER && {
 					setCurrentTimeAsValueForTimePicker: false,
 				}),
+				...(isNotNullable(formValues.prefix) && { prefix: formValues.prefix }),
 			},
 			options: formValues.inputValues?.map((option: any) => {
 				return {

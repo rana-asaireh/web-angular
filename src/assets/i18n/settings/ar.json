@@ -1402,7 +1402,7 @@
         },
         "form_builder": {
             "prefix" : "البادئة",
-            "number_of_characters" : "عدد الأحرف",
+            "max_number_of_characters" : "أقصى عدد الأحرف",
             "label": "ملصق",
             "placeholder": "العناصر النائبة",
             "input_validation": "التحقق من صحة المدخلات",

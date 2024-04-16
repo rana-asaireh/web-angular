@@ -17,17 +17,31 @@
 ::ng-deep {
 	[dir='rtl'] {
 		.input-group-with-prefix {
-			input {
-				border-top-right-radius: 0 !important;
-				border-bottom-right-radius: 0 !important;
+			.textbox-wrapper {
+				height: 100%;
+				> div {
+					height: 100%;
+					input {
+						border-top-right-radius: 0 !important;
+						border-bottom-right-radius: 0 !important;
+						height: 100%;
+					}
+				}
 			}
 		}
 	}
 	[dir='ltr'] {
 		.input-group-with-prefix {
-			input {
-				border-top-left-radius: 0 !important;
-				border-bottom-left-radius: 0 !important;
+			.textbox-wrapper {
+				height: 100%;
+				> div {
+					height: 100%;
+					input {
+						border-top-left-radius: 0 !important;
+						border-bottom-left-radius: 0 !important;
+						height: 100%;
+					}
+				}
 			}
 		}
 	}

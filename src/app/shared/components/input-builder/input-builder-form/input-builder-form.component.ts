@@ -15,6 +15,7 @@ import {
 	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
+	MAX_FLOAT_LENGTH,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
@@ -290,15 +291,15 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			switchSize: 'sm',
 		},
 	};
-	numberOfCharactersCheckbox: InputBase<boolean> = new Checkbox({
+	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
 		value: false,
-		key: 'numberOfCharactersCheckbox',
-		label: 'settings.form_builder.number_of_characters',
+		key: 'numberOfCharactersEnabled',
+		label: 'settings.form_builder.max_number_of_characters',
 		config: { hideTopLabel: true },
 	});
 	numberOfCharacters: DynamicInput = {
-		key: 'textLength',
-		label: 'settings.form_builder.number_of_characters',
+		key: 'number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,
@@ -411,9 +412,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
 			this.pattern.answer = [this.inputData.validations?.pattern + '' || ''];
-			this.prefix.answer = [this.inputData.validations?.prefix || ''];
-			this.numberOfCharactersCheckbox.value = !!this.inputData.validations?.textLength;
-			this.numberOfCharacters.answer = [this.inputData.validations?.textLength + '' || ''];
+			this.prefix.answer = [this.inputData.config?.prefix || ''];
+			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
+			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -429,8 +430,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.addControl('isEmail', this.inputsGenerator.generateFormControl(this.isEmail));
 		this.formGroup.addControl('isUnique', this.inputsGenerator.generateFormControl(this.isUnique));
 		this.formGroup.addControl(
-			'numberOfCharactersCheckbox',
-			this.inputsGenerator.generateFormControl(this.numberOfCharactersCheckbox),
+			'numberOfCharactersEnabled',
+			this.inputsGenerator.generateFormControl(this.enableNumberOfCharactersLength),
 		);
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
 		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
@@ -481,9 +482,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	updateNumberOfCharactersValidation(): void {
 		if (this.numberOfCharacters.validations) {
 			if (this.formGroup.get('isFloat')?.value) {
-				this.numberOfCharacters.validations.max = 16;
-				const numberOfCharactersFormControl = this.formGroup.get('textLength');
-				if (numberOfCharactersFormControl?.value > 16) {
+				this.numberOfCharacters.validations.max = MAX_FLOAT_LENGTH;
+				const numberOfCharactersFormControl = this.formGroup.get('number_of_characters');
+				if (numberOfCharactersFormControl?.value > MAX_FLOAT_LENGTH) {
 					numberOfCharactersFormControl?.patchValue(undefined);
 				}
 			} else {
@@ -588,12 +589,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.get('number_of_characters')?.reset();
 	}
 
-	numberOfCharactersCheckboxUpdated($event: any): void {
+	numberOfCharactersLengthUpdated($event: { control: FormControl }): void {
 		if ($event.control.value) {
 			this.resetInputLength();
 			this.formGroup.get('inputLength')?.patchValue(false);
 		} else {
-			this.formGroup.get('textLength')?.patchValue(undefined);
+			this.formGroup.get('number_of_characters')?.patchValue(undefined);
 		}
 	}
 

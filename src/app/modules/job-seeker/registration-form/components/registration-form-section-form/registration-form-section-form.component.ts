@@ -519,6 +519,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 									: this.generateCastFieldValue(subGroupItem.answer, subGroupItem),
 								this.inputsGenerator.generateValidators({
 									...field,
+									config: { ...field.config, ...subGroupItem.config },
 									controlType: undefined,
 									subLabel: undefined,
 									type: field.validations?.isFloat
@@ -526,7 +527,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 										: field.validations?.isEmail
 										? 'email'
 										: 'text',
-									validation: field.validations,
+									validation: { ...field.validations, ...subGroupItem.validations },
 								} as InputBase),
 						  ),
 			});
@@ -560,11 +561,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		} else if (value?._id) {
 			fieldValue = value._id;
 		} else {
-			if (field.validations?.prefix) {
-				fieldValue = String(value).substring(field?.validations?.prefix.length);
-			} else {
-				fieldValue = String(value);
-			}
+			fieldValue = field?.config?.prefix ? String(value).substring(field?.config?.prefix.length) : String(value);
 		}
 		return fieldValue;
 	}

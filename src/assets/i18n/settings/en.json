@@ -1424,7 +1424,7 @@
     },
     "form_builder": {
         "prefix" : "Prefix",
-        "number_of_characters" : "Number of Characters",
+        "max_number_of_characters" : "Number of Characters",
         "use_as_filter": "Use as a filter",
         "show_filter_as": "Show  Filter As",
         "label": "Label",
@@ -1465,7 +1465,7 @@
         "free_text": "Text Area",
         "multiple_choices": "Multiple Choices",
         "single_choices": "Single Choice",
-        "dropdown_values": "Dropdown Values",
+        "dropdown_values": "Dropdown V  alues",
         "dropdown_list": "Dropdown List",
         "upload": "Upload",
         "date": "Date",
