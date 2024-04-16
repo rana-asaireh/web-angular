@@ -208,7 +208,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
 		value: false,
 		key: 'numberOfCharactersEnabled',
-		label: 'settings.form_builder.number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters',
 		config: { hideTopLabel: true },
 	});
 	min: InputBase<number> = new TextBox({
@@ -555,6 +555,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	isFloatUpdated(): void {
 		this.updateNumberOfCharactersValidation();
 		this.initShowFilterAsInput();
+		this.formGroup.get('prefix')?.patchValue(undefined);
 	}
 
 	updateNumberOfCharactersValidation(): void {
