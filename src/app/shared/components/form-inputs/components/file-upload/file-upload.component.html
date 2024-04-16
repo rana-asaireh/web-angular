@@ -370,12 +370,11 @@
 				input?.config?.translationsPrefix
 					? (input?.config?.translationsPrefix + '.' + input['label'] | translate)
 					: (input['label'] | translate)
-			}}
-			<sup
+			}}<span
 				*ngIf="input?.validation?.required"
 				[ngbTooltip]="'validation.is_required' | translate"
 				class="text-danger fs-11"
-				>*</sup
+				>*</span
 			>
 		</label>
 		<span class="drag-drop-text drag-drop-title">

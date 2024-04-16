@@ -8,11 +8,9 @@
 		*ngIf="!input?.config?.hideTopLabel"
 	>
 		<span *ngIf="input?.config?.translationsPrefix">
-			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}
-		</span>
-		<span *ngIf="!input?.config?.translationsPrefix">
-			{{ getInputLabel() | translate }}
-		</span>
+			{{ input?.config?.translationsPrefix + '.' + getInputLabel() | translate }}</span
+		>
+		<span *ngIf="!input?.config?.translationsPrefix"> {{ getInputLabel() | translate }}</span>
 		<span *ngIf="input['subLabel']" class="text-body">({{ input['subLabel'] | translate }})</span>
 		<span
 			*ngIf="

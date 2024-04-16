@@ -5,8 +5,8 @@
 		[ngClass]="{ 'mb-2': inputSchema?.key === 'drivingLicense' }"
 	>
 		<label>
-			{{ inputSchema.label | translate }}
-			<span *ngIf="inputSchema?.validation?.required" class="text-danger fs-13">*</span>
+			{{ inputSchema.label | translate
+			}}<span *ngIf="inputSchema?.validation?.required" class="text-danger fs-13">*</span>
 		</label>
 		<div [ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate">
 			<hyr-form-input *ngIf="visibilityField" [input]="visibilityField" [form]="formGroup"></hyr-form-input>
@@ -43,8 +43,8 @@
 				[for]="inputSchemas[0].key"
 				[ngClass]="{ 'mb-3': field?.key === 'joining_date' && formGroup.getRawValue().immediately }"
 			>
-				{{ 'man_power_plan.' + field.groupLabel | translate }}
-				<span
+				{{ 'man_power_plan.' + field.groupLabel | translate
+				}}<span
 					*ngIf="field?.validation?.required"
 					[ngbTooltip]="'validation.is_required' | translate"
 					class="text-danger fs-13"
