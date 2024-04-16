@@ -128,6 +128,7 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
+	prefix?: string;
 }
 
 export interface Validations {
@@ -144,6 +145,7 @@ export interface Validations {
 	isInteger?: boolean;
 	isPassword?: boolean;
 	maxNumberLength?: number;
+	number_of_characters?: number;
 	max_date?: string;
 }
 

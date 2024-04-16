@@ -50,6 +50,7 @@ export class FormInputComponent implements OnInit {
 	@Input() fGroupName = '';
 	@Input() size: formInputSize = 'lg';
 	CONTROLLER_TYPES = CONTROLLER_TYPES;
+	document = document;
 	// for tags dropdown menu
 	@Input() tagsList: any[] = [];
 	validator: any;

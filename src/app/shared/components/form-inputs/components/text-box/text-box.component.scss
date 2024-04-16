@@ -6,6 +6,23 @@
 			border-bottom-right-radius: 0 !important;
 		}
 	}
+
+	[dir='ltr'] {
+		.input-group-with-prefix {
+			input {
+				border-top-left-radius: 0 !important;
+				border-bottom-left-radius: 0 !important;
+			}
+		}
+	}
+	[dir='rtl'] {
+		.input-group-with-prefix {
+			input {
+				border-top-right-radius: 0 !important;
+				border-bottom-right-radius: 0 !important;
+			}
+		}
+	}
 	ngb-typeahead-window {
 		width: 100%;
 		margin-top: 0.25rem !important;

@@ -1475,6 +1475,8 @@
             "number_of_questions":"عدد الأسئلة"
         },
         "form_builder": {
+            "prefix" : "البادئة",
+            "max_number_of_characters" : "أقصى عدد الأحرف",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
             "label": "ملصق",

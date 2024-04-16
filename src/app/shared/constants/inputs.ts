@@ -31,6 +31,8 @@ export const DROPDOWN_VALUES_SECTION_TYPES = {
 export const GRADES = [4, 5, 7, 100];
 // max file upload size in MB
 export const FILE_MAX_SIZE = 10;
+export const MAX_FLOAT_LENGTH = 16;
+
 export const SEARCH_BAR_FILTER_OPTIONS = [
 	{ id: 1, key: 'all', value: 'all' },
 	{ id: 2, key: 'active', value: 'active' },

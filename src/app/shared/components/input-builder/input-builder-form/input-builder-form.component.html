@@ -37,6 +37,25 @@
 						<div *ngIf="formGroup.value.isEmail">
 							<hyr-form-input [form]="formGroup" [input]="isUnique"></hyr-form-input>
 						</div>
+						<div>
+							<hyr-form-input
+								[form]="formGroup"
+								[input]="enableNumberOfCharactersLength"
+								(checkboxUpdated)="numberOfCharactersLengthUpdated($event)"
+							></hyr-form-input>
+						</div>
+						<div class="d-flex flex gap-2 w-100">
+							<hyr-dynamic-input-painter
+								*ngIf="!formGroup.value?.isFloat"
+								[formGroup]="formGroup"
+								[inputData]="prefix"
+							></hyr-dynamic-input-painter>
+							<hyr-dynamic-input-painter
+								*ngIf="formGroup.value?.numberOfCharactersEnabled"
+								[formGroup]="formGroup"
+								[inputData]="numberOfCharacters"
+							></hyr-dynamic-input-painter>
+						</div>
 						<div *ngIf="!formGroup.value.isFloat">
 							<hyr-dynamic-input-painter
 								[inputData]="pattern"
