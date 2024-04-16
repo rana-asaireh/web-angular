@@ -1,4 +1,4 @@
-<div *ngIf="!inputSchemas.length">
+<form *ngIf="!inputSchemas.length">
 	<div
 		*ngIf="visibilityField || inputSchema?.key === 'drivingLicense'"
 		class="d-flex justify-content-between"
@@ -25,7 +25,7 @@
 		(dateUpdated)="dateUpdated.emit($event)"
 	>
 	</hyr-form-input>
-</div>
+</form>
 
 <ng-container *ngIf="inputSchemas.length">
 	<div

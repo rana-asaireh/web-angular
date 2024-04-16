@@ -872,6 +872,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
+				section: 'job_customization ',
+				title: 'technical_settings.job_customization',
+				icon: 'ri-briefcase-4-fill',
+				id: '17',
+				children: [],
+				link: '/system-admin/job-customization',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
 				section: 'home-page-edit',
 				title: 'technical_settings.edit_landing_page',
 				id: '12',

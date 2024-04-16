@@ -107,6 +107,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	@Input() suggestedJob = JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
 	@Input() selectedInviewsData!: SelectedInviewsData;
 	@Input() isLoading = false;
+	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
 	@Output() isFullDetailsChanged: EventEmitter<boolean> = new EventEmitter();
 	@Output() nominatedCandidateUpdated = new EventEmitter<any>();
 	@Output() updateOrgStructureList: EventEmitter<OrgStructure[]> = new EventEmitter();

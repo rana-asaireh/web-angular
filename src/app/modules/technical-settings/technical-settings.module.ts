@@ -17,6 +17,8 @@ import { SystemLanguagesComponent } from './system-languages/system-languages.co
 import { AddUpdateSettingsLanguageModalComponent } from './add-update-settings-language-modal/add-update-settings-language-modal.component';
 import { RenewModalComponent } from './settings-form/renew-modal/renew-modal.component';
 import { InviewsSettingsComponent } from './settings-form/inviews-settings/inviews-settings.component';
+import { JobCustomizationComponent } from './job-customization/job-customization.component';
+import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
 
 @NgModule({
 	declarations: [
@@ -33,6 +35,8 @@ import { InviewsSettingsComponent } from './settings-form/inviews-settings/invie
 		AddUpdateSettingsLanguageModalComponent,
 		RenewModalComponent,
 		InviewsSettingsComponent,
+		JobCustomizationComponent,
+		JobCustomizationWrapperComponent,
 	],
 	imports: [CommonModule, TechnicalSettingsRoutingModule, SharedModule, ReactiveFormsModule, NgbCollapseModule],
 })

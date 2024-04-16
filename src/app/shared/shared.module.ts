@@ -161,6 +161,7 @@ import { PictureModalComponent } from './components/picture-modal/picture-modal.
 import { JobPostNumberComponent } from './components/hyr-ui/components/job-post-number/job-post-number.component';
 import { loaderSpinnerComponent } from './components/spinners/loader-spinner/loader-spinner.component';
 import { CapitalizeFirstLetterPipe } from './pipes/capitalize-first-letter.pipe';
+import { ExportableTableComponent } from './components/hyr-ui/components/exportable-table/exportable-table.component';
 const components = [
 	LazyLoadingTemplateComponent,
 	ScrollLazyLoadingComponent,
@@ -314,7 +315,7 @@ const components = [
 ];
 
 @NgModule({
-	declarations: [components],
+	declarations: [components, ExportableTableComponent],
 	imports: [
 		CommonModule,
 		FormsModule,
@@ -334,6 +335,6 @@ const components = [
 		NgxDocViewerModule,
 	],
 	providers: [NgbActiveModal, NgbAlert, FullNamePipe, ReverseArrayPipe, JoinArrayPipe, ConvertScorePipe],
-	exports: [...components, TranslateModule, SafeHtmlPipe],
+	exports: [...components, TranslateModule, SafeHtmlPipe, ExportableTableComponent],
 })
 export class SharedModule {}

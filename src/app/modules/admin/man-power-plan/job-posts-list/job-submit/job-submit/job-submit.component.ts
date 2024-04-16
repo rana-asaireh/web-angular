@@ -103,6 +103,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	isInviewsSuspended = false;
 	isInviewsInActive = false;
 	extraFieldsLimit = 100;
+	visibilityFormStatus: { [key: string]: boolean } = {};
 
 	constructor(
 		public activeModal: NgbActiveModal,
@@ -156,6 +157,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.loadData();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
+		this.visibilityFormStatus = {};
 	}
 
 	loadWebsiteSettings(): void {
