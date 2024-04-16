@@ -129,7 +129,7 @@
 
 									<ng-template #elseBlock>
 										<div
-											*ngIf="comment.comment"
+											*ngIf="comment?.comment?.length || comment.type"
 											class="fs-14 text-color font-italic p-2 bg-border rounded fit-width-content"
 										>
 											<span
@@ -183,7 +183,7 @@
 												[date]="date"
 											></hyr-date>
 										</div>
-										<div *ngIf="comment?.interviewer_suggested_dates?.length" class="mt-2">
+										<div *ngIf="comment?.interviewer_suggested_dates?.length">
 											<div class="font-weight-bold">
 												{{ 'interview.suggested_dates' | translate }}
 											</div>
