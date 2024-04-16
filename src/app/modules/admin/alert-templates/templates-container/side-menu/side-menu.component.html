@@ -25,7 +25,7 @@
 					class="text-truncate-lg-one-line"
 					*ngIf="alertTemplate.name !== 'your job application has been moved to next stage'"
 					(click)="!alertTemplate.deleted && showEmailTemplate(alertTemplate)"
-					[ngbTooltip]="alertTemplate.name | titlecase"
+					[ngbTooltip]="alertTemplate?.translations?.[currentLanguage]?.name || alertTemplate.name"
 					[ngClass]="{
 						'font-weight-bold text-primary': alertTemplateDetails?.name === alertTemplate.name,
 						'cursor-not-allowed': !!alertTemplate.deleted,
@@ -42,7 +42,7 @@
 						websiteSettings.notify_candidate_once_moved
 					"
 					(click)="showEmailTemplate(alertTemplate)"
-					[ngbTooltip]="alertTemplate.name | titlecase"
+					[ngbTooltip]="alertTemplate?.translations?.[currentLanguage]?.name || alertTemplate.name"
 					[ngClass]="{
 						'font-weight-bold text-primary': alertTemplateDetails?.name === alertTemplate.name,
 						'align-self-center': !alertTemplate.pre_defined
