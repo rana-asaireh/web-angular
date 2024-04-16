@@ -213,11 +213,8 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 				this.getAlertTemplatesList({ pre_defined: !this.isCustomTemplates });
 				this.getAlertTemplateDetails(alertTemplate._id);
 			},
-			(error: any) => {
+			() => {
 				this.isLoading = false;
-				this.toastService.show(this.translateService.instant(error?.error?.message), {
-					classname: 'bg-danger text-light',
-				});
 			},
 		);
 	}
