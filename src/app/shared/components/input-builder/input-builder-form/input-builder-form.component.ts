@@ -561,6 +561,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	isFloatUpdated(): void {
 		this.initShowFilterAsInput();
+		this.updateNumberOfCharactersValidation();
+		this.formGroup.get('prefix')?.patchValue(undefined);
 	}
 
 	insertAnswer(): void {
