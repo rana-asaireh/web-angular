@@ -24,20 +24,28 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	@Input() showJustLastOrgUnit = true;
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
-	isJobSeeker = false;
+	canShowDetails = false;
 
 	constructor(private router: Router, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.replaceOfferVariables();
 		this.currentLang = this.currentLang.toUpperCase();
+		this.canShowDetails =
+			this.currentUserService.isCurrentUserLoggedIn() &&
+			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
+		if (this.canShowDetails) {
+			this.generateRecruitersAndHiringManagers();
+		}
+	}
+
+	generateRecruitersAndHiringManagers(): void {
 		this.recruiters = this.jobApplication?.job_post?.basic_details?.recruiters.map(recruiter => {
 			return recruiter?.full_name;
 		});
 		this.hiringManagers = this.jobApplication?.job_post?.basic_details?.hiring_managers.map(hiringManager => {
 			return hiringManager?.admins?.[0]?.full_name;
 		});
-		this.isJobSeeker = this.currentUserService.getUserType() === USER_TYPES.JOB_SEEKER;
 	}
 
 	replaceOfferLetterVariables(offerLetterContent: string): string {
