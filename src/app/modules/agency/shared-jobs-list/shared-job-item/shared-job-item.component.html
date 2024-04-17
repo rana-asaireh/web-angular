@@ -13,7 +13,7 @@
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
 	>
 		<div class="text-left w-100">
-			<hyr-job-post-number [jobPostNumber]="sharedJob?.job_post?.job_code"></hyr-job-post-number>
+			<hyr-job-post-number [jobPostNumber]="sharedJob?.job_post?.job_post_number"></hyr-job-post-number>
 
 			<div
 				[ngbTooltip]="sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
