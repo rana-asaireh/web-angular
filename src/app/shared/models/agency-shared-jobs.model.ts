@@ -40,7 +40,7 @@ export interface JobPost {
 	_id: string;
 	publishing_date: Date;
 	translations: FieldsTranslations;
-	job_code?: number;
+	job_post_number: number;
 }
 
 export interface Agency {
