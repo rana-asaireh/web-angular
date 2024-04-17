@@ -43,7 +43,11 @@ export class JobPostApproversComponent implements OnInit {
 	}
 
 	displayApproverStatus(status: string): string {
-		const arr = status?.split(' - ');
-		return arr?.[1] || 'others.pending';
+		if (status === JOB_STATUS.REQUESTED_APPROVED) {
+			return 'others.approved';
+		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
+			return 'others.rejected';
+		}
+		return 'others.pending';
 	}
 }
