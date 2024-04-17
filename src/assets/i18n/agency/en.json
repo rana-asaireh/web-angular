@@ -103,6 +103,7 @@
         "attachment":"Attachment",
         "start_date":"Start Date",
         "salary_percentage_range":"Salary percentage range",
-        "profile":"Profile"
+        "profile":"Profile",
+        "number_of_vacancies": "Number Of Vacancies"
     }
 }

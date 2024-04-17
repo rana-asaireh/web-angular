@@ -48,6 +48,7 @@ export class SharedJobItemComponent implements OnInit {
 				hideTopLabel: true,
 				fileUploadType: 'as-button',
 				buttonClasses: 'btn-primary w-100',
+				fileUploadBtnSize: 'btn-md',
 				showPreviewContainer: false,
 				block: true,
 				fileUploadBtnIcon: 'ri-file-copy-2-line',

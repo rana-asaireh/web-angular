@@ -1,6 +1,6 @@
-<div class="d-flex flex-column no-gutters flex-sm-row justify-content-md-between mb-2 fs-15 p-3">
+<div class="d-flex flex-column no-gutters flex-sm-row justify-content-md-between fs-15 p-3">
 	<div
-		class="d-flex w-100 justify-content-between align-items-center cursor-pointer mb-2 mb-md-0 pr-sm-3"
+		class="d-flex justify-content-between align-items-center cursor-pointer mb-2 mb-md-0 pr-sm-3 w-100"
 		[routerLink]="
 			currentUserService.getUserType() === USER_TYPES.ADMIN
 				? '/admin/talent-acquisition/application/' + sharedJob.job_post._id
@@ -13,10 +13,12 @@
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
 	>
 		<div class="text-left w-100">
+			<hyr-job-post-number [jobPostNumber]="sharedJob?.job_post?.job_code"></hyr-job-post-number>
+
 			<div
 				[ngbTooltip]="sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
 			sharedJob?.job_post?.basic_details?.title"
-				class="font-weight-bold text-capitalize text-black mb-1 text-truncate-sm-one-line text-wrap"
+				class="font-weight-bold text-capitalize text-black mb-1 mt-2 text-truncate-sm-one-line text-wrap"
 			>
 				{{
 					sharedJob?.job_post?.basic_details?.title || sharedJob?.job_post?.translations?.[currentUserLanguage]?.title
@@ -37,22 +39,22 @@
 				<hyr-date [date]="sharedJob.created_at" formatType="date"></hyr-date>
 			</div>
 			<div
-				class="d-flex gap-1 flex-wrap flex-xxxl-nowrap mt-2"
+				class="d-flex gap-1 flex-wrap flex-xxxl-nowrap mt-3"
 				*ngIf="currentUserService.getUserType() === USER_TYPES.AGENCY"
 				(click)="$event.stopPropagation()"
 			>
 				<hyr-button
 					label="agency.upload_cv"
 					(clicked)="uploadCVClicked()"
-					size="btn-lg"
-					class="w-100"
+					class="w-lg-100"
 					[block]="true"
+					type="btn-secondary"
 					icon="ri-upload-line"
 				></hyr-button>
 				<hyr-form-input
 					[form]="formGroup"
+					class="w-lg-100"
 					[input]="bulkCvs"
-					class="w-100"
 					(fileUpdated)="
 						agenciesService.validateCvsFile(
 							agencyCandidateProtectedWorkFlow,
@@ -64,12 +66,20 @@
 			</div>
 		</div>
 	</div>
-	<div class="d-flex w-100 justify-content-sm-end align-items-center">
+	<div class="d-flex flex-wrap flex-lg-nowrap w-100 justify-content-sm-end align-items-center gap-1">
 		<div
-			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg h-100"
+			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg h-100 info-card"
 		>
 			<span class="text-heading fs-20 font-weight-bold">{{ sharedJob.cvs_uploaded }}</span>
-			<label class="fs-14 m-0 text-heading text-center">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
+			<label class="fs-12 m-0 text-heading text-center">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
+		</div>
+		<div
+			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg h-100 info-card"
+		>
+			<span class="text-heading fs-20 font-weight-bold">{{
+				sharedJob.job_post.basic_details.number_of_vacancies || 0
+			}}</span>
+			<label class="fs-12 m-0 text-heading text-center">{{ 'agency.number_of_vacancies' | translate }}</label>
 		</div>
 	</div>
 </div>
