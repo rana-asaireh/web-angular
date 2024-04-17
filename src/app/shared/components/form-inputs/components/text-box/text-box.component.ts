@@ -108,9 +108,14 @@ export class TextBoxComponent implements OnInit, AfterViewInit, OnChanges {
 	 * keys ctrlkey and metakey are control key for windows and mac os
 	 * keys 17, 65, 67, 86, 88, 90 are control, copy, cut, paste, undo, selectall
 	 */
-	keyDown = (event: any) => {
+	keyDown = (event: KeyboardEvent) => {
 		if (this.input?.type === 'number') {
 			const key: number = event.keyCode || event.which;
+			// Skip validation on tab key to handle moving focus between inputs.
+			if (key === 9) {
+				return;
+			}
+
 			if (
 				(key >= 48 && key <= 57) ||
 				(key >= 96 && key <= 105) ||
