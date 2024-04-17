@@ -103,6 +103,8 @@
         "attachment":"مرفق",
 		"start_date":"تاريخ البدء",
 		"salary_percentage_range":"نسبة الراتب الشهري",
-		"profile":"حساب تعريفي"
-	}
+		"profile":"حساب تعريفي",
+        "number_of_vacancies": "عدد الشواغر"
+
+    }
 }

@@ -13,10 +13,12 @@
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
 	>
 		<div class="text-left w-100">
+			<hyr-job-post-number [jobPostNumber]="sharedJob?.job_post?.job_code || 1"></hyr-job-post-number>
+
 			<div
 				[ngbTooltip]="sharedJob?.job_post?.translations?.[currentUserLanguage]?.title ||
 			sharedJob?.job_post?.basic_details?.title"
-				class="font-weight-bold text-capitalize text-black mb-1 text-truncate-sm-one-line text-wrap"
+				class="font-weight-bold text-capitalize text-black mb-1 mt-2 text-truncate-sm-one-line text-wrap"
 			>
 				{{
 					sharedJob?.job_post?.basic_details?.title || sharedJob?.job_post?.translations?.[currentUserLanguage]?.title
@@ -69,6 +71,14 @@
 			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg h-100"
 		>
 			<span class="text-heading fs-20 font-weight-bold">{{ sharedJob.cvs_uploaded }}</span>
+			<label class="fs-14 m-0 text-heading text-center">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
+		</div>
+		<div
+			class="d-flex flex-column justify-content-center align-items-center w-sm-100 bg-primary-100 p-3 gap-1 rounded-lg h-100"
+		>
+			<span class="text-heading fs-20 font-weight-bold">{{
+				sharedJob.job_post.basic_details.number_of_vacancies || 0
+			}}</span>
 			<label class="fs-14 m-0 text-heading text-center">{{ 'agency.no_of_uploaded_cvs' | translate }}</label>
 		</div>
 	</div>
