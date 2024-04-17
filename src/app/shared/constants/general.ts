@@ -27,6 +27,8 @@ export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
 export const CUSTOM_EMAIL_KEY = 'custom_email';
 export const MIN_DATE = -8640000000000000;
 export const MAX_DATE = 8640000000000000;
+export const GOOGLE_CHECK_INTERVAL = 3000;
+export const GOOGLE_MAX_CHECKS = 5;
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
