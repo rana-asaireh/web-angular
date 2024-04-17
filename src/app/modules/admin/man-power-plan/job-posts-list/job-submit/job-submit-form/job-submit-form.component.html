@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap row-gap-2 no-gutters text-left">
+<div class="d-flex flex-wrap row-gap-2 no-gutters text-left flex-grow-all-children">
 	<hyr-primary-card-wrapper [withPadding]="false" *ngIf="finishAddingBasicDetailsControls" class="w-100">
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder"> {{ 'man_power_plan.job_information' | translate }} </span>
@@ -341,7 +341,7 @@
 								class="d-flex flex-column align-items-start px-2"
 								[ngClass]="field.classes || field.groupClasses || ''"
 								*ngIf="
-									!websiteSettingsService.isHiddenField(field.key ? field.key : '') && !field.isHidden && visibilityFormStatus?.[field.key]
+									field.key && !websiteSettingsService.isHiddenField(field.key ? field.key : '') && !field.isHidden && visibilityFormStatus?.[field.key]
 								"
 							>
 								<hyr-job-post-field
@@ -572,7 +572,7 @@
 	<hyr-primary-card-wrapper
 		[withH100]="true"
 		[withPadding]="true"
-		*ngIf="isFullDetails"
+		*ngIf="isFullDetails && visibilityFormStatus?.requisition_type"
 		class="col-12 col-xl-6 pl-xl-2"
 	>
 		<ng-template #headerTemplate>
@@ -595,7 +595,11 @@
 
 	<!-- ------------------------------------------------------------------------------- -->
 
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && visibilityFormStatus?.jobDescription"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<div>
 				<span class="font-weight-bolder text-capitalize">
@@ -616,7 +620,11 @@
 
 	<!-- ------------------------------------------------------------------------------- -->
 
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && visibilityFormStatus?.jobRequirements"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<div>
 				<span class="font-weight-bolder text-capitalize">
@@ -639,7 +647,11 @@
 
 	<hyr-primary-card-wrapper
 		[withPadding]="false"
-		*ngIf="isFullDetails && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+		*ngIf="
+			isFullDetails &&
+			suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB &&
+			visibilityFormStatus?.benefits_section
+		"
 		class="w-100"
 	>
 		<ng-template #headerTemplate>
@@ -702,7 +714,12 @@
 
 	<hyr-primary-card-wrapper
 		[withPadding]="false"
-		*ngIf="isFullDetails && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB && selectionCriteria?.length"
+		*ngIf="
+			isFullDetails &&
+			suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB &&
+			selectionCriteria?.length &&
+			visibilityFormStatus?.selection_criteria
+		"
 		class="w-100"
 	>
 		<ng-template #headerTemplate>
@@ -740,7 +757,7 @@
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-job-post-nomination-form
-		*ngIf="isFullDetails && isNomineeShown"
+		*ngIf="isFullDetails && isNomineeShown && visibilityFormStatus?.nominated_candidates"
 		[formGroup]="form"
 		[jobPostId]="jobPostId"
 		[isCopy]="isCopy"
