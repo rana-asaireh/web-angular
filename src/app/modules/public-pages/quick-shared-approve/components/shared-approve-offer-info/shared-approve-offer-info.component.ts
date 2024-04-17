@@ -31,7 +31,6 @@ export class SharedApproveOfferInfoComponent implements OnInit {
 	ngOnInit(): void {
 		this.replaceOfferVariables();
 		this.currentLang = this.currentLang.toUpperCase();
-		this.canShowDetails = false;
 		this.canShowDetails =
 			this.currentUserService.isCurrentUserLoggedIn() &&
 			this.currentUserService.getUserType() !== USER_TYPES.JOB_SEEKER;
