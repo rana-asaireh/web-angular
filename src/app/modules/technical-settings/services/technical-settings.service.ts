@@ -63,8 +63,14 @@ export class TechnicalSettingsService {
 	}
 
 	getListOfIncludedAndExcludedJobFieldsTemplate({ type }: { type: string }): Observable<any> {
-		return this.http.get<any>(apiPaths.technical_settings.jobFieldsTemplate.getListOfIncludedAndExcludedFields, {
-			params: { type },
-		});
+		return this.http
+			.get<any>(apiPaths.technical_settings.jobFieldsTemplate.getListOfIncludedAndExcludedFields, {
+				params: { type },
+			})
+			.pipe(
+				map((data: any) => {
+					return data;
+				}),
+			);
 	}
 }
