@@ -8,6 +8,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { Timezone } from '@shared/models/timezones.model';
 import { TimezonesService } from '@shared/services/timezones/timezones.service';
 import { generateDateObject } from '@shared/utilities/dates';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 
 @Component({
 	selector: 'hyr-select-suggested-dates',
@@ -113,7 +114,7 @@ export class SelectSuggestedDatesComponent implements OnInit {
 				time: { hour: number; minute: number; second: number };
 				timezone: string;
 			}) => {
-				return {
+				return objectWithoutNullableDataV2({
 					date: new Date(
 						suggestedDate?.date?.year,
 						suggestedDate?.date?.month,
@@ -123,7 +124,7 @@ export class SelectSuggestedDatesComponent implements OnInit {
 						suggestedDate?.time?.second,
 					),
 					timezone: suggestedDate?.timezone,
-				};
+				});
 			},
 		);
 		this.submitClicked.emit(formattedDates);
