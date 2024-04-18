@@ -14,13 +14,14 @@
 			<div class="pb-2">
 				<div
 					class="d-md-flex flex-md-wrap align-items-stretch mt-3 border-bottom pb-3 px-2"
-					*ngIf="finishAddingBasicDetailsControls && visibilityFormStatus?.job_template"
+					*ngIf="finishAddingBasicDetailsControls"
 				>
 					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block">
 						<hyr-form-input
 							[input]="jobTemplates"
 							[form]="form"
 							class="mb-3"
+							*ngIf="visibilityFormStatus?.job_template"
 							(dropdownChanged)="selectJobTemplate($event)"
 							(dropDownSearch)="loadJobTemplates($event)"
 							(dropdownCleared)="form.enable()"
