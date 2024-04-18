@@ -74,8 +74,14 @@ export class ExportableFieldsComponent implements OnInit {
 		this.loadFields(this.type);
 	}
 
-	onUpdate({ updatedList }: { updatedList: ExportableField[] }): void {
-		this.exportableFieldsService.update(updatedList).subscribe(
+	onUpdate({
+		includedList,
+		excludedList,
+	}: {
+		includedList: ExportableField[];
+		excludedList: ExportableField[];
+	}): void {
+		this.exportableFieldsService.update([...includedList, ...excludedList]).subscribe(
 			() => {
 				this.toastService.show(this.translate.instant('settings.exportable_fields.updated_successfully'), {
 					classname: 'bg-success text-light',

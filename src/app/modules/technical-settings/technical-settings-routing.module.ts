@@ -21,10 +21,7 @@ const routes: Routes = [
 	{
 		path: 'job-customization',
 		component: JobCustomizationWrapperComponent,
-		children: [
-			{ path: 'suggest-job', component: JobCustomizationComponent },
-			{ path: 'create-job', component: JobCustomizationComponent },
-		],
+		children: [{ path: ':id', component: JobCustomizationComponent }],
 	},
 ];
 

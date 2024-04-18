@@ -5,6 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { TechnicalSettings } from '@shared/models/technical-settings';
+import { ExportableField } from '@shared/models/exportable-fields.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -40,5 +41,26 @@ export class TechnicalSettingsService {
 				return data as TechnicalSettings;
 			}),
 		);
+	}
+
+	getJobFieldsTemplate({ type }: { type: string }): Observable<any> {
+		return this.http.get<any>(apiPaths.technical_settings.jobFieldsTemplate.getAll, { params: { type } });
+	}
+
+	updateJobFieldsTemplate({
+		includedList,
+		excludedList,
+	}: {
+		includedList: ExportableField[];
+		excludedList: ExportableField[];
+	}): Observable<any> {
+		return this.http.put<any>(apiPaths.technical_settings.jobFieldsTemplate.updateJobTemplate, {
+			includedList,
+			excludedList,
+		});
+	}
+
+	getListOfIncludedAndExcludedJobFieldsTemplate(): Observable<any> {
+		return this.http.get<any>(apiPaths.technical_settings.jobFieldsTemplate.getListOfIncludedAndExcludedFields);
 	}
 }

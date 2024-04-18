@@ -877,8 +877,12 @@ export class MainNavMenuService {
 				icon: 'ri-briefcase-4-fill',
 				id: '17',
 				children: [],
-				link: '/system-admin/job-customization',
+				link: '/system-admin/job-customization/create-job',
 				userType: USER_TYPES.SYSTEM,
+				otherIncludedLinksInsideSection: [
+					'/system-admin/job-customization/create-job',
+					'/system-admin/job-customization/suggest-job',
+				],
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{

@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportableFieldsList } from '@shared/models/exportable-fields.model';
+import { ExportableField, ExportableFieldsList } from '@shared/models/exportable-fields.model';
+import { ActivatedRoute } from '@angular/router';
+import { JOB_CUSTOMIZATION_TYPES } from '@shared/constants/general';
+import { TechnicalSettingsService } from '../services/technical-settings.service';
 
 @Component({
 	selector: 'hyr-job-customization',
@@ -7,7 +10,7 @@ import { ExportableFieldsList } from '@shared/models/exportable-fields.model';
 	styleUrls: ['./job-customization.component.scss'],
 })
 export class JobCustomizationComponent implements OnInit {
-	fields: ExportableFieldsList = {
+	fields?: ExportableFieldsList = {
 		limit: 5,
 		totalDocs: 1,
 		totalPages: 1,
@@ -28,7 +31,28 @@ export class JobCustomizationComponent implements OnInit {
 			},
 		],
 	};
-	constructor() {}
+	constructor(private router: ActivatedRoute, private technicalSettingsService: TechnicalSettingsService) {}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.router.params.subscribe(params => {
+			this.technicalSettingsService
+				.getJobFieldsTemplate({ type: JOB_CUSTOMIZATION_TYPES?.[params?.id] })
+				.subscribe(data => {
+					this.fields = data;
+				});
+		});
+	}
+
+	onUpdate({
+		includedList,
+		excludedList,
+	}: {
+		includedList: ExportableField[];
+		excludedList: ExportableField[];
+	}): void {
+		this.technicalSettingsService.updateJobFieldsTemplate({ includedList, excludedList }).subscribe(
+			() => {},
+			() => {},
+		);
+	}
 }

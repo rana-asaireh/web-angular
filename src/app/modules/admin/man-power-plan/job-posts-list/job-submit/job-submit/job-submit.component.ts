@@ -55,6 +55,7 @@ import { InviewsService } from '@v2/inviews/services/inviews.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MainNavMenuService } from '@shared/components/hyr-ui/components/main-nav-menu/main-nav-menu.service';
 import { removeAlpha } from '@shared/utilities/url';
+import { TechnicalSettingsService } from '../../../../../technical-settings/services/technical-settings.service';
 
 @Component({
 	selector: 'hyr-job-submit',
@@ -125,6 +126,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		private localStorageService: LocalStorageService,
 		private inviewsService: InviewsService,
 		public mainNavService: MainNavMenuService,
+		private technicalSettingsService: TechnicalSettingsService,
 	) {
 		this.jobExtraFields = [];
 	}
@@ -157,7 +159,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.loadData();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
-		this.visibilityFormStatus = {};
+		this.loadJobFieldsTemplate();
 	}
 
 	loadWebsiteSettings(): void {
@@ -916,6 +918,12 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			};
 		});
 		this.generateTranslations();
+	}
+
+	loadJobFieldsTemplate(): void {
+		this.technicalSettingsService.getListOfIncludedAndExcludedJobFieldsTemplate().subscribe(data => {
+			this.visibilityFormStatus = data;
+		});
 	}
 
 	ngOnDestroy(): void {

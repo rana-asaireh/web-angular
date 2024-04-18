@@ -140,7 +140,7 @@ export class ExportableTableComponent implements OnChanges {
 	}
 
 	onUpdate(): void {
-		this.tableUpdated.emit({ updatedList: [...this.includedList, ...this.excludeList] });
+		this.tableUpdated.emit({ includedList: this.includedList, excludeList: this.excludeList });
 	}
 
 	reorderLists(): void {

@@ -1,1 +1,6 @@
-<hyr-exportable-table [list]="fields" [canReOrder]="false"></hyr-exportable-table>
+<hyr-exportable-table
+	[list]="fields"
+	[canReOrder]="false"
+	[canUpdate]="true"
+	(tableUpdated)="onUpdate($event)"
+></hyr-exportable-table>

@@ -218,7 +218,9 @@
         "outlook_provider_url": "Outlook provider URL",
         "company_url_allow_list": "Company url allow list",
         "calculate_years_of_experience_automatically": "Calculate years of experience automatically",
-        "job_customization": "Job Customization"
+        "job_customization": "Job Customization",
+        "add_new_job_post": "Add New Job Post",
+        "suggest_job_post": "Suggest Job Post"
 
     }
 }
