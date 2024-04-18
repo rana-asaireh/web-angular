@@ -276,6 +276,8 @@ export class CompositeFieldBuilderSubmitFormComponent implements OnInit {
 		inputConfigModalReference.componentInstance.showWithComment = false;
 		inputConfigModalReference.componentInstance.showWithBar = true;
 		inputConfigModalReference.componentInstance.disableOnEdit = true;
+		inputConfigModalReference.componentInstance.showPrefix = true;
+		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
 		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
 			.map((inputType: string) => {
 				return inputType;

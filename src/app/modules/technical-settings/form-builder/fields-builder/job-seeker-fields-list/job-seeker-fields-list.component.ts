@@ -114,6 +114,8 @@ export class JobSeekerFieldsListComponent implements OnInit, OnDestroy {
 		inputConfigModalReference.componentInstance.showValidations = true;
 		inputConfigModalReference.componentInstance.showWithBar = true;
 		inputConfigModalReference.componentInstance.showWithComment = false;
+		inputConfigModalReference.componentInstance.showPrefix = true;
+		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
 		inputConfigModalReference.componentInstance.availableInputTypes = Object.values(INPUT_BUILDER_TYPES)
 			.map((inputType: string) => {
 				return inputType;

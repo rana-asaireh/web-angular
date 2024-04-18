@@ -44,6 +44,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showWithCheckbox = false;
 	@Input() defaultCheckboxLabel!: string;
 	@Input() disableOnEdit = false;
+	@Input() showPrefix = false;
+	@Input() showNumberOfCharacters = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;

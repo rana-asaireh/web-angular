@@ -69,6 +69,7 @@
 				</div>
 				<div [ngClass]="hideMainFields ? 'px-0' : ''" class="col-12">
 					<hyr-form-input
+						*ngIf="showNumberOfCharacters"
 						[form]="formGroup"
 						[input]="enableNumberOfCharactersLength"
 						(checkboxUpdated)="numberOfCharactersLengthUpdated($event)"
@@ -76,13 +77,13 @@
 				</div>
 				<div class="col-12 d-flex flex-wrap w-100">
 					<hyr-dynamic-input-painter
-						*ngIf="!formGroup.value?.isFloat"
+						*ngIf="showPrefix && !formGroup.value?.isFloat"
 						[formGroup]="formGroup"
 						[inputData]="prefix"
 						class="w-100"
 					></hyr-dynamic-input-painter>
 					<hyr-dynamic-input-painter
-						*ngIf="formGroup.value?.numberOfCharactersEnabled"
+						*ngIf="showNumberOfCharacters && formGroup.value?.numberOfCharactersEnabled"
 						[formGroup]="formGroup"
 						[inputData]="numberOfCharacters"
 						class="w-100"
