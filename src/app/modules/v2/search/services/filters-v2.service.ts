@@ -320,7 +320,11 @@ export class FiltersV2Service {
 				: filter.answer?.includes(routeParam[filter.key])
 				? // tslint:disable-next-line:no-unused-expression
 				  ''
-				: filter.answer?.push(routeParam[filter.key]);
+				: filter.answer?.push(
+						filter?.config?.prefix
+							? routeParam[filter.key]?.substring(filter.config?.prefix.length)
+							: routeParam[filter.key],
+				  );
 		} else {
 			filter.answer = [];
 		}
