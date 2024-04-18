@@ -868,9 +868,9 @@ export const apiPaths = {
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
 		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
 		jobFieldsTemplate: {
-			getAll: `${environment.apiPath}/job-fields-template`,
-			getListOfIncludedAndExcludedFields: `${environment.apiPath}/job-fields-template/modified-data`,
-			updateJobTemplate: `${environment.apiPath}/job-fields-template`,
+			getAll: `${environment.apiPath}/job-customization-fields`,
+			getListOfIncludedAndExcludedFields: `${environment.apiPath}/job-customization-fields/modified-data`,
+			updateJobTemplate: `${environment.apiPath}/job-customization-fields`,
 		},
 	},
 	currency: {

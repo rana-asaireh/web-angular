@@ -13,11 +13,11 @@ import { SalaryScaleService } from '../../../../offer-settings/salary-scale/serv
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, Observable } from 'rxjs';
 import {
+	FieldsTranslations,
 	HiringManager,
 	JobPost,
-	UnitApprover,
 	JobPostGETModel,
-	FieldsTranslations,
+	UnitApprover,
 } from '@shared/models/job-post.model';
 import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
@@ -30,6 +30,7 @@ import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
 	INACTIVE_INVIEWS_ACCOUNT,
+	JOB_CUSTOMIZATION_TYPES,
 	JOB_SUGGESTION_ACTION,
 	REDIRECT_AFTER_TIME,
 	TOAST_DEFAULT_DELAY,
@@ -921,7 +922,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	loadJobFieldsTemplate(): void {
-		this.technicalSettingsService.getListOfIncludedAndExcludedJobFieldsTemplate().subscribe(data => {
+		const type =
+			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
+				? JOB_CUSTOMIZATION_TYPES['suggest-job']
+				: JOB_CUSTOMIZATION_TYPES['create-job'];
+		this.technicalSettingsService.getListOfIncludedAndExcludedJobFieldsTemplate({ type }).subscribe(data => {
 			this.visibilityFormStatus = data;
 		});
 	}

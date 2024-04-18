@@ -12,6 +12,7 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 export class JobCustomizationComponent implements OnInit {
 	STATUS = 'active';
 	LIMIT = 4000;
+	KEY_TO_FILTER_ON = 'is_visible';
 	fields: ExportableFieldsList = {
 		limit: 5,
 		totalDocs: 1,
