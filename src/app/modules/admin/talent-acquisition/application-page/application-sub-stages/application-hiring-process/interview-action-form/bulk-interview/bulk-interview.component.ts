@@ -425,6 +425,13 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				isWithCancelSelectedItemConfirmation: true,
 				cancelConfirmationMessage: 'talent_acquisition.cancel_interviewer_confirmation_message',
 				canClearAll: false,
+				currentOption: this.interviewersSuggestedDatesList.map(item => {
+					return {
+						id: 0,
+						key: item.interviewer._id,
+						value: item.interviewer.full_name,
+					};
+				}),
 			},
 			validation: {
 				required: true,
@@ -653,9 +660,12 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		const evaluationFormInputs: DynamicInput[] = [];
 		const interviewListenersFormInputs: DynamicInput[] = [];
 		const selectedInterviewers: string[] = [];
+		const interviewersLabels: string[] = [];
+
 		this.interviewersSuggestedDatesList?.forEach(interviewerSuggestedDatesItem => {
 			const interviewerId = interviewerSuggestedDatesItem.interviewer._id;
 			selectedInterviewers.push(interviewerId);
+			interviewersLabels.push(interviewerSuggestedDatesItem.interviewer.full_name);
 			evaluationFormInputs.push(
 				this.generateEvaluationFormInput({
 					interviewerId,
@@ -670,14 +680,9 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 				}),
 			);
 		});
-
 		this.evaluationFormInputs = [...evaluationFormInputs];
 		this.interviewListenersFormInputs = [...interviewListenersFormInputs];
-		this.interviewersLabels = [
-			...(selectedInterviewers.map(interviewerId => {
-				return this.interviewersDropdown.options?.find(option => option.key === interviewerId)?.value || '';
-			}) || []),
-		];
+		this.interviewersLabels = [...interviewersLabels];
 		this.selectedInterviewers = [...selectedInterviewers];
 		this.patchInterviewersValues();
 	}
