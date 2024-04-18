@@ -43,8 +43,10 @@ export class TechnicalSettingsService {
 		);
 	}
 
-	getJobFieldsTemplate({ type }: { type: string }): Observable<any> {
-		return this.http.get<any>(apiPaths.technical_settings.jobFieldsTemplate.getAll, { params: { type } });
+	getJobFieldsTemplate({ type, status, limit }: { type: string; status: string; limit: number }): Observable<any> {
+		return this.http.get<any>(apiPaths.technical_settings.jobFieldsTemplate.getAll, {
+			params: { type, status, limit },
+		});
 	}
 
 	updateJobFieldsTemplate({

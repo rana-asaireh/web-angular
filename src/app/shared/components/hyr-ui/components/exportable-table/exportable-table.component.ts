@@ -18,6 +18,7 @@ export class ExportableTableComponent implements OnChanges {
 	@Input() canUpdate = false;
 	@Input() KEEP_TRANSLATIONS_PREFIX?: string[];
 	@Input() canReOrder = true;
+	@Input() keyToFilterOn = 'is_exportable';
 	@Output() tableUpdated = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	document = document;
@@ -47,8 +48,8 @@ export class ExportableTableComponent implements OnChanges {
 					  )}`;
 			field.label = precessedFieldName;
 		});
-		this.excludeList = this.list.docs.filter(field => !field.is_exportable || !field.is_visible) || [];
-		this.includedList = this.list.docs.filter(field => field.is_exportable || field.is_visible) || [];
+		this.excludeList = this.list.docs.filter(field => !field[this.keyToFilterOn]) || [];
+		this.includedList = this.list.docs.filter(field => field[this.keyToFilterOn]) || [];
 		this.setPagination(this.list.page || 1, this.list.totalDocs, this.list.limit);
 	}
 
@@ -138,18 +139,18 @@ export class ExportableTableComponent implements OnChanges {
 	}
 
 	onUpdate(): void {
-		this.tableUpdated.emit({ includedList: this.includedList, excludeList: this.excludeList });
+		this.tableUpdated.emit({ includedList: this.includedList, excludedList: this.excludeList });
 	}
 
 	reorderLists(): void {
 		this.includedList.forEach((field, index) => {
 			field.select = false;
 			field.order = index + 1;
-			field.is_exportable = true;
+			field[this.keyToFilterOn] = true;
 		});
 		this.excludeList.forEach(field => {
 			field.select = false;
-			field.is_exportable = false;
+			field[this.keyToFilterOn] = false;
 			field.order = 0;
 		});
 	}

@@ -10,6 +10,8 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 	styleUrls: ['./job-customization.component.scss'],
 })
 export class JobCustomizationComponent implements OnInit {
+	STATUS = 'active';
+	LIMIT = 4000;
 	fields: ExportableFieldsList = {
 		limit: 5,
 		totalDocs: 1,
@@ -36,7 +38,11 @@ export class JobCustomizationComponent implements OnInit {
 	ngOnInit(): void {
 		this.router.params.subscribe(params => {
 			this.technicalSettingsService
-				.getJobFieldsTemplate({ type: JOB_CUSTOMIZATION_TYPES?.[params?.id] })
+				.getJobFieldsTemplate({
+					type: JOB_CUSTOMIZATION_TYPES?.[params?.id],
+					status: this.STATUS,
+					limit: this.LIMIT,
+				})
 				.subscribe(data => {
 					this.fields = data;
 				});

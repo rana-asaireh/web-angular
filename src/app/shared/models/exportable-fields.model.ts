@@ -11,6 +11,7 @@ export interface ExportableField {
 	extra: boolean;
 	is_visible?: boolean;
 	translations: Translation;
+	key?: string;
 }
 
 export interface ExportableFieldsList extends PaginatedResponse {
