@@ -69,7 +69,7 @@ export class JobDetailsV2Component implements OnInit {
 	canApply = false;
 	canShare = false;
 	isAllShareOptionsOff = false;
-	levels: { name: string; id: string; selectedUnits: any[]; unitsStr: string }[] = [];
+	levels: { name: string }[] = [];
 	recruiters: string[] = [];
 	hiringManagers: string[] = [];
 	activeStatus: any = {};
@@ -130,9 +130,8 @@ export class JobDetailsV2Component implements OnInit {
 				translateDropDownField(skill);
 			});
 		}
-		const currentLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.jobDetails?.basic_details?.org_structure_units?.forEach((orgStructureUnit: OrgStructureUnit) => {
-			orgStructureUnit.name = this.translateField(orgStructureUnit, 'name', currentLanguage);
+			orgStructureUnit.name = this.translateField(orgStructureUnit, 'name', this.currentUserLanguage);
 		});
 
 		this.jobSeekerJobsService.resetMainInfoArray();
@@ -187,8 +186,8 @@ export class JobDetailsV2Component implements OnInit {
 		const paramKey = this.isJobDetailsProvided ? 'id' : 'jobPostId';
 		this.jobId = this.route.snapshot.paramMap.get(paramKey);
 
-		this.getJobDetails(this.jobId);
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+		this.getJobDetails(this.jobId);
 		this.isNewWindowTab = window.history.length === 1;
 	}
 
@@ -207,7 +206,7 @@ export class JobDetailsV2Component implements OnInit {
 				if (value?.option) {
 					currentValue.value = value.option;
 				} else if (value?.translations) {
-					value = value.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()];
+					value = value.translations?.[this.currentUserLanguage];
 					currentValue.value = value?.job_seeker || value?.job_post;
 				}
 				if (value.with_comment) {
@@ -228,40 +227,8 @@ export class JobDetailsV2Component implements OnInit {
 		);
 	}
 
-	addSelectedUnits(): void {
-		for (const unit of this.jobDetails.basic_details.org_structure_units) {
-			if (unit.level) {
-				const level = this.getLevelById((unit.level as any)._id);
-				if (level) {
-					level.selectedUnits.push({ name: unit.name, id: unit._id });
-					this.formatUnits(level);
-				}
-			}
-		}
-	}
-
-	getLevelById(id: string): any {
-		for (const level of this.levels) {
-			if (level.id === id) {
-				return level;
-			}
-		}
-	}
-
-	formatUnits(level: any): void {
-		if (level.selectedUnits.length === 0) {
-			level.unitsStr = '';
-			return;
-		}
-		const arr = [];
-		for (const unit of level.selectedUnits) {
-			arr.push(unit.name);
-		}
-		level.unitsStr = ':' + arr.join(', ');
-	}
-
 	fillOrgStructureLevels(): void {
-		this.jobDetails?.basic_details?.org_structure_units.forEach(orgUnit => this.levels.push(orgUnit.level as any));
+		this.jobDetails?.basic_details?.org_structure_units.forEach(orgUnit => this.levels.push(orgUnit));
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {
@@ -436,7 +403,7 @@ export class JobDetailsV2Component implements OnInit {
 		if (value?.option) {
 			return value.option;
 		} else if (value?.translations) {
-			value = value.translations?.[this.currentUserService.getCurrentLanguage().toUpperCase()];
+			value = value.translations?.[this.currentUserLanguage];
 			return value?.job_seeker || value?.job_post;
 		}
 		return value;
