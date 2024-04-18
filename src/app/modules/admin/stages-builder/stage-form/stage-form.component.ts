@@ -20,7 +20,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput, SearchEvent } from '@shared/models/dynamic-input.model';
 import { Location } from '@angular/common';
-import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES, IS_EXPORTABLE_ALLOW_LIST } from '@shared/constants/inputs';
+import { DYNAMIC_DOCUMENT, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { OfferLetterService } from '../../offer-settings/offer-letter/service/offer-letter.service';
 import { OfferLetter } from '@shared/models/hiring-offer.model';
@@ -39,7 +39,6 @@ export class StageFormComponent implements OnInit {
 	id = '';
 	today = new Date();
 	form: FormGroup | null = null;
-	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
 	name: InputBase<string> = new TextBox({
 		key: 'name',
 		label: '',
