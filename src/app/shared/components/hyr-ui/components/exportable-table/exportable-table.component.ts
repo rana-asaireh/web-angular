@@ -47,11 +47,9 @@ export class ExportableTableComponent implements OnChanges {
 					  )}`;
 			field.label = precessedFieldName;
 		});
-		this.excludeList = this.list.docs.filter(field => !field.is_exportable) || [];
-		this.includedList = this.list.docs.filter(field => field.is_exportable) || [];
+		this.excludeList = this.list.docs.filter(field => !field.is_exportable || !field.is_visible) || [];
+		this.includedList = this.list.docs.filter(field => field.is_exportable || field.is_visible) || [];
 		this.setPagination(this.list.page || 1, this.list.totalDocs, this.list.limit);
-		this.excludeList = this.list?.docs?.filter(field => !field.is_exportable) || [];
-		this.includedList = this.list?.docs?.filter(field => field.is_exportable) || [];
 	}
 
 	setPagination(page: number, collectionSize: number, pageSize: number): void {

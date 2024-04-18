@@ -10,7 +10,7 @@ import { TechnicalSettingsService } from '../services/technical-settings.service
 	styleUrls: ['./job-customization.component.scss'],
 })
 export class JobCustomizationComponent implements OnInit {
-	fields?: ExportableFieldsList = {
+	fields: ExportableFieldsList = {
 		limit: 5,
 		totalDocs: 1,
 		totalPages: 1,
