@@ -15,6 +15,7 @@ import {
 	DROPDOWN_VALUES_INPUTS,
 	EXTENDED_INPUT_BUILDER_TYPES,
 	INPUT_BUILDER_TYPES,
+	MAX_FLOAT_LENGTH,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
@@ -43,6 +44,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showWithCheckbox = false;
 	@Input() defaultCheckboxLabel!: string;
 	@Input() disableOnEdit = false;
+	@Input() showPrefix = false;
+	@Input() showNumberOfCharacters = false;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
@@ -290,6 +293,25 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			switchSize: 'sm',
 		},
 	};
+	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
+		value: false,
+		key: 'numberOfCharactersEnabled',
+		label: 'settings.form_builder.max_number_of_characters',
+		config: { hideTopLabel: true },
+	});
+	numberOfCharacters: DynamicInput = {
+		key: 'number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+		validations: {
+			isFloat: true,
+		},
+	};
+	prefix: DynamicInput = {
+		key: 'prefix',
+		label: 'settings.form_builder.prefix',
+		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+	};
 
 	constructor(
 		private inputsGenerator: InputsGeneratorService,
@@ -392,6 +414,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
 			this.pattern.answer = [this.inputData.validations?.pattern + '' || ''];
+			this.prefix.answer = [this.inputData.config?.prefix || ''];
+			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
+			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
 		} else {
 			this.isRequired.value = this.isInputRequired;
 			this.inputTypes.value = this.availableInputTypes[0];
@@ -406,6 +431,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.addControl('isFloat', this.inputsGenerator.generateFormControl(this.isFloat));
 		this.formGroup.addControl('isEmail', this.inputsGenerator.generateFormControl(this.isEmail));
 		this.formGroup.addControl('isUnique', this.inputsGenerator.generateFormControl(this.isUnique));
+		this.formGroup.addControl(
+			'numberOfCharactersEnabled',
+			this.inputsGenerator.generateFormControl(this.enableNumberOfCharactersLength),
+		);
 		this.formGroup.addControl('inputLength', this.inputsGenerator.generateFormControl(this.inputLength));
 		this.formGroup.addControl('min', this.inputsGenerator.generateFormControl(this.min));
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
@@ -449,6 +478,22 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.get(this.inputTypes.key)?.disable();
 			this.formGroup.get(this.isFloat.key)?.disable();
 		}
+		this.updateNumberOfCharactersValidation();
+	}
+
+	updateNumberOfCharactersValidation(): void {
+		if (this.numberOfCharacters.validations) {
+			if (this.formGroup.get('isFloat')?.value) {
+				this.numberOfCharacters.validations.max = MAX_FLOAT_LENGTH;
+				const numberOfCharactersFormControl = this.formGroup.get('number_of_characters');
+				if (numberOfCharactersFormControl?.value > MAX_FLOAT_LENGTH) {
+					numberOfCharactersFormControl?.patchValue(undefined);
+				}
+			} else {
+				this.numberOfCharacters.validations.max = undefined;
+			}
+		}
+		this.numberOfCharacters = { ...this.numberOfCharacters };
 	}
 
 	removeAllControls(): void {
@@ -475,6 +520,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.patchValue({ minAge: false });
 		this.formGroup.patchValue({ multiple: false });
 		this.formGroup.patchValue({ vertical: false });
+		this.formGroup.get('numberOfCharactersEnabled')?.patchValue(false);
+		this.formGroup.get('number_of_characters')?.reset();
 		this.resetInputLength();
 	}
 
@@ -518,6 +565,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	isFloatUpdated(): void {
 		this.initShowFilterAsInput();
+		this.updateNumberOfCharactersValidation();
+		this.formGroup.get('prefix')?.patchValue(undefined);
 	}
 
 	insertAnswer(): void {
@@ -544,9 +593,20 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
 	}
 
+	numberOfCharactersLengthUpdated($event: { control: FormControl }): void {
+		if ($event.control.value) {
+			this.resetInputLength();
+			this.formGroup.get('inputLength')?.patchValue(false);
+		} else {
+			this.formGroup.get('number_of_characters')?.patchValue(undefined);
+		}
+	}
+
 	inputLengthUpdated($event: any): void {
 		if ($event.control.value) {
 			this.resetInputLength();
+			this.formGroup.get('numberOfCharactersEnabled')?.patchValue(false);
+			this.formGroup.get('number_of_characters')?.reset();
 		}
 	}
 

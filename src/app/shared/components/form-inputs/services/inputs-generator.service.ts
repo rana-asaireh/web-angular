@@ -26,6 +26,13 @@ export class InputsGeneratorService extends InputBase<string> {
 		if (input?.validation?.min && input?.type !== 'number') {
 			validators.push(Validators.minLength(input.validation?.min));
 		}
+		if (input?.validation?.number_of_characters) {
+			validators.push(
+				this.textLengthValidator(
+					+input?.validation?.number_of_characters - (input.config?.prefix?.length || 0),
+				),
+			);
+		}
 		if (input?.validation?.max && input?.type !== 'number') {
 			validators.push(Validators.maxLength(input.validation?.max));
 		} else if (input.controlType === 'textbox' && !input?.config?.isFilterField) {
@@ -66,6 +73,16 @@ export class InputsGeneratorService extends InputBase<string> {
 	emailValidator(): ValidatorFn {
 		return (control: AbstractControl): ValidationErrors | null => {
 			return EMAIL_REGEX.test(control.value?.toLowerCase()) ? null : { email: true };
+		};
+	}
+
+	textLengthValidator(length: number): ValidatorFn {
+		return (control: AbstractControl) => {
+			const value: string = control.value;
+			if (value && value.length !== +length) {
+				return { lengthError: true };
+			}
+			return null;
 		};
 	}
 

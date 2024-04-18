@@ -1403,6 +1403,8 @@
         "form_builder": {
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
+            "prefix" : "البادئة",
+            "max_number_of_characters" : "أقصى عدد الأحرف",
             "label": "ملصق",
             "placeholder": "العناصر النائبة",
             "input_validation": "التحقق من صحة المدخلات",

@@ -1423,6 +1423,8 @@
         "please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job"
     },
     "form_builder": {
+        "prefix" : "Prefix",
+        "max_number_of_characters" : "Number of Characters",
         "use_as_filter": "Use as a filter",
         "show_filter_as": "Show  Filter As",
         "label": "Label",
