@@ -559,11 +559,23 @@
 			<div class="d-flex flex-column row-gap-2">
 				<hyr-form-input
 					[form]="form"
-					*ngIf="registrationFormsDropdown.options && registrationFormsDropdown.options.length > 1"
+					*ngIf="
+						registrationFormsDropdown.options &&
+						registrationFormsDropdown.options.length > 1 &&
+						visibilityFormStatus?.jobseeker_registration_form
+					"
 					[input]="registrationFormsDropdown"
 				></hyr-form-input>
-				<hyr-dynamic-input-painter [formGroup]="form" [inputData]="ageGroup"></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter [formGroup]="form" [inputData]="certificates"></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="form"
+					[inputData]="ageGroup"
+					*ngIf="visibilityFormStatus?.criteriaAgeGroup"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="form"
+					[inputData]="certificates"
+					*ngIf="visibilityFormStatus?.certificates"
+				></hyr-dynamic-input-painter>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
@@ -779,18 +791,20 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<div class="no-gutters d-flex flex-wrap row-cols-md-2 row-cols-xl-3 row-cols-xxl-4 py-3 px-2">
-				<div *ngFor="let field of jobExtraFields" class="d-block p-2 w-100 p-2">
-					<div class="border rounded p-3 h-100">
-						<hyr-dynamic-input-painter
-							[formGroup]="form"
-							[inputData]="field"
-							[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
-							(uploadStarted)="extraFieldUploadStarted.emit()"
-							(uploadEnded)="extraFieldUploadEnded.emit()"
-							(uploadFailed)="extraFieldUploadEnded.emit()"
-						></hyr-dynamic-input-painter>
+				<ng-container *ngFor="let field of jobExtraFields">
+					<div class="d-block p-2 w-100 p-2" *ngIf=" visibilityFormStatus?.[field.key]">
+						<div class="border rounded p-3 h-100">
+							<hyr-dynamic-input-painter
+								[formGroup]="form"
+								[inputData]="field"
+								[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+								(uploadStarted)="extraFieldUploadStarted.emit()"
+								(uploadEnded)="extraFieldUploadEnded.emit()"
+								(uploadFailed)="extraFieldUploadEnded.emit()"
+							></hyr-dynamic-input-painter>
+						</div>
 					</div>
-				</div>
+				</ng-container>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
