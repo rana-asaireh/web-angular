@@ -596,8 +596,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.max.value = TEXT_INPUT_DEFAULT_MIN_MAX.max;
 		this.formGroup.get('min')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.min);
 		this.formGroup.get('max')?.patchValue(TEXT_INPUT_DEFAULT_MIN_MAX.max);
-		this.formGroup.get('number_of_characters_checkbox')?.patchValue(false);
-		this.formGroup.get('number_of_characters')?.reset();
 	}
 
 	numberOfCharactersLengthUpdated($event: { control: FormControl }): void {
@@ -612,6 +610,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputLengthUpdated($event: any): void {
 		if ($event.control.value) {
 			this.resetInputLength();
+			this.formGroup.get('numberOfCharactersEnabled')?.patchValue(false);
+			this.formGroup.get('number_of_characters')?.reset();
 		}
 	}
 
