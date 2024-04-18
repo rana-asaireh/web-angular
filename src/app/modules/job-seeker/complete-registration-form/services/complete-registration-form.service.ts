@@ -202,7 +202,7 @@ export class CompleteRegistrationFormService {
 						id: index,
 						key: item._id || item.toString(),
 						value: item.job_seeker || item.toString(),
-						job_seeker_value: item.job_seeker,
+						job_seeker_value: item?.job_seeker_value || item.job_seeker,
 					});
 					resolve(this.optionsList);
 				});
