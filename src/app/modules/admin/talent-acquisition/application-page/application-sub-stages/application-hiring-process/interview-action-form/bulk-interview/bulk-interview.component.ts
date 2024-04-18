@@ -673,12 +673,12 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 
 		this.evaluationFormInputs = [...evaluationFormInputs];
 		this.interviewListenersFormInputs = [...interviewListenersFormInputs];
+		this.interviewersLabels = [
+			...(selectedInterviewers.map(interviewerId => {
+				return this.interviewersDropdown.options?.find(option => option.key === interviewerId)?.value || '';
+			}) || []),
+		];
 		this.selectedInterviewers = [...selectedInterviewers];
-		this.interviewersLabels =
-			this.interviewersDropdown?.options
-				?.filter(option => selectedInterviewers.includes(option.key) && option.value)
-				.map(option => option.value) ?? [];
-
 		this.patchInterviewersValues();
 	}
 
