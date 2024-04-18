@@ -511,6 +511,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.patchValue({ minAge: false });
 		this.formGroup.patchValue({ multiple: false });
 		this.formGroup.patchValue({ vertical: false });
+		this.formGroup.get('numberOfCharactersEnabled')?.patchValue(false);
+		this.formGroup.get('number_of_characters')?.reset();
 		this.resetInputLength();
 	}
 
