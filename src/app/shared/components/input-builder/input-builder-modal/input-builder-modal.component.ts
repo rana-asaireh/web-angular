@@ -30,6 +30,8 @@ export class InputBuilderModalComponent implements OnInit {
 		INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 	];
 	@Input() action = 'create';
+	@Input() showNumberOfCharacters = false;
+	@Input() showPrefix = false;
 	@Input() disableOnEdit = false;
 	@Output() formSubmitted = new EventEmitter<any>();
 	formGroup: FormGroup = new FormGroup({});
