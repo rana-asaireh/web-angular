@@ -212,56 +212,63 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 						this.translations = response.translations || {};
 						this.isFullDetails =
 							!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
-						this.orgStructureService.getItem(response.basic_details.org_structure._id, true).subscribe(
-							(orgStructure: OrgStructure) => {
-								const orgExists = this.orgStructureList.some(org => org._id === orgStructure._id);
-								if (!orgExists) {
-									this.orgStructureList = [orgStructure, ...this.orgStructureList];
-								}
-								const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-								this.isDisabled = !!(
-									this.currentUserService.isHiringManager() &&
-									!this.currentUserService.isSuperAdmin() &&
-									!this.currentUserService.isSiteEmployer() &&
-									!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-									(!websiteSettings?.edit_job_on_request ||
-										this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
-									this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
-									((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
-										!this.currentUserService.isRecruiter()) ||
-										this.requestJob ||
-										(!this.isPublish && this.jobPost?.latest_status))
-								);
-								this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
-								this.websiteSettings = websiteSettings;
-								this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-									response,
-									websiteSettings,
-									this.activatedRoute?.snapshot?.queryParams,
-									this.defaultLanguage,
-									this.selectedInviewsData,
-								);
-								this.jobHiringManagers = response.basic_details.hiring_managers;
-								this.jobApprovers = response.basic_details.approvers;
-								this.numberOfApplications = response.applicants_count;
-								if (this.isFullDetails) {
-									if (response?.job_extra_fields?.length) {
-										this.fillExtraFieldsValuesFromResponse(
-											jobExtraFieldsList.docs,
-											response?.job_extra_fields,
+						if (response?.basic_details?.org_structure?._id) {
+							this.orgStructureService
+								.getItem(response?.basic_details?.org_structure?._id, true)
+								.subscribe(
+									(orgStructure: OrgStructure) => {
+										const orgExists = this.orgStructureList.some(
+											org => org._id === orgStructure._id,
 										);
-									} else {
-										this.jobExtraFields = jobExtraFieldsList?.docs || [];
-									}
-								}
-								setTimeout(() => {
-									this.isLoading = false;
-								}, 2000);
-							},
-							() => {
-								this.isLoading = false;
-							},
-						);
+										if (!orgExists) {
+											this.orgStructureList = [orgStructure, ...this.orgStructureList];
+										}
+										const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+										this.isDisabled = !!(
+											this.currentUserService.isHiringManager() &&
+											!this.currentUserService.isSuperAdmin() &&
+											!this.currentUserService.isSiteEmployer() &&
+											!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+											(!websiteSettings?.edit_job_on_request ||
+												this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
+											this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
+											((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
+												!this.currentUserService.isRecruiter()) ||
+												this.requestJob ||
+												(!this.isPublish && this.jobPost?.latest_status))
+										);
+										this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
+										this.websiteSettings = websiteSettings;
+										this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+											response,
+											websiteSettings,
+											this.activatedRoute?.snapshot?.queryParams,
+											this.defaultLanguage,
+											this.selectedInviewsData,
+										);
+										this.jobHiringManagers = response.basic_details.hiring_managers;
+										this.jobApprovers = response.basic_details.approvers;
+										this.numberOfApplications = response.applicants_count;
+										if (this.isFullDetails) {
+											if (response?.job_extra_fields?.length) {
+												this.fillExtraFieldsValuesFromResponse(
+													jobExtraFieldsList.docs,
+													response?.job_extra_fields,
+												);
+											} else {
+												this.jobExtraFields = jobExtraFieldsList?.docs || [];
+											}
+										}
+										setTimeout(() => {
+											this.isLoading = false;
+										}, 2000);
+									},
+									() => {
+										this.isLoading = false;
+									},
+								);
+						}
+
 						this.isHiringManagerComment = !!response.comment;
 					},
 					() => {
