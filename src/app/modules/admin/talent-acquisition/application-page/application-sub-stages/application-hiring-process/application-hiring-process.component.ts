@@ -155,6 +155,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 	isSiteEmployer = false;
 	isRefillEvaluationsEnabled = false;
 	isLoadingActiveInterview = false;
+	isCanShowAddSurveysButton = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -203,7 +204,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 				this.currentStage = currentStage;
 				this.stageToView = currentStage;
 			}
-			this.canShowAddSurveysButton();
 			this.setRequiredItems();
 		}
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -362,7 +362,6 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 			this.setRequiredItems();
 		}
 	}
-
 	ngOnChanges(simpleChanges: SimpleChanges): void {
 		if (simpleChanges.stageToView?.currentValue) {
 			this.viewStageChange();
@@ -370,6 +369,7 @@ export class ApplicationHiringProcessComponent implements OnInit, OnChanges {
 		if (simpleChanges.application?.currentValue) {
 			this.setUpStageData();
 		}
+		this.isCanShowAddSurveysButton = this.canShowAddSurveysButton();
 	}
 
 	loadInviewsSubscription(): void {

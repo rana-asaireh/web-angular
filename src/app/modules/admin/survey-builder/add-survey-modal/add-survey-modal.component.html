@@ -1,4 +1,4 @@
-<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()">
+<hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="onSubmit()" [isLoading]="isLoading">
 	<ng-template #itemTemplate>
 		<div class="d-flex justify-content-center align-items-center text-primary" *ngIf="!formReady">
 			<hyr-primary-spinner size="spinner-lg"></hyr-primary-spinner>
