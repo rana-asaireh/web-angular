@@ -216,7 +216,8 @@
         "calculate_years_of_experience_automatically": "حساب عدد سنوات الخبرة تلقائياً",
         "job_customization": "مخصص الوظائف",
         "add_new_job_post": "إضافة وظيفة جديدة",
-        "suggest_job_post": "اقتراح وظيفة"
+        "suggest_job_post": "اقتراح وظيفة",
+        "updated_successfully": "تم التحديث بنجاح"
 
     }
 }

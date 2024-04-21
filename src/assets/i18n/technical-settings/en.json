@@ -220,7 +220,8 @@
         "calculate_years_of_experience_automatically": "Calculate years of experience automatically",
         "job_customization": "Job Customization",
         "add_new_job_post": "Add New Job Post",
-        "suggest_job_post": "Suggest Job Post"
+        "suggest_job_post": "Suggest Job Post",
+        "updated_successfully": "Updated Successfully"
 
     }
 }

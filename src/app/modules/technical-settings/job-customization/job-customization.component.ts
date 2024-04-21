@@ -3,6 +3,7 @@ import { ExportableField, ExportableFieldsList } from '@shared/models/exportable
 import { ActivatedRoute } from '@angular/router';
 import { JOB_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 import { TechnicalSettingsService } from '../services/technical-settings.service';
+import { ToastService } from '@shared/services/toast/toast.service';
 
 @Component({
 	selector: 'hyr-job-customization',
@@ -34,7 +35,11 @@ export class JobCustomizationComponent implements OnInit {
 			},
 		],
 	};
-	constructor(private router: ActivatedRoute, private technicalSettingsService: TechnicalSettingsService) {}
+	constructor(
+		private router: ActivatedRoute,
+		private technicalSettingsService: TechnicalSettingsService,
+		private toastService: ToastService,
+	) {}
 
 	ngOnInit(): void {
 		this.router.params.subscribe(params => {
@@ -58,7 +63,9 @@ export class JobCustomizationComponent implements OnInit {
 		excludedList: ExportableField[];
 	}): void {
 		this.technicalSettingsService.updateJobFieldsTemplate({ includedList, excludedList }).subscribe(
-			() => {},
+			() => {
+				this.toastService.show('technical_settings.updated_successfully');
+			},
 			() => {},
 		);
 	}
