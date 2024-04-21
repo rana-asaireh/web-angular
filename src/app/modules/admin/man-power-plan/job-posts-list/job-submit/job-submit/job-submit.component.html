@@ -62,6 +62,7 @@
 	[selectedLanguage]="selectedLanguage"
 	(changeLanguage)="changeLanguage($event)"
 	[isLoading]="isLoading"
+	[visibilityFormStatus]="visibilityFormStatus"
 ></hyr-job-post-translation-fields>
 
 <div class="d-flex justify-content-end w-100 mt-4 pb-3" *ngIf="!hideSaveButton && defaultLanguage === selectedLanguage">

@@ -16,6 +16,8 @@ export class JobPostTranslationFieldsComponent {
 	@Input() isPublish = false;
 	@Input() selectedLanguage = '';
 	@Input() isLoading = false;
+	@Input() visibilityFormStatus: { [key: string]: boolean } = {};
+
 	@Output() changeLanguage = new EventEmitter<any>();
 
 	title: InputBase<string> = new TextBox({
