@@ -486,6 +486,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.get(this.inputTypes.key)?.disable();
 			this.formGroup.get(this.isFloat.key)?.disable();
 		}
+		this.updateNumberOfCharactersValidation();
 	}
 
 	removeAllControls(): void {
