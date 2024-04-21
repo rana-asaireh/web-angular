@@ -1190,66 +1190,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isSuperAdmin = this.currentUserService.isSuperAdmin();
 		this.isSiteEmployer = this.currentUserService.isSiteEmployer();
-		this.addFormControlToFormGroup({ name: 'job_code', schema: this.jobCode, key: 'job_code' });
-		this.addFormControlToFormGroup({ name: 'job_template', key: 'job_template' });
-		this.addFormControlToFormGroup({ name: 'job_questions_groups', key: 'jobQuestionsGroups' });
-		this.addFormControlToFormGroup({ name: 'orgStructure', key: 'org_structure', schema: this.orgStructure });
-		this.addFormControlToFormGroup({ name: 'title', key: 'title', schema: this.title });
-		this.addFormControlToFormGroup({
-			name: 'numberOfVacancies',
-			key: 'number_of_vacancies',
-			schema: this.numberOfVacancies,
-		});
-		this.addFormControlToFormGroup({ name: 'budgeted', key: 'budgeted', schema: this.budgeted });
-		this.addFormControlToFormGroup({
-			name: 'isJobRequestLimited',
-			key: 'jobRequestLimited',
-			schema: this.isJobRequestLimited,
-		});
-		this.addFormControlToFormGroup({
-			name: 'jobRequestStartDate',
-			key: 'jobRequestLimited',
-			schema: this.jobRequestStartDate,
-		});
-		this.addFormControlToFormGroup({
-			name: 'jobRequestEndDate',
-			key: 'jobRequestLimited',
-			schema: this.jobRequestEndDate,
-		});
-		this.addFormControlToFormGroup({
-			name: 'isGenderVisible',
-			key: 'gender',
-			schema: this.visibilityOnJobSeekersFields.isGenderVisible,
-		});
-		this.addFormControlToFormGroup({
-			name: 'isMonthlySalaryVisible',
-			key: 'expectedMonthlySalary',
-			schema: this.visibilityOnJobSeekersFields.isMonthlySalaryVisible,
-		});
-		this.addFormControlToFormGroup({
-			name: 'isMaritalStatusVisible',
-			key: 'maritalStatus',
-			schema: this.visibilityOnJobSeekersFields.isMaritalStatusVisible,
-		});
-		this.addFormControlToFormGroup({
-			name: 'isJoiningDateVisible',
-			key: 'joining_date',
-			schema: this.visibilityOnJobSeekersFields.isJoiningDateVisible,
-		});
-		this.addFormControlToFormGroup({
-			name: 'similar_job_titles',
-			key: 'similar_job_titles',
-			schema: this.similarJobTitles,
-		});
-		this.addFormControlToFormGroup({ name: 'similar_majors', key: 'similar_majors', schema: this.similarMajors });
-		// in full details mode
-		this.addFormControlToFormGroup({ name: 'jobDescription', key: 'jobDescription' });
-		this.addFormControlToFormGroup({ name: 'jobRequirements', key: 'jobRequirements' });
-		this.addFormControlToFormGroup({
-			name: this.registrationFormsDropdown.key,
-			key: this.registrationFormsDropdown.key,
-			schema: this.registrationFormsDropdown,
-		});
 
 		if (this.orgStructureList) {
 			this.fillOrgStructValues();
@@ -1898,6 +1838,72 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					}),
 				},
 			};
+		}
+		if (this.visibilityFormStatus) {
+			this.addFormControlToFormGroup({ name: 'job_code', schema: this.jobCode, key: 'job_code' });
+			this.addFormControlToFormGroup({ name: 'job_template', key: 'job_template' });
+			this.addFormControlToFormGroup({ name: 'job_questions_groups', key: 'jobQuestionsGroups' });
+			this.addFormControlToFormGroup({ name: 'orgStructure', key: 'org_structure', schema: this.orgStructure });
+			this.addFormControlToFormGroup({ name: 'title', key: 'title', schema: this.title });
+			this.addFormControlToFormGroup({
+				name: 'numberOfVacancies',
+				key: 'number_of_vacancies',
+				schema: this.numberOfVacancies,
+			});
+			this.addFormControlToFormGroup({ name: 'budgeted', key: 'budgeted', schema: this.budgeted });
+			this.addFormControlToFormGroup({
+				name: 'isJobRequestLimited',
+				key: 'jobRequestLimited',
+				schema: this.isJobRequestLimited,
+			});
+			this.addFormControlToFormGroup({
+				name: 'jobRequestStartDate',
+				key: 'jobRequestLimited',
+				schema: this.jobRequestStartDate,
+			});
+			this.addFormControlToFormGroup({
+				name: 'jobRequestEndDate',
+				key: 'jobRequestLimited',
+				schema: this.jobRequestEndDate,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isGenderVisible',
+				key: 'gender',
+				schema: this.visibilityOnJobSeekersFields.isGenderVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isMonthlySalaryVisible',
+				key: 'expectedMonthlySalary',
+				schema: this.visibilityOnJobSeekersFields.isMonthlySalaryVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isMaritalStatusVisible',
+				key: 'maritalStatus',
+				schema: this.visibilityOnJobSeekersFields.isMaritalStatusVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'isJoiningDateVisible',
+				key: 'joining_date',
+				schema: this.visibilityOnJobSeekersFields.isJoiningDateVisible,
+			});
+			this.addFormControlToFormGroup({
+				name: 'similar_job_titles',
+				key: 'similar_job_titles',
+				schema: this.similarJobTitles,
+			});
+			this.addFormControlToFormGroup({
+				name: 'similar_majors',
+				key: 'similar_majors',
+				schema: this.similarMajors,
+			});
+			// in full details mode
+			this.addFormControlToFormGroup({ name: 'jobDescription', key: 'jobDescription' });
+			this.addFormControlToFormGroup({ name: 'jobRequirements', key: 'jobRequirements' });
+			this.addFormControlToFormGroup({
+				name: this.registrationFormsDropdown.key,
+				key: this.registrationFormsDropdown.key,
+				schema: this.registrationFormsDropdown,
+			});
 		}
 
 		this.formatConvertToPublicDate();
