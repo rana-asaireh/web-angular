@@ -200,6 +200,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				// if id passed, then we are editing job post
 				this.salaryScaleLevels = salaryScaleStructure;
 				if (!this.id) {
+					this.loadJobFieldsTemplate();
 					this.isLoading = false;
 					return;
 				}
@@ -923,8 +924,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	loadJobFieldsTemplate(): void {
-		console.log(this.jobPost.suggested_by._id && !this.jobPost.created_by._id);
 		const type =
+			(this.jobPost?.suggested_by?._id &&
+				!this.jobPost?.created_by?._id &&
+				!this.requestJob &&
+				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
 			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
 				? JOB_CUSTOMIZATION_TYPES['suggest-job']
 				: JOB_CUSTOMIZATION_TYPES['create-job'];
