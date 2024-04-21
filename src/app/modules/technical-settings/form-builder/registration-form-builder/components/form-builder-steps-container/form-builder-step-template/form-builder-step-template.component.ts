@@ -189,6 +189,8 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 				return inputType;
 			},
 		);
+		inputConfigModalReference.componentInstance.showPrefix = true;
+		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
 
 		// hide fields in composite edit in reg form
 		if (subFieldIndex > -1) {

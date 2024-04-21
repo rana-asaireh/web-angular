@@ -44,6 +44,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showWithCheckbox = false;
 	@Input() defaultCheckboxLabel!: string;
 	@Input() disableOnEdit = false;
+	@Input() showPrefix = false;
+	@Input() showNumberOfCharacters = false;
 	@Input() resetOnChangeInputType = true;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
@@ -484,7 +486,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.get(this.inputTypes.key)?.disable();
 			this.formGroup.get(this.isFloat.key)?.disable();
 		}
-		this.updateNumberOfCharactersValidation();
 	}
 
 	removeAllControls(): void {

@@ -315,12 +315,12 @@ export class FiltersV2Service {
 					: filter.config?.max ?? SLIDER_INITIAL_VALUES.MAX,
 			};
 		} else if (routeParam[filter.key]) {
-			routeParam[filter.key] instanceof Array
-				? (filter.answer = routeParam[filter.key])
-				: filter.answer?.includes(routeParam[filter.key])
-				? // tslint:disable-next-line:no-unused-expression
-				  ''
-				: filter.answer?.push(routeParam[filter.key]);
+			const value = routeParam[filter.key];
+			value instanceof Array
+				? (filter.answer = value)
+				: filter.answer?.includes(value)
+				? ''
+				: filter.answer?.push(filter?.config?.prefix ? value?.substring(filter.config?.prefix.length) : value);
 		} else {
 			filter.answer = [];
 		}

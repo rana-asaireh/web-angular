@@ -50,6 +50,7 @@ export interface DynamicInput {
 }
 
 export interface DynamicInputConfigs {
+	prefix?: string;
 	mainHint?: string;
 	hideTopLabel?: boolean;
 	classes?: string;
@@ -128,7 +129,6 @@ export interface DynamicInputConfigs {
 	asButton?: boolean;
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
-	prefix?: string;
 }
 
 export interface Validations {
@@ -144,8 +144,8 @@ export interface Validations {
 	minAge?: number;
 	isInteger?: boolean;
 	isPassword?: boolean;
-	maxNumberLength?: number;
 	number_of_characters?: number;
+	maxNumberLength?: number;
 	max_date?: string;
 }
 

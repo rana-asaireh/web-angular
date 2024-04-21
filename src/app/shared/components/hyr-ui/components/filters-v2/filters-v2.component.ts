@@ -97,10 +97,13 @@ export class FiltersV2Component implements OnInit {
 
 	textBoxUpdated($event: any): void {
 		this.setLatestActiveFilter($event.input.key);
+		const prefix = $event.input?.config?.prefix;
+		const formControlValue = $event.event.control.value;
+		const value = formControlValue && prefix ? prefix + formControlValue : formControlValue;
 		this.filtersV2Service.submitSearch({
 			key: $event.input.key,
-			value: $event.event.control.value
-				? $event.event.control.value
+			value: value
+				? value
 				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
 						filterName: $event.input.key,
 						input: $event.input,

@@ -268,5 +268,16 @@
 				{{ $any(item.value) | translate }}
 			</ng-container>
 		</div>
+		<div
+			*ngIf="field?.touched && form!.controls[controlName ? controlName : input.key]?.errors?.lengthError"
+			class="my-1 capitalize-first-letter"
+		>
+			{{
+				input?.config?.translationsPrefix
+					? (input?.config?.translationsPrefix + '.' + input.label | translate)
+					: (input.label | translate)
+			}}
+			{{ 'validation.should_be_num_characters' | translate: { value: input.validation?.number_of_characters } }}
+		</div>
 	</div>
 </div>
