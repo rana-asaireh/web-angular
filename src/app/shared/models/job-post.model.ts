@@ -397,6 +397,7 @@ export interface JobPostGETModel {
 	published_by: Admin;
 	closed_by: Admin;
 	closing_date?: Date;
+	suggested_by: CreatedBy;
 }
 
 export interface JobPosts {

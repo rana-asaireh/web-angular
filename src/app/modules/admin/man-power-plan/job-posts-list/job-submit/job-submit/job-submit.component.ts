@@ -160,7 +160,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.loadData();
 		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.loadWebsiteSettings();
-		this.loadJobFieldsTemplate();
 	}
 
 	loadWebsiteSettings(): void {
@@ -208,6 +207,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(
 					(response: JobPostGETModel) => {
 						this.jobPost = response;
+						this.loadJobFieldsTemplate();
 						this.translations = response.translations || {};
 						this.isFullDetails =
 							!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
@@ -312,68 +312,68 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		}
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
-		// if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-		console.log(this.form);
-		const formData = this.form.getRawValue();
-		if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
-			formData.internalHiring = 'both';
-		}
-		this.generateTranslations();
+		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
+			console.log(this.form);
+			const formData = this.form.getRawValue();
+			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
+				formData.internalHiring = 'both';
+			}
+			this.generateTranslations();
 
-		if (extraData?.comment) {
-			formData.comment = extraData.comment;
-		}
-		const orgStructure = this.orgStructureList?.find(org => {
-			return formData.orgStructure === org._id;
-		});
-		const levelsApprovers: UnitApprover[] = [];
-		const hiringManagers: any[] = [];
-		if (orgStructure) {
-			orgStructure.levels.forEach(level => {
-				const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
-					'orgStructureLevelHiringManagers',
-					level,
-				);
-				const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
-					'orgStructureLevelApprovers',
-					level,
-				);
-				const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
-				const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
-				if (levelSelectedUnitId) {
-					if (
-						formData.orgStructureLevelApprovers &&
-						formData.orgStructureLevelApprovers[levelApproversControlName]?.length
-					) {
-						levelsApprovers.push({
-							unit_id: levelSelectedUnitId,
-							admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-						});
-					}
-					if (
-						formData.orgStructureLevelHiringManagers &&
-						formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length
-					) {
-						hiringManagers.push({
-							admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
-							unit_id: levelSelectedUnitId,
-						});
-					}
-				}
+			if (extraData?.comment) {
+				formData.comment = extraData.comment;
+			}
+			const orgStructure = this.orgStructureList?.find(org => {
+				return formData.orgStructure === org._id;
 			});
-		}
+			const levelsApprovers: UnitApprover[] = [];
+			const hiringManagers: any[] = [];
+			if (orgStructure) {
+				orgStructure.levels.forEach(level => {
+					const levelHiringManagersControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelHiringManagers',
+						level,
+					);
+					const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
+						'orgStructureLevelApprovers',
+						level,
+					);
+					const levelControlName = this.jobPostSubmitService.getLevelControlName('orgStructureLevels', level);
+					const levelSelectedUnitId = formData.orgStructureLevels[levelControlName];
+					if (levelSelectedUnitId) {
+						if (
+							formData.orgStructureLevelApprovers &&
+							formData.orgStructureLevelApprovers[levelApproversControlName]?.length
+						) {
+							levelsApprovers.push({
+								unit_id: levelSelectedUnitId,
+								admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+							});
+						}
+						if (
+							formData.orgStructureLevelHiringManagers &&
+							formData.orgStructureLevelHiringManagers[levelHiringManagersControlName]?.length
+						) {
+							hiringManagers.push({
+								admins: formData.orgStructureLevelHiringManagers[levelHiringManagersControlName],
+								unit_id: levelSelectedUnitId,
+							});
+						}
+					}
+				});
+			}
 
-		this.loading = true;
-		if (
-			this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
-			this.websiteSettings?.inviews_settings?.enabled &&
-			formData?.stages
-		) {
-			this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
-		} else {
-			this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+			this.loading = true;
+			if (
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
+				this.websiteSettings?.inviews_settings?.enabled &&
+				formData?.stages
+			) {
+				this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+			} else {
+				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+			}
 		}
-		// }
 	}
 
 	hitJobPostApi(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
@@ -923,6 +923,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	loadJobFieldsTemplate(): void {
+		console.log(this.jobPost.suggested_by._id && !this.jobPost.created_by._id);
 		const type =
 			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
 				? JOB_CUSTOMIZATION_TYPES['suggest-job']
