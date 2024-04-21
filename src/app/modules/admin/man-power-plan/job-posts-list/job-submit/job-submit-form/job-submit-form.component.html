@@ -792,7 +792,7 @@
 		<ng-template #itemTemplate>
 			<div class="no-gutters d-flex flex-wrap row-cols-md-2 row-cols-xl-3 row-cols-xxl-4 py-3 px-2">
 				<ng-container *ngFor="let field of jobExtraFields">
-					<div class="d-block p-2 w-100 p-2" *ngIf=" visibilityFormStatus?.[field.label]">
+					<div class="d-block p-2 w-100 p-2" *ngIf=" visibilityFormStatus?.[field.key]">
 						<div class="border rounded p-3 h-100">
 							<hyr-dynamic-input-painter
 								[formGroup]="form"
