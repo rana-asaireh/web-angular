@@ -312,7 +312,10 @@ export class CurrentUserService {
 					if (switchToClassicUi) {
 						return 'admin/dashboard';
 					}
-					return 'admin/dashboard/job-analytics';
+
+					return this.haveDashboardAnalyticsPermissions()
+						? 'admin/dashboard/job-analytics'
+						: 'admin/dashboard/job-requisitions';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
