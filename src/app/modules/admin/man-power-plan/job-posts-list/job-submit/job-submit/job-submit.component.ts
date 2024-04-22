@@ -187,14 +187,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	loadData(): void {
 		this.isLoading = true;
-		const type =
-			(this.jobPost?.suggested_by?._id &&
-				!this.jobPost?.created_by?._id &&
-				!this.requestJob &&
-				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
-			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
-				? JOB_CUSTOMIZATION_TYPES['suggest-job']
-				: JOB_CUSTOMIZATION_TYPES['create-job'];
+
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures({ deleted: false }),
@@ -202,12 +195,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.jobExtraFieldsService.getAll({ limit: this.extraFieldsLimit }),
-			this.technicalSettingsService.getListOfIncludedAndExcludedJobFieldsTemplate({ type }),
 		]).subscribe(
-			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsList, visibilityFormStatus]) => {
+			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsList]) => {
 				this.orgStructureList = currentUserOrgStructures.docs;
 				this.admins = admins;
-				this.visibilityFormStatus = visibilityFormStatus;
+				this.loadJobTemplateFields();
 				// if id passed, then we are editing job post
 				this.salaryScaleLevels = salaryScaleStructure;
 				if (!this.id) {
@@ -942,6 +934,19 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			this.defaultLanguage,
 			this.selectedInviewsData,
 		);
+	}
+	loadJobTemplateFields(): void {
+		const type =
+			(this.jobPost?.suggested_by?._id &&
+				!this.jobPost?.created_by?._id &&
+				!this.requestJob &&
+				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
+			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
+				? JOB_CUSTOMIZATION_TYPES['suggest-job']
+				: JOB_CUSTOMIZATION_TYPES['create-job'];
+		this.technicalSettingsService.getListOfIncludedAndExcludedJobFieldsTemplate({ type }).subscribe(data => {
+			this.visibilityFormStatus = data;
+		});
 	}
 
 	ngOnDestroy(): void {
