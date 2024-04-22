@@ -1,19 +1,14 @@
-<table class="w-100 rounded-lg table-container" *ngIf="rows.length">
-	<thead class="w-100 bg-primary-5">
-		<tr>
-			<th
-				*ngFor="let column of columnLabels; index as i"
-				class="column-header p-3 table-header-item text-headings"
-			>
-				<div class="width-max-content">
-					{{ column.label }}
-				</div>
-			</th>
-		</tr>
-	</thead>
+<table class="w-100 table-container" *ngIf="rows.length">
+	<tr>
+		<th *ngFor="let column of columnLabels; index as i" class="heading-color table-header-item text-capitalize">
+			<div class="width-max-content">
+				{{ column.label }}
+			</div>
+		</th>
+	</tr>
 	<tbody>
-		<tr *ngFor="let row of rows; index as i">
-			<td *ngFor="let cell of row" class="row-cell p-3">
+		<tr *ngFor="let row of rows; index as i" class="table-row">
+			<td *ngFor="let cell of row" class="text-color">
 				<span
 					*ngIf="!cell?.isLink"
 					[ngClass]="{
@@ -30,3 +25,6 @@
 		</tr>
 	</tbody>
 </table>
+<div class="h-100 d-flex justify-content-center align-items-center" *ngIf="!rows.length">
+	<hyr-no-data-available></hyr-no-data-available>
+</div>

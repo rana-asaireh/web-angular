@@ -57,6 +57,8 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 			exists: true,
 		},
 	};
+	isLoading = false;
+
 	constructor(
 		private translateService: TranslateService,
 		private toastService: ToastService,
@@ -191,7 +193,6 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 			event.input.options = options;
 		});
 	}
-
 	onSubmit(): void {
 		this.formArrays.markAllAsTouched();
 		const surveyData = { application_id: this.application._id, data: {} };
@@ -205,12 +206,19 @@ export class AddSurveyModalComponent implements OnInit, OnChanges {
 			return;
 		}
 		if (this.formArrays.valid) {
-			this.surveyService.sendSurvey(surveyData).subscribe(data => {
-				this.toastService.show(this.translateService.instant('settings.survey.surveys_sent_successfully'), {
-					classname: 'bg-success text-light',
-				});
-				this.modalService.dismissAll(data);
-			});
+			this.isLoading = true;
+			this.surveyService.sendSurvey(surveyData).subscribe(
+				data => {
+					this.toastService.show(this.translateService.instant('settings.survey.surveys_sent_successfully'), {
+						classname: 'bg-success text-light',
+					});
+					this.modalService.dismissAll(data);
+					this.isLoading = false;
+				},
+				() => {
+					this.isLoading = false;
+				},
+			);
 		}
 	}
 }
