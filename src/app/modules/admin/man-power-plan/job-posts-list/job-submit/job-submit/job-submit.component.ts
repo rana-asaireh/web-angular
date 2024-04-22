@@ -105,6 +105,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	isInviewsSuspended = false;
 	isInviewsInActive = false;
 	extraFieldsLimit = 100;
+	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
 
 	constructor(
@@ -410,6 +411,9 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 								this.translations,
 						  ));
 				} else {
+					this.visibilityFormStatusType === JOB_CUSTOMIZATION_TYPES['suggest-job']
+						? (formData.suggested = true)
+						: '';
 					this.updateJobPost(
 						formData,
 						levelsApprovers,
@@ -937,7 +941,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		);
 	}
 	loadJobTemplateFields(): void {
-		const type =
+		this.visibilityFormStatusType =
 			(this.jobPost?.suggested_by?._id &&
 				!this.jobPost?.created_by?._id &&
 				!this.requestJob &&
@@ -945,9 +949,11 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
 				? JOB_CUSTOMIZATION_TYPES['suggest-job']
 				: JOB_CUSTOMIZATION_TYPES['create-job'];
-		this.technicalSettingsService.getListOfIncludedAndExcludedJobFieldsTemplate({ type }).subscribe(data => {
-			this.visibilityFormStatus = data;
-		});
+		this.technicalSettingsService
+			.getListOfIncludedAndExcludedJobFieldsTemplate({ type: this.visibilityFormStatusType })
+			.subscribe(data => {
+				this.visibilityFormStatus = data;
+			});
 	}
 
 	ngOnDestroy(): void {
