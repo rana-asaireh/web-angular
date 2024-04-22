@@ -346,6 +346,7 @@ export class CurrentUserService {
 				if (this.isProfileCompleted()) {
 					return 'job-seeker/profile';
 				} else {
+					//TODO:: to be removed later
 					const path = switchToClassicUi ? 'job-seeker/' : 'auth/';
 					if (this.getRegistrationForm()) {
 						return this.showDynamicRegistrationForm()
