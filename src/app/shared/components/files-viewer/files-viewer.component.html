@@ -9,14 +9,22 @@
 			<span class="sr-only">{{ 'others.loading' | translate }}</span>
 		</div>
 	</div>
+
 	<ngx-doc-viewer
+		*ngIf="type === 'other'"
+		[url]="fileUrl"
+		viewer="office"
+		(loaded)="onDocumentLoaded()"
 		class="vh-100"
 		[ngClass]="[!documentLoaded ? 'd-none' : '']"
-		[url]="fileUrl"
-		viewer="google"
-		(loaded)="onDocumentLoaded()"
-		[googleCheckContentLoaded]="true"
-		[googleCheckInterval]="GOOGLE_CHECK_INTERVAL"
-		[googleMaxChecks]="GOOGLE_MAX_CHECKS"
 	></ngx-doc-viewer>
+
+	<pdf-viewer
+		*ngIf="type === 'PDF'"
+		[src]="fileUrl"
+		[original-size]="true"
+		[render-text]="true"
+		(after-load-complete)="onDocumentLoaded()"
+		[ngClass]="[documentLoaded ? 'vh-100' : '']"
+	></pdf-viewer>
 </div>

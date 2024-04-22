@@ -223,6 +223,9 @@ export const VIDEO_EXTENSIONS = [
 	'swf',
 	'avchd',
 ];
+
+export type documentType = 'PDF' | 'other' | 'stillLoading';
+
 export const ALL_EXTENSIONS = [
 	...IMAGE_EXTENSIONS,
 	...PDF_EXTENSIONS,

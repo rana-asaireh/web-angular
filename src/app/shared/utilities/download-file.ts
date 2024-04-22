@@ -5,7 +5,7 @@
  */
 
 import { ActivatedRoute, Router } from '@angular/router';
-import { VIDEO_EXTENSIONS } from '@shared/constants/inputs';
+import { PDF_EXTENSIONS, VIDEO_EXTENSIONS } from '@shared/constants/inputs';
 
 export function downloadFileUsingBlob(fileName: string, object: any): void {
 	const a = document.createElement('a');
@@ -45,4 +45,8 @@ export function isVideo(file: string): boolean {
 		VIDEO_EXTENSIONS.includes(file.slice(-4)) ||
 		VIDEO_EXTENSIONS.includes(file.slice(-5))
 	);
+}
+
+export function isPdf(file: string): boolean {
+	return PDF_EXTENSIONS.includes(file.slice(-3));
 }
