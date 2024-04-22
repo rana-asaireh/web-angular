@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { JOB_STATUS } from '@shared/constants/jobs';
@@ -11,7 +11,7 @@ import { JobPostGETModel } from '@shared/models/job-post.model';
 	templateUrl: './job-post-approvers.component.html',
 	styleUrls: ['./job-post-approvers.component.scss'],
 })
-export class JobPostApproversComponent implements OnInit {
+export class JobPostApproversComponent {
 	@Input() approvers: Approver[] | undefined;
 	@Input() jobPost!: JobPost | JobPostGETModel;
 	@Input() alignment: 'justify-content-start' | 'justify-content-end' = 'justify-content-end';
