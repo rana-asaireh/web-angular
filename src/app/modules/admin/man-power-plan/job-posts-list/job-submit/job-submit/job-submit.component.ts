@@ -187,20 +187,30 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 
 	loadData(): void {
 		this.isLoading = true;
+		const type =
+			(this.jobPost?.suggested_by?._id &&
+				!this.jobPost?.created_by?._id &&
+				!this.requestJob &&
+				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
+			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
+				? JOB_CUSTOMIZATION_TYPES['suggest-job']
+				: JOB_CUSTOMIZATION_TYPES['create-job'];
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		combineLatest([
 			this.orgStructureService.getCurrentUserOrgStructures({ deleted: false }),
 			this.orgStructureUnitsService.getAdmins({ status: 'active' }),
 			// here we need to load salary scale levels
 			this.salaryScaleService.getSalaryScaleLevels(),
 			this.jobExtraFieldsService.getAll({ limit: this.extraFieldsLimit }),
+			this.technicalSettingsService.getListOfIncludedAndExcludedJobFieldsTemplate({ type }),
 		]).subscribe(
-			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsList]) => {
+			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsList, visibilityFormStatus]) => {
 				this.orgStructureList = currentUserOrgStructures.docs;
 				this.admins = admins;
+				this.visibilityFormStatus = visibilityFormStatus;
 				// if id passed, then we are editing job post
 				this.salaryScaleLevels = salaryScaleStructure;
 				if (!this.id) {
-					this.loadJobFieldsTemplate();
 					this.isLoading = false;
 					return;
 				}
@@ -208,10 +218,36 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(
 					(response: JobPostGETModel) => {
 						this.jobPost = response;
-						this.loadJobFieldsTemplate();
 						this.translations = response.translations || {};
 						this.isFullDetails =
 							!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
+						this.isDisabled = !!(
+							this.currentUserService.isHiringManager() &&
+							!this.currentUserService.isSuperAdmin() &&
+							!this.currentUserService.isSiteEmployer() &&
+							!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+							(!this.websiteSettings?.edit_job_on_request ||
+								this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
+							this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
+							((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
+								!this.currentUserService.isRecruiter()) ||
+								this.requestJob ||
+								(!this.isPublish && this.jobPost?.latest_status))
+						);
+						this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
+						this.jobHiringManagers = response.basic_details.hiring_managers;
+						this.jobApprovers = response.basic_details.approvers;
+						this.numberOfApplications = response.applicants_count;
+						if (this.isFullDetails) {
+							if (response?.job_extra_fields?.length) {
+								this.fillExtraFieldsValuesFromResponse(
+									jobExtraFieldsList.docs,
+									response?.job_extra_fields,
+								);
+							} else {
+								this.jobExtraFields = jobExtraFieldsList?.docs || [];
+							}
+						}
 						if (response?.basic_details?.org_structure?._id) {
 							this.orgStructureService
 								.getItem(response?.basic_details?.org_structure?._id, true)
@@ -223,42 +259,8 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 										if (!orgExists) {
 											this.orgStructureList = [orgStructure, ...this.orgStructureList];
 										}
-										const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-										this.isDisabled = !!(
-											this.currentUserService.isHiringManager() &&
-											!this.currentUserService.isSuperAdmin() &&
-											!this.currentUserService.isSiteEmployer() &&
-											!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-											(!websiteSettings?.edit_job_on_request ||
-												this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
-											this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
-											((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
-												!this.currentUserService.isRecruiter()) ||
-												this.requestJob ||
-												(!this.isPublish && this.jobPost?.latest_status))
-										);
-										this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
-										this.websiteSettings = websiteSettings;
-										this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-											response,
-											websiteSettings,
-											this.activatedRoute?.snapshot?.queryParams,
-											this.defaultLanguage,
-											this.selectedInviewsData,
-										);
-										this.jobHiringManagers = response.basic_details.hiring_managers;
-										this.jobApprovers = response.basic_details.approvers;
-										this.numberOfApplications = response.applicants_count;
-										if (this.isFullDetails) {
-											if (response?.job_extra_fields?.length) {
-												this.fillExtraFieldsValuesFromResponse(
-													jobExtraFieldsList.docs,
-													response?.job_extra_fields,
-												);
-											} else {
-												this.jobExtraFields = jobExtraFieldsList?.docs || [];
-											}
-										}
+										this.loadFormInitialValue();
+
 										setTimeout(() => {
 											this.isLoading = false;
 										}, 2000);
@@ -267,6 +269,8 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 										this.isLoading = false;
 									},
 								);
+						} else {
+							this.loadFormInitialValue();
 						}
 
 						this.isHiringManagerComment = !!response.comment;
@@ -930,18 +934,14 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.generateTranslations();
 	}
 
-	loadJobFieldsTemplate(): void {
-		const type =
-			(this.jobPost?.suggested_by?._id &&
-				!this.jobPost?.created_by?._id &&
-				!this.requestJob &&
-				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
-			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
-				? JOB_CUSTOMIZATION_TYPES['suggest-job']
-				: JOB_CUSTOMIZATION_TYPES['create-job'];
-		this.technicalSettingsService.getListOfIncludedAndExcludedJobFieldsTemplate({ type }).subscribe(data => {
-			this.visibilityFormStatus = data;
-		});
+	loadFormInitialValue(): void {
+		this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+			this.jobPost,
+			this.websiteSettings,
+			this.activatedRoute?.snapshot?.queryParams,
+			this.defaultLanguage,
+			this.selectedInviewsData,
+		);
 	}
 
 	ngOnDestroy(): void {
