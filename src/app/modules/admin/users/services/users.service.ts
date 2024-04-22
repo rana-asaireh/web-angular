@@ -10,6 +10,7 @@ import {
 	UserSchedule,
 	UserScheduleStatus,
 } from '@shared/models/user.model';
+import { apiResponse } from '@shared/models/api-response';
 
 @Injectable({
 	providedIn: 'root',
@@ -93,5 +94,9 @@ export class UsersService {
 		'interviewers[]': string[];
 	}): Observable<UserEventCalendar[]> {
 		return this.http.get<UserEventCalendar[]>(apiPaths.admin.users.getCalendarView, { params });
+	}
+
+	exportExcelUsers(params: HttpParams): Observable<apiResponse> {
+		return this.http.get<apiResponse>(apiPaths.admin.users.exportUsers, { params });
 	}
 }

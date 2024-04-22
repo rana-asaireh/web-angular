@@ -213,6 +213,7 @@
         "no_data_available":"No data Available",
         "type_something_and_search_for_candidates": "Type something and search for candidates",
         "mb_are_accepted":"MB are accepted.",
-        "comma_v2":", "
+        "comma_v2":", ",
+        "export_to_excel_message": "Generating report, It will be sent to your email"
     }
 }
