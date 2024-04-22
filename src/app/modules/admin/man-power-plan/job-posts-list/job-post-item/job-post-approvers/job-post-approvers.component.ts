@@ -19,19 +19,6 @@ export class JobPostApproversComponent implements OnInit {
 
 	constructor(public translateService: TranslateService) {}
 
-	ngOnInit(): void {}
-
-	getStatusColor(status: string): string {
-		if (status === JOB_STATUS.REQUESTED_APPROVED) {
-			return 'text-success';
-		} else if (status === JOB_STATUS.REQUESTED_PENDING) {
-			return 'text-warning';
-		} else if (status === JOB_STATUS.REQUESTED_REJECTED) {
-			return 'text-danger';
-		}
-		return '';
-	}
-
 	formatAdminsStr(admins: any[]): string {
 		const arr = [];
 		const fullNamePipe = new FullNamePipe();
