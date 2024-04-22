@@ -199,17 +199,18 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			([currentUserOrgStructures, admins, salaryScaleStructure, jobExtraFieldsList]) => {
 				this.orgStructureList = currentUserOrgStructures.docs;
 				this.admins = admins;
-				this.loadJobTemplateFields();
 				// if id passed, then we are editing job post
 				this.salaryScaleLevels = salaryScaleStructure;
 				if (!this.id) {
 					this.isLoading = false;
+					this.loadJobTemplateFields();
 					return;
 				}
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(
 					(response: JobPostGETModel) => {
 						this.jobPost = response;
+						this.loadJobTemplateFields();
 						this.translations = response.translations || {};
 						this.isFullDetails =
 							!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
