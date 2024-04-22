@@ -18,7 +18,6 @@ export class JobPostApproversComponent {
 	@Input() showStepper = true;
 
 	constructor(public translateService: TranslateService) {}
-
 	formatAdminsStr(admins: any[]): string {
 		const arr = [];
 		const fullNamePipe = new FullNamePipe();
