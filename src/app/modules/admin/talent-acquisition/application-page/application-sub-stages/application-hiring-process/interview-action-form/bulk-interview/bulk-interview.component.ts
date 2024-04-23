@@ -827,6 +827,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 			this.interviewForm.removeControl(this.interviewPassCode.key);
 			this.interviewForm.removeControl(this.meetingLinkType.key);
 			this.interviewForm.removeControl(this.locationDropdown.key);
+			this.interviewForm.removeControl(this.meetingLinkSource.key);
 		}
 	}
 	interviewDurationsClicked($event: any): void {
