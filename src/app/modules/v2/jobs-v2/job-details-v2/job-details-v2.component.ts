@@ -131,7 +131,8 @@ export class JobDetailsV2Component implements OnInit {
 			});
 		}
 		this.jobDetails?.basic_details?.org_structure_units?.forEach((orgStructureUnit: OrgStructureUnit) => {
-			orgStructureUnit.name = this.translateField(orgStructureUnit, 'name', this.currentUserLanguage);
+			orgStructureUnit.name =
+				orgStructureUnit?.translations?.[this.currentUserLanguage]?.name || orgStructureUnit?.name;
 		});
 
 		this.jobSeekerJobsService.resetMainInfoArray();
@@ -228,7 +229,9 @@ export class JobDetailsV2Component implements OnInit {
 	}
 
 	fillOrgStructureLevels(): void {
-		this.jobDetails?.basic_details?.org_structure_units.forEach(orgUnit => this.levels.push(orgUnit));
+		const orgStructureUnits: { name: string }[] = [];
+		this.jobDetails?.basic_details?.org_structure_units.forEach(({ name }) => orgStructureUnits.push({ name }));
+		this.levels = [...orgStructureUnits];
 	}
 
 	findActiveStatus(data: JobPostGETModel): void {
@@ -433,9 +436,6 @@ export class JobDetailsV2Component implements OnInit {
 		// to remove last comma with it's space
 		orgStructureUnits = orgStructureUnits.slice(0, orgStructureUnits.length - 2);
 		return orgStructureUnits;
-	}
-	translateField(item: any, key: string, language: string): string {
-		return item.translations?.[language]?.[key] || item.name;
 	}
 
 	openJobPostSubmit(): void {
