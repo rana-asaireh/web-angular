@@ -16,8 +16,7 @@ export class ChecklistItemCriteriaSectionComponent implements OnInit {
 	candidateNationalities = '';
 	countriesOfResidence = '';
 	HIDDEN_FIELDS = HIDDEN_FIELDS;
-	IS_EXPORTABLE_ALLOW_LIST = IS_EXPORTABLE_ALLOW_LIST;
-
+	isExporatableLabelShown = false;
 	constructor(public websiteSettingsService: WebsiteSettingsService) {}
 
 	ngOnInit(): void {
@@ -27,5 +26,8 @@ export class ChecklistItemCriteriaSectionComponent implements OnInit {
 			this.checklistItem.selectedCandidateNationalities?.map(nationality => nationality.value).join(', ') || '';
 		this.countriesOfResidence =
 			this.checklistItem.selectedCountryOfResidence?.map(country => country.value).join(', ') || '';
+		this.isExporatableLabelShown =
+			IS_EXPORTABLE_ALLOW_LIST.includes(this.checklistItem?.input_definition?.type || '') ||
+			this.checklistItem.document;
 	}
 }
