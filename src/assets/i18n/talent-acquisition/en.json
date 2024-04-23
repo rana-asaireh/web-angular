@@ -789,6 +789,7 @@
         "suggested_dates":"Suggested Dates",
         "request_suggested_dates_message":"Are you sure you want to request a suggested dates?",
         "suggested_dates_submitted_successfully": "Suggested dates submitted successfully",
-        "suggested_dates_request_message":"The interviewer requested for suggested dates successfully"
+        "suggested_dates_request_message":"The interviewer requested for suggested dates successfully",
+        "refill_reason":"Refill Reason"
     }
 }

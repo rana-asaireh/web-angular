@@ -159,7 +159,6 @@ export class InterviewItemComponent implements OnInit {
 		this.interviewTitle =
 			this.interview?.job_application?.job_post?.translations?.[this.currentUserLanguage]?.title ||
 			this.interview?.job_application?.job_post?.basic_details?.title;
-		console.log(this.interview);
 	}
 
 	loadWebsiteSettings(): void {
@@ -179,7 +178,7 @@ export class InterviewItemComponent implements OnInit {
 			if (interviewer) {
 				interviewrs.push(this.fullNamePipe.transform(interviewer));
 				if (interviewer._id === this.currentUserService.getUserData().user._id) {
-					this.refillReason = refill_reasons_history?.[-1]?.reason || '';
+					this.refillReason = refill_reasons_history?.[0]?.reason || '';
 				}
 			}
 		});
@@ -662,5 +661,12 @@ export class InterviewItemComponent implements OnInit {
 					},
 				);
 		});
+	}
+
+	openRefillReasonModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.refill_reason';
+		modalReference.componentInstance.body = this.refillReason;
 	}
 }

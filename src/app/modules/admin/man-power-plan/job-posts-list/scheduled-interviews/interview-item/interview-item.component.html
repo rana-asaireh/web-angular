@@ -107,12 +107,13 @@
 					>
 						{{ 'talent_acquisition.pending' | translate }}
 					</span>
-					<span
-						class="font-weight-bold text-warning"
-						*ngIf="hasPermission && interviewType !== INTERVIEW_TYPES.COMPLETED && refillReason"
+					<p
+						class="font-weight-bold text-warning cursor-pointer m-0"
+						*ngIf="hasPermission && !evaluationFilled && refillReason"
+						(click)="openRefillReasonModal()"
 					>
-						{{ refillReason }}
-					</span>
+						{{ 'talent_acquisition.refill_reason' | translate }}
+					</p>
 					<div class="fs-14" *ngIf="evaluationFilled">
 						{{ 'talent_acquisition.completed_on' | translate }}
 						<hyr-date [date]="interview?.updated_at"></hyr-date>

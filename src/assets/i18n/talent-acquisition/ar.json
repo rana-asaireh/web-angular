@@ -783,6 +783,7 @@
         "suggested_dates":"التواريخ المقترحة",
          "request_suggested_dates_message":"هل أنت متأكد أنك تريد طلب التواريخ المقترحة؟",
          "suggested_dates_submitted_successfully": "تم إرسال التواريخ المقترحة بنجاح",
-        "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح"
+        "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح",
+        "refill_reason":"سبب إعادة التعبئة"
         }
 }

@@ -64,15 +64,20 @@ export class EvaluationFormService {
 		);
 	}
 
-	refillEvaluationForms(data: {
+	refillEvaluationForms({
+		interviewId,
+		interviewers,
+		refill_reason,
+	}: {
 		interviewId: string;
 		interviewers: string[];
 		refill_reason: string;
 	}): Observable<InterviewGETModel> {
 		return this.http.post<InterviewGETModel>(
-			apiPaths.admin.talentAcquisition.refillEvaluations.replace('{interview_id}', data.interviewId),
+			apiPaths.admin.talentAcquisition.refillEvaluations.replace('{interview_id}', interviewId),
 			{
-				interviewer_id: data.interviewers,
+				interviewer_id: interviewers,
+				refill_reason,
 			},
 		);
 	}
