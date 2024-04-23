@@ -102,7 +102,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				) {
 					filterInput.isShowDeleted = false;
 				}
-				this.expandedPanelsIds.push(filterInput.key);
+
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData?.aggregations && !filterInput.dataSource) {
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
@@ -134,6 +134,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						});
 					});
 				}
+				this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 			});
 		});
 	}
@@ -251,7 +252,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					label: dynamicFilter.label,
 					filter_inputs: [dynamicFilter],
 				};
-				this.expandedPanelsIds.push(filter.key);
+				this.checkIfSectionShouldBeExpandedOnMobile({ filterInput: dynamicFilter });
 				this.searchSchema.push(filter);
 			});
 			this.thereIsDynamicFilters = data.length > 0;
@@ -593,5 +594,18 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.expandedPanelsIds = [];
 		this.formatFilter();
 		this.userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	checkIfSectionShouldBeExpandedOnMobile({ filterInput }: { filterInput: DynamicInput }): void {
+		if (
+			window.innerWidth <=
+			Number(getComputedStyle(document.body).getPropertyValue('--breakpoint-lg').replace('px', ''))
+		) {
+			if (filterInput.answer?.length) {
+				this.expandedPanelsIds.push(filterInput.key);
+			}
+		} else {
+			this.expandedPanelsIds.push(filterInput.key);
+		}
 	}
 }
