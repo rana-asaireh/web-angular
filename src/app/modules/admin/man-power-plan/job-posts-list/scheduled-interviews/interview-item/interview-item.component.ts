@@ -124,6 +124,7 @@ export class InterviewItemComponent implements OnInit {
 	hasTeamFeedsPermission = false;
 	msPerDay = 1000 * 60 * 60 * 24;
 	canRequestRefillEvaluations = false;
+	refillReason = '';
 
 	constructor(
 		private datePipe: LocalizedDatePipe,
@@ -171,12 +172,14 @@ export class InterviewItemComponent implements OnInit {
 			this.getInterviewTime();
 		}
 	}
-
 	formatInterviewerStr(): void {
 		const interviewrs: string[] = [];
-		this.interview.interviewers.forEach(interviewer => {
-			if (interviewer.interviewer) {
-				interviewrs.push(this.fullNamePipe.transform(interviewer.interviewer));
+		this.interview.interviewers.forEach(({ interviewer, refill_reasons_history }) => {
+			if (interviewer) {
+				interviewrs.push(this.fullNamePipe.transform(interviewer));
+				if (interviewer._id === this.currentUserService.getUserData().user._id) {
+					this.refillReason = refill_reasons_history?.[0]?.reason || '';
+				}
 			}
 		});
 		this.interviewers = interviewrs;
@@ -493,19 +496,25 @@ export class InterviewItemComponent implements OnInit {
 			modalReference.componentInstance.application = this.interview.job_application;
 			modalReference.componentInstance.canRequestRefillEvaluations =
 				this.canRequestRefillEvaluations && this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING;
-			modalReference.result.then((data: { interviewers: string[] }) => {
-				this.evaluationFormService
-					.refillEvaluationForms({ interviewId: this.interview._id, interviewers: data.interviewers })
-					.subscribe(() => {
-						this.toastService.show(
-							this.translateService.instant('talent_acquisition.refill_evaluation_requested'),
-							{
-								classname: 'bg-success text-light',
-							},
-						);
-						this.evaluationFormActionSubmitted.emit();
-					});
-			});
+			modalReference.result.then(
+				({ interviewers, refill_reason }: { interviewers: string[]; refill_reason: string }) => {
+					this.evaluationFormService
+						.refillEvaluationForms({
+							interviewId: this.interview._id,
+							interviewers,
+							refill_reason,
+						})
+						.subscribe(() => {
+							this.toastService.show(
+								this.translateService.instant('talent_acquisition.refill_evaluation_requested'),
+								{
+									classname: 'bg-success text-light',
+								},
+							);
+							this.evaluationFormActionSubmitted.emit();
+						});
+				},
+			);
 		} else {
 			this.viewEvaluationForm(this.evaluationForm);
 		}
@@ -652,5 +661,12 @@ export class InterviewItemComponent implements OnInit {
 					},
 				);
 		});
+	}
+
+	openRefillReasonModal(): void {
+		const modalReference = this.modalService.open(ModalComponent);
+		modalReference.componentInstance.isSubmitButtonShown = false;
+		modalReference.componentInstance.header = 'talent_acquisition.refill_reason';
+		modalReference.componentInstance.body = this.refillReason;
 	}
 }

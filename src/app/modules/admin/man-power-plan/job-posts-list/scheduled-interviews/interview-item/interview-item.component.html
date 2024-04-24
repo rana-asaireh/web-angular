@@ -17,12 +17,12 @@
 					>
 				</div>
 				<div>
-					<span class="text-color text-truncate-sm-one-line"
-						>{{ 'talent_acquisition.for_the_position_of' | translate }}:
+					<span class="text-color text-truncate-sm-one-line">
+						{{ 'talent_acquisition.for_the_position_of' | translate }}:
 						<span class="text-capitalize tooltip-sm-none" [ngbTooltip]="interviewTitle">
 							{{ interviewTitle }}</span
-						></span
-					>
+						>
+					</span>
 				</div>
 				<span class="text-color">
 					{{ 'fields_list.reference_id' | translate }}:
@@ -92,20 +92,28 @@
 				</ng-template>
 
 				<div class="d-flex flex-column row-gap-1 justify-content-sm-end align-items-sm-end w-100">
-					<span class="font-weight-bold text-success" *ngIf="evaluationFilled">{{
-						'talent_acquisition.completed' | translate
-					}}</span>
-
+					<span class="font-weight-bold text-success" *ngIf="evaluationFilled">
+						{{ 'talent_acquisition.completed' | translate }}
+					</span>
 					<span
 						class="font-weight-bold text-warning"
 						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.UPCOMING"
-						>{{ 'talent_acquisition.upcoming_interviews' | translate }}
+					>
+						{{ 'talent_acquisition.upcoming_interviews' | translate }}
 					</span>
 					<span
 						class="font-weight-bold text-warning"
 						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.SCHEDULED"
-						>{{ 'talent_acquisition.pending' | translate }}
+					>
+						{{ 'talent_acquisition.pending' | translate }}
 					</span>
+					<p
+						class="font-weight-bold text-warning cursor-pointer m-0"
+						*ngIf="hasPermission && !evaluationFilled && refillReason"
+						(click)="openRefillReasonModal()"
+					>
+						{{ 'talent_acquisition.refill_reason' | translate }}
+					</p>
 					<div class="fs-14" *ngIf="evaluationFilled">
 						{{ 'talent_acquisition.completed_on' | translate }}
 						<hyr-date [date]="interview?.updated_at"></hyr-date>
