@@ -12,10 +12,9 @@
 			<div class="justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2">
 				{{ 'settings.exportable_fields.exportable_fields' | translate }}
 			</div>
-			<hyr-scrollable-container-wrapper>
+			<hyr-scrollable-container-wrapper *ngIf="includedList?.length">
 				<ng-template #itemTemplate>
 					<div
-						*ngIf="includedList?.length"
 						[dndDropzone]
 						[dndHorizontal]="false"
 						dndEffectAllowed="move"
@@ -46,6 +45,8 @@
 					</div>
 				</ng-template>
 			</hyr-scrollable-container-wrapper>
+			<hyr-no-results-found *ngIf="!includedList?.length" [noResultsFound]="!includedList?.length">
+			</hyr-no-results-found>
 		</div>
 
 		<div class="d-flex flex-md-column col-12 col-md-1 justify-content-center align-items-center py-2 gap-1">
@@ -73,6 +74,7 @@
 			<hyr-button
 				type="btn-secondary"
 				icon="ri-arrow-left-double-line"
+				[ngClass]="{ flip: document.dir === 'rtl' }"
 				[ngbTooltip]="'settings.exportable_fields.include_all' | translate"
 				(clicked)="onInclude(true)"
 			></hyr-button>
@@ -82,7 +84,7 @@
 			<div class="justify-content-center text-left bg-white rounded-top py-3 px-4 font-weight-bold fs-18 mb-2">
 				{{ 'settings.exportable_fields.not_exportable_fields' | translate }}
 			</div>
-			<hyr-scrollable-container-wrapper>
+			<hyr-scrollable-container-wrapper *ngIf="excludeList?.length">
 				<ng-template #itemTemplate>
 					<div class="mb-1 exportable-fields-container">
 						<div
@@ -99,6 +101,8 @@
 					</div>
 				</ng-template>
 			</hyr-scrollable-container-wrapper>
+			<hyr-no-results-found *ngIf="!excludeList?.length" [noResultsFound]="!excludeList?.length">
+			</hyr-no-results-found>
 		</div>
 	</div>
 	<hyr-pagination
