@@ -430,6 +430,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
+					{ value: INTERVIEW_CHANNEL.TELEPHONIC, label: 'telephonic' },
 				],
 				radioStyle: 'containerBackground',
 			},
@@ -741,7 +742,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.inputsGeneratorService.generateFormControl(this.locationDropdown),
 			);
 			this.interviewForm.removeControl(this.meetingLinkSource.key);
-		} else {
+		} else if ($event.value === INTERVIEW_CHANNEL.ONLINE) {
 			// here we need to remove locationDropdown input if it exist
 			this.interviewForm.removeControl(this.locationDropdown.key);
 			this.interviewForm.addControl(
@@ -756,6 +757,12 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				this.meetingLinkType.key,
 				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
 			);
+		} else {
+			this.interviewForm.removeControl(this.interviewId.key);
+			this.interviewForm.removeControl(this.interviewPassCode.key);
+			this.interviewForm.removeControl(this.meetingLinkType.key);
+			this.interviewForm.removeControl(this.meetingLinkSource.key);
+			this.interviewForm.removeControl(this.locationDropdown.key);
 		}
 	}
 	interviewDurationsClicked($event: any): void {
