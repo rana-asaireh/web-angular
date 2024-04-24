@@ -33,6 +33,7 @@ export class DropdownListComponent implements OnInit {
 	canDelete = false;
 	languages: any[] = [];
 	ALL_OPTIONS_ID = ALL_OPTIONS_ID;
+	currentUserLanguage = '';
 
 	constructor(
 		private dropdownListService: DropdownListService,
@@ -47,6 +48,7 @@ export class DropdownListComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.initRoles();
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			// read selected filter or search query from url if exist
@@ -87,6 +89,7 @@ export class DropdownListComponent implements OnInit {
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: item ? item?.translations?.[language.abbreviation]?.name : '',
 			};
 		});

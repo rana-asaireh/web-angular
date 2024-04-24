@@ -18,6 +18,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FormGroup } from '@angular/forms';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { UNIVERSITY_REGEX } from '@shared/constants/regex';
+import { DictionaryLanguage } from '@shared/models/dictionary.model';
 
 @Component({
 	selector: 'hyr-countries-and-cities',
@@ -53,8 +54,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 	canUpdateUniversity = false;
 	canDeleteUniversity = false;
 	filterKey = 'custom_filter';
-	languages: any[] = [];
+	languages: DictionaryLanguage[] = [];
 	sort = '';
+	currentUserLanguage = '';
+
 	constructor(
 		private countriesAndCitiesService: CountriesAndCitiesService,
 		private route: Router,
@@ -70,6 +73,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.sort = `created_at:desc`;
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
@@ -258,9 +262,10 @@ export class CountriesAndCitiesComponent implements OnInit {
 	}
 
 	createNewCountry(): void {
-		const translationFields = this.languages?.map((language: any) => {
+		const translationFields = this.languages?.map(language => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: '',
 			};
 		});
@@ -317,6 +322,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: item.translations[language.abbreviation][this.type] || '',
 			};
 		});
@@ -408,6 +414,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: '',
 			};
 		});
@@ -480,6 +487,7 @@ export class CountriesAndCitiesComponent implements OnInit {
 		const translationFields = this.languages?.map((language: any) => {
 			return {
 				inputName: language.abbreviation,
+				inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				inputValue: item.translations[language.abbreviation][this.type] || '',
 			};
 		});

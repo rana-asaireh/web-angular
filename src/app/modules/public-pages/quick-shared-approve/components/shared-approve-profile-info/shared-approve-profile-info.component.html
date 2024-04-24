@@ -54,7 +54,9 @@
 							</div>
 						</div>
 						<a
-							[href]="'jobs/details/' + jobApplication?.job_post?._id + ';approval=true'"
+							[href]="
+								'jobs/details/' + jobApplication?.job_post?._id + ';scrollTo=orgStructure;approval=true'
+							"
 							class="text-links text-underlined fs-14"
 						>
 							<span>+</span>{{ 'talent_acquisition.more_details' | translate }}

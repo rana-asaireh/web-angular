@@ -214,6 +214,8 @@
         "type_something_and_search_for_candidates": "Type something and search for candidates",
         "mb_are_accepted_v1":"MB are accepted",
         "comma_v2":", ",
-        "approved": "Approved"
+        "approved": "Approved",
+        "name_in_EN":"Name in English",
+        "name_in_AR":"Name in Arabic"
     }
 }

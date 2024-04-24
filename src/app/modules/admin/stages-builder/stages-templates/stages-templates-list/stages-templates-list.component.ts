@@ -78,10 +78,12 @@ export class StagesTemplatesListComponent implements OnInit {
 				inputName: 'translations',
 				fields: [
 					{
-						inputName: 'EN',
+						inputName: 'AR',
+						inputLabel: 'others.name_in_AR',
 					},
 					{
-						inputName: 'AR',
+						inputName: 'EN',
+						inputLabel: 'others.name_in_EN',
 					},
 				],
 			},
@@ -101,9 +103,11 @@ export class StagesTemplatesListComponent implements OnInit {
 					translations: {
 						AR: {
 							name: formValue?.translations?.AR,
+							inputLabel: 'others.name_in_AR',
 						},
 						EN: {
 							name: formValue?.translations?.EN,
+							inputLabel: 'others.name_in_EN',
 						},
 					},
 				};

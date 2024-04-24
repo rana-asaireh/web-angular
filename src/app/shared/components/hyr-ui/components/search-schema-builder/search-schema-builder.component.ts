@@ -44,6 +44,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	defaultGradingSystem = '100';
 	userLanguage = '';
+	isMobileView =
+		window.innerWidth <=
+		Number(getComputedStyle(document.body).getPropertyValue('--breakpoint-lg').replace('px', ''));
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
 			status: INTERVIEW_TYPES.UPCOMING,
@@ -102,7 +105,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				) {
 					filterInput.isShowDeleted = false;
 				}
-				this.expandedPanelsIds.push(filterInput.key);
+
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData?.aggregations && !filterInput.dataSource) {
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
@@ -134,6 +137,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 						});
 					});
 				}
+				this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 			});
 		});
 	}
@@ -251,7 +255,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					label: dynamicFilter.label,
 					filter_inputs: [dynamicFilter],
 				};
-				this.expandedPanelsIds.push(filter.key);
+				this.checkIfSectionShouldBeExpandedOnMobile({ filterInput: dynamicFilter });
 				this.searchSchema.push(filter);
 			});
 			this.thereIsDynamicFilters = data.length > 0;
@@ -593,5 +597,11 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		this.expandedPanelsIds = [];
 		this.formatFilter();
 		this.userLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
+	}
+
+	checkIfSectionShouldBeExpandedOnMobile({ filterInput }: { filterInput: DynamicInput }): void {
+		if ((this.isMobileView && filterInput.answer?.length) || !this.isMobileView) {
+			this.expandedPanelsIds.push(filterInput.key);
+		}
 	}
 }
