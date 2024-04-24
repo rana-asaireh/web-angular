@@ -293,6 +293,7 @@
         "interview_platform": "Interview Platform",
         "interview_channel.online_interview": "Online interview",
         "interview_channel.face_to_face_interview": "Face To Face Interview",
+        "interview_channel.telephonic": "Telephonic Interview",
         "address_details": "Address details",
         "time_zone": "Time zone",
         "date": "Date",
