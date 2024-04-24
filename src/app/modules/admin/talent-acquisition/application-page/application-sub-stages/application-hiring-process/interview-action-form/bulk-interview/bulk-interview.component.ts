@@ -66,6 +66,7 @@ import { NUMBER_ROUND_2_DIGITS } from '@shared/constants/general';
 import { InterviewerSuggestedDatesModalComponent } from '../interviewer-suggested-dates-modal/interviewer-suggested-dates-modal.component';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
 import { INTERVIEWER_SUGGESTED_DATES_REQUEST_STATUS } from '@shared/constants/interviews';
+import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
 
 @Component({
 	selector: 'hyr-bulk-interview',
@@ -224,6 +225,7 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 		private currentUserService: CurrentUserService,
 		private talentAcquisitionService: TalentAcquisitionService,
 		private ref: ChangeDetectorRef,
+		private interviewService: InterviewService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -797,38 +799,15 @@ export class BulkInterviewComponent implements OnInit, OnChanges {
 	}
 
 	interviewChannelUpdated($event: any): void {
-		if ($event.value === INTERVIEW_CHANNEL.FACE_TO_FACE) {
-			// here we need to locationDropdown input
-			this.interviewForm.removeControl(this.interviewId.key);
-			this.interviewForm.removeControl(this.interviewPassCode.key);
-			this.interviewForm.removeControl(this.meetingLinkType.key);
-			this.interviewForm.addControl(
-				this.locationDropdown.key,
-				this.inputsGeneratorService.generateFormControl(this.locationDropdown),
-			);
-			this.interviewForm.removeControl(this.meetingLinkSource.key);
-		} else if ($event.value === INTERVIEW_CHANNEL.ONLINE) {
-			// here we need to remove locationDropdown input if it exist
-			this.interviewForm.removeControl(this.locationDropdown.key);
-			this.interviewForm.addControl(
-				this.interviewId.key,
-				this.inputsGeneratorService.generateFormControl(this.interviewId),
-			);
-			this.interviewForm.addControl(
-				this.interviewPassCode.key,
-				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
-			);
-			this.interviewForm.addControl(
-				this.meetingLinkType.key,
-				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
-			);
-		} else {
-			this.interviewForm.removeControl(this.interviewId.key);
-			this.interviewForm.removeControl(this.interviewPassCode.key);
-			this.interviewForm.removeControl(this.meetingLinkType.key);
-			this.interviewForm.removeControl(this.locationDropdown.key);
-			this.interviewForm.removeControl(this.meetingLinkSource.key);
-		}
+		this.interviewService.updateInterviewTypeRelatedFormControls({
+			interviewId: this.interviewId,
+			interviewPassCode: this.interviewPassCode,
+			meetingLinkType: this.meetingLinkType,
+			locationDropdown: this.locationDropdown,
+			meetingLinkSource: this.meetingLinkSource,
+			interviewForm: this.interviewForm,
+			interviewTypeValue: $event.value,
+		});
 	}
 	interviewDurationsClicked($event: any): void {
 		if ($event.srcElement?.value === this.INTERVIEW_DURATIONS_CUSTOM) {
