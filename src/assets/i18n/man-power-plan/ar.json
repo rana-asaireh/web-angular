@@ -135,7 +135,7 @@
         "select_all_pages": "حدد كل الصفحات",
         "select_first_page_tooltip": "الإنتظار لتحديد الموافقة أو الرفض",
         "all_pages_selected_tooltip": "يمكنك الانتقال إلى صفحات أخرى لاستبعاد منشورات الوظائف",
-        "total_selected": "عدد الصفحات المختارة",
+        "total_selected_v1": "عدد العناصر المختارة",
         "all_pages_selected": "تم اختيار جميع الصفحات",
         "select": "اختر",
         "approve_job": "اعتماد الوظيفة",
