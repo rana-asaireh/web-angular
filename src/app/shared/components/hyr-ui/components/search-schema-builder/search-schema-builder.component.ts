@@ -600,11 +600,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	checkIfSectionShouldBeExpandedOnMobile({ filterInput }: { filterInput: DynamicInput }): void {
-		if (this.isMobileView) {
-			if (filterInput.answer?.length) {
-				this.expandedPanelsIds.push(filterInput.key);
-			}
-		} else {
+		if ((this.isMobileView && filterInput.answer?.length) || !this.isMobileView) {
 			this.expandedPanelsIds.push(filterInput.key);
 		}
 	}
