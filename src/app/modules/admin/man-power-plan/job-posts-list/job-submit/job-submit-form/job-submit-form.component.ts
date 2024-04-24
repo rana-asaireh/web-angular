@@ -1911,6 +1911,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 
 		this.formatConvertToPublicDate();
+		setTimeout(() => {
+			this.form.patchValue({ ...this.formInitialValue });
+		});
 	}
 	checkIfCantEditBeforePublish(): boolean {
 		return (
