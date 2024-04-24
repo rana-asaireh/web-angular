@@ -22,5 +22,9 @@
 			>
 			{{ countriesOfResidence || '-' }}
 		</div>
+		<div class="mt-1" *ngIf="isExporatableLabelShown">
+			<span class="text-headings text-primary"> {{ 'settings.stages_builder.exportable' | translate }}: </span>
+			{{ (checklistItem.is_exportable ? 'others.yes' : 'others.no') | translate }}
+		</div>
 	</div>
 </div>
