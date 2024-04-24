@@ -44,6 +44,9 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	EXTEND_INPUTS_TYPES = EXTENDED_INPUT_BUILDER_TYPES;
 	defaultGradingSystem = '100';
 	userLanguage = '';
+	isMobileView =
+		window.innerWidth <=
+		Number(getComputedStyle(document.body).getPropertyValue('--breakpoint-lg').replace('px', ''));
 	interviewParams = {
 		[INTERVIEW_TYPES.UPCOMING]: {
 			status: INTERVIEW_TYPES.UPCOMING,
@@ -597,10 +600,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	}
 
 	checkIfSectionShouldBeExpandedOnMobile({ filterInput }: { filterInput: DynamicInput }): void {
-		if (
-			window.innerWidth <=
-			Number(getComputedStyle(document.body).getPropertyValue('--breakpoint-lg').replace('px', ''))
-		) {
+		if (this.isMobileView) {
 			if (filterInput.answer?.length) {
 				this.expandedPanelsIds.push(filterInput.key);
 			}
