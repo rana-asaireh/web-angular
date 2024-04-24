@@ -33,7 +33,9 @@
 			<span>{{
 				(interview.details.type === INTERVIEW_CHANNEL.ONLINE
 					? 'talent_acquisition.interview_channel.online_interview'
-					: 'talent_acquisition.interview_channel.face_to_face_interview'
+					: interview.details.type === INTERVIEW_CHANNEL.FACE_TO_FACE
+					? 'talent_acquisition.interview_channel.face_to_face_interview'
+					: 'talent_acquisition.interview_channel.telephonic'
 				) | translate
 			}}</span>
 		</div>

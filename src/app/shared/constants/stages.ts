@@ -24,7 +24,7 @@ export const INTERVIEW_TIME_TYPE = {
 	FIXED: 'fixed',
 	CALENDER: 'calender',
 };
-export const INTERVIEW_CHANNEL = { ONLINE: 'Online', FACE_TO_FACE: 'Face to Face' };
+export const INTERVIEW_CHANNEL = { ONLINE: 'Online', FACE_TO_FACE: 'Face to Face', TELEPHONIC: 'Telephonic' };
 export const STAGE_ACTIONS = {
 	APPLIED: 'applied',
 	REVIEWED: 'reviewed',
