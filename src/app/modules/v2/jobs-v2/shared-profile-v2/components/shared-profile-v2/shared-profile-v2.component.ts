@@ -69,13 +69,16 @@ export class SharedProfileV2Component implements OnInit {
 	}
 	setUpLoadSharedApplications(): void {
 		const queryParams = this.route.snapshot.queryParams;
-		this.router.navigate([], {
-			queryParams: { ...queryParams, status: queryParams.status || `${SHARED_ITEM_STATUS.PENDING}` },
-		});
-		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
-			this.searchInputValue = params.get('term') || '';
-			this.loadSharedApplications();
-		});
+		this.router
+			.navigate([], {
+				queryParams: { ...queryParams, status: queryParams.status || `${SHARED_ITEM_STATUS.PENDING}` },
+			})
+			.then(() => {
+				this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
+					this.searchInputValue = params.get('term') || '';
+					this.loadSharedApplications();
+				});
+			});
 	}
 	exportExcel(): void {
 		this.talentAcquisitionService
