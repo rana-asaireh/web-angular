@@ -118,7 +118,7 @@ export class EvaluationFormService {
 					exists: true,
 				},
 				config: {
-					rows: 7,
+					rows: 4,
 					autoResize: true,
 					maxRows: 20,
 				},
