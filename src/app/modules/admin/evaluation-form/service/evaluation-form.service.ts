@@ -110,7 +110,7 @@ export class EvaluationFormService {
 			},
 			{
 				key: 'refill_reason',
-				label: 'talent_acquisition.reason',
+				label: 'talent_acquisition.reason_v2',
 				type: INPUT_BUILDER_TYPES.FREE_TEXT,
 				options: [],
 				validations: {
