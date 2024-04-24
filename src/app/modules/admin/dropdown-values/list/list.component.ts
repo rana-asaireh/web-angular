@@ -70,6 +70,7 @@ export class ListComponent implements OnInit, OnChanges {
 	isExpectedMonthlySalaryPercentageRanges = false;
 	nameValidations: Validations = {};
 	nameConfig: FormInputConfig<unknown>['config'] = {};
+	currentUserLanguage = '';
 
 	constructor(
 		private listService: ListService,
@@ -91,6 +92,7 @@ export class ListComponent implements OnInit, OnChanges {
 	}
 
 	ngOnInit(): void {
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.type = this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.JOB_SEEKER)
 			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
 			: this.route.url.includes(DROPDOWN_VALUES_SECTIONS_ROUTES.EMPLOYER)
@@ -202,6 +204,7 @@ export class ListComponent implements OnInit, OnChanges {
 				const translationFields = this.languages?.map((language: any) => {
 					return {
 						inputName: language.abbreviation,
+						inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 						inputValue: '',
 					};
 				});
@@ -306,6 +309,7 @@ export class ListComponent implements OnInit, OnChanges {
 				const translationFields = this.languages?.map((language: any) => {
 					return {
 						inputName: language.abbreviation,
+						inputLabel: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 						inputValue: item?.translations?.[language.abbreviation]?.[this.type] || item?.[this.type] || '',
 					};
 				});

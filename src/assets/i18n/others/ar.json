@@ -206,6 +206,8 @@
         "type_something_and_search_for_candidates": "اكتب شيئًا وابحث عن المرشحين",
         "mb_are_accepted_v1":"ميغا بايت مسموحة",
         "comma_v2":" ،",
-        "approved": "تمت الموافقة"
+        "approved": "تمت الموافقة",
+        "name_in_EN":"الاسم باللغة الإنجليزية",
+        "name_in_AR":"الاسم باللغة العربية"
     }
 }

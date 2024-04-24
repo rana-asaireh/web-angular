@@ -125,7 +125,8 @@ export class CreatePopupComponent implements OnInit {
 						return {
 							...this.translationInputSchema,
 							key: field.inputName,
-							label: field.inputName,
+							label: field.inputLabel || field.inputName,
+							placeholder: 'others.enter',
 							value: field.inputValue,
 							validation: {
 								...this.translationInputSchema.validation,
