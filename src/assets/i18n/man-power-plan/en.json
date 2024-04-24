@@ -125,7 +125,7 @@
         "select_first_page_tooltip": "Waiting to approve or reject will only be selected",
         "all_pages_selected_tooltip": "You can navigate to other pages to exclude job posts",
         "select_all_pages": "Select all pages",
-        "total_selected_v1": "Total item selected",
+        "total_selected_v1": "Total items selected",
         "all_pages_selected": "All pages are selected",
         "select": "Select",
         "export_selected_jobs": "Export Selected",

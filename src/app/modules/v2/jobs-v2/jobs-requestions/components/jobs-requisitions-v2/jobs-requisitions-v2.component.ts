@@ -381,7 +381,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.router.navigateByUrl(`/admin/man-power-plan/details;jobPostId=${jobPost._id}`);
 	}
 
-	resetData(): void {
+	dataReseted(): void {
 		this.selectAllJobs = false;
 		this.loadPosts();
 	}
