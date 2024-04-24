@@ -13,7 +13,7 @@
 	<ngx-doc-viewer
 		*ngIf="type === 'other'"
 		[url]="fileUrl"
-		viewer="office"
+		[viewer]="viewer"
 		(loaded)="onDocumentLoaded()"
 		class="vh-100"
 		[ngClass]="[!documentLoaded ? 'd-none' : '']"

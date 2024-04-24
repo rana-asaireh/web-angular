@@ -224,7 +224,11 @@ export const VIDEO_EXTENSIONS = [
 	'avchd',
 ];
 
-export type documentType = 'PDF' | 'other' | 'stillLoading';
+export type documentType = 'PDF' | 'other' | undefined;
+
+export type viewerType = 'google' | 'office' | 'mammoth' | 'pdf' | 'url';
+
+export const OTHER = 'other';
 
 export const ALL_EXTENSIONS = [
 	...IMAGE_EXTENSIONS,

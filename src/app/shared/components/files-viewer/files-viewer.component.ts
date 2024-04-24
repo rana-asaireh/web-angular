@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { apiPaths } from '@shared/api-paths';
-import { documentType } from '@shared/constants/inputs';
+import { documentType, viewerType } from '@shared/constants/inputs';
 import { FilesService } from '@shared/services/files.service';
 import { downloadFileUsingBlob, isPdf } from '@shared/utilities/download-file';
 
@@ -14,7 +14,8 @@ export class FilesViewerComponent implements OnInit {
 	fileUrl = '';
 	fileKey = '';
 	documentLoaded = false;
-	type: documentType = 'stillLoading';
+	type: documentType = undefined;
+	viewer: viewerType = 'office';
 
 	constructor(private route: ActivatedRoute, private filesService: FilesService) {}
 
