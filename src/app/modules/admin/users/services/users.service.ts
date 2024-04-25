@@ -96,7 +96,7 @@ export class UsersService {
 		return this.http.get<UserEventCalendar[]>(apiPaths.admin.users.getCalendarView, { params });
 	}
 
-	exportExcelUsers(params: HttpParams): Observable<apiResponse> {
-		return this.http.get<apiResponse>(apiPaths.admin.users.exportUsers, { params });
+	exportExcelAdmins(params: HttpParams): Observable<apiResponse> {
+		return this.http.get<apiResponse>(apiPaths.admin.users.exportAdmins, { params });
 	}
 }
