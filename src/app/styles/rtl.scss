@@ -18,22 +18,30 @@
 		@for $index from 0 to 6 {
 			&.pr-#{$index} {
 				padding-left: map-get($spacers, $index) !important;
-				padding-right: 0 !important;
+				&:not([class*='pl']) {
+					padding-right: 0 !important;
+				}
 			}
 
 			&.pl-#{$index} {
 				padding-right: map-get($spacers, $index) !important;
-				padding-left: 0 !important;
+				&:not([class*='pr']) {
+					padding-left: 0 !important;
+				}
 			}
 
 			&.mr-#{$index} {
 				margin-left: map-get($spacers, $index) !important;
-				margin-right: 0 !important;
+				&:not([class*='ml']) {
+					margin-right: 0 !important;
+				}
 			}
 
 			&.ml-#{$index} {
 				margin-right: map-get($spacers, $index) !important;
-				margin-left: 0 !important;
+				&:not([class*='mr']) {
+					margin-left: 0 !important;
+				}
 			}
 
 			&.mr-n#{$index} {
