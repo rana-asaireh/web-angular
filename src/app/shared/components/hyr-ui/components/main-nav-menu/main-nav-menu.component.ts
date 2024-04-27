@@ -8,6 +8,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { BREAK_POINTS } from '@shared/constants/general';
 
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 @Component({
 	selector: 'hyr-main-nav-menu',
 	templateUrl: './main-nav-menu.component.html',
@@ -46,6 +47,7 @@ export class MainNavMenuComponent implements OnInit, AfterViewInit, OnDestroy {
 			if (event instanceof NavigationEnd) {
 				// here we need to search for which parent to select
 				const newActiveSection = this.getSelectedSection(this.mainNavSections, event.url);
+				this.currentUserService.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.NAVIGATION, page_url: event.url });
 				this.isMenuCollapsed = !newActiveSection;
 				if (newActiveSection) {
 					this.activeSection = newActiveSection;

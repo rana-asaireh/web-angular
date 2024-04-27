@@ -6,6 +6,8 @@ import { Admin } from './admin.model';
 import { PaginatedResponse } from './paginated.model';
 export interface User {
 	roles: Role[];
+	driving_license: string;
+	date_of_birth: string;
 	full_name?: string;
 	deleted: boolean;
 	type: string;
