@@ -515,8 +515,8 @@ export class DownloadProfileService {
                         <div class="section-item ${jobSeeker.country_of_issue.length ? '' : 'd-none'}">
                             <label>${this.translate.instant('job_seeker.country_of_issue')}</label>
                             <p>${jobSeeker.country_of_issue
-								?.map(country => country.translations?.[currentLang]?.job_seeker)
-								.join(this.translate.instant('others.comma') + ' ')}</p>
+								?.map(country => country.translations?.[currentLang]?.job_seeker || country?.job_seeker)
+								.join(this.translate.instant('others.comma_v2'))}</p>
                         </div>
                          <div class="section-item ${jobSeeker.tags?.length ? '' : 'd-none'}">
                             <label>${this.translate.instant('job_seeker.tags')}</label>
