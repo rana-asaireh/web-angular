@@ -7,7 +7,7 @@ import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { Applicant, JobSeeker, sharedApplication } from '@shared/models/applicant';
+import { JobSeeker, sharedApplicant, sharedApplication } from '@shared/models/applicant';
 import { StageAction } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -21,7 +21,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 	styleUrls: ['./shared-profile-header-v2.component.scss'],
 })
 export class SharedProfileHeaderV2Component implements OnInit {
-	@Input() sharedApplication!: Applicant;
+	@Input() sharedApplication!: sharedApplicant;
 	@Input() currentLang = LANGUAGE.EN;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() applicationUpdated = new EventEmitter();
@@ -60,9 +60,13 @@ export class SharedProfileHeaderV2Component implements OnInit {
 		// check if current stage contain profile approval action to show action buttons
 		this.isActionButtonsShown = this.sharedApplication?.current_stage?.actions?.some(
 			(currentStageAction: StageAction) => {
-				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;
+				return (
+					currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL &&
+					this.sharedApplication?.current_stage?.stage === this.sharedApplication.shared_status?.stage?._id
+				);
 			},
 		);
+		console.log();
 		this.getSharedWithHiringManagerArray();
 	}
 

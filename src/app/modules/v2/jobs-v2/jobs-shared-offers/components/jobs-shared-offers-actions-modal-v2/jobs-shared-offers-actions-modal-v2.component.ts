@@ -6,7 +6,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
+import { Applicant, ApplicantDocument, JobSeeker, sharedApplicant } from '@shared/models/applicant';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -23,7 +23,7 @@ import { SHARED_OFFERS_ACTIONS } from '@shared/constants/jobs';
 export class JobsSharedOffersActionsModalV2Component implements OnInit {
 	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPost | JobPostGETModel;
-	@Input() jobApplication!: Applicant;
+	@Input() jobApplication!: sharedApplicant | Applicant;
 	@Input() isSharedProfile = false;
 	@Input() isCanAcceptRejectOffer = false;
 	@Input() isSharedWithCandidate = false;
