@@ -318,6 +318,7 @@ export class ProfileSchemaService {
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+						multiple: true,
 						formatterKey: 'text',
 					},
 					{
