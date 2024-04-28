@@ -55,6 +55,7 @@ export class CandidatesListV2Component implements OnInit {
 	numberOfSelectedCards = LIMIT_10;
 	searchInputValue = '';
 	JOB_POST_GENERAL = JOB_POST_GENERAL;
+	isConvertedMonthlySalaryShown = false;
 
 	constructor(
 		private websiteSettingsService: WebsiteSettingsService,
@@ -71,6 +72,9 @@ export class CandidatesListV2Component implements OnInit {
 	ngOnInit(): void {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.numberOfSelectedCards = +(params.get('candidatesNumber') || LIMIT_10);
+			this.isConvertedMonthlySalaryShown = !!(
+				params.get('expected_monthly_salary_from') || params.get('expected_monthly_salary_to')
+			);
 			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
 			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });
 			this.searchInputValue = params.get(JOB_POST_GENERAL.TERM) || '';
