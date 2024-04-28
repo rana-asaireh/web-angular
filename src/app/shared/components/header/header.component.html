@@ -33,6 +33,23 @@
 					(checkboxUpdated)="switchUser()"
 				></hyr-dynamic-input-painter>
 			</div> -->
+			<div class="d-flex mr-2" *ngIf="!isAuthenticated">
+				<hyr-button
+					*ngIf="!isAuthenticationPage"
+					label="login.login"
+					type="btn-primary"
+					[ngClass]="[isAuthenticationPage || isSignupPage ? '' : 'mr-2']"
+					routerLink="/auth"
+				>
+				</hyr-button>
+				<hyr-button
+					label="login.sign_up"
+					type="btn-primary"
+					*ngIf="!isSignupPage"
+					routerLink="/auth/jobseeker/signup"
+				>
+				</hyr-button>
+			</div>
 			<hyr-language-selector
 				class="d-lg-block shadow-none"
 				[showTwoButtons]="false"

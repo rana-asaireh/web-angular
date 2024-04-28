@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { NotificationsService } from '@shared/services/notifications/notifications.service';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { NotificationsList } from '@shared/models/notification.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { USER_TYPES } from '@shared/constants/users';
@@ -29,6 +29,8 @@ export class HeaderComponent implements OnInit {
 	isDesignNotificationHidden = false;
 	userSwitch!: DynamicInput;
 	isDesignButtonShown = false;
+	isAuthenticationPage = false;
+	isSignupPage = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -49,6 +51,8 @@ export class HeaderComponent implements OnInit {
 		this.loadNotificationsPermissions();
 		this.getWebsiteSettings();
 		this.initializeSwitch();
+		this.initializeNavigationListener();
+		this.checkIfLoginPageOrSignupPage(this.router.url);
 	}
 
 	notificationPanelShown(value: boolean): void {
@@ -71,6 +75,14 @@ export class HeaderComponent implements OnInit {
 				isSwitch: true,
 			},
 		};
+	}
+
+	initializeNavigationListener(): void {
+		this.router.events.subscribe(event => {
+			if (event instanceof NavigationEnd) {
+				this.checkIfLoginPageOrSignupPage(event.url);
+			}
+		});
 	}
 
 	hideDesignNotification(): void {
@@ -114,5 +126,11 @@ export class HeaderComponent implements OnInit {
 
 	switchToOldDesign(): void {
 		window.location.href = `${window.location.origin}/${this.currentUserService.getUserDefaultPage(true)}`;
+	}
+
+	checkIfLoginPageOrSignupPage(url: string): void {
+		const lastPath = url?.split('?')[0].split('/').pop();
+		this.isAuthenticationPage = lastPath === 'auth' ? true : false;
+		this.isSignupPage = lastPath === 'signup' ? true : false;
 	}
 }
