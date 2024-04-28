@@ -344,7 +344,7 @@
     "change_logo": "Change Logo",
     "templates": "Templates",
     "roles": {
-        "admins_export":"Export role details report",
+        "admins_export":"Export admins details report",
         "dropdownValues" : "Dropdown Values",
         "dropdownValues_list" : "Dropdown Values - List",
         "inviewsTargetedProfile" : "Inviews Targeted Profiles",

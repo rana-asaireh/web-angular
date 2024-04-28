@@ -344,7 +344,7 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
-        "admins_export":"إصدار تقرير تفاصيل الدور",
+        "admins_export":"إصدار تقرير تفاصيل المشرفين",
         "dropdownValues" : "القيم المنسدلة",
         "dropdownValues_list" : "عرض القيم المنسدلة",
         "jobPost_inviews_jobs" : "وظائف إنفيوز",
