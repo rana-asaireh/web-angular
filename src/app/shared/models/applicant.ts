@@ -81,7 +81,7 @@ export interface JobSeeker {
 	date_of_birth: Date;
 	mobile_number: string;
 	expected_monthly_salary: number;
-	expected_monthly_salary_in_system_currency: number;
+	expected_monthly_salary_to_sys_currency: number;
 	ex_employee: boolean;
 	prior_work_experience: boolean;
 	confirmed: boolean;
