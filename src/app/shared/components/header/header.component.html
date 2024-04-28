@@ -65,6 +65,24 @@
 				<span class="icon material-icons p-2 rounded-circle bg-body fs-32"> notifications </span>
 			</div>
 			<div class="seperator"></div>
+			<ng-container *ngIf="!isAuthenticated">
+				<hyr-button
+					*ngIf="!isAuthenticationPage"
+					label="login.login"
+					classes="btn-primary"
+					[ngClass]="[isAuthenticationPage || isSignupPage ? '' : 'mr-2']"
+					routerLink="/auth"
+				>
+				</hyr-button>
+				<hyr-button
+					label="login.sign_up"
+					classes="btn-primary"
+					*ngIf="!isSignupPage"
+					routerLink="/auth/jobseeker/signup"
+				>
+				</hyr-button>
+			</ng-container>
+
 			<hyr-language-selector
 				class="d-flex align-items-center"
 				showFullText="true"
