@@ -250,6 +250,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			defaultEmpty: true,
 		},
 	});
+	canShowExtraDetailsSection = false;
 	orgStructureLevelSchemas: Dropdown<{}>[] = [];
 	orgStructureVisibilityLevels: Checkbox[] = [];
 	selectedOrgStructure: OrgStructure | null = null;
@@ -1654,10 +1655,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				key: this.registrationFormsDropdown.key,
 				schema: this.registrationFormsDropdown,
 			});
-
-			// this.form.patchValue({
-			// 	...this.formInitialValue,
-			// });
+			this.canShowExtraDetailsSection = this.jobExtraFields.some(jobExtraField => {
+				return this.visibilityFormStatus?.[jobExtraField.key];
+			});
 		}
 		if (this.jobPost) {
 			const jobType = this.jobPost.extra_details?.job_type;

@@ -555,7 +555,12 @@
 	<hyr-primary-card-wrapper
 		[withH100]="true"
 		[withPadding]="true"
-		*ngIf="isFullDetails"
+		*ngIf="
+			isFullDetails &&
+			(visibilityFormStatus?.jobseeker_registration_form ||
+				visibilityFormStatus?.criteriaAgeGroup ||
+				visibilityFormStatus?.certificates)
+		"
 		class="col-12 col-xl-6 pr-xl-2"
 	>
 		<ng-template #headerTemplate>
@@ -791,7 +796,11 @@
 	></hyr-job-post-nomination-form>
 
 	<!-- ------------------------------------------------------------------------------- -->
-	<hyr-primary-card-wrapper [withPadding]="false" *ngIf="jobExtraFields?.length" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="false"
+		*ngIf="jobExtraFields?.length && canShowExtraDetailsSection"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder text-capitalize">
 				{{ 'man_power_plan.extra_fields' | translate }}
