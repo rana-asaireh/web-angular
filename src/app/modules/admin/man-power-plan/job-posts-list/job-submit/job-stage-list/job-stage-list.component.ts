@@ -1,13 +1,4 @@
-import {
-	ChangeDetectorRef,
-	Component,
-	EventEmitter,
-	Input,
-	OnChanges,
-	OnInit,
-	Output,
-	SimpleChanges,
-} from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -25,7 +16,7 @@ import { StagesBuilderService } from 'src/app/modules/admin/stages-builder/stage
 	templateUrl: './job-stage-list.component.html',
 	styleUrls: ['./job-stage-list.component.scss'],
 })
-export class JobStageListComponent implements OnInit, OnChanges {
+export class JobStageListComponent implements OnChanges {
 	@Input() stageClone!: Stage[];
 	@Input() stageList!: Stage[];
 	@Input() numberOfApplications!: number;
@@ -59,9 +50,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		private stagesBuilderService: StagesBuilderService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
-	) {}
-
-	ngOnInit(): void {
+	) {
 		this.loadWebsiteSettings();
 	}
 
@@ -69,6 +58,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.stageTemplateEnabled = websiteSettings.stage_templates_enabled;
 		this.isInviewsEnabled = websiteSettings?.inviews_settings?.enabled;
+
 		if (websiteSettings.stage_templates_enabled) {
 			this.buildTemplatesInput();
 		}

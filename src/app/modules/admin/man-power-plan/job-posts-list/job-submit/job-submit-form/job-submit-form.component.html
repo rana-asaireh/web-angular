@@ -460,7 +460,7 @@
 		*ngIf="isFullDetails && visibilityFormStatus?.stages"
 		class="w-100"
 		[form]="form"
-		[stageClone]="formInitialValue?.stages_clone"
+		[stageClone]="formInitialValue?.stages_clone || []"
 		[stageList]="stageList"
 		[stageTemplate]="stageTemplateId"
 		[numberOfApplications]="numberOfApplications"

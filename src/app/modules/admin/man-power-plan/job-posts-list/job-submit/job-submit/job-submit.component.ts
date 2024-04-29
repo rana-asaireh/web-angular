@@ -211,7 +211,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(
 					(response: JobPostGETModel) => {
-						console.log('test response');
 						this.jobPost = response;
 						this.loadJobTemplateFields({ jobExtraFieldsList });
 
