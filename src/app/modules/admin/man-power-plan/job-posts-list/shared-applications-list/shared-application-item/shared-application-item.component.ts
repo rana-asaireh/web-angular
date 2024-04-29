@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { Applicant, JobSeeker } from '@shared/models/applicant';
+import { JobSeeker, sharedApplicant } from '@shared/models/applicant';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisition/services/talent-acquisition.service';
-import { StageAction } from '@shared/models/stages.model';
 import { Evaluation } from '@shared/models/evaluation.model';
 import { TranslateService } from '@ngx-translate/core';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
@@ -11,7 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
-import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
+import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
 import { Router } from '@angular/router';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -22,7 +21,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./shared-application-item.component.scss'],
 })
 export class SharedApplicationItemComponent implements OnInit {
-	@Input() application: Applicant | null = null;
+	@Input() application: sharedApplicant | null = null;
 	@Input() evaluationFormLayoutContent = '';
 	@Output() applicationUpdated = new EventEmitter<any>();
 	websiteSettings: WebsiteSettings | undefined;
@@ -63,12 +62,10 @@ export class SharedApplicationItemComponent implements OnInit {
 		this.language = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
-		// check if current stage contain profile approval action to show action buttons
-		this.isActionButtonsShown = this.application?.current_stage?.actions?.some(
-			(currentStageAction: StageAction) => {
-				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;
-			},
-		);
+		if (this.application) {
+			this.isActionButtonsShown =
+				this.application?.current_stage?.stage === this.application?.shared_status?.stage?._id;
+		}
 		this.getSharedWithHiringManagerArray();
 	}
 
