@@ -70,13 +70,14 @@
 					*ngIf="!isAuthenticationPage"
 					label="login.login"
 					classes="btn-primary"
-					[ngClass]="[isAuthenticationPage || isSignupPage ? '' : 'mr-2']"
+					[ngClass]="[isSignupPage ? 'mx-2' : '']"
 					routerLink="/auth"
 				>
 				</hyr-button>
 				<hyr-button
 					label="login.sign_up"
 					classes="btn-primary"
+					class="mx-2"
 					*ngIf="!isSignupPage"
 					routerLink="/auth/jobseeker/signup"
 				>
