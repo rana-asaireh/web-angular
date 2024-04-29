@@ -1,6 +1,6 @@
 <form (ngSubmit)="onSubmit()" [formGroup]="formGroup">
-	<div class="mx-n3 pb-4 pt-0 text-left">
-		<div class="mb-3">
+	<div class="mx-n3 pb-4 pt-0 text-left position-relative primary-scrollbar">
+		<div class="border-bottom">
 			<div class="d-flex p-15 justify-content-between align-items-center px-3 py-4 pb-3">
 				<h5 class="my-0">{{ 'settings.email_templates.template_editor' | translate }}</h5>
 				<hyr-form-input [input]="alertEnabled" [form]="formGroup"></hyr-form-input>
@@ -31,7 +31,9 @@
 					></hyr-dynamic-input-painter>
 				</div>
 			</div>
-			<p class="text-heading fs-14 border-top px-3 pt-4">
+		</div>
+		<div class="border-bottom px-3 py-3 mb-3 variables-container position-sticky bg-white overflow-auto">
+			<p class="text-heading fs-14">
 				{{
 					(alertType === ALERT_TYPE.NOTIFICATION
 						? 'settings.notification_templates.template_editor_hint'
@@ -39,9 +41,9 @@
 					) | translate
 				}}
 			</p>
-			<div class="border-bottom px-3 pb-3">
+			<div class="d-flex flex-wrap row-gap-1 mx-n1">
 				<div
-					class="d-inline-block text-heading rounded py-2 pt-sm-0 pr-2 fs-13"
+					class="d-inline-block text-heading rounded px-1 fs-13"
 					*ngFor="let variable of emailTemplateVariables"
 				>
 					<hyr-copy
