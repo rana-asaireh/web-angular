@@ -69,6 +69,7 @@ export interface Interviewer {
 	evaluation_form?: EvaluationFormGetModel;
 	interviewer: Admin;
 	listener: boolean;
+	refill_reasons_history?: { reason: string; date: Date }[];
 }
 
 export interface InterviewApprover {
