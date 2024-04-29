@@ -295,6 +295,7 @@
         "interview_platform": "منصة المقابلة",
         "interview_channel.online_interview": "مقابلة عبر الإنترنت",
         "interview_channel.face_to_face_interview": "مقابلة وجاهية",
+        "interview_channel.telephonic": "مقابلة هاتفية",
         "address_details": "تفاصيل العنوان",
         "time_zone": "المنطقة الزمنية",
         "date": "تاريخ",
@@ -783,6 +784,7 @@
         "suggested_dates":"التواريخ المقترحة",
          "request_suggested_dates_message":"هل أنت متأكد أنك تريد طلب التواريخ المقترحة؟",
          "suggested_dates_submitted_successfully": "تم إرسال التواريخ المقترحة بنجاح",
-        "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح"
+        "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح",
+        "refill_reason":"سبب إعادة التعبئة"
         }
 }

@@ -16,7 +16,7 @@
 						<ng-template #headerTemplate>
 							<div class="d-flex justify-content-between align-items-center w-100 no-gutters">
 								<span class="font-weight-bolder">{{ 'dashboard.budgeted_vacancies' | translate }}</span>
-								<div class="col-4">
+								<div class="d-block col-4">
 									<hyr-dynamic-input-painter
 										[formGroup]="formGroup"
 										[inputData]="year"
@@ -68,7 +68,7 @@
 					<ng-template #headerTemplate>
 						<div class="d-flex justify-content-between align-items-center w-100 no-gutters">
 							<span class="font-weight-bolder">{{ 'dashboard.requested_vacancies' | translate }}</span>
-							<div class="col-4 col-xl-2">
+							<div class="d-block col-4 col-xl-2">
 								<hyr-dynamic-input-painter
 									[formGroup]="formGroup"
 									[inputData]="year"
@@ -232,7 +232,7 @@
 							*ngIf="formGroup.value.selectedJobsType === 'single_jobs'"
 						>
 							<span class="mr-3">{{ 'dashboard.selected_jobs' | translate }}</span>
-							<div class="col-4 col-xl-3">
+							<div class="d-block col-4 col-xl-3">
 								<hyr-dynamic-input-painter
 									[formGroup]="formGroup"
 									[inputData]="selectedSingleJobs"

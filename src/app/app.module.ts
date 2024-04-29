@@ -2,7 +2,7 @@ import { registerLocaleData } from '@angular/common';
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import ar from '@angular/common/locales/ar';
 import en from '@angular/common/locales/en';
-import { NgModule } from '@angular/core';
+import { ErrorHandler, NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -20,6 +20,7 @@ import { LOADING_BAR_CONFIG } from '@ngx-loading-bar/core';
 import { ErrorsInterceptor } from '@shared/interceptors/errors.interceptor';
 import { CustomMissingTranslationHandler } from '@shared/services/translations/missing-translation-handler.service';
 import { DefaultParamsInterceptor } from '@shared/interceptors/default-params.interceptor';
+import { GlobalErrorHandlerService } from '@shared/services/error-handler/global-error-handler.service';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -56,7 +57,11 @@ const interceptors = [
 			defaultLanguage: 'en',
 		}),
 	],
-	providers: [{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } }, ...interceptors],
+	providers: [
+		{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } },
+		{ provide: ErrorHandler, useClass: GlobalErrorHandlerService },
+		...interceptors,
+	],
 	bootstrap: [AppComponent],
 })
 export class AppModule {

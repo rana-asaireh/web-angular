@@ -1,8 +1,8 @@
-name: master-clone-ci
+name: design-alph-ci
 
 # Run this workflow every time a new PR to repository.
 on:
-    pull_request:
+    push:
         branches:
             - design-alpha
 
@@ -33,7 +33,7 @@ jobs:
               env:
                   ECR_REGISTRY: 896854566326.dkr.ecr.us-east-1.amazonaws.com
                   ECR_REPOSITORY: master/design/web/alpha
-                  IMAGE_TAG: ${{github.event.number}}-${{ github.event.pull_request.head.sha }}
+                  IMAGE_TAG: ${{ github.sha }}
               run: |
                   # Build a docker container and
                   # push it to ECR so that it can

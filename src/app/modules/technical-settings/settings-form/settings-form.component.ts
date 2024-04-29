@@ -613,6 +613,14 @@ export class SettingsFormComponent implements OnInit {
 			hideTopLabel: true,
 		},
 	};
+	lockJobCode: DynamicInput = {
+		key: 'template_job_code_immutable',
+		label: 'technical_settings.lock_job_code',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+		},
+	};
 	canAssignRecruiter: DynamicInput = {
 		key: 'can_assign_recruiter',
 		label: 'technical_settings.can_assign_recruiter',
@@ -1431,6 +1439,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.company_domain = websiteSettings?.company_domain || [];
 			formValue.user_domain_restriction = websiteSettings?.user_domain_restriction || [];
 			formValue.filter_by_org = websiteSettings.filter_by_org;
+			formValue.template_job_code_immutable = websiteSettings.template_job_code_immutable;
 			formValue.can_assign_recruiter = websiteSettings.can_assign_recruiter;
 			formValue.acceptance_reason_required = websiteSettings.acceptance_reason_required;
 			formValue.profile_action_automated = websiteSettings.profile_action_automated;
@@ -1789,6 +1798,7 @@ export class SettingsFormComponent implements OnInit {
 						return domain.label;
 					}),
 				filter_by_org: this.formGroup.value.filter_by_org,
+				template_job_code_immutable: this.formGroup.value.template_job_code_immutable,
 				acceptance_reason_required: this.formGroup.value.acceptance_reason_required,
 				profile_action_automated: this.formGroup.value.profile_action_automated,
 				can_recruiter_accept_interview: this.formGroup.value.can_recruiter_accept_interview || false,

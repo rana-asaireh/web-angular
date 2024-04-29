@@ -18,17 +18,11 @@
 		[withH100]="true"
 		[showHeader]="false"
 		class="flex-grow-1"
-		*ngIf="canShowAddSurveysButton()"
+		[withPadding]="false"
+		*ngIf="isCanShowAddSurveysButton"
 	>
 		<ng-template #itemTemplate>
-			<hyr-button
-				[label]="'talent_acquisition.add_surveys' | translate"
-				(clicked)="openAddSurveyModal()"
-				type="btn-secondary"
-				*ngIf="editableMode && canDoActionOnJobApplication"
-			>
-			</hyr-button>
-			<div class="mb-3 pt-4 overflow-auto">
+			<div class="overflow-auto h-100">
 				<hyr-survey-table
 					[applicationId]="application._id"
 					[addSurveyClicked]="addSurveyClicked"
@@ -189,7 +183,7 @@
 									? enableInterviewEditMode()
 									: inviteToInterview()
 							"
-							[disabled]="inviteBtnDisabled"
+							[disabled]="isLoading || inviteBtnDisabled"
 							[label]="
 								(activeInterview && !interviewActionFromEditMode && canDoActionOnJobApplication) ||
 								hasActiveInterview
@@ -227,6 +221,14 @@
 								editableMode &&
 								canDoActionOnJobApplication
 							"
+							[disabled]="isLoading"
+						>
+						</hyr-button>
+						<hyr-button
+							[label]="'talent_acquisition.add_surveys' | translate"
+							(clicked)="openAddSurveyModal()"
+							size="btn-lg"
+							*ngIf="editableMode && canDoActionOnJobApplication && isCanShowAddSurveysButton"
 							[disabled]="isLoading"
 						>
 						</hyr-button>

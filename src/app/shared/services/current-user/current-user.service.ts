@@ -18,6 +18,15 @@ import {
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
+import { environment } from 'src/environments/environment';
+import { DataLayer } from '@shared/models/tags-manager-data-layer';
+
+declare global {
+	interface Window {
+		dataLayer: DataLayer[];
+	}
+}
 @Injectable({
 	providedIn: 'root',
 })
@@ -42,7 +51,9 @@ export class CurrentUserService {
 		private injector: Injector,
 		private http: HttpClient,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
-	) {}
+	) {
+		window.dataLayer = window.dataLayer || [];
+	}
 
 	switchPreferredLanguage(lang: string): void {
 		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
@@ -212,6 +223,7 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
+		this.addUserDataToDataLayer();
 	}
 
 	// clear user data and session from localStorage
@@ -283,6 +295,7 @@ export class CurrentUserService {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
 		localStorage.removeItem('lastActivityTime');
+		this.removeUserDataFromDataLayer();
 	}
 
 	logoutAndRedirect(): void {
@@ -312,7 +325,10 @@ export class CurrentUserService {
 					if (switchToClassicUi) {
 						return 'admin/dashboard';
 					}
-					return 'admin/dashboard/job-analytics';
+
+					return this.haveDashboardAnalyticsPermissions()
+						? 'admin/dashboard/job-analytics'
+						: 'admin/dashboard/job-requisitions';
 				} else if (
 					this.hasFixedRole(FIXED_ROLES.hiring_manager.key) &&
 					!this.hasFixedRole(FIXED_ROLES.recruiter.key)
@@ -346,11 +362,15 @@ export class CurrentUserService {
 				if (this.isProfileCompleted()) {
 					return 'job-seeker/profile';
 				} else {
+					//TODO:: to be removed later
+					const path = switchToClassicUi ? 'job-seeker/' : 'auth/';
 					if (this.getRegistrationForm()) {
-						return this.showDynamicRegistrationForm() ? 'auth/job-seeker' : 'auth/complete-registration';
+						return this.showDynamicRegistrationForm()
+							? (switchToClassicUi ? '' : path) + 'job-seeker'
+							: path + 'complete-registration';
 					} else {
 						// show registration forms list to select from in case upload CV
-						return 'auth/registration-forms-list';
+						return path + 'registration-forms-list';
 					}
 				}
 			case USER_TYPES.AGENCY:
@@ -526,5 +546,44 @@ export class CurrentUserService {
 
 	haveDashboardRequisitionPermissions(): boolean {
 		return Object.values(this.getUserDashboardRequistionPermissions()).some(permission => permission);
+	}
+
+	public pushDataLayer(dataLayer: DataLayer) {
+		const userData = this.getUserData()?.user;
+		window.dataLayer.push({
+			gaProfileId: environment.googleAnalyticsId,
+			user_id: userData?.email,
+			user_email: userData?.email,
+			date_of_birth: userData?.date_of_birth,
+			driving_license: userData?.driving_license,
+			mobile_number: userData?.mobile_number,
+			name: userData?.full_name,
+			...dataLayer,
+		});
+	}
+
+	addUserDataToDataLayer(): void {
+		this.pushDataLayer({
+			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
+		});
+	}
+
+	initializeUserDataForDataLayer(): void {
+		this.pushDataLayer({
+			event: GOOGLE_TAGS_EVENTS.USER_INITIALIZATION,
+		});
+	}
+
+	// TODO: Check session control variable
+	private removeUserDataFromDataLayer(): void {
+		this.pushDataLayer({
+			event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
+			user_email: null,
+			date_of_birth: null,
+			driving_license: null,
+			mobile_number: null,
+			name: null,
+			user_id: null,
+		});
 	}
 }

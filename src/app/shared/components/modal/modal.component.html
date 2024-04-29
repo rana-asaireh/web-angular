@@ -2,12 +2,10 @@
 	<ng-template #itemTemplate>
 		<div class="text-break" [innerHTML]="body | safeHtml"></div>
 		<form [formGroup]="formGroup" *ngIf="type === modalTypes.FORM && inputs?.length" class="text-left">
-			<hyr-dynamic-input-painter
-				*ngFor="let dynamicInput of inputs"
-				[formGroup]="formGroup"
-				[inputData]="dynamicInput"
-			>
-			</hyr-dynamic-input-painter>
+			<div *ngFor="let dynamicInput of inputs; let last = last" class="w-100" [ngClass]="[!last ? 'mb-3' : '']">
+				<hyr-dynamic-input-painter [formGroup]="formGroup" [inputData]="dynamicInput">
+				</hyr-dynamic-input-painter>
+			</div>
 		</form>
 	</ng-template>
 </hyr-modal-wrapper>

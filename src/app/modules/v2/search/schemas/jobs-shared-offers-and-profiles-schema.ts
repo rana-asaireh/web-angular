@@ -60,8 +60,11 @@ export const getJobsSharedOffersOrProfilesSchema = ({
 					label: 'status',
 					type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 					options: Object.entries(SHARED_ITEM_STATUS)
-						.filter((_: [string, number], value: number) => {
-							return value !== SHARED_ITEM_STATUS.WAITING;
+						.filter(([_, value]: [string, number]) => {
+							if (isSharedProfile) {
+								return value !== SHARED_ITEM_STATUS.WAITING;
+							}
+							return value !== SHARED_ITEM_STATUS.WAITING && value !== SHARED_ITEM_STATUS.SKIPPED;
 						})
 						.map(([key, value]: [string, number]) => {
 							return {

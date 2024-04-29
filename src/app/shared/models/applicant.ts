@@ -100,7 +100,7 @@ export interface JobSeeker {
 	preferred_currency?: Currency;
 	home_address?: string;
 	custom_fields?: any;
-	country_of_issue: Item;
+	country_of_issue: Item[];
 	uploaded_by: UploadedBy;
 	blacklisted: boolean;
 }

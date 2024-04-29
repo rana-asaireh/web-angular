@@ -293,6 +293,7 @@
         "interview_platform": "Interview Platform",
         "interview_channel.online_interview": "Online interview",
         "interview_channel.face_to_face_interview": "Face To Face Interview",
+        "interview_channel.telephonic": "Telephonic Interview",
         "address_details": "Address details",
         "time_zone": "Time zone",
         "date": "Date",
@@ -789,6 +790,7 @@
         "suggested_dates":"Suggested Dates",
         "request_suggested_dates_message":"Are you sure you want to request a suggested dates?",
         "suggested_dates_submitted_successfully": "Suggested dates submitted successfully",
-        "suggested_dates_request_message":"The interviewer requested for suggested dates successfully"
+        "suggested_dates_request_message":"The interviewer requested for suggested dates successfully",
+        "refill_reason":"Refill Reason"
     }
 }

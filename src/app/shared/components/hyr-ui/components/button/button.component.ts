@@ -1,5 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { buttonBlockOn, buttonSize, buttonType, iconPosition } from '@shared/models/button.model';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 @Component({
 	selector: 'hyr-button',
 	templateUrl: './button.component.html',
@@ -23,9 +27,20 @@ export class ButtonComponent {
 	@Input() iconPosition: iconPosition = 'left';
 	@Output() clicked = new EventEmitter();
 
-	constructor() {}
-
+	constructor(
+		private router: Router,
+		private translateService: TranslateService,
+		private currentUserService: CurrentUserService,
+	) {}
 	onClick = (event: any) => {
 		this.clicked.emit(event);
+		this.currentUserService.pushDataLayer({
+			event: this.label + GOOGLE_TAGS_EVENTS.USER_CLICK,
+		});
+		this.currentUserService.pushDataLayer({
+			event: 'buttonClick',
+			button_label: this.translateService.instant(this.label || this.icon),
+			page_url: this.router.url,
+		});
 	};
 }

@@ -57,6 +57,7 @@ export class AddRecruiterModalComponent implements OnInit {
 		title: 'man_power_plan.add_recruiters_to_this_job',
 		isCloseButtonShown: false,
 		isSubmitButtonShown: false,
+		withPadding: false,
 	};
 	currentUserLanguage = '';
 	isLoading = false;
