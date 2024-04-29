@@ -203,45 +203,18 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				// if id passed, then we are editing job post
 				this.salaryScaleLevels = salaryScaleStructure;
 				if (!this.id) {
+					console.log('test');
 					this.isLoading = false;
-					this.loadJobTemplateFields();
+					this.loadJobTemplateFields({ jobExtraFieldsList: undefined });
 					return;
 				}
 				// here we need to load job post data
 				this.jobPostSubmitService.getJobPost(this.id).subscribe(
 					(response: JobPostGETModel) => {
+						console.log('test response');
 						this.jobPost = response;
-						this.loadJobTemplateFields();
-						this.translations = response.translations || {};
-						this.isFullDetails =
-							!!response.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
-						this.isDisabled = !!(
-							this.currentUserService.isHiringManager() &&
-							!this.currentUserService.isSuperAdmin() &&
-							!this.currentUserService.isSiteEmployer() &&
-							!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-							(!this.websiteSettings?.edit_job_on_request ||
-								this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
-							this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
-							((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
-								!this.currentUserService.isRecruiter()) ||
-								this.requestJob ||
-								(!this.isPublish && this.jobPost?.latest_status))
-						);
-						this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
-						this.jobHiringManagers = response.basic_details.hiring_managers;
-						this.jobApprovers = response.basic_details.approvers;
-						this.numberOfApplications = response.applicants_count;
-						if (this.isFullDetails) {
-							if (response?.job_extra_fields?.length) {
-								this.fillExtraFieldsValuesFromResponse(
-									jobExtraFieldsList.docs,
-									response?.job_extra_fields,
-								);
-							} else {
-								this.jobExtraFields = jobExtraFieldsList?.docs || [];
-							}
-						}
+						this.loadJobTemplateFields({ jobExtraFieldsList });
+
 						if (response?.basic_details?.org_structure?._id) {
 							this.orgStructureService
 								.getItem(response?.basic_details?.org_structure?._id, true)
@@ -263,8 +236,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 										this.isLoading = false;
 									},
 								);
-						} else {
-							this.loadFormInitialValue();
 						}
 
 						this.isHiringManagerComment = !!response.comment;
@@ -940,7 +911,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			this.selectedInviewsData,
 		);
 	}
-	loadJobTemplateFields(): void {
+	loadJobTemplateFields({ jobExtraFieldsList }: { jobExtraFieldsList?: JobExtraFieldsList }): void {
 		this.visibilityFormStatusType =
 			(this.jobPost?.suggested_by?._id &&
 				!this.jobPost?.created_by?._id &&
@@ -953,6 +924,39 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 			.getListOfIncludedAndExcludedJobFieldsTemplate({ type: this.visibilityFormStatusType })
 			.subscribe(data => {
 				this.visibilityFormStatus = data;
+				this.loadFormInitialValue();
+				if (jobExtraFieldsList !== undefined) {
+					this.translations = this.jobPost.translations || {};
+					this.isFullDetails =
+						!!this.jobPost.extra_details || this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
+					this.isDisabled = !!(
+						this.currentUserService.isHiringManager() &&
+						!this.currentUserService.isSuperAdmin() &&
+						!this.currentUserService.isSiteEmployer() &&
+						!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+						(!this.websiteSettings?.edit_job_on_request ||
+							this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
+						this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
+						((this.jobPostSubmitService.isEditOnBudgetedVacancies &&
+							!this.currentUserService.isRecruiter()) ||
+							this.requestJob ||
+							(!this.isPublish && this.jobPost?.latest_status))
+					);
+					this.isPublish = this.activatedRoute?.snapshot?.queryParams?.publish === 'true';
+					this.jobHiringManagers = this.jobPost.basic_details.hiring_managers;
+					this.jobApprovers = this.jobPost.basic_details.approvers;
+					this.numberOfApplications = this.jobPost.applicants_count;
+					if (this.isFullDetails) {
+						if (this.jobPost?.job_extra_fields?.length) {
+							this.fillExtraFieldsValuesFromResponse(
+								jobExtraFieldsList.docs,
+								this.jobPost?.job_extra_fields,
+							);
+						} else {
+							this.jobExtraFields = jobExtraFieldsList?.docs || [];
+						}
+					}
+				}
 			});
 	}
 

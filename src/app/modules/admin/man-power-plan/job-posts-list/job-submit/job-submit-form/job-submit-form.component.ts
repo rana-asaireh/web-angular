@@ -1655,9 +1655,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				schema: this.registrationFormsDropdown,
 			});
 
-			this.form.patchValue({
-				...this.formInitialValue,
-			});
+			// this.form.patchValue({
+			// 	...this.formInitialValue,
+			// });
 		}
 		if (this.jobPost) {
 			const jobType = this.jobPost.extra_details?.job_type;
@@ -1736,7 +1736,12 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			this.fillOrgStructValues(changes?.formInitialValue?.currentValue?.orgStructure);
 		}
 
-		if (changes.formInitialValue?.currentValue && changes.jobHiringManagers?.currentValue) {
+		if (changes.formInitialValue?.currentValue) {
+			this.ref.detectChanges();
+			this.form.patchValue({
+				...this.formInitialValue,
+				job_template: this.formInitialValue?.job_template?._id,
+			});
 			this.form.patchValue({
 				isGenderVisible: this.formInitialValue.hiddenFields?.gender,
 				isMaritalStatusVisible: this.formInitialValue.hiddenFields?.marital_status,
@@ -1794,9 +1799,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			if (!this.jobPost?.extra_details?.targeted_date_internal_hiring) {
 				this.formInitialValue = { ...this.formInitialValue, convertToBePublicDate: null };
 			}
-			this.form.patchValue({
-				...this.formInitialValue,
-			});
 
 			[...this.jobPostFieldService.dropdownFields, ...this.jobPostFieldService.tagsFields].forEach(fieldName => {
 				const fieldObject = this.getExtraDetailsFieldSchema(fieldName);
@@ -1911,9 +1913,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		}
 
 		this.formatConvertToPublicDate();
-		setTimeout(() => {
-			this.form.patchValue({ ...this.formInitialValue });
-		});
 	}
 	checkIfCantEditBeforePublish(): boolean {
 		return (
@@ -1975,6 +1974,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	assignTemplateOrgStructure(template: JobTemplate): void {
+		if (!this.visibilityFormStatus?.org_structure) {
+			return;
+		}
 		this.updateOrgStructureRelatedData({ id: template.org_structure }, true).subscribe(() => {
 			this.ref.detectChanges();
 			const orgStructureLevels = this.selectedOrgStructure?.levels.reduce((acc: any, current, index) => {
@@ -3205,21 +3207,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 
 	setJobRequestEndDateValidators(enabled: boolean): void {
 		if (enabled) {
-			this.form.controls.jobRequestStartDate.setValidators(Validators.required);
-			this.form.controls.jobRequestStartDate.updateValueAndValidity();
-			this.form.controls.jobRequestEndDate.setValidators([Validators.required]);
+			this.form.controls.jobRequestStartDate?.setValidators(Validators.required);
+			this.form.controls.jobRequestStartDate?.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate?.setValidators([Validators.required]);
 			const minDate = fromNgbDateToDate(
 				this.form.controls.jobRequestStartDate.value || generateDateObject(new Date(), true),
 			);
 			minDate.setDate(minDate.getDate() + 1);
 			this.changeValidationMinOnSchema(this.jobRequestEndDateSchema, minDate);
-			this.form.controls.jobRequestEndDate.markAsTouched();
-			this.form.controls.jobRequestEndDate.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate?.markAsTouched();
+			this.form.controls.jobRequestEndDate?.updateValueAndValidity();
 		} else {
-			this.form.controls.jobRequestStartDate.clearValidators();
-			this.form.controls.jobRequestStartDate.updateValueAndValidity();
-			this.form.controls.jobRequestEndDate.clearValidators();
-			this.form.controls.jobRequestEndDate.updateValueAndValidity();
+			this.form.controls.jobRequestStartDate?.clearValidators();
+			this.form.controls.jobRequestStartDate?.updateValueAndValidity();
+			this.form.controls.jobRequestEndDate?.clearValidators();
+			this.form.controls.jobRequestEndDate?.updateValueAndValidity();
 		}
 	}
 	checkboxUpdated(event: any, field: JobPostField): void {

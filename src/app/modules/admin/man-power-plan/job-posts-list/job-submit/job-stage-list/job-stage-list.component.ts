@@ -150,6 +150,7 @@ export class JobStageListComponent implements OnInit, OnChanges {
 	}
 
 	initializeForm(stagesValue: string[]): void {
+		this.ref.detectChanges();
 		this.form.patchValue({
 			[this.stagesDropdown.key]: stagesValue,
 		});

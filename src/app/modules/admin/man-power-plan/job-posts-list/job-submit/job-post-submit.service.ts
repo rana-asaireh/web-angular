@@ -318,7 +318,7 @@ export class JobPostSubmitService {
 		// create level units from group
 		const orgStructureLevels = {};
 		const orgStructureVisibilityLevels = {};
-		jobPost.basic_details?.org_structure_units?.forEach(unit => {
+		jobPost?.basic_details?.org_structure_units?.forEach(unit => {
 			orgStructureLevels[this.getLevelControlName('orgStructureLevels', unit.level)] = unit._id;
 			orgStructureVisibilityLevels[
 				this.getLevelControlName('orgStructureVisibilityLevels', unit.level)
@@ -327,7 +327,7 @@ export class JobPostSubmitService {
 
 		// create approvers form groups values
 		const approversFormGroup = {};
-		jobPost.basic_details.approvers.forEach(approver => {
+		jobPost?.basic_details?.approvers?.forEach(approver => {
 			const approverUnit = jobPost.basic_details.org_structure_units?.find(unit => unit._id === approver.unit_id);
 			const unitApprovers =
 				approversFormGroup[
@@ -343,7 +343,7 @@ export class JobPostSubmitService {
 
 		// create hiring managers form groups values
 		const hiringManagersFormGroup = {};
-		jobPost.basic_details.hiring_managers.forEach(hiringManager => {
+		jobPost?.basic_details?.hiring_managers?.forEach(hiringManager => {
 			const hiringManagerUnit = jobPost.basic_details.org_structure_units?.find(
 				unit => unit._id === hiringManager.unit_id,
 			);

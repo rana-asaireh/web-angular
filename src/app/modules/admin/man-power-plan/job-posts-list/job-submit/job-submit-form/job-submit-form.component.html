@@ -59,7 +59,10 @@
 				<div
 					class="w-100 d-md-flex flex-md-wrap mt-3 border-bottom pb-3 px-1"
 					*ngIf="
-						orgStructureLevelSchemas && orgStructureLevelSchemas.length && finishAddingBasicDetailsControls
+						orgStructureLevelSchemas &&
+						orgStructureLevelSchemas.length &&
+						finishAddingBasicDetailsControls &&
+						visibilityFormStatus?.org_structure
 					"
 				>
 					<span class="text-capitalize font-weight-bolder px-2 w-100">
@@ -191,7 +194,9 @@
 
 				<div
 					class="d-flex flex-column w-100 pb-3"
-					*ngIf="selectedOrgStructure && finishAddingBasicDetailsControls"
+					*ngIf="
+						selectedOrgStructure && finishAddingBasicDetailsControls && visibilityFormStatus?.org_structure
+					"
 				>
 					<div class="d-flex flex-column row-gap-1 mt-3 border-bottom pb-3">
 						<span class="text-capitalize font-weight-bolder px-3">
@@ -455,7 +460,7 @@
 		*ngIf="isFullDetails && visibilityFormStatus?.stages"
 		class="w-100"
 		[form]="form"
-		[stageClone]="formInitialValue?.stages_clone || []"
+		[stageClone]="formInitialValue?.stages_clone"
 		[stageList]="stageList"
 		[stageTemplate]="stageTemplateId"
 		[numberOfApplications]="numberOfApplications"
@@ -464,7 +469,6 @@
 		(stageTemplateDeleted)="deleteStageTemplate()"
 	>
 	</hyr-job-stage-list>
-
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-primary-card-wrapper
@@ -498,7 +502,11 @@
 	</hyr-primary-card-wrapper>
 
 	<!-- ------------------------------------------------------------------------------- -->
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails && inviewsDropdowns?.length" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && inviewsDropdowns?.length && visibilityFormStatus?.inviews"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder text-capitalize">
 				{{ 'inviews.choose_target_profile' | translate }}

@@ -869,7 +869,7 @@ export const apiPaths = {
 		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
 		jobFieldsTemplate: {
 			getAll: `${environment.apiPath}/job-customization-fields`,
-			getListOfIncludedAndExcludedFields: `${environment.apiPath}/job-customization-fields/modified-data`,
+			getListOfIncludedAndExcludedFields: `${environment.apiPath}/job-customization-fields/fields-visibility`,
 			updateJobTemplate: `${environment.apiPath}/job-customization-fields`,
 		},
 	},

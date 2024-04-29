@@ -192,7 +192,7 @@
 					<ng-template #bodyTemplate>
 						<div>
 							<div class="mb-2 text-success font-weight-bolder">
-								{{ numberOfVacanciesStillOpen }}
+								{{ numberOfVacanciesStillOpen || 0 }}
 							</div>
 							<div class="text-color">
 								{{ 'man_power_plan.vacancies_still_open' | translate }}
