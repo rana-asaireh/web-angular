@@ -109,6 +109,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 				// this when there is no aggregations in ElasticResponse
 				if (!this.searchData?.aggregations && !filterInput.dataSource) {
 					this.filtersV2Service.fillFilterAnswers(filterInput, this.route);
+					this.checkIfSectionShouldBeExpandedOnMobile({ filterInput });
 					return;
 				} else if (filterInput.dataSource) {
 					this.loadingUnElasticData('', filterInput, filterInput?.dataSource);

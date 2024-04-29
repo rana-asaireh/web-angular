@@ -123,6 +123,7 @@
         "currency_exchange_url": "رابط خدمة تبادل العملات",
         "currency_exchange_key": "مفتاح خدمة تبادل العملات",
         "filter_by_org_structure": "الفلترة حسب الهيكل التنظيمي",
+        "lock_job_code": "قفل رمز الوظيفة",
         "can_assign_recruiter": "يمكن للموافق إعادة تعيين مسؤول تؤظيف إلى الوظيفة",
         "default_language": "اللغة الافتراضية",
         "mfa_enable": "تفعيل المصادقة متعددة العوامل",

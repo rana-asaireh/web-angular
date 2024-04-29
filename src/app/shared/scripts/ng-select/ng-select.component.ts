@@ -543,6 +543,7 @@ export class NgSelectComponent implements OnDestroy, OnChanges, OnInit, AfterVie
 			return;
 		}
 		if (this.isWithCancelSelectedItemConfirmation) {
+			this.isOpen = false;
 			const modalReference = this.modalService.open(ModalComponent);
 			modalReference.componentInstance.header = 'others.cancel';
 			modalReference.componentInstance.body = this.translateService.instant(this.cancelConfirmationMessage);

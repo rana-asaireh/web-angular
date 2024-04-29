@@ -1601,6 +1601,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 					yearsOfExperienceFrom: template.years_of_experience_from,
 					yearsOfExperienceTo: template.years_of_experience_to,
 				});
+				if (this.websiteSettings?.template_job_code_immutable) {
+					this.form?.controls?.job_code?.disable();
+				}
 				const orgExists = this.orgStructure.options?.some(option => option.key === template.org_structure);
 				if (orgExists || !template.org_structure) {
 					this.assignTemplateOrgStructure(template);
@@ -1723,6 +1726,9 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 						},
 					},
 				};
+				if (this.websiteSettings?.template_job_code_immutable) {
+					this.form?.controls?.job_code?.disable();
+				}
 			}
 			if (this.formInitialValue?.jobExpiryDate) {
 				const jobExpiryDate: Date = fromNgbDateToDate(this.formInitialValue.jobExpiryDate);

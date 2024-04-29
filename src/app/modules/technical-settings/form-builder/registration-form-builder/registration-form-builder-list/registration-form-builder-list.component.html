@@ -27,62 +27,72 @@
 					<h5 class="fs-16 text-uppercase" *ngIf="index === 1">
 						{{ 'settings.form_builder.selected' | translate }}
 					</h5>
-					<div
-						[dndDropzone]
-						dndEffectAllowed="move"
-						(dndDrop)="dropInListColumn({ event: $event, list: form })"
-						class="template-wrapper bg-body p-3 custom-scroll-bar border"
-					>
-						<div dndPlaceholderRef class="dnd-placeholder"></div>
-						<div
-							*ngFor="let item of form; let index = index"
-							[dndDisableDragIf]="item?.deleted || !!item?.career_fair"
-							[dndDraggable]="item"
-							dndEffectAllowed="move"
-							(dndMoved)="
-								moveItem({
-									item: item,
-									list: form,
-									effect: 'move',
-									action: item.selected ? 'deselect' : 'select'
-								})
-							"
-							class="d-flex flex-column flex-md-row justify-content-between border primary-radius mb-2 p-3 w-100 bg-white registration-form-card"
-						>
-							<div
-								class="d-flex text-black-50 col-md-8 px-0 align-items-center"
-								[ngClass]="{ 'cursor-move': !item?.deleted }"
-							>
-								<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">{{ item?.name }}</h6>
-								<span class="fs-12 mb-3" *ngIf="item?.career_fair">* Career Fair</span>
+					<hyr-scrollable-container-wrapper [withPadding]="false">
+						<ng-template #itemTemplate>
+							<div class="registration-form-builder-container">
+								<div
+									[dndDropzone]
+									dndEffectAllowed="move"
+									(dndDrop)="dropInListColumn({ event: $event, list: form })"
+									class="template-wrapper bg-body p-3 custom-scroll-bar border"
+								>
+									<div dndPlaceholderRef class="dnd-placeholder"></div>
+									<div
+										*ngFor="let item of form; let index = index"
+										[dndDisableDragIf]="item?.deleted || !!item?.career_fair"
+										[dndDraggable]="item"
+										dndEffectAllowed="move"
+										(dndMoved)="
+											moveItem({
+												item: item,
+												list: form,
+												effect: 'move',
+												action: item.selected ? 'deselect' : 'select'
+											})
+										"
+										class="d-flex flex-column flex-md-row justify-content-between border primary-radius mb-2 p-3 w-100 bg-white registration-form-card"
+									>
+										<div
+											class="d-flex text-black-50 col-md-8 px-0 align-items-center"
+											[ngClass]="{ 'cursor-move': !item?.deleted }"
+										>
+											<h6 class="d-flex align-items-center font-weight-bold mx-1 mb-0">
+												{{ item?.name }}
+											</h6>
+											<span class="fs-12 mb-3" *ngIf="item?.career_fair">* Career Fair</span>
+										</div>
+										<div class="d-flex justify-content-end gap-1 w-100">
+											<hyr-button
+												type="btn-outline-primary"
+												icon="ri-pencil-fill"
+												*ngIf="canEdit && !item?.deleted"
+												[routerLink]="'update/' + item._id"
+											></hyr-button>
+											<hyr-button
+												icon="ri-file-copy-line"
+												(clicked)="copyRegistrationForm(item._id)"
+												*ngIf="canCreate && !item?.deleted && !item?.career_fair"
+											></hyr-button>
+											<hyr-button
+												[icon]="item?.deleted ? 'ri-history-line' : 'ri-delete-bin-line'"
+												[type]="!item?.deleted ? 'btn-outline-danger' : 'btn-primary'"
+												(clicked)="deleteOrRestoreRegistrationForm(item)"
+												*ngIf="(canDelete && !item.selected) || (canDelete && item?.deleted)"
+											></hyr-button>
+										</div>
+									</div>
+									<div
+										*ngIf="!form.length"
+										class="d-flex justify-content-center align-items-center no-results-msg"
+									>
+										<h5 class="text-center text-black-50">
+											{{ 'others.no_results_found' | translate }}
+										</h5>
+									</div>
+								</div>
 							</div>
-							<div class="d-flex justify-content-end gap-1 w-100">
-								<hyr-button
-									type="btn-outline-primary"
-									icon="ri-pencil-fill"
-									*ngIf="canEdit && !item?.deleted"
-									[routerLink]="'update/' + item._id"
-								></hyr-button>
-								<hyr-button
-									icon="ri-file-copy-line"
-									(clicked)="copyRegistrationForm(item._id)"
-									*ngIf="canCreate && !item?.deleted && !item?.career_fair"
-								></hyr-button>
-								<hyr-button
-									[icon]="item?.deleted ? 'ri-history-line' : 'ri-delete-bin-line'"
-									[type]="!item?.deleted ? 'btn-outline-danger' : 'btn-primary'"
-									(clicked)="deleteOrRestoreRegistrationForm(item)"
-									*ngIf="(canDelete && !item.selected) || (canDelete && item?.deleted)"
-								></hyr-button>
-							</div>
-						</div>
-						<div
-							*ngIf="!form.length"
-							class="d-flex justify-content-center align-items-center no-results-msg"
-						>
-							<h5 class="text-center text-black-50">{{ 'others.no_results_found' | translate }}</h5>
-						</div>
-					</div>
+						</ng-template>
+					</hyr-scrollable-container-wrapper>
 				</section>
 			</div>
 		</ng-template>
