@@ -974,6 +974,7 @@
         "failed_to_load_form": "Failed to load form"
     },
     "org_structure": {
+        "are_you_sure_you_want_to_update" : "Are you sure you want to update? Please note that deleting levels will also delete associated units",
         "select_type_of_org": "Select Type Of Organization",
         "project_based_structure": "Org Structure List",
         "create_new_org_structure": "Create New Organization Structure",

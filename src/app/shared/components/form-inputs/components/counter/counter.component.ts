@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { InputBase } from '../../input-base';
 @Component({
@@ -28,6 +28,16 @@ export class CounterComponent implements OnInit, OnChanges {
 		};
 	}
 
+	ngOnInit(): void {
+		this.counterValue = this.input?.value ? this.input?.value : 0;
+	}
+
+	ngOnChanges(changes: SimpleChanges): void {
+		if (changes.input.currentValue) {
+			this.counterValue = this.input.value || 0;
+		}
+	}
+
 	increment(): void {
 		this.counterValue++;
 		this.inputIncremented.emit();
@@ -43,10 +53,4 @@ export class CounterComponent implements OnInit, OnChanges {
 			this.inputDecremented.emit();
 		}
 	}
-
-	ngOnInit(): void {
-		this.counterValue = this.input?.value ? this.input?.value : 0;
-	}
-
-	ngOnChanges(): void {}
 }
