@@ -203,7 +203,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				// if id passed, then we are editing job post
 				this.salaryScaleLevels = salaryScaleStructure;
 				if (!this.id) {
-					console.log('test');
 					this.isLoading = false;
 					this.loadJobTemplateFields({ jobExtraFieldsList: undefined });
 					return;
@@ -289,7 +288,6 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		if (this.form.valid && this.allNominatedCandidatesEmailsUnique()) {
-			console.log(this.form);
 			const formData = this.form.getRawValue();
 			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
 				formData.internalHiring = 'both';
