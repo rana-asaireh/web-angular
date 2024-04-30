@@ -5,10 +5,9 @@ import { TranslateService } from '@ngx-translate/core';
 import { AcceptProfileModalComponent } from '@shared/components/accept-profile-modal/accept-profile-modal.component';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
-import { PROFILE_SHARE_STATUS, STAGE_ACTIONS } from '@shared/constants/stages';
+import { PROFILE_SHARE_STATUS } from '@shared/constants/stages';
 import { LANGUAGE } from '@shared/constants/website-settings';
-import { Applicant, JobSeeker, sharedApplication } from '@shared/models/applicant';
-import { StageAction } from '@shared/models/stages.model';
+import { JobSeeker, sharedApplicant, sharedApplication } from '@shared/models/applicant';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FullNamePipe } from '@shared/pipes/full-name.pipe';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -21,7 +20,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 	styleUrls: ['./shared-profile-header-v2.component.scss'],
 })
 export class SharedProfileHeaderV2Component implements OnInit {
-	@Input() sharedApplication!: Applicant;
+	@Input() sharedApplication!: sharedApplicant;
 	@Input() currentLang = LANGUAGE.EN;
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() applicationUpdated = new EventEmitter();
@@ -58,11 +57,8 @@ export class SharedProfileHeaderV2Component implements OnInit {
 	ngOnInit(): void {
 		this.isApproveReasonRequired = this.websiteSettings.acceptance_reason_required;
 		// check if current stage contain profile approval action to show action buttons
-		this.isActionButtonsShown = this.sharedApplication?.current_stage?.actions?.some(
-			(currentStageAction: StageAction) => {
-				return currentStageAction.name === STAGE_ACTIONS.PROFILE_APPROVAL;
-			},
-		);
+		this.isActionButtonsShown =
+			this.sharedApplication?.current_stage?.stage === this.sharedApplication.shared_status?.stage?._id;
 		this.getSharedWithHiringManagerArray();
 	}
 

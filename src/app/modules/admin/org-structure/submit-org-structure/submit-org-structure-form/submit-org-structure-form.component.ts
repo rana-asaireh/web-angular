@@ -12,6 +12,8 @@ import { LogoTheme, WebsiteSettings } from '@shared/models/web-site-settings.mod
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 import { IMAGE_EXTENSIONS, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-submit-org-structure-form',
@@ -76,6 +78,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private translate: TranslateService,
 		private websiteSettingService: WebsiteSettingsService,
+		public modalService: NgbModal,
 	) {}
 
 	ngOnInit(): void {
@@ -127,6 +130,7 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			});
 
 			this.formGroup.controls.orgLevelsCounter.patchValue(this.levels.length);
+			this.orgLevelsCounter = { ...this.orgLevelsCounter, value: this.levels.length };
 			this.levels.patchValue(this.orgItemDetails.levels);
 		}
 		this.logoData = this.orgItemDetails.logo;
@@ -155,17 +159,39 @@ export class SubmitOrgStructureFormComponent implements OnInit, OnChanges {
 			});
 			return;
 		}
-		if (this.formGroup.valid) {
-			this.formGroup.value.levels.map((level: any, index: number) => {
-				level.order = index + 1;
-				if (this.action === 'update') {
-					level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]?._id;
+		if (
+			this.formGroup.valid &&
+			this.action !== 'create' &&
+			this.orgItemDetails.levels.length > this.formGroup.value.levels?.length
+		) {
+			const modal = this.modalService.open(ModalComponent, { centered: true });
+			modal.componentInstance.body = this.translate.instant(
+				'settings.org_structure.are_you_sure_you_want_to_update',
+			);
+			modal.componentInstance.header = 'settings.dropdown_values.update';
+			modal.componentInstance.confirmationType = 'submit';
+			modal.componentInstance.submitLabel = 'others.update';
+
+			modal.result.then(result => {
+				if (result) {
+					this.submitForm();
 				}
 			});
-			this.formGroup.value.logo = this.logoData;
-			this.formGroup.value.main = false;
-			this.formSubmitted.emit(this.formGroup.value);
+		} else if (this.formGroup.valid) {
+			this.submitForm();
 		}
+	}
+
+	submitForm(): void {
+		this.formGroup.value.levels.map((level: any, index: number) => {
+			level.order = index + 1;
+			if (this.action === 'update') {
+				level.id = this.orgItemDetails.levels.filter((item: any) => item.order === index + 1)[0]?._id;
+			}
+		});
+		this.formGroup.value.logo = this.logoData;
+		this.formGroup.value.main = false;
+		this.formSubmitted.emit(this.formGroup.value);
 	}
 
 	initializeUploadLogo(patchValue: boolean = false): void {
