@@ -14,13 +14,17 @@
 				>
 				</hyr-languages-tabs>
 			</div>
-			<div class="col-md-6 py-3">
+			<div class="col-md-6 py-3" *ngIf="visibilityFormStatus?.title">
 				<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && visibilityFormStatus?.jobDescription"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<div>
 				<span class="font-weight-bolder text-capitalize">
@@ -39,7 +43,11 @@
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && visibilityFormStatus?.jobRequirements"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<div>
 				<span class="font-weight-bolder text-capitalize">

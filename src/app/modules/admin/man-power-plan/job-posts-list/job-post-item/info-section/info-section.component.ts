@@ -74,6 +74,8 @@ export class InfoSectionComponent implements OnInit, OnChanges {
 		this.numberOfVacanciesStillOpen =
 			this.jobPost?.basic_details?.number_of_vacancies - this.jobPost?.closed_vacancies <= 0
 				? 0
+				: isNaN(this.jobPost?.basic_details?.number_of_vacancies - this.jobPost?.closed_vacancies)
+				? 0
 				: this.jobPost?.basic_details?.number_of_vacancies - this.jobPost?.closed_vacancies;
 	}
 

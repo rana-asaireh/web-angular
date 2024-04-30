@@ -875,6 +875,11 @@ export const apiPaths = {
 		loginProviders: `${environment.apiPath}/service-providers/login`,
 		UsersEmailsList: `${environment.apiPath}/users/emails`,
 		systemRemainingDays: `${environment.apiPath}/technical-settings/renew`,
+		jobFieldsTemplate: {
+			getAll: `${environment.apiPath}/job-customization-fields`,
+			getListOfIncludedAndExcludedFields: `${environment.apiPath}/job-customization-fields/fields-visibility`,
+			updateJobTemplate: `${environment.apiPath}/job-customization-fields`,
+		},
 	},
 	currency: {
 		getAll: `${environment.apiPath}/currency`,

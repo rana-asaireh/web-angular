@@ -215,6 +215,11 @@
          "token_expired_time_in_minutes":"وقت انتهاء صلاحية رمز الوصول / الدقائق",
          "outlook_provider_url": "رابط الoutlook",
         "company_url_allow_list": "قائمة السماح لعناوين url الخاصة بالشركة",
-        "calculate_years_of_experience_automatically": "حساب عدد سنوات الخبرة تلقائياً"
+        "calculate_years_of_experience_automatically": "حساب عدد سنوات الخبرة تلقائياً",
+        "job_customization": "مخصص الوظائف",
+        "add_new_job_post": "إضافة وظيفة جديدة",
+        "suggest_job_post": "اقتراح وظيفة",
+        "updated_successfully": "تم التحديث بنجاح"
+
     }
 }

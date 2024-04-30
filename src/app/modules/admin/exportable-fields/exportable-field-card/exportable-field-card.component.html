@@ -7,7 +7,7 @@
 				class="d-flex align-items-center word-break-all"
 				*ngIf="field?.extra && type === JOP_APPLICATION; else predefineField"
 			>
-				{{ 'fields_list.' + field?.translations?.[lang].name | translate }}
+				{{ 'fields_list.' + field?.translations?.[lang].name | translate  }}
 			</div>
 			<div>
 				<ng-template #predefineField>
@@ -17,9 +17,9 @@
 								? 'text-truncate-lg-one-line tooltip-lg-none word-break-all'
 								: 'pointer-events-none'
 						]"
-						[ngbTooltip]="field?.translations?.[lang].name || field.name"
+						[ngbTooltip]="field?.translations?.[lang].name || field.name || field?.key"
 					>
-						{{ field?.translations?.[lang].name || field.name }}</span
+						{{ field?.translations?.[lang].name || field.name || field?.key }}</span
 					>
 				</ng-template>
 			</div>

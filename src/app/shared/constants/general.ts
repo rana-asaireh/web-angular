@@ -285,3 +285,8 @@ export const FORM_STATUS = {
 	INVALID: 'INVALID',
 	VALID: 'VALID',
 };
+
+export const JOB_CUSTOMIZATION_TYPES = {
+	'create-job': 'add_job',
+	'suggest-job': 'suggest_job',
+};

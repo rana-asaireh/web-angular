@@ -5,6 +5,8 @@ import { LandingSettingsComponent } from './landing-settings/landing-settings.co
 import { SmsSettingsComponent } from './sms-settings/sms-settings.component';
 import { LoginProvidersComponent } from './login-providers/login-providers.component';
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
+import { JobCustomizationComponent } from './job-customization/job-customization.component';
+import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
 
 const routes: Routes = [
 	{ path: 'website-settings', component: SettingsFormComponent },
@@ -16,6 +18,11 @@ const routes: Routes = [
 		loadChildren: () => import('./form-builder/form-builder.module').then(m => m.FormBuilderModule),
 	},
 	{ path: 'languages', component: SystemLanguagesComponent },
+	{
+		path: 'job-customization',
+		component: JobCustomizationWrapperComponent,
+		children: [{ path: ':id', component: JobCustomizationComponent }],
+	},
 ];
 
 @NgModule({

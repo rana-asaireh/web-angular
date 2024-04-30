@@ -1,4 +1,4 @@
-<div class="d-flex flex-wrap row-gap-2 no-gutters text-left">
+<div class="d-flex flex-wrap row-gap-2 no-gutters text-left flex-grow-all-children">
 	<hyr-primary-card-wrapper [withPadding]="false" *ngIf="finishAddingBasicDetailsControls" class="w-100">
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder"> {{ 'man_power_plan.job_information' | translate }} </span>
@@ -16,7 +16,7 @@
 					class="d-md-flex flex-md-wrap align-items-stretch mt-3 border-bottom pb-3 px-2"
 					*ngIf="finishAddingBasicDetailsControls"
 				>
-					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block">
+					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngIf="visibilityFormStatus?.job_template">
 						<hyr-form-input
 							[input]="jobTemplates"
 							[form]="form"
@@ -26,13 +26,13 @@
 							(dropdownCleared)="form.enable()"
 						></hyr-form-input>
 					</div>
-					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block">
+					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngIf="visibilityFormStatus?.job_code">
 						<hyr-form-input [input]="jobCode" [form]="form" class="mb-3"></hyr-form-input>
 					</div>
-					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block">
+					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngIf="visibilityFormStatus?.title">
 						<hyr-form-input [input]="title" [form]="form" class="mb-3"></hyr-form-input>
 					</div>
-					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block">
+					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngIf="visibilityFormStatus?.org_structure">
 						<hyr-form-input
 							[input]="orgStructure"
 							[form]="form"
@@ -42,10 +42,10 @@
 							(dropDownSearch)="orgStructureSearch($event)"
 						></hyr-form-input>
 					</div>
-					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block">
+					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngIf="visibilityFormStatus?.number_of_vacancies">
 						<hyr-form-input [input]="numberOfVacancies" [form]="form"></hyr-form-input>
 					</div>
-					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block">
+					<div class="w-100 p-2 col-lg-4 col-xxl-3 d-block" *ngIf="visibilityFormStatus?.budgeted">
 						<label class="fs-15 mb-3">
 							{{ budgeted.label | translate
 							}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13"
@@ -61,7 +61,10 @@
 				<div
 					class="w-100 d-md-flex flex-md-wrap mt-3 border-bottom pb-3 px-1"
 					*ngIf="
-						orgStructureLevelSchemas && orgStructureLevelSchemas.length && finishAddingBasicDetailsControls
+						orgStructureLevelSchemas &&
+						orgStructureLevelSchemas.length &&
+						finishAddingBasicDetailsControls &&
+						visibilityFormStatus?.org_structure
 					"
 				>
 					<span class="text-capitalize font-weight-bolder px-2 w-100">
@@ -111,7 +114,8 @@
 					*ngIf="
 						jobPostSubmitService.canEditJobRequestTimeFrame &&
 						suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB &&
-						finishAddingBasicDetailsControls
+						finishAddingBasicDetailsControls &&
+						visibilityFormStatus?.jobRequestLimited
 					"
 				>
 					<div class="d-flex flex-column w-100">
@@ -161,7 +165,8 @@
 						salaryScaleLevels.length &&
 						suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB &&
 						isFullDetails &&
-						finishAddingBasicDetailsControls
+						finishAddingBasicDetailsControls &&
+						visibilityFormStatus?.salary_scale_units
 					"
 				>
 					<span class="text-capitalize font-weight-bolder mb-2 px-2">
@@ -191,7 +196,9 @@
 
 				<div
 					class="d-flex flex-column w-100 pb-3"
-					*ngIf="selectedOrgStructure && finishAddingBasicDetailsControls"
+					*ngIf="
+						selectedOrgStructure && finishAddingBasicDetailsControls && visibilityFormStatus?.org_structure
+					"
 				>
 					<div class="d-flex flex-column row-gap-1 mt-3 border-bottom pb-3">
 						<span class="text-capitalize font-weight-bolder px-3">
@@ -243,7 +250,10 @@
 					</div>
 					<!-- ------------------------------------------------------------------------------- -->
 
-					<div class="d-flex flex-column row-gap-1 mt-3 border-bottom pb-3">
+					<div
+						class="d-flex flex-column row-gap-1 mt-3 border-bottom pb-3"
+						*ngIf="visibilityFormStatus?.approvers"
+					>
 						<span class="text-capitalize font-weight-bolder px-3">
 							{{ 'man_power_plan.approvers' | translate }}
 						</span>
@@ -294,7 +304,9 @@
 
 					<div
 						class="d-flex flex-column row-gap-1 mt-3 border-bottom pb-3"
-						*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+						*ngIf="
+							suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB && visibilityFormStatus?.org_structure
+						"
 					>
 						<span class="text-capitalize font-weight-bolder px-3">
 							{{ 'man_power_plan.recruiters_v2' | translate }}
@@ -339,7 +351,7 @@
 								class="d-flex flex-column align-items-start px-2"
 								[ngClass]="field.classes || field.groupClasses || ''"
 								*ngIf="
-									!websiteSettingsService.isHiddenField(field.key ? field.key : '') && !field.isHidden
+									field.key && !websiteSettingsService.isHiddenField(field.key ? field.key : '') && !field.isHidden && visibilityFormStatus?.[field.key]
 								"
 							>
 								<hyr-job-post-field
@@ -372,7 +384,7 @@
 		[withH100]="true"
 		[showHeader]="false"
 		[withPadding]="true"
-		*ngIf="isFullDetails"
+		*ngIf="isFullDetails && visibilityFormStatus?.visibleToJobseeker"
 		class="col-12 col-xl-6 pr-xl-2"
 	>
 		<ng-template #itemTemplate>
@@ -398,7 +410,7 @@
 		[showHeader]="false"
 		[withPadding]="true"
 		[withH100]="true"
-		*ngIf="isFullDetails && currentUserService.isDefaultSystem()"
+		*ngIf="isFullDetails && currentUserService.isDefaultSystem() && visibilityFormStatus?.internalHiring"
 		class="col-12 col-xl-6 pl-xl-2"
 	>
 		<ng-template #itemTemplate>
@@ -449,7 +461,7 @@
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-job-stage-list
-		*ngIf="isFullDetails"
+		*ngIf="isFullDetails && visibilityFormStatus?.stages"
 		class="w-100"
 		[form]="form"
 		[stageClone]="formInitialValue?.stages_clone || []"
@@ -461,10 +473,13 @@
 		(stageTemplateDeleted)="deleteStageTemplate()"
 	>
 	</hyr-job-stage-list>
-
 	<!-- ------------------------------------------------------------------------------- -->
 
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && (visibilityFormStatus?.similar_job_titles || visibilityFormStatus?.similar_majors)"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder text-capitalize">
 				{{ 'settings.sorting_criteria.sorting_criteria' | translate }}
@@ -473,17 +488,29 @@
 		<ng-template #itemTemplate>
 			<div class="d-flex flex-wrap no-gutters row-gap-2">
 				<div class="col-12 col-xl-6 pr-xl-2">
-					<hyr-form-input [input]="similarJobTitles" [form]="form"></hyr-form-input>
+					<hyr-form-input
+						[input]="similarJobTitles"
+						[form]="form"
+						*ngIf="visibilityFormStatus?.similar_job_titles"
+					></hyr-form-input>
 				</div>
 				<div class="col-12 col-xl-6 pl-xl-2">
-					<hyr-form-input [input]="similarMajors" [form]="form"></hyr-form-input>
+					<hyr-form-input
+						[input]="similarMajors"
+						[form]="form"
+						*ngIf="visibilityFormStatus?.similar_majors"
+					></hyr-form-input>
 				</div>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
 
 	<!-- ------------------------------------------------------------------------------- -->
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails && inviewsDropdowns?.length" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && inviewsDropdowns?.length && visibilityFormStatus?.inviews"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder text-capitalize">
 				{{ 'inviews.choose_target_profile' | translate }}
@@ -532,7 +559,12 @@
 	<hyr-primary-card-wrapper
 		[withH100]="true"
 		[withPadding]="true"
-		*ngIf="isFullDetails"
+		*ngIf="
+			isFullDetails &&
+			(visibilityFormStatus?.jobseeker_registration_form ||
+				visibilityFormStatus?.criteriaAgeGroup ||
+				visibilityFormStatus?.certificates)
+		"
 		class="col-12 col-xl-6 pr-xl-2"
 	>
 		<ng-template #headerTemplate>
@@ -544,11 +576,23 @@
 			<div class="d-flex flex-column row-gap-2">
 				<hyr-form-input
 					[form]="form"
-					*ngIf="registrationFormsDropdown.options && registrationFormsDropdown.options.length > 1"
+					*ngIf="
+						registrationFormsDropdown.options &&
+						registrationFormsDropdown.options.length > 1 &&
+						visibilityFormStatus?.jobseeker_registration_form
+					"
 					[input]="registrationFormsDropdown"
 				></hyr-form-input>
-				<hyr-dynamic-input-painter [formGroup]="form" [inputData]="ageGroup"></hyr-dynamic-input-painter>
-				<hyr-dynamic-input-painter [formGroup]="form" [inputData]="certificates"></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="form"
+					[inputData]="ageGroup"
+					*ngIf="visibilityFormStatus?.criteriaAgeGroup"
+				></hyr-dynamic-input-painter>
+				<hyr-dynamic-input-painter
+					[formGroup]="form"
+					[inputData]="certificates"
+					*ngIf="visibilityFormStatus?.certificates"
+				></hyr-dynamic-input-painter>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
@@ -558,7 +602,7 @@
 	<hyr-primary-card-wrapper
 		[withH100]="true"
 		[withPadding]="true"
-		*ngIf="isFullDetails"
+		*ngIf="isFullDetails && visibilityFormStatus?.requisition_type"
 		class="col-12 col-xl-6 pl-xl-2"
 	>
 		<ng-template #headerTemplate>
@@ -581,7 +625,11 @@
 
 	<!-- ------------------------------------------------------------------------------- -->
 
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && visibilityFormStatus?.jobDescription"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<div>
 				<span class="font-weight-bolder text-capitalize">
@@ -602,7 +650,11 @@
 
 	<!-- ------------------------------------------------------------------------------- -->
 
-	<hyr-primary-card-wrapper [withPadding]="true" *ngIf="isFullDetails" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="true"
+		*ngIf="isFullDetails && visibilityFormStatus?.jobRequirements"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<div>
 				<span class="font-weight-bolder text-capitalize">
@@ -625,7 +677,11 @@
 
 	<hyr-primary-card-wrapper
 		[withPadding]="false"
-		*ngIf="isFullDetails && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+		*ngIf="
+			isFullDetails &&
+			suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB &&
+			visibilityFormStatus?.benefits_section
+		"
 		class="w-100"
 	>
 		<ng-template #headerTemplate>
@@ -688,7 +744,12 @@
 
 	<hyr-primary-card-wrapper
 		[withPadding]="false"
-		*ngIf="isFullDetails && suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB && selectionCriteria?.length"
+		*ngIf="
+			isFullDetails &&
+			suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB &&
+			selectionCriteria?.length &&
+			visibilityFormStatus?.selection_criteria
+		"
 		class="w-100"
 	>
 		<ng-template #headerTemplate>
@@ -726,7 +787,7 @@
 	<!-- ------------------------------------------------------------------------------- -->
 
 	<hyr-job-post-nomination-form
-		*ngIf="isFullDetails && isNomineeShown"
+		*ngIf="isFullDetails && isNomineeShown && visibilityFormStatus?.nominated_candidates"
 		[formGroup]="form"
 		[jobPostId]="jobPostId"
 		[isCopy]="isCopy"
@@ -739,7 +800,11 @@
 	></hyr-job-post-nomination-form>
 
 	<!-- ------------------------------------------------------------------------------- -->
-	<hyr-primary-card-wrapper [withPadding]="false" *ngIf="jobExtraFields?.length" class="w-100">
+	<hyr-primary-card-wrapper
+		[withPadding]="false"
+		*ngIf="jobExtraFields?.length && canShowExtraDetailsSection"
+		class="w-100"
+	>
 		<ng-template #headerTemplate>
 			<span class="font-weight-bolder text-capitalize">
 				{{ 'man_power_plan.extra_fields' | translate }}
@@ -747,18 +812,20 @@
 		</ng-template>
 		<ng-template #itemTemplate>
 			<div class="no-gutters d-flex flex-wrap row-cols-md-2 row-cols-xl-3 row-cols-xxl-4 py-3 px-2">
-				<div *ngFor="let field of jobExtraFields" class="d-block p-2 w-100 p-2">
-					<div class="border rounded p-3 h-100">
-						<hyr-dynamic-input-painter
-							[formGroup]="form"
-							[inputData]="field"
-							[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
-							(uploadStarted)="extraFieldUploadStarted.emit()"
-							(uploadEnded)="extraFieldUploadEnded.emit()"
-							(uploadFailed)="extraFieldUploadEnded.emit()"
-						></hyr-dynamic-input-painter>
+				<ng-container *ngFor="let field of jobExtraFields">
+					<div class="d-block p-2 w-100 p-2" *ngIf=" visibilityFormStatus?.[field.key]">
+						<div class="border rounded p-3 h-100">
+							<hyr-dynamic-input-painter
+								[formGroup]="form"
+								[inputData]="field"
+								[disabled]="isDisabled || (isPublish && !canEditOnPublish)"
+								(uploadStarted)="extraFieldUploadStarted.emit()"
+								(uploadEnded)="extraFieldUploadEnded.emit()"
+								(uploadFailed)="extraFieldUploadEnded.emit()"
+							></hyr-dynamic-input-painter>
+						</div>
 					</div>
-				</div>
+				</ng-container>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
