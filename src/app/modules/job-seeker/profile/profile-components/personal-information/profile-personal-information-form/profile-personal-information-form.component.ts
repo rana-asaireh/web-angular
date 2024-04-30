@@ -196,6 +196,7 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 						dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
 						answer: item.value._id,
+						multiple: true,
 					};
 				} else if (item.name === 'driving_license') {
 					data[item.name] = item.value;

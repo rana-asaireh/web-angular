@@ -6,6 +6,7 @@ import { SchemaGeneratorService } from '../../../complete-registration-form/serv
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
+import { PROFILE_FIELD_TYPES } from '@shared/constants/inputs';
 
 @Component({
 	selector: 'hyr-personal-information',
@@ -21,7 +22,7 @@ export class PersonalInformationComponent extends ProfileBaseComponent implement
 		residency_id: { existed: false, type: 'text' },
 		visa_status: { existed: false, type: 'dropdown' },
 		driving_license: { existed: false, type: 'boolean' },
-		country_of_issue: { existed: false, type: 'dropdown' },
+		country_of_issue: { existed: false, type: PROFILE_FIELD_TYPES.MULTIPLE_DROPDOWN },
 		languages: { existed: false, type: 'dropdown' },
 		home_address: { existed: false, type: 'text' },
 		// internal database fields

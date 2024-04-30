@@ -3,6 +3,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { PROFILE_FIELD_TYPES } from '@shared/constants/inputs';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { Item } from '@shared/models/dropdown-values.model';
 
 @Pipe({
 	name: 'fieldParser',
@@ -38,6 +39,14 @@ export class FieldParserPipe implements PipeTransform {
 					return this.parseLanguages(value);
 				}
 				return value?.job_seeker || value?.job_post || value?.name || '';
+			case PROFILE_FIELD_TYPES.MULTIPLE_DROPDOWN:
+				const currentLanguage = this.currentUser.getCurrentLanguage().toUpperCase();
+				return value
+					.map((item: Item) => {
+						return item.translations[currentLanguage].job_seeker;
+					})
+					.join(this.translateService.instant('others.comma_v2'));
+
 			default:
 				return value;
 		}

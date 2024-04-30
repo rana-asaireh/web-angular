@@ -153,6 +153,7 @@
         "permissions_change":"تم تغيير أذوناتك الرجاء إعادة التحميل",
         "data_not_allowed": "البيانات التي تحاول ادخالها غير مسموحة",
         "switch_to_jobseeker" :"تبديل الى باحث عن العمل",
-        "switch_to_admin" :"تبديل الى المسؤول"
+        "switch_to_admin" :"تبديل الى المسؤول",
+        "comma_v2":" ،"
     }
 }
