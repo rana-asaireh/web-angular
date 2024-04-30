@@ -63,7 +63,7 @@
 		"remixicon": "^4.1.0",
 		"rxjs": "~7.4.0",
 		"socket.io-client": "~4.5.2",
-		"spacetime": "~7.1.4",
+		"spacetime": "~7.6.0",
 		"sticky-sidebar": "^3.3.1",
 		"to-words": "^3.3.2",
 		"tslib": "2.0.0",
