@@ -302,7 +302,9 @@
 
 					<div
 						class="d-flex flex-column row-gap-1 mt-3 border-bottom pb-3"
-						*ngIf="suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB"
+						*ngIf="
+							suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB && visibilityFormStatus?.org_structure
+						"
 					>
 						<span class="text-capitalize font-weight-bolder px-3">
 							{{ 'man_power_plan.recruiters_v2' | translate }}
