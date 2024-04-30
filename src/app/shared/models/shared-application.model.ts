@@ -1,7 +1,7 @@
-import { Applicant } from './applicant';
+import { sharedApplicant } from './applicant';
 
 export interface SharedApplicationsList {
-	docs: Applicant[];
+	docs: sharedApplicant[];
 	totalDocs: number;
 	limit: number;
 	page: number;
