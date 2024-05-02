@@ -1485,6 +1485,7 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "career_fair":"*Career Fair",
         "prefix" : "Prefix",
         "max_number_of_characters" : "Max Number of Characters",
         "use_as_filter": "Use as a filter",
