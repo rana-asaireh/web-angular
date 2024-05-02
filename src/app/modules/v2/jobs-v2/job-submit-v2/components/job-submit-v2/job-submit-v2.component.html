@@ -1,0 +1,24 @@
+<hyr-primary-card-wrapper [showHeader]="!!jobSubmitSchema?.mainSection?.title?.length">
+	<ng-template #headerTemplate>
+		<span class="font-weight-bold">{{ jobSubmitSchema?.mainSection?.title }}</span>
+	</ng-template>
+	<ng-template #itemTemplate>
+		<span class="text-capitalize font-weight-bolder mb-3" *ngIf="jobSubmitSchema.mainSection.title">
+			{{ jobSubmitSchema.mainSection.title }}</span
+		>
+
+		<ng-container *ngFor="let fieldGroup of jobSubmitSchema.mainSection.primaryFieldsGroups; let first = first">
+			<hr *ngIf="!first" />
+			<p class="text-capitalize font-weight-bolder mb-3">{{ fieldGroup.title | translate }}</p>
+			<div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
+				<hyr-dynamic-input-painter
+					[inputData]="schema"
+					[formGroup]="form"
+					class="col-lg-4 col-xxl-3 px-2"
+					*ngFor="let schema of fieldGroup.primaryFields"
+				>
+				</hyr-dynamic-input-painter>
+			</div>
+		</ng-container>
+	</ng-template>
+</hyr-primary-card-wrapper>

@@ -19,6 +19,7 @@ import { ViewSharedProfilesGuard } from '@v2/jobs-v2/shared-profile-v2/guards/vi
 import { SharedProfileV2Component } from '@v2/jobs-v2/shared-profile-v2/components/shared-profile-v2/shared-profile-v2.component';
 import { SuggestionDateRequestListComponent } from '@v2/jobs-v2/interviews/components/suggestion-date-request/suggestion-date-request-list.component';
 import { SuggestionDateRequestGuard } from './job-posts-list/guards/suggestion-date-request.guard';
+import { JobSubmitV2Component } from '@v2/jobs-v2/job-submit-v2/components/job-submit-v2/job-submit-v2.component';
 
 const routes: Routes = [
 	{
@@ -58,7 +59,7 @@ const routes: Routes = [
 			{ path: 'shared-applicants', component: AdvancedSharedApplicantsV2Component },
 		],
 	},
-	{ path: 'add-vacancy', component: JobSubmitComponent, canActivate: [JobCreateGuard] },
+	{ path: 'add-vacancy', component: JobSubmitV2Component, canActivate: [JobCreateGuard] },
 	{ path: 'suggest-vacancy', component: JobSubmitComponent, canActivate: [JobSuggestGuard] },
 	{ path: 'suggest-vacancy/:id', component: JobSubmitComponent, canActivate: [JobConvertGuard] },
 	{ path: 'edit-vacancy/:id', component: JobSubmitComponent, canActivate: [JobUpdateGuard] },
