@@ -73,7 +73,10 @@ export class CandidatesListV2Component implements OnInit {
 		this.route.queryParamMap.subscribe((params: ParamMap) => {
 			this.numberOfSelectedCards = +(params.get('candidatesNumber') || LIMIT_10);
 			this.isConvertedMonthlySalaryShown = !!(
-				params.get('expected_monthly_salary_from') || params.get('expected_monthly_salary_to')
+				params.get('expected_monthly_salary_from') ||
+				params.get('expected_monthly_salary_to') ||
+				params.get('last_month_salary_from') ||
+				params.get('last_month_salary_to')
 			);
 			this.numberOfApplications.answer = [this.numberOfSelectedCards + ''];
 			this.searchBarForm.patchValue({ sort_applicants_by: this.numberOfSelectedCards });

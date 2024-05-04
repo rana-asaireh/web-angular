@@ -25,6 +25,7 @@ import { ProfileGeneralInfoCardComponent } from './components/profile-v2/profile
 import { ProfileSchemaBuilderSingularComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-singular/profile-schema-builder-singular.component';
 import { ProfileSchemaBuilderMultipleBadgedValuesComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-multiple-badged-values/profile-schema-builder-multiple-badged-values.component';
 import { ProfileSchemaBuilderCustomViewHeaderComponent } from './components/profile-v2/profile-schema-builder/profile-schema-builder-custom-view-header/profile-schema-builder-custom-view-header.component';
+import { ProfileSchemaBuilderDoubleTapComponent } from './components/profile-v2/profile-schema-builder-double-tap/profile-schema-builder-double-tap.component';
 const declarations = [
 	ProfileV2Component,
 	ProfileSubmitModalComponent,
@@ -49,6 +50,7 @@ const declarations = [
 		ProfileSchemaBuilderSingularComponent,
 		ProfileSchemaBuilderMultipleBadgedValuesComponent,
 		ProfileSchemaBuilderCustomViewHeaderComponent,
+		ProfileSchemaBuilderDoubleTapComponent,
 	],
 	imports: [
 		CommonModule,
