@@ -10,6 +10,7 @@ import { FormGroup } from '@angular/forms';
 export class JobSubmitV2Component implements OnInit {
 	jobSubmitSchema = this.jobSubmitServiceV2.mz;
 	form = new FormGroup({});
+	utils = this.jobSubmitServiceV2.utils;
 	constructor(private jobSubmitServiceV2: JobSubmitV2Service) {}
 
 	ngOnInit(): void {}

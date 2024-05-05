@@ -1,13 +1,15 @@
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 
 export interface JobSubmitSchema {
-	mainSection: JobSubmitPrimarySection;
+	mainSection: JobSubmitPrimarySection[];
 }
 
 export interface JobSubmitField extends DynamicInput {
 	hasVisibilityOption?: boolean;
 	hasPermissionToShow: unknown;
 	hasPermissionToEdit: unknown;
+	classes?: string;
+	dropdownListApiKey?: string;
 }
 export interface JobSubmitSecondaryFields {
 	hasPermission: unknown;
@@ -28,12 +30,13 @@ export interface JobSubmitPrimarySection {
 	classes?: string;
 	style?: string;
 	hasPermission: unknown;
+	cardType: 'single' | 'multiple';
 	primaryFieldsGroups: {
 		title: string;
 		classes?: string;
 		hasPermissionToShow: unknown;
 		hasPermissionToEdit: unknown;
 		primaryFields: JobSubmitField[];
-		secondaryFields: JobSubmitSecondaryFields[];
+		secondaryFields?: JobSubmitSecondaryFields[];
 	}[];
 }

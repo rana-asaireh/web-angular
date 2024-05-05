@@ -1,0 +1,10 @@
+<hyr-dynamic-input-painter
+	[inputData]="schema"
+	[formGroup]="form"
+	[renderCountryWithCity]="false"
+	[ngClass]="schema.config?.classes ?? []"
+	*ngIf="schema"
+>
+</hyr-dynamic-input-painter>
+
+{{ schema | json }}

@@ -1,24 +1,51 @@
-<hyr-primary-card-wrapper [showHeader]="!!jobSubmitSchema?.mainSection?.title?.length">
-	<ng-template #headerTemplate>
-		<span class="font-weight-bold">{{ jobSubmitSchema?.mainSection?.title }}</span>
-	</ng-template>
-	<ng-template #itemTemplate>
-		<span class="text-capitalize font-weight-bolder mb-3" *ngIf="jobSubmitSchema.mainSection.title">
-			{{ jobSubmitSchema.mainSection.title }}</span
-		>
-
-		<ng-container *ngFor="let fieldGroup of jobSubmitSchema.mainSection.primaryFieldsGroups; let first = first">
-			<hr *ngIf="!first" />
-			<p class="text-capitalize font-weight-bolder mb-3">{{ fieldGroup.title | translate }}</p>
-			<div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
-				<hyr-dynamic-input-painter
-					[inputData]="schema"
-					[formGroup]="form"
-					class="col-lg-4 col-xxl-3 px-2"
-					*ngFor="let schema of fieldGroup.primaryFields"
+<div class="d-flex flex-column row-gap-2 text-left">
+	<ng-container *ngFor="let mainSection of jobSubmitSchema?.mainSection">
+		<hyr-primary-card-wrapper [showHeader]="!!mainSection.title?.length" *ngIf="mainSection.cardType === 'single'">
+			<ng-template #headerTemplate>
+				<span class="font-weight-bold">{{ mainSection?.title }}</span>
+			</ng-template>
+			<ng-template #itemTemplate>
+				<span class="text-capitalize font-weight-bolder mb-3" *ngIf="mainSection.title">
+					{{ mainSection.title | translate }}</span
 				>
-				</hyr-dynamic-input-painter>
-			</div>
-		</ng-container>
-	</ng-template>
-</hyr-primary-card-wrapper>
+
+				<ng-container *ngFor="let fieldGroup of mainSection.primaryFieldsGroups; let first = first">
+					<hr *ngIf="!first" />
+					<p class="text-capitalize font-weight-bolder mb-3">{{ fieldGroup.title | translate }}</p>
+					<div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
+						<hyr-job-submit-v2-field
+							[ngClass]="schema.config?.classes ?? []"
+							class="px-2"
+							*ngFor="let schema of fieldGroup.primaryFields"
+							[schema]="schema"
+							[form]="form"
+							[jobSubmitV2Utils]="utils"
+						></hyr-job-submit-v2-field>
+					</div>
+				</ng-container>
+			</ng-template>
+		</hyr-primary-card-wrapper>
+		<div class="d-flex flex-wrap mx-n2" *ngIf="mainSection.cardType === 'multiple'">
+			<hyr-primary-card-wrapper
+				class="px-2"
+				[ngClass]="mainSection.classes ?? []"
+				[showHeader]="false"
+				*ngFor="let fieldGroup of mainSection.primaryFieldsGroups"
+			>
+				<ng-template #itemTemplate>
+					<p class="text-capitalize font-weight-bolder mb-3">{{ fieldGroup.title | translate }}</p>
+					<div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
+						<hyr-job-submit-v2-field
+							[ngClass]="schema.config?.classes ?? []"
+							class="px-2"
+							*ngFor="let schema of fieldGroup.primaryFields"
+							[schema]="schema"
+							[form]="form"
+							[jobSubmitV2Utils]="utils"
+						></hyr-job-submit-v2-field>
+					</div>
+				</ng-template>
+			</hyr-primary-card-wrapper>
+		</div>
+	</ng-container>
+</div>
