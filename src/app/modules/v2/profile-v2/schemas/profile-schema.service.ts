@@ -205,7 +205,12 @@ export class ProfileSchemaService {
 							min: 0,
 							max: 9999999999,
 						},
-						formatterKey: 'salary',
+						formatterKey:
+							data.profileData?.preferred_currency &&
+							data.profileData?.preferred_currency.abbreviation !==
+								websiteSettings?.default_currency_obj?.abbreviation
+								? 'salary'
+								: 'text',
 					},
 					{
 						key: 'notice_period',
