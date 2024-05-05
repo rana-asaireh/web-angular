@@ -34,6 +34,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	}
 
 	initializeSeconderyInputValues(): void {
+		this.field.subLabel = this.field.subLabel ? ` (${this.field.subLabel})` : '';
 		if (this.field.formatterKey === 'salary') {
 			this.fieldValue = this.schemaUtils.pipe.salary({
 				value: this.fields[this.field.key],
@@ -41,6 +42,7 @@ export class ProfileSchemaBuilderSingularComponent implements OnInit {
 			});
 		}
 		this.field.seconderyInputs?.forEach(input => {
+			input.subLabel = input.subLabel ? ` (${input.subLabel})` : '';
 			this.seconderyInputsValues.push(
 				this.schemaUtils.pipe[input?.formatterKey || 'text'](
 					input?.formatterKey === 'salary'
