@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -12,7 +12,7 @@ import { isVideo } from '@shared/utilities/download-file';
 	templateUrl: './profile-schema-builder-singular.component.html',
 	styleUrls: ['./profile-schema-builder-singular.component.scss'],
 })
-export class ProfileSchemaBuilderSingularComponent {
+export class ProfileSchemaBuilderSingularComponent implements OnInit {
 	@Input() schema!: Schema;
 	@Input() fields!: Profile;
 	@Input() field!: DynamicInput;
@@ -25,6 +25,31 @@ export class ProfileSchemaBuilderSingularComponent {
 	@Input() INPUT_BUILDER_TYPES?: typeof INPUT_BUILDER_TYPES;
 	@Output() actionButtonClicked = new EventEmitter<ActionButtonClickedType>();
 	@Output() openModalButtonClicked = new EventEmitter<{ schema: Schema }>();
+	seconderyInputsValues: string[] = [];
+
+	ngOnInit(): void {
+		if (this.field.seconderyInputs) {
+			this.initializeSeconderyInputValues();
+		}
+	}
+
+	initializeSeconderyInputValues(): void {
+		if (this.field.formatterKey === 'salary') {
+			this.fieldValue = this.schemaUtils.pipe.salary({
+				value: this.fields[this.field.key],
+				currency: this.field.currency,
+			});
+		}
+		this.field.seconderyInputs?.forEach(input => {
+			this.seconderyInputsValues.push(
+				this.schemaUtils.pipe[input?.formatterKey || 'text'](
+					input?.formatterKey === 'salary'
+						? { value: this.fields[input.key], currency: input.currency }
+						: this.fields[input.key],
+				),
+			);
+		});
+	}
 
 	openModalClicked(): void {
 		let clonedSchema = JSON.parse(JSON.stringify(this.schema));

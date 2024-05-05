@@ -56,7 +56,6 @@
 										</div>
 										<ng-container *ngIf="field?.formatterKey !== COMPOSITE">
 											<hyr-profile-schema-builder-singular
-												*ngIf="!field?.seconderyInputs?.length"
 												[schema]="schema"
 												[schemaUtils]="schemaUtils"
 												[field]="field"
@@ -67,14 +66,6 @@
 												[INPUT_BUILDER_TYPES]="INPUT_BUILDER_TYPES"
 												(openModalButtonClicked)="openModal($event.schema, index)"
 											></hyr-profile-schema-builder-singular>
-											<hyr-profile-schema-builder-double-tap
-												*ngIf="field?.seconderyInputs?.length"
-												[schema]="schema"
-												[schemaUtils]="schemaUtils"
-												[field]="field"
-												[fields]="fields"
-												[fieldValue]="fieldValue"
-											></hyr-profile-schema-builder-double-tap>
 										</ng-container>
 									</ng-container>
 									<ng-template #multiple>
