@@ -1,15 +1,3 @@
-<div class="d-flex bg-purple" *ngIf="!isDesignNotificationHidden && isAuthenticated && !isDesignButtonShown">
-	<div class="w-100 text-center text-white p-3 fs-14 font-weight-bold">
-		<img src="assets/svg/starts.svg" alt="starts" /> {{ 'others.design_notification' | translate }}
-	</div>
-	<hyr-button
-		type="button"
-		class="align-self-center mx-1"
-		classes="fs-18 text-white align-self-center"
-		icon="close"
-		(clicked)="hideDesignNotification()"
-	></hyr-button>
-</div>
 <div *ngIf="isShowSystemExpirationDateMsg" class="w-100 text-center bg-warning text-white p-3 fs-14">
 	{{ 'others.system_expiration_date_msg' | translate: { days: systemRemainingDays } }}
 </div>
