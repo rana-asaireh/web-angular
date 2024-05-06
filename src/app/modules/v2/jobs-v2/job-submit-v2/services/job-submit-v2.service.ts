@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
-import { DROPDOWN_VALUES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { JobSubmitField, JobSubmitSchema } from '@shared/models/job-submit.model';
 import { HttpClient } from '@angular/common/http';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
+import { REQUISITION_TYPES } from '@shared/constants/jobs';
+import { map } from 'rxjs/operators';
 
 @Injectable({
 	providedIn: 'root',
@@ -16,16 +18,17 @@ export class JobSubmitV2Service {
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
+	loadData$ = new Subject();
 	mz: JobSubmitSchema = {
 		// language: () => {
 		// },// default language
 		mainSection: [
 			{
 				title: 'Job Information',
-				classes: 'col-12 col-lg-6 border-bottom',
+				classes: 'col-12',
 				style: '',
 				hasPermission: () => {},
-				cardType: 'single',
+
 				primaryFieldsGroups: [
 					{
 						title: '',
@@ -45,7 +48,7 @@ export class JobSubmitV2Service {
 								key: 'job_templates', //should be typical to backend key
 								label: 'man_power_plan.job_templates',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								dropdownListApiKey: apiPaths.admin.jobTemplates.get,
+								dropdownListApiKey: { apikey: apiPaths.admin.jobTemplates.get },
 								answer: [''],
 							},
 							{
@@ -78,6 +81,7 @@ export class JobSubmitV2Service {
 								key: 'org_structure',
 								label: 'man_power_plan.org_structure',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								dropdownListApiKey: { apikey: apiPaths.admin.orgStructure.currentUser },
 								hasPermissionToEdit: () => {},
 								hasPermissionToShow: () => {},
 								validations: {
@@ -144,7 +148,52 @@ export class JobSubmitV2Service {
 									switchSize: 'sm',
 								},
 							},
+							{
+								hasVisibilityOption: true,
+								hasPermissionToShow: () => {},
+								hasPermissionToEdit: () => {},
+								key: 'isJobRequestLimited',
+								label: 'man_power_plan.from',
+								value: false,
+								type: INPUT_BUILDER_TYPES.DATE,
+								config: {
+									classes: 'col-lg-3',
+								},
+							},
+							{
+								hasVisibilityOption: true,
+								hasPermissionToShow: () => {},
+								hasPermissionToEdit: () => {},
+								key: 'isJobRequestLimited',
+								label: 'man_power_plan.to',
+								value: false,
+								type: INPUT_BUILDER_TYPES.DATE,
+								config: {
+									classes: 'col-lg-3',
+								},
+							},
 						],
+					},
+					{
+						title: 'man_power_plan.salary_scale_structure',
+						classes: '',
+						hasPermissionToShow: () => {},
+						hasPermissionToEdit: () => {},
+						primaryFields: [],
+					},
+					{
+						title: 'man_power_plan.hiring_managers_v2',
+						classes: '',
+						hasPermissionToShow: () => {},
+						hasPermissionToEdit: () => {},
+						primaryFields: [],
+					},
+					{
+						title: 'man_power_plan.recruiters_v2',
+						classes: '',
+						hasPermissionToShow: () => {},
+						hasPermissionToEdit: () => {},
+						primaryFields: [],
 					},
 					{
 						title: '',
@@ -400,7 +449,6 @@ export class JobSubmitV2Service {
 			},
 			{
 				hasPermission: () => {},
-				cardType: 'multiple',
 				classes: 'col-lg-6',
 				primaryFieldsGroups: [
 					{
@@ -431,6 +479,12 @@ export class JobSubmitV2Service {
 							},
 						],
 					},
+				],
+			},
+			{
+				hasPermission: () => {},
+				classes: 'col-lg-6',
+				primaryFieldsGroups: [
 					{
 						title: 'man_power_plan.internalHiring',
 						classes: '',
@@ -472,8 +526,8 @@ export class JobSubmitV2Service {
 				],
 			},
 			{
-				cardType: 'single',
 				hasPermission: false,
+				title: 'man_power_plan.application_stages',
 				primaryFieldsGroups: [
 					{
 						title: '',
@@ -481,8 +535,8 @@ export class JobSubmitV2Service {
 						hasPermissionToEdit: undefined,
 						primaryFields: [
 							{
-								key: 'stages',
-								label: 'man_power_plan.stages',
+								key: 'stage_template',
+								label: 'man_power_plan.stage_template',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 								hasPermissionToEdit: undefined,
 								hasPermissionToShow: undefined,
@@ -495,7 +549,7 @@ export class JobSubmitV2Service {
 							},
 							{
 								key: 'stages',
-								label: 'man_power_plan.stages',
+								label: 'man_power_plan.select_the_stages_you_want_to_use',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 								hasPermissionToEdit: undefined,
 								hasPermissionToShow: undefined,
@@ -510,16 +564,203 @@ export class JobSubmitV2Service {
 					},
 				],
 			},
+			{
+				hasPermission: false,
+				title: 'settings.sorting_criteria.sorting_criteria',
+				primaryFieldsGroups: [
+					{
+						title: '',
+						hasPermissionToShow: undefined,
+						hasPermissionToEdit: undefined,
+						primaryFields: [
+							{
+								hasPermissionToEdit: undefined,
+								hasPermissionToShow: undefined,
+								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								key: 'similar_job_titles',
+								label: 'settings.sorting_criteria.similar_job_titles',
+								placeholder: 'others.select',
+								options: [],
+								config: {
+									canClearAll: false,
+									isSearchable: true,
+									multiple: true,
+									addTag: true,
+									classes: 'col-lg-6',
+								},
+							},
+							{
+								key: 'similar_majors',
+								label: 'settings.sorting_criteria.similar_majors',
+								placeholder: 'others.select',
+								options: [],
+								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								hasPermissionToEdit: undefined,
+								hasPermissionToShow: undefined,
+								config: {
+									canClearAll: false,
+									isSearchable: true,
+									multiple: true,
+									addTag: true,
+									classes: 'col-lg-6',
+								},
+							},
+						],
+					},
+				],
+			},
+			{
+				hasPermission: false,
+				title: 'inviews.choose_target_profile',
+				primaryFieldsGroups: [
+					{
+						title: '',
+						hasPermissionToShow: undefined,
+						hasPermissionToEdit: undefined,
+						primaryFields: [
+							{
+								hasPermissionToEdit: undefined,
+								hasPermissionToShow: undefined,
+								key: `inviews_target_profile${'stage._id'}`,
+								label: ' stage.translations?.[this.language].name || stage.name',
+								answer: [],
+								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								options: [],
+								config: {
+									classes: 'col-lg-6',
+								},
+							},
+							{
+								hasPermissionToEdit: undefined,
+								hasPermissionToShow: undefined,
+								key: `inviews_language${'stage._id'}`,
+								answer: [],
+								label: 'inviews.interview_language',
+								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								options: [],
+								config: {
+									classes: 'col-lg-6',
+								},
+								validations: {
+									exists: true || '!!this.form?.value?.[`inviews_target_profile${stage._id}`]',
+								},
+							},
+						],
+					},
+				],
+			},
+			{
+				hasPermission: false,
+				title: 'man_power_plan.additional_information',
+				classes: 'col-lg-6',
+				primaryFieldsGroups: [
+					{
+						title: '',
+						hasPermissionToShow: undefined,
+						hasPermissionToEdit: undefined,
+						primaryFields: [
+							{
+								hasPermissionToEdit: undefined,
+								hasPermissionToShow: undefined,
+								key: 'jobseeker_registration_form',
+								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								label: 'man_power_plan.targeted_jobseeker_registration_forms',
+								placeholder: 'others.select',
+								options: [],
+								config: {
+									isSearchable: true,
+									multiple: true,
+								},
+							},
+							{
+								hasPermissionToEdit: undefined,
+								hasPermissionToShow: undefined,
+								key: 'age_group',
+								placeholder: '',
+								label: 'man_power_plan.age_group',
+								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+								dropdown_values_key: DROPDOWN_VALUES.AGE_GROUPS,
+								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+								validations: {
+									exists: false,
+								},
+								options: [],
+							},
+							{
+								hasPermissionToEdit: undefined,
+								hasPermissionToShow: undefined,
+								key: 'certificates',
+								placeholder: '',
+								label: 'settings.dropdown_values.certificates',
+								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+								dropdown_values_key: DROPDOWN_VALUES.CERTIFICATES,
+								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+								validations: {
+									exists: false,
+								},
+								config: {
+									multiple: true,
+								},
+								options: [],
+							},
+						],
+					},
+				],
+			},
+			{
+				hasPermission: false,
+				title: 'man_power_plan.requisition_type',
+				classes: 'col-lg-6',
+				primaryFieldsGroups: [
+					{
+						title: '',
+						hasPermissionToShow: undefined,
+						hasPermissionToEdit: undefined,
+						primaryFields: [
+							{
+								hasPermissionToEdit: undefined,
+								hasPermissionToShow: undefined,
+								key: 'requisition_type',
+								placeholder: '',
+								label: 'settings.dropdown_values.certificates',
+								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+								validations: {
+									exists: false,
+								},
+								config: {
+									hideTopLabel: true,
+									values: Object.values(REQUISITION_TYPES).map((requisitionType: string) => {
+										return {
+											value: requisitionType,
+											label: requisitionType,
+										};
+									}),
+								},
+								answer: [`${REQUISITION_TYPES.NEW_VACANCY}`],
+								options: [],
+							},
+						],
+					},
+				],
+			},
 		],
 	};
 	utils = {
-		loadDropdownValues: ({
-			apiKey,
-		}: {
-			apiKey: string;
-			input: JobSubmitField;
-		}): Observable<(PaginatedResponse & { docs: unknown[] }) | ElasticResponse> => {
-			return this.http.get<(PaginatedResponse & { docs: unknown[] }) | ElasticResponse>(apiKey);
+		loadDropdownValues: ({ apiKey }: { apiKey: string; input: JobSubmitField }): Observable<any> => {
+			return this.http.get<(PaginatedResponse & { docs: unknown[] }) | ElasticResponse>(apiKey).pipe(
+				map(data => {
+					if ('docs' in data && data?.docs?.length) {
+						return data.docs.map((docItem: any, index: number) => {
+							return {
+								_id: `${index}`,
+								option:
+									docItem?.tranlsations?.[this.currentLang]?.name || docItem?.title || docItem?.name,
+							};
+						});
+					}
+					return 'bla';
+				}),
+			);
 		},
 	};
 }

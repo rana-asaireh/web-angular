@@ -9,34 +9,26 @@ export interface JobSubmitField extends DynamicInput {
 	hasPermissionToShow: unknown;
 	hasPermissionToEdit: unknown;
 	classes?: string;
-	dropdownListApiKey?: string;
-}
-export interface JobSubmitSecondaryFields {
-	hasPermission: unknown;
-	showAs: 'input' | 'info';
-	isShown: boolean;
-	showWhen: {
-		affectingFieldKeyIs: string; // affecting field key
-		dependOn: 'specificFieldValue' | 'anyFieldValue' | 'settings'; // one of them
-		affectingSettingsValueIs: string; //or
-		affectingFieldValueInclude: string[]; // to handle all cases array.include,
-	};
-	title: string;
-	values: unknown;
-	fields: JobSubmitField[];
+	dropdownListApiKey?: { apikey: string; params?: { [key: string]: string } };
 }
 export interface JobSubmitPrimarySection {
 	title?: string;
 	classes?: string;
 	style?: string;
 	hasPermission: unknown;
-	cardType: 'single' | 'multiple';
+	showAs?: 'input' | 'info';
+	isShown?: boolean;
+	showWhen?: {
+		affectingFieldKeyIs: string; // affecting field key
+		dependOn: 'specificFieldValue' | 'anyFieldValue' | 'settings'; // one of them
+		affectingSettingsValueIs: string; //or
+		affectingFieldValueInclude: string[]; // to handle all cases array.include,
+	};
 	primaryFieldsGroups: {
 		title: string;
 		classes?: string;
 		hasPermissionToShow: unknown;
 		hasPermissionToEdit: unknown;
 		primaryFields: JobSubmitField[];
-		secondaryFields?: JobSubmitSecondaryFields[];
 	}[];
 }
