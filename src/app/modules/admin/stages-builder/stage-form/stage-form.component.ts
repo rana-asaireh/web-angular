@@ -28,6 +28,8 @@ import { OfferLetter } from '@shared/models/hiring-offer.model';
 import { FilterStatusOptions } from '@shared/models/dropdown-values.model';
 import { NotificationsStageModalComponent } from '../notifications-stage-modal/notifications-stage-modal.component';
 import { AlertTemplate } from '@shared/models/templates';
+import { SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { SalaryScaleService } from '../../offer-settings/salary-scale/service/salary-scale.service';
 
 @Component({
 	selector: 'hyr-stage-form',
@@ -195,6 +197,7 @@ export class StageFormComponent implements OnInit {
 	templateId?: string;
 	lang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	customEmails: { email: string; action: string; name: string }[] = [];
+	salaryScaleLevels: SalaryScaleLevel[] = [];
 
 	constructor(
 		private route: ActivatedRoute,
@@ -208,6 +211,7 @@ export class StageFormComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private ref: ChangeDetectorRef,
 		private offerLetterService: OfferLetterService,
+		private salaryScaleService: SalaryScaleService,
 	) {}
 
 	ngOnInit(): void {
@@ -223,14 +227,21 @@ export class StageFormComponent implements OnInit {
 	}
 
 	loadStageData(): void {
-		combineLatest([this.loadStageInfo(this.id), this.loadActions()]).subscribe(([stageDetails, actions]) => {
-			this.stageDetails = stageDetails;
-			this.associatedActionsList = actions;
-			this.fillStageData(stageDetails, actions);
-			if (!this.websiteSettings?.inviews_settings?.enabled) {
-				this.disableInviewsOption(actions);
-			}
-		});
+		combineLatest([this.loadStageInfo(this.id), this.loadActions(), this.loadSalaryScaleUnits()]).subscribe(
+			([stageDetails, actions, salaryScaleLevels]) => {
+				this.stageDetails = stageDetails;
+				this.associatedActionsList = actions;
+				this.salaryScaleLevels = salaryScaleLevels;
+				this.fillStageData(stageDetails, actions);
+				if (!this.websiteSettings?.inviews_settings?.enabled) {
+					this.disableInviewsOption(actions);
+				}
+			},
+		);
+	}
+
+	loadSalaryScaleUnits(): Observable<SalaryScaleLevel[]> {
+		return this.salaryScaleService.getSalaryScaleLevels();
 	}
 
 	disableInviewsOption(actions: StageAction[]): void {
@@ -413,6 +424,7 @@ export class StageFormComponent implements OnInit {
 							level2_incharge: item.level2_incharge,
 							custom_emails: item.custom_emails,
 							is_exportable: item.is_exportable,
+							salary_scale_units: item.salary_scale_units,
 						};
 					}),
 				};
@@ -621,6 +633,7 @@ export class StageFormComponent implements OnInit {
 			backdrop: 'static',
 		});
 		modalReference.componentInstance.category = category;
+		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
 		modalReference.result.then(
 			cheListItem => {
 				if (this.stageDetails?._id) {
@@ -672,6 +685,7 @@ export class StageFormComponent implements OnInit {
 		});
 		modalReference.componentInstance.itemObject = checkListToEdit;
 		modalReference.componentInstance.editMode = true;
+		modalReference.componentInstance.salaryScaleLevels = this.salaryScaleLevels;
 		modalReference.result.then(
 			item => {
 				if (this.stageDetails?._id) {

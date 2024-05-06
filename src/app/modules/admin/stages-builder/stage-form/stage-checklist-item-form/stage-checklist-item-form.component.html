@@ -64,6 +64,21 @@
 			></hyr-form-input>
 			<hyr-form-input [input]="excludeCountriesOfResidence" [form]="form"></hyr-form-input>
 		</div>
+
+		<div class="w-100 border-bottom border-top py-4" *ngIf="salaryScaleLevelsInputs.length">
+			<label class="col-12 text-capitalize"> {{ 'man_power_plan.salary_scale_levels' | translate }}</label>
+			<div class="d-flex flex-wrap w-100">
+				<div
+					*ngFor="let salaryScaleLevelsInput of salaryScaleLevelsInputs; let i = index"
+					class="col-12 col-md-4"
+				>
+					<hyr-dynamic-input-painter
+						[inputData]="salaryScaleLevelsInput"
+						[formGroup]="form"
+					></hyr-dynamic-input-painter>
+				</div>
+			</div>
+		</div>
 		<div class="col-12">
 			<div class="d-flex flex-column">
 				<label class="mt-2"
