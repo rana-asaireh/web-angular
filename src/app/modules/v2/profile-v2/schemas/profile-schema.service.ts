@@ -13,6 +13,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ALPHA_NUM_DASH_REGEX, ALPHA_NUM_REGEX, NAME_REGEX } from '@shared/constants/regex';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { Profile } from '@shared/models/profile.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -24,7 +25,10 @@ export class ProfileSchemaService {
 
 	schema: Schema[] = [];
 
-	getProfileSchema(isHiringProcessProfile = false): Schema[] {
+	getProfileSchema(
+		data: { isHiringProcessProfile: boolean; profileData?: Profile } = { isHiringProcessProfile: false },
+	): Schema[] {
+		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		const summaryFields: DynamicInput[] = [
 			{
 				key: 'summary',
@@ -42,7 +46,7 @@ export class ProfileSchemaService {
 				},
 			},
 		];
-		if (isHiringProcessProfile) {
+		if (data.isHiringProcessProfile) {
 			summaryFields.push({
 				key: 'profile_video',
 				label: '',
@@ -82,8 +86,7 @@ export class ProfileSchemaService {
 						dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
 						formatterKey: 'text',
 					},
-					...(!this.websiteSettingsService.getWebsiteSettings()
-						.enable_automatic_years_of_experience_calculation
+					...(!websiteSettings.enable_automatic_years_of_experience_calculation
 						? [
 								{
 									key: 'years_of_experience',
@@ -179,12 +182,35 @@ export class ProfileSchemaService {
 						value: '',
 						type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 						label: 'job_seeker.expected_monthly_salary',
+						currency: data.profileData?.preferred_currency?.abbreviation,
+
+						seconderyInputs:
+							data.profileData?.preferred_currency &&
+							data.profileData?.preferred_currency.abbreviation !==
+								websiteSettings?.default_currency_obj?.abbreviation
+								? [
+										{
+											key: 'expected_monthly_salary_to_sys_currency',
+											value: '',
+											subLabel: websiteSettings?.default_currency_obj?.abbreviation,
+											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+											config: { isConvertedCurrency: true },
+											label: 'job_seeker.expected_monthly_salary',
+											formatterKey: 'salary',
+										},
+								  ]
+								: [],
 						validations: {
 							exists: true,
 							min: 0,
 							max: 9999999999,
 						},
-						formatterKey: 'text',
+						formatterKey:
+							data.profileData?.preferred_currency &&
+							data.profileData?.preferred_currency.abbreviation !==
+								websiteSettings?.default_currency_obj?.abbreviation
+								? 'salary'
+								: 'text',
 					},
 					{
 						key: 'notice_period',

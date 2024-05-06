@@ -64,6 +64,7 @@
 						*ngFor="let candidate of candidates?.docs"
 						[profile]="candidate"
 						[websiteSettings]="websiteSettings"
+						[isConvertedMonthlySalaryShown]="isConvertedMonthlySalaryShown"
 						(tagsAdded)="addTags($event, candidate)"
 						(movedToInternalDatabase)="moveToInternal()"
 						(searchSubmitted)="searchSubmitted.emit()"

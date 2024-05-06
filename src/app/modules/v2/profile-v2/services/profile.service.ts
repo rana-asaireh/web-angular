@@ -23,6 +23,7 @@ import { Translation } from '@shared/models/translations.model';
 import { CompositeSchemaUtilType } from '@shared/models/profile-schema-builder.model';
 import { USER_TYPES } from '@shared/constants/users';
 import { SchemaUtilsType } from '@shared/models/profile-schema-builder.model';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -37,6 +38,7 @@ export class ProfileService {
 		private currentUser: CurrentUserService,
 		private router: Router,
 		private route: ActivatedRoute,
+		private websiteSettingService: WebsiteSettingsService,
 	) {}
 
 	agePipe = new AgePipe();
@@ -152,6 +154,15 @@ export class ProfileService {
 						}
 					});
 					return array;
+				},
+				salary: (data: { currency: string; value: string }) => {
+					return data
+						? (data?.value || data) +
+								` ${
+									data?.currency ||
+									this.websiteSettingService.getWebsiteSettings().default_currency_obj.abbreviation
+								}`
+						: '-';
 				},
 			},
 			dataSource: {
