@@ -19,6 +19,8 @@ export class ExportableTableComponent implements OnChanges {
 	@Input() KEEP_TRANSLATIONS_PREFIX?: string[];
 	@Input() canReOrder = true;
 	@Input() keyToFilterOn = 'is_exportable';
+	@Input() includedListLabel = 'settings.exportable_fields.exportable_fields';
+	@Input() excludedListLabel = 'settings.exportable_fields.not_exportable_fields';
 	@Output() tableUpdated = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	document = document;
