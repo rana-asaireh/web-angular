@@ -1135,7 +1135,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS]: () => {
 			this.loadJobQuestionGroups();
 		},
-		[DROPDOWN_VALUES.CONTRACT_TYPES]: () => {
+		[DROPDOWN_VALUES.CONTRACT_TYPE]: () => {
 			this.loadContractTypes(1, false);
 		},
 	};

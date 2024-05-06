@@ -146,6 +146,7 @@ export class JobSubmitV2Service {
 									hideTopLabel: true,
 									isSwitch: true,
 									switchSize: 'sm',
+									classes: 'col-12',
 								},
 							},
 							{
@@ -288,9 +289,10 @@ export class JobSubmitV2Service {
 								hasPermissionToEdit: () => {},
 								key: 'questionnaire',
 								label: 'man_power_plan.job_question_groups',
+
 								value: false,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.JOB_QUESTIONS_GROUPS,
+								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								dropdownListApiKey: { apikey: apiPaths.admin.jobQuestions.getAll },
 								config: {
 									classes: 'col-lg-4 col-xxl-3',
 								},
@@ -313,7 +315,7 @@ export class JobSubmitV2Service {
 								key: 'functional_area',
 								label: 'man_power_plan.functional_area',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.SECTORS,
+								dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
 								config: {
 									classes: 'col-lg-4 col-xxl-3',
 								},
@@ -335,7 +337,7 @@ export class JobSubmitV2Service {
 								key: 'experience_level',
 								label: 'man_power_plan.experience_level',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVEL,
+								dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
 								config: {
 									classes: 'col-lg-4 col-xxl-3',
 								},
@@ -393,7 +395,7 @@ export class JobSubmitV2Service {
 								key: 'visa_status',
 								label: 'man_power_plan.visa_status',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.VISA_STATUS,
+								dropdown_values_key: DROPDOWN_VALUES.VISA_STATUSES,
 								config: {
 									classes: 'col-lg-4 col-xxl-3',
 								},
@@ -415,7 +417,7 @@ export class JobSubmitV2Service {
 								key: 'marital_status',
 								label: 'man_power_plan.marital_status',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUS,
+								dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
 								config: {
 									classes: 'col-lg-4 col-xxl-3',
 								},
@@ -528,6 +530,7 @@ export class JobSubmitV2Service {
 			{
 				hasPermission: false,
 				title: 'man_power_plan.application_stages',
+				classes: 'col-12',
 				primaryFieldsGroups: [
 					{
 						title: '',
@@ -567,6 +570,7 @@ export class JobSubmitV2Service {
 			{
 				hasPermission: false,
 				title: 'settings.sorting_criteria.sorting_criteria',
+				classes: 'col-12',
 				primaryFieldsGroups: [
 					{
 						title: '',
@@ -612,6 +616,7 @@ export class JobSubmitV2Service {
 			{
 				hasPermission: false,
 				title: 'inviews.choose_target_profile',
+				classes: 'col-12',
 				primaryFieldsGroups: [
 					{
 						title: '',
@@ -670,6 +675,7 @@ export class JobSubmitV2Service {
 								config: {
 									isSearchable: true,
 									multiple: true,
+									classes: 'col-12',
 								},
 							},
 							{
@@ -683,6 +689,9 @@ export class JobSubmitV2Service {
 								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 								validations: {
 									exists: false,
+								},
+								config: {
+									classes: 'col-12',
 								},
 								options: [],
 							},
@@ -700,6 +709,7 @@ export class JobSubmitV2Service {
 								},
 								config: {
 									multiple: true,
+									classes: 'col-12',
 								},
 								options: [],
 							},
@@ -746,7 +756,7 @@ export class JobSubmitV2Service {
 		],
 	};
 	utils = {
-		loadDropdownValues: ({ apiKey }: { apiKey: string; input: JobSubmitField }): Observable<any> => {
+		loadDropdownListOptions: ({ apiKey }: { apiKey: string; input: JobSubmitField }): Observable<any> => {
 			return this.http.get<(PaginatedResponse & { docs: unknown[] }) | ElasticResponse>(apiKey).pipe(
 				map(data => {
 					if ('docs' in data && data?.docs?.length) {

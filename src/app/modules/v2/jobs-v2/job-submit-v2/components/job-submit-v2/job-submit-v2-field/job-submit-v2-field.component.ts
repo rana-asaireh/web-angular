@@ -14,7 +14,7 @@ export class JobSubmitV2FieldComponent implements OnInit {
 	@Input() form!: FormGroup;
 	@Input() schema!: JobSubmitField;
 	@Input() jobSubmitV2Utils!: {
-		loadDropdownValues: ({
+		loadDropdownListOptions: ({
 			apiKey,
 			params,
 			input,
@@ -30,9 +30,13 @@ export class JobSubmitV2FieldComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		this.AddOptionsToDropdownList();
+	}
+
+	AddOptionsToDropdownList(): void {
 		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
 			this.jobSubmitV2Utils
-				.loadDropdownValues({
+				.loadDropdownListOptions({
 					apiKey: this.schema.dropdownListApiKey.apikey,
 					params: this.schema.dropdownListApiKey.params,
 					input: this.schema,

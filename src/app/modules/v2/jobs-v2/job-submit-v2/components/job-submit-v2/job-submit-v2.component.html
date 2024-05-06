@@ -3,30 +3,29 @@
 		<hyr-primary-card-wrapper
 			[showHeader]="!!mainSection.title?.length"
 			[ngClass]="mainSection.classes ?? []"
+			[withH100]="true"
 			class="px-2"
 		>
 			<ng-template #headerTemplate>
 				<span class="font-weight-bold" *ngIf="mainSection.title">{{ mainSection.title | translate }}</span>
 			</ng-template>
 			<ng-template #itemTemplate>
-				<!--				<span class="text-capitalize font-weight-bolder mb-3" *ngIf="mainSection.title">-->
-				<!--					{{ mainSection.title | translate }}</span-->
-				<!--				>-->
-
 				<ng-container *ngFor="let fieldGroup of mainSection.primaryFieldsGroups; let first = first">
 					<hr *ngIf="!first" />
 					<p class="text-capitalize font-weight-bolder mb-3" *ngIf="fieldGroup.title">
 						{{ fieldGroup.title | translate }}
 					</p>
 					<div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
-						<hyr-job-submit-v2-field
-							[ngClass]="schema.config?.classes ?? []"
-							class="px-2"
-							*ngFor="let schema of fieldGroup.primaryFields"
-							[schema]="schema"
-							[form]="form"
-							[jobSubmitV2Utils]="utils"
-						></hyr-job-submit-v2-field>
+						<ng-container *ngFor="let schema of fieldGroup.primaryFields">
+							<hyr-job-submit-v2-field
+								[ngClass]="schema.config?.classes ?? []"
+								class="px-2"
+								*ngIf="schema"
+								[schema]="schema"
+								[form]="form"
+								[jobSubmitV2Utils]="utils"
+							></hyr-job-submit-v2-field>
+						</ng-container>
 					</div>
 				</ng-container>
 			</ng-template>
