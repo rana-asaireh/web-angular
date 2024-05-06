@@ -75,11 +75,6 @@ export class HeaderComponent implements OnInit {
 		});
 	}
 
-	hideDesignNotification(): void {
-		this.isDesignNotificationHidden = true;
-		this.localStorageService.setLocalStorageItem('isDesignNotificationHidden', 'true');
-	}
-
 	loadNotificationsPermissions(): void {
 		this.notificationsService.notificationsObservable$.subscribe((event: { notifications: NotificationsList }) => {
 			this.unseenNotificationsCount = event?.notifications?.unseen_notifications;

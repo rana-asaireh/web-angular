@@ -6,7 +6,7 @@ import { TalentAcquisitionService } from 'src/app/modules/admin/talent-acquisiti
 import { ProcessFiltersService } from '@shared/services/filters/process-filters.service';
 import { InterviewGETModel } from '@shared/models/interview.model';
 import { InterviewService } from 'src/app/modules/admin/talent-acquisition/services/interview.service';
-import { Applicant, ApplicantDocument, JobSeeker } from '@shared/models/applicant';
+import { Applicant, ApplicantDocument, JobSeeker, sharedApplicant } from '@shared/models/applicant';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { JobPost } from '@shared/models/job-post-item.model';
@@ -22,7 +22,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class SharedButtonsComponent implements OnInit {
 	@Input() jobSeeker!: JobSeeker;
 	@Input() jobPost!: JobPost | JobPostGETModel;
-	@Input() jobApplication!: Applicant;
+	@Input() jobApplication!: Applicant | sharedApplicant;
 	@Input() isSharedProfile = false;
 	@Input() canViewEvaluationForms = false;
 

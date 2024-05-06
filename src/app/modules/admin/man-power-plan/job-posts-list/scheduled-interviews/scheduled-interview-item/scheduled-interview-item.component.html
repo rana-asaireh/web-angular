@@ -7,14 +7,21 @@
 		></hyr-applicant-main-info>
 
 		<div class="col-md-6 d-flex flex-column align-items-md-end px-0">
-			<label class="fs-14 font-weight-bold text-success" *ngIf="evaluationFilled">{{
-				'talent_acquisition.completed' | translate
-			}}</label>
-			<label class="fs-14 font-weight-bold text-warning" *ngIf="!evaluationFilled && hasPermission"
-				>{{ 'talent_acquisition.pending' | translate }}
+			<label class="fs-14 font-weight-bold text-success" *ngIf="evaluationFilled">
+				{{ 'talent_acquisition.completed' | translate }}
 			</label>
-			<span class="fs-14" *ngIf="daysUntilInterview"
-				>({{
+			<label class="fs-14 font-weight-bold text-warning" *ngIf="!evaluationFilled && hasPermission">
+				{{ 'talent_acquisition.pending' | translate }}
+			</label>
+			<label
+				class="fs-14 font-weight-bold text-warning cursor-pointer"
+				*ngIf="hasPermission && !evaluationFilled && refillReason"
+				[ngbTooltip]="refillReason"
+			>
+				{{ 'talent_acquisition.refill_reason' | translate }}
+			</label>
+			<span class="fs-14" *ngIf="daysUntilInterview">
+				({{
 					'talent_acquisition.in_number_of_days'
 						| translate
 							: {

@@ -701,6 +701,8 @@
         "wrong_bulk_feedback_template": "This is a wrong template to use, please download bulk feedback template then use it",
         "approver_name": "Approver name",
         "stage_name_has_been_rejected_reason":"The {{stageName}} has been rejected, reason: {{reason}}",
-        "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}"
+        "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}",
+        "suggested_dates_request_message":"The interviewer requested for suggested dates successfully",
+        "refill_reason":"Refill Reason"
     }
 }

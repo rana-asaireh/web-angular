@@ -39,3 +39,7 @@ export interface SalaryRangeUnit {
 	__v: number;
 	translations: Translation;
 }
+
+export interface SalaryRangeUnitJobPost extends Omit<SalaryRangeUnit, 'level'> {
+	level: SalaryRange;
+}

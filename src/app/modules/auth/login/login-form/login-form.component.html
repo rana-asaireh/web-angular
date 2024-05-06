@@ -42,7 +42,7 @@
 		<div
 			class="login-divider w-100"
 			attr.data-label="{{ 'others.or' | translate }}"
-			*ngIf="loginProviders.length"
+			*ngIf="loginProviders.length || uaePassLoginProvider"
 		></div>
 	</ng-container>
 
@@ -60,7 +60,7 @@
 		></div>
 	</ng-container>
 
-	<div class="d-flex flex-column align-items-center" *ngIf="loginProviders.length">
+	<div class="d-flex flex-column align-items-center" *ngIf="loginProviders.length || uaePassLoginProvider">
 		<button
 			*ngFor="let loginProvider of loginProviders; let last = last"
 			[ngClass]="

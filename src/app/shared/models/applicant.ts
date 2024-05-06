@@ -236,7 +236,7 @@ export interface Applicant {
 	interview_suggested_dates: [{ dates: Date[]; by: string; timezone: string; stage: string; _id: string }];
 	org_structure?: string;
 	recruiter?: string[];
-	shared_status?: { accepted?: boolean; shared_at: Date; at?: Date; stage: Stage[]; reason?: string; by: string };
+	shared_status?: SharedStatus;
 	uploaded_by_agency?: UploadedByAgency;
 	matching_score?: number;
 	next_application?: string;
@@ -343,3 +343,16 @@ export interface InterviewerInfo {
 		full_name: string;
 	};
 }
+
+export interface SharedStatus {
+	accepted?: boolean;
+	shared_at: Date;
+	at?: Date;
+	stage: Stage[];
+	reason?: string;
+	by: string;
+}
+export type sharedApplicant = Omit<Applicant, 'current_stage' | 'shared_status'> & {
+	current_stage: Omit<CurrentStage, 'stage'> & { stage: string };
+	shared_status: Omit<SharedStatus, 'stage'> & { stage: Stage };
+};
