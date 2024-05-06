@@ -290,12 +290,12 @@ export class JobDetailsV2Component implements OnInit {
 		this.metaService.updateMeta([
 			{
 				name: META_TAGS_NAMES.DESCRIPTION,
-				content: data?.extra_details?.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+				content: data?.extra_details?.job_description?.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
 			{ property: 'og:' + META_TAGS_NAMES.TITLE, content: data?.basic_details?.title },
 			{
 				property: 'og:' + META_TAGS_NAMES.DESCRIPTION,
-				content: data?.extra_details?.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+				content: data?.extra_details?.job_description?.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{

@@ -217,7 +217,9 @@
         "job_customization": "مخصص الوظائف",
         "add_new_job_post": "إضافة وظيفة جديدة",
         "suggest_job_post": "اقتراح وظيفة",
-        "updated_successfully": "تم التحديث بنجاح"
+        "updated_successfully": "تم التحديث بنجاح",
+        "included_fields": "الحقول المدرجة"
+
 
     }
 }
