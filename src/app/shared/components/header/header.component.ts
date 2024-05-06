@@ -9,6 +9,7 @@ import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import { NavigationEnd, Router } from '@angular/router';
 
 @Component({
 	selector: 'hyr-header',
@@ -29,6 +30,8 @@ export class HeaderComponent implements OnInit {
 	isDesignNotificationHidden = false;
 	userSwitch!: DynamicInput;
 	isDesignButtonShown = false;
+	isAuthenticationPage = false;
+	isSignupPage = false;
 
 	constructor(
 		private currentUserService: CurrentUserService,
@@ -37,6 +40,7 @@ export class HeaderComponent implements OnInit {
 		private websiteSettingsService: WebsiteSettingsService,
 		private authService: AuthService,
 		private localStorageService: LocalStorageService,
+		private router: Router,
 	) {}
 
 	ngOnInit(): void {
@@ -45,6 +49,8 @@ export class HeaderComponent implements OnInit {
 		this.loadNotificationsPermissions();
 		this.getWebsiteSettings();
 		this.initializeSwitch();
+		this.initializeNavigationListener();
+		this.checkIfLoginPageOrSignupPage();
 	}
 
 	initializeSwitch(): void {
@@ -59,6 +65,14 @@ export class HeaderComponent implements OnInit {
 				isSwitch: true,
 			},
 		};
+	}
+
+	initializeNavigationListener(): void {
+		this.router.events.subscribe(event => {
+			if (event instanceof NavigationEnd) {
+				this.checkIfLoginPageOrSignupPage();
+			}
+		});
 	}
 
 	loadNotificationsPermissions(): void {
@@ -97,5 +111,11 @@ export class HeaderComponent implements OnInit {
 
 	switchToNewDesign(): void {
 		window.location.href = `${window.location.origin}/v2${this.currentUserService.getUserDefaultPage()}`;
+	}
+
+	checkIfLoginPageOrSignupPage(): void {
+		const lastPath = this.router.url?.split('/')?.slice(-1)?.[0];
+		this.isAuthenticationPage = lastPath === 'auth' ? true : false;
+		this.isSignupPage = lastPath === 'signup' ? true : false;
 	}
 }
