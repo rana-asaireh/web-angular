@@ -64,11 +64,20 @@ export class EvaluationFormService {
 		);
 	}
 
-	refillEvaluationForms(data: { interviewId: string; interviewers: string[] }): Observable<InterviewGETModel> {
+	refillEvaluationForms({
+		interviewId,
+		interviewers,
+		refill_reason,
+	}: {
+		interviewId: string;
+		interviewers: string[];
+		refill_reason: string;
+	}): Observable<InterviewGETModel> {
 		return this.http.post<InterviewGETModel>(
-			apiPaths.admin.talentAcquisition.refillEvaluations.replace('{interview_id}', data.interviewId),
+			apiPaths.admin.talentAcquisition.refillEvaluations.replace('{interview_id}', interviewId),
 			{
-				interviewer_id: data.interviewers,
+				interviewer_id: interviewers,
+				refill_reason,
 			},
 		);
 	}
@@ -97,6 +106,21 @@ export class EvaluationFormService {
 					}),
 				validations: { exists: true },
 				config: { multiple: true },
+			},
+			{
+				key: 'refill_reason',
+				label: 'talent_acquisition.reason',
+				type: INPUT_BUILDER_TYPES.FREE_TEXT,
+				options: [],
+				validations: {
+					min: 1,
+					exists: true,
+				},
+				config: {
+					rows: 4,
+					autoResize: true,
+					maxRows: 20,
+				},
 			},
 		];
 		return modalReference;

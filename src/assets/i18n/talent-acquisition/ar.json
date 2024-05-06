@@ -693,6 +693,8 @@
          "reject_evaluation_result": "رفض نتيجة التقييم",
          "reject_evaluation_result_msg": "هل انت متأكد من رفض نتيجة التقييم؟",
          "evaluation_accepted_successfully": "تم قبول التقييم بنجاح!",
-         "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!"
+         "evaluation_rejected_successfully": "تم رفض التقييم بنجاح!",
+         "suggested_dates_request_message":"تم ارسال طلب للمحاور لاضافة تواريخ مقترحة بنجاح",
+          "refill_reason":"سبب إعادة التعبئة"
         }
 }
