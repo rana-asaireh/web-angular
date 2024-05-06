@@ -101,7 +101,9 @@ export class SubmitOrgStructureComponent implements OnInit {
 					});
 				},
 				(errorResponse: HttpErrorResponse) => {
-					errorResponse.error.errors.some((error: { param: string; msg: string }) => error.param === 'levels')
+					errorResponse?.error?.errors?.some(
+						(error: { param: string; msg: string }) => error?.param === 'levels',
+					)
 						? this.getOrgStructureDetails()
 						: (this.isLoading = false);
 				},
