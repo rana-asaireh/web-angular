@@ -25,7 +25,7 @@ export class CreatePopupComponent implements OnInit {
 		inputValue: string;
 		fields?: any;
 		validations?: Validations;
-		config: FormInputConfig<unknown>['config']
+		config: FormInputConfig<unknown>['config'];
 	}[] = [];
 	@Input() extraFields?: DynamicInput[];
 
@@ -148,8 +148,8 @@ export class CreatePopupComponent implements OnInit {
 							},
 							config: {
 								...this.translationInputSchema.config,
-								...(input.config || {})
-							}
+								...(input.config || {}),
+							},
 						};
 					});
 					break;
