@@ -153,9 +153,14 @@ export class JobSubmitV2Service {
 								hasVisibilityOption: true,
 								hasPermissionToShow: () => {},
 								hasPermissionToEdit: () => {},
-								key: 'isJobRequestLimited',
+								key: 'jobRequestStartDate',
 								label: 'man_power_plan.from',
 								value: false,
+								showWhen: {
+									dependOn: 'specificFieldValue',
+									affectingFieldKeyIs: 'isJobRequestLimited',
+									affectingFieldValueInclude: ['true'],
+								},
 								type: INPUT_BUILDER_TYPES.DATE,
 								config: {
 									classes: 'col-lg-3',
@@ -165,12 +170,17 @@ export class JobSubmitV2Service {
 								hasVisibilityOption: true,
 								hasPermissionToShow: () => {},
 								hasPermissionToEdit: () => {},
-								key: 'isJobRequestLimited',
+								key: 'jobRequestEndDate',
 								label: 'man_power_plan.to',
 								value: false,
 								type: INPUT_BUILDER_TYPES.DATE,
 								config: {
 									classes: 'col-lg-3',
+								},
+								showWhen: {
+									dependOn: 'specificFieldValue',
+									affectingFieldKeyIs: 'isJobRequestLimited',
+									affectingFieldValueInclude: ['true'],
 								},
 							},
 						],
@@ -187,6 +197,10 @@ export class JobSubmitV2Service {
 						classes: '',
 						hasPermissionToShow: () => {},
 						hasPermissionToEdit: () => {},
+						showWhen: {
+							dependOn: 'anyFieldValue',
+							affectingFieldKeyIs: 'org_structure',
+						},
 						primaryFields: [],
 					},
 					{

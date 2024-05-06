@@ -1,2 +1,8 @@
-<hyr-dynamic-input-painter [inputData]="schema" [formGroup]="form" [renderCountryWithCity]="false" class="w-100">
+<hyr-dynamic-input-painter
+	[inputData]="schema"
+	[formGroup]="form"
+	[renderCountryWithCity]="false"
+	class="w-100"
+	*ngIf="checkIfFieldIsShown()"
+>
 </hyr-dynamic-input-painter>

@@ -1,9 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { JobSubmitField } from '@shared/models/job-submit.model';
-import { CurrentUserService } from '@shared/services/current-user/current-user.service';
+import { JobSubmitField, ShowWhen } from '@shared/models/job-submit.model';
 import { Observable } from 'rxjs';
+import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-submit-v2-field',
@@ -24,16 +25,16 @@ export class JobSubmitV2FieldComponent implements OnInit {
 			input: JobSubmitField;
 		}) => Observable<any>;
 	};
-	currentUserLang!: string;
-	constructor(private currentUserService: CurrentUserService) {
-		this.currentUserLang = this.currentUserService.getCurrentLanguage().toUpperCase();
+	websiteSettings!: WebsiteSettings;
+	constructor(private websiteSettingsService: WebsiteSettingsService) {
+		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
 	ngOnInit(): void {
-		this.AddOptionsToDropdownList();
+		this.addOptionsToDropdownList();
 	}
 
-	AddOptionsToDropdownList(): void {
+	addOptionsToDropdownList(): void {
 		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
 			this.jobSubmitV2Utils
 				.loadDropdownListOptions({
@@ -46,5 +47,43 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					this.schema = { ...this.schema };
 				});
 		}
+	}
+	checkIfFieldIsShown(): boolean {
+		const showWhenObject = this.schema.showWhen;
+
+		if (
+			!showWhenObject ||
+			(showWhenObject && this.checkSpecificFieldValueCase({ showWhenObject })) ||
+			this.checkAnyFieldValueCase({ showWhenObject }) ||
+			this.checkSettingsValueCase({ showWhenObject })
+		) {
+			return true;
+		}
+		return false;
+	}
+
+	checkSpecificFieldValueCase({ showWhenObject }: { showWhenObject: ShowWhen }): boolean {
+		return !!(
+			showWhenObject?.dependOn === 'specificFieldValue' &&
+			showWhenObject.affectingFieldKeyIs &&
+			showWhenObject.affectingFieldValueInclude?.includes(
+				`${this.form.value?.[showWhenObject.affectingFieldKeyIs]}`,
+			)
+		);
+	}
+
+	checkAnyFieldValueCase({ showWhenObject }: { showWhenObject: ShowWhen }): boolean {
+		return !!(
+			showWhenObject?.dependOn === 'anyFieldValue' &&
+			showWhenObject.affectingFieldKeyIs &&
+			this.form.value?.[showWhenObject.affectingFieldKeyIs]
+		);
+	}
+	checkSettingsValueCase({ showWhenObject }: { showWhenObject: ShowWhen }): boolean {
+		return !!(
+			showWhenObject?.dependOn === 'settings' &&
+			showWhenObject.affectingFieldKeyIs &&
+			showWhenObject.affectingSettingsValueIs === this.websiteSettings?.[showWhenObject.affectingFieldKeyIs]
+		);
 	}
 }
