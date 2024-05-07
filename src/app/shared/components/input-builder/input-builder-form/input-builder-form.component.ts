@@ -421,7 +421,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
-			this.pattern.answer = [this.inputData.validations?.pattern + '' || ''];
+			this.pattern.answer = [this.inputData.validations?.pattern ? this.inputData.validations?.pattern + '' : ''];
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
