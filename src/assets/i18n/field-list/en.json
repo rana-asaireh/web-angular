@@ -1,6 +1,8 @@
 {
     "fields_list": {
         "start_date_certificate": "Start Date",
+        "start_date_education": "Start Date",
+        "end_date_certificate": "End Date",
         "end_date_education": "End Date",
         "saudi_id" : "Saudi ID",
         "job_title":"Job Title",
