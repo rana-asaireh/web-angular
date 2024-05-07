@@ -53,7 +53,12 @@
 							*ngFor="let item of formattedRoles.slice(0, 3)"
 							[ngClass]="['text-primary', 'bg-primary-100', item.isClickable ? 'cursor-pointer' : '']"
 						>
-							<a (click)="viewRole(item)" class="text-truncate" [ngbTooltip]="item.label">
+							<a
+								class="flex-grow-1"
+								(click)="item.isClickable && viewRole(item)"
+								class="text-truncate"
+								[ngbTooltip]="item.label"
+							>
 								{{ item.label }}
 							</a>
 
@@ -75,10 +80,10 @@
 											'text-primary',
 											'bg-primary-100',
 											'px-2',
-											item.isClickable ? 'cursor-pointer' : '',
+											item.isClickable ? 'cursor-pointer' : ''
 										]"
 									>
-										<a (click)="viewRole($event)">
+										<a class="flex-grow-1" (click)="item.isClickable && viewRole(item)">
 											{{ item.label }}
 										</a>
 
@@ -125,12 +130,6 @@
 							<label class="text-truncate m-0" [ngbTooltip]="item.label">
 								{{ item.label }}
 							</label>
-
-							<i
-								class="ml-1 cursor-pointer"
-								[ngClass]="[item.icon]"
-								*ngIf="item.icon && item.isShowIcon"
-							></i>
 						</div>
 					</ng-template>
 					<ng-template #modalTemplate>
@@ -138,23 +137,11 @@
 							<div class="col-auto item text-center px-1" *ngFor="let item of formattedOrgStructures">
 								<div
 									class="d-flex align-items-center justify-content-center h-100 px-2 rounded"
-									[ngClass]="[
-										'text-primary',
-										'bg-primary-100',
-										item.isClickable ? 'cursor-pointer' : ''
-									]"
+									[ngClass]="['text-primary', 'bg-primary-100']"
 								>
-									<a (click)="viewRole($event)">
+									<label class="m-0">
 										{{ item.label }}
-									</a>
-
-									<i
-										class="ri-question-fill ml-1 cursor-pointer"
-										[ngClass]="[item.icon]"
-										(click)="showFixedRoleDescription(item)"
-										*ngIf="item.icon && item.isShowIcon"
-									>
-									</i>
+									</label>
 								</div>
 							</div>
 						</div>
