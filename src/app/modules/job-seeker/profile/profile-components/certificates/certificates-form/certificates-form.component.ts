@@ -32,7 +32,7 @@ export class CertificatesFormComponent implements OnInit {
 	});
 	endDate: InputBase<string> = new Datepicker({
 		key: 'end_date',
-		label: 'job_seeker.end_date',
+		label: 'job_seeker.end_date_certificate',
 		value: '',
 		type: 'date',
 		validation: {
