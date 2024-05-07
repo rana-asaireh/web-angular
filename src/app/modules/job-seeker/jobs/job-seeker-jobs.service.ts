@@ -158,7 +158,7 @@ export class JobSeekerJobsService {
 		} else if (name === 'driving_license') {
 			this.mainInfoList.push({
 				label: name,
-				value: this.getTranslatedValue(preferable[name]),
+				value: preferable[name],
 			});
 		} else if (name === 'joining_date') {
 			this.mainInfoList.push({
