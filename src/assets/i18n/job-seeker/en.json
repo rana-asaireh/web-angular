@@ -50,6 +50,8 @@
         "city": "City",
         "start_date": "Start Date",
         "end_date": "End Date",
+        "start_date_certificate": "Start Date",
+        "end_date_education": "End Date",
         "currently_working": "Currently Working",
         "default": "Default",
         "role_and_responsibilities": "Roles and Responsibilities",

@@ -52,6 +52,8 @@
         "city": "مدينة",
         "start_date": "تاريخ البدء",
         "end_date": "تاريخ الانتهاء",
+        "start_date_certificate": "تاريخ البدء",
+        "end_date_education": "تاريخ الانتهاء",
         "currently_working": "تعمل حاليا",
         "role_and_responsibilities": "الادوار والمسؤوليات",
         "select": "اختر",
