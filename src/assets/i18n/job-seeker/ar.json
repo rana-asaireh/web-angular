@@ -48,6 +48,8 @@
         "country": "دولة",
         "city": "مدينة",
         "start_date": "تاريخ البدء",
+        "start_date_certificate": "تاريخ البدء",
+        "end_date_education": "تاريخ الانتهاء",
         "end_date": "تاريخ الانتهاء",
         "currently_working": "تعمل حاليا",
         "role_and_responsibilities": "الادوار والمسؤوليات",

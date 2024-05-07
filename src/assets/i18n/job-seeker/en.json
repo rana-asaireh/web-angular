@@ -46,6 +46,8 @@
         "country": "Country",
         "city": "City",
         "start_date": "Start Date",
+        "start_date_certificate": "Start Date",
+        "end_date_education": "End Date",
         "end_date": "End Date",
         "currently_working": "Currently Working",
         "default": "Default",

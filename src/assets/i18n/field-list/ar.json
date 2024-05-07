@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "start_date_certificate": "تاريخ البدء",
+        "end_date_education": "تاريخ الانتهاء",
         "saudi_id" : "رقم الهوية السعودية",
         "job_title":"المسمى الوظيفي",
         "full_name_in_ar" :"الاسم الكامل بالعربية",

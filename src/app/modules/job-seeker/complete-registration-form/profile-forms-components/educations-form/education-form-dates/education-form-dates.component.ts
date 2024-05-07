@@ -24,7 +24,7 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 	@Input() index = 0;
 	@Input() currentlyStudying = this.schemaGeneratorService.generateSchema('currently_studying', false);
 	startDateInputSchema = this.schemaGeneratorService.generateSchema('start_date');
-	endDateInputSchema = this.schemaGeneratorService.generateSchema('end_date');
+	endDateInputSchema = this.schemaGeneratorService.generateSchema('end_date', true, '', 'end_date_education');
 
 	ngOnInit(): void {
 		this.initDatesSchema();
@@ -50,6 +50,7 @@ export class EducationFormDatesComponent implements OnInit, AfterViewInit, OnCha
 			this.completeRegistrationFormService.getFieldValidation('start_date', this.fieldsList).exists
 				? generateDateObject(currentDate, true)
 				: null,
+			'end_date_education',
 		);
 		if (this.startDateInputSchema.validation && this.endDateInputSchema.validation) {
 			// add validation for max value even if the field is not required
