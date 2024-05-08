@@ -16,6 +16,10 @@
 			<span class="material-icons opacity-3"> work_outline </span>
 		</div>
 		<div>
+			<div *ngIf="sharedJob?.job_post?.job_post_number">
+				<span>#</span>
+				<span>{{ sharedJob?.job_post?.job_post_number }}</span>
+			</div>
 			<div class="font-weight-bold text-capitalize text-headings">
 				{{
 					sharedJob?.job_post?.basic_details?.title || sharedJob?.job_post?.translations?.[currentUserLanguage]?.title
