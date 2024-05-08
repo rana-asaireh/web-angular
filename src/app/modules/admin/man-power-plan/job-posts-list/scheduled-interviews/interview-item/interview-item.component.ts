@@ -207,7 +207,9 @@ export class InterviewItemComponent implements OnInit {
 				disabled: false,
 				conditions: !!(
 					(this.evaluationFilled && this.hasPermission) ||
-					(this.currentApprover && this.allSubmitted && this.interview.shared_with_approvers)
+					((this.currentApprover || this.isSuperAdmin) &&
+						this.allSubmitted &&
+						this.interview.shared_with_approvers)
 				),
 			},
 			{
@@ -229,9 +231,12 @@ export class InterviewItemComponent implements OnInit {
 			{
 				key: INTERVIEWS_ACTION.FILL_EVALUATION,
 				label: 'talent_acquisition.fill_evaluation',
-				icon: this.canFillEvaluation && this.hasPermission ? 'ri-article-line' : 'ri-lock-2-line',
-				disabled: !(this.canFillEvaluation && this.hasPermission),
-				conditions: !this.evaluationFilled && this.hasPermission,
+				icon:
+					this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers
+						? 'ri-article-line'
+						: 'ri-lock-2-line',
+				disabled: !(this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers),
+				conditions: !this.evaluationFilled && this.hasPermission && !this.interview.shared_with_approvers,
 				popover: true,
 			},
 			{

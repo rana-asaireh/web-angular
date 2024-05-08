@@ -92,18 +92,31 @@
 				</ng-template>
 
 				<div class="d-flex flex-column row-gap-1 justify-content-sm-end align-items-sm-end w-100">
-					<span class="font-weight-bold text-success" *ngIf="evaluationFilled">
+					<span
+						class="font-weight-bold text-success"
+						*ngIf="evaluationFilled || interview.shared_with_approvers"
+					>
 						{{ 'talent_acquisition.completed' | translate }}
 					</span>
 					<span
 						class="font-weight-bold text-warning"
-						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.UPCOMING"
+						*ngIf="
+							!evaluationFilled &&
+							hasPermission &&
+							!interview.shared_with_approvers &&
+							interviewType === INTERVIEW_TYPES.UPCOMING
+						"
 					>
 						{{ 'talent_acquisition.upcoming_interviews' | translate }}
 					</span>
 					<span
 						class="font-weight-bold text-warning"
-						*ngIf="!evaluationFilled && hasPermission && interviewType === INTERVIEW_TYPES.SCHEDULED"
+						*ngIf="
+							!evaluationFilled &&
+							hasPermission &&
+							!interview.shared_with_approvers &&
+							interviewType === INTERVIEW_TYPES.SCHEDULED
+						"
 					>
 						{{ 'talent_acquisition.pending' | translate }}
 					</span>
