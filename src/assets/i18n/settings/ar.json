@@ -972,6 +972,7 @@
             "the_category_already_exist": "الفئة موجودة بالفعل!"
         },
         "org_structure": {
+            "are_you_sure_you_want_to_update" : "هل أنت متأكد أنك تريد التحديث؟ يرجى ملاحظة أن حذف المستويات سيؤدي أيضًا إلى حذف الوحدات المرتبطة بها.",
             "organization_settings": "إعدادات المؤسسة",
             "select_type_of_org": "حدد نوع المنظمة",
             "project_based_structure": "قائمة الهيكل التنظيمي",
