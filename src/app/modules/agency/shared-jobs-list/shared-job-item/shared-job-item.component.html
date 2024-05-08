@@ -12,11 +12,14 @@
 		"
 		[queryParams]="currentUserService.getUserType() === USER_TYPES.ADMIN ? { agency: agency } : {}"
 	>
-		<div class="bg-body fixed-square mr-2 d-flex justify-content-center align-items-center">
+		<div class="bg-body fixed-square mr-2 d-flex justify-content-center align-items-center align-self-start">
 			<span class="material-icons opacity-3"> work_outline </span>
 		</div>
 		<div>
-			<div *ngIf="sharedJob?.job_post?.job_post_number">
+			<div
+				class="d-flex align-items-center text-color bg-body border rounded px-2 py-1 fit-width-content"
+				*ngIf="sharedJob?.job_post?.job_post_number"
+			>
 				<span>#</span>
 				<span>{{ sharedJob?.job_post?.job_post_number }}</span>
 			</div>
