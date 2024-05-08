@@ -7,10 +7,16 @@
 		></hyr-applicant-main-info>
 
 		<div class="col-md-6 d-flex flex-column align-items-md-end px-0">
-			<label class="fs-14 font-weight-bold text-success" *ngIf="evaluationFilled">
+			<label
+				class="fs-14 font-weight-bold text-success"
+				*ngIf="evaluationFilled || interview.shared_with_approvers"
+			>
 				{{ 'talent_acquisition.completed' | translate }}
 			</label>
-			<label class="fs-14 font-weight-bold text-warning" *ngIf="!evaluationFilled && hasPermission">
+			<label
+				class="fs-14 font-weight-bold text-warning"
+				*ngIf="!evaluationFilled && hasPermission && !interview.shared_with_approvers"
+			>
 				{{ 'talent_acquisition.pending' | translate }}
 			</label>
 			<label
@@ -32,14 +38,14 @@
 			<hyr-button
 				*ngIf="
 					(evaluationFilled && hasPermission) ||
-					(currentApprover && allSubmitted && interview.shared_with_approvers)
+					((currentApprover || isSuperAdmin) && allSubmitted && interview.shared_with_approvers)
 				"
 				label="talent_acquisition.view_evaluation_form"
 				classes="btn-sm btn-outline-primary"
 				(clicked)="viewEvaluation()"
 			></hyr-button>
 			<hyr-button
-				*ngIf="canFillEvaluation && hasPermission"
+				*ngIf="canFillEvaluation && hasPermission && !interview.shared_with_approvers"
 				label="talent_acquisition.fill_evaluation"
 				classes="btn-sm btn-outline-primary"
 				(clicked)="openEvaluationFormModal()"
