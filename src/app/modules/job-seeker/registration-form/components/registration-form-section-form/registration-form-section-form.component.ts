@@ -21,6 +21,7 @@ import {
 } from '@shared/constants/inputs';
 import { COMPOSITE } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
+import { Item } from '@shared/models/dropdown-values.model';
 
 @Component({
 	selector: 'hyr-registration-form-section-form',
@@ -434,9 +435,15 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 		}
 
 		if (subfield.type !== INPUT_BUILDER_TYPES.DATE && this.profileData[fieldKey]?.[compositeIndex]) {
-			subfield.answer = this.profileData[fieldKey][compositeIndex][subFieldKey]?._id
-				? this.profileData[fieldKey][compositeIndex][subFieldKey]._id
-				: this.profileData[fieldKey][compositeIndex][subFieldKey];
+			subfield.answer =
+				[INPUT_BUILDER_TYPES.DROPDOWN_LIST, INPUT_BUILDER_TYPES.DROPDOWN_VALUES].includes(subfield.type) &&
+				subfield.multiple
+					? this.profileData[fieldKey][compositeIndex][subFieldKey].map((item: Item) => {
+							return item?._id || item;
+					  })
+					: this.profileData[fieldKey][compositeIndex][subFieldKey]?._id
+					? this.profileData[fieldKey][compositeIndex][subFieldKey]._id
+					: this.profileData[fieldKey][compositeIndex][subFieldKey];
 		} else if (
 			subfield.type === INPUT_BUILDER_TYPES.DATE &&
 			!Number.isNaN(subFieldControlValue?.[subFieldKey]?.year)
@@ -539,7 +546,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 	generateCastFieldValue(value: any, field: DynamicInput): any {
 		let fieldValue;
 		if (Array.isArray(value)) {
-			if (
+			if (field.type === INPUT_BUILDER_TYPES.DROPDOWN_VALUES && field.multiple) {
+				fieldValue = value.map((item: Item) => {
+					return item._id;
+				});
+			} else if (
 				field.type !== INPUT_BUILDER_TYPES.MULTIPLE_CHOICES &&
 				field.type !== INPUT_BUILDER_TYPES.DROPDOWN_LIST &&
 				field.multiple

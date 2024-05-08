@@ -12,7 +12,7 @@ import { FillFieldsService } from '../../services/fill-fields.service';
 import { ListService } from '../../../../../admin/dropdown-values/list/list.service';
 import { apiPaths } from '@shared/api-paths';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { List } from '@shared/models/dropdown-values.model';
+import { Item, List } from '@shared/models/dropdown-values.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -195,7 +195,8 @@ export class ProfilePersonalInformationFormComponent implements OnInit {
 						type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 						dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 						dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-						answer: item.value._id,
+						answer: item.value.map((country: Item) => country._id),
+						multiple: true,
 					};
 				} else if (item.name === 'driving_license') {
 					data[item.name] = item.value;
