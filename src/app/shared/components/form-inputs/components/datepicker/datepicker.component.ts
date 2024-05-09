@@ -30,6 +30,8 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	maxErrorMsg = false;
 	minDateFormatted = '';
 	maxDateFormatted = '';
+	isMinDateGreaterMaxDate = false;
+
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
@@ -116,7 +118,6 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.maxErrorMsg = true;
 		}
 	}
-
 	validationChanged(changes: any): void {
 		if ((changes._records as Map<any, any>).get('min')) {
 			this.minDateFormatted = yearMonthDay(this.input.validation?.min);
@@ -129,6 +130,9 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			// validate max if max changed
 			this.maxErrorMsg = false;
 			this.validateMax();
+		}
+		if (this.maxDateFormatted && this.minDateFormatted) {
+			this.isMinDateGreaterMaxDate = new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
 		}
 	}
 
