@@ -822,7 +822,7 @@ export class ProfileSchemaService {
 							},
 							{
 								key: 'start_date',
-								label: 'job_seeker.start_date',
+								label: 'job_seeker.start_date_education',
 								type: INPUT_BUILDER_TYPES.DATE,
 								validations: {
 									exists: true,
@@ -834,7 +834,7 @@ export class ProfileSchemaService {
 							},
 							{
 								key: 'end_date',
-								label: 'job_seeker.end_date',
+								label: 'job_seeker.end_date_education',
 								type: INPUT_BUILDER_TYPES.DATE,
 								validations: {
 									exists: true,
@@ -926,7 +926,7 @@ export class ProfileSchemaService {
 							},
 							{
 								key: 'start_date',
-								label: 'job_seeker.start_date',
+								label: 'job_seeker.start_date_certificate',
 								value: '',
 								type: 'date',
 								validations: {
@@ -935,7 +935,7 @@ export class ProfileSchemaService {
 							},
 							{
 								key: 'end_date',
-								label: 'job_seeker.end_date',
+								label: 'job_seeker.end_date_certificate',
 								value: '',
 								type: INPUT_BUILDER_TYPES.DATE,
 								validations: {
