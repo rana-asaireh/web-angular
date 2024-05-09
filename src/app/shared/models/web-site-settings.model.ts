@@ -52,6 +52,7 @@ export interface WebsiteSettings {
 	show_routing_docs?: boolean;
 	can_recruiter_accept_interview: boolean;
 	filter_by_org: boolean;
+	template_job_code_immutable: boolean;
 	acceptance_reason_required: boolean;
 	profile_action_automated: boolean;
 	allow_move_to_previous_stage: boolean;
