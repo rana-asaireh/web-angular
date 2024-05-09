@@ -306,7 +306,7 @@ export class ScheduledInterviewItemComponent implements OnInit {
 	}
 
 	viewEvaluation(): void {
-		if (this.interview.shared_with_approvers) {
+		if ((this.currentApprover || this.isSuperAdmin) && this.interview.shared_with_approvers) {
 			const modalReference = this.modalService.open(EvaluationResultsModalComponent, {
 				size: 'xl',
 				centered: true,
