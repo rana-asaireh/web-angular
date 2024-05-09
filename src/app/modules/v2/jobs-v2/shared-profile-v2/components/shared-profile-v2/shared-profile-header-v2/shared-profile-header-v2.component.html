@@ -96,14 +96,17 @@
 			>
 		</p>
 		<div
-			class="d-flex align-items-center text-warning justify-content-sm-end pt-2 pt-md-0"
-			*ngIf="
-				!(shared.length <= 1 && isActionButtonsShown && !actionSubmitted) &&
-				sharedApplication.shared_status?.accepted === undefined
-			"
+			class="d-flex align-items-center justify-content-sm-end pt-2 pt-md-0"
+			[ngClass]="[shared.length <= 1 && isActionButtonsShown && !actionSubmitted ? '' : 'text-warning']"
+			*ngIf="sharedApplication.shared_status?.accepted === undefined"
 		>
 			<span class="font-weight-bold">
-				{{ 'talent_acquisition.skipped' | translate }}
+				{{
+					(isActionButtonsShown && !actionSubmitted
+						? 'talent_acquisition.pending'
+						: 'talent_acquisition.skipped'
+					) | translate
+				}}
 			</span>
 		</div>
 		<div
