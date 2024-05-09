@@ -33,7 +33,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Output() selectCurrentPage = new EventEmitter<boolean>();
 	@Output() selectAllPages = new EventEmitter();
-	@Output() resetFormData = new EventEmitter();
+	@Output() dataReseted = new EventEmitter();
 	form: FormGroup = new FormGroup({});
 	actions: JobAction[] = [];
 	selectedCount = 0;
@@ -200,7 +200,7 @@ export class JobPostSelectionComponent implements OnInit, OnChanges {
 				this.selectFirstPage.value = false;
 				this.selectFirstPage.label = 'man_power_plan.select_first_page';
 				this.selectedJobs = [];
-				this.resetFormData.emit();
+				this.dataReseted.emit();
 			});
 	}
 

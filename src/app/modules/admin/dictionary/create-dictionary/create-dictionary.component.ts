@@ -10,6 +10,7 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { DictionaryService } from '../services/dictionary.service';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
 @Component({
 	selector: 'hyr-create-dictionary',
@@ -36,12 +37,14 @@ export class CreateDictionaryComponent implements OnInit {
 		options: [],
 		config: { isSearchable: true },
 	};
+	currentUserLanguage = '';
 
 	constructor(
 		public modal: NgbActiveModal,
 		private inputsGeneratorService: InputsGeneratorService,
 		private translateService: TranslateService,
 		private dictionaryService: DictionaryService,
+		private currentUserService: CurrentUserService,
 	) {}
 
 	ngOnInit(): void {
@@ -51,6 +54,7 @@ export class CreateDictionaryComponent implements OnInit {
 					dropdown_value: this.translateService.instant('settings.dictionary.dictionary'),
 			  });
 		this.modalSchema.submitLabel = this.formValue ? 'others.update' : 'others.submit';
+		this.currentUserLanguage = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.generateForm();
 		if (this.formValue && this.key.config && this.category.config) {
 			this.form.patchValue(this.formValue);
@@ -65,7 +69,7 @@ export class CreateDictionaryComponent implements OnInit {
 		this.languages.forEach(language => {
 			const textBox = new TextArea({
 				key: language._id,
-				label: language.name,
+				label: language.translations?.[this.currentUserLanguage]?.input_label || language.name,
 				placeholder: 'others.enter_v2',
 				validation: { required: true },
 			});

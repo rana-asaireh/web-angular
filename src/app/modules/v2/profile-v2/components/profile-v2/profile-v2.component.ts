@@ -240,6 +240,7 @@ export class ProfileV2Component implements OnInit {
 				isHiringProcessProfile: false,
 				profileData: this.profile,
 			});
+			this.clonedApiResponse = { ...this.profile };
 		});
 	}
 

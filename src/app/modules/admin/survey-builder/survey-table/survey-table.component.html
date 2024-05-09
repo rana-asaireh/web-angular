@@ -9,7 +9,8 @@
 	<tbody>
 		<tr *ngFor="let row of rows; index as i" class="table-row">
 			<td *ngFor="let cell of row" class="text-color">
-				<span
+				<p
+					class="m-0"
 					*ngIf="!cell?.isLink"
 					[ngClass]="{
 						'text-warning': cell.value === pendingStatusTranslations,
@@ -17,10 +18,10 @@
 					}"
 				>
 					{{ cell.value }}
-				</span>
-				<a class="fs-14 cursor-pointer" *ngIf="cell?.isLink" (click)="getThemeContent(cell.value)">{{
-					'talent_acquisition.click_here' | translate
-				}}</a>
+				</p>
+				<a class="fs-14 cursor-pointer" *ngIf="cell?.isLink" (click)="getThemeContent(cell.value)">
+					{{ 'talent_acquisition.click_here' | translate }}
+				</a>
 			</td>
 		</tr>
 	</tbody>

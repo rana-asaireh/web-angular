@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../services/users.service';
-import { UsersList, User } from '@shared/models/user.model';
+import { UsersList, User, FilterStatusOptions } from '@shared/models/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '@shared/components/modal/modal.component';
 import { TranslateService } from '@ngx-translate/core';
@@ -15,6 +15,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { usersSchema } from '@v2/search/schemas/users-schema';
+import { objectWithoutNullableDataV2 } from '@shared/utilities/object';
 @Component({
 	selector: 'hyr-users-list',
 	templateUrl: './users-list.component.html',
@@ -148,5 +149,21 @@ export class UsersListComponent implements OnInit {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadUsers();
 		}
+	}
+
+	exportExcel(): void {
+		const params = this.route.snapshot.queryParams;
+		this.usersService
+			.exportExcelAdmins(
+				objectWithoutNullableDataV2({
+					...this.route.snapshot.queryParams,
+					status: params?.status || FilterStatusOptions.ACTIVE,
+				}),
+			)
+			.subscribe(() => {
+				this.toastService.show(this.translateService.instant('others.export_to_excel_message'), {
+					classname: 'bg-success text-light',
+				});
+			});
 	}
 }

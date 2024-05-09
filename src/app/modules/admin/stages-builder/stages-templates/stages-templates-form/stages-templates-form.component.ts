@@ -85,12 +85,14 @@ export class StagesTemplatesFormComponent implements OnInit {
 				inputName: 'translations',
 				fields: [
 					{
-						inputName: 'EN',
-						inputValue: this.stageTemplate.translations?.EN?.name,
+						inputName: 'AR',
+						inputLabel: 'others.name_in_AR',
+						inputValue: this.stageTemplate.translations?.AR?.name,
 					},
 					{
-						inputName: 'AR',
-						inputValue: this.stageTemplate.translations?.AR?.name,
+						inputName: 'EN',
+						inputLabel: 'others.name_in_EN',
+						inputValue: this.stageTemplate.translations?.EN?.name,
 					},
 				],
 			},

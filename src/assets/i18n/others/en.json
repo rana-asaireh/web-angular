@@ -212,8 +212,12 @@
         "am_v1":"AM",
         "no_data_available":"No data Available",
         "type_something_and_search_for_candidates": "Type something and search for candidates",
-        "mb_are_accepted_v1":"MB are accepted",
+        "mb_are_accepted":"MB are accepted.",
         "comma_v2":", ",
-        "approved": "Approved"
+        "export_to_excel_message": "Generating report is in progress, It will be send to your email",
+        "mb_are_accepted_v1":"MB are accepted",
+        "approved": "Approved",
+        "name_in_EN":"Name in English",
+        "name_in_AR":"Name in Arabic"
     }
 }
