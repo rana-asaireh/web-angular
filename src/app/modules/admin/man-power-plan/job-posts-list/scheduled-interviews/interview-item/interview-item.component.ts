@@ -487,7 +487,7 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	viewEvaluation(): void {
-		if (this.currentApprover && this.interview.shared_with_approvers) {
+		if ((this.currentApprover || this.isSuperAdmin) && this.interview.shared_with_approvers) {
 			const modalReference = this.modalService.open(EvaluationResultsModalComponent, {
 				size: 'xl',
 				centered: true,
@@ -500,7 +500,7 @@ export class InterviewItemComponent implements OnInit {
 			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
 			modalReference.componentInstance.application = this.interview.job_application;
 			modalReference.componentInstance.canRequestRefillEvaluations =
-				this.canRequestRefillEvaluations && this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING;
+				this.canRequestRefillEvaluations && this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING;
 			modalReference.result.then(
 				({ interviewers, refill_reason }: { interviewers: string[]; refill_reason: string }) => {
 					this.evaluationFormService
