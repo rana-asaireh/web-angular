@@ -369,7 +369,6 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		if (this.leftSideFilterFormValue) {
 			this.leftSideFilterFormValue.isOnLoad = false;
 		}
-		console.log(this.questionnaireFilters);
 	}
 
 	closeModal(): void {

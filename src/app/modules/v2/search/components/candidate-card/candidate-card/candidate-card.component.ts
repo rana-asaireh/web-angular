@@ -23,6 +23,7 @@ export class CandidateCardComponent implements OnInit {
 	@Input() score: number | undefined;
 	@Input() showScore = false;
 	@Input() websiteSettings!: WebsiteSettings;
+	@Input() isConvertedMonthlySalaryShown = false;
 	@Output() tagsAdded = new EventEmitter<any>();
 	@Output() removedFromFolder = new EventEmitter<any>();
 	@Output() movedToInternalDatabase = new EventEmitter<any>();
@@ -58,6 +59,7 @@ export class CandidateCardComponent implements OnInit {
 	jobseekerSkills: ProfileSkill[] = [];
 	public internalDatabaseSectionCollapsed = true;
 	currentLang!: string;
+	defaultCurrency = '';
 
 	constructor(
 		private filesService: FilesService,
@@ -90,6 +92,7 @@ export class CandidateCardComponent implements OnInit {
 		}
 		if (this.websiteSettings && this.profile) {
 			this.currency = this.profile?.preferred_currency?.abbreviation || this.websiteSettings?.default_currency;
+			this.defaultCurrency = this.websiteSettings?.default_currency_obj.abbreviation;
 		}
 	}
 
