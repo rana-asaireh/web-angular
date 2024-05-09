@@ -35,10 +35,10 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 	inputDependencyActions = INPUT_DEPENDENCY_ACTIONS;
 	inputDependencyConditions = INPUT_DEPENDENCY_CONDITIONS;
 	isAffectingFieldDateType = false;
-	isDateNowFormGroup: FormGroup = new FormGroup({});
-	isDateNow: DynamicInput = {
-		key: 'isDateNow',
-		label: 'now',
+	isDateTodayFormGroup: FormGroup = new FormGroup({});
+	isDateToday: DynamicInput = {
+		key: 'isDateToday',
+		label: 'settings.form_builder.today',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
@@ -240,16 +240,16 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 		};
 		this.isAffectingFieldDateType = this.affectingFieldValue.type === INPUT_BUILDER_TYPES.DATE;
 		if (this.isAffectingFieldDateType && generatedAfectingValue === 'now') {
-			this.isDateNow = {
-				...this.isDateNow,
+			this.isDateToday = {
+				...this.isDateToday,
 				value: true,
 			};
 			this.affectingFieldValue = {
 				...this.affectingFieldValue,
 				type: this.inputBuilderType.TEXT_INPUT,
 			};
-			this.isDateNowFormGroup.patchValue({ isDateNow: true });
-			this.dependencyGroup(this.dependencyIndex).patchValue({ affecting_field_value: 'now' });
+			this.isDateTodayFormGroup.patchValue({ isDateToday: true });
+			this.dependencyGroup(this.dependencyIndex).patchValue({ affecting_field_value: 'today' });
 		}
 	}
 
@@ -367,16 +367,16 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	isDateNowcheckboxUpdated(index: number): void {
-		const { isDateNow } = this.isDateNowFormGroup.getRawValue();
+	isDateTodayheckboxUpdated(index: number): void {
+		const { isDateToday } = this.isDateTodayFormGroup.getRawValue();
 		if (this.affectingFieldValue) {
 			this.affectingFieldValue = {
 				...this.affectingFieldValue,
-				type: isDateNow ? this.inputBuilderType.TEXT_INPUT : this.inputBuilderType.DATE,
+				type: isDateToday ? this.inputBuilderType.TEXT_INPUT : this.inputBuilderType.DATE,
 			};
 		}
-		if (isDateNow) {
-			this.dependencyGroup(index).controls.affecting_field_value.patchValue('now');
+		if (isDateToday) {
+			this.dependencyGroup(index).controls.affecting_field_value.patchValue('today');
 		}
 	}
 }

@@ -1423,7 +1423,7 @@
         "please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job"
     },
     "form_builder": {
-        "now":"now",
+        "today":"Today",
         "prefix" : "Prefix",
         "max_number_of_characters" : "Number of Characters",
         "use_as_filter": "Use as a filter",

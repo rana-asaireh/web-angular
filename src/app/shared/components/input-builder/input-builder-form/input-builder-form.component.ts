@@ -539,13 +539,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	updateMinDate($event: any): void {
 		!$event.event.control.value
 			? this.formGroup.patchValue({ min: null })
-			: this.formGroup.patchValue({ min: 'now' });
+			: this.formGroup.patchValue({ min: 'today' });
 	}
 
 	updateMaxDate($event: any): void {
 		!$event.event.control.value
 			? this.formGroup.patchValue({ max: null })
-			: this.formGroup.patchValue({ max: 'now' });
+			: this.formGroup.patchValue({ max: 'today' });
 	}
 
 	multipleToggleUpdated(): void {

@@ -60,13 +60,13 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			// to detect changes in min and max properties inside this.input.validation
 			this.validationDiffer = this.differs.find(this.input.validation).create();
 			const { min, max } = this.input.validation;
-			const now = generateDateObject(new Date());
+			const today = generateDateObject(new Date());
 			if (this.input.validation.min) {
-				this.input.validation.min = min === 'now' ? now : min;
+				this.input.validation.min = min === 'today' ? today : min;
 				this.minDateFormatted = yearMonthDay(this.input.validation.min);
 			}
 			if (this.input.validation.max) {
-				this.input.validation.max = max === 'now' ? now : max;
+				this.input.validation.max = max === 'today' ? today : max;
 				this.maxDateFormatted = yearMonthDay(this.input.validation.max);
 			}
 		}
