@@ -47,6 +47,7 @@ import {
 import { AcceptRejectInterviewModalComponent } from '@v2/applicant-v2/applicant-actions/components/action-modals/accept-reject-interview-modal/accept-reject-interview-modal.component';
 import { RescheduleInterviewRequestModalComponent } from './reschedule-interview-request-modal/reschedule-interview-request-modal.component';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
+import { InterviewService } from '../../../../services/interview.service';
 
 @Component({
 	selector: 'hyr-interview-action-form',
@@ -186,6 +187,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 		private toastService: ToastService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private interviewService: InterviewService,
 	) {
 		this.fullNamePipe = new FullNamePipe();
 		this.localizedDatePipe = new LocalizedDatePipe(translateService);
@@ -430,6 +432,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 				values: [
 					{ value: INTERVIEW_CHANNEL.ONLINE, label: 'online_interview' },
 					{ value: INTERVIEW_CHANNEL.FACE_TO_FACE, label: 'face_to_face_interview' },
+					{ value: INTERVIEW_CHANNEL.TELEPHONIC, label: 'telephonic' },
 				],
 				radioStyle: 'containerBackground',
 			},
@@ -731,32 +734,15 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	interviewChannelUpdated($event: any): void {
-		if ($event.value === INTERVIEW_CHANNEL.FACE_TO_FACE) {
-			// here we need to locationDropdown input
-			this.interviewForm.removeControl(this.interviewId.key);
-			this.interviewForm.removeControl(this.interviewPassCode.key);
-			this.interviewForm.removeControl(this.meetingLinkType.key);
-			this.interviewForm.addControl(
-				this.locationDropdown.key,
-				this.inputsGeneratorService.generateFormControl(this.locationDropdown),
-			);
-			this.interviewForm.removeControl(this.meetingLinkSource.key);
-		} else {
-			// here we need to remove locationDropdown input if it exist
-			this.interviewForm.removeControl(this.locationDropdown.key);
-			this.interviewForm.addControl(
-				this.interviewId.key,
-				this.inputsGeneratorService.generateFormControl(this.interviewId),
-			);
-			this.interviewForm.addControl(
-				this.interviewPassCode.key,
-				this.inputsGeneratorService.generateFormControl(this.interviewPassCode),
-			);
-			this.interviewForm.addControl(
-				this.meetingLinkType.key,
-				this.inputsGeneratorService.generateFormControl(this.meetingLinkType),
-			);
-		}
+		this.interviewService.updateInterviewTypeRelatedFormControls({
+			interviewId: this.interviewId,
+			interviewPassCode: this.interviewPassCode,
+			meetingLinkType: this.meetingLinkType,
+			locationDropdown: this.locationDropdown,
+			meetingLinkSource: this.meetingLinkSource,
+			interviewForm: this.interviewForm,
+			interviewTypeValue: $event.value,
+		});
 	}
 	interviewDurationsClicked($event: any): void {
 		if ($event.srcElement?.value === this.INTERVIEW_DURATIONS_CUSTOM) {

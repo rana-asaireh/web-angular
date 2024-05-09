@@ -14,7 +14,11 @@ import { InterviewListHistoryModalComponent } from '../application-page/applicat
 import { Applicant } from '@shared/models/applicant';
 import { HttpClient } from '@angular/common/http';
 import { apiPaths } from '@shared/api-paths';
-import { RESCHEDULE_INTERVIEW_ACTIONS } from '@shared/constants/stages';
+import { INTERVIEW_CHANNEL, RESCHEDULE_INTERVIEW_ACTIONS } from '@shared/constants/stages';
+import { FormGroup } from '@angular/forms';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,6 +31,7 @@ export class InterviewService {
 		private toastService: ToastService,
 		private authService: AuthService,
 		private http: HttpClient,
+		private inputsGeneratorService: InputsGeneratorService,
 	) {}
 
 	acceptRejectEvaluation(interviewId: string, status: number, approver?: string): Observable<void> {
@@ -170,5 +175,48 @@ export class InterviewService {
 				...(body.reason && { reason: body.reason }),
 			},
 		);
+	}
+
+	updateInterviewTypeRelatedFormControls(data: {
+		interviewForm: FormGroup;
+		interviewId: InputBase;
+		interviewPassCode: InputBase;
+		meetingLinkType: InputBase;
+		locationDropdown: InputBase;
+		meetingLinkSource: DynamicInput;
+		interviewTypeValue: string;
+	}): void {
+		if (data.interviewTypeValue === INTERVIEW_CHANNEL.FACE_TO_FACE) {
+			// here we need to locationDropdown input
+			data.interviewForm.removeControl(data.interviewId.key);
+			data.interviewForm.removeControl(data.interviewPassCode.key);
+			data.interviewForm.removeControl(data.meetingLinkType.key);
+			data.interviewForm.addControl(
+				data.locationDropdown.key,
+				this.inputsGeneratorService.generateFormControl(data.locationDropdown),
+			);
+			data.interviewForm.removeControl(data.meetingLinkSource.key);
+		} else if (data.interviewTypeValue === INTERVIEW_CHANNEL.ONLINE) {
+			// here we need to remove locationDropdown input if it exist
+			data.interviewForm.removeControl(data.locationDropdown.key);
+			data.interviewForm.addControl(
+				data.interviewId.key,
+				this.inputsGeneratorService.generateFormControl(data.interviewId),
+			);
+			data.interviewForm.addControl(
+				data.interviewPassCode.key,
+				this.inputsGeneratorService.generateFormControl(data.interviewPassCode),
+			);
+			data.interviewForm.addControl(
+				data.meetingLinkType.key,
+				this.inputsGeneratorService.generateFormControl(data.meetingLinkType),
+			);
+		} else {
+			data.interviewForm.removeControl(data.interviewId.key);
+			data.interviewForm.removeControl(data.interviewPassCode.key);
+			data.interviewForm.removeControl(data.meetingLinkType.key);
+			data.interviewForm.removeControl(data.meetingLinkSource.key);
+			data.interviewForm.removeControl(data.locationDropdown.key);
+		}
 	}
 }
