@@ -1,0 +1,16 @@
+<hr *ngIf="!first" />
+<p class="text-capitalize font-weight-bolder mb-3" *ngIf="fieldGroup.title">
+	{{ fieldGroup.title | translate }}
+</p>
+<div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
+	<ng-container *ngFor="let schema of fieldGroup.primaryFields">
+		<hyr-job-submit-v2-field
+			[ngClass]="schema.config?.classes ?? []"
+			class="px-2"
+			*ngIf="schema"
+			[schema]="schema"
+			[form]="form"
+			[jobSubmitV2Utils]="utils"
+		></hyr-job-submit-v2-field>
+	</ng-container>
+</div>

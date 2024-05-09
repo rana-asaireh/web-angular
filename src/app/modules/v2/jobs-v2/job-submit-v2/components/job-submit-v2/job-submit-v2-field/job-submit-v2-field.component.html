@@ -3,6 +3,8 @@
 	[formGroup]="form"
 	[renderCountryWithCity]="false"
 	class="w-100"
-	*ngIf="checkIfFieldIsShown()"
+	*ngIf="checkIfFieldShown()"
 >
 </hyr-dynamic-input-painter>
+
+{{this.form.value?.[schema.key]}}

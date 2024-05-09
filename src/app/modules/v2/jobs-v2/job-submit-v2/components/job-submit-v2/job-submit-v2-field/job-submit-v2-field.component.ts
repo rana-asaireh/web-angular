@@ -1,8 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { JobSubmitField, ShowWhen } from '@shared/models/job-submit.model';
-import { Observable } from 'rxjs';
+import { JobSubmitField, JobSubmitUtils } from '@shared/models/job-submit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
@@ -14,17 +13,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 export class JobSubmitV2FieldComponent implements OnInit {
 	@Input() form!: FormGroup;
 	@Input() schema!: JobSubmitField;
-	@Input() jobSubmitV2Utils!: {
-		loadDropdownListOptions: ({
-			apiKey,
-			params,
-			input,
-		}: {
-			apiKey: string;
-			params?: { [key: string]: string };
-			input: JobSubmitField;
-		}) => Observable<any>;
-	};
+	@Input() jobSubmitV2Utils!: JobSubmitUtils;
 	websiteSettings!: WebsiteSettings;
 	constructor(private websiteSettingsService: WebsiteSettingsService) {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
@@ -36,11 +25,13 @@ export class JobSubmitV2FieldComponent implements OnInit {
 
 	addOptionsToDropdownList(): void {
 		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
+			console.log(this.schema.dropdownListApiKey.storeResponseInLocalKey);
 			this.jobSubmitV2Utils
 				.loadDropdownListOptions({
 					apiKey: this.schema.dropdownListApiKey.apikey,
 					params: this.schema.dropdownListApiKey.params,
 					input: this.schema,
+					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
 				})
 				.subscribe(data => {
 					this.schema.options = data;
@@ -48,42 +39,15 @@ export class JobSubmitV2FieldComponent implements OnInit {
 				});
 		}
 	}
-	checkIfFieldIsShown(): boolean {
-		const showWhenObject = this.schema.showWhen;
 
-		if (
-			!showWhenObject ||
-			(showWhenObject && this.checkSpecificFieldValueCase({ showWhenObject })) ||
-			this.checkAnyFieldValueCase({ showWhenObject }) ||
-			this.checkSettingsValueCase({ showWhenObject })
-		) {
-			return true;
+	checkIfFieldShown(): boolean {
+		if (this.schema.showWhen) {
+			return this.jobSubmitV2Utils.checkIfFieldIsShown({
+				showWhenObject: this.schema.showWhen,
+				websiteSettings: this.websiteSettings,
+				form: this.form,
+			});
 		}
-		return false;
-	}
-
-	checkSpecificFieldValueCase({ showWhenObject }: { showWhenObject: ShowWhen }): boolean {
-		return !!(
-			showWhenObject?.dependOn === 'specificFieldValue' &&
-			showWhenObject.affectingFieldKeyIs &&
-			showWhenObject.affectingFieldValueInclude?.includes(
-				`${this.form.value?.[showWhenObject.affectingFieldKeyIs]}`,
-			)
-		);
-	}
-
-	checkAnyFieldValueCase({ showWhenObject }: { showWhenObject: ShowWhen }): boolean {
-		return !!(
-			showWhenObject?.dependOn === 'anyFieldValue' &&
-			showWhenObject.affectingFieldKeyIs &&
-			this.form.value?.[showWhenObject.affectingFieldKeyIs]
-		);
-	}
-	checkSettingsValueCase({ showWhenObject }: { showWhenObject: ShowWhen }): boolean {
-		return !!(
-			showWhenObject?.dependOn === 'settings' &&
-			showWhenObject.affectingFieldKeyIs &&
-			showWhenObject.affectingSettingsValueIs === this.websiteSettings?.[showWhenObject.affectingFieldKeyIs]
-		);
+		return true;
 	}
 }

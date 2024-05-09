@@ -1,14 +1,21 @@
 import { Injectable } from '@angular/core';
 import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { JobSubmitField, JobSubmitSchema } from '@shared/models/job-submit.model';
+import {
+	CheckIfFieldIsShownType,
+	JobSubmitField,
+	JobSubmitSchema,
+	JobSubmitUtils,
+} from '@shared/models/job-submit.model';
 import { HttpClient } from '@angular/common/http';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
-import { Observable, Subject } from 'rxjs';
+import { Observable } from 'rxjs';
 import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { map } from 'rxjs/operators';
+import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
+import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
 
 @Injectable({
 	providedIn: 'root',
@@ -18,7 +25,7 @@ export class JobSubmitV2Service {
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
-	loadData$ = new Subject();
+	selectedOrgStructure?: any;
 	mz: JobSubmitSchema = {
 		// language: () => {
 		// },// default language
@@ -81,7 +88,10 @@ export class JobSubmitV2Service {
 								key: 'org_structure',
 								label: 'man_power_plan.org_structure',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								dropdownListApiKey: { apikey: apiPaths.admin.orgStructure.currentUser },
+								dropdownListApiKey: {
+									apikey: apiPaths.admin.orgStructure.currentUser,
+									storeResponseInLocalKey: 'selectedOrgStructure',
+								},
 								hasPermissionToEdit: () => {},
 								hasPermissionToShow: () => {},
 								validations: {
@@ -186,14 +196,31 @@ export class JobSubmitV2Service {
 						],
 					},
 					{
+						title: 'man_power_plan.org_structure',
+						classes: '',
+						hasPermissionToShow: () => {},
+						hasPermissionToEdit: () => {},
+						dynamicFieldFromLocalFieldKey: 'selectedOrgStructure',
+						showWhen: {
+							dependOn: 'anyFieldValue',
+							affectingFieldKeyIs: 'org_structure',
+						},
+						primaryFields: [],
+					},
+					{
 						title: 'man_power_plan.salary_scale_structure',
 						classes: '',
 						hasPermissionToShow: () => {},
 						hasPermissionToEdit: () => {},
+						dynamicFieldsApi: { apikey: apiPaths.admin.offerSettings.salaryScaleLevels },
 						primaryFields: [],
 					},
 					{
 						title: 'man_power_plan.hiring_managers_v2',
+						dynamicFieldsApi: {
+							apikey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.HIRING_MANAGER}`,
+							params: { status: 'active' },
+						},
 						classes: '',
 						hasPermissionToShow: () => {},
 						hasPermissionToEdit: () => {},
@@ -209,6 +236,10 @@ export class JobSubmitV2Service {
 						hasPermissionToShow: () => {},
 						hasPermissionToEdit: () => {},
 						primaryFields: [],
+						showWhen: {
+							dependOn: 'anyFieldValue',
+							affectingFieldKeyIs: 'org_structure',
+						},
 					},
 					{
 						title: '',
@@ -769,22 +800,107 @@ export class JobSubmitV2Service {
 			},
 		],
 	};
-	utils = {
-		loadDropdownListOptions: ({ apiKey }: { apiKey: string; input: JobSubmitField }): Observable<any> => {
-			return this.http.get<(PaginatedResponse & { docs: unknown[] }) | ElasticResponse>(apiKey).pipe(
+	utils: JobSubmitUtils = {
+		loadDropdownListOptions: ({
+			apiKey,
+			params,
+			storeResponseInLocalKey,
+		}: {
+			apiKey: string;
+			params?: any;
+			storeResponseInLocalKey?: string;
+		}): Observable<unknown> => {
+			return this.http
+				.get<(PaginatedResponse & { docs: unknown[] }) | ElasticResponse>(apiKey, { params })
+				.pipe(
+					map(data => {
+						if ('docs' in data && data?.docs?.length) {
+							if (storeResponseInLocalKey) {
+								this[storeResponseInLocalKey] = data?.docs;
+							}
+							return data.docs.map((docItem: any, index: number) => {
+								return {
+									_id: `${docItem.id || index}`,
+									option:
+										docItem?.tranlsations?.[this.currentLang]?.name ||
+										docItem?.title ||
+										docItem?.name,
+								};
+							});
+						}
+						return 'bla';
+					}),
+				);
+		},
+
+		loadFieldsDynamically: ({ apiKey }: { apiKey: string }): Observable<unknown> => {
+			return this.http.get<any>(apiKey).pipe(
 				map(data => {
-					if ('docs' in data && data?.docs?.length) {
-						return data.docs.map((docItem: any, index: number) => {
-							return {
-								_id: `${index}`,
-								option:
-									docItem?.tranlsations?.[this.currentLang]?.name || docItem?.title || docItem?.name,
+					const formattedPayload: JobSubmitField[] = [];
+					if (data?.docs?.length) {
+						console.log(data.docs);
+					}
+					if (Array.isArray(data)) {
+						data?.forEach((scaleLevel: SalaryScaleLevel) => {
+							const schema: JobSubmitField = {
+								key: scaleLevel.name,
+								hasPermissionToShow: () => {},
+								hasPermissionToEdit: () => {},
+								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								label: scaleLevel.name,
+								options: [],
+								config: {
+									classes: 'col-lg-3 ',
+								},
 							};
+							scaleLevel.units.forEach((unit: SalaryRangeUnit, index: number) => {
+								unit.name = unit.translations?.[this.currentLang]?.name;
+								schema.options?.push({
+									_id: `${unit._id || index}`,
+									option: unit.name,
+								});
+							});
+
+							formattedPayload.push(schema);
 						});
 					}
-					return 'bla';
+					return formattedPayload;
 				}),
 			);
 		},
+		checkIfFieldIsShown: ({ showWhenObject, websiteSettings, form }): boolean => {
+			if (
+				!showWhenObject ||
+				(showWhenObject && this.checkSpecificFieldValueCase({ showWhenObject, websiteSettings, form })) ||
+				this.checkAnyFieldValueCase({ showWhenObject, websiteSettings, form }) ||
+				this.checkSettingsValueCase({ showWhenObject, websiteSettings, form })
+			) {
+				return true;
+			}
+			return false;
+		},
 	};
+
+	checkSpecificFieldValueCase({ showWhenObject, form }: CheckIfFieldIsShownType): boolean {
+		return !!(
+			showWhenObject?.dependOn === 'specificFieldValue' &&
+			showWhenObject.affectingFieldKeyIs &&
+			showWhenObject.affectingFieldValueInclude?.includes(`${form.value?.[showWhenObject.affectingFieldKeyIs]}`)
+		);
+	}
+
+	checkAnyFieldValueCase({ showWhenObject, form }: CheckIfFieldIsShownType): boolean {
+		return !!(
+			showWhenObject?.dependOn === 'anyFieldValue' &&
+			showWhenObject.affectingFieldKeyIs &&
+			form.value?.[showWhenObject.affectingFieldKeyIs]
+		);
+	}
+	checkSettingsValueCase({ showWhenObject, websiteSettings }: CheckIfFieldIsShownType): boolean {
+		return !!(
+			showWhenObject?.dependOn === 'settings' &&
+			showWhenObject.affectingFieldKeyIs &&
+			showWhenObject.affectingSettingsValueIs === websiteSettings?.[showWhenObject.affectingFieldKeyIs]
+		);
+	}
 }
