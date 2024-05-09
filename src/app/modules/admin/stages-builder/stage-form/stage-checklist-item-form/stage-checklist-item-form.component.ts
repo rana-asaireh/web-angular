@@ -626,7 +626,9 @@ export class StageChecklistItemFormComponent implements OnInit {
 			level2_incharge: itemObject.level2_incharge,
 		});
 		if (this.itemObject?.document_upload?.checked) {
-			this.documentFileCheckbox.value = this.itemObject?.document_upload?.checked;
+			this.form?.patchValue({
+				[this.documentFileCheckbox.key]: this.itemObject?.document_upload?.checked,
+			});
 			this.documentFileUpload.answer = [this.itemObject?.document_upload?.file_key + ''];
 		}
 		// set initial value for this.selectedProjectLocations, this.selectedCandidateNationalities and for this.selectedCountryOfResidence

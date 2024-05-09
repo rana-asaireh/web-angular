@@ -8,6 +8,7 @@ import { TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { PaginationService } from '@shared/components/pagination/pagination.service';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { SystemLanguage } from '@shared/models/system-languages.model';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'hyr-submit-org-structure',
@@ -57,6 +58,7 @@ export class SubmitOrgStructureComponent implements OnInit {
 		this.orgStructureService.getItem(this.orgItemId).subscribe(
 			(data: OrgStructure) => {
 				this.orgItemDetails = data;
+				this.isLoading = false;
 			},
 			() => {},
 		);
@@ -101,8 +103,12 @@ export class SubmitOrgStructureComponent implements OnInit {
 						},
 					});
 				},
-				_ => {
-					this.isLoading = false;
+				(errorResponse: HttpErrorResponse) => {
+					errorResponse?.error?.errors?.some(
+						(error: { param: string; msg: string }) => error?.param === 'levels',
+					)
+						? this.getOrgStructureDetails()
+						: (this.isLoading = false);
 				},
 			);
 		}
