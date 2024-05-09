@@ -692,7 +692,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			if (otherFieldToBeEqualedValue?.year) {
 				otherFieldToBeEqualedValue = yearMonthDay(otherFieldToBeEqualedValue);
 			}
-
 			if (this.registrationFormStep && targetFieldIndex && targetFieldIndex[0]) {
 				// get current affecting field value
 				let affectingFieldTargetValue: string | string[] | null = null;
@@ -704,6 +703,11 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					}
 				} else {
 					affectingFieldTargetValue = fieldData.value;
+				}
+				if (fieldData.inputType === INPUT_BUILDER_TYPES.DATE) {
+					dependency.affecting_field_value = dependency.affecting_field_value.map((item: string) => {
+						return item === 'now' ? yearMonthDay(generateDateObject(new Date())) : item;
+					});
 				}
 
 				// check if can apply affecting field action on affected field
@@ -733,7 +737,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 						applyCheckboxAction &&
 						fieldData.checkboxTargetValue) ||
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.HAS_VALUE && affectingFieldTargetValue);
-
 				// check if can n't apply affecting field action on affected field
 				const canNotApplyAction =
 					(dependency.condition === INPUT_DEPENDENCY_CONDITIONS.TWO_INPUTS_EQUALS_VALUE &&
@@ -1010,11 +1013,17 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 								}
 								sectionFieldControl.forEach((fieldControl: any, index: number) => {
 									if (fieldData.mainCompositeFieldIndex === index) {
+										const value =
+											registrationFormField?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
+												? registrationFormField?.options?.find(
+														item => item._id === dependency.affected_field_value,
+												  )?.option
+												: dependency.affected_field_value;
 										fieldControl?.patchValue({
 											// if subFieldIndex > -1 then field in composite
 											[targetFieldIndex[0].subFieldIndex > -1
 												? targetFieldIndex[0].subField.key
-												: targetFieldIndex[0].field.key]: dependency.affected_field_value,
+												: targetFieldIndex[0].field.key]: value,
 										});
 									}
 								});

@@ -34,6 +34,19 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 	affectingFieldValue!: DynamicInput | undefined;
 	inputDependencyActions = INPUT_DEPENDENCY_ACTIONS;
 	inputDependencyConditions = INPUT_DEPENDENCY_CONDITIONS;
+	isAffectingFieldDateType = false;
+	isDateNowFormGroup: FormGroup = new FormGroup({});
+	isDateNow: DynamicInput = {
+		key: 'isDateNow',
+		label: 'now',
+		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 
 	dependencyGroup(index: number): FormGroup {
 		return this.dependencyArray.controls[index] as FormGroup;
@@ -192,6 +205,9 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.MULTIPLE_CHOICES ||
 			this.formGroup.getRawValue()?.inputTypes === INPUT_BUILDER_TYPES.DROPDOWN_LIST;
 
+		const affectingValue = this.inputDependencies?.[this.dependencyIndex]?.affecting_field_value;
+		const generatedAfectingValue = Array.isArray(affectingValue) ? affectingValue[0] : affectingValue;
+
 		this.affectingFieldValue = {
 			key: 'affecting_field_value',
 			label: 'settings.form_builder.affecting_field_values',
@@ -220,10 +236,21 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			config: {
 				multiple: true,
 			},
-			answer: this.inputDependencies
-				? this.inputDependencies[this.dependencyIndex]?.affecting_field_value
-				: undefined,
+			answer: this.inputDependencies ? generatedAfectingValue : undefined,
 		};
+		this.isAffectingFieldDateType = this.affectingFieldValue.type === INPUT_BUILDER_TYPES.DATE;
+		if (this.isAffectingFieldDateType && generatedAfectingValue === 'now') {
+			this.isDateNow = {
+				...this.isDateNow,
+				value: true,
+			};
+			this.affectingFieldValue = {
+				...this.affectingFieldValue,
+				type: this.inputBuilderType.TEXT_INPUT,
+			};
+			this.isDateNowFormGroup.patchValue({ isDateNow: true });
+			this.dependencyGroup(this.dependencyIndex).patchValue({ affecting_field_value: 'now' });
+		}
 	}
 
 	initAffectedFieldControl(options: DynamicInput[] | undefined = this.formFields): void {
@@ -337,6 +364,19 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 					this.initAffectedFieldControl(this.formFields);
 					break;
 			}
+		}
+	}
+
+	isDateNowcheckboxUpdated(index: number): void {
+		const { isDateNow } = this.isDateNowFormGroup.getRawValue();
+		if (this.affectingFieldValue) {
+			this.affectingFieldValue = {
+				...this.affectingFieldValue,
+				type: isDateNow ? this.inputBuilderType.TEXT_INPUT : this.inputBuilderType.DATE,
+			};
+		}
+		if (isDateNow) {
+			this.dependencyGroup(index).controls.affecting_field_value.patchValue('now');
 		}
 	}
 }
