@@ -90,6 +90,12 @@ export class FoldersDetailsV2Component implements OnInit {
 					this.candidates = this.filtersV2Service.formatElasticHits(data.hits);
 					this.resetFlag = false;
 				}
+
+				this.paginationService.setPagination(
+					this.paginationService.pagination?.page,
+					data?.hits?.total?.value,
+					this.paginationService.pagination.pageSize,
+				);
 			});
 	}
 
