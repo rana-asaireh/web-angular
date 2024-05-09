@@ -362,11 +362,15 @@ export class CurrentUserService {
 				if (this.isProfileCompleted()) {
 					return 'job-seeker/profile';
 				} else {
+					//TODO:: to be removed later
+					const path = switchToClassicUi ? 'job-seeker/' : 'auth/';
 					if (this.getRegistrationForm()) {
-						return this.showDynamicRegistrationForm() ? 'auth/job-seeker' : 'auth/complete-registration';
+						return this.showDynamicRegistrationForm()
+							? (switchToClassicUi ? '' : path) + 'job-seeker'
+							: path + 'complete-registration';
 					} else {
 						// show registration forms list to select from in case upload CV
-						return 'auth/registration-forms-list';
+						return path + 'registration-forms-list';
 					}
 				}
 			case USER_TYPES.AGENCY:

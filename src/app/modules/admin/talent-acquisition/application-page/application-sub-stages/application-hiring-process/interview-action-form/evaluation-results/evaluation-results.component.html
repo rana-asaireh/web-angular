@@ -32,7 +32,7 @@
 			<label *ngIf="!evaluationResult.score || !evaluationResult.submitted" class="font-weight-bold text-warning">
 				{{ 'talent_acquisition.pending' | translate }}
 			</label>
-			<div class="d-flex">
+			<div class="d-flex gap-1">
 				<hyr-button
 					*ngIf="!index && interviewsHistory.length > 1 && showInterviewsHistory"
 					label="talent_acquisition.interviews_history"
