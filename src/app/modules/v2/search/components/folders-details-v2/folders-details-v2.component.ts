@@ -94,7 +94,7 @@ export class FoldersDetailsV2Component implements OnInit {
 				this.paginationService.setPagination(
 					this.paginationService.pagination?.page,
 					data?.hits?.total?.value,
-					this.paginationService.pagination.pageSize,
+					this.paginationService.pagination?.pageSize,
 				);
 			});
 	}
