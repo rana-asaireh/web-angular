@@ -645,9 +645,7 @@ export class InterviewActionComponent implements OnInit, OnChanges {
 	}
 
 	setInterviewTimeZoneDefaultValue(): void {
-		if (this.websiteSettings.default_values?.interview_time_zone) {
-			this.timeZoneDropdown.value = this.websiteSettings.default_values.interview_time_zone.name;
-		}
+		this.timeZoneDropdown.value = this.timezonesService.getUserTimeZone(this.timezones);
 	}
 
 	loadInterviewers(name = ''): Observable<any> {
