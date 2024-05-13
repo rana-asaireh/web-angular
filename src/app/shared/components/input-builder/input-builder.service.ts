@@ -53,6 +53,8 @@ export class InputBuilderService {
 					minAge: formValues.is_birth_date ? formValues.minAge : '',
 				}),
 				pattern: formValues.pattern || '',
+				...(formValues.max_date && { max_date: 'now' }),
+				...(formValues.min_date && { min_date: 'now' }),
 			},
 			config: {
 				...(isNotNullable(inputData) && { ...inputData?.config }),

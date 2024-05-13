@@ -249,7 +249,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				type: this.inputBuilderType.TEXT_INPUT,
 			};
 			this.isDateTodayFormGroup.patchValue({ isDateToday: true });
-			this.dependencyGroup(this.dependencyIndex).patchValue({ affecting_field_value: 'today' });
+			this.dependencyGroup(this.dependencyIndex).patchValue({ affecting_field_value: 'now' });
 		}
 	}
 
@@ -376,7 +376,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			};
 		}
 		if (isDateToday) {
-			this.dependencyGroup(index).controls.affecting_field_value.patchValue('today');
+			this.dependencyGroup(index).controls.affecting_field_value.patchValue('now');
 		}
 	}
 }
