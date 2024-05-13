@@ -207,7 +207,9 @@ export class InterviewItemComponent implements OnInit {
 				disabled: false,
 				conditions: !!(
 					(this.evaluationFilled && this.hasPermission) ||
-					(this.currentApprover && this.allSubmitted && this.interview.shared_with_approvers)
+					((this.currentApprover || this.isSuperAdmin) &&
+						this.allSubmitted &&
+						this.interview.shared_with_approvers)
 				),
 			},
 			{
@@ -229,9 +231,12 @@ export class InterviewItemComponent implements OnInit {
 			{
 				key: INTERVIEWS_ACTION.FILL_EVALUATION,
 				label: 'talent_acquisition.fill_evaluation',
-				icon: this.canFillEvaluation && this.hasPermission ? 'ri-article-line' : 'ri-lock-2-line',
-				disabled: !(this.canFillEvaluation && this.hasPermission),
-				conditions: !this.evaluationFilled && this.hasPermission,
+				icon:
+					this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers
+						? 'ri-article-line'
+						: 'ri-lock-2-line',
+				disabled: !(this.canFillEvaluation && this.hasPermission && !this.interview.shared_with_approvers),
+				conditions: !this.evaluationFilled && this.hasPermission && !this.interview.shared_with_approvers,
 				popover: true,
 			},
 			{
@@ -482,7 +487,7 @@ export class InterviewItemComponent implements OnInit {
 	}
 
 	viewEvaluation(): void {
-		if (this.currentApprover && this.interview.shared_with_approvers) {
+		if ((this.currentApprover || this.isSuperAdmin) && this.interview.shared_with_approvers) {
 			const modalReference = this.modalService.open(EvaluationResultsModalComponent, {
 				size: 'xl',
 				centered: true,
@@ -495,7 +500,7 @@ export class InterviewItemComponent implements OnInit {
 			modalReference.componentInstance.evaluationResults = this.interview.evaluation;
 			modalReference.componentInstance.application = this.interview.job_application;
 			modalReference.componentInstance.canRequestRefillEvaluations =
-				this.canRequestRefillEvaluations && this.currentApprover.status === EVALUATION_APPROVAL_STATUS.PENDING;
+				this.canRequestRefillEvaluations && this.currentApprover?.status === EVALUATION_APPROVAL_STATUS.PENDING;
 			modalReference.result.then(
 				({ interviewers, refill_reason }: { interviewers: string[]; refill_reason: string }) => {
 					this.evaluationFormService
