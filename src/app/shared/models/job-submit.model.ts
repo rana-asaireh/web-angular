@@ -11,10 +11,12 @@ export interface JobSubmitField extends DynamicInput {
 	hasVisibilityOption?: boolean;
 	hasPermissionToShow: unknown;
 	hasPermissionToEdit: unknown;
+	dropdownChangedKey?: string;
 	dropdownListApiKey?: GenericApiType;
 	showAs?: 'input' | 'info';
 	isShown?: boolean;
 	showWhen?: ShowWhen;
+	fieldClasses?: string;
 }
 export interface JobSubmitPrimarySection {
 	title?: string;
@@ -35,11 +37,9 @@ export interface JobSubmitUtils {
 	loadDropdownListOptions: ({
 		apiKey,
 		params,
-		input,
 	}: {
 		apiKey: string;
 		params?: { [key: string]: string };
-		input: JobSubmitField;
 		storeResponseInLocalKey?: string;
 	}) => Observable<any>;
 	loadFieldsDynamically: ({ apiKey }: { apiKey: string }) => Observable<unknown>;
@@ -52,21 +52,22 @@ export interface JobSubmitUtils {
 		websiteSettings: WebsiteSettings;
 		form: FormGroup;
 	}) => boolean;
+	dropDownChanged: { [key: string]: ($event: any) => void };
 }
 
 export interface PrimaryFieldsGroups {
 	title: string;
 	classes?: string;
+	key?: string;
 	hasPermissionToShow: unknown;
 	hasPermissionToEdit: unknown;
 	showWhen?: ShowWhen;
 	dynamicFieldsApi?: GenericApiType;
-	dynamicFieldFromLocalFieldKey?: string;
 	primaryFields: JobSubmitField[];
 }
 
 interface GenericApiType {
-	apikey: string;
+	apiKey: string;
 	params?: { [key: string]: string };
 	storeResponseInLocalKey?: string;
 }
@@ -76,3 +77,9 @@ export interface CheckIfFieldIsShownType {
 	websiteSettings: WebsiteSettings;
 	form: FormGroup;
 }
+
+export const SECTION_KEYS = {
+	RECRUITERS: 'recruiters',
+	HIRING_MANAGERS: 'hiringManagers',
+	ORG_STRUCTURE: 'orgStructure',
+};

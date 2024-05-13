@@ -2,7 +2,9 @@
 	[inputData]="schema"
 	[formGroup]="form"
 	[renderCountryWithCity]="false"
+	(dropDownChanged)="dropdownChanged($event)"
 	class="w-100"
+	[ngClass]="[schema.fieldClasses]"
 	*ngIf="checkIfFieldShown()"
 >
 </hyr-dynamic-input-painter>

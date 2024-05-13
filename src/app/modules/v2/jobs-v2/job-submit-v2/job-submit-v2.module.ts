@@ -4,9 +4,15 @@ import { JobSubmitV2Component } from './components/job-submit-v2/job-submit-v2.c
 import { SharedModule } from '@shared/shared.module';
 import { JobSubmitV2FieldComponent } from './components/job-submit-v2/job-submit-v2-field/job-submit-v2-field.component';
 import { JobSubmitV2FieldGroupComponent } from '@v2/jobs-v2/job-submit-v2/components/job-submit-v2/job-submit-v2-field-group/job-submit-v2-field-group.component';
+import { JobSubmitBenefitsListV2Component } from './components/job-submit-v2/job-submit-benefits-list-v2/job-submit-benefits-list-v2.component';
 
 @NgModule({
-	declarations: [JobSubmitV2Component, JobSubmitV2FieldComponent, JobSubmitV2FieldGroupComponent],
+	declarations: [
+		JobSubmitV2Component,
+		JobSubmitV2FieldComponent,
+		JobSubmitV2FieldGroupComponent,
+		JobSubmitBenefitsListV2Component,
+	],
 	imports: [CommonModule, SharedModule],
 })
 export class JobSubmitV2Module {}

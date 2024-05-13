@@ -3,8 +3,11 @@ import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } f
 import {
 	CheckIfFieldIsShownType,
 	JobSubmitField,
+	JobSubmitPrimarySection,
 	JobSubmitSchema,
 	JobSubmitUtils,
+	PrimaryFieldsGroups,
+	SECTION_KEYS,
 } from '@shared/models/job-submit.model';
 import { HttpClient } from '@angular/common/http';
 import { PaginatedResponse } from '@shared/models/paginated.model';
@@ -16,6 +19,9 @@ import { REQUISITION_TYPES } from '@shared/constants/jobs';
 import { map } from 'rxjs/operators';
 import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { FIXED_ROLES_KEYS } from '@shared/constants/roles';
+import { Level } from '@shared/models/org-structure';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { FormControl, FormGroup } from '@angular/forms';
 
 @Injectable({
 	providedIn: 'root',
@@ -25,7 +31,20 @@ export class JobSubmitV2Service {
 	constructor(private http: HttpClient, private currentUserService: CurrentUserService) {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 	}
+	orgStructureList?: any;
+	hiringManagerList?: Option[];
+	recruiterList?: Option[];
 	selectedOrgStructure?: any;
+	orgStructureLevels?: Level[];
+	editorConfig = {
+		allowedContent: true,
+		removeButtons: 'Subscript,Superscript,Source,About,SimpleImageUpload',
+		autoGrow_minHeight: 250,
+		autoGrow_maxHeight: 800,
+		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
+	};
+	jobRequirements = new FormControl();
+	JobDescription = new FormControl();
 	mz: JobSubmitSchema = {
 		// language: () => {
 		// },// default language
@@ -55,7 +74,7 @@ export class JobSubmitV2Service {
 								key: 'job_templates', //should be typical to backend key
 								label: 'man_power_plan.job_templates',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								dropdownListApiKey: { apikey: apiPaths.admin.jobTemplates.get },
+								dropdownListApiKey: { apiKey: apiPaths.admin.jobTemplates.get },
 								answer: [''],
 							},
 							{
@@ -88,9 +107,10 @@ export class JobSubmitV2Service {
 								key: 'org_structure',
 								label: 'man_power_plan.org_structure',
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+								dropdownChangedKey: 'orgStructure',
 								dropdownListApiKey: {
-									apikey: apiPaths.admin.orgStructure.currentUser,
-									storeResponseInLocalKey: 'selectedOrgStructure',
+									apiKey: apiPaths.admin.orgStructure.currentUser,
+									storeResponseInLocalKey: 'orgStructureList',
 								},
 								hasPermissionToEdit: () => {},
 								hasPermissionToShow: () => {},
@@ -198,9 +218,10 @@ export class JobSubmitV2Service {
 					{
 						title: 'man_power_plan.org_structure',
 						classes: '',
+						key: SECTION_KEYS.ORG_STRUCTURE,
 						hasPermissionToShow: () => {},
 						hasPermissionToEdit: () => {},
-						dynamicFieldFromLocalFieldKey: 'selectedOrgStructure',
+
 						showWhen: {
 							dependOn: 'anyFieldValue',
 							affectingFieldKeyIs: 'org_structure',
@@ -212,15 +233,17 @@ export class JobSubmitV2Service {
 						classes: '',
 						hasPermissionToShow: () => {},
 						hasPermissionToEdit: () => {},
-						dynamicFieldsApi: { apikey: apiPaths.admin.offerSettings.salaryScaleLevels },
+						dynamicFieldsApi: { apiKey: apiPaths.admin.offerSettings.salaryScaleLevels },
 						primaryFields: [],
 					},
 					{
 						title: 'man_power_plan.hiring_managers_v2',
 						dynamicFieldsApi: {
-							apikey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.HIRING_MANAGER}`,
+							apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.HIRING_MANAGER}`,
 							params: { status: 'active' },
 						},
+						key: SECTION_KEYS.HIRING_MANAGERS,
+
 						classes: '',
 						hasPermissionToShow: () => {},
 						hasPermissionToEdit: () => {},
@@ -233,6 +256,7 @@ export class JobSubmitV2Service {
 					{
 						title: 'man_power_plan.recruiters_v2',
 						classes: '',
+						key: SECTION_KEYS.RECRUITERS,
 						hasPermissionToShow: () => {},
 						hasPermissionToEdit: () => {},
 						primaryFields: [],
@@ -337,7 +361,7 @@ export class JobSubmitV2Service {
 
 								value: false,
 								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								dropdownListApiKey: { apikey: apiPaths.admin.jobQuestions.getAll },
+								dropdownListApiKey: { apiKey: apiPaths.admin.jobQuestions.getAll },
 								config: {
 									classes: 'col-lg-4 col-xxl-3',
 								},
@@ -798,18 +822,92 @@ export class JobSubmitV2Service {
 					},
 				],
 			},
+			{
+				hasPermission: false,
+				title: 'man_power_plan.job_description',
+				classes: 'col-12',
+				primaryFieldsGroups: [
+					{
+						classes: 'col-12',
+						hasPermissionToEdit: undefined,
+						hasPermissionToShow: undefined,
+						title: '',
+						primaryFields: [
+							{
+								label: '',
+								key: 'job_description',
+								hasPermissionToShow: undefined,
+								hasPermissionToEdit: undefined,
+								type: 'editor',
+								dropdownChangedKey: 'jobDescriptionChanged',
+							},
+						],
+					},
+				],
+			},
+			{
+				hasPermission: false,
+				title: 'man_power_plan.job_requirements',
+				classes: 'col-12',
+				primaryFieldsGroups: [
+					{
+						classes: 'col-12',
+						hasPermissionToEdit: undefined,
+						hasPermissionToShow: undefined,
+						title: '',
+						primaryFields: [
+							{
+								label: '',
+								key: 'job_requirements',
+								hasPermissionToShow: undefined,
+								hasPermissionToEdit: undefined,
+								type: 'editor',
+								dropdownChangedKey: 'jobRequirementsChanged',
+							},
+						],
+					},
+				],
+			},
+			{
+				hasPermission: false,
+				title: 'man_power_plan.benefits',
+				classes: 'col-12',
+				primaryFieldsGroups: [
+					{
+						classes: 'col-12',
+						hasPermissionToEdit: undefined,
+						hasPermissionToShow: undefined,
+						title: '',
+						primaryFields: [
+							{
+								label: '',
+								key: 'job_requirements',
+								hasPermissionToShow: undefined,
+								hasPermissionToEdit: undefined,
+								type: 'benefits',
+							},
+						],
+					},
+				],
+			},
+			{
+				hasPermission: false,
+				title: 'man_power_plan.benefits',
+				classes: 'col-12',
+				primaryFieldsGroups: [
+					{
+						title: '',
+						hasPermissionToShow: undefined,
+						hasPermissionToEdit: undefined,
+						dynamicFieldsApi: { apiKey: apiPaths.admin.jobExtraFields.getAll, params: { limit: '100' } },
+						primaryFields: [],
+					},
+				],
+			},
 		],
 	};
 	utils: JobSubmitUtils = {
-		loadDropdownListOptions: ({
-			apiKey,
-			params,
-			storeResponseInLocalKey,
-		}: {
-			apiKey: string;
-			params?: any;
-			storeResponseInLocalKey?: string;
-		}): Observable<unknown> => {
+		loadDropdownListOptions: ({ apiKey, params, storeResponseInLocalKey }): Observable<unknown> => {
 			return this.http
 				.get<(PaginatedResponse & { docs: unknown[] }) | ElasticResponse>(apiKey, { params })
 				.pipe(
@@ -818,27 +916,23 @@ export class JobSubmitV2Service {
 							if (storeResponseInLocalKey) {
 								this[storeResponseInLocalKey] = data?.docs;
 							}
-							return data.docs.map((docItem: any, index: number) => {
-								return {
-									_id: `${docItem.id || index}`,
-									option:
-										docItem?.tranlsations?.[this.currentLang]?.name ||
-										docItem?.title ||
-										docItem?.name,
-								};
-							});
+							return this.formatDynamicInputOptions({ list: data.docs });
 						}
 						return 'bla';
 					}),
 				);
 		},
 
-		loadFieldsDynamically: ({ apiKey }: { apiKey: string }): Observable<unknown> => {
+		loadFieldsDynamically: ({ apiKey }): Observable<unknown> => {
 			return this.http.get<any>(apiKey).pipe(
 				map(data => {
 					const formattedPayload: JobSubmitField[] = [];
 					if (data?.docs?.length) {
-						console.log(data.docs);
+						return data.docs.map((item: DynamicInput) => {
+							return {
+								...item,
+							};
+						});
 					}
 					if (Array.isArray(data)) {
 						data?.forEach((scaleLevel: SalaryScaleLevel) => {
@@ -879,6 +973,91 @@ export class JobSubmitV2Service {
 			}
 			return false;
 		},
+		dropDownChanged: {
+			orgStructure: ({ $event }) => {
+				console.log($event);
+				this.selectedOrgStructure = this.orgStructureList.find((orgs: any) => {
+					return orgs.id === $event?.event?.id;
+				});
+				this.orgStructureLevels = this.selectedOrgStructure?.levels;
+				this.loadOrgDependantSectionFields({
+					sectionKey: SECTION_KEYS.ORG_STRUCTURE,
+					onlyFirstFieldIsRequired: true,
+					prefix: 'org_structure',
+				});
+
+				if (!this.hiringManagerList?.length) {
+					this.utils
+						.loadDropdownListOptions({
+							apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.HIRING_MANAGER}`,
+							params: { status: 'active' },
+						})
+						.subscribe((hiringMangers: Option[]) => {
+							this.hiringManagerList = hiringMangers;
+							this.loadOrgDependantSectionFields({
+								sectionKey: SECTION_KEYS.HIRING_MANAGERS,
+								options: hiringMangers,
+								prefix: 'hiring_manager',
+							});
+						});
+				} else {
+					this.loadOrgDependantSectionFields({
+						sectionKey: SECTION_KEYS.HIRING_MANAGERS,
+						options: this.hiringManagerList,
+						prefix: 'hiring_manager',
+					});
+				}
+
+				if (!this.recruiterList?.length) {
+					this.utils
+						.loadDropdownListOptions({
+							apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.RECRUITER}`,
+							params: { status: 'active' },
+						})
+						.subscribe((recruiters: Option[]) => {
+							this.recruiterList = recruiters;
+							this.loadOrgDependantSectionFields({
+								sectionKey: SECTION_KEYS.RECRUITERS,
+								options: recruiters,
+								prefix: 'recruiter',
+							});
+						});
+				} else {
+					this.loadOrgDependantSectionFields({
+						sectionKey: SECTION_KEYS.RECRUITERS,
+						options: this.recruiterList,
+						prefix: 'recruiter',
+					});
+				}
+			},
+			orgStructureUnit: ({ $event, form }: { $event: any; form: FormGroup }) => {
+				console.log($event?.input);
+				const index = this.orgStructureLevels?.findIndex(orgLevel => {
+					console.log(orgLevel);
+					return orgLevel.name === $event?.input?.label;
+				});
+				console.log(index);
+				if (
+					index !== undefined &&
+					this.orgStructureLevels &&
+					index >= 0 &&
+					index < this.orgStructureLevels?.length &&
+					this.orgStructureLevels?.[index + 1]
+				) {
+					console.log(form.controls?.['org_structure_' + this.orgStructureLevels[index + 1].name]);
+					console.log('org_structure_' + this.orgStructureLevels[index + 1]);
+					form.controls?.['org_structure_' + this.orgStructureLevels[index + 1]]?.disable();
+				}
+			},
+			jobRequirementsChanged: ({ $event }: { $event: string }) => {
+				console.log($event);
+				this.jobRequirements.setValue($event);
+			},
+			jobDescriptionChanged: ({ $event }: { $event: string }) => {
+				console.log($event);
+				this.JobDescription.setValue($event);
+			},
+		},
 	};
 
 	checkSpecificFieldValueCase({ showWhenObject, form }: CheckIfFieldIsShownType): boolean {
@@ -902,5 +1081,56 @@ export class JobSubmitV2Service {
 			showWhenObject.affectingFieldKeyIs &&
 			showWhenObject.affectingSettingsValueIs === websiteSettings?.[showWhenObject.affectingFieldKeyIs]
 		);
+	}
+
+	loadOrgDependantSectionFields({
+		sectionKey,
+		options,
+		onlyFirstFieldIsRequired,
+		prefix,
+	}: {
+		sectionKey: string;
+		options?: Option[];
+		onlyFirstFieldIsRequired?: boolean;
+		prefix: string;
+	}): void {
+		this.mz.mainSection.forEach((section: JobSubmitPrimarySection) => {
+			section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups) => {
+				if (fieldGroup.key === sectionKey) {
+					fieldGroup.primaryFields = [];
+					this.selectedOrgStructure?.levels?.forEach((level: Level, index: number) => {
+						fieldGroup.primaryFields.push({
+							key: `${prefix}_${level.name}`,
+							label: level.name,
+							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+							options: options || this.formatDynamicInputOptions({ list: level.units }),
+							config: {
+								classes: 'col-lg-3',
+								isDisabled: !onlyFirstFieldIsRequired,
+							},
+							validations: {
+								exists: onlyFirstFieldIsRequired && index === 0,
+							},
+							hasPermissionToShow: undefined,
+							hasPermissionToEdit: undefined,
+							dropdownChangedKey: 'orgStructureUnit',
+						});
+					});
+				}
+			});
+		});
+	}
+
+	formatDynamicInputOptions({ list }: { list: any }): any[] {
+		return list?.map((docItem: any, index: number) => {
+			return {
+				_id: `${docItem.id || docItem._id || index}`,
+				option:
+					docItem?.tranlsations?.[this.currentLang]?.name ||
+					docItem?.full_name ||
+					docItem?.title ||
+					docItem?.name,
+			};
+		});
 	}
 }

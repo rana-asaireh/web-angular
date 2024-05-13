@@ -28,9 +28,8 @@ export class JobSubmitV2FieldComponent implements OnInit {
 			console.log(this.schema.dropdownListApiKey.storeResponseInLocalKey);
 			this.jobSubmitV2Utils
 				.loadDropdownListOptions({
-					apiKey: this.schema.dropdownListApiKey.apikey,
+					apiKey: this.schema.dropdownListApiKey.apiKey,
 					params: this.schema.dropdownListApiKey.params,
-					input: this.schema,
 					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
 				})
 				.subscribe(data => {
@@ -49,5 +48,14 @@ export class JobSubmitV2FieldComponent implements OnInit {
 			});
 		}
 		return true;
+	}
+
+	dropdownChanged($event: any): void {
+		if (
+			this.schema.dropdownChangedKey &&
+			this.jobSubmitV2Utils?.dropDownChanged?.[this.schema.dropdownChangedKey]
+		) {
+			this.jobSubmitV2Utils?.dropDownChanged?.[this.schema.dropdownChangedKey]({ $event, form: this.form });
+		}
 	}
 }

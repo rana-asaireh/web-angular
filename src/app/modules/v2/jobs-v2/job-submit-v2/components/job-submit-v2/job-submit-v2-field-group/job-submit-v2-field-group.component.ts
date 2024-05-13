@@ -14,22 +14,20 @@ export class JobSubmitV2FieldGroupComponent implements OnInit {
 	@Input() utils: JobSubmitUtils = this.jobSubmitServiceV2.utils;
 	@Input() first!: boolean;
 
-	constructor(private jobSubmitServiceV2: JobSubmitV2Service) {}
+	constructor(public jobSubmitServiceV2: JobSubmitV2Service) {}
 
 	ngOnInit(): void {
 		if (this.fieldGroup.dynamicFieldsApi) {
-			this.utils.loadFieldsDynamically({ apiKey: this.fieldGroup.dynamicFieldsApi.apikey }).subscribe(data => {
+			this.utils.loadFieldsDynamically({ apiKey: this.fieldGroup.dynamicFieldsApi.apiKey }).subscribe(data => {
+				console.log(data);
 				this.fieldGroup.primaryFields.push(...(data as JobSubmitField[]));
 			});
 		}
-		console.log(this.fieldGroup);
-		if (this.fieldGroup.dynamicFieldFromLocalFieldKey) {
-			console.log('dynamicFieldFromLocalFieldKey', this.fieldGroup.dynamicFieldFromLocalFieldKey);
-			console.log(
-				this.jobSubmitServiceV2[this.fieldGroup.dynamicFieldFromLocalFieldKey].find((orgs: any) => {
-					return orgs.id === this.form.value.org_structure;
-				}),
-			);
+	}
+
+	dropdownChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {
+		if (schema.dropdownChangedKey && this.jobSubmitServiceV2?.utils?.dropDownChanged?.[schema.dropdownChangedKey]) {
+			this.jobSubmitServiceV2?.utils?.dropDownChanged?.[schema.dropdownChangedKey]({ $event, form: this.form });
 		}
 	}
 }

@@ -7,10 +7,22 @@
 		<hyr-job-submit-v2-field
 			[ngClass]="schema.config?.classes ?? []"
 			class="px-2"
-			*ngIf="schema"
+			*ngIf="schema && schema.type !== 'editor' && schema.type !== 'benefits'"
 			[schema]="schema"
 			[form]="form"
 			[jobSubmitV2Utils]="utils"
 		></hyr-job-submit-v2-field>
+		<ng-container *ngIf="schema.type === 'editor'">
+			<!--            [isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"-->
+			<hyr-editor
+				class="w-100"
+				[editorConfig]="jobSubmitServiceV2.editorConfig"
+				[editorData]="(jobSubmitServiceV2?.[schema.key] && jobSubmitServiceV2?.[schema.key]?.value) || ''"
+				(changed)="dropdownChanged({$event,schema})"
+			>
+			</hyr-editor>
+		</ng-container>
+		<hyr-job-submit-benefits-list-v2 *ngIf="schema.type === 'benefits'" [form]="form">
+		</hyr-job-submit-benefits-list-v2>
 	</ng-container>
 </div>

@@ -1,0 +1,24 @@
+.benefit-box {
+	width: 270px;
+
+	@media (max-width: 768px) {
+		width: 100%;
+	}
+}
+
+.benefit-item {
+	height: 140px;
+	min-width: 246px;
+	width: 100%;
+	i {
+		top: 10px;
+	}
+}
+.benefit-icon {
+	width: 50px;
+	height: 50px;
+	img {
+		width: 100%;
+		height: 100%;
+	}
+}
