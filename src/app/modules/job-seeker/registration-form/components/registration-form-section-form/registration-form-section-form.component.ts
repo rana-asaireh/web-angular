@@ -1014,7 +1014,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 								}
 								sectionFieldControl.forEach((fieldControl: any, index: number) => {
 									if (fieldData.mainCompositeFieldIndex === index) {
-										const affectedFieldCalue =
+										const affectedFieldValue =
 											registrationFormField?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
 												? registrationFormField?.options?.find(
 														item => item._id === dependency.affected_field_value,
@@ -1024,7 +1024,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											// if subFieldIndex > -1 then field in composite
 											[targetFieldIndex[0].subFieldIndex > -1
 												? targetFieldIndex[0].subField.key
-												: targetFieldIndex[0].field.key]: affectedFieldCalue,
+												: targetFieldIndex[0].field.key]: affectedFieldValue,
 										});
 									}
 								});
