@@ -250,6 +250,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	isFilterOpen = false;
 	orgStructure: any | undefined;
 	orgStructureLevelSchemas: DynamicInput[] = [];
+	orgStructureLevelSwitchSchemas: DynamicInput[] = [];
 	isHiringManager = false;
 	dashboardShowMyJobs = false;
 	showMyJobsPermission = false;
@@ -268,6 +269,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allDataSubscription: Subscription | undefined;
 	userPermissions: { [key: string]: boolean } = {};
 	ADMIN_ROLES = ADMIN_ROLES;
+	unitsChildernFormGroup = new FormGroup({});
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -470,7 +472,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	generateOrgStructuresLevels(): void {
 		const params = this.route.snapshot.queryParams;
-		const filterInputs: DynamicInput[] = [];
+		const levelInputs: DynamicInput[] = [];
+		const levelSwitchInputs: DynamicInput[] = [];
 		this.selectedOrgStructure?.levels.forEach((level: any) => {
 			const value = params[`org_structure_units_${level.name}`];
 			const schema: DynamicInput = {
@@ -489,9 +492,23 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				}),
 			};
 
-			filterInputs.push(schema);
+			const levelSwitchInput: DynamicInput = {
+				key: level.name,
+				label: '',
+				value: params[level.name] === 'true',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+				},
+				answer: [],
+			};
+			levelInputs.push(schema);
+			levelSwitchInputs.push(levelSwitchInput);
 		});
-		this.orgStructureLevelSchemas = [...filterInputs];
+		this.orgStructureLevelSchemas = [...levelInputs];
+		this.orgStructureLevelSwitchSchemas = [...levelSwitchInputs];
 	}
 
 	sectionsFilterApiTemplate({
@@ -762,16 +779,20 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.orgStructureLevelSchemas = [];
 		this.getDataAnalytics(true);
 	}
+
 	searchSubmit(): void {
 		this.getDataAnalytics();
 	}
+
 	getDataAnalytics(reset = false): void {
 		const params = !reset ? this.route.snapshot.queryParams : {};
 		const org_structure_units: string[] = [];
 		this.handleJobStatus({ jobStatus: params?.job_status });
 		for (const param in params) {
 			if (param.includes('org_structure_units')) {
+				const levelName = param.replace('org_structure_units_', '');
 				org_structure_units.push(params[param]);
+				console.log(levelName, param[param] === 'true');
 			}
 		}
 		this.generateSectionsParams();

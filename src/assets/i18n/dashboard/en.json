@@ -258,6 +258,7 @@
     "side_filter":"Side Filter",
     "applicants_analysis":"Applicants Analysis",
     "year":"Year",
-    "v2.avg_Inviews": "Inviews"
+    "v2.avg_Inviews": "Inviews",
+    "include_all_child_units":"Include All Child Units"
 }
 }

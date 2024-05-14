@@ -20,6 +20,7 @@ import { ActivatedRoute } from '@angular/router';
 export class FiltersV2Component implements OnInit {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() searchData!: DynamicInput;
+	@Input() withPadding = true;
 	@Output() dropdownScrolledToEnd = new EventEmitter();
 	@Output() filterDropDownSearched = new EventEmitter();
 	extendedInputBuilderTypes = EXTENDED_INPUT_BUILDER_TYPES;
