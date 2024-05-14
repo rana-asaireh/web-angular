@@ -57,7 +57,11 @@ export class MainJobPostActionComponent implements OnChanges {
 		}
 	}
 
-	actOnJob(action: string, data?: string, params?: { send_email: string }): void {
+	actOnJob(
+		action: string,
+		data?: string,
+		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
+	): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			body = { reason: data };

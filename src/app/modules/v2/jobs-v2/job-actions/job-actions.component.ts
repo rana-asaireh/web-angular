@@ -179,15 +179,22 @@ export class JobActionsComponent implements OnInit {
 	openCloseJobPostModal(): void {
 		const modalReference = this.modalService.open(CloseJobPostModalComponent, { centered: true });
 		modalReference.result.then(
-			sendEmail => {
+			(data: { sendEmail: boolean; moveToUnsuccessfulStage: boolean }) => {
 				// perform action on job
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, { send_email: sendEmail });
+				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, {
+					send_email: data.sendEmail,
+					move_to_unsuccessful_stage: data.moveToUnsuccessfulStage,
+				});
 			},
 			() => {},
 		);
 	}
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(action: string, data?: string, params?: { send_email: string }): void {
+	actOnJob(
+		action: string,
+		data?: string,
+		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
+	): void {
 		let body = {};
 		if (action === JOB_POST_ITEM_ACTIONS.REJECT_JOB) {
 			body = { reason: data };

@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { Component } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
-import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
+import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 
 @Component({
@@ -10,28 +10,49 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 	templateUrl: './close-job-post-modal.component.html',
 	styleUrls: ['./close-job-post-modal.component.scss'],
 })
-export class CloseJobPostModalComponent implements OnInit {
-	formGroup!: FormGroup;
-	sendEmail = new Checkbox({
+export class CloseJobPostModalComponent {
+	formGroup: FormGroup = new FormGroup({});
+	sendEmail: DynamicInput = {
 		key: 'send_email',
 		label: 'man_power_plan.send_regret_email_to_candidates',
 		value: false,
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {
 			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
 		},
-	});
+	};
+	preventMoveToUnsuccessfulStageCheckbox: DynamicInput = {
+		key: 'move_to_unsuccessful_stage',
+		label: 'man_power_plan.move_to_unsuccessful_stage',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
 	modalSchema: ModalWrapper = {
 		title: 'man_power_plan.close_job_post_confirmation',
 		submitLabel: 'others.ok',
 	};
 
-	constructor(private inputsGenerator: InputsGeneratorService, public modal: NgbActiveModal) {}
-
-	ngOnInit(): void {
-		this.formGroup = this.inputsGenerator.generateFormGroup([this.sendEmail]);
-	}
+	constructor(public modal: NgbActiveModal) {}
 
 	closeJobPost(): void {
-		this.modal.close(this.formGroup.value.send_email || false);
+		this.modal.close({
+			sendEmail: this.formGroup.value.send_email || false,
+			moveToUnsuccessfulStage: !!!this.formGroup.value.move_to_unsuccessful_stage,
+		});
+	}
+
+	updateCheckboxValue(event: { event: { control: FormControl }; input: DynamicInput }): void {
+		if (event?.event?.control?.value) {
+			this.formGroup.controls?.[
+				event.input.key === this.sendEmail.key ? 'move_to_unsuccessful_stage' : 'send_email'
+			].patchValue(false);
+		}
 	}
 }
