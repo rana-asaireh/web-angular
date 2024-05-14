@@ -76,6 +76,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.paginationService.pagination.page = 1;
+		this.filtersV2Service.latestActiveFilter = '';
 	}
 
 	formatFilter(): void {

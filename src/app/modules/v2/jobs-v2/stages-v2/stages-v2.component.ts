@@ -657,6 +657,5 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	ngOnDestroy(): void {
 		this.modalService.dismissAll();
 		this.socketSubscription.unsubscribe();
-		this.filtersV2Service.latestActiveFilter = '';
 	}
 }
