@@ -1473,6 +1473,7 @@
             "number_of_questions":"عدد الأسئلة"
         },
         "form_builder": {
+            "is_sensitive_data": "بيانات حساسة",
             "prefix" : "البادئة",
             "max_number_of_characters" : "أقصى عدد الأحرف",
             "use_as_filter": "استعمال ك مُرشح",

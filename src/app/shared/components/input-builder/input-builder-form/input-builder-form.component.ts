@@ -46,6 +46,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() disableOnEdit = false;
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
+	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() resetOnChangeInputType = true;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
@@ -53,6 +54,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
+
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
@@ -65,8 +67,17 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		config: {
 			translationsPrefix: 'settings.form_builder',
 			isSearchable: true,
+			hideTopLabel: true,
 		},
 	});
+	isSensitiveDataCheckbox: InputBase<boolean> = new Checkbox({
+		key: 'is_sensitive_data',
+		label: 'settings.form_builder.is_sensitive_data',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
@@ -327,6 +338,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	) {}
 
 	ngOnInit(): void {
+		console.log(this.showIsSensitiveDataCheckbox);
+		console.log(this.inputData?.pre_defined);
 		this.initializeForm();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {
@@ -417,6 +430,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
+			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
@@ -448,6 +462,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('withCheckbox', this.inputsGenerator.generateFormControl(this.withCheckbox));
+		this.formGroup.addControl(
+			'is_sensitive_data',
+			this.inputsGenerator.generateFormControl(this.isSensitiveDataCheckbox),
+		);
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		this.formGroup.addControl(
 			'accepted_upload_types',
@@ -500,6 +518,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.removeControl('withComment');
 		this.formGroup.removeControl('inputValues');
 		this.formGroup.removeControl('dropdownValues');
+		this.formGroup.removeControl('is_sensitive_data');
 	}
 	resetInputValidations(): void {
 		this.formGroup.patchValue({ isRequired: true });

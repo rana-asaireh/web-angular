@@ -1487,6 +1487,7 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "is_sensitive_data": "Sensitive",
         "prefix" : "Prefix",
         "max_number_of_characters" : "Max Number of Characters",
         "use_as_filter": "Use as a filter",
