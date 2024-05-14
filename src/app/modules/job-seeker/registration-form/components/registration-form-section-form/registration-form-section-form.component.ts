@@ -19,7 +19,7 @@ import {
 	INPUT_DEPENDENCY_ACTIONS,
 	INPUT_DEPENDENCY_CONDITIONS,
 } from '@shared/constants/inputs';
-import { COMPOSITE } from '@shared/constants/general';
+import { COMPOSITE, NOW } from '@shared/constants/general';
 import { isNotNullable } from '@shared/utilities/object';
 
 @Component({
@@ -680,6 +680,12 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 				otherFieldToBeEqualedValue = otherFieldToBeEqualedControl.value[otherFieldToBeEqualed[0].field.key];
 			}
 
+			if (fieldData.inputType === INPUT_BUILDER_TYPES.DATE) {
+				dependency.affecting_field_value = dependency.affecting_field_value.map((item: string) => {
+					return item === NOW ? yearMonthDay(generateDateObject(new Date())) : item;
+				});
+			}
+
 			// for multiple checkbox case
 			if (fieldData.checkboxTargetValue && fieldData.value && dependency.affecting_field_value) {
 				applyCheckboxAction = this.isThereSharedElements(
@@ -703,11 +709,6 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 					}
 				} else {
 					affectingFieldTargetValue = fieldData.value;
-				}
-				if (fieldData.inputType === INPUT_BUILDER_TYPES.DATE) {
-					dependency.affecting_field_value = dependency.affecting_field_value.map((item: string) => {
-						return item === 'now' ? yearMonthDay(generateDateObject(new Date())) : item;
-					});
 				}
 
 				// check if can apply affecting field action on affected field
@@ -1013,7 +1014,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 								}
 								sectionFieldControl.forEach((fieldControl: any, index: number) => {
 									if (fieldData.mainCompositeFieldIndex === index) {
-										const value =
+										const affectedFieldCalue =
 											registrationFormField?.type === INPUT_BUILDER_TYPES.SINGLE_CHOICES
 												? registrationFormField?.options?.find(
 														item => item._id === dependency.affected_field_value,
@@ -1023,7 +1024,7 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 											// if subFieldIndex > -1 then field in composite
 											[targetFieldIndex[0].subFieldIndex > -1
 												? targetFieldIndex[0].subField.key
-												: targetFieldIndex[0].field.key]: value,
+												: targetFieldIndex[0].field.key]: affectedFieldCalue,
 										});
 									}
 								});

@@ -13,6 +13,7 @@ import { InputBase } from '../../input-base';
 import { FormGroup } from '@angular/forms';
 
 import { fromNgbDateToDate, generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import { NOW } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-datepicker',
@@ -30,8 +31,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 	maxErrorMsg = false;
 	minDateFormatted = '';
 	maxDateFormatted = '';
-	isMinDateGreaterMaxDate = false;
-
+	isDisabled = false;
 	// to detect changes in min and max properties inside this.input.validation
 	private validationDiffer: KeyValueDiffer<string, number> | undefined;
 
@@ -62,11 +62,11 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			const { min, max, max_date, min_date } = this.input.validation;
 			const today = generateDateObject(new Date());
 			if (min || min_date) {
-				this.input.validation.min = min_date === 'now' ? today : min;
+				this.input.validation.min = min_date === NOW ? today : min;
 				this.minDateFormatted = yearMonthDay(this.input.validation.min);
 			}
 			if (max || max_date) {
-				this.input.validation.max = max_date === 'now' ? today : max;
+				this.input.validation.max = max_date === NOW ? today : max;
 				this.maxDateFormatted = yearMonthDay(this.input.validation.max);
 			}
 		}
@@ -75,6 +75,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 				this.input.value = value;
 			});
 		}
+		this.isDisabled = this.disabled || this.input.config?.isDisabled || this.input.config?.isReadOnly;
 	}
 
 	ngDoCheck(): void {
@@ -132,7 +133,7 @@ export class DatepickerComponent implements OnInit, DoCheck {
 			this.validateMax();
 		}
 		if (this.maxDateFormatted && this.minDateFormatted) {
-			this.isMinDateGreaterMaxDate = new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
+			this.isDisabled = this.isDisabled || new Date(this.minDateFormatted) > new Date(this.maxDateFormatted);
 		}
 	}
 

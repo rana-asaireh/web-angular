@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angu
 import { Dependency, DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { FormArray, FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { COMPOSITE } from '@shared/constants/general';
+import { COMPOSITE, NOW } from '@shared/constants/general';
 import {
 	DROPDOWN_VALUES,
 	INPUT_BUILDER_TYPES,
@@ -239,7 +239,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			answer: this.inputDependencies ? generatedAfectingValue : undefined,
 		};
 		this.isAffectingFieldDateType = this.affectingFieldValue.type === INPUT_BUILDER_TYPES.DATE;
-		if (this.isAffectingFieldDateType && generatedAfectingValue === 'now') {
+		if (this.isAffectingFieldDateType && generatedAfectingValue === NOW) {
 			this.isDateToday = {
 				...this.isDateToday,
 				value: true,
@@ -249,7 +249,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 				type: this.inputBuilderType.TEXT_INPUT,
 			};
 			this.isDateTodayFormGroup.patchValue({ isDateToday: true });
-			this.dependencyGroup(this.dependencyIndex).patchValue({ affecting_field_value: 'now' });
+			this.dependencyGroup(this.dependencyIndex).patchValue({ affecting_field_value: NOW });
 		}
 	}
 
@@ -367,7 +367,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 		}
 	}
 
-	isDateTodayheckboxUpdated(index: number): void {
+	isDateTodayCheckUpdated(index: number): void {
 		const { isDateToday } = this.isDateTodayFormGroup.getRawValue();
 		if (this.affectingFieldValue) {
 			this.affectingFieldValue = {
@@ -376,7 +376,7 @@ export class InputDependencyFormComponent implements OnInit, OnChanges {
 			};
 		}
 		if (isDateToday) {
-			this.dependencyGroup(index).controls.affecting_field_value.patchValue('now');
+			this.dependencyGroup(index).controls.affecting_field_value.patchValue(NOW);
 		}
 	}
 }
