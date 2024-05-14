@@ -452,12 +452,13 @@ export class FiltersV2Service {
 
 	/* This function is used to hide sections and sections options based on website settings keys or based on dependsOn attr */
 	canShowSectionFilter(props: {
-		fieldVisibiltyDependsOn?: string;
+		fieldVisibilityDependsOn?: string;
 		websiteSettings?: WebsiteSettings;
 		section: DynamicInput;
+		listOfCustomizedFilters?: { [key: string]: boolean };
 	}): boolean {
 		if (
-			props?.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS &&
+			props?.fieldVisibilityDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.WEBSITE_SETTINGS &&
 			props.websiteSettings &&
 			Object.keys(props.websiteSettings).length
 		) {
@@ -481,11 +482,11 @@ export class FiltersV2Service {
 				}
 			}
 			return true;
-		} else if (props.fieldVisibiltyDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE) {
+		} else if (props.fieldVisibilityDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE) {
 			// return true if there is options and false if there is not
 			return !!props?.section?.options?.length;
 		}
-		return true;
+		return !!props?.listOfCustomizedFilters?.[props.section.key];
 	}
 
 	checkEmptyRoutes(): boolean {

@@ -912,6 +912,16 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
+				section: 'filter-customization',
+				title: 'technical_settings.filter_customization',
+				id: '20',
+				icon: 'ri-filter-fill',
+				children: [],
+				link: '/system-admin/filter-customization/all-job',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
 				section: 'login-providers',
 				title: 'technical_settings.login_providers.login_providers',
 				id: '14',

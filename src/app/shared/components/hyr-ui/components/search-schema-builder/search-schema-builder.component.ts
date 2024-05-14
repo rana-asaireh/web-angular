@@ -34,6 +34,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchButton = false;
 	@Input() defaultValues: { [key in string]: string } = {};
 	@Input() schemaBuilderFormGroup: FormGroup = new FormGroup({});
+	@Input() customizedFilter = false;
+	@Input() listOfCustomizedFilters?: { [key: string]: boolean };
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
 	@Output() searchSubmit = new EventEmitter();
@@ -74,13 +76,15 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	) {}
 
 	ngOnChanges(): void {
-		// To fix reset when there is no elastic search and the fields have data source attribute to it.
-		if (!this.searchData) {
-			this.route.queryParamMap.subscribe(() => {
+		if (!this.customizedFilter || (this.customizedFilter && this.listOfCustomizedFilters)) {
+			// To fix reset when there is no elastic search and the fields have data source attribute to it.
+			if (!this.searchData) {
+				this.route.queryParamMap.subscribe(() => {
+					this.prepareSearchData();
+				});
+			} else {
 				this.prepareSearchData();
-			});
-		} else {
-			this.prepareSearchData();
+			}
 		}
 	}
 

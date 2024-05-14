@@ -43,7 +43,7 @@ export class TechnicalSettingsService {
 		);
 	}
 
-	getJobFieldsTemplate({
+	getFieldsTemplate({
 		type,
 		status,
 		limit,
@@ -57,7 +57,7 @@ export class TechnicalSettingsService {
 		});
 	}
 
-	updateJobFieldsTemplate({
+	updateFieldsTemplate({
 		includedList,
 		excludedList,
 	}: {
@@ -70,7 +70,7 @@ export class TechnicalSettingsService {
 		});
 	}
 
-	getListOfIncludedAndExcludedJobFieldsTemplate({ type }: { type: string }): Observable<any> {
+	getListOfIncludedAndExcludedFieldsTemplate({ type }: { type: string }): Observable<any> {
 		return this.http
 			.get<any>(apiPaths.technical_settings.jobFieldsTemplate.getListOfIncludedAndExcludedFields, {
 				params: { type },

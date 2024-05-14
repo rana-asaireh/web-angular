@@ -224,7 +224,10 @@
         "add_new_job_post": "Add New Job Post",
         "suggest_job_post": "Suggest Job Post",
         "updated_successfully": "Updated Successfully",
-        "included_fields": "Included Fields"
-
+        "included_fields": "Included Fields",
+        "all_job": "All Job",
+        "my_job": "My Job",
+        "filter_customization": "Filter Customization",
+        "job_seeker_filter_configuration": "Job Seeker - Filter Configuration"
     }
 }

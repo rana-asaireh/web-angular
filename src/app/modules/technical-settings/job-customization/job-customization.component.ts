@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ExportableField, ExportableFieldsList } from '@shared/models/exportable-fields.model';
 import { ActivatedRoute } from '@angular/router';
-import { JOB_CUSTOMIZATION_TYPES } from '@shared/constants/general';
+import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 import { TechnicalSettingsService } from '../services/technical-settings.service';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
@@ -33,8 +33,8 @@ export class JobCustomizationComponent implements OnInit {
 		this.router.params.subscribe(params => {
 			this.fields = { ...this.fields, docs: [] };
 			this.technicalSettingsService
-				.getJobFieldsTemplate({
-					type: JOB_CUSTOMIZATION_TYPES?.[params?.id],
+				.getFieldsTemplate({
+					type: FIELD_CUSTOMIZATION_TYPES?.[params?.id],
 					status: this.STATUS,
 					limit: this.LIMIT,
 				})
@@ -51,7 +51,7 @@ export class JobCustomizationComponent implements OnInit {
 		includedList: ExportableField[];
 		excludedList: ExportableField[];
 	}): void {
-		this.technicalSettingsService.updateJobFieldsTemplate({ includedList, excludedList }).subscribe(
+		this.technicalSettingsService.updateFieldsTemplate({ includedList, excludedList }).subscribe(
 			() => {
 				this.toastService.show('technical_settings.updated_successfully', {
 					classname: 'bg-success text-light',
