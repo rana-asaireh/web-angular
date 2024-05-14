@@ -27,7 +27,7 @@
 					<hyr-form-input
 						[form]="form"
 						[input]="allowedNationality"
-						(dropDownSearch)="loadNationalities($event.data.term)"
+						(dropDownSearch)="loadCountries({ term: $event.data.term, isNationality: true })"
 					>
 					</hyr-form-input>
 				</div>
@@ -36,9 +36,18 @@
 					</hyr-form-input>
 				</div>
 			</div>
-
-			<div class="col-12 col-md-6 col-lg-12 col-xl-6 mb-3 px-0">
-				<hyr-form-input [form]="form" [input]="endDate"></hyr-form-input>
+			<div class="d-flex flex-column flex-md-row flex-lg-column flex-xl-row mx-n2 mb-3">
+				<div class="col-12 col-md-6 col-lg-12 col-xl-6 mb-3 px-2">
+					<hyr-form-input [form]="form" [input]="endDate"></hyr-form-input>
+				</div>
+				<div class="col-12 col-md-6 col-lg-12 col-xl-6 mb-3 px-2">
+					<hyr-form-input
+						[form]="form"
+						[input]="country"
+						(dropDownSearch)="loadCountries({ term: $event.data.term, isNationality: false })"
+					>
+					</hyr-form-input>
+				</div>
 			</div>
 			<div class="mb-3">
 				<hyr-form-input [form]="form" [input]="visaStatus"></hyr-form-input>

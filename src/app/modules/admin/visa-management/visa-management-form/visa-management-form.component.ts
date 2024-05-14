@@ -61,6 +61,20 @@ export class VisaManagementFormComponent implements OnInit {
 			required: true,
 		},
 	});
+	country = new Dropdown({
+		key: 'allowed_country',
+		value: '',
+		label: 'talent_acquisition.country',
+		placeholder: 'talent_acquisition.country',
+		options: [],
+		config: {
+			isSearchable: true,
+			currentOption: {},
+		},
+		validation: {
+			required: true,
+		},
+	});
 	minDate = generateDateObject(new Date());
 	endDate = new Datepicker({
 		key: 'visa_end_date',
@@ -104,6 +118,7 @@ export class VisaManagementFormComponent implements OnInit {
 	});
 	visaId = '';
 	loading = false;
+	currentLanguage = '';
 
 	constructor(
 		private router: Router,
@@ -118,8 +133,10 @@ export class VisaManagementFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.translateService.currentLang.toUpperCase();
 		this.initializeForm();
-		this.loadNationalities();
+		this.loadCountries({ isNationality: true });
+		this.loadCountries({ isNationality: false });
 		this.loadJobTemplates();
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.visaId = params.get('id') as string;
@@ -134,6 +151,7 @@ export class VisaManagementFormComponent implements OnInit {
 			this.form.patchValue({
 				visa_number: visa.visa_number,
 				visa_job: visa.visa_job._id,
+				allowed_country: visa.allowed_country?._id,
 				allowed_nationality: visa.allowed_nationality.map(nationality => nationality._id),
 				visa_end_date: generateDateObject(visa.visa_end_date),
 				visa_issue_date: generateDateObject(visa.visa_issue_date),
@@ -153,6 +171,18 @@ export class VisaManagementFormComponent implements OnInit {
 				},
 				this.visaJob,
 			);
+			if (visa.allowed_country) {
+				this.country = this.setupCurrentOption(
+					{
+						id: -1,
+						key: visa.allowed_country._id,
+						value:
+							visa.allowed_country.translations?.[this.currentLanguage]?.job_post ||
+							visa.allowed_country.job_post,
+					},
+					this.country,
+				);
+			}
 			this.allowedNationality = this.setupCurrentOption(
 				visa.allowed_nationality.map((allowedNationality, index) => {
 					return {
@@ -186,17 +216,20 @@ export class VisaManagementFormComponent implements OnInit {
 			this.issueDate,
 			this.visaStatus,
 			this.notes,
+			this.country,
 		]);
 	}
 
-	loadNationalities(term?: string): void {
+	loadCountries(data: { term?: string; isNationality: boolean } = { isNationality: true }): void {
+		const type = data.isNationality
+			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
+			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
 		this.listService
-			.getList(apiPaths.admin.dropdownValues.countries, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
+			.getList(apiPaths.admin.dropdownValues.countries, { name: data.term }, type)
 			.subscribe(response => {
-				this.allowedNationality.options = populateDropDownItems(
-					response.docs,
-					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-				);
+				data.isNationality
+					? (this.allowedNationality.options = populateDropDownItems(response.docs, type))
+					: (this.country.options = populateDropDownItems(response.docs, type));
 			});
 	}
 
@@ -217,6 +250,7 @@ export class VisaManagementFormComponent implements OnInit {
 				visa_number: this.form.value.visa_number,
 				visa_job: this.form.value.visa_job,
 				allowed_nationality: this.form.value.allowed_nationality,
+				allowed_country: this.form.value.allowed_country,
 				visa_end_date: yearMonthDay(this.form.value.visa_end_date),
 				visa_issue_date: yearMonthDay(this.form.value.visa_issue_date),
 				visa_status: this.form.value.visa_status,
