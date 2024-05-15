@@ -14,7 +14,7 @@ export class CloseJobPostModalComponent {
 	formGroup: FormGroup = new FormGroup({});
 	sendEmail: DynamicInput = {
 		key: 'send_email',
-		label: 'man_power_plan.send_regret_email_to_candidates',
+		label: 'man_power_plan.send_regret_email_to_candidates_v1',
 		value: false,
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 		config: {

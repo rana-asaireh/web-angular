@@ -57,7 +57,7 @@ export class MainJobPostActionComponent implements OnChanges {
 		}
 	}
 
-	actOnJob(
+	performActionOnJob(
 		action: string,
 		data?: string,
 		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
@@ -114,7 +114,7 @@ export class MainJobPostActionComponent implements OnChanges {
 		modalReference.result
 			.then(() => {
 				// perform action on job
-				this.actOnJob(action.key);
+				this.performActionOnJob(action.key);
 			})
 			.catch(() => {});
 	}

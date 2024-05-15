@@ -181,7 +181,7 @@ export class JobActionsComponent implements OnInit {
 		modalReference.result.then(
 			(data: { sendEmail: boolean; moveToUnsuccessfulStage: boolean }) => {
 				// perform action on job
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, {
+				this.performActionOnJob(JOB_POST_ITEM_ACTIONS.CLOSE_JOB, undefined, {
 					send_email: data.sendEmail,
 					move_to_unsuccessful_stage: data.moveToUnsuccessfulStage,
 				});
@@ -190,7 +190,7 @@ export class JobActionsComponent implements OnInit {
 		);
 	}
 	// preform an action on job post like: approve, publish or cancel
-	actOnJob(
+	performActionOnJob(
 		action: string,
 		data?: string,
 		params?: { send_email: boolean; move_to_unsuccessful_stage: boolean },
@@ -261,7 +261,7 @@ export class JobActionsComponent implements OnInit {
 					const value = result.data.expiryDate;
 					const date = new Date(value.year, value.month - 1, value.day);
 					const formattedDate = formatDate(date, 'yyyy-MM-dd', 'en-US');
-					this.actOnJob(JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB, formattedDate);
+					this.performActionOnJob(JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB, formattedDate);
 				},
 				() => {},
 			);
@@ -274,7 +274,7 @@ export class JobActionsComponent implements OnInit {
 		modal.result
 			.then(() => {
 				// save button clicked
-				this.actOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
+				this.performActionOnJob(JOB_POST_ITEM_ACTIONS.REJECT_JOB, form.value.reason);
 			})
 			.catch(() => {});
 	}
@@ -324,7 +324,7 @@ export class JobActionsComponent implements OnInit {
 		modalReference.result
 			.then(() => {
 				// perform action on job
-				this.actOnJob(action.key);
+				this.performActionOnJob(action.key);
 			})
 			.catch(() => {});
 	}
@@ -421,7 +421,7 @@ export class JobActionsComponent implements OnInit {
 		this.addRecruiterModalRef.result.then(
 			(data: number) => {
 				if (data === 1) {
-					this.actOnJob(action.key);
+					this.performActionOnJob(action.key);
 				}
 			},
 			() => {},

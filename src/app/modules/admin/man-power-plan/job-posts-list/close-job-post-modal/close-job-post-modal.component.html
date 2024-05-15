@@ -1,23 +1,21 @@
 <hyr-modal-wrapper [modalSchema]="modalSchema" (submitClicked)="closeJobPost()">
 	<ng-template #itemTemplate>
-		<div>
+		<hyr-dynamic-input-painter
+			[inputData]="preventMoveToUnsuccessfulStageCheckbox"
+			[formGroup]="formGroup"
+			(checkboxUpdated)="updateCheckboxValue($event)"
+		></hyr-dynamic-input-painter>
+		<div class="mt-2 fs-13 text-warning" *ngIf="!this.formGroup.value?.move_to_unsuccessful_stage">
+			{{ 'man_power_plan.note' | translate }}:<span class="ml-1">{{
+				'man_power_plan.close_job_post_hint' | translate
+			}}</span>
+		</div>
+		<div class="mt-2">
 			<hyr-dynamic-input-painter
-				[inputData]="preventMoveToUnsuccessfulStageCheckbox"
+				[inputData]="sendEmail"
 				[formGroup]="formGroup"
 				(checkboxUpdated)="updateCheckboxValue($event)"
 			></hyr-dynamic-input-painter>
-			<div class="mt-2 fs-13 text-warning" *ngIf="!this.formGroup.value?.move_to_unsuccessful_stage">
-				{{ 'man_power_plan.note' | translate }}:<span class="ml-1">{{
-					'man_power_plan.close_job_post_hint' | translate
-				}}</span>
-			</div>
-			<div class="mt-2">
-				<hyr-dynamic-input-painter
-					[inputData]="sendEmail"
-					[formGroup]="formGroup"
-					(checkboxUpdated)="updateCheckboxValue($event)"
-				></hyr-dynamic-input-painter>
-			</div>
 		</div>
 	</ng-template>
 </hyr-modal-wrapper>
