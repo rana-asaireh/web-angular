@@ -36,7 +36,9 @@ export class TimezonesService {
 		return websiteSettings.enable_automatic_detection_timezone
 			? userTimeZone === KOLKATA_REGION
 				? TIMEZONES[KOLKATA_REGION]
-				: timezones.find(timezone => userTimeZone === timezone.name)?.name
+				: timezones.find(timezone => userTimeZone === timezone.name)?.name ||
+				  websiteSettings.default_values?.interview_time_zone?.name ||
+				  undefined
 			: websiteSettings.default_values?.interview_time_zone?.name || undefined;
 	}
 }
