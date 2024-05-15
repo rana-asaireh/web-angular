@@ -270,7 +270,7 @@
         "error": "خطأ",
         "field": "الحقل",
         "job_request_end_date_greater_than_job_request_start": "يجب أن يكون ",
-        "send_regret_email_to_candidates_v1": "إرسال بريد الرفض الالكتروني للمرشح",
+        "send_regret_email_to_candidates_v1": "إرسال بريد الرفض الالكتروني للمرشحين",
         "close_job_post_hint": "سيتم نقل جميع المرشحين إلى مرحلة غير مؤهل.",
         "note": "ملاحظة",
         "age_group": "الفئة العمرية",
