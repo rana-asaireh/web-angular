@@ -12,6 +12,7 @@
             "Africa/Cairo" : "Africa/Cairo",
             "America/New_York" : "America/New York",
             "Asia/Kolkata" : "Asia/New Delhi",
+            "Asia/Calcutta" : "Asia/New Delhi",
             "Asia/Seoul" : "Asia/Seoul"
         },
         "suggested_dates":"Added suggested dates"
