@@ -1,5 +1,6 @@
 {
     "man_power_plan": {
+        "move_to_unsuccessful_stage" : "Close the job without changing the status of candidates",
         "you_have_no_permissions":"You don't have the access to this page",
         "approval_cycle": "Approval Cycle",
         "move_back_header" : "Move Back to Previous Stage",
@@ -264,7 +265,7 @@
         "error": "Error",
         "field": "Field",
         "job_request_end_date_greater_than_job_request_start": "Job request end date should be greater than job request start date",
-        "send_regret_email_to_candidates": "Send regret email to candidates",
+        "send_regret_email_to_candidates_v1": "Send regret email to candidates",
         "close_job_post_hint": "All candidates will be moved to the unsuccessful stage.",
         "note": "Note",
         "age_group": "Age Group",
