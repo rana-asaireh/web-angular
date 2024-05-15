@@ -6,7 +6,6 @@ import { Timezone } from '@shared/models/timezones.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { WebsiteSettingsService } from '../website-settings/website-settings.service';
-import { KOLKATA_REGION, TIMEZONES } from '@shared/constants/timezones';
 
 @Injectable({
 	providedIn: 'root',
@@ -30,15 +29,13 @@ export class TimezonesService {
 		return this.translate.instant(`interview.timezone.${timeZone}`);
 	}
 
-	getUserTimeZone(timezones: Timezone[]) {
+	getUserTimeZone(timezones: Timezone[]): string | undefined {
 		const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 		const websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		return websiteSettings.enable_automatic_detection_timezone
-			? userTimeZone === KOLKATA_REGION
-				? TIMEZONES[KOLKATA_REGION]
-				: timezones.find(timezone => userTimeZone === timezone.name)?.name ||
-				  websiteSettings.default_values?.interview_time_zone?.name ||
-				  undefined
+			? timezones.find(timezone => userTimeZone === timezone.name)?.name ||
+					websiteSettings.default_values?.interview_time_zone?.name ||
+					undefined
 			: websiteSettings.default_values?.interview_time_zone?.name || undefined;
 	}
 }
