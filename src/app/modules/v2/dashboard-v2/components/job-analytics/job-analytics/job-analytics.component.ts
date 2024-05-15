@@ -475,10 +475,10 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		const levelInputs: DynamicInput[] = [];
 		const levelSwitchInputs: DynamicInput[] = [];
 		this.selectedOrgStructure?.levels.forEach((level: any) => {
-			const value = params[`org_structure_units_${level.name}`];
+			const value = params[`org_structure_units_${level._id}`];
 			const schema: DynamicInput = {
 				config: { hideTopLabel: true, isFilterField: true },
-				key: `org_structure_units_${level.name}`,
+				key: `org_structure_units_${level._id}`,
 				label: level.name,
 				searchable: true,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -493,9 +493,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			};
 
 			const levelSwitchInput: DynamicInput = {
-				key: level.name,
+				key: level._id,
 				label: '',
-				value: params[level.name] === 'true',
+				value: params[level._id] === 'true',
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				config: {
 					hideTopLabel: true,
@@ -787,17 +787,20 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	getDataAnalytics(reset = false): void {
 		const params = !reset ? this.route.snapshot.queryParams : {};
 		const org_structure_units: string[] = [];
+		const selected_org_structure_levels: string[] = [];
 		this.handleJobStatus({ jobStatus: params?.job_status });
 		for (const param in params) {
 			if (param.includes('org_structure_units')) {
-				const levelName = param.replace('org_structure_units_', '');
+				const levelId = param.replace('org_structure_units_', '');
 				org_structure_units.push(params[param]);
-				console.log(levelName, param[param] === 'true');
+				if (params[levelId]) {
+					selected_org_structure_levels.push(levelId);
+				}
 			}
 		}
 		this.generateSectionsParams();
 		this.dashboardV2Service.prepareApi.call({
-			filterParams: { ...params, org_structure_units },
+			filterParams: { ...params, org_structure_units, selected_org_structure_levels },
 			sectionsParams: this.sectionsParams,
 		});
 		this.lastActivitiesApiCall({});
