@@ -338,8 +338,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	) {}
 
 	ngOnInit(): void {
-		console.log(this.showIsSensitiveDataCheckbox);
-		console.log(this.inputData?.pre_defined);
 		this.initializeForm();
 		this.min.validation = { max: this.max.value };
 		this.max.validation = {

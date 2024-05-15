@@ -1123,6 +1123,7 @@ export class StageChecklistItemFormComponent implements OnInit {
 				salary_scale_units: this.salaryScaleLevels
 					.filter(level => formValue[`salaryScaleUnit${level._id}`])
 					.map(level => formValue[`salaryScaleUnit${level._id}`]),
+				is_sensitive_data: formValue.is_sensitive_data,
 			});
 		}
 	}
