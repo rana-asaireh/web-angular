@@ -16,6 +16,7 @@ import { PaginationService } from '@shared/components/hyr-ui/components/paginati
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { TranslateService } from '@ngx-translate/core';
 import { candidateSearchSchema } from '@v2/search/schemas/candidate-search-schema';
+import { isNotNullable } from '@shared/utilities/object';
 
 @Injectable({
 	providedIn: 'root',
@@ -485,8 +486,10 @@ export class FiltersV2Service {
 		} else if (props.fieldVisibilityDependsOn === FIELDS_VISIBILTY_DEPENDS_ON.FIELD_VALUE) {
 			// return true if there is options and false if there is not
 			return !!props?.section?.options?.length;
+		} else if (isNotNullable(props?.listOfCustomizedFilters?.[props.section.key])) {
+			return !!props?.listOfCustomizedFilters?.[props.section.key];
 		}
-		return !!props?.listOfCustomizedFilters?.[props.section.key];
+		return true;
 	}
 
 	checkEmptyRoutes(): boolean {

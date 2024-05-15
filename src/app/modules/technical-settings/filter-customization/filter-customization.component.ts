@@ -30,7 +30,6 @@ export class FilterCustomizationComponent implements OnInit {
 	ngOnInit(): void {
 		this.router.params.subscribe(params => {
 			this.fields = { ...this.fields, docs: [] };
-			console.log(params);
 			this.technicalSettingsService
 				.getFieldsTemplate({
 					type: FIELD_CUSTOMIZATION_TYPES?.[params?.id],

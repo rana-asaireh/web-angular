@@ -228,6 +228,7 @@
         "all_job": "All Job",
         "my_job": "My Job",
         "filter_customization": "Filter Customization",
-        "job_seeker_filter_configuration": "Job Seeker - Filter Configuration"
+        "job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
+        "customization": "Customization"
     }
 }

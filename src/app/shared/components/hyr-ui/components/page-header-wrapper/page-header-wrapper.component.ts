@@ -35,12 +35,12 @@ export class PageHeaderWrapperComponent implements OnChanges {
 	offcanvasSchema = { title: 'others.side_filter_new' };
 	searchInputAndSchemaBuilderFormGroup = new FormGroup({ term: new FormControl('') });
 	isFilterLoaded = false;
-	isFilterButtonDisabled = false;
+	hideFilterButton = false;
 	constructor(private filtersV2Service: FiltersV2Service) {}
 
 	ngOnChanges() {
 		if (this.customizedFilter) {
-			this.isFilterButtonDisabled = this.checkIfFilterSectionsAreEmpty();
+			this.canShowFilter = this.checkIfFilterSectionsAreEmpty();
 		}
 	}
 
@@ -60,10 +60,10 @@ export class PageHeaderWrapperComponent implements OnChanges {
 
 	checkIfFilterSectionsAreEmpty(): boolean {
 		if (this.listOfCustomizedFilters) {
-			return Object.values(this.listOfCustomizedFilters).every(value => {
-				return !value;
+			return Object.values(this.listOfCustomizedFilters).some(value => {
+				return value;
 			});
 		}
-		return false;
+		return true;
 	}
 }

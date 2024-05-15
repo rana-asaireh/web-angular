@@ -6,6 +6,7 @@ export interface MainNavChild {
 	active?: boolean;
 	hasPermission?: boolean;
 	isDictionaryCategory?: boolean;
+	otherIncludedLinksInsideSection?: string[];
 }
 
 export interface MainNavItem {
