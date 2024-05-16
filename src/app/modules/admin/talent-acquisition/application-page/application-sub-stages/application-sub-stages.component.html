@@ -61,7 +61,7 @@
 			<ng-template ngbNavContent>
 				<hyr-application-rating
 					*ngIf="profileFields"
-					[profileFields]="profileFields"
+					[profileFields]="application.jobseeker"
 					(ratingSubmitted)="emitRefreshApplicant()"
 				></hyr-application-rating>
 			</ng-template>
