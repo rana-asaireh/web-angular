@@ -4,6 +4,7 @@
 			[showHeader]="!!mainSection.title?.length"
 			[ngClass]="mainSection.classes ?? []"
 			[withH100]="true"
+			*ngIf="checkIfSectionShown({ permissionHandlerKey: mainSection.hasPermissionToShow })"
 			class="px-2"
 		>
 			<ng-template #headerTemplate>
@@ -14,7 +15,7 @@
 					<hyr-job-submit-v2-field-group
 						[fieldGroup]="fieldGroup"
 						[form]="form"
-						*ngIf="checkIfFieldShown({showWhenObject:fieldGroup.showWhen,websiteSettings,form})"
+						*ngIf="checkIfFieldShown({showWhenObject:fieldGroup.showWhen,websiteSettings,form,permissionHandlerKey:fieldGroup.hasPermissionToShow})"
 						[first]="first"
 					>
 					</hyr-job-submit-v2-field-group>
@@ -22,4 +23,21 @@
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</ng-container>
+</div>
+<div class="position-sticky bottom-0 mt-3">
+	<hyr-primary-card-wrapper [showHeader]="false">
+		<ng-template #itemTemplate>
+			<div class="d-flex justify-content-end gap-2">
+				<hyr-button
+					label="man_power_plan.show_full_form_details"
+					type="btn-secondary"
+					size="btn-lg"
+					*ngIf="!jobSubmitServiceV2.utils.hasPermissionHandler?.['isFullDetails']()"
+					(clicked)="jobSubmitServiceV2.utils.actionHandler?.['ShowFullDetails']()"
+				></hyr-button>
+
+				<hyr-button label="man_power_plan.save_job" size="btn-lg"></hyr-button>
+			</div>
+		</ng-template>
+	</hyr-primary-card-wrapper>
 </div>

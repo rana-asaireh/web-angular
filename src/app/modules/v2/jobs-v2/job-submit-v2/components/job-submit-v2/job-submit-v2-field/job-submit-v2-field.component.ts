@@ -39,17 +39,6 @@ export class JobSubmitV2FieldComponent implements OnInit {
 		}
 	}
 
-	checkIfFieldShown(): boolean {
-		if (this.schema.showWhen) {
-			return this.jobSubmitV2Utils.checkIfFieldIsShown({
-				showWhenObject: this.schema.showWhen,
-				websiteSettings: this.websiteSettings,
-				form: this.form,
-			});
-		}
-		return true;
-	}
-
 	dropdownChanged($event: any): void {
 		if (
 			this.schema.dropdownChangedKey &&

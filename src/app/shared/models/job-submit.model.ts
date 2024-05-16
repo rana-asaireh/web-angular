@@ -9,20 +9,22 @@ export interface JobSubmitSchema {
 
 export interface JobSubmitField extends DynamicInput {
 	hasVisibilityOption?: boolean;
-	hasPermissionToShow: unknown;
-	hasPermissionToEdit: unknown;
+	hasPermissionToShow?: unknown;
+	hasPermissionToEdit?: unknown;
 	dropdownChangedKey?: string;
 	dropdownListApiKey?: GenericApiType;
 	showAs?: 'input' | 'info';
 	isShown?: boolean;
 	showWhen?: ShowWhen;
 	fieldClasses?: string;
+	children?: JobSubmitField[];
 }
 export interface JobSubmitPrimarySection {
 	title?: string;
 	classes?: string;
 	style?: string;
 	hasPermission: unknown;
+	hasPermissionToShow?: string;
 	primaryFieldsGroups: PrimaryFieldsGroups[];
 }
 
@@ -48,19 +50,21 @@ export interface JobSubmitUtils {
 		websiteSettings,
 		form,
 	}: {
-		showWhenObject: ShowWhen;
+		showWhenObject?: ShowWhen;
 		websiteSettings: WebsiteSettings;
 		form: FormGroup;
 	}) => boolean;
 	dropDownChanged: { [key: string]: ($event: any) => void };
+	hasPermissionHandler: { [key: string]: () => boolean };
+	actionHandler: { [key: string]: () => void };
 }
 
 export interface PrimaryFieldsGroups {
-	title: string;
+	title?: string;
 	classes?: string;
 	key?: string;
-	hasPermissionToShow: unknown;
-	hasPermissionToEdit: unknown;
+	hasPermissionToShow?: string;
+	hasPermissionToEdit?: unknown;
 	showWhen?: ShowWhen;
 	dynamicFieldsApi?: GenericApiType;
 	primaryFields: JobSubmitField[];
@@ -76,6 +80,7 @@ export interface CheckIfFieldIsShownType {
 	showWhenObject: ShowWhen;
 	websiteSettings: WebsiteSettings;
 	form: FormGroup;
+	permissionHandlerKey?: string;
 }
 
 export const SECTION_KEYS = {

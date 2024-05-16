@@ -4,14 +4,36 @@
 </p>
 <div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
 	<ng-container *ngFor="let schema of fieldGroup.primaryFields">
-		<hyr-job-submit-v2-field
-			[ngClass]="schema.config?.classes ?? []"
-			class="px-2"
-			*ngIf="schema && schema.type !== 'editor' && schema.type !== 'benefits'"
-			[schema]="schema"
-			[form]="form"
-			[jobSubmitV2Utils]="utils"
-		></hyr-job-submit-v2-field>
+		<ng-container *ngIf="schema && schema.type !== 'editor' && schema.type !== 'benefits'">
+			<hyr-job-submit-v2-field
+				[ngClass]="schema.config?.classes ?? []"
+				class="px-2"
+				[schema]="schema"
+				[form]="form"
+				[jobSubmitV2Utils]="utils"
+				*ngIf="!schema.children?.length && jobSubmitServiceV2.utils.checkIfFieldIsShown({
+				showWhenObject:schema.showWhen,
+				websiteSettings,
+				form
+			})"
+			></hyr-job-submit-v2-field>
+			<div [ngClass]="schema.config?.classes ?? []" *ngIf="schema.children?.length">
+				<ng-container *ngFor="let childSchema of schema.children">
+					<hyr-job-submit-v2-field
+						[ngClass]="childSchema.config?.classes ?? []"
+						class="px-2"
+						[schema]="childSchema"
+						[form]="form"
+						*ngIf="jobSubmitServiceV2.utils.checkIfFieldIsShown({
+				showWhenObject:childSchema.showWhen,
+				websiteSettings,
+				form
+			})"
+						[jobSubmitV2Utils]="utils"
+					></hyr-job-submit-v2-field>
+				</ng-container>
+			</div>
+		</ng-container>
 		<ng-container *ngIf="schema.type === 'editor'">
 			<!--            [isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"-->
 			<hyr-editor

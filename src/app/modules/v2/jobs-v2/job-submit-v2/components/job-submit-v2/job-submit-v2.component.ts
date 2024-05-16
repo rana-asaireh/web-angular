@@ -24,6 +24,7 @@ export class JobSubmitV2Component implements OnInit {
 		showWhenObject,
 		websiteSettings,
 		form,
+		permissionHandlerKey,
 	}: Omit<CheckIfFieldIsShownType, 'showWhenObject'> & { showWhenObject?: ShowWhen }): boolean {
 		if (showWhenObject) {
 			return this.jobSubmitServiceV2.utils.checkIfFieldIsShown({
@@ -31,6 +32,15 @@ export class JobSubmitV2Component implements OnInit {
 				websiteSettings,
 				form,
 			});
+		} else if (permissionHandlerKey) {
+			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]();
+		}
+		return true;
+	}
+	checkIfSectionShown({ permissionHandlerKey }: { permissionHandlerKey?: string }): boolean {
+		if (permissionHandlerKey) {
+			console.log(permissionHandlerKey);
+			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]();
 		}
 		return true;
 	}

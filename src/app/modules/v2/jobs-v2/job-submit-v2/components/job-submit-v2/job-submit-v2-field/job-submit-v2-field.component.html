@@ -4,9 +4,6 @@
 	[renderCountryWithCity]="false"
 	(dropDownChanged)="dropdownChanged($event)"
 	class="w-100"
-	[ngClass]="[schema.fieldClasses]"
-	*ngIf="checkIfFieldShown()"
+	[ngClass]="schema.fieldClasses || []"
 >
 </hyr-dynamic-input-painter>
-
-{{this.form.value?.[schema.key]}}
