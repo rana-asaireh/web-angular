@@ -342,12 +342,27 @@ export class FiltersV2Service {
 
 	submitSearch(
 		searchQuery: { key: string; value?: any; type?: string } | { key: string; value?: any; type?: string }[],
+		input?: any,
 	): void {
 		this.paginationService.pagination.page = 1;
+		const { deleteParamsWithPrefix } = input?.schemaConfig;
+		const params = { ...this.route.snapshot.queryParams };
+
+		if (deleteParamsWithPrefix) {
+			for (const param in params) {
+				if (Object.prototype.hasOwnProperty.call(params, param)) {
+					deleteParamsWithPrefix.forEach((deleteParamsWithPrefixItem: string) => {
+						if (param.includes(deleteParamsWithPrefixItem)) {
+							delete params?.[param];
+						}
+					});
+				}
+			}
+		}
 		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams:
-				!Array.isArray(searchQuery) && searchQuery.type === this.queryKeyTypes.RANGE
+			queryParams: {
+				...params,
+				...(!Array.isArray(searchQuery) && searchQuery.type === this.queryKeyTypes.RANGE
 					? {
 							...searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
@@ -361,8 +376,8 @@ export class FiltersV2Service {
 								page: this.paginationService.pagination.page,
 							}),
 					  }
-					: this.convertArrayToObject(searchQuery),
-			queryParamsHandling: 'merge',
+					: this.convertArrayToObject(searchQuery)),
+			},
 			skipLocationChange: false,
 			replaceUrl: false,
 		});
@@ -415,7 +430,7 @@ export class FiltersV2Service {
 	deleteQueryParameterFromCurrentRoute({ filterName, input }: { filterName: string; input?: any }): void {
 		let updated = false;
 		const params = { ...this.route.snapshot.queryParams };
-		const deleteParamsWithPrefix = input?.schemaConfig?.deleteParamsWithPrefix;
+		const { deleteParamsWithPrefix } = input?.schemaConfig;
 
 		if (params?.[filterName]) {
 			delete params?.[filterName];
@@ -423,9 +438,13 @@ export class FiltersV2Service {
 		}
 		if (deleteParamsWithPrefix) {
 			for (const param in params) {
-				if (param.includes(deleteParamsWithPrefix)) {
-					delete params?.[param];
-					updated = true;
+				if (Object.prototype.hasOwnProperty.call(params, param)) {
+					deleteParamsWithPrefix.forEach((deleteParamsWithPrefixItem: string) => {
+						if (param.includes(deleteParamsWithPrefixItem)) {
+							delete params?.[param];
+							updated = true;
+						}
+					});
 				}
 			}
 		}

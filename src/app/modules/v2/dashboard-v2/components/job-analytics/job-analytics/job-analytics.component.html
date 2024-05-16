@@ -27,7 +27,11 @@
 									{{ level.label | translate }}
 								</span>
 								<div
-									*ngIf="!last"
+									*ngIf="
+										!last &&
+										level?.answer?.length &&
+										!orgStructureLevelSchemas[index + 1]?.answer?.length
+									"
 									placement="top auto"
 									triggers="mouseenter:mouseleave"
 									container="body"

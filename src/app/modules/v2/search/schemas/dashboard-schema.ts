@@ -180,8 +180,8 @@ export const getDashboardSchema = ({
 					schemaConfig: {
 						scrollToEndEnabled: true,
 						isSearchable: true,
-						affectedFiltersToReset: ['org_structure_units'],
-						deleteParamsWithPrefix: 'org_structure_units',
+						affectedFiltersToReset: ['org_structure_units', 'selected_level'],
+						deleteParamsWithPrefix: ['org_structure_units', 'selected_level'],
 					},
 				},
 			] as DynamicInput[],

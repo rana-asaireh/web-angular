@@ -474,28 +474,45 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		const params = this.route.snapshot.queryParams;
 		const levelInputs: DynamicInput[] = [];
 		const levelSwitchInputs: DynamicInput[] = [];
-		this.selectedOrgStructure?.levels.forEach((level: any) => {
-			const value = params[`org_structure_units_${level._id}`];
+		let isPreviousLevelHasValue = false;
+		const orgStructureUnitKeys: string[] = [];
+		const selectedLevelKeys: string[] = [];
+		this.selectedOrgStructure?.levels.forEach((level, index) => {
+			orgStructureUnitKeys.push(`org_structure_units_l${index}`);
+			selectedLevelKeys.push(`selected_level_${level._id}`);
+		});
+		this.selectedOrgStructure?.levels.forEach((level, index) => {
+			const orgStructureUnitKey = `org_structure_units_l${index}`;
+			const selectedLevelKey = `selected_level_${level._id}`;
+			const currentLevelValue = params[orgStructureUnitKey];
+			const canShowCurrentLevelOptions = index === 0 || isPreviousLevelHasValue;
 			const schema: DynamicInput = {
 				config: { hideTopLabel: true, isFilterField: true },
-				key: `org_structure_units_${level._id}`,
+				key: orgStructureUnitKey,
 				label: level.name,
 				searchable: true,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				answer: value ? [value] : [],
-				options: level.units.map((unit: Unit) => {
-					return {
-						_id: unit._id,
-						option: unit.name || '',
-						label: unit.name || '',
-					};
-				}),
+				options: canShowCurrentLevelOptions
+					? level.units.map((unit: Unit) => {
+							return {
+								_id: unit._id || '',
+								option: unit.name || '',
+								label: unit.name || '',
+							};
+					  })
+					: [],
+
+				answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
+				schemaConfig: {
+					affectedFiltersToReset: [...orgStructureUnitKeys.slice(index + 1), ...selectedLevelKeys],
+					deleteParamsWithPrefix: [...orgStructureUnitKeys.slice(index + 1), ...selectedLevelKeys],
+				},
 			};
 
 			const levelSwitchInput: DynamicInput = {
-				key: level._id,
+				key: selectedLevelKey,
 				label: '',
-				value: params[level._id] === 'true',
+				value: params[selectedLevelKey] === 'true',
 				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 				config: {
 					hideTopLabel: true,
@@ -504,6 +521,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				},
 				answer: [],
 			};
+			isPreviousLevelHasValue = canShowCurrentLevelOptions && currentLevelValue;
 			levelInputs.push(schema);
 			levelSwitchInputs.push(levelSwitchInput);
 		});
@@ -787,20 +805,25 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	getDataAnalytics(reset = false): void {
 		const params = !reset ? this.route.snapshot.queryParams : {};
 		const org_structure_units: string[] = [];
-		const selected_org_structure_levels: string[] = [];
+		let org_structure_selected_level = '';
 		this.handleJobStatus({ jobStatus: params?.job_status });
 		for (const param in params) {
-			if (param.includes('org_structure_units')) {
-				const levelId = param.replace('org_structure_units_', '');
-				org_structure_units.push(params[param]);
-				if (params[levelId]) {
-					selected_org_structure_levels.push(levelId);
+			if (Object.prototype.hasOwnProperty.call(params, param)) {
+				if (param.includes('org_structure_units')) {
+					org_structure_units.push(params[param]);
+				}
+				if (param.includes('selected_level')) {
+					org_structure_selected_level = params[param].replace();
 				}
 			}
 		}
 		this.generateSectionsParams();
 		this.dashboardV2Service.prepareApi.call({
-			filterParams: { ...params, org_structure_units, selected_org_structure_levels },
+			filterParams: {
+				...params,
+				org_structure_units,
+				...(org_structure_selected_level && { org_structure_selected_level }),
+			},
 			sectionsParams: this.sectionsParams,
 		});
 		this.lastActivitiesApiCall({});

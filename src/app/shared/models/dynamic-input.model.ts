@@ -214,6 +214,6 @@ export interface SchemaConfig {
 	fullWidth?: boolean;
 	hideSubTitle?: boolean;
 	isSearchable?: boolean;
-	deleteParamsWithPrefix?: string;
+	deleteParamsWithPrefix?: string[];
 	countryKey?: string;
 }
