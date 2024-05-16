@@ -342,21 +342,14 @@ export class FiltersV2Service {
 
 	submitSearch(
 		searchQuery: { key: string; value?: any; type?: string } | { key: string; value?: any; type?: string }[],
-		input?: any,
+		input?: DynamicInput,
 	): void {
 		this.paginationService.pagination.page = 1;
-		const { deleteParamsWithPrefix } = input?.schemaConfig;
-		const params = { ...this.route.snapshot.queryParams };
-
-		if (deleteParamsWithPrefix) {
-			for (const param in params) {
-				if (Object.prototype.hasOwnProperty.call(params, param)) {
-					deleteParamsWithPrefix.forEach((deleteParamsWithPrefixItem: string) => {
-						if (param.includes(deleteParamsWithPrefixItem)) {
-							delete params?.[param];
-						}
-					});
-				}
+		let params = { ...this.route.snapshot.queryParams };
+		if (input?.schemaConfig?.checkAffectedFiltersToResetonSubmit) {
+			const { manipulatedParams, isUpdated } = this.deleteParams({ input });
+			if (isUpdated) {
+				params = { ...manipulatedParams };
 			}
 		}
 		this.router.navigate([], {
@@ -427,30 +420,48 @@ export class FiltersV2Service {
 		};
 	}
 
-	deleteQueryParameterFromCurrentRoute({ filterName, input }: { filterName: string; input?: any }): void {
+	deleteQueryParameterFromCurrentRoute({ filterName }: { filterName: string; input?: DynamicInput }): void {
 		let updated = false;
 		const params = { ...this.route.snapshot.queryParams };
-		const { deleteParamsWithPrefix } = input?.schemaConfig;
 
 		if (params?.[filterName]) {
 			delete params?.[filterName];
 			updated = true;
 		}
-		if (deleteParamsWithPrefix) {
+
+		if (updated) {
+			this.router.navigate([], { queryParams: params });
+		}
+	}
+
+	deleteParams({
+		input,
+	}: {
+		input: DynamicInput;
+	}): { manipulatedParams: { [key in string]: any }; isUpdated: boolean } {
+		let isUpdated = false;
+		const params = { ...this.route.snapshot.queryParams };
+		const affectedFiltersToReset = input?.schemaConfig?.affectedFiltersToReset;
+		const affectedFiltersToResetWithPrefix = input?.schemaConfig?.affectedFiltersToResetWithPrefix;
+		if (affectedFiltersToReset?.length || affectedFiltersToResetWithPrefix?.length) {
 			for (const param in params) {
 				if (Object.prototype.hasOwnProperty.call(params, param)) {
-					deleteParamsWithPrefix.forEach((deleteParamsWithPrefixItem: string) => {
-						if (param.includes(deleteParamsWithPrefixItem)) {
+					affectedFiltersToReset?.forEach((affectedFiltersToResetItem: string) => {
+						if (param === affectedFiltersToResetItem) {
 							delete params?.[param];
-							updated = true;
+							isUpdated = true;
+						}
+					});
+					affectedFiltersToResetWithPrefix?.forEach((affectedFilterToResetWithPrefixItem: string) => {
+						if (param.includes(affectedFilterToResetWithPrefixItem)) {
+							delete params?.[param];
+							isUpdated = true;
 						}
 					});
 				}
 			}
 		}
-		if (updated) {
-			this.router.navigate([], { queryParams: params });
-		}
+		return { manipulatedParams: params, isUpdated };
 	}
 
 	deleteQueryParamWithRemoveFromBrowserHistory(param: string) {

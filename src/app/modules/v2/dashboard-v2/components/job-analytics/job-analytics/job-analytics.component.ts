@@ -474,7 +474,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		const params = this.route.snapshot.queryParams;
 		const levelInputs: DynamicInput[] = [];
 		const levelSwitchInputs: DynamicInput[] = [];
-		let isPreviousLevelHasValue = false;
+		let isParentLevelHasValue = false;
 		const orgStructureUnitKeys: string[] = [];
 		const selectedLevelKeys: string[] = [];
 		this.selectedOrgStructure?.levels.forEach((level, index) => {
@@ -485,7 +485,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			const orgStructureUnitKey = `org_structure_units_l${index}`;
 			const selectedLevelKey = `selected_level_${level._id}`;
 			const currentLevelValue = params[orgStructureUnitKey];
-			const canShowCurrentLevelOptions = index === 0 || isPreviousLevelHasValue;
+			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
+			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
 			const schema: DynamicInput = {
 				config: { hideTopLabel: true, isFilterField: true },
 				key: orgStructureUnitKey,
@@ -493,19 +494,17 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				searchable: true,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				options: canShowCurrentLevelOptions
-					? level.units.map((unit: Unit) => {
-							return {
-								_id: unit._id || '',
-								option: unit.name || '',
-								label: unit.name || '',
-							};
-					  })
+					? level.units.reduce((options, unit: Unit) => {
+							return unit.parent === selectedParentLevelUintId
+								? [...options, { _id: unit._id || '', option: unit.name || '', label: unit.name || '' }]
+								: options;
+					  }, [])
 					: [],
 
 				answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
 				schemaConfig: {
 					affectedFiltersToReset: [...orgStructureUnitKeys.slice(index + 1), ...selectedLevelKeys],
-					deleteParamsWithPrefix: [...orgStructureUnitKeys.slice(index + 1), ...selectedLevelKeys],
+					checkAffectedFiltersToResetonSubmit: true,
 				},
 			};
 
@@ -521,7 +520,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				},
 				answer: [],
 			};
-			isPreviousLevelHasValue = canShowCurrentLevelOptions && currentLevelValue;
+			isParentLevelHasValue = canShowCurrentLevelOptions && currentLevelValue;
 			levelInputs.push(schema);
 			levelSwitchInputs.push(levelSwitchInput);
 		});
