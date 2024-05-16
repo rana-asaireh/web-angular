@@ -570,6 +570,14 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	isSearchableToggleUpdated(): void {
 		if (this.formGroup.value.searchable) {
 			this.initShowFilterAsInput();
+			this.formGroup.controls?.is_sensitive_data?.patchValue(false);
+		}
+	}
+
+	isSensitiveDataUpdated(): void {
+		if (this.formGroup.value.is_sensitive_data) {
+			this.formGroup.controls?.searchable?.patchValue(false);
+			this.formGroup.controls?.show_filter_as?.patchValue(undefined);
 		}
 	}
 

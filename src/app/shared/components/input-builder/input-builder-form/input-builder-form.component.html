@@ -11,6 +11,7 @@
 					*ngIf="showIsSensitiveDataCheckbox"
 					[input]="isSensitiveDataCheckbox"
 					[form]="formGroup"
+					(checkboxUpdated)="isSensitiveDataUpdated()"
 				></hyr-form-input>
 			</div>
 			<hyr-form-input
