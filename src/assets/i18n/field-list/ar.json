@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "acceptance_date_from":"تاريخ القبول من",
+        "acceptance_date_to":"تاريخ القبول إلى",
         "start_date_certificate": "تاريخ البدء",
         "start_date_education": "تاريخ البدء",
         "end_date_education": "تاريخ الانتهاء",

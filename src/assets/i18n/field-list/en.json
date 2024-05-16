@@ -1,5 +1,7 @@
 {
     "fields_list": {
+        "acceptance_date_from":"Acceptance Date From",
+        "acceptance_date_to":"Acceptance Date To",
         "start_date_certificate": "Start Date",
         "start_date_education": "Start Date",
         "end_date_certificate": "End Date",

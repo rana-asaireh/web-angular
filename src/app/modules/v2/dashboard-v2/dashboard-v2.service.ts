@@ -8,7 +8,7 @@ import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
-import { DashboardRejectedOffersList, DashboardTableRow, JobsTitlesList } from '@shared/models/dashboard-data.model';
+import { DashboardOffersList, DashboardTableRow, JobsTitlesList } from '@shared/models/dashboard-data.model';
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
@@ -320,32 +320,36 @@ export class DashboardV2Service {
 				this.allDataObservable$.next(this.allData);
 			});
 	}
-	openRejectedOffersModal(): NgbModalRef {
+	openOffersModal({ isRejectedOfferType = true }: { isRejectedOfferType?: boolean }): NgbModalRef {
 		const modal = this.modalReference.open(DashboardModalComponent, {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
-		modal.componentInstance.title = 'dashboard.rejected_offers';
+		modal.componentInstance.title = isRejectedOfferType ? 'dashboard.rejected_offers' : 'dashboard.rejected_offers';
 		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.searchKey = 'job_title';
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
-		modal.componentInstance.path = apiPaths.dashboard.exportRjectedOffersToExcel;
+		modal.componentInstance.path = isRejectedOfferType
+			? apiPaths.dashboard.exportRjectedOffersToExcel
+			: apiPaths.dashboard.exportAcceptedOffersToExcel;
 
 		modal.componentInstance.inputsFilterSchema = [
 			{
 				config: { hideTopLabel: true },
-				key: 'rejection_date_from',
-				label: 'fields_list.rejection_date_from',
-				placeholder: 'fields_list.rejection_date_from',
+				key: isRejectedOfferType ? 'rejection_date_from' : 'acceptance_date_from',
+				label: isRejectedOfferType ? 'fields_list.rejection_date_from' : 'fields_list.acceptance_date_from',
+				placeholder: isRejectedOfferType
+					? 'fields_list.rejection_date_from'
+					: 'fields_list.acceptance_date_from',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
 			{
 				config: { hideTopLabel: true },
-				key: 'rejection_date_to',
-				placeholder: 'fields_list.rejection_date_to',
-				label: 'fields_list.rejection_date_to',
+				key: isRejectedOfferType ? 'rejection_date_to' : 'acceptance_date_to',
+				placeholder: isRejectedOfferType ? 'fields_list.rejection_date_to' : 'fields_list.acceptance_date_to',
+				label: isRejectedOfferType ? 'fields_list.rejection_date_to' : 'fields_list.acceptance_date_to',
 				type: INPUT_BUILDER_TYPES.DATE,
 				answer: [],
 			},
@@ -399,31 +403,50 @@ export class DashboardV2Service {
 				header: 'dashboard.shared_offer_v2',
 				key: 'shared_offer',
 			},
-			{
-				header: 'dashboard.rejected_by_v2',
-				key: 'rejected_by',
-			},
-			{
-				header: 'dashboard.rejection_date',
-				key: 'rejection_date',
-			},
-			{
-				header: 'dashboard.rejection_reason',
-				key: 'rejection_reason',
-			},
+			...(isRejectedOfferType
+				? [
+						{
+							header: 'dashboard.rejected_by_v2',
+							key: 'rejected_by',
+						},
+						{
+							header: 'dashboard.rejection_date',
+							key: 'rejection_date',
+						},
+						{
+							header: 'dashboard.rejection_reason',
+							key: 'rejection_reason',
+						},
+				  ]
+				: [
+						{
+							header: 'dashboard.accepted_by',
+							key: 'accepted_by',
+						},
+						{
+							header: 'dashboard.acceptance_date',
+							key: 'acceptance_date',
+						},
+						{
+							header: 'dashboard.acceptance_reason',
+							key: 'acceptance_reason',
+						},
+				  ]),
 		];
 		return modal;
 	}
 
-	getRejectedOffersData({
-		params,
-	}: {
-		params: { [key: string]: string | number };
-	}): Observable<DashboardRejectedOffersList> {
+	getOffersData(
+		{ params }: { params: { [key: string]: string | number } },
+		isRejectedOfferType: boolean,
+	): Observable<DashboardOffersList> {
 		return this.http
-			.get<DashboardRejectedOffersList>(`${apiPaths.dashboard.getRjectedOffers}`, {
-				params,
-			})
+			.get<DashboardOffersList>(
+				`${isRejectedOfferType ? apiPaths.dashboard.getRjectedOffers : apiPaths.dashboard.getAcceptedOffers}`,
+				{
+					params,
+				},
+			)
 			.pipe(
 				map(data => {
 					return data;
@@ -431,55 +454,65 @@ export class DashboardV2Service {
 			);
 	}
 
-	mapRejectedOffersToDashboardColumns(rejectedOffersData: DashboardRejectedOffersList): DashboardTableRow[] {
+	mapOffersDetailsToDashboardColumns(
+		rejectedOffersData: DashboardOffersList,
+		isRejectedOfferType: boolean,
+	): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 
-		return rejectedOffersData.docs.map(rejectedOfferData => {
-			const isRejectedByApprovers = !rejectedOfferData?.approved_by_approvers;
+		return rejectedOffersData.docs.map(
+			({
+				approved_by_approvers,
+				job_number,
+				translations,
+				country,
+				city,
+				job_title,
+				org_structure,
+				reference_number,
+				candidate_name,
+				candidate_email,
+				approvers,
+				approved_by_jobseeker,
+				offer_file,
+			}) => {
+				const isRejectedByApprovers = !approved_by_approvers;
 
-			return {
-				job_number: rejectedOfferData?.job_number,
-				job_title: rejectedOfferData?.translations?.[currentLang]?.title || rejectedOfferData?.job_title,
-				country: rejectedOfferData?.country?.translations?.[currentLang]?.job_post,
-				city: rejectedOfferData?.city
-					?.map((city: DropdownItem) => city.translations?.[currentLang]?.job_post)
-					?.join(','),
-				org_structure: rejectedOfferData?.org_structure,
-				ref_number: rejectedOfferData?.reference_number,
-				candidate_name: rejectedOfferData?.candidate_name,
-				candidate_email: rejectedOfferData?.candidate_email,
-				rejected_by:
-					(isRejectedByApprovers
-						? rejectedOfferData?.approvers?.action_by?.full_name
-						: rejectedOfferData?.candidate_name) || '',
-				rejection_date: formatDate(
-					(isRejectedByApprovers
-						? rejectedOfferData?.approvers?.action_at
-						: rejectedOfferData?.approved_by_jobseeker.action_at) || '',
-					DEFAULT_DATE_FORMAT,
-					'en-US',
-				),
-				rejection_reason:
-					(isRejectedByApprovers
-						? rejectedOfferData?.approvers?.reason?.slice(
-								rejectedOfferData?.approvers?.reason?.lastIndexOf('reason:') + 7,
-						  )
-						: rejectedOfferData.approved_by_jobseeker?.reason) || '',
-				shared_offer: {
-					isButton: true,
-					icon: 'ri-download-fill',
-					clicked: () => {
-						downloadFile(
-							apiPaths.files.getFile.replace(
-								'{file_key}',
-								encodeURIComponent(rejectedOfferData.offer_file),
-							),
-							rejectedOfferData.offer_file,
-						);
+				return {
+					job_number,
+					job_title: translations?.[currentLang]?.title || job_title,
+					country: country?.translations?.[currentLang]?.job_post,
+					city: city
+						?.map((cityItem: DropdownItem) => cityItem.translations?.[currentLang]?.job_post)
+						?.join(','),
+					org_structure,
+					ref_number: reference_number,
+					candidate_name,
+					candidate_email,
+					[isRejectedOfferType ? 'rejected_by' : 'accepted_by']:
+						(isRejectedByApprovers ? approvers?.action_by?.full_name : candidate_name) || '',
+					[isRejectedOfferType ? 'rejection_date' : 'acceptance_date']: formatDate(
+						(isRejectedByApprovers ? approvers?.action_at : approved_by_jobseeker.action_at) || '',
+						DEFAULT_DATE_FORMAT,
+						'en-US',
+					),
+					[isRejectedOfferType ? 'rejection_reason' : 'acceptance_reason']:
+						(isRejectedByApprovers
+							? approvers?.reason?.slice(approvers?.reason?.lastIndexOf('reason:') + 7)
+							: approved_by_jobseeker?.reason) || '',
+					shared_offer: {
+						isButton: true,
+						icon: 'ri-download-fill',
+						clicked: () => {
+							downloadFile(
+								apiPaths.files.getFile.replace('{file_key}', encodeURIComponent(offer_file)),
+								offer_file,
+							);
+						},
 					},
-				},
-			};
-		});
+				};
+			},
+		);
 	}
 
 	getRecruitmentConversionsList(params: any): Observable<any> {

@@ -16,7 +16,7 @@ import {
 	MonthlyDataElastic,
 	JobPostDataElastic,
 	JobApplicationDataElastic,
-	DashboardRejectedOffersList,
+	DashboardOffersList,
 } from '@shared/models/dashboard-data.model';
 import { FormGroup } from '@angular/forms';
 import { yearMonthDay } from '@shared/utilities/dates';
@@ -311,9 +311,9 @@ export class DashboardService {
 	}: {
 		dashboardFilterQueryString: string;
 		params: { [key: string]: string | number };
-	}): Observable<DashboardRejectedOffersList> {
+	}): Observable<DashboardOffersList> {
 		return this.http
-			.get<DashboardRejectedOffersList>(`${apiPaths.dashboard.getRjectedOffers}?${dashboardFilterQueryString}`, {
+			.get<DashboardOffersList>(`${apiPaths.dashboard.getRjectedOffers}?${dashboardFilterQueryString}`, {
 				params,
 			})
 			.pipe(
@@ -415,7 +415,7 @@ export class DashboardService {
 		return modal;
 	}
 
-	mapRejectedOffersToDashboardColumns(rejectedOffersData: DashboardRejectedOffersList): DashboardTableRow[] {
+	mapRejectedOffersToDashboardColumns(rejectedOffersData: DashboardOffersList): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 
 		return rejectedOffersData.docs.map(rejectedOfferData => {

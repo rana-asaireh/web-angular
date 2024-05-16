@@ -279,6 +279,7 @@ export const ADMIN_ROLES = {
 	DASHBOARD_VIEW_APPLICANTS_ANALYSIS: 'dashboardItems_view_applicants_analysis',
 	DASHBOARD_VIEW_JOBS_DETAILS: 'dashboardItems_view_jobs_details',
 	DASHBOARD_VIEW_REJECTED_OFFERS: 'dashboardItems_view_rejected_offers',
+	DASHBOARD_VIEW_ACCEPTED_OFFERS: 'dashboardItems_view_accepted_offers',
 	DASHBOARD_VIEW_CURRENT_HIRING_STATUS: 'dashboardItems_view_current_hiring_status',
 	DASHBOARD_VIEW_RECRUITMENT_FUNNEL: 'dashboardItems_view_recruitment_funnel',
 	DASHBOARD_VIEW_LENGTH_OF_RECRUITMENT_PROCESS: 'dashboardItems_view_length_of_recruitment_process',

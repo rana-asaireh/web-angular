@@ -210,7 +210,7 @@ export interface DashboardTableButton {
 	clicked: () => void;
 }
 
-export interface DashboardRejectedOffer {
+export interface DashboardOffer {
 	_id: string;
 	org_structure: string;
 	candidate_name: string;
@@ -228,8 +228,8 @@ export interface DashboardRejectedOffer {
 	city: DropdownItem[];
 }
 
-export interface DashboardRejectedOffersList extends PaginatedResponse {
-	docs: DashboardRejectedOffer[];
+export interface DashboardOffersList extends PaginatedResponse {
+	docs: DashboardOffer[];
 }
 
 export interface LatestActivitiesItem {
