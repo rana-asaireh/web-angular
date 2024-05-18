@@ -8,7 +8,13 @@
 					}}<span [ngbTooltip]="'validation.is_required' | translate" class="text-danger fs-13">*</span></span
 				>
 				<hyr-form-input
-					*ngIf="showIsSensitiveDataCheckbox"
+					*ngIf="
+						showIsSensitiveDataCheckbox &&
+						(formGroup.getRawValue().inputTypes === inputBuilderInputs.UPLOAD ||
+							formGroup.getRawValue().inputTypes === inputBuilderInputs.FREE_TEXT ||
+							formGroup.getRawValue().inputTypes === inputBuilderInputs.TEXT_INPUT ||
+							formGroup.getRawValue().inputTypes === inputBuilderInputs.UPLOAD)
+					"
 					[input]="isSensitiveDataCheckbox"
 					[form]="formGroup"
 					(checkboxUpdated)="isSensitiveDataUpdated()"
