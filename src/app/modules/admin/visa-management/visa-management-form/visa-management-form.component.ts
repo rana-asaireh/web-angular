@@ -19,6 +19,9 @@ import { JobTemplateService } from '../../job-templates/services/job-template.se
 import { VisaManagementService } from '../service/visa-management.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { Observable, map } from 'rxjs';
+import { List } from '@shared/models/dropdown-values.model';
+import { Option } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-visa-management-form',
@@ -65,7 +68,6 @@ export class VisaManagementFormComponent implements OnInit {
 		key: 'allowed_country',
 		value: '',
 		label: 'talent_acquisition.country',
-		placeholder: 'talent_acquisition.country',
 		options: [],
 		config: {
 			isSearchable: true,
@@ -135,8 +137,8 @@ export class VisaManagementFormComponent implements OnInit {
 	ngOnInit(): void {
 		this.currentLanguage = this.translateService.currentLang.toUpperCase();
 		this.initializeForm();
-		this.loadCountries({ isNationality: true });
-		this.loadCountries({ isNationality: false });
+		this.getNationalitiesOptions();
+		this.getCountriesOptions();
 		this.loadJobTemplates();
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.visaId = params.get('id') as string;
@@ -220,17 +222,31 @@ export class VisaManagementFormComponent implements OnInit {
 		]);
 	}
 
-	loadCountries(data: { term?: string; isNationality: boolean } = { isNationality: true }): void {
-		const type = data.isNationality
-			? DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER
-			: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST;
-		this.listService
-			.getList(apiPaths.admin.dropdownValues.countries, { name: data.term }, type)
-			.subscribe(response => {
-				data.isNationality
-					? (this.allowedNationality.options = populateDropDownItems(response.docs, type))
-					: (this.country.options = populateDropDownItems(response.docs, type));
-			});
+	getNationalitiesOptions(data: { term?: string } = { term: '' }): void {
+		this.loadCountries({
+			term: data.term,
+			dropdownValueSource: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		}).subscribe(response => {
+			this.allowedNationality.options = response;
+		});
+	}
+
+	getCountriesOptions(data: { term?: string } = { term: '' }): void {
+		this.loadCountries({ term: data.term, dropdownValueSource: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST }).subscribe(
+			response => {
+				this.country.options = response;
+			},
+		);
+	}
+
+	loadCountries(data: { term?: string; dropdownValueSource: string }): Observable<Option[]> {
+		return this.listService
+			.getList(apiPaths.admin.dropdownValues.countries, { name: data.term }, data.dropdownValueSource)
+			.pipe(
+				map((countries: List) => {
+					return populateDropDownItems(countries.docs, data.dropdownValueSource);
+				}),
+			);
 	}
 
 	loadJobTemplates(term = ''): void {

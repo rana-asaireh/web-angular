@@ -27,7 +27,7 @@
 					<hyr-form-input
 						[form]="form"
 						[input]="allowedNationality"
-						(dropDownSearch)="loadCountries({ term: $event.data.term, isNationality: true })"
+						(dropDownSearch)="getNationalitiesOptions({ term: $event.data.term })"
 					>
 					</hyr-form-input>
 				</div>
@@ -44,7 +44,7 @@
 					<hyr-form-input
 						[form]="form"
 						[input]="country"
-						(dropDownSearch)="loadCountries({ term: $event.data.term, isNationality: false })"
+						(dropDownSearch)="getCountriesOptions({ term: $event.data.term })"
 					>
 					</hyr-form-input>
 				</div>
