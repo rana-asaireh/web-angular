@@ -291,4 +291,5 @@ export const FIELD_CUSTOMIZATION_TYPES = {
 	'suggest-job': 'suggest_job',
 	'all-job': 'all_job',
 	'my-job': 'my_job',
+	cv: 'upload_cv',
 };
