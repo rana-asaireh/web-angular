@@ -44,6 +44,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() isEmailRequired = true;
 	@Input() currentOptions = {};
 	@Input() candidateId = '';
+	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
+	isFormInitialized = false;
+
 	schemas: InputBase<string>[] = [];
 
 	fileUploadInputs: FileUpload[] = [
@@ -60,6 +63,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				fileMaxSize: 3,
 				showPreviewContainer: true,
 			},
+			validation: { required: false },
 		}),
 		new FileUpload({
 			key: 'cv',
@@ -92,8 +96,6 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.generateInputsSchemas();
-		this.convertHiddenFieldsIntoOptional();
-		this.initializeForm();
 		this.loadCountries(1, 'current_country_of_residence');
 		this.loadCountries(1, 'nationality');
 		this.loadEducationalQualification(1);
@@ -135,6 +137,12 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			});
 			this.ref.detectChanges();
 			this.form.patchValue(this.formValue);
+		}
+
+		if (changes.customizedRequiredFieldsValidations?.currentValue) {
+			this.addRequiredValidtions();
+			this.initializeForm();
+			this.isFormInitialized = true;
 		}
 	}
 
@@ -351,16 +359,22 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.visa_expiry_date_if_any',
 				config: { defaultEmpty: true, hideField: true },
 				placeholder: 'others.enter_v2',
+				validation: {},
 			}),
 		];
 	}
-	convertHiddenFieldsIntoOptional(): void {
+	addRequiredValidtions(): void {
 		this.schemas.forEach((schema: InputBase<string>, index: number) => {
-			if (this.websiteSettingsService.isHiddenField(schema.key)) {
-				this.schemas[index].validation = {
-					...this.schemas[index].validation,
-					required: false,
-				};
+			this.schemas[index].validation = {
+				...this.schemas[index].validation,
+				required: this.websiteSettingsService.isHiddenField(schema.key)
+					? false
+					: !!this.customizedRequiredFieldsValidations[schema.key],
+			};
+		});
+		this.fileUploadInputs.forEach(input => {
+			if (input.validation) {
+				input.validation.required = this.customizedRequiredFieldsValidations[input.key];
 			}
 		});
 	}

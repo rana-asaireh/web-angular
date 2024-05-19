@@ -16,6 +16,8 @@ import { ModalWrapper } from '@shared/models/modal-wrapper.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { Translation } from '@shared/models/translations.model';
 import { Option } from '@shared/components/form-inputs/input-base';
+import { TechnicalSettingsService } from 'src/app/modules/technical-settings/services/technical-settings.service';
+import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-upload-cv-submit',
@@ -36,6 +38,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	currentOptions: any;
 	language = '';
 	isEmailRequired = true;
+	customizedRequiredFieldsValidations!: { [key: string]: boolean };
 
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
@@ -49,6 +52,7 @@ export class UploadCvSubmitComponent implements OnInit {
 		public modal: NgbActiveModal,
 		private websiteSettingsService: WebsiteSettingsService,
 		private currentUserService: CurrentUserService,
+		private technicalSettingsService: TechnicalSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -67,6 +71,15 @@ export class UploadCvSubmitComponent implements OnInit {
 			submitLabel: !this.candidateId ? 'agency.upload_now' : 'agency.convert_candidate',
 			isCloseButtonShown: false,
 		};
+		this.loadMandotaryCvFields();
+	}
+
+	loadMandotaryCvFields(): void {
+		this.technicalSettingsService
+			.getListOfIncludedAndExcludedFieldsTemplate({ type: FIELD_CUSTOMIZATION_TYPES.cv })
+			.subscribe(response => {
+				this.customizedRequiredFieldsValidations = response;
+			});
 	}
 
 	loadCandidateInitialValues(): void {
