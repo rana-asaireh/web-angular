@@ -10,5 +10,8 @@
 	></hyr-nominated-candidate-item>
 </div>
 <ng-template #elseBlock>
-	<hyr-nomination-form [formGroup]="nominatedCandidateFormGroup"></hyr-nomination-form>
+	<hyr-nomination-form
+		[formGroup]="nominatedCandidateFormGroup"
+		(nominateCandidateRemoved)="nominateCandidateRemoved.emit()"
+	></hyr-nomination-form>
 </ng-template>
