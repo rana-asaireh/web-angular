@@ -216,7 +216,13 @@ export class DownloadProfileService {
 				} else if (Array.isArray(jobSeeker?.custom_fields[fieldKey])) {
 					jobSeeker?.custom_fields[fieldKey].forEach((field: any) => {
 						for (const [key, value] of Object.entries(field)) {
-							if (key === 'current_country_of_residence') {
+							if (Array.isArray(value)) {
+								const generatedValue = value
+									.map(item => item?.translations?.[currentLang]?.job_seeker || item.job_seeker)
+									?.join(this.translate.instant('others.comma_v2'));
+								customFieldValue +=
+									translate.instant('fields_list.' + key) + `<br/>${generatedValue} <br/><br/>`;
+							} else if (key === 'current_country_of_residence') {
 								const country =
 									jobSeeker?.current_country_of_residence?.translations?.[currentLang].job_seeker;
 								if (country) {
@@ -266,7 +272,6 @@ export class DownloadProfileService {
 				} else {
 					customFieldValue = jobSeeker?.custom_fields[fieldKey];
 				}
-
 				return `<div class="section-item ${customFieldValue ? '' : 'd-none'}">
                             <label>
                             ${translate.instant('fields_list.' + (labels[fieldKey] || fieldKey))}
