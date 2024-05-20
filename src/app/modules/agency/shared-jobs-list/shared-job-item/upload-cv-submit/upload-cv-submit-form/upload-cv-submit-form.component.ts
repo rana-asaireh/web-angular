@@ -38,6 +38,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
+	@Input() isNominee = false;
 	@Input() formValue: any;
 	@Input() certificates: Certificate[] = [];
 	@Input() websiteSettings!: WebsiteSettings;
@@ -46,7 +47,6 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() currentOptions = {};
 	@Input() candidateId = '';
 	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
-	isFormInitialized = false;
 
 	schemas: InputBase<string>[] = [];
 
@@ -107,6 +107,8 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 
 	ngOnInit(): void {
 		this.generateInputsSchemas();
+		this.addRequiredValidtions();
+		this.initializeForm();
 		this.loadCountries(1, 'current_country_of_residence');
 		this.loadCountries(1, 'nationality');
 		this.loadEducationalQualification(1);
@@ -149,16 +151,13 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			this.ref.detectChanges();
 			this.form.patchValue(this.formValue);
 		}
-
-		if (changes.customizedRequiredFieldsValidations?.currentValue) {
-			this.addRequiredValidtions();
-			this.initializeForm();
-			this.isFormInitialized = true;
-		}
 	}
 
 	generateInputsSchemas(): void {
-		const { upload_cv_expected_salary_percentage_range_enabled } = this.websiteSettings;
+		const { apply_new_agency_work_flow, upload_cv_expected_salary_percentage_range_enabled } = this.websiteSettings;
+		const { years_of_experience, highest_education } = this.customizedRequiredFieldsValidations;
+		const candidateIdAndisAgency = this.candidateId && this.isAgency;
+
 		this.schemas = [
 			new TextBox({
 				key: 'first_name',
@@ -246,7 +245,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				},
 				options: [],
 				validation: {
-					required: false,
+					required: apply_new_agency_work_flow
+						? (candidateIdAndisAgency || !this.isAgency) && highest_education
+						: highest_education,
 				},
 				placeholder: 'others.select',
 			}),
@@ -291,7 +292,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				type: 'number',
 				label: 'agency.years_of_experience',
 				validation: {
-					required: false,
+					required: apply_new_agency_work_flow
+						? (candidateIdAndisAgency || !this.isAgency) && years_of_experience
+						: years_of_experience,
 					min: 0,
 					max: 60,
 				},
@@ -364,21 +367,29 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		];
 	}
 	addRequiredValidtions(): void {
+		const applyCvCustomizationValidation = !(
+			(this.websiteSettings.apply_new_agency_work_flow && this.isAgency && !this.candidateId) ||
+			this.isNominee
+		);
 		this.schemas.forEach((schema: InputBase<string>, index: number) => {
 			this.schemas[index].validation = {
 				...this.schemas[index].validation,
 				required: this.websiteSettingsService.isHiddenField(schema.key)
 					? false
-					: !!this.customizedRequiredFieldsValidations[schema.key],
+					: applyCvCustomizationValidation
+					? !!this.customizedRequiredFieldsValidations[schema.key]
+					: !!this.schemas[index]?.validation?.required,
 			};
 		});
-		this.fileUploadInputs.forEach(input => {
-			if (input.validation) {
-				input.validation.required = this.customizedRequiredFieldsValidations[input.key];
+		if (applyCvCustomizationValidation) {
+			this.fileUploadInputs.forEach(input => {
+				if (input.validation) {
+					input.validation.required = this.customizedRequiredFieldsValidations[input.key];
+				}
+			});
+			if (this.summary.validation) {
+				this.summary.validation.required = !!this.customizedRequiredFieldsValidations.summary;
 			}
-		});
-		if (this.summary.validation) {
-			this.summary.validation.required = !!this.customizedRequiredFieldsValidations.summary;
 		}
 	}
 
@@ -432,7 +443,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
-		this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
+		if (!this.isNominee) {
+			this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
+		}
 		this.ref.detectChanges();
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);

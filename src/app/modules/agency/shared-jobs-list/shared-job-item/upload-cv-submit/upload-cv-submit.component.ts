@@ -29,6 +29,7 @@ export class UploadCvSubmitComponent implements OnInit {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() isLoading = false;
 	@Input() isAgency = true;
+	@Input() isNominee = false;
 	@Input() emailDisabled = false;
 	@Input() jobPostId = '';
 	@Input() candidateId = '';

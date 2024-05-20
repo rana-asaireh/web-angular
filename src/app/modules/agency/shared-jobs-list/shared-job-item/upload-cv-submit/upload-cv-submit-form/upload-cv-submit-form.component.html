@@ -1,4 +1,4 @@
-<form [formGroup]="form" *ngIf="isFormInitialized">
+<form [formGroup]="form">
 	<div class="row pb-3 mb-3 no-gutters mx-n2">
 		<ng-container *ngFor="let schema of schemas">
 			<div
@@ -18,7 +18,7 @@
 		</ng-container>
 	</div>
 	<div class="d-flex flex-wrap flex-lg-nowrap p-4 mb-4 mx-n1 gap-3 light-bg rounded-lg">
-		<div class="w-100 mt-n1">
+		<div class="w-100 mt-n1" *ngIf="!isNominee">
 			<hyr-form-input [form]="form" [input]="summary"> </hyr-form-input>
 		</div>
 		<ng-container *ngFor="let fileUploadInput of fileUploadInputs">
