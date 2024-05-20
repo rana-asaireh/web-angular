@@ -54,6 +54,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
+	isSensitiveCheckboxShown = false;
 
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
@@ -503,20 +504,34 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.get(this.isFloat.key)?.disable();
 		}
 		this.updateNumberOfCharactersValidation();
+		this.checkIfCanShowSensitiveCheckbox();
+	}
+
+	checkIfCanShowSensitiveCheckbox(): void {
+		this.isSensitiveCheckboxShown =
+			this.showIsSensitiveDataCheckbox &&
+			[
+				this.inputBuilderInputs.UPLOAD,
+				this.inputBuilderInputs.FREE_TEXT,
+				this.inputBuilderInputs.TEXT_INPUT,
+				this.inputBuilderInputs.PHONE,
+			].includes(this.formGroup.getRawValue().inputTypes);
 	}
 
 	removeAllControls(): void {
-		this.formGroup.removeControl('inputTypes');
-		this.formGroup.removeControl('inputLabel');
-		this.formGroup.removeControl('inputPlaceHolder');
-		this.formGroup.removeControl('isRequired');
-		this.formGroup.removeControl('isNumber');
-		this.formGroup.removeControl('inputLength');
-		this.formGroup.removeControl('maxLength');
-		this.formGroup.removeControl('withComment');
-		this.formGroup.removeControl('inputValues');
-		this.formGroup.removeControl('dropdownValues');
-		this.formGroup.removeControl('is_sensitive_data');
+		[
+			'inputTypes',
+			'inputLabel',
+			'inputPlaceHolder',
+			'isRequired',
+			'isNumber',
+			'inputLength',
+			'maxLength',
+			'withComment',
+			'inputValues',
+			'dropdownValues',
+			'is_sensitive_data',
+		].forEach(control => this.formGroup.removeControl(control));
 	}
 	resetInputValidations(): void {
 		this.formGroup.patchValue({ isRequired: true });
@@ -675,6 +690,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.insertAnswer();
 		}
 		this.resetInputValidations();
+		this.checkIfCanShowSensitiveCheckbox();
 		this.inputTypeChanged.emit($event);
 	}
 
