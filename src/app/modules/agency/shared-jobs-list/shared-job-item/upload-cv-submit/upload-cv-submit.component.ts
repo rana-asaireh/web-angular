@@ -157,6 +157,7 @@ export class UploadCvSubmitComponent implements OnInit {
 				...(expected_monthly_salary_percentage_range && {
 					expected_monthly_salary_percentage_range,
 				}),
+				summary: submittedFormValue.summary,
 			};
 
 			// remove nullable object properties
