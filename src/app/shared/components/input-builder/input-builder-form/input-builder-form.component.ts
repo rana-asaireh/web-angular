@@ -18,7 +18,7 @@ import {
 	MAX_FLOAT_LENGTH,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
-import { generateDateObject } from '@shared/utilities/dates';
+import { NOW } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -210,7 +210,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
 		value: false,
 		key: 'numberOfCharactersEnabled',
-		label: 'settings.form_builder.max_number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters_v1',
 		config: { hideTopLabel: true },
 	});
 	min: InputBase<number> = new TextBox({
@@ -291,7 +291,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	numberOfCharacters: DynamicInput = {
 		key: 'number_of_characters',
-		label: 'settings.form_builder.max_number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,
@@ -405,9 +405,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
-			this.minDate.value = !!this.inputData.validations?.min;
-			this.maxDate.value = !!this.inputData.validations?.max;
-
+			this.minDate.value = this.inputData.validations?.min_date === NOW;
+			this.maxDate.value = this.inputData.validations?.max_date === NOW;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
@@ -421,7 +420,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
-			this.pattern.answer = [this.inputData.validations?.pattern + '' || ''];
+			this.pattern.answer = [this.inputData.validations?.pattern ? this.inputData.validations?.pattern + '' : ''];
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
@@ -528,18 +527,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	inputValuesGroup(index: number): FormGroup {
 		return this.inputValues.controls[index] as FormGroup;
-	}
-
-	updateMinDate($event: any): void {
-		!$event.event.control.value
-			? this.formGroup.patchValue({ min: null })
-			: this.formGroup.patchValue({ min: generateDateObject(new Date()) });
-	}
-
-	updateMaxDate($event: any): void {
-		!$event.event.control.value
-			? this.formGroup.patchValue({ max: null })
-			: this.formGroup.patchValue({ max: generateDateObject(new Date()) });
 	}
 
 	multipleToggleUpdated(): void {

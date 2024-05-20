@@ -344,6 +344,7 @@
     "change_logo": "Change Logo",
     "templates": "Templates",
     "roles": {
+        "admins_export":"Export users details report",
         "dropdownValues" : "Dropdown Values",
         "dropdownValues_list" : "Dropdown Values - List",
         "inviewsTargetedProfile" : "Inviews Targeted Profiles",
@@ -1027,6 +1028,7 @@
 		"create_survey": "Create Survey"
     },
     "org_structure": {
+        "are_you_sure_you_want_to_update" : "Are you sure you want to update? Please note that deleting levels will also delete associated units",
         "select_type_of_org": "Select Type Of Organization",
         "project_based_structure": "Org Structure List",
         "create_new_org_structure": "Create New Organization Structure",
@@ -1486,8 +1488,9 @@
     },
     "form_builder": {
         "career_fair":"*Career Fair",
+        "today":"Today",
         "prefix" : "Prefix",
-        "max_number_of_characters" : "Max Number of Characters",
+        "max_number_of_characters_v1" : "Max Number of Characters",
         "use_as_filter": "Use as a filter",
         "show_filter_as": "Show  Filter As",
         "label": "Label",

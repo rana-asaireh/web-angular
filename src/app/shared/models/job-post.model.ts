@@ -13,7 +13,7 @@ import { Skill } from './skills.model';
 import { VisaStatus } from './visa-status.model';
 import { Approver } from '@shared/models/approver.model';
 import { NominatedCandidate } from './nominated-candidate.model';
-import { Stage } from './stages.model';
+import { Stage, StageTemplate } from './stages.model';
 import { SharedWith, StatusHistory } from './job-post-item.model';
 import { JobExtraFieldInput } from './job-extra-fields.model';
 import { User } from './user.model';
@@ -359,7 +359,7 @@ export interface JobPostGETModel {
 	visible_to_jobseeker: boolean;
 	questionnaire: any;
 	hidden_fields?: HiddenFields;
-	stage_template?: string;
+	stage_template?: StageTemplate;
 	stages_clone: Stage[];
 	applicants_count: number;
 	external_shares?: ExternalShare[];
@@ -397,6 +397,7 @@ export interface JobPostGETModel {
 	published_by: Admin;
 	closed_by: Admin;
 	closing_date?: Date;
+	suggested_by: CreatedBy;
 }
 
 export interface JobPosts {

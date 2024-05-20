@@ -344,6 +344,7 @@
     "change_logo": "تغيير الشعار",
     "templates": "القوالب",
     "roles": {
+        "admins_export":"إصدار تقرير تفاصيل المستخدمين",
         "dropdownValues" : "القيم المنسدلة",
         "dropdownValues_list" : "عرض القيم المنسدلة",
         "jobPost_inviews_jobs" : "وظائف إنفيوز",
@@ -1027,6 +1028,7 @@
             "the_category_already_exist": "الفئة موجودة بالفعل!"
         },
         "org_structure": {
+            "are_you_sure_you_want_to_update" : "هل أنت متأكد أنك تريد التحديث؟ يرجى ملاحظة أن حذف المستويات سيؤدي أيضًا إلى حذف الوحدات المرتبطة بها.",
             "organization_settings": "إعدادات المؤسسة",
             "select_type_of_org": "حدد نوع المنظمة",
             "project_based_structure": "قائمة الهيكل التنظيمي",
@@ -1472,10 +1474,12 @@
         },
         "form_builder": {
             "career_fair":"*معرض الوظائف",
-            "prefix" : "البادئة",
             "max_number_of_characters" : "أقصى عدد الأحرف",
+            "today":"اليوم",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
+            "prefix" : "البادئة",
+            "max_number_of_characters_v1" : "أقصى عدد من الأحرف",
             "label": "ملصق",
             "placeholder": "العناصر النائبة",
             "input_validation": "التحقق من صحة المدخلات",

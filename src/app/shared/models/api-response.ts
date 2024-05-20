@@ -1,3 +1,4 @@
 export type apiResponse = {
-	success: boolean;
+	success?: boolean;
+	message?: string;
 };

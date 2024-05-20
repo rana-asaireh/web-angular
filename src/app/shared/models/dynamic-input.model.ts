@@ -47,11 +47,14 @@ export interface DynamicInput {
 	is_card?: boolean;
 	formatterKey?: string; // used to format profile schema builder fields
 	isNew?: boolean;
+	seconderyInputs?: DynamicInput[];
+	currency?: string;
 }
 
 export interface DynamicInputConfigs {
 	prefix?: string;
 	mainHint?: string;
+	isConvertedCurrency?: boolean;
 	hideTopLabel?: boolean;
 	classes?: string;
 	addTag?: boolean;
@@ -145,8 +148,9 @@ export interface Validations {
 	isInteger?: boolean;
 	isPassword?: boolean;
 	number_of_characters?: number;
+	min_date?: 'now';
+	max_date?: 'now';
 	maxNumberLength?: number;
-	max_date?: string;
 }
 
 export interface Option {

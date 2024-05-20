@@ -4,12 +4,14 @@ export interface ExportableField {
 	_id: string;
 	name: string;
 	order: number;
-	is_exportable: boolean;
+	is_exportable?: boolean;
 	select: boolean;
 	deleted: boolean;
 	label: string;
 	extra: boolean;
+	is_visible?: boolean;
 	translations: Translation;
+	key?: string;
 }
 
 export interface ExportableFieldsList extends PaginatedResponse {

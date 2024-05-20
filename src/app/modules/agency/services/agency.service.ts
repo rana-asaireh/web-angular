@@ -360,7 +360,7 @@ export class AgencyService {
 		errors.forEach((error: any) => {
 			let message = error?.msg || error || '';
 			const numberMatch = message.match(/^\d+|\d+\b|\d+(?=\w)/g);
-			const rowNumber = numberMatch ? +numberMatch[0] : 0;
+			const rowNumber = numberMatch ? +numberMatch[numberMatch.length - 1] : 0;
 			const regularExpression = new RegExp(`at row: ` + rowNumber.toString());
 			if (rowNumber) {
 				message = message.replace(regularExpression, '');

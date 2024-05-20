@@ -10,6 +10,15 @@
 	>
 		<ng-template #item>
 			<hyr-button
+				label="talent_acquisition.export_to_excel"
+				icon="ri-file-excel-2-fill"
+				size="btn-lg"
+				(clicked)="exportExcel()"
+				[block]="true"
+				class="w-lg-100"
+				type="btn-outline-primary"
+			></hyr-button>
+			<hyr-button
 				label="others.create_new_v2"
 				icon="ri-add-circle-fill"
 				size="btn-lg"

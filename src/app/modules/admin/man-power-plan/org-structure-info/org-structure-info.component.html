@@ -1,4 +1,4 @@
-<div class="d-flex flex-column fs-16 mb-2 text-left">
+<div class="d-flex flex-column fs-16 mb-2 text-left" *ngIf="jobPost?.basic_details?.org_structure?.name">
 	<span class="text-primary font-weight-bold">{{ 'man_power_plan.org_structure' | translate }}</span>
 	<span class="heading-color">{{ jobPost?.basic_details?.org_structure?.name }}</span>
 </div>
@@ -38,8 +38,8 @@
 	</div>
 	<hyr-name-container [names]="recruiters" background="bg-primary-100"></hyr-name-container>
 </div>
-<div class="pb-3 text-left">
-	<div *ngIf="hiringManagers.length" class="text-capitalize text-heading font-weight-bolder fs-16 pb-1 pt-3">
+<div class="pb-3 text-left" *ngIf="hiringManagers.length">
+	<div class="text-capitalize text-heading font-weight-bolder fs-16 pb-1 pt-3">
 		{{ 'man_power_plan.hiring_managers_v2' | translate }}
 	</div>
 	<hyr-name-container [names]="hiringManagers" background="bg-success-100"></hyr-name-container>

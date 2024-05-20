@@ -22,6 +22,7 @@ export const BULK_FEEDBACK_UPLOAD_SHEET_NAME = 'Bulk Feedback Upload';
 export const CUSTOM_EMAIL_KEY = 'custom_email';
 export const MIN_DATE = -8640000000000000;
 export const MAX_DATE = 8640000000000000;
+export const NOW = 'now';
 
 export const REQUEST_STATUS = {
 	PENDING: 'pending',
@@ -284,4 +285,9 @@ export type ORG_STRUCTURE_SHOW_AS_OPTIONS = 'list' | 'withCommas';
 export const FORM_STATUS = {
 	INVALID: 'INVALID',
 	VALID: 'VALID',
+};
+
+export const JOB_CUSTOMIZATION_TYPES = {
+	'create-job': 'add_job',
+	'suggest-job': 'suggest_job',
 };
