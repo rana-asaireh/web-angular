@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { FormGroup, Validators } from '@angular/forms';
+import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { apiPaths } from '@shared/api-paths';
 import { Datepicker } from '@shared/components/form-inputs/components/datepicker/datepicker';
@@ -7,7 +7,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { FileUpload } from '@shared/components/form-inputs/components/file-upload/file-upload';
 import { PhoneInput } from '@shared/components/form-inputs/components/phone-input/phone-input';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
-import { InputBase } from '@shared/components/form-inputs/input-base';
+import { InputBase, Option } from '@shared/components/form-inputs/input-base';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { Certificate } from '@shared/models/certificate.model';
 import { DropdownListItem } from '@shared/models/dropdown-list-item.model';
@@ -34,7 +34,7 @@ import { TextArea } from '@shared/components/form-inputs/components/textarea/tex
 	templateUrl: './upload-cv-submit-form.component.html',
 	styleUrls: ['./upload-cv-submit-form.component.scss'],
 })
-export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
+export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
@@ -44,7 +44,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	@Input() websiteSettings!: WebsiteSettings;
 	@Input() emailDisabled = false;
 	@Input() isEmailRequired = true;
-	@Input() currentOptions = {};
+	@Input() currentOptions: { [key: string]: Option } = {};
 	@Input() candidateId = '';
 	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
 
@@ -118,46 +118,10 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		this.loadExpectedMonthlySalaryRange(1);
 	}
 
-	ngOnChanges(changes: SimpleChanges): void {
-		this.generateInputsSchemas();
-		if (typeof changes.isEmailRequired?.currentValue === 'boolean') {
-			const emailSchema = this.schemas?.find(schema => {
-				return schema.key === 'email';
-			});
-			if (emailSchema) {
-				this.form
-					.get('email')
-					?.setValidators(this.isEmailRequired ? [Validators.required, Validators.email] : Validators.email);
-				this.form.get('email')?.updateValueAndValidity();
-			}
-		}
-		if (changes.currentOptions?.currentValue) {
-			this.schemas.forEach((schema, index) => {
-				if (schema.config?.currentOption) {
-					schema.config.currentOption = this.currentOptions[schema.key];
-					this.schemas[index] = { ...schema };
-				}
-			});
-			this.fileUploadInputs.forEach((fileUploadInput, index) => {
-				if (fileUploadInput.key === 'cv' && this.formValue?.cv) {
-					fileUploadInput.value = this.formValue.cv;
-					this.filesUploaded.cvUploaded = true;
-				} else if (fileUploadInput.key === 'profile_picture' && this.formValue?.profile_picture) {
-					fileUploadInput.value = this.formValue.profile_picture;
-					this.filesUploaded.profilePictureUploaded = true;
-				}
-				this.fileUploadInputs[index] = { ...fileUploadInput };
-			});
-			this.ref.detectChanges();
-			this.form.patchValue(this.formValue);
-		}
-	}
-
 	generateInputsSchemas(): void {
 		const { apply_new_agency_work_flow, upload_cv_expected_salary_percentage_range_enabled } = this.websiteSettings;
 		const { years_of_experience, highest_education } = this.customizedRequiredFieldsValidations;
 		const candidateIdAndisAgency = this.candidateId && this.isAgency;
-
 		this.schemas = [
 			new TextBox({
 				key: 'first_name',
@@ -219,7 +183,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.gender',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.gender,
 				},
 				options: [],
 				placeholder: 'others.select',
@@ -230,7 +194,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.nationality',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.nationality,
 				},
 				options: [],
 				validation: { required: false },
@@ -241,7 +205,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				label: 'agency.educational_qualification',
 				config: {
 					isSearchable: true,
-					currentOption: {},
+					currentOption: this.currentOptions?.highest_education,
 				},
 				options: [],
 				validation: {
@@ -446,12 +410,22 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 		if (!this.isNominee) {
 			this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
 		}
+		this.fileUploadInputs.forEach((fileUploadInput, index) => {
+			if (fileUploadInput.key === 'cv' && this.formValue?.cv) {
+				fileUploadInput.value = this.formValue.cv;
+				this.filesUploaded.cvUploaded = true;
+			} else if (fileUploadInput.key === 'profile_picture' && this.formValue?.profile_picture) {
+				fileUploadInput.value = this.formValue.profile_picture;
+				this.filesUploaded.profilePictureUploaded = true;
+			}
+			this.fileUploadInputs[index] = { ...fileUploadInput };
+		});
 		this.ref.detectChanges();
-		if (this.formValue) {
-			this.form.patchValue(this.formValue);
-		}
 		if (this.websiteSettings) {
 			this.setDefaultValues(this.websiteSettings);
+		}
+		if (this.formValue) {
+			this.form.patchValue(this.formValue);
 		}
 		if (this.emailDisabled) {
 			this.schemas.forEach(input => {

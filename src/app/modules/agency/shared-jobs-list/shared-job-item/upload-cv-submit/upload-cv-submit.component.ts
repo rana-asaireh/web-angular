@@ -40,7 +40,6 @@ export class UploadCvSubmitComponent implements OnInit {
 	language = '';
 	isEmailRequired = true;
 	customizedRequiredFieldsValidations!: { [key: string]: boolean };
-
 	filesUploaded = { profilePictureUploaded: true, cvUploaded: true };
 	certificates: Certificate[] = [];
 	modalSchema!: ModalWrapper;
@@ -86,32 +85,20 @@ export class UploadCvSubmitComponent implements OnInit {
 	}
 
 	loadCandidateInitialValues(): void {
-		this.agencyService.getAgencyCandidate(this.candidateId).subscribe(data => {
-			this.formValue = {
-				first_name: data.first_name,
-				last_name: data.last_name,
-				email: data.email,
-				job_title: data.job_title,
-				gender: data.gender?._id,
-				nationality: data.nationality?._id,
-				highest_education: data.highest_education?._id,
-				years_of_experience: data.years_of_experience,
-				mobile_number: data.mobile_number,
-				profile_picture: data.profile_picture,
-				cv: data.cv_link,
-			};
-
-			this.currentOptions = {
-				...(isNotNullable(data.gender?._id) && { gender: this.convertToOption(data.gender) }),
-				...(isNotNullable(data.nationality?._id) && { nationality: this.convertToOption(data.nationality) }),
-				...(isNotNullable(data.highest_education?._id) && {
-					highest_education: this.convertToOption(data.highest_education),
-				}),
-			};
-			if (this.formValue && this.formValue.cv) {
-				this.filesUploaded.cvUploaded = true;
-			}
-		});
+		this.currentOptions = {
+			...(isNotNullable(this.formValue.gender_object?._id) && {
+				gender: this.convertToOption(this.formValue.gender_object),
+			}),
+			...(isNotNullable(this.formValue.nationality_object?._id) && {
+				nationality: this.convertToOption(this.formValue.nationality_object),
+			}),
+			...(isNotNullable(this.formValue.highest_education_object?._id) && {
+				highest_education: this.convertToOption(this.formValue.highest_education_object),
+			}),
+		};
+		if (this.formValue && this.formValue.cv) {
+			this.filesUploaded.cvUploaded = true;
+		}
 	}
 
 	convertToOption(data: { _id: string; translations?: Translation }): Option {

@@ -22,7 +22,7 @@
 			<hyr-form-input [form]="form" [input]="summary"> </hyr-form-input>
 		</div>
 		<ng-container *ngFor="let fileUploadInput of fileUploadInputs">
-			<div class="w-100 my-4" *ngIf="!(isEmailRequired === false && fileUploadInput.config?.hideField)">
+			<div class="w-100 my-4" *ngIf="!(!isEmailRequired && fileUploadInput.config?.hideField)">
 				<hyr-form-input
 					[form]="form"
 					[input]="fileUploadInput"

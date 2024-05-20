@@ -8,7 +8,7 @@
 	<ng-template #itemTemplate>
 		<div class="bg-white">
 			<hyr-upload-cv-submit-form
-				*ngIf="websiteSettings && customizedRequiredFieldsValidations"
+				*ngIf="customizedRequiredFieldsValidations"
 				[form]="form"
 				[emailDisabled]="emailDisabled"
 				[isEmailRequired]="isEmailRequired"
