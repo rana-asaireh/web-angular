@@ -1,6 +1,7 @@
 {
     "technical_settings": {
         "cv_customization" : "CV Customization",
+        "required_fields" : "Required Fields",
         "show_switch_design_button" : "Show/Hide Design buttons",
         "evaluation_form_refill" : "Evaluation Form Refill",
         "no_login_options" : "No login options",

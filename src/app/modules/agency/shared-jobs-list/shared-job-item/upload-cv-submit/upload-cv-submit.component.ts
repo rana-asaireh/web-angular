@@ -79,6 +79,8 @@ export class UploadCvSubmitComponent implements OnInit {
 			.getListOfIncludedAndExcludedFieldsTemplate({ type: FIELD_CUSTOMIZATION_TYPES.cv })
 			.subscribe(response => {
 				this.customizedRequiredFieldsValidations = response;
+				this.customizedRequiredFieldsValidations.expected_monthly_salary_percentage_range =
+					response.expected_monthly_salary;
 			});
 	}
 

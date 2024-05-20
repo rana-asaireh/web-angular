@@ -27,6 +27,7 @@ import {
 import { CertificatesModalComponent } from '../../certificates-modal/certificates-modal.component';
 import { isNotNullable } from '@shared/utilities/object';
 import { NAME_REGEX } from '@shared/constants/regex';
+import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 
 @Component({
 	selector: 'hyr-upload-cv-submit-form',
@@ -81,6 +82,16 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			validation: { required: false },
 		}),
 	];
+	summary = new TextArea({
+		key: 'summary',
+		label: 'talent_acquisition.summary',
+		config: {
+			rows: 12,
+			autoResize: true,
+			maxRows: 20,
+		},
+		validation: { required: false },
+	});
 	selectedCountry = '';
 	citizenVisaStatusObj: VisaStatus | undefined;
 
@@ -147,14 +158,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	generateInputsSchemas(): void {
-		const {
-			upload_cv_years_of_experience_required,
-			upload_cv_educational_qualification_required,
-			apply_new_agency_work_flow,
-			upload_cv_expected_salary_percentage_range_enabled,
-		} = this.websiteSettings;
-		const candidateIdAndisAgency = this.candidateId && this.isAgency;
-
+		const { upload_cv_expected_salary_percentage_range_enabled } = this.websiteSettings;
 		this.schemas = [
 			new TextBox({
 				key: 'first_name',
@@ -242,9 +246,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				},
 				options: [],
 				validation: {
-					required: apply_new_agency_work_flow
-						? (candidateIdAndisAgency || !this.isAgency) && upload_cv_educational_qualification_required
-						: upload_cv_educational_qualification_required,
+					required: false,
 				},
 				placeholder: 'others.select',
 			}),
@@ -289,9 +291,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				type: 'number',
 				label: 'agency.years_of_experience',
 				validation: {
-					required: apply_new_agency_work_flow
-						? (candidateIdAndisAgency || !this.isAgency) && upload_cv_years_of_experience_required
-						: upload_cv_years_of_experience_required,
+					required: false,
 					min: 0,
 					max: 60,
 				},
@@ -377,6 +377,9 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 				input.validation.required = this.customizedRequiredFieldsValidations[input.key];
 			}
 		});
+		if (this.summary.validation) {
+			this.summary.validation.required = !!this.customizedRequiredFieldsValidations.summary;
+		}
 	}
 
 	setDefaultValues(websiteSettings: WebsiteSettings): void {
@@ -429,6 +432,7 @@ export class UploadCvSubmitFormComponent implements OnInit, OnChanges {
 			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
+		this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
 		this.ref.detectChanges();
 		if (this.formValue) {
 			this.form.patchValue(this.formValue);
