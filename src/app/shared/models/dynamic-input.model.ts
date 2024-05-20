@@ -148,8 +148,9 @@ export interface Validations {
 	isInteger?: boolean;
 	isPassword?: boolean;
 	number_of_characters?: number;
+	min_date?: 'now';
+	max_date?: 'now';
 	maxNumberLength?: number;
-	max_date?: string;
 }
 
 export interface Option {
