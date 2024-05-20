@@ -19,6 +19,9 @@ import { JobTemplateService } from '../../job-templates/services/job-template.se
 import { VisaManagementService } from '../service/visa-management.service';
 import { DROPDOWN_VALUES_SECTION_TYPES } from '@shared/constants/inputs';
 import { REDIRECT_AFTER_TIME } from '@shared/constants/general';
+import { Observable, map } from 'rxjs';
+import { List } from '@shared/models/dropdown-values.model';
+import { Option } from '@shared/components/form-inputs/input-base';
 
 @Component({
 	selector: 'hyr-visa-management-form',
@@ -54,6 +57,19 @@ export class VisaManagementFormComponent implements OnInit {
 		options: [],
 		config: {
 			multiple: true,
+			isSearchable: true,
+			currentOption: {},
+		},
+		validation: {
+			required: true,
+		},
+	});
+	country = new Dropdown({
+		key: 'allowed_country',
+		value: '',
+		label: 'talent_acquisition.country',
+		options: [],
+		config: {
 			isSearchable: true,
 			currentOption: {},
 		},
@@ -104,6 +120,7 @@ export class VisaManagementFormComponent implements OnInit {
 	});
 	visaId = '';
 	loading = false;
+	currentLanguage = '';
 
 	constructor(
 		private router: Router,
@@ -118,8 +135,10 @@ export class VisaManagementFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.currentLanguage = this.translateService.currentLang.toUpperCase();
 		this.initializeForm();
-		this.loadNationalities();
+		this.getNationalitiesOptions();
+		this.getCountriesOptions();
 		this.loadJobTemplates();
 		this.route.paramMap.subscribe((params: ParamMap) => {
 			this.visaId = params.get('id') as string;
@@ -134,6 +153,7 @@ export class VisaManagementFormComponent implements OnInit {
 			this.form.patchValue({
 				visa_number: visa.visa_number,
 				visa_job: visa.visa_job._id,
+				allowed_country: visa.allowed_country?._id,
 				allowed_nationality: visa.allowed_nationality.map(nationality => nationality._id),
 				visa_end_date: generateDateObject(visa.visa_end_date),
 				visa_issue_date: generateDateObject(visa.visa_issue_date),
@@ -153,6 +173,18 @@ export class VisaManagementFormComponent implements OnInit {
 				},
 				this.visaJob,
 			);
+			if (visa.allowed_country) {
+				this.country = this.setupCurrentOption(
+					{
+						id: -1,
+						key: visa.allowed_country._id,
+						value:
+							visa.allowed_country.translations?.[this.currentLanguage]?.job_post ||
+							visa.allowed_country.job_post,
+					},
+					this.country,
+				);
+			}
 			this.allowedNationality = this.setupCurrentOption(
 				visa.allowed_nationality.map((allowedNationality, index) => {
 					return {
@@ -186,18 +218,35 @@ export class VisaManagementFormComponent implements OnInit {
 			this.issueDate,
 			this.visaStatus,
 			this.notes,
+			this.country,
 		]);
 	}
 
-	loadNationalities(term?: string): void {
-		this.listService
-			.getList(apiPaths.admin.dropdownValues.countries, { name: term }, DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER)
-			.subscribe(response => {
-				this.allowedNationality.options = populateDropDownItems(
-					response.docs,
-					DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
-				);
-			});
+	getNationalitiesOptions(data: { term?: string } = { term: '' }): void {
+		this.loadCountries({
+			term: data.term,
+			dropdownValueSource: DROPDOWN_VALUES_SECTION_TYPES.JOB_SEEKER,
+		}).subscribe(response => {
+			this.allowedNationality.options = response;
+		});
+	}
+
+	getCountriesOptions(data: { term?: string } = { term: '' }): void {
+		this.loadCountries({ term: data.term, dropdownValueSource: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST }).subscribe(
+			response => {
+				this.country.options = response;
+			},
+		);
+	}
+
+	loadCountries(data: { term?: string; dropdownValueSource: string }): Observable<Option[]> {
+		return this.listService
+			.getList(apiPaths.admin.dropdownValues.countries, { name: data.term }, data.dropdownValueSource)
+			.pipe(
+				map((countries: List) => {
+					return populateDropDownItems(countries.docs, data.dropdownValueSource);
+				}),
+			);
 	}
 
 	loadJobTemplates(term = ''): void {
@@ -217,6 +266,7 @@ export class VisaManagementFormComponent implements OnInit {
 				visa_number: this.form.value.visa_number,
 				visa_job: this.form.value.visa_job,
 				allowed_nationality: this.form.value.allowed_nationality,
+				allowed_country: this.form.value.allowed_country,
 				visa_end_date: yearMonthDay(this.form.value.visa_end_date),
 				visa_issue_date: yearMonthDay(this.form.value.visa_issue_date),
 				visa_status: this.form.value.visa_status,
