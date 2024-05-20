@@ -313,7 +313,7 @@ export class DashboardService {
 		params: { [key: string]: string | number };
 	}): Observable<DashboardOffersList> {
 		return this.http
-			.get<DashboardOffersList>(`${apiPaths.dashboard.getRjectedOffers}?${dashboardFilterQueryString}`, {
+			.get<DashboardOffersList>(`${apiPaths.dashboard.getOffers}?${dashboardFilterQueryString}`, {
 				params,
 			})
 			.pipe(
@@ -332,7 +332,7 @@ export class DashboardService {
 		modal.componentInstance.searchKey = 'job_title';
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
-		modal.componentInstance.path = apiPaths.dashboard.exportRjectedOffersToExcel;
+		modal.componentInstance.path = apiPaths.dashboard.exportOffersToExcel;
 
 		modal.componentInstance.inputsFilterSchema = [
 			{

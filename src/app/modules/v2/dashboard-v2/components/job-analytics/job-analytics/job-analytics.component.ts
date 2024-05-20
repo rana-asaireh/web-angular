@@ -911,6 +911,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
 		this.loadApplications({ params: { stage: stage.key as string }, withCurrentHiringStatusParams: true });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			this.loadApplications({

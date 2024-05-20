@@ -15,7 +15,7 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { formatDate } from '@angular/common';
 import { map, takeUntil } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
-import { DEFAULT_DATE_FORMAT, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { DEFAULT_DATE_FORMAT, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { getAlpha } from '@shared/utilities/url';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -325,14 +325,15 @@ export class DashboardV2Service {
 			modalDialogClass: 'modal-w-full',
 			centered: true,
 		});
-		modal.componentInstance.title = isRejectedOfferType ? 'dashboard.rejected_offers' : 'dashboard.rejected_offers';
+		modal.componentInstance.title = isRejectedOfferType ? 'dashboard.rejected_offers' : 'dashboard.accepted_offers';
 		modal.componentInstance.searchLabel = 'dashboard.search_by_job_title_v2';
 		modal.componentInstance.searchKey = 'job_title';
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
-		modal.componentInstance.path = isRejectedOfferType
-			? apiPaths.dashboard.exportRjectedOffersToExcel
-			: apiPaths.dashboard.exportAcceptedOffersToExcel;
+		modal.componentInstance.path = apiPaths.dashboard.exportOffersToExcel;
+		modal.componentInstance.defaultParams = {
+			offer_status: isRejectedOfferType ? STATUS.REJECTED : STATUS.ACCEPTED,
+		};
 
 		modal.componentInstance.inputsFilterSchema = [
 			{
@@ -442,9 +443,9 @@ export class DashboardV2Service {
 	): Observable<DashboardOffersList> {
 		return this.http
 			.get<DashboardOffersList>(
-				`${isRejectedOfferType ? apiPaths.dashboard.getRjectedOffers : apiPaths.dashboard.getAcceptedOffers}`,
+				`${isRejectedOfferType ? apiPaths.dashboard.getOffers : apiPaths.dashboard.getOffers}`,
 				{
-					params,
+					params: { ...params, offer_status: isRejectedOfferType ? STATUS.REJECTED : STATUS.ACCEPTED },
 				},
 			)
 			.pipe(
@@ -477,6 +478,7 @@ export class DashboardV2Service {
 				offer_file,
 			}) => {
 				const isRejectedByApprovers = !approved_by_approvers;
+				const isApprovedByJobseeker = approved_by_jobseeker.approved === STATUS.ACCEPTED;
 
 				return {
 					job_number,
@@ -492,7 +494,13 @@ export class DashboardV2Service {
 					[isRejectedOfferType ? 'rejected_by' : 'accepted_by']:
 						(isRejectedByApprovers ? approvers?.action_by?.full_name : candidate_name) || '',
 					[isRejectedOfferType ? 'rejection_date' : 'acceptance_date']: formatDate(
-						(isRejectedByApprovers ? approvers?.action_at : approved_by_jobseeker.action_at) || '',
+						(isRejectedOfferType
+							? isRejectedByApprovers
+								? approvers?.action_at
+								: approved_by_jobseeker.action_at
+							: isApprovedByJobseeker
+							? approved_by_jobseeker.action_at
+							: approvers?.action_at) || '',
 						DEFAULT_DATE_FORMAT,
 						'en-US',
 					),
