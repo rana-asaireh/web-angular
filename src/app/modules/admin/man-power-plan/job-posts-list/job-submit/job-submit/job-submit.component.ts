@@ -900,13 +900,15 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	loadFormInitialValue(): void {
-		this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-			this.jobPost,
-			this.websiteSettings,
-			this.activatedRoute?.snapshot?.queryParams,
-			this.defaultLanguage,
-			this.selectedInviewsData,
-		);
+		if (this.jobPost) {
+			this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+				this.jobPost,
+				this.websiteSettings,
+				this.activatedRoute?.snapshot?.queryParams,
+				this.defaultLanguage,
+				this.selectedInviewsData,
+			);
+		}
 	}
 	loadJobTemplateFields({ jobExtraFieldsList }: { jobExtraFieldsList?: JobExtraFieldsList }): void {
 		this.visibilityFormStatusType =
