@@ -701,8 +701,9 @@ export class RegistrationFormSectionFormComponent implements OnInit {
 			}
 
 			if (fieldData.inputType === INPUT_BUILDER_TYPES.DATE) {
+				const today = yearMonthDay(generateDateObject(new Date()));
 				dependency.affecting_field_value = dependency.affecting_field_value.map((item: string) => {
-					return item === NOW ? yearMonthDay(generateDateObject(new Date())) : item;
+					return item === NOW ? today : item;
 				});
 			}
 
