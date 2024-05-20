@@ -6,12 +6,12 @@
 		[formInitialValue]="formInitialValue"
 		[nominatedCandidateFormGroup]="nominatedCandidateFormGroup"
 		(nominatedCandidateUpdated)="nominatedCandidateUpdated.emit()"
-		(nominateCandidateRemoved)="nominateCandidateRemoved.emit()"
+		(nominatedCandidateRemoved)="nominatedCandidateRemoved.emit()"
 	></hyr-nominated-candidate-item>
 </div>
 <ng-template #elseBlock>
 	<hyr-nomination-form
 		[formGroup]="nominatedCandidateFormGroup"
-		(nominateCandidateRemoved)="nominateCandidateRemoved.emit()"
+		(nominatedCandidateRemoved)="nominatedCandidateRemoved.emit()"
 	></hyr-nomination-form>
 </ng-template>
