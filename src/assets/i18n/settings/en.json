@@ -1487,6 +1487,7 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "career_fair":"Career Fair",
         "today":"Today",
         "prefix" : "Prefix",
         "max_number_of_characters_v1" : "Max Number of Characters",
