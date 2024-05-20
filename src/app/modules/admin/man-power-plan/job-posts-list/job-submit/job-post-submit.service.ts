@@ -508,7 +508,7 @@ export class JobPostSubmitService {
 			hiddenFields: jobPost.hidden_fields,
 			orgStructureVisibilityLevels,
 			// stages clone
-			stage_template: jobPost.stage_template,
+			stage_template: jobPost?.stage_template?._id,
 			stages_clone: jobPost.stages_clone,
 			requisition_type: queryParams?.requisition_type
 				? queryParams?.requisition_type
