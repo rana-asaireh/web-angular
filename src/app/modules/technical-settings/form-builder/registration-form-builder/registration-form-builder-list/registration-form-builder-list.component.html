@@ -63,8 +63,11 @@
 											>
 												{{ item?.name }}
 											</h6>
-											<span class="col-auto fs-12" *ngIf="item?.career_fair">
-												{{ 'settings.form_builder.career_fair' | translate }}
+											<span class="d-flex col-auto fs-12" *ngIf="item?.career_fair">
+												<span class="text-warning">*</span>
+												<span>
+													{{ 'settings.form_builder.career_fair' | translate }}
+												</span>
 											</span>
 										</div>
 										<div class="d-flex justify-content-end gap-1 col-auto">

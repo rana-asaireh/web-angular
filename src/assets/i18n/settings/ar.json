@@ -1473,7 +1473,7 @@
             "number_of_questions":"عدد الأسئلة"
         },
         "form_builder": {
-            "career_fair":"*معرض الوظائف",
+            "career_fair":"معرض الوظائف",
             "max_number_of_characters" : "أقصى عدد الأحرف",
             "today":"اليوم",
             "use_as_filter": "استعمال ك مُرشح",
