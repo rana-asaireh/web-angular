@@ -94,7 +94,7 @@ export class DashboardModalComponent implements OnInit {
 				rejection_date_to: yearMonthDay(searchParams.rejection_date_to),
 			}),
 			...(searchParams?.acceptance_date_from?.day && {
-				rejection_date_from: yearMonthDay(searchParams.acceptance_date_from),
+				acceptance_date_from: yearMonthDay(searchParams.acceptance_date_from),
 			}),
 			...(searchParams?.acceptance_date_to?.day && {
 				acceptance_date_to: yearMonthDay(searchParams.acceptance_date_to),
