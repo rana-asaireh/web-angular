@@ -396,10 +396,7 @@ export class DashboardV2Service {
 				header: 'dashboard.candidate_nationality',
 				key: 'candidate_nationality',
 			},
-			{
-				header: 'dashboard.user_type',
-				key: 'user_type',
-			},
+
 			{
 				header: 'dashboard.ref_number',
 				key: 'ref_number',
@@ -420,6 +417,10 @@ export class DashboardV2Service {
 							key: 'rejected_by',
 						},
 						{
+							header: 'dashboard.user_type',
+							key: 'user_type',
+						},
+						{
 							header: 'dashboard.rejection_date',
 							key: 'rejection_date',
 						},
@@ -432,6 +433,10 @@ export class DashboardV2Service {
 						{
 							header: 'dashboard.accepted_by',
 							key: 'accepted_by',
+						},
+						{
+							header: 'dashboard.user_type',
+							key: 'user_type',
 						},
 						{
 							header: 'dashboard.acceptance_date',
@@ -469,7 +474,8 @@ export class DashboardV2Service {
 		isRejectedOfferType: boolean,
 	): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-
+		const candidate = this.translateService.instant('dashboard.candidate');
+		const comma = this.translateService.instant('others.comma_v2');
 		return rejectedOffersData.docs.map(
 			({
 				approved_by_approvers,
@@ -497,33 +503,48 @@ export class DashboardV2Service {
 					: approvers_first
 					? approved_by_jobseeker.action_at
 					: approvers?.action_at;
-
+				const approverReason = approvers?.reason;
+				const jobseekerReason = approved_by_jobseeker?.reason;
+				const approverFullName = approvers?.action_by?.full_name;
+				const approverUserRoles = user_roles
+					.map(role => role.translations?.[currentLang]?.name || role.name)
+					.join(comma);
 				return {
 					job_number,
 					job_title: translations?.[currentLang]?.title || job_title,
 					country: country?.translations?.[currentLang]?.job_post,
 					city: city
 						?.map((cityItem: DropdownItem) => cityItem.translations?.[currentLang]?.job_post)
-						?.join(','),
+						?.join(comma),
 					org_structure,
 					ref_number: reference_number,
 					candidate_name,
 					candidate_nationality: candidate_nationality?.job_post,
-					user_type: user_roles?.length
-						? user_roles
-								.map((role: any) => role.translations?.[currentLang]?.name || role.name)
-								.join(this.translateService.instant('others.comma_v2'))
-						: this.translateService.instant('dashboard.candidate'),
+					user_type: isRejectedOfferType
+						? isRejectedByApprovers
+							? approverUserRoles
+							: candidate
+						: approvers_first
+						? candidate
+						: approverUserRoles,
 					candidate_email,
-					[isRejectedOfferType ? 'rejected_by' : 'accepted_by']:
-						(isRejectedByApprovers ? approvers?.action_by?.full_name : candidate_name) || '',
+					[isRejectedOfferType ? 'rejected_by' : 'accepted_by']: isRejectedOfferType
+						? isRejectedByApprovers
+							? approverFullName
+							: candidate_name
+						: approvers_first
+						? candidate_name
+						: approverFullName,
 					[isRejectedOfferType ? 'rejection_date' : 'acceptance_date']: rejectionOrAcceptanceDate
 						? this.localizedDatePipe.transform(rejectionOrAcceptanceDate, DEFAULT_DATE_FORMAT)
 						: '',
-					[isRejectedOfferType ? 'rejection_reason' : 'acceptance_reason']:
-						(isRejectedByApprovers
-							? approvers?.reason?.slice(approvers?.reason?.lastIndexOf('reason:') + 7)
-							: approved_by_jobseeker?.reason) || '',
+					[isRejectedOfferType ? 'rejection_reason' : 'acceptance_reason']: isRejectedOfferType
+						? isRejectedByApprovers
+							? approverReason
+							: jobseekerReason
+						: approvers_first
+						? jobseekerReason
+						: approverReason,
 					shared_offer: {
 						isButton: true,
 						icon: 'ri-download-fill',
