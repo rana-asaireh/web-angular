@@ -498,7 +498,7 @@ export class ProfileSchemaService {
 								validations: {
 									exists: true,
 									pattern: ALPHA_NUM_REGEX,
-									min: 4,
+									min: 3,
 									max: 100,
 								},
 								config: {
