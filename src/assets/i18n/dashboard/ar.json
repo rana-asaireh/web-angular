@@ -1,7 +1,7 @@
 {
     "dashboard": {
         "candidate":"مرشح",
-        "Candidate_nationality":"جنسية المرشح",
+        "candidate_nationality":"جنسية المرشح",
         "User_type":"نوع المستخدم",
         "acceptance_reason":"سبب القبول",
         "accepted_by":"تم القبول من قبل",
