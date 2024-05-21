@@ -1475,11 +1475,12 @@
         },
         "form_builder": {
             "career_fair":"معرض الوظائف",
+            "is_sensitive_data": "بيانات حساسة",
+            "prefix" : "البادئة",
             "max_number_of_characters" : "أقصى عدد الأحرف",
             "today":"اليوم",
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
-            "prefix" : "البادئة",
             "max_number_of_characters_v1" : "أقصى عدد من الأحرف",
             "label": "ملصق",
             "placeholder": "العناصر النائبة",

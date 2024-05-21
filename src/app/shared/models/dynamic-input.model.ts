@@ -49,6 +49,7 @@ export interface DynamicInput {
 	isNew?: boolean;
 	seconderyInputs?: DynamicInput[];
 	currency?: string;
+	is_sensitive_data?: boolean;
 }
 
 export interface DynamicInputConfigs {

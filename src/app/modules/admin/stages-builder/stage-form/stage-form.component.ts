@@ -424,7 +424,7 @@ export class StageFormComponent implements OnInit {
 							can_confirm: item.can_confirm,
 							incharge: item.incharge,
 							required_field: item.required_field,
-							input_definition: item.input_definition,
+							input_definition: { ...item.input_definition, is_sensitive_data: item.is_sensitive_data },
 							incharge_officers: item.incharge_officers,
 							officer_approvers: item.current_approver?.officer_approvers,
 							document_upload: item.document_upload,

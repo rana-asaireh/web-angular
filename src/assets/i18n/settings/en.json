@@ -1488,6 +1488,7 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "is_sensitive_data": "Sensitive Data",
         "career_fair":"Career Fair",
         "today":"Today",
         "prefix" : "Prefix",
