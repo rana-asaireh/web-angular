@@ -37,6 +37,7 @@
         "exportable_fields_menu_item": "الحقول المصدرة الى قائمة اكسل",
         "exportable_fields": "الحقول المصّدرة",
         "not_exportable_fields": "الحقول المستثناة",
+        "not_exportable_fields_v1": "الحقول المستثناة",
         "updated_successfully": "تم التحديث بنجاح",
         "update_changes": "تحديث التغييرات",
         "job-post_exportable_fields": "حقول إعلان الوظيفة المصدرة الى قائمة إكسل",
