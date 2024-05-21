@@ -4,7 +4,7 @@ import { ToastService } from '@shared/services/toast/toast.service';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { ExportableFieldsService } from '../exportable-fields.service';
 import { Pagination } from '@shared/models/pagination.model';
-import { ExportableField, ExportableFieldsList } from '@shared/models/exportable-fields.model';
+import { ExportableField, IncludedExecludedFieldsList } from '@shared/models/exportable-fields.model';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { ADMIN_ROLES } from '@shared/constants/roles';
 import { getPaginationInitials } from '@shared/constants/general';
@@ -16,7 +16,7 @@ import { getPaginationInitials } from '@shared/constants/general';
 })
 export class ExportableFieldsComponent implements OnInit {
 	document = document;
-	list!: ExportableFieldsList;
+	list!: IncludedExecludedFieldsList;
 	selectedFilter = 'active';
 	pagination: Pagination = getPaginationInitials();
 	currentlyDraggedIndex = -1;
@@ -53,7 +53,7 @@ export class ExportableFieldsComponent implements OnInit {
 				limit: 4000,
 			})
 			.subscribe(
-				(res: ExportableFieldsList) => {
+				(res: IncludedExecludedFieldsList) => {
 					this.list = res;
 				},
 				() => {},

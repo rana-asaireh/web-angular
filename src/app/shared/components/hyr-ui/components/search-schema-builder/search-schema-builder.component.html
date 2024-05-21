@@ -1,14 +1,15 @@
-<div class="bg-white">
+<div class="bg-white" *ngIf="!customizedFilter || (customizedFilter && listOfCustomizedFilters)">
 	<form [formGroup]="schemaBuilderFormGroup">
 		<div *ngFor="let filter of searchSchema">
 			<ng-container *ngFor="let section of filter.filter_inputs; index as i">
 				<ngb-accordion
 					*ngIf="
-						section?.schemaConfig?.fieldVisibiltyDependsOn
+						section?.schemaConfig?.fieldVisibiltyDependsOn || (customizedFilter && listOfCustomizedFilters)
 							? filtersV2Service.canShowSectionFilter({
-									fieldVisibiltyDependsOn: section.schemaConfig?.fieldVisibiltyDependsOn,
+									fieldVisibilityDependsOn: section.schemaConfig?.fieldVisibiltyDependsOn,
 									websiteSettings: this.websiteSettings,
-									section: section
+									section,
+									listOfCustomizedFilters
 							  })
 							: true
 					"

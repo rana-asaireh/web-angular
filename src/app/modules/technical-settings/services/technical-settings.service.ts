@@ -5,7 +5,7 @@ import { apiPaths } from '@shared/api-paths';
 import { map } from 'rxjs/operators';
 import { UsersEmailsData } from '@shared/models/system-users.model';
 import { TechnicalSettings } from '@shared/models/technical-settings';
-import { ExportableField, ExportableFieldsList } from '@shared/models/exportable-fields.model';
+import { ExportableField, IncludedExecludedFieldsList } from '@shared/models/exportable-fields.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -43,7 +43,7 @@ export class TechnicalSettingsService {
 		);
 	}
 
-	getJobFieldsTemplate({
+	getFieldsTemplate({
 		type,
 		status,
 		limit,
@@ -51,32 +51,38 @@ export class TechnicalSettingsService {
 		type: string;
 		status: string;
 		limit: number;
-	}): Observable<ExportableFieldsList> {
-		return this.http.get<ExportableFieldsList>(apiPaths.technical_settings.jobFieldsTemplate.getAll, {
+	}): Observable<IncludedExecludedFieldsList> {
+		return this.http.get<IncludedExecludedFieldsList>(apiPaths.technical_settings.jobFieldsTemplate.getAll, {
 			params: { type, status, limit },
 		});
 	}
 
-	updateJobFieldsTemplate({
+	updateFieldsTemplate({
 		includedList,
 		excludedList,
 	}: {
 		includedList: ExportableField[];
 		excludedList: ExportableField[];
-	}): Observable<ExportableFieldsList> {
-		return this.http.put<ExportableFieldsList>(apiPaths.technical_settings.jobFieldsTemplate.updateJobTemplate, {
-			includedList,
-			excludedList,
-		});
+	}): Observable<IncludedExecludedFieldsList> {
+		return this.http.put<IncludedExecludedFieldsList>(
+			apiPaths.technical_settings.jobFieldsTemplate.updateJobTemplate,
+			{
+				includedList,
+				excludedList,
+			},
+		);
 	}
 
-	getListOfIncludedAndExcludedJobFieldsTemplate({ type }: { type: string }): Observable<any> {
+	getListOfIncludedAndExcludedFieldsTemplate({ type }: { type: string }): Observable<{ [key: string]: boolean }> {
 		return this.http
-			.get<any>(apiPaths.technical_settings.jobFieldsTemplate.getListOfIncludedAndExcludedFields, {
-				params: { type },
-			})
+			.get<{ [key: string]: boolean }>(
+				apiPaths.technical_settings.jobFieldsTemplate.getListOfIncludedAndExcludedFields,
+				{
+					params: { type },
+				},
+			)
 			.pipe(
-				map((data: any) => {
+				map(data => {
 					return data;
 				}),
 			);
