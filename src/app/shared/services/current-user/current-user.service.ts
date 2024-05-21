@@ -477,10 +477,9 @@ export class CurrentUserService {
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_APPLICANTS_ANALYSIS) || seeAllDashboardSectionsPermission,
 			[ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_JOBS_DETAILS) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS) || seeAllDashboardSectionsPermission,
-			[ADMIN_ROLES.DASHBOARD_VIEW_ACCEPTED_OFFERS]:
-				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_ACCEPTED_OFFERS) || seeAllDashboardSectionsPermission,
+			[ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETALIS]:
+				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETALIS) || seeAllDashboardSectionsPermission,
+
 			[ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS]:
 				this.hasPermission(ADMIN_ROLES.DASHBOARD_VIEW_CURRENT_HIRING_STATUS) ||
 				seeAllDashboardSectionsPermission,

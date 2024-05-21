@@ -12,7 +12,6 @@ import { DashboardOffersList, DashboardTableRow, JobsTitlesList } from '@shared/
 import { DASHBOARD_JOB_STATUS } from '@shared/constants/jobs';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { formatDate } from '@angular/common';
 import { map, takeUntil } from 'rxjs/operators';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DEFAULT_DATE_FORMAT, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
@@ -21,6 +20,7 @@ import { ADMIN_ROLES } from '@shared/constants/roles';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TranslateService } from '@ngx-translate/core';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
+import { LocalizedDatePipe } from '@shared/pipes/localized-date.pipe';
 
 @Injectable({
 	providedIn: 'root',
@@ -34,6 +34,7 @@ export class DashboardV2Service {
 		private toastService: ToastService,
 		private translateService: TranslateService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private localizedDatePipe: LocalizedDatePipe,
 	) {
 		this.showApplicationsByHiringManager = this.websiteSettingsService.getWebsiteSettings()?.show_applications_by_hiring_manager;
 	}
@@ -392,6 +393,14 @@ export class DashboardV2Service {
 				key: 'candidate_name',
 			},
 			{
+				header: 'dashboard.candidate_nationality',
+				key: 'candidate_nationality',
+			},
+			{
+				header: 'dashboard.user_type',
+				key: 'user_type',
+			},
+			{
 				header: 'dashboard.ref_number',
 				key: 'ref_number',
 			},
@@ -472,13 +481,22 @@ export class DashboardV2Service {
 				org_structure,
 				reference_number,
 				candidate_name,
+				candidate_nationality,
+				user_roles,
 				candidate_email,
 				approvers,
 				approved_by_jobseeker,
 				offer_file,
+				approvers_first,
 			}) => {
 				const isRejectedByApprovers = !approved_by_approvers;
-				const isApprovedByJobseeker = approved_by_jobseeker.approved === STATUS.ACCEPTED;
+				const rejectionOrAcceptanceDate = isRejectedOfferType
+					? isRejectedByApprovers
+						? approvers?.action_at
+						: approved_by_jobseeker.action_at
+					: approvers_first
+					? approved_by_jobseeker.action_at
+					: approvers?.action_at;
 
 				return {
 					job_number,
@@ -490,20 +508,18 @@ export class DashboardV2Service {
 					org_structure,
 					ref_number: reference_number,
 					candidate_name,
+					candidate_nationality: candidate_nationality?.job_post,
+					user_type: user_roles?.length
+						? user_roles
+								.map((role: any) => role.translations?.[currentLang]?.name || role.name)
+								.join(this.translateService.instant('others.comma_v2'))
+						: this.translateService.instant('dashboard.jobseeker'),
 					candidate_email,
 					[isRejectedOfferType ? 'rejected_by' : 'accepted_by']:
 						(isRejectedByApprovers ? approvers?.action_by?.full_name : candidate_name) || '',
-					[isRejectedOfferType ? 'rejection_date' : 'acceptance_date']: formatDate(
-						(isRejectedOfferType
-							? isRejectedByApprovers
-								? approvers?.action_at
-								: approved_by_jobseeker.action_at
-							: isApprovedByJobseeker
-							? approved_by_jobseeker.action_at
-							: approvers?.action_at) || '',
-						DEFAULT_DATE_FORMAT,
-						'en-US',
-					),
+					[isRejectedOfferType ? 'rejection_date' : 'acceptance_date']: rejectionOrAcceptanceDate
+						? this.localizedDatePipe.transform(rejectionOrAcceptanceDate, DEFAULT_DATE_FORMAT)
+						: '',
 					[isRejectedOfferType ? 'rejection_reason' : 'acceptance_reason']:
 						(isRejectedByApprovers
 							? approvers?.reason?.slice(approvers?.reason?.lastIndexOf('reason:') + 7)

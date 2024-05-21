@@ -1,5 +1,8 @@
 {
 "dashboard": {
+    "jobseeker":"Jobseeker",
+    "candidate_nationality":"Candidate Nationality",
+    "user_type":"User Type",
     "acceptance_reason":"Acceptance Reason",
     "accepted_by":"Accepted By",
     "acceptance_date":"Acceptance Date",
