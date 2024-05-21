@@ -28,14 +28,18 @@
 			>
 			</hyr-published-post-item>
 		</div>
-		<hyr-pagination
-			*ngIf="jobPostsList"
-			(valueChange)="changePage($event)"
-			[page]="paginationService.pagination.page"
-			[collectionSize]="paginationService.pagination.collectionSize"
-			[pageSize]="paginationService.pagination.pageSize"
-			class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1"
-		>
-		</hyr-pagination>
+		<hyr-primary-card-wrapper [showHeader]="false" class="sticky-bottom">
+			<ng-template #itemTemplate>
+				<hyr-pagination
+					*ngIf="jobPostsList"
+					(valueChange)="changePage($event)"
+					[page]="paginationService.pagination.page"
+					[collectionSize]="paginationService.pagination.collectionSize"
+					[pageSize]="paginationService.pagination.pageSize"
+					class="d-flex align-items-end justify-content-end flex-fill text-capitalize m-1 mt-n2"
+				>
+				</hyr-pagination>
+			</ng-template>
+		</hyr-primary-card-wrapper>
 	</div>
 </div>
