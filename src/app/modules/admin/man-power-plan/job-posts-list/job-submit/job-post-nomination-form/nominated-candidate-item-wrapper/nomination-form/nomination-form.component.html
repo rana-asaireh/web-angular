@@ -1,12 +1,17 @@
-<form class="d-flex flex-wrap row-gap-2 no-gutters" [formGroup]="formGroup">
-	<div *ngFor="let section of schemas" [ngClass]="section.classes || ''">
-		<hyr-form-input
-			*ngFor="let input of section.sectionInputs"
-			[ngClass]="[input.key === 'cv' ? 'w-100 mt-md-0' : 'col-12 col-xl-6  p-2']"
-			[input]="input"
-			[form]="formGroup"
-			(uploadStarted)="uploadStarted.emit()"
-			(fileUpdated)="fileUpdated.emit()"
-		></hyr-form-input>
+<form class="d-flex" [formGroup]="formGroup">
+	<div class="d-flex flex-wrap row-gap-2 no-gutters mr-2">
+		<div *ngFor="let section of schemas" [ngClass]="section.classes || ''">
+			<hyr-form-input
+				*ngFor="let input of section.sectionInputs"
+				[ngClass]="[input.key === 'cv' ? 'w-100 mt-md-0' : 'col-12 col-xl-6  p-2']"
+				[input]="input"
+				[form]="formGroup"
+				(uploadStarted)="uploadStarted.emit()"
+				(fileUpdated)="fileUpdated.emit()"
+			></hyr-form-input>
+		</div>
 	</div>
+
+	<hyr-button type="btn-outline-danger" icon="ri-delete-bin-line" (clicked)="nominatedCandidateRemoved.emit()">
+	</hyr-button>
 </form>
