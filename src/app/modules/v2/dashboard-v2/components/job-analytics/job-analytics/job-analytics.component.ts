@@ -802,7 +802,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	}
 
 	getDataAnalytics(reset = false): void {
-		const params = !reset ? this.route.snapshot.queryParams : {};
+		const params = !reset ? { ...this.route.snapshot.queryParams } : {};
 		const org_structure_units: string[] = [];
 		let org_structure_selected_level = '';
 		this.handleJobStatus({ jobStatus: params?.job_status });
@@ -810,9 +810,11 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			if (Object.prototype.hasOwnProperty.call(params, param)) {
 				if (param.includes('org_structure_units')) {
 					org_structure_units.push(params[param]);
+					delete params[param];
 				}
-				if (param.includes('selected_level')) {
-					org_structure_selected_level = params[param].replace();
+				if (param.includes('selected_level') && params[param]) {
+					org_structure_selected_level = param.replace('selected_level_', '');
+					delete params[param];
 				}
 			}
 		}
