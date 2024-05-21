@@ -71,7 +71,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	isSensitiveDataCheckbox: InputBase<boolean> = new Checkbox({
 		key: 'is_sensitive_data',
-		label: 'settings.form_builder.is_sensitive_data',
+		label: 'settings.form_builder.sensitive_data',
 		config: {
 			hideTopLabel: true,
 		},
