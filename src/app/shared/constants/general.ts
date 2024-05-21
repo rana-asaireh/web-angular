@@ -286,8 +286,13 @@ export const FORM_STATUS = {
 	VALID: 'VALID',
 };
 
-export const FIELD_CUSTOMIZATION_TYPES = {
-	'create-job': 'add_job',
+export const FIELD_CUSTOMIZATION_TYPES: {
+	'add-job': string;
+	'suggest-job': string;
+	'all-job': string;
+	'my-job': string;
+} = {
+	'add-job': 'add_job',
 	'suggest-job': 'suggest_job',
 	'all-job': 'all_job',
 	'my-job': 'my_job',

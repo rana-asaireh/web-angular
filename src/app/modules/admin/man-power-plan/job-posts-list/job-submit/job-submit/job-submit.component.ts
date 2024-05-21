@@ -916,7 +916,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
 			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
 				? FIELD_CUSTOMIZATION_TYPES['suggest-job']
-				: FIELD_CUSTOMIZATION_TYPES['create-job'];
+				: FIELD_CUSTOMIZATION_TYPES['add-job'];
 		this.technicalSettingsService
 			.getListOfIncludedAndExcludedFieldsTemplate({ type: this.visibilityFormStatusType })
 			.subscribe(data => {

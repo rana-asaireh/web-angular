@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportableField, ExportableFieldsList } from '@shared/models/exportable-fields.model';
+import { ExportableField, IncludedExecludedFieldsList } from '@shared/models/exportable-fields.model';
 import { ActivatedRoute } from '@angular/router';
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 import { TechnicalSettingsService } from '../services/technical-settings.service';
@@ -16,7 +16,7 @@ export class JobCustomizationComponent implements OnInit {
 	LIMIT = 4000;
 	KEY_TO_FILTER_ON = 'is_visible';
 	INVIEWS_KEY = 'inviews';
-	fields: ExportableFieldsList = {
+	fields: IncludedExecludedFieldsList = {
 		limit: 5,
 		totalDocs: 1,
 		totalPages: 1,
@@ -44,7 +44,7 @@ export class JobCustomizationComponent implements OnInit {
 		});
 	}
 
-	onUpdate({
+	onUpdateFields({
 		includedList,
 		excludedList,
 	}: {
@@ -64,8 +64,8 @@ export class JobCustomizationComponent implements OnInit {
 	checkIfInviewsShouldBeInTheList({
 		exportableFieldsList,
 	}: {
-		exportableFieldsList: ExportableFieldsList;
-	}): ExportableFieldsList {
+		exportableFieldsList: IncludedExecludedFieldsList;
+	}): IncludedExecludedFieldsList {
 		if (!this.websiteSettings.getWebsiteSettings().inviews_settings.enabled) {
 			exportableFieldsList.docs = exportableFieldsList.docs.filter(doc => {
 				return doc.key !== this.INVIEWS_KEY;

@@ -221,8 +221,8 @@
         "suggest_job_post": "اقتراح وظيفة",
         "updated_successfully": "تم التحديث بنجاح",
         "included_fields": "الحقول المدرجة",
-        "all_job": "جميع الوظائف",
-        "my_job": "وظائفي",
+        "all_jobs": "جميع الوظائف",
+        "my_jobs": "وظائفي",
         "filter_customization": "مخصص الفلتر",
         "job_seeker_filter_configuration": "الباحث عن عمل - خصائص الفلتر",
         "customization": "المخصص"

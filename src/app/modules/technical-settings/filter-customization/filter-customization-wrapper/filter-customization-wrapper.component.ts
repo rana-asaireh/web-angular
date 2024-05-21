@@ -12,11 +12,11 @@ export class FilterCustomizationWrapperComponent implements OnDestroy {
 	routing = [
 		{
 			route: 'all-job',
-			label: 'all_job',
+			label: 'all_jobs',
 		},
 		{
 			route: 'my-job',
-			label: 'my_job',
+			label: 'my_jobs',
 		},
 	];
 	routerSubscription: Subscription;
