@@ -56,10 +56,18 @@ export class JobSubmitV2FieldComponent implements OnInit {
 		}
 	}
 
-	dropdownChanged($event: any): void {
-		console.log();
+	actionChanged($event: any, type: string): void {
+		console.log($event, type);
 		if (this.schema.actionChangedKey && this.jobSubmitV2Utils?.actionChanged?.[this.schema.actionChangedKey]) {
 			this.jobSubmitV2Utils?.actionChanged?.[this.schema.actionChangedKey]({ $event, form: this.form });
 		}
+	}
+
+	checkIfDisabled(): boolean {
+		if (this.schema.hasPermissionToEdit) {
+			console.log(this.schema.hasPermissionToEdit);
+			return this.jobSubmitV2Utils.hasEditHandler?.[this.schema.hasPermissionToEdit]();
+		}
+		return false;
 	}
 }

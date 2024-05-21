@@ -10,11 +10,14 @@
 	[inputData]="schema"
 	[formGroup]="form"
 	[renderCountryWithCity]="false"
-	(dropDownChanged)="dropdownChanged($event)"
+	(dropDownChanged)="actionChanged($event, 'dropdownChanged')"
 	[dropdownOptions]="schema.options || []"
-	[disabled]="schema.config?.isDisabled || false"
+	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
 	class="w-100"
+	*ngIf="!schema.showAs || schema.showAs === 'info'"
 	[ngClass]="schema.fieldClasses || []"
+	(inputIncremented)="actionChanged($event, 'inputIncremented')"
+	(inputDecremented)="actionChanged($event, 'inputDecremented')"
 >
 </hyr-dynamic-input-painter>
-<!--{{schema | json}}-->
+{{ schema.showAs }}

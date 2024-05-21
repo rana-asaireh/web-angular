@@ -10,7 +10,7 @@ export interface JobSubmitSchema {
 export interface JobSubmitField extends DynamicInput {
 	hasVisibilityOption?: boolean;
 	hasPermissionToShow?: unknown;
-	hasPermissionToEdit?: unknown;
+	hasPermissionToEdit?: string;
 	actionChangedKey?: string;
 	dropdownListApiKey?: GenericApiType;
 	showAs?: 'input' | 'info';
@@ -57,6 +57,7 @@ export interface JobSubmitUtils {
 	actionChanged: { [key: string]: ($event: any) => void };
 	hasPermissionHandler: { [key: string]: () => boolean };
 	actionHandler: { [key: string]: () => void };
+	hasEditHandler: { [key: string]: () => boolean };
 }
 
 export interface PrimaryFieldsGroups {

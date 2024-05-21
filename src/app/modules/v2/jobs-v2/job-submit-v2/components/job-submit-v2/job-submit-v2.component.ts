@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
 import { FormGroup } from '@angular/forms';
 import { CheckIfFieldIsShownType, ShowWhen } from '@shared/models/job-submit.model';
@@ -10,7 +10,7 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 	templateUrl: './job-submit-v2.component.html',
 	styleUrls: ['./job-submit-v2.component.scss'],
 })
-export class JobSubmitV2Component implements OnInit {
+export class JobSubmitV2Component implements OnInit, OnDestroy {
 	jobSubmitSchema = this.jobSubmitServiceV2.mz;
 	form = new FormGroup({});
 	utils = this.jobSubmitServiceV2.utils;
@@ -19,7 +19,10 @@ export class JobSubmitV2Component implements OnInit {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 	}
 
-	ngOnInit(): void {}
+	ngOnInit(): void {
+		this.jobSubmitServiceV2.assignSuggestedJob();
+		this.jobSubmitServiceV2.initPermissions();
+	}
 	checkIfFieldShown({
 		showWhenObject,
 		websiteSettings,
@@ -42,5 +45,9 @@ export class JobSubmitV2Component implements OnInit {
 			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]();
 		}
 		return true;
+	}
+
+	ngOnDestroy(): void {
+		this.jobSubmitServiceV2.isFullDetails = false;
 	}
 }
