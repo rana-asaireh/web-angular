@@ -39,7 +39,6 @@ export class JobSubmitV2Component implements OnInit {
 	}
 	checkIfSectionShown({ permissionHandlerKey }: { permissionHandlerKey?: string }): boolean {
 		if (permissionHandlerKey) {
-			console.log(permissionHandlerKey);
 			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]();
 		}
 		return true;

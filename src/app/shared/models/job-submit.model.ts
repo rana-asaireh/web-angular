@@ -11,7 +11,7 @@ export interface JobSubmitField extends DynamicInput {
 	hasVisibilityOption?: boolean;
 	hasPermissionToShow?: unknown;
 	hasPermissionToEdit?: unknown;
-	dropdownChangedKey?: string;
+	actionChangedKey?: string;
 	dropdownListApiKey?: GenericApiType;
 	showAs?: 'input' | 'info';
 	isShown?: boolean;
@@ -54,7 +54,7 @@ export interface JobSubmitUtils {
 		websiteSettings: WebsiteSettings;
 		form: FormGroup;
 	}) => boolean;
-	dropDownChanged: { [key: string]: ($event: any) => void };
+	actionChanged: { [key: string]: ($event: any) => void };
 	hasPermissionHandler: { [key: string]: () => boolean };
 	actionHandler: { [key: string]: () => void };
 }
@@ -87,4 +87,10 @@ export const SECTION_KEYS = {
 	RECRUITERS: 'recruiters',
 	HIRING_MANAGERS: 'hiringManagers',
 	ORG_STRUCTURE: 'orgStructure',
+};
+
+export const ORG_STRUCTURE_PREFIX = {
+	ORG_STRUCTURE: 'org_structure',
+	RECRUITERS: 'recruiter',
+	HIRING_MANAGERS: 'hiring_manager',
 };

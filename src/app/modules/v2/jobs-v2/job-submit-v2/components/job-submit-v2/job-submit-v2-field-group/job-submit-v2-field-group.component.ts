@@ -28,8 +28,8 @@ export class JobSubmitV2FieldGroupComponent implements OnInit {
 	}
 
 	dropdownChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {
-		if (schema.dropdownChangedKey && this.jobSubmitServiceV2?.utils?.dropDownChanged?.[schema.dropdownChangedKey]) {
-			this.jobSubmitServiceV2?.utils?.dropDownChanged?.[schema.dropdownChangedKey]({ $event, form: this.form });
+		if (schema.actionChangedKey && this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]) {
+			this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]({ $event, form: this.form });
 		}
 	}
 }

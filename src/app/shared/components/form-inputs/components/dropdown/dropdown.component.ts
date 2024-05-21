@@ -17,6 +17,8 @@ export class DropdownComponent implements OnInit, OnChanges {
 	menuModel: undefined | string | string[];
 	@Input() input: InputBase<string>;
 	@Input() form: FormGroup = new FormGroup({});
+	@Input() dropdownOptions: any[] = [];
+	@Input() disabled = false;
 	@Output() dropdownChanged = new EventEmitter<any>();
 	@Output() dropdownOpened = new EventEmitter<any>();
 	@Output() dropdownCleared = new EventEmitter<any>();
@@ -198,6 +200,27 @@ export class DropdownComponent implements OnInit, OnChanges {
 
 		if (!this.input.value && this.input?.config?.isFilterField) {
 			this.form.patchValue({ [this.input.key]: this.input.value });
+		}
+
+		if (this.dropdownOptions.length) {
+			console.log(this.dropdownOptions);
+
+			this.input.options = this.dropdownOptions.map(
+				(dropdown: { _id: string; option: string; disabled?: boolean }, index) => {
+					return {
+						id: index,
+						value: dropdown.option,
+						key: dropdown?._id,
+						disabled: dropdown?.disabled,
+					};
+				},
+			);
+			this.input = { ...this.input };
+		}
+		if (this.disabled !== undefined) {
+			this.input.config = { ...this.input.config, isDisabled: this.disabled };
+			this.input = { ...this.input };
+			console.log('disabled', this.input);
 		}
 	}
 

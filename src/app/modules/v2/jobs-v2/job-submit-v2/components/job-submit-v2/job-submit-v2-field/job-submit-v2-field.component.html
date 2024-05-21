@@ -1,9 +1,20 @@
+<div class="d-flex justify-content-between mb-2">
+	<label class="m-0" *ngIf="schema.label && !hideTopLabel">{{ schema.label | translate }}</label>
+	<hyr-dynamic-input-painter
+		*ngIf="schema?.hasVisibilityOption"
+		[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
+		[inputData]="visibilitySchema"
+	></hyr-dynamic-input-painter>
+</div>
 <hyr-dynamic-input-painter
 	[inputData]="schema"
 	[formGroup]="form"
 	[renderCountryWithCity]="false"
 	(dropDownChanged)="dropdownChanged($event)"
+	[dropdownOptions]="schema.options || []"
+	[disabled]="schema.config?.isDisabled || false"
 	class="w-100"
 	[ngClass]="schema.fieldClasses || []"
 >
 </hyr-dynamic-input-painter>
+<!--{{schema | json}}-->

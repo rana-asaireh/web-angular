@@ -4,7 +4,7 @@
 </p>
 <div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
 	<ng-container *ngFor="let schema of fieldGroup.primaryFields">
-		<ng-container *ngIf="schema && schema.type !== 'editor' && schema.type !== 'benefits'">
+		<ng-container *ngIf="schema && !['editor', 'benefits', 'composite'].includes(schema.type)">
 			<hyr-job-submit-v2-field
 				[ngClass]="schema.config?.classes ?? []"
 				class="px-2"
@@ -46,5 +46,13 @@
 		</ng-container>
 		<hyr-job-submit-benefits-list-v2 *ngIf="schema.type === 'benefits'" [form]="form">
 		</hyr-job-submit-benefits-list-v2>
+		<hyr-job-submit-v2-composite
+			*ngIf="schema.type === 'composite'"
+			[jobSubmitV2Utils]="utils"
+			[schema]="schema"
+			[form]="form"
+			[websiteSettings]="websiteSettings"
+			[ngClass]="schema.config?.classes ?? []"
+		></hyr-job-submit-v2-composite>
 	</ng-container>
 </div>

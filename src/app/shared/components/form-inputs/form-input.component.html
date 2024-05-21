@@ -25,6 +25,7 @@
 		</div>
 	</label>
 
+	{{ input.controlType }}
 	<div [ngSwitch]="input.controlType">
 		<!-- normal text input
 		     accept any input type[text, email, number] by providing input schema
@@ -67,6 +68,8 @@
 			[form]="form"
 			[size]="size"
 			[controlName]="controlName"
+			[dropdownOptions]="dropdownOptions || []"
+			[disabled]="disabled"
 			(dropdownSearch)="onSearchDropDown($event)"
 			(dropdownChanged)="dropdownChanged.emit($event)"
 			(dropdownOpened)="dropdownOpened.emit($event)"

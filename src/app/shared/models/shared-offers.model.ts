@@ -4,7 +4,6 @@ import { JobPost } from './job-post-item.model';
 import { JobSeeker } from './applicant';
 import { RoutingDoc } from '@shared/models/routing-doc';
 import { Applicant } from './applicant';
-import { User } from '@shared/models/user.model';
 import { Stage } from './stages.model';
 import { Admin } from './admin.model';
 
@@ -24,16 +23,7 @@ export interface OfferLetter {
 }
 export interface Approver extends ApprovedByJobseeker {
 	_id: string;
-	approver: (User & {
-		multi_factor_authentication_secret_token: any;
-		login_attempts_counter: number;
-		type: string;
-		org_structures: any[];
-		encryption: string;
-		last_activity_date: Date;
-		password: string;
-	})[];
-
+	approver: WithFullName[];
 	order: number;
 	action_by: Admin;
 }
