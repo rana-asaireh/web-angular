@@ -1,6 +1,6 @@
 {
 "dashboard": {
-    "jobseeker":"Jobseeker",
+    "candidate":"Candidate",
     "candidate_nationality":"Candidate Nationality",
     "user_type":"User Type",
     "acceptance_reason":"Acceptance Reason",

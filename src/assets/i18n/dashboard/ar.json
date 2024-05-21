@@ -1,6 +1,6 @@
 {
     "dashboard": {
-        "jobseeker":"باحث عن عمل",
+        "candidate":"مرشح",
         "Candidate_nationality":"جنسية المرشح",
         "User_type":"نوع المستخدم",
         "acceptance_reason":"سبب القبول",

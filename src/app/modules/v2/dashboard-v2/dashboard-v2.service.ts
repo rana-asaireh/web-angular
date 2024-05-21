@@ -513,7 +513,7 @@ export class DashboardV2Service {
 						? user_roles
 								.map((role: any) => role.translations?.[currentLang]?.name || role.name)
 								.join(this.translateService.instant('others.comma_v2'))
-						: this.translateService.instant('dashboard.jobseeker'),
+						: this.translateService.instant('dashboard.candidate'),
 					candidate_email,
 					[isRejectedOfferType ? 'rejected_by' : 'accepted_by']:
 						(isRejectedByApprovers ? approvers?.action_by?.full_name : candidate_name) || '',
