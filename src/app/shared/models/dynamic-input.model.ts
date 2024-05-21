@@ -39,6 +39,7 @@ export interface DynamicInput {
 	isShowDeleted?: boolean;
 	filterConfig?: FilterConfig;
 	isNew?: boolean;
+	is_sensitive_data?: boolean;
 }
 
 export interface DynamicInputConfigs {

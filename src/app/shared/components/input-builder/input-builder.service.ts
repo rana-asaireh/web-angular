@@ -90,6 +90,7 @@ export class InputBuilderService {
 			dependency: formValues.dependency,
 			dynamic_document: formValues.dynamic_document,
 			is_hospital: !!formValues.is_hospital,
+			is_sensitive_data: !!formValues.is_sensitive_data,
 		};
 	}
 

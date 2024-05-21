@@ -47,6 +47,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
 	@Output() inputTypeChanged = new EventEmitter();
+	@Input() showIsSensitiveDataCheckbox = false;
+	isSensitiveCheckboxShown = false;
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
 	selectedInputTypeValue: string | undefined;
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
@@ -63,8 +65,18 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		config: {
 			translationsPrefix: 'settings.form_builder',
 			isSearchable: true,
+			hideTopLabel: true,
 		},
 	});
+
+	isSensitiveDataCheckbox: InputBase<boolean> = new Checkbox({
+		key: 'is_sensitive_data',
+		label: 'settings.form_builder.is_sensitive_data',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
@@ -409,6 +421,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
+			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
@@ -445,7 +458,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			'accepted_upload_types',
 			this.inputsGenerator.generateFormControl(this.acceptedUploadTypes),
 		);
-
+		this.formGroup.addControl(
+			'is_sensitive_data',
+			this.inputsGenerator.generateFormControl(this.isSensitiveDataCheckbox),
+		);
 		// in update case init choices list values
 		this.inputData?.options?.forEach((option: any) => {
 			if (this.choice) {
@@ -479,6 +495,18 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.get(this.isFloat.key)?.disable();
 		}
 		this.updateNumberOfCharactersValidation();
+		this.checkIfCanShowSensitiveCheckbox();
+	}
+
+	checkIfCanShowSensitiveCheckbox(): void {
+		this.isSensitiveCheckboxShown =
+			this.showIsSensitiveDataCheckbox &&
+			[
+				this.inputBuilderInputs.UPLOAD,
+				this.inputBuilderInputs.FREE_TEXT,
+				this.inputBuilderInputs.TEXT_INPUT,
+				this.inputBuilderInputs.PHONE,
+			].includes(this.formGroup.getRawValue().inputTypes);
 	}
 
 	updateNumberOfCharactersValidation(): void {
@@ -497,17 +525,21 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	}
 
 	removeAllControls(): void {
-		this.formGroup.removeControl('inputTypes');
-		this.formGroup.removeControl('inputLabel');
-		this.formGroup.removeControl('inputPlaceHolder');
-		this.formGroup.removeControl('isRequired');
-		this.formGroup.removeControl('isNumber');
-		this.formGroup.removeControl('inputLength');
-		this.formGroup.removeControl('maxLength');
-		this.formGroup.removeControl('withComment');
-		this.formGroup.removeControl('inputValues');
-		this.formGroup.removeControl('dropdownValues');
+		[
+			'inputTypes',
+			'inputLabel',
+			'inputPlaceHolder',
+			'isRequired',
+			'isNumber',
+			'inputLength',
+			'maxLength',
+			'withComment',
+			'inputValues',
+			'dropdownValues',
+			'is_sensitive_data',
+		].forEach(control => this.formGroup.removeControl(control));
 	}
+
 	resetInputValidations(): void {
 		this.formGroup.patchValue({ isRequired: true });
 		this.formGroup.patchValue({ isFloat: false });
@@ -560,6 +592,14 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	isSearchableToggleUpdated(): void {
 		if (this.formGroup.value.searchable) {
 			this.initShowFilterAsInput();
+			this.formGroup.controls?.is_sensitive_data?.patchValue(false);
+		}
+	}
+
+	isSensitiveDataUpdated(): void {
+		if (this.formGroup.value.is_sensitive_data) {
+			this.formGroup.controls?.searchable?.patchValue(false);
+			this.formGroup.controls?.show_filter_as?.patchValue(undefined);
 		}
 	}
 
@@ -638,6 +678,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.insertAnswer();
 		}
 		this.resetInputValidations();
+		this.checkIfCanShowSensitiveCheckbox();
 		this.inputTypeChanged.emit($event);
 	}
 
