@@ -965,10 +965,10 @@ export class MainNavMenuService {
 					},
 					{
 						title: 'technical_settings.job_customization',
-						link: '/system-admin/job-customization/create-job',
+						link: '/system-admin/job-customization/add-job',
 						hasPermission: true,
 						otherIncludedLinksInsideSection: [
-							'/system-admin/job-customization/create-job',
+							'/system-admin/job-customization/add-job',
 							'/system-admin/job-customization/suggest-job',
 						],
 					},
@@ -977,7 +977,7 @@ export class MainNavMenuService {
 				otherIncludedLinksInsideSection: [
 					'/system-admin/filter-customization/all-job',
 					'/system-admin/filter-customization/my-job',
-					'/system-admin/job-customization/create-job',
+					'/system-admin/job-customization/add-job',
 					'/system-admin/job-customization/suggest-job',
 				],
 				userType: USER_TYPES.SYSTEM,

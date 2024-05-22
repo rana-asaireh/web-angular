@@ -8,10 +8,10 @@ import { PRIMARY_OUTLET, Router, UrlSegment, UrlSegmentGroup, UrlTree } from '@a
 	styleUrls: ['./job-customization-wrapper.component.scss'],
 })
 export class JobCustomizationWrapperComponent implements OnDestroy {
-	activeId = 'create-job';
+	activeId = 'add-job';
 	routing = [
 		{
-			route: 'create-job',
+			route: 'add-job',
 			label: 'add_new_job_post',
 		},
 		{
