@@ -52,9 +52,7 @@ export class PageHeaderWrapperComponent implements OnChanges {
 	}
 
 	reset(event: FormGroup): void {
-		if (this.canShowFilter) {
-			this.filtersV2Service.resetFilters(event);
-		}
+		this.filtersV2Service.resetFilters(event);
 		this.resetSearch.emit(event);
 	}
 
