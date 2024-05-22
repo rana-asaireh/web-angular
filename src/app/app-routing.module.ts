@@ -26,6 +26,7 @@ import { PermissionWarningComponent } from './modules/admin/permission-warning/p
 import { IsNotSiteManagerSystemGuard } from './app-guards/not-siteManager-system-guard/not-siteManager-system.guard';
 import { IsDefaultSystemGuard } from './app-guards/Is-default-system-guard/Is-default-system-guard.guard';
 import { KabiPioneersCampaignComponent } from '@v2/static-pages/kabi-pioneers-campaign/kabi-pioneers-campaign.component';
+import { KabiGdpProgramComponent } from '@v2/static-pages/kabi-gdp-program/kabi-gdp-program.component';
 
 const routes: Routes = [
 	{
@@ -52,6 +53,11 @@ const routes: Routes = [
 		path: 'kabi-pioneers',
 		component: UnauthenticatedLayoutComponent,
 		children: [{ path: '', component: KabiPioneersCampaignComponent }],
+	},
+	{
+		path: 'kabi-gdp',
+		component: UnauthenticatedLayoutComponent,
+		children: [{ path: '', component: KabiGdpProgramComponent }],
 	},
 	{
 		path: 'admin',
