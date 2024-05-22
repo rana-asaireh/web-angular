@@ -475,7 +475,7 @@ export class DashboardV2Service {
 	): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
 		const candidate = this.translateService.instant('dashboard.candidate');
-		const comma = this.translateService.instant('others.comma_v2');
+		const comma = this.translateService.instant('others.comma_v3');
 		return rejectedOffersData.docs.map(
 			({
 				approved_by_approvers,
