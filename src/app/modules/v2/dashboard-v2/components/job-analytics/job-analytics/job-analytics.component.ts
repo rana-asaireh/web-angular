@@ -812,8 +812,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 					org_structure_units.push(params[param]);
 					delete params[param];
 				}
-				if (param.includes('selected_level') && params[param]) {
-					org_structure_selected_level = param.replace('selected_level_', '');
+				if (param.includes('selected_level')) {
+					org_structure_selected_level = params[param] === 'true' ? param.replace('selected_level_', '') : '';
 					delete params[param];
 				}
 			}
