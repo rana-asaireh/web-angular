@@ -1,6 +1,7 @@
 {
 "dashboard": {
     "candidate":"Candidate",
+    "admin":"Admin",
     "candidate_nationality":"Candidate Nationality",
     "user_type":"User Type",
     "acceptance_reason":"Acceptance Reason",

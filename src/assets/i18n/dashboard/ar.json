@@ -1,6 +1,7 @@
 {
     "dashboard": {
         "candidate":"مرشح",
+        "admin":"حساب مسؤول",
         "candidate_nationality":"جنسية المرشح",
         "user_type":"نوع المستخدم",
         "acceptance_reason":"سبب القبول",

@@ -456,12 +456,9 @@ export class DashboardV2Service {
 		isRejectedOfferType: boolean,
 	): Observable<DashboardOffersList> {
 		return this.http
-			.get<DashboardOffersList>(
-				`${isRejectedOfferType ? apiPaths.dashboard.getOffers : apiPaths.dashboard.getOffers}`,
-				{
-					params: { ...params, offer_status: isRejectedOfferType ? STATUS.REJECTED : STATUS.ACCEPTED },
-				},
-			)
+			.get<DashboardOffersList>(apiPaths.dashboard.getOffers, {
+				params: { ...params, offer_status: isRejectedOfferType ? STATUS.REJECTED : STATUS.ACCEPTED },
+			})
 			.pipe(
 				map(data => {
 					return data;
@@ -474,7 +471,8 @@ export class DashboardV2Service {
 		isRejectedOfferType: boolean,
 	): DashboardTableRow[] {
 		const currentLang = this.currentUserService.getCurrentLanguage()?.toUpperCase() || LANGUAGE.EN;
-		const candidate = this.translateService.instant('dashboard.candidate');
+		const candidateTypeTranslation = this.translateService.instant('dashboard.candidate');
+		const adminTypeTranslation = this.translateService.instant('dashboard.admin');
 		const comma = this.translateService.instant('others.comma_v3');
 		return rejectedOffersData.docs.map(
 			({
@@ -488,7 +486,6 @@ export class DashboardV2Service {
 				reference_number,
 				candidate_name,
 				candidate_nationality,
-				user_roles,
 				candidate_email,
 				approvers,
 				approved_by_jobseeker,
@@ -506,9 +503,7 @@ export class DashboardV2Service {
 				const approverReason = approvers?.reason;
 				const jobseekerReason = approved_by_jobseeker?.reason;
 				const approverFullName = approvers?.action_by?.full_name;
-				const approverUserRoles = user_roles
-					.map(role => role.translations?.[currentLang]?.name || role.name)
-					.join(comma);
+
 				return {
 					job_number,
 					job_title: translations?.[currentLang]?.title || job_title,
@@ -522,11 +517,11 @@ export class DashboardV2Service {
 					candidate_nationality: candidate_nationality?.job_post,
 					user_type: isRejectedOfferType
 						? isRejectedByApprovers
-							? approverUserRoles
-							: candidate
+							? adminTypeTranslation
+							: candidateTypeTranslation
 						: approvers_first
-						? candidate
-						: approverUserRoles,
+						? candidateTypeTranslation
+						: adminTypeTranslation,
 					candidate_email,
 					[isRejectedOfferType ? 'rejected_by' : 'accepted_by']: isRejectedOfferType
 						? isRejectedByApprovers
