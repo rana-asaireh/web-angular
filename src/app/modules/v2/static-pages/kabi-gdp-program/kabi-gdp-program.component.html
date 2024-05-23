@@ -431,8 +431,11 @@
 		max-height: 90px;
 		min-height: 90px;
 	}
+	.text-align-right {
+		text-align: right;
+	}
 </style>
-<div class="arabic text-right">
+<div class="arabic text-align-right">
 	<section class="banner-prm text-center d-flex flex-column gap-2 justify-content-center align-items-center">
 		<h2 class="font-weight-600 text-white">برنامج</h2>
 		<h1 class="font-weight-600 text-white big-text">"خُطى كابي"</h1>
@@ -583,7 +586,10 @@
 			<div class="row justify-content-center mt-5">
 				<div class="col-lg-4">
 					<a
-						href="https://uat.hyrddbh.com/auth/jobseeker/signup?id=664f1481cd4093493ee8accd"
+						[href]="
+							'https://uat.hyrddbh.com/auth/jobseeker/signup?id=664f1481cd4093493ee8accd&lang=' +
+							currentLanguage
+						"
 						class="btn-apply font-weight-600"
 						>قدّم طلبك الآن</a
 					>
