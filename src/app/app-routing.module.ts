@@ -56,7 +56,7 @@ const routes: Routes = [
 	},
 	{
 		path: 'kabi-gdp',
-		component: UnauthenticatedLayoutComponent,
+		component: AuthLayoutComponent,
 		children: [{ path: '', component: KabiGdpProgramComponent }],
 	},
 	{
