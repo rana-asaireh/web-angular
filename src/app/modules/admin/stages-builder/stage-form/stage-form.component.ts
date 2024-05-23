@@ -434,6 +434,7 @@ export class StageFormComponent implements OnInit {
 							custom_emails: item.custom_emails,
 							is_exportable: item.is_exportable,
 							salary_scale_units: item.salary_scale_units,
+							is_sensitive_data: item.is_sensitive_data,
 						};
 					}),
 				};
