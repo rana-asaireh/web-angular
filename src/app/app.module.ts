@@ -59,6 +59,7 @@ const interceptors = [
 	],
 	providers: [
 		{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } },
+		{ provide: 'googleTagManagerId', useValue: 'GTM-PFGKJSV5' },
 		{ provide: ErrorHandler, useClass: GlobalErrorHandlerService },
 		...interceptors,
 	],

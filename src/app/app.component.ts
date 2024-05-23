@@ -11,6 +11,7 @@ import { InactivityService } from '@shared/services/inactivity.service';
 import { apiPaths } from '@shared/api-paths';
 import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
 import { BackButtonService } from '@shared/components/back/back.service';
+import { GoogleTagManagerService } from 'angular-google-tag-manager';
 
 @Component({
 	selector: 'hyr-root',
@@ -21,6 +22,7 @@ export class AppComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
+		private gtmService: GoogleTagManagerService,
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
@@ -34,8 +36,8 @@ export class AppComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.gtmService.addGtmToDom();
 		this.getWebsiteSettings();
-		this.loadGoogleTagManager();
 		this.loadRecpatchScript();
 		this.loadModalDefaultConfig();
 		this.loadToolTipConfig();
@@ -83,24 +85,6 @@ export class AppComponent implements OnInit {
 		recaptchaSrc.async = true;
 		recaptchaSrc.defer = true;
 		document.head.appendChild(recaptchaSrc);
-	}
-
-	// TODO: to get google tag id from env or technical settings
-	loadGoogleTagManager(): void {
-		if (this.currentUserService.isCurrentUserLoggedIn()) {
-			this.currentUserService.initializeUserDataForDataLayer();
-		}
-		const googleTagsHead = document.createElement('script');
-		googleTagsHead.innerHTML = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-		})(window,document,'script','dataLayer','${environment.googleTagId}');`;
-		document.head.appendChild(googleTagsHead);
-		const googleTagsBody = document.createElement('noscript');
-		googleTagsBody.innerHTML = `<iframe src="https://www.googletagmanager.com/ns.html?id='${environment.googleTagId}'"
-		height="0" width="0" style="display:none;visibility:hidden"></iframe>`;
-		document.body.appendChild(googleTagsBody);
 	}
 
 	checkCountryCodeFromCookies(): void {

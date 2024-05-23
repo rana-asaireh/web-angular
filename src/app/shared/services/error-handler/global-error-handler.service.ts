@@ -10,8 +10,8 @@ export class GlobalErrorHandlerService implements ErrorHandler {
 		// Trigger a custom event for GTM
 		this.currentUserService.pushDataLayer({
 			event: GOOGLE_TAGS_EVENTS.ERROR_OCCURED,
-			errorMessage: error.message || 'Unknown error',
-			stackTrace: error.stack || '',
+			error_occurred_message: error.message || 'Unknown error',
+			stack_trace: error.stack || '',
 		});
 	}
 }

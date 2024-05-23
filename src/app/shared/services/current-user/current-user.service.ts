@@ -1,5 +1,4 @@
 import { Injectable, Injector } from '@angular/core';
-import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { User, UserData } from '@shared/models/user.model';
 import { LocalStorageService } from '../local-storage/local-storage.service';
@@ -19,8 +18,8 @@ import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
-import { environment } from 'src/environments/environment';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
+import { GoogleTagManagerService } from 'angular-google-tag-manager';
 
 declare global {
 	interface Window {
@@ -47,13 +46,11 @@ export class CurrentUserService {
 
 	constructor(
 		private localStorageService: LocalStorageService,
-		private router: Router,
 		private injector: Injector,
 		private http: HttpClient,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
-	) {
-		window.dataLayer = window.dataLayer || [];
-	}
+		private gtmService: GoogleTagManagerService,
+	) {}
 
 	switchPreferredLanguage(lang: string): void {
 		this.dictionaryLanguagesService.setPreferredDictionaryLanguage(lang).subscribe(() => {
@@ -291,17 +288,19 @@ export class CurrentUserService {
 	}
 
 	// remove user data from storage
-	removeUserData(): void {
+	removeUserData(isLogoutClick = false): void {
+		if (isLogoutClick) {
+			this.pushDataLayer({
+				event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
+			});
+		}
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
 		localStorage.removeItem('lastActivityTime');
-		this.removeUserDataFromDataLayer();
 	}
 
 	logoutAndRedirect(): void {
 		this.removeUserData();
-		this.router.navigateByUrl('/auth');
-		window.location = window.location;
 	}
 
 	getAvailableLanguages(): Observable<any> {
@@ -549,15 +548,15 @@ export class CurrentUserService {
 	}
 
 	public pushDataLayer(dataLayer: DataLayer) {
-		const userData = this.getUserData()?.user;
-		window.dataLayer.push({
-			gaProfileId: environment.googleAnalyticsId,
-			user_id: userData?.email,
-			user_email: userData?.email,
-			date_of_birth: userData?.date_of_birth,
-			driving_license: userData?.driving_license,
-			mobile_number: userData?.mobile_number,
-			name: userData?.full_name,
+		const { email, date_of_birth, driving_license, mobile_number, full_name } = this.getUserData()?.user || {};
+		const manipulatedEmail = email?.replace('@', '_at_');
+		this.gtmService.pushTag({
+			user_id: manipulatedEmail,
+			user_email: manipulatedEmail,
+			date_of_birth,
+			driving_license,
+			mobile_number,
+			user_name: full_name,
 			...dataLayer,
 		});
 	}
@@ -575,15 +574,15 @@ export class CurrentUserService {
 	}
 
 	// TODO: Check session control variable
-	private removeUserDataFromDataLayer(): void {
-		this.pushDataLayer({
-			event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
-			user_email: null,
-			date_of_birth: null,
-			driving_license: null,
-			mobile_number: null,
-			name: null,
-			user_id: null,
-		});
-	}
+	// private removeUserDataFromDataLayer(): void {
+	// 	this.pushDataLayer({
+	// 		event: GOOGLE_TAGS_EVENTS.CLEAR_DATA,
+	// 		user_email: null,
+	// 		date_of_birth: null,
+	// 		driving_license: null,
+	// 		mobile_number: null,
+	// 		user_name: null,
+	// 		user_id: null,
+	// 	});
+	// }
 }
