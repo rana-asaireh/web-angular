@@ -68,7 +68,7 @@ export class InputsGeneratorService extends InputBase<string> {
 
 	emailValidator(): ValidatorFn {
 		return (control: AbstractControl): ValidationErrors | null => {
-			return EMAIL_REGEX.test(control.value?.toLowerCase()) ? null : { email: true };
+			return !control.value || EMAIL_REGEX.test(control.value?.toLowerCase()) ? null : { email: true };
 		};
 	}
 
