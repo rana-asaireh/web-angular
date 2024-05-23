@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { apiPaths } from '@shared/api-paths';
-import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { USER_TYPES } from '@shared/constants/users';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { BurgerMenuModel } from '@shared/models/burger-menu.model';
@@ -61,10 +60,8 @@ export class BurgerMenuComponent implements OnInit {
 	}
 
 	logout(): void {
-		this.currentUserService.removeUserData(true);
+		this.currentUserService.removeUserData({});
 		this.socketService?.disconnectSocket();
-		window.location.reload();
-		this.currentUserService.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 	}
 
 	userInit(): void {

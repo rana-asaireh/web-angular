@@ -6,7 +6,6 @@ import { catchError, filter, switchMap, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/modules/auth/auth.service';
 import { apiPaths } from '../api-paths';
 import { CurrentUserService } from '../services/current-user/current-user.service';
-import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 	refreshingInProgress = false;
@@ -59,9 +58,7 @@ export class AuthInterceptor implements HttpInterceptor {
 	}
 	private logoutAndRedirect(err: HttpErrorResponse): Observable<HttpEvent<any>> {
 		if (this.currentUserService?.isCurrentUserLoggedIn()) {
-			this.currentUserService.removeUserData();
-			window.location.reload();
-			this.currentUserService.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
+			this.currentUserService.removeUserData({ isLogoutClick: false });
 		}
 		return throwError(err);
 	}

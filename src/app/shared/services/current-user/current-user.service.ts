@@ -288,7 +288,13 @@ export class CurrentUserService {
 	}
 
 	// remove user data from storage
-	removeUserData(isLogoutClick = false): void {
+	removeUserData({
+		isLogoutClick = true,
+		withReload = true,
+	}: {
+		isLogoutClick?: boolean;
+		withReload?: boolean;
+	}): void {
 		if (isLogoutClick) {
 			this.pushDataLayer({
 				event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
@@ -297,10 +303,10 @@ export class CurrentUserService {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
 		localStorage.removeItem('lastActivityTime');
-	}
-
-	logoutAndRedirect(): void {
-		this.removeUserData();
+		if (withReload) {
+			window.location.reload();
+		}
+		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 	}
 
 	getAvailableLanguages(): Observable<any> {
@@ -547,17 +553,19 @@ export class CurrentUserService {
 		return Object.values(this.getUserDashboardRequistionPermissions()).some(permission => permission);
 	}
 
-	public pushDataLayer(dataLayer: DataLayer) {
+	public pushDataLayer({ event, stack_trace, error_occurred_message }: DataLayer) {
 		const { email, date_of_birth, driving_license, mobile_number, full_name } = this.getUserData()?.user || {};
 		const manipulatedEmail = email?.replace('@', '_at_');
 		this.gtmService.pushTag({
+			event,
 			user_id: manipulatedEmail,
 			user_email: manipulatedEmail,
 			date_of_birth,
 			driving_license,
 			mobile_number,
 			user_name: full_name,
-			...dataLayer,
+			stack_trace,
+			error_occurred_message,
 		});
 	}
 
@@ -572,17 +580,4 @@ export class CurrentUserService {
 			event: GOOGLE_TAGS_EVENTS.USER_INITIALIZATION,
 		});
 	}
-
-	// TODO: Check session control variable
-	// private removeUserDataFromDataLayer(): void {
-	// 	this.pushDataLayer({
-	// 		event: GOOGLE_TAGS_EVENTS.CLEAR_DATA,
-	// 		user_email: null,
-	// 		date_of_birth: null,
-	// 		driving_license: null,
-	// 		mobile_number: null,
-	// 		user_name: null,
-	// 		user_id: null,
-	// 	});
-	// }
 }

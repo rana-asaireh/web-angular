@@ -13,7 +13,6 @@ import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
 import { NgbDropdown } from '@ng-bootstrap/ng-bootstrap';
 import { BREAK_POINTS } from '@shared/constants/general';
 import { SocketService } from '@shared/services/socket/socket.service';
-import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 
 @Component({
 	selector: 'hyr-user-card',
@@ -130,15 +129,14 @@ export class UserCardComponent implements OnInit {
 	}
 
 	logout(): void {
-		console.log('here');
 		const user = this.currentUserService.getUserData();
-		this.currentUserService.removeUserData(true);
+		const uaePassEnabledAndUserHasUaeProfileId = !!(
+			this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id
+		);
+		this.currentUserService.removeUserData({ withReload: !uaePassEnabledAndUserHasUaeProfileId });
 		this.socketService.disconnectSocket();
-		if (this.websiteSettings.uae_pass_settings?.enabled && user.user.uae_pass_profile_id) {
+		if (uaePassEnabledAndUserHasUaeProfileId) {
 			this.authService.uaePassLogout(this.websiteSettings);
-		} else {
-			window.location.reload();
-			this.currentUserService.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 		}
 	}
 
