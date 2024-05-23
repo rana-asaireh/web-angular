@@ -45,7 +45,7 @@ export class AllJobsV2Component implements OnInit {
 			this.searchInputValue = params.get('term') || '';
 			this.getJobsList(this.paginationService.pagination.page);
 		});
-		this.getListOfCustomizedFilters();
+		this.getListOfExcludedAndIncludedFields();
 	}
 
 	getJobsList(page: number): any {
@@ -77,7 +77,7 @@ export class AllJobsV2Component implements OnInit {
 		this.paginationService.changePage(page);
 	}
 
-	getListOfCustomizedFilters(): void {
+	getListOfExcludedAndIncludedFields(): void {
 		this.technicalSettingsService
 			.getListOfIncludedAndExcludedFieldsTemplate({ type: FIELD_CUSTOMIZATION_TYPES['all-job'] })
 			.subscribe(data => {

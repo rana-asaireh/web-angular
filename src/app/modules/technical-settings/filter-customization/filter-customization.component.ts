@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ExportableField, ExportableFieldsList } from '@shared/models/exportable-fields.model';
+import { ExportableField, IncludedExecludedFieldsList } from '@shared/models/exportable-fields.model';
 import { ToastService } from '@shared/services/toast/toast.service';
 import { TechnicalSettingsService } from '../services/technical-settings.service';
 import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
@@ -11,10 +11,10 @@ import { ActivatedRoute } from '@angular/router';
 	styleUrls: ['./filter-customization.component.scss'],
 })
 export class FilterCustomizationComponent implements OnInit {
-	STATUS = 'active';
-	LIMIT = 4000;
+	API_STATUS_PARAM = 'active';
+	API_LIMIT_PARAM = 4000;
 	KEY_TO_FILTER_ON = 'is_visible';
-	fields: ExportableFieldsList = {
+	fields: IncludedExecludedFieldsList = {
 		limit: 5,
 		totalDocs: 1,
 		totalPages: 1,
@@ -28,21 +28,10 @@ export class FilterCustomizationComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.router.params.subscribe(params => {
-			this.fields = { ...this.fields, docs: [] };
-			this.technicalSettingsService
-				.getFieldsTemplate({
-					type: FIELD_CUSTOMIZATION_TYPES?.[params?.id],
-					status: this.STATUS,
-					limit: this.LIMIT,
-				})
-				.subscribe(data => {
-					this.fields = data;
-				});
-		});
+		this.getFieldsTemplate();
 	}
 
-	onUpdate({
+	onUpdateFields({
 		includedList,
 		excludedList,
 	}: {
@@ -57,5 +46,20 @@ export class FilterCustomizationComponent implements OnInit {
 			},
 			() => {},
 		);
+	}
+
+	getFieldsTemplate() {
+		this.router.params.subscribe(params => {
+			this.fields = { ...this.fields, docs: [] };
+			this.technicalSettingsService
+				.getFieldsTemplate({
+					type: FIELD_CUSTOMIZATION_TYPES?.[params?.id],
+					status: this.API_STATUS_PARAM,
+					limit: this.API_LIMIT_PARAM,
+				})
+				.subscribe(data => {
+					this.fields = data;
+				});
+		});
 	}
 }

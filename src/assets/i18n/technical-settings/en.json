@@ -228,8 +228,8 @@
         "suggest_job_post": "Suggest Job Post",
         "updated_successfully": "Updated Successfully",
         "included_fields": "Included Fields",
-        "all_job": "All Job",
-        "my_job": "My Job",
+        "all_jobs": "All Job",
+        "my_jobs": "My Job",
         "filter_customization": "Filter Customization",
         "job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
         "customization": "Customization"

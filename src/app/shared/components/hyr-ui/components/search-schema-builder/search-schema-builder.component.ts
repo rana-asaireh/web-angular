@@ -20,6 +20,7 @@ import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { INTERVIEW_TYPES } from '@shared/constants/general';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -61,6 +62,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		},
 		[INTERVIEW_TYPES.CANCELLED]: {},
 	};
+	routeSubscription?: Subscription;
 	constructor(
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
@@ -79,7 +81,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		if (!this.customizedFilter || (this.customizedFilter && this.listOfCustomizedFilters)) {
 			// To fix reset when there is no elastic search and the fields have data source attribute to it.
 			if (!this.searchData) {
-				this.route.queryParamMap.subscribe(() => {
+				this.routeSubscription = this.route.queryParamMap.subscribe(() => {
 					this.prepareSearchData();
 				});
 			} else {
@@ -90,6 +92,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.paginationService.pagination.page = 1;
+		this.routeSubscription?.unsubscribe();
 	}
 
 	formatFilter(): void {
