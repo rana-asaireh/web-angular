@@ -142,7 +142,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput?.schemaConfig?.affectedFiltersToReset.forEach(filterKey => {
 						this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
 							filterName: filterKey,
-							input: filterInput,
 						});
 					});
 				}

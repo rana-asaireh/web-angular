@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { EXTENDED_INPUT_BUILDER_TYPES, INPUT_BUILDER_TYPES, SLIDER_INITIAL_VALUES } from '@shared/constants/inputs';
 import { AggregationBucket, Aggregations, ElasticResponse, Hit, Hits } from '@shared/models/elastic.model';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -343,12 +343,20 @@ export class FiltersV2Service {
 
 	submitSearch(
 		searchQuery: { key: string; value?: any; type?: string } | { key: string; value?: any; type?: string }[],
+		input?: DynamicInput,
 	): void {
 		this.paginationService.pagination.page = 1;
+		let params = { ...this.route.snapshot.queryParams };
+		if (input?.schemaConfig?.checkAffectedFiltersToResetOnSubmit) {
+			const { manipulatedParams, isUpdated } = this.deleteParams({ input });
+			if (isUpdated) {
+				params = { ...manipulatedParams };
+			}
+		}
 		this.router.navigate([], {
-			relativeTo: this.route,
-			queryParams:
-				!Array.isArray(searchQuery) && searchQuery.type === this.queryKeyTypes.RANGE
+			queryParams: {
+				...params,
+				...(!Array.isArray(searchQuery) && searchQuery.type === this.queryKeyTypes.RANGE
 					? {
 							...searchQuery.value,
 							...(this.route.snapshot.queryParamMap.get('page') && {
@@ -362,8 +370,8 @@ export class FiltersV2Service {
 								page: this.paginationService.pagination.page,
 							}),
 					  }
-					: this.convertArrayToObject(searchQuery),
-			queryParamsHandling: 'merge',
+					: this.convertArrayToObject(searchQuery)),
+			},
 			skipLocationChange: false,
 			replaceUrl: false,
 		});
@@ -413,26 +421,44 @@ export class FiltersV2Service {
 		};
 	}
 
-	deleteQueryParameterFromCurrentRoute({ filterName, input }: { filterName: string; input?: any }): void {
+	deleteQueryParameterFromCurrentRoute({ filterName }: { filterName: string }): void {
 		let updated = false;
 		const params = { ...this.route.snapshot.queryParams };
-		const deleteParamsWithPrefix = input?.schemaConfig?.deleteParamsWithPrefix;
 
 		if (params?.[filterName]) {
 			delete params?.[filterName];
 			updated = true;
 		}
-		if (deleteParamsWithPrefix) {
-			for (const param in params) {
-				if (param.includes(deleteParamsWithPrefix)) {
-					delete params?.[param];
-					updated = true;
-				}
-			}
-		}
+
 		if (updated) {
 			this.router.navigate([], { queryParams: params });
 		}
+	}
+
+	deleteParams({ input }: { input: DynamicInput }): { manipulatedParams: Params; isUpdated: boolean } {
+		let isUpdated = false;
+		const params = { ...this.route.snapshot.queryParams };
+		const affectedFiltersToReset = input?.schemaConfig?.affectedFiltersToReset;
+		const affectedFiltersToResetWithPrefix = input?.schemaConfig?.affectedFiltersToResetWithPrefix;
+		if (affectedFiltersToReset?.length || affectedFiltersToResetWithPrefix?.length) {
+			for (const param in params) {
+				if (Object.prototype.hasOwnProperty.call(params, param)) {
+					affectedFiltersToReset?.forEach((affectedFiltersToResetItem: string) => {
+						if (param === affectedFiltersToResetItem) {
+							delete params?.[param];
+							isUpdated = true;
+						}
+					});
+					affectedFiltersToResetWithPrefix?.forEach((affectedFilterToResetWithPrefixItem: string) => {
+						if (param.includes(affectedFilterToResetWithPrefixItem)) {
+							delete params?.[param];
+							isUpdated = true;
+						}
+					});
+				}
+			}
+		}
+		return { manipulatedParams: params, isUpdated };
 	}
 
 	deleteQueryParamWithRemoveFromBrowserHistory(param: string) {
