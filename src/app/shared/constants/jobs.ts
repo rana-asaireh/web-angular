@@ -9,6 +9,7 @@ export const JOB_STATUS = {
 	PUBLISHED_EXPIRED: 'Published - Expired',
 	PUBLISHED_ON_HOLD: 'Published - On Hold',
 	PUBLISHED_CANCELLED: 'Published - Cancelled',
+	PUBLISHED_CLOSED: 'Published - Closed',
 };
 
 export const JOBS_TABS = {
