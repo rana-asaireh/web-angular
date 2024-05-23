@@ -21,6 +21,8 @@ import { ErrorsInterceptor } from '@shared/interceptors/errors.interceptor';
 import { CustomMissingTranslationHandler } from '@shared/services/translations/missing-translation-handler.service';
 import { DefaultParamsInterceptor } from '@shared/interceptors/default-params.interceptor';
 import { GlobalErrorHandlerService } from '@shared/services/error-handler/global-error-handler.service';
+import { environment } from 'src/environments/environment';
+import { GoogleTagManagerModule } from 'angular-google-tag-manager';
 
 registerLocaleData(ar);
 registerLocaleData(en);
@@ -56,10 +58,12 @@ const interceptors = [
 			},
 			defaultLanguage: 'en',
 		}),
+		GoogleTagManagerModule.forRoot({
+			id: environment.googleTagId,
+		}),
 	],
 	providers: [
 		{ provide: LOADING_BAR_CONFIG, useValue: { latencyThreshold: 100 } },
-		{ provide: 'googleTagManagerId', useValue: 'GTM-PFGKJSV5' },
 		{ provide: ErrorHandler, useClass: GlobalErrorHandlerService },
 		...interceptors,
 	],
