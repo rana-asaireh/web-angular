@@ -216,5 +216,5 @@ export interface SchemaConfig {
 	isSearchable?: boolean;
 	affectedFiltersToResetWithPrefix?: string[];
 	countryKey?: string;
-	checkAffectedFiltersToResetonSubmit?: boolean;
+	checkAffectedFiltersToResetOnSubmit?: boolean;
 }

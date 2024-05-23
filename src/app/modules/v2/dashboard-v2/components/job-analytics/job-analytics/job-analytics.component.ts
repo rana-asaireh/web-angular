@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { getDashboardSchema } from '@v2/search/schemas/dashboard-schema';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
@@ -26,7 +26,7 @@ import { SelectedFilterTag } from '@shared/models/tag.model';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { OrgStructure, Unit } from '@shared/models/org-structure';
+import { OrgStructure } from '@shared/models/org-structure';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { UsersList } from '@shared/models/user.model';
@@ -462,7 +462,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.orgStructureService.getItem(orgStructureId).subscribe(
 			orgStructure => {
 				this.selectedOrgStructure = orgStructure;
-				this.generateOrgStructuresLevels();
+				if (orgStructure.levels.length) {
+					this.generateOrgStructuresLevels();
+				}
 			},
 			() => {
 				this.orgStructureLevelSchemas = [];
@@ -487,24 +489,22 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			const currentLevelValue = params[orgStructureUnitKey];
 			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
 			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
+			const orgStructureUnitOptions: Option[] = canShowCurrentLevelOptions
+				? level.units
+						.filter(unit => unit.parent === selectedParentLevelUintId)
+						.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' }))
+				: [];
 			const schema: DynamicInput = {
 				config: { hideTopLabel: true, isFilterField: true },
 				key: orgStructureUnitKey,
 				label: level.name,
 				searchable: true,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				options: canShowCurrentLevelOptions
-					? level.units.reduce((options, unit: Unit) => {
-							return unit.parent === selectedParentLevelUintId
-								? [...options, { _id: unit._id || '', option: unit.name || '', label: unit.name || '' }]
-								: options;
-					  }, [])
-					: [],
-
+				options: orgStructureUnitOptions,
 				answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
 				schemaConfig: {
 					affectedFiltersToReset: [...orgStructureUnitKeys.slice(index + 1), ...selectedLevelKeys],
-					checkAffectedFiltersToResetonSubmit: true,
+					checkAffectedFiltersToResetOnSubmit: true,
 				},
 			};
 
@@ -524,8 +524,8 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			levelInputs.push(schema);
 			levelSwitchInputs.push(levelSwitchInput);
 		});
-		this.orgStructureLevelSchemas = [...levelInputs];
-		this.orgStructureLevelSwitchSchemas = [...levelSwitchInputs];
+		this.orgStructureLevelSchemas = levelInputs;
+		this.orgStructureLevelSwitchSchemas = levelSwitchInputs;
 	}
 
 	sectionsFilterApiTemplate({
@@ -801,11 +801,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.getDataAnalytics();
 	}
 
-	getDataAnalytics(reset = false): void {
-		const params = !reset ? { ...this.route.snapshot.queryParams } : {};
+	generateDataAnalyticsParams({ params }: { params: Params }): Params {
 		const org_structure_units: string[] = [];
 		let org_structure_selected_level = '';
-		this.handleJobStatus({ jobStatus: params?.job_status });
 		for (const param in params) {
 			if (Object.prototype.hasOwnProperty.call(params, param)) {
 				if (param.includes('org_structure_units')) {
@@ -818,12 +816,20 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				}
 			}
 		}
+		return {
+			...params,
+			org_structure_units,
+			...(org_structure_selected_level && { org_structure_selected_level }),
+		};
+	}
+
+	getDataAnalytics(reset = false): void {
+		const params = !reset ? { ...this.route.snapshot.queryParams } : {};
+		this.handleJobStatus({ jobStatus: params?.job_status });
 		this.generateSectionsParams();
 		this.dashboardV2Service.prepareApi.call({
 			filterParams: {
-				...params,
-				org_structure_units,
-				...(org_structure_selected_level && { org_structure_selected_level }),
+				...this.generateDataAnalyticsParams({ params }),
 			},
 			sectionsParams: this.sectionsParams,
 		});
@@ -962,6 +968,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				withCurrentHiringStatusParams: true,
 			});
 		});
+	}
+
+	isShowLevelCheckbox({ isLastItem, index }: { isLastItem: boolean; index: number }): boolean {
+		return !!(
+			!isLastItem &&
+			this.orgStructureLevelSchemas[index]?.answer?.length &&
+			!this.orgStructureLevelSchemas[index + 1]?.answer?.length
+		);
 	}
 
 	ngOnDestroy() {

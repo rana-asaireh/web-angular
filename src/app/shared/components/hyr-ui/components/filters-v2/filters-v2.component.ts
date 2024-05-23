@@ -43,74 +43,77 @@ export class FiltersV2Component implements OnInit {
 		}
 	}
 	dateUpdated($event: any): void {
-		this.setLatestActiveFilter($event.input.key);
-		this.filtersV2Service.submitSearch({ key: $event.input.key, value: yearMonthDay($event.event.date) });
+		const { input, event } = $event;
+		this.setLatestActiveFilter(input.key);
+		this.filtersV2Service.submitSearch({ key: input.key, value: yearMonthDay(event.date) });
 	}
 
 	// TODO:check calling deleteQueryParameterFromCurrentRoute method inside submitSearch,because both of them has navigate
 	dropDownUpdated($event: any): void {
-		this.setLatestActiveFilter($event.event.input.key);
+		const { input, event } = $event;
+		this.setLatestActiveFilter(event.input.key);
 		this.filtersV2Service.submitSearch(
 			{
-				key: $event.event.input.key,
-				value: $event.event.id
-					? $event.event.id
+				key: event.input.key,
+				value: event.id
+					? event.id
 					: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-							filterName: $event.event.input.key,
-							input: $event.input,
+							filterName: event.input.key,
 					  }),
 			},
-			$event.input,
+			input,
 		);
 	}
 
 	checkboxUpdated($event: any): void {
-		this.setLatestActiveFilter($event.input.answer.length ? $event.event.input.key : '');
+		const { input, event } = $event;
+		this.setLatestActiveFilter(input.answer.length ? event.input.key : '');
 		this.filtersV2Service.submitSearch({
-			key: $event.event.input.key,
-			value: $event.event?.value ? $event.event?.value : $event.event.control.value,
+			key: event.input.key,
+			value: event?.value ? event?.value : event.control.value,
 		});
 	}
 	dropDownSearched($event: any): void {
 		this.filterDropDownSearched.emit($event);
 	}
 	phoneUpdated($event: any): void {
-		this.setLatestActiveFilter($event.event.input.key);
+		const { input, control } = $event.event;
+		this.setLatestActiveFilter(input.key);
 		this.filtersV2Service.submitSearch({
-			key: $event.event.input.key,
-			value: $event.event.control.value
-				? $event.event.control.value
+			key: input.key,
+			value: control.value
+				? control.value
 				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-						filterName: $event.event.input.key,
-						input: $event.input,
+						filterName: input.key,
 				  }),
 		});
 	}
 
 	sliderRangeUpdated($event: any, input: DynamicInput): void {
+		const { from, to } = $event;
 		this.setLatestActiveFilter(input.key);
 		this.filtersV2Service.submitSearch({
 			key: '',
 			value: {
-				[input.key + '_from']: $event.from ? $event.from : SLIDER_INITIAL_VALUES.MIN,
-				[input.key + '_to']: $event.to ? $event.to : SLIDER_INITIAL_VALUES.MAX,
+				[input.key + '_from']: from ? from : SLIDER_INITIAL_VALUES.MIN,
+				[input.key + '_to']: to ? to : SLIDER_INITIAL_VALUES.MAX,
 			},
 			type: this.filtersV2Service.queryKeyTypes.RANGE,
 		});
 	}
 
 	textBoxUpdated($event: any): void {
-		this.setLatestActiveFilter($event.input.key);
-		const prefix = $event.input?.config?.prefix;
-		const formControlValue = $event.event.control.value;
+		const { input, event } = $event;
+		this.setLatestActiveFilter(input.key);
+		const prefix = input?.config?.prefix;
+		const formControlValue = event.control.value;
 		const value = formControlValue && prefix ? prefix + formControlValue : formControlValue;
 		this.filtersV2Service.submitSearch({
-			key: $event.input.key,
+			key: input.key,
 			value: value
 				? value
 				: this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
-						filterName: $event.input.key,
-						input: $event.input,
+						filterName: input.key,
 				  }),
 		});
 	}

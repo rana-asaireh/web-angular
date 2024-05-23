@@ -182,7 +182,7 @@ export const getDashboardSchema = ({
 						isSearchable: true,
 						affectedFiltersToReset: [],
 						affectedFiltersToResetWithPrefix: ['org_structure_units', 'selected_level'],
-						checkAffectedFiltersToResetonSubmit: true,
+						checkAffectedFiltersToResetOnSubmit: true,
 					},
 				},
 			] as DynamicInput[],

@@ -27,11 +27,7 @@
 									{{ level.label | translate }}
 								</span>
 								<div
-									*ngIf="
-										!last &&
-										level?.answer?.length &&
-										!orgStructureLevelSchemas[index + 1]?.answer?.length
-									"
+									*ngIf="isShowLevelCheckbox({isLastItem:last,index})"
 									placement="top auto"
 									triggers="mouseenter:mouseleave"
 									container="body"
