@@ -38,7 +38,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
-	@Input() isNominee = false;
+	@Input() isAffectedByCustomizedCvValidation = false;
 	@Input() formValue: any;
 	@Input() certificates: Certificate[] = [];
 	@Input() websiteSettings!: WebsiteSettings;
@@ -90,7 +90,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			autoResize: true,
 			maxRows: 20,
 		},
-		validation: { required: false },
 	});
 	selectedCountry = '';
 	citizenVisaStatusObj: VisaStatus | undefined;
@@ -107,7 +106,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.generateInputsSchemas();
-		this.addRequiredValidtions();
+		this.attachValidationToInputs();
 		this.initializeForm();
 		this.loadCountries(1, 'current_country_of_residence');
 		this.loadCountries(1, 'nationality');
@@ -121,7 +120,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	generateInputsSchemas(): void {
 		const { apply_new_agency_work_flow, upload_cv_expected_salary_percentage_range_enabled } = this.websiteSettings;
 		const { years_of_experience, highest_education } = this.customizedRequiredFieldsValidations;
-		const candidateIdAndisAgency = this.candidateId && this.isAgency;
+		const candidateIdAndIsAgency = this.candidateId && this.isAgency;
 		this.schemas = [
 			new TextBox({
 				key: 'first_name',
@@ -210,7 +209,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				options: [],
 				validation: {
 					required: apply_new_agency_work_flow
-						? (candidateIdAndisAgency || !this.isAgency) && highest_education
+						? (candidateIdAndIsAgency || !this.isAgency) && highest_education
 						: highest_education,
 				},
 				placeholder: 'others.select',
@@ -257,7 +256,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				label: 'agency.years_of_experience',
 				validation: {
 					required: apply_new_agency_work_flow
-						? (candidateIdAndisAgency || !this.isAgency) && years_of_experience
+						? (candidateIdAndIsAgency || !this.isAgency) && years_of_experience
 						: years_of_experience,
 					min: 0,
 					max: 60,
@@ -330,30 +329,35 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			}),
 		];
 	}
-	addRequiredValidtions(): void {
+	attachValidationToInputs(): void {
 		const applyCvCustomizationValidation = !(
 			(this.websiteSettings.apply_new_agency_work_flow && this.isAgency && !this.candidateId) ||
-			this.isNominee
+			this.isAffectedByCustomizedCvValidation
 		);
-		this.schemas.forEach((schema: InputBase<string>, index: number) => {
-			this.schemas[index].validation = {
-				...this.schemas[index].validation,
-				required: this.websiteSettingsService.isHiddenField(schema.key)
+		this.schemas.forEach((schema: InputBase<string>) => {
+			const isFieldHidden = this.websiteSettingsService.isHiddenField(schema.key);
+			const isCustomizedValidationRequired = this.customizedRequiredFieldsValidations[schema.key];
+			const isSchemaValidationRequired = schema.validation?.required;
+			schema.validation = {
+				...schema?.validation,
+				required: isFieldHidden
 					? false
 					: applyCvCustomizationValidation
-					? !!this.customizedRequiredFieldsValidations[schema.key]
-					: !!this.schemas[index]?.validation?.required,
+					? isCustomizedValidationRequired
+					: isSchemaValidationRequired,
 			};
 		});
 		if (applyCvCustomizationValidation) {
 			this.fileUploadInputs.forEach(input => {
-				if (input.validation) {
-					input.validation.required = this.customizedRequiredFieldsValidations[input.key];
-				}
+				input.validation = {
+					...input.validation,
+					required: this.customizedRequiredFieldsValidations[input.key],
+				};
 			});
-			if (this.summary.validation) {
-				this.summary.validation.required = !!this.customizedRequiredFieldsValidations.summary;
-			}
+			this.summary.validation = {
+				...this.summary?.validation,
+				required: !!this.customizedRequiredFieldsValidations.summary,
+			};
 		}
 	}
 
@@ -407,15 +411,17 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
-		if (!this.isNominee) {
+		if (!this.isAffectedByCustomizedCvValidation) {
 			this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
 		}
 		this.fileUploadInputs.forEach((fileUploadInput, index) => {
-			if (fileUploadInput.key === 'cv' && this.formValue?.cv) {
-				fileUploadInput.value = this.formValue.cv;
+			const fileUploadInputKey = fileUploadInput.key;
+			const formValueKey = this.formValue?.[fileUploadInputKey];
+			if (fileUploadInputKey === 'cv' && formValueKey) {
+				fileUploadInput.value = formValueKey;
 				this.filesUploaded.cvUploaded = true;
-			} else if (fileUploadInput.key === 'profile_picture' && this.formValue?.profile_picture) {
-				fileUploadInput.value = this.formValue.profile_picture;
+			} else if (fileUploadInputKey === 'profile_picture' && formValueKey) {
+				fileUploadInput.value = formValueKey;
 				this.filesUploaded.profilePictureUploaded = true;
 			}
 			this.fileUploadInputs[index] = { ...fileUploadInput };
