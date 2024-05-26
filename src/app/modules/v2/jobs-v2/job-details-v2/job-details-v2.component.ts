@@ -390,7 +390,10 @@ export class JobDetailsV2Component implements OnInit {
 		}
 
 		// check for hidden field
-		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false);
+		return (
+			this.canShowDetails ||
+			!(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false)
+		);
 	}
 
 	// formatDropDownList(): void {
