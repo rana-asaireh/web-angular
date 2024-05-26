@@ -127,7 +127,6 @@ export class DynamicInputPainterComponent implements OnChanges {
 			this.generateInputSchema();
 		}
 		if (this.dropdownOptions && this.inputData) {
-			console.log(this.dropdownOptions);
 			this.inputData = { ...this.inputData };
 			if (this.inputData.options) {
 				this.inputData.options = [...this.inputData.options];

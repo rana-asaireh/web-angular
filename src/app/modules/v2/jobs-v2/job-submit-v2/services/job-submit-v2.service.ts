@@ -55,7 +55,7 @@ export class JobSubmitV2Service {
 	hideSaveButton = false;
 	isPublish = false;
 	canEditOnPublish = true;
-	jobPost!: JobPostGETModel;
+	jobPost?: JobPostGETModel;
 	selectedLanguage = '';
 	currentUserLanguage = '';
 	defaultLanguage = '';
@@ -595,23 +595,15 @@ export class JobSubmitV2Service {
 		}
 	}
 
-	loadData({ queryParams }: { queryParams: Params }): any {
-		if (this.jobId) {
-			return this.http
-				.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', this.jobId))
-				.pipe(
-					map((response: JobPostGETModel) => {
-						this.isFullDetails = !!response.extra_details || queryParams?.publish === 'true';
-						this.jobPost = response;
-						this.loadSchema();
-						this.loadDependent({ queryParams });
-						// this.formattedResponse = this.fromAPIModelToFormModel(this.jobPost,this.websiteSettings,queryParams,this.currentLang,this.selectedInviewsData)
-						return this.formattedResponse;
-					}),
-				);
-		} else {
-			this.loadSchema();
-		}
+	loadData({ queryParams, jobId }: { queryParams: Params; jobId: string }): Observable<unknown> {
+		return this.http.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', jobId)).pipe(
+			map((response: JobPostGETModel) => {
+				this.isFullDetails = !!response.extra_details || queryParams?.publish === 'true';
+				this.jobPost = response;
+				this.loadSchema();
+				this.loadDependent({ queryParams });
+			}),
+		);
 	}
 
 	setJobId({ jobId }: { jobId: string }) {
@@ -619,33 +611,35 @@ export class JobSubmitV2Service {
 	}
 
 	loadDependent({ queryParams }: { queryParams: Params }) {
-		this.translations = this.jobPost.translations || {};
+		if (this.jobPost) {
+			this.translations = this.jobPost.translations || {};
 
-		this.isDisabled = !!(
-			this.currentUserService.isHiringManager() &&
-			!this.currentUserService.isSuperAdmin() &&
-			!this.currentUserService.isSiteEmployer() &&
-			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
-			(!this.websiteSettings?.edit_job_on_request ||
-				this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
-			this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
-			((this.isEditOnBudgetedVacancies && !this.currentUserService.isRecruiter()) ||
-				this.requestJob ||
-				(!this.isPublish && this.jobPost?.latest_status))
-		);
-		this.isPublish = queryParams.queryParams?.publish === 'true';
-		// this.jobHiringManagers = this.jobPost.basic_details.hiring_managers;
-		// this.jobApprovers = this.jobPost.basic_details.approvers;
-		this.numberOfApplications = this.jobPost.applicants_count;
-		// if (this.isFullDetails) {
-		//     if (this.jobPost?.job_extra_fields?.length) {
-		//         this.fillExtraFieldsValuesFromResponse(
-		//             jobExtraFieldsList.docs,
-		//             this.jobPost?.job_extra_fields,
-		//         );
-		//     } else {
-		//         this.jobExtraFields = jobExtraFieldsList?.docs || [];
-		//     }
+			this.isDisabled = !!(
+				this.currentUserService.isHiringManager() &&
+				!this.currentUserService.isSuperAdmin() &&
+				!this.currentUserService.isSiteEmployer() &&
+				!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+				(!this.websiteSettings?.edit_job_on_request ||
+					this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
+				this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
+				((this.isEditOnBudgetedVacancies && !this.currentUserService.isRecruiter()) ||
+					this.requestJob ||
+					(!this.isPublish && this.jobPost?.latest_status))
+			);
+			this.isPublish = queryParams.queryParams?.publish === 'true';
+			// this.jobHiringManagers = this.jobPost.basic_details.hiring_managers;
+			// this.jobApprovers = this.jobPost.basic_details.approvers;
+			this.numberOfApplications = this.jobPost?.applicants_count;
+			// if (this.isFullDetails) {
+			//     if (this.jobPost?.job_extra_fields?.length) {
+			//         this.fillExtraFieldsValuesFromResponse(
+			//             jobExtraFieldsList.docs,
+			//             this.jobPost?.job_extra_fields,
+			//         );
+			//     } else {
+			//         this.jobExtraFields = jobExtraFieldsList?.docs || [];
+			//     }
+		}
 	}
 
 	loadSchema(): JobSubmitSchema {

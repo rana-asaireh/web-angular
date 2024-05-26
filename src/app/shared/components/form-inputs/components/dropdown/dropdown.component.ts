@@ -203,8 +203,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 		}
 
 		if (this.dropdownOptions.length) {
-			console.log(this.input.key, this.dropdownOptions);
-
 			this.input.options = this.dropdownOptions.map((dropdown: { [key: string]: string }, index) => {
 				return {
 					id: index,
@@ -218,7 +216,6 @@ export class DropdownComponent implements OnInit, OnChanges {
 		if (this.disabled !== undefined) {
 			this.input.config = { ...this.input.config, isDisabled: this.disabled };
 			this.input = { ...this.input };
-			console.log('disabled', this.input);
 		}
 	}
 

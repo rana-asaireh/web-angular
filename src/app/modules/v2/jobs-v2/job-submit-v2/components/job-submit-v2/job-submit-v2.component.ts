@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
 import { FormGroup } from '@angular/forms';
-import { CheckIfFieldIsShownType, ShowWhen } from '@shared/models/job-submit.model';
+import { CheckIfFieldIsShownType, JobSubmitSchema, ShowWhen } from '@shared/models/job-submit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
@@ -12,7 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 	styleUrls: ['./job-submit-v2.component.scss'],
 })
 export class JobSubmitV2Component implements OnInit, OnDestroy {
-	jobSubmitSchema = this.jobSubmitServiceV2.mz;
+	jobSubmitSchema?: JobSubmitSchema;
 	form = new FormGroup({});
 	utils = this.jobSubmitServiceV2.utils;
 	websiteSettings!: WebsiteSettings;
@@ -25,11 +25,9 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 	}
 
 	ngOnInit(): void {
-		console.log('mz');
 		this.jobSubmitServiceV2.assignSuggestedJob({ activatedRoute: this.activatedRoute });
 		this.jobSubmitServiceV2.initPermissions();
 		this.activatedRoute.paramMap.subscribe(param => {
-			console.log(param);
 			this.jobSubmitServiceV2.setJobId({ jobId: param.get('id') as string });
 			if (this.jobSubmitServiceV2.jobId) {
 				this.activatedRoute.queryParams.subscribe(queryParams => {
@@ -38,19 +36,19 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 			} else {
 				this.jobSubmitServiceV2.checkJobType({});
 			}
-		});
-
-		// this.jobSubmitServiceV2.loadData();
-		console.log(this.jobSubmitServiceV2.jobId);
-		this.jobSubmitServiceV2
-			.loadData({ queryParams: this.activatedRoute.snapshot.queryParams })
-			.subscribe((data: any) => {
-				console.log(data);
+			if (this.jobSubmitServiceV2.jobId) {
+				this.jobSubmitServiceV2
+					.loadData({
+						queryParams: this.activatedRoute.snapshot.queryParams,
+						jobId: this.jobSubmitServiceV2.jobId,
+					})
+					.subscribe(() => {
+						this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
+					});
+			} else {
 				this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
-				// setTimeout(()=>{
-				//     this.form.patchValue(data)
-				// })
-			});
+			}
+		});
 	}
 	checkIfFieldShown({
 		showWhenObject,
@@ -78,6 +76,8 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this.jobSubmitServiceV2.isFullDetails = false;
+		this.jobSubmitServiceV2.mz = undefined;
+		this.jobSubmitServiceV2.jobPost = undefined;
 		this.jobSubmitSchema = undefined;
 	}
 }

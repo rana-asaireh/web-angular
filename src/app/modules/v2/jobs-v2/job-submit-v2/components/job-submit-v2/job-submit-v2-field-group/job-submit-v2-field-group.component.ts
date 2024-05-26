@@ -21,7 +21,6 @@ export class JobSubmitV2FieldGroupComponent implements OnInit {
 	ngOnInit(): void {
 		if (this.fieldGroup.dynamicFieldsApi) {
 			this.utils.loadFieldsDynamically({ apiKey: this.fieldGroup.dynamicFieldsApi.apiKey }).subscribe(data => {
-				console.log(data);
 				this.fieldGroup.primaryFields.push(...(data as JobSubmitField[]));
 			});
 		}
