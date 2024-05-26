@@ -1003,9 +1003,10 @@ export class JobSubmitV2Service {
 
 									key: 'job_city',
 									label: 'man_power_plan.city_of_the_job',
-									answer: [
-										`${this.jobPost?.extra_details?.job_city?.map((city: City) => city._id) || ''}`,
-									],
+									answer:
+										this.jobPost?.extra_details?.job_city?.map((city: City) => city._id) ||
+										'' ||
+										[],
 									value: false,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CITIES,
@@ -1249,8 +1250,9 @@ export class JobSubmitV2Service {
 									key: 'skills',
 									label: 'man_power_plan.skills',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-									answer: this.jobPost?.preferable?.skills?.map(skill => skill._id || '') || [''],
+									answer: this.jobPost?.preferable?.skills?.map(skill => skill._id || '') || [],
 									dropdown_values_key: DROPDOWN_VALUES.SKILLS,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 									config: {
 										multiple: true,
 										isSearchable: true,
@@ -1264,9 +1266,8 @@ export class JobSubmitV2Service {
 
 									key: 'languages',
 									label: 'man_power_plan.languages_known',
-									answer: this.jobPost?.preferable?.languages?.map(
-										language => language._id || '',
-									) || [''],
+									answer:
+										this.jobPost?.preferable?.languages?.map(language => language._id || '') || [],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
 									config: {
@@ -1294,13 +1295,9 @@ export class JobSubmitV2Service {
 									key: 'nationalities',
 									label: 'man_power_plan.nationalities',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-									answer: [
-										`${
-											this.jobPost?.preferable?.nationalities?.map(
-												nationality => nationality._id,
-											) || ''
-										}`,
-									],
+									answer:
+										this.jobPost?.preferable?.nationalities?.map(nationality => nationality._id) ||
+										[],
 									dropdown_values_key: DROPDOWN_VALUES.NATIONALITIES,
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
