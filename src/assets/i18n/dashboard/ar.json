@@ -251,6 +251,7 @@
         "v2.avg_assessment":"للتقييم",
         "no_of_jobs_on_hold_v1":"عدد الوظائف المعلقة",
         "jobs_on_cancelled":"الوظائف الملغاة",
+        "closed_jobs":"الوظائف المغلقة",
         "all_time": "كل الأوقات",
         "quarterly": "ربع سنوي",
         "custom": "مخصص",

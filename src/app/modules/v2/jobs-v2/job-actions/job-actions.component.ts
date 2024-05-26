@@ -73,6 +73,7 @@ export class JobActionsComponent implements OnInit {
 			if (
 				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_ACTIVE ||
 				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_CANCELLED ||
+				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_CLOSED ||
 				this.jobPost?.latest_status?.status?.name === JOB_STATUS.PUBLISHED_EXPIRED
 			) {
 				this.actions = this.actions.filter(action => {

@@ -139,6 +139,16 @@
 							textColor: 'text-primary'
 						}"
 					></hyr-info-with-icon>
+					<hyr-info-with-icon
+						class="col-12 col-md-6"
+						[info]="{
+							icon: 'ri-briefcase-4-line',
+							description: 'dashboard.closed_jobs',
+							count: allData?.job_analysis?.total?.closed_count,
+							backgroundClass: 'bg-danger-100',
+							textColor: 'text-danger'
+						}"
+					></hyr-info-with-icon>
 				</div>
 				<hr class="mx-n3" />
 				<h6 class="mb-3">{{ 'dashboard.active_jobs_ageing_v2' | translate }}</h6>
