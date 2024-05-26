@@ -653,22 +653,27 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			);
 	}
 
-	openRjectedOffersModal(): void {
-		this.modal = this.dashboardV2Service.openRejectedOffersModal();
+	openOffersDetailsModal({ isRejectedOfferType = true }: { isRejectedOfferType?: boolean }): void {
+		isRejectedOfferType;
+		this.modal = this.dashboardV2Service.openOffersModal({ isRejectedOfferType });
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.isShowSearchInput = false;
-		this.loadRejectedOffers({ page: 1 });
+		this.loadOffers({ page: 1 }, isRejectedOfferType);
 		this.modal.componentInstance.searchButtonClicked.subscribe(
 			({
 				job_title,
 				rejection_date_from,
 				rejection_date_to,
+				acceptance_date_from,
+				acceptance_date_to,
 				page,
 				active,
 			}: {
 				job_title: string;
-				rejection_date_from: { [key in string]: number };
-				rejection_date_to: { [key in string]: number };
+				rejection_date_from?: { [key in string]: number };
+				rejection_date_to?: { [key in string]: number };
+				acceptance_date_from?: { [key in string]: number };
+				acceptance_date_to?: { [key in string]: number };
 				page: number;
 				active: boolean;
 			}) => {
@@ -680,31 +685,36 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 						rejection_date_from: yearMonthDay(rejection_date_from),
 					}),
 					...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
+					...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
+					...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
 				};
-				this.loadRejectedOffers(objectWithoutNullableDataV2(params));
+				this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType);
 			},
 		);
 	}
 
-	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
+	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
 		this.modal.componentInstance.loading = true;
-		this.dashboardV2Service.getRejectedOffersData({ params, ...this.route.snapshot.queryParams }).subscribe(
-			data => {
-				if (this.modal) {
-					this.modal.componentInstance.rows = this.dashboardV2Service.mapRejectedOffersToDashboardColumns(
-						data,
-					);
-					this.pagination.page = params.page || 1;
-					this.pagination.collectionSize = data.totalDocs;
-					this.pagination.pageSize = 10;
-					this.modal.componentInstance.pagination = this.pagination;
+		this.dashboardV2Service
+			.getOffersData({ params, ...this.route.snapshot.queryParams }, isRejectedOfferType)
+			.subscribe(
+				data => {
+					if (this.modal) {
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapOffersDetailsToDashboardColumns(
+							data,
+							isRejectedOfferType,
+						);
+						this.pagination.page = params.page || 1;
+						this.pagination.collectionSize = data.totalDocs;
+						this.pagination.pageSize = 10;
+						this.modal.componentInstance.pagination = this.pagination;
+						this.modal.componentInstance.loading = false;
+					}
+				},
+				() => {
 					this.modal.componentInstance.loading = false;
-				}
-			},
-			() => {
-				this.modal.componentInstance.loading = false;
-			},
-		);
+				},
+			);
 	}
 
 	exportToExcel(): void {
@@ -955,6 +965,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
 		this.loadApplications({ params: { stage: stage.key as string }, withCurrentHiringStatusParams: true });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			this.loadApplications({

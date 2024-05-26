@@ -34,6 +34,8 @@ export class DashboardModalComponent implements OnInit {
 	@Output() searchButtonClicked: EventEmitter<string> = new EventEmitter();
 	@Input() isShowSearchInput = true;
 	@Input() isShowJobTitleInput = false;
+	@Input() defaultParams = {};
+
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
@@ -59,10 +61,13 @@ export class DashboardModalComponent implements OnInit {
 		if (this.isShowJobTitleInput) {
 			this.jobTitleList();
 		}
-
-		this.params = {
+		this.defaultParams = {
+			...this.defaultParams,
 			...(this.paramInput?.internal && { internal: this.paramInput.internal }),
 			...(this.paramInput?.stage && { stage: this.paramInput.stage }),
+		};
+		this.params = {
+			...this.defaultParams,
 		};
 	}
 
@@ -71,9 +76,15 @@ export class DashboardModalComponent implements OnInit {
 		this.searchButtonClicked.emit({ page: $event, ...objectWithoutNullableDataV2(this.formGroup.value) });
 	}
 
-	generateParams(searchParams: any): void {
+	generateParams(searchParams: any, isReset = false): void {
+		if (isReset) {
+			this.params = {
+				...this.defaultParams,
+			};
+			return;
+		}
 		this.params = {
-			...this.params,
+			...this.defaultParams,
 			...(searchParams?.job_title && { job_title: searchParams.job_title }),
 			...(searchParams?.active && { active: searchParams.active }),
 			...(searchParams?.rejection_date_from?.day && {
@@ -81,6 +92,12 @@ export class DashboardModalComponent implements OnInit {
 			}),
 			...(searchParams?.rejection_date_to?.day && {
 				rejection_date_to: yearMonthDay(searchParams.rejection_date_to),
+			}),
+			...(searchParams?.acceptance_date_from?.day && {
+				acceptance_date_from: yearMonthDay(searchParams.acceptance_date_from),
+			}),
+			...(searchParams?.acceptance_date_to?.day && {
+				acceptance_date_to: yearMonthDay(searchParams.acceptance_date_to),
 			}),
 			...(this.formGroup.value.search &&
 				this.paramInput?.searchInput && {
@@ -94,11 +111,11 @@ export class DashboardModalComponent implements OnInit {
 		this.params?.search ? delete this.params?.search : null;
 	}
 
-	searchClicked(): void {
+	searchClicked(isReset = false): void {
 		const searchParams = objectWithoutNullableDataV2(this.formGroup.value);
 		this.searchChanged.emit(this.formGroup.value.search || '');
 		this.searchButtonClicked.emit(searchParams);
-		this.generateParams(searchParams);
+		this.generateParams(searchParams, isReset);
 	}
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {

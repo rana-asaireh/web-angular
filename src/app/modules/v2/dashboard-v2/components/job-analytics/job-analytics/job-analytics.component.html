@@ -746,18 +746,57 @@
 		</div>
 		<div
 			class="col-12 col-lg-3 d-flex flex-column pl-lg-2 row-gap-2"
-			*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS]"
+			*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETALIS]"
 		>
 			<h5 class="text-primary my-0 px-2 text-uppercase">{{ 'dashboard.offer_details' | translate }}</h5>
-			<div class="flex-grow-1 cursor-pointer" (click)="openRjectedOffersModal()">
-				<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+			<div class="flex-grow-1 cursor-pointer">
+				<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" [withPadding]="false">
 					<ng-template #itemTemplate>
-						<div class="d-flex flex-column align-items-center justify-content-center h-100">
-							<i class="ri-article-line fs-40 text-primary"></i>
-							<p class="mb-0 mt-2 font-weight-bold fs-32">
-								{{ this.allData?.total_number_of_rejected_offers }}
-							</p>
-							<p class="mb-0 fs-14">{{ 'dashboard.rejected_offers' | translate }}</p>
+						<div class="d-flex flex-column h-100 row-gap-2 py-5 px-3">
+							<div (click)="openOffersDetailsModal({})">
+								<hyr-primary-card-wrapper
+									[showHeader]="false"
+									[withH100]="true"
+									[withOuterBorder]="true"
+									[withShadow]="false"
+								>
+									<ng-template #itemTemplate>
+										<div class="d-flex align-items-center h-100">
+											<i class="ri-article-line fs-55 text-danger"></i>
+											<div class="ml-4">
+												<p class="mb-0 font-weight-bold fs-32">
+													{{ this.allData?.total_number_of_rejected_offers }}
+												</p>
+												<p class="mb-0 fs-14 text-color">
+													{{ 'dashboard.rejected_offers' | translate }}
+												</p>
+											</div>
+										</div>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+							</div>
+							<div (click)="openOffersDetailsModal({ isRejectedOfferType: false })">
+								<hyr-primary-card-wrapper
+									[showHeader]="false"
+									[withH100]="true"
+									[withOuterBorder]="true"
+									[withShadow]="false"
+								>
+									<ng-template #itemTemplate>
+										<div class="d-flex align-items-center h-100">
+											<i class="ri-article-line fs-55 text-primary"></i>
+											<div class="ml-4">
+												<p class="mb-0 font-weight-bold fs-32">
+													{{ this.allData?.total_number_of_accepted_offers }}
+												</p>
+												<p class="mb-0 fs-14 text-color">
+													{{ 'dashboard.accepted_offers' | translate }}
+												</p>
+											</div>
+										</div>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+							</div>
 						</div>
 					</ng-template>
 				</hyr-primary-card-wrapper>
@@ -1010,7 +1049,7 @@
 														<span>
 															{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
 														>
-														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span>{{ 'others.comma_v3' | translate }}</span>
 														<span
 															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
 														></span
@@ -1083,7 +1122,7 @@
 														><span
 															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
 														>
-														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span>{{ 'others.comma_v3' | translate }}</span>
 														<span
 															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
 														></span
@@ -1153,7 +1192,7 @@
 														><span
 															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
 														>
-														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span>{{ 'others.comma_v3' | translate }}</span>
 														<span
 															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
 														></span

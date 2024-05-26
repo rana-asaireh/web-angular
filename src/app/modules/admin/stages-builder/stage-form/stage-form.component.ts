@@ -814,6 +814,6 @@ export class StageFormComponent implements OnInit {
 			.map(user => {
 				return this.translate.instant(`settings.stages_builder.${user.toLowerCase()}`);
 			})
-			.join(this.translate.instant('others.comma') + ' ');
+			.join(this.translate.instant('others.comma_v3'));
 	}
 }

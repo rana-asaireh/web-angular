@@ -218,9 +218,7 @@
 						<div *ngIf="isStatusPending && pendingApprover" class="font-italic text-gray-light2 mb-1">
 							<span>
 								{{ 'talent_acquisition.pending' | translate }}
-								{{
-									pendingApprover.approver | joinArray: 'full_name':('others.comma' | translate) + ' '
-								}}
+								{{ pendingApprover.approver | joinArray: 'full_name':('others.comma_v3' | translate) }}
 							</span>
 						</div>
 
