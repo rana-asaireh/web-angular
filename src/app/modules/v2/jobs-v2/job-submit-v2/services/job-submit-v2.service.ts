@@ -283,18 +283,20 @@ export class JobSubmitV2Service {
 				$event: { event: { id: string; input: InputBase<Dropdown> }; input: DynamicInput };
 				form: FormGroup;
 			}) => {
-				const formValues = {};
-				const ignoreList = ['_v', 'created_by', 'updated_at'];
+				const formValues: { [key: string]: string | string[] } = {};
+				const ignoreList = ['_v', 'created_by', 'updated_at', 'title'];
 				this.utils.actionHandler.ShowFullDetails();
 				this.http.get<JobTemplate>(`${apiPaths.admin.jobTemplates.get}/${$event.event.id}`).subscribe(data => {
 					Object.entries(data).forEach(([key, value]) => {
 						if (!ignoreList.includes(key)) {
+							formValues[key] = '';
 							if (Array.isArray(value)) {
+								formValues[key] = [];
 								const fieldSchema = this.getField({ fieldKey: key });
 								if (fieldSchema) {
-									value?.forEach(val => {
-										fieldSchema.options?.unshift({ _id: val._id, option: val?.job_post });
-									});
+									// value?.forEach(val => {
+									// 	// fieldSchema.options?.unshift({ _id: val._id, option: val?.job_post });
+									// });
 									if (value.length) {
 										formValues[key] = value.map(val => val._id);
 									}
@@ -306,6 +308,7 @@ export class JobSubmitV2Service {
 							}
 						}
 					});
+					formValues.title = data.job_title || '';
 					form.patchValue(formValues);
 				});
 			},
@@ -933,6 +936,8 @@ export class JobSubmitV2Service {
 									value: false,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									answer: [`${this.jobPost?.extra_details?.job_type?._id || ''}`],
 									validations: {
 										exists: true,
@@ -990,6 +995,8 @@ export class JobSubmitV2Service {
 									value: false,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									validations: {
 										exists: true,
 									},
@@ -1005,17 +1012,19 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.city_of_the_job',
 									answer:
 										this.jobPost?.extra_details?.job_city?.map((city: City) => city._id) ||
-										'' ||
-										[],
-									value: false,
+										undefined,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CITIES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									validations: {
 										exists: true,
 									},
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										multiple: true,
+										withDeleted: true,
+
 										closeOnSelect: false,
 									},
 								},
@@ -1038,6 +1047,8 @@ export class JobSubmitV2Service {
 									value: false,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.SECTORS,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
@@ -1058,6 +1069,8 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.functional_area',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									answer: [`${this.jobPost?.extra_details?.functional_area._id || ''}`],
 									options: this.formatDropdownAnswer({
 										condition: !!this.jobPost?.extra_details?.functional_area,
@@ -1077,6 +1090,8 @@ export class JobSubmitV2Service {
 									answer: [`${this.jobPost?.extra_details?.minimum_education?._id || ''}`],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
@@ -1137,8 +1152,11 @@ export class JobSubmitV2Service {
 									}),
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
 									},
 								},
 								{
@@ -1191,6 +1209,8 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.salary_currency',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									answer: [`${this.jobPost?.extra_details?.salary_currency?._id || ''}`],
 									options: this.formatDropdownAnswer({
 										condition: !!this.jobPost?.extra_details?.salary_currency,
@@ -1202,6 +1222,7 @@ export class JobSubmitV2Service {
 									}),
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
 									},
 								},
 								{
@@ -1250,7 +1271,8 @@ export class JobSubmitV2Service {
 									key: 'skills',
 									label: 'man_power_plan.skills',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-									answer: this.jobPost?.preferable?.skills?.map(skill => skill._id || '') || [],
+									answer:
+										this.jobPost?.preferable?.skills?.map(skill => skill._id || '') || undefined,
 									dropdown_values_key: DROPDOWN_VALUES.SKILLS,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 									config: {
@@ -1267,14 +1289,17 @@ export class JobSubmitV2Service {
 									key: 'languages',
 									label: 'man_power_plan.languages_known',
 									answer:
-										this.jobPost?.preferable?.languages?.map(language => language._id || '') || [],
+										this.jobPost?.preferable?.languages?.map(language => language._id || '') ||
+										undefined,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 									config: {
 										multiple: true,
 										isSearchable: true,
 										classes: 'col-lg-6',
 										closeOnSelect: false,
+										withDeleted: true,
 									},
 								},
 								{
@@ -1285,8 +1310,11 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									answer: [`${this.jobPost?.preferable?.visa_status?._id || ''}`],
 									dropdown_values_key: DROPDOWN_VALUES.VISA_STATUSES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
 									},
 								},
 								{
@@ -1297,11 +1325,15 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									answer:
 										this.jobPost?.preferable?.nationalities?.map(nationality => nationality._id) ||
-										[],
+										undefined,
 									dropdown_values_key: DROPDOWN_VALUES.NATIONALITIES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										multiple: true,
+										withDeleted: true,
+
 										closeOnSelect: false,
 									},
 								},
@@ -1312,8 +1344,11 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.country_of_residence',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
 									},
 								},
 								{
@@ -1325,8 +1360,11 @@ export class JobSubmitV2Service {
 									answer: [`${this.jobPost?.preferable?.gender?._id || ''}`],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.GENDERS,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
 									},
 								},
 								{
@@ -1345,8 +1383,11 @@ export class JobSubmitV2Service {
 									],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
 									},
 								},
 								{
@@ -1368,8 +1409,11 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.contract_type',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CONTRACT_TYPES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
 									},
 								},
 							],
@@ -1526,7 +1570,7 @@ export class JobSubmitV2Service {
 									answer:
 										this.jobPost?.stages_clone.map(stage => {
 											return stage._id;
-										}) || [],
+										}) || undefined,
 									config: {
 										classes: 'col-12',
 										multiple: true,
@@ -1661,6 +1705,7 @@ export class JobSubmitV2Service {
 									},
 									config: {
 										classes: 'col-12',
+										withDeleted: true,
 									},
 									options: [],
 								},
@@ -1677,6 +1722,7 @@ export class JobSubmitV2Service {
 									},
 									config: {
 										multiple: true,
+										withDeleted: true,
 										classes: 'col-12',
 									},
 									options: [],
@@ -1869,7 +1915,6 @@ export class JobSubmitV2Service {
 								{
 									key: 'applicant_city',
 									label: 'man_power_plan.criteriaApplicantCity',
-									hasPermissionToShow: undefined,
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',

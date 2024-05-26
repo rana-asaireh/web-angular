@@ -33,7 +33,7 @@
 					type="btn-secondary"
 					size="btn-lg"
 					*ngIf="!jobSubmitServiceV2.utils.hasPermissionHandler?.['isFullDetails']()"
-					(clicked)="jobSubmitServiceV2.utils.actionHandler?.['ShowFullDetails']()"
+					(clicked)="jobSubmitServiceV2.utils.actionHandler['ShowFullDetails']()"
 				></hyr-button>
 
 				<hyr-button label="man_power_plan.save_job" size="btn-lg"></hyr-button>
