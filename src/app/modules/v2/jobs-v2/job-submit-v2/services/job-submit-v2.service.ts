@@ -1813,6 +1813,7 @@ export class JobSubmitV2Service {
 									hasPermissionToShow: undefined,
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									showWhen: {
 										dependOn: 'anyFieldValue',
@@ -1826,6 +1827,7 @@ export class JobSubmitV2Service {
 									hasPermissionToShow: undefined,
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									showWhen: {
 										dependOn: 'anyFieldValue',
@@ -1839,6 +1841,7 @@ export class JobSubmitV2Service {
 									hasPermissionToShow: undefined,
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									showWhen: {
 										dependOn: 'anyFieldValue',
@@ -1852,6 +1855,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.criteriaApplicantNationality',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 								},
@@ -1864,6 +1868,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.criteriaExperienceLevel',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 								},
@@ -1873,6 +1878,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.criteriaGender',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 								},
@@ -1885,6 +1891,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.criteriaLanguage',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 								},
@@ -1897,6 +1904,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.criteriaJobseekerRegistrationForm',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 								},
@@ -1906,6 +1914,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.criteriaAgeGroup',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 								},
@@ -1915,6 +1924,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.criteriaEducationLevel',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 								},
@@ -1926,6 +1936,7 @@ export class JobSubmitV2Service {
 									key: 'applicant_sector',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 								},
 								{
@@ -1933,6 +1944,7 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.criteriaFunctionArea',
 									config: {
 										hideTopLabel: true,
+										classes: 'col-lg-6',
 									},
 									showWhen: {
 										dependOn: 'anyFieldValue',
