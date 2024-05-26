@@ -42,7 +42,6 @@ export class JobSubmitV2FieldComponent implements OnInit {
 
 	addOptionsToDropdownList(): void {
 		if (this.schema?.type === INPUT_BUILDER_TYPES.DROPDOWN_LIST && this.schema.dropdownListApiKey && this.schema) {
-			console.log(this.schema.dropdownListApiKey.storeResponseInLocalKey);
 			this.jobSubmitV2Utils
 				.loadDropdownListOptions({
 					apiKey: this.schema.dropdownListApiKey.apiKey,
@@ -57,15 +56,14 @@ export class JobSubmitV2FieldComponent implements OnInit {
 	}
 
 	actionChanged($event: any, type: string): void {
-		console.log($event, type);
 		if (this.schema.actionChangedKey && this.jobSubmitV2Utils?.actionChanged?.[this.schema.actionChangedKey]) {
-			this.jobSubmitV2Utils?.actionChanged?.[this.schema.actionChangedKey]({ $event, form: this.form });
+			this.jobSubmitV2Utils?.actionChanged?.[this.schema.actionChangedKey]({ $event, form: this.form, type });
 		}
 	}
 
 	checkIfDisabled(): boolean {
 		if (this.schema.hasPermissionToEdit) {
-			return this.jobSubmitV2Utils.hasEditHandler?.[this.schema.hasPermissionToEdit]();
+			return this.jobSubmitV2Utils.hasEditHandler?.[this.schema.hasPermissionToEdit]({ form: this.form });
 		}
 		return false;
 	}

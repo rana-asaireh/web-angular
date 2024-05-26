@@ -1,6 +1,6 @@
 import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { Observable } from 'rxjs';
-import { FormGroup } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 export interface JobSubmitSchema {
@@ -57,7 +57,8 @@ export interface JobSubmitUtils {
 	actionChanged: { [key: string]: ($event: any) => void };
 	hasPermissionHandler: { [key: string]: () => boolean };
 	actionHandler: { [key: string]: () => void };
-	hasEditHandler: { [key: string]: () => boolean };
+	hasEditHandler: { [key: string]: ({ form }: { form?: FormGroup }) => boolean };
+	composite: { [key: string]: ({ schema, form }: { schema?: JobSubmitField; form: FormArray }) => void };
 }
 
 export interface PrimaryFieldsGroups {

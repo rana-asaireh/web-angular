@@ -22,7 +22,7 @@ import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.m
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { Level } from '@shared/models/org-structure';
 import { DynamicInput, DynamicInputConfigs, Option } from '@shared/models/dynamic-input.model';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { JobTemplate } from '@shared/models/job-template.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
@@ -78,6 +78,7 @@ export class JobSubmitV2Service {
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
+		private fb: FormBuilder,
 	) {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isFullDetails = false;
@@ -255,12 +256,9 @@ export class JobSubmitV2Service {
 				}
 			},
 			orgStructureUnit: ({ $event, form }: { $event: any; form: FormGroup }) => {
-				console.log($event?.input);
 				const index = this.orgStructureLevels?.findIndex(orgLevel => {
-					console.log(orgLevel);
 					return orgLevel.name === $event?.input?.label;
 				});
-				console.log(index);
 				if (
 					index !== undefined &&
 					this.orgStructureLevels &&
@@ -268,8 +266,6 @@ export class JobSubmitV2Service {
 					index < this.orgStructureLevels?.length &&
 					this.orgStructureLevels?.[index + 1]
 				) {
-					console.log(form.controls?.['org_structure_' + this.orgStructureLevels[index + 1].name]);
-					console.log('org_structure_' + this.orgStructureLevels[index + 1]);
 					form.controls?.['org_structure_' + this.orgStructureLevels[index + 1]]?.disable();
 				}
 			},
@@ -286,13 +282,11 @@ export class JobSubmitV2Service {
 				$event: { event: { id: string; input: InputBase<Dropdown> }; input: DynamicInput };
 				form: FormGroup;
 			}) => {
-				console.log($event);
 				const formValues = {};
 				const ignoreList = ['_v', 'created_by', 'updated_at'];
 				this.utils.actionHandler.ShowFullDetails();
 				this.http.get<JobTemplate>(`${apiPaths.admin.jobTemplates.get}/${$event.event.id}`).subscribe(data => {
 					Object.entries(data).forEach(([key, value]) => {
-						// console.log(key, value, typeof value)
 						if (!ignoreList.includes(key)) {
 							if (Array.isArray(value)) {
 								const fieldSchema = this.getField({ fieldKey: key });
@@ -300,21 +294,17 @@ export class JobSubmitV2Service {
 									value?.forEach(val => {
 										fieldSchema.options?.unshift({ _id: val._id, option: val?.job_post });
 									});
-									console.log(fieldSchema);
 									if (value.length) {
 										formValues[key] = value.map(val => val._id);
 									}
 								}
-								// console.log(key,)
 							} else if (typeof value === 'object' && isNotNullable(value)) {
-								// console.log(value)
 								formValues[key] = value._id;
 							} else {
 								formValues[key] = value;
 							}
 						}
 					});
-					console.log(formValues);
 					form.patchValue(formValues);
 				});
 			},
@@ -330,7 +320,6 @@ export class JobSubmitV2Service {
 						params: { template: $event.event.id, sort: 'order:asc', limit: 4000 },
 					})
 					.subscribe(stages => {
-						console.log(stages);
 						const stageSchema = this.getField({ fieldKey: 'stages' });
 						if (stageSchema) {
 							stageSchema.options = stages.docs?.map(stage => {
@@ -349,41 +338,41 @@ export class JobSubmitV2Service {
 					});
 			},
 			recruiterDropdownChanged: ({ $event }) => {
-				console.log(
-					'testDropdown',
-					this.orgStructureLevels?.find(levels => {
-						return levels._id === $event.event.id;
-					}),
-				);
 				console.log($event);
 			},
 			hiringManagerDropdownChanged: ({ $event }) => {
 				console.log($event);
 			},
 			orgUnitDropdownChanged: ({ $event }) => {
-				console.log(this.orgStructureLevels);
 				const index = this.orgStructureLevels?.findIndex((levels: any) => {
 					return levels.name === $event.input.label;
 				});
 				if (index !== undefined && index >= 0) {
-					console.log(`${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${this.orgStructureLevels?.[index].name}`);
 					const hiringManagerSchema = this.getField({
 						fieldKey: `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${this.orgStructureLevels?.[index].name}`,
 					});
 					const recruiterSchema = this.getField({
 						fieldKey: `${ORG_STRUCTURE_PREFIX.RECRUITERS}_${this.orgStructureLevels?.[index].name}`,
 					});
-					console.log();
+
 					if (hiringManagerSchema && recruiterSchema) {
 						hiringManagerSchema.config = { ...hiringManagerSchema.config, isDisabled: false };
 						recruiterSchema.config = { ...recruiterSchema.config, isDisabled: false };
-						console.log(hiringManagerSchema, recruiterSchema);
 					}
 				}
-				console.log($event);
 			},
-			numberOfVacanciesChanged: ({ $event }) => {
-				console.log($event);
+			numberOfVacanciesChanged: ({ form, type }) => {
+				const schema = this.getField({ fieldKey: 'applicants_names' });
+				if (schema) {
+					type === 'inputIncremented'
+						? this.utils.composite.addControlToFormArray({
+								schema,
+								form: form?.controls?.applicants_names as FormArray,
+						  })
+						: this.utils.composite.removeControlToFormArray({
+								form: form?.controls?.applicants_names as FormArray,
+						  });
+				}
 			},
 		},
 		hasPermissionHandler: {
@@ -422,6 +411,26 @@ export class JobSubmitV2Service {
 			},
 			requisitionForm: () => {
 				return this.isDisabled || (this.isPublish && !this.canEditOnPublish);
+			},
+			jobCode: ({ form }) => {
+				return form?.value.job_templates && this.websiteSettings.template_job_code_immutable;
+			},
+		},
+		composite: {
+			addControlToFormArray: ({ schema, form }) => {
+				const formArrayControls = {};
+
+				schema?.children?.forEach(child => {
+					formArrayControls[child.key] = [
+						child.answer?.[0] || '',
+						child.validations?.exists ? Validators.required : '',
+					];
+				});
+
+				form.push(this.fb.group(formArrayControls));
+			},
+			removeControlToFormArray: ({ form }) => {
+				form.removeAt(form.length - 1);
 			},
 		},
 	};
@@ -508,7 +517,6 @@ export class JobSubmitV2Service {
 		config?: DynamicInputConfigs;
 		answer?: string[];
 	}) {
-		console.log(options);
 		const schema = {
 			key: `${prefix}_${level.name}`,
 			showAs,
@@ -568,7 +576,6 @@ export class JobSubmitV2Service {
 	}
 
 	assignSuggestedJob({ activatedRoute }: { activatedRoute: ActivatedRoute }) {
-		console.log(activatedRoute);
 		this.suggestedJob =
 			activatedRoute?.snapshot?.url[0]?.path === 'suggest-vacancy'
 				? activatedRoute?.snapshot?.params.id
@@ -589,7 +596,6 @@ export class JobSubmitV2Service {
 	}
 
 	loadData({ queryParams }: { queryParams: Params }): any {
-		console.log(this.jobId);
 		if (this.jobId) {
 			return this.http
 				.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', this.jobId))
@@ -684,6 +690,7 @@ export class JobSubmitV2Service {
 										classes: 'col-lg-4 col-xxl-3',
 									},
 									answer: [`${this.jobPost?.job_code || ''}`],
+									hasPermissionToEdit: 'jobCode',
 								},
 								{
 									key: 'title',
@@ -857,7 +864,6 @@ export class JobSubmitV2Service {
 										showAs: this.canEditHiringManagers ? 'input' : 'info',
 										options: this.jobPost?.basic_details?.hiring_managers?.[index]?.admins?.map(
 											hiringManager => {
-												console.log(org.name, index, 'hm', hiringManager);
 												return {
 													_id: hiringManager._id,
 													option: hiringManager.full_name,
@@ -1693,20 +1699,23 @@ export class JobSubmitV2Service {
 									type: 'composite',
 									label: '',
 									config: {
-										classes: 'col-12 ',
+										classes: 'd-flex flex-wrap col-12 row-gap-2',
 									},
 									children: [
 										{
 											key: 'applicants_names',
 											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-											label: '',
+											label: 'man_power_plan.candidate_name',
 											showWhen: {
 												dependOn: 'specificFieldValue',
 												affectingFieldKeyIs: 'requisition_type',
 												affectingFieldValueInclude: [`${REQUISITION_TYPES.REPLACEMENT}`],
 											},
 											config: {
-												classes: 'col-lg-6',
+												classes: 'col-lg-6 px-lg-2',
+											},
+											validations: {
+												exists: true,
 											},
 										},
 									],
@@ -1789,6 +1798,7 @@ export class JobSubmitV2Service {
 				{
 					hasPermission: false,
 					title: 'man_power_plan.selection_criteria',
+					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-12',
 					primaryFieldsGroups: [
 						{
