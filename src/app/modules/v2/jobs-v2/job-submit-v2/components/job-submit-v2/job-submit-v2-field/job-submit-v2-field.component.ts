@@ -24,20 +24,20 @@ export class JobSubmitV2FieldComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.addOptionsToDropdownList();
-		this.visibilitySchema = {
-			key: `is${this.schema.key}Visible`,
-			label: 'man_power_plan.visibility',
-			type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-			value: false,
-			config: {
-				labelClasses: 'mx-0 ',
-				hideTopLabel: true,
-				isSwitch: true,
-				switchSize: 'sm',
-			},
-		};
-		this.hideTopLabel = this.schema.config?.hideTopLabel || false;
-		this.schema.config = { ...this.schema.config, hideTopLabel: true };
+		// this.visibilitySchema = {
+		// 	key: `is${this.schema.key}Visible`,
+		// 	label: 'man_power_plan.visibility',
+		// 	type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		// 	value: false,
+		// 	config: {
+		// 		labelClasses: 'mx-0 ',
+		// 		hideTopLabel: true,
+		// 		isSwitch: true,
+		// 		switchSize: 'sm',
+		// 	},
+		// };
+		// this.hideTopLabel = this.schema.config?.hideTopLabel || false;
+		// this.schema.config = { ...this.schema.config, hideTopLabel: true };
 	}
 
 	addOptionsToDropdownList(): void {

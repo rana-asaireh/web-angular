@@ -14,6 +14,12 @@ export class JobSubmitV2CompositeComponent implements OnInit {
 	@Input() form!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
 	constructor(private fb: FormBuilder) {}
+	get compositeFormArrays(): FormArray | undefined {
+		if (this.schema?.key) {
+			return this.form.controls?.[this.schema?.key] as FormArray;
+		}
+		return undefined;
+	}
 
 	ngOnInit(): void {
 		if (this.schema && this.schema?.children) {

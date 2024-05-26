@@ -1,13 +1,15 @@
-<div class="d-flex flex-wrap" *ngFor="let childSchema of schema?.children">
-	<hyr-job-submit-v2-field
-		[ngClass]="childSchema.config?.classes ?? []"
-		class="px-2"
-		[schema]="childSchema"
-		[form]="form"
-		*ngIf="jobSubmitV2Utils.checkIfFieldIsShown( {
+<div class="d-flex flex-wrap" *ngFor="let compositeFormArray of compositeFormArrays?.controls">
+	<ng-container *ngFor="let childSchema of schema?.children">
+		<hyr-job-submit-v2-field
+			[ngClass]="childSchema.config?.classes ?? []"
+			class="px-2"
+			[schema]="childSchema"
+			[form]="$any(compositeFormArray)"
+			*ngIf="this.schema && jobSubmitV2Utils.checkIfFieldIsShown( {
 				showWhenObject:childSchema.showWhen,
 				websiteSettings,
 				form
 			})"
-	></hyr-job-submit-v2-field>
+		></hyr-job-submit-v2-field>
+	</ng-container>
 </div>

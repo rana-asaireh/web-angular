@@ -1,11 +1,11 @@
-<div class="d-flex justify-content-between mb-2">
+<!-- <div class="d-flex justify-content-between mb-2">
 	<label class="m-0" *ngIf="schema.label && !hideTopLabel">{{ schema.label | translate }}</label>
 	<hyr-dynamic-input-painter
 		*ngIf="schema?.hasVisibilityOption"
 		[ngbTooltip]="'man_power_plan.is_visible_on_job_seeker_side_v1' | translate"
 		[inputData]="visibilitySchema"
 	></hyr-dynamic-input-painter>
-</div>
+</div> -->
 <hyr-dynamic-input-painter
 	[inputData]="schema"
 	[formGroup]="form"
@@ -20,7 +20,7 @@
 	(inputDecremented)="actionChanged($event, 'inputDecremented')"
 >
 </hyr-dynamic-input-painter>
-<!--{{ schema | json }}-->
+<!-- {{ schema | json }} -->
 <ng-container *ngIf="schema.showAs === 'info'">
 	<div class="d-flex flex-wrap"></div>
 </ng-container>

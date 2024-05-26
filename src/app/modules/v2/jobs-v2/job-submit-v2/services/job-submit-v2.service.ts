@@ -127,6 +127,12 @@ export class JobSubmitV2Service {
 							}
 							return this.formatDynamicInputOptions({ list: data.docs });
 						}
+						if (Array.isArray(data)) {
+							if (storeResponseInLocalKey) {
+								this[storeResponseInLocalKey] = data;
+							}
+							return this.formatDynamicInputOptions({ list: data });
+						}
 						return [];
 					}),
 				);
@@ -180,7 +186,7 @@ export class JobSubmitV2Service {
 				!showWhenObject ||
 				(showWhenObject && this.checkSpecificFieldValueCase({ showWhenObject, websiteSettings, form })) ||
 				this.checkAnyFieldValueCase({ showWhenObject, websiteSettings, form }) ||
-				this.checkSettingsValueCase({ showWhenObject, websiteSettings, form })
+				this.checkSettingsValueCase({ showWhenObject, websiteSettings })
 			);
 		},
 		actionChanged: {
@@ -436,11 +442,11 @@ export class JobSubmitV2Service {
 		);
 	}
 
-	checkSettingsValueCase({ showWhenObject, websiteSettings }: CheckIfFieldIsShownType): boolean {
+	checkSettingsValueCase({ showWhenObject, websiteSettings }: Omit<CheckIfFieldIsShownType, 'form'>): boolean {
 		return !!(
 			showWhenObject?.dependOn === 'settings' &&
 			showWhenObject.affectingFieldKeyIs &&
-			showWhenObject.affectingSettingsValueIs === websiteSettings?.[showWhenObject.affectingFieldKeyIs]
+			websiteSettings?.[showWhenObject.affectingFieldKeyIs]
 		);
 	}
 
@@ -539,6 +545,7 @@ export class JobSubmitV2Service {
 					docItem?.full_name ||
 					docItem?.title ||
 					docItem?.name,
+				disabled: docItem?.fixed || false,
 			};
 		});
 	}
@@ -728,7 +735,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									key: 'budgeted',
-									label: 'man_power_plan.budgeted',
+									label: 'budgeted',
 									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 									validations: {
 										exists: true,
@@ -1091,7 +1098,7 @@ export class JobSubmitV2Service {
 									answer: [`${this.jobPost?.extra_details?.experience_level?._id || ''}`],
 									options: this.formatDropdownAnswer({
 										condition: !!this.jobPost?.extra_details?.experience_level,
-										answerId: this.jobPost?.extra_details?.experience_level._id,
+										answerId: this.jobPost?.extra_details?.experience_level?._id,
 										answerLabel: this.jobPost?.extra_details?.experience_level?.translations?.[
 											this.currentLang
 										]?.jobPost,
@@ -1442,8 +1449,10 @@ export class JobSubmitV2Service {
 									hasPermissionToEdit: 'stageTemplate',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									dropdownListApiKey: { apiKey: apiPaths.admin.stagesBuilder.templates.list },
-
-									hasPermissionToShow: 'stage_template',
+									showWhen: {
+										dependOn: 'settings',
+										affectingFieldKeyIs: 'stage_templates_enabled',
+									},
 									actionChangedKey: 'stageTemplateChanged',
 									validations: {
 										exists: true,
@@ -1457,11 +1466,16 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.select_the_stages_you_want_to_use',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									hasPermissionToEdit: 'stageTemplate',
-
-									hasPermissionToShow: undefined,
+									...(!this.websiteSettings?.stage_templates_enabled && {
+										dropdownListApiKey: { apiKey: apiPaths.admin.jobPosting.getStages },
+									}),
 									validations: {
 										exists: true,
 									},
+									answer:
+										this.jobPost?.stages_clone.map(stage => {
+											return stage._id;
+										}) || [],
 									config: {
 										classes: 'col-12',
 										multiple: true,
