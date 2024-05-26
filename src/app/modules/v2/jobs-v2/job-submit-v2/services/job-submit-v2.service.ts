@@ -35,6 +35,7 @@ import { WebsiteSettingsService } from '@shared/services/website-settings/websit
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FieldsTranslations, JobPostGETModel } from '@shared/models/job-post.model';
 import { SelectedInviewsData } from '@shared/models/inviews.model';
+import { City } from '@shared/models/countries-and-cities.model';
 @Injectable({
 	providedIn: 'root',
 })
@@ -999,9 +1000,9 @@ export class JobSubmitV2Service {
 
 									key: 'job_city',
 									label: 'man_power_plan.city_of_the_job',
-									answer: [`${this.jobPost?.extra_details?.job_city?._id || ''}`],
-									// options:this.formatDropdownAnswer({condition:!!this.jobPost?.extra_details?.job_city,answerId:this.jobPost?.extra_details?.job_city?._id,answerLabel:this.jobPost?.basic_details?.org_structure?.name}),
-
+									answer: [
+										`${this.jobPost?.extra_details?.job_city?.map((city: City) => city._id) || ''}`,
+									],
 									value: false,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CITIES,
@@ -1010,6 +1011,8 @@ export class JobSubmitV2Service {
 									},
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										multiple: true,
+										closeOnSelect: false,
 									},
 								},
 								{

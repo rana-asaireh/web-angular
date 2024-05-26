@@ -18,6 +18,7 @@
 	[ngClass]="schema.fieldClasses || []"
 	(inputIncremented)="actionChanged($event, 'inputIncremented')"
 	(inputDecremented)="actionChanged($event, 'inputDecremented')"
+	[selectedCountry]="form?.value?.job_country"
 >
 </hyr-dynamic-input-painter>
 <!-- {{ schema | json }} -->
