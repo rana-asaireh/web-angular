@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { JobSubmitField, JobSubmitUtils } from '@shared/models/job-submit.model';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
@@ -13,11 +13,22 @@ export class JobSubmitV2CompositeComponent implements OnInit {
 	@Input() schema?: JobSubmitField;
 	@Input() form!: FormGroup;
 	@Input() websiteSettings!: WebsiteSettings;
-	constructor() {}
+	constructor(private fb: FormBuilder) {}
 
 	ngOnInit(): void {
-		if (this.schema) {
+		if (this.schema && this.schema?.children) {
 			this.form.addControl(this.schema?.key, new FormArray([]));
+			const formArrayControls = {};
+			// this.schema?.children?.map((child) =>{
+			//     return formArrayControls[child.key] = [child.answer]
+			// })
+
+			this.schema.children.forEach(child => {
+				formArrayControls[child.key] = [];
+			});
+			console.log(formArrayControls);
+
+			(this.form.controls?.[this.schema.key] as FormArray).push(this.fb.group(formArrayControls));
 		}
 	}
 }
