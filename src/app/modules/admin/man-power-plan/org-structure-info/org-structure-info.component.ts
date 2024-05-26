@@ -63,7 +63,7 @@ export class OrgStructureInfoComponent implements OnChanges {
 					unit.name
 				)
 					.trim()
-					.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma')),
+					.concat(unitsArr.length === i + 1 ? '' : this.translateService.instant('others.comma_v3')),
 			);
 		} else {
 			this.jobPost?.basic_details?.org_structure_units.forEach(unit =>

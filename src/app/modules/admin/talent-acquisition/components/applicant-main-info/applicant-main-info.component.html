@@ -26,7 +26,9 @@
 		<span class="fs-14 text-body" *ngIf="currentCompany">{{ currentCompany.company }}</span>
 		<span class="fs-14 text-body">
 			<span>{{ jobSeekerData.current_city_of_residence?.job_post }}</span>
-			<span *ngIf="jobSeekerData.current_country_of_residence?.job_post">{{ 'others.comma' | translate }}</span>
+			<span *ngIf="jobSeekerData.current_country_of_residence?.job_post">{{
+				'others.comma_v3' | translate
+			}}</span>
 			{{ jobSeekerData.current_country_of_residence?.job_post }}
 		</span>
 		<span class="fs-14 text-body"

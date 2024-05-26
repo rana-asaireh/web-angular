@@ -10,7 +10,7 @@
 			<span class="fs-14">
 				{{ jobItem.job_post.extra_details.job_city | joinArray
 				}}<span *ngIf="jobItem.job_post.extra_details.job_country.job_post">{{
-					'others.comma' | translate
+					'others.comma_v3' | translate
 				}}</span>
 				{{ jobItem.job_post.extra_details.job_country?.translations?.[language]?.job_post }}
 			</span>
