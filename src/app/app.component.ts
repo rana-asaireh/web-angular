@@ -11,7 +11,6 @@ import { InactivityService } from '@shared/services/inactivity.service';
 import { apiPaths } from '@shared/api-paths';
 import { DictionaryLanguagesService } from './modules/technical-settings/system-languages/dictionary-languages.service';
 import { BackButtonService } from '@shared/components/back/back.service';
-import { GoogleTagManagerService } from 'angular-google-tag-manager';
 
 @Component({
 	selector: 'hyr-root',
@@ -22,7 +21,6 @@ export class AppComponent implements OnInit {
 	websiteSettings!: WebsiteSettings;
 
 	constructor(
-		private gtmService: GoogleTagManagerService,
 		public currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private route: ActivatedRoute,
@@ -36,7 +34,9 @@ export class AppComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.gtmService.addGtmToDom();
+		if (this.currentUserService.isCurrentUserLoggedIn()) {
+			this.currentUserService.addGtmToDomAndAddUserDataToDataLayer();
+		}
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
 		this.loadModalDefaultConfig();

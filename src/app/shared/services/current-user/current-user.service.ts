@@ -220,7 +220,7 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
-		this.addUserDataToDataLayer();
+		this.addGtmToDomAndAddUserDataToDataLayer();
 	}
 
 	// clear user data and session from localStorage
@@ -303,10 +303,10 @@ export class CurrentUserService {
 		this.localStorageService.removeLocalStorageItem('user');
 		this.localStorageService.removeSessionStorageItem('user');
 		localStorage.removeItem('lastActivityTime');
+		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 		if (withReload) {
 			window.location.reload();
 		}
-		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 	}
 
 	getAvailableLanguages(): Observable<any> {
@@ -569,9 +569,11 @@ export class CurrentUserService {
 		});
 	}
 
-	addUserDataToDataLayer(): void {
-		this.pushDataLayer({
-			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
+	addGtmToDomAndAddUserDataToDataLayer(): void {
+		this.gtmService.addGtmToDom().then(() => {
+			this.pushDataLayer({
+				event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
+			});
 		});
 	}
 
