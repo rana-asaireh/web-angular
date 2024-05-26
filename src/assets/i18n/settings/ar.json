@@ -1473,6 +1473,7 @@
             "number_of_questions":"عدد الأسئلة"
         },
         "form_builder": {
+            "confirmation_body_for_sensitive_data" : "هل أنت متأكد أنك تريد تحويل هذه البيانات إلى بيانات حساسة؟",
             "is_sensitive_data": "بيانات حساسة",
             "prefix" : "البادئة",
             "max_number_of_characters" : "أقصى عدد الأحرف",

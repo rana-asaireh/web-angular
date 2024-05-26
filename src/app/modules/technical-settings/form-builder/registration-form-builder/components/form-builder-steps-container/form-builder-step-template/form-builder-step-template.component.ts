@@ -191,7 +191,6 @@ export class FormBuilderStepTemplateComponent implements OnInit {
 		);
 		inputConfigModalReference.componentInstance.showPrefix = true;
 		inputConfigModalReference.componentInstance.showNumberOfCharacters = true;
-		inputConfigModalReference.componentInstance.showIsSensitiveDataCheckbox = !field?.pre_defined;
 
 		// hide fields in composite edit in reg form
 		if (subFieldIndex > -1) {

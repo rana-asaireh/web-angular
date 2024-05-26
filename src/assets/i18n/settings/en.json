@@ -1487,6 +1487,7 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "confirmation_body_for_sensitive_data" : "Are you sure you want to convert this data to sensitive?",
         "is_sensitive_data": "Sensitive Data",
         "prefix" : "Prefix",
         "max_number_of_characters" : "Max Number of Characters",

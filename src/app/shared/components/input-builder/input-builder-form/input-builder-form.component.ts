@@ -4,7 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -19,6 +19,7 @@ import {
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
 import { generateDateObject } from '@shared/utilities/dates';
+import { ModalComponent } from '@shared/components/modal/modal.component';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -335,6 +336,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private translateService: TranslateService,
 		public activeModal: NgbActiveModal,
+		private modalService: NgbModal,
 		private fb: FormBuilder,
 	) {}
 
@@ -503,6 +505,9 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.get(this.inputTypes.key)?.disable();
 			this.formGroup.get(this.isFloat.key)?.disable();
 		}
+		if (this.inputData?.is_sensitive_data) {
+			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
+		}
 		this.updateNumberOfCharactersValidation();
 		this.checkIfCanShowSensitiveCheckbox();
 	}
@@ -591,8 +596,19 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	isSensitiveDataUpdated(): void {
 		if (this.formGroup.value.is_sensitive_data) {
-			this.formGroup.controls?.searchable?.patchValue(false);
-			this.formGroup.controls?.show_filter_as?.patchValue(undefined);
+			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+			modalReference.componentInstance.confirmationType = 'submit';
+			modalReference.componentInstance.body = this.translateService.instant(
+				'settings.form_builder.confirmation_body_for_sensitive_data',
+			);
+			modalReference.result
+				?.then(() => {
+					this.formGroup.controls?.searchable?.patchValue(false);
+					this.formGroup.controls?.show_filter_as?.patchValue(undefined);
+				})
+				.catch(() => {
+					this.formGroup.controls?.is_sensitive_data?.patchValue(false);
+				});
 		}
 	}
 
