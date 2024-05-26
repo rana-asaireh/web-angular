@@ -50,7 +50,7 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
 				})
 				.subscribe(data => {
-					this.schema.options = data;
+					this.schema.options = [...(this.schema.options || []), ...data];
 					this.schema = { ...this.schema };
 				});
 		}
@@ -65,7 +65,6 @@ export class JobSubmitV2FieldComponent implements OnInit {
 
 	checkIfDisabled(): boolean {
 		if (this.schema.hasPermissionToEdit) {
-			console.log(this.schema.hasPermissionToEdit);
 			return this.jobSubmitV2Utils.hasEditHandler?.[this.schema.hasPermissionToEdit]();
 		}
 		return false;

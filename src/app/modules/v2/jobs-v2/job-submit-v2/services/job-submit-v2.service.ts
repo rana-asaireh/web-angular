@@ -21,7 +21,7 @@ import { map } from 'rxjs/operators';
 import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { Level } from '@shared/models/org-structure';
-import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
+import { DynamicInput, DynamicInputConfigs, Option } from '@shared/models/dynamic-input.model';
 import { FormControl, FormGroup } from '@angular/forms';
 import { JobTemplate } from '@shared/models/job-template.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
@@ -30,7 +30,7 @@ import { isNotNullable } from '@shared/utilities/object';
 import { StagesList } from '@shared/models/stages.model';
 import { generateDateObject } from '@shared/utilities/dates';
 import { JOB_SUGGESTION_ACTION } from '@shared/constants/general';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FieldsTranslations, JobPostGETModel } from '@shared/models/job-post.model';
@@ -40,6 +40,7 @@ import { SelectedInviewsData } from '@shared/models/inviews.model';
 })
 export class JobSubmitV2Service {
 	websiteSettings!: WebsiteSettings;
+	formattedResponse: any;
 	currentLang!: string;
 	canEditHiringManagers = false;
 	canEditApprovers = false;
@@ -71,10 +72,11 @@ export class JobSubmitV2Service {
 	extraFieldsLimit = 100;
 	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
+	requestJob = false;
+	jobId?: string;
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
-		private activatedRoute: ActivatedRoute,
 		private websiteSettingsService: WebsiteSettingsService,
 	) {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
@@ -112,1062 +114,7 @@ export class JobSubmitV2Service {
 	jobRequirements = new FormControl();
 	JobDescription = new FormControl();
 	isFullDetails = false;
-	mz: JobSubmitSchema = {
-		// language: () => {
-		// },// default language
-		mainSection: [
-			{
-				title: 'Job Information',
-				classes: 'col-12',
-				style: '',
-				hasPermission: () => {},
-				primaryFieldsGroups: [
-					{
-						title: '',
-						classes: '',
-
-						primaryFields: [
-							// extends dynamic inputs
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								config: {
-									hideTopLabel: false,
-									classes: 'col-lg-4 col-xxl-3',
-								},
-								key: 'job_templates', //should be typical to backend key
-								label: 'man_power_plan.job_templates',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								dropdownListApiKey: { apiKey: apiPaths.admin.jobTemplates.get },
-								answer: [''],
-								actionChangedKey: 'jobTemplateChanged',
-							},
-							{
-								key: 'job_code',
-								label: 'man_power_plan.job_code',
-								type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-								validations: {
-									exists: true,
-								},
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								key: 'title',
-								label: 'man_power_plan.job_title',
-								type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-								validations: {
-									exists: true,
-								},
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								key: 'org_structure',
-								label: 'man_power_plan.org_structure',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								actionChangedKey: 'orgStructure',
-								dropdownListApiKey: {
-									apiKey: apiPaths.admin.orgStructure.currentUser,
-									storeResponseInLocalKey: 'orgStructureList',
-								},
-								validations: {
-									exists: true,
-								},
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								key: 'number_of_vacancies',
-								label: 'man_power_plan.number_of_vacancies',
-								type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-								validations: {
-									exists: true,
-									isFloat: true,
-									min: 1,
-								},
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								key: 'budgeted',
-								label: 'man_power_plan.budgeted',
-								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-								validations: {
-									exists: true,
-									isFloat: true,
-								},
-								config: {
-									translationsPrefix: 'man_power_plan',
-									values: [
-										{ value: true, label: 'yes' },
-										{ value: false, label: 'no' },
-									],
-
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-						],
-					},
-					{
-						title: 'man_power_plan.job_request_limitation_title',
-						classes: '',
-						hasPermissionToShow: 'jobRequestLimitation',
-
-						primaryFields: [
-							// extends dynamic inputs
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'isJobRequestLimited',
-								label: 'man_power_plan.is_job_request_limited',
-								value: false,
-								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-								config: {
-									hideTopLabel: true,
-									isSwitch: true,
-									switchSize: 'sm',
-									classes: 'col-12',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'jobRequestStartDate',
-								label: 'man_power_plan.from',
-								value: false,
-								showWhen: {
-									dependOn: 'specificFieldValue',
-									affectingFieldKeyIs: 'isJobRequestLimited',
-									affectingFieldValueInclude: ['true'],
-								},
-								type: INPUT_BUILDER_TYPES.DATE,
-								config: {
-									classes: 'col-lg-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'jobRequestEndDate',
-								label: 'man_power_plan.to',
-								value: false,
-								type: INPUT_BUILDER_TYPES.DATE,
-								config: {
-									classes: 'col-lg-3',
-								},
-								showWhen: {
-									dependOn: 'specificFieldValue',
-									affectingFieldKeyIs: 'isJobRequestLimited',
-									affectingFieldValueInclude: ['true'],
-								},
-							},
-						],
-					},
-					{
-						title: 'man_power_plan.org_structure',
-						classes: '',
-						key: SECTION_KEYS.ORG_STRUCTURE,
-						hasPermissionToShow: 'isFullDetails',
-
-						showWhen: {
-							dependOn: 'anyFieldValue',
-							affectingFieldKeyIs: 'org_structure',
-						},
-						primaryFields: [],
-					},
-					{
-						title: 'man_power_plan.salary_scale_structure',
-						classes: '',
-						hasPermissionToShow: 'salaryScaleLevels',
-
-						dynamicFieldsApi: { apiKey: apiPaths.admin.offerSettings.salaryScaleLevels },
-						primaryFields: [],
-					},
-					{
-						title: 'man_power_plan.hiring_managers_v2',
-						key: SECTION_KEYS.HIRING_MANAGERS,
-						classes: '',
-						hasPermissionToShow: 'isFullDetails',
-
-						showWhen: {
-							dependOn: 'anyFieldValue',
-							affectingFieldKeyIs: 'org_structure',
-						},
-						primaryFields: [],
-					},
-					{
-						title: 'man_power_plan.recruiters_v2',
-						classes: '',
-						key: SECTION_KEYS.RECRUITERS,
-						hasPermissionToShow: 'isFullDetails',
-
-						primaryFields: [],
-						showWhen: {
-							dependOn: 'anyFieldValue',
-							affectingFieldKeyIs: 'org_structure',
-						},
-					},
-					{
-						title: '',
-						classes: '',
-						hasPermissionToShow: 'isFullDetails',
-
-						primaryFields: [
-							// extends dynamic inputs
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'job_type',
-								label: 'man_power_plan.job_type',
-								value: false,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
-								validations: {
-									exists: true,
-								},
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'start_date',
-								label: 'man_power_plan.job_start_date',
-								value: false,
-								type: INPUT_BUILDER_TYPES.DATE,
-								validations: {
-									exists: true,
-									// custom: {
-									//     to: (control: AbstractControl) => {
-									//         if (new Date(control.value) < new Date(this.form.get('jobExpiryDate')?.value)) {
-									//             return {
-									//                 lessThanExpiryDate: true,
-									//             };
-									//         }
-									//         return null;
-									//     },
-									// },
-								},
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'expiry_date',
-								label: 'man_power_plan.job_expiry_date',
-								value: false,
-								type: INPUT_BUILDER_TYPES.DATE,
-								validations: {
-									exists: true,
-								},
-								config: { defaultEmpty: true, classes: 'col-lg-4 col-xxl-3' },
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'job_country',
-								label: 'man_power_plan.country_of_the_job',
-								value: false,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
-								validations: {
-									exists: true,
-								},
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'job_city',
-								label: 'man_power_plan.city_of_the_job',
-								value: false,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.CITIES,
-								validations: {
-									exists: true,
-								},
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'questionnaire',
-								label: 'man_power_plan.job_question_groups',
-
-								value: false,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								dropdownListApiKey: { apiKey: apiPaths.admin.jobQuestions.getAll },
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'sector',
-								label: 'man_power_plan.sector',
-								value: false,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.SECTORS,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-									withDeleted: true,
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'functional_area',
-								label: 'man_power_plan.functional_area',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-									withDeleted: true,
-								},
-							},
-							{
-								key: 'minimum_education',
-								label: 'man_power_plan.minimum_education',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-									withDeleted: true,
-								},
-							},
-							{
-								key: 'years)of_experience',
-								label: '',
-								type: 'custom',
-								config: {
-									classes: 'd-flex align-items-end col-lg-4 col-xxl-3',
-								},
-								children: [
-									{
-										key: 'years_of_experience_from',
-										label: 'man_power_plan.years_of_experience',
-										placeholder: 'man_power_plan.from',
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										config: {
-											classes: ' col-lg-6',
-										},
-										validations: {
-											isFloat: true,
-											min: 0,
-										},
-									},
-									{
-										key: 'years_of_experience_to',
-										label: ' ',
-
-										placeholder: 'man_power_plan.to',
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										config: {
-											classes: 'col-lg-6',
-										},
-										validations: {
-											isFloat: true,
-											min: 1,
-										},
-										hasVisibilityOption: true,
-									},
-								],
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'experience_level',
-								label: 'man_power_plan.experience_level',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								key: 'monthly_salary_range',
-								label: 'man_power_plan.monthly_salary_range',
-								type: 'custom',
-								config: {
-									classes: 'd-flex align-items-end col-lg-4 col-xxl-3 ',
-								},
-								children: [
-									{
-										key: 'monthly_salary_range_from',
-										label: 'man_power_plan.monthly_salary_range',
-										placeholder: 'man_power_plan.from',
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										validations: {
-											min: 1,
-											isFloat: true,
-										},
-										config: {
-											classes: 'col-lg-6',
-										},
-									},
-									{
-										key: 'monthly_salary_range_to',
-										label: 'man_power_plan.salary_range_to',
-										placeholder: 'man_power_plan.to',
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										validations: {
-											min: 1,
-											isFloat: true,
-										},
-										config: {
-											classes: 'col-lg-6',
-											hideTopLabel: true,
-										},
-									},
-								],
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'salary_currency',
-								label: 'man_power_plan.salary_currency',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'joining_date',
-								children: [
-									{
-										key: 'joining_date',
-										label: 'man_power_plan.joining_date',
-										hasVisibilityOption: true,
-										type: INPUT_BUILDER_TYPES.DATE,
-										config: {
-											classes: 'col-lg-6',
-										},
-										showWhen: {
-											dependOn: 'specificFieldValue',
-											affectingFieldKeyIs: 'immediately',
-											affectingFieldValueInclude: ['', 'false'],
-										},
-										validations: {
-											min: generateDateObject(new Date()),
-										},
-									},
-									{
-										key: 'immediately',
-										label: 'man_power_plan.immediately',
-										type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-										config: {
-											hideTopLabel: true,
-											classes: 'col-lg-6',
-										},
-									},
-								],
-
-								label: 'man_power_plan.joining_date',
-								type: 'custom',
-								config: {
-									classes: 'd-flex align-items-center col-lg-6',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'skills',
-								label: 'man_power_plan.skills',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.SKILLS,
-								config: {
-									multiple: true,
-									isSearchable: true,
-									classes: 'col-lg-6',
-									withDeleted: true,
-									closeOnSelect: false,
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'languages',
-								label: 'man_power_plan.languages_known',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
-								config: {
-									multiple: true,
-									isSearchable: true,
-									classes: 'col-lg-6',
-									closeOnSelect: false,
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'visa_status',
-								label: 'man_power_plan.visa_status',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.VISA_STATUSES,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'nationalities',
-								label: 'man_power_plan.nationalities',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.NATIONALITIES,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'country_of_residence',
-								label: 'man_power_plan.country_of_residence',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'gender',
-								hasVisibilityOption: true,
-								label: 'man_power_plan.gender',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.GENDERS,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'marital_status',
-								hasVisibilityOption: true,
-								label: 'man_power_plan.marital_status',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'driving_license',
-								label: 'man_power_plan.driving_license',
-								type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-								config: {
-									placeHolder: 'man_power_plan.i_have_driving_license',
-
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-							{
-								hasPermissionToShow: 'isFullDetails',
-
-								key: 'contract_type',
-								label: 'man_power_plan.contract_type',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.CONTRACT_TYPES,
-								config: {
-									classes: 'col-lg-4 col-xxl-3',
-								},
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: () => {},
-				classes: 'col-lg-6',
-				hasPermissionToShow: 'isFullDetails',
-				primaryFieldsGroups: [
-					{
-						title: 'man_power_plan.visible_to_jobseeker',
-						classes: '',
-
-						primaryFields: [
-							// extends dynamic inputs
-							{
-								key: 'visible_to_jobseeker',
-								label: 'man_power_plan.visible_to_jobseeker',
-								value: false,
-								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-								config: {
-									translationsPrefix: 'man_power_plan',
-									hideTopLabel: true,
-									values: [
-										{ value: true, label: 'yes' },
-										{ value: false, label: 'no' },
-									],
-								},
-								validations: {
-									exists: true,
-								},
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: () => {},
-				classes: 'col-lg-6',
-				hasPermissionToShow: 'isFullDetails',
-				primaryFieldsGroups: [
-					{
-						title: 'man_power_plan.internal_hiring',
-						classes: '',
-						hasPermissionToShow: 'internalHiring',
-
-						primaryFields: [
-							// extends dynamic inputs
-							{
-								key: 'internalHiring',
-								label: 'man_power_plan.internalHiring',
-								value: false,
-								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-								answer: ['both'],
-								config: {
-									classes: 'col-12',
-									hideTopLabel: true,
-									translationsPrefix: 'man_power_plan',
-									values: [
-										{
-											value: 'yes',
-											label: 'yes',
-										},
-										{
-											value: 'no',
-											label: 'no',
-										},
-										{
-											value: 'both',
-											label: 'both',
-										},
-									],
-								},
-								validations: {
-									exists: true,
-								},
-							},
-							{
-								key: 'targetedOrgStructures',
-								label: '',
-								placeholder: 'man_power_plan.targeted_org_structures',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								options: [],
-								showWhen: {
-									dependOn: 'specificFieldValue',
-									affectingFieldKeyIs: 'internalHiring',
-									affectingFieldValueInclude: ['yes'],
-								},
-								config: {
-									hideTopLabel: true,
-									multiple: true,
-									classes: 'col-lg-6',
-								},
-								dropdownListApiKey: { apiKey: apiPaths.admin.orgStructure.getAll },
-							},
-							{
-								key: 'convertToBePublicDate',
-								label: '',
-								placeholder: 'man_power_plan.convert_to_be_public_date',
-								type: INPUT_BUILDER_TYPES.DATE,
-								showWhen: {
-									dependOn: 'specificFieldValue',
-									affectingFieldKeyIs: 'internalHiring',
-									affectingFieldValueInclude: ['yes'],
-								},
-								config: { hideTopLabel: true, classes: 'col-lg-6' },
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				hasPermissionToShow: 'isFullDetails',
-				title: 'man_power_plan.application_stages',
-				classes: 'col-12',
-				primaryFieldsGroups: [
-					{
-						title: '',
-						hasPermissionToShow: undefined,
-
-						primaryFields: [
-							{
-								key: 'stage_template',
-								label: 'man_power_plan.stage_template',
-								hasPermissionToEdit: 'stageTemplate',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								dropdownListApiKey: { apiKey: apiPaths.admin.stagesBuilder.templates.list },
-
-								hasPermissionToShow: 'stage_template',
-								actionChangedKey: 'stageTemplateChanged',
-								validations: {
-									exists: true,
-								},
-								config: {
-									classes: 'col-12',
-								},
-							},
-							{
-								key: 'stages',
-								label: 'man_power_plan.select_the_stages_you_want_to_use',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								hasPermissionToEdit: 'stageTemplate',
-
-								hasPermissionToShow: undefined,
-								validations: {
-									exists: true,
-								},
-								config: {
-									classes: 'col-12',
-									multiple: true,
-									closeOnSelect: false,
-									withCheckboxes: true,
-								},
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				title: 'settings.sorting_criteria.sorting_criteria',
-				hasPermissionToShow: 'isFullDetails',
-				classes: 'col-12',
-				primaryFieldsGroups: [
-					{
-						title: '',
-						hasPermissionToShow: undefined,
-
-						primaryFields: [
-							{
-								hasPermissionToShow: undefined,
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								key: 'similar_job_titles',
-								label: 'settings.sorting_criteria.similar_job_titles',
-								placeholder: 'others.select',
-								options: [],
-								config: {
-									canClearAll: false,
-									isSearchable: true,
-									multiple: true,
-									addTag: true,
-									classes: 'col-lg-6',
-								},
-							},
-							{
-								key: 'similar_majors',
-								label: 'settings.sorting_criteria.similar_majors',
-								placeholder: 'others.select',
-								options: [],
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-
-								hasPermissionToShow: undefined,
-								config: {
-									canClearAll: false,
-									isSearchable: true,
-									multiple: true,
-									addTag: true,
-									classes: 'col-lg-6',
-								},
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				title: 'inviews.choose_target_profile',
-				hasPermissionToShow: 'isFullDetails',
-				classes: 'col-12',
-				primaryFieldsGroups: [
-					{
-						title: '',
-						hasPermissionToShow: undefined,
-
-						primaryFields: [
-							{
-								hasPermissionToShow: undefined,
-								key: `inviews_target_profile${'stage._id'}`,
-								label: ' stage.translations?.[this.language].name || stage.name',
-								answer: [],
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								options: [],
-								config: {
-									classes: 'col-lg-6',
-								},
-							},
-							{
-								hasPermissionToShow: undefined,
-								key: `inviews_language${'stage._id'}`,
-								answer: [],
-								label: 'inviews.interview_language',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								options: [],
-								config: {
-									classes: 'col-lg-6',
-								},
-								validations: {
-									exists: true || '!!this.form?.value?.[`inviews_target_profile${stage._id}`]',
-								},
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				title: 'man_power_plan.additional_information',
-				hasPermissionToShow: 'isFullDetails',
-				classes: 'col-lg-6',
-				primaryFieldsGroups: [
-					{
-						title: '',
-						hasPermissionToShow: undefined,
-
-						primaryFields: [
-							{
-								hasPermissionToShow: undefined,
-								key: 'jobseeker_registration_form',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								label: 'man_power_plan.targeted_jobseeker_registration_forms',
-								placeholder: 'others.select',
-								options: [],
-								config: {
-									isSearchable: true,
-									multiple: true,
-									classes: 'col-12',
-								},
-							},
-							{
-								hasPermissionToShow: undefined,
-								key: 'age_group',
-								placeholder: '',
-								label: 'man_power_plan.age_group',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.AGE_GROUPS,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-								validations: {
-									exists: false,
-								},
-								config: {
-									classes: 'col-12',
-								},
-								options: [],
-							},
-							{
-								hasPermissionToShow: undefined,
-								key: 'certificates',
-								placeholder: '',
-								label: 'settings.dropdown_values.certificates',
-								type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-								dropdown_values_key: DROPDOWN_VALUES.CERTIFICATES,
-								dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-								validations: {
-									exists: false,
-								},
-								config: {
-									multiple: true,
-									classes: 'col-12',
-								},
-								options: [],
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				title: 'man_power_plan.requisition_type',
-				hasPermissionToShow: 'isFullDetails',
-				classes: 'col-lg-6',
-				primaryFieldsGroups: [
-					{
-						title: '',
-						hasPermissionToShow: undefined,
-
-						primaryFields: [
-							{
-								hasPermissionToEdit: 'requisitionForm',
-								key: 'requisition_type',
-								label: '',
-								type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
-								validations: {
-									exists: false,
-								},
-								config: {
-									classes: 'col-12',
-									hideTopLabel: true,
-									translationsPrefix: 'man_power_plan',
-									values: Object.values(REQUISITION_TYPES).map((requisitionType: string) => {
-										return {
-											value: requisitionType,
-											label: requisitionType,
-										};
-									}),
-								},
-								answer: [`${REQUISITION_TYPES.NEW_VACANCY}`],
-								options: [],
-							},
-							{
-								key: 'number_of_applicants',
-								hasPermissionToEdit: 'requisitionForm',
-								label: '',
-								showWhen: {
-									dependOn: 'specificFieldValue',
-									affectingFieldKeyIs: 'requisition_type',
-									affectingFieldValueInclude: [`${REQUISITION_TYPES.REPLACEMENT}`],
-								},
-								type: INPUT_BUILDER_TYPES.COUNTER,
-								config: {
-									hideTopLabel: true,
-									classes: 'col-12',
-								},
-								validations: {
-									exists: true,
-									min: 1,
-								},
-								answer: ['1'],
-								actionChangedKey: 'numberOfVacanciesChanged',
-							},
-							{
-								key: 'applicants_names',
-								type: 'composite',
-								label: '',
-								config: {
-									classes: 'col-12 ',
-								},
-								children: [
-									{
-										key: 'applicants_names',
-										type: INPUT_BUILDER_TYPES.TEXT_INPUT,
-										label: '',
-										showWhen: {
-											dependOn: 'specificFieldValue',
-											affectingFieldKeyIs: 'requisition_type',
-											affectingFieldValueInclude: [`${REQUISITION_TYPES.REPLACEMENT}`],
-										},
-										config: {
-											classes: 'col-lg-6',
-										},
-									},
-								],
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				title: 'man_power_plan.job_description',
-				hasPermissionToShow: 'isFullDetails',
-				classes: 'col-12',
-				primaryFieldsGroups: [
-					{
-						classes: 'col-12',
-
-						hasPermissionToShow: undefined,
-						title: '',
-						primaryFields: [
-							{
-								label: '',
-								key: 'job_description',
-								hasPermissionToShow: undefined,
-
-								type: 'editor',
-								actionChangedKey: 'jobDescriptionChanged',
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				title: 'man_power_plan.job_requirements',
-				hasPermissionToShow: 'isFullDetails',
-				classes: 'col-12',
-				primaryFieldsGroups: [
-					{
-						classes: 'col-12',
-
-						hasPermissionToShow: undefined,
-						title: '',
-						primaryFields: [
-							{
-								label: '',
-								key: 'job_requirements',
-								hasPermissionToShow: undefined,
-
-								type: 'editor',
-								actionChangedKey: 'jobRequirementsChanged',
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				title: 'man_power_plan.benefits',
-				hasPermissionToShow: 'benefitsSection',
-				classes: 'col-12',
-				primaryFieldsGroups: [
-					{
-						classes: 'col-12',
-
-						hasPermissionToShow: undefined,
-						title: '',
-						primaryFields: [
-							{
-								label: '',
-								key: 'job_requirements',
-								hasPermissionToShow: undefined,
-
-								type: 'benefits',
-							},
-						],
-					},
-				],
-			},
-			{
-				hasPermission: false,
-				title: 'man_power_plan.extra_fields',
-				hasPermissionToShow: 'isFullDetails',
-				classes: 'col-12',
-				primaryFieldsGroups: [
-					{
-						title: '',
-						hasPermissionToShow: undefined,
-
-						dynamicFieldsApi: { apiKey: apiPaths.admin.jobExtraFields.getAll, params: { limit: '100' } },
-						primaryFields: [],
-					},
-				],
-			},
-		],
-	};
+	mz?: JobSubmitSchema;
 	utils: JobSubmitUtils = {
 		loadDropdownListOptions: ({ apiKey, params, storeResponseInLocalKey }): Observable<unknown> => {
 			return this.http
@@ -1512,32 +459,75 @@ export class JobSubmitV2Service {
 		actionChangedKey: string;
 		showAs?: 'input' | 'info';
 	}): void {
-		this.mz.mainSection.forEach((section: JobSubmitPrimarySection) => {
+		this.mz?.mainSection.forEach((section: JobSubmitPrimarySection) => {
 			section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups) => {
 				if (fieldGroup.key === sectionKey) {
 					fieldGroup.primaryFields = [];
 					this.selectedOrgStructure?.levels?.forEach((level: Level, index: number) => {
-						fieldGroup.primaryFields.push({
-							key: `${prefix}_${level.name}`,
-							showAs,
-							label: level.name,
-							type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-							options: options || this.formatDynamicInputOptions({ list: level.units }),
-							config: {
-								classes: 'col-lg-3',
-								isDisabled: !onlyFirstFieldIsRequired,
-							},
-							validations: {
-								exists: onlyFirstFieldIsRequired && index === 0,
-							},
-							hasPermissionToShow: undefined,
-
-							actionChangedKey,
-						});
+						fieldGroup.primaryFields.push(
+							this.getItems({
+								prefix,
+								level,
+								showAs,
+								options,
+								onlyFirstFieldIsRequired,
+								index,
+								actionChangedKey,
+							}),
+						);
 					});
 				}
 			});
 		});
+	}
+
+	private getItems({
+		options,
+		onlyFirstFieldIsRequired,
+		prefix,
+		actionChangedKey,
+		showAs,
+		level,
+		index,
+		answer,
+		config,
+	}: {
+		options?: Option[];
+		onlyFirstFieldIsRequired?: boolean;
+		prefix: string;
+		actionChangedKey: string;
+		showAs?: 'input' | 'info';
+		level: Level;
+		index: number;
+		config?: DynamicInputConfigs;
+		answer?: string[];
+	}) {
+		console.log(options);
+		const schema = {
+			key: `${prefix}_${level.name}`,
+			showAs,
+			label: level.name,
+			type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+			options: options ?? this.formatDynamicInputOptions({ list: level.units }),
+			config: {
+				classes: 'col-lg-3',
+				isDisabled: !onlyFirstFieldIsRequired,
+				...config,
+			},
+			answer,
+			validations: {
+				exists: onlyFirstFieldIsRequired && index === 0,
+			},
+			hasPermissionToShow: undefined,
+			actionChangedKey,
+		};
+		if (!schema.options.includes(schema?.answer?.[0]) && schema?.answer?.[1]) {
+			schema.options.unshift({
+				_id: schema.answer[0],
+				option: schema.answer[1],
+			});
+		}
+		return schema;
 	}
 
 	formatDynamicInputOptions({ list }: { list: any }): any[] {
@@ -1556,7 +546,7 @@ export class JobSubmitV2Service {
 	getField({ fieldKey }: { fieldKey: string }): DynamicInput | undefined {
 		let wantedField: DynamicInput | undefined;
 
-		this.mz.mainSection.forEach((section: JobSubmitPrimarySection) => {
+		this.mz?.mainSection.forEach((section: JobSubmitPrimarySection) => {
 			section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups) => {
 				// @ts-ignore
 				fieldGroup.primaryFields.forEach(field => {
@@ -1570,12 +560,1398 @@ export class JobSubmitV2Service {
 		return wantedField;
 	}
 
-	assignSuggestedJob() {
+	assignSuggestedJob({ activatedRoute }: { activatedRoute: ActivatedRoute }) {
+		console.log(activatedRoute);
 		this.suggestedJob =
-			this.activatedRoute?.snapshot?.url[0]?.path === 'suggest-vacancy'
-				? this.activatedRoute?.snapshot?.params.id
+			activatedRoute?.snapshot?.url[0]?.path === 'suggest-vacancy'
+				? activatedRoute?.snapshot?.params.id
 					? JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB
 					: JOB_SUGGESTION_ACTION.SUGGEST_JOB
 				: JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION;
+	}
+
+	checkJobType({ queryStrings }: { queryStrings?: Params }) {
+		if (this.jobId && queryStrings) {
+			this.isEditOnBudgetedVacancies = queryStrings.requestJob !== undefined;
+			this.requestJob = queryStrings.requestJob !== 'false' && queryStrings.requestJob !== undefined;
+			this.isPublish = queryStrings.publish === 'true';
+		} else {
+			this.isCreate = true;
+			this.isDisabled = false;
+		}
+	}
+
+	loadData({ queryParams }: { queryParams: Params }): any {
+		console.log(this.jobId);
+		if (this.jobId) {
+			return this.http
+				.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', this.jobId))
+				.pipe(
+					map((response: JobPostGETModel) => {
+						this.isFullDetails = !!response.extra_details || queryParams?.publish === 'true';
+						this.jobPost = response;
+						this.loadSchema();
+						this.loadDependent({ queryParams });
+						// this.formattedResponse = this.fromAPIModelToFormModel(this.jobPost,this.websiteSettings,queryParams,this.currentLang,this.selectedInviewsData)
+						return this.formattedResponse;
+					}),
+				);
+		} else {
+			this.loadSchema();
+		}
+	}
+
+	setJobId({ jobId }: { jobId: string }) {
+		this.jobId = jobId;
+	}
+
+	loadDependent({ queryParams }: { queryParams: Params }) {
+		this.translations = this.jobPost.translations || {};
+
+		this.isDisabled = !!(
+			this.currentUserService.isHiringManager() &&
+			!this.currentUserService.isSuperAdmin() &&
+			!this.currentUserService.isSiteEmployer() &&
+			!this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_UPDATE) &&
+			(!this.websiteSettings?.edit_job_on_request ||
+				this.jobPost?.latest_status?.status?.name?.includes('Published')) &&
+			this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION &&
+			((this.isEditOnBudgetedVacancies && !this.currentUserService.isRecruiter()) ||
+				this.requestJob ||
+				(!this.isPublish && this.jobPost?.latest_status))
+		);
+		this.isPublish = queryParams.queryParams?.publish === 'true';
+		// this.jobHiringManagers = this.jobPost.basic_details.hiring_managers;
+		// this.jobApprovers = this.jobPost.basic_details.approvers;
+		this.numberOfApplications = this.jobPost.applicants_count;
+		// if (this.isFullDetails) {
+		//     if (this.jobPost?.job_extra_fields?.length) {
+		//         this.fillExtraFieldsValuesFromResponse(
+		//             jobExtraFieldsList.docs,
+		//             this.jobPost?.job_extra_fields,
+		//         );
+		//     } else {
+		//         this.jobExtraFields = jobExtraFieldsList?.docs || [];
+		//     }
+	}
+
+	loadSchema(): JobSubmitSchema {
+		this.mz = {
+			// language: () => {
+			// },// default language
+			mainSection: [
+				{
+					title: 'Job Information',
+					classes: 'col-12',
+					style: '',
+					hasPermission: () => {},
+					primaryFieldsGroups: [
+						{
+							title: '',
+							classes: '',
+
+							primaryFields: [
+								// extends dynamic inputs
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									config: {
+										hideTopLabel: false,
+										classes: 'col-lg-4 col-xxl-3',
+									},
+									key: 'job_templates', //should be typical to backend key
+									label: 'man_power_plan.job_templates',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									dropdownListApiKey: { apiKey: apiPaths.admin.jobTemplates.get },
+									answer: [`${this.jobPost?.job_template?._id || ''}`],
+									actionChangedKey: 'jobTemplateChanged',
+								},
+								{
+									key: 'job_code',
+									label: 'man_power_plan.job_code',
+									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+									validations: {
+										exists: true,
+									},
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+									answer: [`${this.jobPost?.job_code || ''}`],
+								},
+								{
+									key: 'title',
+									label: 'man_power_plan.job_title',
+									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+									validations: {
+										exists: true,
+									},
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+									answer: [`${this.jobPost?.basic_details.title || ''}`],
+								},
+								{
+									key: 'org_structure',
+									label: 'man_power_plan.org_structure',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									actionChangedKey: 'orgStructure',
+									dropdownListApiKey: {
+										apiKey: apiPaths.admin.orgStructure.currentUser,
+										storeResponseInLocalKey: 'orgStructureList',
+									},
+									options: this.formatDropdownAnswer({
+										condition: !!this.jobPost?.basic_details?.org_structure,
+										answerId: this.jobPost?.basic_details?.org_structure?._id,
+										answerLabel: this.jobPost?.basic_details?.org_structure?.name,
+									}),
+									answer: [`${this.jobPost?.basic_details?.org_structure?._id || ''}`],
+									validations: {
+										exists: true,
+									},
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									key: 'number_of_vacancies',
+									label: 'man_power_plan.number_of_vacancies',
+									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+									validations: {
+										exists: true,
+										isFloat: true,
+										min: 1,
+									},
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+									answer: [`${this.jobPost?.basic_details?.number_of_vacancies || []}`],
+								},
+								{
+									key: 'budgeted',
+									label: 'man_power_plan.budgeted',
+									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+									validations: {
+										exists: true,
+										isFloat: true,
+									},
+									answer: [`${this.jobPost?.basic_details.budgeted || ''}`],
+									config: {
+										translationsPrefix: 'man_power_plan',
+										values: [
+											{ value: 'true', label: 'yes' },
+											{ value: 'false', label: 'no' },
+										],
+
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+							],
+						},
+						{
+							title: 'man_power_plan.job_request_limitation_title',
+							classes: '',
+							hasPermissionToShow: 'jobRequestLimitation',
+
+							primaryFields: [
+								// extends dynamic inputs
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'isJobRequestLimited',
+									label: 'man_power_plan.is_job_request_limited',
+									value: false,
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+									config: {
+										hideTopLabel: true,
+										isSwitch: true,
+										switchSize: 'sm',
+										classes: 'col-12',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'jobRequestStartDate',
+									label: 'man_power_plan.from',
+									answer: [`${this.jobPost?.basic_details?.job_request_limited?.from || ''}`],
+									value: false,
+									showWhen: {
+										dependOn: 'specificFieldValue',
+										affectingFieldKeyIs: 'isJobRequestLimited',
+										affectingFieldValueInclude: ['true'],
+									},
+									type: INPUT_BUILDER_TYPES.DATE,
+									config: {
+										classes: 'col-lg-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'jobRequestEndDate',
+									label: 'man_power_plan.to',
+									answer: [`${this.jobPost?.basic_details?.job_request_limited?.to || ''}`],
+									value: false,
+									type: INPUT_BUILDER_TYPES.DATE,
+									config: {
+										classes: 'col-lg-3',
+									},
+									showWhen: {
+										dependOn: 'specificFieldValue',
+										affectingFieldKeyIs: 'isJobRequestLimited',
+										affectingFieldValueInclude: ['true'],
+									},
+								},
+							],
+						},
+						{
+							title: 'man_power_plan.org_structure',
+							classes: '',
+							key: SECTION_KEYS.ORG_STRUCTURE,
+							hasPermissionToShow: 'isFullDetails',
+
+							showWhen: {
+								dependOn: 'anyFieldValue',
+								affectingFieldKeyIs: 'org_structure',
+							},
+							primaryFields: [
+								// this.jobPost?.basic_details.org_structure_units.map((org)=>{
+								//    this.getItems({
+								//        prefix:ORG_STRUCTURE_PREFIX.ORG_STRUCTURE,
+								//        level:org.level,
+								//        options:this.utils.loadDropdownListOptions({apiKey:})
+								//    })
+								// })
+							],
+						},
+						{
+							title: 'man_power_plan.salary_scale_structure',
+							classes: '',
+							hasPermissionToShow: 'salaryScaleLevels',
+
+							dynamicFieldsApi: { apiKey: apiPaths.admin.offerSettings.salaryScaleLevels },
+							primaryFields: [],
+						},
+						{
+							title: 'man_power_plan.hiring_managers_v2',
+							key: SECTION_KEYS.HIRING_MANAGERS,
+							classes: '',
+							hasPermissionToShow: 'isFullDetails',
+
+							showWhen: {
+								dependOn: 'anyFieldValue',
+								affectingFieldKeyIs: 'org_structure',
+							},
+							primaryFields:
+								this.jobPost?.basic_details?.org_structure_units?.map((org, index) => {
+									return this.getItems({
+										prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
+										level: org.level,
+										showAs: this.canEditHiringManagers ? 'input' : 'info',
+										options: this.jobPost?.basic_details?.hiring_managers?.[index]?.admins?.map(
+											hiringManager => {
+												console.log(org.name, index, 'hm', hiringManager);
+												return {
+													_id: hiringManager._id,
+													option: hiringManager.full_name,
+												};
+											},
+										),
+										onlyFirstFieldIsRequired: false,
+										index,
+										answer:
+											this.jobPost?.basic_details?.hiring_managers?.[index]?.admins?.map(
+												admin => {
+													return admin._id;
+												},
+											) || [],
+										config: { multiple: true },
+										actionChangedKey: 'hiringManagerDropdownChanged',
+									});
+								}) || [],
+						},
+						{
+							title: 'man_power_plan.recruiters_v2',
+							classes: '',
+							key: SECTION_KEYS.RECRUITERS,
+							hasPermissionToShow: 'isFullDetails',
+
+							primaryFields: [],
+							showWhen: {
+								dependOn: 'anyFieldValue',
+								affectingFieldKeyIs: 'org_structure',
+							},
+						},
+						{
+							title: '',
+							classes: '',
+							hasPermissionToShow: 'isFullDetails',
+
+							primaryFields: [
+								// extends dynamic inputs
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'job_type',
+									label: 'man_power_plan.job_type',
+									value: false,
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
+									answer: [`${this.jobPost?.extra_details?.job_type?._id || ''}`],
+									validations: {
+										exists: true,
+									},
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'start_date',
+									answer: [`${this.jobPost?.extra_details?.start_date || ''}`],
+
+									label: 'man_power_plan.job_start_date',
+									value: false,
+									type: INPUT_BUILDER_TYPES.DATE,
+									validations: {
+										exists: true,
+										// custom: {
+										//     to: (control: AbstractControl) => {
+										//         if (new Date(control.value) < new Date(this.form.get('jobExpiryDate')?.value)) {
+										//             return {
+										//                 lessThanExpiryDate: true,
+										//             };
+										//         }
+										//         return null;
+										//     },
+										// },
+									},
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+									answer: [`${this.jobPost?.extra_details?.expiry_date || ''}`],
+
+									key: 'expiry_date',
+									label: 'man_power_plan.job_expiry_date',
+									value: false,
+									type: INPUT_BUILDER_TYPES.DATE,
+									validations: {
+										exists: true,
+									},
+									config: { defaultEmpty: true, classes: 'col-lg-4 col-xxl-3' },
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+									answer: [`${this.jobPost?.extra_details?.job_country?._id || ''}`],
+									// options:this.formatDropdownAnswer({condition:!!this.jobPost?.extra_details?.job_country ,answerId:this.jobPost?.extra_details?.job_country._id,answerLabel:this.jobPost?.extra_details?.job_country?.translations?.[this.currentLang]?.job_post || this.jobPost?.extra_details?.job_country?.name }),
+									key: 'job_country',
+									label: 'man_power_plan.country_of_the_job',
+									value: false,
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+									validations: {
+										exists: true,
+									},
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'job_city',
+									label: 'man_power_plan.city_of_the_job',
+									answer: [`${this.jobPost?.extra_details?.job_city?._id || ''}`],
+									// options:this.formatDropdownAnswer({condition:!!this.jobPost?.extra_details?.job_city,answerId:this.jobPost?.extra_details?.job_city?._id,answerLabel:this.jobPost?.basic_details?.org_structure?.name}),
+
+									value: false,
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.CITIES,
+									validations: {
+										exists: true,
+									},
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+									key: 'questionnaire',
+									label: 'man_power_plan.job_question_groups',
+									answer: [`${this.jobPost?.jobQuestionsGroups || ''}`],
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									dropdownListApiKey: { apiKey: apiPaths.admin.jobQuestions.getAll },
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'sector',
+									label: 'man_power_plan.sector',
+									value: false,
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.SECTORS,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
+									},
+									options: this.formatDropdownAnswer({
+										condition: !!this.jobPost?.extra_details?.sector,
+										answerId: this.jobPost?.extra_details?.sector._id,
+										answerLabel: this.jobPost?.extra_details?.sector?.translations?.[
+											this.currentLang
+										]?.jobPost,
+									}),
+									answer: [`${this.jobPost?.extra_details?.sector?._id || ''}`],
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'functional_area',
+									label: 'man_power_plan.functional_area',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
+									answer: [`${this.jobPost?.extra_details?.functional_area._id || ''}`],
+									options: this.formatDropdownAnswer({
+										condition: !!this.jobPost?.extra_details?.functional_area,
+										answerId: this.jobPost?.extra_details?.functional_area?._id,
+										answerLabel: this.jobPost?.extra_details?.functional_area?.translations?.[
+											this.currentLang
+										]?.jobPost,
+									}),
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
+									},
+								},
+								{
+									key: 'minimum_education',
+									label: 'man_power_plan.minimum_education',
+									answer: [`${this.jobPost?.extra_details?.minimum_education?._id || ''}`],
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+										withDeleted: true,
+									},
+								},
+								{
+									key: 'years_of_experience',
+									label: '',
+									type: 'custom',
+									config: {
+										classes: 'd-flex align-items-end col-lg-4 col-xxl-3',
+									},
+									children: [
+										{
+											key: 'years_of_experience_from',
+											label: 'man_power_plan.years_of_experience',
+											placeholder: 'man_power_plan.from',
+											answer: [`${this.jobPost?.extra_details?.years_of_experience_from || ''}`],
+
+											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+											config: {
+												classes: ' col-lg-6',
+											},
+											validations: {
+												isFloat: true,
+												min: 0,
+											},
+										},
+										{
+											key: 'years_of_experience_to',
+											label: ' ',
+											answer: [`${this.jobPost?.extra_details?.years_of_experience_to || ''}`],
+											placeholder: 'man_power_plan.to',
+											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+											config: {
+												classes: 'col-lg-6',
+											},
+											validations: {
+												isFloat: true,
+												min: 1,
+											},
+											hasVisibilityOption: true,
+										},
+									],
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'experience_level',
+									label: 'man_power_plan.experience_level',
+									answer: [`${this.jobPost?.extra_details?.experience_level?._id || ''}`],
+									options: this.formatDropdownAnswer({
+										condition: !!this.jobPost?.extra_details?.experience_level,
+										answerId: this.jobPost?.extra_details?.experience_level._id,
+										answerLabel: this.jobPost?.extra_details?.experience_level?.translations?.[
+											this.currentLang
+										]?.jobPost,
+									}),
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.EXPERIENCE_LEVELS,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									key: 'monthly_salary_range',
+									label: 'man_power_plan.monthly_salary_range',
+									type: 'custom',
+									config: {
+										classes: 'd-flex align-items-end col-lg-4 col-xxl-3 ',
+									},
+									children: [
+										{
+											key: 'expected_monthly_salary_from',
+											label: 'man_power_plan.monthly_salary_range',
+											placeholder: 'man_power_plan.from',
+											answer: [
+												`${this.jobPost?.extra_details?.expected_monthly_salary_from || ''}`,
+											],
+											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+											validations: {
+												min: 1,
+												isFloat: true,
+											},
+											config: {
+												classes: 'col-lg-6',
+											},
+										},
+										{
+											key: 'expected_monthly_salary_to',
+											label: 'man_power_plan.salary_range_to',
+											placeholder: 'man_power_plan.to',
+											answer: [
+												`${this.jobPost?.extra_details?.expected_monthly_salary_to || ''}`,
+											],
+											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+											validations: {
+												min: 1,
+												isFloat: true,
+											},
+											config: {
+												classes: 'col-lg-6',
+												hideTopLabel: true,
+											},
+										},
+									],
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'salary_currency',
+									label: 'man_power_plan.salary_currency',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
+									answer: [`${this.jobPost?.extra_details?.salary_currency?._id || ''}`],
+									options: this.formatDropdownAnswer({
+										condition: !!this.jobPost?.extra_details?.salary_currency,
+										answerId: this.jobPost?.extra_details?.salary_currency._id,
+										answerLabel:
+											this.jobPost?.extra_details?.salary_currency?.translations?.[
+												this.currentLang
+											]?.jobPost || this.jobPost?.extra_details?.salary_currency?.name,
+									}),
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'joining_date',
+									children: [
+										{
+											key: 'joining_date',
+											label: 'man_power_plan.joining_date',
+											hasVisibilityOption: true,
+											type: INPUT_BUILDER_TYPES.DATE,
+											answer: [`${this.jobPost?.extra_details?.joining_date || new Date()}`],
+											config: {
+												classes: 'col-lg-6',
+											},
+											showWhen: {
+												dependOn: 'specificFieldValue',
+												affectingFieldKeyIs: 'immediately',
+												affectingFieldValueInclude: ['', 'false'],
+											},
+											validations: {
+												min: generateDateObject(new Date()),
+											},
+										},
+										{
+											key: 'immediately',
+											label: 'man_power_plan.immediately',
+											type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+											config: {
+												hideTopLabel: true,
+												classes: 'col-lg-6',
+											},
+										},
+									],
+
+									label: 'man_power_plan.joining_date',
+									type: 'custom',
+									config: {
+										classes: 'd-flex align-items-center col-lg-6',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'skills',
+									label: 'man_power_plan.skills',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.SKILLS,
+									config: {
+										multiple: true,
+										isSearchable: true,
+										classes: 'col-lg-6',
+										withDeleted: true,
+										closeOnSelect: false,
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'languages',
+									label: 'man_power_plan.languages_known',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
+									config: {
+										multiple: true,
+										isSearchable: true,
+										classes: 'col-lg-6',
+										closeOnSelect: false,
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'visa_status',
+									label: 'man_power_plan.visa_status',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.VISA_STATUSES,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'nationalities',
+									label: 'man_power_plan.nationalities',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.NATIONALITIES,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'country_of_residence',
+									label: 'man_power_plan.country_of_residence',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'gender',
+									hasVisibilityOption: true,
+									label: 'man_power_plan.gender',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.GENDERS,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'marital_status',
+									hasVisibilityOption: true,
+									label: 'man_power_plan.marital_status',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'driving_license',
+									label: 'man_power_plan.driving_license',
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+									config: {
+										placeHolder: 'man_power_plan.i_have_driving_license',
+
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+								{
+									hasPermissionToShow: 'isFullDetails',
+
+									key: 'contract_type',
+									label: 'man_power_plan.contract_type',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.CONTRACT_TYPES,
+									config: {
+										classes: 'col-lg-4 col-xxl-3',
+									},
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: () => {},
+					classes: 'col-lg-6',
+					hasPermissionToShow: 'isFullDetails',
+					primaryFieldsGroups: [
+						{
+							title: 'man_power_plan.visible_to_jobseeker',
+							classes: '',
+
+							primaryFields: [
+								// extends dynamic inputs
+								{
+									key: 'visible_to_jobseeker',
+									label: 'man_power_plan.visible_to_jobseeker',
+									value: false,
+									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+									config: {
+										translationsPrefix: 'man_power_plan',
+										hideTopLabel: true,
+										values: [
+											{ value: true, label: 'yes' },
+											{ value: false, label: 'no' },
+										],
+									},
+									validations: {
+										exists: true,
+									},
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: () => {},
+					classes: 'col-lg-6',
+					hasPermissionToShow: 'isFullDetails',
+					primaryFieldsGroups: [
+						{
+							title: 'man_power_plan.internal_hiring',
+							classes: '',
+							hasPermissionToShow: 'internalHiring',
+
+							primaryFields: [
+								// extends dynamic inputs
+								{
+									key: 'internalHiring',
+									label: 'man_power_plan.internalHiring',
+									value: false,
+									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+									answer: ['both'],
+									config: {
+										classes: 'col-12',
+										hideTopLabel: true,
+										translationsPrefix: 'man_power_plan',
+										values: [
+											{
+												value: 'yes',
+												label: 'yes',
+											},
+											{
+												value: 'no',
+												label: 'no',
+											},
+											{
+												value: 'both',
+												label: 'both',
+											},
+										],
+									},
+									validations: {
+										exists: true,
+									},
+								},
+								{
+									key: 'targetedOrgStructures',
+									label: '',
+									placeholder: 'man_power_plan.targeted_org_structures',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									options: [],
+									showWhen: {
+										dependOn: 'specificFieldValue',
+										affectingFieldKeyIs: 'internalHiring',
+										affectingFieldValueInclude: ['yes'],
+									},
+									config: {
+										hideTopLabel: true,
+										multiple: true,
+										classes: 'col-lg-6',
+									},
+									dropdownListApiKey: { apiKey: apiPaths.admin.orgStructure.getAll },
+								},
+								{
+									key: 'convertToBePublicDate',
+									label: '',
+									placeholder: 'man_power_plan.convert_to_be_public_date',
+									type: INPUT_BUILDER_TYPES.DATE,
+									showWhen: {
+										dependOn: 'specificFieldValue',
+										affectingFieldKeyIs: 'internalHiring',
+										affectingFieldValueInclude: ['yes'],
+									},
+									config: { hideTopLabel: true, classes: 'col-lg-6' },
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					hasPermissionToShow: 'isFullDetails',
+					title: 'man_power_plan.application_stages',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							title: '',
+							hasPermissionToShow: undefined,
+
+							primaryFields: [
+								{
+									key: 'stage_template',
+									label: 'man_power_plan.stage_template',
+									hasPermissionToEdit: 'stageTemplate',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									dropdownListApiKey: { apiKey: apiPaths.admin.stagesBuilder.templates.list },
+
+									hasPermissionToShow: 'stage_template',
+									actionChangedKey: 'stageTemplateChanged',
+									validations: {
+										exists: true,
+									},
+									config: {
+										classes: 'col-12',
+									},
+								},
+								{
+									key: 'stages',
+									label: 'man_power_plan.select_the_stages_you_want_to_use',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									hasPermissionToEdit: 'stageTemplate',
+
+									hasPermissionToShow: undefined,
+									validations: {
+										exists: true,
+									},
+									config: {
+										classes: 'col-12',
+										multiple: true,
+										closeOnSelect: false,
+										withCheckboxes: true,
+									},
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'settings.sorting_criteria.sorting_criteria',
+					hasPermissionToShow: 'isFullDetails',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							title: '',
+							hasPermissionToShow: undefined,
+
+							primaryFields: [
+								{
+									hasPermissionToShow: undefined,
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									key: 'similar_job_titles',
+									label: 'settings.sorting_criteria.similar_job_titles',
+									placeholder: 'others.select',
+									options: [],
+									config: {
+										canClearAll: false,
+										isSearchable: true,
+										multiple: true,
+										addTag: true,
+										classes: 'col-lg-6',
+									},
+								},
+								{
+									key: 'similar_majors',
+									label: 'settings.sorting_criteria.similar_majors',
+									placeholder: 'others.select',
+									options: [],
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+
+									hasPermissionToShow: undefined,
+									config: {
+										canClearAll: false,
+										isSearchable: true,
+										multiple: true,
+										addTag: true,
+										classes: 'col-lg-6',
+									},
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'inviews.choose_target_profile',
+					hasPermissionToShow: 'isFullDetails',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							title: '',
+							hasPermissionToShow: undefined,
+
+							primaryFields: [
+								{
+									hasPermissionToShow: undefined,
+									key: `inviews_target_profile${'stage._id'}`,
+									label: ' stage.translations?.[this.language].name || stage.name',
+									answer: [],
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									options: [],
+									config: {
+										classes: 'col-lg-6',
+									},
+								},
+								{
+									hasPermissionToShow: undefined,
+									key: `inviews_language${'stage._id'}`,
+									answer: [],
+									label: 'inviews.interview_language',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									options: [],
+									config: {
+										classes: 'col-lg-6',
+									},
+									validations: {
+										exists: true || '!!this.form?.value?.[`inviews_target_profile${stage._id}`]',
+									},
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'man_power_plan.additional_information',
+					hasPermissionToShow: 'isFullDetails',
+					classes: 'col-lg-6',
+					primaryFieldsGroups: [
+						{
+							title: '',
+							hasPermissionToShow: undefined,
+
+							primaryFields: [
+								{
+									hasPermissionToShow: undefined,
+									key: 'jobseeker_registration_form',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									label: 'man_power_plan.targeted_jobseeker_registration_forms',
+									placeholder: 'others.select',
+									options: [],
+									config: {
+										isSearchable: true,
+										multiple: true,
+										classes: 'col-12',
+									},
+								},
+								{
+									hasPermissionToShow: undefined,
+									key: 'age_group',
+									placeholder: '',
+									label: 'man_power_plan.age_group',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.AGE_GROUPS,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+									validations: {
+										exists: false,
+									},
+									config: {
+										classes: 'col-12',
+									},
+									options: [],
+								},
+								{
+									hasPermissionToShow: undefined,
+									key: 'certificates',
+									placeholder: '',
+									label: 'settings.dropdown_values.certificates',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									dropdown_values_key: DROPDOWN_VALUES.CERTIFICATES,
+									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
+									validations: {
+										exists: false,
+									},
+									config: {
+										multiple: true,
+										classes: 'col-12',
+									},
+									options: [],
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'man_power_plan.requisition_type',
+					hasPermissionToShow: 'isFullDetails',
+					classes: 'col-lg-6',
+					primaryFieldsGroups: [
+						{
+							title: '',
+							hasPermissionToShow: undefined,
+
+							primaryFields: [
+								{
+									hasPermissionToEdit: 'requisitionForm',
+									key: 'requisition_type',
+									label: '',
+									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
+									validations: {
+										exists: false,
+									},
+									config: {
+										classes: 'col-12',
+										hideTopLabel: true,
+										translationsPrefix: 'man_power_plan',
+										values: Object.values(REQUISITION_TYPES).map((requisitionType: string) => {
+											return {
+												value: requisitionType,
+												label: requisitionType,
+											};
+										}),
+									},
+									answer: [`${REQUISITION_TYPES.NEW_VACANCY}`],
+									options: [],
+								},
+								{
+									key: 'number_of_applicants',
+									hasPermissionToEdit: 'requisitionForm',
+									label: '',
+									showWhen: {
+										dependOn: 'specificFieldValue',
+										affectingFieldKeyIs: 'requisition_type',
+										affectingFieldValueInclude: [`${REQUISITION_TYPES.REPLACEMENT}`],
+									},
+									type: INPUT_BUILDER_TYPES.COUNTER,
+									config: {
+										hideTopLabel: true,
+										classes: 'col-12',
+									},
+									validations: {
+										exists: true,
+										min: 1,
+									},
+									answer: ['1'],
+									actionChangedKey: 'numberOfVacanciesChanged',
+								},
+								{
+									key: 'applicants_names',
+									type: 'composite',
+									label: '',
+									config: {
+										classes: 'col-12 ',
+									},
+									children: [
+										{
+											key: 'applicants_names',
+											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+											label: '',
+											showWhen: {
+												dependOn: 'specificFieldValue',
+												affectingFieldKeyIs: 'requisition_type',
+												affectingFieldValueInclude: [`${REQUISITION_TYPES.REPLACEMENT}`],
+											},
+											config: {
+												classes: 'col-lg-6',
+											},
+										},
+									],
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'man_power_plan.job_description',
+					hasPermissionToShow: 'isFullDetails',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							classes: 'col-12',
+
+							hasPermissionToShow: undefined,
+							title: '',
+							primaryFields: [
+								{
+									label: '',
+									key: 'job_description',
+									hasPermissionToShow: undefined,
+
+									type: 'editor',
+									actionChangedKey: 'jobDescriptionChanged',
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'man_power_plan.job_requirements',
+					hasPermissionToShow: 'isFullDetails',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							classes: 'col-12',
+
+							hasPermissionToShow: undefined,
+							title: '',
+							primaryFields: [
+								{
+									label: '',
+									key: 'job_requirements',
+									hasPermissionToShow: undefined,
+
+									type: 'editor',
+									actionChangedKey: 'jobRequirementsChanged',
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'man_power_plan.benefits',
+					hasPermissionToShow: 'benefitsSection',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							classes: 'col-12',
+
+							hasPermissionToShow: undefined,
+							title: '',
+							primaryFields: [
+								{
+									label: '',
+									key: 'job_requirements',
+									hasPermissionToShow: undefined,
+
+									type: 'benefits',
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'man_power_plan.selection_criteria',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							classes: 'col-12',
+
+							hasPermissionToShow: undefined,
+							title: '',
+							primaryFields: [
+								{
+									key: 'applicant_location',
+									label: 'man_power_plan.criteriaApplicantLocation',
+									hasPermissionToShow: undefined,
+									config: {
+										hideTopLabel: true,
+									},
+									showWhen: {
+										dependOn: 'anyFieldValue',
+										affectingFieldKeyIs: 'job_country',
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									key: 'applicant_city',
+									label: 'man_power_plan.criteriaApplicantCity',
+									hasPermissionToShow: undefined,
+									config: {
+										hideTopLabel: true,
+									},
+									showWhen: {
+										dependOn: 'anyFieldValue',
+										affectingFieldKeyIs: 'job_city',
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									key: 'applicant_years_of_experience',
+									label: 'man_power_plan.criteriaYearOfExperience',
+									hasPermissionToShow: undefined,
+									config: {
+										hideTopLabel: true,
+									},
+									showWhen: {
+										dependOn: 'anyFieldValue',
+										affectingFieldKeyIs: 'years_of_experience_from',
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									showWhen: { affectingFieldKeyIs: 'nationalities', dependOn: 'anyFieldValue' },
+									key: 'applicant_nationality',
+									label: 'man_power_plan.criteriaApplicantNationality',
+									config: {
+										hideTopLabel: true,
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									showWhen: {
+										dependOn: 'anyFieldValue',
+										affectingFieldKeyIs: 'experience_level',
+									},
+									key: 'applicant_experience_level',
+									label: 'man_power_plan.criteriaExperienceLevel',
+									config: {
+										hideTopLabel: true,
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									showWhen: { affectingFieldKeyIs: 'gender', dependOn: 'anyFieldValue' },
+									key: 'applicant_gender',
+									label: 'man_power_plan.criteriaGender',
+									config: {
+										hideTopLabel: true,
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									showWhen: {
+										dependOn: 'anyFieldValue',
+										affectingFieldKeyIs: 'languages',
+									},
+									key: 'applicant_language',
+									label: 'man_power_plan.criteriaLanguage',
+									config: {
+										hideTopLabel: true,
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									showWhen: {
+										dependOn: 'anyFieldValue',
+										affectingFieldKeyIs: 'jobseeker_registration_form',
+									},
+									key: 'applicant_jobseeker_registration_form',
+									label: 'man_power_plan.criteriaJobseekerRegistrationForm',
+									config: {
+										hideTopLabel: true,
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'age_group' },
+									key: 'applicant_age_group',
+									label: 'man_power_plan.criteriaAgeGroup',
+									config: {
+										hideTopLabel: true,
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'minimum_education' },
+									key: 'applicant_minimum_education',
+									label: 'man_power_plan.criteriaEducationLevel',
+									config: {
+										hideTopLabel: true,
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+								{
+									showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'sector' },
+									label: 'man_power_plan.criteriaSector',
+
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+									key: 'applicant_sector',
+									config: {
+										hideTopLabel: true,
+									},
+								},
+								{
+									key: 'applicant_function_area',
+									label: 'man_power_plan.criteriaFunctionArea',
+									config: {
+										hideTopLabel: true,
+									},
+									showWhen: {
+										dependOn: 'anyFieldValue',
+										affectingFieldKeyIs: 'functional_area',
+									},
+									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+								},
+							],
+						},
+					],
+				},
+				{
+					hasPermission: false,
+					title: 'man_power_plan.extra_fields',
+					hasPermissionToShow: 'isFullDetails',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							title: '',
+							hasPermissionToShow: undefined,
+
+							dynamicFieldsApi: {
+								apiKey: apiPaths.admin.jobExtraFields.getAll,
+								params: { limit: '100' },
+							},
+							primaryFields: [],
+						},
+					],
+				},
+			],
+		};
+		return this.mz;
+	}
+
+	formatDropdownAnswer({
+		condition,
+		answerId,
+		answerLabel,
+	}: {
+		condition: boolean;
+		answerId?: string;
+		answerLabel?: string;
+	}): Option[] | [] {
+		return condition ? [{ _id: answerId || '', option: answerLabel || '' }] : [];
 	}
 }

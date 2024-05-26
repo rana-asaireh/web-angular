@@ -203,18 +203,16 @@ export class DropdownComponent implements OnInit, OnChanges {
 		}
 
 		if (this.dropdownOptions.length) {
-			console.log(this.dropdownOptions);
+			console.log(this.input.key, this.dropdownOptions);
 
-			this.input.options = this.dropdownOptions.map(
-				(dropdown: { _id: string; option: string; disabled?: boolean }, index) => {
-					return {
-						id: index,
-						value: dropdown.option,
-						key: dropdown?._id,
-						disabled: dropdown?.disabled,
-					};
-				},
-			);
+			this.input.options = this.dropdownOptions.map((dropdown: { [key: string]: string }, index) => {
+				return {
+					id: index,
+					value: dropdown.option || dropdown.value,
+					key: dropdown?._id || dropdown?.key,
+					disabled: dropdown?.disabled,
+				};
+			});
 			this.input = { ...this.input };
 		}
 		if (this.disabled !== undefined) {

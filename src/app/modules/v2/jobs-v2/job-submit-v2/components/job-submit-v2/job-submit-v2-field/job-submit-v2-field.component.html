@@ -14,10 +14,13 @@
 	[dropdownOptions]="schema.options || []"
 	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
 	class="w-100"
-	*ngIf="!schema.showAs || schema.showAs === 'info'"
+	*ngIf="!schema.showAs || schema.showAs === 'input'"
 	[ngClass]="schema.fieldClasses || []"
 	(inputIncremented)="actionChanged($event, 'inputIncremented')"
 	(inputDecremented)="actionChanged($event, 'inputDecremented')"
 >
 </hyr-dynamic-input-painter>
-{{ schema.showAs }}
+{{ schema | json }}
+<ng-container *ngIf="schema.showAs === 'info'">
+	<div class="d-flex flex-wrap"></div>
+</ng-container>
