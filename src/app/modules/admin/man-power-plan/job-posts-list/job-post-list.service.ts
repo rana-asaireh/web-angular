@@ -427,7 +427,7 @@ export class JobPostListService {
 					action.key === JOB_POST_ITEM_ACTIONS.GENERATE_REPORT
 				);
 			});
-		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED) {
+		} else if (status === JOB_STATUS.PUBLISHED_EXPIRED || status === JOB_STATUS.PUBLISHED_CLOSED) {
 			// close, cancel, open, details
 			return actionsBasedOnRole.filter(action => {
 				return (
