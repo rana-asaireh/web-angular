@@ -34,9 +34,7 @@ export class AppComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		if (this.currentUserService.isCurrentUserLoggedIn()) {
-			this.currentUserService.addGtmToDomAndAddUserDataToDataLayer();
-		}
+		this.currentUserService.addGtmToDomAndAddUserDataToDataLayer();
 		this.getWebsiteSettings();
 		this.loadRecpatchScript();
 		this.loadModalDefaultConfig();

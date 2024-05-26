@@ -571,9 +571,11 @@ export class CurrentUserService {
 
 	addGtmToDomAndAddUserDataToDataLayer(): void {
 		this.gtmService.addGtmToDom().then(() => {
-			this.pushDataLayer({
-				event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
-			});
+			if (this.isCurrentUserLoggedIn()) {
+				this.pushDataLayer({
+					event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
+				});
+			}
 		});
 	}
 
