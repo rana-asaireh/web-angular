@@ -398,6 +398,9 @@ export class JobSubmitV2Service {
 			benefitsSection: () => {
 				return this.suggestedJob !== JOB_SUGGESTION_ACTION.SUGGEST_JOB && this.isFullDetails;
 			},
+			contractType: () => {
+				return this.isFullDetails && this.websiteSettings.enable_contract_type;
+			},
 		},
 
 		actionHandler: {
@@ -1246,6 +1249,7 @@ export class JobSubmitV2Service {
 									key: 'skills',
 									label: 'man_power_plan.skills',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									answer: this.jobPost?.preferable?.skills?.map(skill => skill._id || '') || [''],
 									dropdown_values_key: DROPDOWN_VALUES.SKILLS,
 									config: {
 										multiple: true,
@@ -1260,6 +1264,9 @@ export class JobSubmitV2Service {
 
 									key: 'languages',
 									label: 'man_power_plan.languages_known',
+									answer: this.jobPost?.preferable?.languages?.map(
+										language => language._id || '',
+									) || [''],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.LANGUAGES,
 									config: {
@@ -1275,6 +1282,7 @@ export class JobSubmitV2Service {
 									key: 'visa_status',
 									label: 'man_power_plan.visa_status',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									answer: [`${this.jobPost?.preferable?.visa_status?._id || ''}`],
 									dropdown_values_key: DROPDOWN_VALUES.VISA_STATUSES,
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
@@ -1286,9 +1294,18 @@ export class JobSubmitV2Service {
 									key: 'nationalities',
 									label: 'man_power_plan.nationalities',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
+									answer: [
+										`${
+											this.jobPost?.preferable?.nationalities?.map(
+												nationality => nationality._id,
+											) || ''
+										}`,
+									],
 									dropdown_values_key: DROPDOWN_VALUES.NATIONALITIES,
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
+										multiple: true,
+										closeOnSelect: false,
 									},
 								},
 								{
@@ -1308,6 +1325,7 @@ export class JobSubmitV2Service {
 									key: 'gender',
 									hasVisibilityOption: true,
 									label: 'man_power_plan.gender',
+									answer: [`${this.jobPost?.preferable?.gender?._id || ''}`],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.GENDERS,
 									config: {
@@ -1320,6 +1338,14 @@ export class JobSubmitV2Service {
 									key: 'marital_status',
 									hasVisibilityOption: true,
 									label: 'man_power_plan.marital_status',
+									answer: [
+										`${
+											this.jobPost?.preferable?.marital_status?.translations?.[this.currentLang]
+												?.job_post ||
+											this.jobPost?.preferable?.marital_status?.name ||
+											''
+										}`,
+									],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.MARITAL_STATUSES,
 									config: {
@@ -1332,6 +1358,7 @@ export class JobSubmitV2Service {
 									key: 'driving_license',
 									label: 'man_power_plan.driving_license',
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+									value: this.jobPost?.preferable?.driving_license || false,
 									config: {
 										placeHolder: 'man_power_plan.i_have_driving_license',
 
@@ -1339,8 +1366,7 @@ export class JobSubmitV2Service {
 									},
 								},
 								{
-									hasPermissionToShow: 'isFullDetails',
-
+									hasPermissionToShow: 'contractType',
 									key: 'contract_type',
 									label: 'man_power_plan.contract_type',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
