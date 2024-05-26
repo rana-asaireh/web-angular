@@ -229,31 +229,31 @@ export class JobSubmitV2Service {
 					});
 				}
 
-				if (!this.recruiterList?.length) {
-					this.utils
-						.loadDropdownListOptions({
-							apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.RECRUITER}`,
-							params: { status: 'active' },
-						})
-						.subscribe((recruiters: Option[]) => {
-							this.recruiterList = recruiters;
-							this.loadOrgDependantSectionFields({
-								sectionKey: SECTION_KEYS.RECRUITERS,
-								options: recruiters,
-								prefix: ORG_STRUCTURE_PREFIX.RECRUITERS,
-								actionChangedKey: 'recruiterDropdownChanged',
-								showAs: this.canEditRecruiters ? 'input' : 'info',
-							});
-						});
-				} else {
-					this.loadOrgDependantSectionFields({
-						sectionKey: SECTION_KEYS.RECRUITERS,
-						options: this.recruiterList,
-						prefix: ORG_STRUCTURE_PREFIX.RECRUITERS,
-						actionChangedKey: 'recruiterDropdownChanged',
-						showAs: this.canEditRecruiters ? 'input' : 'info',
-					});
-				}
+				// if (!this.recruiterList?.length) {
+				// 	this.utils
+				// 		.loadDropdownListOptions({
+				// 			apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.RECRUITER}`,
+				// 			params: { status: 'active' },
+				// 		})
+				// 		.subscribe((recruiters: Option[]) => {
+				// 			this.recruiterList = recruiters;
+				// 			this.loadOrgDependantSectionFields({
+				// 				sectionKey: SECTION_KEYS.RECRUITERS,
+				// 				options: recruiters,
+				// 				prefix: ORG_STRUCTURE_PREFIX.RECRUITERS,
+				// 				actionChangedKey: 'recruiterDropdownChanged',
+				// 				showAs: this.canEditRecruiters ? 'input' : 'info',
+				// 			});
+				// 		});
+				// } else {
+				// 	this.loadOrgDependantSectionFields({
+				// 		sectionKey: SECTION_KEYS.RECRUITERS,
+				// 		options: this.recruiterList,
+				// 		prefix: ORG_STRUCTURE_PREFIX.RECRUITERS,
+				// 		actionChangedKey: 'recruiterDropdownChanged',
+				// 		showAs: this.canEditRecruiters ? 'input' : 'info',
+				// 	});
+				// }
 			},
 			orgStructureUnit: ({ $event, form }: { $event: any; form: FormGroup }) => {
 				const index = this.orgStructureLevels?.findIndex(orgLevel => {
@@ -882,8 +882,33 @@ export class JobSubmitV2Service {
 							classes: '',
 							key: SECTION_KEYS.RECRUITERS,
 							hasPermissionToShow: 'isFullDetails',
-
-							primaryFields: [],
+							primaryFields: [
+								{
+									key: 'recruiters',
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									label: '',
+									answer: this.jobPost?.basic_details?.recruiters?.map(recruiter => {
+										return recruiter._id;
+									}),
+									options:
+										this.jobPost?.basic_details?.recruiters?.map(recruiter => {
+											return {
+												_id: recruiter._id,
+												option: recruiter.full_name,
+											};
+										}) || [],
+									config: {
+										hideTopLabel: true,
+										multiple: true,
+										isSearchable: true,
+										classes: 'col-lg-6',
+									},
+									dropdownListApiKey: {
+										apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.RECRUITER}`,
+										params: { status: 'active' },
+									},
+								},
+							],
 							showWhen: {
 								dependOn: 'anyFieldValue',
 								affectingFieldKeyIs: 'org_structure',
