@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
 import { FormGroup } from '@angular/forms';
-import { CheckIfFieldIsShownType, JobSubmitSchema, ShowWhen } from '@shared/models/job-submit.model';
+import { CheckIfFieldIsShownType, JobSubmitField, JobSubmitSchema, ShowWhen } from '@shared/models/job-submit.model';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
@@ -79,5 +79,10 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		this.jobSubmitServiceV2.mz = undefined;
 		this.jobSubmitServiceV2.jobPost = undefined;
 		this.jobSubmitSchema = undefined;
+	}
+	actionChanged({ $event, schema }: { $event: any; schema: JobSubmitField }): void {
+		if (schema.actionChangedKey && this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]) {
+			this.jobSubmitServiceV2?.utils?.actionChanged?.[schema.actionChangedKey]({ $event, form: this.form });
+		}
 	}
 }

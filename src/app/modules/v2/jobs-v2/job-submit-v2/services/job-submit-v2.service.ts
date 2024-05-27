@@ -1,5 +1,11 @@
 import { Injectable } from '@angular/core';
-import { DROPDOWN_VALUES, DROPDOWN_VALUES_SECTION_TYPES, INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
+import {
+	DOC_EXTENSIONS,
+	DROPDOWN_VALUES,
+	DROPDOWN_VALUES_SECTION_TYPES,
+	INPUT_BUILDER_TYPES,
+	PDF_EXTENSIONS,
+} from '@shared/constants/inputs';
 import {
 	CheckIfFieldIsShownType,
 	JobSubmitField,
@@ -36,6 +42,8 @@ import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { FieldsTranslations, JobPostGETModel } from '@shared/models/job-post.model';
 import { SelectedInviewsData } from '@shared/models/inviews.model';
 import { City } from '@shared/models/countries-and-cities.model';
+import { NAME_REGEX } from '@shared/constants/regex';
+import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 @Injectable({
 	providedIn: 'root',
 })
@@ -80,10 +88,15 @@ export class JobSubmitV2Service {
 		private currentUserService: CurrentUserService,
 		private websiteSettingsService: WebsiteSettingsService,
 		private fb: FormBuilder,
+		private dictionaryLanguagesService: DictionaryLanguagesService,
 	) {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isFullDetails = false;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe(data => {
+			this.defaultLanguage = data.abbreviation.toUpperCase();
+			this.selectedLanguage = data.abbreviation.toUpperCase();
+		});
 	}
 	initPermissions(): void {
 		const isSuperAdminOrIsSiteEmployer =
@@ -378,6 +391,10 @@ export class JobSubmitV2Service {
 						  });
 				}
 			},
+			languagesChanged: $event => {
+				this.selectedLanguage = $event.$event;
+				console.log(this.selectedLanguage);
+			},
 		},
 		hasPermissionHandler: {
 			isFullDetails: (): boolean => {
@@ -428,10 +445,19 @@ export class JobSubmitV2Service {
 				const formArrayControls = {};
 
 				schema?.children?.forEach(child => {
-					formArrayControls[child.key] = [
-						child.answer?.[0] || '',
-						child.validations?.exists ? Validators.required : '',
-					];
+					if (child.children?.length) {
+						child.children.forEach(subChild => {
+							formArrayControls[subChild.key] = [
+								subChild.answer?.[0] || '',
+								subChild.validations?.exists ? Validators.required : '',
+							];
+						});
+					} else {
+						formArrayControls[child.key] = [
+							child.answer?.[0] || '',
+							child.validations?.exists ? Validators.required : '',
+						];
+					}
 				});
 
 				form.push(this.fb.group(formArrayControls));
@@ -651,14 +677,21 @@ export class JobSubmitV2Service {
 
 	loadSchema(): JobSubmitSchema {
 		this.mz = {
-			// language: () => {
-			// },// default language
+			languages: {
+				key: 'languages',
+				type: 'languages',
+				label: '',
+				config: {
+					classes: 'bg-primary-5 col-12 mb-3 py-3 d-flex px-0',
+				},
+				actionChangedKey: 'languagesChanged',
+			},
+
 			mainSection: [
 				{
 					title: 'Job Information',
 					classes: 'col-12',
 					style: '',
-					hasPermission: () => {},
 					primaryFieldsGroups: [
 						{
 							title: '',
@@ -666,9 +699,8 @@ export class JobSubmitV2Service {
 
 							primaryFields: [
 								// extends dynamic inputs
-								{
-									hasPermissionToShow: 'isFullDetails',
 
+								{
 									config: {
 										hideTopLabel: false,
 										classes: 'col-lg-4 col-xxl-3',
@@ -1421,7 +1453,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: () => {},
 					classes: 'col-lg-6',
 					hasPermissionToShow: 'isFullDetails',
 					primaryFieldsGroups: [
@@ -1453,7 +1484,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: () => {},
 					classes: 'col-lg-6',
 					hasPermissionToShow: 'isFullDetails',
 					primaryFieldsGroups: [
@@ -1528,7 +1558,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					hasPermissionToShow: 'isFullDetails',
 					title: 'man_power_plan.application_stages',
 					classes: 'col-12',
@@ -1583,7 +1612,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					title: 'settings.sorting_criteria.sorting_criteria',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-12',
@@ -1629,7 +1657,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					title: 'inviews.choose_target_profile',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-12',
@@ -1669,7 +1696,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					title: 'man_power_plan.additional_information',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-lg-6',
@@ -1732,7 +1758,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					title: 'man_power_plan.requisition_type',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-lg-6',
@@ -1791,6 +1816,8 @@ export class JobSubmitV2Service {
 									label: '',
 									config: {
 										classes: 'd-flex flex-wrap col-12 row-gap-2',
+										hideAddMoreButton: true,
+										ignoreBorderBetweenCompositeFields: true,
 									},
 									children: [
 										{
@@ -1816,7 +1843,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					title: 'man_power_plan.job_description',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-12',
@@ -1840,7 +1866,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					title: 'man_power_plan.job_requirements',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-12',
@@ -1864,7 +1889,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					title: 'man_power_plan.benefits',
 					hasPermissionToShow: 'benefitsSection',
 					classes: 'col-12',
@@ -1877,7 +1901,7 @@ export class JobSubmitV2Service {
 							primaryFields: [
 								{
 									label: '',
-									key: 'job_requirements',
+									key: 'benefits',
 									hasPermissionToShow: undefined,
 
 									type: 'benefits',
@@ -1887,7 +1911,6 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
 					title: 'man_power_plan.selection_criteria',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-12',
@@ -2047,15 +2070,107 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					hasPermission: false,
+					title: 'man_power_plan.add_nominee',
+					hasPermissionToShow: 'isFullDetails',
+					classes: 'col-12',
+					primaryFieldsGroups: [
+						{
+							primaryFields: [
+								{
+									key: 'nominee',
+									type: 'composite',
+									label: '',
+									config: {
+										classes: 'd-flex flex-wrap col-12',
+									},
+									children: [
+										{
+											key: 'test',
+											type: 'composite',
+											label: '',
+											config: {
+												classes: 'col-lg-6 d-flex flex-wrap px-0 fit-height-content row-gap-2',
+											},
+											children: [
+												{
+													key: 'first_name',
+													value: '',
+													type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+													label: 'man_power_plan.first_name',
+													validations: {
+														exists: true,
+														min: 2,
+														max: 50,
+														pattern: NAME_REGEX,
+													},
+													config: {
+														classes: 'col-lg-6 px-0 ',
+													},
+												},
+												{
+													key: 'last_name',
+													type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+													value: '',
+													label: 'man_power_plan.last_name',
+													validations: {
+														exists: true,
+														min: 2,
+														max: 50,
+														pattern: NAME_REGEX,
+													},
+													config: {
+														classes: 'col-lg-6 px-0 ',
+													},
+												},
+												{
+													key: 'email',
+													type: INPUT_BUILDER_TYPES.TEXT_INPUT,
+													label: 'man_power_plan.email',
+													validations: { exists: true, isEmail: true },
+													config: {
+														classes: 'col-lg-6 px-0 ',
+													},
+												},
+												{
+													key: 'phone_number',
+													type: INPUT_BUILDER_TYPES.PHONE,
+													label: 'man_power_plan.phone_number_v1',
+													value: '',
+													validations: { exists: true },
+													config: {
+														classes: 'col-lg-6 px-0 ',
+													},
+												},
+											],
+										},
+										{
+											key: 'cv',
+											label: 'man_power_plan.upload_cv',
+											value: '',
+											config: {
+												hideTopLabel: true,
+												accept: '.pdf,.doc,.docx',
+												extensions: [...PDF_EXTENSIONS, ...DOC_EXTENSIONS],
+												icon: 'ri-file-pdf-line',
+												classes: 'text-primary col-lg-6',
+												mainHint: 'man_power_plan.upload_cv',
+												fileMaxSize: '3',
+												showPreviewContainer: true,
+											},
+											type: INPUT_BUILDER_TYPES.UPLOAD,
+										},
+									],
+								},
+							],
+						},
+					],
+				},
+				{
 					title: 'man_power_plan.extra_fields',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-12',
 					primaryFieldsGroups: [
 						{
-							title: '',
-							hasPermissionToShow: undefined,
-
 							dynamicFieldsApi: {
 								apiKey: apiPaths.admin.jobExtraFields.getAll,
 								params: { limit: '100' },
@@ -2079,5 +2194,22 @@ export class JobSubmitV2Service {
 		answerLabel?: string;
 	}): Option[] | [] {
 		return condition ? [{ _id: answerId || '', option: answerLabel || '' }] : [];
+	}
+
+	hideFieldsOnLanguageChange({ key }: { key: string }): boolean {
+		// console.log('defaultLanguage',this.defaultLanguage)
+		// console.log('selectedLanguage',this.selectedLanguage)
+		return (
+			this.selectedLanguage !== this.defaultLanguage &&
+			!['title', 'job_requirements', 'job_description'].includes(key)
+		);
+	}
+	hideSectionOnLanguageChange({ schema }: { schema: PrimaryFieldsGroups }): boolean {
+		const bool = schema.primaryFields.map(jobSubmitFields => {
+			return this.hideFieldsOnLanguageChange({ key: jobSubmitFields.key });
+		});
+		return bool.every(bo => {
+			return bo;
+		});
 	}
 }

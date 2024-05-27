@@ -4,6 +4,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 export interface JobSubmitSchema {
+	languages: JobSubmitField;
 	mainSection: JobSubmitPrimarySection[];
 }
 
@@ -23,7 +24,6 @@ export interface JobSubmitPrimarySection {
 	title?: string;
 	classes?: string;
 	style?: string;
-	hasPermission: unknown;
 	hasPermissionToShow?: string;
 	primaryFieldsGroups: PrimaryFieldsGroups[];
 }

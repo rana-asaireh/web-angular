@@ -4,9 +4,9 @@
 </p>
 <div class="d-flex flex-wrap flex-grow-all-children no-gutters mx-n2 row-gap-2">
 	<ng-container *ngFor="let schema of fieldGroup.primaryFields">
-		<ng-container *ngIf="schema && !['editor', 'benefits', 'composite'].includes(schema.type)">
+		<ng-container *ngIf="schema && !['editor', 'benefits', 'composite', 'languages'].includes(schema.type)">
 			<hyr-job-submit-v2-field
-				[ngClass]="schema.config?.classes ?? []"
+				[ngClass]="[schema.config?.classes??'',this.jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 				class="px-2"
 				[schema]="schema"
 				[form]="form"
@@ -15,12 +15,13 @@
 				showWhenObject:schema.showWhen,
 				websiteSettings,
 				form
-			})"
+			}) "
 			></hyr-job-submit-v2-field>
+			<!-- {{schema.key}} -->
 			<div [ngClass]="schema.config?.classes ?? []" *ngIf="schema.children?.length">
 				<ng-container *ngFor="let childSchema of schema.children">
 					<hyr-job-submit-v2-field
-						[ngClass]="childSchema.config?.classes ?? []"
+						[ngClass]="[childSchema.config?.classes??'',this.jobSubmitServiceV2.hideFieldsOnLanguageChange({key:childSchema.key})?'d-none':'']"
 						class="px-2"
 						[schema]="childSchema"
 						[form]="form"
@@ -34,17 +35,23 @@
 				</ng-container>
 			</div>
 		</ng-container>
+
 		<ng-container *ngIf="schema.type === 'editor'">
 			<!--            [isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"-->
 			<hyr-editor
 				class="w-100"
+				[ngClass]="[schema.config?.classes??'',this.jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 				[editorConfig]="jobSubmitServiceV2.editorConfig"
 				[editorData]="(jobSubmitServiceV2?.[schema.key] && jobSubmitServiceV2?.[schema.key]?.value) || ''"
-				(changed)="dropdownChanged({$event,schema})"
+				(changed)="actionChanged({$event,schema})"
 			>
 			</hyr-editor>
 		</ng-container>
-		<hyr-job-submit-benefits-list-v2 *ngIf="schema.type === 'benefits'" [form]="form">
+		<hyr-job-submit-benefits-list-v2
+			*ngIf="schema.type === 'benefits'"
+			[form]="form"
+			[ngClass]="[this.jobSubmitServiceV2.hideFieldsOnLanguageChange({ key: schema.key }) ? 'd-none' : '']"
+		>
 		</hyr-job-submit-benefits-list-v2>
 		<hyr-job-submit-v2-composite
 			*ngIf="schema.type === 'composite'"
@@ -52,7 +59,7 @@
 			[schema]="schema"
 			[form]="form"
 			[websiteSettings]="websiteSettings"
-			[ngClass]="schema.config?.classes ?? []"
+			[ngClass]="[schema.config?.classes??'',this.jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 		></hyr-job-submit-v2-composite>
 	</ng-container>
 </div>

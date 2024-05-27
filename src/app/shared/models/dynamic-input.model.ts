@@ -130,6 +130,8 @@ export interface DynamicInputConfigs {
 	custom_error_msg?: string[];
 	isWithCancelSelectedItemConfirmation?: boolean;
 	placeHolder?: string;
+	hideAddMoreButton?: boolean;
+	ignoreBorderBetweenCompositeFields?: boolean;
 }
 
 export interface Validations {

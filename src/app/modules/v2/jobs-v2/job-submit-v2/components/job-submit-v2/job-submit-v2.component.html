@@ -1,9 +1,10 @@
-<div class="d-flex flex-wrap row-gap-2 text-left no-gutters mx-n2">
-	<ng-container *ngFor="let mainSection of jobSubmitSchema?.mainSection">
+<div class="d-flex flex-wrap row-gap-2 text-left no-gutters mx-n2" *ngIf="jobSubmitSchema">
+	<ng-container *ngFor="let mainSection of jobSubmitSchema?.mainSection; let first = first">
 		<hyr-primary-card-wrapper
 			[showHeader]="!!mainSection.title?.length"
 			[ngClass]="mainSection.classes ?? []"
 			[withH100]="true"
+			[withPadding]="false"
 			*ngIf="checkIfSectionShown({ permissionHandlerKey: mainSection.hasPermissionToShow })"
 			class="px-2"
 		>
@@ -11,15 +12,30 @@
 				<span class="font-weight-bold" *ngIf="mainSection.title">{{ mainSection.title | translate }}</span>
 			</ng-template>
 			<ng-template #itemTemplate>
-				<ng-container *ngFor="let fieldGroup of mainSection.primaryFieldsGroups; let first = first">
-					<hyr-job-submit-v2-field-group
-						[fieldGroup]="fieldGroup"
-						[form]="form"
-						*ngIf="checkIfFieldShown({showWhenObject:fieldGroup.showWhen,websiteSettings,form,permissionHandlerKey:fieldGroup.hasPermissionToShow})"
-						[first]="first"
-					>
-					</hyr-job-submit-v2-field-group>
+				<ng-container *ngIf="first">
+					<hyr-languages-tabs
+						[ngClass]="jobSubmitSchema?.languages?.config?.classes ?? []"
+						*ngIf="jobSubmitSchema?.languages?.type === 'languages'"
+						[selectedLanguage]="'EN'"
+						(changeLanguage)="actionChanged({$event,schema:jobSubmitSchema.languages})"
+					></hyr-languages-tabs>
 				</ng-container>
+				<div class="p-3">
+					<ng-container *ngFor="let fieldGroup of mainSection.primaryFieldsGroups; let first = first">
+						<hyr-job-submit-v2-field-group
+							[fieldGroup]="fieldGroup"
+							[form]="form"
+							*ngIf="checkIfFieldShown({showWhenObject:fieldGroup.showWhen,websiteSettings,form,permissionHandlerKey:fieldGroup.hasPermissionToShow})"
+							[first]="first"
+							[ngClass]="[
+								this.jobSubmitServiceV2.hideSectionOnLanguageChange({ schema: fieldGroup })
+									? 'd-none'
+									: ''
+							]"
+						>
+						</hyr-job-submit-v2-field-group>
+					</ng-container>
+				</div>
 			</ng-template>
 		</hyr-primary-card-wrapper>
 	</ng-container>
