@@ -25,7 +25,7 @@ import { DashboardModalComponent } from '@shared/components/dashboard-modal/dash
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { AgePipe } from '@shared/pipes/age.pipe';
 import { DecimalPipe, formatDate } from '@angular/common';
-import { NUMBER_ROUND_2_DIGITS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
+import { NUMBER_ROUND_2_DIGITS, STATUS, TOAST_DEFAULT_DELAY } from '@shared/constants/general';
 import { ElasticResponse, Hit } from '@shared/models/elastic.model';
 import { downloadFile } from '@shared/utilities/download-file';
 import { DropdownItem } from '@shared/models/dropdown-list-item.model';
@@ -311,7 +311,7 @@ export class DashboardService {
 	}): Observable<DashboardRejectedOffersList> {
 		return this.http
 			.get<DashboardRejectedOffersList>(`${apiPaths.dashboard.getRjectedOffers}?${dashboardFilterQueryString}`, {
-				params,
+				params: { ...params, offer_status: STATUS.REJECTED },
 			})
 			.pipe(
 				map(data => {
@@ -330,6 +330,9 @@ export class DashboardService {
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
 		modal.componentInstance.path = apiPaths.dashboard.exportRjectedOffersToExcel;
+		modal.componentInstance.defaultParams = {
+			offer_status: STATUS.REJECTED,
+		};
 
 		modal.componentInstance.inputsFilterSchema = [
 			{
