@@ -780,6 +780,8 @@
         "certifications_delete": "حذف الشهادات",
         "candidate": "المرشح",
         "candidate_convert": "تحويل المرشح",
+        "Candidate_edit_details": "تعديل تفاصيل المرشح الداخلي",
+        "Candidate_view_details": "عرض تفاصيل المرشح الداخلي",
         "visaManagement_suitable_visa": "التأشيرة المناسبة من إدارة التأشيرات",
         "jobPost_suggested_candidates": "المرشحون المقترحون لإعلان الوظيفة",
         "jobPost_analytics": "تحليلات إعلان الوظيفة",

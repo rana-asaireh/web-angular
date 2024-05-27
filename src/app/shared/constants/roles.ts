@@ -261,6 +261,8 @@ export const ADMIN_ROLES = {
 	REGISTRATION_FORM_FIELD_DELETE: 'formField_delete',
 	REGISTRATION_FORM_FIELD_LIST: 'formField_list',
 	INTERNAL_DATABASE_CONVERT: 'candidate_convert',
+	INTERNAL_DATABASE_EDIT_DETAILS: 'candidate_edit_details',
+	INTERNAL_DATABASE_VIEW_DETAILS: 'candidate_view_details',
 	DYNAMIC_DOCUMENT_LIST: 'dynamicDocuments_list',
 	DYNAMIC_DOCUMENT_CREATE: 'dynamicDocuments_create',
 	DYNAMIC_DOCUMENT_UPDATE: 'dynamicDocuments_update',
