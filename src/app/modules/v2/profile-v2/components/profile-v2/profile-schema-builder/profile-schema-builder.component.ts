@@ -35,11 +35,10 @@ export class ProfileSchemaBuilderComponent implements OnChanges {
 
 	ngOnChanges(): void {
 		if (this.schemas && this.fields) {
-			this.initSchemaFields();
-
 			if (this.customSection.length) {
 				this.addCustomSection();
 			}
+			this.initSchemaFields();
 		}
 	}
 
