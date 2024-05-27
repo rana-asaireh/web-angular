@@ -220,7 +220,9 @@ export class CurrentUserService {
 			this.updatedCurrentUser(JSON.parse(sessionStorage.getItem('user') as any));
 		}
 		this.profilePictureObservable.next(userData.user?.profile_picture);
-		this.addGtmToDomAndAddUserDataToDataLayer();
+		this.pushDataLayer({
+			event: GOOGLE_TAGS_EVENTS.USER_LOGIN,
+		});
 	}
 
 	// clear user data and session from localStorage
@@ -288,7 +290,7 @@ export class CurrentUserService {
 	}
 
 	// remove user data from storage
-	removeUserData({
+	handleUserLoggingOut({
 		isLogoutClick = true,
 		withReload = true,
 	}: {
@@ -300,13 +302,17 @@ export class CurrentUserService {
 				event: GOOGLE_TAGS_EVENTS.USER_LOGOUT,
 			});
 		}
-		this.localStorageService.removeLocalStorageItem('user');
-		this.localStorageService.removeSessionStorageItem('user');
-		localStorage.removeItem('lastActivityTime');
+		this.removeUserDataFromLocalStorage();
 		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
 		if (withReload) {
 			window.location.reload();
 		}
+	}
+
+	removeUserDataFromLocalStorage() {
+		this.localStorageService.removeLocalStorageItem('user');
+		this.localStorageService.removeSessionStorageItem('user');
+		localStorage.removeItem('lastActivityTime');
 	}
 
 	getAvailableLanguages(): Observable<any> {

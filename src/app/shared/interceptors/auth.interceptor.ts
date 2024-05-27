@@ -58,7 +58,7 @@ export class AuthInterceptor implements HttpInterceptor {
 	}
 	private logoutAndRedirect(err: HttpErrorResponse): Observable<HttpEvent<any>> {
 		if (this.currentUserService?.isCurrentUserLoggedIn()) {
-			this.currentUserService.removeUserData({ isLogoutClick: false });
+			this.currentUserService.handleUserLoggingOut({ isLogoutClick: false });
 		}
 		return throwError(err);
 	}

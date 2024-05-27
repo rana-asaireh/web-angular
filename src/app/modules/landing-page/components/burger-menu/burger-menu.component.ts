@@ -60,7 +60,7 @@ export class BurgerMenuComponent implements OnInit {
 	}
 
 	logout(): void {
-		this.currentUserService.removeUserData({});
+		this.currentUserService.handleUserLoggingOut({});
 		this.socketService?.disconnectSocket();
 	}
 
