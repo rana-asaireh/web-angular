@@ -1488,6 +1488,7 @@
         "number_of_questions":"No. of Questions"
     },
     "form_builder": {
+        "confirmation_body_for_sensitive_data" : "Are you sure you want to convert this data to sensitive?",
         "is_sensitive_data": "Sensitive Data",
         "career_fair":"Career Fair",
         "today":"Today",
