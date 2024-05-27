@@ -1176,6 +1176,7 @@
             "city": "مدينة",
             "candidate_nationality": "جنسية المرشح",
             "organization_structure": "الهيكل التنظيمي",
+            "name": "الاسم",
             "add_benefits_list_key": "أضف قائمة المزايا",
             "benefits_list": "قائمة المزايا والخصومات",
             "add_new_benefit": "أضف مزايا/ خصومات",
