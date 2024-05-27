@@ -48,7 +48,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() customizedRequiredFieldsValidations: { [key: string]: boolean } = {};
 
 	schemas: InputBase<string>[] = [];
-
+	applyCvCustomizationValidation = false;
 	fileUploadInputs: FileUpload[] = [
 		new FileUpload({
 			key: 'profile_picture',
@@ -104,6 +104,11 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		this.applyCvCustomizationValidation = !(
+			this.websiteSettings.apply_new_agency_work_flow &&
+			this.isAgency &&
+			!this.candidateId
+		);
 		this.generateInputsSchemas();
 		this.attachValidationToInputs();
 		this.initializeForm();
@@ -329,11 +334,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 		];
 	}
 	attachValidationToInputs(): void {
-		const applyCvCustomizationValidation = !(
-			this.websiteSettings.apply_new_agency_work_flow &&
-			this.isAgency &&
-			!this.candidateId
-		);
 		this.schemas.forEach((schema: InputBase<string>) => {
 			const isFieldHidden = this.websiteSettingsService.isHiddenField(schema.key);
 			const isCustomizedValidationRequired = this.customizedRequiredFieldsValidations[schema.key];
@@ -342,12 +342,12 @@ export class UploadCvSubmitFormComponent implements OnInit {
 				...schema?.validation,
 				required: isFieldHidden
 					? false
-					: applyCvCustomizationValidation
+					: this.applyCvCustomizationValidation
 					? isCustomizedValidationRequired
 					: isSchemaValidationRequired,
 			};
 		});
-		if (applyCvCustomizationValidation) {
+		if (this.applyCvCustomizationValidation) {
 			this.fileUploadInputs.forEach(input => {
 				input.validation = {
 					...input.validation,
@@ -411,7 +411,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
-		this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
+		if (this.applyCvCustomizationValidation) {
+			this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
+		}
 		this.fileUploadInputs.forEach((fileUploadInput, index) => {
 			const fileUploadInputKey = fileUploadInput.key;
 			const formValueKey = this.formValue?.[fileUploadInputKey];
