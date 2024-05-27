@@ -332,6 +332,7 @@ export class DashboardV2Service {
 		modal.componentInstance.isShowJobTitleInput = true;
 		modal.componentInstance.isShowSearchInput = false;
 		modal.componentInstance.path = apiPaths.dashboard.exportOffersToExcel;
+		modal.componentInstance.isRejectedOfferType = isRejectedOfferType;
 		modal.componentInstance.defaultParams = {
 			offer_status: isRejectedOfferType ? STATUS.REJECTED : STATUS.ACCEPTED,
 		};
