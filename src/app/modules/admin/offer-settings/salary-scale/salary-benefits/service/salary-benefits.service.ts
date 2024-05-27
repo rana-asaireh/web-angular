@@ -61,6 +61,7 @@ export class SalaryBenefitsService {
 			unit => unit,
 		) as string[];
 		return {
+			name: salaryBenefitsData.name,
 			salary_scale_units: salaryScaleUnits,
 			organization_structure: salaryBenefitsData.mainInfo.org_structure,
 			country:

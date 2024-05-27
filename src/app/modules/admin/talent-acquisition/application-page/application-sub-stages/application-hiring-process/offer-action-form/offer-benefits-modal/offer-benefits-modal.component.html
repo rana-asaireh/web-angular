@@ -12,7 +12,7 @@
 			<div class="d-flex flex-column w-100">
 				<div class="d-flex mb-1 justify-content-between">
 					<label class="font-weight-bold text-headings">
-						{{ 'settings.offer_settings.benefit' | translate }} {{ index + 1 }}
+						{{ benefit.name }}
 					</label>
 					<hyr-button
 						(clicked)="activeModal.close({benefits : benefit,defaultBenefits : calculatedBenefits?.default_all_benefits?.[index]})"
