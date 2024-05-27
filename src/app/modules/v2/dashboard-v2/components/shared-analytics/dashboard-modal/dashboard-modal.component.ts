@@ -35,7 +35,7 @@ export class DashboardModalComponent implements OnInit {
 	@Input() isShowSearchInput = true;
 	@Input() isShowJobTitleInput = false;
 	@Input() defaultParams = {};
-
+	@Input() isRejectedOfferType = false;
 	formGroup = new FormGroup({});
 	searchInput!: DynamicInput;
 	jobTitle: DynamicInput | undefined;
@@ -120,7 +120,7 @@ export class DashboardModalComponent implements OnInit {
 
 	jobTitleList(event?: { data: { term: string; items: [string] } }): void {
 		this.jobListService
-			.getOfferJobTitles({ term: event?.data?.term || '', rejected: true })
+			.getOfferJobTitles({ term: event?.data?.term || '', rejected: this.isRejectedOfferType })
 			.subscribe((data: { docs: { title: string }[] }) => {
 				this.jobTitle = {
 					key: 'job_title',
