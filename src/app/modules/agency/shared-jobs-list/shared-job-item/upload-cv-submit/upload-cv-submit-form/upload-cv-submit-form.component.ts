@@ -38,7 +38,6 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	@Input() form: FormGroup = new FormGroup({});
 	@Input() filesUploaded!: { profilePictureUploaded: boolean; cvUploaded: boolean };
 	@Input() isAgency = true;
-	@Input() isAffectedByCustomizedCvValidation = false;
 	@Input() formValue: any;
 	@Input() certificates: Certificate[] = [];
 	@Input() websiteSettings!: WebsiteSettings;
@@ -331,8 +330,9 @@ export class UploadCvSubmitFormComponent implements OnInit {
 	}
 	attachValidationToInputs(): void {
 		const applyCvCustomizationValidation = !(
-			(this.websiteSettings.apply_new_agency_work_flow && this.isAgency && !this.candidateId) ||
-			this.isAffectedByCustomizedCvValidation
+			this.websiteSettings.apply_new_agency_work_flow &&
+			this.isAgency &&
+			!this.candidateId
 		);
 		this.schemas.forEach((schema: InputBase<string>) => {
 			const isFieldHidden = this.websiteSettingsService.isHiddenField(schema.key);
@@ -411,9 +411,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			}
 			this.form.addControl(fileUploadInput.key, this.inputGeneratorService.generateFormControl(fileUploadInput));
 		});
-		if (!this.isAffectedByCustomizedCvValidation) {
-			this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
-		}
+		this.form.addControl(this.summary.key, this.inputGeneratorService.generateFormControl(this.summary));
 		this.fileUploadInputs.forEach((fileUploadInput, index) => {
 			const fileUploadInputKey = fileUploadInput.key;
 			const formValueKey = this.formValue?.[fileUploadInputKey];
