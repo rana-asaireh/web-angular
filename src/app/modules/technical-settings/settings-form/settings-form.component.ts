@@ -1084,30 +1084,6 @@ export class SettingsFormComponent implements OnInit {
 
 	isMultiEmployerEnable: DynamicInput | undefined;
 
-	uploadCvEducationalQualificationRequired: DynamicInput = {
-		key: 'upload_cv_educational_qualification_required',
-		label: 'technical_settings.upload_cv_educational_qualification_required',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
-
-	uploadCvYearsOfExperienceRequired: DynamicInput = {
-		key: 'upload_cv_years_of_experience_required',
-		label: 'technical_settings.upload_cv_years_of_experience_required',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
-
 	uploadCvExpectedSalaryPercentageRangeEnabled: DynamicInput = {
 		key: 'upload_cv_expected_salary_percentage_range_enabled',
 		label: 'technical_settings.upload_cv_expected_salary_percentage_range_enabled',
@@ -1535,9 +1511,6 @@ export class SettingsFormComponent implements OnInit {
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
 			formValue.hide_evaluation_question_weight = websiteSettings?.hide_evaluation_question_weight;
-			formValue.upload_cv_years_of_experience_required = websiteSettings?.upload_cv_years_of_experience_required;
-			formValue.upload_cv_educational_qualification_required =
-				websiteSettings?.upload_cv_educational_qualification_required;
 			formValue.upload_cv_expected_salary_percentage_range_enabled =
 				websiteSettings?.upload_cv_expected_salary_percentage_range_enabled;
 			formValue.evaluation_form_general_comments_required =
@@ -1887,9 +1860,6 @@ export class SettingsFormComponent implements OnInit {
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
 				hide_evaluation_question_weight: this.formGroup.value.hide_evaluation_question_weight,
 				multi_employer_enabled: !!this.formGroup.value.multi_employer_enabled,
-				upload_cv_years_of_experience_required: this.formGroup.value.upload_cv_years_of_experience_required,
-				upload_cv_educational_qualification_required: this.formGroup.value
-					.upload_cv_educational_qualification_required,
 				upload_cv_expected_salary_percentage_range_enabled: this.formGroup.value
 					.upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required: this.formGroup.value
