@@ -17,6 +17,7 @@ export interface VisaManagementItemGetModel {
 	visa_number: number;
 	visa_job: JobTemplate;
 	allowed_nationality: DropdownListItem[];
+	allowed_country: DropdownListItem;
 	visa_end_date: string;
 	visa_issue_date: string;
 	visa_status: boolean;
