@@ -613,10 +613,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.selectedInputTypeValue = $event.id;
 		if ($event.id === INPUT_BUILDER_TYPES.DROPDOWN_VALUES) {
 			this.formGroup.addControl('dropdownValues', this.inputsGenerator.generateFormControl(this.dropdownValues));
-		} else {
-			this.formGroup.controls?.dropdownValues?.patchValue(null);
-			this.formGroup.controls?.dropdownValues?.clearValidators();
-			this.formGroup.controls?.dropdownValues?.updateValueAndValidity();
+		} else if (this.formGroup.contains('dropdownValues')) {
+			this.formGroup.removeControl('dropdownValues');
 		}
 
 		this.initShowFilterAsInput();
