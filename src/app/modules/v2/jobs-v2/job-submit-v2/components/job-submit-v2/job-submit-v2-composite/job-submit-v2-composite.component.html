@@ -24,7 +24,6 @@
 		[form]="$any(compositeFormArray)"
 		*ngIf="this.schema && jobSubmitV2Utils.checkIfFieldIsShown( {
 				showWhenObject:childSchema?.showWhen,
-				websiteSettings,
 				form
 			})"
 	></hyr-job-submit-v2-field>

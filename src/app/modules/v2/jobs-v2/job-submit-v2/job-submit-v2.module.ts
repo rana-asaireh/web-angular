@@ -7,6 +7,7 @@ import { JobSubmitV2FieldGroupComponent } from '@v2/jobs-v2/job-submit-v2/compon
 import { JobSubmitBenefitsListV2Component } from './components/job-submit-v2/job-submit-benefits-list-v2/job-submit-benefits-list-v2.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { JobSubmitV2CompositeComponent } from './components/job-submit-v2/job-submit-v2-composite/job-submit-v2-composite.component';
+import { JobSubmitV2FieldLabelAndVisibilityToggleComponent } from './components/job-submit-v2/job-submit-v2-field-label-and-visibility-toggle/job-submit-v2-field-label-and-visibility-toggle.component';
 
 @NgModule({
 	declarations: [
@@ -15,6 +16,7 @@ import { JobSubmitV2CompositeComponent } from './components/job-submit-v2/job-su
 		JobSubmitV2FieldGroupComponent,
 		JobSubmitBenefitsListV2Component,
 		JobSubmitV2CompositeComponent,
+		JobSubmitV2FieldLabelAndVisibilityToggleComponent,
 	],
 	imports: [CommonModule, SharedModule, NgbTooltipModule],
 })

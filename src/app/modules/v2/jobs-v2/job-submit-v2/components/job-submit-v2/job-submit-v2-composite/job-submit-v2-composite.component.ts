@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { JobSubmitField, JobSubmitUtils } from '@shared/models/job-submit.model';
 import { FormArray, FormGroup } from '@angular/forms';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-submit-v2-composite',
@@ -12,7 +11,6 @@ export class JobSubmitV2CompositeComponent implements OnInit {
 	@Input() jobSubmitV2Utils!: JobSubmitUtils;
 	@Input() schema?: JobSubmitField;
 	@Input() form!: FormGroup;
-	@Input() websiteSettings!: WebsiteSettings;
 	constructor() {}
 	get compositeFormArrays(): FormArray | undefined {
 		if (this.schema?.key) {

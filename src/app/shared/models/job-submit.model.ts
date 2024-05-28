@@ -39,21 +39,20 @@ export interface JobSubmitUtils {
 	loadDropdownListOptions: ({
 		apiKey,
 		params,
+		storeResponseInLocalKey,
+		patchValueByDefault,
+		key,
+		form,
 	}: {
 		apiKey: string;
 		params?: { [key: string]: string };
 		storeResponseInLocalKey?: string;
+		patchValueByDefault?: boolean;
+		key?: string;
+		form?: FormGroup;
 	}) => Observable<any>;
 	loadFieldsDynamically: ({ apiKey }: { apiKey: string }) => Observable<unknown>;
-	checkIfFieldIsShown: ({
-		showWhenObject,
-		websiteSettings,
-		form,
-	}: {
-		showWhenObject?: ShowWhen;
-		websiteSettings: WebsiteSettings;
-		form: FormGroup;
-	}) => boolean;
+	checkIfFieldIsShown: ({ showWhenObject, form }: { showWhenObject?: ShowWhen; form: FormGroup }) => boolean;
 	actionChanged: { [key: string]: ($event: any) => void };
 	hasPermissionHandler: { [key: string]: () => boolean };
 	actionHandler: { [key: string]: () => void };
@@ -76,6 +75,7 @@ interface GenericApiType {
 	apiKey: string;
 	params?: { [key: string]: string };
 	storeResponseInLocalKey?: string;
+	patchValueByDefault?: boolean;
 }
 
 export interface CheckIfFieldIsShownType {

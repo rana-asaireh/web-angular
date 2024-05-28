@@ -13,7 +13,6 @@
 				[jobSubmitV2Utils]="utils"
 				*ngIf="!schema.children?.length && jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject:schema.showWhen,
-				websiteSettings,
 				form
 			}) "
 			></hyr-job-submit-v2-field>
@@ -27,7 +26,6 @@
 						[form]="form"
 						*ngIf="jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject:childSchema.showWhen,
-				websiteSettings,
 				form
 			})"
 						[jobSubmitV2Utils]="utils"
@@ -58,7 +56,6 @@
 			[jobSubmitV2Utils]="utils"
 			[schema]="schema"
 			[form]="form"
-			[websiteSettings]="websiteSettings"
 			[ngClass]="[schema.config?.classes??'',this.jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 		></hyr-job-submit-v2-composite>
 	</ng-container>

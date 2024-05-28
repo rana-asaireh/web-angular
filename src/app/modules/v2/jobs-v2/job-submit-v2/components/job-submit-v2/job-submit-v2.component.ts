@@ -2,8 +2,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
 import { FormGroup } from '@angular/forms';
 import { CheckIfFieldIsShownType, JobSubmitField, JobSubmitSchema, ShowWhen } from '@shared/models/job-submit.model';
-import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -15,14 +13,7 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 	jobSubmitSchema?: JobSubmitSchema;
 	form = new FormGroup({});
 	utils = this.jobSubmitServiceV2.utils;
-	websiteSettings!: WebsiteSettings;
-	constructor(
-		public jobSubmitServiceV2: JobSubmitV2Service,
-		private websiteSettingsService: WebsiteSettingsService,
-		private activatedRoute: ActivatedRoute,
-	) {
-		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
-	}
+	constructor(public jobSubmitServiceV2: JobSubmitV2Service, private activatedRoute: ActivatedRoute) {}
 
 	ngOnInit(): void {
 		this.jobSubmitServiceV2.assignSuggestedJob({ activatedRoute: this.activatedRoute });
@@ -52,14 +43,12 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 	}
 	checkIfFieldShown({
 		showWhenObject,
-		websiteSettings,
 		form,
 		permissionHandlerKey,
-	}: Omit<CheckIfFieldIsShownType, 'showWhenObject'> & { showWhenObject?: ShowWhen }): boolean {
+	}: Omit<CheckIfFieldIsShownType, 'showWhenObject' | 'websiteSettings'> & { showWhenObject?: ShowWhen }): boolean {
 		if (showWhenObject) {
 			return this.jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject,
-				websiteSettings,
 				form,
 			});
 		} else if (permissionHandlerKey) {

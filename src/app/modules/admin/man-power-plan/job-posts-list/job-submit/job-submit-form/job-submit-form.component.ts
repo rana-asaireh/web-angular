@@ -1274,6 +1274,10 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 	}
 
 	inviewsStagesChanged(currentStages: Stage[]): void {
+		//drops downs based on number of inviews stages
+		// dropdown should be filled in order
+		// language should be mandatory
+
 		if (currentStages.length < this.inviewsDropdowns.length) {
 			const deletedDropdowns = this.inviewsDropdowns.filter((dropdown: DynamicInput) => {
 				return !currentStages.some((currentStage: Stage) => {

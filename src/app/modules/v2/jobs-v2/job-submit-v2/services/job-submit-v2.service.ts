@@ -33,7 +33,7 @@ import { JobTemplate } from '@shared/models/job-template.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { isNotNullable } from '@shared/utilities/object';
-import { StagesList } from '@shared/models/stages.model';
+import { Stage, StagesList } from '@shared/models/stages.model';
 import { generateDateObject } from '@shared/utilities/dates';
 import { JOB_SUGGESTION_ACTION } from '@shared/constants/general';
 import { ActivatedRoute, Params } from '@angular/router';
@@ -44,6 +44,7 @@ import { SelectedInviewsData } from '@shared/models/inviews.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { NAME_REGEX } from '@shared/constants/regex';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
+import { STAGE_ACTIONS } from '@shared/constants/stages';
 @Injectable({
 	providedIn: 'root',
 })
@@ -83,6 +84,7 @@ export class JobSubmitV2Service {
 	visibilityFormStatus: { [key: string]: boolean } = {};
 	requestJob = false;
 	jobId?: string;
+	inviewsStages: JobSubmitField[] = [];
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -131,20 +133,41 @@ export class JobSubmitV2Service {
 	isFullDetails = false;
 	mz?: JobSubmitSchema;
 	utils: JobSubmitUtils = {
-		loadDropdownListOptions: ({ apiKey, params, storeResponseInLocalKey }): Observable<unknown> => {
+		loadDropdownListOptions: ({
+			apiKey,
+			params,
+			storeResponseInLocalKey,
+			patchValueByDefault,
+			key,
+			form,
+		}): Observable<unknown> => {
 			return this.http
-				.get<(PaginatedResponse & { docs: unknown[] }) | ElasticResponse>(apiKey, { params })
+				.get<(PaginatedResponse & { docs: any[] }) | ElasticResponse>(apiKey, { params })
 				.pipe(
 					map(data => {
 						if ('docs' in data && data?.docs?.length) {
 							if (storeResponseInLocalKey) {
 								this[storeResponseInLocalKey] = data?.docs;
 							}
+							if (patchValueByDefault && form && key) {
+								form.patchValue({
+									[key]: data?.docs?.map((d: { _id: string }) => {
+										return d?._id;
+									}),
+								});
+							}
 							return this.formatDynamicInputOptions({ list: data.docs });
 						}
 						if (Array.isArray(data)) {
 							if (storeResponseInLocalKey) {
 								this[storeResponseInLocalKey] = data;
+							}
+							if (patchValueByDefault && form && key) {
+								form.patchValue({
+									[key]: data?.map((d: { _id: string }) => {
+										return d?._id;
+									}),
+								});
 							}
 							return this.formatDynamicInputOptions({ list: data });
 						}
@@ -196,12 +219,17 @@ export class JobSubmitV2Service {
 				}),
 			);
 		},
-		checkIfFieldIsShown: ({ showWhenObject, websiteSettings, form }): boolean => {
+		checkIfFieldIsShown: ({ showWhenObject, form }): boolean => {
 			return (
 				!showWhenObject ||
-				(showWhenObject && this.checkSpecificFieldValueCase({ showWhenObject, websiteSettings, form })) ||
-				this.checkAnyFieldValueCase({ showWhenObject, websiteSettings, form }) ||
-				this.checkSettingsValueCase({ showWhenObject, websiteSettings })
+				(showWhenObject &&
+					this.checkSpecificFieldValueCase({
+						showWhenObject,
+						websiteSettings: this.websiteSettings,
+						form,
+					})) ||
+				this.checkAnyFieldValueCase({ showWhenObject, websiteSettings: this.websiteSettings, form }) ||
+				this.checkSettingsValueCase({ showWhenObject, websiteSettings: this.websiteSettings })
 			);
 		},
 		actionChanged: {
@@ -332,20 +360,30 @@ export class JobSubmitV2Service {
 				$event: { event: { id: string; input: InputBase<Dropdown> }; input: DynamicInput };
 				form: FormGroup;
 			}) => {
+				this.inviewsStages = [];
 				this.http
 					.get<StagesList>(apiPaths.admin.stagesBuilder.stagesList, {
 						params: { template: $event.event.id, sort: 'order:asc', limit: 4000 },
 					})
 					.subscribe(stages => {
 						const stageSchema = this.getField({ fieldKey: 'stages' });
+
 						if (stageSchema) {
 							stageSchema.options = stages.docs?.map(stage => {
+								stage?.actions?.[0]?.name === STAGE_ACTIONS.INVIEWS
+									? this.inviewsStages.push(...this.generateInviewsPrimaryFields({ stage }))
+									: '';
 								return {
 									_id: stage._id,
 									option: stage.name,
 									disabled: stage.fixed,
 								};
 							});
+							console.log(this.inviewsStages);
+							const schemaInviews = this.getField({ fieldKey: 'inviews' });
+							if (schemaInviews) {
+								schemaInviews.children = this.inviewsStages;
+							}
 							form.patchValue({
 								[stageSchema.key]: stages.docs?.map(stage => {
 									return stage._id;
@@ -1160,6 +1198,7 @@ export class JobSubmitV2Service {
 											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 											config: {
 												classes: 'col-lg-6',
+												hideTopLabel: true,
 											},
 											validations: {
 												isFloat: true,
@@ -1270,6 +1309,7 @@ export class JobSubmitV2Service {
 											answer: [`${this.jobPost?.extra_details?.joining_date || new Date()}`],
 											config: {
 												classes: 'col-lg-6',
+												hideTopLabel: true,
 											},
 											showWhen: {
 												dependOn: 'specificFieldValue',
@@ -1397,6 +1437,7 @@ export class JobSubmitV2Service {
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
+										hideTopLabel: true,
 									},
 								},
 								{
@@ -1420,6 +1461,7 @@ export class JobSubmitV2Service {
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
+										hideTopLabel: true,
 									},
 								},
 								{
@@ -1431,7 +1473,7 @@ export class JobSubmitV2Service {
 									value: this.jobPost?.preferable?.driving_license || false,
 									config: {
 										placeHolder: 'man_power_plan.i_have_driving_license',
-
+										hideTopLabel: true,
 										classes: 'col-lg-4 col-xxl-3',
 									},
 								},
@@ -1591,7 +1633,10 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									hasPermissionToEdit: 'stageTemplate',
 									...(!this.websiteSettings?.stage_templates_enabled && {
-										dropdownListApiKey: { apiKey: apiPaths.admin.jobPosting.getStages },
+										dropdownListApiKey: {
+											apiKey: apiPaths.admin.jobPosting.getStages,
+											patchValueByDefault: !this.jobPost?.stages_clone.length,
+										},
 									}),
 									validations: {
 										exists: true,
@@ -1662,34 +1707,15 @@ export class JobSubmitV2Service {
 					classes: 'col-12',
 					primaryFieldsGroups: [
 						{
-							title: '',
-							hasPermissionToShow: undefined,
-
 							primaryFields: [
 								{
-									hasPermissionToShow: undefined,
-									key: `inviews_target_profile${'stage._id'}`,
-									label: ' stage.translations?.[this.language].name || stage.name',
-									answer: [],
-									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-									options: [],
+									key: 'inviews',
+									type: 'bla',
+									label: '',
 									config: {
-										classes: 'col-lg-6',
+										classes: 'd-flex col-12 row-gap-2',
 									},
-								},
-								{
-									hasPermissionToShow: undefined,
-									key: `inviews_language${'stage._id'}`,
-									answer: [],
-									label: 'inviews.interview_language',
-									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-									options: [],
-									config: {
-										classes: 'col-lg-6',
-									},
-									validations: {
-										exists: true || '!!this.form?.value?.[`inviews_target_profile${stage._id}`]',
-									},
+									children: [],
 								},
 							],
 						},
@@ -2211,5 +2237,40 @@ export class JobSubmitV2Service {
 		return bool.every(bo => {
 			return bo;
 		});
+	}
+
+	generateInviewsPrimaryFields({ stage }: { stage: Stage }): JobSubmitField[] {
+		return [
+			{
+				key: `inviews_target_profile${stage._id}`,
+				label: stage.translations?.[this.currentLang].name || stage.name,
+				answer: [],
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				dropdownListApiKey: { apiKey: apiPaths.integrations.inviews.getAllTargetedProfiles, params: {} },
+				options: [],
+				config: {
+					classes: 'col-lg-6',
+				},
+			},
+			{
+				key: `inviews_language${stage._id}`,
+				answer: [],
+				label: 'inviews.interview_language',
+				dropdownListApiKey: {
+					apiKey: `${apiPaths.integrations.inviews.getLanguages.replace(
+						'{api}',
+						this.websiteSettings?.inviews_settings?.required_fields?.api_link,
+					)}`,
+				},
+				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+				options: [],
+				config: {
+					classes: 'col-lg-6',
+				},
+				validations: {
+					exists: true || '!!this.form?.value?.[`inviews_target_profile${stage._id}`]',
+				},
+			},
+		];
 	}
 }

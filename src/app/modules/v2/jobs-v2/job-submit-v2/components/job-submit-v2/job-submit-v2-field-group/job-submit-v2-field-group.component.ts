@@ -2,7 +2,6 @@ import { Component, Input, OnInit } from '@angular/core';
 import { JobSubmitField, JobSubmitUtils, PrimaryFieldsGroups } from '@shared/models/job-submit.model';
 import { FormGroup } from '@angular/forms';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
-import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 
 @Component({
 	selector: 'hyr-job-submit-v2-field-group',
@@ -14,7 +13,6 @@ export class JobSubmitV2FieldGroupComponent implements OnInit {
 	@Input() form!: FormGroup;
 	@Input() utils: JobSubmitUtils = this.jobSubmitServiceV2.utils;
 	@Input() first!: boolean;
-	@Input() websiteSettings!: WebsiteSettings;
 
 	constructor(public jobSubmitServiceV2: JobSubmitV2Service) {}
 
