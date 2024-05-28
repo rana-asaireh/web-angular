@@ -46,6 +46,7 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 	jobRequisitionType = new Dropdown({
 		key: 'jobRequisitionType',
 		label: 'requisition_type',
+		value: JOB_POST_GENERAL.RECEIVED,
 		config: { translationsPrefix: 'man_power_plan', hideTopLabel: true },
 		options: [
 			{ id: 0, key: 'sent', value: 'sent' },
@@ -94,10 +95,10 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 		this.activatedRoute.queryParamMap.subscribe((params: ParamMap) => {
 			this.queryParams = this.activatedRoute.snapshot.queryParams;
 			this.selectedOrgStructId = this.queryParams?.org;
-			this.received = !(
-				this.queryParams?.requisitionType === JOB_POST_GENERAL.SENT || !this.queryParams?.requisitionType
+			this.received = !(this.queryParams?.requisitionType === JOB_POST_GENERAL.SENT);
+			this.form.controls?.jobRequisitionType.setValue(
+				this.queryParams.requisitionType || JOB_POST_GENERAL.RECEIVED,
 			);
-			this.form.controls?.jobRequisitionType.setValue(this.queryParams.requisitionType || JOB_POST_GENERAL.SENT);
 			this.form.controls?.orgStructDropdown?.setValue(this.selectedOrgStructId || null);
 
 			this.checkPermissions();
@@ -125,12 +126,8 @@ export class JobsRequisitionsV2Component implements OnInit, OnDestroy {
 			this.form.controls.jobRequisitionType.disable();
 			this.received = true;
 		} else {
-			Promise.resolve().then(() => {
-				this.form.controls.jobRequisitionType.setValue(
-					this.queryParams?.requisitionType || JOB_POST_GENERAL.SENT,
-				);
-			});
-			this.received = this.queryParams?.requisitionType === JOB_POST_GENERAL.RECEIVED;
+			this.received =
+				!this.queryParams?.requisitionType || this.queryParams?.requisitionType === JOB_POST_GENERAL.RECEIVED;
 		}
 	}
 
