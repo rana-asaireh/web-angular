@@ -13,14 +13,33 @@
 			[searchButton]="true"
 		>
 			<ng-template #advancedSchemaFilterTemplate>
-				<ngb-accordion *ngFor="let level of orgStructureLevelSchemas" [activeIds]="level.key">
+				<ngb-accordion
+					*ngFor="let level of orgStructureLevelSchemas; let last = last; let index = index"
+					[activeIds]="level.key"
+				>
 					<ngb-panel [id]="level.key">
 						<ng-template ngbPanelHeader let-opened="opened">
 							<button
-								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center justify-content-between section-header px-3 border-0 bg-primary-100"
+								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center section-header px-3 border-0 bg-primary-100 text-left"
 								ngbPanelToggle
 							>
-								{{ level.label | translate }}
+								<span class="flex-grow-1">
+									{{ level.label | translate }}
+								</span>
+								<div
+									*ngIf="isShowLevelCheckbox({isLastItem:last,index})"
+									placement="top auto"
+									triggers="mouseenter:mouseleave"
+									container="body"
+									popoverClass="popover-sm"
+									[ngbPopover]="popoverContent"
+								>
+									<hyr-filters-v2
+										[searchData]="orgStructureLevelSwitchSchemas[index]"
+										[withPadding]="false"
+									></hyr-filters-v2>
+								</div>
+
 								<div>
 									<span [ngClass]="[opened ? 'ri-subtract-line' : 'ri-add-line']"></span>
 								</div>
@@ -1189,3 +1208,6 @@
 		</div>
 	</div>
 </div>
+<ng-template #popoverContent>
+	<div class="text-left text-color">{{ 'dashboard.include_all_sub_units' | translate }}</div>
+</ng-template>

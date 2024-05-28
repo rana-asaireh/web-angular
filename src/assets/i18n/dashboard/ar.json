@@ -259,6 +259,7 @@
         "side_filter":"تصنيفات",
         "applicants_analysis":"تحليل المتقدمين",
         "year":"السنة",
-        "v2.avg_Inviews": "لانفيوز"
+        "v2.avg_Inviews": "لانفيوز",
+        "include_all_sub_units":"تضمين جميع الوحدات الفرعية"
         }
 }
