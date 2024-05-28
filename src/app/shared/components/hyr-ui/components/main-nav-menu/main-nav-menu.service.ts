@@ -878,20 +878,6 @@ export class MainNavMenuService {
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},
 			{
-				section: 'job_customization ',
-				title: 'technical_settings.job_customization',
-				icon: 'ri-briefcase-4-fill',
-				id: '17',
-				children: [],
-				link: '/system-admin/job-customization/create-job',
-				userType: USER_TYPES.SYSTEM,
-				otherIncludedLinksInsideSection: [
-					'/system-admin/job-customization/create-job',
-					'/system-admin/job-customization/suggest-job',
-				],
-				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
-			},
-			{
 				section: 'home-page-edit',
 				title: 'technical_settings.edit_landing_page',
 				id: '12',
@@ -959,6 +945,41 @@ export class MainNavMenuService {
 				icon: 'ri-global-line',
 				children: [],
 				link: '/system-admin/languages',
+				userType: USER_TYPES.SYSTEM,
+				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
+			},
+			{
+				section: 'customization',
+				title: 'technical_settings.customization',
+				id: '20',
+				icon: 'ri-settings-fill',
+				children: [
+					{
+						title: 'technical_settings.filter_customization',
+						link: '/system-admin/filter-customization/all-job',
+						hasPermission: true,
+						otherIncludedLinksInsideSection: [
+							'/system-admin/filter-customization/all-job',
+							'/system-admin/filter-customization/my-job',
+						],
+					},
+					{
+						title: 'technical_settings.job_customization',
+						link: '/system-admin/job-customization/add-job',
+						hasPermission: true,
+						otherIncludedLinksInsideSection: [
+							'/system-admin/job-customization/add-job',
+							'/system-admin/job-customization/suggest-job',
+						],
+					},
+				],
+				link: '/system-admin/filter-customization/all-job',
+				otherIncludedLinksInsideSection: [
+					'/system-admin/filter-customization/all-job',
+					'/system-admin/filter-customization/my-job',
+					'/system-admin/job-customization/add-job',
+					'/system-admin/job-customization/suggest-job',
+				],
 				userType: USER_TYPES.SYSTEM,
 				hasPermission: this.currentUserService.getUserType() === USER_TYPES.SYSTEM,
 			},

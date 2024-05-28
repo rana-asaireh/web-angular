@@ -14,7 +14,7 @@ export interface ExportableField {
 	key?: string;
 }
 
-export interface ExportableFieldsList extends PaginatedResponse {
+export interface IncludedExecludedFieldsList extends PaginatedResponse {
 	docs: ExportableField[];
 }
 export interface ExportableFieldsDropEvent {
