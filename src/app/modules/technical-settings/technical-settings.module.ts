@@ -21,6 +21,7 @@ import { JobCustomizationComponent } from './job-customization/job-customization
 import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
 import { FilterCustomizationWrapperComponent } from './filter-customization/filter-customization-wrapper/filter-customization-wrapper.component';
 import { FilterCustomizationComponent } from './filter-customization/filter-customization.component';
+import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 
 @NgModule({
 	declarations: [
@@ -41,6 +42,7 @@ import { FilterCustomizationComponent } from './filter-customization/filter-cust
 		JobCustomizationWrapperComponent,
 		FilterCustomizationWrapperComponent,
 		FilterCustomizationComponent,
+		CvCustomizationComponent,
 	],
 	imports: [
 		CommonModule,

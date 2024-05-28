@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "summary": "ملخص",
         "published" : "تم النشر",
         "refill_evaluation_requested" : "تم إرسال طلب إعادة تعبئة النماذج بنجاح",
         "you_want_to_refill_evaluation_form": "هل أنت متأكد من رغبتك في طلب إعادة تعبئة نماذج التقييم؟",

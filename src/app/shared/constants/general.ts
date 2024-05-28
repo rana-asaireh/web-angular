@@ -291,9 +291,11 @@ export const FIELD_CUSTOMIZATION_TYPES: {
 	'suggest-job': string;
 	'all-job': string;
 	'my-job': string;
+	cv: string;
 } = {
 	'add-job': 'add_job',
 	'suggest-job': 'suggest_job',
 	'all-job': 'all_job',
 	'my-job': 'my_job',
+	cv: 'upload_cv',
 };

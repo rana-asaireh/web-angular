@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "summary": "Summary",
         "published" : "Published",
         "refill_evaluation_requested" : "Refill Evaluations Requested Successfully",
         "you_want_to_refill_evaluation_form": "Are you sure you want to request refill evaluation forms?",

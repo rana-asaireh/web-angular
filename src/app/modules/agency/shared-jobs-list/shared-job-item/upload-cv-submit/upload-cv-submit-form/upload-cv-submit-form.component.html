@@ -18,8 +18,11 @@
 		</ng-container>
 	</div>
 	<div class="d-flex flex-wrap flex-lg-nowrap p-4 mb-4 mx-n1 gap-3 light-bg rounded-lg">
+		<div class="w-100 mt-n1" *ngIf="applyCvCustomizationValidation">
+			<hyr-form-input [form]="form" [input]="summary"> </hyr-form-input>
+		</div>
 		<ng-container *ngFor="let fileUploadInput of fileUploadInputs">
-			<div class="w-100 my-3" *ngIf="!(isEmailRequired === false && fileUploadInput.config?.hideField)">
+			<div class="w-100 my-4" *ngIf="!(!isEmailRequired && fileUploadInput.config?.hideField)">
 				<hyr-form-input
 					[form]="form"
 					[input]="fileUploadInput"

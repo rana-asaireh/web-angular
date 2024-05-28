@@ -972,6 +972,11 @@ export class MainNavMenuService {
 							'/system-admin/job-customization/suggest-job',
 						],
 					},
+					{
+						title: 'technical_settings.cv_customization',
+						link: '/system-admin/cv-customization',
+						hasPermission: true,
+					},
 				],
 				link: '/system-admin/filter-customization/all-job',
 				otherIncludedLinksInsideSection: [
