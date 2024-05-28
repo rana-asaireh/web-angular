@@ -208,6 +208,8 @@ export class DownloadProfileService {
 		}
 		const translate = this.translate;
 		const currentLang = this.translate.currentLang.toUpperCase();
+		const comma = this.translate.instant('others.comma_v2');
+
 		return Object.keys(jobSeeker?.custom_fields || {})
 			?.map((fieldKey: any) => {
 				let customFieldValue = '';
@@ -216,19 +218,23 @@ export class DownloadProfileService {
 				} else if (Array.isArray(jobSeeker?.custom_fields[fieldKey])) {
 					jobSeeker?.custom_fields[fieldKey].forEach((field: any) => {
 						for (const [key, value] of Object.entries(field)) {
-							if (key === 'current_country_of_residence') {
+							const translatedKey = translate.instant('fields_list.' + key);
+							if (Array.isArray(value)) {
+								const generatedValue = value
+									.map(item => item?.translations?.[currentLang]?.job_seeker || item.job_seeker)
+									?.join(comma);
+								customFieldValue += `${translatedKey}<br/>${generatedValue} <br/><br/>`;
+							} else if (key === 'current_country_of_residence') {
 								const country =
 									jobSeeker?.current_country_of_residence?.translations?.[currentLang].job_seeker;
 								if (country) {
-									customFieldValue +=
-										translate.instant('fields_list.' + key) + `<br/>${country} <br/><br/>`;
+									customFieldValue += `${translatedKey}<br/>${country} <br/><br/>`;
 								}
 							} else if (key === 'current_city_of_residence') {
 								const city =
 									jobSeeker?.current_city_of_residence?.translations?.[currentLang].job_seeker;
 								if (city) {
-									customFieldValue +=
-										translate.instant('fields_list.' + key) + `<br/>${city} <br/><br/>`;
+									customFieldValue += `${translatedKey}<br/>${city} <br/><br/>`;
 								}
 							} else if (key === 'skills') {
 								customFieldValue += this.getSkills(jobSeeker);
@@ -244,8 +250,7 @@ export class DownloadProfileService {
 								customFieldValue += this.getLanguages(jobSeeker);
 							} else {
 								if (value) {
-									customFieldValue +=
-										translate.instant('fields_list.' + key) + `<br/>${value} <br/><br/>`;
+									customFieldValue += `${translatedKey}<br/>${value} <br/><br/>`;
 								}
 							}
 						}
@@ -266,7 +271,6 @@ export class DownloadProfileService {
 				} else {
 					customFieldValue = jobSeeker?.custom_fields[fieldKey];
 				}
-
 				return `<div class="section-item ${customFieldValue ? '' : 'd-none'}">
                             <label>
                             ${translate.instant('fields_list.' + (labels[fieldKey] || fieldKey))}
@@ -285,6 +289,7 @@ export class DownloadProfileService {
 				([theme, registrationForm]) => {
 					const translate = this.translate;
 					const currentLang = this.translate.currentLang.toUpperCase();
+					const comma = translate.instant('others.comma_v2');
 					if (theme && theme.logo) {
 						logo = apiPaths.files.getFile.replace(
 							'{file_key}',
@@ -516,7 +521,7 @@ export class DownloadProfileService {
                             <label>${this.translate.instant('job_seeker.country_of_issue')}</label>
                             <p>${jobSeeker.country_of_issue
 								?.map(country => country.translations?.[currentLang]?.job_seeker || country?.job_seeker)
-								.join(this.translate.instant('others.comma_v2'))}</p>
+								.join(comma)}</p>
                         </div>
                          <div class="section-item ${jobSeeker.tags?.length ? '' : 'd-none'}">
                             <label>${this.translate.instant('job_seeker.tags')}</label>
