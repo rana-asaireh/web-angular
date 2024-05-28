@@ -20,6 +20,7 @@ import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/s
 import { GOOGLE_TAGS_EVENTS } from '@shared/constants/google-tags-manager';
 import { DataLayer } from '@shared/models/tags-manager-data-layer';
 import { GoogleTagManagerService } from 'angular-google-tag-manager';
+import { getAlpha } from '@shared/utilities/url';
 
 declare global {
 	interface Window {
@@ -292,10 +293,10 @@ export class CurrentUserService {
 	// remove user data from storage
 	handleUserLoggingOut({
 		isLogoutClick = true,
-		withReload = true,
+		withNavigationToAuth = true,
 	}: {
 		isLogoutClick?: boolean;
-		withReload?: boolean;
+		withNavigationToAuth?: boolean;
 	}): void {
 		if (isLogoutClick) {
 			this.pushDataLayer({
@@ -304,8 +305,8 @@ export class CurrentUserService {
 		}
 		this.removeUserDataFromLocalStorage();
 		this.pushDataLayer({ event: GOOGLE_TAGS_EVENTS.CLEAR_DATA });
-		if (withReload) {
-			window.location.reload();
+		if (withNavigationToAuth) {
+			window.location.href = `${window.location.origin}${getAlpha()}/auth`;
 		}
 	}
 
