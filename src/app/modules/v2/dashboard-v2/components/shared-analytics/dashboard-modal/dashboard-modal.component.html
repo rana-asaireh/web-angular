@@ -42,7 +42,7 @@
 						label="others.reset"
 						type="btn-secondary"
 						size="btn-lg"
-						(clicked)="formGroup.reset(); searchClicked()"
+						(clicked)="formGroup.reset(); searchClicked(true)"
 					></hyr-button>
 				</div>
 				<div class="ml-auto px-3">
@@ -77,7 +77,7 @@
 									*ngIf="!row[column.key]?.isButton"
 									[ngClass]="[column.key === 'mobile_number' ? 'text-ltr' : '']"
 								>
-									{{ row[column.key] }}</span
+									{{ row[column.key] || '-' }}</span
 								>
 								<div class="d-flex" *ngIf="row[column.key]?.isButton">
 									<hyr-button

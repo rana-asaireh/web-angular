@@ -51,8 +51,9 @@ export class CareerFairEventItemComponent implements OnInit {
 	ngOnInit(): void {
 		this.getProfileImage();
 		this.generateActions();
-		this.countryAndCity = `${this.event?.country?.job_post}${this.translateService.instant('others.comma')}
-								${this.event?.city?.job_post}`;
+		this.countryAndCity = `${this.event?.country?.job_post}${this.translateService.instant('others.comma_v3')}${
+			this.event?.city?.job_post
+		}`;
 		this.language = this.currentUserService.getCurrentLanguage()?.toUpperCase();
 	}
 

@@ -801,7 +801,7 @@
         "dashboardItems_view_activities" :"View Activities",
         "dashboardItems_view_applicants_analysis":"View Applicants Analysis",
         "dashboardItems_view_jobs_details" :"View Job Details ",
-        "dashboardItems_view_rejected_offers" :"View Offer Details",
+        "dashboardItems_view_offers_details" :"View Offers Details",
         "dashboardItems_view_current_hiring_status":"View Current Hiring Status",
         "dashboardItems_view_recruitment_funnel" :"View Recruitment Funnel",
         "dashboardItems_view_length_of_recruitment_process" :"View Length of Recruitment Process",

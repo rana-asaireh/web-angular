@@ -399,7 +399,7 @@
 		<span class="drag-drop-text drag-drop-hint">
 			{{ 'others.only' | translate }}
 			<span [title]="uploader.fileExtensions.toString()">
-				{{ ' ' + truncate(uploader.fileExtensions.join(translateService.instant('others.comma_v2')), 26) }}
+				{{ ' ' + truncate(uploader.fileExtensions.join(translateService.instant('others.comma_v3')), 26) }}
 			</span>
 			{{ 'others.files_max_size' | translate }} {{ uploader.fileMaxSize
 			}}{{ 'others.mb_are_accepted_v1' | translate }}
@@ -442,6 +442,6 @@
 		{{ 'job_seeker.maximum_upload_size' | translate: { size: input.config?.fileMaxSize || maxFileSize } }}<br />
 
 		{{ 'job_seeker.allowed_formats' | translate }}
-		{{ (input.config?.extensions || ALL_EXTENSIONS).join(('others.comma' | translate) + ' ') }}
+		{{ (input.config?.extensions || ALL_EXTENSIONS).join('others.comma_v3' | translate) }}
 	</span>
 </ng-template>

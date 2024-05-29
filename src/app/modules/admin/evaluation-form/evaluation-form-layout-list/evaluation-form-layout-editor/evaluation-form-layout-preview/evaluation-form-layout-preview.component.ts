@@ -103,7 +103,7 @@ export class EvaluationFormLayoutPreviewComponent implements OnInit {
 				/\$\{interviewers\}/g,
 				`<div>${this.interviewers
 					?.map(interviewer => this.fullNamePipe.transform(interviewer.interviewer))
-					?.join(this.translateService.instant('others.comma') + ' ')}</div>`,
+					?.join(this.translateService.instant('others.comma_v3'))}</div>`,
 			)
 			.replace(/\$\{list_of_approvers\}/g, this.generateApproversTable())
 			.replace(/\$\{candidate_reference_no\}/g, `<div >${this.candidate_reference_no}</div>`)
