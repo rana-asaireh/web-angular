@@ -34,6 +34,7 @@
 		(confirmRating)="rateJobSeeker($event)"
 		[jobSeekerData]="applicantData.jobseeker"
 		[candidateRating]="candidateRating"
+		[isLoading]="isLoading"
 	></hyr-rating-modal>
 </ng-template>
 
@@ -82,7 +83,6 @@
 		(closeModal)="closeModal()"
 		[isLoading]="isLoading"
 		(appliedToJob)="applyToJob($event)"
-		[isLoading]="isLoading"
 	></hyr-apply-to-job-modal>
 </ng-template>
 
