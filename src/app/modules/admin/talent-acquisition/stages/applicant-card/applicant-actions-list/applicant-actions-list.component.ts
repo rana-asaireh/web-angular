@@ -598,18 +598,22 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	}
 
 	rateJobSeeker(ratingData: any): void {
-		this.talentAcquisitionService
-			.rateCandidate(this.applicantData.jobseeker._id, ratingData)
-			.subscribe((candidateRating: any) => {
+		this.isLoading = true;
+		this.talentAcquisitionService.rateCandidate(this.applicantData.jobseeker._id, ratingData).subscribe(
+			(candidateRating: any) => {
 				this.candidateRating = candidateRating.ratings;
-
+				this.isLoading = false;
 				this.toastService.show('talent_acquisition.candidate_rated_successfully', {
 					classname: 'bg-success text-light',
 					delay: TOAST_DEFAULT_DELAY,
 				});
 				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT });
 				this.closeModal();
-			});
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	shareToHiringManager(): void {
