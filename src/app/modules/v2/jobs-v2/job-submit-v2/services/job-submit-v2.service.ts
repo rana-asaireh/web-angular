@@ -370,20 +370,13 @@ export class JobSubmitV2Service {
 
 						if (stageSchema) {
 							stageSchema.options = stages.docs?.map(stage => {
-								stage?.actions?.[0]?.name === STAGE_ACTIONS.INVIEWS
-									? this.inviewsStages.push(...this.generateInviewsPrimaryFields({ stage }))
-									: '';
 								return {
 									_id: stage._id,
 									option: stage.name,
 									disabled: stage.fixed,
 								};
 							});
-							console.log(this.inviewsStages);
-							const schemaInviews = this.getField({ fieldKey: 'inviews' });
-							if (schemaInviews) {
-								schemaInviews.children = this.inviewsStages;
-							}
+							this.utils.actionHandler.checkForInviewsStage({ stages: stages.docs });
 							form.patchValue({
 								[stageSchema.key]: stages.docs?.map(stage => {
 									return stage._id;
@@ -431,10 +424,12 @@ export class JobSubmitV2Service {
 			},
 			languagesChanged: $event => {
 				this.selectedLanguage = $event.$event;
-				console.log(this.selectedLanguage);
 			},
 		},
 		hasPermissionHandler: {
+			showFullDetailsButton: () => {
+				return !this.isFullDetails && this.selectedLanguage === this.defaultLanguage;
+			},
 			isFullDetails: (): boolean => {
 				return this.isFullDetails;
 			},
@@ -464,6 +459,18 @@ export class JobSubmitV2Service {
 		actionHandler: {
 			ShowFullDetails: () => {
 				this.isFullDetails = true;
+			},
+			checkForInviewsStage: ({ stages }: { stages: Stage[] }) => {
+				this.inviewsStages = [];
+				stages?.forEach(stage => {
+					if (stage?.actions?.[0]?.name === STAGE_ACTIONS.INVIEWS) {
+						this.inviewsStages.push(...this.generateInviewsPrimaryFields({ stage }));
+					}
+				});
+				const schema = this.getField({ fieldKey: 'inviews' });
+				if (schema) {
+					schema.children = this.inviewsStages;
+				}
 			},
 		},
 
@@ -2223,19 +2230,44 @@ export class JobSubmitV2Service {
 	}
 
 	hideFieldsOnLanguageChange({ key }: { key: string }): boolean {
-		// console.log('defaultLanguage',this.defaultLanguage)
-		// console.log('selectedLanguage',this.selectedLanguage)
 		return (
 			this.selectedLanguage !== this.defaultLanguage &&
 			!['title', 'job_requirements', 'job_description'].includes(key)
 		);
 	}
-	hideSectionOnLanguageChange({ schema }: { schema: PrimaryFieldsGroups }): boolean {
-		const bool = schema.primaryFields.map(jobSubmitFields => {
-			return this.hideFieldsOnLanguageChange({ key: jobSubmitFields.key });
+	hideSectionOnLanguageChange({ mainSection }: { mainSection: JobSubmitPrimarySection }): boolean {
+		const canShowSection: boolean[] = [];
+		mainSection.primaryFieldsGroups.forEach(fieldGroup => {
+			canShowSection.push(
+				fieldGroup.primaryFields
+					.map(jobSubmitFields => {
+						return this.hideFieldsOnLanguageChange({ key: jobSubmitFields.key });
+					})
+					.every(bool => {
+						return bool;
+					}),
+			);
 		});
-		return bool.every(bo => {
-			return bo;
+		return canShowSection.every(sectionBooleanValue => {
+			return sectionBooleanValue;
+		});
+	}
+
+	hideFileGroupOnLanguageChange({ fieldGroup }: { fieldGroup: PrimaryFieldsGroups }): boolean {
+		const canShowSection: boolean[] = [];
+		fieldGroup.primaryFields.map(primaryField => {
+			if (primaryField.children?.length) {
+				canShowSection.push(
+					primaryField.children.every(child => {
+						return this.hideFieldsOnLanguageChange({ key: child.key });
+					}),
+				);
+			} else {
+				canShowSection.push(this.hideFieldsOnLanguageChange({ key: primaryField.key }));
+			}
+		});
+		return canShowSection.every(section => {
+			return section;
 		});
 	}
 

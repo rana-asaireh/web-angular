@@ -55,7 +55,7 @@ export interface JobSubmitUtils {
 	checkIfFieldIsShown: ({ showWhenObject, form }: { showWhenObject?: ShowWhen; form: FormGroup }) => boolean;
 	actionChanged: { [key: string]: ($event: any) => void };
 	hasPermissionHandler: { [key: string]: () => boolean };
-	actionHandler: { [key: string]: () => void };
+	actionHandler: { [key: string]: ($event?: any) => void };
 	hasEditHandler: { [key: string]: ({ form }: { form?: FormGroup }) => boolean };
 	composite: { [key: string]: ({ schema, form }: { schema?: JobSubmitField; form: FormArray }) => void };
 }
