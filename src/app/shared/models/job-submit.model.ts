@@ -9,6 +9,7 @@ export interface JobSubmitSchema {
 }
 
 export interface JobSubmitField extends DynamicInput {
+	visibilityKey?: string;
 	hasVisibilityOption?: boolean;
 	hasPermissionToShow?: unknown;
 	hasPermissionToEdit?: string;
@@ -51,13 +52,20 @@ export interface JobSubmitUtils {
 		key?: string;
 		form?: FormGroup;
 	}) => Observable<any>;
-	loadFieldsDynamically: ({ apiKey }: { apiKey: string }) => Observable<unknown>;
+	loadFieldsDynamically: ({
+		apiKey,
+	}: {
+		apiKey: string;
+		params: { [key: string]: any };
+		visibilityKey?: string;
+	}) => Observable<unknown>;
 	checkIfFieldIsShown: ({ showWhenObject, form }: { showWhenObject?: ShowWhen; form: FormGroup }) => boolean;
 	actionChanged: { [key: string]: ($event: any) => void };
 	hasPermissionHandler: { [key: string]: () => boolean };
 	actionHandler: { [key: string]: ($event?: any) => void };
 	hasEditHandler: { [key: string]: ({ form }: { form?: FormGroup }) => boolean };
 	composite: { [key: string]: ({ schema, form }: { schema?: JobSubmitField; form: FormArray }) => void };
+	checkVisibilityStatus: ({ fieldKey }: { fieldKey?: string }) => boolean;
 }
 
 export interface PrimaryFieldsGroups {
@@ -73,9 +81,10 @@ export interface PrimaryFieldsGroups {
 
 interface GenericApiType {
 	apiKey: string;
-	params?: { [key: string]: string };
+	params?: { [key: string]: any };
 	storeResponseInLocalKey?: string;
 	patchValueByDefault?: boolean;
+	visibilityKey?: string;
 }
 
 export interface CheckIfFieldIsShownType {

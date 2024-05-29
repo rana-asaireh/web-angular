@@ -35,7 +35,7 @@ import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dro
 import { isNotNullable } from '@shared/utilities/object';
 import { Stage, StagesList } from '@shared/models/stages.model';
 import { generateDateObject } from '@shared/utilities/dates';
-import { JOB_SUGGESTION_ACTION } from '@shared/constants/general';
+import { FIELD_CUSTOMIZATION_TYPES, JOB_SUGGESTION_ACTION } from '@shared/constants/general';
 import { ActivatedRoute, Params } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
@@ -45,6 +45,7 @@ import { City } from '@shared/models/countries-and-cities.model';
 import { NAME_REGEX } from '@shared/constants/regex';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
+import { TechnicalSettingsService } from '../../../../technical-settings/services/technical-settings.service';
 @Injectable({
 	providedIn: 'root',
 })
@@ -91,6 +92,7 @@ export class JobSubmitV2Service {
 		private websiteSettingsService: WebsiteSettingsService,
 		private fb: FormBuilder,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
+		private technicalSettingsService: TechnicalSettingsService,
 	) {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isFullDetails = false;
@@ -176,48 +178,51 @@ export class JobSubmitV2Service {
 				);
 		},
 
-		loadFieldsDynamically: ({ apiKey }): Observable<unknown> => {
-			return this.http.get<any>(apiKey).pipe(
-				map(data => {
-					const formattedPayload: JobSubmitField[] = [];
-					if (data?.docs?.length) {
-						return data.docs.map((item: DynamicInput) => {
-							return {
-								...item,
-								fieldClasses: 'd-block p-3 border h-100',
-								config: {
-									classes: 'col-lg-3',
-								},
-							};
-						});
-					}
-					if (Array.isArray(data)) {
-						data?.forEach((scaleLevel: SalaryScaleLevel) => {
-							const schema: JobSubmitField = {
-								key: scaleLevel.name,
-								hasPermissionToShow: 'isFullDetails',
-
-								type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-								label: scaleLevel.name,
-								options: [],
-								config: {
-									classes: 'col-lg-3 ',
-								},
-							};
-							scaleLevel.units.forEach((unit: SalaryRangeUnit, index: number) => {
-								unit.name = unit.translations?.[this.currentLang]?.name;
-								schema.options?.push({
-									_id: `${unit._id || index}`,
-									option: unit.name,
-								});
+		loadFieldsDynamically: ({ apiKey, params, visibilityKey }): Observable<unknown> => {
+			return this.http
+				.get<any>(apiKey, { params })
+				.pipe(
+					map(data => {
+						const formattedPayload: JobSubmitField[] = [];
+						if (data?.docs?.length) {
+							return data.docs.map((item: DynamicInput) => {
+								return {
+									...item,
+									visibilityKey: visibilityKey || item.key,
+									fieldClasses: 'd-block p-3 border h-100',
+									config: {
+										classes: 'col-lg-3',
+									},
+								};
 							});
+						}
+						if (Array.isArray(data)) {
+							data?.forEach((scaleLevel: SalaryScaleLevel) => {
+								const schema: JobSubmitField = {
+									key: scaleLevel.name,
+									hasPermissionToShow: 'isFullDetails',
+									visibilityKey: visibilityKey || scaleLevel.name,
+									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									label: scaleLevel.name,
+									options: [],
+									config: {
+										classes: 'col-lg-3 ',
+									},
+								};
+								scaleLevel.units.forEach((unit: SalaryRangeUnit, index: number) => {
+									unit.name = unit.translations?.[this.currentLang]?.name;
+									schema.options?.push({
+										_id: `${unit._id || index}`,
+										option: unit.name,
+									});
+								});
 
-							formattedPayload.push(schema);
-						});
-					}
-					return formattedPayload;
-				}),
-			);
+								formattedPayload.push(schema);
+							});
+						}
+						return formattedPayload;
+					}),
+				);
 		},
 		checkIfFieldIsShown: ({ showWhenObject, form }): boolean => {
 			return (
@@ -482,7 +487,7 @@ export class JobSubmitV2Service {
 				return this.isDisabled || (this.isPublish && !this.canEditOnPublish);
 			},
 			jobCode: ({ form }) => {
-				return form?.value.job_templates && this.websiteSettings.template_job_code_immutable;
+				return form?.value.job_template && this.websiteSettings.template_job_code_immutable;
 			},
 		},
 		composite: {
@@ -510,6 +515,12 @@ export class JobSubmitV2Service {
 			removeControlToFormArray: ({ form }) => {
 				form.removeAt(form.length - 1);
 			},
+		},
+		checkVisibilityStatus: ({ fieldKey }) => {
+			if (!fieldKey) {
+				return true;
+			}
+			return this.visibilityFormStatus?.[fieldKey];
 		},
 	};
 
@@ -607,10 +618,10 @@ export class JobSubmitV2Service {
 				...config,
 			},
 			answer,
+			visibilityKey: 'org_structure',
 			validations: {
 				exists: onlyFirstFieldIsRequired && index === 0,
 			},
-			hasPermissionToShow: undefined,
 			actionChangedKey,
 		};
 		if (!schema.options.includes(schema?.answer?.[0]) && schema?.answer?.[1]) {
@@ -750,16 +761,18 @@ export class JobSubmitV2Service {
 										hideTopLabel: false,
 										classes: 'col-lg-4 col-xxl-3',
 									},
-									key: 'job_templates', //should be typical to backend key
+									key: 'job_template', //should be typical to backend key
 									label: 'man_power_plan.job_templates',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									dropdownListApiKey: { apiKey: apiPaths.admin.jobTemplates.get },
 									answer: [`${this.jobPost?.job_template?._id || ''}`],
 									actionChangedKey: 'jobTemplateChanged',
+									visibilityKey: 'job_template',
 								},
 								{
 									key: 'job_code',
 									label: 'man_power_plan.job_code',
+									visibilityKey: 'job_code',
 									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 									validations: {
 										exists: true,
@@ -780,12 +793,14 @@ export class JobSubmitV2Service {
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 									},
+									visibilityKey: 'title',
 									answer: [`${this.jobPost?.basic_details.title || ''}`],
 								},
 								{
 									key: 'org_structure',
 									label: 'man_power_plan.org_structure',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
+									visibilityKey: 'org_structure',
 									actionChangedKey: 'orgStructure',
 									dropdownListApiKey: {
 										apiKey: apiPaths.admin.orgStructure.currentUser,
@@ -806,6 +821,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									key: 'number_of_vacancies',
+									visibilityKey: 'number_of_vacancies',
 									label: 'man_power_plan.number_of_vacancies',
 									type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 									validations: {
@@ -826,6 +842,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									key: 'budgeted',
+									visibilityKey: 'budgeted',
 									label: 'budgeted',
 									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 									validations: {
@@ -854,7 +871,7 @@ export class JobSubmitV2Service {
 								// extends dynamic inputs
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'jobRequestLimited',
 									key: 'isJobRequestLimited',
 									label: 'man_power_plan.is_job_request_limited',
 									value: false,
@@ -868,6 +885,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
+									visibilityKey: 'jobRequestLimited',
 
 									key: 'jobRequestStartDate',
 									label: 'man_power_plan.from',
@@ -885,6 +903,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
+									visibilityKey: 'jobRequestLimited',
 
 									key: 'jobRequestEndDate',
 									label: 'man_power_plan.to',
@@ -924,10 +943,12 @@ export class JobSubmitV2Service {
 						},
 						{
 							title: 'man_power_plan.salary_scale_structure',
-							classes: '',
 							hasPermissionToShow: 'salaryScaleLevels',
 
-							dynamicFieldsApi: { apiKey: apiPaths.admin.offerSettings.salaryScaleLevels },
+							dynamicFieldsApi: {
+								apiKey: apiPaths.admin.offerSettings.salaryScaleLevels,
+								visibilityKey: 'salary_scale_units',
+							},
 							primaryFields: [],
 						},
 						{
@@ -977,6 +998,7 @@ export class JobSubmitV2Service {
 									key: 'recruiters',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									label: '',
+									visibilityKey: 'org_structure',
 									answer: this.jobPost?.basic_details?.recruiters?.map(recruiter => {
 										return recruiter._id;
 									}),
@@ -1005,10 +1027,7 @@ export class JobSubmitV2Service {
 							},
 						},
 						{
-							title: '',
-							classes: '',
 							hasPermissionToShow: 'isFullDetails',
-
 							primaryFields: [
 								// extends dynamic inputs
 								{
@@ -1020,7 +1039,7 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.JOB_TYPES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-
+									visibilityKey: 'jobType',
 									answer: [`${this.jobPost?.extra_details?.job_type?._id || ''}`],
 									validations: {
 										exists: true,
@@ -1032,7 +1051,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'jobStartDate',
 									key: 'start_date',
 									answer: [`${this.jobPost?.extra_details?.start_date || new Date() || ''}`],
 
@@ -1048,7 +1067,7 @@ export class JobSubmitV2Service {
 								{
 									hasPermissionToShow: 'isFullDetails',
 									answer: [`${this.jobPost?.extra_details?.expiry_date || ''}`],
-
+									visibilityKey: 'jobExpiryDate',
 									key: 'expiry_date',
 									label: 'man_power_plan.job_expiry_date',
 									value: false,
@@ -1070,6 +1089,7 @@ export class JobSubmitV2Service {
 									// options:this.formatDropdownAnswer({condition:!!this.jobPost?.extra_details?.job_country ,answerId:this.jobPost?.extra_details?.job_country._id,answerLabel:this.jobPost?.extra_details?.job_country?.translations?.[this.currentLang]?.job_post || this.jobPost?.extra_details?.job_country?.name }),
 									key: 'job_country',
 									label: 'man_power_plan.country_of_the_job',
+									visibilityKey: 'countryOfTheJob',
 									value: false,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
@@ -1087,6 +1107,7 @@ export class JobSubmitV2Service {
 									hasPermissionToShow: 'isFullDetails',
 
 									key: 'job_city',
+									visibilityKey: 'cityOfTheJob',
 									label: 'man_power_plan.city_of_the_job',
 									answer: this.jobPost?.extra_details?.job_city
 										? this.jobPost?.extra_details?.job_city?.map(
@@ -1112,6 +1133,7 @@ export class JobSubmitV2Service {
 								{
 									hasPermissionToShow: 'isFullDetails',
 									key: 'questionnaire',
+									visibilityKey: 'jobQuestionsGroups',
 									label: 'man_power_plan.job_question_groups',
 									answer: [`${this.jobPost?.jobQuestionsGroups || ''}`],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -1125,7 +1147,7 @@ export class JobSubmitV2Service {
 
 									key: 'sector',
 									label: 'man_power_plan.sector',
-									value: false,
+									visibilityKey: 'sector',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.SECTORS,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -1156,7 +1178,7 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.FUNCTIONAL_AREAS,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-
+									visibilityKey: 'functionalArea',
 									answer: [`${this.jobPost?.extra_details?.functional_area._id || ''}`],
 									options: this.formatDropdownAnswer({
 										condition: !!this.jobPost?.extra_details?.functional_area,
@@ -1173,6 +1195,7 @@ export class JobSubmitV2Service {
 								{
 									key: 'minimum_education',
 									label: 'man_power_plan.minimum_education',
+									visibilityKey: 'minimumEducation',
 									answer: [`${this.jobPost?.extra_details?.minimum_education?._id || ''}`],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.EDUCATION_LEVELS,
@@ -1196,7 +1219,7 @@ export class JobSubmitV2Service {
 											label: 'man_power_plan.years_of_experience',
 											placeholder: 'man_power_plan.from',
 											answer: [`${this.jobPost?.extra_details?.years_of_experience_from || ''}`],
-
+											visibilityKey: 'experienceLevel',
 											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 											config: {
 												classes: ' col-lg-6',
@@ -1209,6 +1232,7 @@ export class JobSubmitV2Service {
 										{
 											key: 'years_of_experience_to',
 											label: ' ',
+											visibilityKey: 'experienceLevel',
 											answer: [`${this.jobPost?.extra_details?.years_of_experience_to || ''}`],
 											placeholder: 'man_power_plan.to',
 											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
@@ -1227,6 +1251,7 @@ export class JobSubmitV2Service {
 									hasPermissionToShow: 'isFullDetails',
 
 									key: 'experience_level',
+									visibilityKey: 'experienceLevel',
 									label: 'man_power_plan.experience_level',
 									answer: [`${this.jobPost?.extra_details?.experience_level?._id || ''}`],
 									options: this.formatDropdownAnswer({
@@ -1257,6 +1282,7 @@ export class JobSubmitV2Service {
 											key: 'expected_monthly_salary_from',
 											label: 'man_power_plan.monthly_salary_range',
 											placeholder: 'man_power_plan.from',
+											visibilityKey: 'monthly_salary_range',
 											answer: [
 												`${this.jobPost?.extra_details?.expected_monthly_salary_from || ''}`,
 											],
@@ -1273,6 +1299,7 @@ export class JobSubmitV2Service {
 											key: 'expected_monthly_salary_to',
 											label: 'man_power_plan.salary_range_to',
 											placeholder: 'man_power_plan.to',
+											visibilityKey: 'monthly_salary_range',
 											answer: [
 												`${this.jobPost?.extra_details?.expected_monthly_salary_to || ''}`,
 											],
@@ -1291,8 +1318,9 @@ export class JobSubmitV2Service {
 								{
 									hasPermissionToShow: 'isFullDetails',
 
-									key: 'salary_currency',
+									key: 'salaryCurrency',
 									label: 'man_power_plan.salary_currency',
+									visibilityKey: 'monthly_salary_range',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -1335,6 +1363,7 @@ export class JobSubmitV2Service {
 											key: 'joining_date',
 											label: 'man_power_plan.joining_date',
 											hasVisibilityOption: true,
+											visibilityKey: 'joining_date',
 											type: INPUT_BUILDER_TYPES.DATE,
 											answer: [`${this.jobPost?.extra_details?.joining_date || new Date()}`],
 											config: {
@@ -1351,6 +1380,7 @@ export class JobSubmitV2Service {
 										},
 										{
 											key: 'immediately',
+											visibilityKey: 'joining_date',
 											label: 'man_power_plan.immediately',
 											type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 											config: {
@@ -1371,6 +1401,7 @@ export class JobSubmitV2Service {
 
 									key: 'skills',
 									label: 'man_power_plan.skills',
+									visibilityKey: 'skills',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									answer:
 										this.jobPost?.preferable?.skills?.map(skill => skill._id || '') || undefined,
@@ -1386,7 +1417,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'languagesKnown',
 									key: 'languages',
 									label: 'man_power_plan.languages_known',
 									answer:
@@ -1405,7 +1436,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'visaStatus',
 									key: 'visa_status',
 									label: 'man_power_plan.visa_status',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -1426,7 +1457,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'nationalities',
 									key: 'nationalities',
 									label: 'man_power_plan.nationalities',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -1448,7 +1479,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'country',
 									key: 'country_of_residence',
 									label: 'man_power_plan.country_of_residence',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -1468,7 +1499,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'gender',
 									key: 'gender',
 									hasVisibilityOption: true,
 									label: 'man_power_plan.gender',
@@ -1484,7 +1515,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'maritalStatus',
 									key: 'marital_status',
 									hasVisibilityOption: true,
 									label: 'man_power_plan.marital_status',
@@ -1507,7 +1538,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-
+									visibilityKey: 'drivingLicense',
 									key: 'driving_license',
 									label: 'man_power_plan.driving_license',
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
@@ -1520,6 +1551,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'contractType',
+									visibilityKey: 'contract_type',
 									key: 'contract_type',
 									label: 'man_power_plan.contract_type',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -1547,6 +1579,7 @@ export class JobSubmitV2Service {
 								// extends dynamic inputs
 								{
 									key: 'visible_to_jobseeker',
+									visibilityKey: 'visibleToJobseeker',
 									label: 'man_power_plan.visible_to_jobseeker',
 									value: false,
 									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -1581,6 +1614,7 @@ export class JobSubmitV2Service {
 									key: 'internalHiring',
 									label: 'man_power_plan.internalHiring',
 									value: false,
+									visibilityKey: 'internalHiring',
 									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
 									answer: ['both'],
 									config: {
@@ -1646,12 +1680,10 @@ export class JobSubmitV2Service {
 					classes: 'col-12',
 					primaryFieldsGroups: [
 						{
-							title: '',
-							hasPermissionToShow: undefined,
-
 							primaryFields: [
 								{
 									key: 'stage_template',
+									visibilityKey: 'stages',
 									label: 'man_power_plan.stage_template',
 									hasPermissionToEdit: 'stageTemplate',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -1670,6 +1702,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									key: 'stages',
+									visibilityKey: 'stages',
 									label: 'man_power_plan.select_the_stages_you_want_to_use',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									hasPermissionToEdit: 'stageTemplate',
@@ -1703,14 +1736,11 @@ export class JobSubmitV2Service {
 					classes: 'col-12',
 					primaryFieldsGroups: [
 						{
-							title: '',
-							hasPermissionToShow: undefined,
-
 							primaryFields: [
 								{
-									hasPermissionToShow: undefined,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									key: 'similar_job_titles',
+									visibilityKey: 'similar_job_titles',
 									label: 'settings.sorting_criteria.similar_job_titles',
 									placeholder: 'others.select',
 									options: [],
@@ -1724,12 +1754,12 @@ export class JobSubmitV2Service {
 								},
 								{
 									key: 'similar_majors',
+									visibilityKey: 'similar_majors',
 									label: 'settings.sorting_criteria.similar_majors',
 									placeholder: 'others.select',
 									options: [],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 
-									hasPermissionToShow: undefined,
 									config: {
 										canClearAll: false,
 										isSearchable: true,
@@ -1768,13 +1798,10 @@ export class JobSubmitV2Service {
 					classes: 'col-lg-6',
 					primaryFieldsGroups: [
 						{
-							title: '',
-							hasPermissionToShow: undefined,
-
 							primaryFields: [
 								{
-									hasPermissionToShow: undefined,
 									key: 'jobseeker_registration_form',
+									visibilityKey: 'jobseeker_registration_form',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									label: 'man_power_plan.targeted_jobseeker_registration_forms',
 									placeholder: 'others.select',
@@ -1786,9 +1813,9 @@ export class JobSubmitV2Service {
 									},
 								},
 								{
-									hasPermissionToShow: undefined,
 									key: 'age_group',
 									placeholder: '',
+									visibilityKey: 'criteriaAgeGroup',
 									label: 'man_power_plan.age_group',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.AGE_GROUPS,
@@ -1803,9 +1830,9 @@ export class JobSubmitV2Service {
 									options: [],
 								},
 								{
-									hasPermissionToShow: undefined,
 									key: 'certificates',
 									placeholder: '',
+									visibilityKey: 'certificates',
 									label: 'settings.dropdown_values.certificates',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CERTIFICATES,
@@ -1830,12 +1857,10 @@ export class JobSubmitV2Service {
 					classes: 'col-lg-6',
 					primaryFieldsGroups: [
 						{
-							title: '',
-							hasPermissionToShow: undefined,
-
 							primaryFields: [
 								{
 									hasPermissionToEdit: 'requisitionForm',
+									visibilityKey: 'requisition_type',
 									key: 'requisition_type',
 									label: '',
 									type: INPUT_BUILDER_TYPES.SINGLE_CHOICES,
@@ -1916,15 +1941,11 @@ export class JobSubmitV2Service {
 					primaryFieldsGroups: [
 						{
 							classes: 'col-12',
-
-							hasPermissionToShow: undefined,
-							title: '',
 							primaryFields: [
 								{
 									label: '',
 									key: 'job_description',
-									hasPermissionToShow: undefined,
-
+									visibilityKey: 'jobDescription',
 									type: 'editor',
 									actionChangedKey: 'jobDescriptionChanged',
 								},
@@ -1939,15 +1960,12 @@ export class JobSubmitV2Service {
 					primaryFieldsGroups: [
 						{
 							classes: 'col-12',
-
-							hasPermissionToShow: undefined,
 							title: '',
 							primaryFields: [
 								{
 									label: '',
 									key: 'job_requirements',
-									hasPermissionToShow: undefined,
-
+									visibilityKey: 'jobRequirements',
 									type: 'editor',
 									actionChangedKey: 'jobRequirementsChanged',
 								},
@@ -1963,13 +1981,12 @@ export class JobSubmitV2Service {
 						{
 							classes: 'col-12',
 
-							hasPermissionToShow: undefined,
 							title: '',
 							primaryFields: [
 								{
 									label: '',
 									key: 'benefits',
-									hasPermissionToShow: undefined,
+									visibilityKey: 'benefits_section',
 
 									type: 'benefits',
 								},
@@ -1984,14 +2001,11 @@ export class JobSubmitV2Service {
 					primaryFieldsGroups: [
 						{
 							classes: 'col-12',
-
-							hasPermissionToShow: undefined,
-							title: '',
 							primaryFields: [
 								{
 									key: 'applicant_location',
 									label: 'man_power_plan.criteriaApplicantLocation',
-									hasPermissionToShow: undefined,
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2005,6 +2019,7 @@ export class JobSubmitV2Service {
 								{
 									key: 'applicant_city',
 									label: 'man_power_plan.criteriaApplicantCity',
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2018,7 +2033,7 @@ export class JobSubmitV2Service {
 								{
 									key: 'applicant_years_of_experience',
 									label: 'man_power_plan.criteriaYearOfExperience',
-									hasPermissionToShow: undefined,
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2032,6 +2047,7 @@ export class JobSubmitV2Service {
 								{
 									showWhen: { affectingFieldKeyIs: 'nationalities', dependOn: 'anyFieldValue' },
 									key: 'applicant_nationality',
+									visibilityKey: 'selection_criteria',
 									label: 'man_power_plan.criteriaApplicantNationality',
 									config: {
 										hideTopLabel: true,
@@ -2046,6 +2062,7 @@ export class JobSubmitV2Service {
 									},
 									key: 'applicant_experience_level',
 									label: 'man_power_plan.criteriaExperienceLevel',
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2056,6 +2073,7 @@ export class JobSubmitV2Service {
 									showWhen: { affectingFieldKeyIs: 'gender', dependOn: 'anyFieldValue' },
 									key: 'applicant_gender',
 									label: 'man_power_plan.criteriaGender',
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2069,6 +2087,7 @@ export class JobSubmitV2Service {
 									},
 									key: 'applicant_language',
 									label: 'man_power_plan.criteriaLanguage',
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2081,6 +2100,7 @@ export class JobSubmitV2Service {
 										affectingFieldKeyIs: 'jobseeker_registration_form',
 									},
 									key: 'applicant_jobseeker_registration_form',
+									visibilityKey: 'selection_criteria',
 									label: 'man_power_plan.criteriaJobseekerRegistrationForm',
 									config: {
 										hideTopLabel: true,
@@ -2092,6 +2112,7 @@ export class JobSubmitV2Service {
 									showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'age_group' },
 									key: 'applicant_age_group',
 									label: 'man_power_plan.criteriaAgeGroup',
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2102,6 +2123,7 @@ export class JobSubmitV2Service {
 									showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'minimum_education' },
 									key: 'applicant_minimum_education',
 									label: 'man_power_plan.criteriaEducationLevel',
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2111,7 +2133,7 @@ export class JobSubmitV2Service {
 								{
 									showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'sector' },
 									label: 'man_power_plan.criteriaSector',
-
+									visibilityKey: 'selection_criteria',
 									type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
 									key: 'applicant_sector',
 									config: {
@@ -2122,6 +2144,7 @@ export class JobSubmitV2Service {
 								{
 									key: 'applicant_function_area',
 									label: 'man_power_plan.criteriaFunctionArea',
+									visibilityKey: 'selection_criteria',
 									config: {
 										hideTopLabel: true,
 										classes: 'col-lg-6',
@@ -2137,7 +2160,7 @@ export class JobSubmitV2Service {
 					],
 				},
 				{
-					title: 'man_power_plan.add_nominee',
+					title: 'man_power_plan.add_nominee_optional',
 					hasPermissionToShow: 'isFullDetails',
 					classes: 'col-12',
 					primaryFieldsGroups: [
@@ -2146,13 +2169,14 @@ export class JobSubmitV2Service {
 								{
 									key: 'nominee',
 									type: 'composite',
+									visibilityKey: 'nominated_candidates',
 									label: '',
 									config: {
 										classes: 'd-flex flex-wrap col-12',
 									},
 									children: [
 										{
-											key: 'test',
+											key: 'nominated_candidates',
 											type: 'composite',
 											label: '',
 											config: {
@@ -2338,5 +2362,20 @@ export class JobSubmitV2Service {
 				},
 			},
 		];
+	}
+	loadJobTemplateFields(): void {
+		this.visibilityFormStatusType =
+			(this.jobPost?.suggested_by?._id &&
+				!this.jobPost?.created_by?._id &&
+				!this.requestJob &&
+				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
+			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
+				? FIELD_CUSTOMIZATION_TYPES['suggest-job']
+				: FIELD_CUSTOMIZATION_TYPES['add-job'];
+		this.technicalSettingsService
+			.getListOfIncludedAndExcludedFieldsTemplate({ type: this.visibilityFormStatusType })
+			.subscribe(data => {
+				this.visibilityFormStatus = data;
+			});
 	}
 }

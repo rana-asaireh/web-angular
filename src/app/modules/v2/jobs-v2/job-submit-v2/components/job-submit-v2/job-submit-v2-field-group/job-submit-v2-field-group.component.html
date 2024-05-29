@@ -14,7 +14,7 @@
 				*ngIf="!schema.children?.length && jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject:schema.showWhen,
 				form
-			}) "
+			}) && utils.checkVisibilityStatus({fieldKey:schema.visibilityKey}) "
 			></hyr-job-submit-v2-field>
 			<!-- {{schema.key}} -->
 			<div [ngClass]="schema.config?.classes ?? []" *ngIf="schema.children?.length">
@@ -27,14 +27,16 @@
 						*ngIf="jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject:childSchema.showWhen,
 				form
-			})"
+			}) &&  utils.checkVisibilityStatus({fieldKey:childSchema.visibilityKey})"
 						[jobSubmitV2Utils]="utils"
 					></hyr-job-submit-v2-field>
 				</ng-container>
 			</div>
 		</ng-container>
 
-		<ng-container *ngIf="schema.type === 'editor'">
+		<ng-container
+			*ngIf="schema.type === 'editor' && utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })"
+		>
 			<!--            [isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"-->
 			<hyr-editor
 				class="w-100"
@@ -46,13 +48,13 @@
 			</hyr-editor>
 		</ng-container>
 		<hyr-job-submit-benefits-list-v2
-			*ngIf="schema.type === 'benefits'"
+			*ngIf="schema.type === 'benefits' && utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })"
 			[form]="form"
 			[ngClass]="[this.jobSubmitServiceV2.hideFieldsOnLanguageChange({ key: schema.key }) ? 'd-none' : '']"
 		>
 		</hyr-job-submit-benefits-list-v2>
 		<hyr-job-submit-v2-composite
-			*ngIf="schema.type === 'composite'"
+			*ngIf="schema.type === 'composite' && utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })"
 			[jobSubmitV2Utils]="utils"
 			[schema]="schema"
 			[form]="form"

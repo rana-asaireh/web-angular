@@ -20,6 +20,7 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		this.jobSubmitServiceV2.initPermissions();
 		this.activatedRoute.paramMap.subscribe(param => {
 			this.jobSubmitServiceV2.setJobId({ jobId: param.get('id') as string });
+			this.jobSubmitServiceV2.loadJobTemplateFields();
 			if (this.jobSubmitServiceV2.jobId) {
 				this.activatedRoute.queryParams.subscribe(queryParams => {
 					this.jobSubmitServiceV2.checkJobType({ queryStrings: queryParams });
