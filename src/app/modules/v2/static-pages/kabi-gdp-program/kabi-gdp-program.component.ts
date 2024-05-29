@@ -10,14 +10,11 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 })
 export class KabiGdpProgramComponent implements OnInit, OnDestroy {
 	currentLanguage = '';
-
+	LANGUAGE = LANGUAGE;
 	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
-		if (this.translateService.currentLang !== LANGUAGE.AR) {
-			this.changeTranslationToArabic();
-		}
 	}
 
 	changeTranslationToArabic(): void {
