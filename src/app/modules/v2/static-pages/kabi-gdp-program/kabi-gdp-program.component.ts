@@ -1,5 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component, OnInit } from '@angular/core';
 import { LANGUAGE } from '@shared/constants/website-settings';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 
@@ -8,23 +7,12 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './kabi-gdp-program.component.html',
 	styleUrls: ['./kabi-gdp-program.component.scss'],
 })
-export class KabiGdpProgramComponent implements OnInit, OnDestroy {
+export class KabiGdpProgramComponent implements OnInit {
 	currentLanguage = '';
 	LANGUAGE = LANGUAGE;
-	constructor(private translateService: TranslateService, private currentUserService: CurrentUserService) {}
+	constructor(private currentUserService: CurrentUserService) {}
 
 	ngOnInit(): void {
 		this.currentLanguage = this.currentUserService.getCurrentLanguage();
-	}
-
-	changeTranslationToArabic(): void {
-		this.translateService.use(LANGUAGE.AR);
-		this.translateService.reloadLang(LANGUAGE.AR).subscribe(res => {
-			this.translateService.setTranslation(LANGUAGE.AR, res);
-		});
-	}
-
-	ngOnDestroy(): void {
-		this.translateService.use(this.currentLanguage);
 	}
 }
