@@ -197,7 +197,7 @@ export class JobDetailsV2Component implements OnInit {
 		this.jobDetails.shared_with?.forEach(agency => {
 			agencies.push(agency.agency?.name || '');
 		});
-		return agencies.join(`${this.translateService.instant('others.comma')} `);
+		return agencies.join(this.translateService.instant('others.comma_v3'));
 	}
 
 	formatExtraFields(): void {
@@ -260,12 +260,12 @@ export class JobDetailsV2Component implements OnInit {
 		this.metaService.updateMeta([
 			{
 				name: META_TAGS_NAMES.DESCRIPTION,
-				content: data?.extra_details?.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+				content: data?.extra_details?.job_description?.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
 			{ property: 'og:' + META_TAGS_NAMES.TITLE, content: data?.basic_details?.title },
 			{
 				property: 'og:' + META_TAGS_NAMES.DESCRIPTION,
-				content: data?.extra_details?.job_description.replace(/<\/?[^>]+(>|$)/g, ''),
+				content: data?.extra_details?.job_description?.replace(/<\/?[^>]+(>|$)/g, ''),
 			},
 			{ property: 'og:' + META_TAGS_NAMES.TYPE, content: 'article' },
 			{
@@ -390,7 +390,10 @@ export class JobDetailsV2Component implements OnInit {
 		}
 
 		// check for hidden field
-		return !(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false);
+		return (
+			this.canShowDetails ||
+			!(this.jobDetails?.hidden_fields && this.jobDetails.hidden_fields[item.label] === false)
+		);
 	}
 
 	// formatDropDownList(): void {

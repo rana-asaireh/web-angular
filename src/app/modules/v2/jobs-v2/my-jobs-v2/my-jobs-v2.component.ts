@@ -10,6 +10,8 @@ import { scrollTo } from '@shared/utilities/scroll-to';
 import { myJobsSchema } from '@v2/search/schemas/my-jobs-schema';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 import { JobsService } from 'src/app/modules/job-seeker/jobs/services/jobs.service';
+import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
+import { TechnicalSettingsService } from '../../../technical-settings/services/technical-settings.service';
 
 @Component({
 	selector: 'hyr-my-jobs-v2',
@@ -25,7 +27,7 @@ export class MyJobsV2Component implements OnInit {
 	myJobsSchema = [...myJobsSchema];
 	searchInputValue = '';
 	isMyJobsUpdated = false;
-
+	listOfCustomizedFilters?: { [key: string]: boolean };
 	constructor(
 		private jobsService: JobsService,
 		private userService: CurrentUserService,
@@ -33,6 +35,7 @@ export class MyJobsV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
+		private technicalSettingsService: TechnicalSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -42,6 +45,7 @@ export class MyJobsV2Component implements OnInit {
 			this.searchInputValue = params.get('term') || '';
 			this.loadMyJobs(this.paginationService.pagination.page);
 		});
+		this.getListOfExcludedAndIncludedFields();
 	}
 
 	loadMyJobs(page: number): void {
@@ -72,5 +76,13 @@ export class MyJobsV2Component implements OnInit {
 		if (!this.filtersV2Service.checkEmptyRoutes()) {
 			this.loadMyJobs(1);
 		}
+	}
+
+	getListOfExcludedAndIncludedFields(): void {
+		this.technicalSettingsService
+			.getListOfIncludedAndExcludedFieldsTemplate({ type: FIELD_CUSTOMIZATION_TYPES['my-job'] })
+			.subscribe(data => {
+				this.listOfCustomizedFilters = data;
+			});
 	}
 }

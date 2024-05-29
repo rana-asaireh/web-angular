@@ -69,7 +69,7 @@ export class ForgetPasswordFormComponent implements OnInit {
 				];
 			}
 			// Used to reset the value of emailType incase websiteSettings at first is empty and executed the else clause
-			this.form.controls.emailType.reset();
+			this.form.controls.emailType?.reset();
 			this.emailType = { ...this.emailType };
 		} else {
 			// Incase mfa through email is enabled reset password is the only option so we need to select it by default.
@@ -80,7 +80,6 @@ export class ForgetPasswordFormComponent implements OnInit {
 	// on submit forget password form will send the data to forget password page
 	onSubmit = () => {
 		this.formData = this.form.value;
-		this.formData.emailType = this.formData.emailType;
 		this.formSubmitted.emit(this.formData);
 		this.isLoading = true;
 	};

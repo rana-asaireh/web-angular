@@ -148,7 +148,7 @@ export class JobSeekerJobsService {
 					.map((language: DropdownListItem) => {
 						return this.getTranslatedValue(language);
 					})
-					.join(`${this.translateService.instant('others.comma')} `),
+					.join(this.translateService.instant('others.comma_v3')),
 			});
 		} else if (name === 'gender' || (name === 'marital_status' && preferable[name]?.job_post)) {
 			this.mainInfoList.push({
@@ -158,7 +158,7 @@ export class JobSeekerJobsService {
 		} else if (name === 'driving_license') {
 			this.mainInfoList.push({
 				label: name,
-				value: this.getTranslatedValue(preferable[name]),
+				value: preferable[name],
 			});
 		} else if (name === 'joining_date') {
 			this.mainInfoList.push({

@@ -204,7 +204,12 @@ export class ProfileV2Component implements OnInit {
 										field.children?.forEach((compositeField: DynamicInput) => {
 											if (!compositeField.pre_defined) {
 												customCompositeFields.push(compositeField);
-											} else if (this.profile && !this.profile[compositeField.key]) {
+											} else if (
+												this.profile &&
+												(!this.profile[compositeField.key] ||
+													(Array.isArray(this.profile?.[compositeField.key]) &&
+														!this.profile?.[compositeField.key]?.length))
+											) {
 												this.profile[compositeField.key] = this.profile[field.key][0][
 													compositeField.key
 												];
@@ -237,6 +242,10 @@ export class ProfileV2Component implements OnInit {
 			// flatten all steps sections into one array
 			this.customSections = [].concat.apply([], customSteps as any);
 			this.clonedApiResponse = { ...this.profile };
+			this.schema = this.profileSchemaService.getProfileSchema({
+				isHiringProcessProfile: false,
+				profileData: this.profile,
+			});
 		});
 	}
 

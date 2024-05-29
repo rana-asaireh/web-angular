@@ -20,6 +20,7 @@ import { DictionaryCategory } from '@shared/models/dictionary.model';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { INTERVIEW_TYPES } from '@shared/constants/general';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'hyr-search-schema-builder',
@@ -34,6 +35,8 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	@Input() searchButton = false;
 	@Input() defaultValues: { [key in string]: string } = {};
 	@Input() schemaBuilderFormGroup: FormGroup = new FormGroup({});
+	@Input() customizedFilter = false;
+	@Input() listOfCustomizedFilters?: { [key: string]: boolean };
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	@Output() resetSearch = new EventEmitter();
 	@Output() searchSubmit = new EventEmitter();
@@ -59,6 +62,7 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 		},
 		[INTERVIEW_TYPES.CANCELLED]: {},
 	};
+	routeSubscription?: Subscription;
 	constructor(
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
@@ -74,18 +78,22 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 	) {}
 
 	ngOnChanges(): void {
-		// To fix reset when there is no elastic search and the fields have data source attribute to it.
-		if (!this.searchData) {
-			this.route.queryParamMap.subscribe(() => {
+		if (!this.customizedFilter || (this.customizedFilter && this.listOfCustomizedFilters)) {
+			// To fix reset when there is no elastic search and the fields have data source attribute to it.
+			if (!this.searchData) {
+				this.routeSubscription = this.route.queryParamMap.subscribe(() => {
+					this.prepareSearchData();
+				});
+			} else {
 				this.prepareSearchData();
-			});
-		} else {
-			this.prepareSearchData();
+			}
 		}
 	}
 
 	ngOnDestroy(): void {
 		this.paginationService.pagination.page = 1;
+		this.routeSubscription?.unsubscribe();
+		this.filtersV2Service.latestActiveFilter = '';
 	}
 
 	formatFilter(): void {
@@ -134,7 +142,6 @@ export class SearchSchemaBuilderComponent implements OnChanges, OnDestroy {
 					filterInput?.schemaConfig?.affectedFiltersToReset.forEach(filterKey => {
 						this.filtersV2Service.deleteQueryParameterFromCurrentRoute({
 							filterName: filterKey,
-							input: filterInput,
 						});
 					});
 				}

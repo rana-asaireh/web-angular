@@ -13,14 +13,33 @@
 			[searchButton]="true"
 		>
 			<ng-template #advancedSchemaFilterTemplate>
-				<ngb-accordion *ngFor="let level of orgStructureLevelSchemas" [activeIds]="level.key">
+				<ngb-accordion
+					*ngFor="let level of orgStructureLevelSchemas; let last = last; let index = index"
+					[activeIds]="level.key"
+				>
 					<ngb-panel [id]="level.key">
 						<ng-template ngbPanelHeader let-opened="opened">
 							<button
-								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center justify-content-between section-header px-3 border-0 bg-primary-100"
+								class="text-headings text-capitalize font-weight-bold fs-16 w-100 d-flex align-items-center section-header px-3 border-0 bg-primary-100 text-left"
 								ngbPanelToggle
 							>
-								{{ level.label | translate }}
+								<span class="flex-grow-1">
+									{{ level.label | translate }}
+								</span>
+								<div
+									*ngIf="isShowLevelCheckbox({isLastItem:last,index})"
+									placement="top auto"
+									triggers="mouseenter:mouseleave"
+									container="body"
+									popoverClass="popover-sm"
+									[ngbPopover]="popoverContent"
+								>
+									<hyr-filters-v2
+										[searchData]="orgStructureLevelSwitchSchemas[index]"
+										[withPadding]="false"
+									></hyr-filters-v2>
+								</div>
+
 								<div>
 									<span [ngClass]="[opened ? 'ri-subtract-line' : 'ri-add-line']"></span>
 								</div>
@@ -118,6 +137,16 @@
 							count: allData?.job_analysis?.total?.cancelled_count,
 							backgroundClass: 'bg-primary-100',
 							textColor: 'text-primary'
+						}"
+					></hyr-info-with-icon>
+					<hyr-info-with-icon
+						class="col-12 col-md-6"
+						[info]="{
+							icon: 'ri-briefcase-4-line',
+							description: 'dashboard.closed_jobs',
+							count: allData?.job_analysis?.total?.closed_count,
+							backgroundClass: 'bg-danger-100',
+							textColor: 'text-danger'
 						}"
 					></hyr-info-with-icon>
 				</div>
@@ -727,18 +756,57 @@
 		</div>
 		<div
 			class="col-12 col-lg-3 d-flex flex-column pl-lg-2 row-gap-2"
-			*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_REJECTED_OFFERS]"
+			*ngIf="userPermissions[ADMIN_ROLES.DASHBOARD_VIEW_OFFERS_DETALIS]"
 		>
 			<h5 class="text-primary my-0 px-2 text-uppercase">{{ 'dashboard.offer_details' | translate }}</h5>
-			<div class="flex-grow-1 cursor-pointer" (click)="openRjectedOffersModal()">
-				<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true">
+			<div class="flex-grow-1 cursor-pointer">
+				<hyr-primary-card-wrapper [showHeader]="false" [withH100]="true" [withPadding]="false">
 					<ng-template #itemTemplate>
-						<div class="d-flex flex-column align-items-center justify-content-center h-100">
-							<i class="ri-article-line fs-40 text-primary"></i>
-							<p class="mb-0 mt-2 font-weight-bold fs-32">
-								{{ this.allData?.total_number_of_rejected_offers }}
-							</p>
-							<p class="mb-0 fs-14">{{ 'dashboard.rejected_offers' | translate }}</p>
+						<div class="d-flex flex-column h-100 row-gap-2 py-5 px-3">
+							<div (click)="openOffersDetailsModal({})">
+								<hyr-primary-card-wrapper
+									[showHeader]="false"
+									[withH100]="true"
+									[withOuterBorder]="true"
+									[withShadow]="false"
+								>
+									<ng-template #itemTemplate>
+										<div class="d-flex align-items-center h-100">
+											<i class="ri-article-line fs-55 text-danger"></i>
+											<div class="ml-4">
+												<p class="mb-0 font-weight-bold fs-32">
+													{{ this.allData?.total_number_of_rejected_offers }}
+												</p>
+												<p class="mb-0 fs-14 text-color">
+													{{ 'dashboard.rejected_offers' | translate }}
+												</p>
+											</div>
+										</div>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+							</div>
+							<div (click)="openOffersDetailsModal({ isRejectedOfferType: false })">
+								<hyr-primary-card-wrapper
+									[showHeader]="false"
+									[withH100]="true"
+									[withOuterBorder]="true"
+									[withShadow]="false"
+								>
+									<ng-template #itemTemplate>
+										<div class="d-flex align-items-center h-100">
+											<i class="ri-article-line fs-55 text-primary"></i>
+											<div class="ml-4">
+												<p class="mb-0 font-weight-bold fs-32">
+													{{ this.allData?.total_number_of_accepted_offers }}
+												</p>
+												<p class="mb-0 fs-14 text-color">
+													{{ 'dashboard.accepted_offers' | translate }}
+												</p>
+											</div>
+										</div>
+									</ng-template>
+								</hyr-primary-card-wrapper>
+							</div>
 						</div>
 					</ng-template>
 				</hyr-primary-card-wrapper>
@@ -991,7 +1059,7 @@
 														<span>
 															{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
 														>
-														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span>{{ 'others.comma_v3' | translate }}</span>
 														<span
 															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
 														></span
@@ -1064,7 +1132,7 @@
 														><span
 															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
 														>
-														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span>{{ 'others.comma_v3' | translate }}</span>
 														<span
 															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
 														></span
@@ -1134,7 +1202,7 @@
 														><span
 															>{{item?._source?.extra_details?.job_city?.[0]?.translations?.[currentLang]?.job_post}}</span
 														>
-														<span class="mr-1">{{ 'others.comma' | translate }}</span>
+														<span>{{ 'others.comma_v3' | translate }}</span>
 														<span
 															>{{item?._source?.extra_details?.job_country?.translations?.[currentLang]?.job_post}}</span
 														></span
@@ -1179,3 +1247,6 @@
 		</div>
 	</div>
 </div>
+<ng-template #popoverContent>
+	<div class="text-left text-color">{{ 'dashboard.include_all_sub_units' | translate }}</div>
+</ng-template>

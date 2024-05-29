@@ -1,4 +1,4 @@
-import { Component, ContentChild, EventEmitter, Input, Output, TemplateRef } from '@angular/core';
+import { Component, ContentChild, EventEmitter, Input, OnChanges, Output, TemplateRef } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
@@ -10,7 +10,7 @@ import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
 	templateUrl: './page-header-wrapper.component.html',
 	styleUrls: ['./page-header-wrapper.component.scss'],
 })
-export class PageHeaderWrapperComponent {
+export class PageHeaderWrapperComponent implements OnChanges {
 	@Input() canShowSearch = false;
 	@Input() canShowFilter = false;
 	@Input() functionProvided = false;
@@ -23,6 +23,8 @@ export class PageHeaderWrapperComponent {
 	@Input() searchButton = false;
 	@Input() defaultValues: { [key in string]: string } = {};
 	@Input() isCandidateSearch = false;
+	@Input() customizedFilter = false;
+	@Input() listOfCustomizedFilters?: { [key: string]: boolean };
 	@Output() searchSubmit = new EventEmitter();
 	@Output() resetSearch = new EventEmitter();
 	@Output() filterClicked = new EventEmitter();
@@ -31,10 +33,16 @@ export class PageHeaderWrapperComponent {
 	@ContentChild('advancedSchemaFilterTemplate') advancedSchemaFilterTemplate!: TemplateRef<any>;
 	isFilterShown = false;
 	offcanvasSchema = { title: 'others.side_filter_new' };
-	searchInputAndschemaBuilderFormGroup = new FormGroup({ term: new FormControl('') });
+	searchInputAndSchemaBuilderFormGroup = new FormGroup({ term: new FormControl('') });
 	isFilterLoaded = false;
-
+	hideFilterButton = false;
 	constructor(private filtersV2Service: FiltersV2Service) {}
+
+	ngOnChanges() {
+		if (this.customizedFilter) {
+			this.canShowFilter = this.checkIfFilterSectionsAreEmpty();
+		}
+	}
 
 	handelFilterButton() {
 		this.isFilterShown = true;
@@ -44,9 +52,16 @@ export class PageHeaderWrapperComponent {
 	}
 
 	reset(event: FormGroup): void {
-		if (this.canShowFilter) {
-			this.filtersV2Service.resetFilters(event);
-		}
+		this.filtersV2Service.resetFilters(event);
 		this.resetSearch.emit(event);
+	}
+
+	checkIfFilterSectionsAreEmpty(): boolean {
+		if (this.listOfCustomizedFilters) {
+			return Object.values(this.listOfCustomizedFilters).some(value => {
+				return value;
+			});
+		}
+		return true;
 	}
 }

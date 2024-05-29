@@ -1,0 +1,9 @@
+<hyr-exportable-table
+	[list]="fields"
+	[canReOrder]="false"
+	[canUpdate]="true"
+	[keyToFilterOn]="KEY_TO_FILTER_ON"
+	includedListLabel="technical_settings.required_fields"
+	excludedListLabel="technical_settings.optional_fields"
+	(tableUpdated)="onUpdate($event)"
+></hyr-exportable-table>

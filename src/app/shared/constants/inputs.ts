@@ -255,6 +255,7 @@ export const PROFILE_FIELD_TYPES = {
 	BOOLEAN: 'boolean',
 	AGE: 'age',
 	LANGUAGES: 'languages',
+	MULTIPLE_DROPDOWN: 'multiple_dropdown',
 };
 export const VISA_STATUSES_KEYS = {
 	ANY: 'any',

@@ -361,12 +361,12 @@ export class JobPostSubmitService {
 
 		// create salaryScaleLevels form group
 		const salaryScaleLevels = {};
-		if (jobPost.extra_details?.salary_scale_units) {
+		if (jobPost?.extra_details?.salary_scale_units) {
 			jobPost.extra_details.salary_scale_units.forEach((unit: any) => {
 				salaryScaleLevels[this.getLevelControlName('salaryScaleLevels', unit.level)] = unit._id;
 			});
 		}
-		const extraDetails = jobPost.extra_details
+		const extraDetails = jobPost?.extra_details
 			? {
 					convertToBePublicDate: generateDateObject(jobPost.extra_details?.targeted_date_internal_hiring),
 					jobType: jobPost.extra_details.job_type?._id,
@@ -512,7 +512,7 @@ export class JobPostSubmitService {
 			hiddenFields: jobPost.hidden_fields,
 			orgStructureVisibilityLevels,
 			// stages clone
-			stage_template: jobPost.stage_template,
+			stage_template: jobPost.stage_template?._id,
 			stages_clone: jobPost.stages_clone,
 			requisition_type: queryParams?.requisition_type
 				? queryParams?.requisition_type

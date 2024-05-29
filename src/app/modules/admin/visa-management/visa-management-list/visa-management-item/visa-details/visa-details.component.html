@@ -23,9 +23,9 @@
 							<span
 								*ngFor="let item of formattedAllowedNationalities; let last = last"
 								class="fs-14 text-color"
-								[ngClass]="{ 'mr-1': !last }"
 							>
-								{{ item }}<span *ngIf="!last">{{ this.translateService.instant('others.comma') }}</span>
+								{{ item }}
+								<span *ngIf="!last">{{ this.translateService.instant('others.comma_v3') }}</span>
 							</span>
 						</div>
 					</div>

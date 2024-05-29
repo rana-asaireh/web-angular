@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 import { INPUT_BUILDER_TYPES } from '@shared/constants/inputs';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
+import { DynamicInput, Option } from '@shared/models/dynamic-input.model';
 import { getDashboardSchema } from '@v2/search/schemas/dashboard-schema';
 import { OffcanvasWrapper } from '@shared/models/offcanvas.modal';
 import { DashboardV2Service } from '@v2/dashboard-v2/dashboard-v2.service';
@@ -26,7 +26,7 @@ import { SelectedFilterTag } from '@shared/models/tag.model';
 import { ADMIN_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { FiltersSchema } from '@shared/models/filters-schema.model';
 import { OrgStructureService } from 'src/app/modules/admin/org-structure/service/org-structure.service';
-import { OrgStructure, Unit } from '@shared/models/org-structure';
+import { OrgStructure } from '@shared/models/org-structure';
 import { UsersService } from 'src/app/modules/admin/users/services/users.service';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { UsersList } from '@shared/models/user.model';
@@ -250,6 +250,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	isFilterOpen = false;
 	orgStructure: any | undefined;
 	orgStructureLevelSchemas: DynamicInput[] = [];
+	orgStructureLevelSwitchSchemas: DynamicInput[] = [];
 	isHiringManager = false;
 	dashboardShowMyJobs = false;
 	showMyJobsPermission = false;
@@ -268,6 +269,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 	allDataSubscription: Subscription | undefined;
 	userPermissions: { [key: string]: boolean } = {};
 	ADMIN_ROLES = ADMIN_ROLES;
+	unitsChildernFormGroup = new FormGroup({});
 
 	constructor(
 		private dashboardV2Service: DashboardV2Service,
@@ -460,7 +462,9 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.orgStructureService.getItem(orgStructureId).subscribe(
 			orgStructure => {
 				this.selectedOrgStructure = orgStructure;
-				this.generateOrgStructuresLevels();
+				if (orgStructure.levels.length) {
+					this.generateOrgStructuresLevels();
+				}
 			},
 			() => {
 				this.orgStructureLevelSchemas = [];
@@ -470,28 +474,58 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 
 	generateOrgStructuresLevels(): void {
 		const params = this.route.snapshot.queryParams;
-		const filterInputs: DynamicInput[] = [];
-		this.selectedOrgStructure?.levels.forEach((level: any) => {
-			const value = params[`org_structure_units_${level.name}`];
+		const levelInputs: DynamicInput[] = [];
+		const levelSwitchInputs: DynamicInput[] = [];
+		let isParentLevelHasValue = false;
+		const orgStructureUnitKeys: string[] = [];
+		const selectedLevelKeys: string[] = [];
+		this.selectedOrgStructure?.levels.forEach((level, index) => {
+			orgStructureUnitKeys.push(`org_structure_units_l${index}`);
+			selectedLevelKeys.push(`selected_level_${level._id}`);
+		});
+		this.selectedOrgStructure?.levels.forEach((level, index) => {
+			const orgStructureUnitKey = `org_structure_units_l${index}`;
+			const selectedLevelKey = `selected_level_${level._id}`;
+			const currentLevelValue = params[orgStructureUnitKey];
+			const canShowCurrentLevelOptions = index === 0 || isParentLevelHasValue;
+			const selectedParentLevelUintId = levelInputs?.[index - 1]?.answer?.[0];
+			const orgStructureUnitOptions: Option[] = canShowCurrentLevelOptions
+				? level.units
+						.filter(unit => unit.parent === selectedParentLevelUintId)
+						.map(unit => ({ _id: unit._id || '', option: unit.name || '', label: unit.name || '' }))
+				: [];
 			const schema: DynamicInput = {
 				config: { hideTopLabel: true, isFilterField: true },
-				key: `org_structure_units_${level.name}`,
+				key: orgStructureUnitKey,
 				label: level.name,
 				searchable: true,
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				answer: value ? [value] : [],
-				options: level.units.map((unit: Unit) => {
-					return {
-						_id: unit._id,
-						option: unit.name || '',
-						label: unit.name || '',
-					};
-				}),
+				options: orgStructureUnitOptions,
+				answer: canShowCurrentLevelOptions && currentLevelValue ? [currentLevelValue] : [],
+				schemaConfig: {
+					affectedFiltersToReset: [...orgStructureUnitKeys.slice(index + 1), ...selectedLevelKeys],
+					checkAffectedFiltersToResetOnSubmit: true,
+				},
 			};
 
-			filterInputs.push(schema);
+			const levelSwitchInput: DynamicInput = {
+				key: selectedLevelKey,
+				label: '',
+				value: params[selectedLevelKey] === 'true',
+				type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+				config: {
+					hideTopLabel: true,
+					isSwitch: true,
+					switchSize: 'sm',
+				},
+				answer: [],
+			};
+			isParentLevelHasValue = canShowCurrentLevelOptions && currentLevelValue;
+			levelInputs.push(schema);
+			levelSwitchInputs.push(levelSwitchInput);
 		});
-		this.orgStructureLevelSchemas = [...filterInputs];
+		this.orgStructureLevelSchemas = levelInputs;
+		this.orgStructureLevelSwitchSchemas = levelSwitchInputs;
 	}
 
 	sectionsFilterApiTemplate({
@@ -619,22 +653,27 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 			);
 	}
 
-	openRjectedOffersModal(): void {
-		this.modal = this.dashboardV2Service.openRejectedOffersModal();
+	openOffersDetailsModal({ isRejectedOfferType = true }: { isRejectedOfferType?: boolean }): void {
+		isRejectedOfferType;
+		this.modal = this.dashboardV2Service.openOffersModal({ isRejectedOfferType });
 		this.modal.componentInstance.dashboardFilterQueryString = this.route.snapshot.queryParams;
 		this.modal.componentInstance.isShowSearchInput = false;
-		this.loadRejectedOffers({ page: 1 });
+		this.loadOffers({ page: 1 }, isRejectedOfferType);
 		this.modal.componentInstance.searchButtonClicked.subscribe(
 			({
 				job_title,
 				rejection_date_from,
 				rejection_date_to,
+				acceptance_date_from,
+				acceptance_date_to,
 				page,
 				active,
 			}: {
 				job_title: string;
-				rejection_date_from: { [key in string]: number };
-				rejection_date_to: { [key in string]: number };
+				rejection_date_from?: { [key in string]: number };
+				rejection_date_to?: { [key in string]: number };
+				acceptance_date_from?: { [key in string]: number };
+				acceptance_date_to?: { [key in string]: number };
 				page: number;
 				active: boolean;
 			}) => {
@@ -646,31 +685,36 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 						rejection_date_from: yearMonthDay(rejection_date_from),
 					}),
 					...(rejection_date_to?.day && { rejection_date_to: yearMonthDay(rejection_date_to) }),
+					...(acceptance_date_from?.day && { acceptance_date_from: yearMonthDay(acceptance_date_from) }),
+					...(acceptance_date_to?.day && { acceptance_date_to: yearMonthDay(acceptance_date_to) }),
 				};
-				this.loadRejectedOffers(objectWithoutNullableDataV2(params));
+				this.loadOffers(objectWithoutNullableDataV2(params), isRejectedOfferType);
 			},
 		);
 	}
 
-	loadRejectedOffers(params: { page?: number; job_title?: string }): void {
+	loadOffers(params: { page?: number; job_title?: string }, isRejectedOfferType: boolean): void {
 		this.modal.componentInstance.loading = true;
-		this.dashboardV2Service.getRejectedOffersData({ params, ...this.route.snapshot.queryParams }).subscribe(
-			data => {
-				if (this.modal) {
-					this.modal.componentInstance.rows = this.dashboardV2Service.mapRejectedOffersToDashboardColumns(
-						data,
-					);
-					this.pagination.page = params.page || 1;
-					this.pagination.collectionSize = data.totalDocs;
-					this.pagination.pageSize = 10;
-					this.modal.componentInstance.pagination = this.pagination;
+		this.dashboardV2Service
+			.getOffersData({ params, ...this.route.snapshot.queryParams }, isRejectedOfferType)
+			.subscribe(
+				data => {
+					if (this.modal) {
+						this.modal.componentInstance.rows = this.dashboardV2Service.mapOffersDetailsToDashboardColumns(
+							data,
+							isRejectedOfferType,
+						);
+						this.pagination.page = params.page || 1;
+						this.pagination.collectionSize = data.totalDocs;
+						this.pagination.pageSize = 10;
+						this.modal.componentInstance.pagination = this.pagination;
+						this.modal.componentInstance.loading = false;
+					}
+				},
+				() => {
 					this.modal.componentInstance.loading = false;
-				}
-			},
-			() => {
-				this.modal.componentInstance.loading = false;
-			},
-		);
+				},
+			);
 	}
 
 	exportToExcel(): void {
@@ -762,21 +806,41 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.orgStructureLevelSchemas = [];
 		this.getDataAnalytics(true);
 	}
+
 	searchSubmit(): void {
 		this.getDataAnalytics();
 	}
-	getDataAnalytics(reset = false): void {
-		const params = !reset ? this.route.snapshot.queryParams : {};
+
+	generateDataAnalyticsParams({ params }: { params: Params }): Params {
 		const org_structure_units: string[] = [];
-		this.handleJobStatus({ jobStatus: params?.job_status });
+		let org_structure_selected_level = '';
 		for (const param in params) {
-			if (param.includes('org_structure_units')) {
-				org_structure_units.push(params[param]);
+			if (Object.prototype.hasOwnProperty.call(params, param)) {
+				if (param.includes('org_structure_units')) {
+					org_structure_units.push(params[param]);
+					delete params[param];
+				}
+				if (param.includes('selected_level')) {
+					org_structure_selected_level = params[param] === 'true' ? param.replace('selected_level_', '') : '';
+					delete params[param];
+				}
 			}
 		}
+		return {
+			...params,
+			org_structure_units,
+			...(org_structure_selected_level && { org_structure_selected_level }),
+		};
+	}
+
+	getDataAnalytics(reset = false): void {
+		const params = !reset ? { ...this.route.snapshot.queryParams } : {};
+		this.handleJobStatus({ jobStatus: params?.job_status });
 		this.generateSectionsParams();
 		this.dashboardV2Service.prepareApi.call({
-			filterParams: { ...params, org_structure_units },
+			filterParams: {
+				...this.generateDataAnalyticsParams({ params }),
+			},
 			sectionsParams: this.sectionsParams,
 		});
 		this.lastActivitiesApiCall({});
@@ -901,6 +965,7 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 		this.modal.componentInstance.path = apiPaths.dashboard.exportApplicationsDetailsToExcel;
 		this.modal.componentInstance.paramInput = { stage: stage.key as string, searchInput: 'email' };
 		this.modal.componentInstance.pagination = this.pagination;
+		this.modal.componentInstance.defaultParams = { ...this.sectionsParams.currentHiringStatusParams };
 		this.loadApplications({ params: { stage: stage.key as string }, withCurrentHiringStatusParams: true });
 		this.modal.componentInstance.pageChanged.subscribe((event: [number, string]) => {
 			this.loadApplications({
@@ -914,6 +979,14 @@ export class JobAnalyticsComponent implements OnInit, OnDestroy {
 				withCurrentHiringStatusParams: true,
 			});
 		});
+	}
+
+	isShowLevelCheckbox({ isLastItem, index }: { isLastItem: boolean; index: number }): boolean {
+		return !!(
+			!isLastItem &&
+			this.orgStructureLevelSchemas[index]?.answer?.length &&
+			!this.orgStructureLevelSchemas[index + 1]?.answer?.length
+		);
 	}
 
 	ngOnDestroy() {

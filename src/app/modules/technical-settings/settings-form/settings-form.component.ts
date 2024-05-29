@@ -781,6 +781,18 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
+	enableAutomaticDetectionTimezone: DynamicInput = {
+		key: 'enable_automatic_detection_timezone',
+		label: 'technical_settings.enable_automatic_detection_timezone',
+		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
+		value: false,
+		config: {
+			hideTopLabel: true,
+			isSwitch: true,
+			switchSize: 'sm',
+		},
+	};
+
 	evaluationFormScore: DynamicInput = {
 		key: 'evaluation_form_score',
 		label: 'technical_settings.evaluation_form_score',
@@ -1083,30 +1095,6 @@ export class SettingsFormComponent implements OnInit {
 	};
 
 	isMultiEmployerEnable: DynamicInput | undefined;
-
-	uploadCvEducationalQualificationRequired: DynamicInput = {
-		key: 'upload_cv_educational_qualification_required',
-		label: 'technical_settings.upload_cv_educational_qualification_required',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
-
-	uploadCvYearsOfExperienceRequired: DynamicInput = {
-		key: 'upload_cv_years_of_experience_required',
-		label: 'technical_settings.upload_cv_years_of_experience_required',
-		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
-		config: {
-			labelClasses: 'font-weight-bold mx-1',
-			hideTopLabel: true,
-			isSwitch: true,
-			switchSize: 'sm',
-		},
-	};
 
 	uploadCvExpectedSalaryPercentageRangeEnabled: DynamicInput = {
 		key: 'upload_cv_expected_salary_percentage_range_enabled',
@@ -1479,6 +1467,7 @@ export class SettingsFormComponent implements OnInit {
 			formValue.ai_powered_cv_download = websiteSettings.ai_powered_cv_download;
 			formValue.can_fill_evaluation_before_time = websiteSettings.can_fill_evaluation_before_time;
 			formValue.enable_interviewer_suggested_dates = websiteSettings.enable_interviewer_suggested_dates;
+			formValue.enable_automatic_detection_timezone = websiteSettings.enable_automatic_detection_timezone;
 			formValue.stage_templates_enabled = websiteSettings.stage_templates_enabled;
 			formValue.hiring_manager_suggesting_job = websiteSettings.hiring_manager_suggesting_job;
 			formValue.show_job_suggestions = websiteSettings.show_job_suggestions;
@@ -1535,9 +1524,6 @@ export class SettingsFormComponent implements OnInit {
 			formValue.system_remaining_days = websiteSettings?.system_remaining_days;
 			formValue.enable_expired_system = websiteSettings?.enable_expired_system;
 			formValue.hide_evaluation_question_weight = websiteSettings?.hide_evaluation_question_weight;
-			formValue.upload_cv_years_of_experience_required = websiteSettings?.upload_cv_years_of_experience_required;
-			formValue.upload_cv_educational_qualification_required =
-				websiteSettings?.upload_cv_educational_qualification_required;
 			formValue.upload_cv_expected_salary_percentage_range_enabled =
 				websiteSettings?.upload_cv_expected_salary_percentage_range_enabled;
 			formValue.evaluation_form_general_comments_required =
@@ -1832,6 +1818,7 @@ export class SettingsFormComponent implements OnInit {
 					!!this.formGroup.value.evaluation_form_refill_enabled,
 				can_fill_evaluation_before_time: !!this.formGroup.value.can_fill_evaluation_before_time,
 				enable_interviewer_suggested_dates: !!this.formGroup.value.enable_interviewer_suggested_dates,
+				enable_automatic_detection_timezone: !!this.formGroup.value.enable_automatic_detection_timezone,
 				stage_templates_enabled: !!this.formGroup.value.stage_templates_enabled,
 				hiring_manager_suggesting_job: !!this.formGroup.value.hiring_manager_suggesting_job,
 				evaluation_form_score: this.formGroup.value.evaluation_form_score + '',
@@ -1887,9 +1874,6 @@ export class SettingsFormComponent implements OnInit {
 				system_remaining_days: Number(this.formGroup.value.system_remaining_days || 0),
 				hide_evaluation_question_weight: this.formGroup.value.hide_evaluation_question_weight,
 				multi_employer_enabled: !!this.formGroup.value.multi_employer_enabled,
-				upload_cv_years_of_experience_required: this.formGroup.value.upload_cv_years_of_experience_required,
-				upload_cv_educational_qualification_required: this.formGroup.value
-					.upload_cv_educational_qualification_required,
 				upload_cv_expected_salary_percentage_range_enabled: this.formGroup.value
 					.upload_cv_expected_salary_percentage_range_enabled,
 				evaluation_form_general_comments_required: this.formGroup.value

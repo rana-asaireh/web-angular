@@ -1,5 +1,11 @@
 {
     "fields_list": {
+        "acceptance_date_from":"Acceptance date from",
+        "acceptance_date_to":"Acceptance date to",
+        "start_date_certificate": "Start Date",
+        "start_date_education": "Start Date",
+        "end_date_certificate": "End Date",
+        "end_date_education": "End Date",
         "saudi_id" : "Saudi ID",
         "job_title":"Job Title",
         "full_name_in_ar" :"Arabic Full Name",

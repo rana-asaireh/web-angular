@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import {
 	ExportableField,
 	ExportableFieldsDropEvent,
-	ExportableFieldsList,
+	IncludedExecludedFieldsList,
 } from '@shared/models/exportable-fields.model';
 import { Pagination } from '@shared/models/pagination.model';
 import { getPaginationInitials } from '@shared/constants/general';
@@ -14,11 +14,13 @@ import { DndDropEvent } from 'ngx-drag-drop';
 	styleUrls: ['./exportable-table.component.scss'],
 })
 export class ExportableTableComponent implements OnChanges {
-	@Input() list!: ExportableFieldsList;
+	@Input() list!: IncludedExecludedFieldsList;
 	@Input() canUpdate = false;
 	@Input() KEEP_TRANSLATIONS_PREFIX?: string[];
 	@Input() canReOrder = true;
 	@Input() keyToFilterOn = 'is_exportable';
+	@Input() includedListLabel = 'settings.exportable_fields.exportable_fields';
+	@Input() excludedListLabel = 'settings.exportable_fields.not_exportable_fields_v1';
 	@Output() tableUpdated = new EventEmitter();
 	@Output() pageChanged = new EventEmitter();
 	document = document;

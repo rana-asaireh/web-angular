@@ -9,6 +9,8 @@ import { allJobsSchema } from '@v2/search/schemas/all-jobs-schema';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { PaginationService } from '@shared/components/hyr-ui/components/pagination/pagination.service';
 import { FiltersV2Service } from '@v2/search/services/filters-v2.service';
+import { TechnicalSettingsService } from '../../../technical-settings/services/technical-settings.service';
+import { FIELD_CUSTOMIZATION_TYPES } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-all-jobs-v2',
@@ -24,6 +26,7 @@ export class AllJobsV2Component implements OnInit {
 	allJobsSchema = [...allJobsSchema];
 	isLoading = true;
 	searchInputValue = '';
+	listOfCustomizedFilters?: { [key: string]: boolean };
 
 	constructor(
 		private jobSeekerJobsService: JobSeekerJobsService,
@@ -32,6 +35,7 @@ export class AllJobsV2Component implements OnInit {
 		public paginationService: PaginationService,
 		public filtersV2Service: FiltersV2Service,
 		private activatedRoute: ActivatedRoute,
+		private technicalSettingsService: TechnicalSettingsService,
 	) {}
 
 	ngOnInit(): void {
@@ -41,6 +45,7 @@ export class AllJobsV2Component implements OnInit {
 			this.searchInputValue = params.get('term') || '';
 			this.getJobsList(this.paginationService.pagination.page);
 		});
+		this.getListOfExcludedAndIncludedFields();
 	}
 
 	getJobsList(page: number): any {
@@ -70,5 +75,13 @@ export class AllJobsV2Component implements OnInit {
 
 	changePage(page: number): void {
 		this.paginationService.changePage(page);
+	}
+
+	getListOfExcludedAndIncludedFields(): void {
+		this.technicalSettingsService
+			.getListOfIncludedAndExcludedFieldsTemplate({ type: FIELD_CUSTOMIZATION_TYPES['all-job'] })
+			.subscribe(data => {
+				this.listOfCustomizedFilters = data;
+			});
 	}
 }

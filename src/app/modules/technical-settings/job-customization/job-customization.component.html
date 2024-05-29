@@ -3,5 +3,6 @@
 	[canReOrder]="false"
 	[canUpdate]="true"
 	[keyToFilterOn]="KEY_TO_FILTER_ON"
-	(tableUpdated)="onUpdate($event)"
+	includedListLabel="technical_settings.included_fields"
+	(tableUpdated)="onUpdateFields($event)"
 ></hyr-exportable-table>

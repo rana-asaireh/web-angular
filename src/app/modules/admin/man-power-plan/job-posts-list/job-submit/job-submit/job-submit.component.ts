@@ -30,7 +30,7 @@ import { JobExtraFieldInput, JobExtraFieldsList } from '@shared/models/job-extra
 import { yearMonthDay } from '@shared/utilities/dates';
 import {
 	INACTIVE_INVIEWS_ACCOUNT,
-	JOB_CUSTOMIZATION_TYPES,
+	FIELD_CUSTOMIZATION_TYPES,
 	JOB_SUGGESTION_ACTION,
 	REDIRECT_AFTER_TIME,
 	TOAST_DEFAULT_DELAY,
@@ -379,7 +379,7 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 								this.translations,
 						  ));
 				} else {
-					this.visibilityFormStatusType === JOB_CUSTOMIZATION_TYPES['suggest-job']
+					this.visibilityFormStatusType === FIELD_CUSTOMIZATION_TYPES['suggest-job']
 						? (formData.suggested = true)
 						: '';
 					this.updateJobPost(
@@ -900,13 +900,15 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 	}
 
 	loadFormInitialValue(): void {
-		this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
-			this.jobPost,
-			this.websiteSettings,
-			this.activatedRoute?.snapshot?.queryParams,
-			this.defaultLanguage,
-			this.selectedInviewsData,
-		);
+		if (this.jobPost) {
+			this.formInitialValue = this.jobPostSubmitService.fromAPIModelToFormModel(
+				this.jobPost,
+				this.websiteSettings,
+				this.activatedRoute?.snapshot?.queryParams,
+				this.defaultLanguage,
+				this.selectedInviewsData,
+			);
+		}
 	}
 	loadJobTemplateFields({ jobExtraFieldsList }: { jobExtraFieldsList?: JobExtraFieldsList }): void {
 		this.visibilityFormStatusType =
@@ -915,10 +917,10 @@ export class JobSubmitComponent implements OnInit, OnDestroy {
 				!this.requestJob &&
 				this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) ||
 			this.suggestedJob === JOB_SUGGESTION_ACTION.SUGGEST_JOB
-				? JOB_CUSTOMIZATION_TYPES['suggest-job']
-				: JOB_CUSTOMIZATION_TYPES['create-job'];
+				? FIELD_CUSTOMIZATION_TYPES['suggest-job']
+				: FIELD_CUSTOMIZATION_TYPES['add-job'];
 		this.technicalSettingsService
-			.getListOfIncludedAndExcludedJobFieldsTemplate({ type: this.visibilityFormStatusType })
+			.getListOfIncludedAndExcludedFieldsTemplate({ type: this.visibilityFormStatusType })
 			.subscribe(data => {
 				this.visibilityFormStatus = data;
 				this.loadFormInitialValue();

@@ -4,7 +4,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Checkbox } from '@shared/components/form-inputs/components/checkbox/checkbox';
 import { TextArea } from '@shared/components/form-inputs/components/textarea/textarea';
 import { DynamicInput } from '@shared/models/dynamic-input.model';
@@ -18,7 +18,8 @@ import {
 	MAX_FLOAT_LENGTH,
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
-import { generateDateObject } from '@shared/utilities/dates';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { NOW } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -46,6 +47,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() disableOnEdit = false;
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
+	@Input() showIsSensitiveDataCheckbox = false;
 	@Input() resetOnChangeInputType = true;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
@@ -53,6 +55,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	inputBuilderTypes = INPUT_BUILDER_TYPES;
 	textInputMinMax = TEXT_INPUT_DEFAULT_MIN_MAX;
 	document = document;
+	isSensitiveCheckboxShown = false;
+
 	inputTypes: InputBase<string> = new Dropdown({
 		key: 'inputTypes',
 		label: 'input_type',
@@ -65,8 +69,17 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		config: {
 			translationsPrefix: 'settings.form_builder',
 			isSearchable: true,
+			hideTopLabel: true,
 		},
 	});
+	isSensitiveDataCheckbox: InputBase<boolean> = new Checkbox({
+		key: 'is_sensitive_data',
+		label: 'settings.form_builder.is_sensitive_data',
+		config: {
+			hideTopLabel: true,
+		},
+	});
+
 	dropdownValues: InputBase<string> = new Dropdown({
 		key: 'dropdownValues',
 		label: 'settings.form_builder.dropdown_values',
@@ -210,7 +223,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
 		value: false,
 		key: 'numberOfCharactersEnabled',
-		label: 'settings.form_builder.max_number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters_v1',
 		config: { hideTopLabel: true },
 	});
 	min: InputBase<number> = new TextBox({
@@ -291,7 +304,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	numberOfCharacters: DynamicInput = {
 		key: 'number_of_characters',
-		label: 'settings.form_builder.max_number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters_v1',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,
@@ -304,7 +317,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	};
 
 	choice: InputBase | undefined = undefined;
-	selectedCountryId = '';
 	inputBuilderInputs = INPUT_BUILDER_TYPES;
 	isBirthDate: DynamicInput = {
 		key: 'is_birth_date',
@@ -323,6 +335,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		private inputsGenerator: InputsGeneratorService,
 		private translateService: TranslateService,
 		public activeModal: NgbActiveModal,
+		private modalService: NgbModal,
 		private fb: FormBuilder,
 	) {}
 
@@ -405,9 +418,8 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
-			this.minDate.value = !!this.inputData.validations?.min;
-			this.maxDate.value = !!this.inputData.validations?.max;
-
+			this.minDate.value = this.inputData.validations?.min_date === NOW;
+			this.maxDate.value = this.inputData.validations?.max_date === NOW;
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
@@ -417,11 +429,12 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.vertical.value = this.inputData.config?.vertical;
 			this.multiple.value = this.inputData.multiple;
 			this.dropdownValues.value = this.inputData.dropdown_values_key;
+			this.isSensitiveDataCheckbox.value = this.inputData.is_sensitive_data;
 			this.selectedDropDownValue = this.inputData.dropdown_values_key;
 			this.canAcceptCustomValues.value = this.inputData?.config?.can_accept_custom_values;
 			this.minAge.answer = [this.inputData.validations?.minAge?.toString() || ''];
 			this.isBirthDate.value = this.inputData?.config?.is_birth_date;
-			this.pattern.answer = [this.inputData.validations?.pattern + '' || ''];
+			this.pattern.answer = [this.inputData.validations?.pattern ? this.inputData.validations?.pattern + '' : ''];
 			this.prefix.answer = [this.inputData.config?.prefix || ''];
 			this.enableNumberOfCharactersLength.value = !!this.inputData.validations?.number_of_characters;
 			this.numberOfCharacters.answer = [this.inputData.validations?.number_of_characters + '' || ''];
@@ -448,6 +461,10 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		this.formGroup.addControl('max', this.inputsGenerator.generateFormControl(this.max));
 		this.formGroup.addControl('withComment', this.inputsGenerator.generateFormControl(this.withComment));
 		this.formGroup.addControl('withCheckbox', this.inputsGenerator.generateFormControl(this.withCheckbox));
+		this.formGroup.addControl(
+			'is_sensitive_data',
+			this.inputsGenerator.generateFormControl(this.isSensitiveDataCheckbox),
+		);
 		this.formGroup.addControl('inputValues', this.fb.array([]));
 		this.formGroup.addControl(
 			'accepted_upload_types',
@@ -486,20 +503,38 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.get(this.inputTypes.key)?.disable();
 			this.formGroup.get(this.isFloat.key)?.disable();
 		}
+		if (this.inputData?.is_sensitive_data) {
+			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
+		}
 		this.updateNumberOfCharactersValidation();
+		this.checkIfCanShowSensitiveCheckbox();
+	}
+
+	checkIfCanShowSensitiveCheckbox(): void {
+		this.isSensitiveCheckboxShown =
+			this.showIsSensitiveDataCheckbox &&
+			[
+				this.inputBuilderInputs.UPLOAD,
+				this.inputBuilderInputs.FREE_TEXT,
+				this.inputBuilderInputs.TEXT_INPUT,
+				this.inputBuilderInputs.PHONE,
+			].includes(this.formGroup.getRawValue().inputTypes);
 	}
 
 	removeAllControls(): void {
-		this.formGroup.removeControl('inputTypes');
-		this.formGroup.removeControl('inputLabel');
-		this.formGroup.removeControl('inputPlaceHolder');
-		this.formGroup.removeControl('isRequired');
-		this.formGroup.removeControl('isNumber');
-		this.formGroup.removeControl('inputLength');
-		this.formGroup.removeControl('maxLength');
-		this.formGroup.removeControl('withComment');
-		this.formGroup.removeControl('inputValues');
-		this.formGroup.removeControl('dropdownValues');
+		[
+			'inputTypes',
+			'inputLabel',
+			'inputPlaceHolder',
+			'isRequired',
+			'isNumber',
+			'inputLength',
+			'maxLength',
+			'withComment',
+			'inputValues',
+			'dropdownValues',
+			'is_sensitive_data',
+		].forEach(control => this.formGroup.removeControl(control));
 	}
 	resetInputValidations(): void {
 		this.formGroup.patchValue({ isRequired: true });
@@ -530,18 +565,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		return this.inputValues.controls[index] as FormGroup;
 	}
 
-	updateMinDate($event: any): void {
-		!$event.event.control.value
-			? this.formGroup.patchValue({ min: null })
-			: this.formGroup.patchValue({ min: generateDateObject(new Date()) });
-	}
-
-	updateMaxDate($event: any): void {
-		!$event.event.control.value
-			? this.formGroup.patchValue({ max: null })
-			: this.formGroup.patchValue({ max: generateDateObject(new Date()) });
-	}
-
 	multipleToggleUpdated(): void {
 		// reset Dependencies
 		if (this.formGroup.value.multiple) {
@@ -553,6 +576,25 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	isSearchableToggleUpdated(): void {
 		if (this.formGroup.value.searchable) {
 			this.initShowFilterAsInput();
+			this.formGroup.controls?.is_sensitive_data?.patchValue(false);
+		}
+	}
+
+	isSensitiveDataUpdated(): void {
+		if (this.formGroup.value.is_sensitive_data) {
+			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+			modalReference.componentInstance.confirmationType = 'submit';
+			modalReference.componentInstance.body = this.translateService.instant(
+				'settings.form_builder.confirmation_body_for_sensitive_data',
+			);
+			modalReference.result
+				?.then(() => {
+					this.formGroup.controls?.searchable?.patchValue(false);
+					this.formGroup.controls?.show_filter_as?.patchValue(undefined);
+				})
+				.catch(() => {
+					this.formGroup.controls?.is_sensitive_data?.patchValue(false);
+				});
 		}
 	}
 
@@ -650,6 +692,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.insertAnswer();
 		}
 		this.resetInputValidations();
+		this.checkIfCanShowSensitiveCheckbox();
 		this.inputTypeChanged.emit($event);
 	}
 

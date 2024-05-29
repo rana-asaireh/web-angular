@@ -14,7 +14,7 @@ import { ProfileService } from '@v2/profile-v2/services/profile.service';
 export class ApplicationProfileComponent implements OnInit {
 	@Input() fields!: Profile;
 	websiteSettings!: WebsiteSettings;
-	schema = this.profileSchemaService.getProfileSchema(true);
+	schema = this.profileSchemaService.getProfileSchema({ isHiringProcessProfile: true });
 	schemaUtils = this.profileService.getProfileSchemaUtils();
 
 	constructor(

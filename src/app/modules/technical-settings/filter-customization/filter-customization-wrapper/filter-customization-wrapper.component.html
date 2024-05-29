@@ -1,0 +1,12 @@
+<div class="text-left text-color">
+	<h5 class="mb-3">{{ 'technical_settings.job_seeker_filter_configuration' | translate }}</h5>
+
+	<ul ngbNav [activeId]="activeId" class="gap-3 mt-2">
+		<li *ngFor="let route of routing; index as i" ngbNavItem [domId]="route.route">
+			<a ngbNavLink [routerLink]="route.route" class="text-color px-0">
+				{{ 'technical_settings.' + route.label | translate }}
+			</a>
+		</li>
+	</ul>
+</div>
+<router-outlet></router-outlet>

@@ -7,6 +7,9 @@ import { LoginProvidersComponent } from './login-providers/login-providers.compo
 import { SystemLanguagesComponent } from './system-languages/system-languages.component';
 import { JobCustomizationComponent } from './job-customization/job-customization.component';
 import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
+import { FilterCustomizationWrapperComponent } from './filter-customization/filter-customization-wrapper/filter-customization-wrapper.component';
+import { FilterCustomizationComponent } from './filter-customization/filter-customization.component';
+import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 
 const routes: Routes = [
 	{ path: 'website-settings', component: SettingsFormComponent },
@@ -19,9 +22,18 @@ const routes: Routes = [
 	},
 	{ path: 'languages', component: SystemLanguagesComponent },
 	{
+		path: 'cv-customization',
+		component: CvCustomizationComponent,
+	},
+	{
 		path: 'job-customization',
 		component: JobCustomizationWrapperComponent,
 		children: [{ path: ':id', component: JobCustomizationComponent }],
+	},
+	{
+		path: 'filter-customization',
+		component: FilterCustomizationWrapperComponent,
+		children: [{ path: ':id', component: FilterCustomizationComponent }],
 	},
 ];
 

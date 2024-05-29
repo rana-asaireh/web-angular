@@ -10,13 +10,13 @@
 	<hyr-back class="w-lg-100"></hyr-back>
 </header>
 
-<section class="bg-white p-4 rounded text-left">
+<section class="bg-white p-4 rounded text-left position-relative primary-scrollbar">
 	<form [formGroup]="formGroup">
 		<div class="h-100 w-100">
 			<hyr-form-input [input]="name" [form]="formGroup"></hyr-form-input>
-			<div class="mt-4">
+			<div class="document-variables-container mt-4 pb-4">
 				<label>{{ 'settings.dynamic_document.list_of_variables' | translate }}</label>
-				<div class="d-flex flex-wrap flex-column flex-md-row gap-1">
+				<div class="d-flex flex-wrap flex-column flex-md-row gap-1 variables">
 					<hyr-copy
 						*ngFor="let variable of dynamicDocumentVariables"
 						[valueToCopy]="'${' + variable.name + '}'"

@@ -1,5 +1,8 @@
 {
     "technical_settings": {
+        "cv_customization" : "CV Customization",
+        "required_fields" : "Required Fields",
+        "optional_fields" : "Optional Fields",
         "show_switch_design_button" : "Show/Hide Design buttons",
         "evaluation_form_refill" : "Evaluation Form Refill",
         "no_login_options" : "No login options",
@@ -158,6 +161,7 @@
         "interview_evaluation_approval_enabled": "Interview evaluation approval enabled",
         "can_fill_evaluation_before_time": "Can fill evaluation before interview time",
         "enable_interviewer_suggested_dates_v1":"Interviewer - Enable suggested dates",
+        "enable_automatic_detection_timezone":"Automatic Time Zone Detection",
         "company_name": "Company Name",
         "company_website": "Company Website",
         "zoom_api_link": "Zoom Api Link",
@@ -223,7 +227,12 @@
         "job_customization": "Job Customization",
         "add_new_job_post": "Add New Job Post",
         "suggest_job_post": "Suggest Job Post",
-        "updated_successfully": "Updated Successfully"
-
+        "updated_successfully": "Updated Successfully",
+        "included_fields": "Included Fields",
+        "all_jobs": "All Job",
+        "my_jobs": "My Job",
+        "filter_customization": "Filter Customization",
+        "job_seeker_filter_configuration": "Job Seeker - Filter Configuration",
+        "customization": "Customization"
     }
 }

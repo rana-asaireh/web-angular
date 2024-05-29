@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "summary": "Summary",
         "published" : "Published",
         "refill_evaluation_requested" : "Refill Evaluations Requested Successfully",
         "you_want_to_refill_evaluation_form": "Are you sure you want to request refill evaluation forms?",
@@ -790,6 +791,8 @@
         "suggested_dates":"Suggested Dates",
         "request_suggested_dates_message":"Are you sure you want to request a suggested dates?",
         "suggested_dates_submitted_successfully": "Suggested dates submitted successfully",
+        "stage_name_has_been_rejected_reason":"The {{stageName}} has been rejected, reason: {{reason}}",
+        "stage_name_has_been_accepted_reason":"The {{stageName}} has been accepted, reason: {{reason}}",
         "suggested_dates_request_message":"The interviewer requested for suggested dates successfully",
         "refill_reason":"Refill Reason"
     }

@@ -67,6 +67,22 @@ export class AgencyCandidatesListItemComponent {
 		const agencyModal = this.modalService.open(UploadCvSubmitComponent, { size: 'xl' });
 		agencyModal.componentInstance.candidateId = this.user._id;
 		agencyModal.componentInstance.jobPostId = this.user.job_post;
+		agencyModal.componentInstance.formValue = {
+			first_name: this.user.first_name,
+			last_name: this.user.last_name,
+			email: this.user.email,
+			job_title: this.user.job_title,
+			gender: this.user.gender?._id,
+			nationality: this.user.nationality?._id,
+			highest_education: this.user.highest_education?._id,
+			years_of_experience: this.user.years_of_experience,
+			gender_object: this.user.gender,
+			nationality_object: this.user.nationality,
+			highest_education_object: this.user.highest_education,
+			mobile_number: this.user.mobile_number,
+			profile_picture: this.user.profile_picture,
+			cv: this.user.cv_link,
+		};
 		agencyModal.result.then(() => {
 			this.refreshApplicants.emit();
 		});

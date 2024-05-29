@@ -19,6 +19,9 @@ import { RenewModalComponent } from './settings-form/renew-modal/renew-modal.com
 import { InviewsSettingsComponent } from './settings-form/inviews-settings/inviews-settings.component';
 import { JobCustomizationComponent } from './job-customization/job-customization.component';
 import { JobCustomizationWrapperComponent } from './job-customization/job-customization-wrapper/job-customization-wrapper.component';
+import { FilterCustomizationWrapperComponent } from './filter-customization/filter-customization-wrapper/filter-customization-wrapper.component';
+import { FilterCustomizationComponent } from './filter-customization/filter-customization.component';
+import { CvCustomizationComponent } from './cv-customization/cv-customization.component';
 
 @NgModule({
 	declarations: [
@@ -37,6 +40,9 @@ import { JobCustomizationWrapperComponent } from './job-customization/job-custom
 		InviewsSettingsComponent,
 		JobCustomizationComponent,
 		JobCustomizationWrapperComponent,
+		FilterCustomizationWrapperComponent,
+		FilterCustomizationComponent,
+		CvCustomizationComponent,
 	],
 	imports: [
 		CommonModule,

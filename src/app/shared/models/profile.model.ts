@@ -138,6 +138,7 @@ export interface Profile {
 	nationality: DropdownListItem;
 	visa_status: DropdownListItem;
 	expected_monthly_salary: string;
+	expected_monthly_salary_to_sys_currency: string;
 	experience_level: ExperienceLevel;
 	functional_area: DropdownListItem;
 	job_by_title: string;

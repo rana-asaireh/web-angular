@@ -1,5 +1,13 @@
 {
     "dashboard": {
+        "candidate":"مرشح",
+        "admin":"حساب مسؤول",
+        "candidate_nationality":"جنسية المرشح",
+        "user_type":"نوع المستخدم",
+        "acceptance_reason":"سبب القبول",
+        "accepted_by":"تم القبول من قبل",
+        "acceptance_date":"تاريخ القبول",
+        "accepted_offers":"العروض المقبولة",
         "export_dashboard_to_excel": " جار إنشاء تقرير تفاصيل الوظائف, سيتم إرساله إلى بريدك الالكتروني",
         "data_loading_failed_pls_try_again":"فشل إنشاء تقرير تفاصيل الوظائف",
         "export_to_excel_tooltip": "سيتم تصدير تفاصيل الوظائف التي ظهرت من نتائج البحث, ويمكنك تحديد الحقول من الحقول القابلة للتصدير في الإعدادات",
@@ -164,7 +172,7 @@
         "approved": "تمت الموافقة",
         "rejected": "تم الرفض",
         "pending_v2": "قيد الإنتظار",
-        "on_hold_v2":"على قائمة الإنتظار",
+        "on_hold_v3":"المعلقة",
         "cancelled_v2":"تم الإلغاء",
         "jobs_requisition_time_calculation":"الوظائف وحساب وقت الطلب",
         "single_jobs":"وظائف فردية",
@@ -243,6 +251,7 @@
         "v2.avg_assessment":"للتقييم",
         "no_of_jobs_on_hold_v1":"عدد الوظائف المعلقة",
         "jobs_on_cancelled":"الوظائف الملغاة",
+        "closed_jobs":"الوظائف المغلقة",
         "all_time": "كل الأوقات",
         "quarterly": "ربع سنوي",
         "custom": "مخصص",
@@ -258,6 +267,7 @@
         "side_filter":"تصنيفات",
         "applicants_analysis":"تحليل المتقدمين",
         "year":"السنة",
-        "v2.avg_Inviews": "لانفيوز"
+        "v2.avg_Inviews": "لانفيوز",
+        "include_all_sub_units":"تضمين جميع الوحدات الفرعية"
         }
 }

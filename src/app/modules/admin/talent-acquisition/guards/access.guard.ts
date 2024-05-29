@@ -65,6 +65,7 @@ export class AccessGuard implements CanActivate {
 			JOB_STATUS.PUBLISHED_CANCELLED,
 			JOB_STATUS.PUBLISHED_EXPIRED,
 			JOB_STATUS.PUBLISHED_ON_HOLD,
+			JOB_STATUS.PUBLISHED_CLOSED,
 		].includes(status);
 	}
 

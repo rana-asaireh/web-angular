@@ -1631,7 +1631,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 			this.addFormControlToFormGroup({
 				name: 'isMonthlySalaryVisible',
-				key: 'expectedMonthlySalary',
+				key: 'monthly_salary_range',
 				schema: this.visibilityOnJobSeekersFields.isMonthlySalaryVisible,
 			});
 			this.addFormControlToFormGroup({

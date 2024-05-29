@@ -512,11 +512,11 @@ export class DownloadProfileService {
                             <label>${this.translate.instant('job_seeker.driving_license')}</label>
                             <p>${this.translate.instant('fields_list.' + String(jobSeeker.driving_license))}</p>
                         </div>
-                        <div class="section-item ${jobSeeker.country_of_issue.length ? '' : 'd-none'}">
+                        <div class="section-item ${jobSeeker.country_of_issue?.length ? '' : 'd-none'}">
                             <label>${this.translate.instant('job_seeker.country_of_issue')}</label>
                             <p>${jobSeeker.country_of_issue
 								?.map(country => country.translations?.[currentLang]?.job_seeker || country?.job_seeker)
-								.join(this.translate.instant('others.comma_v2'))}</p>
+								.join(this.translate.instant('others.comma_v3'))}</p>
                         </div>
                          <div class="section-item ${jobSeeker.tags?.length ? '' : 'd-none'}">
                             <label>${this.translate.instant('job_seeker.tags')}</label>

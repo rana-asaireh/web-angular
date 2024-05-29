@@ -45,6 +45,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	logo!: LogoTheme;
 	isCustomTemplates = false;
 	currentSystemLanguage = '';
+	primaryColor = '';
 	isCustomEmailsShown = false;
 	name: DynamicInput = {
 		key: 'name',
@@ -141,6 +142,7 @@ export class TemplatesContainerComponent implements OnInit, OnDestroy {
 	getWebsiteSettings(): void {
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
 		this.smsEnabled = this.websiteSettings.sms_settings?.enabled;
+		this.primaryColor = this.websiteSettings.primary_color;
 		this.logo = this.websiteSettings.logo;
 		this.isCustomEmailsShown = this.websiteSettings?.custom_email_enabled;
 		if (this.isCustomEmailsShown) {
