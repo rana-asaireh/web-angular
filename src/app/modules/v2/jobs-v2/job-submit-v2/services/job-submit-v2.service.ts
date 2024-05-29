@@ -816,7 +816,13 @@ export class JobSubmitV2Service {
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 									},
-									answer: [`${this.jobPost?.basic_details?.number_of_vacancies || []}`],
+									answer: [
+										`${
+											this.jobPost?.basic_details?.number_of_vacancies ||
+											this.websiteSettings?.number_of_vacancies ||
+											[]
+										}`,
+									],
 								},
 								{
 									key: 'budgeted',
@@ -1028,23 +1034,12 @@ export class JobSubmitV2Service {
 									hasPermissionToShow: 'isFullDetails',
 
 									key: 'start_date',
-									answer: [`${this.jobPost?.extra_details?.start_date || ''}`],
+									answer: [`${this.jobPost?.extra_details?.start_date || new Date() || ''}`],
 
 									label: 'man_power_plan.job_start_date',
-									value: false,
 									type: INPUT_BUILDER_TYPES.DATE,
 									validations: {
 										exists: true,
-										// custom: {
-										//     to: (control: AbstractControl) => {
-										//         if (new Date(control.value) < new Date(this.form.get('jobExpiryDate')?.value)) {
-										//             return {
-										//                 lessThanExpiryDate: true,
-										//             };
-										//         }
-										//         return null;
-										//     },
-										// },
 									},
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
@@ -1065,7 +1060,13 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-									answer: [`${this.jobPost?.extra_details?.job_country?._id || ''}`],
+									answer: [
+										`${
+											this.jobPost?.extra_details?.job_country?._id ||
+											this.websiteSettings.default_values?.job_post_country_of_residence?._id ||
+											''
+										}`,
+									],
 									// options:this.formatDropdownAnswer({condition:!!this.jobPost?.extra_details?.job_country ,answerId:this.jobPost?.extra_details?.job_country._id,answerLabel:this.jobPost?.extra_details?.job_country?.translations?.[this.currentLang]?.job_post || this.jobPost?.extra_details?.job_country?.name }),
 									key: 'job_country',
 									label: 'man_power_plan.country_of_the_job',
@@ -1087,13 +1088,16 @@ export class JobSubmitV2Service {
 
 									key: 'job_city',
 									label: 'man_power_plan.city_of_the_job',
-									answer:
-										this.jobPost?.extra_details?.job_city?.map((city: City) => city._id) ||
-										undefined,
+									answer: this.jobPost?.extra_details?.job_city
+										? this.jobPost?.extra_details?.job_city?.map(
+												(city: City) => city._id || undefined,
+										  )
+										: this.websiteSettings.default_values?.job_post_city
+										? [`${this.websiteSettings.default_values?.job_post_city?._id}`]
+										: undefined,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.CITIES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-
 									validations: {
 										exists: true,
 									},
@@ -1125,7 +1129,13 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.SECTORS,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-
+									answer: [
+										`${
+											this.jobPost?.extra_details.sector._id ||
+											this.websiteSettings.default_values?.job_post_sector?._id ||
+											''
+										}`,
+									],
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
@@ -1137,7 +1147,6 @@ export class JobSubmitV2Service {
 											this.currentLang
 										]?.jobPost,
 									}),
-									answer: [`${this.jobPost?.extra_details?.sector?._id || ''}`],
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
@@ -1205,7 +1214,6 @@ export class JobSubmitV2Service {
 											type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 											config: {
 												classes: 'col-lg-6',
-												hideTopLabel: true,
 											},
 											validations: {
 												isFloat: true,
@@ -1289,15 +1297,30 @@ export class JobSubmitV2Service {
 									dropdown_values_key: DROPDOWN_VALUES.CURRENCIES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 
-									answer: [`${this.jobPost?.extra_details?.salary_currency?._id || ''}`],
-									options: this.formatDropdownAnswer({
-										condition: !!this.jobPost?.extra_details?.salary_currency,
-										answerId: this.jobPost?.extra_details?.salary_currency._id,
-										answerLabel:
-											this.jobPost?.extra_details?.salary_currency?.translations?.[
-												this.currentLang
-											]?.jobPost || this.jobPost?.extra_details?.salary_currency?.name,
-									}),
+									answer: [
+										`${
+											this.jobPost?.extra_details?.salary_currency?._id ||
+											this.websiteSettings.default_currency_obj._id ||
+											''
+										}`,
+									],
+									options: this.jobPost?.extra_details?.salary_currency?._id
+										? this.formatDropdownAnswer({
+												condition: !!this.jobPost?.extra_details?.salary_currency,
+												answerId: this.jobPost?.extra_details?.salary_currency._id,
+												answerLabel:
+													this.jobPost?.extra_details?.salary_currency?.translations?.[
+														this.currentLang
+													]?.jobPost || this.jobPost?.extra_details?.salary_currency?.name,
+										  })
+										: this.formatDropdownAnswer({
+												condition: !!this.websiteSettings.default_currency_obj,
+												answerId: this.websiteSettings.default_currency_obj._id,
+												answerLabel:
+													this.websiteSettings.default_currency_obj?.translations?.[
+														this.currentLang
+													]?.jobPost || this.websiteSettings.default_currency_obj.name,
+										  }),
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
@@ -1316,7 +1339,6 @@ export class JobSubmitV2Service {
 											answer: [`${this.jobPost?.extra_details?.joining_date || new Date()}`],
 											config: {
 												classes: 'col-lg-6',
-												hideTopLabel: true,
 											},
 											showWhen: {
 												dependOn: 'specificFieldValue',
@@ -1387,7 +1409,13 @@ export class JobSubmitV2Service {
 									key: 'visa_status',
 									label: 'man_power_plan.visa_status',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
-									answer: [`${this.jobPost?.preferable?.visa_status?._id || ''}`],
+									answer: [
+										`${
+											this.jobPost?.preferable?.visa_status?._id ||
+											this.websiteSettings.default_values?.job_post_visa_status?._id ||
+											''
+										}`,
+									],
 									dropdown_values_key: DROPDOWN_VALUES.VISA_STATUSES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 
@@ -1403,7 +1431,9 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.nationalities',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									answer:
-										this.jobPost?.preferable?.nationalities?.map(nationality => nationality._id) ||
+										this.jobPost?.preferable?.nationalities?.map(
+											nationality => nationality._id,
+										) || [`${this.websiteSettings.default_values?.job_post_nationality?._id}`] ||
 										undefined,
 									dropdown_values_key: DROPDOWN_VALUES.NATIONALITIES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
@@ -1424,7 +1454,13 @@ export class JobSubmitV2Service {
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
 									dropdown_values_key: DROPDOWN_VALUES.COUNTRIES,
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
-
+									answer: [
+										`${
+											this.jobPost?.preferable.country._id ||
+											this.websiteSettings.default_values?.job_post_country_of_residence?._id ||
+											''
+										}`,
+									],
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
@@ -1444,7 +1480,6 @@ export class JobSubmitV2Service {
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
-										hideTopLabel: true,
 									},
 								},
 								{
@@ -1468,7 +1503,6 @@ export class JobSubmitV2Service {
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
-										hideTopLabel: true,
 									},
 								},
 								{
