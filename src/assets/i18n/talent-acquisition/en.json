@@ -1,5 +1,6 @@
 {
     "talent_acquisition": {
+        "back_to_landing_page" : "Back to Home Page",
         "summary": "Summary",
         "published" : "Published",
         "refill_evaluation_requested" : "Refill Evaluations Requested Successfully",
