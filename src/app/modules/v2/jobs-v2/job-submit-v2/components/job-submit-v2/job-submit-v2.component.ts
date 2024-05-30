@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
-import { FormGroup } from '@angular/forms';
 import { CheckIfFieldIsShownType, JobSubmitField, JobSubmitSchema, ShowWhen } from '@shared/models/job-submit.model';
 import { ActivatedRoute } from '@angular/router';
 
@@ -11,7 +10,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class JobSubmitV2Component implements OnInit, OnDestroy {
 	jobSubmitSchema?: JobSubmitSchema;
-	form = new FormGroup({});
+	form = this.jobSubmitServiceV2.form;
 	utils = this.jobSubmitServiceV2.utils;
 	constructor(public jobSubmitServiceV2: JobSubmitV2Service, private activatedRoute: ActivatedRoute) {}
 
@@ -21,14 +20,12 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 		this.activatedRoute.paramMap.subscribe(param => {
 			this.jobSubmitServiceV2.setJobId({ jobId: param.get('id') as string });
 			this.jobSubmitServiceV2.loadJobTemplateFields();
+
+			this.jobSubmitServiceV2.loadButtonObject();
 			if (this.jobSubmitServiceV2.jobId) {
 				this.activatedRoute.queryParams.subscribe(queryParams => {
 					this.jobSubmitServiceV2.checkJobType({ queryStrings: queryParams });
 				});
-			} else {
-				this.jobSubmitServiceV2.checkJobType({});
-			}
-			if (this.jobSubmitServiceV2.jobId) {
 				this.jobSubmitServiceV2
 					.loadData({
 						queryParams: this.activatedRoute.snapshot.queryParams,
@@ -36,9 +33,14 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 					})
 					.subscribe(() => {
 						this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
+						this.jobSubmitServiceV2.loadDependent({
+							queryParams: this.activatedRoute.snapshot.queryParams,
+						});
 					});
 			} else {
+				this.jobSubmitServiceV2.checkJobType({});
 				this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
+				this.jobSubmitServiceV2.loadDependent({ queryParams: this.activatedRoute.snapshot.queryParams });
 			}
 		});
 	}

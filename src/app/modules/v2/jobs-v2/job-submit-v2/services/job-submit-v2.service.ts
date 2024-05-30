@@ -16,13 +16,13 @@ import {
 	PrimaryFieldsGroups,
 	SECTION_KEYS,
 } from '@shared/models/job-submit.model';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { PaginatedResponse } from '@shared/models/paginated.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
-import { Observable } from 'rxjs';
-import { REQUISITION_TYPES } from '@shared/constants/jobs';
+import { Observable, combineLatest } from 'rxjs';
+import { JOB_POST_ITEM_ACTIONS, REQUISITION_TYPES } from '@shared/constants/jobs';
 import { map } from 'rxjs/operators';
 import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
@@ -32,20 +32,49 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@ang
 import { JobTemplate } from '@shared/models/job-template.model';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { Dropdown } from '@shared/components/form-inputs/components/dropdown/dropdown';
-import { isNotNullable } from '@shared/utilities/object';
+import { isNotNullable, objectWithoutNullableDataV2 } from '@shared/utilities/object';
 import { Stage, StagesList } from '@shared/models/stages.model';
-import { generateDateObject } from '@shared/utilities/dates';
-import { FIELD_CUSTOMIZATION_TYPES, JOB_SUGGESTION_ACTION } from '@shared/constants/general';
-import { ActivatedRoute, Params } from '@angular/router';
+import { generateDateObject, yearMonthDay } from '@shared/utilities/dates';
+import {
+	FIELD_CUSTOMIZATION_TYPES,
+	INACTIVE_INVIEWS_ACCOUNT,
+	JOB_SUGGESTION_ACTION,
+	REDIRECT_AFTER_TIME,
+} from '@shared/constants/general';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { WebsiteSettingsService } from '@shared/services/website-settings/website-settings.service';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
-import { FieldsTranslations, JobPostGETModel } from '@shared/models/job-post.model';
-import { SelectedInviewsData } from '@shared/models/inviews.model';
+import {
+	FieldsTranslations,
+	JobPost,
+	JobPostGETModel,
+	OrgStructure,
+	UnitApprover,
+} from '@shared/models/job-post.model';
+import {
+	BigFiveMapper,
+	InviewsJob,
+	InviewsSubscription,
+	InviewsTargetedProfileGetModel,
+	SelectedInviewsData,
+} from '@shared/models/inviews.model';
 import { City } from '@shared/models/countries-and-cities.model';
 import { NAME_REGEX } from '@shared/constants/regex';
 import { DictionaryLanguagesService } from 'src/app/modules/technical-settings/system-languages/dictionary-languages.service';
 import { STAGE_ACTIONS } from '@shared/constants/stages';
 import { TechnicalSettingsService } from '../../../../technical-settings/services/technical-settings.service';
+import { ReasonInputModalComponent } from '@shared/components/reason-input-modal/reason-input-modal.component';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { JobExtraFieldInput } from '@shared/models/job-extra-fields.model';
+import { scrollToFirstInvalidControl } from '@shared/utilities/scroll-to';
+import { InviewsService } from '@v2/inviews/services/inviews.service';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastService } from '@shared/services/toast/toast.service';
+import { ModalComponent } from '@shared/components/modal/modal.component';
+import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-posts-list/job-post-list.service';
+import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
+import { removeAlpha } from '@shared/utilities/url';
+import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
 @Injectable({
 	providedIn: 'root',
 })
@@ -54,6 +83,8 @@ export class JobSubmitV2Service {
 	formattedResponse: any;
 	currentLang!: string;
 	canEditHiringManagers = false;
+	form = new FormGroup({});
+	fixedStages: string[] = [];
 	canEditApprovers = false;
 	canEditRecruiters = false;
 	canEditJobRequestTimeFrame = false;
@@ -63,7 +94,6 @@ export class JobSubmitV2Service {
 	isCopy = false;
 	numberOfApplications = 0;
 	isHiringManagerComment?: boolean;
-	hideSaveButton = false;
 	isPublish = false;
 	canEditOnPublish = true;
 	jobPost?: JobPostGETModel;
@@ -84,8 +114,10 @@ export class JobSubmitV2Service {
 	visibilityFormStatusType?: string;
 	visibilityFormStatus: { [key: string]: boolean } = {};
 	requestJob = false;
-	jobId?: string;
+	jobId = '';
 	inviewsStages: JobSubmitField[] = [];
+	buttonInfoObject?: { label: string; actionName: string };
+	jobExtraFields: JobExtraFieldInput[] = [];
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -93,10 +125,31 @@ export class JobSubmitV2Service {
 		private fb: FormBuilder,
 		private dictionaryLanguagesService: DictionaryLanguagesService,
 		private technicalSettingsService: TechnicalSettingsService,
+		private modalService: NgbModal,
+		private inviewsService: InviewsService,
+		private translateService: TranslateService,
+		private toastService: ToastService,
+		private jobPostListService: JobPostListService,
+		private localStorageService: LocalStorageService,
+		private activatedRoute: ActivatedRoute,
+		private router: Router,
+		private activeModal: NgbActiveModal,
 	) {
 		this.currentLang = this.currentUserService.getCurrentLanguage().toUpperCase();
 		this.isFullDetails = false;
 		this.websiteSettings = this.websiteSettingsService.getWebsiteSettings();
+		if (this.websiteSettings?.inviews_settings?.enabled) {
+			this.inviewsService.checkInviewsSubsicription().subscribe(
+				(subscription: InviewsSubscription) => {
+					this.checkInviewsSubscription(subscription);
+				},
+				(error: HttpErrorResponse) => {
+					if (error?.error?.message === INACTIVE_INVIEWS_ACCOUNT) {
+						this.isInviewsInActive = true;
+					}
+				},
+			);
+		}
 		this.dictionaryLanguagesService.getDictionaryDefaultLanguage().subscribe(data => {
 			this.defaultLanguage = data.abbreviation.toUpperCase();
 			this.selectedLanguage = data.abbreviation.toUpperCase();
@@ -239,7 +292,7 @@ export class JobSubmitV2Service {
 		},
 		actionChanged: {
 			orgStructure: ({ $event }) => {
-				this.selectedOrgStructure = this.orgStructureList.find((orgs: any) => {
+				this.selectedOrgStructure = this.orgStructureList.find((orgs: { id: string }) => {
 					return orgs.id === $event?.event?.id;
 				});
 				this.orgStructureLevels = this.selectedOrgStructure?.levels;
@@ -375,6 +428,9 @@ export class JobSubmitV2Service {
 
 						if (stageSchema) {
 							stageSchema.options = stages.docs?.map(stage => {
+								if (stage.fixed) {
+									this.fixedStages.push(stage._id);
+								}
 								return {
 									_id: stage._id,
 									option: stage.name,
@@ -432,8 +488,14 @@ export class JobSubmitV2Service {
 			},
 		},
 		hasPermissionHandler: {
+			showJobSubmitButtons: () => {
+				return (
+					!(this.isDisabled && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) &&
+					this.selectedLanguage === this.defaultLanguage
+				);
+			},
 			showFullDetailsButton: () => {
-				return !this.isFullDetails && this.selectedLanguage === this.defaultLanguage;
+				return !this.isFullDetails;
 			},
 			isFullDetails: (): boolean => {
 				return this.isFullDetails;
@@ -690,7 +752,6 @@ export class JobSubmitV2Service {
 				this.isFullDetails = !!response.extra_details || queryParams?.publish === 'true';
 				this.jobPost = response;
 				this.loadSchema();
-				this.loadDependent({ queryParams });
 			}),
 		);
 	}
@@ -718,16 +779,16 @@ export class JobSubmitV2Service {
 			this.isPublish = queryParams.queryParams?.publish === 'true';
 			// this.jobHiringManagers = this.jobPost.basic_details.hiring_managers;
 			// this.jobApprovers = this.jobPost.basic_details.approvers;
-			this.numberOfApplications = this.jobPost?.applicants_count;
-			// if (this.isFullDetails) {
-			//     if (this.jobPost?.job_extra_fields?.length) {
-			//         this.fillExtraFieldsValuesFromResponse(
-			//             jobExtraFieldsList.docs,
-			//             this.jobPost?.job_extra_fields,
-			//         );
-			//     } else {
-			//         this.jobExtraFields = jobExtraFieldsList?.docs || [];
-			//     }
+			// this.numberOfApplications = this.jobPost?.applicants_count;
+			// 	if (this.isFullDetails) {
+			// 	    if (this.jobPost?.job_extra_fields?.length) {
+			// 	        this.fillExtraFieldsValuesFromResponse(
+			// 	            jobExtraFieldsList.docs,
+			// 	            this.jobPost?.job_extra_fields,
+			// 	        );
+			// 	    } else {
+			// 	        this.jobExtraFields = jobExtraFieldsList?.docs || [];
+			// 	    }
 		}
 	}
 
@@ -1153,7 +1214,7 @@ export class JobSubmitV2Service {
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 									answer: [
 										`${
-											this.jobPost?.extra_details.sector._id ||
+											this.jobPost?.extra_details?.sector?._id ||
 											this.websiteSettings.default_values?.job_post_sector?._id ||
 											''
 										}`,
@@ -1487,7 +1548,7 @@ export class JobSubmitV2Service {
 									dropdown_values_type: DROPDOWN_VALUES_SECTION_TYPES.JOB_POST,
 									answer: [
 										`${
-											this.jobPost?.preferable.country._id ||
+											this.jobPost?.preferable?.country?._id ||
 											this.websiteSettings.default_values?.job_post_country_of_residence?._id ||
 											''
 										}`,
@@ -2377,5 +2438,787 @@ export class JobSubmitV2Service {
 			.subscribe(data => {
 				this.visibilityFormStatus = data;
 			});
+	}
+
+	loadButtonObject(): void {
+		this.buttonInfoObject = { label: '', actionName: '' };
+		if (this.buttonInfoObject) {
+			if (!this.isCopy && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
+				this.buttonInfoObject.label = this.requestJob
+					? 'man_power_plan.save_and_request_job'
+					: this.isPublish
+					? 'man_power_plan.save_and_publish_job'
+					: 'man_power_plan.save_job';
+				this.buttonInfoObject.actionName = 'checkForCommentAndSubmitJobForm';
+			} else if (this.isCopy) {
+				this.buttonInfoObject.label = 'man_power_plan.copy_job_button';
+				this.buttonInfoObject.actionName = 'submitJobForm';
+			} else if (this.suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
+				this.buttonInfoObject.label =
+					this.suggestedJob !== JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB
+						? 'man_power_plan.suggest_job'
+						: 'man_power_plan.convert_suggested_job';
+				this.buttonInfoObject.actionName = 'submitJobForm';
+			}
+		}
+	}
+	checkForCommentAndSubmitJobForm(): void {
+		if (this.websiteSettings?.comment_on_request_job && !this.isHiringManagerComment && this.requestJob) {
+			const reasonModal = this.modalService.open(ReasonInputModalComponent);
+			reasonModal.componentInstance.config.labels.modalTitle = 'man_power_plan.comment';
+			reasonModal.componentInstance.config.labels.textAreaLabel = 'man_power_plan.comment';
+			reasonModal.componentInstance.config.labels.confirmButtonLabel = 'man_power_plan.save_and_request_job';
+			reasonModal.componentInstance.config.labels.cancelButtonLabel = 'talent_acquisition.cancel';
+			reasonModal.result.then((data: { comment: string }) => {
+				this.submitJobForm({ comment: data.comment });
+			});
+		} else {
+			this.submitJobForm();
+		}
+	}
+
+	submitJobForm(extraData?: { comment: string }): void {
+		if (this.inProgressFileUploads) {
+			this.toastService.show(this.translateService.instant('man_power_plan.you_have_file_upload_in_progress'), {
+				classname: 'bg-danger text-light',
+			});
+			return;
+		}
+		this.form.markAllAsTouched();
+		scrollToFirstInvalidControl();
+		// && this.allNominatedCandidatesEmailsUnique()
+		if (this.form.valid) {
+			const formData = this.form.getRawValue();
+			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
+				formData.internalHiring = 'both';
+			}
+			this.generateTranslations();
+
+			if (extraData?.comment) {
+				formData.comment = extraData.comment;
+			}
+			const orgStructure = this.orgStructureList?.find((org: OrgStructure) => {
+				return formData.orgStructure === org._id;
+			});
+			const levelsApprovers: UnitApprover[] = [];
+			const hiringManagers: any[] = [];
+			if (orgStructure) {
+				orgStructure.levels.forEach((level: any) => {
+					const levelHiringManagersControlName = `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${level.name}`;
+					// const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
+					// 	'orgStructureLevelApprovers',
+					// 	level,
+					// );
+					const levelControlName = `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${level.name}`;
+					const levelSelectedUnitId = formData?.[levelControlName];
+					if (levelSelectedUnitId) {
+						// if (
+						// 	formData.orgStructureLevelApprovers &&
+						// 	formData.orgStructureLevelApprovers[levelApproversControlName]?.length
+						// ) {
+						// 	levelsApprovers.push({
+						// 		unit_id: levelSelectedUnitId,
+						// 		admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+						// 	});
+						// }
+						if (formData?.[levelHiringManagersControlName]?.length) {
+							hiringManagers.push({
+								admins: formData?.[levelHiringManagersControlName],
+								unit_id: levelSelectedUnitId,
+							});
+						}
+					}
+				});
+			}
+
+			this.isLoading = true;
+			if (
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_POST_INVIEWS_JOBS) &&
+				this.websiteSettings?.inviews_settings?.enabled &&
+				formData?.stages
+			) {
+				this.createInviewsJobs(formData, levelsApprovers, hiringManagers);
+			} else {
+				this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+			}
+		}
+	}
+
+	hitJobPostApi(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		if (this.jobId) {
+			this.fillExtraFieldsValuesFromForm();
+			if (!this.isCopy) {
+				if (this.isPublish) {
+					this.isLoading = false;
+					this.openConfirmationModal('man_power_plan.publish_job_post_confirmation').subscribe(() => {
+						this.isLoading = true;
+						this.updateJobPost(
+							formData,
+							levelsApprovers,
+							hiringManagers,
+							this.jobExtraFields,
+							this.translations,
+						);
+					});
+				} else if (this.suggestedJob === JOB_SUGGESTION_ACTION.CONVERT_SUGGESTED_JOB) {
+					formData.id = this.jobId;
+					!this.isFullDetails
+						? this.createWithBasicDetails(formData, levelsApprovers, hiringManagers, this.translations)
+						: (this.fillExtraFieldsValuesFromForm(),
+						  this.createWithFullDetails(
+								formData,
+								levelsApprovers,
+								hiringManagers,
+								this.jobExtraFields,
+								this.translations,
+						  ));
+				} else {
+					this.visibilityFormStatusType === FIELD_CUSTOMIZATION_TYPES['suggest-job']
+						? (formData.suggested = true)
+						: '';
+					this.updateJobPost(
+						formData,
+						levelsApprovers,
+						hiringManagers,
+						this.jobExtraFields,
+						this.translations,
+					);
+				}
+			} else {
+				this.createWithFullDetails(
+					formData,
+					levelsApprovers,
+					hiringManagers,
+					this.jobExtraFields,
+					this.translations,
+				);
+			}
+		} else {
+			if (this.suggestedJob !== JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
+				formData.suggested = true;
+			}
+			if (this.isFullDetails) {
+				// this.fillExtraFieldsValuesFromForm();
+				this.createWithFullDetails(
+					formData,
+					levelsApprovers,
+					hiringManagers,
+					this.jobExtraFields,
+					this.translations,
+				);
+			} else {
+				this.createWithBasicDetails(formData, levelsApprovers, hiringManagers, this.translations);
+			}
+		}
+	}
+
+	createInviewsJobs(formData: any, levelsApprovers: UnitApprover[], hiringManagers: any[]): void {
+		const inviewsStages: string[] = formData?.stages?.filter((stage: string) => {
+			return !!this.selectedInviewsData?.[`inviews_target_profile${stage}`];
+		}) as string[];
+		if (inviewsStages?.length && this.isInviewsInActive) {
+			this.inviewsService.showInActiveToastMessage();
+			this.isLoading = false;
+			return;
+		}
+		this.inviewsService.getBigFiveMapping(this.websiteSettings.inviews_settings.required_fields.api_link).subscribe(
+			(bigFive: BigFiveMapper) => {
+				const inviewsJobsCreation: InviewsJob[] = inviewsStages.map(stage => {
+					const tagetedProfile = this.selectedInviewsData?.[
+						`inviews_target_profile${stage}`
+					] as InviewsTargetedProfileGetModel;
+					const data = this.inviewsService.calculateCultureFits(
+						tagetedProfile.agreeableness,
+						tagetedProfile.conscientiousness,
+						tagetedProfile.neuroticism,
+						tagetedProfile.extroversion,
+						tagetedProfile.openness,
+						bigFive,
+					);
+					return {
+						...(!!!this.isCopy && { _id: this.selectedInviewsData?.[`inviews${stage}`] as string }),
+						title: formData.title,
+						country: this.selectedInviewsData.country,
+						city: this.selectedInviewsData.city,
+						sector: this.selectedInviewsData.sector,
+						interview_lang: formData?.[`inviews_language${stage}`],
+						target_profile: {
+							agreeableness: +tagetedProfile.agreeableness / 100,
+							conscientiousness: +tagetedProfile.conscientiousness / 100,
+							extroversion: +tagetedProfile.extroversion / 100,
+							neuroticism: +tagetedProfile.neuroticism / 100,
+							openness: +tagetedProfile.openness / 100,
+						},
+						culture_fit: {
+							competition: data.competition / 100,
+							attention_for_detail: data.attention_for_detail / 100,
+							innovation: data.innovation / 100,
+							outcome_orientation: data.outcome_orientation / 100,
+							stability: data.stability / 100,
+							supportiveness: data.supportiveness / 100,
+							team_orientation: data.team_orientation / 100,
+						},
+					};
+				});
+				if (inviewsJobsCreation.length) {
+					if (this.isInviewsExpired || this.isInviewsSuspended) {
+						this.toastService.show(
+							this.translateService.instant('inviews.your_account_is') +
+								(this.isInviewsExpired ? this.translateService.instant('inviews.expired') : '') +
+								(this.isInviewsExpired && this.isInviewsSuspended
+									? this.translateService.instant('inviews.and')
+									: '') +
+								(this.isInviewsSuspended ? this.translateService.instant('inviews.suspended') : ''),
+							{
+								classname: 'bg-danger text-light',
+							},
+						);
+						this.isLoading = false;
+						return;
+					}
+					const inviewsJobCreate = inviewsJobsCreation.filter(inviewsJob => {
+						return !!!inviewsJob._id;
+					});
+					const inviewsJobUpdate = inviewsJobsCreation.filter(inviewsJob => {
+						return !!inviewsJob._id;
+					});
+					const inviewsSubscriptions = [];
+					if (inviewsJobCreate.length) {
+						inviewsSubscriptions.push(this.inviewsService.createJob(inviewsJobCreate));
+					}
+					if (inviewsJobUpdate.length) {
+						inviewsSubscriptions.push(this.inviewsService.updateJob({ body: inviewsJobUpdate }));
+					}
+
+					combineLatest(inviewsSubscriptions).subscribe(
+						([createdInviews]) => {
+							inviewsStages
+								.filter(stage => {
+									return !!!this.selectedInviewsData[`inviews${stage}`] || this.isCopy;
+								})
+								.forEach((stage, index) => {
+									this.selectedInviewsData[`inviews${stage}`] = createdInviews[index]._id;
+								});
+							this.toastService.show(this.translateService.instant('inviews.inviews_data_saved'), {
+								classname: 'bg-success text-light',
+							});
+							this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+						},
+						() => {
+							this.toastService.show(
+								this.translateService.instant('inviews.failed_to_save_inviews_jobs'),
+								{
+									classname: 'bg-danger text-light',
+								},
+							);
+							this.isLoading = false;
+						},
+					);
+				} else {
+					this.hitJobPostApi(formData, levelsApprovers, hiringManagers);
+				}
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	fillExtraFieldsValuesFromForm(): void {
+		if (!this.jobExtraFields.length) {
+			return;
+		}
+		const fields: JobExtraFieldInput[] = [];
+		const formInputValue: any = this.form.getRawValue();
+		this.jobExtraFields.forEach(field => {
+			// get controlInputValues from form values
+			let controlInputValues = formInputValue?.[field.key];
+			if (controlInputValues) {
+				if (field.type === INPUT_BUILDER_TYPES.DATE) {
+					// change date object to String
+					controlInputValues = yearMonthDay(controlInputValues);
+				}
+				// get comments if exists
+				const controlCommentInputValue = formInputValue?.[`${field.label}_comment`];
+				if (controlCommentInputValue) {
+					field.comment = controlCommentInputValue;
+				} else {
+					field.comment = '';
+				}
+				// store answer must be Array.
+				field.answer = Array.isArray(controlInputValues) ? controlInputValues : [controlInputValues];
+				fields.push(field);
+			}
+		});
+		this.jobExtraFields = fields;
+	}
+
+	// fillExtraFieldsValuesFromResponse(
+	// 	jobExtraFieldsSource: JobExtraFieldInput[],
+	// 	jobExtraFieldsFromJobPost: JobExtraFieldInput[],
+	// ): void {
+	// 	if (!jobExtraFieldsSource?.length) {
+	// 		// TBDiscuss: if the extra fields are deleted, it remove the old one.
+	// 		this.jobExtraFields = [];
+	// 		return;
+	// 	}
+	// 	// keeps the old extra fields if the extra fields are deleted
+	// 	this.jobExtraFields = jobExtraFieldsFromJobPost;
+	// 	jobExtraFieldsSource.forEach((field: JobExtraFieldInput) => {
+	// 		// find index from JobPostExtraFields, if field from JobExtraFields is exists
+	// 		const index = jobExtraFieldsFromJobPost.findIndex(currentField => currentField.label === field.label);
+	// 		if (
+	// 			index === -1 &&
+	// 			!this.router.url.includes('requestJob') &&
+	// 			!this.router.url.includes('publish') &&
+	// 			!this.router.url.includes('edit-vacancy')
+	// 		) {
+	// 			this.jobExtraFields.push(field);
+	// 		}
+	// 	});
+	// }
+
+	openConfirmationModal(title: string): Observable<void> {
+		return new Observable(subscribe => {
+			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+			modalReference.componentInstance.body = this.translateService.instant(title);
+			modalReference.componentInstance.header = this.translateService.instant(
+				'man_power_plan.publish_job_post_confirmation_title_v2',
+			);
+			modalReference.componentInstance.confirmationType = 'submit';
+			modalReference.result
+				.then(() => {
+					subscribe.next();
+				})
+				.catch(() => {
+					subscribe.error();
+				});
+		});
+	}
+	updateJobPost(
+		formData: any,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: any[],
+		jobExtraFields: JobExtraFieldInput[],
+		translations: FieldsTranslations,
+	): void {
+		formData.stages = formData.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
+		this.isLoading = true;
+		const updateFunction = this.isFullDetails ? 'update' : 'updateBasicDetails';
+		const payload = this.fromFormModelToAPIModel(
+			formData,
+			levelsApprovers,
+			hiringManagers,
+			jobExtraFields,
+			translations,
+			!!!this.isFullDetails,
+			this.websiteSettings?.inviews_settings?.enabled,
+			this.selectedInviewsData,
+		) as JobPost;
+
+		if (this.jobPost?.publishing_date && this.websiteSettings?.inviews_settings?.enabled) {
+			this.clearEmptyInviewsStages(formData, payload);
+		}
+
+		this.jobPostListService[updateFunction](this.jobId, payload).subscribe(
+			() => {
+				this.toastService.show(this.translateService.instant('man_power_plan.updated_successfully'), {
+					classname: 'bg-success text-light',
+				});
+				this.doExtraActions({ comment: formData.comment }).then(() => {
+					this.activeModal.close();
+				});
+			},
+			_ => {
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
+	}
+	createWithBasicDetails(
+		formData: any,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: any[],
+		translations: FieldsTranslations,
+	): void {
+		this.isLoading = true;
+		const jobExtraFields: JobExtraFieldInput[] = [];
+		this.jobPostListService
+			.createWithBasicDetails(
+				this.fromFormModelToAPIModel(
+					formData,
+					levelsApprovers,
+					hiringManagers,
+					jobExtraFields,
+					translations,
+					true,
+				),
+			)
+			.subscribe(
+				() => {
+					this.toastService.show(this.translateService.instant('man_power_plan.create_successful'), {
+						classname: 'bg-success text-light',
+					});
+					this.activeModal.close();
+					setTimeout(() => {
+						this.router.navigate(['admin/man-power-plan'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: '1',
+								scrollTop: true,
+							},
+						});
+					}, REDIRECT_AFTER_TIME);
+				},
+				_ => {
+					this.isLoading = false;
+				},
+			);
+	}
+	createWithFullDetails(
+		formData: any,
+		levelsApprovers: UnitApprover[],
+		hiringManagers: any[],
+		jobExtraFields: JobExtraFieldInput[],
+		translations: FieldsTranslations,
+	): void {
+		formData.stages = formData?.stages?.filter((stage: string) => this.fixedStages.indexOf(stage) === -1);
+		if (this.websiteSettings.inviews_settings?.enabled) {
+		}
+		let data = this.fromFormModelToAPIModel(
+			formData,
+			levelsApprovers,
+			hiringManagers,
+			jobExtraFields,
+			translations,
+			false,
+			this.websiteSettings?.inviews_settings?.enabled,
+			this.selectedInviewsData,
+		) as JobPost;
+		const copyJobObject = this.activatedRoute?.snapshot?.queryParams || {};
+		data = {
+			...data,
+			...copyJobObject,
+		};
+		this.isLoading = true;
+		this.jobPostListService.createWithFullDetails(data).subscribe(
+			() => {
+				this.toastService.show(
+					this.translateService.instant(
+						this.isCopy ? 'man_power_plan.copy_job_success' : 'man_power_plan.create_successful',
+					),
+					{
+						classname: 'bg-success text-light',
+					},
+				);
+				this.doExtraActions().then(() => {
+					this.activeModal.close();
+				});
+			},
+			_ => {
+				this.isLoading = false;
+			},
+		);
+	}
+
+	fromFormModelToAPIModel(
+		formData: any,
+		levelsApprovers: any[],
+		hiringManagers: any[],
+		jobExtraFields: JobExtraFieldInput[],
+		translations: FieldsTranslations,
+		basicDetailsOnly?: boolean,
+		isInviewsEnabled?: boolean,
+		selectedInviewsData?: SelectedInviewsData,
+	): JobPost {
+		const jobRequestLimited = formData.isJobRequestLimited;
+		if (basicDetailsOnly) {
+			console.log(formData);
+			return {
+				id: formData?.id,
+				suggested: formData?.suggested,
+				job_code: formData.job_code,
+				job_template: formData.job_template,
+				basic_details: {
+					org_structure_units: this.selectedOrgStructure?.levels?.length
+						? this.selectedOrgStructure.levels.map(
+								(level: Level) => formData[`${ORG_STRUCTURE_PREFIX.ORG_STRUCTURE}_${level.name}`],
+						  )
+						: [],
+					title: formData.title,
+					org_structure: formData.org_structure,
+					recruiters: formData.recruiters || [],
+					budgeted: !!formData.budgeted,
+					number_of_vacancies: formData.number_of_vacancies,
+					approvers: levelsApprovers?.length ? levelsApprovers : undefined,
+					hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
+					...(jobRequestLimited && {
+						job_request_limited: {
+							from: yearMonthDay(formData.jobRequestStartDate),
+							to: yearMonthDay(formData.jobRequestEndDate),
+						},
+					}),
+				},
+				hidden_fields: {
+					gender: formData.isGenderVisible ? formData.isGenderVisible : false,
+					monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+					marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+					joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
+					org_structure_units: formData.orgStructureVisibilityLevels
+						? this.convertVisibilityObjectToIDArray(formData)
+						: [],
+				},
+				translations: objectWithoutNullableDataV2(translations),
+			};
+		}
+		const benefits = Object.keys(formData.benefitsFormGroup || {}).filter(key => formData.benefitsFormGroup[key]);
+		return {
+			id: formData?.id,
+			suggested: formData?.suggested,
+			job_code: formData.job_code,
+			job_template: formData.job_template,
+			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
+			basic_details: {
+				org_structure_units: formData.orgStructureLevels
+					? (Object.values(formData.orgStructureLevels).filter(value => value) as string[])
+					: [],
+				title: formData.title,
+				org_structure: formData.orgStructure,
+				recruiters: formData.recruiters || [],
+				approvers: levelsApprovers?.length ? levelsApprovers : undefined,
+				budgeted: !!formData.budgeted,
+				number_of_vacancies: formData.numberOfVacancies,
+				hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
+				...(jobRequestLimited && {
+					job_request_limited: {
+						from: yearMonthDay(formData.jobRequestStartDate),
+						to: yearMonthDay(formData.jobRequestEndDate),
+					},
+				}),
+				requisition_type: formData.requisition_type,
+				applicants_names: formData.applicants_names,
+			},
+			extra_details: {
+				...(isNotNullable(formData.convertToBePublicDate) && {
+					targeted_date_internal_hiring: yearMonthDay(formData.convertToBePublicDate),
+				}),
+				job_type: formData.jobType,
+				contract_period: formData.contractPeriod,
+				similar_job_titles: formData.similar_job_titles || [],
+				similar_majors: formData.similar_majors || [],
+				job_country: formData.countryOfTheJob,
+				job_city: formData.cityOfTheJob,
+				sector: formData.sector,
+				functional_area: formData.functionalArea,
+				minimum_education: formData.minimumEducation,
+				experience_level: formData.experienceLevel,
+				...(benefits.length && { benefits }),
+				start_date: yearMonthDay(formData.jobStartDate),
+				expiry_date: yearMonthDay(formData.jobExpiryDate),
+				years_of_experience_from: formData.yearsOfExperienceFrom,
+				years_of_experience_to: formData.yearsOfExperienceTo,
+				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom
+					? formData.expectedMonthlySalaryFrom
+					: undefined,
+				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
+					? formData.expectedMonthlySalaryTo
+					: undefined,
+				...(isNotNullable(formData.salaryCurrency) && { salary_currency: formData.salaryCurrency }),
+				internal_hiring: formData.internalHiring,
+				targeted_org_structures: formData.targetedOrgStructures,
+				job_description: formData.jobDescription,
+				job_requirements: formData.jobRequirements,
+				joining_date: formData.immediately
+					? yearMonthDay(formData.jobStartDate)
+					: yearMonthDay(formData.joiningDate),
+				immediately: !!formData.immediately,
+				salary_scale_units: formData.salaryScaleLevels
+					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
+					: undefined,
+				...(formData.jobseeker_registration_form && {
+					jobseeker_registration_form: formData.jobseeker_registration_form,
+				}),
+				...(formData.certificates && { certifications: formData.certificates }),
+				...(formData.age_group && { age_group: formData.age_group }),
+				...(formData.contract_type && { contract_type: formData.contract_type }),
+			},
+			hidden_fields: {
+				gender: formData.isGenderVisible ? formData.isGenderVisible : false,
+				monthly_salary_range: formData.isMonthlySalaryVisible ? formData.isMonthlySalaryVisible : false,
+				marital_status: formData.isMaritalStatusVisible ? formData.isMaritalStatusVisible : false,
+				joining_date: formData.isJoiningDateVisible ? formData.isJoiningDateVisible : false,
+				org_structure_units: formData.orgStructureVisibilityLevels
+					? this.convertVisibilityObjectToIDArray(formData)
+					: [],
+			},
+			preferable: {
+				skills: formData.skills,
+				languages: formData.languagesKnown,
+				nationalities: formData.nationalities,
+				visa_status: formData.visaStatus,
+				driving_license: !!formData.drivingLicense,
+				country: formData.country,
+				...(formData.gender && { gender: formData.gender }),
+				...(formData.maritalStatus && { marital_status: formData.maritalStatus }),
+			},
+			selection_criteria: {
+				applicant_location: !!formData.criteriaApplicantLocation,
+				age: !!formData.criteriaAge,
+				applicant_city: !!formData.criteriaApplicantCity,
+				years_of_experience: !!formData.criteriaYearOfExperience,
+				applicant_nationality: !!formData.criteriaApplicantNationality,
+				experience_level: !!formData.criteriaExperienceLevel,
+				gender: !!formData.criteriaGender,
+				language: !!formData.criteriaLanguage,
+				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
+				education_level: !!formData.criteriaEducationLevel,
+				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
+				sector: !!formData.criteriaSector,
+				functional_area: !!formData.criteriaFunctionArea,
+			},
+			nominated_candidates: (formData.nominated_candidates || []).map((candidate: NominatedCandidate) => {
+				return {
+					first_name: candidate.first_name,
+					last_name: candidate.last_name,
+					phone_number: candidate.phone_number,
+					email: candidate.email,
+					...(isNotNullable(candidate.cv) && { cv: candidate.cv }),
+				};
+			}),
+
+			visible_to_jobseeker: formData.visibleToJobseeker,
+			stages_clone: formData.stages,
+			stage_template: formData.stage_template,
+			...(!!isInviewsEnabled &&
+				selectedInviewsData && { inviews_job: this.generateInviewsJobsData(formData, selectedInviewsData) }),
+			job_extra_fields: jobExtraFields?.length ? jobExtraFields : undefined,
+			translations: objectWithoutNullableDataV2(translations),
+		} as JobPost;
+	}
+	convertVisibilityObjectToIDArray(formData: any): string[] {
+		const orgStructureLevels = Object.values(formData?.orgStructureLevels);
+		return Object.values(formData?.orgStructureVisibilityLevels)
+			.map((value, index) => {
+				return value ? orgStructureLevels[index] : '';
+			})
+			.filter(value => value) as string[];
+	}
+	doExtraActions(passedDataFromForm?: { comment: string }): Promise<any> {
+		return new Promise(resolve => {
+			// here we need to check if there is additional actions to be done, like approving
+			if (this.requestJob) {
+				// request job approval
+				this.jobPostListService
+					.performAction(this.jobId, JOB_POST_ITEM_ACTIONS.REQUEST_JOB, {
+						comment: passedDataFromForm?.comment,
+					})
+					.subscribe(_ => {
+						resolve({});
+						this.toastService.show(this.translateService.instant('man_power_plan.request_successfully'), {
+							classname: 'bg-success text-light',
+						});
+
+						setTimeout(() => {
+							this.router.navigate(['admin/man-power-plan/budget-vacancies'], {
+								queryParams: {
+									...this.activatedRoute.snapshot.queryParams,
+									page: '1',
+									scrollTop: true,
+								},
+							});
+						}, REDIRECT_AFTER_TIME);
+					});
+			} else if (this.isPublish) {
+				this.jobPostListService.performAction(this.jobId, JOB_POST_ITEM_ACTIONS.PUBLISH_JOB).subscribe(_ => {
+					resolve({});
+					this.toastService.show(
+						this.translateService.instant('man_power_plan.job_post_published_successfully'),
+						{
+							classname: 'bg-success text-light',
+						},
+					);
+
+					setTimeout(() => {
+						this.router.navigate(['admin/man-power-plan/jobs-requisitions'], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: '1',
+								scrollTop: true,
+							},
+						});
+					}, REDIRECT_AFTER_TIME);
+				});
+			} else {
+				resolve({});
+				setTimeout(() => {
+					const routeToRedirect = this.localStorageService.getLocalStorageItem('path');
+					if (routeToRedirect) {
+						const queryParams = JSON.parse(this.localStorageService.getLocalStorageItem('queryParams'));
+						this.localStorageService.removeLocalStorageItem('path');
+						this.localStorageService.removeLocalStorageItem('queryParams');
+						this.router.navigate([removeAlpha(routeToRedirect)], {
+							queryParams: {
+								...queryParams,
+								scrollTop: true,
+							},
+						});
+					} else {
+						const redirectTo = this.jobPost?.requisition_date ? 'jobs-requisitions' : 'budget-vacancies';
+						this.router.navigate([`admin/man-power-plan/${redirectTo}`], {
+							queryParams: {
+								...this.activatedRoute.snapshot.queryParams,
+								page: '1',
+								scrollTop: true,
+							},
+						});
+					}
+				}, REDIRECT_AFTER_TIME);
+			}
+		});
+	}
+
+	clearEmptyInviewsStages(formData: any, payload: JobPost): void {
+		payload.stages_clone = payload?.stages_clone?.filter(stage => {
+			return !!!(`inviews${stage}` in formData) || formData[`inviews${stage}`];
+		});
+	}
+	generateTranslations(): void {
+		const formData = this.form.getRawValue();
+		this.translations[this.selectedLanguage] = {
+			...(formData.title && { title: formData.title }),
+			...(formData.jobDescription && { job_description: formData.jobDescription }),
+			...(formData.jobRequirements && { job_requirements: formData.jobRequirements }),
+		};
+	}
+	generateInviewsJobsData(
+		formData: any,
+		selectedInviewsData: SelectedInviewsData,
+	): { stage_id: string; inviews_job_post: string; target_profile: string }[] {
+		const inviewsStages: string[] = formData.stages?.filter((stage: string) => {
+			return (
+				selectedInviewsData?.[`inviews${stage}`] &&
+				(selectedInviewsData?.[`inviews_target_profile${stage}`] as string)
+			);
+		});
+		return inviewsStages?.map(inviewsStage => {
+			return {
+				stage_id: inviewsStage,
+				inviews_job_post: selectedInviewsData?.[`inviews${inviewsStage}`] as string,
+				target_profile: selectedInviewsData[`inviews_target_profile${inviewsStage}`] as string,
+				interview_language: formData[`inviews_language${inviewsStage}`] as string,
+			};
+		});
+	}
+
+	checkInviewsSubscription(subscription: InviewsSubscription): void {
+		const currentDate = new Date();
+		currentDate.setHours(3, 0, 0, 0);
+		this.isInviewsExpired = !!!(
+			!subscription.end_date ||
+			(subscription.end_date && new Date(subscription.end_date) >= currentDate)
+		);
+		this.isInviewsSuspended = !!subscription.suspend;
 	}
 }

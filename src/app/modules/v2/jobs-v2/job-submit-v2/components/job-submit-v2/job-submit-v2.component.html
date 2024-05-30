@@ -46,7 +46,10 @@
 		</hyr-primary-card-wrapper>
 	</ng-container>
 </div>
-<div class="position-sticky bottom-0 mt-3">
+<div
+	class="position-sticky bottom-0 mt-3"
+	*ngIf="jobSubmitServiceV2.utils.hasPermissionHandler?.['showJobSubmitButtons']()"
+>
 	<hyr-primary-card-wrapper [showHeader]="false">
 		<ng-template #itemTemplate>
 			<div class="d-flex justify-content-end gap-2">
@@ -58,7 +61,12 @@
 					(clicked)="jobSubmitServiceV2.utils.actionHandler['ShowFullDetails']()"
 				></hyr-button>
 
-				<hyr-button label="man_power_plan.save_job" size="btn-lg"></hyr-button>
+				<hyr-button
+					*ngIf="jobSubmitServiceV2.buttonInfoObject"
+					[label]="jobSubmitServiceV2.buttonInfoObject.label"
+					(clicked)="jobSubmitServiceV2[jobSubmitServiceV2.buttonInfoObject.actionName]()"
+					size="btn-lg"
+				></hyr-button>
 			</div>
 		</ng-template>
 	</hyr-primary-card-wrapper>
