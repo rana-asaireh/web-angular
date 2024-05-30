@@ -434,12 +434,17 @@
 	.text-align-right {
 		text-align: right;
 	}
+
+	.image-container {
+		height: 90px;
+		width: 90px;
+	}
 </style>
 <div>
 	<section class="banner-prm text-center d-flex flex-column gap-2 justify-content-center align-items-center">
-		<h2 class="font-weight-600 text-white">برنامج</h2>
-		<h1 class="font-weight-600 text-white big-text">"خُطى كابي"</h1>
-		<h2 class="font-weight-600 text-white">للخرّيجين</h2>
+		<h2 class="font-weight-600 text-white">{{ 'landing_page.kabi_program_header' | translate }}</h2>
+		<h1 class="font-weight-600 text-white big-text">{{ 'landing_page.kabi_program_header_2' | translate }}</h1>
+		<h2 class="font-weight-600 text-white">{{ 'landing_page.kabi_program_header_3' | translate }}</h2>
 	</section>
 
 	<section>
@@ -501,8 +506,10 @@
 			</div>
 
 			<div class="row padding_bottom">
-				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter mb-3 mb-lg-0">
-					<div class="box-card text-center">
+				<div
+					class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter flex-grow-1 mb-3 mb-lg-0"
+				>
+					<div class="box-card text-center flex-grow-1">
 						<div class="svg mb-5">
 							<img src="assets/svg/kabi-gdp-program/Group 39168.svg" />
 						</div>
@@ -514,8 +521,10 @@
 						</p>
 					</div>
 				</div>
-				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter mb-3 mb-lg-0">
-					<div class="box-card h-100 text-center">
+				<div
+					class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter flex-grow-1 mb-3 mb-lg-0"
+				>
+					<div class="box-card h-100 text-center flex-grow-1">
 						<div class="svg mb-5">
 							<img src="assets/svg/kabi-gdp-program/Group 39167.svg" />
 						</div>
@@ -527,12 +536,16 @@
 						</p>
 					</div>
 				</div>
-				<div class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter">
-					<div class="box-card text-center">
+				<div
+					class="col-lg-4 d-flex flex-column align-items-center justify-content-ceneter flex-grow-1 mb-3 mb-lg-0"
+				>
+					<div class="box-card text-center flex-grow-1">
 						<div class="svg mb-5">
-							<img src="assets/svg/kabi-gdp-program/Frame.svg" />
+							<img class="image-container" src="assets/svg/kabi-gdp-program/Frame.svg" />
 						</div>
-						<h3 class="font-weight-600 fs-25">{{ 'landing_page.program_phases_3_header' | translate }}</h3>
+						<h3 class="mb-2 font-weight-600 fs-25">
+							{{ 'landing_page.program_phases_3_header' | translate }}
+						</h3>
 						<p class="paragraph mt-2 text-center">
 							{{ 'landing_page.program_phases_3_body' | translate }}
 						</p>
