@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	EventEmitter,
+	Input,
+	OnChanges,
+	OnDestroy,
+	OnInit,
+	Output,
+	SimpleChanges,
+} from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { InputBase } from '@shared/components/form-inputs/input-base';
 import { TextBox } from '@shared/components/form-inputs/components/text-box/text-box';
@@ -26,7 +36,7 @@ import { NOW } from '@shared/constants/general';
 	templateUrl: './input-builder-form.component.html',
 	styleUrls: ['./input-builder-form.component.scss'],
 })
-export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
+export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestroy, OnChanges {
 	@Input() showValidations = false;
 	@Input() showFilterConfig = false;
 	@Input() showDependency = false;
@@ -48,6 +58,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showPrefix = false;
 	@Input() showNumberOfCharacters = false;
 	@Input() showIsSensitiveDataCheckbox = false;
+	@Input() showConfirmationMessageForSensitiveDataCheckbox = true;
 	@Input() resetOnChangeInputType = true;
 	@Output() inputTypeChanged = new EventEmitter();
 	selectedDropDownValue: DROPDOWN_VALUES | string | undefined;
@@ -347,6 +358,13 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 		};
 	}
 
+	ngAfterViewInit(): void {
+		if (this.inputData?.is_sensitive_data && this.showConfirmationMessageForSensitiveDataCheckbox) {
+			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
+			this.formGroup.get(this.isSearchable.key)?.disable();
+		}
+	}
+
 	minValueChanges(event: any): void {
 		this.min.value = event.control.value;
 		this.min.validation = { max: this.max.value };
@@ -503,9 +521,6 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 			this.formGroup.get(this.inputTypes.key)?.disable();
 			this.formGroup.get(this.isFloat.key)?.disable();
 		}
-		if (this.inputData?.is_sensitive_data) {
-			this.formGroup.get(this.isSensitiveDataCheckbox.key)?.disable();
-		}
 		this.updateNumberOfCharactersValidation();
 		this.checkIfCanShowSensitiveCheckbox();
 	}
@@ -582,19 +597,26 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	isSensitiveDataUpdated(): void {
 		if (this.formGroup.value.is_sensitive_data) {
-			const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
-			modalReference.componentInstance.confirmationType = 'submit';
-			modalReference.componentInstance.body = this.translateService.instant(
-				'settings.form_builder.confirmation_body_for_sensitive_data',
-			);
-			modalReference.result
-				?.then(() => {
-					this.formGroup.controls?.searchable?.patchValue(false);
-					this.formGroup.controls?.show_filter_as?.patchValue(undefined);
-				})
-				.catch(() => {
-					this.formGroup.controls?.is_sensitive_data?.patchValue(false);
-				});
+			const onSwitchSensitiveDataToTrue = () => {
+				this.formGroup.controls?.searchable?.patchValue(false);
+				this.formGroup.controls?.show_filter_as?.patchValue(undefined);
+			};
+			if (this.showConfirmationMessageForSensitiveDataCheckbox) {
+				const modalReference = this.modalService.open(ModalComponent, { ariaLabelledBy: 'modal-basic-title' });
+				modalReference.componentInstance.confirmationType = 'submit';
+				modalReference.componentInstance.body = this.translateService.instant(
+					'settings.form_builder.confirmation_body_for_sensitive_data',
+				);
+				modalReference.result
+					?.then(() => {
+						onSwitchSensitiveDataToTrue();
+					})
+					.catch(() => {
+						this.formGroup.controls?.is_sensitive_data?.patchValue(false);
+					});
+			} else {
+				onSwitchSensitiveDataToTrue();
+			}
 		}
 	}
 
