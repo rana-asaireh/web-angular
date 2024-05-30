@@ -101,6 +101,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		config: {
 			hideTopLabel: true,
 			classes: 'w-100',
+			dropdownPosition: 'top',
 		},
 	};
 	activeStage: Stage = this.defaultStage;
