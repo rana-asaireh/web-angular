@@ -42,6 +42,7 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 				this.jobSubmitServiceV2.checkJobType({});
 				this.jobSubmitSchema = this.jobSubmitServiceV2.loadSchema();
 				this.jobSubmitServiceV2.loadDependent({ queryParams: this.activatedRoute.snapshot.queryParams });
+				this.jobSubmitServiceV2.loadButtonObject();
 			}
 		});
 	}

@@ -169,7 +169,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 				this.listService
 					.getList(apiPaths.admin.dropdownValues[this.dropdownKey], options, this.dropdownType)
 					.subscribe(data => {
-						console.log(data);
+						// console.log(data);
 						this.setupDropDownOptions(data.docs);
 					});
 			}
@@ -211,7 +211,7 @@ export class DropdownValuesRendererComponent implements OnInit, OnChanges {
 		// Needed for ng-select to update option values
 		this.fieldSchema.options = [...this.fieldSchema.options];
 		// check for the option if it in the first 10 items, else load its details from backend and add it to the list
-		console.log(this.fieldSchema);
+		// console.log(this.fieldSchema);
 		this.checkIfCurrentValueExist();
 		this.ref.detectChanges();
 	}

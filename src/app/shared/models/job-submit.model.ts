@@ -58,6 +58,7 @@ export interface JobSubmitUtils {
 		apiKey: string;
 		params: { [key: string]: any };
 		visibilityKey?: string;
+		storeResponseInLocalKey?: string;
 	}) => Observable<unknown>;
 	checkIfFieldIsShown: ({
 		showWhenObject,

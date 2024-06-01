@@ -23,6 +23,7 @@ export class JobSubmitV2FieldGroupComponent implements OnInit {
 					apiKey: this.fieldGroup.dynamicFieldsApi.apiKey,
 					params: this.fieldGroup.dynamicFieldsApi.params ?? {},
 					visibilityKey: this.fieldGroup.dynamicFieldsApi.visibilityKey,
+					storeResponseInLocalKey: this.fieldGroup.dynamicFieldsApi.storeResponseInLocalKey,
 				})
 				.subscribe(data => {
 					this.fieldGroup.primaryFields.push(...(data as JobSubmitField[]));

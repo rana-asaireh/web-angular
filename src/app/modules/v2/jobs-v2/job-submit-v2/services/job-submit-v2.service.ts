@@ -233,14 +233,14 @@ export class JobSubmitV2Service {
 				);
 		},
 
-		loadFieldsDynamically: ({ apiKey, params, visibilityKey }): Observable<unknown> => {
+		loadFieldsDynamically: ({ apiKey, params, visibilityKey, storeResponseInLocalKey }): Observable<unknown> => {
 			return this.http
 				.get<any>(apiKey, { params })
 				.pipe(
 					map(data => {
-						const formattedPayload: JobSubmitField[] = [];
+						let formattedPayload: JobSubmitField[] = [];
 						if (data?.docs?.length) {
-							return data.docs.map((item: DynamicInput) => {
+							formattedPayload = data.docs.map((item: DynamicInput) => {
 								return {
 									...item,
 									visibilityKey: visibilityKey || item.key,
@@ -275,6 +275,11 @@ export class JobSubmitV2Service {
 
 								formattedPayload.push(schema);
 							});
+						}
+						console.log(apiKey);
+						if (storeResponseInLocalKey) {
+							console.log(storeResponseInLocalKey, this[storeResponseInLocalKey]);
+							this[storeResponseInLocalKey] = formattedPayload;
 						}
 						return formattedPayload;
 					}),
@@ -2461,10 +2466,12 @@ export class JobSubmitV2Service {
 								dynamicFieldsApi: {
 									apiKey: apiPaths.admin.jobExtraFields.getAll,
 									params: { limit: '100' },
+									storeResponseInLocalKey: 'jobExtraFields',
 								},
 							}),
 							primaryFields:
 								this.jobPost?.job_extra_fields?.map(jobExtraFields => {
+									this.jobExtraFields.push(jobExtraFields);
 									return {
 										...jobExtraFields,
 										config: { ...jobExtraFields.config, classes: 'col-lg-3' },
@@ -2635,7 +2642,8 @@ export class JobSubmitV2Service {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		// && this.allNominatedCandidatesEmailsUnique()
-		// console.log(this.form);
+		console.log(this.form);
+		console.log(this.jobExtraFields);
 
 		if (this.form.valid) {
 			const formData = this.form.getRawValue();
@@ -2746,7 +2754,7 @@ export class JobSubmitV2Service {
 				formData.suggested = true;
 			}
 			if (this.isFullDetails) {
-				// this.fillExtraFieldsValuesFromForm();
+				this.fillExtraFieldsValuesFromForm();
 				this.createWithFullDetails(
 					formData,
 					levelsApprovers,
@@ -2899,6 +2907,7 @@ export class JobSubmitV2Service {
 			}
 		});
 		this.jobExtraFields = fields;
+		console.log(this.jobExtraFields);
 	}
 
 	// fillExtraFieldsValuesFromResponse(
@@ -3341,9 +3350,10 @@ export class JobSubmitV2Service {
 		const formData = this.form.getRawValue();
 		this.translations[this.selectedLanguage] = {
 			...(formData.title && { title: formData.title }),
-			...(formData.jobDescription && { job_description: formData.job_description }),
-			...(formData.jobRequirements && { job_requirements: formData.job_requirements }),
+			...(formData.job_description && { job_description: formData.job_description }),
+			...(formData.job_requirements && { job_requirements: formData.job_requirements }),
 		};
+		console.log(this.translations, this.selectedLanguage);
 	}
 	generateInviewsJobsData(
 		formData: any,
