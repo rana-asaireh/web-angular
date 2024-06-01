@@ -137,6 +137,11 @@ export class DynamicInputPainterComponent implements OnChanges {
 			this.inputData = { ...this.inputData };
 			this.inputData.keyReference = Math.random();
 		}
+		if (this.selectedCountry && this.inputData) {
+			this.inputData.answer = [''];
+			this.inputData = { ...this.inputData };
+			this.inputData.keyReference = Math.random();
+		}
 	}
 
 	generateInputSchema(): void {

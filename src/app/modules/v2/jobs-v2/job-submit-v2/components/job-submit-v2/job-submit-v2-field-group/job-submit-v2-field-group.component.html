@@ -13,7 +13,8 @@
 				[jobSubmitV2Utils]="utils"
 				*ngIf="!schema.children?.length && jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject:schema.showWhen,
-				form
+				form,
+				permissionHandlerKey:schema.hasPermissionToShow
 			}) && utils.checkVisibilityStatus({fieldKey:schema.visibilityKey}) "
 			></hyr-job-submit-v2-field>
 			<!-- {{schema.key}} -->
@@ -26,7 +27,8 @@
 						[form]="form"
 						*ngIf="jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject:childSchema.showWhen,
-				form
+				form,
+				permissionHandlerKey:childSchema.hasPermissionToShow
 			}) &&  utils.checkVisibilityStatus({fieldKey:childSchema.visibilityKey})"
 						[jobSubmitV2Utils]="utils"
 					></hyr-job-submit-v2-field>

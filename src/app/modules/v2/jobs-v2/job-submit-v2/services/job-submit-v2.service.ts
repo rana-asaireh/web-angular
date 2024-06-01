@@ -75,6 +75,7 @@ import { JobPostListService } from 'src/app/modules/admin/man-power-plan/job-pos
 import { NominatedCandidate } from '@shared/models/nominated-candidate.model';
 import { removeAlpha } from '@shared/utilities/url';
 import { LocalStorageService } from '@shared/services/local-storage/local-storage.service';
+import spacetime from 'spacetime';
 @Injectable({
 	providedIn: 'root',
 })
@@ -118,6 +119,7 @@ export class JobSubmitV2Service {
 	inviewsStages: JobSubmitField[] = [];
 	buttonInfoObject?: { label: string; actionName: string };
 	jobExtraFields: JobExtraFieldInput[] = [];
+	salaryScaleLevel: any[] = [];
 	constructor(
 		private http: HttpClient,
 		private currentUserService: CurrentUserService,
@@ -250,6 +252,7 @@ export class JobSubmitV2Service {
 							});
 						}
 						if (Array.isArray(data)) {
+							this.salaryScaleLevel = data;
 							data?.forEach((scaleLevel: SalaryScaleLevel) => {
 								const schema: JobSubmitField = {
 									key: scaleLevel.name,
@@ -277,8 +280,8 @@ export class JobSubmitV2Service {
 					}),
 				);
 		},
-		checkIfFieldIsShown: ({ showWhenObject, form }): boolean => {
-			return (
+		checkIfFieldIsShown: ({ showWhenObject, form, permissionHandlerKey }): boolean => {
+			let condition =
 				!showWhenObject ||
 				(showWhenObject &&
 					this.checkSpecificFieldValueCase({
@@ -287,8 +290,14 @@ export class JobSubmitV2Service {
 						form,
 					})) ||
 				this.checkAnyFieldValueCase({ showWhenObject, websiteSettings: this.websiteSettings, form }) ||
-				this.checkSettingsValueCase({ showWhenObject, websiteSettings: this.websiteSettings })
-			);
+				this.checkSettingsValueCase({ showWhenObject, websiteSettings: this.websiteSettings });
+			// console.log(condition)
+			if (permissionHandlerKey) {
+				// console.log('permissionHandlerKey',permissionHandlerKey,this.utils.hasPermissionHandler?.[permissionHandlerKey]())
+				// console.log(condition && this.utils.hasPermissionHandler?.[permissionHandlerKey]())
+				condition = condition && this.utils.hasPermissionHandler?.[permissionHandlerKey]();
+			}
+			return condition;
 		},
 		actionChanged: {
 			orgStructure: ({ $event }) => {
@@ -347,9 +356,9 @@ export class JobSubmitV2Service {
 						});
 				} else {
 					this.loadOrgDependantSectionFields({
-						sectionKey: SECTION_KEYS.RECRUITERS,
+						sectionKey: SECTION_KEYS.APPROVERS,
 						options: this.approversList,
-						prefix: ORG_STRUCTURE_PREFIX.RECRUITERS,
+						prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
 						actionChangedKey: 'recruiterDropdownChanged',
 						showAs: this.canEditRecruiters ? 'input' : 'info',
 					});
@@ -461,7 +470,7 @@ export class JobSubmitV2Service {
 						fieldKey: `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${this.orgStructureLevels?.[index].name}`,
 					});
 					const recruiterSchema = this.getField({
-						fieldKey: `${ORG_STRUCTURE_PREFIX.RECRUITERS}_${this.orgStructureLevels?.[index].name}`,
+						fieldKey: `${ORG_STRUCTURE_PREFIX.APPROVERS}_${this.orgStructureLevels?.[index].name}`,
 					});
 
 					if (hiringManagerSchema && recruiterSchema) {
@@ -522,8 +531,14 @@ export class JobSubmitV2Service {
 				return this.isFullDetails && this.websiteSettings.enable_contract_type;
 			},
 			contractPeriod: () => {
-				console.log('contractPeriod', this.form?.value?.job_type);
-				return this.isFullDetails && this.form?.value?.job_type.includes('contract');
+				const contract = this.getField({ fieldKey: 'job_type' })?.options?.find(item =>
+					item.option.includes('contract'),
+				)?._id;
+				// console.log(this.getField({fieldKey:'job_type'}))
+				// if(contract && contract ===this.form?.value?.job_type )
+				// console.log('contractPeriod', this.form?.value?.job_type);
+				// console.log(contract,this.form?.value?.job_type)
+				return this.isFullDetails && contract === this.form?.value?.job_type;
 			},
 		},
 
@@ -740,6 +755,8 @@ export class JobSubmitV2Service {
 	}
 
 	checkJobType({ queryStrings }: { queryStrings?: Params }) {
+		this.isCopy = queryStrings?.requisition_type;
+		// console.log(queryStrings)
 		if (this.jobId && queryStrings) {
 			this.isEditOnBudgetedVacancies = queryStrings.requestJob !== undefined;
 			this.requestJob = queryStrings.requestJob !== 'false' && queryStrings.requestJob !== undefined;
@@ -834,7 +851,10 @@ export class JobSubmitV2Service {
 										answerId: this.jobPost?.job_template?._id,
 										answerLabel: this.jobPost?.job_template?.title,
 									}),
-									dropdownListApiKey: { apiKey: apiPaths.admin.jobTemplates.get },
+									dropdownListApiKey: {
+										apiKey: apiPaths.admin.jobTemplates.get,
+										lastPageScrolledTo: 1,
+									},
 									answer: [`${this.jobPost?.job_template?._id || ''}`],
 									actionChangedKey: 'jobTemplateChanged',
 									visibilityKey: 'job_template',
@@ -875,6 +895,8 @@ export class JobSubmitV2Service {
 									dropdownListApiKey: {
 										apiKey: apiPaths.admin.orgStructure.currentUser,
 										storeResponseInLocalKey: 'orgStructureList',
+										searchKey: 'search',
+										lastPageScrolledTo: 1,
 									},
 									options: this.formatDropdownAnswer({
 										condition: !!this.jobPost?.basic_details?.org_structure,
@@ -940,7 +962,6 @@ export class JobSubmitV2Service {
 							primaryFields: [
 								// extends dynamic inputs
 								{
-									hasPermissionToShow: 'isFullDetails',
 									visibilityKey: 'jobRequestLimited',
 									key: 'isJobRequestLimited',
 									label: 'man_power_plan.is_job_request_limited',
@@ -954,7 +975,6 @@ export class JobSubmitV2Service {
 									},
 								},
 								{
-									hasPermissionToShow: 'isFullDetails',
 									visibilityKey: 'jobRequestLimited',
 
 									key: 'jobRequestStartDate',
@@ -972,7 +992,6 @@ export class JobSubmitV2Service {
 									},
 								},
 								{
-									hasPermissionToShow: 'isFullDetails',
 									visibilityKey: 'jobRequestLimited',
 
 									key: 'jobRequestEndDate',
@@ -1025,7 +1044,6 @@ export class JobSubmitV2Service {
 							title: 'man_power_plan.hiring_managers_v2',
 							key: SECTION_KEYS.HIRING_MANAGERS,
 							classes: '',
-							hasPermissionToShow: 'isFullDetails',
 
 							showWhen: {
 								dependOn: 'anyFieldValue',
@@ -1061,7 +1079,6 @@ export class JobSubmitV2Service {
 						{
 							title: 'man_power_plan.approvers',
 							key: SECTION_KEYS.APPROVERS,
-							hasPermissionToShow: 'isFullDetails',
 
 							showWhen: {
 								dependOn: 'anyFieldValue',
@@ -1096,7 +1113,6 @@ export class JobSubmitV2Service {
 							title: 'man_power_plan.recruiters_v2',
 							classes: '',
 							key: SECTION_KEYS.RECRUITERS,
-							hasPermissionToShow: 'isFullDetails',
 							primaryFields: [
 								{
 									key: 'recruiters',
@@ -1122,6 +1138,7 @@ export class JobSubmitV2Service {
 									dropdownListApiKey: {
 										apiKey: `${apiPaths.admin.users.find}?role_key=${FIXED_ROLES_KEYS.RECRUITER}`,
 										params: { status: 'active' },
+										lastPageScrolledTo: 1,
 									},
 								},
 							],
@@ -1152,6 +1169,7 @@ export class JobSubmitV2Service {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
 									},
+									actionChangedKey: 'recruiterDropdownChanged',
 								},
 								{
 									key: 'contract_period',
@@ -1190,11 +1208,18 @@ export class JobSubmitV2Service {
 								},
 								{
 									hasPermissionToShow: 'isFullDetails',
-									answer: [`${this.jobPost?.extra_details?.expiry_date || ''}`],
+									answer: [
+										`${
+											this.jobPost?.extra_details?.expiry_date
+												? new Date(this.jobPost.extra_details.expiry_date) <= new Date()
+													? spacetime().add(1, 'day').toNativeDate()
+													: this.jobPost.extra_details.expiry_date
+												: ''
+										}`,
+									],
 									visibilityKey: 'jobExpiryDate',
 									key: 'expiry_date',
 									label: 'man_power_plan.job_expiry_date',
-									value: false,
 									type: INPUT_BUILDER_TYPES.DATE,
 									validations: {
 										exists: true,
@@ -1261,7 +1286,10 @@ export class JobSubmitV2Service {
 									label: 'man_power_plan.job_question_groups',
 									answer: [`${this.jobPost?.jobQuestionsGroups || ''}`],
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-									dropdownListApiKey: { apiKey: apiPaths.admin.jobQuestions.getAll },
+									dropdownListApiKey: {
+										apiKey: apiPaths.admin.jobQuestions.getAll,
+										lastPageScrolledTo: 1,
+									},
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 									},
@@ -1328,6 +1356,9 @@ export class JobSubmitV2Service {
 									config: {
 										classes: 'col-lg-4 col-xxl-3',
 										withDeleted: true,
+									},
+									validations: {
+										exists: true,
 									},
 								},
 								{
@@ -1442,7 +1473,7 @@ export class JobSubmitV2Service {
 								{
 									hasPermissionToShow: 'isFullDetails',
 
-									key: 'salaryCurrency',
+									key: 'salary_currency',
 									label: 'man_power_plan.salary_currency',
 									visibilityKey: 'monthly_salary_range',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_VALUES,
@@ -1499,7 +1530,9 @@ export class JobSubmitV2Service {
 												affectingFieldValueInclude: ['', 'false'],
 											},
 											validations: {
-												min: generateDateObject(new Date()),
+												min: generateDateObject(
+													this.jobPost?.extra_details?.joining_date || new Date(),
+												),
 											},
 										},
 										{
@@ -1735,7 +1768,7 @@ export class JobSubmitV2Service {
 							primaryFields: [
 								// extends dynamic inputs
 								{
-									key: 'internalHiring',
+									key: 'internal_hiring',
 									label: 'man_power_plan.internalHiring',
 									value: false,
 									visibilityKey: 'internalHiring',
@@ -1765,7 +1798,7 @@ export class JobSubmitV2Service {
 									},
 								},
 								{
-									key: 'targetedOrgStructures',
+									key: 'targeted_org_structures',
 									label: '',
 									placeholder: 'man_power_plan.targeted_org_structures',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -1780,7 +1813,10 @@ export class JobSubmitV2Service {
 										multiple: true,
 										classes: 'col-lg-6',
 									},
-									dropdownListApiKey: { apiKey: apiPaths.admin.orgStructure.getAll },
+									dropdownListApiKey: {
+										apiKey: apiPaths.admin.orgStructure.getAll,
+										lastPageScrolledTo: 1,
+									},
 								},
 								{
 									key: 'convertToBePublicDate',
@@ -1818,7 +1854,10 @@ export class JobSubmitV2Service {
 										answerLabel: this.jobPost?.stage_template?.translations?.[this.currentLang]
 											.name,
 									}),
-									dropdownListApiKey: { apiKey: apiPaths.admin.stagesBuilder.templates.list },
+									dropdownListApiKey: {
+										apiKey: apiPaths.admin.stagesBuilder.templates.list,
+										lastPageScrolledTo: 1,
+									},
 									showWhen: {
 										dependOn: 'settings',
 										affectingFieldKeyIs: 'stage_templates_enabled',
@@ -1849,6 +1888,7 @@ export class JobSubmitV2Service {
 										dropdownListApiKey: {
 											apiKey: apiPaths.admin.jobPosting.getStages,
 											patchValueByDefault: !this.jobPost?.stages_clone.length,
+											lastPageScrolledTo: 1,
 										},
 									}),
 									validations: {
@@ -2086,7 +2126,7 @@ export class JobSubmitV2Service {
 									key: 'job_description',
 									visibilityKey: 'jobDescription',
 									type: 'editor',
-									answer: [`${this.jobPost?.extra_details?.job_description}`],
+									answer: [`${this.jobPost?.extra_details?.job_description || ''}`],
 									actionChangedKey: 'jobDescriptionChanged',
 								},
 							],
@@ -2107,7 +2147,7 @@ export class JobSubmitV2Service {
 									key: 'job_requirements',
 									visibilityKey: 'jobRequirements',
 									type: 'editor',
-									answer: [`${this.jobPost?.extra_details?.job_requirements}`],
+									answer: [`${this.jobPost?.extra_details?.job_requirements || ''}`],
 									actionChangedKey: 'jobRequirementsChanged',
 								},
 							],
@@ -2130,7 +2170,7 @@ export class JobSubmitV2Service {
 									visibilityKey: 'benefits_section',
 									answer:
 										this.jobPost?.extra_details?.benefits?.map(benefit => {
-											console.log('benefit', benefit);
+											// console.log('benefit', benefit);
 											return benefit._id;
 										}) ?? [],
 									type: 'benefits',
@@ -2266,7 +2306,7 @@ export class JobSubmitV2Service {
 								},
 								{
 									showWhen: { dependOn: 'anyFieldValue', affectingFieldKeyIs: 'minimum_education' },
-									key: 'applicant_minimum_education',
+									key: 'applicant_education_level',
 									label: 'man_power_plan.criteriaEducationLevel',
 									visibilityKey: 'selection_criteria',
 									config: {
@@ -2287,7 +2327,7 @@ export class JobSubmitV2Service {
 									},
 								},
 								{
-									key: 'applicant_function_area',
+									key: 'applicant_functional_area',
 									label: 'man_power_plan.criteriaFunctionArea',
 									visibilityKey: 'selection_criteria',
 									config: {
@@ -2489,7 +2529,11 @@ export class JobSubmitV2Service {
 				label: stage.translations?.[this.currentLang].name || stage.name,
 				answer: [],
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
-				dropdownListApiKey: { apiKey: apiPaths.integrations.inviews.getAllTargetedProfiles, params: {} },
+				dropdownListApiKey: {
+					apiKey: apiPaths.integrations.inviews.getAllTargetedProfiles,
+					params: {},
+					lastPageScrolledTo: 1,
+				},
 				options: [],
 				config: {
 					classes: 'col-lg-6',
@@ -2504,6 +2548,7 @@ export class JobSubmitV2Service {
 						'{api}',
 						this.websiteSettings?.inviews_settings?.required_fields?.api_link,
 					)}`,
+					lastPageScrolledTo: 1,
 				},
 				type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 				options: [],
@@ -2533,6 +2578,7 @@ export class JobSubmitV2Service {
 	}
 
 	loadButtonObject(): void {
+		// console.log(this.isCopy)
 		this.buttonInfoObject = { label: '', actionName: '' };
 		if (this.buttonInfoObject) {
 			if (!this.isCopy && this.suggestedJob === JOB_SUGGESTION_ACTION.DEFAULT_JOB_ACTION) {
@@ -2579,10 +2625,11 @@ export class JobSubmitV2Service {
 		this.form.markAllAsTouched();
 		scrollToFirstInvalidControl();
 		// && this.allNominatedCandidatesEmailsUnique()
-		console.log(this.form);
+		// console.log(this.form);
 
 		if (this.form.valid) {
 			const formData = this.form.getRawValue();
+			console.log(formData);
 			if (this.isFullDetails && this.websiteSettings.multi_employer_enabled) {
 				formData.internalHiring = 'both';
 			}
@@ -2599,22 +2646,19 @@ export class JobSubmitV2Service {
 			if (orgStructure) {
 				orgStructure.levels.forEach((level: any) => {
 					const levelHiringManagersControlName = `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${level.name}`;
-					// const levelApproversControlName = this.jobPostSubmitService.getLevelControlName(
-					// 	'orgStructureLevelApprovers',
-					// 	level,
-					// );
+					const levelApproversControlName = `${ORG_STRUCTURE_PREFIX.APPROVERS}_${level.name}`;
 					const levelControlName = `${ORG_STRUCTURE_PREFIX.HIRING_MANAGERS}_${level.name}`;
 					const levelSelectedUnitId = formData?.[levelControlName];
 					if (levelSelectedUnitId) {
-						// if (
-						// 	formData.orgStructureLevelApprovers &&
-						// 	formData.orgStructureLevelApprovers[levelApproversControlName]?.length
-						// ) {
-						// 	levelsApprovers.push({
-						// 		unit_id: levelSelectedUnitId,
-						// 		admins: formData.orgStructureLevelApprovers[levelApproversControlName],
-						// 	});
-						// }
+						if (
+							formData.orgStructureLevelApprovers &&
+							formData.orgStructureLevelApprovers[levelApproversControlName]?.length
+						) {
+							levelsApprovers.push({
+								unit_id: levelSelectedUnitId,
+								admins: formData.orgStructureLevelApprovers[levelApproversControlName],
+							});
+						}
 						if (formData?.[levelHiringManagersControlName]?.length) {
 							hiringManagers.push({
 								admins: formData?.[levelHiringManagersControlName],
@@ -3075,15 +3119,17 @@ export class JobSubmitV2Service {
 			job_template: formData.job_template,
 			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
 			basic_details: {
-				org_structure_units: formData.orgStructureLevels
-					? (Object.values(formData.orgStructureLevels).filter(value => value) as string[])
+				org_structure_units: this.selectedOrgStructure?.levels?.length
+					? this.selectedOrgStructure.levels.map(
+							(level: Level) => formData[`${ORG_STRUCTURE_PREFIX.ORG_STRUCTURE}_${level.name}`],
+					  )
 					: [],
 				title: formData.title,
-				org_structure: formData.orgStructure,
+				org_structure: formData.org_structure,
 				recruiters: formData.recruiters || [],
 				approvers: levelsApprovers?.length ? levelsApprovers : undefined,
 				budgeted: !!formData.budgeted,
-				number_of_vacancies: formData.numberOfVacancies,
+				number_of_vacancies: formData.number_of_vacancies,
 				hiring_managers: hiringManagers?.length ? hiringManagers : undefined,
 				...(jobRequestLimited && {
 					job_request_limited: {
@@ -3098,39 +3144,41 @@ export class JobSubmitV2Service {
 				...(isNotNullable(formData.convertToBePublicDate) && {
 					targeted_date_internal_hiring: yearMonthDay(formData.convertToBePublicDate),
 				}),
-				job_type: formData.jobType,
+				job_type: formData.job_type,
 				contract_period: formData.contract_period,
 				similar_job_titles: formData.similar_job_titles || [],
 				similar_majors: formData.similar_majors || [],
-				job_country: formData.countryOfTheJob,
-				job_city: formData.cityOfTheJob,
+				job_country: formData.job_country,
+				job_city: formData.job_city,
 				sector: formData.sector,
-				functional_area: formData.functionalArea,
-				minimum_education: formData.minimumEducation,
-				experience_level: formData.experienceLevel,
+				functional_area: formData.functional_area,
+				minimum_education: formData.minimum_education,
+				experience_level: formData.experience_level,
 				...(benefits.length && { benefits }),
-				start_date: yearMonthDay(formData.jobStartDate),
-				expiry_date: yearMonthDay(formData.jobExpiryDate),
-				years_of_experience_from: formData.yearsOfExperienceFrom,
-				years_of_experience_to: formData.yearsOfExperienceTo,
-				expected_monthly_salary_from: formData.expectedMonthlySalaryFrom
-					? formData.expectedMonthlySalaryFrom
+				start_date: yearMonthDay(formData.start_date),
+				expiry_date: yearMonthDay(formData.expiry_date),
+				years_of_experience_from: formData.years_of_experience_from,
+				years_of_experience_to: formData.years_of_experience_to,
+				expected_monthly_salary_from: formData.expected_monthly_salary_from
+					? formData.expected_monthly_salary_from
 					: undefined,
-				expected_monthly_salary_to: formData.expectedMonthlySalaryTo
-					? formData.expectedMonthlySalaryTo
+				expected_monthly_salary_to: formData.expected_monthly_salary_to
+					? formData.expected_monthly_salary_to
 					: undefined,
-				...(isNotNullable(formData.salaryCurrency) && { salary_currency: formData.salaryCurrency }),
-				internal_hiring: formData.internalHiring,
-				targeted_org_structures: formData.targetedOrgStructures,
-				job_description: formData.jobDescription,
-				job_requirements: formData.jobRequirements,
+				...(isNotNullable(formData.salary_currency) && { salary_currency: formData.salaryCurrency }),
+				internal_hiring: formData.internal_hiring,
+				targeted_org_structures: formData.targeted_org_structures,
+				job_description: formData.job_description,
+				job_requirements: formData.job_requirements,
 				joining_date: formData.immediately
 					? yearMonthDay(formData.jobStartDate)
-					: yearMonthDay(formData.joiningDate),
+					: yearMonthDay(formData.joining_date),
 				immediately: !!formData.immediately,
-				salary_scale_units: formData.salaryScaleLevels
-					? Object.values(formData.salaryScaleLevels).filter(levelUnit => levelUnit)
-					: undefined,
+				salary_scale_units: this.salaryScaleLevel
+					?.map(salaryScale => {
+						return formData?.[salaryScale.name];
+					})
+					.filter(value => value),
 				...(formData.jobseeker_registration_form && {
 					jobseeker_registration_form: formData.jobseeker_registration_form,
 				}),
@@ -3151,26 +3199,26 @@ export class JobSubmitV2Service {
 				skills: formData.skills,
 				languages: formData.languagesKnown,
 				nationalities: formData.nationalities,
-				visa_status: formData.visaStatus,
-				driving_license: !!formData.drivingLicense,
+				visa_status: formData.visa_status,
+				driving_license: !!formData.driving_license,
 				country: formData.country,
 				...(formData.gender && { gender: formData.gender }),
-				...(formData.maritalStatus && { marital_status: formData.maritalStatus }),
+				...(formData.marital_status && { marital_status: formData.marital_status }),
 			},
 			selection_criteria: {
-				applicant_location: !!formData.criteriaApplicantLocation,
-				age: !!formData.criteriaAge,
-				applicant_city: !!formData.criteriaApplicantCity,
-				years_of_experience: !!formData.criteriaYearOfExperience,
-				applicant_nationality: !!formData.criteriaApplicantNationality,
-				experience_level: !!formData.criteriaExperienceLevel,
-				gender: !!formData.criteriaGender,
-				language: !!formData.criteriaLanguage,
-				age_group: formData.age_group ? !!formData.criteriaAgeGroup : false,
-				education_level: !!formData.criteriaEducationLevel,
-				jobseeker_registration_form: !!formData.criteriaJobseekerRegistrationForm,
-				sector: !!formData.criteriaSector,
-				functional_area: !!formData.criteriaFunctionArea,
+				applicant_location: !!formData.applicant_location,
+				age: !!formData.applicant_age_group,
+				applicant_city: !!formData.applicant_city,
+				years_of_experience: !!formData.applicant_years_of_experience,
+				applicant_nationality: !!formData.applicant_nationality,
+				experience_level: !!formData.applicant_experience_level,
+				gender: !!formData.applicant_gender,
+				language: !!formData.applicant_language,
+				age_group: formData.age_group ? !!formData.applicant_age_group : false,
+				education_level: !!formData.applicant_education_level,
+				jobseeker_registration_form: !!formData.applicant_jobseeker_registration_form,
+				sector: !!formData.applicant_sector,
+				functional_area: !!formData.applicant_functional_area,
 			},
 			nominated_candidates: (formData.nominated_candidates || []).map((candidate: NominatedCandidate) => {
 				return {
@@ -3182,7 +3230,7 @@ export class JobSubmitV2Service {
 				};
 			}),
 
-			visible_to_jobseeker: formData.visibleToJobseeker,
+			visible_to_jobseeker: formData.visible_to_jobseeker,
 			stages_clone: formData.stages,
 			stage_template: formData.stage_template,
 			...(!!isInviewsEnabled &&
@@ -3282,8 +3330,8 @@ export class JobSubmitV2Service {
 		const formData = this.form.getRawValue();
 		this.translations[this.selectedLanguage] = {
 			...(formData.title && { title: formData.title }),
-			...(formData.jobDescription && { job_description: formData.jobDescription }),
-			...(formData.jobRequirements && { job_requirements: formData.jobRequirements }),
+			...(formData.jobDescription && { job_description: formData.job_description }),
+			...(formData.jobRequirements && { job_requirements: formData.job_requirements }),
 		};
 	}
 	generateInviewsJobsData(

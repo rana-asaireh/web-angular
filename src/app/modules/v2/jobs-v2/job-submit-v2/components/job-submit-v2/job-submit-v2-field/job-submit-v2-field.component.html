@@ -7,6 +7,8 @@
 	[formGroup]="form"
 	[renderCountryWithCity]="false"
 	(dropDownChanged)="actionChanged($event, 'dropdownChanged')"
+	(dropDownSearch)="dropdownSearched({$event})"
+	(dropdownScrolledToEnd)="dropdownScrolled({$event})"
 	[dropdownOptions]="schema.options || []"
 	[disabled]="checkIfDisabled() || schema.config?.isDisabled || false"
 	class="w-100"
@@ -14,7 +16,7 @@
 	[ngClass]="schema.fieldClasses || []"
 	(inputIncremented)="actionChanged($event, 'inputIncremented')"
 	(inputDecremented)="actionChanged($event, 'inputDecremented')"
-	[selectedCountry]="form?.value?.job_country"
+	[selectedCountry]="schema.key === 'job_city' ? form?.value?.job_country : ''"
 >
 </hyr-dynamic-input-painter>
 <!-- {{ schema | json }} -->

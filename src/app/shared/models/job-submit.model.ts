@@ -59,7 +59,15 @@ export interface JobSubmitUtils {
 		params: { [key: string]: any };
 		visibilityKey?: string;
 	}) => Observable<unknown>;
-	checkIfFieldIsShown: ({ showWhenObject, form }: { showWhenObject?: ShowWhen; form: FormGroup }) => boolean;
+	checkIfFieldIsShown: ({
+		showWhenObject,
+		form,
+		permissionHandlerKey,
+	}: {
+		showWhenObject?: ShowWhen;
+		form: FormGroup;
+		permissionHandlerKey?: string;
+	}) => boolean;
 	actionChanged: { [key: string]: ($event: any) => void };
 	hasPermissionHandler: { [key: string]: () => boolean };
 	actionHandler: { [key: string]: ($event?: any) => void };
@@ -75,7 +83,7 @@ export interface PrimaryFieldsGroups {
 	hasPermissionToShow?: string;
 	hasPermissionToEdit?: unknown;
 	showWhen?: ShowWhen;
-	dynamicFieldsApi?: GenericApiType;
+	dynamicFieldsApi?: Omit<GenericApiType, 'lastPageScrolledTo'>;
 	primaryFields: JobSubmitField[];
 }
 
@@ -85,6 +93,8 @@ interface GenericApiType {
 	storeResponseInLocalKey?: string;
 	patchValueByDefault?: boolean;
 	visibilityKey?: string;
+	searchKey?: string;
+	lastPageScrolledTo: number;
 }
 
 export interface CheckIfFieldIsShownType {

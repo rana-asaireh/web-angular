@@ -24,7 +24,8 @@
 		[form]="$any(compositeFormArray)"
 		*ngIf="schema && jobSubmitV2Utils.checkIfFieldIsShown( {
 				showWhenObject:childSchema?.showWhen,
-				form
+				form,
+				permissionHandlerKey:childSchema.hasPermissionToShow
 			})"
 	></hyr-job-submit-v2-field>
 </ng-template>

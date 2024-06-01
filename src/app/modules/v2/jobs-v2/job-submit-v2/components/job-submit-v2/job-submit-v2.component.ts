@@ -22,10 +22,10 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 			this.jobSubmitServiceV2.setJobId({ jobId: param.get('id') as string });
 			this.jobSubmitServiceV2.loadJobTemplateFields();
 
-			this.jobSubmitServiceV2.loadButtonObject();
 			if (this.jobSubmitServiceV2.jobId) {
 				this.activatedRoute.queryParams.subscribe(queryParams => {
 					this.jobSubmitServiceV2.checkJobType({ queryStrings: queryParams });
+					this.jobSubmitServiceV2.loadButtonObject();
 				});
 				this.jobSubmitServiceV2
 					.loadData({
@@ -54,8 +54,10 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 			return this.jobSubmitServiceV2.utils.checkIfFieldIsShown({
 				showWhenObject,
 				form,
+				permissionHandlerKey,
 			});
-		} else if (permissionHandlerKey) {
+		}
+		if (permissionHandlerKey) {
 			return this.jobSubmitServiceV2.utils.hasPermissionHandler?.[permissionHandlerKey]();
 		}
 		return true;
