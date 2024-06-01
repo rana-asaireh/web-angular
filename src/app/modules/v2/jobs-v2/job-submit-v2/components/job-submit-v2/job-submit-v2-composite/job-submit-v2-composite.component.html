@@ -22,7 +22,7 @@
 		class="px-2"
 		[schema]="childSchema"
 		[form]="$any(compositeFormArray)"
-		*ngIf="this.schema && jobSubmitV2Utils.checkIfFieldIsShown( {
+		*ngIf="schema && jobSubmitV2Utils.checkIfFieldIsShown( {
 				showWhenObject:childSchema?.showWhen,
 				form
 			})"

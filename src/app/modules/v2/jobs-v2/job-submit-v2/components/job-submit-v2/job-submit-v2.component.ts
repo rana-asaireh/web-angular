@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { JobSubmitV2Service } from '@v2/jobs-v2/job-submit-v2/services/job-submit-v2.service';
 import { CheckIfFieldIsShownType, JobSubmitField, JobSubmitSchema, ShowWhen } from '@shared/models/job-submit.model';
 import { ActivatedRoute } from '@angular/router';
+import { FormGroup } from '@angular/forms';
 
 @Component({
 	selector: 'hyr-job-submit-v2',
@@ -67,6 +68,7 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
+		this.jobSubmitServiceV2.form = new FormGroup({});
 		this.jobSubmitServiceV2.isFullDetails = false;
 		this.jobSubmitServiceV2.mz = undefined;
 		this.jobSubmitServiceV2.jobPost = undefined;

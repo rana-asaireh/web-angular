@@ -7,6 +7,7 @@ import { apiPaths } from '@shared/api-paths';
 import { ListService } from '../../../../../../admin/dropdown-values/list/list.service';
 import { InputsGeneratorService } from '@shared/components/form-inputs/services/inputs-generator.service';
 import { InputBase } from '@shared/components/form-inputs/input-base';
+import { JobSubmitField } from '@shared/models/job-submit.model';
 
 @Component({
 	selector: 'hyr-job-submit-benefits-list-v2',
@@ -15,6 +16,7 @@ import { InputBase } from '@shared/components/form-inputs/input-base';
 })
 export class JobSubmitBenefitsListV2Component implements OnInit {
 	@Input() form!: FormGroup;
+	@Input() schema?: JobSubmitField;
 	benefitsList: List | undefined = undefined;
 	benefitsCheckBoxes: Checkbox[] = [];
 	encodeURIComponent = encodeURIComponent;
@@ -65,12 +67,12 @@ export class JobSubmitBenefitsListV2Component implements OnInit {
 					benefitsControls[benefit._id] = this.inputsGeneratorService.generateFormControl(
 						this.benefitsCheckBoxes[index],
 					);
-					// if (
-					//     this.formInitialValue?.benefitsFormGroup &&
-					//     this.formInitialValue?.benefitsFormGroup?.[benefit._id]
-					// ) {
-					//     benefitsControls[benefit._id].setValue(this.formInitialValue?.benefitsFormGroup[benefit._id]);
-					// }
+					const benefitAnswer = this.schema?.answer?.find(
+						benefitAnswerItem => benefit._id === benefitAnswerItem,
+					);
+					if (benefitAnswer) {
+						benefitsControls[benefit._id].setValue(true);
+					}
 				});
 				this.form.addControl(
 					'benefitsFormGroup',

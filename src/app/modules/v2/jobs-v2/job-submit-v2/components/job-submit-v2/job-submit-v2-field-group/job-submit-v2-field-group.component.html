@@ -42,7 +42,7 @@
 				class="w-100"
 				[ngClass]="[schema.config?.classes??'',this.jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 				[editorConfig]="jobSubmitServiceV2.editorConfig"
-				[editorData]="(jobSubmitServiceV2?.[schema.key] && jobSubmitServiceV2?.[schema.key]?.value) || ''"
+				[editorData]="(jobSubmitServiceV2?.[schema.key]) || schema?.answer?.[0] || ''"
 				(changed)="actionChanged({$event,schema})"
 			>
 			</hyr-editor>

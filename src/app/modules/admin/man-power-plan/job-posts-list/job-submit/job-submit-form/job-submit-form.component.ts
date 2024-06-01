@@ -1092,7 +1092,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		[DROPDOWN_VALUES.JOBTYPE]: () => {
 			this.loadJobTypes(1, false);
 		},
-		[DROPDOWN_VALUES.COTRACT_PERIOD]: () => {
+		[DROPDOWN_VALUES.CONTRACT_PERIOD]: () => {
 			this.loadContractPeriods(1, false);
 		},
 		[DROPDOWN_VALUES.SECTOR]: () => {

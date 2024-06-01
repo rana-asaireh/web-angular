@@ -11,7 +11,7 @@ export interface JobSubmitSchema {
 export interface JobSubmitField extends DynamicInput {
 	visibilityKey?: string;
 	hasVisibilityOption?: boolean;
-	hasPermissionToShow?: unknown;
+	hasPermissionToShow?: string;
 	hasPermissionToEdit?: string;
 	actionChangedKey?: string;
 	dropdownListApiKey?: GenericApiType;
@@ -98,10 +98,12 @@ export const SECTION_KEYS = {
 	RECRUITERS: 'recruiters',
 	HIRING_MANAGERS: 'hiringManagers',
 	ORG_STRUCTURE: 'orgStructure',
+	APPROVERS: 'approvers',
 };
 
 export const ORG_STRUCTURE_PREFIX = {
 	ORG_STRUCTURE: 'org_structure',
 	RECRUITERS: 'recruiter',
 	HIRING_MANAGERS: 'hiring_manager',
+	APPROVERS: 'approvers',
 };
