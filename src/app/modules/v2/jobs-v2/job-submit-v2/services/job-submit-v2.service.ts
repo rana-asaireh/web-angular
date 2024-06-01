@@ -185,8 +185,8 @@ export class JobSubmitV2Service {
 		autoGrow_maxHeight: 800,
 		extraPlugins: ['pagebreak', 'bidi', 'font', 'justify', 'simpleImageUpload', 'autogrow'],
 	};
-	jobRequirements = new FormControl();
-	JobDescription = new FormControl();
+	jobRequirements = new FormControl('');
+	JobDescription = new FormControl('');
 	isFullDetails = false;
 	mz?: JobSubmitSchema;
 	utils: JobSubmitUtils = {
@@ -255,7 +255,7 @@ export class JobSubmitV2Service {
 							this.salaryScaleLevel = data;
 							data?.forEach((scaleLevel: SalaryScaleLevel) => {
 								const schema: JobSubmitField = {
-									key: scaleLevel.name,
+									key: `${scaleLevel.name}_${scaleLevel.order}`,
 									hasPermissionToShow: 'isFullDetails',
 									visibilityKey: visibilityKey || scaleLevel.name,
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
@@ -545,6 +545,7 @@ export class JobSubmitV2Service {
 		actionHandler: {
 			ShowFullDetails: () => {
 				this.isFullDetails = true;
+				this.addJobDescriptionAndJobRequirementsToForm();
 			},
 			checkForInviewsStage: ({ stages }: { stages: Stage[] }) => {
 				this.inviewsStages = [];
@@ -773,8 +774,17 @@ export class JobSubmitV2Service {
 				this.isFullDetails = !!response.extra_details || queryParams?.publish === 'true';
 				this.jobPost = response;
 				this.loadSchema();
+				this.addJobDescriptionAndJobRequirementsToForm();
 			}),
 		);
+	}
+	addJobDescriptionAndJobRequirementsToForm() {
+		this.form.addControl('job_requirements', this.jobRequirements);
+		this.form.addControl('job_description', this.JobDescription);
+		this.form.patchValue({
+			job_requirements: this.jobPost?.extra_details?.job_requirements,
+			job_description: this.jobPost?.extra_details?.job_description,
+		});
 	}
 
 	setJobId({ jobId }: { jobId: string }) {
@@ -941,7 +951,7 @@ export class JobSubmitV2Service {
 										exists: true,
 										isFloat: true,
 									},
-									answer: [`${this.jobPost?.basic_details.budgeted || ''}`],
+									answer: [`${this.jobPost?.basic_details?.budgeted ?? ''}`],
 									config: {
 										translationsPrefix: 'man_power_plan',
 										values: [
@@ -3120,9 +3130,9 @@ export class JobSubmitV2Service {
 			questionnaire: formData.jobQuestionsGroups ? formData.jobQuestionsGroups : undefined,
 			basic_details: {
 				org_structure_units: this.selectedOrgStructure?.levels?.length
-					? this.selectedOrgStructure.levels.map(
-							(level: Level) => formData[`${ORG_STRUCTURE_PREFIX.ORG_STRUCTURE}_${level.name}`],
-					  )
+					? this.selectedOrgStructure.levels
+							.map((level: Level) => formData[`${ORG_STRUCTURE_PREFIX.ORG_STRUCTURE}_${level.name}`])
+							.filter((item: unknown) => item)
 					: [],
 				title: formData.title,
 				org_structure: formData.org_structure,
@@ -3176,7 +3186,8 @@ export class JobSubmitV2Service {
 				immediately: !!formData.immediately,
 				salary_scale_units: this.salaryScaleLevel
 					?.map(salaryScale => {
-						return formData?.[salaryScale.name];
+						console.log('salaryScale', salaryScale);
+						return formData?.[`${salaryScale.name}_${salaryScale.order}`];
 					})
 					.filter(value => value),
 				...(formData.jobseeker_registration_form && {
