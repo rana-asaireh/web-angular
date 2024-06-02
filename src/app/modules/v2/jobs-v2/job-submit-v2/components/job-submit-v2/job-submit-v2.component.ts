@@ -73,7 +73,7 @@ export class JobSubmitV2Component implements OnInit, OnDestroy {
 	ngOnDestroy(): void {
 		this.jobSubmitServiceV2.form = new FormGroup({});
 		this.jobSubmitServiceV2.isFullDetails = false;
-		this.jobSubmitServiceV2.mz = undefined;
+		this.jobSubmitServiceV2.schema = undefined;
 		this.jobSubmitServiceV2.jobPost = undefined;
 		this.jobSubmitSchema = undefined;
 	}

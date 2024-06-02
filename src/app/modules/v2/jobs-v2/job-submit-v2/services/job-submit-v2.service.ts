@@ -188,7 +188,7 @@ export class JobSubmitV2Service {
 	jobRequirements = new FormControl('');
 	JobDescription = new FormControl('');
 	isFullDetails = false;
-	mz?: JobSubmitSchema;
+	schema?: JobSubmitSchema;
 	utils: JobSubmitUtils = {
 		loadDropdownListOptions: ({
 			apiKey,
@@ -213,7 +213,10 @@ export class JobSubmitV2Service {
 									}),
 								});
 							}
-							return this.formatDynamicInputOptions({ list: data.docs });
+							return {
+								list: this.formatDynamicInputOptions({ list: data.docs }),
+								nextPage: data.nextPage,
+							};
 						}
 						if (Array.isArray(data)) {
 							if (storeResponseInLocalKey) {
@@ -226,7 +229,8 @@ export class JobSubmitV2Service {
 									}),
 								});
 							}
-							return this.formatDynamicInputOptions({ list: data });
+
+							return { list: this.formatDynamicInputOptions({ list: data }), nextPage: undefined };
 						}
 						return [];
 					}),
@@ -356,7 +360,7 @@ export class JobSubmitV2Service {
 								options: approvers,
 								prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
 								actionChangedKey: 'recruiterDropdownChanged',
-								showAs: this.canEditRecruiters ? 'input' : 'info',
+								showAs: this.canEditApprovers ? 'input' : 'info',
 							});
 						});
 				} else {
@@ -365,7 +369,7 @@ export class JobSubmitV2Service {
 						options: this.approversList,
 						prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
 						actionChangedKey: 'recruiterDropdownChanged',
-						showAs: this.canEditRecruiters ? 'input' : 'info',
+						showAs: this.canEditApprovers ? 'input' : 'info',
 					});
 				}
 			},
@@ -650,7 +654,7 @@ export class JobSubmitV2Service {
 		actionChangedKey: string;
 		showAs?: 'input' | 'info';
 	}): void {
-		this.mz?.mainSection.forEach((section: JobSubmitPrimarySection) => {
+		this.schema?.mainSection.forEach((section: JobSubmitPrimarySection) => {
 			section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups) => {
 				if (fieldGroup.key === sectionKey) {
 					fieldGroup.primaryFields = [];
@@ -737,7 +741,7 @@ export class JobSubmitV2Service {
 	getField({ fieldKey }: { fieldKey: string }): DynamicInput | undefined {
 		let wantedField: DynamicInput | undefined;
 
-		this.mz?.mainSection.forEach((section: JobSubmitPrimarySection) => {
+		this.schema?.mainSection.forEach((section: JobSubmitPrimarySection) => {
 			section.primaryFieldsGroups.forEach((fieldGroup: PrimaryFieldsGroups) => {
 				// @ts-ignore
 				fieldGroup.primaryFields.forEach(field => {
@@ -832,23 +836,11 @@ export class JobSubmitV2Service {
 					(!this.isPublish && this.jobPost?.latest_status))
 			);
 			this.isPublish = queryParams.queryParams?.publish === 'true';
-			// this.jobHiringManagers = this.jobPost.basic_details.hiring_managers;
-			// this.jobApprovers = this.jobPost.basic_details.approvers;
-			// this.numberOfApplications = this.jobPost?.applicants_count;
-			// 	if (this.isFullDetails) {
-			// 	    if (this.jobPost?.job_extra_fields?.length) {
-			// 	        this.fillExtraFieldsValuesFromResponse(
-			// 	            jobExtraFieldsList.docs,
-			// 	            this.jobPost?.job_extra_fields,
-			// 	        );
-			// 	    } else {
-			// 	        this.jobExtraFields = jobExtraFieldsList?.docs || [];
-			// 	    }
 		}
 	}
 
 	loadSchema(): JobSubmitSchema {
-		this.mz = {
+		this.schema = {
 			languages: {
 				key: 'languages',
 				type: 'languages',
@@ -1059,7 +1051,7 @@ export class JobSubmitV2Service {
 									return this.getItems({
 										prefix: ORG_STRUCTURE_PREFIX.ORG_STRUCTURE,
 										level,
-										showAs: this.canEditHiringManagers ? 'input' : 'info',
+										showAs: 'input',
 										options: this.formatDropdownAnswer({
 											condition: !!this.jobPost?.basic_details?.org_structure_units?.[index],
 											answerId: this.jobPost?.basic_details?.org_structure_units?.[index]?._id,
@@ -1118,7 +1110,7 @@ export class JobSubmitV2Service {
 										answer:
 											this.jobPost?.basic_details?.hiring_managers?.[index]?.admins?.map(
 												admin => {
-													return admin._id;
+													return this.canEditHiringManagers ? admin._id : admin.full_name;
 												},
 											) || [],
 										config: { multiple: true },
@@ -1139,7 +1131,7 @@ export class JobSubmitV2Service {
 									return this.getItems({
 										prefix: ORG_STRUCTURE_PREFIX.APPROVERS,
 										level: org.level,
-										showAs: this.canEditHiringManagers ? 'input' : 'info',
+										showAs: this.canEditApprovers ? 'input' : 'info',
 										options: this.jobPost?.basic_details?.approvers?.[index]?.admins?.map(
 											approver => {
 												return {
@@ -1154,7 +1146,7 @@ export class JobSubmitV2Service {
 										index,
 										answer:
 											this.jobPost?.basic_details?.approvers?.[index]?.admins?.map(admin => {
-												return admin._id;
+												return this.canEditApprovers ? admin._id : admin.full_name;
 											}) || [],
 										config: { multiple: true },
 										actionChangedKey: 'hiringManagerDropdownChanged',
@@ -1170,9 +1162,10 @@ export class JobSubmitV2Service {
 									key: 'recruiters',
 									type: INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 									label: '',
+									showAs: this.canEditRecruiters ? 'input' : 'info',
 									visibilityKey: 'org_structure',
 									answer: this.jobPost?.basic_details?.recruiters?.map(recruiter => {
-										return recruiter._id;
+										return this.canEditRecruiters ? recruiter._id : recruiter.full_name;
 									}),
 									options:
 										this.jobPost?.basic_details?.recruiters?.map(recruiter => {
@@ -2526,7 +2519,7 @@ export class JobSubmitV2Service {
 				},
 			],
 		};
-		return this.mz;
+		return this.schema;
 	}
 
 	formatDropdownAnswer({

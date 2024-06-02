@@ -39,8 +39,11 @@
 		<ng-container
 			*ngIf="schema.type === 'editor' && utils.checkVisibilityStatus({ fieldKey: schema.visibilityKey })"
 		>
-			<!--            [isDisabled]="isDisabled || (isPublish && !canEditOnPublish)"-->
 			<hyr-editor
+				[isDisabled]="
+					jobSubmitServiceV2.isDisabled ||
+					(jobSubmitServiceV2.isPublish && !jobSubmitServiceV2.canEditOnPublish)
+				"
 				class="w-100"
 				[ngClass]="[schema.config?.classes??'',this.jobSubmitServiceV2.hideFieldsOnLanguageChange({key:schema.key})?'d-none':'']"
 				[editorConfig]="jobSubmitServiceV2.editorConfig"

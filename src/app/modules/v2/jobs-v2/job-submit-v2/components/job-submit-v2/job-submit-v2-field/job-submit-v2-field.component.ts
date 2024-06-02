@@ -40,7 +40,13 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					form: this.form,
 				})
 				.subscribe(data => {
-					this.schema.options = [...(this.schema.options || []), ...data];
+					this.schema.options = [...(this.schema.options || []), ...data.list];
+					if (this.schema.dropdownListApiKey) {
+						this.schema.dropdownListApiKey = {
+							...this.schema.dropdownListApiKey,
+							lastPageScrolledTo: data.nextPage || 1,
+						};
+					}
 					this.schema = { ...this.schema };
 				});
 		}
@@ -63,7 +69,13 @@ export class JobSubmitV2FieldComponent implements OnInit {
 					form: this.form,
 				})
 				.subscribe(data => {
-					this.schema.options = data;
+					this.schema.options = [...(this.schema.options || []), ...data.list];
+					if (this.schema.dropdownListApiKey) {
+						this.schema.dropdownListApiKey = {
+							...this.schema.dropdownListApiKey,
+							lastPageScrolledTo: data.nextPage || 1,
+						};
+					}
 					this.schema = { ...this.schema };
 				});
 		}
@@ -81,8 +93,31 @@ export class JobSubmitV2FieldComponent implements OnInit {
 		}
 		return false;
 	}
-	dropdownScrolled({ $event }: { $event: string }) {
-		console.log($event);
-		// this.schema.dropdownListApiKey.lastPageScrolledTo  = 1;
+	dropdownScrolled() {
+		if (this.schema.dropdownListApiKey) {
+			this.jobSubmitV2Utils
+				.loadDropdownListOptions({
+					apiKey: this.schema.dropdownListApiKey.apiKey,
+					params: {
+						...this.schema.dropdownListApiKey.params,
+						page: `${this.schema?.dropdownListApiKey?.lastPageScrolledTo}`,
+					},
+					storeResponseInLocalKey: this.schema.dropdownListApiKey.storeResponseInLocalKey,
+					patchValueByDefault: this.schema.dropdownListApiKey.patchValueByDefault,
+					key: this.schema.key,
+					form: this.form,
+				})
+				.subscribe(data => {
+					this.schema.options = [...(this.schema.options || []), ...data.list];
+					if (this.schema.dropdownListApiKey) {
+						this.schema.dropdownListApiKey = {
+							...this.schema.dropdownListApiKey,
+							lastPageScrolledTo: data.nextPage || 1,
+						};
+					}
+					this.schema = { ...this.schema };
+				});
+		}
 	}
+	mapAnswerToOptions() {}
 }
