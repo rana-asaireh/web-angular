@@ -73,7 +73,9 @@ export interface JobSubmitUtils {
 	hasPermissionHandler: { [key: string]: () => boolean };
 	actionHandler: { [key: string]: ($event?: any) => void };
 	hasEditHandler: { [key: string]: ({ form }: { form?: FormGroup }) => boolean };
-	composite: { [key: string]: ({ schema, form }: { schema?: JobSubmitField; form: FormArray }) => void };
+	composite: {
+		[key: string]: ({ schema, form, index }: { schema?: JobSubmitField; form: FormArray; index?: number }) => void;
+	};
 	checkVisibilityStatus: ({ fieldKey }: { fieldKey?: string }) => boolean;
 }
 

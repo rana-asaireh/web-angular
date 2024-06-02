@@ -21,9 +21,9 @@ import { PaginatedResponse } from '@shared/models/paginated.model';
 import { ElasticResponse } from '@shared/models/elastic.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
 import { apiPaths } from '@shared/api-paths';
-import { Observable, combineLatest } from 'rxjs';
+import { Observable, combineLatest, of } from 'rxjs';
 import { JOB_POST_ITEM_ACTIONS, REQUISITION_TYPES } from '@shared/constants/jobs';
-import { map } from 'rxjs/operators';
+import { map, mergeMap, tap } from 'rxjs/operators';
 import { SalaryRangeUnit, SalaryScaleLevel } from '@shared/models/salary-scale.model';
 import { ADMIN_ROLES, FIXED_ROLES, FIXED_ROLES_KEYS } from '@shared/constants/roles';
 import { Level } from '@shared/models/org-structure';
@@ -591,7 +591,7 @@ export class JobSubmitV2Service {
 						});
 					} else {
 						formArrayControls[child.key] = [
-							child.answer?.[0] || '',
+							child?.answer?.[0] || '',
 							child.validations?.exists ? Validators.required : '',
 						];
 					}
@@ -775,11 +775,30 @@ export class JobSubmitV2Service {
 
 	loadData({ queryParams, jobId }: { queryParams: Params; jobId: string }): Observable<unknown> {
 		return this.http.get<JobPostGETModel>(apiPaths.admin.jobPosting.getItem.replace('{job_post_id}', jobId)).pipe(
-			map((response: JobPostGETModel) => {
+			mergeMap(response => {
 				this.isFullDetails = !!response.extra_details || queryParams?.publish === 'true';
 				this.jobPost = response;
-				this.loadSchema();
-				this.addJobDescriptionAndJobRequirementsToForm();
+				if (this.jobPost?.basic_details?.org_structure) {
+					return this.http
+						.get(
+							apiPaths.admin.orgStructure.getItem.replace(
+								'{id}',
+								this.jobPost.basic_details.org_structure._id as string,
+							),
+						)
+						.pipe(
+							tap(data => {
+								this.selectedOrgStructure = data;
+								console.log('selected org ', this.selectedOrgStructure);
+								this.loadSchema();
+								this.addJobDescriptionAndJobRequirementsToForm();
+							}),
+						);
+				} else {
+					this.loadSchema();
+					this.addJobDescriptionAndJobRequirementsToForm();
+					return of(response);
+				}
 			}),
 		);
 	}
@@ -914,11 +933,11 @@ export class JobSubmitV2Service {
 										lastPageScrolledTo: 1,
 									},
 									options: this.formatDropdownAnswer({
-										condition: !!this.jobPost?.basic_details?.org_structure,
-										answerId: this.jobPost?.basic_details?.org_structure?._id,
-										answerLabel: this.jobPost?.basic_details?.org_structure?.name,
+										condition: !!this.selectedOrgStructure?.org_structure,
+										answerId: this.selectedOrgStructure?._id,
+										answerLabel: this.selectedOrgStructure?.name,
 									}),
-									answer: [`${this.jobPost?.basic_details?.org_structure?._id || ''}`],
+									answer: [`${this.selectedOrgStructure?._id || ''}`],
 									validations: {
 										exists: true,
 									},
@@ -1035,15 +1054,29 @@ export class JobSubmitV2Service {
 								dependOn: 'anyFieldValue',
 								affectingFieldKeyIs: 'org_structure',
 							},
-							primaryFields: [
-								// this.jobPost?.basic_details.org_structure_units.map((org)=>{
-								//    this.getItems({
-								//        prefix:ORG_STRUCTURE_PREFIX.ORG_STRUCTURE,
-								//        level:org.level,
-								//        options:this.utils.loadDropdownListOptions({apiKey:})
-								//    })
-								// })
-							],
+							primaryFields:
+								this.selectedOrgStructure?.levels?.map((level: any, index: number) => {
+									return this.getItems({
+										prefix: ORG_STRUCTURE_PREFIX.ORG_STRUCTURE,
+										level,
+										showAs: this.canEditHiringManagers ? 'input' : 'info',
+										options: this.formatDropdownAnswer({
+											condition: !!this.jobPost?.basic_details?.org_structure_units?.[index],
+											answerId: this.jobPost?.basic_details?.org_structure_units?.[index]?._id,
+											answerLabel:
+												this.jobPost?.basic_details?.org_structure_units?.[index]
+													?.translations?.[this.currentLang]?.name ||
+												this.jobPost?.basic_details?.org_structure_units?.[index]?.name,
+										}),
+										onlyFirstFieldIsRequired: true,
+										index,
+										answer: [
+											`${this.jobPost?.basic_details?.org_structure_units?.[index]?._id || ''}`,
+										],
+
+										actionChangedKey: 'hiringManagerDropdownChanged',
+									});
+								}) || [],
 						},
 						{
 							title: 'man_power_plan.salary_scale_structure',
@@ -1065,10 +1098,10 @@ export class JobSubmitV2Service {
 								affectingFieldKeyIs: 'org_structure',
 							},
 							primaryFields:
-								this.jobPost?.basic_details?.org_structure_units?.map((org, index) => {
+								this.selectedOrgStructure?.levels?.map((level: any, index: number) => {
 									return this.getItems({
 										prefix: ORG_STRUCTURE_PREFIX.HIRING_MANAGERS,
-										level: org.level,
+										level,
 										showAs: this.canEditHiringManagers ? 'input' : 'info',
 										options: this.jobPost?.basic_details?.hiring_managers?.[index]?.admins?.map(
 											hiringManager => {
@@ -1078,7 +1111,9 @@ export class JobSubmitV2Service {
 												};
 											},
 										),
-										onlyFirstFieldIsRequired: false,
+										onlyFirstFieldIsRequired: !!this.jobPost?.basic_details?.org_structure_units?.[
+											index
+										]?._id,
 										index,
 										answer:
 											this.jobPost?.basic_details?.hiring_managers?.[index]?.admins?.map(
@@ -1113,7 +1148,9 @@ export class JobSubmitV2Service {
 												};
 											},
 										),
-										onlyFirstFieldIsRequired: false,
+										onlyFirstFieldIsRequired: !!this.jobPost?.basic_details?.org_structure_units?.[
+											index
+										]?._id,
 										index,
 										answer:
 											this.jobPost?.basic_details?.approvers?.[index]?.admins?.map(admin => {
@@ -2072,7 +2109,12 @@ export class JobSubmitV2Service {
 											};
 										}),
 									},
-									answer: [`${REQUISITION_TYPES.NEW_VACANCY}`],
+									answer: [
+										`${
+											this.jobPost?.basic_details?.requisition_type ||
+											REQUISITION_TYPES.NEW_VACANCY
+										}`,
+									],
 									options: [],
 								},
 								{
@@ -2093,13 +2135,14 @@ export class JobSubmitV2Service {
 										exists: true,
 										min: 1,
 									},
-									answer: ['1'],
+									answer: [`${this.jobPost?.basic_details.applicants_names?.length || 1}`],
 									actionChangedKey: 'numberOfVacanciesChanged',
 								},
 								{
 									key: 'applicants_names',
 									type: 'composite',
 									label: '',
+									answer: this.jobPost?.basic_details?.applicants_names,
 									config: {
 										classes: 'd-flex flex-wrap col-12 row-gap-2',
 										hideAddMoreButton: true,
@@ -2121,6 +2164,7 @@ export class JobSubmitV2Service {
 											validations: {
 												exists: true,
 											},
+											answer: [''],
 										},
 									],
 								},
