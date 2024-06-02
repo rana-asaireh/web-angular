@@ -244,7 +244,7 @@ export class UploadCvSubmitFormComponent implements OnInit {
 			}),
 			new Dropdown({
 				key: 'sector_experience',
-				label: 'agency.experience',
+				label: 'agency.experience_v1',
 				config: {
 					isSearchable: true,
 					currentOption: {},
