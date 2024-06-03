@@ -243,6 +243,8 @@ export interface Applicant {
 	matching_score?: number;
 	next_application?: string;
 	previous_application?: string;
+	interviews?: InterviewGETModel[];
+	documents?: ApplicantDocument[];
 }
 
 export interface UploadedBy {
