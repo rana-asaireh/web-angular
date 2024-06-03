@@ -470,18 +470,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			},
 		},
 		{
-			key: 'jobQuestionsGroups',
-			label: 'job_question_groups',
-			placeHolder: 'select',
-			classes: 'col-md-6  col-xl-4 col-xxl-3 mb-3',
-			options: [],
-			dropDownSearch: ($event: any) => {
-				this.loadJobQuestionGroups($event.data.term);
-			},
-			lastRequestedPage: 0,
-			lastScroll: 0,
-		},
-		{
 			key: 'sector',
 			label: 'sector',
 			placeHolder: 'select',
@@ -684,7 +672,6 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			lastRequestedPage: 0,
 			lastScroll: 0,
 		},
-
 		{
 			classes: 'col-md-6 mb-3',
 			key: 'languagesKnown',
@@ -850,6 +837,21 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 				placeHolder: 'man_power_plan.i_have_driving_license',
 				classes: 'd-flex align-content-center mt-4',
 				hideTopLabel: true,
+			},
+		},
+		{
+			key: 'jobQuestionsGroups',
+			label: 'job_question_groups',
+			placeHolder: 'select',
+			classes: 'col-md-6 mb-3',
+			options: [],
+			dropDownSearch: ($event: any) => {
+				this.loadJobQuestionGroups($event.data.term);
+			},
+			lastRequestedPage: 0,
+			lastScroll: 0,
+			configs: {
+				multiple: true,
 			},
 		},
 	];
@@ -1449,19 +1451,16 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 		this.jobQuestionsService.getAll(1, { query: term || '' }).subscribe((questionsList: JobQuestions) => {
 			this.jobQuestionsInfo = { jobQuestionsList: questionsList, term: term || '' };
 
-			let questionIndex = 0;
-			if (
-				this.formInitialValue &&
-				this.formInitialValue.selectedQuestionnaire &&
-				this.formInitialValue.selectedQuestionnaire._id
-			) {
-				questionIndex = questionsList.docs.findIndex((question: JobQuestionsGroup) => {
-					return question._id === this.formInitialValue.selectedQuestionnaire?._id;
+			if (this.formInitialValue && this.formInitialValue.selectedQuestionnaires?.length) {
+				this.formInitialValue.selectedQuestionnaires?.forEach((selectedQuestionnaire: JobQuestionsGroup) => {
+					if (
+						!questionsList.docs.find((question: JobQuestionsGroup) => {
+							return question._id === selectedQuestionnaire?._id;
+						})
+					) {
+						questionsList.docs.push(selectedQuestionnaire);
+					}
 				});
-
-				if (questionIndex < 0) {
-					questionsList.docs.push(this.formInitialValue.selectedQuestionnaire);
-				}
 			}
 
 			this.populateDropdownValues(questionsList, 'jobQuestionsGroups', false);
@@ -1627,7 +1626,7 @@ export class VacancySubmitFormComponent implements OnInit, OnChanges {
 			});
 			this.addFormControlToFormGroup({
 				name: 'isMonthlySalaryVisible',
-				key: 'expectedMonthlySalary',
+				key: 'monthly_salary_range',
 				schema: this.visibilityOnJobSeekersFields.isMonthlySalaryVisible,
 			});
 			this.addFormControlToFormGroup({

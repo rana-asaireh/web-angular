@@ -1,6 +1,9 @@
 @import 'variables.scss';
 
 ::ng-deep {
+	.questionnaires-container {
+		max-height: 100vh;
+	}
 	.tab-pane {
 		height: 100% !important;
 	}

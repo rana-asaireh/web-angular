@@ -223,7 +223,7 @@ export interface Applicant {
 	by?: any[];
 	uploaded_by?: UploadedBy;
 	rank?: number;
-	questionnaire: JobQuestionsGroup;
+	questionnaires: JobQuestionsGroup[];
 	selected?: boolean;
 	interview_slot?: Slot | string;
 	interview?: { _id: string; interviewers: InterviewerInfo[] };

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { JobQuestionsFilterResult } from '@shared/models/job-questions.model';
+import { JobQuestionsFilterResult, JobQuestionsGroup } from '@shared/models/job-questions.model';
 import { Stage } from '@shared/models/stages.model';
 import { WebsiteSettings } from '@shared/models/web-site-settings.model';
 import { CurrentUserService } from '@shared/services/current-user/current-user.service';
@@ -49,7 +49,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@Input() formGroup: FormGroup = new FormGroup({});
 	@Input() selectedApplicantsIdsLength = 0;
 	@Input() websiteSettings!: WebsiteSettings;
-	@Input() jobQuestionnaireId: string | undefined;
+	@Input() jobQuestionnaires: JobQuestionsGroup[] | undefined;
 	@Input() scoringCriteriaClone!: SortingCriteriaModel[];
 	@Input() isLoading = false;
 	@Input() buttonsToShow: 'besideBackButton' | 'topBarButtons' | 'besideSearchAndFilter' | '' = '';
@@ -64,8 +64,6 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	@ViewChild('bulkInterviewDetailsModal') bulkInterviewDetailsModal: any;
 	@ViewChild('sortingCriteriaModal') sortingCriteriaModal: any;
 	canViewUploadedByAgency = false;
-	filters: string[] = [];
-	questionnaireName = '';
 	interviewStage = false;
 	sortType = 'desc';
 	sortBy = '';
@@ -104,7 +102,7 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 	};
 	isSuperAdmin = false;
 	isSiteEmployer = false;
-	questionnaireFilters?: JobQuestionsFilterResult;
+	questionnairesFilters?: JobQuestionsFilterResult[];
 
 	ngOnInit(): void {
 		this.initRoles();
@@ -213,22 +211,9 @@ export class ApplicantsTopBarComponent implements OnInit, OnChanges {
 			this.currentUserService.hasFixedRole(FIXED_ROLES.recruiter.key) || this.isSuperAdmin || this.isSiteEmployer;
 		this.canUpdateScoringCriteria = this.currentUserService.hasPermission(ADMIN_ROLES.SCORING_CRITERIA);
 	}
-	questionnaireFilterSubmit(questionnaireFilter: JobQuestionsFilterResult): void {
-		this.filters = questionnaireFilter.filters.map(
-			filter => `${this.translate.instant(filter?.label || '')} : ${filter.answer.join(', ')}`,
-		);
-		this.questionnaireName = questionnaireFilter?.name || '';
-		const formattedData = this.formatData(questionnaireFilter);
-		this.questionnaireFilters = formattedData;
-		this.questionnaireFilterSubmitted.emit(formattedData);
-	}
-	// this used to customize the data which will be sent through request query.
-	// remove not needed params.
-	formatData(data: JobQuestionsFilterResult): JobQuestionsFilterResult {
-		data.filters = data.filters.map(filter => {
-			return { label: filter.label, answer: filter.answer };
-		});
-		return data;
+	questionnaireFilterSubmit(questionnairesFilter: JobQuestionsFilterResult[]): void {
+		this.questionnairesFilters = questionnairesFilter;
+		this.questionnaireFilterSubmitted.emit(questionnairesFilter);
 	}
 
 	canViewSuggestedCandidates(): boolean {

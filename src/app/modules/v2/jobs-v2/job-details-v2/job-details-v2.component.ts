@@ -304,11 +304,7 @@ export class JobDetailsV2Component implements OnInit {
 				return;
 			}
 			// if questionnaire answer required
-			if (
-				this.jobDetails.questionnaire &&
-				this.jobDetails.questionnaire._id &&
-				!this.jobDetails.questionnaire.deleted
-			) {
+			if (this.jobDetails?.questionnaires?.filter(({ deleted }) => !deleted)?.length) {
 				this.openQuestionModal();
 			} else {
 				this.openConfirmationModal();
@@ -346,17 +342,19 @@ export class JobDetailsV2Component implements OnInit {
 			backdrop: 'static',
 		});
 
-		this.inputBuilderModalReference.componentInstance.questionnaireId = this.jobDetails.questionnaire._id;
+		this.inputBuilderModalReference.componentInstance.questionnaires = this.jobDetails.questionnaires;
 		this.inputBuilderModalReference.result.then(
-			(questionnaireAnswers: DynamicInput) => {
-				this.sendApplyRequest(questionnaireAnswers);
+			questionnairesAnswers => {
+				this.sendApplyRequest(questionnairesAnswers);
 			},
 			() => {},
 		);
 	}
 
-	sendApplyRequest(questionnaireAnswers: DynamicInput | null = null): void {
-		this.jobSeekerJobsService.applyForJob(this.jobId, questionnaireAnswers).subscribe(
+	sendApplyRequest(
+		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
+	): void {
+		this.jobSeekerJobsService.applyForJob(this.jobId, questionnairesAnswers).subscribe(
 			() => {
 				this.jobDetails.applied = true;
 				this.isLoading = false;
