@@ -140,6 +140,7 @@ export interface WebsiteSettings {
 	company_url_allow_list: string[];
 	enable_interviewer_suggested_dates: boolean;
 	enable_automatic_detection_timezone: boolean;
+	admin_login_enabled: boolean;
 }
 
 export interface WebsiteSettingsDefaultValues {

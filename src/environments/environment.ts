@@ -4,7 +4,7 @@
 
 export const environment = {
 	production: false,
-	apiPath: 'https://api-design.hyrddbh.com/api',
+	apiPath: 'http://localhost:8001/api',
 	recaptchaSiteKey: '6LfvIXYcAAAAAMeWmzy5MajN9LK7sLBbbe6cZpM5',
 	googleTagId: 'GTM-KBBBHD7Z',
 	googleAnalyticsId: 'G-QXCPFZWZ00',

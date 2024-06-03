@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone, OnDestroy } from '@angular/core';
+import { Component, OnInit, NgZone, OnDestroy, Input } from '@angular/core';
 import { AuthService } from '../auth.service';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ToastService } from '@shared/services/toast/toast.service';
@@ -36,6 +36,7 @@ import { getAlpha } from '@shared/utilities/url';
 	styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent implements OnInit, OnDestroy {
+	@Input() adminView = false;
 	isLoading = false;
 	errorMsg = '';
 	returnUrl = '';
@@ -138,12 +139,16 @@ export class LoginComponent implements OnInit, OnDestroy {
 
 	loadLoginProviders(): void {
 		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
+			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
+			if (this.adminView && this.websiteSettings.admin_login_enabled && ssoProvider) {
+				this.initializeSSO(ssoProvider);
+				return;
+			}
 			const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
 			if (facebookProvider) {
 				this.loadFacebookScript(facebookProvider);
 			}
 
-			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
 			if (ssoProvider) {
 				this.initializeSSO(ssoProvider);
 			}
