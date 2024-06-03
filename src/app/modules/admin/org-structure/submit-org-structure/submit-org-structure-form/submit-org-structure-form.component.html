@@ -41,7 +41,8 @@
 						<div class="col-12 col-lg-4" *ngFor="let level of levels.controls; let index = index">
 							<div class="form-group">
 								<label class="col-12 px-0 text-left">
-									{{ 'settings.org_structure.level' | translate }} {{ index + 1 }}
+									{{ 'settings.org_structure.level' | translate }} {{ index + 1
+									}}<span class="text-danger fs-13">*</span>
 								</label>
 								<hyr-form-input
 									controlName="name"
