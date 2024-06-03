@@ -125,7 +125,10 @@
 				<div class="d-flex flex-wrap py-3">
 					<div class="col-12 col-xl-6">
 						<div class="mb-3">
-							<hyr-profile-mini-card [applicantData]="jobApplication.jobseeker"></hyr-profile-mini-card>
+							<hyr-profile-mini-card
+								[isShowViewProfile]="!websiteSettings?.must_view_profile_before_action"
+								[applicantData]="jobApplication.jobseeker"
+							></hyr-profile-mini-card>
 						</div>
 						<div class="mb-3">
 							<p class="mb-2 font-weight-bold">
