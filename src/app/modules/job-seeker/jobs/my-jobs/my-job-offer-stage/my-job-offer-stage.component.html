@@ -58,16 +58,17 @@
 			"
 		>
 			<hyr-button
-				[label]="'job_seeker.stage_name_reject_offer' |translate:{ stageName }"
+				type="btn-pink-light"
+				label="talent_acquisition.reject"
 				(clicked)="openRejectModal()"
 				*ngIf="isOfferActionButtonShown"
 				[block]="true"
 				class="w-lg-100"
-				type="btn-secondary"
 				[disabled]="isActionButtonDisabled"
 			></hyr-button>
 			<hyr-button
-				[label]="'job_seeker.stage_name_accept_offer'  |translate:{ stageName }"
+				type="btn-green-light"
+				label="talent_acquisition.accept"
 				(clicked)="openAcceptOfferModal(activeOffer._id)"
 				*ngIf="isOfferActionButtonShown"
 				[disabled]="isActionButtonDisabled"

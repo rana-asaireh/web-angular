@@ -12,12 +12,8 @@
 		</div>
 
 		<ng-template #buttonsTemplate *ngIf="!interviewSlot">
+			<hyr-button label="talent_acquisition.reject" (clicked)="rejectInterview()" type="btn-danger"></hyr-button>
 			<hyr-button label="talent_acquisition.accept" (clicked)="acceptInterview()"></hyr-button>
-			<hyr-button
-				label="talent_acquisition.reject"
-				(clicked)="rejectInterview()"
-				type="btn-secondary"
-			></hyr-button>
 		</ng-template>
 	</ng-template>
 </hyr-modal-wrapper>
