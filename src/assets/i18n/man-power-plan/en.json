@@ -335,7 +335,7 @@
         "requisition_type": "Requisition Type",
         "additional_information": "Additional Information",
         "targeted_org_structures": "Targeted organization structure",
-        "targeted_org_structures_v2": "Select org",
+        "select_organization": "Select org",
         "both": "Both",
         "comment": "Comment",
         "by": "by?",
