@@ -1406,7 +1406,7 @@
             "use_as_filter": "استعمال ك مُرشح",
             "show_filter_as": "عرض المُرشح ك",
             "prefix" : "البادئة",
-            "max_number_of_characters" : "أقصى عدد الأحرف",
+            "max_number_of_characters_v2" : "اقصى عدد حروف",
             "label": "ملصق",
             "placeholder": "العناصر النائبة",
             "input_validation": "التحقق من صحة المدخلات",
