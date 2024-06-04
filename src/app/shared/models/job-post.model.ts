@@ -133,6 +133,7 @@ export interface JobPost {
 	translations: FieldsTranslations;
 	inviews_job?: InviewsJobIds[];
 	stages_clone?: string[];
+	job_post_number?: number;
 }
 
 export interface JobPostField {
