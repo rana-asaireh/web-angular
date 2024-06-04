@@ -210,7 +210,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
 		value: false,
 		key: 'numberOfCharactersEnabled',
-		label: 'settings.form_builder.max_number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters_v2',
 		config: { hideTopLabel: true },
 	});
 	min: InputBase<number> = new TextBox({
@@ -291,7 +291,7 @@ export class InputBuilderFormComponent implements OnInit, OnDestroy, OnChanges {
 
 	numberOfCharacters: DynamicInput = {
 		key: 'number_of_characters',
-		label: 'settings.form_builder.max_number_of_characters',
+		label: 'settings.form_builder.max_number_of_characters_v2',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,
