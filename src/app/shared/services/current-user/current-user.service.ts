@@ -588,7 +588,7 @@ export class CurrentUserService {
 		});
 	}
 	getUserAuthenticationPage(): string {
-		const isUserAdmin = [USER_TYPES.ADMIN, USER_TYPES.AGENCY, USER_TYPES.SYSTEM].includes(this.getUserType());
+		const isUserAdmin = [USER_TYPES.ADMIN, USER_TYPES.SYSTEM].includes(this.getUserType());
 		const isSeparateAdminFeatureEnabled = this.websiteSettings.separate_users_login_enabled && isUserAdmin;
 		return `/auth${isSeparateAdminFeatureEnabled ? '/admin' : ''}`;
 	}
