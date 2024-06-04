@@ -104,7 +104,7 @@ export class JobPostListService {
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.CLOSE_JOB,
-			label: 'man_power_plan.close_job',
+			label: 'man_power_plan.close_job_v1',
 			roles: [],
 			confirmationLabel: 'man_power_plan.close_job_post_confirmation',
 			icon: 'ri-close-line',
@@ -112,7 +112,7 @@ export class JobPostListService {
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.RE_OPEN_JOB,
-			label: 'man_power_plan.open_job',
+			label: 'man_power_plan.open_job_v1',
 			roles: [],
 			confirmationLabel: 'man_power_plan.open_job_post_confirmation',
 			icon: 'ri-shut-down-line',
@@ -120,7 +120,7 @@ export class JobPostListService {
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
-			label: 'man_power_plan.publish_job',
+			label: 'man_power_plan.publish_job_v1',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',
 			icon: 'ri-newspaper-line',
@@ -180,7 +180,7 @@ export class JobPostListService {
 		},
 		{
 			key: JOB_POST_ITEM_ACTIONS.PUBLISH_JOB,
-			label: 'man_power_plan.publish_job',
+			label: 'man_power_plan.publish_job_v1',
 			labelAll: 'man_power_plan.publish_selected_jobs',
 			roles: [FIXED_ROLES.recruiter.key],
 			confirmationLabel: 'man_power_plan.publish_job_post_confirmation',

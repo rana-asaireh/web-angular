@@ -1481,8 +1481,8 @@
         "delete_questionnaire_modal_text": "Are you sure you want to delete {{group_name}}?",
         "question_deleted_successfully": "Question Deleted Successfully",
         "are_you_sure_want_to_remove_question": "Are you sure you want to remove this question?",
-        "no_questionnaires_found": "No Questionnaires Found",
-        "questionnaire_form": "Questionnaire Form",
+        "no_questionnaires_found_v1": "No Questionnaires Found",
+        "questionnaire_form_v1": "Questionnaire Form",
         "please_answer_following_questions_before_apply_job": "Please answer the following questions before apply job",
         "number_of_questions":"No. of Questions"
     },

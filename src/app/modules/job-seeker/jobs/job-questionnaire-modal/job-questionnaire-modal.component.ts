@@ -14,7 +14,7 @@ export class JobQuestionnaireModalComponent {
 	@Input() questionnaires!: JobQuestionsGroup[];
 	formGroup: FormGroup = new FormGroup({});
 	modalSchema: ModalWrapper = {
-		title: 'settings.job_questions.questionnaire_form',
+		title: 'settings.job_questions.questionnaire_form_v1',
 		submitLabel: 'others.submit',
 		isHeaderWithBorder: true,
 		withPadding: false,

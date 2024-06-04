@@ -26,7 +26,7 @@ export class JobQuestionnaireFilterModalComponent implements OnChanges {
 		INPUT_BUILDER_TYPES.DROPDOWN_LIST,
 	];
 	modalSchema: ModalWrapper = {
-		title: 'settings.job_questions.questionnaire_form',
+		title: 'settings.job_questions.questionnaire_form_v1',
 		submitLabel: 'others.submit',
 		closeLabel: 'others.cancel',
 		isHeaderWithBorder: true,

@@ -354,6 +354,7 @@ export class JobDetailsV2Component implements OnInit {
 	sendApplyRequest(
 		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null = null,
 	): void {
+		this.isLoading = true;
 		this.jobSeekerJobsService.applyForJob(this.jobId, questionnairesAnswers).subscribe(
 			() => {
 				this.jobDetails.applied = true;

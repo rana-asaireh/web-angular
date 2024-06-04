@@ -530,7 +530,7 @@
         "are_you_sure_you_want_to_rank_application_with_same_value": "Are you sure you want to rank this application with the same value?",
         "application_ranked_successfully": "Application ranked successfully",
         "applied": "Applied",
-        "questionnaire": "Questionnaire",
+        "questionnaires": "Questionnaires",
         "handled_by": "Handled by {{handledBy}}",
         "confirmed_by": "Confirmed by {{confirmedBy}}",
         "waiting_confirmation": "Waiting confirmation",

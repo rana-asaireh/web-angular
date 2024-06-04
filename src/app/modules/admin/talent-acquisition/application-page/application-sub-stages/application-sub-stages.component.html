@@ -111,7 +111,7 @@
 		>
 			<a ngbNavLink>
 				<i class="ri-list-check-2 mr-1"></i>
-				{{ 'talent_acquisition.questionnaire' | translate }}
+				{{ 'talent_acquisition.questionnaires' | translate }}
 			</a>
 
 			<ng-template ngbNavContent>
@@ -120,7 +120,7 @@
 						<hyr-scrollable-container-wrapper [withPadding]="false">
 							<ng-template #itemTemplate>
 								<form
-									class="d-flex flex-column row-gap-3 px-4 pt-4 questionnaires-container"
+									class="d-flex flex-column row-gap-3 px-4 pt-4 questionnaires-container-tab"
 									[formGroup]="formGroup"
 									*ngIf="application?.questionnaires"
 								>
