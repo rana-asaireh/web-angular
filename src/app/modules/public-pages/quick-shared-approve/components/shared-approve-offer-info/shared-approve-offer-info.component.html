@@ -13,12 +13,28 @@
 				><hyr-date [date]="jobApplication?.job_post?.publishing_date" [formatType]="'date'"></hyr-date>
 			</p>
 		</div>
-		<hyr-button
-			class="ml-auto align-self-end"
-			label="talent_acquisition.view_job_details"
-			type="btn-outline-dark"
-			(clicked)="viewJobDetails(jobApplication?.job_post?._id)"
-		></hyr-button>
+		<div class="d-flex align-self-end gap-1 ml-auto">
+			<hyr-button
+				label="talent_acquisition.view_job_details"
+				type="btn-outline-dark"
+				(clicked)="viewJobDetails(jobApplication?.job_post?._id)"
+			></hyr-button>
+
+			<hyr-button
+				*ngIf="showViewEvaluationForms"
+				type="btn-outline-dark"
+				label="talent_acquisition.view_evaluation_forms"
+				(clicked)="viewEvaluationForms()"
+			>
+			</hyr-button>
+
+			<hyr-button
+				*ngIf="showViewUploadedDocuments"
+				type="btn-outline-dark"
+				label="talent_acquisition.view_documents"
+				(clicked)="viewUploadedDocuments()"
+			></hyr-button>
+		</div>
 	</div>
 	<hyr-primary-card-wrapper>
 		<ng-template #headerTemplate>
