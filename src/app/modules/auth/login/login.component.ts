@@ -139,34 +139,40 @@ export class LoginComponent implements OnInit, OnDestroy {
 
 	loadLoginProviders(): void {
 		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
+			const isSeparateAdminLoginEnabled = this.websiteSettings.admin_login_enabled;
 			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
-			if (this.adminView && this.websiteSettings.admin_login_enabled && ssoProvider) {
-				this.initializeSSO(ssoProvider);
-				return;
-			}
-			const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
-			if (facebookProvider) {
-				this.loadFacebookScript(facebookProvider);
-			}
-
 			if (ssoProvider) {
 				this.initializeSSO(ssoProvider);
 			}
 
+			if (this.activatedRoute.routeConfig?.path === 'saml') {
+				this.initSamlLogin();
+			}
 			if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
 				const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
 				if (uaePassProvider) {
 					this.initUaePass();
 				}
 			}
+			if (this.adminView) {
+				this.loginProviders = data.filter(provider => [LOGIN_PROVIDERS.SSO].includes(provider.name));
+			} else {
+				const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
+				if (facebookProvider) {
+					this.loadFacebookScript(facebookProvider);
+				}
+				this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
+				this.loginProviders = this.isDefaultAuthVisible
+					? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
+					: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
 
-			if (this.activatedRoute.routeConfig?.path === 'saml') {
-				this.initSamlLogin();
+				if (isSeparateAdminLoginEnabled) {
+					console.log('here');
+					this.loginProviders = this.loginProviders.filter(
+						provider => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(provider.name),
+					);
+				}
 			}
-			this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-			this.loginProviders = this.isDefaultAuthVisible
-				? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
-				: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
 		});
 	}
 
@@ -288,7 +294,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 		this.isLoading = true;
 		this.errorMsg = '';
 		loginData.uae_pass_token = this.uaePassAccessToken;
-		this.authService.login(loginData).subscribe(
+		this.authService[this.adminView ? 'adminLogin' : 'login'](loginData).subscribe(
 			(data: { userData: any; rememberMe: boolean }) => {
 				this.isLoading = false;
 				if (!this.checkMFA(data)) {

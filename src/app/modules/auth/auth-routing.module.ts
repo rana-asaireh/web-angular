@@ -20,6 +20,7 @@ const routes: Routes = [
 	{ path: 'sso', component: LoginComponent },
 	{ path: 'uae-pass', component: LoginComponent },
 	{ path: 'admin', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
+	{ path: 'admin/sso', component: AdminLoginComponent, canActivate: [AdminLoginGuard] },
 	{ path: 'saml', component: LoginComponent },
 	{ path: 'confirm/:confirmation-token', component: LoginComponent },
 	{ path: 'signup', component: SignupTypeComponent, canActivate: [IsMultiEmployerSystemGuard] },
