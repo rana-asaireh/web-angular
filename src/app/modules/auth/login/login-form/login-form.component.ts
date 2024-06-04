@@ -24,6 +24,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	styleUrls: ['./login-form.component.scss'],
 })
 export class LoginFormComponent implements OnInit {
+	@Input() adminView = false;
 	@Input() isLoading = false;
 	@Input() errorMsg = '';
 	@Input() loginProviders: ServiceProvider[] = [];

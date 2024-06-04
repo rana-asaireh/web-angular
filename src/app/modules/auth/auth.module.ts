@@ -22,7 +22,7 @@ import { NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { SuccessRegisteredComponent } from './employer-signup/success-registered/success-registered.component';
 import { UaePassModalComponent } from './login/uae-pass-modal/uae-pass-modal.component';
 import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.component';
-
+import { AdminLoginComponent } from './login/admin-login/admin-login.component';
 @NgModule({
 	declarations: [
 		LoginComponent,
@@ -39,6 +39,7 @@ import { UaePassButtonComponent } from './login/uae-pass-button/uae-pass-button.
 		SuccessRegisteredComponent,
 		UaePassModalComponent,
 		UaePassButtonComponent,
+		AdminLoginComponent,
 	],
 	imports: [
 		CommonModule,

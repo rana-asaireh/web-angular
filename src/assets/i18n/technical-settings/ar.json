@@ -1,5 +1,6 @@
 {
     "technical_settings": {
+        "separate_users_login" : "تفعيل صفحة تسجيل دخول منفصلة",
         "show_switch_design_button" : "إظهار/إخفاء زر تبديل التصميم",
         "evaluation_form_refill" : "إعادة تعبئة نموذج التقييم",
         "no_login_options" : "لا يوجد خيارات لتسجيل الدخول",
