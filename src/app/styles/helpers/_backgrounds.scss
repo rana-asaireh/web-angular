@@ -84,11 +84,6 @@
 }
 .bg-primary-5 {
 	background-color: color-mix(in srgb, var(--primary), #0000 95%);
-	&-hover {
-		&:hover {
-			@extend .bg-primary-5;
-		}
-	}
 }
 .bg-info-5 {
 	background-color: rgba($blue, 0.05);

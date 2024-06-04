@@ -18,7 +18,6 @@ export class MainNavMenuChildComponent implements OnInit {
 		2: 'pl-4',
 		3: 'pl-5',
 	};
-
 	activeItemClassesDependingOnLevelNumber = {
 		1: 'bg-primary text-white',
 		2: 'bg-primary-60 text-white',
