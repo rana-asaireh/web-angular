@@ -170,7 +170,6 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 				this.nationality,
 			]),
 		);
-		console.log(this.formGroup.value);
 	}
 
 	addSalaryScaleLevels(salaryScaleLevels: ScaleLevel[]): void {
@@ -212,27 +211,6 @@ export class BenefitsMainInputsComponent implements OnInit, OnChanges {
 	get mainInfo(): FormGroup {
 		return this.formGroup.get('mainInfo') as FormGroup;
 	}
-
-	/* 	getOrgStructuresList(searchQuery: any = ''): any {
-		this.orgStructureService
-			.getAll({ name: searchQuery?.data?.term ? searchQuery?.data?.term : '' })
-			.subscribe((data: any) => {
-				if (this.orgStructure.config) {
-					this.orgStructure = {
-						...this.orgStructure,
-						options: this.salaryBenefitsService.fillDropDownOptions(data.docs),
-						config: {
-							isSearchable: true,
-							currentOption: {
-								id: this.benefitDetails ? 0 : -1,
-								key: this.benefitDetails?.organization_structure?._id,
-								value: this.benefitDetails?.organization_structure?.name,
-							},
-						},
-					};
-				}
-			});
-	} */
 
 	getCountriesList(searchQuery: any = ''): void {
 		this.countriesAndCitiesService
