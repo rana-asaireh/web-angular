@@ -489,7 +489,7 @@ export class JobPostSubmitService {
 			...extraDetails,
 			// preferable
 			...preferable,
-			// selection_criteriaس
+			// selection_criteria
 			...selectionCriteria,
 			// nominated candidates
 			nominated_candidates: jobPost.nominated_candidates.map(nominatedCandidate => {

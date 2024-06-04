@@ -43,8 +43,6 @@ export class JobQuestionnaireModalComponent {
 			});
 		});
 
-		if (this.questionnaires) {
-			this.activeModal.close(questionnaires);
-		}
+		this.activeModal.close(questionnaires);
 	}
 }

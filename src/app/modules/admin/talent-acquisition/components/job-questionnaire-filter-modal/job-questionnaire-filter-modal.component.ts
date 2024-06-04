@@ -37,35 +37,39 @@ export class JobQuestionnaireFilterModalComponent implements OnChanges {
 
 	ngOnChanges(changes: SimpleChanges): void {
 		if (changes?.jobId?.currentValue) {
-			this.isLoading = true;
-			this.jobPostSubmitService.getJobPost(this.jobId).subscribe(
-				jobPost => {
-					jobPost.questionnaires.forEach(({ questions }, index) => {
-						questions.forEach(question => {
-							if (this.supportedTypes.includes(question.type)) {
-								if (question.validations) {
-									question.validations.exists = false;
-								} else {
-									question.validations = {
-										exists: false,
-									};
-								}
-								question.type = 'multiple_choices';
-								question.config = { ...question.config, boldLabel: true };
-							}
-							question.answer = this.questionnaireFilters?.[index]?.filters.find(filter => {
-								return question.label === filter.label;
-							})?.answer;
-						});
-					});
-					this.questionnaires = jobPost.questionnaires;
-					this.isLoading = false;
-				},
-				() => {
-					this.isLoading = false;
-				},
-			);
+			this.generateQuestionnaires();
 		}
+	}
+
+	generateQuestionnaires(): void {
+		this.isLoading = true;
+		this.jobPostSubmitService.getJobPost(this.jobId).subscribe(
+			jobPost => {
+				jobPost.questionnaires.forEach(({ questions }, index) => {
+					questions.forEach(question => {
+						if (this.supportedTypes.includes(question.type)) {
+							if (question.validations) {
+								question.validations.exists = false;
+							} else {
+								question.validations = {
+									exists: false,
+								};
+							}
+							question.type = 'multiple_choices';
+							question.config = { ...question.config, boldLabel: true };
+						}
+						question.answer = this.questionnaireFilters?.[index]?.filters.find(filter => {
+							return question.label === filter.label;
+						})?.answer;
+					});
+				});
+				this.questionnaires = jobPost.questionnaires;
+				this.isLoading = false;
+			},
+			() => {
+				this.isLoading = false;
+			},
+		);
 	}
 
 	submitQuestionnaireFilter(isReset = false): void {
