@@ -1,10 +1,11 @@
-.sub-item {
-	color: var(--heading);
-}
+@import 'variables.scss';
 
-.active-link,
-.active-child,
-.active-child:hover {
-	color: var(--primary) !important;
-	opacity: 1 !important;
+.main-nav-menu-child-container {
+	& > :first-child {
+		&.child-item {
+			.child-item-content {
+				border-radius: $border-radius-md $border-radius-md 0 0;
+			}
+		}
+	}
 }

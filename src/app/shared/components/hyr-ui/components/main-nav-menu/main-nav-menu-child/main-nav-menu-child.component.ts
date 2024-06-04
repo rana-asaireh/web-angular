@@ -10,8 +10,20 @@ import { MainNavChild, MainNavItem } from '@shared/models/main-nav.model';
 export class MainNavMenuChildComponent implements OnInit {
 	@Input() section: MainNavItem | MainNavChild | null = null;
 	@Input() isSubChild = false;
+	@Input() levelNumber = 1;
 	@Output() clicked = new EventEmitter();
 	activeChild: MainNavItem | MainNavChild | null = null;
+	itemClassesDependingOnLevelNumber = {
+		1: 'pl-3',
+		2: 'pl-4',
+		3: 'pl-5',
+	};
+
+	activeItemClassesDependingOnLevelNumber = {
+		1: 'bg-primary text-white',
+		2: 'bg-primary-60 text-white',
+		3: 'bg-primary-30 text-primary',
+	};
 
 	constructor(private router: Router) {}
 
