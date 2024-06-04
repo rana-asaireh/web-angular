@@ -109,6 +109,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
 	ngOnChanges(changes: SimpleChanges): void {
 		if (!this.isFirstLoad) {
+			this.generateActionsList();
 			this.updateBlacklistActions();
 			if (changes?.actions?.currentValue) {
 				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
