@@ -1,6 +1,6 @@
 {
     "technical_settings": {
-        "admin_login_enabled" : "تفعيل صفحة تسجيل دخول منفصلة",
+        "separate_users_login" : "تفعيل صفحة تسجيل دخول منفصلة",
         "cv_customization" : "مخصص السيرة الذاتية",
         "required_fields" : "الحقول المطلوبة",
         "optional_fields" : "الحقول الاختيارية",

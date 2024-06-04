@@ -10,6 +10,6 @@ export class AdminLoginGuard implements CanActivate {
 	constructor(private websiteSettingsService: WebsiteSettingsService) {}
 
 	canActivate(): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-		return this.websiteSettingsService.getWebsiteSettings().admin_login_enabled;
+		return this.websiteSettingsService.getWebsiteSettings().separate_users_login_enabled;
 	}
 }

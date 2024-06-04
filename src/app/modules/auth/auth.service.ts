@@ -354,7 +354,9 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
-					`/auth/${this.websiteSettingsService.getWebsiteSettings()?.admin_login_enabled ? 'admin/' : ''}sso`,
+					`/auth/${
+						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
+					}sso`,
 				clientId: ssoProvider.required_fields.client_id,
 				responseType: 'code',
 				scope: 'openid profile email offline_access api',

@@ -139,7 +139,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
 	loadLoginProviders(): void {
 		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
-			const isSeparateAdminLoginEnabled = this.websiteSettings.admin_login_enabled;
+			const isSeparateAdminLoginEnabled = this.websiteSettings.separate_users_login_enabled;
 			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
 			if (ssoProvider) {
 				this.initializeSSO(ssoProvider);
