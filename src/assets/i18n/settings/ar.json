@@ -651,7 +651,7 @@
         "dashboard": "صفحة المعلومات",
         "dashboardItems" : "أقسام صفحة المعلومات",
         "dashboardItems_view_advanced_filter":"عرض التصفية المتقدمة",
-        "dashboardItems_view_published_jobs_breakdown_and_active_jobs_ageing" :"توزيع الوظائف المنشورة ووقت الوظائف النشطة",
+        "dashboardItems_view_published_jobs_breakdown_and_active_jobs_ageing" :"عرض توزيع الوظائف المنشورة ووقت الوظائف النشطة",
         "dashboardItems_view_active_vacancies_breakdown_and_vacancy_analysis" :"عرض توزيع الوظائف الشاغرة النشطة وتحليل الوظيفة الشاغرة",
         "dashboardItems_view_expired_jobs_status_and_candidate_searches" : "عرض حالة الوظائف منتهية الصلاحية و بحث المرشحين للوظيفة",
         "dashboardItems_view_application_stats" :"عرض إحصائيات التطبيقات",
