@@ -167,7 +167,6 @@ export class LoginComponent implements OnInit, OnDestroy {
 					: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
 
 				if (isSeparateAdminLoginEnabled) {
-					console.log('here');
 					this.loginProviders = this.loginProviders.filter(
 						provider => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(provider.name),
 					);
