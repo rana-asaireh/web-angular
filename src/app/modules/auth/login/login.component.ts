@@ -162,7 +162,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 				if (providers.facebook) {
 					this.loadFacebookScript(providers.facebook);
 				}
-				this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
+				this.uaePassLoginProvider = providers.uaePass;
 				this.loginProviders = this.isDefaultAuthVisible
 					? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
 					: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
