@@ -47,14 +47,14 @@ export class JobQuestionnaireFilterModalComponent implements OnChanges {
 			jobPost => {
 				jobPost.questionnaires.forEach(({ questions }, index) => {
 					questions.forEach(question => {
+						if (question.validations) {
+							question.validations.exists = false;
+						} else {
+							question.validations = {
+								exists: false,
+							};
+						}
 						if (this.supportedTypes.includes(question.type)) {
-							if (question.validations) {
-								question.validations.exists = false;
-							} else {
-								question.validations = {
-									exists: false,
-								};
-							}
 							question.type = 'multiple_choices';
 							question.config = { ...question.config, boldLabel: true };
 						}

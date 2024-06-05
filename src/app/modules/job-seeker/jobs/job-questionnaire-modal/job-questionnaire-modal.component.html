@@ -16,8 +16,8 @@
 						"
 						[ngClass]="[last ? 'pb-3' : '', !first ? 'border-top pt-3' : '']"
 					>
-						<div *ngIf="questionnaires.length > 1" class="font-weight-bold heading-color">
-							{{ 'others.group' | translate }} {{ index + 1 }}
+						<div class="font-weight-bold heading-color">
+							{{ questionnaire.name }}
 						</div>
 						<div class="d-flex flex-column row-gap-2">
 							<div *ngFor="let input of questionnaire?.questions; index as i">
