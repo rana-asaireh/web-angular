@@ -140,26 +140,27 @@ export class LoginComponent implements OnInit, OnDestroy {
 	loadLoginProviders(): void {
 		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
 			const isSeparateAdminLoginEnabled = this.websiteSettings.separate_users_login_enabled;
-			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
-			if (ssoProvider) {
-				this.initializeSSO(ssoProvider);
+			const routePath = this.activatedRoute.routeConfig?.path;
+			const providers = {
+				sso: data.find(provider => provider.name === LOGIN_PROVIDERS.SSO),
+				facebook: data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK),
+				uaePass: data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS),
+			};
+			if (providers.sso) {
+				this.initializeSSO(providers.sso);
 			}
 
-			if (this.activatedRoute.routeConfig?.path === 'saml') {
+			if (routePath === 'saml') {
 				this.initSamlLogin();
 			}
-			if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
-				const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-				if (uaePassProvider) {
-					this.initUaePass();
-				}
+			if (routePath === 'uae-pass' && providers.uaePass) {
+				this.initUaePass();
 			}
 			if (this.adminView) {
 				this.loginProviders = data.filter(provider => [LOGIN_PROVIDERS.SSO].includes(provider.name));
 			} else {
-				const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
-				if (facebookProvider) {
-					this.loadFacebookScript(facebookProvider);
+				if (providers.facebook) {
+					this.loadFacebookScript(providers.facebook);
 				}
 				this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
 				this.loginProviders = this.isDefaultAuthVisible
