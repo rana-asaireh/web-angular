@@ -72,6 +72,7 @@ export class AuthService {
 		email: string;
 		password: string;
 		rememberMe: boolean;
+		token: string;
 	}): Observable<{ userData: UserData; rememberMe: boolean }> {
 		return this.http
 			.post<UserData>(
@@ -79,6 +80,7 @@ export class AuthService {
 				{
 					email: loginData.email,
 					password: loginData.password,
+					token: loginData.token,
 				},
 				this.httpOptions,
 			)
