@@ -86,7 +86,10 @@ export class PermissionsService {
 				this.router.url.includes('candidate-search') &&
 				!this.router.url.includes('profile') &&
 				additionalData?.websiteSettings?.internal_database &&
-				additionalData?.applicationData?.jobseeker?.from_internal_database
+				additionalData?.applicationData?.jobseeker?.from_internal_database &&
+				(this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_EDIT_DETAILS) ||
+					(this.currentUserService.hasPermission(ADMIN_ROLES.INTERNAL_DATABASE_VIEW_DETAILS) &&
+						action === 'view_internal_database_fields'))
 			);
 		} else if (action === 'move_to_internal_database') {
 			return (
