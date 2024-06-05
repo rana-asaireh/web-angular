@@ -140,40 +140,44 @@ export class LoginComponent implements OnInit, OnDestroy {
 	loadLoginProviders(): void {
 		this.serviceProviderService.getPublicLoginProviders().subscribe((data: ActiveService[]) => {
 			const isSeparateAdminLoginEnabled = this.websiteSettings.separate_users_login_enabled;
-			const ssoProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.SSO);
-			if (ssoProvider) {
-				this.initializeSSO(ssoProvider);
+			const routePath = this.activatedRoute.routeConfig?.path;
+			const providers = this.getProviders(data);
+			if (providers[LOGIN_PROVIDERS.SSO]) {
+				this.initializeSSO(providers.sso);
 			}
 
-			if (this.activatedRoute.routeConfig?.path === 'saml') {
+			if (routePath === 'saml') {
 				this.initSamlLogin();
 			}
-			if (this.activatedRoute.routeConfig?.path === 'uae-pass') {
-				const uaePassProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-				if (uaePassProvider) {
-					this.initUaePass();
-				}
+			if (routePath === 'uae-pass' && providers[LOGIN_PROVIDERS.UAE_PASS]) {
+				this.initUaePass();
 			}
 			if (this.adminView) {
 				this.loginProviders = data.filter(provider => [LOGIN_PROVIDERS.SSO].includes(provider.name));
 			} else {
-				const facebookProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.FACEBOOK);
-				if (facebookProvider) {
-					this.loadFacebookScript(facebookProvider);
+				if (providers[LOGIN_PROVIDERS.FACEBOOK]) {
+					this.loadFacebookScript(providers[LOGIN_PROVIDERS.FACEBOOK]);
 				}
-				this.uaePassLoginProvider = data.find(provider => provider.name === LOGIN_PROVIDERS.UAE_PASS);
-				this.loginProviders = this.isDefaultAuthVisible
-					? data.filter(provider => provider.name !== LOGIN_PROVIDERS.UAE_PASS)
-					: data.filter(provider => LOGIN_PROVIDERS.SSO === provider.name);
+				this.uaePassLoginProvider = providers[LOGIN_PROVIDERS.UAE_PASS];
+				this.loginProviders = data.filter(({ name }) =>
+					this.isDefaultAuthVisible ? name !== LOGIN_PROVIDERS.UAE_PASS : LOGIN_PROVIDERS.SSO === name,
+				);
 
 				if (isSeparateAdminLoginEnabled) {
-					console.log('here');
 					this.loginProviders = this.loginProviders.filter(
-						provider => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(provider.name),
+						({ name }) => ![LOGIN_PROVIDERS.SAML_SSO, LOGIN_PROVIDERS.SSO].includes(name),
 					);
 				}
 			}
 		});
+	}
+
+	getProviders(serviceProviders: ActiveService[]): { [key: string]: ActiveService } {
+		const providers: { [key: string]: ActiveService } = {};
+		serviceProviders.forEach(provider => {
+			providers[provider.name] = provider;
+		});
+		return providers;
 	}
 
 	loadFacebookScript(facebook: ServiceProvider): void {

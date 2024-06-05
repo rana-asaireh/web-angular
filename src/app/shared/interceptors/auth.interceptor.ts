@@ -36,14 +36,14 @@ export class AuthInterceptor implements HttpInterceptor {
 				catchError(err => {
 					// in case of 401 http error
 					if (err instanceof HttpErrorResponse && err.status === 401) {
+						const currentUrl = this.router?.url || '';
+						const isNotUaePassOrAdmin =
+							!currentUrl.startsWith('/auth/uae-pass') && !currentUrl.startsWith('/auth/admin');
 						// get refresh tokens
 						if (token) {
 							return this.refreshToken(requestWithAuthHeader, next, token);
 						}
-						if (
-							!this.router?.url.startsWith('/auth/uae-pass') &&
-							!this.router?.url.startsWith('/auth/admin')
-						) {
+						if (isNotUaePassOrAdmin) {
 							// otherwise logout and redirect to login page
 							return this.logoutAndRedirect(err);
 						}

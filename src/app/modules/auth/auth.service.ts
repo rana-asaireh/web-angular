@@ -68,9 +68,13 @@ export class AuthService {
 			);
 	}
 
-	adminLogin(loginData: { email: string; password: string; rememberMe: boolean }): Observable<any> {
+	adminLogin(loginData: {
+		email: string;
+		password: string;
+		rememberMe: boolean;
+	}): Observable<{ userData: UserData; rememberMe: boolean }> {
 		return this.http
-			.post(
+			.post<UserData>(
 				apiPaths.auth.adminLogin,
 				{
 					email: loginData.email,
@@ -79,7 +83,7 @@ export class AuthService {
 				this.httpOptions,
 			)
 			.pipe(
-				map((userData: any) => {
+				map((userData: UserData) => {
 					userData = this.prepareUserData(userData);
 					return { userData, rememberMe: loginData.rememberMe };
 				}),
@@ -354,6 +358,7 @@ export class AuthService {
 				issuer: ssoProvider.required_fields.issuer,
 				redirectUri:
 					window.location.origin +
+					getAlpha() +
 					`/auth/${
 						this.websiteSettingsService.getWebsiteSettings()?.separate_users_login_enabled ? 'admin/' : ''
 					}sso`,

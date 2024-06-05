@@ -860,7 +860,7 @@ export class SettingsFormComponent implements OnInit {
 		},
 	};
 
-	enableSeparateLoginPage: DynamicInput = {
+	enableForceSeparatedLoginPageForAdmin: DynamicInput = {
 		key: 'separate_users_login_enabled',
 		label: 'technical_settings.separate_users_login',
 		type: INPUT_BUILDER_TYPES.MULTIPLE_CHOICES,
