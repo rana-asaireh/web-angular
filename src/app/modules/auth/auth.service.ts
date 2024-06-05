@@ -67,13 +67,14 @@ export class AuthService {
 			);
 	}
 
-	adminLogin(loginData: { email: string; password: string; rememberMe: boolean }): Observable<any> {
+	adminLogin(loginData: { email: string; password: string; rememberMe: boolean; token: string }): Observable<any> {
 		return this.http
 			.post(
 				apiPaths.auth.adminLogin,
 				{
 					email: loginData.email,
 					password: loginData.password,
+					token: loginData.token,
 				},
 				this.httpOptions,
 			)
