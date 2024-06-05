@@ -751,6 +751,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	}
 
 	closeModal(): void {
+		this.isLoading = false;
 		this.modalService.dismissAll();
 	}
 
