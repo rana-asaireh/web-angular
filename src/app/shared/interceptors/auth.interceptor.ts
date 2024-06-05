@@ -40,7 +40,10 @@ export class AuthInterceptor implements HttpInterceptor {
 						if (token) {
 							return this.refreshToken(requestWithAuthHeader, next, token);
 						}
-						if (!this.router?.url.startsWith('/auth/uae-pass')) {
+						if (
+							!this.router?.url.startsWith('/auth/uae-pass') &&
+							!this.router?.url.startsWith('/auth/admin')
+						) {
 							// otherwise logout and redirect to login page
 							return this.logoutAndRedirect(err);
 						}
@@ -58,7 +61,10 @@ export class AuthInterceptor implements HttpInterceptor {
 	}
 	private logoutAndRedirect(err: HttpErrorResponse): Observable<HttpEvent<any>> {
 		if (this.currentUserService?.isCurrentUserLoggedIn()) {
-			this.currentUserService.handleUserLoggingOut({ isLogoutClick: false });
+			this.currentUserService.handleUserLoggingOut({
+				isLogoutClick: false,
+				path: this.currentUserService.getUserAuthenticationPage(),
+			});
 		}
 		return throwError(err);
 	}
