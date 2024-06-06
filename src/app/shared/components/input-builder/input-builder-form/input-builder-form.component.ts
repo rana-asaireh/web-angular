@@ -29,7 +29,6 @@ import {
 	TEXT_INPUT_DEFAULT_MIN_MAX,
 } from '@shared/constants/inputs';
 import { ModalComponent } from '@shared/components/modal/modal.component';
-import { NOW } from '@shared/constants/general';
 
 @Component({
 	selector: 'hyr-input-builder-form',
@@ -234,7 +233,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 	enableNumberOfCharactersLength: InputBase<boolean> = new Checkbox({
 		value: false,
 		key: 'numberOfCharactersEnabled',
-		label: 'settings.form_builder.max_number_of_characters_v1',
+		label: 'settings.form_builder.max_number_of_characters_v2',
 		config: { hideTopLabel: true },
 	});
 	min: InputBase<number> = new TextBox({
@@ -315,7 +314,7 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 
 	numberOfCharacters: DynamicInput = {
 		key: 'number_of_characters',
-		label: 'settings.form_builder.max_number_of_characters_v1',
+		label: 'settings.form_builder.max_number_of_characters_v2',
 		type: INPUT_BUILDER_TYPES.TEXT_INPUT,
 		validations: {
 			isFloat: true,
@@ -436,8 +435,9 @@ export class InputBuilderFormComponent implements OnInit, AfterViewInit, OnDestr
 			this.inputLength.value = !!this.inputData.validations?.min || !!this.inputData.validations?.max;
 			this.min.value = this.inputData.validations?.min || TEXT_INPUT_DEFAULT_MIN_MAX.min;
 			this.max.value = this.inputData.validations?.max || TEXT_INPUT_DEFAULT_MIN_MAX.max;
-			this.minDate.value = this.inputData.validations?.min_date === NOW;
-			this.maxDate.value = this.inputData.validations?.max_date === NOW;
+			this.minDate.value = !!this.inputData.validations?.min;
+			this.maxDate.value = !!this.inputData.validations?.max;
+
 			this.inputTypes.value = this.inputData.type || this.availableInputTypes[0];
 			this.inputPlaceHolder.value = this.inputData.placeholder;
 			this.inputLabel.value = this.inputData.label;
