@@ -117,37 +117,13 @@
 			<ng-template ngbNavContent>
 				<hyr-primary-card-wrapper [showHeader]="false" [withPadding]="false">
 					<ng-template #itemTemplate>
-						<hyr-scrollable-container-wrapper [withPadding]="false">
-							<ng-template #itemTemplate>
-								<form
-									class="d-flex flex-column row-gap-3 px-4 pt-4 questionnaires-container-tab"
-									[formGroup]="formGroup"
-									*ngIf="application?.questionnaires"
-								>
-									<div
-										class="d-flex flex-column row-gap-3"
-										*ngFor="
-											let questionnaire of application?.questionnaires;
-											let index = index;
-											let last = last;
-											let first = first
-										"
-										[ngClass]="[last ? 'pb-4' : '', !first ? 'border-top pt-3' : '']"
-									>
-										<div class="heading-color font-weight-bolder">{{ questionnaire.name }}</div>
-										<div class="d-flex flex-column row-gap-2">
-											<hyr-dynamic-input-painter
-												*ngFor="let input of questionnaire.questions; index as i"
-												[formGroup]="formGroup"
-												[disabled]="true"
-												[inputData]="input"
-												[index]="i"
-											></hyr-dynamic-input-painter>
-										</div>
-									</div>
-								</form>
-							</ng-template>
-						</hyr-scrollable-container-wrapper>
+						<hyr-questionnaires
+							*ngIf="application?.questionnaires"
+							[questionnaires]="application.questionnaires"
+							[isQuestionDisabled]="true"
+							[withMaxHeight100VH]="true"
+							[formGroup]="formGroup"
+						></hyr-questionnaires>
 					</ng-template>
 				</hyr-primary-card-wrapper>
 			</ng-template>

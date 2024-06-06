@@ -8,32 +8,12 @@
 		<div class="d-flex justify-content-center align-items-center h-100 w-100 pt-3" *ngIf="isLoading">
 			<hyr-primary-spinner size="spinner-lg"></hyr-primary-spinner>
 		</div>
-		<hyr-scrollable-container-wrapper [withPadding]="false">
-			<ng-template #itemTemplate>
-				<form class="d-flex flex-column row-gap-3 px-4 pt-3 questionnaires-container" [formGroup]="formGroup">
-					<div
-						class="d-flex flex-column row-gap-3"
-						*ngFor="
-							let questionnaire of questionnaires;
-							let index = index;
-							let last = last;
-							let first = first
-						"
-						[ngClass]="[last ? 'pb-3' : '', !first ? 'border-top pt-3' : '']"
-					>
-						<div class="heading-color font-weight-bolder">{{ questionnaire.name }}</div>
-						<div class="d-flex flex-column row-gap-2">
-							<hyr-dynamic-input-painter
-								*ngFor="let input of questionnaire.questions; index as i"
-								[formGroup]="formGroup"
-								[inputData]="input"
-								[showComment]="false"
-							></hyr-dynamic-input-painter>
-						</div>
-					</div>
-				</form>
-			</ng-template>
-		</hyr-scrollable-container-wrapper>
+		<hyr-questionnaires
+			*ngIf="!isLoading && questionnaires"
+			[questionnaires]="questionnaires"
+			[isShowQuestionComment]="false"
+			[formGroup]="formGroup"
+		></hyr-questionnaires>
 	</ng-template>
 	<ng-template #buttonsTemplate>
 		<hyr-button

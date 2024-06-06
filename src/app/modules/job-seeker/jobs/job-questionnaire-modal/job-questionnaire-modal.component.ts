@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { DynamicInput } from '@shared/models/dynamic-input.model';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormGroup } from '@angular/forms';
 import { JobQuestionsGroup } from '@shared/models/job-questions.model';
@@ -27,21 +26,19 @@ export class JobQuestionnaireModalComponent {
 		if (!this.formGroup.valid) {
 			return;
 		}
-		const questionnaires: { _id: string; name: string; questions: DynamicInput[] }[] = [];
 		const formValue = this.formGroup.value;
-		this.questionnaires.forEach(({ questions, _id, name }, index) => {
-			questionnaires.push({ _id, name, questions: [] });
-			questions.forEach((question: DynamicInput) => {
+		const questionnaires = this.questionnaires.map(({ name, _id, questions }) => ({
+			_id,
+			name,
+			questions: questions.map(question => {
 				const value = formValue?.[question.label];
 				if (value) {
 					question.answer = typeof value === 'string' ? [value] : value;
-					if (this.formGroup.value[question.label + '_comment']) {
-						question.comment = this.formGroup.value[question.label + '_comment'];
-					}
+					question.comment = formValue[question.label + '_comment'] || '';
 				}
-				questionnaires[index].questions.push(question);
-			});
-		});
+				return question;
+			}),
+		}));
 
 		this.activeModal.close(questionnaires);
 	}
