@@ -4,6 +4,7 @@ import {
 	EventEmitter,
 	Input,
 	OnChanges,
+	OnInit,
 	Output,
 	SimpleChanges,
 	ViewChild,
@@ -46,7 +47,7 @@ import { CurrentUserService } from '@shared/services/current-user/current-user.s
 	templateUrl: './applicant-actions-list.component.html',
 	styleUrls: ['./applicant-actions-list.component.scss'],
 })
-export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
+export class ApplicantActionsListComponent implements OnChanges, OnInit, AfterViewInit {
 	constructor(
 		private permissionsService: PermissionsService,
 		public modalService: NgbModal,
@@ -104,11 +105,15 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 	generatedActions: ApplicantAction[] = [];
 	isFirstLoad = true;
 	document = document;
+	isAllowedCheck: { [key in string]: Function } = {};
 
+	ngOnInit(): void {
+		this.generateIsAllowedCheck();
+	}
 	// to take the changes when some inputs change like in the profile mainly when add to blacklist or remove
 	ngOnChanges(changes: SimpleChanges): void {
 		if (!this.isFirstLoad) {
-			this.updateBlacklistActions();
+			this.callIsAllowedCheck();
 			if (changes?.actions?.currentValue) {
 				this.generatedActions = this.actionsList.filter((action: ApplicantAction) =>
 					this.actions.includes(action.key),
@@ -135,7 +140,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				modal: websiteSettings.can_apply_candidate_to_job
 					? this.applyToJobModal
 					: this.inviteCandidateToJobModal,
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT](),
 			});
 		}
 		this.actionsList.push(
@@ -147,7 +152,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.PREVIOUS);
 				},
 				title: 'talent_acquisition.move_to_previous_application',
-				isAllowed: true,
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION,
@@ -157,7 +162,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					this.navigateToAnotherApplication.emit(JOB_APPLICATION_NAVIGATION.NEXT);
 				},
 				title: 'talent_acquisition.move_to_next_application',
-				isAllowed: true,
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION](),
 			},
 		);
 
@@ -176,26 +181,6 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 		this.isFirstLoad = false;
 	}
 
-	updateBlacklistActions(): void {
-		// generate the black list actions after action done and data refreshed from the parent
-		[
-			this.generatedActions.findIndex(
-				action => action.key === APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
-			),
-			this.generatedActions.findIndex(
-				action => action.key === APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
-			),
-		].forEach(index => {
-			this.generatedActions[index] = {
-				...this.generatedActions[index],
-				isAllowed: this.permissionsService.isAllowedAction(this.generatedActions[index].key, {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
-			};
-		});
-	}
-
 	generateActionsList(): void {
 		// we should keep the blacklist actions at the first to access them directly from @method => updateBlacklistActions
 		this.actionsList = [
@@ -204,7 +189,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				icon: 'group',
 				title: 'talent_acquisition.team_feeds',
 				actionName: 'showTeamFeedsModal',
-				isAllowed: this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.TEAM_FEEDS](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST,
@@ -213,10 +198,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				type: 'confirmation',
 				message: 'sure_to_move_this_candidate_to_blacklist_new',
 				actionName: 'moveToBlacklist',
-				isAllowed: this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
@@ -225,13 +207,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				type: 'confirmation',
 				message: 'sure_to_remove_this_candidate_from_blacklist',
 				actionName: 'removeFromBlacklist',
-				isAllowed: this.permissionsService.isAllowedAction(
-					APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST,
-					{
-						applicationData: this.applicantData,
-						websiteSettings: this.websiteSettings,
-					},
-				),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS,
@@ -239,17 +215,14 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				modal: this.viewDocumentsModal,
 				size: 'lg',
 				title: 'talent_acquisition.view_documents',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE,
 				icon: 'arrow_forward',
 				modal: this.moveCandidateToNextStageModal,
 				title: 'talent_acquisition.move_candidate_to_next_stage',
-				isAllowed: this.permissionsService.isAllowedAction(
-					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
-					this.applicantData.current_stage,
-				),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.RANK_APPLICATION,
@@ -266,7 +239,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					this.downloadJobSeekerProfile(this.applicantData.jobseeker);
 				},
 				title: 'candidate_search.download_profile',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.PICTURE_AS_PDF](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_PROFILE,
@@ -278,14 +251,14 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					);
 				},
 				title: 'candidate_search.show_profile',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_PROFILE](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO,
 				icon: 'videocam',
 				modal: this.videoModal,
 				title: 'talent_acquisition.profile_video',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_PROFILE_VIDEO),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT,
@@ -295,10 +268,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					this.openRejectCandidateModal();
 				},
 				title: 'talent_acquisition.reject_candidate',
-				isAllowed: this.permissionsService.isAllowedAction(
-					ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
-					this.applicantData.current_stage,
-				),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV,
@@ -306,7 +276,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				title: 'talent_acquisition.show_cv',
 				actionName: 'showCV',
 				type: 'link',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_CV),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TAG,
@@ -314,7 +284,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				title: 'talent_acquisition.add_tags',
 				modal: this.addTagModal,
 				actionName: 'addTag',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.ADD_TAG](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.RATE_APPLICANT,
@@ -322,7 +292,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				title: 'talent_acquisition.rate_candidate',
 				modal: this.ratingModal,
 				actionName: 'addRating',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.RATE_APPLICANT](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY,
@@ -331,7 +301,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				modal: this.candidateHistoryModal,
 				actionName: 'showHistory',
 				size: 'lg',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_HISTORY),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER,
@@ -339,7 +309,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				title: 'talent_acquisition.add_to_folder',
 				modal: this.addToFolderModal,
 				actionName: 'addToFolder',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER,
@@ -348,7 +318,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				title: 'talent_acquisition.remove_from_folder',
 				message: 'confirm_remove_from_folder',
 				actionName: 'removeFromFolder',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER](),
 			},
 			{
 				actionName: 'shareToAgency',
@@ -360,10 +330,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				title: 'talent_acquisition.share_with_agency',
 				message: 'share_with_agency',
 				type: 'custom',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY, {
-					applicationData: this.applicantData,
-					jobDetails: this.jobDetails,
-				}),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHARE_WITH_AGENCY](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS,
@@ -373,10 +340,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				action: () => {
 					this.router.navigate([`admin/internal-database/view/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed: this.permissionsService.isAllowedAction('view_internal_database_fields', {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS,
@@ -386,10 +350,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				action: () => {
 					this.router.navigate([`admin/internal-database/edit/${this.applicantData.jobseeker._id}`]);
 				},
-				isAllowed: this.permissionsService.isAllowedAction('edit_internal_database_fields', {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE,
@@ -398,10 +359,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				type: 'confirmation',
 				message: 'confirm_move_to_internal_database',
 				actionName: 'moveToInternalDatabase',
-				isAllowed: this.permissionsService.isAllowedAction('move_to_internal_database', {
-					applicationData: this.applicantData,
-					websiteSettings: this.websiteSettings,
-				}),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS,
@@ -411,7 +369,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					window.open(`/admin/man-power-plan/job-details/${this.applicantData.job_post._id}`);
 				},
 				title: 'candidate_search.show_job_details',
-				isAllowed: this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS](),
 			},
 			{
 				key: APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS,
@@ -421,9 +379,7 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 					this.openEvaluationFormsModal();
 				},
 				title: 'talent_acquisition.show_evaluation_form',
-				isAllowed: this.permissionsService.isAllowedAction(
-					ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM,
-				),
+				isAllowed: this.isAllowedCheck[APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS](),
 			},
 		];
 	}
@@ -887,5 +843,95 @@ export class ApplicantActionsListComponent implements OnChanges, AfterViewInit {
 				);
 				this.applicationUpdated.emit({ actionName: APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE });
 			});
+	}
+
+	generateIsAllowedCheck() {
+		this.isAllowedCheck = {
+			[APPLICANT_ACTIONS_KEYS.TEAM_FEEDS]: () =>
+				this.currentUserService.hasPermission(ADMIN_ROLES.JOB_APPLICATION_TEAM_FEEDS),
+			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_BLACKLIST, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST]: () =>
+				this.permissionsService.isAllowedAction(APPLICANT_ACTIONS_KEYS.REMOVE_CANDIDATE_FROM_BLACKLIST, {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.VIEW_DOCUMENTS]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_VIEW_DOCUMENTS),
+
+			[APPLICANT_ACTIONS_KEYS.MOVE_CANDIDATE_TO_NEXT_STAGE]: () =>
+				this.permissionsService.isAllowedAction(
+					ADMIN_ROLES.JOB_APPLICATION_MOVE_CANDIDATE_TO_NEXT_STAGE,
+					this.applicantData.current_stage,
+				),
+
+			[APPLICANT_ACTIONS_KEYS.RANK_APPLICATION]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RANK),
+
+			[APPLICANT_ACTIONS_KEYS.PICTURE_AS_PDF]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_DOWNLOAD_PROFILE),
+
+			[APPLICANT_ACTIONS_KEYS.SHOW_PROFILE]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_PROFILE),
+
+			[APPLICANT_ACTIONS_KEYS.PROFILE_VIDEO]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_PROFILE_VIDEO),
+			[APPLICANT_ACTIONS_KEYS.REJECT_APPLICANT]: () =>
+				this.permissionsService.isAllowedAction(
+					ADMIN_ROLES.JOB_APPLICATION_REJECT_APPLICANT,
+					this.applicantData.current_stage,
+				),
+			[APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_CV]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_CV),
+			[APPLICANT_ACTIONS_KEYS.ADD_TAG]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_ADD_TAG),
+			[APPLICANT_ACTIONS_KEYS.RATE_APPLICANT]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_RATE_APPLICANT),
+			//
+			[APPLICANT_ACTIONS_KEYS.SHOW_APPLICANT_HISTORY]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_APPLICANT_HISTORY),
+			[APPLICANT_ACTIONS_KEYS.ADD_TO_FOLDER]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_ADD_TO_FOLDER),
+			[APPLICANT_ACTIONS_KEYS.REMOVE_FROM_FOLDER]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.FOLDERS_REMOVE_FROM_FOLDER),
+			[APPLICANT_ACTIONS_KEYS.SHARE_WITH_AGENCY]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHARE_WITH_AGENCY, {
+					applicationData: this.applicantData,
+					jobDetails: this.jobDetails,
+				}),
+
+			[APPLICANT_ACTIONS_KEYS.VIEW_INTERNAL_DATABASE_FIELDS]: () =>
+				this.permissionsService.isAllowedAction('view_internal_database_fields', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.EDIT_INTERNAL_DATABASE_FIELDS]: () =>
+				this.permissionsService.isAllowedAction('edit_internal_database_fields', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.MOVE_TO_INTERNAL_DATABASE]: () =>
+				this.permissionsService.isAllowedAction('move_to_internal_database', {
+					applicationData: this.applicantData,
+					websiteSettings: this.websiteSettings,
+				}),
+			[APPLICANT_ACTIONS_KEYS.SHOW_JOB_DETAILS]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_SHOW_JOB_DETAILS),
+			[APPLICANT_ACTIONS_KEYS.SHOW_EVALUATION_FORMS]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_POST_SHARED_APPLICANTS_VIEW_VALUATION_FORM),
+			[APPLICANT_ACTIONS_KEYS.APPLY_APPLICANT]: () =>
+				this.permissionsService.isAllowedAction(ADMIN_ROLES.JOB_APPLICATION_APPLY_APPLICANT),
+			[APPLICANT_ACTIONS_KEYS.MOVE_TO_PREVIOUS_APPLICATION]: () => true,
+			[APPLICANT_ACTIONS_KEYS.MOVE_TO_NEXT_APPLICATION]: () => true,
+		};
+	}
+
+	callIsAllowedCheck() {
+		this.generatedActions.forEach((action, index) => {
+			this.generatedActions[index].isAllowed = this.isAllowedCheck[action.key]();
+		});
 	}
 }
