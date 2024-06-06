@@ -5,7 +5,7 @@
 			[formGroup]="formGroup"
 			[ngClass]="[withMaxHeight100VH ? 'max-h-100vh' : 'questionnaires-container']"
 		>
-			<span class="text-color">
+			<span class="text-color" *ngIf="showAnswerHint">
 				{{ 'settings.job_questions.please_answer_following_questions_before_apply_job' | translate }}
 			</span>
 			<div

@@ -12,5 +12,6 @@ export class QuestionnairesComponent {
 	@Input() isShowQuestionComment = true;
 	@Input() isQuestionDisabled = false;
 	@Input() withMaxHeight100VH = false;
+	@Input() showAnswerHint = false;
 	@Input() formGroup: FormGroup = new FormGroup({});
 }
