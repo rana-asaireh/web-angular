@@ -111,13 +111,13 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		page?: number;
 		job_post?: string;
 		stage?: string;
-		questionnaire_filters?: string;
+		questionnaires_filters?: string;
 		limit?: number;
 		page_load?: boolean;
 		stage_action?: string;
 	} = {};
 	websiteSettings!: WebsiteSettings;
-	questionnaireFilters: JobQuestionsFilterResult | undefined;
+	questionnairesFilters: JobQuestionsFilterResult[] | undefined;
 	leftSideFilterFormValue: any = {};
 	urlParams: any = {};
 	isLoading = false;
@@ -136,6 +136,7 @@ export class StagesV2Component implements OnInit, OnDestroy {
 	APPLICANT_ACTIONS_KEYS = APPLICANT_ACTIONS_KEYS;
 	searchInputValue = '';
 	socketSubscription!: Subscription;
+	isShowQuestionnairesFilters = false;
 
 	constructor(
 		private talentAcquisitionService: TalentAcquisitionService,
@@ -279,8 +280,8 @@ export class StagesV2Component implements OnInit, OnDestroy {
 			page: page || this.paginationService.pagination.page || 1,
 			limit: this.applicationsLimits,
 			job_post: jobId || '',
-			...(this.questionnaireFilters?.filters.length && {
-				questionnaire_filters: JSON.stringify(this.questionnaireFilters),
+			...(this.questionnairesFilters?.length && {
+				questionnaires_filters: JSON.stringify(this.questionnairesFilters),
 			}),
 			...this.route.snapshot.queryParams,
 			...params,
@@ -364,12 +365,14 @@ export class StagesV2Component implements OnInit, OnDestroy {
 		};
 		this.getApplicantsList(this.jobId, this.activeStage, this.paginationService.pagination.page, this.urlParams);
 	}
-
-	questionnaireFilterSubmitted(questionnaireFilters: JobQuestionsFilterResult): void {
-		this.questionnaireFilters = questionnaireFilters;
+	questionnairesFilterSubmitted(questionnairesFilters: JobQuestionsFilterResult[]): void {
+		this.questionnairesFilters = questionnairesFilters;
 		if (this.leftSideFilterFormValue) {
 			this.leftSideFilterFormValue.isOnLoad = false;
 		}
+		this.isShowQuestionnairesFilters = !!questionnairesFilters?.filter(
+			questionnaireFilter => questionnaireFilter?.filters?.length,
+		)?.length;
 	}
 
 	closeModal(): void {

@@ -96,11 +96,17 @@ export class JobSeekerJobsService {
 	 * apply for job
 	 * @return Observable
 	 */
-	applyForJob(id: string | null, questionnaireAnswers: DynamicInput | null): Observable<any> {
+	applyForJob(
+		id: string | null,
+		questionnairesAnswers: { _id: string; name: string; questions: DynamicInput[] }[] | null,
+	): Observable<any> {
 		return this.http
-			.post(apiPaths.jobSeeker.applyForJob, { job_post: id, questionnaire: questionnaireAnswers })
+			.post(apiPaths.jobSeeker.applyForJob, {
+				job_post: id,
+				...(questionnairesAnswers && { questionnaires: questionnairesAnswers }),
+			})
 			.pipe(
-				map((details: any) => {
+				map(details => {
 					return details;
 				}),
 			);
